@@ -17,6 +17,7 @@ import { nameGeteilt } from "../../lib/bugs947/umbenennen.js";
 import { LOHN_SONDERFALL_KEY } from "./sonderfall.js";
 import { setLohnSonderfaelle } from "./logic.js";
 import { LOHN_FREIGABE_KEY } from "./repository.js";
+import { d7BlobGeste } from "../../lib/umzug/d7Zeilen.js";   // K1-UMZUG-D7 (R17) : das Umhängen bleibt BLOB-Geste (CAS des ganzen Schlüssels), auch bei schreib_zeile.<d> = ein
 
 /** Pure : recopie les Sonderfälle de `alt` sous `neu`. */
 export function sonderfaelleUmhaengen(karte, alt, neu) {
@@ -73,14 +74,14 @@ const _roh = {
     const k = await sGet(LOHN_SONDERFALL_KEY, {});
     const r = sonderfaelleUmhaengen(k, alt, neu);
     if (r.zahl) {
-      await sSet(LOHN_SONDERFALL_KEY, r.karte);
+      await d7BlobGeste(LOHN_SONDERFALL_KEY, () => sSet(LOHN_SONDERFALL_KEY, r.karte));
       setLohnSonderfaelle(r.karte);
       await spure({ aktion: "lohn_sonderfaelle_umbenannt", ref: clean(neu), grund: "Umbenennung in den Stammdaten",
         vorher: clean(alt), nachher: clean(neu), details: { alt: clean(alt), neu: clean(neu), eintraege: r.zahl } });
     }
     const f = freigabenUmhaengen(await sGet(LOHN_FREIGABE_KEY, {}), alt, neu);
     if (f.zahl) {
-      await sSet(LOHN_FREIGABE_KEY, f.karte);
+      await d7BlobGeste(LOHN_FREIGABE_KEY, () => sSet(LOHN_FREIGABE_KEY, f.karte));
       await spure({ aktion: "lohn_freigaben_umbenannt", ref: clean(neu), grund: "Umbenennung in den Stammdaten",
         vorher: clean(alt), nachher: clean(neu), details: { alt: clean(alt), neu: clean(neu), eintraege: f.zahl } });
     }

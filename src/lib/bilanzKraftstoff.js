@@ -12,7 +12,9 @@
 //
 //  Die Regel : wer den Block 04 sieht, bekommt die Schlange, die ihn füllt.
 // ============================================================
-import { ansichtenVon, bilanzAbschnitte } from "./roles.js";
+import { ansichtenVon, bilanzAbschnitte, DROLE_ORDER } from "./roles.js";
+import { hatRecht } from "./rechte.js";
+import { schalterAn } from "../data/backendFlag.js";
 
 export const BILANZ_KRAFTSTOFF_BLOCK = "04";
 
@@ -20,4 +22,35 @@ export const BILANZ_KRAFTSTOFF_BLOCK = "04";
 export function bilanzBrauchtKraftstoff(drole) {
   const d = drole || "";
   return ansichtenVon(d).includes("fuel") || bilanzAbschnitte(d).includes(BILANZ_KRAFTSTOFF_BLOCK);
+}
+
+// ============================================================
+//  B-07 · K1E-03 · C15 · TÜR E23 (Befund 38-11) — BLOCK 04 SAGT „KEINE
+//  BERECHTIGUNG", STATT LEER ZU BLEIBEN. Schalter, Standard AUS.
+//
+//  Befund 38-11 : ein Profil mit Block 04, das die Kraftstoff-Daten nicht
+//  lesen darf, sah eine leere Tabelle ohne Hinweis. Inhaber C6 a (QCM
+//  30.10.2026) gab Statistik und Fuhrpark die Lesung (oben) — der Block
+//  bleibt also. Die Tür E23 (K4-E23 c, K1E-03) : wer Block 04 sieht und die
+//  Kraftstoff-Daten NICHT lesen darf (Recht im Editor genommen), liest den
+//  Hinweis statt einer leeren Tabelle.
+//  Schalter : `read_from["c15:e23"] = "an"` (app_config, wie B-02) ; fehlt er,
+//  ist er AUS und der Block rechnet wie heute.
+// ============================================================
+export const C15_E23_SCHALTER = "c15:e23";
+/** Die Rechte, mit denen der Server state:fuelreq ganz oder als Teil liefert
+ *  (Lesematrix 20261027040770 : kraftstoff.bearbeiten|lohn.betraege_lesen ;
+ *  Eigen-Spec ganz_mit kraftstoff.daten_lesen). */
+export const KRAFTSTOFF_LESERECHTE = Object.freeze(["kraftstoff.daten_lesen", "kraftstoff.bearbeiten", "lohn.betraege_lesen"]);
+/** Saat von kraftstoff.daten_lesen (20261027040150 : alle Dispo-Profile) — gilt
+ *  nur, solange die Rechte-Tabelle nicht geladen ist. */
+const DATEN_LESEN_STANDARD = ["master", ...DROLE_ORDER];
+export const BILANZ04_HINWEIS = "Keine Berechtigung: Dieses Profil darf die Kraftstoff-Daten nicht lesen (Recht „Kraftstoff-Anfragen aller lesen“).";
+
+/** Zeigt Block 04 den Hinweis statt der Tabelle ? Nur bei Schalter EIN. */
+export function bilanz04OhneBerechtigung(drole, schalterEin = schalterAn(C15_E23_SCHALTER)) {
+  if (!schalterEin) return false;
+  const d = drole || "";
+  if (!bilanzAbschnitte(d).includes(BILANZ_KRAFTSTOFF_BLOCK)) return false;
+  return !KRAFTSTOFF_LESERECHTE.some((r) => hatRecht(r, d, r === "kraftstoff.daten_lesen" ? DATEN_LESEN_STANDARD : null));
 }

@@ -50,7 +50,7 @@ export function azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze = [], ist 
  *  Kategorien) ; `merk` (state:nachweis) und `azkKorrekturen` (alle) für die
  *  Kette ; `personal` : die Mitarbeiter des Schirms (ohne Angabe alle). */
 export function azkAuszahlungJeMa({ monat, sd, einsaetze = [], kategorienJeMaFuer = () => new Map(), ist = {}, befund = null,
-  azkEinstellungen = null, azkKorrekturen = null, merk = {}, bueroSollVon = () => null, personal = null } = {}) {
+  azkEinstellungen = null, azkKorrekturen = null, merk = {}, personal = null } = {}) {   // B-13 Folge-3 : `bueroSollVon` entfällt mit dem Büro-Teil (niemand reichte es)
   const out = new Map();
   if (!monat || !azkAuszahlungGilt(sd, monat) || !azkAuszahlungEinstellungen(sd).abbauBezahlt) return out;
   const katsVon = (m, key) => { const k = kategorienJeMaFuer(m); return (k instanceof Map ? k.get(key) : null) || []; };
@@ -60,7 +60,7 @@ export function azkAuszahlungJeMa({ monat, sd, einsaetze = [], kategorienJeMaFue
     const auf = nachweisAufteilung({ monat, name: ma.name, kategorien: katsVon(monat, key), einsaetze });
     const teile = [];
     if (!auf.nurBuero) teile.push({ bereich: "baustelle", einsaetze, kategorien: auf.baustelleKategorien, soll: null });
-    if (auf.hatBuero) teile.push({ bereich: "buero", einsaetze: [], kategorien: auf.bueroKategorien, soll: bueroSollVon(ma.id) });
+    // B-13 Folge-3 (Inhaber 31.10. ~09:05Z « l'AZK est évalué seulement pour le personnel du baustelle ») : der Büro-Teil zählt nicht — kein Teil „buero“ mehr (nachweis.js bewertet ihn auch nicht).
     let summe = null;
     for (const t of teile) {
       const ein = azkEinstellungenFuer(azkEinstellungen, { maId: ma.id, bereich: t.bereich });

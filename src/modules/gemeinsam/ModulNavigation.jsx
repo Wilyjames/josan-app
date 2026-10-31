@@ -75,7 +75,7 @@ function GruppenReihe({ nav, gruppen }) {
     </div>);
 }
 
-function KwSchalter({ nav, onKw }) {
+export function KwSchalter({ nav, onKw, heuteText = "Heute" }) { // K1-AUSGABE-RUECKGABE : auch einzeln (Ordnungsleiste), Knopf-Wort wählbar (« Diese KW »)
   const k = nav.kw || kwVon(new Date());
   const label = kwLabel(k);
   const heute = kwVon(new Date());
@@ -91,7 +91,7 @@ function KwSchalter({ nav, onKw }) {
         onClick={() => geh(() => nav.kwSchritt(1), schritt(1))}>▶</button>
       <button type="button" className="wm-navi-knopf" aria-pressed={istHeute} disabled={istHeute}
         title={istHeute ? tt("Die laufende Woche wird schon gezeigt") : tt("Zur laufenden Woche")}
-        onClick={() => geh(() => nav.kwHeute(), heute)}>{tt("Heute")}</button>
+        onClick={() => geh(() => nav.kwHeute(), heute)}>{tt(heuteText)}</button>
       <span className="wm-range">{label.split(" · ")[1] || ""}</span>
     </span>);
 }

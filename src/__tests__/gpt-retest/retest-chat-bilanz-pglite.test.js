@@ -8,6 +8,28 @@
 //   ③ Mutationsprobe : chat_faden_bilanz als SECURITY DEFINER (mehr Recht) →
 //     ROT genau für die Rollen, die nicht alles lesen ; Rücknahme → grün.
 //  ERFUNDENE DATEN.
+//
+//  31.10.2026 · FEHLER 84 (K4-FEHLER84-BAU, #43) — WO DER SCHUTZ VON ③ LIEGT.
+//  Bis 20261031127000_c1b_ma_chat_konv_wie_27_10 war die Rolle mit weniger
+//  Leserecht die MA-SITZUNG : app_state_ma_verborgen hielt chat:konv:<id>
+//  zurück, solange der MA nicht am Faden beteiligt war (180600 E3, 180700).
+//  C1.b (Inhaber « retire », QCM 30.10. ; Koordinator #43 6527959803) nimmt
+//  diesen Zweig heraus — ENTSCHIEDEN, und darum wird hier NICHTS daran
+//  gedreht. Gemessen (PGlite, alle Migrationen, vorher/nachher) : MA-Sitzung,
+//  MA ohne Konv-Zugehörigkeit und Konto ohne profiles-Zeile lesen chat:konv:*
+//  jetzt GANZ (0 → 4 von 4) ; die 15 Dispo-Profile unverändert 4 ; `anon`
+//  weiter verweigert (Tischrecht).
+//  ⇒ Die Probe von ③ mutierte danach eine Stelle, an der kein Unterschied mehr
+//  war, und ihre eigene Zusage fiel (`expected 0 to be greater than 0`).
+//  DER SCHUTZ, DEN ③ ZU MESSEN HAT, IST NICHT WEG — er hängt seit C1.b an der
+//  Stelle, die die Migration selbst nennt : app_state_lesbar →
+//  app_state_lese_urteil → app_state_lesematrix. chat_faden_bilanz ist
+//  SECURITY INVOKER und liegt damit unter der RLS von app_state ; genau das
+//  ist die Zusage. Das Dekor sperrt darum EINEN Faden über die Lesematrix mit
+//  einer BENANNTEN Erlaubnis (keine Rolle, kein Rollenname) : ein Teil der
+//  Rollen liest 4 Fäden, ein Teil 3 — und die Mutation muss genau die
+//  zweiten rot machen. Nimmt man den Schutz weg (Funktion dauerhaft DEFINER,
+//  oder app_state_lese_urteil ohne die Lesematrix), wird ③ wieder ROT.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -46,6 +68,11 @@ const abdruck = async () => ({
   t: await q("select md5(coalesce(string_agg(t::text, '|' order by t.id), '')) h from public.konversation_teilnehmer t"),
 });
 const msg = (id, ts, extra = {}) => ({ id, ts, text: "geheimtext-" + id, vonName: "M1 Muster", vonId: "ma1", gelesenVon: [], ...extra });
+// FEHLER 84 : der Faden, dessen LESEN eine benannte Erlaubnis verlangt — der
+// Träger des Schutzes, den ③ mutiert (app_state_lesematrix, scharf). Keine
+// Rolle steht hier, nur die Erlaubnis ; wer sie nicht hat, liest 3 statt 4.
+const GESPERRT = "chat:konv:b_verwaltung_m2_frag";
+const GESPERRT_RECHT = "verwaltung.daten_lesen";
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
@@ -68,6 +95,10 @@ beforeAll(async () => {
   };
   for (const [id, s] of Object.entries(faeden))
     await q("insert into public.app_state (key, value, version) values ($1, $2, 2) on conflict (key) do update set value = excluded.value", ["chat:konv:" + id, JSON.stringify(s)]);
+  await q(`insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz)
+           values ($1, $2, true, 'GPT-RETEST (FEHLER 84, 31.10.2026) : erfundener Faden ; so hat die Mutationsprobe ③ wieder Rollen mit weniger Leserecht, nachdem C1.b den MA-Zweig von app_state_ma_verborgen herausgenommen hat.')
+           on conflict (grundschluessel) do update set permission = excluded.permission, scharf = excluded.scharf, notiz = excluded.notiz`,
+    [GESPERRT, GESPERRT_RECHT]);
   // tables : zwei Fäden, Teilnehmer quer über die Rollen
   const k = ["00000000-0000-4000-8000-00000000c001", "00000000-0000-4000-8000-00000000c002"];
   for (const id of k) await q("insert into public.konversationen (id, typ, titel) values ($1, 'sakra_kanal', 'probe')", [id]);
@@ -107,11 +138,23 @@ describe("GPT-RETEST · retest-chat-bilanz.mjs trocken (PGlite, 16 Rollen)", () 
 
   it("③ Mutationsprobe : SECURITY DEFINER → ROT für Rollen mit weniger Leserecht ; Rücknahme → grün", async () => {
     await setze({ "chat:bilanz": "server" });
-    const sichtbar = (await retest({ weltFuer, schalterLesen, erwartet: "server" })).rollen.map((r) => [r.rolle, r.kv.sichtbar]);
+    const vorher = await retest({ weltFuer, schalterLesen, erwartet: "server" });
+    const alle = vorher.zusammenfassung.schluessel;        // die Fäden, die IRGENDEINE Rolle liest
+    const sichtbar = vorher.rollen.map((r) => [r.rolle, r.kv.sichtbar]);
+    // Die Probe misst nur etwas, wenn es BEIDE Seiten gibt : Rollen, die alles
+    // lesen, und Rollen, die weniger lesen. Beides ist eine eigene Zusage,
+    // damit die Probe nicht still leerläuft wie bei FEHLER 84.
+    expect(sichtbar.filter(([, n]) => n === alle).length).toBeGreaterThan(0);
+    const erwartetRot = sichtbar.filter(([, n]) => n < alle).map(([r]) => r).sort();
+    expect(erwartetRot.length).toBeGreaterThan(0);
+    // und der Unterschied kommt aus dem gesperrten Faden, nicht aus etwas anderem
+    for (const [rolle, n] of sichtbar) {
+      const liest = (await als(rolle, () => q("select key from public.app_state where key = $1", [GESPERRT]))).length;
+      expect([rolle, n === alle]).toEqual([rolle, liest === 1]);
+    }
     await db.exec("alter function public.chat_faden_bilanz(jsonb, text, boolean) security definer");
     try {
       const rot = await retest({ weltFuer, schalterLesen, erwartet: "server" });
-      const erwartetRot = sichtbar.filter(([, n]) => n < 4).map(([r]) => r).sort();
       expect(erwartetRot.length).toBeGreaterThan(0);
       expect(rot.rollen.filter((r) => !r.gruen).map((r) => r.rolle).sort()).toEqual(erwartetRot);
     } finally { await db.exec("alter function public.chat_faden_bilanz(jsonb, text, boolean) security invoker"); }

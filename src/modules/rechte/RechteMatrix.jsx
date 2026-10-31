@@ -14,6 +14,7 @@ import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de l
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen, rollenMitRecht, katalogZusammen } from "../../lib/rechte.js";
 import { FESTE_ANSICHTEN } from "../../lib/rechteModule.js";
+import { ohneServerpruefung } from "../../lib/rechteKatalog.js";
 
 // Les 16 rôles du serveur (enum `rolle`) : master = administrator, + mitarbeiter.
 // eslint-disable-next-line react-refresh/only-export-components -- la liste des 16 rôles, lue par le banc w4-rechte-matrix-16-rollen
@@ -106,6 +107,8 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
                   <div style={{ minWidth: 0 }}>
                     <div><b>{tt(e.label)}</b> <code className="muted" style={{ fontSize: "0.8em" }}>{e.recht}</code></div>
                     <div className="muted" style={{ fontSize: "0.9em" }}>{tt(e.erklaerung)}</div>
+                    {ohneServerpruefung(e) && <div className="muted" data-c15="ohne-server" style={{ fontSize: "0.8em" }}>
+                      {"⚠ " + tt("Ohne Serverprüfung: ein Entzug blendet nur die Oberfläche aus.")}</div>}
                     <div className="muted" style={{ fontSize: "0.8em", overflowWrap: "anywhere" }}>
                       {andere.length ? tt("Auch:") + " " + andere.map((r) => tt(rolleLabel(r))).join(", ") : tt("Keine andere Rolle")}
                     </div>

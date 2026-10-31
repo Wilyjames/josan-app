@@ -33,6 +33,7 @@
 // ------------------------------------------------------------
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../mitarbeiterAnlegen.js";
 
 const VW = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
@@ -152,6 +153,19 @@ describe("S21 — faux rouge : le bouton de creation existe", () => {
     // change (hotfix STAMM-NEUE-FICHE-ZWEIMAL : elle est idempotente, la file
     // rejoue le rappel dix fois) ; les deux faits mesures ici, non.
     expect(APP).toMatch(/const add=\(\)=>\{const m=neuerMitarbeiterMitSpur\(\);[^\n]*mitarbeiterSchreiben\(frisch=>\(\{\.\.\.frisch,/);
-    expect(APP).toMatch(/aktion:"mitarbeiter_angelegt"/);
+    // 31.10.2026 — M16 (`5f227f484`) a porte l'anlage dans
+    // src/modules/verwaltung/mitarbeiterAnlegen.js : epingler le TEXTE de la
+    // trace dans App.jsx ne mesurait plus rien (FEHLER 82). La « premiere
+    // borne au Verlauf » que ce titre promet se mesure au COMPORTEMENT, par la
+    // porte que `add` appelle (modele m16-kette-wurzel:72) — et l'appel
+    // lui-meme reste epingle, sinon le fait ne parlerait plus de `add`.
+    const spuren = [];
+    ficheMitSpurAnlegen({ sperre: null, uid: () => "f82-b1",
+      logEreignis: (z) => { spuren.push(z); return Promise.resolve(); } });
+    expect(spuren.map((z) => z.aktion), "la fiche neuve pose sa premiere borne")
+      .toEqual(["mitarbeiter_angelegt"]);
+    expect(spuren[0]).toMatchObject({ domaene: "stammdaten", ref: "f82-b1", nachher: "Neuer Mitarbeiter" });
+    expect(APP, "`add` passe par l'anlage du module M16")
+      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
   });
 });

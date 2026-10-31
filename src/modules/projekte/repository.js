@@ -697,3 +697,5 @@ const _projekteRepositoryRoh = {
 // libres : la Dokumentation et la statistique les consultent.
 export const projekteRepository = mitWache(_projekteRepositoryRoh, torWache("projekte"), { nurLesen: ["liste", "kataloge", "nachtraege"] });
 
+// K1-UMZUG-U2 (31.10.2026, fin de fichier) — la porte de la ligne de state:akten au KERN (schreib_zeile.akten, AUS par défaut).
+import "./zeilenTuer.js";

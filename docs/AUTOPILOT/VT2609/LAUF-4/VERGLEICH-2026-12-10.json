@@ -1,9 +1,11 @@
 {
   "herkunft": {
-    "kopf": "f23fd4db9a6a735bbcb7f43a8484383ad582fcc2",
-    "kopfKurz": "f23fd4db9",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "57584d26410bb0c886734d89868657173c1ea3eb",
+    "kopfKurz": "57584d264",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "src/diagnose/gate-sweep.json"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-10T22:59:00.000Z"
@@ -30,12 +32,12 @@
     "A": 38,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 0,
     "I": 0,
-    "M": 24,
-    "OFFEN": 54
+    "M": 23,
+    "OFFEN": 58
   },
-  "offen": 63,
+  "offen": 61,
   "ohneGeste": [],
   "gesten": [
     {
@@ -744,14 +746,42 @@
       }
     },
     {
+      "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-dokumente#woche3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Aufgabe » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Aufgabe",
+            "wert": "zugewiesen à verwaltung, Frist 2026-12-11",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "zugewiesen à verwaltung, Frist 2026-12-11"
+          }
+        ]
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Aufgabe"
+      ]
+    },
+    {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-lohn#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (3 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : todosall (3 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
+        "motif": "relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -775,14 +805,42 @@
       }
     },
     {
+      "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-ankunft#woche3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Aufgabe » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Aufgabe",
+            "wert": "zugewiesen à verwaltung, Frist 2026-12-16",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "zugewiesen à verwaltung, Frist 2026-12-16"
+          }
+        ]
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Aufgabe"
+      ]
+    },
+    {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (6 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
+        "motif": "relecture en échec : todosall (6 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -809,11 +867,11 @@
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|KA-VT2603#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
+        "motif": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -1082,13 +1140,13 @@
     },
     {
       "id": "2026-12-10|mitarbeiter|urlaub-antrag|M02#woche3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision » (états vus : 2026))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
+        "motif": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision » (états vus : 2026))"
       },
       "ecran": null,
       "orakel": {
@@ -1116,10 +1174,7 @@
             "soll": "aucune planifiée du 21.12 au 31.12"
           }
         ]
-      },
-      "kontrollen": [
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-12-10|k10-master-wa#deckung",
@@ -1529,11 +1584,11 @@
       "id": "2026-12-10|lohn|nachtrag-versuch|M14-2026-11-30#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (464 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (467 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, antrag_eingereicht, projekt_angelegt, katalog_preis, aufgabe_angelegt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (464 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+        "motif": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (467 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, antrag_eingereicht, projekt_angelegt, katalog_preis, aufgabe_angelegt))"
       },
       "ecran": null,
       "orakel": {
@@ -1853,10 +1908,14 @@
     },
     {
       "id": "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : loehne (statut lu « vollzeit_168 », attendu « sans Grundlohn jusqu'à 15:00 ») ; plan (aucune Schicht de Nadia Schäfer le 2026-12-10 au plan) ; unterkunft (5 ligne(s) au registre des logements, aucune ne porte « Nadia Schäfer choisissable » (états vus : frei))",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : loehne (statut lu « vollzeit_168 », attendu « sans Grundlohn jusqu'à 15:00 ») ; plan (aucune Schicht de Nadia Schäfer le 2026-12-10 au plan) ; unterkunft (5 ligne(s) au registre des logements, aucune ne porte « Nadia Schäfer choisissable » (états vus : frei))"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -1883,18 +1942,17 @@
             "soll": "aucun avant l'invitation du 11.12"
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Mitarbeiter wählen)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : stamm (1 ligne(s) au données de base, aucune ne porte « Nadia Schäfer · 150 SA, 200 ARB » (états vus : vollzeit_168)) ; projekte › machbarkeit (3 ligne(s) au registre des projets, aucune ne porte « 200 ARB couvert à partir du 15.12 une fois la Machbarkeit relancée » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter wählen"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : stamm (1 ligne(s) au données de base, aucune ne porte « Nadia Schäfer · 150 SA, 200 ARB » (états vus : vollzeit_168)) ; projekte › machbarkeit (3 ligne(s) au registre des projets, aucune ne porte « 200 ARB couvert à partir du 15.12 une fois la Machbarkeit relancée » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -1955,11 +2013,11 @@
       "id": "2026-12-10|verwaltung|aufgabe-erledigt|M16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+        "motif": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
       },
       "ecran": null,
       "orakel": {
@@ -2159,11 +2217,11 @@
       "id": "2026-12-10|verwaltung|aufgabe-pruefen-versuch|M16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+        "motif": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
       },
       "ecran": null,
       "orakel": {
@@ -2341,11 +2399,11 @@
       "id": "2026-12-10|lohn|konditionen-setzen|M16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Mitarbeiter ist Pflicht)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : loehne (121 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « taux de M16 connu pour B08 » (états vus : Defizit)) ; projekte › machbarkeit (3 ligne(s) au registre des projets, aucune ne porte « coût 200 ARB de M16 lisible » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : loehne (121 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « taux de M16 connu pour B08 » (états vus : Defizit)) ; projekte › machbarkeit (3 ligne(s) au registre des projets, aucune ne porte « coût 200 ARB de M16 lisible » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -2417,11 +2475,11 @@
       "id": "2026-12-10|lohn|aufgabe-erledigt|M16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+        "motif": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
       },
       "ecran": null,
       "orakel": {
@@ -2708,11 +2766,11 @@
       "id": "2026-12-10|statistiker|rentab-B03|B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1732,20 €, 1732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1732,20 €, 1732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1732,20 €, 1732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1732,20 €, 1732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)"
       },
       "ecran": null,
       "orakel": {
@@ -2919,13 +2977,13 @@
     },
     {
       "id": "2026-12-10|teamleiter|aufgabe-pruefen|M16-verwaltung#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Nur wer die Aufgabe gegeben hat, kann sie prüfen)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Aufgabe », « boîte zu erledigen » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Nur wer die Aufgabe gegeben hat, kann sie prüfen"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -2946,17 +3004,22 @@
             "soll": "vide de cette Aufgabe chez verwaltung"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Aufgabe",
+        "boîte zu erledigen"
+      ]
     },
     {
       "id": "2026-12-10|teamleiter|aufgabe-pruefen|M16-lohn#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Nur wer die Aufgabe gegeben hat, kann sie prüfen)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Aufgabe », « boîte zu erledigen » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Nur wer die Aufgabe gegeben hat, kann sie prüfen"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -2977,7 +3040,12 @@
             "soll": "vide de cette Aufgabe chez lohn"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Aufgabe",
+        "boîte zu erledigen"
+      ]
     },
     {
       "id": "2026-12-10|lohn|chat-antwort|M06#woche3",
@@ -3210,13 +3278,13 @@
     },
     {
       "id": "2026-12-10|master|konto-lesen|M16#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « Nadia Schäfer » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « compte », « fiche Stammdaten », « invitation » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "MONDE",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « Nadia Schäfer » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -3244,7 +3312,13 @@
             "soll": "par la Verwaltung le 11.12 (clause 390)"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "compte",
+        "fiche Stammdaten",
+        "invitation"
+      ]
     }
   ]
 }

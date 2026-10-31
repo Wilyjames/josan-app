@@ -28,10 +28,12 @@ import { seauExportZeilen } from "../../statistik/logic.js";
 
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const EIN = { abbauBezahlt: true };
+// B-13 Folge-3 (Inhaber 31.10. ~09:05Z) : Standard jetzt EIN. Grundzustand dieser Bank : alle Schalter AUS, AUSDRÜCKLICH (der Fixture-Eintrag überschreibt) ; den neuen Standard hält b13-folge3-azk.
+const ALT_AUS = { abbauBezahlt: false, aufbauAusgezahlt: false };
 const sdMit = (azkAuszahlung) => normSd({
   mitarbeiter: [{ id: "m1", name: "Lili", vertrag: "teilzeit_80" }, { id: "m2", name: "Bert", vertrag: "geringfuegig_36" }],
   loehne: { m1: { std: 15, zusaetze: { 100: 3 } }, m2: { std: 15, zusaetze: { 100: 3 } } },
-  ...(azkAuszahlung ? { azkAuszahlung } : {}),
+  azkAuszahlung: { ...ALT_AUS, ...(azkAuszahlung || {}) },
 });
 const woche = (name, montagIso) => [0, 1, 2, 3, 4].map((tag) => {
   const d = new Date(montagIso + "T00:00:00.000Z"); d.setUTCDate(d.getUTCDate() + tag);
@@ -48,7 +50,7 @@ describe("① Hand-Vormonat als Geldquelle : Pflichtgrund, Akteur, Verlauf", () 
   it("Pflicht nur, wenn der Vormonat Geldquelle ist (Abbau bezahlt EIN, ab Stichtag) und sich etwas ändert", () => {
     expect(azkVormonatGrundNoetig({ sd: sdMit(EIN), monat: NOV, eingabe: "10", handWert: null })).toBe(true);
     expect(azkVormonatGrundNoetig({ sd: sdMit(EIN), monat: NOV, eingabe: "", handWert: 10 }), "zurück auf automatisch bewegt Geld auch").toBe(true);
-    expect(azkVormonatGrundNoetig({ sd: sdMit(null), monat: NOV, eingabe: "10" }), "Standard AUS : wie bisher").toBe(false);
+    expect(azkVormonatGrundNoetig({ sd: sdMit(null), monat: NOV, eingabe: "10" }), "alle Schalter AUS : wie bisher").toBe(false);
     expect(azkVormonatGrundNoetig({ sd: sdMit(EIN), monat: OKT, eingabe: "10" }), "vor dem Stichtag : keine Geldquelle").toBe(false);
     expect(azkVormonatGrundNoetig({ sd: sdMit({ abbauBezahlt: true, abbauOhneGuthaben: true }), monat: NOV, eingabe: "10" }), "„auch ohne Guthaben“ : das Guthaben zählt nicht").toBe(false);
     expect(azkVormonatAendert("10,0", 10)).toBe(false);
@@ -66,7 +68,7 @@ describe("① Hand-Vormonat als Geldquelle : Pflichtgrund, Akteur, Verlauf", () 
     expect(await azkVormonatGrundFragen({ sd, monat: NOV, eingabe: "10", frageFn: fragen({ ok: true, text: "  Übertrag Altsystem " }) }))
       .toEqual({ ok: true, grund: "Übertrag Altsystem" });
     const nie = vi.fn();
-    expect(await azkVormonatGrundFragen({ sd: sdMit(null), monat: NOV, eingabe: "10", frageFn: nie }), "Standard AUS : kein Dialog").toEqual({ ok: true, grund: null });
+    expect(await azkVormonatGrundFragen({ sd: sdMit(null), monat: NOV, eingabe: "10", frageFn: nie }), "alle Schalter AUS : kein Dialog").toEqual({ ok: true, grund: null });
     expect(await azkVormonatGrundFragen({ sd, monat: NOV, eingabe: "10", handWert: 10, frageFn: nie }), "nichts geändert : kein Schreiben").toEqual({ ok: false, unveraendert: true });
     expect(nie).not.toHaveBeenCalled();
   });
@@ -76,7 +78,7 @@ describe("① Hand-Vormonat als Geldquelle : Pflichtgrund, Akteur, Verlauf", () 
     expect(r.merk[key]).toEqual({ azkVormonat: 10, autor: "Pia Lohn", datum: "2026-11-30", grund: "Übertrag Altsystem" });
     const j = azkJournalFuer({ name: "Lili", sd: sdMit(EIN), einsaetze: E, merk: r.merk, maId: "m1", bisMonat: NOV, bereich: "baustelle" });
     expect(j.find((x) => x.art === "korrektur")).toMatchObject({ grund: "Übertrag Altsystem", autor: "Pia Lohn", stunden: 10, richtung: "+" });
-    // ohne Pflichtgrund (Standard AUS) bleibt der Standard-Text, wie bisher
+    // ohne Pflichtgrund (alle Schalter AUS) bleibt der Standard-Text, wie bisher
     expect(azkMerkSchreiben({ merk: {}, key, eingabe: "10" }).merk[key].grund).toBe(AZK_VORMONAT_GRUND_STANDARD);
   });
   it("der Verlauf : wie bisher, mit dem Pflichtgrund dahinter", () => {
@@ -123,7 +125,7 @@ describe("② DATEV : gesperrt, solange die AZK-Kette lädt UND wenn sie nicht g
     expect(zeige(mitCache("fehler"), sdMit(EIN))).toContain("&quot;art&quot;:&quot;fehler&quot;");
     expect(zeige(mitCache("fehler"), sdMit(EIN))).toContain("offline");
     expect(zeige(mitCache("da"), sdMit(EIN))).toBe("<i>null</i>");
-    expect(zeige(mitCache("fehler"), sdMit(null)), "Standard AUS : keine Sperre").toBe("<i>null</i>");
+    expect(zeige(mitCache("fehler"), sdMit(null)), "alle Schalter AUS : keine Sperre").toBe("<i>null</i>");
   });
   it("LohnBereich : der Export fragt die Sperre zuerst ; Knopf-Titel und Chip nennen den Grund ; zeilenneutral", () => {
     const S = lies("../components/LohnBereich.jsx");
@@ -162,7 +164,7 @@ describe("③ Lohn › Büro und Statistik : dieselbe Zahl wie Lohn-Monat und DA
     expect(azkAuszahlungSumme(fuer, [NOV, "2026-12"]).betrag, "Dezember : das Guthaben ist verbraucht").toBe(150);
     expect(azkAuszahlungJeMa({ monat: NOV, sd, einsaetze: E, azkKorrekturen: KOR }).get("lili").abbauEuro).toBe(150);
   });
-  it("Statistik : Seau „azk“ im Monat und im Jahr (begonnene Monate), nicht in der Woche ; Standard AUS : kein Seau", () => {
+  it("Statistik : Seau „azk“ im Monat und im Jahr (begonnene Monate), nicht in der Woche ; alle Schalter AUS : kein Seau", () => {
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-20T10:00:00.000Z"));
     try {
       const arg = { geld: null, sd, einsaetze: E, antraege: [], schulungen: [], buero: [], bueroKonfig: {}, azk: { merk: {}, azkKorrekturen: KOR, azkEinstellungen: [] } };
@@ -170,7 +172,7 @@ describe("③ Lohn › Büro und Statistik : dieselbe Zahl wie Lohn-Monat und DA
       expect(firmenSeaue({ ...arg, periode: "jahr", anker: "2026-11-20" })[AZK_SEAU]).toBe(150);
       expect(firmenSeaue({ ...arg, periode: "woche", anker: "2026-11-04" })).not.toHaveProperty(AZK_SEAU);
       expect(firmenSeaue({ ...arg, periode: "monat", anker: "2026-10-20" })).not.toHaveProperty(AZK_SEAU);
-      expect(firmenSeaue({ ...arg, sd: sdMit(null), periode: "monat", anker: "2026-11-20" }), "Standard AUS").not.toHaveProperty(AZK_SEAU);
+      expect(firmenSeaue({ ...arg, sd: sdMit(null), periode: "monat", anker: "2026-11-20" }), "alle Schalter AUS").not.toHaveProperty(AZK_SEAU);
       expect(firmenSeaue({ ...arg, azk: null, periode: "monat", anker: "2026-11-20" }), "ohne Kette (nicht gelesen) : nichts erfunden").not.toHaveProperty(AZK_SEAU);
     } finally { vi.useRealTimers(); }
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-10-31T10:00:00.000Z"));
@@ -186,7 +188,7 @@ describe("③ Lohn › Büro und Statistik : dieselbe Zahl wie Lohn-Monat und DA
     expect(mit.summe.lohn).toBe(870); expect(mit.summe.kosten).toBe(870); expect(mit.summe.gewinn).toBe(130);
     expect(mit.summe.seaue).toEqual([{ schluessel: "#ohneBaustelle:azk", art: "azk", betrag: 150 }]);
     expect(mit.zeilen).toEqual(res.zeilen);
-    expect(seauExportZeilen(mit)).toEqual([expect.objectContaining({ art: "azk", lohn: 150, kosten: 150, baustelle: "AZK-Abbau bezahlt (Grundlohn, ohne Baustelle)" })]);
+    expect(seauExportZeilen(mit)).toEqual([expect.objectContaining({ art: "azk", lohn: 150, kosten: 150, baustelle: "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)" })]);
   });
   it("Statistik : mitFirmenSeaue reicht die Kette durch ; ohne AZK-Geld bleibt das Agregat wie bisher", () => {
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-20T10:00:00.000Z"));
@@ -213,7 +215,7 @@ describe("③ Lohn › Büro und Statistik : dieselbe Zahl wie Lohn-Monat und DA
     const Q = lies("../../statistik/firmenQuellen.js");
     expect(Q).toContain('sGet("state:nachweis", {})'); expect(Q).toContain("sGet(AZK_KORREKTUR_KEY, [])"); expect(Q).toContain("sGet(AZK_EINSTELLUNGEN_KEY, [])");
     const ST = lies("../../statistik/components/StatistikBereich.jsx");
-    expect(ST).toContain('azk: "AZK-Abbau bezahlt (Grundlohn, ohne Baustelle)"');
+    expect(ST).toContain('azk: "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)"');
     expect(ST).toContain("quellen: fkQ.data, lohnDatenFehlen: roh.lohnDatenFehlen, periode, anker, ist, befund });");
     const APP = lies("../../../legacy/App.jsx");
     expect(APP.split("\n").length - 1).toBe(22520);

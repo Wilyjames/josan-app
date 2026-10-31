@@ -168,6 +168,14 @@ Deno.serve(async (req) => {
       q = q.eq("role", "disposition");
     } else if (an.startsWith("dispo:")) {
       const drole = an.slice(6);
+      // C15 · E22/38-15 (K1E-03) : `drole` ist ein PARAMETER, kein Filtertext.
+      // In den Filter kommt nur ein einzelnes Profil-Token (Buchstaben,
+      // Ziffern, `_`, `-`) ; `,` `.` `(` `)` `{` `}` `"` und Leerzeichen können
+      // das `or` nicht mehr erweitern, und ein leeres Token (`droles.cs.{}`
+      // traf JEDES Dispo-Konto) ist ein Fehler des Absenders wie das nackte `konto:`.
+      // Jeder Profilname hat diese Form ; der Client prüft dasselbe Token
+      // (notifyForm.js DROLE_TOKEN), mit demselben Wort.
+      if (!/^[A-Za-z0-9_-]{1,60}$/.test(drole)) return json({ error: "an: unbekanntes Format" }, 400);
       q = q.eq("role", "disposition").or(`drole.eq.${drole},droles.cs.{${drole}}`);
     } else {
       return json({ error: "an: unbekanntes Format" }, 400);

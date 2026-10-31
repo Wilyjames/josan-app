@@ -154,6 +154,22 @@ export const SONDERRECHTE = Object.freeze([
   ].map(([recht, gruppe, label, erklaerung, standard]) => ({ recht, gruppe, label, erklaerung, standard })),
 ]);
 
+// C15 · E21 (K1E-03, Befund 38-9) : die Sonderrechte, die der SERVER selbst
+// prüft (Funktion, Policy, Lese-/Schreibmatrix oder Edge Function). Gemessen
+// in PGlite über alle Migrationen und in supabase/functions ; die Bank
+// rechte/c15/c15-e21-kennzeichnung-ohne-serverpruefung misst sie neu und
+// rötet, wenn die Liste nicht mehr stimmt. Alle anderen Sonderrechte wirken
+// nur im Bildschirm: ein Entzug blendet aus, der Server lehnt nicht ab.
+export const SERVER_GEPRUEFT = Object.freeze([
+  "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen",
+  "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen",
+]);
+
+/** C15 · E21 : wahr, wenn das Recht ein Sonderrecht ist, das der Server nicht prüft. */
+export function ohneServerpruefung(e) {
+  return !!e && e.art === "sonder" && !SERVER_GEPRUEFT.includes(e.recht);
+}
+
 const DROLES_MIT_MA = [...ALLE_PROFILE, "mitarbeiter"];
 // La liste de menus ÉCRITE dans le code — jamais `ansichtenVon`, qui lit la table vivante.
 const ansichtenStandard = (p) => DISPO_ALLOW[p] || [];

@@ -121,3 +121,14 @@ export function bsAusgabeZeilen(eingabe = [], inventar = []) {
   if (fremd) return { zeilen, fehler: "Artikel nicht gefunden" };
   return { zeilen, fehler: null };
 }
+
+// ============================================================
+//  K1-MATERIAL-FIX-2 · 31.10.2026 (Teil B) — DER AUSGABE-QR JE BAUSTELLE IST
+//  AUS, NICHT GELÖSCHT. Inhaber, 31.10. ~08:45Z : « Je n'ai jamais dit qu'il
+//  faut un QR code par Baustelle. Le QR code, c'est par matériel. […] Mais pas
+//  un QR code par Baustelle. » Schalter read_from["material:baustellen_qr"] =
+//  "an" blendet ihn wieder ein ; Standard AUS. Daten (state:material.baustellenQr),
+//  Türen und Bank bleiben ; der Inhaber entscheidet endgültig.
+// ============================================================
+export const BS_QR_SCHALTER = "material:baustellen_qr";
+export const BS_QR_AUS = "Der Ausgabe-QR je Baustelle ist ausgeschaltet — bitte den QR-Code am Material scannen.";

@@ -66,7 +66,7 @@ describe("r35 M1 ① · Client", () => {
 async function bauen(mitFix) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitFix || f !== MIGRATION) await spielen(db, f);
+  for (const f of migrationsListe()) if (mitFix || (f !== MIGRATION && !f.startsWith("20261031110300"))) await spielen(db, f);   // K4-QR-NEU : 110300 baut auf 180200 auf
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   return db;

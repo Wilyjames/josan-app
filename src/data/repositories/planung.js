@@ -520,10 +520,10 @@ export function istRechtRefus(error) {
 async function tabellenLesen(tag) {
   const supabase = await sb();
   const { data, error } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_woche_lesen", { p_tag: tag }), sig), tag);   // W2 S03 — lecture bornée, fetch coupé
-  if (istRechtRefus(error)) { _gelesen.delete(tag); return null; }
+  if (istRechtRefus(error)) { _gelesen.delete(tag); _rohMerken(tag, null); return null; }
   wurf(error, "plan_woche_lesen");
-  if (!data || !data.woche) { _gelesen.delete(tag); return null; }
-  _gelesen.set(tag, data.gelesen || null); await d9EmpreintenAngleichen(supabase, tag, data);   // UMZUG D9 R12 : empreintes d'avant le fix (fin du fichier)
+  if (!data || !data.woche) { _gelesen.delete(tag); _rohMerken(tag, null); return null; }
+  _gelesen.set(tag, data.gelesen || null); _rohMerken(tag, data);   // FRISCHE WOCHE (fin du fichier) · UMZUG D9 : les empreintes d'avant le fix passent par ② (Kästen tels que rendus)
   return unpackWeek(data.woche);
 }
 
@@ -533,12 +533,12 @@ async function tabellenLesen(tag) {
 async function tabellenSchreiben(tag, week) {
   const supabase = await sb();
   const { data, error } = await _d9PlanRpc(supabase, {   // UMZUG D9 : plan_woche_schreiben, bei schreib_zeile.plan_week = ein plan_woche_schreiben_zeile (Kopie serverseitig, fin du fichier)
-    p_tag: tag, p_woche: kanonischPacken(week), p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null,   // UMZUG D9 : la forme CANONIQUE (pack∘unpack∘pack), celle que la relecture rend — l empreinte d un Kasten non touché reste celle du serveur (fin du fichier)
+    p_tag: tag, p_woche: kanonischPacken(tag, week), p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null,   // UMZUG D9 : la forme CANONIQUE (pack∘unpack∘pack), celle que la relecture rend — l empreinte d un Kasten non touché reste celle du serveur (fin du fichier)
   });
   wurf(error, "plan_woche_schreiben");
   // Le serveur rend ce qu'il tient, refus compris : c'est la nouvelle base des
   // empreintes, pour que l'essai suivant ne se refuse pas une seconde fois.
-  if (data && data.gelesen) _gelesen.set(tag, data.gelesen); kvVomServerMerken(tag, data);   // UMZUG D9 (fin du fichier)
+  if (data && data.gelesen) { _gelesen.set(tag, data.gelesen); _rohMerken(tag, data); } kvVomServerMerken(tag, data);   // FRISCHE WOCHE · UMZUG D9 (fin du fichier)
   if (!data || data.ok !== true) {
     const code = (data && data.code) || "unbekannt";
     const e = new Error(PLAN_TABELLEN_REFUS[code] || `plan_woche_schreiben: ${code}`);
@@ -1281,8 +1281,8 @@ async function tabellenLesenViele(tags) {
   const aus = new Map();
   for (const tag of tags) {
     const d = data && data[tag];
-    if (!d || !d.woche) { _gelesen.delete(tag); aus.set(tag, null); continue; }
-    _gelesen.set(tag, d.gelesen || null);
+    if (!d || !d.woche) { _gelesen.delete(tag); _rohMerken(tag, null); aus.set(tag, null); continue; }
+    _gelesen.set(tag, d.gelesen || null); _rohMerken(tag, d);   // FRISCHE WOCHE (fin du fichier)
     aus.set(tag, unpackWeek(d.woche));
   }
   return aus;
@@ -1565,44 +1565,88 @@ function kvVomServerNehmen(tag) { return _d9KvServer.delete(tag); }
 /** Banc : la porte comme au premier appel. */
 export function _d9PlanFuerBank() { _d9TuerFehlt = false; _d9KvServer.clear(); }
 // ============================================================
-//  UMZUG D9 (31.10.2026) — L'EMPREINTE D'UN KASTEN NON TOUCHÉ.
-//  Mesuré (banc umzug/d9-plan-week-pglite, « frische Woche ») : le serveur
-//  juge Kasten par Kasten sur md5 de la forme ENVOYÉE (plan_kasten_hash) et
-//  garde celle de la PREMIÈRE écriture. Une semaine bâtie en mémoire hors de
-//  `leererTag` (champ absent → `null` au paquet) était stockée avec `null` ;
-//  relue, `unpackWeek` rend `""`, et le Kasten que personne n'avait touché
-//  repartait avec une AUTRE empreinte : « changé par moi », réécrit par le
-//  premier planeur, et le second recevait `kasten_geaendert` pour des Kästen
-//  qu'aucun des deux n'avait touchés. Ici : on envoie toujours la forme que
-//  la relecture rendra (pack∘unpack∘pack, idempotente — mesuré : envoyée =
-//  stockée = rendue = renvoyée). Rien n'est perdu que la relecture ne perdait
-//  déjà : c'est exactement ce que chaque lecteur voit. Les empreintes déjà
-//  stockées restent valables (une semaine écrite par l'écran est déjà sous
-//  cette forme : kvKopie = pack∘unpack, parité 57/57 en production).
+//  FRISCHE WOCHE (31.10.2026, Hotfix auf r363.5) — L'EMPREINTE D'UN KASTEN
+//  NON TOUCHÉ.
+//  Le serveur juge Kasten par Kasten sur md5 de la forme ENVOYÉE
+//  (`plan_kasten_hash`) et la compare à l'empreinte LUE (`_gelesen`). Une
+//  semaine bâtie en mémoire hors de `leererTag` (champ absent → `null` au
+//  paquet) était stockée avec `null` ; relue, `unpackWeek` rend `""`, et le
+//  Kasten que personne n'avait touché repartait avec une AUTRE empreinte :
+//  « changé par moi », réécrit par le premier planeur, et le second recevait
+//  `kasten_geaendert` pour des Kästen qu'aucun des deux n'avait touchés.
+//
+//  ① On envoie la forme CANONIQUE (pack∘unpack∘pack, idempotente) : celle que
+//    la relecture rend. Une semaine neuve est donc stockée sous la forme que
+//    chaque lecteur renverra.
+//  ② Une semaine DÉJÀ stockée sous l'ancienne forme (avec `null`) : on garde
+//    les Kästen rendus par le serveur à la lecture (`_gelesenRoh`, même
+//    moment que `_gelesen`). Un Kasten dont la forme canonique n'a pas changé
+//    part TEL QUE LE SERVEUR L'A RENDU — son empreinte reste celle du serveur,
+//    dès la PREMIÈRE écriture, et rien n'y est réécrit.
+//  ③ `funktion` (et `zweitfunktion`) passent INCHANGÉES : `unpackWeek` les
+//    normalise au catalogue (`normFunktion`), et un texte hors catalogue
+//    (import, semis) deviendrait `""` — une modification de données que
+//    personne n'a demandée. La forme canonique reprend le texte d'origine.
+//  Aucun code serveur, aucune migration ; les empreintes stockées restent
+//  valables.
 // ============================================================
-function kanonischPacken(week) { return packWeek(unpackWeek(packWeek(week))); }
-// ============================================================
-//  UMZUG D9 R12 — LES EMPREINTES D'AVANT LE FIX `kanonischPacken`.
-//  Une semaine stockée avec des `null` garde l'empreinte de la forme envoyée
-//  alors ; on la renvoie sous forme canonique (null → ""), donc « changée » aux
-//  yeux du serveur — une fois, et en conflit si deux planeurs écrivent en même
-//  temps. À la LECTURE (interrupteur schreib_zeile.plan_week seulement) : les
-//  Kästen dont la forme relue n'est pas canonique partent avec leur forme
-//  canonique à `d9_plan_empreinten_angleichen` (migration 20261031540300), qui
-//  aligne l'empreinte stockée (contenu identique à null ↔ "" près, sinon rien)
-//  et rend l'empreinte lue traduite. Un échec ne coûte rien : la lecture garde
-//  ce qu'elle avait. Aucune donnée de planification n'est écrite.
-// ============================================================
-const _d9Stabil = (x) => (Array.isArray(x) ? "[" + x.map(_d9Stabil).join(",") + "]"
-  : x && typeof x === "object" ? "{" + Object.keys(x).sort().map((k) => JSON.stringify(k) + ":" + _d9Stabil(x[k])).join(",") + "}" : JSON.stringify(x === undefined ? null : x));
-async function d9EmpreintenAngleichen(supabase, tag, data) {
-  try {
-    if (!_d9An(tag) || !data || !data.woche || !data.gelesen) return;
-    const kanon = kanonischPacken(unpackWeek(data.woche)).blocks || [];
-    const roh = data.woche.blocks || [];
-    const anders = kanon.map((k, i) => ({ i, kanon: k })).filter(({ i, kanon: k }) => roh[i] && _d9Stabil(roh[i]) !== _d9Stabil(k));
-    if (!anders.length) return;
-    const { data: gel, error } = await supabase.rpc("d9_plan_empreinten_angleichen", { p_tag: tag, p_kanon: anders, p_gelesen: data.gelesen });
-    if (!error && gel && Array.isArray(gel.bloecke)) _gelesen.set(tag, gel);
-  } catch (e) { console.warn("[planung] D9 empreintes", e); }
+const _gelesenRoh = new Map();   // tag -> Kästen tels que rendus par le serveur à la dernière lecture/écriture
+function _rohMerken(tag, data) {
+  const bl = data && data.woche && Array.isArray(data.woche.blocks) ? data.woche.blocks : null;
+  if (bl && data.gelesen) _gelesenRoh.set(tag, bl); else _gelesenRoh.delete(tag);
 }
+function _kanonisch(paket) { return packWeek(unpackWeek(paket)); }
+/** ③ — reprend `funktion` (index 0) et `zweitfunktion` (index 6) du paquet
+ *  d'origine quand c'est un texte non vide. */
+function _funktionDurchreichen(kan, orig) {
+  (kan.blocks || []).forEach((b, bi) => {
+    const ob = orig.blocks && orig.blocks[bi];
+    if (!ob || !Array.isArray(ob.p)) return;
+    (b.p || []).forEach((zeile, pi) => (zeile || []).forEach((x, d) => {
+      const o = ob.p[pi] && ob.p[pi][d];
+      if (!Array.isArray(o) || !Array.isArray(x)) return;
+      if (typeof o[0] === "string" && o[0] !== "") x[0] = o[0];
+      if (typeof o[6] === "string" && o[6] !== "") { while (x.length < 6) x.push(""); x[6] = o[6]; }
+    }));
+  });
+  return kan;
+}
+export function kanonischPacken(tag, week) {
+  const orig = packWeek(week);
+  const kan = _kanonisch(orig);
+  const roh = _gelesen.get(tag) ? _gelesenRoh.get(tag) : null;
+  const rohKan = roh ? _kanonisch({ tag: kan.tag, monday: kan.monday, blocks: roh }) : null;
+  const unberuehrt = new Set();
+  if (roh) {
+    // ② — la comparaison se fait en forme canonique PURE (sans ③) : ce que
+    // l'écran voit. Égale → le Kasten n'a pas été touché. Position par
+    // position, comme le juge le serveur : un Kasten AJOUTÉ (P2) ne fait pas
+    // repartir les autres sous une autre empreinte.
+    kan.blocks.forEach((b, bi) => { if (bi < roh.length && JSON.stringify(b) === JSON.stringify(rohKan.blocks[bi])) unberuehrt.add(bi); });
+  }
+  _funktionDurchreichen(kan, orig);
+  if (roh) _funktionVomServer(kan, orig, roh, rohKan, unberuehrt);
+  unberuehrt.forEach((bi) => { kan.blocks[bi] = roh[bi]; });
+  return kan;
+}
+/** ③ bis (P1) — un Kasten TOUCHÉ : l'écran a reçu `""` pour un texte hors
+ *  catalogue (`unpackWeek` → `normFunktion`). Si la cellule de l'écran vaut
+ *  encore ce que le serveur rend une fois normalisé (même personne, même
+ *  Kasten), le planeur n'a PAS changé la fonction : le texte du serveur
+ *  repart tel quel. S'il l'a changée, la sienne gagne. */
+function _funktionVomServer(kan, orig, roh, rohKan, unberuehrt) {
+  kan.blocks.forEach((b, bi) => {
+    if (unberuehrt.has(bi) || bi >= roh.length) return;
+    const ob = orig.blocks[bi], rb = roh[bi], rk = rohKan.blocks[bi];
+    if (!ob || !rb || !rk || !Array.isArray(rb.p) || JSON.stringify(b.t) !== JSON.stringify(rk.t)) return;
+    (b.p || []).forEach((zeile, pi) => (zeile || []).forEach((x, d) => {
+      const o = ob.p && ob.p[pi] && ob.p[pi][d], r = rb.p[pi] && rb.p[pi][d], k = rk.p && rk.p[pi] && rk.p[pi][d];
+      if (!Array.isArray(x) || !Array.isArray(o) || !Array.isArray(r) || !Array.isArray(k)) return;
+      if ((o[1] || "") !== (k[1] || "")) return;   // une autre personne à cette place : on ne devine pas
+      if (typeof r[0] === "string" && r[0] !== "" && (o[0] || "") === (k[0] || "")) x[0] = r[0];
+      if (typeof r[6] === "string" && r[6] !== "" && (o[6] || "") === (k[6] || "")) { while (x.length < 6) x.push(""); x[6] = r[6]; }
+    }));
+  });
+}
+/** Banc : oublie les Kästen rendus. */
+export function _frischeWocheFuerBank() { _gelesenRoh.clear(); }
