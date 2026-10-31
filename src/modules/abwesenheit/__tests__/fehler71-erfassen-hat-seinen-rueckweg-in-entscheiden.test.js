@@ -45,6 +45,7 @@ import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { abwesenheitTor, ABWESENHEIT_KEY, SELBSTRUECKZUG_SCHALTER } from "../repository.js";
 import { abwesenheitUeberschneidung } from "../logic.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
+import { AKTION_LABEL } from "../../verlauf/aktionen.js";
 import { balayen, rueckwegErklaert, RUECKWEG_WORT, SRC } from "../../../../scripts/v10/gardes/gate-sweep.mjs";
 
 const MODUL = join(SRC, "modules", "abwesenheit");
@@ -212,10 +213,11 @@ describe("④ `zurueckziehen` — le Mitarbeiter reprend SA demande ouverte, der
     expect(l[0]).toMatchObject({ status: "storniert", grund: "Termin hat sich erledigt",
       zurueckgezogenVon: "adem kılıç", zurueckgezogenAm: "2026-10-31T09:00:00.000Z" });
     expect(abwesenheitUeberschneidung(l, urlaub("s-2")), "plus aucun jour occupe").toBeNull();
-    const spur = (await verlaufListe("antraege")).filter((e) => e && e.aktion === "antrag_storniert");
+    const spur = (await verlaufListe("antraege")).filter((e) => e && e.aktion === "antrag_zurueckgezogen");
     expect(spur).toHaveLength(1);
     expect(spur[0]).toMatchObject({ vorher: "eingereicht", nachher: "storniert", grund: "Termin hat sich erledigt" });
     expect(spur[0].ref).toMatchObject({ antragId: "s-1", selbst: true });
+    expect(AKTION_LABEL.antrag_zurueckgezogen, "un code propre, avec son libelle (k1676)").toBe("Antrag vom Mitarbeiter zurückgezogen");
   });
 
   it("allume : le motif est du — sans lui, rien ne bouge", async () => {
@@ -246,7 +248,7 @@ describe("④ `zurueckziehen` — le Mitarbeiter reprend SA demande ouverte, der
     expect((await zurueck({ id: "s-9", wer: ADEM, schalter: true })).ok, "in_pruefung est encore ouvert").toBe(true);
     const zwei = await zurueck({ id: "s-9", wer: ADEM, schalter: true });
     expect([zwei.ok, zwei.entschieden], "storniert est clos : le second appel n'ecrit rien").toEqual([false, true]);
-    expect((await verlaufListe("antraege")).filter((e) => e && e.aktion === "antrag_storniert")).toHaveLength(1);
+    expect((await verlaufListe("antraege")).filter((e) => e && e.aktion === "antrag_zurueckgezogen")).toHaveLength(1);
   });
 
   it("l'ecran ne connait pas encore cette porte : allumer le schalter ne change rien tant qu'aucun appelant n'existe", () => {

@@ -213,7 +213,7 @@ const kv = {
       zurueckgezogenVon: String(wer).trim(), zurueckgezogenAm: stempel };
     const liste = frisch.map((x) => (x && x.id === id ? neu : x));
     const ok = await durchSchreiber(schreibe, liste);
-    if (ok) await logEreignis({ domaene: "antraege", aktion: "antrag_storniert", akteur: neu.zurueckgezogenVon,
+    if (ok) await logEreignis({ domaene: "antraege", aktion: "antrag_zurueckgezogen", akteur: neu.zurueckgezogenVon,
       vorher: a.status, nachher: "storniert", grund: neu.grund,
       ref: { antragId: a.id, typ: a.typ, name: a.name, von: a.von || null, bis: a.bis || null, selbst: true } })
       .catch((e) => console.warn("[abwesenheit] Verlauf", e));
