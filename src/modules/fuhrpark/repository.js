@@ -20,7 +20,7 @@
 //  exerce EXACTEMENT le code de prod, seedé par seedeDemoFuhrpark()
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
 import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -1602,7 +1602,7 @@ const _fuhrparkRepositoryRoh = {
 
   async speichern(fahrzeug) {
     const neu = await kv.speichern(fahrzeug);
-    if (dualSchreiben())
+    if (dualSchreiben() && !d5EinSchreiber("fuhrpark"))
       await tSpeichern(neu).catch((e) => console.error("[fuhrpark] tables", e));
     return neu;
   },

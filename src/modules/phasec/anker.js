@@ -98,7 +98,7 @@ export const PHASEC_SCHIRME_ANKER = [
       zone("akte.leer", "l'état vide : aucune Baustelle choisie"),
       nachGeste(zone("akte.fehler", "le refus d'une porte, dit en toutes lettres"), "akte.checkliste-oeffnen"),
       geste("akte.schliessen", "fermer le panneau"),
-      geste("akte.dokument-oeffnen", "ouvrir un document de la liste", false),
+      geste("akte.dokument-oeffnen", "ouvrir un document de la liste", false), geste("akte.dokumente-ordnen", "ranger les documents : nach KW, nach Typ ou la liste d'avant (K1-AUSGABE-RUECKGABE, 31.10.2026)", false),
       geste("akte.checkliste-oeffnen", "ouvrir la Baustellen-Checkliste de cette AKTE"),
       geste("akte.kontrolle-vorbereiten", "préparer une Baustellenkontrolle"),
       // 01.10.2026 · S5 — L'AUDIT-PROBE ET LE NACHWEIS-PAKET (concept concret

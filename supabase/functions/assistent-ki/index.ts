@@ -17,7 +17,8 @@
 // jamais celui du déploiement. Sans eux : 503 « nicht eingerichtet », et
 // l'appareil éteint l'appel pour la session. Modèle : KI_MODELL (défaut
 // ci-dessous). Quota gratuit épuisé (429) : l'appareil répond sans l'IA.
-// Confiance : tout profil AUTHENTIFIÉ et non désactivé. Plafond : 40 appels
+// Confiance : tout profil AUTHENTIFIÉ et non désactivé (C15 E22/38-12 : avec le
+// Schalter e22_12 EIN, seulement avec ansicht.assistent). Plafond : 40 appels
 // par utilisateur et par dix minutes (par instance).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -72,6 +73,17 @@ Deno.serve(async (req) => {
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
     const { data: prof } = await admin.from("profiles").select("aktiv").eq("id", u.user.id).maybeSingle();
     if (!prof || prof.aktiv === false) return json({ error: "Keine Berechtigung" }, 403);
+
+    // C15 · E22/38-12 (K1E-03) : Schalter `e22_12` in app_state_c15_schalter,
+    // Standard AUS. EIN → die KI nur mit ansicht.assistent (geprüft wie
+    // konfig/backfill ihr Recht, hat_recht_fuer). Kann der Schalter nicht
+    // gelesen werden, gilt AUS : das Verhalten von heute. Vor Zähler und Aufruf.
+    const { data: kiTuerZu } = await admin.rpc("c15_tuer_zu", { p_tuer: "e22_12" });
+    if (kiTuerZu === true) {
+      const { data: darfKi, error: kiRechtFehler } = await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "ansicht.assistent" });
+      if (kiRechtFehler || darfKi !== true) return json({ error: "Keine Berechtigung" }, 403);
+    }
+    // C15 · E22/38-12 Ende
 
     const jetzt = Date.now();
     const spur = (zaehler.get(u.user.id) || []).filter((t) => jetzt - t < FENSTER_MS);

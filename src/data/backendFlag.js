@@ -307,3 +307,13 @@ export function readFromKarte() {
   ladeKonfig();
   return konfig && typeof konfig === "object" ? { ...konfig } : {};
 }
+
+/** K1-UMZUG-U1 · KERN (31.10.2026, Koordinator #43 6541892984) — DER SCHALTER
+ *  JE DOMÄNE « die Zeile statt des Blobs » : `read_from["schreib_zeile.<d>"] = "ein"`.
+ *  Absent, oder jeder andere Wert : AUS (der heutige Weg, byte-gleich). Der
+ *  Server liest denselben Schalter (`schreib_zeile_an`, 20261031161100).
+ *  Retour : retirer la valeur (le cache se relit toutes les 5 minutes). */
+export function schreibZeile(domain) {
+  ladeKonfig();
+  return !!konfig && konfig["schreib_zeile." + domain] === "ein";
+}

@@ -22,7 +22,7 @@ import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°115 : et la COUPE au salaire du 15.
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { abzugStand, abzugFaelligkeit } from "../../antraege/logic.js";
-import { berechneLohnMonat } from "../logic.js";
+import { berechneLohnMonat } from "../logic.js"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js";   // B-13 Folge-2 (r363.6) : das AZK-Geld aus DERSELBEN Quelle wie Lohn-Monat und DATEV
 // 04.09 (R01 · A9) — « 39 OFFEN » a ete lu a 3,62:1 par la sonde ; l'encre
 // lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js";
@@ -220,7 +220,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   const darfAbzug = darfLohn("lohn_abzuege", drole || "", schreibRechte);
   // 05.09.2026 · S19 — la MÊME phrase que la porte du dépôt, nommant le domaine.
   const rechtText = rechtEntzogenText("lohn_abzuege", schreibRechte);
-  const az = useLohnabzuege({ monat, bearbeiter, rolle: drole || null });
+  const az = useLohnabzuege({ monat, bearbeiter, rolle: drole || null }); const { fuer: azkAuszahlungFuer, sperre: azkSperre } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer: kategorienJeMaFuer || undefined, ist, befund });   // B-13 Folge-2 : der Plafond (Brutto des Monats) trägt das AZK-Geld wie DATEV (1007) ; solange die Kette lädt oder nicht geladen werden konnte, wird nicht gekürzt (Plafond wäre zu niedrig)
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
   // Voir le commentaire du total des Vorschüsse, plus bas : « abgezogen » est
   // ici le statut `bestaetigt` (STATUS_CHIP l.43), le seul qui coupe vraiment
@@ -313,7 +313,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     const m = String(lohnMonat || "").slice(0, 7);
     if (!m) return null;
     const monat = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap, befund, sonderfaelle,
-      kategorienJeMa: kategorienJeMaFuer ? kategorienJeMaFuer(m) : undefined });
+      kategorienJeMa: kategorienJeMaFuer ? kategorienJeMaFuer(m) : undefined, azkAuszahlungJeMa: azkAuszahlungFuer(m) });
     // n°321 : le « disponible » d'une retenue se calcule sur le Brutto du mois.
     // La ligne de paie porte le nom de la CELLULE, `name` vient des Stammdaten.
     // Ne pas retrouver la ligne rendait `null` — donc AUCUN plafond de retenue.
@@ -345,7 +345,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   //  retour (↩ juste en dessous). Sans `eingabe`, `frage()` rend un BOOLÉEN.
   // ============================================================
   const abziehen = async (a, extra = {}) => {
-    const teil = extra.betrag === "" || extra.betrag == null ? null : +extra.betrag;
+    if (azkSperre) { toast && toast(tt(azkSperre.art === "fehler" ? "AZK-Kette nicht geladen — Abzug gesperrt, sonst wäre die Obergrenze (Brutto mit AZK-Geld) falsch. Seite neu laden." : "AZK-Kette wird geladen — Abzug gleich noch einmal starten."), "err"); return; } const teil = extra.betrag === "" || extra.betrag == null ? null : +extra.betrag;
     const ja = await frage({
       titel: tt("Vom Lohn abziehen?"),
       text: `${a.name || a.maId || "—"} · ${euro(teil == null ? a.betrag : teil)}`,

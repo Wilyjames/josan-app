@@ -9,7 +9,7 @@
 //  en ressort à l'écran est la voix de l'app et sa droiture (clause 446). Suite au pied de ce fichier : Ésaïe 49, 14-26 (clause 551).
 // ============================================================
 // supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
-import { IST_STAGING, UMGEBUNG } from "./supabase.js"; import "./lib/dateienAnbindung.js";   // W2 Stufe D (27.10.2026) : file:/foto: aussi dans Storage, coupé par défaut (lib/dateienSpeicher.js) ; sur cette ligne pour ne décaler aucune citation
+import { IST_STAGING, UMGEBUNG } from "./supabase.js"; import "./lib/dateienAnbindung.js"; import "./lib/umzug/d5Zeilen.js";   /* K1-UMZUG-D5 : six domaines à la porte de la ligne (KERN), éteint par défaut */   // W2 Stufe D (27.10.2026) : file:/foto: aussi dans Storage, coupé par défaut (lib/dateienSpeicher.js) ; sur cette ligne pour ne décaler aucune citation
 // LAUF 4 · M3-HARMONIE, chantier D (12.10.2026) : le badge ci-dessous posait
 // `rgba(138,81,25,.88)` en dur — exactement C.amber (styles.js), décomposé à
 // la main. `styles.js` n'a aucun effet de bord à l'import (lu : aucun
@@ -142,7 +142,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 // V10 · LA SENTINELLE S'ARME AU DÉMARRAGE (concept 6.3) : la fenêtre de
 // chargement s'ouvre, l'observateur d'écritures s'inscrit au crochet du
 // storage. Témoin partout (prod ET démo), jamais acteur, jamais bloquant.
-import { setzeSchreibBeobachter } from "./lib/storage.js";
+import { setzeSchreibBeobachter } from "./lib/storage.js"; import "./lib/umzug/d6Anmelden.js";   // K1-UMZUG-D6 : Zeilen-Tür der D6-Domänen am KERN (Schalter schreib_zeile.<d>, Standard AUS) ; auf dieser Zeile, damit sich keine Zitierung verschiebt
 import { beobachteSchreiben, bewaffneLadewache } from "./lib/sentinelle.js";
 bewaffneLadewache();
 setzeSchreibBeobachter(beobachteSchreiben);
@@ -209,3 +209,4 @@ import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNa
 //     de leur sang comme du moût ; et toute chair saura que je suis
 //     l'Éternel, ton sauveur, ton rédempteur, le puissant de Jacob.
 // ============================================================
+import "./lib/umzug/d7Zeilen.js";   // K1-UMZUG-D7 (31.10.2026) : Anträge/LN/Lohn melden ihre Zeilen-Tür beim KERN an (Schalter schreib_zeile.<d>, Standard AUS) ; am Dateiende : Zeilen werden zitiert

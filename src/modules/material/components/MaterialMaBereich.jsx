@@ -22,7 +22,7 @@ import { matDeepLink } from "../../../lib/qr.js";
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../logic.js";
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT } from "../logic.js";
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -178,12 +178,12 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
 
   useEffect(() => {
     if (!openId || !inventar.length) return;
-    const a = inventar.find((x) => x.id === openId);
+    const ziel = matDeepZiel(openId, inventar), a = ziel.artikel;   // K4-QR-NEU : un QR renouvelé rend l'ancien caduc
     let cancelled = false;
     queueMicrotask(() => {
       if (cancelled) return;
       if (a) {setAktivEinheit(openEinheit);setAktiv(a);}
-      else toast && toast(tt("Artikel nicht gefunden (QR veraltet?)"), "warn");
+      else toast && toast(tt(ziel.ersetzt ? MAT_QR_ERSETZT : "Artikel nicht gefunden (QR veraltet?)"), "warn");
       onOpenConsumed && onOpenConsumed();
     });
     return () => { cancelled = true; };
@@ -424,7 +424,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                       {pending > 0 && <div className="okrow warte">⏳ <span>{pending} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>}
                       {a && <button className="ma-mat-qr-preview no-print" onClick={() => setAktiv(a)}
                         aria-label={`${tt("QR-Code")} ${m.name}`}>
-                        <QrCode value={matDeepLink(a.id)} size={92} label={matArtikelCode(a)} badge={matKategorieIcon(a.kategorie)} />
+                        <QrCode value={matDeepLink(a.id, undefined, null, matQrKennung(a))} size={92} label={matArtikelCode(a)} badge={matKategorieIcon(a.kategorie)} />
                         <span><b>{tt("Material-QR-Code")}</b><small>{tt("Antippen zum Öffnen oder Zurückbringen")}</small></span>
                       </button>}
                       {a && <button className="ma-mat-return no-print" disabled={nurLesen || pending >= m.menge}
@@ -565,7 +565,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
           {/* mat-sheet-kopf : masqué sur téléphone — on vient de SCANNER ce QR,
               l'action (Mitnehmen/Zurück) doit être immédiatement sous le titre. */}
           <div className="mat-sheet-kopf">
-            <QrCode value={matDeepLink(artikel.id,undefined,einheitNr)} size={110} label={matEinheitCode(artikel,einheitNr)} badge={matKategorieIcon(artikel.kategorie)} />
+            <QrCode value={matDeepLink(artikel.id,undefined,einheitNr,matQrKennung(artikel))} size={110} label={matEinheitCode(artikel,einheitNr)} badge={matKategorieIcon(artikel.kategorie)} />
             <div>
               <div className="fns">{matKategorieLabel(artikel.kategorie)}</div>
               <div className="fns" style={{ marginTop: 4 }}>{tt("Im Lager")}: <b>{stand.imLager}</b></div>

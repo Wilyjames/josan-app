@@ -34,22 +34,35 @@ const istObjekt = (x) => x !== null && typeof x === "object" && !Array.isArray(x
 const t = (x) => JSON.stringify(x);
 
 // [[id, text]] einer Liste (id eindeutig) bzw. eines Objekts ; null = nicht ausdrückbar
-function paareListe(l) {
+// K1-UMZUG-U1 KERN v2b (D9 a) : l'id d'une entrée selon le champ du TEIL — `id` (défaut),
+// un autre champ ("nummer"), ou plusieurs (["a","b"], joints par "|", comme kv_zeilen_eid).
+const idWert = (x) => (typeof x === "string" || (typeof x === "number" && Number.isFinite(x)) ? String(x) : null);
+export function eintragIdNach(e, idFeld) {
+  if (!istObjekt(e)) return "";
+  if (Array.isArray(idFeld)) {
+    const teile = idFeld.map((f) => idWert(e[f]));
+    return teile.every((x) => x != null) ? teile.join("|") : "";
+  }
+  return idWert(e[idFeld || "id"]) || "";
+}
+function paareListe(l, idFeld) {
   if (!Array.isArray(l)) return null;
   const ids = new Set();
   const p = [];
   for (const e of l) {
-    if (!istObjekt(e) || typeof e.id !== "string" || !e.id || ids.has(e.id)) return null;
-    ids.add(e.id); p.push([e.id, e]);
+    // K1-UMZUG-U1 KERN v2 (D5 f) : une id NOMBRE est une id (clé = son texte, l'entrée reste telle quelle)
+    const id = eintragIdNach(e, idFeld);
+    if (!id || ids.has(id)) return null;
+    ids.add(id); p.push([id, e]);
   }
   return p;
 }
 const paareObjekt = (o) => (istObjekt(o) ? Object.keys(o).map((k) => [k, o[k]]) : null);
 
 // die Änderungen eines Teils + der Text, den der Server baut (wie kv_eintrag_text)
-function teilAendern(teil, form, b, n, aus) {
-  const pb = form === "liste" ? paareListe(b) : paareObjekt(b);
-  const pn = form === "liste" ? paareListe(n) : paareObjekt(n);
+function teilAendern(teil, form, b, n, aus, idFeld) {
+  const pb = form === "liste" ? paareListe(b, idFeld) : paareObjekt(b);
+  const pn = form === "liste" ? paareListe(n, idFeld) : paareObjekt(n);
   if (!pb || !pn) return null;
   const mb = new Map(pb), mn = new Map(pn);
   const texte = pb.map(([id, w]) => [id, t(w)]);
@@ -66,7 +79,12 @@ function teilAendern(teil, form, b, n, aus) {
 }
 
 export function eintragAenderungen(key, basisText, neuText) {
-  const spec = eintragSpec(key);
+  return eintragAenderungenNachSpec(eintragSpec(key), basisText, neuText);
+}
+
+/** K1-UMZUG-U1 · KERN (31.10.2026) : dieselbe Rechnung für eine Spezifikation,
+ *  die nicht in SPEC steht (Anmeldung einer Domäne bei lib/schreibZeile.js). */
+export function eintragAenderungenNachSpec(spec, basisText, neuText) {
   if (!spec || typeof basisText !== "string" || typeof neuText !== "string") return null;
   let b, n;
   try { b = JSON.parse(basisText); n = JSON.parse(neuText); } catch { return null; }
@@ -74,7 +92,7 @@ export function eintragAenderungen(key, basisText, neuText) {
   let text;
   const wurzel = spec.teile[0];
   if (wurzel.pfad === null) {
-    text = teilAendern(wurzel.teil, wurzel.form, b, n, aus);
+    text = teilAendern(wurzel.teil, wurzel.form, b, n, aus, wurzel.id);
     if (text === null) return null;
   } else {
     // Wurzel-Objekt mit Teilen : alles außerhalb der Teile muss gleich bleiben
@@ -97,7 +115,7 @@ export function eintragAenderungen(key, basisText, neuText) {
         if (!hatN && hatB) return null;   // ein ganzer Objekt-Teil verschwindet : nicht je Eintrag
         if (!hatN) continue;
         const vorher = aus.length;
-        const x = teilAendern(s.teil, s.form, hatB ? b[s.pfad] : {}, n[s.pfad], aus);
+        const x = teilAendern(s.teil, s.form, hatB ? b[s.pfad] : {}, n[s.pfad], aus, s.id);
         if (x === null) return null;
         if (aus.length > vorher) setze(s.pfad, x);
       }

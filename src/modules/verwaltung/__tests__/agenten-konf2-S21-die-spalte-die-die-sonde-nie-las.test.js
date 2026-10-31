@@ -62,14 +62,32 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { neuerMitarbeiterMitSpur as ficheMitSpur } from "../mitarbeiterAnlegen.js";   // K1-BAU-BANK6 : la fabrique de « + Mitarbeiter » depuis M16
 import {
   CODES_LANGUE, PREFIXE_TEMOIN,
   lireSpracheMA, lireSpracheAncienne,
   darfEntfernen, nomTemoin, boutonsVorAddP, coupeGenuegt,
 } from "../../../../scripts/v10/schirm/proben/_s21-stammdaten-lesen.mjs";
+import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../mitarbeiterAnlegen.js";
+import { standardFunktion } from "../../../lib/funktionen.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const ANLEGEN = readFileSync(new URL("../mitarbeiterAnlegen.js", import.meta.url), "utf8");
+
+// FEHLER 82 / B1 (31.10.2026) — un extrait borne par deux reperes. Si un
+// repere manque, le banc ROMPT au lieu de lire jusqu'a la fin du fichier :
+// avant ce garde, `indexOf(fin) === -1` donnait `slice(debut, -1)`, un
+// extrait de 4 000 lignes, et la clause ne mesurait plus le geste.
+const ausschnitt = (src, debut, fin, ou) => {
+  const i = src.indexOf(debut);
+  expect(i, `repere de debut introuvable dans ${ou} : ${debut}`).toBeGreaterThan(-1);
+  expect(src.indexOf(debut, i + 1), `repere de debut ambigu dans ${ou} : ${debut}`).toBe(-1);
+  const j = src.indexOf(fin, i + debut.length);
+  expect(j, `repere de fin introuvable dans ${ou} apres le debut : ${fin}`).toBeGreaterThan(i);
+  return src.slice(i, j);
+};
+// Ce qui s'interposerait entre le clic et la ligne : une boite (`frage(`,
+// `confirm(`) ou un bouton « Speichern ».
+const HALT = /frage\(|confirm\(|Speichern/;
 const SONDE_SUPP4 = readFileSync(
   new URL("../../../../scripts/v10/schirm/proben/s21-supplement4-konf2-voie2.schirm.mjs", import.meta.url), "utf8");
 const SONDE_LOT = readFileSync(
@@ -261,30 +279,41 @@ describe("S21/KONF2 ④ — L6 : le geste de creation est une LIGNE, et il se re
     // 25.10.2026 — borne DERIVEE (lecon L01/R22). Le fait mesure : le geste
     // demarre par l'appel direct, sans etape intermediaire. Ce qui suit sur la
     // ligne a change (hotfix STAMM-NEUE-FICHE-ZWEIMAL) ; le fait, non.
-    const iAdd = APP.indexOf("const add=()=>{const m=neuerMitarbeiterMitSpur();");
-    expect(iAdd, "le geste demarre bien par un appel direct, sans etape intermediaire").toBeGreaterThan(-1);
-    // 31.10.2026 · K1-BAU-BANK6 : la fermeture ne s'ouvre plus par « { »
-    // (M16 : `=()=>ficheMitSpurAnlegen({…})`). La borne de fin reste la MÊME
-    // déclaration ; elle doit être trouvée, sinon le bloc courait jusqu'à la
-    // fin du fichier et lisait les « Speichern » de tous les autres écrans.
-    const finAdd = APP.indexOf("const neuerMitarbeiterMitSpur=()=>", iAdd);
-    expect(finAdd, "la fin du geste est trouvée").toBeGreaterThan(iAdd);
-    const blocAdd = APP.slice(iAdd, finAdd);
-    expect(blocAdd, "aucune boite ne s'interpose").not.toMatch(/frage\(|Speichern/);
-    // 31.10.2026 · K1-BAU-BANK6 (r363.5) — LE LIEU A CHANGÉ, PAS LE FAIT.
-    // Depuis M16 (`fix/m16-kette-wurzel` 5f227f484) la fabrique de la fiche et
-    // sa borne `mitarbeiter_angelegt` vivent dans
-    // modules/verwaltung/mitarbeiterAnlegen.js ; la fermeture d'App.jsx
-    // l'appelle avec sa propre uid, son logEreignis et sa sperre. Le banc
-    // lisait ces deux textes dans App.jsx : il les lit là où ils sont, et il
-    // JOUE la fabrique au lieu de croire un commentaire.
-    expect(APP, "App.jsx importe la fabrique").toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
-    expect(APP, "et sa fermeture l'appelle, avec sa uid, sa fonction standard et son journal")
-      .toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
-    const borne = [];
-    const fiche = ficheMitSpur({ sperre: null, uid: () => "neu-1", logEreignis: (z) => { borne.push(z); return Promise.resolve(); } });
-    expect(fiche, "une ligne vide, rien d'autre").toEqual({ id: "neu-1", name: "Neuer Mitarbeiter", start: "", tel: "", email: "", funktionen: ["200 HELFER"] });   // Meldung 10 (30.10) : la fiche neuve naît Helfer
-    expect(borne.map((z) => z.aktion), "et la creation porte sa premiere borne au Verlauf").toEqual(["mitarbeiter_angelegt"]);
+    //
+    // 31.10.2026 — FEHLER 82 / B1. M16 (`5f227f484`) a porte l'anlage dans
+    // src/modules/verwaltung/mitarbeiterAnlegen.js. Le repere de fin
+    // `const neuerMitarbeiterMitSpur=()=>{` n'existait plus : l'extrait courait
+    // jusqu'a la fin d'App.jsx et trouvait un « Speichern » etranger (faux
+    // rouge). Le geste se mesure maintenant sur TOUT son chemin, chaque
+    // morceau borne par `ausschnitt` (un repere absent rompt le banc) :
+    //   (a) `add` dans App.jsx, jusqu'a la closure ;
+    //   (b) la closure d'App.jsx, qui appelle le module avec SA uid, SA
+    //       standardFunktion, SON logEreignis ;
+    //   (c) les deux fonctions du module qui posent la fiche.
+    const blocAdd = ausschnitt(APP, "const add=()=>{const m=neuerMitarbeiterMitSpur();",
+      "const neuerMitarbeiterMitSpur=()=>ficheMitSpurAnlegen(", "App.jsx (add)");
+    expect(blocAdd, "aucune boite ne s'interpose").not.toMatch(HALT);
+    const blocTuer = ausschnitt(APP, "const neuerMitarbeiterMitSpur=()=>ficheMitSpurAnlegen(",
+      "const neueFicheZeigen=", "App.jsx (closure)");
+    expect(blocTuer, "la closure passe par le module, avec les outils de l'ecran")
+      .toMatch(/^const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
+    expect(blocTuer, "ni boite ni Speichern dans la closure").not.toMatch(HALT);
+    expect(APP, "et ce module-la est bien celui qu'App.jsx importe")
+      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+    const blocModule = ausschnitt(ANLEGEN, "export function neueMitarbeiterFiche(",
+      "/** Eine Zeile im Verlauf der Stammdaten", "mitarbeiterAnlegen.js");
+    expect(blocModule, "le module ne demande rien et n'enregistre rien").not.toMatch(HALT);
+    expect(blocModule, "ni ecriture ni attente dans le geste").not.toMatch(/\bawait\b|sSet\(|stammdatenSchreiben\(/);
+    // Le COMPORTEMENT : le geste rend la ligne tout de suite (pas une
+    // promesse a attendre), la fiche neuve nait Helfer (Meldung 10, 30.10),
+    // et elle porte UNE premiere borne au Verlauf.
+    const spuren = [];
+    const m = ficheMitSpurAnlegen({ sperre: null, uid: () => "f82-s21", standardFunktion,
+      logEreignis: (z) => { spuren.push(z); return Promise.resolve(); } });
+    expect(typeof m?.then, "la ligne arrive sans attendre un enregistrement").toBe("undefined");
+    expect(m).toEqual({ id: "f82-s21", name: "Neuer Mitarbeiter", start: "", tel: "", email: "", funktionen: [standardFunktion()] });   // Meldung 10 (30.10) : la fiche neuve naît Helfer
+    expect(spuren.map((z) => z.aktion), "et la creation porte sa premiere borne au Verlauf").toEqual(["mitarbeiter_angelegt"]);
+    expect(spuren[0]).toMatchObject({ domaene: "stammdaten", ref: "f82-s21", vorher: null, nachher: "Neuer Mitarbeiter" });
   });
 
   it("les deux mesures L5/L6 sont SORTIES du bloc idempotent — sinon elles ne se reprennent jamais", () => {

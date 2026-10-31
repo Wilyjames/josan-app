@@ -17,7 +17,8 @@
 //  WAS DIESE BANK HÄLT :
 //   ⓪ GEMESSEN : der Einsatzlohn zahlt jede Ist-Stunde im Monat, auch die
 //      Aufbau-Stunden — ein Aufbau-Guthaben ist schon bezahlt ;
-//   ① die vier Einstellungen, alle Geld-Schalter Standard AUS ;
+//   ① die vier Einstellungen (Standard bis Folge-3 AUS ; seit dem Inhaber-
+//      Entscheid 31.10. ~09:05Z Abbau bezahlt + Aufbau ausgezahlt EIN) ;
 //   ② Abbau bezahlt : höchstens bis zum bezahlbaren Guthaben — Saldo
 //      +10 / 0 / −5, Ist unter / gleich / über Soll ;
 //   ③ die Kette über Monate : Aufbau-Guthaben wird nie bezahlt, Korrektur-
@@ -39,13 +40,18 @@ import { AZK_ABBAU_LOHNART } from "../../../lib/lohnarten.js";
 const GRUNDLOHN = 15;            // €/h — der Grundlohn
 const ZUSATZ_100 = 3;            // €/h — Funktionszusatz « 100 SI » : Stundensatz 18 €/h
 const EIN = { abbauBezahlt: true };
+// B-13 Folge-3 (Inhaber 31.10. ~09:05Z) : der Standard ist jetzt EIN (Abbau
+// bezahlt, Aufbau ausgezahlt). Diese Bank prüft jeden Schalter EINZELN — ihr
+// Grundzustand ist darum „alle Schalter AUS“, AUSDRÜCKLICH gesetzt ; der
+// Fixture-Eintrag überschreibt ihn. Den neuen Standard hält b13-folge3-azk.
+const ALT_AUS = { abbauBezahlt: false, aufbauAusgezahlt: false };
 const sdMit = (azkAuszahlung) => normSd({
   mitarbeiter: [
     { id: "m1", name: "Lili", vertrag: "teilzeit_80" },       // Soll 80 h
     { id: "m2", name: "Bert", vertrag: "geringfuegig_36" },   // Soll 36 h
   ],
   loehne: { m1: { std: GRUNDLOHN, zusaetze: { 100: ZUSATZ_100 } }, m2: { std: GRUNDLOHN, zusaetze: { 100: ZUSATZ_100 } } },
-  ...(azkAuszahlung ? { azkAuszahlung } : {}),
+  azkAuszahlung: { ...ALT_AUS, ...(azkAuszahlung || {}) },
 });
 // fünf Werktage zu 8 h (08:00–16:30, 30 min Pause) ab einem Montag — 40 h Ist.
 const woche = (name, montagIso) => [0, 1, 2, 3, 4].map((tag) => {
@@ -69,12 +75,12 @@ describe("B-13 ⓪ GEMESSEN : der Einsatzlohn zahlt jede Ist-Stunde — auch die
   });
 });
 
-describe("B-13 ① vier Einstellungen, jede Geld-Einstellung Standard AUS", () => {
-  it("ohne Eintrag : alles AUS, gilt ab 01.11.2026", () => {
-    expect(azkAuszahlungEinstellungen({})).toEqual({ abbauBezahlt: false, abbauOhneGuthaben: false, aufbauAusgezahlt: false, ab: "2026-11-01" });
+describe("B-13 ① vier Einstellungen — Standard seit Folge-3 (Inhaber 31.10.) : Abbau bezahlt und Aufbau ausgezahlt EIN, ohne Guthaben AUS", () => {
+  it("ohne Eintrag : Abbau bezahlt EIN, ohne Guthaben AUS, Aufbau ausgezahlt EIN, gilt ab 01.11.2026 (Folge-3 : vorher alles AUS)", () => {
+    expect(azkAuszahlungEinstellungen({})).toEqual({ abbauBezahlt: true, abbauOhneGuthaben: false, aufbauAusgezahlt: true, ab: "2026-11-01" });
     expect(AZK_AUSZAHLUNG_AB_STANDARD).toBe("2026-11-01");
   });
-  it("Standard : November ohne jede Spur, Konto wie bisher", () => {
+  it("alle Schalter AUS (ausdrücklich) : November ohne jede Spur, Konto wie bisher", () => {
     const n = nw(sdMit(null), "Lili", NOV, { vormonat: 10, guthaben: 10 });
     expect(n.azk.auszahlung).toBeUndefined();
     expect(n.lohnkosten.azkAuszahlung).toBeUndefined();
@@ -230,7 +236,7 @@ describe("B-13 ③ die Kette : bezahlbar ist nur, was nicht schon Einsatzlohn wa
       expect(karte.size).toBe(0);
       expect(datev).toEqual([]);
     });
-    it(`${fall} — Standard (alle Schalter AUS, ohne jede Fixture-Zeile) : keine Rechnung, 0 €`, () => {
+    it(`${fall} — alle Schalter AUS (ausdrücklich ; der neue Standard EIN : b13-folge3) : keine Rechnung, 0 €`, () => {
       const { dez, karte, datev } = paar(kor, sdMit(null));
       expect(dez.azk.auszahlung).toBeUndefined();
       expect(dez.lohnkosten.azkAuszahlung).toBeUndefined();
@@ -307,15 +313,17 @@ describe("B-13 ⑥ das Lohn-Panel (Konditionen › Absenzen & Lohn)", () => {
     expect(src).toMatch(/const datev = async \(\) => \{ if \(azkSperre\) \{ toast && toast\(tt\(azkSperre\.text\)/);
   });
   it("ein Schalter schreibt Stammdaten und Verlauf ; der Standard wird nicht gespeichert", () => {
+    // Folge-3 : der Standard ist EIN — AUS ist jetzt die gespeicherte Abweichung.
     const geschrieben = []; const spur = [];
     const set = (x) => geschrieben.push(x); const journal = (...a) => spur.push(a);
-    azkAuszahlungSetzen({ a: 1 }, set, journal, "abbauBezahlt", true);
-    expect(geschrieben[0]).toEqual({ a: 1, azkAuszahlung: { abbauBezahlt: true } });
-    expect(spur[0]).toEqual(["azk_auszahlung_geaendert", { regel: "AZK-Abbau wird bezahlt" }, "nein", "ja"]);
-    azkAuszahlungSetzen({ a: 1, azkAuszahlung: { abbauBezahlt: true } }, set, journal, "abbauBezahlt", false);
+    azkAuszahlungSetzen({ a: 1 }, set, journal, "abbauBezahlt", false);
+    expect(geschrieben[0]).toEqual({ a: 1, azkAuszahlung: { abbauBezahlt: false } });
+    expect(spur[0]).toEqual(["azk_auszahlung_geaendert", { regel: "AZK-Abbau wird bezahlt" }, "ja", "nein"]);
+    azkAuszahlungSetzen({ a: 1, azkAuszahlung: { abbauBezahlt: false } }, set, journal, "abbauBezahlt", true);
     expect(geschrieben[1]).toEqual({ a: 1 });
     azkAuszahlungSetzen({}, set, journal, "ab", "01.12.2026");
-    azkAuszahlungSetzen({}, set, journal, "aufbauAusgezahlt", false);
+    azkAuszahlungSetzen({}, set, journal, "aufbauAusgezahlt", true);
+    azkAuszahlungSetzen({}, set, journal, "abbauOhneGuthaben", false);
     expect(geschrieben).toHaveLength(2);
   });
 });

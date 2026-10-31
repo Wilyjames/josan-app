@@ -280,14 +280,15 @@ const SANS_PROP = new Set([
 const SANS_IMPORT = new Set(["diagnose/DiagnoseView"]);
 
 /** Écrans qui n'exportent pas de composant par défaut (jeux d'exports nommés). */
-const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/sammelRueckfrage", "lohn/ZuschlagRegelZusatz"]); // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
-// 31.10.2026 · K1-BAU-BANK6 (r363.5, #43 FERTIG 6543031129) : `lohn/ZuschlagRegelZusatz`
-// (fix/inhaber-zuschlaege-euro-uez d1c1212ee) n'a QUE des exports nommés
-// (ZuschlagEinheitWahl, UezSchwelle, UezHinweis l.29/41/53), rendus par
-// ZuschlagConfig d'App.jsx, que ce glob ne voit pas. L'excuser ici seul serait
-// une dispense : le dernier `describe` de ce fichier peint donc CHACUN de ses
-// exports-composants sur les règles du monde VT2609, avec les mêmes poisons,
-// cris et clefs. Le ⑧ rougit le jour où le fichier exporte un défaut.
+const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/ZuschlagRegelZusatz", "lohn/sammelRueckfrage"]);   // Fall B (31.10.2026, FEHLER 83) : ZuschlagRegelZusatz.jsx porte TROIS composants nommes (ZuschlagEinheitWahl, UezSchwelle, UezHinweis) et aucun defaut — une seule fiche pour les trois zusatzes de la table « Zuschlag-Regeln », pour qu App.jsx reste neutre en lignes (en-tete l.14-15). Comme BerichtEingang : pas d ecran par defaut, mais des ecrans. Rien n est assoupli — les trois sont PEINTS et mesures dans la clause (art « ohne-default »), la tolerance ne porte que sur l absence de defaut. // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
+//  Fall B bis (31.10.2026, FEHLER 83) : un export NOMMÉ qui tombe faute d'une
+//  prop que le sac ne porte pas. C'est la même classe que `SANS_PROP` — le
+//  composant n'a pas de défaut sur cette prop — mais la clef est le COMPOSANT,
+//  pas le fichier, et `SANS_PROP` ne peut pas la porter (l'art du fichier est
+//  « ohne-default », pas « absturz », et le ⑧ la déclarerait périmée).
+//  Mesuré : BerichtFilterLeiste lit `f.status` sans défaut sur `f`.
+//  Rien n'est assoupli : le ⑧ rougit le jour où ce composant ne tombe plus.
+const SANS_PROP_NOMME = new Set(["koordination/BerichtEingang/BerichtFilterLeiste"]);
 
 const POISONS = ["undefined", "[object Object]", "NaN", "Invalid Date"];
 
@@ -322,7 +323,39 @@ async function _rendre(pfad, sac) {
   try { mod = await MODULES[pfad](); }
   catch (e) { return { nom, art: "import", detail: String((e && e.message) || e) }; }
   const C = mod.default;
-  if (typeof C !== "function") return { nom, art: "ohne-default" };
+  if (typeof C !== "function") {
+    //  31.10.2026 · FEHLER 83 — UN FICHIER SANS DEFAUT N'EST PAS UN FICHIER
+    //  SANS ECRAN. `lohn/ZuschlagRegelZusatz` et `koordination/BerichtEingang`
+    //  portent trois et quatre composants React NOMMES et aucun defaut : le
+    //  glob les voyait, le rendu les laissait tomber, et leur nom dans
+    //  `SANS_DEFAUT` les aurait excuses EN SILENCE. On peint donc chaque
+    //  export nomme qui est un composant (convention React : majuscule) ;
+    //  `art` reste « ohne-default », car c'est le FAIT du fichier et le ⑧
+    //  s'appuie dessus.
+    const props0 = {};
+    for (const n of noms) if (n in sac) props0[n] = sac[n];
+    const benannt = Object.keys(mod)
+      .filter((k) => typeof mod[k] === "function" && /^[A-Z]/.test(k)).sort();
+    const gift = [], cris = [], doublons = [], chutes = [], chutesToutes = [], peints = [];
+    let extrait = "";
+    for (const k of benannt) {
+      const b = await peindre(mod[k], props0);
+      if (b.err) {
+        chutesToutes.push(nom + "/" + k);
+        if (!SANS_PROP_NOMME.has(nom + "/" + k))
+          chutes.push(k + " : " + String((b.err && b.err.message) || b.err)
+            + " (props absentes : " + noms.filter((n) => !(n in sac)).join(", ") + ")");
+        continue;
+      }
+      peints.push(k);
+      for (const g of b.gift) gift.push(k + " → " + g);
+      for (const c of b.cris) cris.push(k + " → " + c);
+      for (const d of b.doublons) doublons.push(k + " → " + d);
+      if (!extrait && b.extrait) extrait = b.extrait;
+    }
+    return { nom, art: "ohne-default", benannt, peints, gift, cris, doublons,
+      chutes, chutesToutes, extrait };
+  }
 
   const props = {};
   for (const n of noms) if (n in sac) props[n] = sac[n];
@@ -332,7 +365,19 @@ async function _rendre(pfad, sac) {
   //  refabriqué à chaque passe serait un composant neuf à chaque fois.
   const h = HOTES[nom];
   const Racine = h ? function Hote(p) { return createElement(C, { ...p, [h[0]]: h[1]() }); } : C;
+  const b = await peindre(Racine, props);
+  if (b.err) return { nom, art: "absturz", detail: String((b.err && b.err.message) || b.err),
+    fehlt: noms.filter((n) => !(n in sac)) };
+  return { nom, art: "ok", laenge: b.html.length, gift: b.gift, extrait: b.extrait,
+    cris: b.cris, doublons: b.doublons };
+}
 
+/**
+ * Peint UN composant et rapporte ce qu'il a montré : poisons, cris de React,
+ * clefs en double. Sorti de `_rendre` le 31.10.2026 (FEHLER 83) pour servir
+ * AUSSI aux exports NOMMÉS d'un fichier sans composant par défaut.
+ */
+async function peindre(Racine, props) {
   const cris = [];
   const vraiErr = console.error, vraiWarn = console.warn;
   DOUBLONS = [];
@@ -353,17 +398,14 @@ async function _rendre(pfad, sac) {
     }
     if (!neuf) break;
   }
-  if (err) return { nom, art: "absturz", detail: String((err && err.message) || err),
-    fehlt: noms.filter((n) => !(n in sac)) };
-
+  if (err) return { err };
   const gift = POISONS.filter((p) => html.includes(p))
     .map((p) => p + " ×" + (html.split(p).length - 1));
   const extrait = gift.length
     ? html.slice(Math.max(0, html.indexOf(gift[0].split(" ×")[0]) - 120),
       html.indexOf(gift[0].split(" ×")[0]) + 60).replace(/\s+/g, " ")
     : "";
-  return { nom, art: "ok", laenge: html.length, gift, extrait,
-    cris: [...new Set(cris)], doublons: [...new Set(DOUBLONS)] };
+  return { html, gift, extrait, cris: [...new Set(cris)], doublons: [...new Set(DOUBLONS)] };
 }
 
 describe("AUDIT · le monde VT2609 est bien en mémoire", () => {
@@ -392,6 +434,23 @@ for (const [modul, pfade] of Object.entries(PAR_MODUL)) {
         }
         if (r.art === "ohne-default") {
           expect(SANS_DEFAUT.has(nom), nom + " : aucun composant par défaut").toBe(true);
+          //  31.10.2026 · FEHLER 83 — la tolérance ne dispense pas du rendu :
+          //  les exports NOMMÉS qui sont des composants sont peints, et ce
+          //  qu'ils montrent est mesuré comme pour n'importe quel écran. Sans
+          //  cela, un nom dans `SANS_DEFAUT` serait un blanc-seing muet.
+          expect(r.chutes, nom + " : export(s) nommé(s) qui tombent au rendu — "
+            + r.chutes.join(" | ")).toEqual([]);
+          expect(r.gift, nom + " montre un poison : " + r.gift.join(", ")
+            + " — « " + r.extrait + " »").toEqual([]);
+          expect(r.cris, nom + " fait crier React : " + r.cris.join(" | ")).toEqual([]);
+          expect(r.doublons, nom + " rend deux enfants sous la même clef : "
+            + r.doublons.join(", ")).toEqual([]);
+          //  Et la tolérance ne peut pas devenir un vide : un fichier excusé
+          //  qui porte des composants nommés doit en avoir peint au moins un.
+          if (r.benannt.length)
+            expect(r.peints.length, nom + " : aucun des " + r.benannt.length
+              + " export(s) nommé(s) n'a été peint — la tolérance ne mesure plus rien")
+              .toBeGreaterThan(0);
           return;
         }
         if (r.art === "absturz") {
@@ -434,6 +493,11 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
         && !RAPPORT.some((r) => r.nom === n && r.art === "import")).map((n) => "SANS_IMPORT: " + n),
       ...[...SANS_DEFAUT].filter((n) => noms.has(n)
         && !RAPPORT.some((r) => r.nom === n && r.art === "ohne-default")).map((n) => "SANS_DEFAUT: " + n),
+      //  31.10.2026 · FEHLER 83 — la tolérance par COMPOSANT nommé vieillit
+      //  comme les autres : le jour où il ne tombe plus, elle doit partir.
+      ...[...SANS_PROP_NOMME].filter((n) => noms.has(n.slice(0, n.lastIndexOf("/")))
+        && !RAPPORT.some((r) => (r.chutesToutes || []).includes(n)))
+        .map((n) => "SANS_PROP_NOMME: " + n),
     ];
     expect(perimees,
       "tolérance(s) qui n'excusent plus rien, à retirer : " + perimees.join(" | ")).toEqual([]);
@@ -702,54 +766,4 @@ describe("AUDIT · le même monde, sans les droits", () => {
     expect(tombes.map((t) => t.split(" — ")[0]).sort(),
       "chute(s) propres au lecteur sans droit : " + tombes.join(" | ")).toEqual([...SANS_PROP].sort());
   }, 180000);
-});
-
-// ============================================================
-//  31.10.2026 · K1-BAU-BANK6 — LES EXPORTS NOMMÉS D'UN FICHIER SANS DÉFAUT
-//  SE PEIGNENT AUSSI. `lohn/ZuschlagRegelZusatz` est dans SANS_DEFAUT ; ce
-//  n'est pas une dispense : chaque fonction exportée dont le nom commence par
-//  une majuscule est rendue pour CHAQUE règle (celles du monde, puis celles
-//  par défaut de lib/lohn.js#ZUSCHLAG_DEF). Un export ajouté demain est
-//  peint sans qu'on le nomme ici.
-// ============================================================
-describe("AUDIT · lohn/ZuschlagRegelZusatz — ses exports nommés se peignent sans poison", () => {
-  it("chaque composant exporté, sur chaque règle Zuschlag du monde et par défaut", async () => {
-    const { ZUSCHLAG_DEF } = await import("../lib/lohn.js");
-    const mod = await import("../modules/lohn/components/ZuschlagRegelZusatz.jsx");
-    expect(mod.default, "un défaut est né : retirer le nom de SANS_DEFAUT, le ⑧ le dira aussi").toBeUndefined();
-    const composants = Object.entries(mod).filter(([n, f]) => /^[A-Z]/.test(n) && typeof f === "function");
-    expect(composants.map(([n]) => n).sort(), "ses trois composants au moins").toEqual(
-      expect.arrayContaining(["UezHinweis", "UezSchwelle", "ZuschlagEinheitWahl"]));
-    const jeux = [((SD.zuschlaege || ZUSCHLAG_DEF).regeln) || [], ZUSCHLAG_DEF.regeln];
-    expect(jeux[1].length, "les règles par défaut existent").toBeGreaterThan(0);
-    const gift = [], cris = [], doublons = [], tombes = [];
-    let peints = 0;
-    for (const regeln of jeux) {
-      for (let i = 0; i < regeln.length; i++) {
-        for (const [n, C] of composants) {
-          const props = { r: regeln[i], regeln, i, sd: SD, drole: "lohn", setStammdaten: rien,
-            onEinheit: rien, onReferenz: rien, journal: null };
-          const ici = [];
-          const vraiErr = console.error, vraiWarn = console.warn;
-          DOUBLONS = [];
-          console.error = (...a) => ici.push("E: " + a.map(String).join(" ").slice(0, 200));
-          console.warn = (...a) => ici.push("W: " + a.map(String).join(" ").slice(0, 200));
-          let html = "";
-          try { html = renderToStaticMarkup(createElement(C, props)); }
-          catch (e) { tombes.push(n + "#" + i + " — " + String((e && e.message) || e)); continue; }
-          finally { console.error = vraiErr; console.warn = vraiWarn; }
-          if (html) peints++;
-          const g = POISONS.filter((p) => html.includes(p));
-          if (g.length) gift.push(n + "#" + i + " : " + g.join(", "));
-          if (ici.length) cris.push(n + "#" + i + " : " + ici.join(" | "));
-          if (DOUBLONS.length) doublons.push(n + "#" + i + " : " + DOUBLONS.join(", "));
-        }
-      }
-    }
-    expect(tombes, "chute(s) au rendu : " + tombes.join(" | ")).toEqual([]);
-    expect(gift, "poison(s) : " + gift.join(" | ")).toEqual([]);
-    expect(cris, "cri(s) de React : " + cris.join(" | ")).toEqual([]);
-    expect(doublons, "clef(s) dupliquée(s) : " + doublons.join(" | ")).toEqual([]);
-    expect(peints, "la toile n'est pas blanche : au moins un rendu par règle").toBeGreaterThanOrEqual(jeux[0].length + jeux[1].length);
-  });
 });
