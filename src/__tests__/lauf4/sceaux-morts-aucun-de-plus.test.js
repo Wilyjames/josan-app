@@ -130,6 +130,28 @@ const CONNUS = new Map(Object.entries({
   "2026-11-26|gf|veraltet|materialRepository.uebersicht#kontrolle": "material (R33, rejoué : inventarFeld gf veraltet)",
   "2026-11-30|material|recht-entzogen|materialRepository.uebersicht#kontrolle": "material (R33, rejoué : inventarFeld recht-entzogen)",
   "2026-12-04|material|ohne-m2|materialRepository.uebersicht#kontrolle": "material (R33, rejoué : inventarFeld ohne-m2)",
+  // 30.10.2026, QCM B6 (Inhaber-Entscheid, commit 7183713db « fix(qcm B6) : les FAKTEN pruefen et
+  // monatPruefen passent aux quatre yeux ») : la GF valide en SECONDE personne ce que la Lohn a
+  // saisi, donc l'`akteur` des deux FAKTEN `bueroRepository.pruefen` et `bueroRepository.monatPruefen`
+  // passe de `lohn` à `gf` (kontrollen.mjs). LA PORTE N'EST PAS COUVERTE et la mesure a toujours un
+  // objet : ses gestes vivent, sous un AUTRE acteur. Les douze cellules ont donc été REJOUÉES, pas
+  // déclarées — joueur du banc (`tagSpielen`, la chaîne du jour jusqu'à elles, monde pris à
+  // SCHNAPPSCHUSS-BANC-2026-11-25 et -2026-12-02), lignes à la fin de BEWEIS-BANC-2026-11-26.jsonl
+  // et BEWEIS-BANC-2026-12-03.jsonl. LE VERDICT DES DOUZE EST INCHANGÉ au rejeu, un pour un : le
+  // changement d'acteur déplace l'identité de la preuve, pas le jugement de la porte. Les douze
+  // anciennes lignes restent nommées ici — une ligne de preuve ne s'efface pas à la main (R1).
+  "2026-11-26|lohn|buero-pruefen|M01#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M01, MONDE comme avant)",
+  "2026-11-26|lohn|buero-pruefen|M03#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M03, MONDE comme avant)",
+  "2026-11-26|lohn|buero-pruefen|M05#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M05, MONDE comme avant)",
+  "2026-11-26|lohn|buero-pruefen|M10#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M10, MONDE comme avant)",
+  "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf passage, FAIL comme avant)",
+  "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf passage, NICHT_SPIELBAR comme avant)",
+  "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : lohn veraltet, FAIL comme avant)",
+  "2026-11-26|gf|veraltet|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : lohn veraltet, NICHT_SPIELBAR comme avant)",
+  "2026-11-26|lohn|ohne-r2|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf ohne-r2, FAIL comme avant)",
+  "2026-11-26|lohn|ohne-r2|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf ohne-r2, NICHT_SPIELBAR comme avant)",
+  "2026-12-03|lohn|monat-zu|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf monat-zu, PASS comme avant)",
+  "2026-12-03|lohn|monat-zu|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf monat-zu, FEHLER comme avant)",
   // Jours 2026-11-26/27/30 : hors unterkunft, hors train 6.
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle": "sonstigeAntraege",
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle": "sonstigeAntraege",
