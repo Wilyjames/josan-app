@@ -38,6 +38,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // Wortlaut 249 : le champ qui attend la fin du nombre au lieu de sauvegarder
 // (et de toaster) à chaque touche, et la porte pure qu'il appelle au commit.
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import { azkAuszahlungEinstellungen, AZK_AUSZAHLUNG_AB_STANDARD, AZK_ABBAU_BEZAHLT_STANDARD, AZK_AUFBAU_AUSGEZAHLT_STANDARD } from "../azkAuszahlungRegel.js";   // B-13 (K1E-17)
 import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
 import { sGet } from "../../../lib/storage.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../zuschlagSaetze.js";
@@ -45,7 +46,7 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 // vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
 // branche UNE SEULE FOIS, dans `exportSpur` — voir le bloc de cette fonction.
 import { lohnExportAblegen, ersetztText } from "../../dateien/lohnexport.js";
-import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachweis.js";
+import { kategorienAusDaten, kategorienVerlauf, nachweisReihe, azkAuszahlungJeMa } from "../nachweis.js";
 // 04.09 (R01 · A9) — l'encre des jetons ambre du Lohn ; le pourquoi est
 // dans `../farben.js`, avec les quatre contrastes mesures par la sonde.
 import { AMBER_LESBAR } from "../farben.js";
@@ -340,6 +341,17 @@ export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, ei
   };
 }
 
+// 31.10.2026 · B-13 (K1E-17) : wie `kategorienJeMaBauer` — eine Karte je Monat,
+// einmal gerechnet ; vor dem Stichtag leer (nachweis.js#azkAuszahlungJeMa).
+export function azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist = {}, befund = null, azkEinstellungen = [] }) {
+  const jeMonat = new Map();
+  return (monat) => {
+    if (!jeMonat.has(monat)) jeMonat.set(monat, azkAuszahlungJeMa({ monat, sd, einsaetze, kategorienJeMa: kategorienJeMaFuer(monat), ist, befund,
+      azkEinstellungen, personal: baustellenPersonal((sd && sd.mitarbeiter) || []) }));
+    return jeMonat.get(monat);
+  };
+}
+
 function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
   // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
@@ -461,10 +473,16 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze }),
     [antraegeQ.data, vwQ.data, sd, einsaetze]);
   const kategorienJeMa = useMemo(() => kategorienJeMaFuer(mk), [kategorienJeMaFuer, mk]);
+  // 31.10.2026 · B-13 (K1E-17) : das AZK-Geld je Mitarbeiter (Abbau bezahlt /
+  // Aufbau ausgezahlt, zum Grundlohn) — gerechnet vom Nachweis, nur für Monate
+  // ab dem Stichtag des Lohn-Managers ; davor eine leere Karte, nichts ändert sich.
+  const azkEinstQ = useQuery({ queryKey: ["nachweis", "azk-einstellungen"], queryFn: () => sGet(AZK_EINSTELLUNGEN_KEY, []) });
+  const azkAuszahlungFuer = useMemo(() => azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstellungen: azkEinstQ.data || [] }),
+    [sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstQ.data]);
 
   const res = useMemo(
-    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund, sonderfaelle }),
-    [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMa, befund, sonderfaelle]
+    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund, sonderfaelle, azkAuszahlungJeMa: azkAuszahlungFuer(mk) }),
+    [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMa, befund, sonderfaelle, azkAuszahlungFuer]
   ); const konstatOffenAnzahl = useMemo(() => konstatOffenImMonat({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); const konstatJeName = useMemo(() => konstatOffenJeName({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); /* 15-M6 : la même porte, par homme */ const bstStand = useMemo(() => bestaetigungsStandImMonat({ einsaetze, monat: mk, fremdJeWoche }), [einsaetze, mk, fremdJeWoche]);   // 27.10.2026 : D2, ce que la paie retient, dit au Prüfassistent ; Smoke R3 : et pourquoi 0 Einsätze
 
   // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
@@ -582,8 +600,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   }, [mk, imFenster]);
   const vormonatRes = useMemo(() => (vormonat   // E, 26.10.2026 : le mois précédent se calcule UNE fois — le Brutto de la comparaison et la mémoire du Prüfassistent lisent le même objet
     ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap,
-      kategorienJeMa: kategorienJeMaFuer(vormonat), befund, sonderfaelle })
-    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, sonderfaelle]); const vormonatBrutto = vormonatRes ? vormonatRes.summe.brutto : null;
+      kategorienJeMa: kategorienJeMaFuer(vormonat), befund, sonderfaelle, azkAuszahlungJeMa: azkAuszahlungFuer(vormonat) })
+    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, sonderfaelle, azkAuszahlungFuer]); const vormonatBrutto = vormonatRes ? vormonatRes.summe.brutto : null;
   // 07.10.2026 · SMART v2 §7.5.6 — LA MÉMOIRE DU PRÜFASSISTENT : les deux mois
   // d'avant, calculés par la MÊME fonction que le mois courant. Sans mois
   // précédent (premier mois de la liste), la liste est vide et la mémoire
@@ -593,9 +611,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     return [eins, vorMonat(eins)].filter(imFenster).map((m) => ({
       monat: m,
       res: m === vormonat && vormonatRes ? vormonatRes : berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap,
-        kategorienJeMa: kategorienJeMaFuer(m), befund, sonderfaelle }),
+        kategorienJeMa: kategorienJeMaFuer(m), befund, sonderfaelle, azkAuszahlungJeMa: azkAuszahlungFuer(m) }),
     }));
-  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, vormonat, vormonatRes, sonderfaelle]);
+  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, vormonat, vormonatRes, sonderfaelle, azkAuszahlungFuer]);
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
@@ -1337,6 +1355,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
           {/* n°224 : l'argent des catégories payées, nommé à côté des jours —
               c'est lui qui explique l'écart entre Grundlohn et Brutto. */}
           {A.katBetrag > 0 && <span className="wchip" style={{ marginLeft: 6 }}>{tt("Abw. bez.")} {eur(A.katBetrag)}</span>}
+          {A.azkAuszahlung > 0 && <span className="wchip" data-testid="lohn-azk-bezahlt-chip" style={{ marginLeft: 6 }}>{tt("AZK bez.")} {eur(A.azkAuszahlung)}</span>}{/* B-13 (K1E-17) */}
         </td>
         <td className="r tnum" data-lbl={tt("Einsätze")}>{A.count}</td>
         <td className="r tnum" data-lbl={tt("Netto h")}>{fmtH(A.netMin)}</td>
@@ -2042,6 +2061,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   };
   // 27.10.2026 · R3.2 F1 : l'option « Urlaubsentgelt 13 Wochen » — la règle
   // d'abord, le témoin ensuite (S164-5).
+  const azkAus = azkAuszahlungEinstellungen(sd);   // B-13 (K1E-17)
   const urlaubsentgeltSetzen = (an) => {
     if (an === urlaubsentgelt13Wochen(sd)) return;
     const neu = { ...sd }; if (an) neu.urlaubsentgelt = "13wochen"; else delete neu.urlaubsentgelt;
@@ -2308,6 +2328,25 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
             </div>
             <div className="hint" style={{ marginTop: 4 }}>{tt("Beispiel: Grundlohn 18 €/Std., in den 13 Wochen davor viele Nachtschichten — Durchschnitt 21 €/Std. Standard: 8 × 18 € = 144 € pro Urlaubstag. Durchschnitt: 8 × 21 € = 168 € pro Urlaubstag. Die Zahl der Urlaubstage auf dem Urlaubskonto ändert sich dadurch nicht.")}</div>
           </div>
+          {/* 31.10.2026 · B-13 (K1E-17) — AZK-Aufbau/-Abbau zum Grundlohn bezahlt ; der
+              Lohn-Manager entscheidet (Inhaber : « Laisse le parametre au lohnmanager
+              c est lui qui decide »). Gleiche Form wie das Feld „UP-Regel (Schulung)
+              gilt ab“ (B-05) ; Standards : Abbau EIN, Aufbau AUS, ab 01.11.2026. */}
+          <div className="st-form" data-testid="lohn-azk-auszahlung-block" style={{ marginTop: 12 }}>
+            <label className="chk"><input type="checkbox" data-testid="lohn-azk-abbau-bezahlt" checked={azkAus.abbauBezahlt}
+              onChange={(e) => azkAuszahlungSetzen(sd, setStammdaten, journal, "abbauBezahlt", e.target.checked)} />
+              {tt("AZK-Abbau wird bezahlt")}</label>
+            <label className="chk"><input type="checkbox" data-testid="lohn-azk-aufbau-ausgezahlt" checked={azkAus.aufbauAusgezahlt}
+              onChange={(e) => azkAuszahlungSetzen(sd, setStammdaten, journal, "aufbauAusgezahlt", e.target.checked)} />
+              {tt("AZK-Aufbau wird ausgezahlt")}</label>
+            <label>{tt("AZK-Auszahlung gilt ab")}
+              <GeduldigesFeld className="inp" type="date" data-testid="lohn-azk-auszahlung-ab"
+                value={azkAus.ab}
+                pruefen={(v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "").trim()) ? "" : "Bitte ein Datum eingeben")}
+                onCommit={(v) => azkAuszahlungSetzen(sd, setStammdaten, journal, "ab", String(v || "").trim())} />
+            </label>
+          </div>
+          <div className="hint" style={{ marginTop: 4 }}>{tt("AZK-Abbau und -Aufbau werden mit dem Grundlohn des Mitarbeiters bewertet (ohne Funktionszusatz, ohne Zuschläge). Abbau bezahlt: die Stunden, die das Konto im Monat abgibt, kommen als eigene Lohnart in den Lohn-Monat und den DATEV-Export. Aufbau ausgezahlt: die Mehrstunden werden ausgezahlt statt ins Konto gebucht. Gilt für Monate, die am oder nach diesem Tag beginnen; frühere Monate rechnen unverändert. Standard: Abbau bezahlt, Aufbau ins Konto, ab 01.11.2026.")}</div>
         </div>
       </section>
 
@@ -2570,6 +2609,23 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
       </section>
     </div>
   );
+}
+
+// 31.10.2026 · B-13 (K1E-17) : die drei AZK-Auszahlungs-Einstellungen
+// (`sd.azkAuszahlung`) — die Regel zuerst, der Zeuge danach (S164-5). Ein Wert
+// gleich dem Standard wird nicht gespeichert ; ohne Feld gilt der Standard.
+const AZK_AUS_STANDARD = { abbauBezahlt: AZK_ABBAU_BEZAHLT_STANDARD, aufbauAusgezahlt: AZK_AUFBAU_AUSGEZAHLT_STANDARD, ab: AZK_AUSZAHLUNG_AB_STANDARD };
+const AZK_AUS_TEXT = { abbauBezahlt: "AZK-Abbau wird bezahlt", aufbauAusgezahlt: "AZK-Aufbau wird ausgezahlt", ab: "AZK-Auszahlung gilt ab" };
+function azkAuszahlungSetzen(sd, setStammdaten, journal, feld, wert) {
+  if (feld === "ab" && !/^\d{4}-\d{2}-\d{2}$/.test(String(wert || ""))) return;
+  const vorher = azkAuszahlungEinstellungen(sd)[feld];
+  if (wert === vorher) return;
+  const roh = { ...((sd && sd.azkAuszahlung) || {}) };
+  if (wert === AZK_AUS_STANDARD[feld]) delete roh[feld]; else roh[feld] = wert;
+  const neu = { ...sd }; if (Object.keys(roh).length) neu.azkAuszahlung = roh; else delete neu.azkAuszahlung;
+  setStammdaten(neu);
+  const wort = (x) => (typeof x === "boolean" ? (x ? "ja" : "nein") : x);
+  journal("azk_auszahlung_geaendert", { regel: AZK_AUS_TEXT[feld] }, wort(vorher), wort(wert));
 }
 
 // ============================================================

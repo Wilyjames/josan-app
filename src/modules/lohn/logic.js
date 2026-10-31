@@ -34,7 +34,7 @@ import { wochenStatus } from "../bestaetigung/logic.js";
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
 // là où l'écran la lit. Une seule autorité pour un fait critique.
 import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
-import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG, MINDEST_LOHNART, MINDEST_BEZEICHNUNG } from "../../lib/lohnarten.js";
+import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG, MINDEST_LOHNART, MINDEST_BEZEICHNUNG, AZK_ABBAU_LOHNART, AZK_ABBAU_BEZEICHNUNG, AZK_AUFBAU_LOHNART, AZK_AUFBAU_BEZEICHNUNG } from "../../lib/lohnarten.js";
 // 29.09.2026 · Z3, clause 226 — LA PAIE NE LIT PLUS `state:ist` À LA MAIN.
 // `ist[e.id]` apparaissait trois fois dans ce fichier, chaque fois écrit
 // autrement. Les trois posent maintenant la même question à la même carte, et
@@ -274,7 +274,7 @@ export const lohnZeitraum = (e, L) =>
  *  payées reçoit sa ligne : sinon il est payé par le Nachweis et invisible à
  *  la porte du Steuerberater (la leçon du n°143, encore). `grund` reste les
  *  seuls Einsätze — le DATEV sépare les Lohnarten, l'écran sépare les puces. */
-export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null, kategorienJeMa = null, befund = null, sonderfaelle = undefined } = {}) {
+export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null, kategorienJeMa = null, befund = null, sonderfaelle = undefined, azkAuszahlungJeMa = null } = {}) {   // B-13 (K1E-17) : `azkAuszahlungJeMa` — Map Schlüssel → AZK-Geld des Monats (nachweis.js#azkAuszahlungJeMa), vom Aufrufer geliefert wie `kategorienJeMa`
   const K = normLohnKonfig(konfig);
   // Z3 : `befund` est la carte des Zeitbefunde. Quand l'appelant n'en donne
   // pas (App.jsx, qui ne bouge qu'en Z4), on en fabrique une sur le seul
@@ -443,6 +443,20 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
   // production). Chaque ligne d'argent du mois passe par `geldLinie`, le
   // Brutto n'est QUE la somme de ces lignes ; les euros par Einsatz
   // (`A.rows[].L`) restent exacts (corollaire du n°65).
+  // 31.10.2026 · B-13 (K1E-17) — DAS AZK-GELD : Abbau (Standard EIN) und
+  // Aufbau (Standard AUS) zum Grundlohn, ab dem Stichtag des Lohn-Managers.
+  // Gerechnet hat es der Nachweis ; hier wird es nur übernommen (eine Zahl,
+  // zwei Leser : Lohn-Monat und DATEV). Ohne Karte : nichts, wie bisher.
+  if (azkAuszahlungJeMa instanceof Map) {
+    for (const [name, a] of azkAuszahlungJeMa) {
+      if (!a || !(+a.betrag > 0)) continue;
+      const k = namensSchluessel(name);
+      const A = map[k] || (map[k] = neuA(name));
+      A.azkAbbauStunden = rund2(+a.abbauStunden || 0); A.azkAbbauEuro = geldLinie(+a.abbauEuro || 0);
+      A.azkAufbauStunden = rund2(+a.aufbauStunden || 0); A.azkAufbauEuro = geldLinie(+a.aufbauEuro || 0);
+      A.azkAuszahlung = geldLinie(A.azkAbbauEuro + A.azkAufbauEuro);
+    }
+  }
   for (const A of Object.values(map)) {
     // 22.10, ordre de Wilfrid (15 h 05) : le PLANCHER DE 8 H par journée, une
     // ligne d'argent propre (Lohnart 1006), les minutes réelles intactes. La
@@ -454,7 +468,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     for (const z of Object.values(A.zuschlaege)) z.eur = geldLinie(z.eur);
     A.grund = geldLinie(A.grund);
     A.zuschlagSum = geldLinie(Object.values(A.zuschlaege).reduce((s, z) => s + z.eur, 0));
-    A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0) + (A.mindest || 0));
+    A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0) + (A.mindest || 0) + (A.azkAuszahlung || 0));   // B-13 : + das AZK-Geld (nur ab Stichtag gesetzt)
     // BEFUND LNS-005 : la ligne VMA — steuerfrei, elle ne monte pas le Brutto.
     A.vma = geldLinie(A.vmaExakt);
     if (A.vma && A.vmaLohnart == null) A.vmaLohnart = VMA_LOHNART;
@@ -479,8 +493,9 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     katBetrag: rund2(s.katBetrag + (A.katBetrag || 0)),
     vmaTage: s.vmaTage + (A.vmaTage || 0),
     vma: rund2(s.vma + (A.vma || 0)), mindestTage: s.mindestTage + (A.mindestTage || 0), mindestMin: s.mindestMin + (A.mindestMin || 0), mindest: rund2(s.mindest + (A.mindest || 0)),
-    mitarbeiter: s.mitarbeiter + 1,
-  }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, mindestTage: 0, mindestMin: 0, mindest: 0, mitarbeiter: 0 });
+    mitarbeiter: s.mitarbeiter + 1, azkAuszahlung: rund2(s.azkAuszahlung + (A.azkAuszahlung || 0)),
+  }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, katStunden: 0, katBetrag: 0, vmaTage: 0, vma: 0, mindestTage: 0, mindestMin: 0, mindest: 0, mitarbeiter: 0, azkAuszahlung: 0 });
+  if (!summe.azkAuszahlung) delete summe.azkAuszahlung;   // B-13 : vor dem Stichtag keine Spur, nicht einmal ein Feld zu null
   summe.bruttoGerundet = rundeBetrag(summe.brutto, K.rundung); if (!summe.mindest && !summe.mindestTage) { delete summe.mindest; delete summe.mindestTage; delete summe.mindestMin; } // règle datée : aucune trace avant son Stichtag
   return { monat: monat || null, rows, summe, rundung: K.rundung };
 }
@@ -1546,6 +1561,17 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
     if (A.mindest) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: A.mindestLohnart || MINDEST_LOHNART,
         bezeichnung: MINDEST_BEZEICHNUNG, stunden: +h2(A.mindestMin || 0), tage: +A.mindestTage || 0, betrag: rund2(A.mindest) });
+    }
+    // 31.10.2026 · B-13 (K1E-17) — DAS AZK-GELD, je Richtung eine Lohnart-Zeile
+    // (1007 Abbau, 1008 Aufbau, lib/lohnarten.js) ; Stunden = die bezahlten
+    // AZK-Stunden, Betrag = Stunden × Grundlohn. Keine Zeile zu 0 € (n°224).
+    if (A.azkAbbauEuro) {
+      zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: AZK_ABBAU_LOHNART,
+        bezeichnung: AZK_ABBAU_BEZEICHNUNG, stunden: rund2(A.azkAbbauStunden || 0), betrag: rund2(A.azkAbbauEuro) });
+    }
+    if (A.azkAufbauEuro) {
+      zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: AZK_AUFBAU_LOHNART,
+        bezeichnung: AZK_AUFBAU_BEZEICHNUNG, stunden: rund2(A.azkAufbauStunden || 0), betrag: rund2(A.azkAufbauEuro) });
     }
     // n°113 — la retenue part chez le Steuerberater avec le reste, sous une
     // Lohnart à elle (2000, stable) et en NÉGATIF : c'est un montant qu'on

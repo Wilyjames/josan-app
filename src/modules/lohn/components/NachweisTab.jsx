@@ -445,6 +445,12 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     <td className="r tnum" data-lbl={tt("Total (h)")}>{n.lohnkosten.vmaTage || "—"}</td>
                     <td className="r tnum" data-lbl={tt("Menge (€)")}>{n.lohnkosten.vmaSatz ? euro(n.lohnkosten.vmaSatz) : "—"}</td>
                     <td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.vma)}</td></tr>
+                  {/* 31.10.2026 · B-13 (K1E-17) : ab dem Stichtag des Lohn-Managers die BEZAHLTE AZK-Bewegung, Stunden × Grundlohn — sie zählt in Lohnkosten-Gesamt. */}
+                  {n.lohnkosten.azkAuszahlung && [["abbau", "AZK Abbau (bezahlt)"], ["aufbau", "AZK Aufbau (ausgezahlt)"]].filter(([k]) => n.lohnkosten.azkAuszahlung[k + "Stunden"] > 0).map(([k, l]) => (
+                    <tr key={k} data-testid={"nachweis-azk-bezahlt-" + k}><td data-lbl={tt("Funktion")}>{tt(l)}</td>
+                      <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.azkAuszahlung[k + "Stunden"])}</td>
+                      <td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.azkAuszahlung.grundlohn)}</td>
+                      <td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.azkAuszahlung[k + "Euro"])}</td></tr>))}
                   <tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Gesamt")}</td><td /><td />
                     <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.gesamt)}</td></tr>
                 </tbody></table>
@@ -497,7 +503,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       gardent le « — » du template : là, 0 = pas de mouvement. */}
                   <tr><td>{tt("AZK Vormonat")}</td><td className="r tnum">{fs(n.azk.vormonat)}</td></tr>
                   <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r tnum">{fh(n.azk.aufbau)}{n.azk.aufbauEuro ? <><br /><span className="fns">{euro(n.azk.aufbauEuro)}</span></> : null}</td></tr>{/* 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 2) : Aufbau/Abbau tragen den Betrag mit dem Grundlohn (nachweis.js) */}
-                  <tr><td>{tt("AZK Abbau (+)")}</td><td className="r tnum">{fh(n.azk.abbau)}{n.azk.abbauEuro ? <><br /><span className="fns">{euro(n.azk.abbauEuro)}</span></> : null}</td></tr>
+                  <tr><td>{tt("AZK Abbau (+)")}</td><td className="r tnum">{fh(n.azk.abbau)}{n.azk.abbauEuro ? <><br /><span className="fns">{euro(n.azk.abbauEuro)}</span></> : null}</td></tr>{n.azk.ausgezahlt > 0 && <tr><td>{tt("AZK ausgezahlt (−)")}</td><td className="r tnum">{fh(n.azk.ausgezahlt)}</td></tr>}{/* B-13 : ausgezahlter Aufbau verlässt das Konto */}
                 </tbody>{/* Foto 2 : la cellule « b » en tête de ligne devenait une colonne collante BLANCHE (styles.js, .table-scroll td.b:first-child) plus étroite que la carte, la valeur dehors. La ligne de solde est un pied de tableau (kos-sum) : toute la largeur. */}
                 <tfoot><tr className="kos-sum"><td><b>{tt("AZK NEU")}</b></td><td className={"r tnum b" + (n.azk.unterdeckung ? " red" : "")}>{fs(n.azk.neu)}</td></tr></tfoot></table>
                 </div>{n.azk.grundlohn > 0 && (n.azk.aufbau > 0 || n.azk.abbau > 0) && <div className="fns">{tt("Aufbau/Abbau bewertet mit dem Grundlohn")} {euro(n.azk.grundlohn)}/h {tt("(ohne Zuschläge)")}</div>}
