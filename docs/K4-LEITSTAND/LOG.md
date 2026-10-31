@@ -449,3 +449,5 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 13:55:30Z AGENTEN-BERICHT #43. Keine Rufe an K4. Monitor b5c3f2c38.
 - 14:04:46Z FEHLER 95 (N1) eröffnet #43 6544385392, K4 Besitzer. K4-N1-BAU gestartet session_01UVC4SqNhvdoqxFm8AFjz9L (prompts/n1-bau-prompt.txt + Fall-ID). Prüfer R31.
 - 14:09:59Z FEHLER-1s Übergabe #43 6544432927 (95 ok; offen 90/92 ae7d02977 ohne Prüfer, 95 K4) → archiviert. FEHLER-1t gestartet session_01UVC4Sv1UsMnemTdddCLXrd. Hand-Lücke ae7d02977 an Koordinator (K4 nimmt KERN-Prüfung wegen Nutzung nicht).
+- 14:21Z TAKT 27 (#43 6544597397): Hand-Lücke ae7d02977 geschlossen, K1-PRÜFER-R37 (Frist 15:45Z). r363.6 FERTIG gehalten wegen F96 (D8, Deploy). F95 bei K4 unverändert. FEHLER-1t Übernahme #43 6544549071.
+- 14:21:59Z INHABER: alle Agenten sofort auf GitHub sichern → send_message (now) an K4-N1-BAU + FEHLER-1t, dazu Post #43. Leitstand-Übergabe gepusht.
