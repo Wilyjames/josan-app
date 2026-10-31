@@ -2293,3 +2293,17 @@ export function zuweisungIstNeuAufDerZelle({ stammdaten = null, zelle = null, zu
   }
   return !schonDa.has(ziel);
 }
+
+// ============================================================
+//  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201) — DOMÄNE notifv2
+//  AM KERN (K1-UMZUG-U1, lib/schreibZeile.js). Gilt NUR für die KV-Kopie
+//  (notifications:kv nicht aus) : bei read_from["schreib_zeile.notifv2"] = "ein"
+//  (Standard AUS) schreiben sende / sendeAlle / erinnern / zurueckziehen und
+//  die Kaskade nur die geänderten Glocken an kv_zeilen_setzen (eine Zeile je
+//  id), nicht mehr die ganze Liste. In Prod (tables + notifications:kv = aus)
+//  laufen die Glocken schon je Zeile über glocke_senden ; das bleibt.
+//  Migration 20261031163340. Ajouté EN FIN DE FICHIER.
+// ============================================================
+import { zeilenDomaeneAnmelden } from "../../lib/schreibZeile.js";
+try { zeilenDomaeneAnmelden({ domaene: "notifv2", re: /^state:notifv2$/, teile: [{ teil: "", pfad: null, form: "liste" }] }); }
+catch (e) { console.warn("[umzug-u3] notifv2 nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg

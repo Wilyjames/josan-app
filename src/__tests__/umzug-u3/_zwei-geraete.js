@@ -40,7 +40,7 @@ let saat = 11;
 const zufall = () => { saat = (saat * 1103515245 + 12345) % 2147483648; return saat / 2147483648; };
 export const schlafen = (ms) => new Promise((r) => setTimeout(r, ms));
 const latenz = () => schlafen(2 + zufall() * 8);
-export { zufall };
+export { zufall, kontoJetzt };
 
 /** Als Superuser (Aufbau, Messung). */
 export const q = async (sql, p) => (await H.db.query(sql, p)).rows;
@@ -106,6 +106,14 @@ const fakeSupabase = {
         if (typeof H.vorRpc === "function") await H.vorRpc(args, H.mess.rpc);   // Bank : ein anderes Gerät schreibt genau JETZT
         const r = await alsKonto(kontoJetzt(), "select public.kv_zeilen_setzen($1, $2::jsonb) r", [args.p_key, JSON.stringify(args.p_aenderungen)]);
         H.antworten.push(r[0].r);
+        return { data: r[0].r, error: null };
+      }
+      if (name === "glocke_senden") {
+        const r = await alsKonto(kontoJetzt(), "select public.glocke_senden($1::jsonb) r", [JSON.stringify(args.p_liste)]);
+        return { data: r[0].r, error: null };
+      }
+      if (name === "glocke_zurueckziehen") {
+        const r = await alsKonto(kontoJetzt(), "select public.glocke_zurueckziehen($1::text[]) r", [args.p_ids]);
         return { data: r[0].r, error: null };
       }
       return { data: null, error: { message: "rpc " + name + " nicht nachgebildet", code: "PGRST202" } };
