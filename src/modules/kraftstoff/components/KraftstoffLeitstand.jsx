@@ -27,7 +27,7 @@ import KraftstoffNavigationsListe from "./KraftstoffNavigationsListe.jsx";
 import { kraftstoffNavigation, kraftstoffZeilen } from "../navigation.js";
 // La tête commune des quatre modules (K1-NAVI) porte l'état : recherche,
 // filtres, regroupement, KW — gardés par module sur cet appareil.
-import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
+import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { kraftstoffAusgabeRueckgabe } from "../ausgabeRueckgabe.js"; // K1-AUSGABE-RUECKGABE (31.10.2026)
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
 import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
@@ -78,7 +78,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
   const navZeilen = useMemo(() => (lt.laedt ? undefined : kraftstoffZeilen(lt.anfragen, { fahrzeuge })),
     [lt.laedt, lt.anfragen, fahrzeuge]);
 
-  const kannZuordnen = !!(onZuordnen && onAufheben);
+  const kannZuordnen = !!(onZuordnen && onAufheben); /* K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe (Geld/Karte) ↔ Rückgabe (Beleg/Geld zurück), je Baustelle und KW ; ein NEUER Reiter, nichts entfernt. */ const ar = useMemo(() => (lt.laedt ? null : kraftstoffAusgabeRueckgabe(lt.anfragen, { fahrzeuge })), [lt.laedt, lt.anfragen, fahrzeuge]); const { nav: arNav } = useOrdnung("kraftstoff-ausgabe-rueckgabe", { weeks });
   // Bloc 17 : le cas « non exécutée » lit le constat de la Durchführung.
   const durchQ = useQuery({ queryKey: DURCH_QK, queryFn: () => sGet(DURCH_KEY, {}) });
   const durchfuehrungNicht = ({ tag, bi, d, pi, name }) => {
@@ -116,8 +116,8 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
       {/* Clause 419 ④ : au-dela du seuil, la Kraftstoff-Leitung le lit ici,
           en tete, sans ouvrir le volet. Rien n est bloque. */}
       <VerbrauchAlarm lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL}
-        onOeffnen={() => setSeg("verbrauch")} /><LeitstandDoppelbelege wer={wer} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* 27.10.2026 (R3.2) : les Belege refusés comme doublons, et la décision du Kraftstoff-Manager */}
-      <div className="seg2 wide no-print" role="tablist">
+        onOeffnen={() => setSeg("verbrauch")} /><LeitstandDoppelbelege wer={wer} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* 27.10.2026 (R3.2) : les Belege refusés comme doublons, et la décision du Kraftstoff-Manager */} {ar && <MaAnfragen nav={arNav} anfragen={ar.maAnfragen} titel="Neue Anfragen von Mitarbeitern" leer="Keine neue Kraftstoff-Anfrage und kein neuer Beleg von Mitarbeitern." />}
+      <div className="seg2 wide no-print" role="tablist"> <button className={seg === "ar" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-ausgabe-rueckgabe" aria-selected={seg === "ar"} onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>
         <button className={seg === "anfragen" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-anfragen" aria-selected={seg === "anfragen"}
           onClick={() => setSeg("anfragen")}>⛽ {tt("Anfragen")}{offen > 0 && <i className="seg-badge">{offen}</i>}</button>
         <button className={seg === "belege" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-belege" aria-selected={seg === "belege"}
@@ -156,7 +156,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           Nach Baustelle gruppiert steht die Adresse am Gruppenkopf — ohne sie
           ist „165,8 km" nicht zu beurteilen. Gelesen, nie hier geschrieben. */}
       {seg === "navigation" && <KraftstoffNavigationsListe nav={modulNav} buch={baustellenAdr}
-        daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />}
+        daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />} {seg === "ar" && (ar ? <AusgabeRueckgabe nav={arNav} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Buchung", "Buchungen"]} worte={{ ausgabeUnter: "Geld oder Tankkarte freigegeben bzw. ausgezahlt, je Anfrage.", rueckgabeUnter: "Tankbeleg zurück oder Geld zurückgezahlt.", leerAusgabe: "In dieser Woche ist nichts ausgegeben.", leerRueckgabe: "In dieser Woche ist kein Beleg zurückgekommen." }} status={{ id: "status", label: "Stand", optionen: [{ wert: "offen", label: "offen" }, { wert: "zurueck", label: "zurück" }, { wert: "erledigt", label: "erledigt" }] }} /> : <div className="empty" role="status">{tt("Wird geladen …")}</div>)}
       {seg === "bericht" && <LeitstandBericht lt={lt} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
     </div>
   );
