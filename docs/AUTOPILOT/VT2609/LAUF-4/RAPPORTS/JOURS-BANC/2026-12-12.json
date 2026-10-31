@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-12",
-  "kopf": "f23fd4db9",
+  "kopf": null,
   "gemessenAm": "2026-12-12T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-11.json",
   "banc": {
@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 4
   },
   "dauer": {
-    "aufbau_ms": 618,
-    "gesten_ms": 57734,
-    "gesamt_ms": 58352
+    "aufbau_ms": 568,
+    "gesten_ms": 69906,
+    "gesamt_ms": 70474
   },
   "klassen": {
     "MONDE": 18,
@@ -45,7 +45,7 @@
       "tor": "backupHerunterladen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (456 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)) ; verlauf (456 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
+      "zitat": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; verlauf (476 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
     },
     {
       "id": "2026-12-12|gf|digest|morgen#woche3",
@@ -318,7 +318,7 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
+      "zitat": "relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé » (états vus : 2026))"
     },
     {
       "id": "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
@@ -332,14 +332,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "88 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
+      "zitat": "90 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 90 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "483 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt, zahlung_erfasst) ; 483 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt, zahlung_erfasst) ; 483 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt, zahlung_erfasst)"
+      "zitat": "454 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, antrag_eingereicht, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt)"
     }
   ],
   "injouables": {
@@ -348,10 +348,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 20,
+    "A": 21,
     "B": 0,
     "C": 0,
-    "K": 2,
+    "K": 1,
     "I": 0,
     "M": 18,
     "OFFEN": 40

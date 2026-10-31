@@ -1,35 +1,35 @@
 {
   "tag": "2026-12-10",
-  "kopf": "f23fd4db9",
+  "kopf": null,
   "gemessenAm": "2026-12-10T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-09.json",
   "banc": {
-    "gesamt": 117,
-    "spielbar": 116,
-    "ausgeschlossen": 1,
+    "gesamt": 119,
+    "spielbar": 119,
+    "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 115,
+    "spielbar": 117,
     "ausgeschlossen": 2,
     "fehlerhaft": 0,
     "ursachen": {}
   },
-  "gespielt": 116,
+  "gespielt": 119,
   "summe": {
-    "FAIL": 39,
-    "MONDE": 24,
-    "PASS": 48,
+    "FAIL": 38,
+    "MONDE": 23,
+    "PASS": 53,
     "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 1919,
-    "gesten_ms": 93223,
-    "gesamt_ms": 95143
+    "aufbau_ms": 2139,
+    "gesten_ms": 120150,
+    "gesamt_ms": 122289
   },
   "klassen": {
-    "FAIL": 39,
-    "MONDE": 24,
+    "FAIL": 38,
+    "MONDE": 23,
     "NICHT_SPIELBAR": 5
   },
   "ecarts": [
@@ -164,21 +164,21 @@
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (3 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
+      "zitat": "relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
+      "zitat": "relecture en échec : todosall (6 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgabe|KA-VT2603#woche3",
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
+      "zitat": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « zugewiesen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3",
@@ -220,7 +220,7 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
+      "zitat": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision » (états vus : 2026))"
     },
     {
       "id": "2026-12-10|projektmanager|machbarkeit-variante|B08#woche3",
@@ -290,7 +290,7 @@
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (464 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (467 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, antrag_eingereicht, projekt_angelegt, katalog_preis, aufgabe_angelegt))"
     },
     {
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
@@ -328,18 +328,25 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
     },
     {
+      "id": "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3",
+      "tor": "stammdaten.neuerMitarbeiterMitSpur",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : loehne (statut lu « vollzeit_168 », attendu « sans Grundlohn jusqu'à 15:00 ») ; plan (aucune Schicht de Nadia Schäfer le 2026-12-10 au plan) ; unterkunft (5 ligne(s) au registre des logements, aucune ne porte « Nadia Schäfer choisissable » (états vus : frei))"
+    },
+    {
       "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",
       "tor": "funktionenRepository.funktionenBestaetigen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter wählen"
+      "zitat": "relecture en échec : stamm (1 ligne(s) au données de base, aucune ne porte « Nadia Schäfer · 150 SA, 200 ARB » (états vus : vollzeit_168)) ; projekte › machbarkeit (3 ligne(s) au registre des projets, aucune ne porte « 200 ARB couvert à partir du 15.12 une fois la Machbarkeit relancée » (états vus : offen))"
     },
     {
       "id": "2026-12-10|verwaltung|aufgabe-erledigt|M16#woche3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+      "zitat": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
     },
     {
       "id": "2026-12-10|verwaltung|pflichten-deckung|M16#woche3",
@@ -360,7 +367,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+      "zitat": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
     },
     {
       "id": "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3",
@@ -381,7 +388,7 @@
       "tor": "lohnRepository.konditionenSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
+      "zitat": "relecture en échec : loehne (121 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « taux de M16 connu pour B08 » (états vus : Defizit)) ; projekte › machbarkeit (3 ligne(s) au registre des projets, aucune ne porte « coût 200 ARB de M16 lisible » (états vus : offen))"
     },
     {
       "id": "2026-12-10|lnb|ln-anfordern|B03#woche3",
@@ -395,7 +402,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+      "zitat": "relecture en échec : todosall (7 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
     },
     {
       "id": "2026-12-10|qm|kontrolle-vorbereiten-versuch|B03#woche3",
@@ -430,7 +437,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1732,20 €, 1732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1732,20 €, 1732,20 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)"
     },
     {
       "id": "2026-12-10|mitarbeiter|chat-lohn|M06#woche3",
@@ -445,20 +452,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "relecture en échec : abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « débité » (états vus : 2026)) ; abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : beantragt, genehmigt))"
-    },
-    {
-      "id": "2026-12-10|teamleiter|aufgabe-pruefen|M16-verwaltung#woche3",
-      "tor": "koordinationRepository.todoStatus",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur wer die Aufgabe gegeben hat, kann sie prüfen"
-    },
-    {
-      "id": "2026-12-10|teamleiter|aufgabe-pruefen|M16-lohn#woche3",
-      "tor": "koordinationRepository.todoStatus",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur wer die Aufgabe gegeben hat, kann sie prüfen"
     },
     {
       "id": "2026-12-10|lohn|chat-antwort|M06#woche3",
@@ -501,33 +494,20 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « solde débité »"
-    },
-    {
-      "id": "2026-12-10|master|konto-lesen|M16#woche3",
-      "tor": null,
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « Nadia Schäfer » (états vus : vollzeit_168, stamm, teilzeit_100)"
     }
   ],
   "injouables": {
-    "ausgeschlossen": 1,
-    "beispiele": [
-      {
-        "id": "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3",
-        "tor": "stammdaten.neuerMitarbeiterMitSpur",
-        "motif": "porte inexistante : fermeture locale d'App.jsx, exportee nulle part. Mesure du 13.10 : neuerMitarbeiterMitSpur est declare const a src/legacy/App.jsx:18229 et n apparait qu a :18223 (son seul appelant) et dans un commentaire ; aucun export, aucun module ne peut l appeler, donc aucun banc ne joue ce geste par une porte. L acte persiste pourtant (la fiche est ecrite), c est le cas (2) du registre TORE-AUSSER-REGISTER.json : la porte reste a creer. Ce geste se joue a l ECRAN seulement."
-      }
-    ]
+    "ausgeschlossen": 0,
+    "beispiele": []
   },
   "vergleich": {
     "PASS": 0,
     "A": 38,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 0,
     "I": 0,
-    "M": 24,
-    "OFFEN": 54
+    "M": 23,
+    "OFFEN": 58
   }
 }
