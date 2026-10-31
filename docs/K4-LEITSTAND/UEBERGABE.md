@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **11:51Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **12:06Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -8,7 +8,7 @@ Stand: **11:51Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird et
 - Kreuzprüfung: K4 prüft K1-Arbeit, K1 prüft K4-Arbeit. Laut #43 6541948404 prüft **Deploy die K1-Umzugslose (U*)** und **K1 die D-Lose**.
 - Je Gegenstand eine **eigene** Sitzung. Prüfer lehnen Folgeaufträge per `send_message` ab.
 - Der Prompt geht **immer als Volltext** in `create_session`. `@file:` wird nicht aufgelöst; ein Versuch ist daran gescheitert.
-- FEHLER-1 (Fehler-Einheit) läuft als Sitzung des Leitstands. Nach etwa 75 min postet sie eine Übergabe mit „Leitstand K4: bitte den Nachfolger starten“; dann den Nachfolger aus der Vorlage `prompts/fehler1q-prompt.txt` starten, mit neuem „Stand beim Start“.
+- FEHLER-1 (Fehler-Einheit) läuft als Sitzung des Leitstands. Nach etwa 75 min postet sie eine Übergabe mit „Leitstand K4: bitte den Nachfolger starten“; dann den Nachfolger aus der Vorlage `prompts/fehler1r-prompt.txt` starten, mit neuem „Stand beim Start“.
 
 ## LEHRE Prüfer-Rennen
 K1-Prüfer prüfen auf Anweisung des Koordinators bewusst doppelt; K4-Prüfer treten bei Kollision zurück und laufen leer (P62 zweimal in 5 min, Abstand 4 s bzw. 15 s). **Wer einen Prüfer startet, postet das „Ich nehme“ auf #36 selbst VOR dem Start** und gibt der Sitzung den gesicherten Anspruch mit.
@@ -20,12 +20,12 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 
 | Sitzung | Rolle | Gegenstand | Stand | Was danach |
 |---|---|---|---|---|
-| `session_01UVC4SqWVk26gpwtqjxJHjb` | FEHLER-1q | Fehler-Einheit, Register `docs/montage` | gestartet 11:07Z | Übergabe nach ~75 min → Nachfolger „FEHLER-1r“ |
+| `session_01UVC4SsZQRPNbUs4ESrKthP` | FEHLER-1r | Fehler-Einheit, Register `docs/montage` (`90 ok`), Fälle 81–90; Vorgänger-Übergabe #43 6543121720 | gestartet 12:05Z | Übergabe nach ~75 min (~13:20Z) → Nachfolger „FEHLER-1s“ aus `prompts/fehler1r-prompt.txt` |
 | `session_01UVC4SuXriSwLy7hyJaBECj` | K4-FEHLER82-BAU | FEHLER 82 Kl. 5/6 `fix/fehler82-woche3`: R21 ROT auf `42071e22e` (#43 6542844280, torOrt-Widerspruch woche3 ⑨ gegen m16 ④). K4-Entscheid Weg (a) `torDatei` → DELTA **`cc800b999`** (#43 6542979827, 6542985321). FEHLER 83 `076506e9d`: Prüfer R21 (#36 6542727387) | wartet auf R21 | bei ROT baut er nach; bei GRÜN archivieren. Widerspricht der Koordinator Weg (a), zieht er mit Folge-Commit zurück |
 | `session_01UVC4Sswj6tqdwtARHsTRmn` | K4-PRÜFER-63 | LN-Auflage DELTA `61862a719` (#36 6542741424); Anspruch vom Leitstand vorab gepostet (#36 6542749311) | R20 hat um 11:32Z schon GRÜN (#43 6542819610); P63 schließt kurz ab (Anweisung 11:35Z) | FERTIG → archivieren |
 | `session_01UVC4SrBuaBBS9oAyHEKGbu` | K4-WOCHENPLAN-BAU | bindende Auflage P55: Ansicht „Woche“ am Telefon „05:00-1…“; Zweig `fix/wochenplan-woche-zeit-telefon` ab `073022f34` (#43 6542720966) | gestartet 11:21Z | DELTA → Prüfer K1; bei ROT baut er nach |
 
-**Geplante Runde:** 11:54Z (Erinnerung in der K4-Sitzung). Übergabe-Takt alle 10 min. Monitor-Skript: `prompts/mon.sh`.
+**Geplante Runde:** 12:25Z (Erinnerung in der K4-Sitzung). Übergabe-Takt alle 10 min. Monitor-Skript: `prompts/mon.sh`.
 
 ## Offen, was K4 zugesagt hat
 1. **Material-AR `4cd792378` (FEHLER 87) und Kraftstoff-AR `adea2b1dc` (FEHLER 86):** Prüfer ist **K1-PRÜFER-R20** (beide). K4 stellt keinen mehr.
@@ -35,9 +35,11 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 5. **ABW** `084338d82`: Prüfer K1-PRÜFER-R22.
 6. **U4 Material** `8a19713de` (#43 6542466876): K4 hat **keinen** Prüfer gestellt (Deploy prüft K1-Lose). Auf Zuruf stellen.
 7. **MA-Premium** `15596f01d`: K1-PRÜFER-R23 nimmt (#36 6542851742). K4 stellt keinen.
-8. **Parität systemisch** (#43 6542790386): `kv_zeilen_paritaet` meldet nach jeder Rückfall-Schreibung Abweichung (P59 A1 = P60 B1); Vorschlag: maßgeblich `kv_lese_paritaet` + `system.ausstand_*`, an Koordinator/Deploy/K1-DOMAENEN. Dazu P60 N7 für U1/KERN: `ZEILE_WARTET` gibt Entfernen-Ankündigung nicht zurück.
+8. **Parität systemisch — ENTSCHIEDEN** (Koordinator TAKT 11:52Z, #43 6542992775 Punkt 2: `kv_lese_paritaet` + `system.ausstand_*` maßgeblich, `kv_zeilen_paritaet` nur Anzeige; kommt ins KERN-Runbook von U1; P59 A1 / P60 B1 damit erledigt, sobald U1 pusht). Ursprung (#43 6542790386): `kv_zeilen_paritaet` meldet nach jeder Rückfall-Schreibung Abweichung (P59 A1 = P60 B1); Vorschlag: maßgeblich `kv_lese_paritaet` + `system.ausstand_*`, an Koordinator/Deploy/K1-DOMAENEN. Dazu P60 N7 für U1/KERN: `ZEILE_WARTET` gibt Entfernen-Ankündigung nicht zurück.
 9. **Nicht K4:** FEHLER 89 (D8 `c8db2636e`, Besitzer Deploy D8, Prüfer R18); Unterkunft-DELTA `45dce32eb` → R24; MAT3 DELTA 2/2 `817257bc5` → Deploy.
 10. **FEHLER 88** (`feat/umzug-u6-zeiten`, Los D6 = Deploy): Besitzer fehlte; gehört Deploy.
+
+**Zug:** r363.5 FERTIG auf `6da8927e0` (#43 6543031129). K1-TRAIN-8 montiert `ext/train-r363.6`, Aufnahmeschluss 14:00Z (#36 6543065357). Fertig zur Montage: F81, 84, 85, 86, 87, 88. Offen: F82 (Weg (a) vom Koordinator bestätigt, R21 prüft `cc800b999`), F83 (R21), F89 (D8, R18), F90 (KERN v2c, U1, R13).
 
 ## Bindende Auflagen ohne Hand (keine Fälle, aber vor dem Umlegen bzw. vor r363.6)
 - **U5** `b5874b4ef` (P60, #43 6542776513): GRÜN nur bei AUS; B1–B3 Runbook (B1 = Paritäts-Befund oben).
