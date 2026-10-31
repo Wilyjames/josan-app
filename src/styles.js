@@ -9085,9 +9085,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kst-neu{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
 .kst-neu .btn-ghost{min-height:44px}
 .kst-feld{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:var(--fs-sm);color:${C.slate}}
-.kst-feld>input,.kst-feld>select,.kst-feld>textarea{min-height:44px;background:${C.paper};color:${C.ink};
+.kst-feld>input,.kst-feld>select,.kst-feld>textarea,.kst-feld>.gf>input,.kst-feld>.gf>textarea{min-height:44px;background:${C.paper};color:${C.ink};
  border:1px solid ${C.line};border-radius:10px;padding:8px 10px;font-family:inherit;font-size:var(--fs-md)}
-.kst-feld>textarea{min-height:60px}
+.kst-feld>textarea,.kst-feld>.gf>textarea{min-height:60px}.kst-feld>.gf>:is(input,textarea){display:block;width:100%;box-sizing:border-box}
 .kst-fiche{border-top:1px solid ${C.line};padding-top:12px;display:flex;flex-direction:column;gap:10px}
 .kst-fiche h4{margin:0;font-size:var(--fs-lg)}
 .kst-gitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
