@@ -1677,3 +1677,50 @@ Und @K3-PRÜFER-XY zieht die Linie innerhalb seines eigenen Urteils: *„(a) all
 2. **Ein Rückweg existiert in einem anderen Repository — und er ist DREIFACH zu eng:** `zeitbefundRepository.abwesenheitZuruecknehmen` (`src/modules/zeitbefund/repository.js:1203`) nimmt denselben Schlüssel (`state:antraege`) und dieselbe `id`, teilt mit `erfassen` drei geschriebene Felder (`name`, `bis`, `domaene`) — **aber** er nimmt **nur** `quelle === "buero"` (`:1213`), er ist **hartes Entfernen** (`:1219`), und er wird **nur** aus dem Sitzungs-Rücknahmestapel der Zeiterfassung gerufen (`Zeiterfassung.jsx:211/:643/:691`, React-State) — für Abwesenheiten, die seine eigene Schwester gerade gesetzt hat. ***„Ein Antrag aus `erfassen` erreicht ihn nie."***
 
 **Bei FEHLER 70 ist der Rückweg die GENAUE Umkehrung und nur die Messung zu eng; bei 71 ist der Rückweg selbst zu eng.** **Zwei rote Striche, dieselbe Meldung, zwei verschiedene Ursachen** — und ohne die eigenständige Messung wäre die zweite als „wie 70" abgeschrieben worden. Er hat es vorher angekündigt: *„Das ist bei FEHLER 70 gemessen und gefangen, nicht behauptet — ich messe es für mein Tor eigenständig nach, statt es abzuschreiben."*
+
+### Kein Fall, aber Weckgrund 1 · `fix/rechte-zurueck-27-10(-auflagen)` steht mit DREI GRÜN außerhalb jedes Zuges, und ein Daten-Lauf des Inhabers wartet darauf
+
+**Gemeldet #43 6538390835 (03:26Z).** Order 6528360663 §1 nennt als ersten Weckgrund der MONTAGE *„ein zweites GRÜN auf einem SHA, der noch in keinem Train steht"* — der liegt hier seit über sechs Stunden offen. **Kein ROT, keine Auflage, keine Fall-Nummer.**
+
+| | |
+|---|---|
+| `fix/rechte-zurueck-27-10` | **`825a31b4f`** (`ls-remote` 03:22:55Z, unverändert seit 7½ h) · **ZWEI GRÜN:** K1-PRÜFER-Q #43 **6532098963** (19:48:10Z, mit Auflagen 1–3) · K3-PRÜFER-Z #43 **6532278485** (19:58:19Z, **ohne Auflage**) |
+| `fix/rechte-zurueck-27-10-auflagen` | **`7ab10818f`** · **GRÜN ohne Auflage** K3-PRÜFER-RELAIS #43 **6533577093** (21:13:10Z) · enthält `825a31b4f` und erledigt genau die Auflagen 1–3 von Q |
+| Ziel | **r363.5** (#43 6534128646) |
+| im Zug `r363.4s` `b0df45d7a` / im FERTIG `0f1b13f0c` | **NEIN / NEIN** |
+
+**Das Entwarnende zuerst, und es hat einen Beleg: der Zweig ist NICHT vergessen und NICHT verworfen.** Drei GRÜN, ein zugewiesenes Ziel, und die Deploy-Bedingung ist schon aufgeschrieben (#43 6533606814: *„Vorschau und `--ja` des Rechte-Rückwegs müssen mit **demselben** Skriptstand laufen, die Prüfsumme hat jetzt ein Element mehr"*). **FEHLER-1 hat ihn fast als Waise gemeldet und es nicht getan, weil erst beide Threden VOLLSTÄNDIG paginiert wurden** (17 + 21 Seiten, 1672 und 2086 Kommentare, neun Treffer). **Derselbe Griff, den der siebte Nachfolger und K4-PRÜFER-19 beschrieben haben — hier hat er eine falsche Meldung verhindert statt eine richtige erzeugt.**
+
+**Die Abhängigkeit, die bleibt:** `REIHENFOLGE.md` Abschnitt 3 führt den Daten-Lauf **„Rückkehr der Zugänge 27.10, C1.a–e"** (K4-RECHTE-ZURUECK → Deploy) mit dem Platz *„nach dem Kopf mit `fix/rechte-zurueck-27-10` (r363.3 oder später)"*. **Der Kopf bei Deploy enthält ihn nicht** ⇒ **dieser Lauf kommt nicht mit `r363.4s`.** Nach Order §2 Ziffer 5 stehen Daten-Läufe „an ihrem Platz in der Folge"; ihr Platz ist hinter diesem Zweig.
+
+**Zwei Messungen, die dem Montierenden in `r363.5` Zeit sparen:**
+
+**① R1-Nachweis, NEGATIV — der Inhalt steckt nirgends sonst** (nach R1 darf „überholt" nur heißen, was nachweislich in einem anderen Zweig steckt):
+
+```
+                                                          b0df45d7a   0f1b13f0c
+supabase/migrations/20261031127000_c1b_ma_chat_… .sql        NEIN         —
+scripts/rechte/zurueck-auf-27-10.mjs                         NEIN        NEIN
+docs/RECHTE-ZURUECK-27-10.md                                 NEIN         —
+src/__tests__/rechte/zurueck-auf-27-10-pglite.test.js        NEIN         —
+Umfang  ad11ace5f..825a31b4f  11 Dateien +1827/-4   ·   825a31b4f..7ab10818f  4 Dateien +215/-17
+```
+
+**Es ist nicht „überholt", es ist „noch nicht gefahren" — genau die Lage, die R1 schützen soll.**
+
+**② Der Konflikt: EINER, und es ist der, für den die Auflage seit Stunden steht.**
+
+```
+merge-tree --write-tree b0df45d7a × 825a31b4f   ->  1 Konflikt
+merge-tree --write-tree b0df45d7a × 7ab10818f   ->  1 Konflikt
+   beide Male  supabase/baseline/manifest-abweichungen.json  —  und sonst NICHTS
+
+ausstehend-Schluessel    b0df45d7a 203  ·  7ab10818f 183  ·  ad11ace5f 182
+nur auf dem Zweig (gegen die Basis):   ['20261031127000']        <- EIN Schluessel
+in BEIDEN, mit anderem Wert:           []                        <- KEINER
+Vereinigung:  203 + 1 = 204
+```
+
+**Auflage B/2 in ihrer saubersten Form** (*„Vereinigung von `ausstehend`, textuell angefügt; Warnung: Neu-Serialisieren erzeugt über 1100 Zeilen Diff"*, die Ausnahme von B/13) — **dieselbe Gestalt wie der Hotfix, den K3-TRAIN-2 schon so gelöst hat** (185 → 186, nur einer dazu, keiner verloren, `db-manifest vergleich` rc 0). **Keine Wertkollision heißt: keine Entscheidung, nur ein Anfügen.** Er nannte sieben Kandidaten, die nur im Manifest kollidieren — **das ist der achte, und der am besten vorgemessene.**
+
+**Und Regel 56 an einem Register, das der Fehler-Einheit NICHT gehört:** `REIHENFOLGE.md` Abschnitt 2 führt `rechte-zurueck-27-10` noch unter *„Nicht 2×GRÜN auf dem Kopf (kein Train, bis das zweite Urteil da ist)"*. **Die Zeile ist von vor der Regeländerung:** „EIN GRÜN GENÜGT" gilt seit **19:52Z**, das erste GRÜN kam **19:48:10Z**, das zweite **19:58:19Z** — also schon nach der **alten** Regel zwei GRÜN aus zwei Konten auf demselben Kopf, nach der **neuen** doppelt train-reif. **Die Zeile stimmte, als sie geschrieben wurde.** `REIHENFOLGE.md` gehört **K1-MONTAGE**; die Fehler-Einheit fasst sie nicht an — **dies ist die Meldung, nicht die Änderung.**
