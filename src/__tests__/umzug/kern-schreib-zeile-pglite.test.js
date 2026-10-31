@@ -167,8 +167,8 @@ async function frisch(karte) {
   await q("insert into public.app_state (key, value, version) values ($1, '[]', 1)", [KEY]);
   await serverKarte(karte);
 }
-async function geraet(d, karte) {
-  const ctx = { ls: new Map() };
+async function geraet(d, karte, ls = null) {   // ls : derselbe localStorage = dasselbe Gerät nach einem Neuladen
+  const ctx = { ls: ls || new Map() };
   return als.run(ctx, async () => {
     vi.resetModules();
     const B = await import("../../data/backendFlag.js");
@@ -330,15 +330,15 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     expect(wache, "der Schlüssel ist von der Listen-Wache bewacht").toBeGreaterThan(0);
     const A = await geraet(0, { "schreib_zeile.u1wache": "ein" });
     const r = await imGeraet(A, async () => {
-      await A.S.sGet(WKEY, []);
-      try { await A.S.sSet(WKEY, [{ id: "a1", t: "A" }], { entfernen: ["b1"], grund: "U1-Bank" }); return "ok"; }
+      const alt = await A.S.sGet(WKEY, []);
+      try { await A.S.sSet(WKEY, alt.filter((e) => e.id !== "b1"), { entfernen: ["b1"], grund: "U1-Bank" }); return "ok"; }
       catch (e) { return "fehler " + e.message; }
     });
     expect(r).toBe("ok");
     expect((await serverWert(WKEY)).map((e) => e.id)).toEqual(["a1"]);
     expect(mess.setAndere[WKEY] || 0, "über die Tür, nicht über den Blob").toBe(0);
     const r2 = await imGeraet(A, async () => { try { await A.S.sSet(WKEY, []); return "ok"; } catch (e) { return String(e.message); } });
-    expect(r2, "nicht angekündigt : die Wache verweigert wie heute").toMatch(/schrumpfen_verboten/);
+    expect(r2, "nicht angekündigt : verweigert (Wache, oder v2c ⑤ : leerer Wert ohne Herkunft → der heutige Weg, der nach der Tür erst neu lesen lässt)").toMatch(/schrumpfen_verboten|Kollision \(veraltet\)/);
     expect((await serverWert(WKEY)).map((e) => e.id)).toEqual(["a1"]);
   });
 
@@ -571,13 +571,127 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     await q("insert into public.app_state (key, value, version) values ($1, $2, 1)", [ZB, JSON.stringify({ "b-1": { s: 1 }, "b-2": { s: 2 } })]);
     const A = await geraet(0, karte);
     const r = await imGeraet(A, async () => {
-      await A.S.sGet(ZB, {});
-      try { await A.S.sSet(ZB, { "b-1": { s: 1 } }, { entfernen: ["b-2"] }); return "ok"; } catch (e) { return "fehler " + e.message; }
+      const alt = await A.S.sGet(ZB, {});
+      const rest = { ...alt }; delete rest["b-2"];
+      try { await A.S.sSet(ZB, rest, { entfernen: ["b-2"] }); return "ok"; } catch (e) { return "fehler " + e.message; }
     });
     expect(r).toBe("ok");
     expect(Object.keys(await serverWert(ZB))).toEqual(["b-1"]);
     expect(mess.setAndere[ZB] || 0).toBe(0);
     const r2 = await imGeraet(A, async () => { try { await A.S.sSet(ZB, {}); return "ok"; } catch (e) { return String(e.message); } });
-    expect(r2).toMatch(/schrumpfen_verboten/);
+    expect(r2).toMatch(/schrumpfen_verboten|Kollision \(veraltet\)/);
+    expect(Object.keys(await serverWert(ZB)), "nichts entfernt").toEqual(["b-1"]);
+  });
+
+  // ---------------- KERN v2c (Deploy-Review KERN v2 ②③④, U3-Review wartBasis) ----------------
+  it("(w) ③ wartBasis : Kollision beim Nachsenden verwirft die Basis — kein endloses Kollidieren, auch nicht nach Neuladen ; die fremde Änderung bleibt", async () => {
+    await frisch(KARTE_EIN);
+    await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify([{ id: "w-1", t: "alt" }, { id: "w-2", t: "bleibt" }])]);
+    const [A, B] = [await geraet(0, KARTE_EIN), await geraet(1, KARTE_EIN)];
+    netzAus = true;
+    await imGeraet(A, async () => { const alt = await A.S.sGet(KEY, []); await A.S.sSet(KEY, alt.map((e) => (e.id === "w-1" ? { ...e, t: "A offline" } : e))); });
+    netzAus = false;
+    await imGeraet(B, async () => { const alt = await B.S.sGet(KEY, []); await B.S.sSet(KEY, alt.map((e) => (e.id === "w-1" ? { ...e, t: "B online" } : e))); });
+    const konflikte = () => antworten.filter((x) => x && x.grund === "konflikt").length;
+    await imGeraet(A, () => A.S.ausstandSenden());
+    const k1 = konflikte(), rpc1 = mess.rpc;
+    expect(k1, "das Nachsenden erkennt die Kollision").toBe(1);
+    await imGeraet(A, () => A.S.ausstandSenden());
+    await imGeraet(A, () => A.S.ausstandSenden());
+    const A2 = await geraet(0, KARTE_EIN, A.ctx.ls);   // dasselbe Gerät, neu geladen
+    await imGeraet(A2, () => A2.S.ausstandSenden());
+    console.log("[U1-KERN] (w) " + JSON.stringify({ k1, rpc1, rpc: mess.rpc, konflikte: konflikte(), wert: await serverWert(), schlange: imGeraet(A2, () => A2.S.ausstehendeSchreibungen().filter((x) => (x.key || x) === KEY)) }));
+    expect(konflikte(), "keine weitere Kollision gegen die alte Basis").toBe(1);
+    expect(mess.rpc, "die Tür wird für diese Attente nicht mehr gerufen").toBe(rpc1);
+    expect((await serverWert())[0].t, "die fremde Änderung ist nicht still überschrieben").toBe("B online");
+  });
+
+  it("(x) ② offline angekündigte Entfernung (Listen-Wache) geht beim Nachsenden mit p_entfernen", async () => {
+    const karte = { "schreib_zeile.u1wache": "ein" };
+    await frisch(karte);
+    await q("set session_replication_role = replica");   // Bank-Zurücksetzen an der Listen-Wache vorbei (nur die Vorbereitung)
+    await q("delete from public.app_state where key = $1", [WKEY]);
+    await q("set session_replication_role = origin");
+    await q("delete from public.kv_zeilen where schluessel = $1", [WKEY]);
+    await q("insert into public.app_state (key, value, version) values ($1, $2, 1)", [WKEY, JSON.stringify([{ id: "a1", t: "A" }, { id: "b1", t: "B" }])]);
+    const A = await geraet(0, karte);
+    await imGeraet(A, async () => {
+      const alt = await A.S.sGet(WKEY, []);
+      netzAus = true;
+      await A.S.sSet(WKEY, alt.filter((e) => e.id !== "b1"), { entfernen: ["b1"], grund: "U1-Bank" });
+      netzAus = false;
+      await A.S.ausstandSenden();
+    });
+    const schlange = imGeraet(A, () => A.S.ausstehendeSchreibungen().filter((x) => (x.key || x) === WKEY).length);
+    console.log("[U1-KERN] (x) " + JSON.stringify({ wert: await serverWert(WKEY), schlange, letzte: antworten[antworten.length - 1] }));
+    expect((await serverWert(WKEY)).map((e) => e.id)).toEqual(["a1"]);
+    expect(schlange, "die Schlange ist leer (kein endloses schrumpfen_verboten)").toBe(0);
+    expect(mess.setAndere[WKEY] || 0, "über die Tür").toBe(0);
+  });
+
+  it("(y) ④ K2 : eine veraltete Antwort nach der Tür-Schreibung nimmt ihre Version nicht — der folgende Blob läuft nie auf der alten Version", async () => {
+    await frisch(KARTE_EIN);
+    const A = await geraet(0, KARTE_EIN);
+    const r = await imGeraet(A, async () => {
+      const alt = await A.S.sGet(KEY, []);
+      getVeraltet = 60;
+      const lesung = A.S.sGet(KEY, []);
+      await schlafen(5);
+      await A.S.sSet(KEY, [...alt, { id: "y-1" }]);   // Tür
+      await lesung;                                    // die alte Antwort (Version von VORHER) kommt danach
+      A.B._readFromFuerBank(KARTE_AUS);                // Schalter AUS : der nächste Wert geht als Blob
+      try { await A.S.sSet(KEY, [{ id: "y-1" }, { id: "y-2" }]); return "ok"; } catch (e) { return "kollision " + !!e.kollision; }
+    });
+    console.log("[U1-KERN] (y) " + JSON.stringify({ r, mess, wert: await serverWert() }));
+    expect(mess.kollisionFamilie, "kein Blob auf der veralteten Version zum Server").toBe(0);
+    expect((await serverWert()).map((e) => e.id)).toEqual(["y-1"]);
+  });
+
+  it("(z) ⑤ D7-Review : Gesamtwert aus einem ÄLTEREN React-Stand (v1), dazwischen fremde Zeile x (v2) und eine neuere Lesung → x bleibt", async () => {
+    await frisch(KARTE_EIN);
+    await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify([{ id: "z-x", t: "alt" }, { id: "z-w", t: "w" }])]);
+    const [A, B] = [await geraet(0, KARTE_EIN), await geraet(1, KARTE_EIN)];
+    const reactStand = await imGeraet(A, () => A.S.sGet(KEY, []));          // v1 in den React-State
+    await imGeraet(B, async () => { const alt = await B.S.sGet(KEY, []); await B.S.sSet(KEY, alt.map((e) => (e.id === "z-x" ? { ...e, t: "B" } : e))); });   // v2
+    await imGeraet(A, () => A.S.sGet(KEY, []));                              // eine neuere Lesung (anderer Bildschirm) : der « zuletzt gelesene » Stand ist v2
+    const r = await imGeraet(A, async () => { try { await A.S.sSet(KEY, [...reactStand, { id: "z-y", t: "neu" }]); return "ok"; } catch (e) { return "kollision " + !!e.kollision + " " + e.message; } });   // wie setLohn([...lohn, neu])
+    const wert = await serverWert();
+    console.log("[U1-KERN] (z) " + JSON.stringify({ r, wert, mess }));
+    const x = wert.find((e) => e.id === "z-x");
+    expect(x && x.t, "die fremde Zeile x bleibt (nie still zurückgesetzt)").toBe("B");
+    if (r === "ok") expect(wert.map((e) => e.id).sort()).toEqual(["z-w", "z-x", "z-y"]);
+    else expect(r).toMatch(/^kollision true/);
+    expect(mess.setFamilie, "über die Tür").toBe(0);
+    // Ganz neu gebaute Werte (keine Herkunft erkennbar) gehen NIE als Zeilen-Diff gegen « zuletzt gelesen »
+    const rpcVor = mess.rpc;
+    const geklont = JSON.parse(JSON.stringify(await imGeraet(A, () => A.S.sGet(KEY, []))));
+    await imGeraet(A, async () => { try { await A.S.sSet(KEY, [...geklont, { id: "z-k" }]); } catch { /* der heutige Weg darf kollidieren */ } });
+    expect(mess.rpc, "ohne erkennbare Basis : nicht die Tür").toBe(rpcVor);
+  });
+
+  it("(b5) Deploy B5 + U2 : schreibt ein Auslöser um (Tür meldet `basis`), ist der GESPEICHERTE Text die nächste Basis — auch für die wartende Geste dahinter", async () => {
+    await frisch(KARTE_EIN);
+    const BK = "state:u1b5";
+    await q("delete from public.app_state where key = $1", [BK]);
+    await q("insert into public.app_state (key, value, version) values ($1, '[]', 1)", [BK]);
+    const A = await geraet(0, KARTE_EIN);
+    const basen = [];
+    await imGeraet(A, async () => {
+      A.S.zeilenTuerSetzen({ domaene: "u1b5", passt: (k) => k === BK, an: () => true, nachsenden: () => A.S.ZEILE_BLOB,
+        schreiben: async (k, wert, basis) => {
+          basen.push(JSON.stringify(basis));
+          const gespeichert = JSON.stringify(wert.map((e) => ({ ...e, geprueft: true })));   // der « Auslöser » schreibt um
+          await q("update public.app_state set value = $2, version = version + 1 where key = $1", [k, gespeichert]);
+          return { ok: true, basis: gespeichert };
+        } });
+      const v0 = await A.S.sGet(BK, []);
+      const v1 = [...v0, { id: "b5-1" }];
+      const p1 = A.S.sSet(BK, v1);
+      const p2 = A.S.sSet(BK, [...v1, { id: "b5-2" }]);   // wartet hinter p1 (K3)
+      await Promise.all([p1, p2]);
+    });
+    console.log("[U1-KERN] (b5) " + JSON.stringify({ basen, wert: await serverWert(BK) }));
+    expect(basen[0]).toBe("[]");
+    expect(basen[1], "die wartende Geste rechnet gegen den gespeicherten Text").toBe(JSON.stringify([{ id: "b5-1", geprueft: true }]));
   });
 });

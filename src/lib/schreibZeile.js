@@ -92,7 +92,7 @@ export function zeilenDomaeneAnmelden({ domaene, re, teile }) {
       if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
       let wert, basis;
       try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
-      return zeileSchreiben(key, wert, basis, spec, null);
+      return zeileSchreiben(key, wert, basis, spec, eintrag.entfernen || null);   // v2c ② : l'annonce attend AVEC la valeur (Listen-Wache)
     },
   });
 }
