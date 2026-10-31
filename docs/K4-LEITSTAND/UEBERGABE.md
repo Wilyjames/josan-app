@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **14:23Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **14:27Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -27,7 +27,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 | `session_01UVC4Sv1UsMnemTdddCLXrd` | FEHLER-1t | Fehler-Einheit, Register `docs/montage` (`95 ok`), offen 90, 92, 95; Vorgänger-Übergabe #43 6544432927 | gestartet 14:09Z | Übergabe ~15:15Z → Nachfolger „FEHLER-1u“ aus `prompts/fehler1t-prompt.txt` |
 | `session_01UVC4Sswj6tqdwtARHsTRmn` | K4-PRÜFER-63 | LN-Auflage DELTA `61862a719` (#36 6542741424); Anspruch vom Leitstand vorab gepostet (#36 6542749311) | R20 hat um 11:32Z schon GRÜN (#43 6542819610); P63 schließt kurz ab (Anweisung 11:35Z) | FERTIG → archivieren |
 
-**Geplante Runde:** 13:55Z (Erinnerung in der K4-Sitzung). Übergabe-Takt alle 10 min. Monitor-Skript: `prompts/mon.sh`.
+**Geplante Runde:** 14:57Z (Erinnerung in der K4-Sitzung). Übergabe-Takt alle 10 min. Monitor-Skript: `prompts/mon.sh`.
 
 ## Offen, was K4 zugesagt hat
 1. **Material-AR `4cd792378` (FEHLER 87) und Kraftstoff-AR `adea2b1dc` (FEHLER 86):** Prüfer ist **K1-PRÜFER-R20** (beide). K4 stellt keinen mehr.
