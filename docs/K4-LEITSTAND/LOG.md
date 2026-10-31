@@ -456,3 +456,6 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 14:30Z FEHLER-1t gesichert: Register e88468342 (98 ok), STATUS #43 6544700328. Offen 90, 92, 95, 96, 97, 98 (97 Delta in ae7d02977 → R37; 98 GRÜN R36, Montage fehlt). Zugkopf b8d8d3f9a.
 - 14:33:16Z F99 eröffnet (#43 6544744742, P60 N7 = K4-N1-BAU-Befund, Besitzer U1). K4-N1-BAU: kein Produktivcode, zwei Klauseln als it.fails mit Verweis F99; Post #43.
 - 14:38Z K4-N1-BAU push geprüft: 1a65520a9 (14:30, ohne wip). Register 8c173611d (99 ok). F96 DELTA f13645462 (Deploy).
+- 14:45:22Z F99-Fix liegt schon in KERN cde5db1a2 / ae7d02977 → it.fails würden im Zug rot. K4-N1-BAU: Merge-Messung + Zweig fix/fehler89-n1-nach-kern, Montage-Regel auf #43.
+- 14:47Z K4-N1-BAU DELTA F95 #43 6544905634 @ 1a65520a9, Prüfer R31. Meine Nachricht zur Merge-Messung mit ae7d02977 folgt als Nachtrag.
+- 14:50Z K4-N1-BAU DELTA bestätigt per Nachricht (20 grün + 2 it.fails, 3 Mutationen rot). Wartet auf R31; Merge-Messung mit ae7d02977 angefordert.
