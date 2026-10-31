@@ -3188,7 +3188,7 @@
    "herkunft": "K7 woche3",
    "modul": "stammdaten",
    "tor": "stammdaten.neuerMitarbeiterMitSpur",
-   "torOrt": "src/modules/verwaltung/mitarbeiterAnlegen.js:23",
+   "torOrt": "src/modules/verwaltung/mitarbeiterAnlegen.js",
    "eingabe": {
     "maId": "m16",
     "name": "Nadia Schäfer",
@@ -3272,7 +3272,7 @@
    ],
    "banc": {
     "spielbar": true,
-    "hinweis": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③) : la porte existe : src/modules/verwaltung/mitarbeiterAnlegen.js exporte la même anlage que « + Mitarbeiter » (App.jsx l'appelle), sous une clef FIXE (maId m16). Motif d'avant, gardé : porte inexistante : fermeture locale d'App.jsx, exportee nulle part. Mesure du 13.10 : neuerMitarbeiterMitSpur est declare const a src/legacy/App.jsx:18229 et n apparait qu a :18223 (son seul appelant) et dans un commentaire ; aucun export, aucun module ne peut l appeler, donc aucun banc ne joue ce geste par une porte. L acte persiste pourtant (la fiche est ecrite), c est le cas (2) du registre TORE-AUSSER-REGISTER.json : la porte reste a creer. Ce geste se joue a l ECRAN seulement."
+    "hinweis": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③) : la porte existe — src/modules/verwaltung/mitarbeiterAnlegen.js exporte la même anlage que « + Mitarbeiter » (App.jsx l'appelle), sous une clef FIXE (maId m16). Motif d'avant, gardé : porte inexistante : fermeture locale d'App.jsx, exportee nulle part. Mesure du 13.10 : neuerMitarbeiterMitSpur est declare const a src/legacy/App.jsx:18229 et n apparait qu a :18223 (son seul appelant) et dans un commentaire ; aucun export, aucun module ne peut l appeler, donc aucun banc ne joue ce geste par une porte. L acte persiste pourtant (la fiche est ecrite), c est le cas (2) du registre TORE-AUSSER-REGISTER.json : la porte reste a creer. Ce geste se joue a l ECRAN seulement."
    },
    "ecran": {
     "spielbar": true
@@ -3293,7 +3293,7 @@
      "verwaltung-stamm-nouveau-mitarbeiter"
     ]
    },
-   "torHinweis": "torOrt montre l ECRIVAIN REEL, selon la regle du registre signe le 12.10 (TORE-AUSSER-REGISTER.json, namen_signiert : stammdaten.neuerMitarbeiterMitSpur a pour schreiber App.mutiereStammdaten) : App.jsx:2416 porte bien mutiereStammdaten, et c est ce que la regle demande. La fermeture locale, elle, est a App.jsx:18229. 31.10.2026 (K1-M16-BAU) : la fermeture d'App.jsx délègue désormais à mitarbeiterAnlegen.js ; c'est ce fichier que torOrt nomme pour le banc. 31.10.2026 (K1-BAU-BANK6, r363.5) : torOrt porte sa ligne (fichier:ligne, la forme que lit torort.mjs) ; la ligne 23 du module nomme l'écrivain signé mutiereStammdaten (même chemin d'écriture, stammdatenSchreiben)."
+   "torHinweis": "torOrt montre l ECRIVAIN REEL, selon la regle du registre signe le 12.10 (TORE-AUSSER-REGISTER.json, namen_signiert : stammdaten.neuerMitarbeiterMitSpur a pour schreiber App.mutiereStammdaten) : App.jsx:2416 porte bien mutiereStammdaten, et c est ce que la regle demande. La fermeture locale, elle, est a App.jsx:18229. — 31.10.2026 (K1-M16-BAU) : la fermeture d'App.jsx délègue désormais à mitarbeiterAnlegen.js ; c'est ce fichier que torOrt nomme pour le banc."
   },
   {
    "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",

@@ -176,13 +176,8 @@ describe("LAUF 4 · M16 · ④ la racine se joue au banc", () => {
     expect(g.banc.hinweis).toMatch(/porte inexistante/);   // le motif d'avant est gardé
     expect(g.eingabe.maId).toBe("m16");
     expect(g.eingabe.name).toBe("Nadia Schäfer");
-    // 31.10.2026 · K1-BAU-BANK6 (r363.5) : torOrt porte sa ligne (« fichier:ligne »,
-    // la forme que woche3 ⑨ et torort.mjs lisent) ; le FICHIER reste le module,
-    // et la porte se résout par le même chemin que le spieler (ortDatei).
-    expect(g.torOrt).toMatch(new RegExp("^" + TUER.replace(/[.]/g, "\\.") + ":\\d+$"));
-    const { ortDatei } = await import("../../../scripts/v10/lauf4/banc/spieler.mjs");
-    expect(ortDatei(g.torOrt)).toBe(TUER);
-    const tor = await torAufloesen(g.tor, { torDatei: ortDatei(g.torOrt) });
+    expect(g.torOrt).toBe(TUER);
+    const tor = await torAufloesen(g.tor, { torDatei: TUER });
     expect(tor.datei).toBe(TUER);
     expect(typeof tor.fn).toBe("function");
   });
