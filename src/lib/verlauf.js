@@ -1550,29 +1550,58 @@ async function kvMitTabelle(kvLesen, tabelleLesenP) {
 //  Zeilen an `verlauf_anhaengen` (idempotent über die id, ein anderer Inhalt
 //  unter derselben id = Konflikt, abgelegt, nichts verworfen) ; ein Zähler,
 //  eine leere Liste (Reset), ein Eintrag ohne id : der Server hält den KV
-//  (trg_u1_eventlog_kv_nachziehen, trg_39) — nichts wird gelöscht, nichts
+//  (trg_u1_eventlog_kv_satz, 20261031160300) — nichts wird gelöscht, nichts
 //  geht verloren, die Tabelle ist die Quelle. Netz weg : die Schlange.
 // ============================================================
 const eventlogSchluessel = (k) => { const s = String(k || ""); return s === EVENTLOG_KEY || s.startsWith("state:eventlog_"); };
-async function eventlogZurTuer(wert, { warten = false } = {}) {
-  const liste = (Array.isArray(wert) ? wert : []).filter((e) => e && typeof e === "object" && e.id != null && e.aktion);
+// v2 (Deploy-Review ⑤) : ce que la porte refuserait (verlauf_anhaengen) est SAUTÉ et COMPTÉ, jamais
+// le lot entier ; une entrée plus vieille que 34 jours (restauration, sauvegarde) part MARQUÉE
+// `wiederhergestellt` (le serveur garde son ts d'origine dans la copie) ; ce qui n'est pas une liste
+// est dit (`ignoriert`), pas avalé.
+const EINTRAG_ID = /^[A-Za-z0-9_-]{4,64}$/, EINTRAG_AKTION = /^[A-Za-z0-9_.:-]{1,120}$/;
+const textLaenge = (x) => (x == null ? 0 : typeof x === "string" ? x.length : JSON.stringify(x).length);
+export function eventlogEintragGueltig(e) {
+  if (!e || typeof e !== "object" || Array.isArray(e)) return false;
+  if (typeof e.id !== "string" || !EINTRAG_ID.test(e.id)) return false;
+  if (typeof e.aktion !== "string" || !EINTRAG_AKTION.test(e.aktion)) return false;
+  if (textLaenge(e.ref) > 500 || textLaenge(e.vorher) > 4000 || textLaenge(e.nachher) > 4000 || textLaenge(e.grund) > 4000) return false;
+  try { if (new TextEncoder().encode(JSON.stringify(e.details ?? null)).length > 65536) return false; } catch { return false; }
+  return true;
+}
+const RUECKSPIEL_TAGE = 34;
+async function eventlogZurTuer(key, wert, { warten = false } = {}) {
+  if (!Array.isArray(wert)) {
+    if (!/_stand$/.test(String(key))) console.warn("[verlauf] Tür eventlog : kein Eintrags-Liste für", key, "— nichts gesendet, der Server hält den KV");
+    return { ok: true, tuer: "verlauf_anhaengen", neu: 0, bereits: 0, konflikt: 0, ungueltig: 0, ignoriert: /_stand$/.test(String(key)) ? "zaehler" : "kein_liste" };
+  }
+  const grenze = Date.now() - RUECKSPIEL_TAGE * 86400000;
+  const gueltig = [], ungueltig = [];
+  for (const e of wert) {
+    if (!eventlogEintragGueltig(e)) { ungueltig.push(e && e.id); continue; }
+    const t = Date.parse(e.ts);
+    gueltig.push(Number.isFinite(t) && t < grenze ? { ...e, wiederhergestellt: true } : e);
+  }
+  if (ungueltig.length) console.warn("[verlauf] Tür eventlog : " + ungueltig.length + " ungültige(r) Eintrag/Einträge übersprungen (" + key + ")", ungueltig.slice(0, 5));
   let neu = 0, bereits = 0, konflikt = 0;
   try {
-    for (let i = 0; i < liste.length; i += 50) {
-      const r = await tabelleAnhaengen(liste.slice(i, i + 50));
+    for (let i = 0; i < gueltig.length;) {
+      let n = Math.min(50, gueltig.length - i);
+      while (n > 1 && JSON.stringify(gueltig.slice(i, i + n)).length > 480000) n = Math.ceil(n / 2);   // ≤ 512 Ko par appel
+      const r = await tabelleAnhaengen(gueltig.slice(i, i + n));
       neu += Number(r && r.neu) || 0; bereits += Number(r && r.bereits) || 0; konflikt += Number(r && r.konflikt) || 0;
+      i += n;
     }
   } catch (e) {
     if (warten && netzFehler((e && e.cause) || e)) return ZEILE_WARTET;
     throw e;
   }
   if (neu) { try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ } }
-  return { ok: true, tuer: "verlauf_anhaengen", neu, bereits, konflikt };
+  return { ok: true, tuer: "verlauf_anhaengen", neu, bereits, konflikt, ungueltig: ungueltig.length };
 }
 zeilenTuerSetzen({
   domaene: "eventlog",
   passt: eventlogSchluessel,
   an: verlaufZeileSchreiben,
-  schreiben: (key, wert) => eventlogZurTuer(wert, { warten: true }),
-  nachsenden: (key, json) => { let w = null; try { w = JSON.parse(json); } catch { /* illisible : rien à envoyer */ } return eventlogZurTuer(w); },
+  schreiben: (key, wert) => eventlogZurTuer(key, wert, { warten: true }),
+  nachsenden: (key, json) => { let w = null; try { w = JSON.parse(json); } catch { /* illisible : rien à envoyer */ } return eventlogZurTuer(key, w); },
 });
