@@ -389,9 +389,10 @@ function ausstandWert(key){
 // ============================================================
 /** La version à retenir après une lecture, et si elle apprend quelque chose.
  *  `losAm` : l'instant où la lecture est PARTIE (n°283, même doctrine). */
-function versionAusLesung(key,r,losAm){
+function versionAusLesung(key,r,losAm,losZ){
   const neu={da:!!r,v:r&&r.version!=null?r.version:null};
   const alt=versionen.get(key);
+  if(zeileVeraltet(key,losZ))return{stand:alt||null,frisch:false};   // K1-UMZUG-U1 v2c ④ (K2) : partie AVANT notre ligne écrite — elle ne rend rien frais (n°460 ②), sa version n'est pas prise
   if(!alt)return{stand:neu,frisch:true};            // rien de connu : la lecture fait foi
   if(!neu.da)return{stand:neu,frisch:true};         // la ligne a disparu : c'est un fait
   // Sans numéro des deux côtés, rien à comparer : on s'en remet à la garde du
@@ -444,13 +445,13 @@ function gleichGeschrieben(key,json,ent,teil){
 export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlastenEntfernen();werteKontoAngleichen();const gen=kontoGen;
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){
-    if(VERSIONS_GEPRUEFT.has(key)){const g=await gleicheVersion(key);if(g!==undefined)return withFallback(g,fb);}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
-    const losAm=Date.now();   // n°460 ② — l'instant où CETTE lecture est partie
+    if(VERSIONS_GEPRUEFT.has(key)){const g=await gleicheVersion(key);if(g!==undefined)return zeileHerkunft(key,withFallback(g,fb));}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
+    const losAm=Date.now(),losZ=zeileUhr();   // n°460 ② — l'instant où CETTE lecture est partie (losZ : le même en ordre strict, pour la porte de la ligne)
     try{const r=await mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key);if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
       sitzungWiederDa();leseFehlerFrei(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
-      const {stand,frisch}=versionAusLesung(key,r,losAm);
-      versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
-      spiegelStandMerken(key,stand);   // S50 : le miroir est daté
+      const {stand,frisch}=versionAusLesung(key,r,losAm,losZ);
+      if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
+      if(stand)spiegelStandMerken(key,stand);   // S50 : le miroir est daté
       // n°428 : l'état est frais, l'écriture rouvre. n°460 ② : une réponse
       // que l'on vient d'écarter comme périmée ne déclare RIEN de frais —
       // elle porte l'état d'avant notre propre écriture.
@@ -463,8 +464,8 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // Le rejeu la remettrait quelques secondes plus tard ; entre les deux,
       // on aurait montré à quelqu'un que sa saisie n'existe pas.
       const wartend=ausstandWert(key);
-      if(wartend!=null)return withFallback(JSON.parse(wartend),fb);
-      if(r&&r.value!=null){spiegelGelesen(key,r.value);versionWertMerken(key,r,stand);if(frisch)zeileGelesen(key,r.value,losAm);return withFallback(JSON.parse(r.value),fb);}
+      if(wartend!=null)return zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);
+      if(r&&r.value!=null){spiegelGelesen(key,r.value);versionWertMerken(key,r,stand);if(frisch){zeileGelesen(key,r.value,losZ);zeileBeobachtet(key,r.value,false);}zeileTextV(key,r.value,r.version);return zeileHerkunft(key,withFallback(JSON.parse(r.value),fb),r.value,losZ);}
       geprueftWerte.delete(key);return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant
     }catch(e){ // hors ligne / réseau : dernier état connu
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
@@ -479,8 +480,8 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // mis a part — changeait le magasin en memoire sans jamais ecrire, donc
       // sans version, sans file d'attente et sans trace. Et il ne passait pas
       // non plus par `withFallback`.
-      if(MEM[key]!=null){if(SCHRUMPF_SCHLUESSEL.test(key)||(zuletztBekannt.has(key)&&memVersion.get(key)!==zuletztBekannt.get(key).v))memUnsicher.add(key);return withFallback(repliKopie(MEM[key]),fb);}   // EXT-19 (3.5.2) : la liste de l'onglet n'est pas celle de la version garée
-      return spiegelLesen(key,fb);}}
+      if(MEM[key]!=null){if(SCHRUMPF_SCHLUESSEL.test(key)||(zuletztBekannt.has(key)&&memVersion.get(key)!==zuletztBekannt.get(key).v))memUnsicher.add(key);return zeileHerkunft(key,withFallback(repliKopie(MEM[key]),fb));}   // EXT-19 (3.5.2) : la liste de l'onglet n'est pas celle de la version garée
+      return zeileHerkunft(key,spiegelLesen(key,fb));}}
   try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return MEM[key]??repliKopie(fb);}}
 // ============================================================
 //  26.10.2026 · PERF WP3 — LIRE PLUSIEURS CLEFS NOMMÉES D'UN COUP.
@@ -514,17 +515,17 @@ export async function sGetViele(rohKeys,fb){
   for(let i=0;i<liste.length;i+=max){
     const teil=liste.slice(i,i+max);
     const echt=teil.map(echteKey);
-    const losAm=Date.now();
+    const losAm=Date.now(),losZ=zeileUhr();
     let r;
     try{r=await mitLeseFrist((signal)=>window.storage.getViele(echt,{signal}),echt[0]+"…");if(gen!==kontoGen||kontoJetzt()!==werteKonto){await einzeln(teil);continue;}sitzungWiederDa();}
     catch(e){if(istSitzungTot(e))sitzungTotMelden();await einzeln(teil);continue;}
     teil.forEach((k,j)=>{const key=echt[j];const z=(r&&r[key])||null;
-      const {stand,frisch}=versionAusLesung(key,z,losAm);
-      versionen.set(key,stand);spiegelStandMerken(key,stand);
+      const {stand,frisch}=versionAusLesung(key,z,losAm,losZ);
+      if(stand){versionen.set(key,stand);spiegelStandMerken(key,stand);}
       if(frisch)nachKollision.delete(key);
       const wartend=ausstandWert(key);
-      if(wartend!=null){aus[k]=withFallback(JSON.parse(wartend),fb);return;}
-      if(z&&z.value!=null){spiegelGelesen(key,z.value);versionWertMerken(key,z,stand);if(frisch)zeileGelesen(key,z.value,losAm);aus[k]=withFallback(JSON.parse(z.value),fb);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
+      if(wartend!=null){aus[k]=zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);return;}
+      if(z&&z.value!=null){spiegelGelesen(key,z.value);versionWertMerken(key,z,stand);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
       geprueftWerte.delete(key);aus[k]=repliKopie(fb);});
   }}}export async function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return null;try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
 // ============================================================
@@ -766,14 +767,14 @@ function seriellSchreiben(key,fn){
   return lauf;
 }
 
-export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKontoAngleichen();const kGen=kontoGen;const tuer=zeilenTuerZu(key);const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // K1-UMZUG-U1 KERN v2 (K3) : la porte de la ligne passe DANS la file de la clé, après le dépôt (plus bas) ; les retraits annoncés vont avec elle (⑦)
+export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKontoAngleichen();const kGen=kontoGen;const tuer=zeilenTuerZu(key);const zb=tuer?zeileErzeugungsBasis(key,val):null;if(zb&&typeof zb==="object"){const k=new Error("Kollision (mehrdeutig): "+key+" — Eintrag "+zb.mehrdeutig+" wurde gerade von jemand anderem geändert, nichts wurde überschrieben");k.kollision=true;k.mehrdeutig=zb.mehrdeutig;k.zeilenKonflikt={teil:"",id:zb.mehrdeutig};throw k;}const zp=tuer?zeilePruefenListe(key,teil):null;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // K1-UMZUG-U1 KERN v2 (K3) : la porte de la ligne passe DANS la file de la clé, après le dépôt (plus bas) ; les retraits annoncés vont avec elle (⑦)
      // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière) · 3.5.4 (Listen-Wache) `ent` : les entrées que CETTE écriture retire, annoncées (`teil.entfernen` ou `entfernenAnkuendigen`) — elles partent par la geste app_state_setzen_mit_entfernen
   // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
   // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
   // qu'une vraie collision. (Avant `MEM` et avant l'horodatage : ce refus ne
   // doit ni figer le miroir sur une valeur qui n'existe nulle part, ni
   // retarder la relecture qui lèvera la garde.)
-  if(!tuer&&!DEMO&&istTeamModus()&&nachKollision.has(key)&&!versionen.has(key)){   // KERN v2 : sous la porte, le CAS est celui de la LIGNE (n°460 rejuge plus bas si elle passe la main)
+  if(!tuer)if(!DEMO&&istTeamModus()&&nachKollision.has(key)&&!versionen.has(key)){   // KERN v2 : sous la porte, le CAS est celui de la LIGNE (n°460 rejuge plus bas si elle passe la main)
     
     // 02.09.2026, agents — « hors ligne après une collision, la saisie n'entre
     // pas dans la file : elle disparaît ». Le banc que la source déclarait non
@@ -797,7 +798,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKont
   if(istTeamModus()){
     const json=JSON.stringify(val);
     if(gleichGeschrieben(key,json,ent,teil))return;   // EGRESS-WEITERE (29.10.2026) : `state:verwaltung` réécrit à l'identique → rien ne part, la version ne bouge pas, personne ne relit
-    const fbAlt=ficheBasisVorher(key);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher);if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
+    const fbAlt=ficheBasisVorher(key);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key,zb,zp);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp);if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
        // EXT-31 P06 : déposé en IndexedDB avant le réseau. SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
@@ -813,7 +814,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKont
       // dans le même onglet passent sans relire.
       const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}if(!fremdKonto&&!ent&&teil&&teil.dok&&r&&r.teil===true)ficheMelden(key,teil.dok,vorV,r);   // K4-WELLE (Köpfe-Delta)
       if(!fremdKonto)spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
-      if(!fremdKonto)spiegel(key,json);ausstandErledigt(key,json);if(!fremdKonto)zeileBlobGeschrieben(key,json);if(!fremdKonto&&r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
+      if(!fremdKonto)spiegel(key,json);ausstandErledigt(key,json);if(!fremdKonto){zeileBlobGeschrieben(key,json);zeileTextV(key,json,r&&r.version);zeileHerkunft(key,val,json,zeileUhr());zeileBeobachtet(key,json,true);}if(!fremdKonto&&r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
     catch(e){
       // COLLISION ≠ hors ligne. Quelqu'un a écrit entre notre lecture et notre
       // écriture : surtout ne pas mettre en file (on réécrirait l'état périmé).
@@ -1473,12 +1474,12 @@ async function ausstandSendenIntern(){
     // cas où il n'a pas pu (disque plein) ou ne sait pas qui est là (personne
     // n'est connecté). Elles restent entières et repartiront pour LEUR compte.
     if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}
-    if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(!netzFehler)netzFehler=f;continue;}}   // K1-UMZUG-U1 KERN : ce qui attend part par la porte de la ligne (fin du fichier)
+    // K1-UMZUG-U1 KERN v2c (Review ③) : la porte de la ligne est PLUS BAS — derrière teilWartet, HALTEGRUENDE et quittungErledigt
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
     if(o[key]&&teilWartet(o[key]))continue;if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
-    try{if(await quittungErledigt(key,o[key])){gesendet++;continue;}   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même (fin du fichier)
+    try{if(await quittungErledigt(key,o[key])){gesendet++;continue;}if(zeilenTuerZu(key)){try{if(await seriellSchreiben(key,()=>zeilenTuerNachsenden(key,ausstandLesen()[key]))){gesendet++;continue;}}catch(f){if(f&&f.kollision){zeileBasisVerwerfen(key);ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=f;continue;}}   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même · K1-UMZUG-U1 KERN : ce qui attend part ensuite par la porte de la ligne ; collision = la base d'attente tombe, l'entrée est retenue (v2c ③, fin du fichier)
       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
       // `true` ne satisfaisait ni `erwartung.v != null` ni `erwartung.da`
       // (supabase.js l.113) : l'envoi retombait sur l'`upsert` INCONDITIONNEL
@@ -2744,21 +2745,56 @@ function zeileEigen(key){try{return typeof window.storage.alsTeilGelesen==="func
 function zeilenTuerAngemeldet(key){for(const t of ZEILEN_TUEREN){try{if(t.passt(key))return t;}catch{/* */}}return null;}
 function zeilenTuerFuer(key){if(DEMO||!istTeamModus())return null;zeileKontoPruefen();if(zeileEigen(key))return null;for(const t of ZEILEN_TUEREN){try{if(t.passt(key)&&t.an())return t;}catch{/* porte fermée = chemin d'aujourd'hui */}}return null;}
 function zeilenTuerZu(key){return ZEILEN_TUEREN.length>0&&!!zeilenTuerFuer(key);}
-const ZEILE_STAND=new Map(),ZEILE_NACH=new Set();function zeileGelesen(key,json,losAm){try{if(!ZEILEN_TUEREN.length||DEMO||!istTeamModus())return;zeileKontoPruefen();if(losAm!=null&&ZEILE_ZEIT.has(key)&&losAm<=ZEILE_ZEIT.get(key))return;   /* K2 : une lecture partie AVANT notre dernière ligne écrite ne dit rien de la base */if(zeileEigen(key)||!zeilenTuerAngemeldet(key))return;if(ZEILE_NACH.has(key)){ZEILE_NACH.delete(key);nachKollision.delete(key);}ZEILE_STAND.set(key,json);}catch{/* témoin */}}   // v2c ① : toute lecture fraîche d'une clé ANNONCÉE (porte ouverte ou non) — un interrupteur posé en cours de session part de la lecture d'où vient la valeur
-function zeileBlobGeschrieben(key,json){try{if(!ZEILEN_TUEREN.length)return;zeileKontoPruefen();if(zeileEigen(key)||!zeilenTuerAngemeldet(key))return;ZEILE_STAND.set(key,json);ZEILE_ZEIT.set(key,Date.now());}catch{/* témoin */}}   // v2c : le blob écrit EST la base suivante   // v2 (D9 c) : une lecture serveur après la porte rouvre le blob (valeur ET version viennent d'être lues)
+function zeileUhr(){zeileUhr.n=(zeileUhr.n||0)+1;return zeileUhr.n;}   // v2c ④ : horloge strictement croissante (deux instants de la même milliseconde restent ordonnés)
+function zeileVeraltet(key,losZ){return losZ!=null&&ZEILE_NACH.has(key)&&ZEILE_ZEIT.has(key)&&losZ<ZEILE_ZEIT.get(key);}   // v2c ④ : seulement après une ligne écrite par la porte (EIN) — AUS ne passe jamais ici
+const ZEILE_STAND=new Map(),ZEILE_NACH=new Set();function zeileGelesen(key,json,losAm){try{if(!ZEILEN_TUEREN.length||DEMO||!istTeamModus())return;zeileKontoPruefen();if(losAm!=null&&ZEILE_ZEIT.has(key)&&losAm<ZEILE_ZEIT.get(key))return;   /* K2 : une lecture partie AVANT notre dernière ligne écrite ne dit rien de la base */if(zeileEigen(key)||!zeilenTuerAngemeldet(key))return;if(ZEILE_NACH.has(key)){ZEILE_NACH.delete(key);nachKollision.delete(key);}ZEILE_STAND.set(key,json);}catch{/* témoin */}}   // v2c ① : toute lecture fraîche d'une clé ANNONCÉE (porte ouverte ou non) — un interrupteur posé en cours de session part de la lecture d'où vient la valeur
+function zeileBlobGeschrieben(key,json){try{if(!ZEILEN_TUEREN.length)return;zeileKontoPruefen();if(zeileEigen(key)||!zeilenTuerAngemeldet(key))return;ZEILE_STAND.set(key,json);ZEILE_ZEIT.set(key,zeileUhr());}catch{/* témoin */}}   // v2c : le blob écrit EST la base suivante   // v2 (D9 c) : une lecture serveur après la porte rouvre le blob (valeur ET version viennent d'être lues)
+// v2c ⑤ (Deploy, D7-Review — même classe que la « remise à zéro silencieuse ») : LA BASE DE GÉNÉRATION.
+// Les setters de valeur entière (setLohn, setLohnAb, setLnState…) bâtissent leur valeur depuis un état React
+// qui peut être PLUS VIEUX que le dernier lu. Les comparer au dernier lu remettrait en silence les lignes que
+// d'autres ont écrites entre-temps. On retient donc, pour chaque valeur RENDUE par sGet/sGetViele (et chaque
+// valeur écrite), de quel texte serveur viennent ses nœuds (WeakMap, profondeur ≤ 3, aucune copie) ; la valeur
+// écrite garde ces mêmes objets pour ce qu'elle ne change pas — sa base est la lecture la plus ANCIENNE
+// reconnue en elle. Rien de reconnu : base vide si le dernier lu est vide (rien à remettre), sinon le chemin
+// d'aujourd'hui (ZEILE_BLOB). App.jsx inchangé.
+const ZEILE_HERKUNFT=new WeakMap();
+const zeileKnoten=(v)=>v!==null&&typeof v==="object";
+function zeileHerkunft(key,wert,json,nr,ausWarte){try{
+  if(!ZEILEN_TUEREN.length||DEMO||!istTeamModus()||!zeileKnoten(wert)||!zeilenTuerAngemeldet(key))return wert;
+  if(ausWarte){const e=ausstandLesen()[key];json=e&&zeileKontoPasst(e)&&typeof e.zeileBasis==="string"?e.zeileBasis:null;nr=zeileUhr();}   // la saisie en file : sa base est celle de l'attente
+  else if(json==null){const st=ZEILE_STAND.get(key);if(typeof st!=="string"||JSON.stringify(wert)!==st)return wert;json=st;nr=zeileUhr();}   // miroir, copie de l'onglet, valeur gardée : seulement si c'est EXACTEMENT le dernier lu
+  if(typeof json!=="string")return wert;
+  const h={key,nr:nr==null?zeileUhr():nr,json};
+  const lauf=(v,t)=>{if(!zeileKnoten(v))return;ZEILE_HERKUNFT.set(v,h);if(t>=3)return;for(const k of Object.keys(v))lauf(v[k],t+1);};
+  lauf(wert,0);
+}catch{/* témoin */}return wert;}
+function zeileErzeugungsBasis(key,val){try{
+  let best=null;
+  const lauf=(v,t)=>{if(!zeileKnoten(v))return;const h=ZEILE_HERKUNFT.get(v);if(h&&h.key===key){if(!best||h.nr<best.nr)best=h;return;}if(t>=3)return;for(const k of Object.keys(v))lauf(v[k],t+1);};
+  lauf(val,0);
+  if(best)return best.json;
+  const st=ZEILE_STAND.get(key);if(typeof st!=="string")return null;
+  const w=JSON.parse(st);
+  if((Array.isArray(w)&&w.length===0)||(zeileKnoten(w)&&!Array.isArray(w)&&Object.keys(w).length===0))return st;   // rien à remettre : la base vide
+  return zeileBasisAusVerlauf(key,st,val);   // v2g (A) : valeurs simples / listes de textes / copies — la règle des lignes (fin du fichier)   // rien de reconnu et rien à remettre : la base vide ; sinon le chemin d'aujourd'hui
+}catch{return null;}}
 // KERN v2 (K3/e) : la base de la ligne entre dans la file AVEC la valeur — la première attente garde la sienne.
-function zeileBasisMerken(key){try{const o=ausstandLesen();if(!o[key]||typeof o[key].zeileBasis==="string"||!ZEILE_STAND.has(key))return;ausstandSchreiben({...o,[key]:{...o[key],zeileBasis:ZEILE_STAND.get(key)}});}catch{/* témoin */}}
+function zeileBasisVerwerfen(key){try{ZEILE_STAND.delete(key);const o=ausstandLesen();if(!o[key]||typeof o[key].zeileBasis!=="string")return;const n={...o[key]};delete n.zeileBasis;ausstandSchreiben({...o,[key]:n});}catch{/* témoin */}}   // v2c ③ (U3-Review) : après une collision la base d'attente ne vaut plus rien — sinon l'attente retombe sans fin sur elle, même après rechargement
+function zeileKontoPasst(e){const k=kontoJetzt();return !e||!e.konto||!k||e.konto===k;}   // v2c ③ : l'attente d'un AUTRE compte n'est ni reprise, ni rebasée, ni retirée par la porte
+function zeileBasisMerken(key,zb,zp){try{const o=ausstandLesen();if(!o[key])return;const n={...o[key]};if(typeof n.zeileBasis!=="string"&&typeof zb==="string"){n.zeileBasis=zb;n.zeileBasisV=zeileTextVersion(key,zb);}if(!n.zeileGeste)n.zeileGeste=zeileGesteNeu();if(zp&&zp.length)n.zeilePruefen=zp;else delete n.zeilePruefen;if(n.zeileBasis===o[key].zeileBasis&&n.zeileGeste===o[key].zeileGeste&&JSON.stringify(n.zeilePruefen)===JSON.stringify(o[key].zeilePruefen))return;ausstandSchreiben({...o,[key]:n});}catch{/* témoin */}}
+// v2e (Write-Skew) : les lignes de contrôle de la geste (`sSet(key, wert, { pruefen: [{teil, id, alt?}] })`), PLUS celles d'une attente plus ancienne de la même clé (sa valeur est reprise, sa règle aussi)
+function zeilePruefenListe(key,teil){try{const alt=ausstandLesen()[key];const a=alt&&zeileKontoPasst(alt)&&Array.isArray(alt.zeilePruefen)?alt.zeilePruefen:[];const n=teil&&Array.isArray(teil.pruefen)?teil.pruefen.filter((p)=>p&&(p.id!=null||p.teil==="*blob")).map((p)=>({teil:p.teil||"",id:String(p.id),...(p.alt!==undefined?{alt:p.alt}:{})})):[];const m=new Map();for(const p of[...a,...n])m.set(p.teil+"\u0000"+p.id,p);return m.size?[...m.values()]:null;}catch{return null;}}
 // KERN v2 (K3) : la porte, DANS seriellSchreiben, après outboxDepot. Rend ZEILE_BLOB pour que la suite (n°460, réseau) fasse le chemin d'aujourd'hui.
-async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher){
+async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp){
   const t=zeilenTuerFuer(key);if(!t)return ZEILE_BLOB;
   const wart=ausstandLesen()[key];
-  const basisJson=wart&&typeof wart.zeileBasis==="string"?wart.zeileBasis:ZEILE_STAND.has(key)?ZEILE_STAND.get(key):null;
+  const basisJson=wart&&zeileKontoPasst(wart)&&typeof wart.zeileBasis==="string"?wart.zeileBasis:typeof zb==="string"?zb:null;   // v2c ⑤ (D7-Review) : la base D'OÙ VIENT la valeur (sa génération), jamais « le dernier lu »
   if(basisJson==null&&t.basisNoetig!==false)return ZEILE_BLOB;   // v2c (Deploy-Review KERN v2 ① HOCH) : pas de base connue = le chemin d'aujourd'hui, JAMAIS une relecture comme base (elle effacerait en silence ce que d'autres ont écrit depuis la lecture d'où vient la valeur)
   const basis=basisJson!=null?JSON.parse(basisJson):undefined;   // une porte sans base (append-only, eventlog : basisNoetig:false) n'en a pas besoin
   let r;
-  try{r=await t.schreiben(key,val,basis,ent);}
+  try{ZEILE_GESTE.jetzt=(wart&&zeileKontoPasst(wart)&&wart.zeileGeste)||zeileGesteNeu();ZEILE_GESTE.basisV=wart&&zeileKontoPasst(wart)&&typeof wart.zeileBasis==="string"&&wart.zeileBasisV!=null?wart.zeileBasisV:zeileTextVersion(key,basisJson);const lauf=t.schreiben(key,val,basis,ent,wart&&Array.isArray(wart.zeilePruefen)?wart.zeilePruefen:zp);ZEILE_GESTE.jetzt=null;ZEILE_GESTE.basisV=null;r=await lauf;}
   catch(e){
-    if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);throw e;}   // comme une VRAIE collision d'aujourd'hui : rien n'est écrit, le geste le sait
+    if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);zeileBasisVerwerfen(key);throw e;}   // comme une VRAIE collision d'aujourd'hui : rien n'est écrit, le geste le sait
     if(istSchrumpfRefus(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);e.schrumpf=true;schrumpfRefusMelden(key);throw e;}
     if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");throw e;}
     ausstandGrundSetzen(key,"verweigert");throw e;   // refus du serveur (droit, forme) : l'attente reste, nommée
@@ -2766,25 +2802,87 @@ async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher){
   if(r===ZEILE_BLOB)return r;
   if(r===ZEILE_WARTET){console.warn("[storage] hors ligne — la ligne attend dans la file:",key);return;}
   if(r&&r.nachlesen){versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);}
-  zeileGeschrieben(key,json);if(r&&typeof r.basis==="string")ZEILE_STAND.set(key,r.basis);   // K1-UMZUG-U2 (Deploy-Review Befund 5) : `basis` = der GESPEICHERTE Text, wenn ein Auslöser umschrieb — die Schlange urteilt weiter über `json`
+  const gespeichert=r&&typeof r.basis==="string"?r.basis:json;spiegel(key,json);zeileTextV(key,gespeichert,r&&r.version);zeileGeschrieben(key,json,gespeichert,r&&r.version);zeileBeobachtet(key,gespeichert,true);   /* v2e (LOW) : le miroir suit la ligne écrite, comme le blob */zeileHerkunft(key,val,gespeichert,zeileUhr());   // K1-UMZUG-U2 (cd46da526) + B5 + v2f (R13 B1) : `basis` d'une porte = l'ENVOYÉ où SEULES les lignes de la geste portent leur texte stocké (contrat des portes, kvEintraege.basisMitGespeichert ; la porte U2 le tient déjà) — jamais les lignes étrangères d'une projection. C'est la base suivante : ZEILE_STAND, attente plus récente, génération de `val`
   return r;
 }
 // KERN v2b : la ligne est écrite. La base devient `json` — pour CE navigateur (ZEILE_STAND, et pas une
 // lecture partie avant : K2) ET pour une attente plus récente de la même clé (K3 : elle ne repart que
 // de ce qui n'est pas encore écrit).
 const ZEILE_ZEIT=new Map();
-function zeileGeschrieben(key,json){
-  ZEILE_STAND.set(key,json);ZEILE_ZEIT.set(key,Date.now());
-  const o=ausstandLesen();if(!o[key])return;
+function zeileGeschrieben(key,json,gespeichert,v){
+  const b=typeof gespeichert==="string"?gespeichert:json;   // B5 / v2f : la base que la porte rend (contrat)
+  ZEILE_STAND.set(key,b);ZEILE_ZEIT.set(key,zeileUhr());
+  const o=ausstandLesen();if(!o[key]||!zeileKontoPasst(o[key]))return;
   if(o[key].json===json){ausstandErledigt(key,json);return;}
-  ausstandSchreiben({...o,[key]:{...o[key],zeileBasis:json}});
+  ausstandSchreiben({...o,[key]:{...o[key],zeileBasis:b,zeileBasisV:v!=null?Number(v):null}});   // v2h : avec sa version KV · v2f : la base de la porte (contrat : sans lignes étrangères)
 }
 async function zeilenTuerNachsenden(key,eintrag){
   if(!eintrag)return true;   // l'attente est déjà partie (un geste vivant l'a emportée, K3)
+  if(!zeileKontoPasst(eintrag))return false;   // v2c ③ : pas pour ce compte — le chemin d'aujourd'hui (qui la garde de côté)
   const t=zeilenTuerFuer(key);if(!t||typeof t.nachsenden!=="function")return false;
-  const r=await t.nachsenden(key,eintrag.json,eintrag);
+  ZEILE_GESTE.jetzt=eintrag.zeileGeste||null;ZEILE_GESTE.basisV=eintrag.zeileBasisV!=null?eintrag.zeileBasisV:zeileTextVersion(key,eintrag.zeileBasis);const lauf=t.nachsenden(key,eintrag.json,eintrag);ZEILE_GESTE.jetzt=null;ZEILE_GESTE.basisV=null;const r=await lauf;   // v2g (C) : la MÊME geste (son identifiant) — l'idempotence du serveur ne vaut que pour elle
   if(r===ZEILE_BLOB||r===false)return false;   // pas de base de ligne (attente d'avant la porte) ou porte absente : le rejeu d'aujourd'hui
   if(r===ZEILE_WARTET)throw new TypeError("Failed to fetch");   // toujours hors ligne : l'attente reste
   if(r&&r.nachlesen){versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);}
-  zeileGeschrieben(key,eintrag.json);if(r&&typeof r.basis==="string")ZEILE_STAND.set(key,r.basis);return true;   // K1-UMZUG-U2 : `basis` wie oben
+  {const g=r&&typeof r.basis==="string"?r.basis:eintrag.json;zeileTextV(key,g,r&&r.version);zeileGeschrieben(key,eintrag.json,g,r&&r.version);}return true;   // K1-UMZUG-U2 + B5 : `basis` comme plus haut
 }
+
+// ============================================================
+//  K1-UMZUG-U1 KERN v2g (A) — L'ORIGINE DES VALEURS SIMPLES (Koordinator 13:38Z, D6/D7/D9).
+//  Une valeur aux lignes SIMPLES (textes, nombres, horodatages : state:conf, state:wa, state:hinweise ;
+//  listes de textes : plan:index, fileindex, chatindex) ne dit pas de quelle lecture elle vient. (Des lignes
+//  OBJETS sans nœud lu — copie profonde, fichier — vont, elles, en valeur entière avec CAS : Deploy c1b.)
+//  Règle des LIGNES (sans spécification : liste d'objets à `id` → par id, sinon par contenu ; objet → par
+//  clé) : chaque lecture fraîche et chaque écriture propre sont OBSERVÉES ligne par ligne. Une ligne
+//  dont une LECTURE a montré un changement qui n'est pas le nôtre (`wechsel`) depuis moins de
+//  ZEILE_FENSTER_MS (le filet de 120 s d'echtzeitAbgleich : au-delà, tout écran a relu) est AMBIGUË.
+//    · la geste ne touche aucune ligne ambiguë → la base = le dernier lu (la porte calcule ses lignes) ;
+//    · elle en touche une → collision NOMMÉE (« mehrdeutig »), rien n'est écrit — jamais une remise
+//      silencieuse d'une ligne qu'un autre vient d'écrire ;
+//    · valeur vide, ou aucune ligne commune avec le dernier lu (« tout neuf », restauration d'un
+//      fichier, décision Deploy c1b), ou pas exprimable → le chemin d'aujourd'hui (valeur entière, CAS).
+//  Limite nommée : un état React plus vieux que la fenêtre et qu'aucune lecture n'a rafraîchi.
+// ============================================================
+const ZEILE_FENSTER_MS=120000;
+const ZEILE_VERLAUF=new Map();
+const ZEILE_GESTE={jetzt:null,basisV:null};
+export function zeileGeste(){return ZEILE_GESTE.jetzt;}
+export function zeileBasisVersion(){return ZEILE_GESTE.basisV;}   // v2h (D) : la version KV de la base de génération, lue par la porte avant tout await
+const ZEILE_TEXT_V=new Map();
+function zeileTextV(key,text,v){try{if(!ZEILEN_TUEREN.length||typeof text!=="string"||v==null||!Number.isFinite(Number(v)))return;let m=ZEILE_TEXT_V.get(key);if(!m){m=new Map();ZEILE_TEXT_V.set(key,m);}m.delete(text);m.set(text,Number(v));while(m.size>8)m.delete(m.keys().next().value);}catch{/* témoin */}}
+function zeileTextVersion(key,text){const m=ZEILE_TEXT_V.get(key);return m&&typeof text==="string"&&m.has(text)?m.get(text):null;}   // lu par la porte (schreibZeile.js) au moment de l'appel, avant tout await
+function zeileGesteNeu(){return neueIntent()||("g"+Date.now().toString(36)+Math.random().toString(36).slice(2,10));}
+function zeileKanon(x){return JSON.stringify(x,(k,v)=>(v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map((y)=>[y,v[y]])):v));}
+function zeileGrob(text){let v;try{v=typeof text==="string"?JSON.parse(text):text;}catch{return null;}const m=new Map();
+  if(Array.isArray(v)){const n=new Map();for(const e of v){const t=zeileKanon(e);let k;if(zeileKnoten(e)&&!Array.isArray(e)&&(typeof e.id==="string"||typeof e.id==="number"))k="i:"+String(e.id);else{const c=(n.get(t)||0)+1;n.set(t,c);k="w:"+t+"#"+c;}if(m.has(k))return null;m.set(k,t);}return m;}
+  if(zeileKnoten(v)){for(const k of Object.keys(v))m.set("k:"+k,zeileKanon(v[k]));return m;}
+  return null;}
+function zeileBeobachtet(key,text,eigen){try{
+  if(!ZEILEN_TUEREN.length||typeof text!=="string"||!zeilenTuerAngemeldet(key)||zeileEigen(key))return;
+  const rows=zeileGrob(text);if(!rows)return;
+  let h=ZEILE_VERLAUF.get(key);const erst=!h;if(!h){h={rows:new Map()};ZEILE_VERLAUF.set(key,h);}
+  const jetzt=Date.now();
+  for(const rk of new Set([...rows.keys(),...h.rows.keys()])){
+    const neu=rows.has(rk)?rows.get(rk):null;let e=h.rows.get(rk);
+    if(!e){e={t:null,wechsel:0,eigen:[]};h.rows.set(rk,e);if(!erst&&!eigen)e.wechsel=jetzt;}   // une ligne APPARUE à une lecture (pas la première) : un changement d'un autre
+    else if(e.t!==neu){if(eigen)e.eigen=[neu,...e.eigen.filter((x)=>x!==neu)].slice(0,4);else if(!e.eigen.includes(neu))e.wechsel=jetzt;}
+    else if(eigen&&!e.eigen.includes(neu))e.eigen=[neu,...e.eigen].slice(0,4);
+    e.t=neu;
+    if(neu===null&&jetzt-e.wechsel>ZEILE_FENSTER_MS&&!eigen)h.rows.delete(rk);
+  }
+}catch{/* témoin */}}
+function zeileBasisAusVerlauf(key,st,val){try{
+  const rk=zeileGrob(st),rv=zeileGrob(JSON.stringify(val));if(!rk||!rv)return null;
+  if(!rv.size)return null;   // (e) une valeur vide toute neuve : la valeur entière, exprès (CAS de la clé)
+  for(const t of rv.values())if(t[0]==="{"||t[0]==="[")return null;   // Deploy c1b : des lignes OBJETS sans aucun nœud lu (copie profonde, fichier) = la valeur entière avec CAS ; la règle des lignes ne vaut que pour les valeurs SIMPLES
+  const h=ZEILE_VERLAUF.get(key);const jetzt=Date.now();
+  for(const k of new Set([...rk.keys(),...rv.keys()])){   // D'ABORD l'ambiguïté : elle vaut aussi pour le chemin de la valeur entière (qui remettrait la ligne en silence)
+    if(rk.get(k)===rv.get(k))continue;
+    const e=h&&h.rows.get(k);
+    if(e&&e.wechsel&&jetzt-e.wechsel<ZEILE_FENSTER_MS)return{mehrdeutig:k.slice(2).replace(/#\d+$/,"")};
+  }
+  let gemeinsam=0;for(const [k,t] of rv)if(rk.get(k)===t)gemeinsam++;
+  if(!gemeinsam)return null;   // rien en commun avec le dernier lu (tout neuf, fichier) : la valeur entière avec CAS (Deploy c1b)
+  return st;
+}catch{return null;}}
+export function _zeileFensterFuerBank(ms){/* banc : le temps passe */for(const h of ZEILE_VERLAUF.values())for(const e of h.rows.values())if(e.wechsel)e.wechsel-=ms;}
