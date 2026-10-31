@@ -82,12 +82,12 @@ describe("V4 · Verlauf : le Fixgehalt se tait, profil par profil", () => {
 describe("V1 · V2 · U1/U2 · U3 — la garde est posée sur la même liste", () => {
   it("V1 Lohn › Büro : les deux colonnes €", () => {
     const S = lies("../modules/lohn/components/BueroTab.jsx");
-    expect(S).toContain("const euroJePerson = !drole || siehtLohnJePerson(drole);");
+    expect(S).toContain("const euroJePerson = siehtLohnJePerson(drole);"); expect(S).not.toContain("!drole || siehtLohnJePerson");   // K4-QCM-LUECKEN 30.10 (Lücke 3) : ohne Profil kein Betrag
     expect((S.match(/\{!euroJePerson \? STRICH : /g) || []).length).toBe(2);
   });
   it("V2 Zeiterfassung : l'écart en €", () => {
     const S = lies("../modules/zeitbefund/components/Zeiterfassung.jsx");
-    expect(S).toContain("const euroJePerson = !eigeneRolle || siehtLohnJePerson(eigeneRolle);");
+    expect(S).toContain("const euroJePerson = siehtLohnJePerson(eigeneRolle);");   // K4-QCM-LUECKEN 30.10 (Lücke 3) : leeres Profil = kein €
     expect(S).toContain('{euroJePerson ? <span data-anker="ze-abr-euro"');
   });
   it("U1/U2 Finanzen : « PRO MITARBEITER » et la ligne CSV « Mitarbeiter »", () => {
@@ -135,7 +135,7 @@ describe("MA-Welt · rôle mitarbeiter : aucun € de gain, les heures restent",
     expect(lies("../modules/zeitbefund/spiegel.js")).not.toMatch(/euro\(|€/);
   });
   it("Zeiterfassung : l'écart en € se tait pour mitarbeiter", () => {
-    expect(lies("../modules/zeitbefund/components/Zeiterfassung.jsx")).toContain("const euroJePerson = !eigeneRolle || siehtLohnJePerson(eigeneRolle);");
+    expect(lies("../modules/zeitbefund/components/Zeiterfassung.jsx")).toContain("const euroJePerson = siehtLohnJePerson(eigeneRolle);");
   });
   it("les PDF du profil restent (MaProfil « MEINE LOHNABRECHNUNGEN »)", () => {
     const pr = zwischen("function MaProfil(", "\nfunction ");

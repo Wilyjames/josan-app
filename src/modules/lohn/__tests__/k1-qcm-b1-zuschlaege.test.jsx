@@ -10,12 +10,20 @@
 //   B1.5 Zuschläge werden ADDIERT (Nacht + Sonntag + ÜZ) ;
 //   B1.6 KEIN Samstagszuschlag : der Schirm trägt keinen Samstagssatz ein ;
 //   B1.7 ändern dürfen die drei Standardprofile UND jeder, der heute die Paie schreibt.
+//        VORLÄUFIG EINGESCHRÄNKT (Leitstand-3, #43 6537628637, Entscheid R3 auf den Befund
+//        #43 6537616907) : QCM R1 (`ef032e588`) hat QM das Recht `lohn.saetze_lesen`
+//        ausdrücklich ENTZOGEN (« sauf QM ⚠ retrait »). B1.7 öffnet die Tür über « wer heute
+//        die Paie schreibt », R1 zieht sie für QM zu — die beiden Entscheide desselben Tages
+//        widersprechen sich an genau dieser Rolle. Bis zur Antwort des Inhabers gilt R1 :
+//        ein markierter Entzug wird nicht gelockert. Klausel ② prüft darum den VORLÄUFIGEN
+//        Zustand; die übrigen B1.7-Klauseln sind unberührt.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { zuschlaegeFuer, ZUSCHLAG_DEF, lohnVoll, normSd, statusWirkung } from "../../../lib/lohn.js";
-import { setSchreibRechteAktuell } from "../../../lib/roles.js";
+import { setSchreibRechteAktuell, schreibRechteAktuell, darfSchreiben } from "../../../lib/roles.js";
+import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";   // QCM R1 : der ERSTE Konjunkt von lohnSchreibrecht
 import { satzAbDatum, eingabePruefen, zuschlagSatzEintragen, darfZuschlaegeBearbeiten, saetzeUebersicht,
   ART_ZUSCHLAG, ART_UEZ, UEZ_NAME } from "../zuschlagSaetze.js";
 import ZuschlagSaetze from "../components/ZuschlagSaetze.jsx";
@@ -126,9 +134,21 @@ describe("B1.7 · die drei Profile und jeder, der heute die Paie schreibt", () =
     expect(darfZuschlaegeBearbeiten("qm")).toBe(false);
     expect(darfZuschlaegeBearbeiten("verwaltung")).toBe(false);
   });
-  it("bekommt QM das Schreiben der Paie, darf QM auch die Zuschläge ändern", () => {
+  /* OFFEN beim Inhaber (Widerspruch B1.7/R1, Leitstand-3 6537628637) — vorläufig R1; bei Antwort „B1.7 geht vor" diese Klausel umkehren und darfZuschlaegeBearbeiten um eine zweite Tür ergänzen. */
+  it("bekommt QM das Schreiben der Paie, darf QM die Zuschläge dennoch NICHT ändern (R1 ⚠ retrait)", () => {
     setSchreibRechteAktuell({ lohn: ["chefin", "lohn", "qm"] });
-    expect(darfZuschlaegeBearbeiten("qm")).toBe(true);
+    // Die Tür, auf die B1.7 sich beruft, ist OFFEN : QM schreibt den Bereich « lohn ».
+    // Ohne diese Zeile würde die Klausel auch dann grün bleiben, wenn QM gar nichts schreibt —
+    // sie wäre dann kein Beweis für R1, sondern nur für eine fehlende Schreibberechtigung.
+    expect(darfSchreiben("lohn", "qm", schreibRechteAktuell())).toBe(true);
+    // Und trotzdem nicht : R1 hat QM `lohn.saetze_lesen` entzogen, und das ist der ERSTE
+    // Konjunkt von `lohnSchreibrecht`. QM fällt dort, nicht an der Schreibtür — darum kann
+    // keine Auflösung am zweiten Konjunkt beide Entscheide erfüllen (#43 6537616907 §2).
+    expect(darfLohnsaetze("qm")).toBe(false);
+    expect(darfZuschlaegeBearbeiten("qm")).toBe(false);
+    // Unverändert aus B1.7 : wer die Paie nicht schreibt, darf auch so nicht …
     expect(darfZuschlaegeBearbeiten("verwaltung")).toBe(false);
+    // … und die drei Standardprofile bleiben von R1 unberührt.
+    expect(["master", "chefin", "lohn"].every(darfZuschlaegeBearbeiten)).toBe(true);
   });
 });

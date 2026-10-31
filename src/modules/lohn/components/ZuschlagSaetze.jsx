@@ -91,7 +91,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
           <label className="fns">{tt("gültig ab")}{" "}
             <DatumFeld className="inp w-datum" value={ab} onChange={(e) => setAb(clean(e.target.value))} />
           </label>
-          <button className="btn sm" data-testid="zs-uebernehmen" onClick={uebernehmen} disabled={!gewaehlt}>{tt("Übernehmen")}</button>
+          <button className="btn sm" data-testid="zs-uebernehmen" onClick={uebernehmen} disabled={!gewaehlt} title={!gewaehlt ? tt("Zuerst eine Zuschlagsart wählen") : ""}>{tt("Übernehmen")}</button>
         </div>}
         {fehler.length > 0 && <div className="hint err" role="alert" data-testid="zs-fehler">{fehler.map((f) => tt(f)).join(" · ")}</div>}
         <div className="table-scroll"><table className="tbl tbl-karten">

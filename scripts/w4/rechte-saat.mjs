@@ -16,7 +16,23 @@ export const ENDE = "-- <<< W4-SAAT";
 /** 29.10.2026 · Koordinator #36 6494868053 : 20261028030000 est JOUÉE en Prod — on ne la touche plus jamais.
  *  Les droits entrés au catalogue du code APRÈS elle ont leur ligne de catalogue dans LEUR migration ;
  *  le bloc W4 les ignore. `saatFehlt` garde la loi : un droit du code sans saat dans AUCUNE migration reste rouge. */
-export const NACH_W4 = new Set(["sonder.papierkorb_lesen", "lohn.zuschlaege_bearbeiten"]);   // 20261031097010 · 20261031099700 (K3-ZUSCHLAG-SAETZE)
+export const NACH_W4 = new Set(["sonder.papierkorb_lesen", "schreiben.urlaubkonto", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten"]);   // 20261031097010 · schreiben.urlaubkonto : 20261031138100 (QCM B7 b, 30.10.2026)  +  20261031097010 · 20261031146100  +  20261031097010 · 20261031099910 (K1-ERLOES, QCM A1)  +  QCM LOS-R2 : 20261031137000  +  20261031097010 · 20261031099700 (K3-ZUSCHLAG-SAETZE)
+/** 30.10.2026 · QCM LOS-R1 (Inhaber-Entscheide B7, C5) : ein Recht der W4 bekommt NACH ihr einen Profil-Standard
+ *  mehr. Der W4-Block bleibt byte-gleich (er schreibt den Standard OHNE diese Profile) ; die Gewährung und die
+ *  neue Katalogzeile trägt die genannte Migration — `standardNachW4Fehlt` hält das rot, wenn sie fehlt. */
+export const STANDARD_NACH_W4 = Object.freeze({
+  "ansicht.todosall": { neu: ["einsatzleiter"], migration: "20261031150000_qcm_r1_rechte.sql" },     // C5 b
+  "ansicht.urlaubverw": { neu: ["lohn"], migration: "20261031150000_qcm_r1_rechte.sql" },            // B7 b
+  "sonder.antrag_urlaub": { neu: ["verwaltung"], migration: "20261031150000_qcm_r1_rechte.sql" },    // B7 b
+});
+const w4Stand = (e) => (STANDARD_NACH_W4[e.recht] ? { ...e, standard: e.standard.filter((d) => !STANDARD_NACH_W4[e.recht].neu.includes(d)) } : e);
+/** Die Nachträge, deren Migration fehlt oder das Recht nicht nennt. */
+export function standardNachW4Fehlt() {
+  return Object.entries(STANDARD_NACH_W4).filter(([r, { migration }]) => {
+    const f = path.join(process.cwd(), "supabase", "migrations", migration);
+    return !fs.existsSync(f) || !fs.readFileSync(f, "utf8").includes("'" + r + "'");
+  }).map(([r]) => r);
+}
 const MIG_DIR = path.join(process.cwd(), "supabase", "migrations");
 /** Les droits du catalogue du code sans ligne de catalogue dans aucune migration (bloc W4 compris). */
 export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSync(MIG_DIR).filter((f) => f.endsWith(".sql")).map((f) => fs.readFileSync(path.join(MIG_DIR, f), "utf8"))) {
@@ -26,13 +42,13 @@ export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSyn
 /** Droits serveur déjà semés par leurs migrations : on ne les ressème pas. */
 export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write",
   "lohn.vertragsstunden_pflegen",   // 27.10.2026 : semé par 20261028040000 (Stundenkonto)
-  "sonder.doku_schwellen", "sonder.papierkorb_lesen", "lohn.zuschlaege_bearbeiten"]);   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010
+  "sonder.doku_schwellen", "sonder.papierkorb_lesen", "baustellen.adresse_bearbeiten", "schreiben.erloes_zuordnung", "sonder.baustelle_ueberall_loeschen", "sonder.kontrolle_vorbereiten", "sonder.lohnsperren_baustelle", "lohn.saetze_pflegen", "lohn.zuschlaege_bearbeiten"]);   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010 · 30.10.2026 K1 : baustellen.adresse_bearbeiten semé par 20261031146100  +  30.10.2026 QCM A1 (K1-ERLOES) : schreiben.erloes_zuordnung semé par 20261031099910 ;   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010  +  QCM LOS-R2 (30.10.2026) : semés par 20261031137000   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010
 
 const lit = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const arr = (l) => "array[" + l.map(lit).join(", ") + "]::text[]";
 
 export function saatBlock() {
-  const k = rechteKatalog().filter((e) => !NACH_W4.has(e.recht));   // Koordinator 6494868053 : W4 jouée, jamais retouchée
+  const k = rechteKatalog().filter((e) => !NACH_W4.has(e.recht)).map(w4Stand);   // Koordinator 6494868053 : W4 jouée, jamais retouchée ; STANDARD_NACH_W4 : Standard der W4
   const z = [ANFANG];
   z.push("insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values");
   z.push(k.map((e) => `  (${lit(e.recht)}, ${lit(e.art)}, ${lit(e.gruppe)}, ${lit(e.label)}, ${lit(e.erklaerung)}, ${arr(e.standard)}, ${arr(e.unentziehbar)})`).join(",\n"));
@@ -60,9 +76,9 @@ export function saatAusMigration(sql = fs.readFileSync(MIGRATION, "utf8")) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   if (process.argv.includes("--pruefen")) {
-    const fehlt = saatFehlt();
-    const ok = saatAusMigration() === saatBlock() && !fehlt.length;
-    console.log(ok ? "W4-Saat = Code" : fehlt.length ? "Rechte ohne Saat in irgendeiner Migration : " + fehlt.join(", ") : "W4-Saat WEICHT VOM CODE AB — node scripts/w4/rechte-saat.mjs --schreiben");
+    const fehlt = saatFehlt(); const nach = standardNachW4Fehlt();
+    const ok = saatAusMigration() === saatBlock() && !fehlt.length && !nach.length;
+    console.log(ok ? "W4-Saat = Code" : fehlt.length ? "Rechte ohne Saat in irgendeiner Migration : " + fehlt.join(", ") : nach.length ? "Standard nach W4 ohne Migration : " + nach.join(", ") : "W4-Saat WEICHT VOM CODE AB — node scripts/w4/rechte-saat.mjs --schreiben");
     process.exit(ok ? 0 : 1);
   } else if (process.argv.includes("--schreiben")) {
     const sql = fs.readFileSync(MIGRATION, "utf8");

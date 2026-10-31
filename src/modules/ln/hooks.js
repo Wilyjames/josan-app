@@ -14,7 +14,7 @@ import { uid, clean, euro } from "../../lib/format.js";
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
 // une seule question. La garde vit ici : § E point 1 de l'audit du 04.09.
 import { frage } from "../../lib/frage.js";
-import { sGet } from "../../lib/storage.js";
+import { sGet } from "../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";
 import { maByName } from "../../lib/lohn.js";
 import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
 import { tt, ttFor } from "../../i18n.js";
@@ -34,7 +34,7 @@ import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./m
 import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
 import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr, zeileZeitraum } from "./rechnung.js";
-import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
+import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "./erloesSchicht.js"; import { erloesSchichtRepository } from "./erloesSchichtRepository.js";
 import { sakraKanalMitglieder, istKanalRolle,
   // Inventaire 08.08 : `nachrichtenFuerLeser` existait, testee, jamais appelee.
   // R3.3 : elle porte maintenant aussi les epingles et le badge.
@@ -142,12 +142,12 @@ export function useLnManagement(data, week, wi, opts = {}) {
   // le Baustellen-Postfach — un seul cache, donc les deux écrans ne peuvent pas
   // diverger, et l'invalidation de `["fin"]` après une saisie les rafraîchit
   // tous les deux.
-  const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null) });
+  const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null) }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });   // QCM A1 (K1-ERLOES)
 
   // 516 : les Leistungsnachweise DÉRIVÉS du plan (507) vivent dans la
   // Dokumentenablage ; la liste et les boxes les lisent, sous la MÊME clé de
   // cache que les autres lecteurs (`["dokumente"]`, invalidée par la porte).
-  const dokQ = useQuery({ queryKey: ["dokumente"], queryFn: () => import("../../lib/dokument/ablage.js").then((m) => m.dokumentAblage.liste()) });
+  const dokQ = useQuery(dokumenteListeAbfrage());   // K4-GPT-PERF-D2 (33-egress M) : über den Listen-Leser — kv/dual die Zeile wie bisher, tables die Köpfe (abgeleiteteLnIndex liest nur Kopf-Felder)
   const dokumente = dokQ.data || null;
   const liste = useMemo(() => lnManagementListe(week, lnState, sd, dokumente),
     [week, lnState, sd, dokumente]);
@@ -178,8 +178,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
   // sur TOUTES les semaines, pas seulement celle affichée.
   // n°279 : `fin` en 5ᵉ argument — le montant d'une recette manuelle est lu
   // par la MÊME autorité que la carte et le Postfach.
-  const abgleich = useMemo(() => rechnungAbgleich(week, rechnreg, zuordnungQ.data || {}, data, finQ.data),
-    [week, rechnreg, zuordnungQ.data, data, finQ.data]);
+  const abgleich = useMemo(() => rechnungAbgleich(week, rechnreg, zuordnungQ.data || {}, data, finQ.data, schichtRechnungKarte(ezQ.data)),
+    [week, rechnreg, zuordnungQ.data, data, finQ.data, ezQ.data]);
   // 05.09.2026 · S66 — le registre est GLOBAL, le rapprochement est semainier.
   // Les Vorschläge des AUTRES semaines sont comptés ici pour que l'écran
   // puisse les NOMMER au lieu d'annoncer « alles zugeordnet ».

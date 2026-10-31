@@ -167,8 +167,10 @@ describe("② AZK · octobre hérite du NEU de septembre, septembre une fois clo
     // Le compte d'octobre se calcule sur un septembre CLOS : la photo arrête
     // les chiffres du mois, elle n'interrompt pas la chaîne qui les traverse.
     const okt = azkVon("nw03", "2026-10", "baustelle");
-    expect(E2(okt.vormonat)).toBe(96.5);
-    expect(E2(okt.neu)).toBe(187.19);
+    // 30.10.2026 · QCM W1I.5 : la UP non payée de NW03 (Teilzeit, B3) ne se
+    // crédite plus — 8 h de moins par mois, 96,5 → 88,5 et 187,19 → 171,19.
+    expect(E2(okt.vormonat)).toBe(88.5);
+    expect(E2(okt.neu)).toBe(171.19);
   });
 });
 
@@ -285,9 +287,10 @@ describe("④ AZK · le chantier et le bureau tiennent deux comptes qui ne se to
   });
 
   it("le compte du bureau ignore les Einsätze, celui du chantier ignore les jours de bureau", () => {
-    // NW03 : 190,5 h de chantier en septembre, 8 h de bureau — deux Ist, et
-    // aucune heure n'est comptée deux fois.
-    expect(E2(azkVon("nw03", "2026-09", "baustelle").ist)).toBe(190.5);
+    // NW03 : 182,5 h de chantier en septembre, 8 h de bureau — deux Ist, et
+    // aucune heure n'est comptée deux fois. (30.10.2026 · QCM W1I.5 : 190,5 →
+    // 182,5, la UP non payée du Teilzeit ne se crédite plus.)
+    expect(E2(azkVon("nw03", "2026-09", "baustelle").ist)).toBe(182.5);
     expect(E2(azkVon("nw03", "2026-09", "buero").ist)).toBe(8);
     const jChantier = azkJournalFuer({ name: maVonQ(Q, "nw03").name, sd: Q.sd,
       einsaetze: Q.einsaetze, ist: Q.ist, kategorienVon: kategorienVonFuer(Q, "nw03", "baustelle"),
@@ -297,7 +300,7 @@ describe("④ AZK · le chantier et le bureau tiennent deux comptes qui ne se to
       merk: Q.merk, maId: "nw03", bisMonat: "2026-10", bereich: "buero",
       sollStunden: bueroSollMonat(Q, "nw03") });
     const derniers = (j) => j.filter((z) => z.monat === "2026-10" && z.art !== "korrektur");
-    expect(derniers(jChantier)[0].danach).toBe(187.19);
+    expect(derniers(jChantier)[0].danach).toBe(171.19);
     expect(derniers(jBuero)[0].danach, "deux journaux, deux soldes").toBe(8);
   });
 });

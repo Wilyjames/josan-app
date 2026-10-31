@@ -25,7 +25,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
 import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
-import { isoDay } from "../../lib/dates.js";
+import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze } from "./bueroPlausi.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
 import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
@@ -234,7 +234,7 @@ const _roh = {
     const net = stunden != null && stunden !== ""
       ? Math.max(0, +stunden || 0)
       : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
-    if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben.");
+    if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben."); bueroStundenGrenze(net);   // W1-d (16-H1) : über 12 h bucht die Porte nicht (bueroPlausi.js)
     const ein = { id: rid(), maId, datum, von, bis, stunden: net, notiz, akteur: akteur || "Lohnbüro", ts: new Date().toISOString() };
     // Le champ n'entre que s'il a été DIT : une écriture sans source garde la
     // forme exacte qu'elle avait hier, et le magasin ne porte pas un « on ne
@@ -426,7 +426,7 @@ const _roh = {
       : (von != null || bis != null)
         ? Math.round((netMinutes(neuVon, neuBis) / 60) * 100) / 100
         : (+e.stunden || 0);
-    if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben.");
+    if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben."); bueroStundenGrenze(net);   // W1-d (16-H1) : dieselbe Grenze bei der Korrektur
     const jetzt = new Date().toISOString();
     const neu = { ...e, datum: neuDatum, von: neuVon, bis: neuBis, stunden: net,
       notiz: notiz != null ? notiz : e.notiz,
@@ -493,7 +493,7 @@ const _roh = {
     await wennOffen(String(e.datum).slice(0, 7));
     const sperre = await lohnRepository.freigabeSperre({
       monat: String(e.datum).slice(0, 7), mitarbeiterId: e.maId });
-    if (sperre) throw new Error(sperre);
+    if (sperre) throw new Error(sperre); const vierAugen = vierAugenFehler(e, akteur); if (vierAugen) throw new Error(vierAugen);   // QCM B6 : quatre yeux obligatoires (après profil, mois clos et Freigabe : leurs refus gardent leur mot)
     const neu = { ...e, geprueft: { von: akteur || "Lohnbüro", ts: new Date().toISOString() } };
     await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await logEreignis({ domaene: "lohn", aktion: "buero_geprueft", akteur: neu.geprueft.von,
@@ -532,7 +532,7 @@ const _roh = {
     // Les heures validées PAR HOMME, pour lui dire ce qui compte désormais.
     const je = {};
     const neu = alt.map((e) => {
-      if (e.geloescht || String(e.datum || "").slice(0, 7) !== monat || e.geprueft) return e;
+      if (e.geloescht || String(e.datum || "").slice(0, 7) !== monat || e.geprueft || vierAugenFehler(e, wer)) return e;   // QCM B6 : ses propres lignes restent ouvertes pour un second
       n++;
       if (e.maId) je[e.maId] = Math.round(((je[e.maId] || 0) + (+e.stunden || 0)) * 100) / 100;
       return { ...e, geprueft: { von: wer, ts: new Date().toISOString() } };
@@ -1344,4 +1344,21 @@ export function bueroMitFoto(lohn, foto) {
     out[z.maId] = { erfasst: 0, eintraege: 0, ...alt, stunden: fr2(z.stunden) || 0, betrag: fr2(z.betrag), fix: !!z.fix, abwesenheit: +z.abwesenheitStunden > 0 ? { stunden: fr2(z.abwesenheitStunden), betrag: null, je: null } : undefined, ausFoto: true };
   }
   return out;
+}
+
+// ============================================================
+//  30.10.2026 · QCM B6 (Inhaber) — « Principe des quatre yeux au bureau :
+//  b) Quatre yeux obligatoires ». Qui a SAISI ou CORRIGÉ en dernier une ligne
+//  d'heures de bureau ne la valide pas lui-même : la validation fait compter
+//  ces heures pour la paie, elle demande une seconde personne. Le nom de
+//  repli « Lohnbüro » (auteur inconnu) ne vaut pas une personne : il ne
+//  bloque rien. Rückweg : un autre profil habilité valide ; rien n'est retiré.
+// ============================================================
+export const VIER_AUGEN_TEXT = "Vier-Augen-Prinzip: Wer Büro-Stunden erfasst oder zuletzt korrigiert hat, kann sie nicht selbst validieren — bitte eine zweite Person.";
+export function vierAugenFehler(e, akteur) {
+  const wer = String(akteur || "").trim().toLowerCase();
+  if (!wer || wer === "lohnbüro") return null;
+  const autoren = [e && e.akteur, e && e.korrigiert && e.korrigiert.von]
+    .map((x) => String(x || "").trim().toLowerCase()).filter((x) => x && x !== "lohnbüro");
+  return autoren.includes(wer) ? VIER_AUGEN_TEXT : null;
 }

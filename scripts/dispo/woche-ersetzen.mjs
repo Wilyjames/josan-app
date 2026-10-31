@@ -46,6 +46,7 @@
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { sicherungZiel } from "../lib/sicherungAblage.mjs";   // QCM F8 (Inhaber 30.10.2026) : eine Produktions-Sicherung liegt AUSSERHALB des Depots
 import * as XLSX from "xlsx";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
@@ -154,7 +155,7 @@ async function main() {
   const jetzt = await lesen(welt, key);
   if (!jetzt) { console.error(`REFUS : ${key} est absente de la base alors que l'index la nomme.`); process.exit(1); }
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
-  const sicherung = resolve(process.cwd(), `docs/AUTOPILOT/WORTLAUT-527-SAUVEGARDE-${weltKurz}-${ts}.json`);
+  const sicherung = sicherungZiel(`WORTLAUT-527-SAUVEGARDE-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
   mkdirSync(dirname(sicherung), { recursive: true });
   writeFileSync(sicherung, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, key, version: jetzt.version, value: jetzt.value }), "utf8");
   const relu = JSON.parse(readFileSync(sicherung, "utf8"));
@@ -259,7 +260,7 @@ async function main() {
   const nachLesen = await lesen(welt, key);
   const kontrolle = wocheZaehlen(jsonOderNull(nachLesen && nachLesen.value));
   console.log(`  relu en base : version ${nachLesen && nachLesen.version}, ${kontrolle.kaesten} Kästen, ${kontrolle.schichten} Schichten, ${kontrolle.personen} affectations, ${kontrolle.material} matériels, ${kontrolle.zellenMitId} cases avec identifiant`);
-  const rapport = resolve(process.cwd(), `docs/AUTOPILOT/WORTLAUT-527-ERSETZT-${weltKurz}-${ts}.json`);
+  const rapport = sicherungZiel(`WORTLAUT-527-ERSETZT-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
   writeFileSync(rapport, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, key, photo: photoKey, vonVersion: jetzt.version,
     vorher, nachher, kontrolle, entschieden, namen, neueFiches, keineNamen: aufgeloest.keineNamen, sids, vergleich, absenzen: ausKlassor.absenzen || [],
     rueckweg: `node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden` }, null, 2), "utf8");

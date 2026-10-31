@@ -4,7 +4,7 @@
 // afin que LN, fichiers, factures et notifications continuent de viser la bonne
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
 import { sGet, sSet, sSeriell, DEMO, istGlobalDemo } from "./storage.js"; import { mitLoeschGeste, loeschGesteSchreiben, LOESCH_IDS } from "./dokument/loeschGeste.js"; import { listenFormen, fehlendeEintraege } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) · 3.5.4 : les clés de la Listen-Wache
-import { FILEINDEX_KEY } from "./fileindex.js";
+import { FILEINDEX_KEY } from "./fileindex.js"; import { weekLabel } from "./dates.js";
 import { logEreignis, verlaufAkteur } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
@@ -18,7 +18,7 @@ import { planungRepository, wochenLesen } from "../data/repositories/planung.js"
 // n°370 : la porte du blob ne laisse plus passer les champs de paie.
 import { ohneLohnTeil } from "./lohnsaetze.js";
 // Ronde ABC (04.09.2026) — LA CASCADE DEMANDE ENFIN QUI PARLE. Voir `darfKaskade`.
-import { istAdmin, istProfil, darfSchreiben, schreibRechteAktuell } from "./roles.js";
+import { istProfil, darfSchreiben, schreibRechteAktuell } from "./roles.js"; import { hatRecht } from "./rechte.js";   // QCM C8 (30.10.2026) : la cascade lit SON droit, plus `istAdmin`
 // S77 (05.09.2026), moitie DOCUMENTS : les pieces classees ne se detruisent
 // pas, elles s'archivent — et c'est « Dateien & Postfach » qui archive
 // (decision 18 du 05.09). Aucune logique d'archive n'est recopiee ici : la
@@ -96,15 +96,15 @@ export const KASKADE_ZWEIGE = ["chat", "dateien", "dateiindex", "speicher", "glo
 /** Ce role a-t-il le droit de declencher une cascade ? Rendu :
  *  `{ok, geprueft, grund}` — `geprueft:false` quand l'appelant n'a rien
  *  declare (l'etat d'avant, nomme au lieu d'etre tu). */
-export function darfKaskade(drole) {
+export function darfKaskade(drole) {   // QCM C8 · Inhaber 30.10.2026 (QCM-2026-10-30.md) : « Droit séparé, donné aux mêmes profils qu'aujourd'hui, puis vous ajustez » — le juge n'est plus `istAdmin` (sonder.vollzugriff) mais SON droit, semé par 20261031137000 depuis les porteurs actuels de sonder.vollzugriff ; le code `grund` reste celui d'avant
   if (drole === null || drole === undefined || drole === "")
     return { ok: true, geprueft: false, grund: "rolle_nicht_erklaert" };
-  return istAdmin(drole)
+  return istProfil(drole) && hatRecht("sonder.baustelle_ueberall_loeschen", drole)   // FEHLER 43 : le droit en LITTÉRAL, et l'en-tête de darfKaskade en tête de ligne (:99) — gate-sweep (hilfsFunktionen, rechtePrueferVon) ne lit une fonction qu'en début de ligne
     ? { ok: true, geprueft: true, grund: null }
     : { ok: false, geprueft: true, grund: "keine_verwaltungsrolle" };
-}
+} export const KASKADE_RECHT = "sonder.baustelle_ueberall_loeschen";   // le nom du droit pour les bancs et l'écran — le même littéral qu'à :102 (banc c8-kaskade-im-gate-sweep)
 /** Le mot que l'ecran montre — un seul, pour qu'il ne vieillisse pas ailleurs. */
-export const KASKADE_SPERRWORT = "Nur die Administration darf Baustellendaten vollständig löschen.";
+export const KASKADE_SPERRWORT = "Zum vollständigen Löschen einer Baustelle fehlt das Recht „Baustelle überall löschen“.";
 /** Le refus, trace puis jete. La trace passe AVANT le jet : un refus qu'on
  *  n'a pas pu dire reste un refus, mais il ne disparait pas du journal. */
 async function kaskadeVerweigern(aktion, { wer, drole, ziel, grund }) {
@@ -2523,4 +2523,34 @@ function paarSchreiben(key, wert) {
     const frisch = await sGet(key, null);
     return sSet(key, wert(frisch));
   });
+}
+
+// ============================================================
+//  AUDIT BUSINESS 30.10.2026 · 06-M4 — DER DIALOG NENNT DIE WOCHEN.
+//  „Baustelle überall löschen“ arbeitet nach Namen : jeder gleichnamige Kasten
+//  fällt, auch in Archivwochen außerhalb des Fensters. Der Dialog nannte nur
+//  eine Zahl. `loeschplanWochen` sagt WELCHE Wochen, nach Datum, mit der Zahl
+//  der Kästen und ob die Woche außerhalb des Fensters liegt (`plan.ausserhalb`).
+//  Rein : liest nur den Plan.
+// ============================================================
+// (import weekLabel : oben, Zeile 7)
+
+export function loeschplanWochen(plan) {
+  const wochen = (plan && Array.isArray(plan.quellWochen)) ? plan.quellWochen : [];
+  const ausserhalb = new Set((plan && plan.ausserhalb) || []);
+  const zahl = new Map();
+  for (const r of (plan && plan.refs) || []) if (r && r.weekTag) zahl.set(r.weekTag, (zahl.get(r.weekTag) || 0) + 1);
+  const zeit = (w) => { const t = Date.parse((w && w.monday) || ""); return Number.isFinite(t) ? t : Infinity; };
+  return [...zahl].map(([tag, kaesten]) => {
+    const w = wochen.find((x) => x && x.tag === tag) || { tag };
+    return { tag, label: weekLabel(w), kaesten, archiv: ausserhalb.has(tag), zeit: zeit(w) };
+  }).sort((a, b) => a.zeit - b.zeit).map(({ tag, label, kaesten, archiv }) => ({ tag, label, kaesten, archiv }));
+}
+
+/** Der Block für den Dialog, oder "" wenn der Plan keinen Kasten trifft. */
+export function loeschplanWochenText(plan) {
+  const liste = loeschplanWochen(plan);
+  if (!liste.length) return "";
+  return `Betroffene Wochen (${liste.length}):\n` + liste.map((w) =>
+    `· ${w.label} — ${w.kaesten} ${w.kaesten === 1 ? "Kasten" : "Kästen"}${w.archiv ? " · Archiv" : ""}`).join("\n");
 }

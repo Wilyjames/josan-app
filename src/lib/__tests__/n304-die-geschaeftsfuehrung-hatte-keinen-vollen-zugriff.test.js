@@ -109,7 +109,7 @@ describe("n304 · UNIT — istAdmin dit le niveau Administrator, et rien d'autre
 // ==================================================
 //  SOURCE — là où le défaut vivait, et là où la divergence renaîtrait
 // ==================================================
-describe("n304 · SOURCE — une seule autorité, huit sites, une exception nommée", () => {
+describe("n304 · SOURCE — une seule autorité, sept sites, une exception nommée", () => {
   it("⑥ les DEUX montages de MaterialVerfolgung passent la décision de l'autorité", () => {
     expect(zaehl(APP, "admin={istAdmin(drole)}")).toBe(2);
     expect(zaehl(APP, "<MaterialVerfolgung ")).toBe(2);
@@ -121,8 +121,15 @@ describe("n304 · SOURCE — une seule autorité, huit sites, une exception nomm
 
   it("⑧ plus AUCUN site ne recopie le littéral — c'était la cause de la dérive", () => {
     expect(zaehl(APP, 'drole==="master"||drole==="chefin"')).toBe(0);
-    // Les huit sites que le Wortlaut 161 nomme lisent tous la même autorité.
-    expect(zaehl(APP, "istAdmin(drole)")).toBeGreaterThanOrEqual(8);
+    // Train r363.3 : le compte des sites passe de 8 à 7, et c'est DÉCIDÉ — deux
+    // branches tranchées retirent chacune un site, les deux merges restent :
+    //  · merge 22050c0f1 (fix/w1a-datenschutz) : le site de l'export disparaît.
+    //  · merge 252909b8c (fix/k3-plan-woche) : App.jsx l.5715 lit désormais
+    //    `darfSchreiben("plan",…)` — une porte PLUS fine, pas une porte en moins.
+    // La garantie du Wortlaut 161 ne tient pas au NOMBRE de sites : elle tient au
+    // littéral à 0 (ligne au-dessus, INCHANGÉE), à l'autorité importée de
+    // lib/roles.js (⑨) et à la limite `diagnose` (⑩) — aucun des trois ne bouge.
+    expect(zaehl(APP, "istAdmin(drole)")).toBeGreaterThanOrEqual(7);
   });
 
   it("⑨ l'autorité est importée de lib/roles.js, pas redéfinie sur place", () => {

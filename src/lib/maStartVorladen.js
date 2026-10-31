@@ -7,6 +7,8 @@
 //  dieselben Chunks ; `faul()` findet sie geladen. Nur Code, keine Daten.
 //  Banc : src/__tests__/r355-ma-start-vorladen.test.js
 // ============================================================
+import { maStartPlan } from "./maStartPlan.js";
+
 export const MA_START_MODULE = Object.freeze([
   "components/SakraMappe.jsx",
   "modules/audit/components/MaAbweichungMelden.jsx",
@@ -21,6 +23,7 @@ let gestartet = false;
 
 /** `role` des gelesenen Profils ; true = angestoßen. Ein Fehler schweigt. */
 export function maStartVorladen(role, lade = (m) => LADER[m]()) {
+  maStartPlan(role);   // r363.2 K3-MA-START-PLAN : der Start ist der Plan (lib/maStartPlan.js) — vor dem « einmal » : nach jedem Login
   if (gestartet || role !== "mitarbeiter") return false;
   gestartet = true;
   for (const m of MA_START_MODULE) Promise.resolve().then(() => lade(m)).catch(() => {});

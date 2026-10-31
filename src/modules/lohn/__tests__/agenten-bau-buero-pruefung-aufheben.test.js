@@ -44,7 +44,7 @@ beforeEach(() => {
 
 async function gepruefeteZeile() {
   const e = await bueroRepository.eintragen({ maId: "ma-sabine", datum: DATUM,
-    stunden: 7.5, notiz: "Büro Speyer", akteur: "Irina" });
+    stunden: 7.5, notiz: "Büro Speyer", akteur: "Sabine Erfasst" });   // QCM B6 : vier Augen — erfasst von einer, validiert von Irina
   return bueroRepository.pruefen(e.id, "Irina");
 }
 
@@ -55,7 +55,7 @@ describe("la porte — pruefungAufheben", () => {
     const z = await bueroRepository.pruefungAufheben(g.id, "7,50 h statt 5,00 h validiert", "Irina", "lohn");
     expect(z.geprueft, "la validation est reprise").toBeNull();
     expect(z.stunden, "c'est la VALIDATION qui se reprend, pas les heures").toBe(7.5);
-    expect(z.akteur, "l'auteur de la saisie reste").toBe("Irina");
+    expect(z.akteur, "l'auteur de la saisie reste").toBe("Sabine Erfasst");   // QCM B6 : saisie et validation par deux personnes
     expect(z.notiz, "sa note reste").toBe("Büro Speyer");
   });
 

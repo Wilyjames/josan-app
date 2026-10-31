@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-30 07:40.
+Compile le 2026-10-31 03:45.
 
 ## Le compte
 
@@ -37,7 +37,7 @@ Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
 ## Le code sans loi
 
 Modules de src/modules sans UNE citation du Wortlaut :
-(aucun)
+stammdaten
 
 ## Les regles prouvees SEULEMENT par une revendication de Revier
 
@@ -183,7 +183,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | n | titre (tronque) | preuve | Revier | fichiers de code | dossiers |
 |---|---|---|---|---|---|
 | 5 | FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manager n'est PAS là — par QR | code | — | 7 | — |
-| 6 | UPLOAD ÜBERGABEPROTOKOLL À LA ZUORDNUNG : à l'endroit où l'on ASSIGNE les voitures aux Mitarbeiter, pouvoir UPLOA | code | — | 9 | — |
+| 6 | UPLOAD ÜBERGABEPROTOKOLL À LA ZUORDNUNG : à l'endroit où l'on ASSIGNE les voitures aux Mitarbeiter, pouvoir UPLOA | code | — | 10 | — |
 | 8 | KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par lui quand (a) son Schi | code | — | 1 | — |
 | 9 | TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe-Protokolle, Fahrzeugpo | code | — | 1 | — |
 | 11 | PLANNER ↔ FUHRPARK : l'EINSATZLEITUNG a ACCÈS au Fuhrpark (Übersicht des voitures). En planifiant, le planner VO | Revier seul | R12 | 0 | — |
@@ -192,7 +192,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 16 | RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et | Revier seul | R2 | 0 | — |
 | 17 | PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet, | code | R2 | 24 | — |
 | 18 | L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER : | code+dossier | R19 | 43 | R06 |
-| 19 | CRITÈRE EXACT de l'attribution groupée : TOUS les chantiers ayant | code | R19 | 33 | — |
+| 19 | CRITÈRE EXACT de l'attribution groupée : TOUS les chantiers ayant | code | R19 | 35 | — |
 | 20 | Le DATENCENTER doit être DYNAMIQUE et SYNCHRONE avec toute l'app : | code | R22 | 1 | — |
 | 21 | IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX | Revier seul | R22 | 0 | — |
 | 22 | Dans le DATENCENTER, chaque document doit être VISIONNABLE (aperçu à | code | R22 | 3 | — |
@@ -320,8 +320,8 @@ aller lire, et le compte ne doit pas monter en silence.
 | 144 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID. | code | R4 | 1 | — |
 | 152 | FEIERTAG — TROIS CAS, ET LE BÜRO FAIT EXCEPTION. CORRECTION DE | code | R1 | 6 | — |
 | 153 | URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT. | code | R4 | 1 | — |
-| 154 | ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. | code | R4 | 13 | — |
-| 155 | UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ. | code+dossier | R19 | 12 | R19 |
+| 154 | ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. | code | R4 | 14 | — |
+| 155 | UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ. | code+dossier | R19 | 14 | R19 |
 | 156 | LA CLÔTURE SUIT LE MOIS CALENDAIRE. Le Monatsabschluss se fait | Revier seul | R5 | 0 | — |
 | 157 | BÜRO — STANDARD, PUIS GRILLE. Deux choses, dans cet ordre. | Revier seul | R1 | 0 | — |
 | 158 | LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU | Revier seul | R1 | 0 | — |
@@ -424,7 +424,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 256 | L'ANNEXE PERSONAL SE LIT DANS L'ORDRE DU TEMPS. Elle porte les | code | — | 2 | — |
 | 257 | LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT | code | — | 14 | — |
 | 258 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE | code | — | 12 | — |
-| 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | code | — | 15 | — |
+| 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | code | — | 16 | — |
 | 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | code | — | 51 | — |
 | 261 | L'ABONNEMENT SUPABASE CONTINUE ; LA SAUVEGARDE COMPLÈTE EST EN PAUSE, | Revier seul | FENSTER-Betrieb (Infrastruktur: Supabase-Abo, kein App-Code) | 0 | — |
 | 262 | LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU DE PLANIFICATION ET | code | — | 5 | — |
@@ -463,11 +463,11 @@ aller lire, et le compte ne doit pas monter en silence.
 | 298 | TOUT CE QUI N'A PAS ÉTÉ TOUCHÉ SE FAIT, EN PARALLÈLE, ET LE TRAVAIL | code+dossier | — | 1 | REPRISE-ET-FENETRES-2026-10-01 |
 | 299 | UN DEUXIÈME ORDINATEUR PARTAGE LE TRAVAIL, AVEC LE MÊME COMPTE, EN | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 300 | LE PUSH VIT DANS LES DEUX MONDES, ET LES DEUX MONDES SONT | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
-| 301 | TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON | code+dossier | — | 10 | REPRISE-ET-FENETRES-2026-10-01 |
+| 301 | TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON | code+dossier | — | 11 | REPRISE-ET-FENETRES-2026-10-01 |
 | 302 | LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 303 | LA FENÊTRE 1 COORDONNE TOUTES LES FENÊTRES, ET AUCUNE NE RESTE SANS | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 304 | ON DÉPLOIE DÈS QU'ON PEUT, STAGING ET PRODUCTION, SANS ATTENDRE. La | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
-| 305 | LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret | code+dossier | — | 18 | REPRISE-ET-FENETRES-2026-10-01 |
+| 305 | LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret | code+dossier | — | 22 | REPRISE-ET-FENETRES-2026-10-01 |
 | 306 | L'ASSISTANT DE PLANIFICATION RESTE, SON BARÈME S'ÉLARGIT, ET SES | code+dossier | — | 7 | REPRISE-ET-FENETRES-2026-10-01 |
 | 307 | TOUT CE QUI EST MODIFIÉ EST RESPONSIVE AU TÉLÉPHONE, LE TEXTE EST | code+dossier | — | 7 | REPRISE-ET-FENETRES-2026-10-01 |
 | 308 | CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA | code+dossier | — | 6 | REPRISE-ET-FENETRES-2026-10-01 |
@@ -620,7 +620,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | code | — | 15 | — |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | code | — | 4 | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | code | — | 2 | — |
-| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 23 | — |
+| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 26 | — |
 | 460 | LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL | code | — | 2 | — |
 | 461 | LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le | Revier seul | FENSTER-Koordination (die Klauseln 458, 459 und 460 werden von Agenten programmiert) | 0 | — |
 | 462 | LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP | code | — | 3 | — |
@@ -677,7 +677,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 513 | LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À | code | — | 6 | — |
 | 514 | LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE | code | — | 10 | — |
 | 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | code | — | 2 | — |
-| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 8 | — |
+| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 10 | — |
 | 517 | LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : | code | — | 3 | — |
 | 518 | L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU | code | — | 3 | — |
 | 519 | UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG | code | — | 2 | — |
@@ -707,7 +707,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 549 | UNE MODIFICATION D'UN JOUR DU KASTEN SE REPORTE, POSTE PAR POSTE, SUR LES AUTRES JOURS DE LA BAUSTELLE — ET C'E | code | — | 2 | — |
 | 550 | LES COMPTES MITARBEITER ET LES COMPTES DISPOSITION SONT SÉPARÉS DÈS LA PORTE : L'ONGLET CHOISI À L'ANMELDUNG ES | code | — | 3 | — |
 | 551 | LA DÉDICACE DU NOYAU REÇOIT ÉSAÏE 49, 14-26 : LE LOGICIEL EST CONSACRÉ AU SEIGNEUR JÉSUS-CHRIST, QUI BÉNIRA TOU | code | — | 1 | — |
-| 552 | LA SCHICHT QUE LE MITARBEITER REÇOIT PORTE SON MATÉRIEL ET DIT TOUJOURS QUI A LA VOITURE ; SEULS LE SAKRA, LE S | code | — | 25 | — |
+| 552 | LA SCHICHT QUE LE MITARBEITER REÇOIT PORTE SON MATÉRIEL ET DIT TOUJOURS QUI A LA VOITURE ; SEULS LE SAKRA, LE S | code | — | 27 | — |
 | 553 | UN CHANGEMENT DE SIGLE NE DEMANDE JAMAIS UNE NOUVELLE CONFIRMATION : CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT. Re | code | — | 20 | — |
 | 554 | LA SCHICHT DU MITARBEITER DIT LE STATUT DU MATÉRIEL DU JOUR ET SON UNITÉ ; ET UN RENOMMAGE DE FONCTION NE CHANG | aucune | — | 0 | — |
 | 555 | LE LAGER CALCULE DANS L'UNITÉ DE CHAQUE ARTICLE ET DIT AU LAGERIST CE QUI MANQUE ET CE QUI EST DISPONIBLE ; UN | code | — | 6 | — |

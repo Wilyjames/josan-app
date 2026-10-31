@@ -24,7 +24,7 @@
 //       candidats d'un côté ou de l'autre) ne garde rien : un nouveau `sid`
 //       vaut mieux qu'un document posé sur la mauvaise Schicht.
 // ============================================================
-import { unpackWeek } from "../woche.js";
+import { unpackWeek } from "../woche.js"; import { standardFunktion } from "../funktionen.js";
 
 const t = (v) => String(v == null ? "" : v).trim();
 const norm = (v) => t(v).toLowerCase().replace(/\s+/g, " ");
@@ -90,7 +90,7 @@ export const istKeinName = (roh) => KEINE_NAMEN.some((x) => norm(x) === norm(roh
 export function fichenPlanen(mitarbeiter, idGeber, anlegen = FICHES_ANLEGEN) {
   const da = new Set((mitarbeiter || []).map((m) => norm(m && m.name)));
   return anlegen.filter((f) => !da.has(norm(f.name)))
-    .map((f) => ({ id: idGeber(), name: f.name, start: "", tel: "", email: "" }));
+    .map((f) => ({ id: idGeber(), name: f.name, start: "", tel: "", email: "", funktionen: [standardFunktion()] }));   // Meldung 10 : Helfer par défaut
 }
 
 /** ① Applique les noms tranchés sur une semaine DÉPLIÉE. Rend la liste des cases touchées. */
@@ -284,7 +284,7 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
       const m = fichesNachText.get(n.kandidaten[0]);
       ziel.set(norm(n.roh), m); verknuepft.push({ roh: n.roh, nach: t(m.name), maId: m.id, zellen: n.zellen });
     } else if (n.art === "unbekannt" && n.kandidaten.length === 0) {
-      const f = { id: idGeber(), name: t(n.roh).replace(/\s*,\s*/g, " ").replace(/\s+/g, " "), start: "", tel: "", email: "" };
+      const f = { id: idGeber(), name: t(n.roh).replace(/\s*,\s*/g, " ").replace(/\s+/g, " "), start: "", tel: "", email: "", funktionen: [standardFunktion()] };   // Meldung 10
       ziel.set(norm(n.roh), f); neueFiches.push(f);
     } else if (n.art === "unbekannt" || n.art === "mehrdeutig") offen.push(n);
   }

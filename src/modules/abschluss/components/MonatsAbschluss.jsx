@@ -12,7 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
 import { euro, euroOderStrich } from "../../../lib/format.js";
-import { C } from "../../../styles.js";
+import { C } from "../../../styles.js"; import { leseZustand } from "../../../lib/leseZustand.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID (13 h 30) : « avant un acte qui peut être
 // très important, on doit demander si elle est sûre ET dire que c'est
 // irréversible ». Fermer un mois de paie est l'exemple que la règle cite mot
@@ -20,8 +20,8 @@ import { C } from "../../../styles.js";
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
 import { frage } from "../../../lib/frage.js";
 import { rechteDienst } from "../../../lib/dienste.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
-import { abschlussRepository } from "../repository.js";
+import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz } from "../dialogTexte.js";   // 17-M1/M2/M3
+import { abschlussRepository, archivMeldung, ABSCHLUSS_KEY } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText, stundenText,
   // S99 (06.09) : « quels mois sont fermés ? » — voir le bloc du même nom
   // plus bas, et `logic.js`.
@@ -102,7 +102,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   //  et sans `lohnRes` on n'offre pas un bouton qui figerait une photo vide.
   // ============================================================
   nurZustand = false }) {
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const [archivStand, setArchivStand] = useState(null); // AUDIT 17-H2 : les livres du mois après la clôture (`archivFolgen`)
   const [grund, setGrund] = useState("");
   const [oeffnenOffen, setOeffnenOffen] = useState(false);
 
@@ -181,22 +181,22 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
         erzwungen && offen
           ? `${tt("Es sind noch")} ${offen} ${tt("Punkte offen — sie werden im Abschluss vermerkt.")}`
           : "",
-        tt("Dieser Schritt ist endgültig — nur die Geschäftsführung kann den Monat wieder öffnen."),
+        wiederOeffnenText(schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r)),   // 17-M1 : die wirkliche Liste
       ].filter(Boolean).join("\n"),
       gefahr: true,
-      wort: "SCHLIESSEN",
+      wort: "SCHLIESSEN", ...grundBeiErzwungen(erzwungen),   // 17-M3 : « trotzdem » nur mit Grund
       okLabel: tt("Monat schließen"),
     });
-    if (!ja) return;
+    const notiz = schliessenNotiz(ja, erzwungen); if (notiz === false) return;
     setBusy(true);
     try {
-      await abschlussRepository.schliessen({
+      const r = await abschlussRepository.schliessen({
         monat, akteur: akteurName(drole), rolle: drole,
-        schreibRechte,
-        erzwungen, schnappschuss: schnappschuss({ monat, lohnRes, pruefung }),
+        schreibRechte, hintergrund: true,
+        erzwungen, notiz, schnappschuss: schnappschuss({ monat, lohnRes, pruefung }),
       });
       toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`);
-      laden();
+      laden(); archivFolgen(r, monat, setArchivStand, toast); // AUDIT 17-H2 : les livres suivent sans tenir l'écran, et leur résultat se DIT
     } catch (e) { toast && toast(abschlussFehlerText(e), "err"); }
     setBusy(false);
   };
@@ -222,7 +222,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     const ja = await frage({
       titel: tt("Monat wieder öffnen"),
       text: `${monatLabel} · „${grund.trim()}“`,
-      details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt."),
+      details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf; Geschäftsführung und Lohnbuchhaltung werden benachrichtigt."),   // 17-M2 : so meldet repository.js oeffnen (dispo:chefin, dispo:lohn)
       gefahr: true,
       okLabel: tt("Öffnen"),
     });
@@ -238,7 +238,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     setBusy(false);
   };
 
-  if (laedt) return null;
+  const lese = leseZustand([q]); const lf = useLeseFehler(ABSCHLUSS_KEY); if (lese.zustand === "fehler" || lf) return <section className="sec"><div className="sec-b"><LeseFehlerHinweis fehler className="hint" onErneut={() => Promise.all([quelleNeuLaden(ABSCHLUSS_KEY), lese.erneut()])} text={tt("Abschluss-Stand nicht lesbar — ob der Monat offen oder geschlossen ist, ist unbekannt.")} /></div></section>; if (laedt) return <section className="sec"><div className="sec-b"><div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div></div></section>; // W1-j (17-M5): Lesefehler ist kein offener Monat, beim Laden Skelett statt nichts
 
   return (
     <section className="sec">
@@ -264,7 +264,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             mois ouvert elle dit où sont les verrous, sur un mois clos elle dit
             qu'il n'est pas seul. Elle ne paraît que s'il y en a — un mois
             ouvert dans une maison sans aucune clôture n'a rien à annoncer. */}
-        {andereGeschlossen.length > 0 && (
+        {archivStand && archivStand.monat === monat && <ArchivHinweis stand={archivStand} />}{andereGeschlossen.length > 0 && (
           <div className="hint" title={andereGeschlossen.join(" · ")}>
             🔒 {tt("Monat")} {tt("geschlossen")}:{" "}
             {andereGeschlossen.map((m) => monthLabel(m) || m).join(" · ")}
@@ -521,5 +521,33 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
         </div>
       </div>
     </section>
+  );
+}
+
+// ============================================================
+//  AUDIT 17-H2 (30.10.2026) — EN FIN DE FICHIER : les lignes au-dessus sont
+//  citées par numéro (LAUF-4/drehbuch), rien ne se décale.
+//
+//  Avant, `schliessen` attendait les livres de 17 Abteilungen (10–30 s
+//  « busy » sur 390 px) et personne ne lisait `dokumentationen.fehler` : le
+//  toast disait toujours « geschlossen ». Le mois est maintenant clos dès le
+//  verrou écrit ; les livres suivent, et leur résultat se dit.
+// ============================================================
+function archivFolgen(r, monat, setArchivStand, toast) {
+  if (!r || !r.archivLaeuft) return;
+  setArchivStand({ monat, laeuft: true });
+  r.archivLaeuft.then((d) => {
+    const m = archivMeldung(d);
+    setArchivStand(m ? { monat, ...m } : null);
+    if (m && m.typ === "err" && toast) toast(m.text, "err");
+  });
+}
+
+function ArchivHinweis({ stand }) {
+  return (
+    <div className="hint" data-testid="lohn-abschluss-archiv"
+      style={stand.typ === "err" ? { color: C.red, fontWeight: 700 } : undefined}>
+      📚 {stand.laeuft ? tt("Monatsbücher werden archiviert …") : stand.text}
+    </div>
   );
 }

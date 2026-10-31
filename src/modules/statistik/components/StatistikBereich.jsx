@@ -28,7 +28,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -61,8 +61,9 @@ import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
 import KostenInventar from "./KostenInventar.jsx";
 import WirtschaftCockpit from "./WirtschaftCockpit.jsx";
+import KundenAuswertung from "./KundenAuswertung.jsx";   // K20.7 : Rentabilität je Kunde (Summe, Filter, Sortierung)
 // 30.09.2026 · §E1 — l'écran Wirtschaft (update 9 du concept, Wortlaut 219).
-import Wirtschaft from "./Wirtschaft.jsx";
+import Wirtschaft from "./Wirtschaft.jsx"; import ErloesSchirm from "../../ln/components/ErloesSchirm.jsx"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../../ln/erloesSchichtRepository.js";   // G1 · QCM A1 (K1-ERLOES)
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
@@ -260,8 +261,8 @@ const SEAU_WORT = {
 
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
 function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy }) {
-  const roh = useMemo(() => {
-    const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist });
+  const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
+    const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung: schichtRechnungKarte(ezQ.data) });
     // 26.10.2026 — LES BESONDERE FAHRTEN NE SE COMPTENT PLUS DEUX FOIS. `kostenAusKraftstoff` (sammler.js) range déjà toute
     // Anfrage genehmigt, Besondere Fahrt comprise, en position pauschale — avec son Vorschuss et sa correction par Beleg.
     // Les rajouter ici depuis `ksAnfragen` doublait le même euro (mesuré sur la démo : 108 €). Le paramètre de la logique reste.
@@ -331,7 +332,7 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
     // && lohnWerte.every((v) => !(+v > 0))
     // && (res && res.zeilen ? res.zeilen.length : 0) > 0;
     return { geld, res, lohnDatenFehlen };
-  }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
+  }, [data, fin, fuelwk, rechnreg, ist, ezQ.data, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
 
   // ============================================================
   //  LE TRANSPORT QUI MANQUAIT (voir l'en-tete de ../lohnkosten.js).
@@ -1315,8 +1316,8 @@ export function RentabilitaetTab({ ctx, goto }) {
           {lohnUnbekannt && !!res.zeilen.length &&
             <div className="warn-gross" role="alert" data-testid="renta-ohne-lohn">
               ⚠ <b>{tt("Ohne Lohnkosten — die Marge ist unvollständig.")}</b>{" "}
-              {tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „?“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.")}
-            </div>}
+              {tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „Lohn nicht sichtbar“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.")}
+            </div>}{!lohnUnbekannt && res.zeilen.some((r) => r.kleineGruppe) && <div className="hint" role="note" data-testid="renta-kleine-gruppe-hinweis">⚠ {tt(KLEINE_GRUPPE_HINWEIS)} — {tt("die Lohnsumme der mit ⚠ markierten Baustellen ruht auf weniger als drei Personen.")}</div>}
 
           {/* L'autre cas : les chiffres VIENNENT d'un dépôt. Un agrégat est une
               photo, pas la vérité vivante — on donne sa date, et l'on nomme les
@@ -1365,7 +1366,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                       <td data-lbl={tt("Baustelle")}><b>{r.baustelle}</b></td>
                       <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
                       <td className="r tnum" data-lbl={tt("Erlös")}>{eur(r.erloes)}</td>
-                      <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? "?" : eur(r.lohn)}</td>
+                      <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? tt(LOHN_NICHT_SICHTBAR) : eur(r.lohn)}{!lohnUnbekannt && r.kleineGruppe ? <span className="muted" data-testid="renta-kleine-gruppe" title={tt(KLEINE_GRUPPE_HINWEIS)}> ⚠</span> : null}</td>
                       <td className="r tnum" data-lbl={tt("Kraftstoff")}>{herkunftKnopf(r, "kraftstoff")}</td>
                       <td className="r tnum" data-lbl={tt("Material")}>{eur(r.material)}</td>
                       <td className="r tnum" data-lbl={tt("Unterkunft")}>{herkunftKnopf(r, "unterkunft")}</td>
@@ -1386,7 +1387,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                 <tfoot><tr className="st-sum">
                   <td data-lbl={tt("Summe")}><b>{tt("Summe")}</b></td><td />
                   <td className="r tnum" data-lbl={tt("Erlös")}><b>{eur(res.summe.erloes)}</b></td>
-                  <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? "?" : eur(res.summe.lohn)}</td>
+                  <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? tt(LOHN_NICHT_SICHTBAR) : eur(res.summe.lohn)}</td>
                   <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(res.summe.kraftstoff)}</td>
                   {/* n°77 : la ligne Summe suit l'en-tête — une colonne ajoutée
                       au corps sans l'être au pied décale tout le bas du
@@ -1420,6 +1421,8 @@ export function RentabilitaetTab({ ctx, goto }) {
                   </li>))}
               </ul>
             </div>}
+          {/* K20.7 : die Auswertung je Kunde — Summe der Zeilen oben, gleiche Sortierung. */}
+          <KundenAuswertung zeilen={res.zeilen} sortBy={sortBy} lohnUnbekannt={lohnUnbekannt} />
           {/* ============================================================
                 22.10.2026 · A17 — CE QUI EST PAYÉ SANS CHANTIER SE MONTRE ICI,
                 UNE LIGNE PAR SEAU.
@@ -1473,6 +1476,7 @@ function sortLabel(f) {
     case "kosten": return "Kosten";
     case "marge":  return "Marge";
     case "name":   return "Name";
+    case "kunde":  return "Kunde (A–Z)";   // K20.7
     default:       return f;
   }
 }
@@ -2117,7 +2121,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // « Anciens liens, noms, droits et exports préservés » : un écran neuf qui
   // fait disparaître le précédent oblige à rechercher ce qu'on lisait hier.
   if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">
-    <Wirtschaft ctx={ctx} />
+    <Wirtschaft ctx={ctx} /><ErloesSchirm data={data} rechnreg={rechnreg} fin={fin} drole={drole} toast={toast} schreibRechte={schreibRechte} />
     {/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
   </div>);
   return <RentabilitaetTab ctx={ctx} goto={goto} />;

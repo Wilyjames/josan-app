@@ -822,7 +822,7 @@ export const probe = {
     // rendue SANS_MESURE (compte manquant), jamais ROUGE.
     o.mesure("s03_L1_doublon_tausch_sans_mesure", {
       motif: "deuxieme identite Mitarbeiter (Zusage du collegue) indisponible dans ce roster — hors liste des scenarios a deux comptes",
-      code_relu: ["src/legacy/App.jsx:2596-2597 (tauschAnwenden)", "src/modules/antraege/repository.js:393-401 (tauschKollegeAntwort)", "src/modules/antraege/components/MaSonstigeAntraege.jsx (kollegeAntwort, nurLesen sur la vue empruntee)"],
+      code_relu: ["src/legacy/App.jsx:2596-2597 (tauschAnwenden)", "src/modules/antraege/repository.js:410-401 (tauschKollegeAntwort)", "src/modules/antraege/components/MaSonstigeAntraege.jsx (kollegeAntwort, nurLesen sur la vue empruntee)"],
     });
 
     const navWp3 = await naviZu(page, o, "PLANUNG", "Wochenplan");

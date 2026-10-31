@@ -22,7 +22,7 @@
 // ============================================================
 import { namensListe, TRENNER } from "./logic.js";
 import { aufloesenAus, vorschlaegeAus, zusatzVon } from "./namenKern.js";
-import { normFunktion, funktionenTeilen } from "../../lib/funktionen.js";
+import { normFunktion, funktionenTeilen, funktionsCode, STANDARD_FUNKTION_CODE } from "../../lib/funktionen.js";
 // La priorité des deux magasins (Zuordnung de la Verwaltung, puis fiche)
 // n'est écrite qu'à UN endroit dans la maison, et c'est celui-là.
 import { funktionenVon } from "../verwaltung/logic.js"; import { istBuero } from "../../lib/einsatzbereich.js";   // EXT-15
@@ -72,6 +72,11 @@ function codesVon(ma, maFunktionen) {
 export function fuerFunktionMarkieren(eintraege, sd, funktion, maFunktionen = null) {
   const soll = normFunktion(funktion);
   if (!soll) return eintraege;
+  // QCM B8 (Inhaber 30.10.2026) : « quand on planifie quelqu'un comme Helfer … aucun nom ne doit sortir
+  // violet ». Wer als Helfer eingeplant wird, HAT die Funktion Helfer (die Schicht gibt sie ihm) : in einer
+  // Helfer-Zeile passt jeder, niemand wird markiert. Nur gelesen — keine Fiche wird beschrieben.
+  // Die anderen Funktionen markieren weiter (Wortlaut 552).
+  if (funktionsCode(soll) === STANDARD_FUNKTION_CODE) return eintraege.map((e) => ({ ...e, passt: true, hinweis: "", hinweisGrund: "" }));
   const proId = new Map();
   for (const m of (sd && sd.mitarbeiter) || []) if (m && m.id) proId.set(String(m.id), m);
   return eintraege.map((e) => {

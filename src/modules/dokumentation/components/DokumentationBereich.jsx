@@ -28,7 +28,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { clean } from "../../../lib/format.js";
@@ -225,10 +225,10 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   };
 
   // 12.09.2026 (⑮) — l'archive de cette Abteilung : numéro, version, ce qui a changé.
-  const [archiv, setArchiv] = useState([]);
+  const [archiv, setArchiv] = useState([]); const [archivFehler, setArchivFehler] = useState(false);   // G6 / 21 F11 : une lecture tombée n'est pas une archive vide
   const ladeArchiv = () => {
     if (!abteilungId) return;
-    dokumentationRepository.archivListe({ abteilungIds: [abteilungId], drole }).then((l) => setArchiv(l || [])).catch(() => setArchiv([]));
+    dokumentationRepository.archivListe({ abteilungIds: [abteilungId], drole }).then((l) => { setArchivFehler(false); setArchiv(l || []); }).catch(() => { setArchiv([]); setArchivFehler(true); });
   };
   useEffect(() => { ladeArchiv(); }, [abteilungId]); // eslint-disable-line react-hooks/exhaustive-deps
   //  23.10.2026 — la piece d archive se REGARDE. Elle tombait dans le dossier
@@ -455,7 +455,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
             Le compte de lignes ne bouge pas : le bloc parti en bas est
             remplace ligne pour ligne (LAUF 4 : remplacer, jamais inserer). */}
         {archiv.length === 0
-          ? <div className="hint">{tt("Keine archivierte Dokumentation für diese Abteilung.")}</div>
+          ? (archivFehler ? <LeseFehlerHinweis fehler onErneut={ladeArchiv} className="hint" text={tt("Das Archiv konnte nicht gelesen werden — es ist also nicht unbedingt leer.")} /> : <div className="hint">{tt("Keine archivierte Dokumentation für diese Abteilung.")}</div>)
           : <ArchivTabelle archiv={archiv} oeffnen={archivOeffnen} />}
       </details>
     </Sec>

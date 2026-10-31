@@ -20,8 +20,8 @@
 //  avec »). L'Ist n'entre que par le réglage du Kunde `lnwMitIstzeiten`.
 // ============================================================
 import { kundeEntscheidung, lnwTypAusName, LNW_FWD, normKunde } from "./kunden.js";
-import { lnwVorbereiten, lnwMitIstzeiten } from "./lnw.js";
-import { postfachDerGruppe, gruppenKaesten } from "./checkliste.js";
+import { lnwVorbereiten, lnwMitIstzeiten, LNW_REFUS } from "./lnw.js";
+import { postfachDerGruppe, gruppenKaesten, checklisteGrappen } from "./checkliste.js";
 import { dokumentEmpfaenger, EMPFANG_GRUND } from "./dokument/teilen.js";
 import { zuErgaenzenEintrag } from "./dokument/objekt.js";
 import { isoDay, dayDate } from "./dates.js";
@@ -282,4 +282,33 @@ export function lnwPlanFassung(data, gruppe) {
     .filter((v) => v && v.entwurf)
     .map((v) => ({ periode: v.periode || null, entwurf: lnwPlanErgaenzt(v.entwurf, g.offen), zeilen: Array.isArray(v.zeilen) ? v.zeilen : [] })); // R35 : les zeilen, pour le comparatif de la signature (fassungStand.js)
   return { grundlage: g, vorbereitungen, uebersprungen };
+}
+
+// ------------------------------------------------------------
+//  K3-LN-MITTEL · 30.10.2026 (Audit 12-4, 12-7) — CE QUE LE PLAN NE FAIT PAS
+//  NAÎTRE. Le planFolger saute une Baustelle (Kunde « LN mit Istzeiten »,
+//  préparation refusée) et ne le disait qu'à la console de la Disposition.
+//  `planLuecken` relit le plan avec LA MÊME fassung (`lnwPlanFassung`), sans
+//  rien écrire, pour l'écran du LN-Manager. `null` = plan non lu (jamais
+//  « aucun manque ») ; une grappe sans Kasten n'attend aucun LN.
+// ------------------------------------------------------------
+export const PLAN_LUECKE_IST = "lnw_mit_istzeiten";
+export function planLuecken(data) {
+  const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
+  if (!weeks) return null;
+  const out = [];
+  for (const gruppe of checklisteGrappen({ weeks })) {
+    const f = lnwPlanFassung(data, gruppe);
+    if (f.vorbereitungen.length) continue;
+    const grund = f.uebersprungen.find((u) => u && u !== "kein_kasten");
+    if (grund) out.push({ baustelle: txt(gruppe.baustelle) || "?", kunde: txt(gruppe.kunde) || null, grund });
+  }
+  return out;
+}
+/** Le motif en mots : jamais un code nu à l'écran. */
+export function planLueckeText(grund) {
+  const g = txt(grund);
+  if (g === PLAN_LUECKE_IST) return "wartet auf Ist-Zeiten";
+  const code = g.startsWith("lnw_") ? g.slice(4) : g;
+  return Object.prototype.hasOwnProperty.call(LNW_REFUS, code) ? LNW_REFUS[code] : "Kein Nachweis abgeleitet";
 }

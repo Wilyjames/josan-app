@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-30T06:40:10.362Z",
+ "erzeugtAm": "2026-10-31T02:45:10.591Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7411
+   "gestes": 7457
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 3153,
+  "liens": 3195,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7411,
-  "gestesPorteurs": 5497,
-  "liensOuverts": 3153,
+  "gestes": 7457,
+  "gestesPorteurs": 5537,
+  "liensOuverts": 3195,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 531,
+  "portesEcriture": 538,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13475,
+  "lectures": 13555,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -1396,6 +1396,34 @@
      ]
     },
     {
+     "id": "2026-11-26|gf|ohne-r2|bueroRepository.monatPruefen#kontrolle",
+     "tor": "bueroRepository.monatPruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.monatPruefen>kv:state:buero",
+      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
+      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
+      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.monatPruefen>tabelle:event_log",
+      "lien:bueroRepository.monatPruefen>tabelle:notifications",
+      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|ohne-r2|bueroRepository.pruefen#kontrolle",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|gf|ohne-r2|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
      "tor": "sonstigeAntraegeRepository.antragBearbeiten",
      "akteur": "gf",
@@ -1407,6 +1435,34 @@
       "lien:sonstigeAntraegeRepository.antragBearbeiten>tabelle:event_log",
       "lien:sonstigeAntraegeRepository.antragBearbeiten>tabelle:notifications",
       "lien:sonstigeAntraegeRepository.antragBearbeiten>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle",
+     "tor": "bueroRepository.monatPruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.monatPruefen>kv:state:buero",
+      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
+      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
+      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.monatPruefen>tabelle:event_log",
+      "lien:bueroRepository.monatPruefen>tabelle:notifications",
+      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -1567,6 +1623,32 @@
      ]
     },
     {
+     "id": "2026-11-26|gf|veraltet|azkEinstellungenRepository.setzen#kontrolle",
+     "tor": "azkEinstellungenRepository.setzen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.setzen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.setzen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.setzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|gf|veraltet|azkKorrekturRepository.korrigieren#kontrolle",
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "gf",
@@ -1602,6 +1684,30 @@
       "lien:baremRepository.wechseln>lokal:verlauf:offen",
       "lien:baremRepository.wechseln>tabelle:event_log",
       "lien:baremRepository.wechseln>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
      ]
     },
     {
@@ -1681,20 +1787,6 @@
      ]
     },
     {
-     "id": "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle",
-     "tor": "bueroRepository.monatPruefen",
-     "akteur": "gf",
-     "deckt": [
-      "lien:bueroRepository.monatPruefen>kv:state:buero",
-      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
-      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
-      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.monatPruefen>tabelle:event_log",
-      "lien:bueroRepository.monatPruefen>tabelle:notifications",
-      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
-     ]
-    },
-    {
      "id": "2026-11-26|gf|veraltet|bueroRepository.monatSchliessen#kontrolle",
      "tor": "bueroRepository.monatSchliessen",
      "akteur": "gf",
@@ -1706,20 +1798,6 @@
       "lien:bueroRepository.monatSchliessen>tabelle:event_log",
       "lien:bueroRepository.monatSchliessen>tabelle:notifications",
       "lien:bueroRepository.monatSchliessen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|gf|veraltet|bueroRepository.pruefen#kontrolle",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "gf",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -2211,6 +2289,20 @@
       "lien:lohnRepository.freigeben>tabelle:event_log",
       "lien:lohnRepository.freigeben>tabelle:notifications",
       "lien:lohnRepository.freigeben>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|lohnSammelRepository.sammelFreigeben#kontrolle",
+     "tor": "lohnSammelRepository.sammelFreigeben",
+     "akteur": "gf",
+     "deckt": [
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:papierkorb"
      ]
     },
     {
@@ -3535,6 +3627,19 @@
      ]
     },
     {
+     "id": "2026-11-26|lohn|ohne-grund|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|lohn|ohne-grund|azkKorrekturRepository.korrigieren#kontrolle",
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "lohn",
@@ -3681,34 +3786,6 @@
      ]
     },
     {
-     "id": "2026-11-26|lohn|ohne-r2|bueroRepository.monatPruefen#kontrolle",
-     "tor": "bueroRepository.monatPruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.monatPruefen>kv:state:buero",
-      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
-      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
-      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.monatPruefen>tabelle:event_log",
-      "lien:bueroRepository.monatPruefen>tabelle:notifications",
-      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|ohne-r2|bueroRepository.pruefen#kontrolle",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
      "id": "2026-11-26|lohn|ohne-r2|lohnExportRepository.hinterlegen#kontrolle",
      "tor": "lohnExportRepository.hinterlegen",
      "akteur": "lohn",
@@ -3718,6 +3795,32 @@
       "lien:lohnExportRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnExportRepository.hinterlegen>tabelle:event_log",
       "lien:lohnExportRepository.hinterlegen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|lohn|passage|azkEinstellungenRepository.setzen#kontrolle",
+     "tor": "azkEinstellungenRepository.setzen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.setzen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.setzen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.setzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|lohn|passage|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
      ]
     },
     {
@@ -3823,20 +3926,6 @@
      ]
     },
     {
-     "id": "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle",
-     "tor": "bueroRepository.monatPruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.monatPruefen>kv:state:buero",
-      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
-      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
-      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.monatPruefen>tabelle:event_log",
-      "lien:bueroRepository.monatPruefen>tabelle:notifications",
-      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
-     ]
-    },
-    {
      "id": "2026-11-26|lohn|passage|bueroRepository.monatSchliessen#kontrolle",
      "tor": "bueroRepository.monatSchliessen",
      "akteur": "lohn",
@@ -3848,20 +3937,6 @@
       "lien:bueroRepository.monatSchliessen>tabelle:event_log",
       "lien:bueroRepository.monatSchliessen>tabelle:notifications",
       "lien:bueroRepository.monatSchliessen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -3928,6 +4003,20 @@
       "lien:lohnRepository.freigeben>tabelle:event_log",
       "lien:lohnRepository.freigeben>tabelle:notifications",
       "lien:lohnRepository.freigeben>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|lohn|passage|lohnSammelRepository.sammelFreigeben#kontrolle",
+     "tor": "lohnSammelRepository.sammelFreigeben",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:papierkorb"
      ]
     },
     {
@@ -4134,6 +4223,34 @@
       "lien:bueroRepository.konditionSetzen>lokal:verlauf:offen",
       "lien:bueroRepository.konditionSetzen>tabelle:event_log",
       "lien:bueroRepository.konditionSetzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle",
+     "tor": "bueroRepository.monatPruefen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:bueroRepository.monatPruefen>kv:state:buero",
+      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
+      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
+      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.monatPruefen>tabelle:event_log",
+      "lien:bueroRepository.monatPruefen>tabelle:notifications",
+      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|lohn|veraltet|bueroRepository.pruefen#kontrolle",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -4494,6 +4611,30 @@
      ]
     },
     {
+     "id": "2026-11-26|material|passage|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|passage|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle",
      "tor": "materialRepository.ausgabeStornieren",
      "akteur": "material",
@@ -4627,6 +4768,30 @@
       "lien:materialRepository.verlustBuchen>tabelle:event_log",
       "lien:materialRepository.verlustBuchen>tabelle:notifications",
       "lien:materialRepository.verlustBuchen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|rueckweg|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|rueckweg|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
      ]
     },
     {
@@ -5605,6 +5770,32 @@
      ]
     },
     {
+     "id": "2026-11-26|qm|falscher-akteur|azkEinstellungenRepository.setzen#kontrolle",
+     "tor": "azkEinstellungenRepository.setzen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.setzen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.setzen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.setzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|qm|falscher-akteur|azkKorrekturRepository.korrigieren#kontrolle",
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "qm",
@@ -6069,6 +6260,20 @@
       "lien:lohnRepository.freigeben>tabelle:event_log",
       "lien:lohnRepository.freigeben>tabelle:notifications",
       "lien:lohnRepository.freigeben>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|lohnSammelRepository.sammelFreigeben#kontrolle",
+     "tor": "lohnSammelRepository.sammelFreigeben",
+     "akteur": "qm",
+     "deckt": [
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:papierkorb"
      ]
     },
     {
@@ -7239,6 +7444,30 @@
       "lien:entscheidungRepository.vorschlagen>tabelle:event_log",
       "lien:entscheidungRepository.vorschlagen>tabelle:notifications",
       "lien:entscheidungRepository.vorschlagen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|teamleiter|falscher-akteur|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|teamleiter|falscher-akteur|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
      ]
     },
     {
@@ -9400,6 +9629,70 @@
      ]
     },
     {
+     "id": "2026-11-26|gf|buero-pruefen|M01#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|buero-pruefen|M03#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|buero-pruefen|M05#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|buero-pruefen|M10#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|gf|vorschuss-entscheiden|M01#v3",
      "tor": "sonstigeAntraegeRepository.antragBearbeiten",
      "akteur": "gf",
@@ -9801,70 +10094,6 @@
       "lien:bueroRepository.eintragen>lokal:verlauf:offen",
       "lien:bueroRepository.eintragen>tabelle:event_log",
       "lien:bueroRepository.eintragen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|buero-pruefen|M01#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|buero-pruefen|M03#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|buero-pruefen|M05#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|buero-pruefen|M10#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -11439,6 +11668,18 @@
     "auditMappeRepository.anlegen>lokal:verlauf:offen",
     "auditMappeRepository.anlegen>tabelle:event_log",
     "auditMappeRepository.anlegen>tabelle:papierkorb",
+    "azkEinstellungenRepository.setzen>kv:state:eventlog",
+    "azkEinstellungenRepository.setzen>kv:state:notifv2",
+    "azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+    "azkEinstellungenRepository.setzen>tabelle:event_log",
+    "azkEinstellungenRepository.setzen>tabelle:notifications",
+    "azkEinstellungenRepository.setzen>tabelle:papierkorb",
+    "azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+    "azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+    "azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb",
     "azkKorrekturRepository.korrigieren>kv:state:eventlog",
     "azkKorrekturRepository.korrigieren>kv:state:notifv2",
     "azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
@@ -11457,6 +11698,16 @@
     "baremRepository.wechseln>lokal:verlauf:offen",
     "baremRepository.wechseln>tabelle:event_log",
     "baremRepository.wechseln>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+    "baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+    "baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
     "befundRepository.aufgabeTrennen>lokal:verlauf:offen",
@@ -11978,6 +12229,13 @@
     "lohnRepository.freigeben>tabelle:event_log",
     "lohnRepository.freigeben>tabelle:notifications",
     "lohnRepository.freigeben>tabelle:papierkorb",
+    "lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+    "lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+    "lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+    "lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+    "lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+    "lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+    "lohnSammelRepository.sammelFreigeben>tabelle:papierkorb",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
     "materialRepository.ausgabeStornieren>kv:state:notifv2",
@@ -13729,6 +13987,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -13902,6 +14161,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -14092,6 +14352,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -14257,6 +14518,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -14464,6 +14726,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -16324,6 +16587,30 @@
      ]
     },
     {
+     "id": "2026-11-27|verwaltung|recht-entzogen|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
+     "tor": "verwaltungRepository.urlaubJahrUebernehmen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:eventlog",
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>tabelle:event_log",
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle",
+     "tor": "verwaltungRepository.urlaubSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.urlaubSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.urlaubSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.urlaubSpeichern>tabelle:event_log",
+      "lien:verwaltungRepository.urlaubSpeichern>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-27|verwaltung|rueckweg|funktionenRepository.funktionenBestaetigen#kontrolle",
      "tor": "funktionenRepository.funktionenBestaetigen",
      "akteur": "verwaltung",
@@ -17617,6 +17904,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -18948,6 +19236,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
     "backup.dashboardsZuruecksetzen>kv:state:erinner",
+    "backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
     "backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -19484,6 +19773,11 @@
     "verwaltungRepository.uebertragVerfallAufheben>tabelle:event_log",
     "verwaltungRepository.uebertragVerfallAufheben>tabelle:notifications",
     "verwaltungRepository.uebertragVerfallAufheben>tabelle:papierkorb",
+    "verwaltungRepository.urlaubJahrUebernehmen>kv:state:eventlog",
+    "verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
+    "verwaltungRepository.urlaubJahrUebernehmen>lokal:verlauf:offen",
+    "verwaltungRepository.urlaubJahrUebernehmen>tabelle:event_log",
+    "verwaltungRepository.urlaubJahrUebernehmen>tabelle:papierkorb",
     "verwaltungRepository.urlaubSpeichern>kv:state:eventlog",
     "verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
     "verwaltungRepository.urlaubSpeichern>lokal:verlauf:offen",
@@ -21367,6 +21661,30 @@
      ]
     },
     {
+     "id": "2026-11-28|gf|veraltet|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-28|gf|veraltet|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
      "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
      "akteur": "gf",
@@ -21726,6 +22044,7 @@
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:notifications",
@@ -21740,6 +22059,7 @@
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungErledigen>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:notifications",
@@ -22450,6 +22770,7 @@
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:notifications",
@@ -22464,6 +22785,7 @@
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungErledigen>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:notifications",
@@ -22605,6 +22927,7 @@
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:notifications",
@@ -22619,6 +22942,7 @@
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungErledigen>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:notifications",
@@ -24629,6 +24953,30 @@
      ]
     },
     {
+     "id": "2026-11-28|qm|falscher-akteur|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|qm|falscher-akteur|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-28|qm|falscher-akteur|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
      "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
      "akteur": "qm",
@@ -24828,6 +25176,7 @@
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:notifications",
@@ -24842,6 +25191,7 @@
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungErledigen>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:notifications",
@@ -25403,6 +25753,78 @@
       "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log",
       "lien:zeitbefundNamenRepository.umhaengen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|ohne-grund|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|ohne-grund|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|passage|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|passage|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|recht-entzogen|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|recht-entzogen|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
      ]
     },
     {
@@ -27449,6 +27871,7 @@
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:notifications",
@@ -27463,6 +27886,7 @@
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungErledigen>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:notifications",
@@ -28870,6 +29294,16 @@
     "entscheidungRepository.statusSetzen>lokal:verlauf:offen",
     "entscheidungRepository.statusSetzen>tabelle:event_log",
     "entscheidungRepository.statusSetzen>tabelle:papierkorb",
+    "erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+    "erloesSchichtRepository.entfernen>kv:state:eventlog",
+    "erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+    "erloesSchichtRepository.entfernen>tabelle:event_log",
+    "erloesSchichtRepository.entfernen>tabelle:papierkorb",
+    "erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+    "erloesSchichtRepository.zuordnen>kv:state:eventlog",
+    "erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+    "erloesSchichtRepository.zuordnen>tabelle:event_log",
+    "erloesSchichtRepository.zuordnen>tabelle:papierkorb",
     "faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
     "faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle",
     "faelleRepository.antwortZuruecknehmen>lokal:verlauf:offen",
@@ -29117,6 +29551,7 @@
     "kraftstoffRepository.rueckzahlungAnfordern>kv:state:eventlog",
     "kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
     "kraftstoffRepository.rueckzahlungAnfordern>kv:state:notifv2",
+    "kraftstoffRepository.rueckzahlungAnfordern>kv:state:tankbelegzuordnung",
     "kraftstoffRepository.rueckzahlungAnfordern>lokal:verlauf:offen",
     "kraftstoffRepository.rueckzahlungAnfordern>tabelle:event_log",
     "kraftstoffRepository.rueckzahlungAnfordern>tabelle:notifications",
@@ -29124,6 +29559,7 @@
     "kraftstoffRepository.rueckzahlungErledigen>kv:state:eventlog",
     "kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
     "kraftstoffRepository.rueckzahlungErledigen>kv:state:notifv2",
+    "kraftstoffRepository.rueckzahlungErledigen>kv:state:tankbelegzuordnung",
     "kraftstoffRepository.rueckzahlungErledigen>lokal:verlauf:offen",
     "kraftstoffRepository.rueckzahlungErledigen>tabelle:event_log",
     "kraftstoffRepository.rueckzahlungErledigen>tabelle:notifications",
@@ -41480,6 +41916,30 @@
      ]
     },
     {
+     "id": "2026-11-30|material|recht-entzogen|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-30|material|recht-entzogen|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-30|material|recht-entzogen|materialRepository.ausgabeStornieren#kontrolle",
      "tor": "materialRepository.ausgabeStornieren",
      "akteur": "material",
@@ -46183,6 +46643,16 @@
     "auditMappeRepository.anlegen>tabelle:event_log",
     "auditMappeRepository.anlegen>tabelle:papierkorb",
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+    "baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+    "baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
     "befundRepository.aufgabeTrennen>lokal:verlauf:offen",
@@ -52884,6 +53354,34 @@
      ]
     },
     {
+     "id": "2026-12-03|gf|monat-zu|bueroRepository.monatPruefen#kontrolle",
+     "tor": "bueroRepository.monatPruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.monatPruefen>kv:state:buero",
+      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
+      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
+      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.monatPruefen>tabelle:event_log",
+      "lien:bueroRepository.monatPruefen>tabelle:notifications",
+      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|monat-zu|bueroRepository.pruefen#kontrolle",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-03|gf|monat-zu|materialRepository.bewegungenLeeren#kontrolle",
      "tor": "materialRepository.bewegungenLeeren",
      "akteur": "gf",
@@ -53181,6 +53679,7 @@
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:notifications",
@@ -53195,6 +53694,7 @@
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungErledigen>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:notifications",
@@ -53531,6 +54031,7 @@
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungAnfordern>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungAnfordern>tabelle:notifications",
@@ -53545,6 +54046,7 @@
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:eventlog",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
       "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:notifv2",
+      "lien:kraftstoffRepository.rueckzahlungErledigen>kv:state:tankbelegzuordnung",
       "lien:kraftstoffRepository.rueckzahlungErledigen>lokal:verlauf:offen",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:event_log",
       "lien:kraftstoffRepository.rueckzahlungErledigen>tabelle:notifications",
@@ -53894,6 +54396,32 @@
      ]
     },
     {
+     "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.setzen#kontrolle",
+     "tor": "azkEinstellungenRepository.setzen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.setzen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.setzen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.setzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-03|lohn|monat-zu|azkKorrekturRepository.korrigieren#kontrolle",
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "lohn",
@@ -53996,20 +54524,6 @@
      ]
     },
     {
-     "id": "2026-12-03|lohn|monat-zu|bueroRepository.monatPruefen#kontrolle",
-     "tor": "bueroRepository.monatPruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.monatPruefen>kv:state:buero",
-      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
-      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
-      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.monatPruefen>tabelle:event_log",
-      "lien:bueroRepository.monatPruefen>tabelle:notifications",
-      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
-     ]
-    },
-    {
      "id": "2026-12-03|lohn|monat-zu|bueroRepository.monatSchliessen#kontrolle",
      "tor": "bueroRepository.monatSchliessen",
      "akteur": "lohn",
@@ -54021,20 +54535,6 @@
       "lien:bueroRepository.monatSchliessen>tabelle:event_log",
       "lien:bueroRepository.monatSchliessen>tabelle:notifications",
       "lien:bueroRepository.monatSchliessen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|monat-zu|bueroRepository.pruefen#kontrolle",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -54213,6 +54713,20 @@
       "lien:lohnRepository.vmaRegelSetzen>tabelle:event_log",
       "lien:lohnRepository.vmaRegelSetzen>tabelle:notifications",
       "lien:lohnRepository.vmaRegelSetzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|lohn|monat-zu|lohnSammelRepository.sammelFreigeben#kontrolle",
+     "tor": "lohnSammelRepository.sammelFreigeben",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:papierkorb"
      ]
     },
     {
@@ -54453,6 +54967,32 @@
      ]
     },
     {
+     "id": "2026-12-03|lohn|recht-entzogen|azkEinstellungenRepository.setzen#kontrolle",
+     "tor": "azkEinstellungenRepository.setzen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.setzen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.setzen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.setzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|lohn|recht-entzogen|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-03|lohn|recht-entzogen|azkKorrekturRepository.korrigieren#kontrolle",
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "lohn",
@@ -54664,6 +55204,20 @@
       "lien:lohnRepository.vmaRegelSetzen>tabelle:event_log",
       "lien:lohnRepository.vmaRegelSetzen>tabelle:notifications",
       "lien:lohnRepository.vmaRegelSetzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|lohn|recht-entzogen|lohnSammelRepository.sammelFreigeben#kontrolle",
+     "tor": "lohnSammelRepository.sammelFreigeben",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:papierkorb"
      ]
     },
     {
@@ -57988,6 +58542,18 @@
     "aktenRepository.setzen>tabelle:event_log",
     "aktenRepository.setzen>tabelle:papierkorb",
     "anschlaegeRepository.alsGelesen>kv:state:anschlag_lesungen",
+    "azkEinstellungenRepository.setzen>kv:state:eventlog",
+    "azkEinstellungenRepository.setzen>kv:state:notifv2",
+    "azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+    "azkEinstellungenRepository.setzen>tabelle:event_log",
+    "azkEinstellungenRepository.setzen>tabelle:notifications",
+    "azkEinstellungenRepository.setzen>tabelle:papierkorb",
+    "azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+    "azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+    "azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb",
     "azkKorrekturRepository.korrigieren>kv:state:eventlog",
     "azkKorrekturRepository.korrigieren>kv:state:notifv2",
     "azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
@@ -58488,6 +59054,7 @@
     "kraftstoffRepository.rueckzahlungAnfordern>kv:state:eventlog",
     "kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
     "kraftstoffRepository.rueckzahlungAnfordern>kv:state:notifv2",
+    "kraftstoffRepository.rueckzahlungAnfordern>kv:state:tankbelegzuordnung",
     "kraftstoffRepository.rueckzahlungAnfordern>lokal:verlauf:offen",
     "kraftstoffRepository.rueckzahlungAnfordern>tabelle:event_log",
     "kraftstoffRepository.rueckzahlungAnfordern>tabelle:notifications",
@@ -58495,6 +59062,7 @@
     "kraftstoffRepository.rueckzahlungErledigen>kv:state:eventlog",
     "kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
     "kraftstoffRepository.rueckzahlungErledigen>kv:state:notifv2",
+    "kraftstoffRepository.rueckzahlungErledigen>kv:state:tankbelegzuordnung",
     "kraftstoffRepository.rueckzahlungErledigen>lokal:verlauf:offen",
     "kraftstoffRepository.rueckzahlungErledigen>tabelle:event_log",
     "kraftstoffRepository.rueckzahlungErledigen>tabelle:notifications",
@@ -58756,6 +59324,13 @@
     "lohnRepository.vmaRegelSetzen>tabelle:event_log",
     "lohnRepository.vmaRegelSetzen>tabelle:notifications",
     "lohnRepository.vmaRegelSetzen>tabelle:papierkorb",
+    "lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+    "lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+    "lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+    "lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+    "lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+    "lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+    "lohnSammelRepository.sammelFreigeben>tabelle:papierkorb",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
     "materialRepository.ausgabeStornieren>kv:state:notifv2",
@@ -62564,6 +63139,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -63169,6 +63745,30 @@
       "lien:dokumentregisterZeigerRepository.zeigerWiederOeffnen>tabelle:event_log",
       "lien:dokumentregisterZeigerRepository.zeigerWiederOeffnen>tabelle:notifications",
       "lien:dokumentregisterZeigerRepository.zeigerWiederOeffnen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-04|material|ohne-m2|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-04|material|ohne-m2|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
      ]
     },
     {
@@ -64144,6 +64744,30 @@
       "lien:entscheidungRepository.vorschlagen>tabelle:event_log",
       "lien:entscheidungRepository.vorschlagen>tabelle:notifications",
       "lien:entscheidungRepository.vorschlagen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-04|statistiker|ohne-m2|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-04|statistiker|ohne-m2|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
      ]
     },
     {
@@ -65932,6 +66556,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
     "backup.dashboardsZuruecksetzen>kv:state:erinner",
+    "backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
     "backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -66002,6 +66627,16 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schichten",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:tankbelege",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:zuweisungen",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+    "baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+    "baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
     "befundRepository.aufgabeTrennen>lokal:verlauf:offen",
@@ -66413,6 +67048,16 @@
     "entscheidungRepository.wirkungErfassen>lokal:verlauf:offen",
     "entscheidungRepository.wirkungErfassen>tabelle:event_log",
     "entscheidungRepository.wirkungErfassen>tabelle:papierkorb",
+    "erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+    "erloesSchichtRepository.entfernen>kv:state:eventlog",
+    "erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+    "erloesSchichtRepository.entfernen>tabelle:event_log",
+    "erloesSchichtRepository.entfernen>tabelle:papierkorb",
+    "erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+    "erloesSchichtRepository.zuordnen>kv:state:eventlog",
+    "erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+    "erloesSchichtRepository.zuordnen>tabelle:event_log",
+    "erloesSchichtRepository.zuordnen>tabelle:papierkorb",
     "faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
     "faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle",
     "faelleRepository.antwortZuruecknehmen>lokal:verlauf:offen",
@@ -75210,30 +75855,6 @@
      ]
     },
     {
-     "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
-     "tor": "verwaltungRepository.urlaubJahrUebernehmen",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:eventlog",
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>lokal:verlauf:offen",
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>tabelle:event_log",
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle",
-     "tor": "verwaltungRepository.urlaubSpeichern",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:verwaltungRepository.urlaubSpeichern>kv:state:eventlog",
-      "lien:verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
-      "lien:verwaltungRepository.urlaubSpeichern>lokal:verlauf:offen",
-      "lien:verwaltungRepository.urlaubSpeichern>tabelle:event_log",
-      "lien:verwaltungRepository.urlaubSpeichern>tabelle:papierkorb"
-     ]
-    },
-    {
      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubStornieren#kontrolle",
      "tor": "verwaltungRepository.urlaubStornieren",
      "akteur": "verwaltung",
@@ -76769,16 +77390,6 @@
     "verwaltungRepository.uebertragVerfallBuchen>lokal:verlauf:offen",
     "verwaltungRepository.uebertragVerfallBuchen>tabelle:event_log",
     "verwaltungRepository.uebertragVerfallBuchen>tabelle:papierkorb",
-    "verwaltungRepository.urlaubJahrUebernehmen>kv:state:eventlog",
-    "verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
-    "verwaltungRepository.urlaubJahrUebernehmen>lokal:verlauf:offen",
-    "verwaltungRepository.urlaubJahrUebernehmen>tabelle:event_log",
-    "verwaltungRepository.urlaubJahrUebernehmen>tabelle:papierkorb",
-    "verwaltungRepository.urlaubSpeichern>kv:state:eventlog",
-    "verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
-    "verwaltungRepository.urlaubSpeichern>lokal:verlauf:offen",
-    "verwaltungRepository.urlaubSpeichern>tabelle:event_log",
-    "verwaltungRepository.urlaubSpeichern>tabelle:papierkorb",
     "verwaltungRepository.urlaubStornieren>kv:state:eventlog",
     "verwaltungRepository.urlaubStornieren>kv:state:notifv2",
     "verwaltungRepository.urlaubStornieren>kv:state:verwaltung",
@@ -88172,6 +88783,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -88388,6 +89000,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
     "backup.dashboardsZuruecksetzen>kv:state:erinner",
+    "backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
     "backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -89447,7 +90060,7 @@
     "schreiber": null
    },
    "definiEn": [
-    "src/data/backendFlag.js:222"
+    "src/data/backendFlag.js:236"
    ],
    "parCeQuElleAppelle": [
     "cacheQuelle",
@@ -89513,7 +90126,7 @@
     "schreiber": null
    },
    "definiEn": [
-    "src/data/backendFlag.js:209"
+    "src/data/backendFlag.js:223"
    ],
    "parCeQuElleAppelle": [
     "edgeFehler",
@@ -89629,6 +90242,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
     "backup.dashboardsZuruecksetzen>kv:state:erinner",
+    "backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
     "backup.dashboardsZuruecksetzen>kv:state:fileindex",
     "backup.dashboardsZuruecksetzen>kv:state:finanzen",
     "backup.dashboardsZuruecksetzen>kv:state:fuelreq",
@@ -89699,6 +90313,8 @@
     "dossierRepository.wiederOeffnen>kv:state:koordination",
     "durchfuehrungRepository.alleDurchgefuehrt>kv:state:notation",
     "durchfuehrungRepository.setzen>kv:state:notation",
+    "erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+    "erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
     "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
@@ -89789,7 +90405,9 @@
     "kraftstoffRepository.pruefungWiederOeffnen>kv:state:fuelreq",
     "kraftstoffRepository.pruefungWiederOeffnen>kv:state:tankbelegzuordnung",
     "kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
+    "kraftstoffRepository.rueckzahlungAnfordern>kv:state:tankbelegzuordnung",
     "kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
+    "kraftstoffRepository.rueckzahlungErledigen>kv:state:tankbelegzuordnung",
     "kraftstoffRepository.rueckzahlungWiederOeffnen>kv:state:fuelreq",
     "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
     "kraftstoffRepository.tankbelegDirektLoeschen>kv:state:fuelreq",
@@ -90242,10 +90860,28 @@
    "definiEn": [
     "src/legacy/App.jsx:14004"
    ],
+   "appellePortes": [
+    "abschlussRepository.list",
+    "lohnRepository.konditionen",
+    "lohnRepository.konditionenSetzen"
+   ],
    "parCeQuElleAppelle": [
     "mitarbeiterAlphabetisch",
     "setStammdaten",
-    "stammdatenFolge.plane"
+    "stammdatenFolge.plane",
+    "stundenlohnAlteTabelle",
+    "stundenlohnSetzen"
+   ],
+   "liensParCeQuElleAppelle": [
+    "bueroRepository.monatOeffnen>kv:state:bueroabschluss",
+    "bueroRepository.monatSchliessen>kv:state:bueroabschluss",
+    "lohnRepository.konditionenSetzen>kv:state:eventlog",
+    "lohnRepository.konditionenSetzen>kv:state:lohnkonditionen",
+    "lohnRepository.konditionenSetzen>kv:state:notifv2",
+    "lohnRepository.konditionenSetzen>lokal:verlauf:offen",
+    "lohnRepository.konditionenSetzen>tabelle:event_log",
+    "lohnRepository.konditionenSetzen>tabelle:notifications",
+    "lohnRepository.konditionenSetzen>tabelle:papierkorb"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setLohnSatz), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -90376,7 +91012,7 @@
     "2026-11-26|master|rechte-rueckgabe|buero|lohn#kontrolle",
     "2026-11-26|master|rechte-rueckgabe|entscheidung_vorschlag|statistiker#kontrolle"
    ],
-   "gestesCompte": 101,
+   "gestesCompte": 105,
    "acteSigne": {
     "schreiber": "App.setStammdaten"
    },
@@ -90586,6 +91222,7 @@
    ],
    "parCeQuElleAppelle": [
     "eintragBauen",
+    "funktionsLabel",
     "logEreignis",
     "logEreignisKv",
     "neueFicheSperre",
@@ -90593,8 +91230,7 @@
     "rid",
     "stammNeueFiche.halten",
     "stammNeueFiche.laeuft",
-    "tabelleAnhaengen",
-    "tabelleFehlt"
+    "standardFunktion"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:event_log",
@@ -90633,6 +91269,10 @@
     "auditMappeRepository.zurueckziehen>tabelle:papierkorb",
     "aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
     "aufenthaltRepository.aufenthaltEntfernen>tabelle:papierkorb",
+    "azkEinstellungenRepository.setzen>tabelle:event_log",
+    "azkEinstellungenRepository.setzen>tabelle:papierkorb",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb",
     "azkKorrekturRepository.korrigieren>tabelle:event_log",
     "azkKorrekturRepository.korrigieren>tabelle:papierkorb",
     "azkKorrekturRepository.zuruecknehmen>tabelle:event_log",
@@ -90647,6 +91287,10 @@
     "baremRepository.wechseln>tabelle:papierkorb",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb",
     "befundRepository.aufgabeTrennen>tabelle:event_log",
     "befundRepository.aufgabeTrennen>tabelle:papierkorb",
     "befundRepository.aufgabeVerknuepfen>tabelle:event_log",
@@ -90843,6 +91487,10 @@
     "entscheidungRepository.vorschlagen>tabelle:papierkorb",
     "entscheidungRepository.wirkungErfassen>tabelle:event_log",
     "entscheidungRepository.wirkungErfassen>tabelle:papierkorb",
+    "erloesSchichtRepository.entfernen>tabelle:event_log",
+    "erloesSchichtRepository.entfernen>tabelle:papierkorb",
+    "erloesSchichtRepository.zuordnen>tabelle:event_log",
+    "erloesSchichtRepository.zuordnen>tabelle:papierkorb",
     "faelleRepository.antwortZuruecknehmen>tabelle:event_log",
     "faelleRepository.antwortZuruecknehmen>tabelle:papierkorb",
     "faelleRepository.antworten>tabelle:event_log",
@@ -91147,6 +91795,8 @@
     "lohnRepository.nachweisErzeugt>tabelle:papierkorb",
     "lohnRepository.vmaRegelSetzen>tabelle:event_log",
     "lohnRepository.vmaRegelSetzen>tabelle:papierkorb",
+    "lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+    "lohnSammelRepository.sammelFreigeben>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>tabelle:event_log",
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
     "materialRepository.ausgabeStornieren>tabelle:event_log",
@@ -91619,6 +92269,7 @@
     "rechte_setzen"
    ],
    "parCeQuElleAppelle": [
+    "BEDARF",
     "KATALOG.has",
     "TABELLE.get",
     "bereichDef",
@@ -91627,8 +92278,7 @@
     "mitarbeiterAlphabetisch",
     "notificationsRepository.sende",
     "rechteGeladen",
-    "rechteKatalog",
-    "rechteSetzen"
+    "rechteKatalog"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:event_log",
@@ -91667,6 +92317,10 @@
     "auditMappeRepository.zurueckziehen>tabelle:papierkorb",
     "aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
     "aufenthaltRepository.aufenthaltEntfernen>tabelle:papierkorb",
+    "azkEinstellungenRepository.setzen>tabelle:event_log",
+    "azkEinstellungenRepository.setzen>tabelle:papierkorb",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb",
     "azkKorrekturRepository.korrigieren>tabelle:event_log",
     "azkKorrekturRepository.korrigieren>tabelle:papierkorb",
     "azkKorrekturRepository.zuruecknehmen>tabelle:event_log",
@@ -91683,6 +92337,10 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:rechte_katalog",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb",
     "befundRepository.aufgabeTrennen>tabelle:event_log",
     "befundRepository.aufgabeTrennen>tabelle:papierkorb",
     "befundRepository.aufgabeVerknuepfen>tabelle:event_log",
@@ -91879,6 +92537,10 @@
     "entscheidungRepository.vorschlagen>tabelle:papierkorb",
     "entscheidungRepository.wirkungErfassen>tabelle:event_log",
     "entscheidungRepository.wirkungErfassen>tabelle:papierkorb",
+    "erloesSchichtRepository.entfernen>tabelle:event_log",
+    "erloesSchichtRepository.entfernen>tabelle:papierkorb",
+    "erloesSchichtRepository.zuordnen>tabelle:event_log",
+    "erloesSchichtRepository.zuordnen>tabelle:papierkorb",
     "faelleRepository.antwortZuruecknehmen>tabelle:event_log",
     "faelleRepository.antwortZuruecknehmen>tabelle:papierkorb",
     "faelleRepository.antworten>tabelle:event_log",
@@ -92185,6 +92847,8 @@
     "lohnRepository.nachweisErzeugt>tabelle:papierkorb",
     "lohnRepository.vmaRegelSetzen>tabelle:event_log",
     "lohnRepository.vmaRegelSetzen>tabelle:papierkorb",
+    "lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+    "lohnSammelRepository.sammelFreigeben>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>tabelle:event_log",
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
     "materialRepository.ausgabeStornieren>tabelle:event_log",
@@ -92634,6 +93298,8 @@
     "backup.adminProtokolleLoeschen>kv:state:material",
     "backup.dashboardsZuruecksetzen>kv:state:material",
     "backup.dashboardsZuruecksetzen>kv:state:verwaltung",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
     "fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
     "funktionenRepository.funktionenBestaetigen>kv:state:verwaltung",
     "funktionenRepository.funktionenZuruecknehmen>kv:state:verwaltung",
@@ -94277,10 +94943,10 @@
    "2026-11-26|qm|falscher-akteur|bueroRepository.konditionSetzen#kontrolle"
   ],
   "lohn-buero-pruefen": [
-   "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle",
-   "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle",
-   "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle",
-   "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
+   "2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle",
+   "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle",
+   "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle",
+   "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle",
    "2026-11-26|qm|falscher-akteur|bueroRepository.monatPruefen#kontrolle",
    "2026-11-26|qm|falscher-akteur|bueroRepository.pruefen#kontrolle"
   ],
@@ -95526,6 +96192,7 @@
    "2026-12-03|k10-gf-todos#deckung"
   ],
   "todosall": [
+   "2026-11-27|k10-einsatzleiter-todosall#deckung",
    "2026-11-29|k10-master-todosall#deckung",
    "2026-12-03|k10-gf-todosall#deckung"
   ],

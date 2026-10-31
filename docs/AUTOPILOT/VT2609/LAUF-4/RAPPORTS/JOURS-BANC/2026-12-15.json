@@ -10,26 +10,29 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 110,
+    "spielbar": 108,
     "ausgeschlossen": 9,
-    "fehlerhaft": 0,
-    "ursachen": {}
+    "fehlerhaft": 2,
+    "ursachen": {
+      "gabarit sans valeurs": 1,
+      "aucune recette": 1
+    }
   },
   "gespielt": 119,
   "summe": {
-    "MONDE": 40,
-    "FAIL": 30,
+    "MONDE": 41,
+    "FAIL": 29,
     "NICHT_SPIELBAR": 5,
     "PASS": 44
   },
   "dauer": {
-    "aufbau_ms": 772,
-    "gesten_ms": 75514,
-    "gesamt_ms": 76286
+    "aufbau_ms": 541,
+    "gesten_ms": 84795,
+    "gesamt_ms": 85337
   },
   "klassen": {
-    "MONDE": 40,
-    "FAIL": 30,
+    "MONDE": 41,
+    "FAIL": 29,
     "NICHT_SPIELBAR": 5
   },
   "ecarts": [
@@ -185,7 +188,7 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Antrag offen »)"
+      "zitat": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Antrag offen » (états vus : 2026))"
     },
     {
       "id": "2026-12-15|teamleiter|cockpit|M16-onboarding#woche3",
@@ -213,7 +216,7 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Antrag offen »)"
+      "zitat": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Antrag offen » (états vus : 2026))"
     },
     {
       "id": "2026-12-15|mitarbeiter|lohn-frage|M03#woche3",
@@ -372,9 +375,9 @@
     {
       "id": "2026-12-15|lohn|urlaubskonto-refus|M16#woche3",
       "tor": "verwaltungRepository.urlaubSpeichern",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Refus, nur lesen ») ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « unverändert »)"
+      "zitat": "Urlaubskonto : aucun Mitarbeiter « Nadia Schäfer » dans le monde"
     },
     {
       "id": "2026-12-15|mitarbeiter|aushang-gelesen|jahresende-M04#woche3",
@@ -479,14 +482,14 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)"
+      "zitat": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)"
     },
     {
       "id": "2026-12-15|gf|urlaub-entscheiden|M07#woche3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)"
+      "zitat": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)"
     },
     {
       "id": "2026-12-15|unterkunft|nachricht|U01-M16#woche3",
@@ -565,12 +568,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 30,
+    "A": 29,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 40,
+    "M": 41,
     "OFFEN": 49
   }
 }

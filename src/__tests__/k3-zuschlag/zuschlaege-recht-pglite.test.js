@@ -10,6 +10,11 @@
 //  ③ Katalog : das Recht steht drin, Standard master/chefin/lohn ; kein
 //    anderes Recht hat sich bewegt.
 //  ④ ein zweiter Lauf legt ein entzogenes Recht nicht wieder an.
+//  ⑤ QCM R1 (⚠ retrait) : gibt der Inhaber dem QM lohn.write, bekommt QM das
+//    neue Recht TROTZDEM nicht (die Saat nimmt es nicht auf).
+//    Entscheid R3 (Leitstand-3, #43 6537628637) auf den Befund #43 6537616907 :
+//    QCM B1.7 und QCM R1 widersprechen sich an QM, vorläufig gilt R1.
+//    OFFEN beim Inhaber — sagt er „B1.7 geht vor", fällt diese Klausel wieder.
 //  ROT OHNE DIE MIGRATION : K3_ZS_OHNE=1.
 // ============================================================
 /* global process */
@@ -36,6 +41,8 @@ beforeAll(async () => {
   db = await r32Base({ ohne: [MIGRATION] });
   // Hinweis 2 (K3-PRÜFER-G) : hat der Inhaber lohn.write einem weiteren Profil gegeben, bekommt es das neue Recht mit.
   await db.query("insert into public.role_permissions (rolle, permission) values ('verwaltung', 'lohn.write') on conflict do nothing");
+  // QCM R1 ⚠ retrait (Entscheid R3) : auch QM bekommt lohn.write — die Saat darf es trotzdem NICHT aufnehmen.
+  await db.query("insert into public.role_permissions (rolle, permission) values ('qualitaetsmanagement', 'lohn.write') on conflict do nothing");
   vorherZeilen = await zeilen();
   if (!OHNE) await db.exec(SQL());
   await setzen(db, KEY, START);
@@ -75,11 +82,18 @@ describe("③ Katalog und Zeilen", () => {
     expect(k.length).toBe(1);
     expect([...k[0].standard].sort()).toEqual(["chefin", "lohn", "master"]);
   });
-  it("Saat = wer lohn.write trägt (+ administrator) : auch das weitere Profil", async () => {
+  /* R1 ⚠ retrait (Entscheid R3, Leitstand-3 6537628637) : die Regel der Saat ist jetzt
+     « wer lohn.write trägt, OHNE qualitaetsmanagement ». Hinweis 2 (K3-PRÜFER-G 6522716428)
+     bleibt für jede andere Rolle unverändert — darum steht `verwaltung` weiter hier drin. */
+  it("Saat = wer lohn.write trägt (+ administrator), OHNE qualitaetsmanagement : auch das weitere Profil", async () => {
     const traeger = (await q("select rolle::text r from public.role_permissions where permission = $1 order by 1", [RECHT])).map((r) => r.r);
     const lw = (await q("select rolle::text r from public.role_permissions where permission = 'lohn.write' order by 1")).map((r) => r.r);
-    expect(traeger.filter((r) => r !== "lohn")).toEqual([...new Set([...lw, "administrator"])].filter((r) => r !== "lohn").sort());
-    expect(traeger).toContain("verwaltung");
+    // Die Gegenprobe zur Klausel: QM MUSS in lohn.write stehen, sonst sichert sie nichts zu.
+    expect(lw, "das Dekor gibt QM lohn.write").toContain("qualitaetsmanagement");
+    const erwartet = [...new Set([...lw, "administrator"])].filter((r) => r !== "lohn" && r !== "qualitaetsmanagement").sort();
+    expect(traeger.filter((r) => r !== "lohn")).toEqual(erwartet);
+    expect(traeger).toContain("verwaltung");                      // Hinweis 2, unverändert
+    expect(traeger).not.toContain("qualitaetsmanagement");        // QCM R1
   });
   it("nur das neue Recht ist dazugekommen", async () => {
     const jetzt = await zeilen();
@@ -87,6 +101,25 @@ describe("③ Katalog und Zeilen", () => {
     expect(neu.every((k) => k.endsWith("|" + RECHT))).toBe(true);
     expect(vorherZeilen.filter((k) => !jetzt.includes(k)).every((k) => k === "lohn|" + RECHT)).toBe(true);
   });
+});
+
+describe("⑤ QCM R1 ⚠ retrait : QM bleibt draußen, auch mit lohn.write", () => {
+  it("das Dekor gibt QM lohn.write (sonst sichert die Klausel nichts zu)", async () => {
+    expect((await q("select 1 from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = 'lohn.write'")).length).toBe(1);
+  });
+  it("die Saat nimmt QM trotzdem nicht auf", async () => {
+    expect((await q("select 1 from public.role_permissions where rolle = 'qualitaetsmanagement' and permission = $1", [RECHT])).length).toBe(0);
+  });
+  /* KEINE Klausel fuer die Server-Verweigerung von QM, und der Grund ist gemessen :
+     in diesem Dekor wird JEDE Schreibung des qm-Profils von der RLS mit `0ROWS`
+     abgewiesen, nicht mit `42501` vom Zuschlags-Trigger -- und zwar auch die
+     blosse Stundensatz-Schreibung, die nur lohn.write braucht. Dasselbe gilt fuer
+     `verwaltung`, das das Zuschlagsrecht HAT. Eine Klausel darauf waere gruen,
+     ohne etwas ueber R1 zu sagen, und sie blieb in der Gegenprobe (R1-Faktor aus
+     der Saat entfernt) gruen -- also haette sie die Verletzung nicht gefangen.
+     Die beiden Klauseln darueber fangen sie, gemessen. Wer die Server-Tuer fuer QM
+     zusichern will, braucht ein Dekor, in dem eine QM-Schreibung die RLS passiert;
+     das ist kein Teil dieses Entscheids. */
 });
 
 describe("④ zweiter Lauf", () => {

@@ -77,7 +77,7 @@ export function lnUmnummerierungText(treffer) {
     treffer.some((t) => t.art !== "checkliste") ? "Leistungsnachweise" : null,
     treffer.some((t) => t.art === "checkliste") ? "Checklisten" : null,
   ].filter(Boolean).join(" und ");
-  return `Löschen abgebrochen: ${treffer.length} ${was} hängen an nachfolgenden Baustellenkästen (${kaesten.join(", ")}) und würden sonst einem anderen Kasten zugeordnet. Es wurde nichts gelöscht.`;
+  return `Löschen abgebrochen: ${treffer.length} ${was} hängen an nachfolgenden Baustellenkästen (${kaesten.join(", ")}) und würden sonst einem anderen Kasten zugeordnet. Es wurde nichts gelöscht. Ausweg: den Kasten leeren statt löschen (Personen, Zeiten und Namen entfernen) — er behält seine Nummer, und die Dokumente der nachfolgenden Kästen bleiben richtig zugeordnet.`;
 }
 
 /**
@@ -101,7 +101,7 @@ export function duplikatZiel(week, bi, dokumente) {
 
 /** Dasselbe, mit den Dokumenten aus dem Magasin (für App.jsx `dupB`). */
 export async function kastenDuplikatZiel(week, bi) {
-  let dokumente = [];
+  let dokumente;
   try { dokumente = await sGet("state:dokumente", []); } catch { dokumente = []; }
   return duplikatZiel(week, bi, Array.isArray(dokumente) ? dokumente : []);
 }

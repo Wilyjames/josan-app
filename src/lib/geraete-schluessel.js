@@ -58,6 +58,12 @@ export const KUNDENMODUS_KEY = "josan:kundenmodus";
  *  monde choisi à travers un rechargement ; chaque départ, voulu ou subi,
  *  l'efface. Pas du cache : vider le cache ne change pas de monde. */
 export const ANMELDE_WELT_KEY = "josan:anmelde-welt";
+/** 30.10.2026 · K3-FIX-W1M-RECHTE (Audit 20-K4) — la table des droits lue en
+ *  dernier, liée au COMPTE qui l'a lue. Une COPIE, comme le profil hors ligne :
+ *  le serveur garde l'original (`role_permissions`). Elle ne sert que hors
+ *  ligne ou quand la lecture échoue — sans elle, chaque porte reprenait le
+ *  standard du code, c'est-à-dire des menus que le propriétaire a retirés. */
+export const RECHTE_STAND_KEY = "josan:rechte-stand";
 /** 07.10.2026 · Wortlaut 374 (concept §7.4) — la densité du Wochenplan en
  *  lignes (Übersicht, Normal, Detail), choisie sur CET appareil : un écran de
  *  bureau et un téléphone n'ont pas la même. Une préférence d'affichage, pas

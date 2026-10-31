@@ -71,8 +71,8 @@ export async function erfahrungsQuellenLesen({ mitLn = false } = {}) {
   } catch (e) { console.warn("[erfahrung] Verlauf nicht gelesen", e); }
   if (mitLn) {
     try {
-      const { dokumentAblage } = await import("../dokument/ablage.js");
-      dokumente = await dokumentAblage.liste();
+      const { koepfeAktiv, dokumenteListeAbfrage } = await import("../dokument/listenLeser.js");   // K4-GPT-PERF-D2 : unter tables die Köpfe (faelleAusDokumenten liest nur Kopf-Felder : vorlage, wurzel, version, entscheidungen, kunde, baustelle, zeitraum)
+      dokumente = koepfeAktiv() ? await dokumenteListeAbfrage().queryFn() : await (await import("../dokument/ablage.js")).dokumentAblage.liste();   // kv/dual : wie bisher
     } catch (e) { console.warn("[erfahrung] Dokumente nicht gelesen", e); }
     try {
       const { LN_KEY } = await import("../../modules/ln/repository.js");

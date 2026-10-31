@@ -146,6 +146,13 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
             ✕ {tt("Ablehnen")}
           </button>
         )}
+        {/* Audit 03-K2 (30.10.2026) : le troisième état n'est plus caché
+            derrière « Ablehnen » — qui hésite le dit d'un geste, sans passer
+            par le chemin du refus. */}
+        {!sperre && st !== "pendeln" && !ablehnenOffen && (
+          <button className="bst-later" data-testid="bst-unsicher-zeile" disabled={busy}
+            onClick={() => sende("pendeln")}>⏳ {tt("Noch unsicher")}</button>
+        )}
       </div>
       {ablehnenOffen && (
         <div className="bst-form">

@@ -63,7 +63,9 @@ export function padMessen(c, height, leer, dpr) {
   if (!c) return { ctx: null, gemessen: false };
   const d = Number(dpr) > 0 ? Number(dpr) : 1;
   const breite = Math.round((Number(c.offsetWidth) || 0) * d);
-  const hoehe = Math.round((Number(height) || 0) * d);
+  // HOTFIX 4 : la hauteur À L'ÉCRAN d'abord (la feuille de style la borne
+  // sur un écran bas), la hauteur passée par l'hôte seulement à défaut.
+  const hoehe = Math.round(((Number(c.offsetHeight) > 0 ? Number(c.offsetHeight) : Number(height)) || 0) * d);
   const ctx = typeof c.getContext === "function" ? c.getContext("2d") : null;
   // Rien à mesurer : largeur inconnue (monté caché) ou hauteur absurde. On
   // laisse la taille en place plutôt que de poser un zéro.

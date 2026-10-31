@@ -255,7 +255,9 @@ export const HOTE_LIGNES = [
     nachher: `const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");\n    if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");` },
   { id: "maprofil-schreiben",
     vorher: `setQualis([...(qualis||[]),{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}]);`,
-    nachher: `setQualis(qualisMit(qualis,{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}));` },
+    nachher: `setQualis(qualisMit(qualis,{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}));`,
+    // W1-f (30.10.2026, 04-3) : le verdict est attendu — `rueckmeldung(setQualis(...),"state:qualis")`.
+    posee: (t) => t.includes(`rueckmeldung(setQualis(qualisMit(qualis,{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname})),"state:qualis")`) },
   { id: "maprofil-anzeige",
     vorher: `{meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;`,
     nachher: `{meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;` },

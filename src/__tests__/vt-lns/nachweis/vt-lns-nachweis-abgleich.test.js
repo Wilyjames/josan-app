@@ -442,18 +442,26 @@ describe("§11.E · le compte-temps : la même chaîne sur les deux mois, deux f
     // n°104 : « Une catégorie non payée reste DOCUMENTÉE (lignes, damier,
     // AZK-Ist) — seul l'argent ne suit pas. » Sans cela, un jour d'arrêt
     // coûterait des heures de compte-temps au Teilzeit.
+    // 30.10.2026 · QCM W1I.5 (« Jours de formation crédités ? » — a) « Oui, si
+    // la formation est du temps de travail payé ») : la SEULE exception est la
+    // UP non payée (B3 : Teilzeit) — elle reste documentée, elle ne se crédite
+    // pas. Le Krank non payé, lui, compte toujours.
     for (const m of DATENSATZ.mitarbeiter) {
       for (const monat of MONATE) {
         const n = dok(m.id, "baustelle", monat);
-        const kats = E2(Object.values(n.zaehler.kategorien).reduce((s, h) => s + h, 0));
+        const upK = n.lohnkosten.kategorien.up;
+        const upUnbezahlt = upK && !upK.bezahlt ? (n.zaehler.kategorien.up || 0) : 0;
+        const kats = E2(Object.values(n.zaehler.kategorien).reduce((s, h) => s + h, 0) - upUnbezahlt);
         const einsatz = E2(n.zeilen.filter((z) => z.art === "einsatz").reduce((s, z) => s + z.std, 0));
         expect(E2(n.azk.ist), `${m.id} ${monat}`).toBe(E2(einsatz + kats));
       }
     }
     const n = dok("nw03", "baustelle", "2026-09");
     const A = zeile("2026-09", "nw03");
-    expect(E2(n.azk.ist)).toBe(190.5);
-    expect(E2(A.einsatzStd + A.katStunden), "la paie, elle, n'en compte que 182,5").toBe(182.5);
+    // 166,5 h d'Einsatz + Krank 8 + Urlaub 8 (+ UP 8 documentée, non créditée).
+    expect(E2(n.azk.ist)).toBe(182.5);
+    expect(n.zaehler.kategorien.up, "la UP reste DOCUMENTÉE").toBe(8);
+    expect(E2(A.einsatzStd + A.katStunden), "la paie, elle, n'en compte que 174,5 (Urlaub seul)").toBe(174.5);
     expect(E2(n.azk.ist - (A.einsatzStd + A.katStunden)), "les 8 h de Krank non payées").toBe(8);
   });
 });

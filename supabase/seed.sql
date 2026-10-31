@@ -11,6 +11,15 @@
 --    Rappel : tous les rôles Dispo ont la lecture du Planung + des stats de
 --    leur niveau ; le Mitarbeiter passe par les policies « propres lignes »
 --    (pas par plan.select).
+--
+--    30.10.2026 (K05.4b, Inhaber, QCM) : « einsatzplaner » N'EST PLUS SEMÉ ici.
+--    Ce rôle v1 est désactivé par défaut (aucun profil d'écran, et
+--    `rechte_katalog.standard` ne le nomme nulle part), et la graine EST le jeu
+--    de données standard du dépôt : l'y laisser rendait ses 12 droits — dont
+--    `plan.write` — à toute base fraîchement montée, et reprenait donc le
+--    ⚠ retrait que `20261031123700_k05_4b_einsatzplaner_standard_weg.sql`
+--    applique. Sa valeur d'enum reste (§ liste des rôles plus bas) : une valeur
+--    d'enum ne se retire pas. NE PAS LE RE-SEMER.
 -- ---------------------------------------------------------------------------
 
 -- Lecture du planning (baustellen/schichten/zuweisungen/ansprechpartner/checkins)
@@ -18,7 +27,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'plan.select'),
   ('geschaeftsfuehrung', 'plan.select'),
   ('teamleiter',         'plan.select'),
-  ('einsatzplaner',      'plan.select'),
   ('einsatzleiter',      'plan.select'),
   ('statistiker',        'plan.select'),
   ('kraftstoff',         'plan.select'),
@@ -37,7 +45,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'plan.write'),
   ('geschaeftsfuehrung', 'plan.write'),
   ('teamleiter',         'plan.write'),
-  ('einsatzplaner',      'plan.write'),
   ('einsatzleiter',      'plan.write'),
   ('kraftstoff',         'plan.write'),
   ('fuhrpark',           'plan.write'),
@@ -50,7 +57,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'plan.anlegen'),
   ('geschaeftsfuehrung', 'plan.anlegen'),
   ('teamleiter',         'plan.anlegen'),
-  ('einsatzplaner',      'plan.anlegen'),
   ('einsatzleiter',      'plan.anlegen')
 on conflict do nothing;
 
@@ -59,7 +65,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'baustellen.write'),
   ('geschaeftsfuehrung', 'baustellen.write'),
   ('teamleiter',         'baustellen.write'),
-  ('einsatzplaner',      'baustellen.write'),
   ('einsatzleiter',      'baustellen.write')
 on conflict do nothing;
 
@@ -68,7 +73,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'mitarbeiter.select'),
   ('geschaeftsfuehrung', 'mitarbeiter.select'),
   ('teamleiter',         'mitarbeiter.select'),
-  ('einsatzplaner',      'mitarbeiter.select'),
   ('einsatzleiter',      'mitarbeiter.select'),
   ('statistiker',        'mitarbeiter.select'),
   ('kraftstoff',         'mitarbeiter.select'),
@@ -88,7 +92,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'presence.select'),
   ('geschaeftsfuehrung', 'presence.select'),
   ('teamleiter',         'presence.select'),
-  ('einsatzplaner',      'presence.select'),
   ('einsatzleiter',      'presence.select'),
   ('verwaltung',         'presence.select'),
   ('lohn',               'presence.select'),
@@ -129,7 +132,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'material.select'),
   ('geschaeftsfuehrung', 'material.select'),
   ('teamleiter',         'material.select'),
-  ('einsatzplaner',      'material.select'),
   ('einsatzleiter',      'material.select'),
   ('statistiker',        'material.select'),
   ('kraftstoff',         'material.select'),
@@ -141,7 +143,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'material.planen'),
   ('geschaeftsfuehrung', 'material.planen'),
   ('teamleiter',         'material.planen'),
-  ('einsatzplaner',      'material.planen'),
   ('einsatzleiter',      'material.planen'),
   ('materialwirtschaft', 'material.status'),
   ('administrator',      'material.katalog.write'),
@@ -175,7 +176,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'whatsapp.erfassen'),
   ('geschaeftsfuehrung', 'whatsapp.erfassen'),
   ('teamleiter',         'whatsapp.erfassen'),
-  ('einsatzplaner',      'whatsapp.erfassen'),
   ('einsatzleiter',      'whatsapp.erfassen'),
   ('administrator',      'whatsapp.validieren'),
   ('geschaeftsfuehrung', 'whatsapp.validieren'),
@@ -184,7 +184,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'whatsapp.select'),
   ('geschaeftsfuehrung', 'whatsapp.select'),
   ('teamleiter',         'whatsapp.select'),
-  ('einsatzplaner',      'whatsapp.select'),
   ('einsatzleiter',      'whatsapp.select')
 on conflict do nothing;
 
@@ -194,7 +193,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'erinnerungen.select'),
   ('geschaeftsfuehrung', 'erinnerungen.select'),
   ('teamleiter',         'erinnerungen.select'),
-  ('einsatzplaner',      'erinnerungen.select'),
   ('einsatzleiter',      'erinnerungen.select')
 on conflict do nothing;
 
@@ -381,7 +379,6 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'chat.archiv.select'),
   ('geschaeftsfuehrung', 'chat.archiv.select'),
   ('teamleiter',         'chat.archiv.select'),
-  ('einsatzplaner',      'chat.archiv.select'),
   ('einsatzleiter',      'chat.archiv.select'),
   ('statistiker',        'chat.archiv.select'),
   ('ln_manager',         'chat.archiv.select')

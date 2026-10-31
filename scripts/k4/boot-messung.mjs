@@ -17,6 +17,7 @@
 //    node scripts/k4/boot-messung.mjs [--laeufe 3] [--rollen a,b,…] [--geraete desktop,390]
 //        [--bloecke vor,rueck] [--aus /home/user/perfmess] [--dist <dir>] [--neu-bauen]
 //        [--last-max 1] [--last-warten 1800] [--nachholen 3] [--ma-schlank an|aus (an boot-zeit, eigener --dist)]
+//        [--dokumente kv|dual|tables] [--nachlauf 3000]   (an boot-zeit durchgereicht)
 //    node scripts/k4/boot-messung.mjs --selbsttest
 //
 //  NUR LOCALHOST : Exit 2, wenn ein Argument eine Adresse außerhalb von
@@ -164,6 +165,8 @@ function bankLaufen(name, rollen, geraete, neuBauen) {
   const args = [BANK, "--rollen", rollen.join(","), "--geraete", geraete.join(","), "--laeufe", String(LAEUFE + 1), "--dist", DIST, "--json", json, "--verbose"];
   if (neuBauen) args.push("--neu-bauen");
   if (arg("ma-schlank")) args.push("--ma-schlank", arg("ma-schlank"));   // nur Build-Wert der Bank (lokal), kein Schalter irgendwo
+  if (arg("dokumente")) args.push("--dokumente", arg("dokumente"));   // read_from["kvs:dokumente"] der Bank-Welt (PGlite, lokal)
+  if (arg("nachlauf")) args.push("--nachlauf", arg("nachlauf"));
   log.write("# node " + args.map((a) => path.relative(ROOT, a) || a).join(" ") + "\n");
   const jeLauf = [];   // je Lauf (Reihenfolge wie roh.alle) : fremde/eigene Kerne im Fenster seit dem vorigen Lauf
   return new Promise((fertig) => {
@@ -187,7 +190,7 @@ function bankLaufen(name, rollen, geraete, neuBauen) {
 }
 
 const median = (l) => { const s = [...l].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
-const kenn = ["maske", "klick", "bedienbar", "login_bis_bedienbar", "statisch_kb_gz", "supabase_n", "supabase_kb_gz", "wellen", "lt_summe", "lt_max"];
+const kenn = ["maske", "klick", "bedienbar", "login_bis_bedienbar", "statisch_kb_gz", "supabase_n", "supabase_kb_gz", "supabase_kb_roh", "gesamt_kb_roh", "dok_n", "dok_kb_roh", "wellen", "lt_summe", "lt_max"];
 
 function buildPruefen() {
   if (!fs.existsSync(path.join(DIST, "assets"))) return;

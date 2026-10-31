@@ -68,7 +68,7 @@ describe("① Büro-MA anlegen OHNE Konto → in Lohn › Büro abrechenbar", ()
     // Stunden « nach Vertrag » über die bestehende Tür, validiert.
     for (const datum of ["2026-10-01", "2026-10-02"]) {
       const e = await bueroRepository.eintragen({ maId: "o1", datum, stunden: 8, akteur: "GF", quelle: "nach_vertrag" });
-      await bueroRepository.pruefen(e.id, "GF");
+      await bueroRepository.pruefen(e.id, "GF-Prüfer");   // QCM B6 : vier Augen
     }
     const eintraege = await bueroRepository.liste();
     const konfig = await bueroRepository.konfigListe();
@@ -95,7 +95,7 @@ describe("① Büro-MA anlegen OHNE Konto → in Lohn › Büro abrechenbar", ()
     expect(r.ok).toBe(true);
     await lohnRepository.konditionen();   // die Lesung legt die Versionen an den Lohn-Motor (E2b)
     const e = await bueroRepository.eintragen({ maId: "o2", datum: "2026-10-05", stunden: 8, akteur: "GF" });
-    await bueroRepository.pruefen(e.id, "GF");
+    await bueroRepository.pruefen(e.id, "GF-Prüfer");   // QCM B6 : vier Augen
     const lohn = bueroLohnMonat(await bueroRepository.liste(), sd, "2026-10", await bueroRepository.konfigListe());
     expect(lohn.o2).toMatchObject({ stunden: 8, betrag: 156, fix: false });
     expect(bueroDatevZeilen(lohn, sd, "2026-10")[0]).toMatchObject({ personalnr: "206", lohnart: 1010 });
@@ -402,7 +402,7 @@ describe("⑦ 8′–10′ : jedes Dispo-Profil ist Büro-Personal (live), die F
     sd = { mitarbeiter: [{ id: "o1", name: "Olga Office", einsatzbereich: "buero", datevPersonalnr: "205" }] };
     await bueroRepository.konditionSetzen("o1", { modus: "fix", fixgehalt: 2500 }, "GF");
     const e = await bueroRepository.eintragen({ maId: "o1", datum: "2026-10-05", stunden: 8, akteur: "GF" });
-    await bueroRepository.pruefen(e.id, "GF");
+    await bueroRepository.pruefen(e.id, "GF-Prüfer");   // QCM B6 : vier Augen
     const rechne = async () => bueroLohnMonat(await bueroRepository.liste(), sd, "2026-10", await bueroRepository.konfigListe());
     expect((await rechne()).o1).toMatchObject({ betrag: 2500 });
     expect((await bueroFicheAendern({ sd, maId: "o1", felder: { nichtAbrechnen: true }, mutiere, drole: "lohn" })).ok).toBe(true);

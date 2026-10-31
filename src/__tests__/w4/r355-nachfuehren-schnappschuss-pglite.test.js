@@ -72,7 +72,8 @@ afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.db) aw
 
 let A;
 const auftrag = (i) => ({ vorlage: "JOS-QM-CL-BAU-001", akte: "A-r355-" + i, baustelle: "BS r355 " + i, id: "dok-r355-" + i, am: "2026-10-28T10:00:0" + i + ".000Z", von: "Test" });
-const lesungen = () => G.protokoll.filter((p) => p.tabelle === "app_state" && p.op === "select" && p.key === KEY).length;
+// W1-c (30.10.2026) : eine LESUNG ist die des Werts ; der Kopf (`version,updated_at`, VERSIONS_GEPRUEFT in lib/storage.js) zählt nicht
+const lesungen = () => G.protokoll.filter((p) => p.tabelle === "app_state" && p.op === "select" && p.key === KEY && p.cols !== "version,updated_at").length;
 const durchgang = (n, gebuendelt) => A.dokumenteInvalidierungBuendeln(async () => {
   const aus = [];
   for (let i = 1; i <= n; i++) aus.push(await A.dokumentAblage.nachfuehren(auftrag(i), { gebuendelt }));

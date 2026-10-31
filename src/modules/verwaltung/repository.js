@@ -2087,8 +2087,7 @@ const kv = {
     // `zielErreicht` comparait 6 a 0 : jamais atteint, donc la garde ne fermait
     // jamais, donc la difference des AUTRES champs se re-appliquait a chaque
     // depart du meme formulaire — deux jours de conge par clic.
-    // UN CHAMP AUQUEL PERSONNE N'A TOUCHE N'A AUCUNE CIBLE A ATTEINDRE : il est
-    // arrive par construction. Un champ vraiment modifie continue d'etre juge
+    // UN CHAMP AUQUEL PERSONNE N'A TOUCHE N'A AUCUNE CIBLE A ATTEINDRE : il est arrive par construction. Un champ vraiment modifie continue d'etre juge
     // sur la valeur fraiche, donc deux onglets qui changent deux champs
     // differents gardent chacun le sien.
     const zielErreicht = (name, frisch) => {
@@ -2099,14 +2098,15 @@ const kv = {
       }
       return (saisie == null ? 0 : saisie) === (+frisch || 0);
     };
+    const anspruchStandard = konto.anspruch != null && String(konto.anspruch).trim() === "";   // 30.10.2026 · W1-e (19-H2) : `anspruch: ""` heißt „aus Stammdaten/Vertrag“ und wird als "" gespeichert, nicht als 0 (sonst wird der Rest negativ)
     if (bisher.jahr === zielJahr && !ueb.uebernommen
-      && zielErreicht("anspruch", bisher.anspruch)
+      && (anspruchStandard ? (bisher.anspruch == null || String(bisher.anspruch).trim() === "") : zielErreicht("anspruch", bisher.anspruch))
       && zielErreicht("genommen", bisher.genommen)
       && zielErreicht("uebertrag", bisher.uebertrag)) return { ...bisher };
     const k = {
       ...bisher,
       ...(ueb.uebernommen ? { genommenJahre: ueb.konto.genommenJahre } : {}),
-      anspruch: feld("anspruch", bisher.anspruch),
+      anspruch: anspruchStandard ? "" : feld("anspruch", bisher.anspruch),
       // Le compteur repris prime sur la saisie : ces jours-là ONT été pris, la
       // fiche du nouvel an ne peut pas les remettre à zéro sans mentir.
       genommen: ueb.uebernommen
@@ -2120,7 +2120,7 @@ const kv = {
     await spure({ aktion: "urlaubkonto_korrigiert", akteur: wer,
       ref: { mitarbeiterId: maId, jahr: k.jahr },
       vorher: `${+bisher.anspruch || 0}/${+bisher.genommen || 0}/${+bisher.uebertrag || 0}`,
-      nachher: `${k.anspruch}/${k.genommen}/${k.uebertrag}`,
+      nachher: `${k.anspruch === "" ? "Standard" : k.anspruch}/${k.genommen}/${k.uebertrag}`,
       details: { mitarbeiterId: maId, jahr: k.jahr,
         anspruch: k.anspruch, genommen: k.genommen, uebertrag: k.uebertrag } });
     // n°158 : le passage d'année DÉPLACE des jours de congé — c'est un fait
@@ -2888,7 +2888,7 @@ const kv = {
       mitarbeiterId: k.mitarbeiterId || null,
       fahrzeugId: k.fahrzeugId || null,
       verteilungsregel: k.verteilungsregel || "direkt",
-      erstelltRolle: k.erstelltRolle || "verwaltung",
+      erstelltRolle: k.erstelltRolle || "verwaltung", ...(k.dateiId !== undefined || k.fname !== undefined ? { dateiId: k.dateiId || null, fname: clean(k.fname) || null } : {}), /* 30.10.2026 · FEHLER 29 (QCM K19.8b = a) — UN JUSTIFICATIF EST POSSIBLE, ET IL N'EST PAS OBLIGATOIRE. Mesuré au navigateur (Cockpit K19, staging r363) : ni le formulaire ni cette liste de champs n'en avaient un ; un justificatif n'était donc pas « facultatif », il était IMPOSSIBLE, alors que la réponse tranchée dit « possible, pas obligatoire ». Ce n'est pas une régression : le champ n'a jamais existé. IL N'ENTRE QUE S'IL EST NOMMÉ : `felder` écrase ce qu'il touche (`{ ...alt, ...felder }`), et posé en dur `dateiId: null` DÉCROCHERAIT la pièce d'une position qu'on rouvre pour corriger un montant — une écriture qui retire ce que personne n'a demandé de retirer (R1). Qui n'en parle pas ne la touche pas ; qui l'efface explicitement (`dateiId: null`) l'efface. Tout tient sur CETTE ligne parce que trois bancs voisins épinglent le compte de lignes de ce fichier (« LES FICHIERS CITÉS NE BOUGENT PAS ») : le correctif ne le fait pas bouger. */
     };
     const alt = k.id && S.kostenPositionen.find((x) => x.id === k.id);
     // BUGS-947 · S204-6 — LA GARDE NE JUGEAIT QUE LA NOUVELLE DATE. Un coût
@@ -2908,7 +2908,7 @@ const kv = {
     const gleicherRuf = clientRequestId
       && S.kostenPositionen.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
-    const neu = alt ? { ...alt, ...felder } : { id: k.id || uid(), ...felder, clientRequestId, createdAt: new Date().toISOString() };
+    const neu = alt ? { ...alt, ...felder } : { id: k.id || uid(), dateiId: null, fname: null, ...felder, clientRequestId, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
       kostenPositionen: alt ? S.kostenPositionen.map((x) => (x.id === neu.id ? neu : x)) : [...S.kostenPositionen, neu],
@@ -3605,7 +3605,7 @@ export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwalt
   // DEUX GESTES SYSTEME restent dehors (le catalogue standard, la fusion des
   // doublons) et une LECTURE (`einsatzFreigaben`).
   wache: torWache("verwaltung", {
-    je: { einsatzFreigabeAnfordern: "antraege" /* 24.10.2026 — la saisine suit le DECIDEUR de l Antrag, pas le domaine abwesenheit : elle ecrit urlaubFreigaben (le flux d Antrag), et le Teamleiter, decideur nomme (S30, antraege rendu), declenchait cette suite en silence-echec depuis le retrait d abwesenheit (App.jsx urlaubGenehmigtWirkung, catch avale). Mesure : droits-pass. */, einsatzFreigabeEntscheiden: "einsatz_freigabe", einsatzFreigabeZurueckziehen: "einsatz_freigabe", dokumentAblaufMelden: "meldungen" },
+    je: { einsatzFreigabeAnfordern: "antraege" /* 24.10.2026 — la saisine suit le DECIDEUR de l Antrag, pas le domaine abwesenheit : elle ecrit urlaubFreigaben (le flux d Antrag), et le Teamleiter, decideur nomme (S30, antraege rendu), declenchait cette suite en silence-echec depuis le retrait d abwesenheit (App.jsx urlaubGenehmigtWirkung, catch avale). Mesure : droits-pass. */, einsatzFreigabeEntscheiden: "einsatz_freigabe", einsatzFreigabeZurueckziehen: "einsatz_freigabe", dokumentAblaufMelden: "meldungen", urlaubSpeichern: "urlaubkonto", urlaubJahrUebernehmen: "urlaubkonto" /* 30.10.2026 QCM B7 b : le compte de congés a son domaine (roles.js `urlaubkonto`) */ },
     // `personalakteTrennen` (17.09) : le demenagement des donnees sensibles
     // vers `state:personalakte` (n^o403) tourne au CHARGEMENT de l'ecran, pour
     // le profil qui se trouve la, et il est idempotent — il ne decide rien et

@@ -33,7 +33,7 @@
 //  (20261031099700_lohn_zuschlaege_bearbeiten_recht.sql).
 //  Bank : src/modules/lohn/__tests__/k3-zuschlag-saetze.test.js(x)
 // ============================================================
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { lohnSchreibrecht } from "../../lib/lohnsaetze.js";   // QCM B1.7
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { lohnSchreibrecht } from "../../lib/lohnsaetze.js"; import { euro } from "../../lib/format.js";   // QCM B1.7 ; n°91 : der Betrag geht durch euro()
 import { ZUSCHLAG_DEF, UEZ_TYP, UEZ_REFERENZ_STANDARD, referenzStundenVon, gueltigAbVon, regelGiltAm,
   zuschlagAusserKraftAm, mitFestenLohnarten, naechsteFreieLohnart, prozentSatz, vmaRegelAm, eurProStundeVon, EUR_PRO_STUNDE_MAX } from "../../lib/lohn.js";
 
@@ -44,9 +44,15 @@ export const ZUSCHLAG_RECHT = "lohn.zuschlaege_bearbeiten";
  *  « Wer heute die Paie schreibt » ist die Frage, die die Lohn-Tür selbst stellt (`lohnSchreibrecht`,
  *  lib/lohnsaetze.js : die Paie sehen UND den Bereich « lohn » schreiben) — keine Rolle steht hier fest.
  *  Server : dieselbe Saat (20261031099700 : jede Rolle mit lohn.write). */
-const ZS_STANDARD = Object.freeze(["master", "chefin", "lohn"]);
+/*  Die Rückfallliste steht INLINE im Aufruf, in der Hausform
+ *  `rechtOderStandard(recht, drole, [...])` : eine benannte Rollenliste wäre
+ *  eine zweite Quelle neben dem Katalog, und das Rollen-Inventar hält sie
+ *  deshalb auf (K3-PRÜFER-W, #43 6535717055 · ENTSCHIEDEN R3, Leitstand-3).
+ *  Dieselben drei Rollen wie vorher — am Recht ändert sich nichts. */
 export const darfZuschlaegeBearbeiten = (drole) => rechtOderStandard("lohn.zuschlaege_bearbeiten", drole,
-  lohnSchreibrecht(drole) ? [...ZS_STANDARD, String(drole)] : ZS_STANDARD);
+  lohnSchreibrecht(drole)
+    ? ["master", "chefin", "lohn", String(drole)]
+    : ["master", "chefin", "lohn"]);
 
 /** QCM B1.6 (Inhaber 30.10.2026, Antwort b « non ») : KEIN Samstagszuschlag. Die Regel « Samstag »
  *  (Wochentag-Regel mit Tag 5, ZUSCHLAG_DEF z-sa, aus) bekommt an diesem Schirm keinen Satz : ein Satz
@@ -163,7 +169,7 @@ export function satzAbDatum(sd, e) {
     liste.push({ satz: zahl(e.wert), schwelle, gueltigAb: ab });
     vma.versionen = liste.sort((a, b) => gueltigAbVon(a).localeCompare(gueltigAbVon(b)));
     const neu = { ...sd, vma };
-    return { sd: neu, vorher: `${vorherR.satz} €/Tag ab ${vorherR.schwelle} h`, nachher: `${zahl(e.wert)} €/Tag ab ${schwelle} h` };
+    return { sd: neu, vorher: `${euro(vorherR.satz)}/Tag ab ${vorherR.schwelle} h`, nachher: `${euro(zahl(e.wert))}/Tag ab ${schwelle} h` };
   }
   const Z = (sd && sd.zuschlaege) || ZUSCHLAG_DEF;
   let regeln = mitFestenLohnarten(Z.regeln || []);

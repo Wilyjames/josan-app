@@ -268,7 +268,7 @@ export function buildGeld(data,fin,opts){
   const rnProp={};
   data.weeks.forEach((w)=>w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;
     weekEinsaetze(w).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});}));
-  const rnOf=(e)=>{const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];
+  const schichtNr=O.schichtRechnung||null;const rnOf=(e)=>{const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];const sn=schichtNr&&clean(schichtNr[e.weekTag+"|"+e.block+"|"+e.tag]||"");if(sn)return sn;   // QCM A1 (K1-ERLOES) : la Nr. posée sur la SCHICHT (`<weekTag>|<bi>|<d>`, modules/ln/erloesSchicht.js) passe devant celle du Kasten
     const own=clean((b&&b.rechnr)||"");return own||rnProp[e.baustelle+"|"+e.anr]||"";};
   // ------------------------------------------------------------
   //  12.08 — UNE ALARME QUI CRIE 324 NE DIT PLUS RIEN.

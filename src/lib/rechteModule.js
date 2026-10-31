@@ -15,6 +15,8 @@
 // ============================================================
 import { MODUL_KARTE, KOPPLUNG_NIE_LISTE } from "./rechteModulKarte.js";
 import { ANSICHT_LABEL, rechteKatalog } from "./rechteKatalog.js";
+import { rechteTabelle } from "./rechteSpeicher.js";
+import { rollenMitRecht } from "./rechte.js";
 
 export const MODI = Object.freeze(["kein", "lesen", "schreiben", "beides"]);
 export const MODUS_LABEL = Object.freeze({ kein: "Kein Zugriff", lesen: "Lesen", schreiben: "Schreiben", beides: "Lesen + Schreiben" });
@@ -109,4 +111,30 @@ export function modulAenderungen(drole, ansicht, ziel, hat) {
   if (m.maskiert.length && lesen)
     hinweise.push(`${m.maskiert.join(", ")}: wird über „Lesen“ nie mitgegeben (eigener Schalter in „Alle Rechte“) — die Ansicht öffnet maskiert`);
   return { aenderungen, hinweise, danach: neu };
+}
+
+// K4-RECHTE-SCHIRM · 30.10.2026 : venus de ModuleJeProfil.jsx (un fichier de composant n'exporte que le composant).
+/** Les droits du rôle, lus dans la table vivante (Set de permissions).
+ *  K4-RECHTE-SCHIRM · 30.10.2026 (Koordinator #43, Punkt 6) : AUSSI les droits
+ *  que seul le serveur connaît (`plan.select`, `kraftstoff.select` …) — ceux
+ *  que « Lesen » pose et que « Kein » retire. Lus seulement dans le catalogue
+ *  du code, ils manquaient : la Vorschau annonçait « dazu » pour un droit déjà
+ *  là, et « Kein Zugriff » laissait le droit lu au serveur (RLS). */
+export function rechteVonRolle(drole) {
+  const s = new Set();
+  for (const e of rechteKatalog()) if (rollenMitRecht(e.recht).includes(drole)) s.add(e.recht);
+  const tabelle = rechteTabelle();
+  if (tabelle) for (const [recht, rollen] of tabelle) if (rollen.has(drole)) s.add(recht);
+  return s;
+}
+
+/** La Vorschau : les choix en attente appliqués l'un après l'autre. */
+export function vorschauBerechnen(drole, wahl, hat) {
+  let stand = new Set(hat); const aenderungen = [], hinweise = [];
+  for (const [ansicht, ziel] of Object.entries(wahl)) {
+    if (modusVon(ansicht, stand) === ziel) continue;
+    const r = modulAenderungen(drole, ansicht, ziel, stand);
+    aenderungen.push(...r.aenderungen); hinweise.push(...r.hinweise); stand = r.danach;
+  }
+  return { aenderungen, hinweise, danach: stand };
 }
