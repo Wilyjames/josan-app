@@ -37,10 +37,15 @@ describe("Audit 13-M3 — une Kennung par geste de signature propre", () => {
     const ersteRueckkehr = zeilen.findIndex((l) => /^ {2}if \(.*\) return/.test(l));
     expect(merk).toBeGreaterThan(0);
     expect(merk).toBeLessThan(ersteRueckkehr);
-    expect(zeilen.length).toBe(509);
+    // 509 → 515 : les 6 lignes du crochet `useVolleVersionsKette`, posées par
+    // DOK-SCHLANK (`b9b8806e0`) sur la base de prod `6d694684f`, où ce banc-ci
+    // n'existait pas encore — aucun delta ne pouvait le voir (classe k1676). Le
+    // comportement est bon, seul le nombre était vieux : la garde jumelle
+    // `ext28/d2-ansichten:114` compte le même fichier sans la fin et tient déjà 514.
+    expect(zeilen.length).toBe(515);
     // le fichier se compile (une constante redéclarée ne se voit pas à la lecture du texte)
     // (mesuré : la première version de ce correctif redéclarait `eigeneGesten`, et ce banc-ci restait vert)
     const { transformWithOxc } = await import("vite");
-    await expect(transformWithOxc(SRC, "MaDokument.jsx", { lang: "jsx" })).resolves.toBeTruthy();   // 508 lignes + fin : zeilenneutral (MaDokument est cité par LAUF-4)
+    await expect(transformWithOxc(SRC, "MaDokument.jsx", { lang: "jsx" })).resolves.toBeTruthy();   // 514 lignes + fin : zeilenneutral (MaDokument est cité par LAUF-4)
   });
 });
