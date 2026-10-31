@@ -18,14 +18,16 @@
 //  Die KW ist die des Hauses (`modulNavigation.js`), der Plan wird gelesen wie
 //  in `planImKw` (kwBelegung.js) — kein zweiter Wochenschlüssel.
 //
-//  Nichts wird geschrieben. Die Links zu Karte/Route sind nur ADRESSEN in
+//  Nichts wird hier geschrieben : `sammelZuweisen` ruft die Tür, die der
+//  Schirm ihm REICHT (`unterkunftZuordnen`), und sagt, was sie meldet. Die Links zu Karte/Route sind nur ADRESSEN in
 //  einer URL, die der Mensch selbst öffnet : kein Schlüssel, kein Aufruf.
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
 import { adresseZerlegen, baustellenAdresse } from "../../lib/baustellen-adresse.js";
-import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel } from "../gemeinsam/modulNavigation.js";
+import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel, zahlDe, datumDe } from "../gemeinsam/modulNavigation.js";
 import { planImKw, kwTage } from "./kwBelegung.js";
-import { maHausStatus, maUnterkunftAm, koepfeAm } from "./logic.js";
+import { maHausStatus, maUnterkunftAm, koepfeAm, hausKonfliktSatz, bettKonfliktSatz } from "./logic.js";
+import { tt } from "../../i18n.js";
 
 export const BEDARF_STATUS = Object.freeze({
   offen: "Offen — braucht ein Bett",
@@ -217,3 +219,52 @@ export const BEDARF_PERSON_PRUEFER = Object.freeze({
   baustelle: (p, w) => p.baustelle === w,
   status: (p, w) => (w === "offen_alle" ? BEDARF_OFFEN.includes(p.status) : p.status === w),
 });
+
+// ---------------- Sammel-Zuweisen : mehrere Personen → ein Haus ----------------
+//  r363.6 DELTA (K1-BAU-UKN2, ROT K4-PRÜFER-48 #43 6542285429) : die Tür
+//  `unterkunftZuordnen` SCHREIBT (Regel 15 : Warnung, nie Blockade) und MELDET
+//  in `auswirkungen` den doppelten Kopf (`haus_doppelt`, S53) und das doppelte
+//  Bett (`bett_doppelt`, S98). Der Schirm nahm die Meldung nicht entgegen —
+//  « n zugewiesen ✓ » war der einzige Toast. Hier wird sie je Person
+//  gesammelt und nach der Schleife GESAGT, Haus vor Bett wie in
+//  UnterkunftHaeuser.jsx ; dazu die Überbelegung (mehr Köpfe als freie
+//  Betten im Zeitraum), die der Schirm neben dem Knopf schon zeigt.
+/**
+ * @param {{haus:{id:string,name:string,freiMin?:number}, wahl:Array<{id,maId,name,von,bis}>,
+ *   rufe:Object<string,string>, zuordnen:Function, akteur:string, drole:string, neuerRuf:()=>string}} a
+ *   `rufe` ist das ref des Schirms : ein Schlüssel je Geste, bis die Tür antwortet (Idempotenz).
+ * @returns {Promise<{gut:number, erledigt:string[], fehler:string[], warnungen:Array<{name,art,satz}>, ueber:number, von:string, bis:string}>}
+ */
+export async function sammelZuweisen({ haus, wahl = [], rufe, zuordnen, akteur, drole, neuerRuf }) {
+  let gut = 0; const erledigt = [], fehler = [], warnungen = [];
+  for (const p of wahl) {
+    const k = `${haus.id}\u0000${p.id}\u0000${p.von}`;
+    if (!rufe[k]) rufe[k] = neuerRuf();
+    try {
+      const r = await zuordnen({ unterkunftId: haus.id, akteur, drole,
+        belegung: { maId: p.maId, name: p.name, von: p.von, bis: p.bis, bett: "", clientRequestId: rufe[k] } });
+      delete rufe[k]; gut += 1; erledigt.push(p.id);
+      const aw = (r && r.auswirkungen) || [];
+      const h = aw.find((a) => a && a.was === "haus_doppelt");
+      const b = aw.find((a) => a && a.was === "bett_doppelt");
+      const satz = h ? hausKonfliktSatz(h.konflikte) : b ? bettKonfliktSatz(b.bett, b.konflikte) : "";
+      if (satz) warnungen.push({ name: p.name, art: h ? "haus" : "bett", satz });
+    } catch (e) { fehler.push(`${p.name}: ${(e && e.message) || tt("abgelehnt")}`); }
+  }
+  const frei = haus && Number.isFinite(haus.freiMin) ? haus.freiMin : null;
+  const von = wahl.reduce((m, p) => (!m || (p.von && p.von < m) ? p.von : m), "");
+  const bis = wahl.reduce((m, p) => (p.bis > m ? p.bis : m), "");
+  return { gut, erledigt, fehler, warnungen, ueber: frei === null ? 0 : Math.max(0, gut - frei), frei, von, bis };
+}
+
+/** Was der Schirm danach sagt : [Text, Typ] — Erfolg, dann die Warnungen der
+ *  Tür (warn), dann die Überbelegung (warn), dann die Fehler (err). */
+export function sammelMeldungen(haus, erg) {
+  const m = [];
+  if (erg.gut) m.push([`🏠 ${haus.name}: ${zahlDe(erg.gut)} ${tt("zugewiesen")} ✓`, "ok"]);
+  if (erg.warnungen.length) m.push([erg.warnungen.map((w) => `${w.name}: ${w.satz}`).join(" · "), "warn"]);
+  if (erg.ueber > 0) m.push([`⚠ ${haus.name}: ${tt("überbelegt")} · ${zahlDe(erg.gut)} ${tt("zugewiesen")}, ${tt("frei waren")} ${zahlDe(erg.frei)}`
+    + ` (${datumDe(erg.von)}–${datumDe(erg.bis)}) — ${zahlDe(erg.ueber)} ${tt("ohne Bett")}`, "warn"]);
+  if (erg.fehler.length) m.push([erg.fehler.join(" · "), "err"]);
+  return m;
+}

@@ -30,7 +30,7 @@ import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 import {
   ukBedarf, neueAnfragen, haeuserInDerNaehe, BEDARF_STATUS, BEDARF_OFFEN,
   BEDARF_PERSON_SUCHFELDER, BEDARF_PERSON_PRUEFER, kartenLink, routenLink, naeheSuchLink,
-  geoEinstellungLesen, geoEinstellungSetzen, BEDARF_ORDNUNGEN as ORDNUNGEN,
+  geoEinstellungLesen, geoEinstellungSetzen, BEDARF_ORDNUNGEN as ORDNUNGEN, sammelZuweisen, sammelMeldungen,
 } from "../ukBedarf.js";
 
 /** Status → Zeichen + Ton : nie nur Farbe. */
@@ -138,7 +138,7 @@ function PersonenTabelle({ eintraege, darf, gewaehlt, umschalten }) {
         {eintraege.map((p) => (
           <tr key={p.id} data-person={p.name} data-status={p.status}>
             {darf && <td data-label={tt("Auswahl")}>{BEDARF_OFFEN.includes(p.status)
-              ? <input type="checkbox" className="ukb-wahl" checked={gewaehlt.has(p.id)} aria-label={`${p.name} ${tt("auswählen")}`} onChange={() => umschalten(p.id)} /> : null}</td>}
+              ? <label className="ukb-wahl"><input type="checkbox" className="ukb-wahl-box" checked={gewaehlt.has(p.id)} aria-label={`${p.name} ${tt("auswählen")}`} onChange={() => umschalten(p.id)} /></label> : null}</td>}
             <td className="b" data-label={tt("Person")}>{p.name}</td>
             <td data-label={tt("Baustelle")}>{p.baustelle}{p.ort ? <span className="ukb-unter"> · {p.ort}</span> : null}</td>
             <td data-label={tt("Tage")}>{p.tageText} <span className="ukb-unter">({zahlDe(p.naechte)})</span></td>
@@ -212,22 +212,12 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
   const zuweisen = async (haus, wahl) => {
     if (!wahl.length || laeuft) return;
     setLaeuft(true);
-    let gut = 0; const fehler = [];
-    for (const p of wahl) {
-      const k = `${haus.id}\u0000${p.id}\u0000${p.von}`;
-      if (!rufe.current[k]) rufe.current[k] = neuerRuf();
-      try {
-        await unterkunftZuordnen({ unterkunftId: haus.id, akteur, drole,
-          belegung: { maId: p.maId, name: p.name, von: p.von, bis: p.bis, bett: "", clientRequestId: rufe.current[k] } });
-        delete rufe.current[k]; gut += 1;
-      } catch (e) { fehler.push(`${p.name}: ${(e && e.message) || tt("abgelehnt")}`); }
-    }
+    // r363.6 DELTA : die Meldungen der Tür (Haus/Bett doppelt) und die Überbelegung
+    // werden GESAGT, als « warn » — Regel 15 : geschrieben ist geschrieben, gewarnt wird trotzdem.
+    const erg = await sammelZuweisen({ haus, wahl, rufe: rufe.current, zuordnen: unterkunftZuordnen, akteur, drole, neuerRuf });
     setLaeuft(false);
-    setGewaehlt((s) => { const n = new Set(s); for (const p of wahl) if (!fehler.some((f) => f.startsWith(p.name + ":"))) n.delete(p.id); return n; });
-    if (toast) {
-      if (gut) toast(`🏠 ${haus.name}: ${zahlDe(gut)} ${tt("zugewiesen")} ✓`);
-      if (fehler.length) toast(fehler.join(" · "), "err");
-    }
+    setGewaehlt((s) => { const n = new Set(s); for (const id of erg.erledigt) n.delete(id); return n; });
+    if (toast) for (const [text, typ] of sammelMeldungen(haus, erg)) toast(text, typ);
   };
 
   const filter = [

@@ -47,7 +47,10 @@ export const UK_BEDARF_CSS = `
 .ukb-link:hover{border-color:${C.primSoft};background:${C.primPale}}
 .ukb-link:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
 .ukb-tabelle td .wchip{white-space:nowrap}
-.ukb-wahl{width:20px;height:20px;accent-color:${C.prim};cursor:pointer}
+.ukb-wahl{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;border-radius:var(--r-s,6px);cursor:pointer}
+.ukb-wahl:hover{background:${C.primPale}}
+.ukb-wahl:focus-within{outline:2px solid ${C.prim};outline-offset:1px}
+.ukb-wahl-box{width:20px;height:20px;margin:0;accent-color:${C.prim};cursor:pointer}
 .ukb-naehe{border:1px solid ${C.line};border-radius:var(--r-m,10px);padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2);background:${C.card}}
 .ukb-naehe-kopf{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);align-items:center}
 .ukb-naehe-titel{font-weight:700;color:${C.ink}}
@@ -72,5 +75,8 @@ export const UK_BEDARF_CSS = `
   .ukb-summe{gap:var(--sp-1) var(--sp-3);padding:var(--sp-3)}
   .ukb-bau{flex-direction:column;align-items:flex-start}
   .ukb-haus .btn-prim{min-height:var(--tap,44px);flex:1 1 100%}
+  .ukb-wahl{min-width:var(--tap,44px);min-height:var(--tap,44px)}
+  .ukb-wahl-box{width:24px;height:24px}
+  .ukb-anfrage .ukb-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
 }
 `;
