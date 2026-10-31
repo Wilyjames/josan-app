@@ -1,7 +1,7 @@
 # REIHENFOLGE nach Prod (MONTAGE-EINHEIT)
 
-Grundlage: Order 6528360663 §1, Übernahme K3→K1 6528472039 und 6538476407 (31.10., Konto K3 ohne Nutzung). Geführt von **K1-MONTAGE**, nachgeführt von **K1-TRAIN-4** mit dem FERTIG r363.4s.
-Einzige Quelle für die Reihenfolge nach Prod. **Stand 2026-10-31 06:05Z** für §1, §1a und §3. **§2 ist der Stand vom 30.10. 17:15Z** und bleibt als Verlauf stehen. Die Zweige daraus sind über r363.2m, r363.3 und r363.4s gefahren, die Urteile pro Merge stehen im FERTIG.
+Grundlage: Order 6528360663 §1, Übernahme K3→K1 6528472039 und 6538476407 (31.10., Konto K3 ohne Nutzung). Geführt von **K1-MONTAGE**, nachgeführt von **K1-TRAIN-4** mit dem FERTIG r363.4s und von **K1-TRAIN-7** mit dem FERTIG r363.5.
+Einzige Quelle für die Reihenfolge nach Prod. **Stand 2026-10-31 11:53Z** für §1, §1c, §1d und §3 (§1a: 06:05Z). **§2 ist der Stand vom 30.10. 17:15Z** und bleibt als Verlauf stehen. Die Zweige daraus sind über r363.2m, r363.3 und r363.4s gefahren, die Urteile pro Merge stehen im FERTIG.
 „In Prod“ heißt: Vorfahr des Prod-Kopfes (`git merge-base --is-ancestor`). Status: WARTET / IM TRAIN / FERTIG / STAGING / PROD.
 
 ## 1. Prod-Folge (streng linear)
@@ -13,9 +13,10 @@ Einzige Quelle für die Reihenfolge nach Prod. **Stand 2026-10-31 06:05Z** für 
 | 2 | r363.2m `b8bed05fb` | K1-TRAIN (Hotfix-Linie) | r363.1b ⊂ ✓ | Signatur `099500`, Lücken-Fehlertexte, Cockpit k29 | – | **PROD** (⊂ r363.3) |
 | 3 | r363.3m `0f1b13f0c` (`ext/train-r363.3m`) | K3-TRAIN-2 | r363.2m ⊂ ✓ | FERTIG #43 6534669926 | 8/8 | **PROD OK** 31.10. 03:47Z (Deploy) |
 | 4 | **r363.4s `4e04d8064`** (`ext/train-r363.4s`) | K3-TRAIN-2 → K1-TRAIN-3 → **K1-TRAIN-4** | r363.3m `0f1b13f0c` ⊂ ✓ | **79 Train-Merges** seit `0f1b13f0c` (Liste mit Urteils-IDs: FERTIG #43 6539879179), **22 Migrationen** (§1a) | 8/8 auf genau diesem Kopf: Dateien 20 rot / 3918 grün / 1 übersprungen (3939), Tests 12 rot / 46162 grün (46265). 18 der 20 roten Dateien sind allein grün, 1 ist ein Artefakt der Messumgebung, 1 ist echt rot (Zahl veraltet, siehe FERTIG) | **FERTIG → Deploy** |
-| 5 | r363.5 | offen | r363.4s | siehe §1b | – | WARTET |
+| 5 | **r363.5 `6da8927e0`** (`ext/train-r363.5`) | K1-TRAIN-5 → K1-TRAIN-6 → **K1-TRAIN-7** | r363.4s `4e04d8064` ⊂ ✓ | **26 Zweig-Merges** seit `4e04d8064` (Liste §1c), **1 Migration** (§1c) | 8/8 auf genau diesem Kopf: Dateien 16 rot / 3944 grün / 1 übersprungen / 2 ohne Ergebnis (OOM), Tests 13 rot / 46474 grün (46548). Einzeln: 7 Last, 1 Hook-Zeitgrenze, 1 Umgebung, **7 echt rot** (Bank-Zusagen, §1c), 3 ungemessen (OOM) | **FERTIG → Deploy** |
+| 6 | r363.6 | offen | r363.5 | siehe §1d | – | WARTET |
 
-Prüfung vor jedem FERTIG: `git merge-base --is-ancestor <voriger> <neuer>`. Stand jetzt: ad11ace5f ⊂ 3dad955a1 ⊂ b8bed05fb ⊂ 0f1b13f0c ⊂ 4e04d8064 ✓. **Achtung:** Das erste FERTIG r363.4s `deea68a79` (6536940339) ist überholt. Es ist Vorfahr des neuen Kopfes und wird nicht einzeln deployt.
+Prüfung vor jedem FERTIG: `git merge-base --is-ancestor <voriger> <neuer>`. Stand jetzt: ad11ace5f ⊂ 3dad955a1 ⊂ b8bed05fb ⊂ 0f1b13f0c ⊂ 4e04d8064 ⊂ 6da8927e0 ✓. **Achtung:** Das erste FERTIG r363.4s `deea68a79` (6536940339) ist überholt. Es ist Vorfahr des neuen Kopfes und wird nicht einzeln deployt.
 
 ### 1a. Migrationen r363.4s, in Einspielreihenfolge (Dateiname)
 
@@ -63,6 +64,90 @@ Schluss für die Aufnahme war **05:15Z** (Auftrag des Koordinators). Köpfe per 
 | `fix/m16-kette-wurzel` | `fb2c97120` | RENDU 6539268791 | kein Urteil, Ziel r363.5 |
 | `fix/signatur-pad-quer` (B-04) | `fc0d2f950` | Neubau (Inhaber: „trop moche“) | kein Urteil |
 | `fix/luecken-statistik` | `1f5e50751` | gehalten | 2 Produktionskonflikte (`ProjekteBereich.jsx`, `StatistikBereich.jsx`), Entscheid des Autors |
+
+### 1c. r363.5 `6da8927e0` (`ext/train-r363.5`): Migration, Zweige, Auflagen
+
+Basis r363.4s `4e04d8064` ⊂ Kopf ✓ (`git merge-base --is-ancestor 4e04d8064 6da8927e0`, rc 0). **26 Zweig-Merges** (`git log --merges --first-parent 4e04d8064..6da8927e0`; jeder zweite Elternteil = gelisteter Kopf, 26/26), dazu 11 Register-Commits der Kette. Montiert von K1-TRAIN-5 (bis ~08:44Z), K1-TRAIN-6 (bis ~09:08Z) und K1-TRAIN-7 (FEHLER 80). Aufnahmeschluss 09:30Z, Kopf seitdem eingefroren. Zeilen `App.jsx` / `styles.js` / `roles.js`: **22520 / 21440 / 1901**, unverändert gegenüber r363.4s.
+
+**Migration (1), in Einspielreihenfolge, nach den 22 aus §1a:**
+
+| # | Migration | Lage | Herkunft |
+|---|---|---|---|
+| 23 | `20261031127000_c1b_ma_chat_konv_wie_27_10` | unter 144500 und unter `150000` (jüngste aus r363.4s) → **außer der Reihe** | `fix/rechte-zurueck-27-10-journal` `f6d61a67f` (C1.b « retire », nur `chat:konv:*`; der Datenteil C1.b läuft über `scripts/rechte/zurueck-auf-27-10.mjs`, §3) |
+
+`db-manifest vergleich` auf dem Kopf: rc 0, 0 écart, 2267 akzeptiert.
+
+**Zweige, je GRÜN auf genau dem montierten SHA** (Kopf vor jedem Merge per `ls-remote` geprüft):
+
+| # | Merge | Zweig | Kopf | Urteil(e) |
+|---|---|---|---|---|
+| 1 | `13a7c4600` | `fix/inhaber-zuschlaege-euro-uez` (ÜZ in Euro/h, K1E) | `f97037f4d` | #43:6539201255, FERTIG 6539681550, 1 bindende Auflage |
+| 2 | `f9b124d29` | `fix/inhaber-azk-grundlohn-css` (AZK Grundlohn + CSS) | `c7fc95667` | #43:6539325449, Nachtrag 6539528592 |
+| 3 | `ea982ec11` | `feat/ln-vorbereitung-zuschlaege-k1` (LN-Zuschläge) | `13db31636` | #43:6539671581 + #43:6539737291 (A1 Optik) |
+| 4 | `ce61f2a27` | `fix/rechte-zurueck-27-10-journal` (Rechte-Rückweg 27.10. + -auflagen 7ab10818f) | `f6d61a67f` | #43:6539024244; -auflagen #43:6533577093 |
+| 5 | `b7b2c2ae9` | `fix/rep-frist-29-02` (B-01) | `25a45d8a7` | #43:6539331131 |
+| 6 | `0cf56f57c` | `fix/auflagen-fehler69-vermerk` (B-11) | `99b54567d` | #43:6539403044 |
+| 7 | `d8005ed15` | `fix/m16-kette-wurzel` (M16-Kette) | `fb2c97120` | #43:6539811251 |
+| 8 | `a7d4bf2b2` | `fix/up-regel-stichtag` (B-05) | `649488cf0` | #43:6539836465 |
+| 9 | `6478b2d21` | `feat/ln-korrektur-grundliste` (B-06, Delta A1) | `cd903e898` | #43:6539961685 (Vor-Urteil 6539831995) |
+| 10 | `2d335df13` | `fix/urlaubverw-sieben-tage` (FEHLER 73, URLAUBVERW-TAGE, Montage-Delta) | `2bae1ef59` | #43:6540062560 |
+| 11 | `2f99cbcc5` | `fix/rueckweg-abwesenheit` (FEHLER 71, Rückweg Abwesenheit) | `3329c01ba` | #43:6540049690, A1 bindend |
+| 12 | `4d525ffaf` | `feat/lohn-sammel-ruecknahme` (B-02, FEHLER 70, Schalter AUS) | `491f13482` | #43:6539961510, 3 Auflagen |
+| 13 | `b1ffd0255` | `fix/madokument-zeilen-r3635` (FEHLER 75, Zeilen-Bank 509->515) | `eb8689cd2` | #43:6540139179, 2 Doku-Auflagen |
+| 14 | `f7112ab9b` | `test/n304-sieben-orte` (B-09, n°304 sieben Orte) | `7a89add49` | #43:6540264127 |
+| 15 | `27e5acc74` | `fix/d15-testkonten-bezug` (B-08, D15 Testkonten-Bezug) | `89b306899` | #43:6540291579, 1 Auflage r363.6 |
+| 16 | `5473efdd9` | `wip/k1-train-5` (Montage-Delta FEHLER 76 n91 + FEHLER 73xM16 Beispielname; Prüftext jetzt '0 bis 100,00 € pro Stunde') | `1cbebbc3f` | #43:6540488509 |
+| 17 | `dc1bdb78b` | `fix/b02-auflagen` (B-02-Auflagen) | `a0d38ff38` | #43:6540443067, 3 Auflagen |
+| 18 | `987578cec` | `docs/cockpit-beschreibung-neu` (B-10, Cockpit-Beschreibung) | `badc3a9cd` | #43:6540452073 |
+| 19 | `20166fbb2` | `fix/azk-grundlohn-szenario-rot` (AZK-Szenarien D7/167) | `0dcfa141a` | #43:6540607498 |
+| 20 | `a10a36064` | `feat/azk-auszahlung-einstellungen` (B-13, Vereinigung aktionen.js) | `bf5bb4292` | #43:6540630853 |
+| 21 | `44337c20e` | `fix/signatur-pad-quer` (B-04, FEHLER 39/21 quer, K1E-15) | `8aac20a7b` | #36:6540632137, Auflagen |
+| 22 | `a5cdf727c` | `fix/b6-drehbuch-fuenf-tage` (B-03, K1E-11, B6-Drehbuch fünf Tage) | `0e50d8086` | #43:6540701470 |
+| 23 | `75424f5ce` | `fix/b02-auflagen-2` (B-02-Auflagen-2) | `dffe66b43` | #43:6540880551, 3 nicht bindende Auflagen |
+| 24 | `600010cd4` | `feat/azk-auszahlung-folge` (B-13-Folge, Pflichtgrund Vormonat, DATEV-Sperre) | `c76a514ae` | #43:6541059809 (Koordinator: in r363.5, wenn sauber) |
+| 25 | `10d4de74b` | `fix/css-qualitaet-2` (FEHLER 78, CSS, Vereinigung styles.js) | `c2e20c252` | #43:6541131138 |
+| 26 | `6da8927e0` | `wip/k1-train-5` (Montage-Delta FEHLER 80, Zeilenriegel `b13-folge-azk.test.jsx:130` 2784→2807) | `7b120b80e` | #43:6541463392 (K4-PRÜFER-41), ZU 6541619936 |
+
+**Bindende Auflagen (halten den Zug nicht auf, gelten für Deploy und Nachfolger):**
+- **LN-Zuschläge A1 (K1-PRÜFER-R5, 6539737291) — vor dem Deploy, der das Feld ausliefert, also vor r363.5 in Prod:** Das Feld „ÜZ im Leistungsnachweis ab“ (KundenStammdaten) ist ungestylt (22 px, Browser-Rahmen), weil `GeduldigesFeld` das `<input>` in `<span class="gf">` legt und `.kst-feld>input` (styles.js) nicht greift. Abhilfe laut Urteil: Selektor um `,.kst-feld>.gf>input,.kst-feld>.gf>textarea` erweitern (zeilenneutral, 21440 bleibt), dazu ein Höhen-Wächter ≥ 44 px. **Auf `6da8927e0` NICHT erfüllt** (`grep -c "kst-feld>.gf>input" src/styles.js` = 0; CSS-2 hat es nicht mitgenommen). Besitzer: K1-CSS-AUDIT bzw. ein kleiner eigener Zweig, Ziel r363.6 oder Hotfix vor Deploy r363.5.
+- **ÜZ Auflage 1 (K4-PRÜFER-24, 6539201255):** zwei Bank-Klauseln, die die Nachzug-Konfliktzeilen in `NachweisTab` und `App.jsx` l.289/290 festnageln. Bank-Lücke, kein Produktionsfehler. Auf dem Kopf nicht gebaut. Ziel r363.6.
+- **FEHLER 71 A1 (K4-PRÜFER-31, 6540049690):** `selbstrueckzugAn(schalter)` lässt sich vom Aufrufer überstimmen (`src/modules/abwesenheit/repository.js:236`). Heute ohne Aufrufer in Prod, gefahrlos. Sobald ein Schirm die Tür ruft, darf er `schalter` nicht mitgeben; ein Satz an der Quelle fehlt noch. Dann gilt die Foto-Pflicht.
+- **AZK „Abbau bezahlt“ (K1-PRÜFER-R6, 6541059809; Koordinator):** den Schalter erst einschalten, wenn LohnabzuegeTab (AZK-Karte durchreichen) und der Zahlweg für reine Büro-Kräfte nachgezogen sind (AZK-Folge-2). Geld-Schalter B-13 bleibt **AUS**.
+- **B-02 Sammel-Rücknahme (6539961510, 6540443067, 6540880551):** Schalter bleibt **AUS**. Auflagen 1–3 aus P30 sind über `fix/b02-auflagen` und `-2` erledigt; die drei Auflagen von P36 sind nicht bindend.
+- **B-08 (K1-PRÜFER-R8, 6540291579):** nicht blockierend, Folgearbeit r363.6 (`bezifferteListe` Standard `kontoBezug`).
+- **Pad B-04 (K4-PRÜFER-35, 6540632137):** Auflagen für den Nachzug, keine blockiert (u. a. Auflage 5 Rest: `.off-leiste`, `.modal-bg`, `.k2-modal`, `.wtoast`).
+- **FEHLER 75 (K4-PRÜFER-32, 6540139179):** zwei Doku-Auflagen (Herkunfts-SHA im Kommentar; veraltete LAUF-4-Zitate von `MaDokument.jsx` über `leser-anker-poser.mjs`).
+- **AZK-Schalter (Koordinator #43 6541509503, 6541613983):** In r363.5 stehen die AZK-Schalter auf **AUS**. Der Inhaber-Entscheid **EIN** kommt mit `feat/azk-auszahlung-folge-3` in r363.6.
+- **Material-Rückgabe-Befund (6541425909, 6541613983):** Der Fix ist **nicht** in r363.5. Er kommt mit r363.6.
+
+**Shards (8/8 auf genau `6da8927e0`, `--pool=forks --maxWorkers=1`, `dist/` auf demselben `src/`, 09:15:36Z–10:37:49Z):** Dateien 16 failed / 3944 passed / 1 skipped, **2 ohne Ergebnis** (Worker-Abbruch durch OOM in Shard 1 und 8, `dmesg` belegt: memcg oom-kill) = 3963. Tests 13 failed / 46474 passed / 3 expected fail / 51 skipped (46548). Alle 16 roten Dateien habe ich einzeln nachgefahren:
+- **Last, allein grün (7):** `f2-dateien`, `f2-unterkunft-16`, `harmonie-auf-akzent`, `c14-nur-aktives-profil`, `train3-train4-sequence`, `r34-ma-dokumente-linear`, `w4-rechte-einheit`.
+- **Last, allein weiter Zeitgrenze im Hook (1):** `bugs947/l15/t2-app-state-lesen-sensible-schluessel`. Stand schon in r363.4s auf der Last-Liste.
+- **Umgebungsartefakt (1):** `datenschutz/w1a-datenschutz` ①. Ursache ist `.git/info/exclude` der K1-Maschine (wie FERTIG r363.4s §1a).
+- **ECHT ROT, M16-Klasse (5 Dateien, 6 Klauseln):** veraltete Quelltext-Zusagen nach `fix/m16-kette-wurzel` (`5f227f484`, Anlage nach `src/modules/verwaltung/mitarbeiterAnlegen.js`). Betroffen: S45 ㉑, S21 ⑩, `helfer-standard-meldung-10`, KONF2-S21 ④, `lauf4/woche3` ⑨⑬ (Geste `2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3`). Das Verhalten ist richtig (`m16-kette-wurzel.test.js` grün). **Bank-Delta r363.6, Besitzer gesucht.**
+- **ECHT ROT, ÜZ (1):** `audit-schirm-rendu` „lohn/ZuschlagRegelZusatz“: `aucun composant par défaut`. Die Datei hat nur benannte Exporte, sie kommt aus `fix/inhaber-zuschlaege-euro-uez` (`d1c1212ee`). Bank-Lücke, r363.6.
+- **ECHT ROT, Rechte-Rückweg (1):** `gpt-retest/retest-chat-bilanz-pglite` ③ (:115). Die Mutationsprobe findet keine Rolle mit < 4 Chat-Schlüsseln mehr, alle 16 sehen 4. Gelesene, nicht gegengeprüfte Herkunft: Migration `20261031127000_c1b_ma_chat_konv_wie_27_10` (C1.b « retire », Teilnahme-Prüfung `chat:konv` fällt). Die Voraussetzung der Bank ist durch den Entscheid überholt. Bank-Delta r363.6.
+- **UNGEMESSEN (OOM-Kill, auch allein):** `lauf4/m4-rejeu-des-presumes`, `r351/dossiers-schreibrecht-pglite`, `ext03/dokumente-wache-kosten-pglite`. Die Maschine hat den Worker getötet (memcg, 1–4 G frei, Last 20–31). Nachmessung auf einer ruhigen Maschine: Kontrolle oder Deploy.
+- **Zweiter Lauf Shard 1/8 (JSON-Bericht):** zusätzlich Last-Rote `w4/r31-schreibmatrix-luecken` (Hook) und `r34-kraftstoff-geste`, `fileindex-bereinigen` (allein grün).
+
+**Tore und gate-sweep auf dem Kopf (FEHLER-1 6541330925 ①, beide Zahlen):** `liens.mjs --plan --controle` **0**, `refus-motif-leer.mjs` **0**. **Tor-Stand:** 708 Tore · 4430 grün · **0 rot** · 3358 ohne. **Bank-Spalte:** 2893 pass · **51 fail** · **2777 blockiert** · 158 ohne Objekt · 1909 nicht gespielt (Summe je 7788 = 708 × 11).
+
+### 1d. Nicht in r363.5 → r363.6 (Aufnahmeschluss 09:30Z, kein Verwerfen, R1)
+
+Kanäle #43/#36 um 09:30Z gelesen: Für r363.5 ist kein weiteres GRÜN offen.
+
+| Zweig | Kopf | Stand | Grund |
+|---|---|---|---|
+| `feat/c15-direkt` | `5426718d4` | GRÜN K4-PRÜFER-38 (6541463184) | Ziel r363.6 |
+| `feat/c15-e16` | `b508dae24` | GRÜN K4-PRÜFER-39 (6541420862), 2 Auflagen | Ziel r363.6 |
+| `feat/c15-e18` | `fa0369220` | GRÜN K4-PRÜFER-39 (6541429625) | Ziel r363.6 |
+| `feat/c15-e22-12` | `cf3eaa608` | GRÜN K4-PRÜFER-40 (6541460018) | Ziel r363.6 |
+| `feat/c15-e23` | `94fe7dc6a` | GRÜN K4-PRÜFER-39 (6541645413) | Ziel r363.6 |
+| `feat/c15-e20` | `94bbfc0e1` → Delta `605d679ab` | ROT K4-PRÜFER-40 (6541459136), FEHLER 81 | Ziel r363.6 |
+| `feat/azk-auszahlung-folge-2` / `-3` | `b8e260b23` / im Bau | RENDU 6541488815, Prüfer gestellt | Ziel r363.6 (AZK-Schalter EIN) |
+| `fix/abwesenheit-erfassen-audit` (K1-ABW-AUDIT) | im Bau | – | Ziel r363.6 (Lücke `abwesenheitTor.erfassen` AUDIT + IDEMPOTENCE) |
+| `feat/wochenplan-mobil-premium`, Material-Fix, Ausgabe/Rückgabe, Unterkunft-Navi | im Bau | – | Ziel r363.6 |
+| `fix/luecken-statistik` | `1f5e50751` | gehalten | 2 Produktionskonflikte, Entscheid des Autors |
 
 ## 2. Zweige mit 2×GRÜN auf genau ihrem SHA, noch nicht in Prod
 
@@ -162,11 +247,12 @@ Für jeden Lauf: Vorschau, Sicherung, Rückweg; STOPP, wenn die Zahlen abweichen
 | Platz | Lauf | Wer | Abhängigkeit | Status |
 |---|---|---|---|---|
 | **mit r363.4s `4e04d8064`** | **DOK-SCHLANK A: Vorversionen auslagern** (`scripts/daten/dokumente-vorversionen-auslagern.mjs`) | Deploy | **Reihenfolge:** (1) Migrationen `20261031124000_k3_dokumente_vorversionen_archiv` und `20261031124001_k3_dokument_kette_archiv` (mit den übrigen 20 aus §1a). (2) Client r363.4s ausrollen. (3) Lauf: `vorschau --staging` / `vorschau --ref <prod>` → Zahl `auslagerbar` notieren · `sicherung --ref <ref> --datei <pfad>` (SHA-256 notieren, Datei aufbewahren) · `auslagern --ref <ref> --erwartet <auslagerbar> --lauf <name> --ja` (Staging zuerst, dann Prod) · `nachher --ref <ref> --lauf <name>`. Rückweg: `rollback --ref <ref> --lauf <name> --ja` (geht nur, solange niemand die Schlüssel nach dem Lauf neu geschrieben hat). STOPP, wenn `auslagerbar` von der Vorschau abweicht. Kein Schalter wird umgelegt (`read_from["dokumente:archiv"]` bleibt aus). | WARTET auf PROD r363.4s |
-| nach r363.5 | **ÜZ-Lauf** `scripts/daten/uez-nach-8h.mjs` | Deploy | Nur mit `fix/inhaber-zuschlaege-euro-uez` (`f97037f4d`, GRÜN 6539201255 mit 1 bindenden Auflage). **Nicht in r363.4s**, also mit r363.4s KEIN ÜZ-Lauf | WARTET r363.5 |
+| **mit r363.5 `6da8927e0`** | **ÜZ-Lauf** `scripts/daten/uez-nach-8h.mjs` | Deploy | `fix/inhaber-zuschlaege-euro-uez` `f97037f4d` ist in r363.5 (Merge `13a7c4600`, GRÜN 6539201255, 1 bindende Auflage). Erst Client r363.5 ausrollen, dann: Vorschau `--ref <ref>` → Zahl N notieren · `--ref <ref> --ab 2026-11-01 --ja --erwartet <N>` (Sicherung wird vorher geschrieben, Staging zuerst) · Rückweg `--rollback --sicherung <datei> --ja`. STOPP, wenn N abweicht. Nichts gelöscht, die alte Version rechnet vor `--ab` weiter. | WARTET auf PROD r363.5 |
 | nach r363.2m PROD OK | **Erzwungener Logout am Abend** (Widerruf aller Sitzungen) | Deploy | Neues Bundle auf den Geräten (Asset-Hash in den Gateway-Logs, Büro-Gerät ggf. Strg+F5); frühestens 19:00Z; vorher Glocke „heute Abend neu anmelden“; danach 401-Rate beobachten (6526234404) | WARTET auf r363.2m |
 | 21:00Z, unabhängig vom Kopf | **F2 Gruppe 8 `lohn_buero`** | Deploy | Runbook `fix/kv-spiegel-f2-domaenen` `5a972e091`, `docs/schalter/f2-gruppe8-lohn-buero.md` (6524364664); Werkzeug von diesem Zweig, nicht vom Prod-Kopf; Staging → Prod; Gruppen 1–7 seit 24 h auf tables | WARTET 21:00Z |
-| nach dem Kopf mit `fix/rechte-zurueck-27-10` (r363.3 oder später) | **Rückkehr der Zugänge 27.10, C1.a–e** | K4-RECHTE-ZURUECK → Deploy | C1.a/C1.c: entzogene Rechte zurück, „Menü weg = Ansicht weg“ fällt (6527934779); C1.b „retire“: MA-Projektion `180600`/`180700`/`180800` weg, nur als neue Migration, Bucket `360100` und `trg_15z` bleiben (6527959803); Zweig-Kopf `7bbe44c26` braucht zweites Urteil; erst Staging, danach MA-Material/Rückgabe/MA-App am Schirm | Vorbereitung, nicht frei |
+| nach dem Kopf mit `fix/rechte-zurueck-27-10` (r363.3 oder später) | **Rückkehr der Zugänge 27.10, C1.a–e** | K4-RECHTE-ZURUECK → Deploy | C1.a/C1.c: entzogene Rechte zurück, „Menü weg = Ansicht weg“ fällt (6527934779); C1.b „retire“: MA-Projektion `180600`/`180700`/`180800` weg, nur als neue Migration, Bucket `360100` und `trg_15z` bleiben (6527959803); Zweig-Kopf `7bbe44c26` braucht zweites Urteil; erst Staging, danach MA-Material/Rückgabe/MA-App am Schirm Mit r363.5 `6da8927e0` sind Journal-Zweig `f6d61a67f` (+ `-auflagen` `7ab10818f`) und Migration `20261031127000_c1b_ma_chat_konv_wie_27_10` im Kopf. Datenteil: `scripts/rechte/zurueck-auf-27-10.mjs` (Vorschau, Sicherung, Rückweg), Deploy-Bedingung 6533606814 gilt, eigenes OK des Inhabers. | Werkzeug in r363.5, Lauf nur mit OK des Inhabers |
 
 ## Verlauf
 - 17:15Z K1-MONTAGE: Warteschlange angelegt (Prod-Folge, 2×GRÜN-Liste, Daten-Läufe). Kein FERTIG an Deploy in diesem Lauf.
 - 31.10. 06:05Z K1-TRAIN-4: §1 auf r363.3m PROD und r363.4s `4e04d8064` FERTIG nachgeführt, §1a (22 Migrationen, 20 außer der Reihe), §1b (r363.5), §3 (DOK-SCHLANK, ÜZ). §2 unverändert (Stand 30.10.).
+- 31.10. 11:53Z K1-TRAIN-7: §1 Zeile 5 auf r363.5 `6da8927e0` FERTIG, neue Zeile 6 r363.6, §1c (1 Migration, 26 Zweige mit Urteils-IDs, Auflagen, Shards, Tor-Stand und Bank-Spalte), §1d (→ r363.6), §3 (ÜZ-Lauf mit r363.5, C1-Werkzeug im Kopf).
