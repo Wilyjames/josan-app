@@ -144,10 +144,12 @@ function anfang(teile) {
   return o;
 }
 const eintragTeil = (teile) => teile.find((t) => t.form !== "wert") || null;
+// KERN v2c ⑤ (Erzeugungsbasis) : wie die echten Schreiber ({...S, [id]: x}, [...alt, e]) — flache
+// Kopien entlang des Pfads, die übrigen Knoten bleiben DIESELBEN Objekte (ihre Herkunft = die Lesung).
 function setzen(wert, teile, t, id, inhalt) {
-  const w = JSON.parse(JSON.stringify(wert));
+  const w = Array.isArray(wert) ? [...wert] : wert && typeof wert === "object" ? { ...wert } : wert;
   const tragen = (c) => {
-    if (t.form === "liste") { const l = Array.isArray(c) ? c : []; const i = l.findIndex((e) => e.id === id); const e = { id, ...inhalt }; if (i >= 0) l[i] = e; else l.push(e); return l; }
+    if (t.form === "liste") { const l = Array.isArray(c) ? [...c] : []; const i = l.findIndex((e) => e.id === id); const e = { id, ...inhalt }; if (i >= 0) l[i] = e; else l.push(e); return l; }
     if (t.form === "objekt") return { ...(c || {}), [id]: inhalt };
     return inhalt;
   };
@@ -281,7 +283,8 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
       // (b) dieselbe Entität
       const tb = t || c.teile[0];
       const idb = t ? "gleich" : null;
-      await frisch(key, setzen(anfang(c.teile), c.teile, tb, idb, { text: "Anfang" }), KARTE_EIN, c.domaene);
+      // ein unberührter Nachbar-Eintrag : die Erzeugungsbasis (KERN v2c ⑤) erkennt die Lesung an ihm
+      await frisch(key, setzen(t ? setzen(anfang(c.teile), c.teile, t, "nachbar", { text: "bleibt" }) : anfang(c.teile), c.teile, tb, idb, { text: "Anfang" }), KARTE_EIN, c.domaene);
       const vorher = await Promise.all(EIN.map((g) => imGeraet(g, () => g.S.sGet(key, null))));
       const erg = await Promise.all(EIN.map((g, i) => imGeraet(g, async () => {
         try { await g.S.sSet(key, setzen(vorher[i], c.teile, tb, idb, { text: "von " + g.d })); return "ok"; }
@@ -478,10 +481,10 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
       try {
         await imGeraet(g, async () => {
           const alt = await g.S.sGet(key, null);
-          const c2 = JSON.parse(JSON.stringify(alt));
+          const c2 = Array.isArray(alt) ? alt : { ...alt };   // flach : Herkunft der übrigen Knoten bleibt (KERN v2c ⑤)
           const sub = t.pfad === null ? c2 : c2[t.pfad];
           if (t.form === "liste") { const l = sub.filter((e) => e.id !== "weg"); if (t.pfad === null) await g.S.sSet(key, l); else { c2[t.pfad] = l; await g.S.sSet(key, c2); } }
-          else { delete sub.weg; await g.S.sSet(key, c2); }
+          else { const o = { ...sub }; delete o.weg; if (t.pfad === null) await g.S.sSet(key, o); else { c2[t.pfad] = o; await g.S.sSet(key, c2); } }
         });
       } catch (e) { rot.push(c.domaene + " : " + e.message); continue; }
       const w = await serverWert(key);
@@ -707,7 +710,7 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
     for (const r of REGELN) {
       const teile = spec(r.domaene);
       const t = eintragTeil(teile);
-      await frisch(r.key, setzen(anfang(teile), teile, t, r.id, { status: "offen", nummer: 1 }), KARTE_EIN, r.domaene);
+      await frisch(r.key, setzen(setzen(anfang(teile), teile, t, "nachbar", { status: "offen", nummer: 1 }), teile, t, r.id, { status: "offen", nummer: 1 }), KARTE_EIN, r.domaene);   // Nachbar : Erzeugungsbasis (KERN v2c ⑤)
       for (const g of G) { g.kollisionen = 0; g.konflikte = []; }
       const erg = await zweiGleichzeitig(G, r.key,
         (alt) => (lesen(alt, t, r.id) || {}).status === "geschlossen",
