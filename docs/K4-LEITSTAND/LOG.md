@@ -436,3 +436,5 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 12:32Z Wochenplan-Telefon 1074a2c33 GRÜN R28 (#43 6543390711) → Auflage P55 erledigt; K4-WOCHENPLAN-BAU archiviert.
 - 12:40Z F91 265a3850e GRÜN R32 (#43 6543463427) → P64 angewiesen, kurz abzuschließen. FEHLER 92 offen (KERN B5-basis, U1/R13). Zug r363.6 f6d5fa57f (34 Merges).
 - 12:54Z F88 ZU @ 63a0b7e4a, F91 ZU @ 265a3850e. F90+92 Fix faa4c2e47 nicht montiert (Konflikt storage.js, U1/U2/Koordinator). Zug 48cba8f30. Monitor bzv28tu26.
+- 12:57:40Z P64 idle seit 12:40 ohne Urteil → archiviert (F91 ZU). AGENTEN-BERICHT #43. Nur FEHLER-1r läuft.
+- 13:06Z FEHLER-1r Übergabe #43 6543718264 (93 ok; offen 89, 90, 92, 93; drei unbewachte Fäden) → archiviert. FEHLER-1s gestartet session_01UVC4Sr8PVZyGGVX1ezpMbQ (Prompt prompts/fehler1s-prompt.txt).

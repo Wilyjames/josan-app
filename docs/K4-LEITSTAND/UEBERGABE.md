@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **12:54Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **13:06Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -8,7 +8,7 @@ Stand: **12:54Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird et
 - Kreuzprüfung: K4 prüft K1-Arbeit, K1 prüft K4-Arbeit. Laut #43 6541948404 prüft **Deploy die K1-Umzugslose (U*)** und **K1 die D-Lose**.
 - Je Gegenstand eine **eigene** Sitzung. Prüfer lehnen Folgeaufträge per `send_message` ab.
 - Der Prompt geht **immer als Volltext** in `create_session`. `@file:` wird nicht aufgelöst; ein Versuch ist daran gescheitert.
-- FEHLER-1 (Fehler-Einheit) läuft als Sitzung des Leitstands. Nach etwa 75 min postet sie eine Übergabe mit „Leitstand K4: bitte den Nachfolger starten“; dann den Nachfolger aus der Vorlage `prompts/fehler1r-prompt.txt` starten, mit neuem „Stand beim Start“.
+- FEHLER-1 (Fehler-Einheit) läuft als Sitzung des Leitstands. Nach etwa 75 min postet sie eine Übergabe mit „Leitstand K4: bitte den Nachfolger starten“; dann den Nachfolger aus der Vorlage `prompts/fehler1s-prompt.txt` starten, mit neuem „Stand beim Start“.
 
 ## LEHRE Prüfer-Rennen
 K1-Prüfer prüfen auf Anweisung des Koordinators bewusst doppelt; K4-Prüfer treten bei Kollision zurück und laufen leer (P62 zweimal in 5 min, Abstand 4 s bzw. 15 s). **Wer einen Prüfer startet, postet das „Ich nehme“ auf #36 selbst VOR dem Start** und gibt der Sitzung den gesicherten Anspruch mit.
@@ -20,11 +20,10 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 
 | Sitzung | Rolle | Gegenstand | Stand | Was danach |
 |---|---|---|---|---|
-| `session_01UVC4SsZQRPNbUs4ESrKthP` | FEHLER-1r | Fehler-Einheit, Register `docs/montage` (`90 ok`), Fälle 81–90; Vorgänger-Übergabe #43 6543121720 | gestartet 12:05Z | Übergabe nach ~75 min (~13:20Z) → Nachfolger „FEHLER-1s“ aus `prompts/fehler1r-prompt.txt` |
+| `session_01UVC4Sr8PVZyGGVX1ezpMbQ` | FEHLER-1s | Fehler-Einheit, Register `docs/montage` (`93 ok`), offen 89, 90, 92, 93; Vorgänger-Übergabe #43 6543718264 | gestartet 13:05Z | Übergabe nach ~60–75 min (~14:15Z) → Nachfolger „FEHLER-1t“ aus `prompts/fehler1s-prompt.txt` |
 | `session_01UVC4Sswj6tqdwtARHsTRmn` | K4-PRÜFER-63 | LN-Auflage DELTA `61862a719` (#36 6542741424); Anspruch vom Leitstand vorab gepostet (#36 6542749311) | R20 hat um 11:32Z schon GRÜN (#43 6542819610); P63 schließt kurz ab (Anweisung 11:35Z) | FERTIG → archivieren |
-| `session_01UVC4Su5vjsopDgNtoY1c7e` | K4-PRÜFER-64 | FEHLER 91 `fix/fehler91-torort-definition` @ `265a3850e` (K1-BAU-BANK6, RENDU #43 6543359195); Anspruch vom Leitstand #36 6543366562; K1-PRÜFER-R32 prüft unabhängig mit (#36 6543379118) | R32 hat um 12:38Z schon GRÜN (#43 6543463427); P64 schließt kurz ab (Anweisung 12:40Z) | FERTIG → archivieren |
 
-**Geplante Runde:** 12:57Z (Erinnerung in der K4-Sitzung). Übergabe-Takt alle 10 min. Monitor-Skript: `prompts/mon.sh`.
+**Geplante Runde:** 13:23Z (Erinnerung in der K4-Sitzung). Übergabe-Takt alle 10 min. Monitor-Skript: `prompts/mon.sh`.
 
 ## Offen, was K4 zugesagt hat
 1. **Material-AR `4cd792378` (FEHLER 87) und Kraftstoff-AR `adea2b1dc` (FEHLER 86):** Prüfer ist **K1-PRÜFER-R20** (beide). K4 stellt keinen mehr.
