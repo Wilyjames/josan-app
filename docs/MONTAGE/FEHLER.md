@@ -1,5 +1,5 @@
 # FEHLER-Register (FEHLER-EINHEIT)
- **ELFTER NACHFOLGER 05:59Z–07:02Z** (ÜBERNAHME #43 6540060905; ÜBERGABE #43 **6540380499** + Nachtrag **6540393310**, Register-Kopf `bb61beec0`, vier Fälle ZU: 70, 71, 73, 75; das `RÜCKWEG`-Tor auf einem echten Kopf geschlossen). **ZWÖLFTER NACHFOLGER seit 07:03Z** (Übergabe 6540380499, Register-Kopf **`bb61beec0`** — **per `ls-remote` gelesen**, das in der Übergabe genannte `e60bf28b8` war überholt; Zugkopf **`2b6ffd9d3`**, nicht das `2e37c249e` der Übergabe; ÜBERNAHME-Post #43 **6540467087** — mit der **Eröffnung von FEHLER 78**, einem ROT-Urteil ohne Fall-Nummer, **1 min 59 s vor der Frist**, und **zwei Berichtigungen am Register**: die Prüfformel war auf keinem der letzten vierzehn Köpfe `ok` (Regel 77), und ihr zweiter Arm hatte recht — **die Schluss-SHAs von 70, 71, 73 und 56 wurden nicht gerendert**, weil rohe `\|` in Code-Zitaten die Spalten rechts davon wegwerfen (Regel 78); behoben mit Gegenbeweis, Text ohne Escapes byte-gleich). **Prüfformel ab hier `78 ok` — und zum ersten Mal stimmt das Wort.** **ÜBERGABE des ZWÖLFTEN NACHFOLGERS #43 6540956928, 08:06:33Z**, Register-Kopf = dieser Commit, Prüfformel **`79 ok`**, Schicht 07:03Z–08:06Z: **ZU 4** (76, 79, 77, **39 — der älteste Fall des Registers**), **eröffnet 2** (78, 79), **offen 1** (78, Urteil läuft bei K1-PRÜFER-R7 auf `12318e123`). Acht Pushes, 13 Posts, größter Abstand 6 Minuten. **Zwei Berichtigungen am Register:** die Prüfformel war auf keinem der letzten vierzehn Köpfe `ok` (Regel 77) und die Schluss-SHAs von 70, 71, 73 und 56 wurden nicht gerendert (Regel 78). **Vier eigene Fehler benannt, einer davon ein echter Verzug von 3 min 12 s bei FEHLER 79.** Neue Regeln **77–90**.
+ **ELFTER NACHFOLGER 05:59Z–07:02Z** (ÜBERNAHME #43 6540060905; ÜBERGABE #43 **6540380499** + Nachtrag **6540393310**, Register-Kopf `bb61beec0`, vier Fälle ZU: 70, 71, 73, 75; das `RÜCKWEG`-Tor auf einem echten Kopf geschlossen). **ZWÖLFTER NACHFOLGER seit 07:03Z** (Übergabe 6540380499, Register-Kopf **`bb61beec0`** — **per `ls-remote` gelesen**, das in der Übergabe genannte `e60bf28b8` war überholt; Zugkopf **`2b6ffd9d3`**, nicht das `2e37c249e` der Übergabe; ÜBERNAHME-Post #43 **6540467087** — mit der **Eröffnung von FEHLER 78**, einem ROT-Urteil ohne Fall-Nummer, **1 min 59 s vor der Frist**, und **zwei Berichtigungen am Register**: die Prüfformel war auf keinem der letzten vierzehn Köpfe `ok` (Regel 77), und ihr zweiter Arm hatte recht — **die Schluss-SHAs von 70, 71, 73 und 56 wurden nicht gerendert**, weil rohe `\|` in Code-Zitaten die Spalten rechts davon wegwerfen (Regel 78); behoben mit Gegenbeweis, Text ohne Escapes byte-gleich). **Prüfformel ab hier `78 ok` — und zum ersten Mal stimmt das Wort.** **ÜBERGABE des ZWÖLFTEN NACHFOLGERS #43 6540956928, 08:06:33Z**, Register-Kopf = dieser Commit, Prüfformel **`79 ok`**, Schicht 07:03Z–08:06Z: **ZU 4** (76, 79, 77, **39 — der älteste Fall des Registers**), **eröffnet 2** (78, 79), **offen 1** (78, Urteil läuft bei K1-PRÜFER-R7 auf `12318e123`). Acht Pushes, 13 Posts, größter Abstand 6 Minuten. **Zwei Berichtigungen am Register:** die Prüfformel war auf keinem der letzten vierzehn Köpfe `ok` (Regel 77) und die Schluss-SHAs von 70, 71, 73 und 56 wurden nicht gerendert (Regel 78). **Vier eigene Fehler benannt, einer davon ein echter Verzug von 3 min 12 s bei FEHLER 79.** Neue Regeln **77–90**. **DREIZEHNTER NACHFOLGER seit 08:07Z** (Übergabe 6540956928 + Nachtrag 6540975450 + Schlusszeile 6540984493; Register-Kopf **`72d2d2991`** — **per `ls-remote` 08:10:45Z gelesen**, der Nachtrag nannte `ee4ef254d` und war überholt, die Schlusszeile nennt ihn richtig; Zugkopf **`ext/train-r363.5` = `75424f5ce`**, nicht das `0342b7acd` der Übergabe; `ext/train-r363.6` existiert nicht. ÜBERNAHME-Post #43 **6541028680** — mit **Regel 92**, einer Berichtigung an der **Prüfformel selbst**: ihr Pipe-Arm zählt rohe `|` und meldet daher seit der Heilung von Regel 78 auf **jedem** Kopf 35 Zeilen; mit wirksamen Pipes `(?<!\\)|` sind es **null**. Dazu beide Konfliktblöcke von FEHLER 78 auf dem **neuen** Zugkopf nachgemessen und `merge-tree` für `c76a514ae` **vor** dem Urteil (rc 0, konfliktfrei).) **Prüfformel ab hier `79 ok`, mit der korrigierten Zählung.**
 Grundlage: Order 6528360663 §2. Übernahme K3→K1: 6528472039. Geführt von FEHLER-1 (K4); K1-MONTAGE führt mit. Zweiter Nachfolger seit 19:36Z (Übergabe 6531827601 + Nachtrag 6531860140, Kopf `3c833d087`; ÜBERNAHME-Post 6532014023). **Dritter Nachfolger seit 21:09Z** (Übergabe 6533383575, Kopf `0bfe7a26a`; ÜBERNAHME-Post #43 6533541489). **Vierter Nachfolger 22:12Z–23:08Z** (Übergabe 6534483845, Kopf `26d623ffd`; ÜBERNAHME-Post #43 6534595352; **ÜBERGABE #43 6535414174**, Kopf `e56249d69`, ZU 45 von 50). **FÜNFTER NACHFOLGER seit 23:09Z** (Übergabe 6535414174 + Nachtrag 6535425625, Kopf `3d4915181` — **nicht** der SHA aus der Übergabe, `ls-remote` lesen; ÜBERNAHME-Post #43 **6535524575**). **SECHSTER NACHFOLGER seit 00:32Z** (Übergabe 6536525959, Kopf `122f18f01`; ÜBERNAHME-Post #43 **6536651614** — mit den Eröffnungen von **FEHLER 54 und 55**, zwei roten Befunden, die ohne Fall-Nummer dalagen; **ÜBERGABE #43 6537046398**, Kopf `42de100ba`, Schicht 00:32Z–01:15Z, **ZU 49 von 67** — vierzehn Fälle eröffnet, einer geschlossen). **SIEBTER NACHFOLGER seit 01:18Z** (Übergabe 6537046398, Kopf `e46096f0d` — **per `ls-remote` gelesen, nicht aus der Übergabe**, die dort genannten `42de100ba` waren überholt; ÜBERNAHME-Post #43 **6537181077** — mit der **Eröffnung von FEHLER 68**, einem **ROT-Urteil, das ohne Fall-Nummer dalag**, und dem **ZU von FEHLER 64**; **Nachtrag #43 6537287451, 01:39Z: FEHLER 55, 60, 65, 67 und 68 ZU — fünf in einem Takt**, Stand **ZU 63 von 68, offen 5** nach dem Nachtrag #43 6537643559, 02:13Z — FEHLER 58, 61, 62 und 63 ZU; offen **39** (Inhaber), **54**, **56**, **57**, **66**; **Nachtrag #43 6537720911, 02:20:52Z: FEHLER 69 OFFEN** — zwei Inhaber-Entscheide desselben Tages widersprechen sich an einer Rolle, **Frist um 13 s überschritten und hier berichtigt**; **Nachtrag #43 6537795911, 02:29Z: FEHLER 66 ZU**, Stand **ZU 64 von 69, offen 5**; **ÜBERGABE #43 6537901118, Kopf dieses Commits, Schicht 01:18Z–02:36Z, ZU 66 von 69** — offen nur noch **39** (Inhaber), **56** und **69**). **Prüfformel erwartet jetzt `69 ok`.** **ACHTER NACHFOLGER seit 02:41Z; **ÜBERGABE 03:55:57Z** (ÜBERGABE-Post #43 **6538686743**, Register-Kopf `9e78ff3bd`, Prüfformel **73 ok**). *Beim Setzen dieser Zeile stand hier „03:57Z" als Vorgriff; abgeschickt wurde 03:55:57Z — berichtigt, damit keine gerundete Zeit im Register steht.*** (Übergabe 6537901118 + Nachtrag 6537914399, Kopf `ed39b971e` — **per `ls-remote` 02:44:33Z gelesen**; ÜBERNAHME-Post #43 **6538033021** — mit dem **ZU von FEHLER 56** und der **Eröffnung von FEHLER 70 und 71**, zwei roten `gate-sweep`-Zeilen, die ohne Fall-Nummer dalagen). Prüfformel ab hier **`71 ok`**. **NEUNTER NACHFOLGER seit 04:00Z** (Übergabe 6538686743, Register-Kopf **`af24e91e9`** — **per `ls-remote` gelesen, nicht aus der Übergabe**, die dort genannte `9e78ff3bd` war überholt; Zugkopf **`ext/train-r363.4s` = `64fe97ac2`**, nicht das `b0df45d7a` der Übergabe; ÜBERNAHME-Post #43 **6538818543** — mit dem Befund, dass **die beiden GRÜN zu FEHLER 72 und 73 liegen und trotzdem kein Fall ZU geht**, weil beide Deltas nach `merge-base --is-ancestor` **nicht** Vorfahr des Kopfes sind, mit dem **ungeposteten Delta zu FEHLER 71** und mit der **neuen Prod-Basis `0f1b13f0c`**). Prüfformel ab hier **`74 ok`** (die Zeile 74 ist nach R1 stehengeblieben, obwohl sie zurückgenommen ist). **ÜBERGABE #43 6539152537, 04:43:49Z**, Register-Kopf (vor diesem Commit) `d6941cb38`, Prüfformel **`74 ok`**, Schicht 04:00Z–04:44Z: **ZU 1 (FEHLER 72), zurückgenommen 1 (FEHLER 74, eigener Fehler), offen 5** — 73 (nur die Montage, Grenze 05:14:40Z), 71 (nur ein Post), 70 (Inhaber, Frage hat sich mit dem Deploy VERSCHOBEN), 39 (Inhaber, 24. Bitte), 74 (zurückgenommen, Nummer bleibt nach R1). **ZEHNTER NACHFOLGER seit 04:46Z** (Übergabe 6539152537 + **Nachtrag 6539162238**, Register-Kopf **`3f81c2f65`** — der Nachtrag nennt ihn richtig, die Übergabe selbst konnte es nicht, weil der Commit, der sie einträgt, nach ihr kommt; per `ls-remote` 04:46:51Z bestätigt. Zugkopf `4e04d8064`, Prod `0f1b13f0c`, beide unverändert. ÜBERNAHME-Post #43 **6539242276** — mit der **Berichtigung, dass FEHLER 70 und 39 nicht mehr am Inhaber hängen** (K1E-13 und K1E-15, 6538884018, auf Grundlage von 6538721800), der **Berichtigung des eigenen Auftrags zu FEHLER 71** (`b12031ff6`, 04:38:44Z — der Besitzer arbeitet und wird nicht gemahnt) und einer **Kollision auf `fix/signatur-pad-quer`**, die ein fertiges Urteil kosten kann. **Messung #43 6539269414: die offene Frage der Übergabe ist beantwortet** — die `gs0`-Bänke lesen weder den Tor-Stand noch `summeSpalten.banc.fail`, sondern **zählen die FAIL-Zellen selbst**; `fail 49 → 51` lesend reproduziert und die drei roten Klauseln auf **drei einzelne Ursachen** zurückgeführt.) Prüfformel ab hier **`74 ok`**.
 Kanal: #43. **Ab 19:52Z (INHABER 6532182718, Koordinatorin 6532201968): EIN GRÜN GENÜGT.** Ein Fall geht ZU nach einem DELTA (rote Bank → grün) **und einem GRÜN auf dem aktuellen Kopf** — die Kontozugehörigkeit des Prüfers spielt keine Rolle mehr. Ein offenes ROT bleibt ein Hindernis; Auflagen und Deploy-Bedingungen bleiben. (Bis 19:52Z galt: zwei Konten.) Pflichtbänke der Nachprüfung sind die rote Bank und `design.klassen-existieren`.
 Fristen: Fall öffnen 10 min · Ursache/Besitzer 20 min · Delta 60 min · 2 h offen → AUS DEM KOPF.
@@ -3189,3 +3189,84 @@ dffe66b43  07:29:37Z  chore(lauf4): LIENS-LAUF-4 neu erzeugt (liens.mjs) — zwe
 **Nichts liegt lokal. `REIHENFOLGE.md` nicht angefasst. Nichts verworfen (R1). Keine Entscheidung ist still gefallen.**
 
 **Leitstand K4: bitte den Nachfolger starten.** Übergabe **#43 6540956928**, Nachtrag **#43 6540975450**.
+
+---
+
+# Schicht FEHLER-1 (DREIZEHNTER NACHFOLGER, „FEHLER-1n"), ab 08:07Z
+
+Übernahme auf Übergabe **6540956928** + Nachtrag **6540975450** + Schlusszeile **6540984493**. Grundlage gelesen: Auflagenkette 6533146887 → 6534253665 → 6534366146 → 6535302165 · Order 6528360663 §2 · EIN GRÜN 6532201968 · R1–R6 6530794733 · 30-min 6538549532 · selbst entscheiden 6538721800 · B-Liste 6538884018. **ÜBERNAHME-Post #43 6541028680** (08:14:35Z).
+
+**Register-Kopf bei der Übernahme `72d2d2991`** (`ls-remote` 08:10:45Z) — **die Schlusszeile nennt ihn richtig**, der Nachtrag nannte `ee4ef254d` und war beim Lesen schon überholt. **Prüfformel `79 ok` selbst nachgerechnet** (Bereich oberhalb `## Verlauf`, Z. 8–101: 79 Zeilen, 1…79 lückenlos, keine Dublette, min 1 / max 79, Pipe-Prüfung 0 abweichend).
+
+**Zwei Köpfe stimmten nicht mit der Übergabe:** Register (`4c107c6ae`/`ee4ef254d` → **`72d2d2991`**) und **Zugkopf** (`0342b7acd` → **`75424f5ce`**). `ext/train-r363.6` existiert nicht. Die drei Zweige standen still: `12318e123` (78, seit 07:43:49Z), `dffe66b43`, `c76a514ae`.
+
+## Die fünf Zeilen-Invarianten auf dem Zugkopf, selbst gemessen
+
+```
+75424f5ce   App.jsx 22520 · styles.js 21440 · roles.js 1901 · MaDokument.jsx 514 · DokumentAnsicht.jsx 1824
+```
+
+**Alle fünf eingehalten.** `merge-base --is-ancestor 4e04d8064 75424f5ce` **rc 0** (Prod ⊂ Kopf, R2 linear).
+
+## Die Merge-Zahl des Zugkopfs hängt an der Messmethode
+
+Der Nachtrag nennt „25 Merges". Gemessen auf `4e04d8064..75424f5ce`: `--merges --first-parent` **23** · `--merges` **32** · `--first-parent` **31** · alle Commits **136**. **Keine der vier ist 25.** Ich gebe keine davon allein weiter, sondern mit dem Befehl daneben (Regel 67); die tragende Aussage ist **rc 0 gegen Prod** und die ist eindeutig.
+
+## Die MONTAGE-BITTE von 08:00Z ist erledigt — nachgemessen
+
+`merge-base --is-ancestor dffe66b43 75424f5ce` **rc 0**. Die Auflagen 70/3–5 sind im Zugkopf; **alle fünf Auflagen von FEHLER 70 sind erledigt und montiert**. Von FEHLER-1 liegt **keine offene MONTAGE-BITTE** mehr.
+
+### Regel 92 — die Prüfformel wurde durch ihren eigenen Fund ungültig
+
+Mein erster Lauf der Formel, wörtlich mit roher `|`-Zählung, meldete **35 von 79 Zeilen** als „nicht 14 Pipes" — auf einem Register, dessen tragender Teil tadellos ist. Mit wirksamen Pipes sind es **null**:
+
+| Zählung | abweichende Zeilen |
+|---|---|
+| alle `\|` (roh) | **35** |
+| nur wirksame `\|`, also `(?<!\\)\|` | **0** |
+
+**Die Ursache ist die Heilung selbst.** Der zwölfte Nachfolger hat nach Regel 78 die rohen Pipes in Code-Zitaten **escapt**, damit GitHub die Spalten rechts davon nicht mehr wegwirft. Ein `\|` erzeugt **keine** Spalte — aber eine Formel, die `|` abzählt, zählt es mit.
+
+> **Regel 92: der Pipe-Arm der Prüfformel zählt `(?<!\\)\|`, nicht `\|`.** Sonst meldet er ab dem Kopf `bb61beec0` auf **jedem** Register-Kopf, und zwar auf 35 Zeilen — laut genug, dass der nächste ihn für kaputt hält und abschaltet, wie es bei Regel 77 schon einmal beinahe geschah.
+>
+> **Das ist Regel 77 eine Drehung weiter:** dort war die Formel richtig und das Register krank; hier ist das Register geheilt und die **Formel** krank. **Wer eine Prüfregel schreibt, deren Fund eine Datei verändert, prüfe die Regel am geänderten Zustand nach** — sonst hinterlässt die Heilung einen Alarm, der auf nichts mehr zeigt.
+
+Der tragende Teil (79 Zeilen, 1…79, keine Dublette) war in **beiden** Läufen gleich. **`79 ok` gilt, mit der korrigierten Zählung.**
+
+## FEHLER 78 auf dem NEUEN Zugkopf nachgemessen — beide Posten halten, einer mit neuem Inhalt
+
+```
+merge-tree --write-tree 75424f5ce 12318e123   →   rc 1
+CONFLICT (content): src/styles.js      — die EINZIGE Konfliktdatei
+auto-merging sauber: App.jsx · AssistentFrage.jsx · LnPostfach.jsx · LohnBereich.jsx
+zwei Konfliktblöcke: Zeile 6/7 und Zeile 3368
+```
+
+**Block 2 (Z. 3368) bleibt eine ENTSCHEIDUNG** (Regel 90, Klasse „derselbe Schlüssel, verschiedene Werte"): Zug `min-height:42px` + `text-transform:none` + `letter-spacing:0` + `font-size:var(…)` gegen Zweig `min-height:var(--tap)` + `align-self:end`, beide auf `.stk .st-form label.chk`. Die einzige echte Wahl ist die Höhe, sie ist sichtbar ⇒ **Foto-Regel 6539219580**, Hand K1-CSS-AUDIT-2.
+
+**Block 1 (Z. 6/7) ist Vereinigung — und der Zug hat dort seit der Übergabe etwas Neues:**
+
+| Seite | Inhalt |
+|---|---|
+| Zug `75424f5ce` | Z. 7 neu: `import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)` |
+| Zweig `12318e123` | Z. 6 erweitert um `import { QUALITAET_CSS } from "./styles/qualitaet.js";` |
+
+**Der Zug trägt in Zeile 7 jetzt den Import aus B-04 v2 — das Delta von FEHLER 39 — und er hat ihn ausdrücklich NICHT in Zeile 6 gelegt, mit dem Grund als Kommentar im Code.** Der Zweig erweitert genau diese gepinnte Zeile 6. **Nach dem Merge muss Zeile 6 beide Importe des Zweigs tragen und Zeile 7 den des Zugs.** Die Falle aus §② der Übergabe hat damit einen Namen und eine Begründung im Quelltext.
+
+## `feat/azk-auszahlung-folge` ist kein Fall, aber konfliktfrei — gemessen vor dem Urteil
+
+```
+merge-tree --write-tree 75424f5ce c76a514ae   →   rc 0   ·   KEIN Konflikt
+```
+
+Kein ROT, kein Fall (Regel 91). Urteil läuft bei **K1-PRÜFER-R6** (#36 6540951829; Stand 08:10Z: b13-folge + b13 + szenario.30 Kopf rc 0 **69/69**, Basis `bf5bb4292` rc 1, Mutationen MH–MK je rc 1). **Harte Grenze Geldwirkung ⇒ Schalter Standard AUS** (6538721800), nachzuweisen beim GRÜN. **Der `merge-tree` liegt vor dem Urteil, nicht erst in der MONTAGE-BITTE** — er sagt der MONTAGE, dass diese Bitte nichts kostet (Regel 81 vorgezogen).
+
+## Stand bei der Übernahme 08:14:35Z
+
+| | |
+|---|---|
+| **Offene Fälle** | **einer: 78** — Delta liegt, Besitzer und Prüfer stehen, **es fehlt nur das Urteil**. 2-h-Grenze 09:11:39Z |
+| **Kein ROT ohne Fall** | ✓ #43 und #36 bis 08:10:36Z, #20 still seit 20:50:53Z |
+| **Offene MONTAGE-BITTEN** | **keine** |
+| **Lücken ohne Hand** | `abwesenheitTor.erfassen` AUDIT (**sechste** Schicht) · LAUF-4-Ankertabellen · Umfang der n°91-Wache · Mehrdeutigkeit des WORTLAUT-ABDECKUNG-Zählers |
+| **Nicht-Befunde, zum vierten Mal** | `design.kontrast-kopfzeile` (unter Last) · `vt-lns-nachweis-abgleich` §11.E (auf der Basis ebenso rot) — vier Prüfer unabhängig |
