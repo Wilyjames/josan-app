@@ -1542,7 +1542,7 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
 // ============================================================
 import { zeileSchreibenAn } from "../../lib/schreibZeile.js";
 import { u3ZeilenAnmelden } from "../../lib/umzugU3Zeilen.js";
-try { u3ZeilenAnmelden({ domaene: "praesenz", re: /^plan:praesenz:.+$/, teile: [{ teil: "", pfad: null, form: "objekt" }] }); }
+try { u3ZeilenAnmelden({ domaene: "praesenz", re: /^plan:praesenz:.+$/, teile: [{ teil: "", pfad: null, form: "objekt" }], fluechtig: true }); }   // Befund 2 : die Pastille ist flüchtig, nie in der Warteschlange
 catch (e) { console.warn("[umzug-u3] praesenz nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg
 async function praesenzSchreiben(tag, alt, neu, sz) {
   const an = (() => { try { return zeileSchreibenAn("praesenz"); } catch { return false; } })();

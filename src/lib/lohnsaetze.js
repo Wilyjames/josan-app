@@ -583,7 +583,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
     // lecture préalable de cette page, la base est relue d'abord.
     if (lohnBackend() === "tables") {
       if (letzteLohnsaetze === null) await lohnsaetzeLesen();
-      await lohnZuerst(letzteLohnsaetze, neu);
+      await lohnZuerstOderMitZeile(letzteLohnsaetze, neu);   // K1-UMZUG-U3 Befund 1 : AUS = lohnZuerst wie heute ; EIN = die Sätze gehen mit der Zeile in EINER Transaktion (Dateiende)
     }
     // K3-KOLL-LOHN (30.10.2026, #20 6521834160 Punkt 3) : nur bei echter Änderung.
     // Bisher ging der GANZE Lohnteil bei jeder Fiche-Speicherung mit (135
@@ -1156,7 +1156,24 @@ function gleicherWert(a, b) {
 //  Spezifikation = lib/kvEintraege.js SPEC (= Migration 20261031163310).
 //  Ajouté EN FIN DE FICHIER (les liens citent lohnsaetze.js par numéro de ligne).
 // ============================================================
-import { u3ZeilenAnmelden } from "./umzugU3Zeilen.js";
+import { u3ZeilenAnmelden, saetzeVormerken, alsTeilGelesen as lohnTeilGelesen } from "./umzugU3Zeilen.js";
 import { eintragSpec } from "./kvEintraege.js";
-try { u3ZeilenAnmelden({ domaene: "lohnsaetze", re: /^state:lohnsaetze$/, teile: eintragSpec(LOHNSAETZE_KEY).teile }); }
+import { zeileSchreibenAn as lohnZeileAn } from "./schreibZeile.js";
+try { u3ZeilenAnmelden({ domaene: "lohnsaetze", re: /^state:lohnsaetze$/, teile: eintragSpec(LOHNSAETZE_KEY).teile, saetze: true }); }
 catch (e) { console.warn("[umzug-u3] lohnsaetze nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg
+
+// K1-UMZUG-U3 · Deploy-Urteil U3 @ 7a9136ea3, BEFUND 1 — unter read_from.lohn = tables liefen Tabelle
+// (lohnsatz_schreiben, je Satz) und KV (Zeile je Person) auseinander, wenn zwei Geräte zwei Felder
+// derselben Person zugleich änderten. AUS (Standard) : lohnZuerst, byte-gleich wie heute. EIN
+// (schreib_zeile.lohnsaetze) : die Sätze dieser Geste werden NUR vorgemerkt ; die Tür der Zeile
+// (lib/umzugU3Zeilen.js) schickt sie mit der Zeile in EINER Transaktion (lohnsaetze_zeile_setzen,
+// Migration 20261031173310) — ist die Zeile ein Konflikt, ist auch kein Satz geschrieben. Schreibt die
+// Tür nicht (Teilsicht, nicht als Zeile ausdrückbar, Server AUS, Tür fehlt), läuft lohnZuerst wie heute
+// VOR dem Blob. Die Berechnung (lohnKarte / lohnAenderungen, Rundung) bleibt dieselbe.
+async function lohnZuerstOderMitZeile(altLs, neuLs) {
+  const an = (() => { try { return lohnZeileAn("lohnsaetze") && !lohnTeilGelesen(LOHNSAETZE_KEY); } catch { return false; } })();
+  if (!an) return lohnZuerst(altLs, neuLs);
+  saetzeVormerken(LOHNSAETZE_KEY, neuLs, lohnAenderungen(lohnKarte(neuLs), lohnKarte(altLs)), () => lohnZuerst(altLs, neuLs));
+}
+/** Bank : der Schritt « Sätze » von stammdatenSchreiben (unter read_from.lohn = tables), so wie die Fiche ihn geht. */
+export const _lohnZuerstOderMitZeileFuerBank = (altLs, neuLs) => lohnZuerstOderMitZeile(altLs, neuLs);

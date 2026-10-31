@@ -158,6 +158,42 @@ describe("K1-UMZUG-U3 · praesenz · Zeile statt Blob (KERN)", () => {
     }
   });
 
+  it("(h) Befund 2 (Deploy U3 @ 7a9136ea3) : EIN offline → die Pastille geht NICHT in die Warteschlange (flüchtig) ; Netz zurück → sie sitzt", async () => {
+    await frisch(EIN);
+    const A = await geraet(0, EIN, { laden, lesen });
+    H.netzAus = true;
+    const r = await imGeraet(A, () => repo(A).praesenzSetzen(TAG, "4|4"));
+    const warten = await imGeraet(A, () => A.S.ausstehendeSchreibungen().map((x) => x.key));
+    H.netzAus = false;
+    expect(r, "offline : nicht gesetzt, kein Fehler nach oben").toMatchObject({ gesetzt: false });
+    expect(warten.filter((k) => k.startsWith("plan:praesenz:")), "nichts wartet").toEqual([]);
+    await imGeraet(A, () => A.S.ausstandSenden());
+    expect(await serverWert(PK), "kein Nachsenden einer alten Pastille").toEqual({});
+    const r2 = await imGeraet(A, () => repo(A).praesenzSetzen(TAG, "4|4"));
+    expect(r2).toMatchObject({ gesetzt: true });
+    expect((await serverWert(PK))[sz(A)].kasten).toBe("4|4");
+    expect(H.mess.setFamilie).toBe(0);
+  });
+
+  it("(h2) Befund 2 : eine früher (AUS, offline) wartende Pastille wird mit EIN verworfen, nicht als Kollision gehalten — auch nach Neuladen", async () => {
+    await frisch({});
+    const A = await geraet(0, {}, { laden, lesen });
+    H.netzAus = true;
+    await imGeraet(A, () => repo(A).praesenzSetzen(TAG, "5|5"));
+    H.netzAus = false;
+    const vorher = await imGeraet(A, () => A.S.ausstehendeSchreibungen().map((x) => x.key));
+    expect(vorher, "AUS : wie heute, sie wartet").toContain(PK);
+    await serverKarte(EIN);
+    const A2 = await geraet(0, EIN, { laden });   // Neuladen : dasselbe Gerät, dieselbe Ablage
+    for (const [k, v] of A.ctx.ls) A2.ctx.ls.set(k, v);
+    H.mess = messNeu();
+    await imGeraet(A2, () => A2.S.ausstandSenden());
+    const nachher = await imGeraet(A2, () => A2.S.ausstehendeSchreibungen());
+    expect(nachher.filter((x) => x.key === PK), "verworfen, nicht gehalten").toEqual([]);
+    expect(H.mess.setFamilie, "kein ganzer Wert nachgesendet").toBe(0);
+    expect(await serverWert(PK), "die alte Pastille kommt nicht an").toEqual({});
+  });
+
   it("(f) Rechte : die Tür urteilt wie die ganze Ersetzung, je Konto", async () => {
     const X = { name: "X", kasten: "0|0", seit: "2026-10-26T10:00:00.000Z", bis: 1893456000000 };
     for (const sub of [KONTO.A, KONTO.MA]) {

@@ -105,7 +105,20 @@ const fakeSupabase = {
       if (name === "kv_zeilen_setzen") {
         H.mess.rpc++;
         if (typeof H.vorRpc === "function") await H.vorRpc(args, H.mess.rpc);   // Bank : ein anderes Gerät schreibt genau JETZT
-        const r = await alsKonto(kontoJetzt(), "select public.kv_zeilen_setzen($1, $2::jsonb) r", [args.p_key, JSON.stringify(args.p_aenderungen)]);
+        const r = await alsKonto(kontoJetzt(), "select public.kv_zeilen_setzen($1, $2::jsonb, $3::jsonb) r", [args.p_key, JSON.stringify(args.p_aenderungen), args.p_entfernen ? JSON.stringify(args.p_entfernen) : null]);
+        H.antworten.push(r[0].r);
+        return { data: r[0].r, error: null };
+      }
+      if (name === "lohnsatz_schreiben") {
+        H.mess.saetze = (H.mess.saetze || 0) + 1;
+        const r = await alsKonto(kontoJetzt(), "select public.lohnsatz_schreiben($1::jsonb) r", [JSON.stringify(args.p_liste)]);
+        return { data: r[0].r, error: null };
+      }
+      if (name === "lohnsaetze_zeile_setzen") {
+        H.mess.rpc++; H.mess.mitSaetzen = (H.mess.mitSaetzen || 0) + 1;
+        if (typeof H.vorRpc === "function") await H.vorRpc(args, H.mess.rpc);
+        const r = await alsKonto(kontoJetzt(), "select public.lohnsaetze_zeile_setzen($1::jsonb, $2::jsonb, $3::jsonb) r",
+          [JSON.stringify(args.p_liste || []), JSON.stringify(args.p_aenderungen), args.p_entfernen ? JSON.stringify(args.p_entfernen) : null]);
         H.antworten.push(r[0].r);
         return { data: r[0].r, error: null };
       }

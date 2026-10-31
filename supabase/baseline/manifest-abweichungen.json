@@ -2821,6 +2821,10 @@
       "koerper:kv_zeilen_eid(e jsonb, s jsonb)",
       "koerper:kv_zeilen_liste_text(p_text text, p_s jsonb, p_id text, p_neu text)",
       "spalte:kv_zeilen_domaenen.tuer"
+    ],
+    "20261031173310": [
+      "funktion:lohnsaetze_zeile_setzen(p_liste jsonb, p_aenderungen jsonb, p_entfernen jsonb)",
+      "koerper:lohnsaetze_zeile_setzen(p_liste jsonb, p_aenderungen jsonb, p_entfernen jsonb)"
     ]
   }
 }
