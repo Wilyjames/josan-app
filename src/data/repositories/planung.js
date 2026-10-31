@@ -1069,7 +1069,7 @@ const _planungRepositoryRoh = {
         seit: (vorher && vorher.seit) || new Date(jetzt).toISOString(),
         bis: jetzt + PRAESENZ_TTL_MS,
       };
-      try { await sSet(praesenzKey(tag), lebend); }
+      try { await praesenzSchreiben(tag, alt, lebend, sz); }   // K1-UMZUG-U3 : AUS = sSet(lebend) wie heute ; EIN = die eigene Zeile, dann tolerant aufräumen (Dateiende)
       catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht gesetzt" }; }
       // UN SEUL ACTE, et c'est bien un acte : prendre un Kasten en main.
       // R3.5 (28.10.2026, retest 3.4 Stufe 2 : einsatzleiter › Schicht-Details ›
@@ -1096,7 +1096,7 @@ const _planungRepositoryRoh = {
       if (!alt[sz]) return { gesetzt: false, unveraendert: true };
       const rest = {};
       for (const e of praesenzLebend(alt, Date.now())) if (e.sitzung !== sz) rest[e.sitzung] = alt[e.sitzung];
-      try { await sSet(praesenzKey(tag), rest); }
+      try { await praesenzSchreiben(tag, alt, rest, sz); }   // K1-UMZUG-U3 : AUS = sSet(rest) wie heute ; EIN = die eigene Zeile, dann tolerant aufräumen (Dateiende)
       catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht entfernt" }; }
       if (warUebernommen) try {
         await logEreignis({ domaene: "plan", aktion: "plan_kasten_freigegeben", ref: tag, details: { tag } });
@@ -1613,3 +1613,35 @@ function _funktionVomServer(kan, orig, roh, rohKan, unberuehrt) {
 }
 /** Banc : oublie les Kästen rendus. */
 export function _frischeWocheFuerBank() { _gelesenRoh.clear(); }
+
+// ============================================================
+//  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201) — DOMÄNE praesenz
+//  (plan:praesenz:<tag>) AM KERN (K1-UMZUG-U1, lib/schreibZeile.js,
+//  #43 6542012254). Migration 20261031163330.
+//  Schalter AUS (Standard) : `praesenzSchreiben` = sSet(neu), der heutige Weg
+//  byte-gleich. Schalter EIN (read_from["schreib_zeile.praesenz"] = "ein") :
+//    ① die EIGENE Zeile (Sitzung `sz`) — nur sie wird geschrieben, CAS je
+//       Zeile : eine fremde Sitzung, die sich gleichzeitig erneuert, stört nie ;
+//    ② danach das Aufräumen der abgelaufenen FREMDEN Sitzungen, TOLERANT :
+//       hat sich eine inzwischen erneuert (Kollision ihrer Zeile), bleibt sie
+//       stehen — nichts wird überschrieben, die Geste scheitert nicht daran.
+//  Ajouté EN FIN DE FICHIER (planung.js est cité par numéro de ligne).
+// ============================================================
+import { zeileSchreibenAn } from "../../lib/schreibZeile.js";
+import { u3ZeilenAnmelden } from "../../lib/umzugU3Zeilen.js";
+try { u3ZeilenAnmelden({ domaene: "praesenz", re: /^plan:praesenz:.+$/, teile: [{ teil: "", pfad: null, form: "objekt" }], fluechtig: true }); }   // Befund 2 : die Pastille ist flüchtig, nie in der Warteschlange
+catch (e) { console.warn("[umzug-u3] praesenz nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg
+async function praesenzSchreiben(tag, alt, neu, sz) {
+  const an = (() => { try { return zeileSchreibenAn("praesenz"); } catch { return false; } })();
+  if (!an) return sSet(praesenzKey(tag), neu);
+  const basis = alt && typeof alt === "object" ? alt : {};
+  const eigen = { ...basis };
+  if (neu && Object.prototype.hasOwnProperty.call(neu, sz)) eigen[sz] = neu[sz]; else delete eigen[sz];
+  await sSet(praesenzKey(tag), eigen);   // ① die eigene Zeile : muss durchgehen (Fehler wie heute an den Aufrufer)
+  const weg = Object.keys(eigen).filter((k) => k !== sz && !(neu && Object.prototype.hasOwnProperty.call(neu, k)));
+  if (!weg.length) return;
+  const rest = { ...eigen };
+  for (const k of weg) delete rest[k];
+  try { await sSet(praesenzKey(tag), rest); }   // ② aufräumen, tolerant
+  catch (e) { if (!e || !e.kollision) console.warn("[planung] Präsenz : Aufräumen abgelaufener Sitzungen verschoben", e); }
+}

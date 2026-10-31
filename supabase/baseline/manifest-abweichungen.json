@@ -1494,6 +1494,10 @@
       "trigger:app_state.trg_97_archiv_marken",
       "trigger:app_state.trg_97_archiv_marken_weg"
     ],
+    "20261031173310": [
+      "funktion:lohnsaetze_zeile_setzen(p_liste jsonb, p_aenderungen jsonb, p_entfernen jsonb)",
+      "koerper:lohnsaetze_zeile_setzen(p_liste jsonb, p_aenderungen jsonb, p_entfernen jsonb)"
+    ],
     "20261029120100": [],
     "20261029160000": [
       "funktion:plan_wochen_lesen(p_tags text[])",

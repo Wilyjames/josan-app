@@ -167,9 +167,9 @@ const beschneiden = (liste) => {
     .sort((a, b) => {
       const ta = Date.parse((a[0] && a[0].beendetAm) || "") , tb = Date.parse((b[0] && b[0].beendetAm) || "");
       const va = Number.isFinite(ta), vb = Number.isFinite(tb);
-      if (va && vb) return ta - tb || a[1] - b[1];
+      if (va && vb) return ta - tb || nachAnlage(a, b);   // K1-UMZUG-U3 Delta 2 : Gleichstand nach begonnenAm statt Position, nur EIN (Dateiende)
       if (va !== vb) return va ? 1 : -1;   // sans date : plus vieux que tout ce qui est date
-      return a[1] - b[1];
+      return nachAnlage(a, b);
     })
     .map(([e]) => e);
   return [...offen, ...zu.slice(-KASKADE_JOURNAL_ARCHIV)];
@@ -439,3 +439,33 @@ export async function kaskadenWiederaufnahme(art = null, laeufer = null,
   }
   return raus;
 }
+
+// ============================================================
+//  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201) — DOMÄNE
+//  kaskade_journal AM KERN (K1-UMZUG-U1, lib/schreibZeile.js, #43 6542012254).
+//  Bei read_from["schreib_zeile.kaskade_journal"] = "ein" (Standard AUS)
+//  schreibt `journalSchreiben` (und jeder andere sSet dieses Schlüssels) nur
+//  die geänderten Absichten an kv_zeilen_setzen (eine Zeile je id), nicht mehr
+//  die ganze Liste ; der Server zieht die KV-Kopie nach. Zwei Kaskaden auf
+//  zwei Geräten kollidieren nicht mehr ; dieselbe Absicht : Kollision, nichts
+//  überschrieben. Doppelte id in der Liste : heutiger Weg (nicht je Zeile).
+//  Migration 20261031163320. Ajouté EN FIN DE FICHIER.
+// ============================================================
+import { u3ZeilenAnmelden } from "./umzugU3Zeilen.js";
+try { u3ZeilenAnmelden({ domaene: "kaskade_journal", re: /^state:kaskade_journal$/, teile: [{ teil: "", pfad: null, form: "liste" }] }); }
+catch (e) { console.warn("[umzug-u3] kaskade_journal nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg
+
+// K1-UMZUG-U3 Delta 2 (Deploy-Urteil U3 @ 7a9136ea3, niedrig) — mit EIN ist
+// die Reihenfolge der Liste die der Zeilen (KERN), nicht mehr die Ankunft auf
+// einem Gerät : der Gleichstand im Archiv (`beschneiden`) entscheidet dann nach
+// begonnenAm (Anlage), erst danach nach Position. AUS : Position, wie heute.
+import { zeileSchreibenAn as kaskadeZeileAn } from "./schreibZeile.js";
+function nachAnlage(a, b) {
+  const an = (() => { try { return kaskadeZeileAn("kaskade_journal"); } catch { return false; } })();
+  if (an) {
+    const ta = Date.parse((a[0] && a[0].begonnenAm) || ""), tb = Date.parse((b[0] && b[0].begonnenAm) || "");
+    if (Number.isFinite(ta) && Number.isFinite(tb) && ta !== tb) return ta - tb;
+  }
+  return a[1] - b[1];
+}
+export const _beschneidenFuerBank = (liste) => beschneiden(liste);
