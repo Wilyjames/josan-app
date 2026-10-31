@@ -57,7 +57,7 @@ import { MA_START_CSS } from "./ma-start.js"; export const QUALITAET_CSS = MA_ST
    Zeile wörtlich). Werte wie die Zeile .kst-feld>input in styles.js. */
 .kst-feld>.gf>input,.kst-feld>.gf>textarea{min-height:44px;background:${C.paper};color:${C.ink};
  border:1px solid ${C.line};border-radius:10px;padding:8px 10px;font-family:inherit;font-size:var(--fs-md)}
-.kst-feld>.gf>textarea{min-height:60px}.kst-feld>.gf>:is(input,textarea){display:block;width:100%;box-sizing:border-box}
+.kst-feld>.gf>textarea{min-height:60px}.kst-feld>.gf>:is(input,textarea){display:block;width:100%;box-sizing:border-box}[data-theme=dark] .kst-feld>.gf>input,[data-theme=dark] .kst-feld>.gf>textarea{background:var(--flaeche);border-color:var(--linie-weich);color:${C.nachtText}}.kst-feld>.gf>input:disabled,.kst-feld>.gf>textarea:disabled{background:${C.lineSoft};color:var(--tx-muted);cursor:not-allowed}[data-theme=dark] .kst-feld>.gf>input:disabled,[data-theme=dark] .kst-feld>.gf>textarea:disabled{background:var(--flaeche-tief);border-color:var(--linie-weich);color:#9AA6B4}
 
 /* Q2 · LOHN › KONDITIONEN : « URLAUBSENTGELT » HATTE KEINE REGEL.
    .urlaubsentgelt-wahl war nirgends definiert : die zwei Optionen standen in
