@@ -19,7 +19,7 @@
 //  Eintrag bleibt gemerkt bis zum nächsten Nachsenden.
 //  Je Konto getrennt (`kontoAktuell`). Kein Recht, keine Migration.
 // ============================================================
-import { aufRejeu, ausstehendeSchreibungen, kontoAktuell } from "../storage.js";
+import { aufRejeu, aufSchreiben, ausstehendeSchreibungen, kontoAktuell } from "../storage.js";
 import { mussPruefen, traegtUnterschrift } from "./unterschriftUebernommen.js";
 
 export const NACHGESENDET_NICHT_UEBERNOMMEN_TEXT =
@@ -50,6 +50,7 @@ export function nachpruefenVormerken({ id, u, person = null, kundenModus = null 
   const e = { id: txt(id), u: { zone: txt(u.zone), name: txt(u.name), zeit: txt(u.zeit), ereignisId: txt(u.ereignisId) }, ...(person && person.ohneAkte ? { ohneAkte: true } : {}) };
   const l = liste(MERK).filter((x) => schluessel(x) !== schluessel(e));
   schreiben(MERK, [...l, e]);
+  taktStarten();
   return true;
 }
 
@@ -89,4 +90,29 @@ export async function nachgesendetPruefen(key = DOK, { holen = null } = {}) {
   return { geprueft: offen.length, fehlen };
 }
 
-aufRejeu((key) => (typeof key === "string" && key.endsWith(DOK) ? nachgesendetPruefen(key) : undefined));
+// WANN geprüft wird. Das Nachsenden hat mehrere Wege (Schlüssel-Rejeu mit
+// `aufRejeu`, die Zeilen-Tür bei `schreib_zeile.dokumente` EIN ohne ihn) : die
+// Prüfung hängt an keinem allein. Sie läuft beim Rejeu, bei jeder Schreibung
+// von `state:dokumente`, beim Wieder-online und, solange etwas gemerkt ist, im
+// Takt (`NACHPRUEF_TAKT_MS`). Sie liest nur, wenn die Warteschlange für
+// `state:dokumente` leer ist — sonst wartet sie ; danach ist der Merkzettel leer
+// und der Takt hält an. Kein Lesen ohne gemerkte Unterschrift.
+export const NACHPRUEF_TAKT_MS = 5000;
+let takt = null;
+let laeuft = false;
+const pruefenJetzt = () => {
+  if (laeuft || !liste(MERK).length) { if (!liste(MERK).length) taktHalten(); return undefined; }
+  laeuft = true;
+  return nachgesendetPruefen(DOK).finally(() => { laeuft = false; if (!liste(MERK).length) taktHalten(); });
+};
+function taktStarten() {
+  if (takt || typeof setInterval !== "function") return;
+  takt = setInterval(() => { pruefenJetzt(); }, NACHPRUEF_TAKT_MS);
+  if (takt && typeof takt.unref === "function") takt.unref();
+}
+function taktHalten() { if (takt) { clearInterval(takt); takt = null; } }
+
+aufRejeu((key) => (typeof key === "string" && key.endsWith(DOK) ? pruefenJetzt() : undefined));
+aufSchreiben((key) => { if (typeof key === "string" && key.endsWith(DOK) && liste(MERK).length) setTimeout(pruefenJetzt, 0); });
+try { if (typeof window !== "undefined" && window && typeof window.addEventListener === "function") window.addEventListener("online", () => { pruefenJetzt(); }); } catch { /* ohne Fenster */ }
+if (liste(MERK).length) taktStarten();   // nach dem Neuladen : was vor dem Schließen gemerkt war

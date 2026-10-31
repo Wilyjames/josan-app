@@ -133,13 +133,17 @@ const serverAkte = async (sub) => {
   await G.db.query("select set_config('request.jwt.claims', '', false)");
   return r ? r.ma_id : null;
 };
+/** Nach dem Nachsenden : warten, bis die Nachprüfung gelaufen ist (Merkzettel leer), höchstens 3 Takte. */
+const nachgeprueft = async (D) => { for (let i = 0; i < 60 && D.NP.gemerkteNachpruefungen().length; i++) await new Promise((r) => setTimeout(r, 250)); };
 /** Die Schreibung von state:dokumente scheitert am Netz, solange `aus` gilt. */
 function netz(D) {
   const st = globalThis.window.storage; const echt = {};
   for (const m of ["set", "setTeil", "dokSetzen", "setMitEntfernen"]) if (typeof st[m] === "function") echt[m] = st[m];
   let aus = false;
   for (const m of Object.keys(echt)) st[m] = function (...a) { if (aus && String(a[0]).endsWith(KEY)) return Promise.reject(new TypeError("Failed to fetch")); return echt[m].apply(this, a); };
-  void D;
+  // EIN (`schreib_zeile.dokumente`) : die Zeilen-Tür geht über supabase.rpc — auch sie fällt aus
+  const rpc = D.SB.supabase.rpc;
+  D.SB.supabase.rpc = function (n, a) { if (aus && n === "dokumente_zeilen_setzen") return Promise.reject(new TypeError("Failed to fetch")); return rpc.call(this, n, a); };
   return { an() { aus = false; }, ab() { aus = true; } };
 }
 
@@ -178,7 +182,7 @@ describe("K1-BAU-SIGNATUR · die Unterschrift des MA-Kontos landet am Server, od
     expect(dokuQueue(D.S).length, "die Schreibung wartet").toBe(1);
     expect(D.NP.gemerkteNachpruefungen().map((x) => x.id)).toEqual(["lnw-dora-alt"]);
     n.an();
-    await D.S.ausstandSenden(); await ruhe();
+    await D.S.ausstandSenden(); await ruhe(); await nachgeprueft(D);
     const s = await serverDok("lnw-dora-alt");
     const nein = D.NP.nichtUebernommeneNachgesendet();
     process.stderr.write(`[K1SIG-BAU] ③ amServer=${s.unterschriften.length} queue=${dokuQueue(D.S).length} nichtUebernommen=${JSON.stringify(nein.map((x) => [x.id, x.u.zone]))}\n`);
@@ -198,7 +202,7 @@ describe("K1-BAU-SIGNATUR · die Unterschrift des MA-Kontos landet am Server, od
     const r = await D.A.dokumentAblage.unterschreiben("lnw-dora-neu", gabarit, { zone: "sakra", bild: STRICH, person, einsaetze: EINS() });
     expect(r.refus).toBeUndefined();
     n.an();
-    await D.S.ausstandSenden(); await ruhe();
+    await D.S.ausstandSenden(); await ruhe(); await nachgeprueft(D);
     const s = await serverDok("lnw-dora-neu");
     process.stderr.write(`[K1SIG-BAU] ④ amServer=${s.unterschriften.length} nichtUebernommen=${D.NP.nichtUebernommeneNachgesendet().length} gemerkt=${D.NP.gemerkteNachpruefungen().length}\n`);
     expect(s.unterschriften.map((u) => u.zone)).toEqual(["sakra"]);
