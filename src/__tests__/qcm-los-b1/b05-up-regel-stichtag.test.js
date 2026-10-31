@@ -87,6 +87,11 @@ describe("② Ein geänderter Stichtag wirkt", () => {
     expect(absenzBezahlt(sd, TZ, "up", "2026-10-05")).toBe(false);
     expect(absenzBezahlt(sd, VZ, "up", "2026-12-05")).toBe(false);
   });
+  it("AZK-Ist vor dem Stichtag: auch eine per Grille unbezahlte UP zählt (alte Regel), ab dem Stichtag nicht", () => {
+    const extra = { absenzRegeln: { teilzeit_80: { up: false } } };
+    expect(nw(TZ, "2026-10", extra).azk.ist, "alt: jede UP im Ist").toBe(16);
+    expect(nw(TZ, "2026-11", extra).azk.ist, "neu: unbezahlte UP nicht im Ist").toBe(8);
+  });
   it("Krank und die anderen Kategorien hängen nicht am Stichtag", () => {
     expect(absenzBezahlt({}, TZ, "krank", "2026-10-05")).toBe(false);
     expect(absenzBezahlt({ upRegelAb: "2027-01-01" }, TZ, "krank", "2026-11-05")).toBe(false);
