@@ -62,6 +62,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { neuerMitarbeiterMitSpur as ficheMitSpur } from "../mitarbeiterAnlegen.js";   // K1-BAU-BANK6 : la fabrique de « + Mitarbeiter » depuis M16
 import {
   CODES_LANGUE, PREFIXE_TEMOIN,
   lireSpracheMA, lireSpracheAncienne,
@@ -262,11 +263,28 @@ describe("S21/KONF2 ④ — L6 : le geste de creation est une LIGNE, et il se re
     // ligne a change (hotfix STAMM-NEUE-FICHE-ZWEIMAL) ; le fait, non.
     const iAdd = APP.indexOf("const add=()=>{const m=neuerMitarbeiterMitSpur();");
     expect(iAdd, "le geste demarre bien par un appel direct, sans etape intermediaire").toBeGreaterThan(-1);
-    const finAdd = APP.indexOf("const neuerMitarbeiterMitSpur=()=>{", iAdd);
+    // 31.10.2026 · K1-BAU-BANK6 : la fermeture ne s'ouvre plus par « { »
+    // (M16 : `=()=>ficheMitSpurAnlegen({…})`). La borne de fin reste la MÊME
+    // déclaration ; elle doit être trouvée, sinon le bloc courait jusqu'à la
+    // fin du fichier et lisait les « Speichern » de tous les autres écrans.
+    const finAdd = APP.indexOf("const neuerMitarbeiterMitSpur=()=>", iAdd);
+    expect(finAdd, "la fin du geste est trouvée").toBeGreaterThan(iAdd);
     const blocAdd = APP.slice(iAdd, finAdd);
     expect(blocAdd, "aucune boite ne s'interpose").not.toMatch(/frage\(|Speichern/);
-    expect(APP).toMatch(/const m=\{id:uid\(\),name:"Neuer Mitarbeiter",start:"",tel:"",email:"",funktionen:\[standardFunktion\(\)\]\}/);   // Meldung 10 (30.10) : la fiche neuve naît Helfer
-    expect(APP, "et la creation porte sa premiere borne au Verlauf").toMatch(/aktion:"mitarbeiter_angelegt"/);
+    // 31.10.2026 · K1-BAU-BANK6 (r363.5) — LE LIEU A CHANGÉ, PAS LE FAIT.
+    // Depuis M16 (`fix/m16-kette-wurzel` 5f227f484) la fabrique de la fiche et
+    // sa borne `mitarbeiter_angelegt` vivent dans
+    // modules/verwaltung/mitarbeiterAnlegen.js ; la fermeture d'App.jsx
+    // l'appelle avec sa propre uid, son logEreignis et sa sperre. Le banc
+    // lisait ces deux textes dans App.jsx : il les lit là où ils sont, et il
+    // JOUE la fabrique au lieu de croire un commentaire.
+    expect(APP, "App.jsx importe la fabrique").toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+    expect(APP, "et sa fermeture l'appelle, avec sa uid, sa fonction standard et son journal")
+      .toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
+    const borne = [];
+    const fiche = ficheMitSpur({ sperre: null, uid: () => "neu-1", logEreignis: (z) => { borne.push(z); return Promise.resolve(); } });
+    expect(fiche, "une ligne vide, rien d'autre").toEqual({ id: "neu-1", name: "Neuer Mitarbeiter", start: "", tel: "", email: "", funktionen: ["200 HELFER"] });   // Meldung 10 (30.10) : la fiche neuve naît Helfer
+    expect(borne.map((z) => z.aktion), "et la creation porte sa premiere borne au Verlauf").toEqual(["mitarbeiter_angelegt"]);
   });
 
   it("les deux mesures L5/L6 sont SORTIES du bloc idempotent — sinon elles ne se reprennent jamais", () => {
