@@ -86,7 +86,9 @@ export const WOCHENPLAN_CSS = `
  .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus.today{box-shadow:0 0 0 2px ${C.prim},0 4px 12px rgba(26,39,56,.22)}
 
  /* ① ein Tag im Fokus : kein Quer-Rollen, die Schichten untereinander */
- .wm ${T}{overflow:visible;scroll-snap-type:none;max-height:none!important}
+ /* kein Quer-Rollen ; nur wenn der Kasten offen ist (maxH am Element), rollt
+    der Plan in seiner Höhe — ohne !important, die Höhe bleibt die der App */
+ .wm ${T}{overflow-x:hidden;overflow-y:auto;scroll-snap-type:none}
  .wm ${T} .wm-grid.wm-zeilen.wm-linien{width:auto;min-width:0}
  .wm ${T} .wm-kopfzeile{display:none}
  .wm ${T} .wm-linie{overflow:hidden}
@@ -107,7 +109,7 @@ export const WOCHENPLAN_CSS = `
  .wm ${T} .wm-card{padding:var(--sp-3,12px) var(--sp-3,12px) var(--sp-2,8px) var(--sp-4,16px)}
  .wm ${T} .wm-k1{display:flex;align-items:center;gap:6px;min-height:var(--tap,44px)}
  .wm ${T} .wm-k1 .wm-zeit{font-size:var(--fs-lg);font-weight:800;letter-spacing:-.01em;margin-right:auto}
- .wm ${T} .wm-crew{gap:6px;margin:var(--sp-1,4px) 0 var(--sp-2,8px)}
+ .wm ${T} .wm-crew{gap:6px;margin:var(--sp-1,4px) 0 var(--sp-1,4px);padding-bottom:var(--sp-1,4px)}
  .wm ${T} .wm-crow{align-items:baseline;gap:10px;min-height:24px}
  .wm ${T} .wm-crow .wm-fn{flex:0 0 64px;font-size:var(--fs-xxs);overflow:hidden;text-overflow:ellipsis}
  .wm ${T} .wm-crow b{flex:1 1 auto;min-width:0;font-size:var(--fs-md);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}
