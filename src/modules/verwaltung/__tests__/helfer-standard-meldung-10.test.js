@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { STANDARD_FUNKTION_CODE, standardFunktion, normFunktion, mitStandardFunktion } from "../../../lib/funktionen.js";
 import { einsatzFunktionen } from "../../datencenter/deckungLage.js";
 import { funktionenVon } from "../logic.js";
+import { neueMitarbeiterFiche } from "../mitarbeiterAnlegen.js";
 import { fichenPlanen } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { normSd } from "../../../lib/lohn.js";
 
@@ -45,9 +46,20 @@ describe("Meldung 10 — Helfer ist die Standardfunktion", () => {
   });
 
   it("das Stammdaten-Formular legt eine neue Fiche mit Helfer an", () => {
+    // 31.10.2026 — M16 (`5f227f484`) hat die Anlage aus src/legacy/App.jsx
+    // nach src/modules/verwaltung/mitarbeiterAnlegen.js verlegt ; die Zusage
+    // auf den Quelltext von App.jsx zeigte danach ins Leere (FEHLER 82).
+    // Gemessen wird jetzt die FICHE selbst, wie in der Dispo-Klausel darüber —
+    // das ist genau der Satz der Meldung, und er bricht beim nächsten Umzug
+    // nicht wieder.
+    const neu = neueMitarbeiterFiche({ id: "f82-c1" });
+    expect(neu.funktionen).toEqual([standardFunktion()]);
+    expect(neu.name).toBe("Neuer Mitarbeiter");
+    // und das Formular legt sie über DIESE Tür an (sonst sagt der Satz oben
+    // nichts mehr über das Stammdaten-Formular).
     const src = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-    const zeile = src.split("\n").find((l) => l.includes('name:"Neuer Mitarbeiter"'));
-    expect(zeile).toMatch(/funktionen:\[standardFunktion\(\)\]/);
+    expect(src, "App.jsx ruft die Anlage über das Modul")
+      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
   });
 
   it("bestehende Fichen werden beim Lesen NICHT umgeschrieben", () => {
