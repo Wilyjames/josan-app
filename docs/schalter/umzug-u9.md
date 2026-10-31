@@ -123,3 +123,21 @@ Die KV bleibt durchgehend gültig, denn der Server zieht sie bei jeder Zeilen-Sc
 **Offen und Befund:**
 - Die Ablage beim Seitentod (`vormerkenWeek`, planung.js:1134) und Backup-Restore schreiben weiter die ganze Woche. Das ist das Sicherheitsnetz von heute: Beim nächsten Start übernimmt die Lese-Abgleichung sie in die Tabellen.
 - **Befund, unabhängig von D9.** Die erste gleichzeitige Bearbeitung einer frisch angelegten, noch nie über den Bildschirm normalisierten Woche ergibt `kasten_geaendert` auch für unberührte Kästen. Ursache: `plan_kasten_hash` der neu gepackten Kästen ≠ gespeicherter `inhalt_hash`, der erste Schreiber schreibt alle Kästen neu. Gemessen mit AUS und EIN gleich. Die Bank normalisiert die Woche deshalb einmal vor dem Szenario.
+
+## Vorschlag an K1-U1: kleinste KERN-Ergänzung (falls KERN v2 es nicht kann)
+
+D9 ändert keine KERN-Dateien. Beide Punkte gehen an K1-U1.
+
+**① Zusammengesetzte Kennung** (`dokumentkatalog` id `[version, beobachtetAb]`, `baustellenfotos_papierkorb` id `[baustelleKey, id]`).
+
+*Server.* In `kv_zeilen_setzen` wird der Listen-Vergleich `e ->> 'id' = v_id` ersetzt durch `public.kv4_id(e::jsonb, s -> 'id') = v_id`. `kv4_id` ist bestehender Code aus 20261027010000 und fügt Felder mit « | » zusammen. Dasselbe gilt in `kv_eintrag_text` (Form `liste`: Positionssuche), in `kv_zeilen_rueckfuellen` und in `kv_zeilen_paritaet`. Die Prüfung „id des neuen Eintrags passt nicht“ wird zu `kv4_id(v_nj, s -> 'id') = v_id`.
+
+*Client.* `paareListe` in `lib/kvEintraege.js` nimmt `teil.id` (Zeichenkette oder Liste) und baut die Kennung genauso. Ohne `id` im Spec bleibt alles wie heute.
+
+D9 meldet die beiden Domänen danach mit `"id": [...]` im Spec an. Das ist eine Migration und eine Zeile in `d9.js`.
+
+**② Teilsicht-Schlüssel** (`monatsabschluss`, `buerokonfig`, `bueroabschluss`, Register `app_state_eigen_spec`).
+
+*Client.* `zeileSchreiben` gibt `ZEILE_BLOB` zurück, wenn `eigenGelesen.hat(konto, key)` gilt, also wenn das Konto nur seinen Teil liest. Das ist dieselbe Wache wie im Prototyp `wip/k1-u3-prototyp`. Teilsicht-Konten gehen dann den heutigen Eigen-Weg (`app_state_eigen_schreiben`, der Server mischt). Konten mit voller Sicht schreiben je Zeile.
+
+*Server.* `kv_zeilen_setzen` antwortet `{ok:false, grund:'aus'}`, wenn `app_state_eigen_spec_von(key)` für den Aufrufer eine Teilsicht ergibt. Das ist eine zweite Sicherung, damit kein Konto mit Teilsicht einen vollen Eintrag über `alt` vergleicht.
