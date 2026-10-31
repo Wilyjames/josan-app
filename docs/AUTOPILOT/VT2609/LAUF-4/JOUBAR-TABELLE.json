@@ -7,18 +7,18 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-31T01:36:13.504Z",
- "kopf": "09010e1f657d21d888142f69c83f93a5ff8b4772",
+ "gemessenAm": "2026-10-31T01:51:16.078Z",
+ "kopf": "441615b2435044c1cc9712a7b664d7a1faddbc41",
  "sockel": "71d168f346bc7d7fcc036f99ee8a46e85d37535b",
- "ligneEtat": "4459 des 7457 gestes jouables, 59,8 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
+ "ligneEtat": "4458 des 7457 gestes jouables, 59,8 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
  "synthese": {
-  "text": "jouables 4459/7457 (59,8 %), à blanc 465 de plus (recette à écrire), écartés 1397, fautifs 1601, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "text": "jouables 4458/7457 (59,8 %), à blanc 465 de plus (recette à écrire), écartés 1397, fautifs 1602, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
   "gesamt": 7457,
-  "spielbar": 4459,
+  "spielbar": 4458,
   "prozent": 59.8,
   "nurTrocken": 465,
   "ausgeschlossen": 1397,
-  "fehlerhaft": 1601,
+  "fehlerhaft": 1602,
   "schema": 0,
   "ordnung": 0,
   "tageGesamt": 28,
@@ -30,8 +30,8 @@
    "essai interdit sans ancre": 546,
    "basis fautif": 68,
    "WRONG ACTOR sans basis": 52,
-   "autre": 4,
-   "gabarit sans valeurs": 4
+   "gabarit sans valeurs": 5,
+   "autre": 4
   },
   "topObstacles": [
    {
@@ -73,8 +73,8 @@
    },
    {
     "cause": "gabarit sans valeurs",
-    "jours": 3,
-    "fautifs": 4
+    "jours": 4,
+    "fautifs": 5
    },
    {
     "cause": "autre",
@@ -923,12 +923,14 @@
    },
    "deckung": {
     "gesamt": 836,
-    "spielbar": 833,
+    "spielbar": 832,
     "ausgeschlossen": 3,
-    "fehlerhaft": 0,
+    "fehlerhaft": 1,
     "nurTrocken": 0,
     "schema": 0,
-    "ursachen": {}
+    "ursachen": {
+     "gabarit sans valeurs": 1
+    }
    }
   }
  },
@@ -2128,14 +2130,15 @@
   {
    "tag": "2026-12-15",
    "gesamt": 119,
-   "spielbar": 109,
+   "spielbar": 108,
    "ausgeschlossen": 9,
-   "fehlerhaft": 1,
+   "fehlerhaft": 2,
    "nurTrocken": 1,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 1
+    "aucune recette": 1,
+    "gabarit sans valeurs": 1
    },
    "quellen": {
     "woche3": {
@@ -2169,12 +2172,14 @@
     },
     "deckung": {
      "gesamt": 41,
-     "spielbar": 41,
+     "spielbar": 40,
      "ausgeschlossen": 0,
-     "fehlerhaft": 0,
+     "fehlerhaft": 1,
      "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {}
+     "ursachen": {
+      "gabarit sans valeurs": 1
+     }
     }
    }
   },
