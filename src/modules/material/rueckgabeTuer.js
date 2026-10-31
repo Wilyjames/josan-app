@@ -187,7 +187,7 @@ export function maRueckgabeAnzeige({ rueckgaben = [], ungesendet = new Set(), hi
 export function mitGeparkten(rueckgaben, eintrag) {
   const l = Array.isArray(rueckgaben) ? rueckgaben : [];
   const da = new Set(l.map((r) => r && r.id));
-  const dazu = geparkteRueckgaben(eintrag, { ohneUeberholte: true }).filter((r) => !da.has(r.id));   // L3 : eine neu eingereichte ersetzt die geparkte in der Liste
+  const dazu = geparkteRueckgaben(eintrag).filter((r) => !da.has(r.id));
   return dazu.length ? [...l, ...dazu] : l;
 }
 /** Die Rückgaben ohne die nur geparkten — für Zähler (« in Prüfung ») und die Mengenprüfung beim Einreichen. */
