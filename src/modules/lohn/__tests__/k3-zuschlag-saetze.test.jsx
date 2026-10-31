@@ -167,6 +167,34 @@ describe("⑦ Recht : ohne Recht kein Schirm, die Tür schreibt nichts", () => {
     expect(mit).toContain("zs-uebernehmen");
     expect(mit).not.toContain("zs-nur-lesen");
   });
+  // ------------------------------------------------------------
+  //  AUFLAGE W (#43 6535717055 §1) — DER GRUND HÄNGT AN « GRAU ».
+  //
+  //  S38 prüfte die Richtung des `title` nicht, und auch nicht, dass er
+  //  überhaupt da ist : beide Mutationen des Prüfers (Bedingung umgedreht,
+  //  `title` ganz weg) blieben grün. Diese Zusicherung hält beides.
+  //
+  //  Gerendert wird serverseitig — die Hausform dieser Bänke, es gibt kein
+  //  jsdom. Der erste Render hat noch keine Auswahl, und das ist genau der
+  //  Fall, in dem der Grund stehen MUSS. Die andere Hälfte (mit Auswahl ist
+  //  der `title` leer) ist ohne Klick nicht zu rendern; sie wird deshalb an
+  //  der QUELLE gehalten, mit derselben Technik, die diese Bank schon für
+  //  die `fieldset`-Abschnitte benutzt : `disabled` und `title` hängen am
+  //  gleichen Ausdruck, und der Gegenfall ist leer.
+  // ------------------------------------------------------------
+  it("der Übernehmen-Knopf nennt seinen Grund genau dann, wenn er grau ist", () => {
+    const mit = renderToStaticMarkup(createElement(ZuschlagSaetze,
+      { sd: SD, setStammdaten: () => {}, drole: "lohn", geschlossen: [] }));
+    const knopf = /<button[^>]*data-testid="zs-uebernehmen"[^>]*>/.exec(mit);
+    expect(knopf).not.toBeNull();
+    // OHNE Auswahl : grau, und der Satz steht daneben.
+    expect(knopf[0]).toContain("disabled");
+    expect(knopf[0]).toContain('title="Zuerst eine Zuschlagsart wählen"');
+    // MIT Auswahl : leer. Derselbe Ausdruck trägt beides.
+    const q = readFileSync(path.join(process.cwd(), "src/modules/lohn/components/ZuschlagSaetze.jsx"), "utf8");
+    expect(q).toMatch(/disabled=\{!gewaehlt\}\s+title=\{!gewaehlt \? tt\("Zuerst eine Zuschlagsart wählen"\) : ""\}/);
+  });
+
   it("die alten Abschnitte : ohne Recht in einem fieldset disabled, nie ausgeblendet (App.jsx, KonditionenTab)", () => {
     const lb = readFileSync(path.join(process.cwd(), "src/modules/lohn/components/LohnBereich.jsx"), "utf8");
     const app = readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
