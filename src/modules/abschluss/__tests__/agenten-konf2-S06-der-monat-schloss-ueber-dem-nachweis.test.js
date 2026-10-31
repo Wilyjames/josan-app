@@ -266,6 +266,14 @@ describe("KONF2 · S06 ⑤ la source : une seule définition, et le lecteur qui 
     expect(LOHN_CODE, "l'import de la porte").toMatch(/import \{ allEinsaetze, blockDays \} from "\.\.\/\.\.\/\.\.\/lib\/woche\.js"/);
     expect(MATRIX_CODE, "`FUNKTIONEN` vient de la MEME porte, dans la matrice")
       .toMatch(/import \{ FUNKTIONEN \} from "\.\.\/\.\.\/\.\.\/lib\/woche\.js"/);
+    // 31.10.2026 (auflage A1 du verificateur) — NOMMER LA PORTE NE SUFFIT PAS.
+    // L'import pouvait rester intact et la matrice se donner quand meme sa
+    // propre `const FUNKTIONEN`, qui OMBRE la porte : le banc restait vert.
+    // On reprend donc la forme que la clause `lnOffen` tient deja plus haut
+    // dans ce fichier (« une seule définition ») : la seule definition de
+    // `FUNKTIONEN` est celle qui vient de `lib/woche.js`, aucune dans le corps.
+    expect((MATRIX_CODE.match(/(?:const|let|var|function)\s+FUNKTIONEN\b/g) || []),
+      "eine eigene Definition von FUNKTIONEN überschattet die Pforte").toHaveLength(0);
     expect(LOHN_CODE).toMatch(/const nachweisTage = useMemo\(/);
     expect(LOHN_CODE).toMatch(/blockDays\(w\)/);
     expect(LOHN_CODE, "n°116 : le jour annulé reste dehors")
