@@ -11,7 +11,7 @@
 -- WAS. lohnsaetze_zeile_setzen(p_liste, p_aenderungen, p_entfernen) —
 -- SÄTZE UND ZEILE IN EINER TRANSAKTION, SECURITY INVOKER :
 --   ① lohnsatz_schreiben(p_liste), unverändert (seine Rechte, sein CAS je Satz,
---      geaendert_von). Meldet es satz_geaendert (40001, seit cpu_2110 PT409), wird NUR dieser
+--      geaendert_von). Meldet es satz_geaendert (seit cpu_2110 PT409), wird NUR dieser
 --      Schritt zurückgenommen : die Tabelle hinkt dem KV (der KV ist die
 --      Wahrheit, CAS je Person unten) ; der Spiegel trg_95 (kvs_lohnsaetze)
 --      zieht die geänderten Sätze im selben Statement aus dem KV nach — wie
@@ -45,7 +45,7 @@ begin
     if p_liste is not null and jsonb_typeof(p_liste) = 'array' and jsonb_array_length(p_liste) > 0 then
       begin
         perform public.lohnsatz_schreiben(p_liste);
-      exception when sqlstate '40001' or sqlstate 'PT409' then
+      exception when sqlstate 'PT409' then   -- nur die Kollision (cpu_2110) ; ein echter Serialisierungsfehler geht durch
         v_lag := true;   -- ① die Tabelle hinkt dem KV : der Spiegel zieht unten im selben Statement nach
       end;
     end if;

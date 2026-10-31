@@ -5228,7 +5228,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:386",
-      "lacune": "la clef se calcule à l'appel (praesenzKey) : la requête ne se construit pas sans la valeur du geste"
+      "lacune": "la clef se calcule à l'appel (lebend) : la requête ne se construit pas sans la valeur du geste"
      },
      {
       "was": "état final",
@@ -5265,7 +5265,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
-      "lacune": "la clef se calcule à l'appel (praesenzKey) : la requête ne se construit pas sans la valeur du geste"
+      "lacune": "la clef se calcule à l'appel (lebend) : la requête ne se construit pas sans la valeur du geste"
      },
      "endzustand": "plan:praesenz:23.11-29.11.26 porte les deux pastilles (deux onglets, deux sessions sz-…) : la seconde, rejouée sur l'état frais, garde la première, rien n'est perdu"
     }
@@ -5540,7 +5540,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:386",
-      "lacune": "la clef se calcule à l'appel (praesenzKey) : la requête ne se construit pas sans la valeur du geste"
+      "lacune": "la clef se calcule à l'appel (rest) : la requête ne se construit pas sans la valeur du geste"
      },
      {
       "was": "état final",
@@ -5577,7 +5577,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
-      "lacune": "la clef se calcule à l'appel (praesenzKey) : la requête ne se construit pas sans la valeur du geste"
+      "lacune": "la clef se calcule à l'appel (rest) : la requête ne se construit pas sans la valeur du geste"
      },
      "endzustand": "les pastilles des deux sessions (deux onglets) sont parties de plan:praesenz:23.11-29.11.26 : la seconde, rejouée sur l'état frais, retire la sienne et laisse celle des autres"
     }
