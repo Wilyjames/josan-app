@@ -149,7 +149,7 @@ export const WOCHENPLAN_CSS = `
     Breite (min-width:max-content statt ellipsis), die Gesten rücken in die
     zweite Zeile und bleiben 44 × 44 px. Die Karte wächst dabei in der Höhe :
     am Telefon ist die Zelle ohnehin höhen-offen (height:auto). */
- .wm ${WO} .wm-linien .wm-k1{flex-wrap:wrap;row-gap:var(--sp-1,4px)}
+ .wm ${WO} .wm-linien .wm-k1{gap:4px;flex-wrap:wrap;row-gap:var(--sp-1,4px)}
  .wm ${WO} .wm-linien .wm-k1 .wm-zeit{min-width:max-content;overflow:visible;text-overflow:clip}
  /* Damit die zweite Zeile nichts verdrängt : die Karte gibt ihre feste Höhe
     (height:100%) auf und streckt sich nur noch über die Zelle (align-items:
