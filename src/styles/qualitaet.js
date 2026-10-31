@@ -164,11 +164,13 @@ export const QUALITAET_CSS = `
 /* Q14 · BAUSTELLEN-ADRESSEN ALS KARTEN (O4) : die gemeinsame Grammatik
    .tbl-karten + data-lbl (styles.js) ; hier das Etikett über dem Feld, der
    Kartentitel über die ganze Breite (die klebende erste Spalte hatte
-   max-width:45vw) und die Zahl der Einsätze linksbündig unter ihrem Etikett. */
+   max-width:45vw) und die Zahl der Einsätze linksbündig unter ihrem Etikett.
+   Als Karte kein Zebra (jede zweite Karte war grau hinterlegt). */
 @media(max-width:620px){
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten td[data-lbl]{display:block}
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten td[data-lbl]:before{display:block;margin-bottom:var(--sp-1)}
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten td.b:first-child{max-width:none}
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten tbody td.r{text-align:left}
+ [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten tbody tr:nth-child(2n) td{background:transparent}
 }
 `;
