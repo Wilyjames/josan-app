@@ -1469,9 +1469,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:841)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:874)",
    "tor": "fahrgemeinschaftenRepository.aendern",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:841",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:874",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "patch": {
@@ -1560,7 +1560,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1568,7 +1568,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:862",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:895",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1578,21 +1578,21 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:843",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:876",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même patch laisse l'état final identique, mais la porte ne reconnaît pas la répétition : chaque appel ajoute une ligne geaendert et une volée d'avis",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:819"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:852"
     },
     {
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:869",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:902",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "geaendert",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:858"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:891"
     },
     {
      "porte": "fahrgemeinschaftenRepository.aendern",
@@ -1655,9 +1655,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:841)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:874)",
    "tor": "fahrgemeinschaftenRepository.aendern",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:841",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:874",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "patch": {
@@ -1695,7 +1695,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -1745,9 +1745,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:841)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:874)",
    "tor": "fahrgemeinschaftenRepository.aendern",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:841",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:874",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30}",
     "patch": {
@@ -1795,7 +1795,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:868",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:901",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -1841,9 +1841,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1153)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1186)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1153",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1186",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30}",
     "status": "Problem",
@@ -1906,9 +1906,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1153)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1186)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1153",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1186",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)}",
     "status": "Problem",
@@ -1968,7 +1968,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1976,7 +1976,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1158",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1191",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1986,21 +1986,21 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1157",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1190",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même statut, la porte repose la même valeur : l'état final ne change pas, mais chaque répétition ajoute une ligne de Verlauf",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1162"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1195"
     },
     {
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1175",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1208",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "status_gesetzt",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1164"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1197"
     },
     {
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
@@ -2050,9 +2050,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1153)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1186)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1153",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1186",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)}",
     "status": "Problem",
@@ -2088,7 +2088,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -2138,9 +2138,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1153)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1186)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1153",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1186",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30}",
     "status": "Beendet",
@@ -2187,7 +2187,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1174",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1207",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -15603,9 +15603,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:810)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:843)",
    "tor": "fahrgemeinschaftenRepository.ablehnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:810",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:843",
    "eingabe": {
     "daten": {
      "id": "fgv:2026-11-30:vt2609-b03-karlsruhe:m11",
@@ -15665,7 +15665,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -15714,9 +15714,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:962)",
    "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:929",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:962",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}",
     "grund": "LAUF 4, essai : le refus était une erreur, les deux personnes sont d'accord",
@@ -15751,7 +15751,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -15799,9 +15799,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:841)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:874)",
    "tor": "fahrgemeinschaftenRepository.aendern",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:841",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:874",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "patch": {
@@ -15839,7 +15839,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -15887,9 +15887,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1396)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1429)",
    "tor": "fahrgemeinschaftenRepository.aktualitaetPruefen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1396",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1429",
    "eingabe": {
     "daten": {
      "datum": "2026-11-26",
@@ -15938,7 +15938,7 @@
      "porte": "fahrgemeinschaftenRepository.aktualitaetPruefen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -15983,9 +15983,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigen (src/modules/fahrgemeinschaft/repository.js:745)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigen (src/modules/fahrgemeinschaft/repository.js:778)",
    "tor": "fahrgemeinschaftenRepository.bestaetigen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:745",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:778",
    "eingabe": {
     "daten": {
      "id": "fgv:2026-11-26:vt2609-b01-frankfurt:m03",
@@ -16048,7 +16048,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16097,9 +16097,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:899)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:932)",
    "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:899",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:932",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "grund": "LAUF 4, essai : confirmation posée sur le mauvais jour",
@@ -16134,7 +16134,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16182,9 +16182,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.durchgefuehrtSetzen (src/modules/fahrgemeinschaft/repository.js:1183)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.durchgefuehrtSetzen (src/modules/fahrgemeinschaft/repository.js:1216)",
    "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1183",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1216",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)}",
     "ja": true,
@@ -16220,7 +16220,7 @@
      "porte": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16268,9 +16268,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1208)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1241)",
    "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1208",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1241",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
@@ -16308,7 +16308,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16356,9 +16356,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1253)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1286)",
    "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1253",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1286",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15), m07 a dit « Ich komme »}",
     "person": {
@@ -16397,7 +16397,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16445,9 +16445,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1086)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1119)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1086",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1119",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -16475,7 +16475,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16523,9 +16523,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1123)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1156)",
    "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1123",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1156",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -16552,7 +16552,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16600,9 +16600,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1292)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1325)",
    "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1292",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1325",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
@@ -16641,7 +16641,7 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -16689,9 +16689,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1153)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1186)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1153",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1186",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)}",
     "status": "Problem",
@@ -16727,7 +16727,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -17446,9 +17446,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1570)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1603)",
    "tor": "fgProblemRepository.geklaert",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1570",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1603",
    "eingabe": {
     "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Nils Broder",
@@ -17483,7 +17483,7 @@
      "porte": "fgProblemRepository.geklaert",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1623",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1656",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -17532,9 +17532,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1546)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1579)",
    "tor": "fgProblemRepository.melden",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1546",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1579",
    "eingabe": {
     "fgId": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}",
     "typ": "sonstiges",
@@ -17570,7 +17570,7 @@
      "porte": "fgProblemRepository.melden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1623",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1656",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -17619,9 +17619,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1599)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1632)",
    "tor": "fgProblemRepository.wiederOeffnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1599",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1632",
    "eingabe": {
     "id": "{id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "grund": "Le problème est revenu : Burak Şahin attend toujours au Treffpunkt",
@@ -17656,7 +17656,7 @@
      "porte": "fgProblemRepository.wiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1623",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1656",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -17704,9 +17704,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1485)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1518)",
    "tor": "fgRegelnRepository.setzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1485",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1518",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 45,
@@ -17750,7 +17750,7 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1509",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1542",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -17798,9 +17798,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgVorschlagRepository.entfernen (src/modules/fahrgemeinschaft/repository.js:712)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgVorschlagRepository.entfernen (src/modules/fahrgemeinschaft/repository.js:743)",
    "tor": "fgVorschlagRepository.entfernen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:712",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:743",
    "eingabe": {
     "id": "fgv:2026-11-26:vt2609-b02-mannheim:m09",
     "akteur": "Nils Broder",
@@ -17828,7 +17828,7 @@
      "porte": "fgVorschlagRepository.entfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:727",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:760",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -17871,9 +17871,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgVorschlagRepository.speichern (src/modules/fahrgemeinschaft/repository.js:669)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgVorschlagRepository.speichern (src/modules/fahrgemeinschaft/repository.js:699)",
    "tor": "fgVorschlagRepository.speichern",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:669",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:699",
    "eingabe": {
     "datum": "2026-11-26",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -17936,7 +17936,7 @@
      "porte": "fgVorschlagRepository.speichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:727",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:760",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -28337,9 +28337,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:810)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:843)",
    "tor": "fahrgemeinschaftenRepository.ablehnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:810",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:843",
    "eingabe": {
     "daten": {
      "id": "fgv:2026-11-30:vt2609-b03-karlsruhe:m11",
@@ -28372,7 +28372,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Ablehnung ist Pflicht.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:811"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:844"
    },
    "lesen": [
     {
@@ -28390,11 +28390,11 @@
      "porte": "fahrgemeinschaftenRepository.ablehnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:811",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:844",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Ablehnung ist Pflicht.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:811"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:844"
     }
    ],
    "deckt": [
@@ -28429,9 +28429,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:810)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:843)",
    "tor": "fahrgemeinschaftenRepository.ablehnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:810",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:843",
    "eingabe": {
     "daten": {
      "id": "fgv:2026-11-30:vt2609-b03-karlsruhe:m11",
@@ -28491,7 +28491,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -28542,9 +28542,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:810)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:843)",
    "tor": "fahrgemeinschaftenRepository.ablehnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:810",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:843",
    "eingabe": {
     "daten": {
      "id": "fgv:2026-11-30:vt2609-b04-saarbrücken:m13",
@@ -28614,7 +28614,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:822",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:855",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -28661,9 +28661,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:899)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:932)",
    "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:899",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:932",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "grund": "",
@@ -28680,7 +28680,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — eine Bestätigung wird nie stumm zurückgenommen.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:900"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:933"
    },
    "lesen": [
     {
@@ -28698,11 +28698,11 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:900",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:933",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — eine Bestätigung wird nie stumm zurückgenommen.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:900"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:933"
     }
    ],
    "deckt": [
@@ -28736,9 +28736,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:899)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:932)",
    "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:899",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:932",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "grund": "LAUF 4, essai : confirmation posée sur le mauvais jour",
@@ -28773,7 +28773,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -28823,9 +28823,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:899)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:932)",
    "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:899",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:932",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30}",
     "grund": "second onglet, même retrait",
@@ -28837,7 +28837,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur eine bestätigte Fahrgemeinschaft kann zurückgenommen werden (Status: {status}).",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:905",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:938",
     "werte": [
      {
       "was": "collision du magasin",
@@ -28873,11 +28873,11 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:910",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:943",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine bestätigte Fahrgemeinschaft kann zurückgenommen werden (Status: {status}).",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:905",
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:938",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
@@ -35436,9 +35436,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:962)",
    "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:929",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:962",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}",
     "grund": "",
@@ -35455,7 +35455,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — eine Ablehnung wird nie stumm gelöscht.",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:930"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:963"
    },
    "lesen": [
     {
@@ -35473,11 +35473,11 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:930",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:963",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — eine Ablehnung wird nie stumm gelöscht.",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:930"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:963"
     }
    ],
    "deckt": [
@@ -35511,9 +35511,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:962)",
    "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:929",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:962",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}",
     "grund": "LAUF 4, essai : le refus était une erreur, les deux personnes sont d'accord",
@@ -35548,7 +35548,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -35598,9 +35598,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:962)",
    "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:929",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:962",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30}",
     "grund": "second onglet, même levée de refus",
@@ -35612,7 +35612,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Fahrgemeinschaft ist nicht abgelehnt (Status: {status}).",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:935",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:968",
     "werte": [
      {
       "was": "collision du magasin",
@@ -35648,11 +35648,11 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:942",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:975",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Fahrgemeinschaft ist nicht abgelehnt (Status: {status}).",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:935",
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:968",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
@@ -36659,9 +36659,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:841)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:874)",
    "tor": "fahrgemeinschaftenRepository.aendern",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:841",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:874",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "patch": {
@@ -36750,9 +36750,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1153)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1186)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1153",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1186",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)}",
     "status": "Problem",

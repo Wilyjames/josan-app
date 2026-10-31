@@ -351,9 +351,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:617)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:618)",
    "tor": "rueckRepository.erfassen",
-   "torOrt": "src/modules/bestaetigung/repository.js:617",
+   "torOrt": "src/modules/bestaetigung/repository.js:618",
    "eingabe": {
     "rueck": {
      "id": "wr-vt2609-k4-erfassen-1",
@@ -407,7 +407,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:620",
+     "zeile": "src/modules/bestaetigung/repository.js:621",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -445,9 +445,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:617)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:618)",
    "tor": "rueckRepository.erfassen",
-   "torOrt": "src/modules/bestaetigung/repository.js:617",
+   "torOrt": "src/modules/bestaetigung/repository.js:618",
    "eingabe": {
     "rueck": {
      "id": "wr-vt2609-k4-erfassen-1",
@@ -524,7 +524,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -532,7 +532,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:633",
+     "zeile": "src/modules/bestaetigung/repository.js:634",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -542,7 +542,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:632",
+     "zeile": "src/modules/bestaetigung/repository.js:633",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même retour (même id) rend celui qui est rangé, sans seconde entrée ni seconde ligne de Verlauf",
@@ -552,7 +552,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:664",
+     "zeile": "src/modules/bestaetigung/repository.js:665",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "whatsapp_rueckmeldung_erfasst",
@@ -606,9 +606,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:617)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:618)",
    "tor": "rueckRepository.erfassen",
-   "torOrt": "src/modules/bestaetigung/repository.js:617",
+   "torOrt": "src/modules/bestaetigung/repository.js:618",
    "eingabe": {
     "rueck": {
      "id": "wr-vt2609-k4-erfassen-1",
@@ -661,7 +661,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -711,9 +711,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:617)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:618)",
    "tor": "rueckRepository.erfassen",
-   "torOrt": "src/modules/bestaetigung/repository.js:617",
+   "torOrt": "src/modules/bestaetigung/repository.js:618",
    "eingabe": {
     "rueck": {
      "id": "wr-vt2609-k4-erfassen-2",
@@ -777,7 +777,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:650",
+     "zeile": "src/modules/bestaetigung/repository.js:651",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -823,9 +823,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:692)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:693)",
    "tor": "rueckRepository.erinnern",
-   "torOrt": "src/modules/bestaetigung/repository.js:692",
+   "torOrt": "src/modules/bestaetigung/repository.js:693",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "namen": [
@@ -889,7 +889,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -897,7 +897,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:708",
+     "zeile": "src/modules/bestaetigung/repository.js:709",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -907,7 +907,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:698",
+     "zeile": "src/modules/bestaetigung/repository.js:699",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "deux relances du même instant comptent pour un seul cran : le second appel saute les hommes déjà marqués à cet horodatage et n'écrit rien",
@@ -917,7 +917,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:717",
+     "zeile": "src/modules/bestaetigung/repository.js:718",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigung_erinnert",
@@ -989,9 +989,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:692)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:693)",
    "tor": "rueckRepository.erinnern",
-   "torOrt": "src/modules/bestaetigung/repository.js:692",
+   "torOrt": "src/modules/bestaetigung/repository.js:693",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "namen": [
@@ -1029,7 +1029,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -1080,9 +1080,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:692)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:693)",
    "tor": "rueckRepository.erinnern",
-   "torOrt": "src/modules/bestaetigung/repository.js:692",
+   "torOrt": "src/modules/bestaetigung/repository.js:693",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "namen": [
@@ -1130,7 +1130,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:716",
+     "zeile": "src/modules/bestaetigung/repository.js:717",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -1177,9 +1177,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:866)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:867)",
    "tor": "rueckRepository.fallErledigt",
-   "torOrt": "src/modules/bestaetigung/repository.js:866",
+   "torOrt": "src/modules/bestaetigung/repository.js:867",
    "eingabe": {
     "id": "pf-vt2609-k4-01",
     "entschiedenVon": "Marek Wolf",
@@ -1238,7 +1238,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1246,7 +1246,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:876",
+     "zeile": "src/modules/bestaetigung/repository.js:877",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1256,7 +1256,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:869",
+     "zeile": "src/modules/bestaetigung/repository.js:870",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "un cas déjà entschieden n'est pas retranché : la porte rend le cas tel quel, sans changer entschieden_von ni entschieden_am",
@@ -1266,7 +1266,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:881",
+     "zeile": "src/modules/bestaetigung/repository.js:882",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "planungs_fall_entschieden",
@@ -1327,9 +1327,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:866)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:867)",
    "tor": "rueckRepository.fallErledigt",
-   "torOrt": "src/modules/bestaetigung/repository.js:866",
+   "torOrt": "src/modules/bestaetigung/repository.js:867",
    "eingabe": {
     "id": "pf-vt2609-k4-01",
     "entschiedenVon": "Sabine Krug",
@@ -1363,7 +1363,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -1413,9 +1413,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:866)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:867)",
    "tor": "rueckRepository.fallErledigt",
-   "torOrt": "src/modules/bestaetigung/repository.js:866",
+   "torOrt": "src/modules/bestaetigung/repository.js:867",
    "eingabe": {
     "id": "pf-vt2609-k4-01",
     "entschiedenVon": "Bettina Rau",
@@ -1460,7 +1460,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:877",
+     "zeile": "src/modules/bestaetigung/repository.js:878",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -1506,9 +1506,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:765)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:766)",
    "tor": "rueckRepository.validieren",
-   "torOrt": "src/modules/bestaetigung/repository.js:765",
+   "torOrt": "src/modules/bestaetigung/repository.js:766",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -1539,7 +1539,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:775",
+     "zeile": "src/modules/bestaetigung/repository.js:776",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -1577,9 +1577,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:765)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:766)",
    "tor": "rueckRepository.validieren",
-   "torOrt": "src/modules/bestaetigung/repository.js:765",
+   "torOrt": "src/modules/bestaetigung/repository.js:766",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -1633,7 +1633,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1641,7 +1641,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:768",
+     "zeile": "src/modules/bestaetigung/repository.js:769",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1651,7 +1651,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:767",
+     "zeile": "src/modules/bestaetigung/repository.js:768",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte ne trouve plus de retour à l'état offen avec cet id et rend null : aucune seconde application, aucune seconde ligne de Verlauf",
@@ -1661,7 +1661,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:801",
+     "zeile": "src/modules/bestaetigung/repository.js:802",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "whatsapp_rueckmeldung_validiert",
@@ -1715,9 +1715,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:765)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:766)",
    "tor": "rueckRepository.validieren",
-   "torOrt": "src/modules/bestaetigung/repository.js:765",
+   "torOrt": "src/modules/bestaetigung/repository.js:766",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -1747,7 +1747,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -1797,9 +1797,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:765)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:766)",
    "tor": "rueckRepository.validieren",
-   "torOrt": "src/modules/bestaetigung/repository.js:765",
+   "torOrt": "src/modules/bestaetigung/repository.js:766",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -1848,7 +1848,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:792",
+     "zeile": "src/modules/bestaetigung/repository.js:793",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -4017,9 +4017,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1086)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1119)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1086",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1119",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -4082,9 +4082,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1086)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1119)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1086",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1119",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -4132,7 +4132,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4140,7 +4140,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1095",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1128",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4150,17 +4150,17 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1104",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1137",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrer_entfallen",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1055"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1088"
     },
     {
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1110",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1143",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -4215,9 +4215,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1086)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1119)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1086",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1119",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -4245,7 +4245,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -4295,9 +4295,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1086)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1119)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1086",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1119",
    "eingabe": {
     "maId": "m09",
     "datum": "2026-11-29",
@@ -4344,7 +4344,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1098",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1131",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -5821,9 +5821,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1485)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1518)",
    "tor": "fgRegelnRepository.setzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1485",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1518",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 45,
@@ -5888,7 +5888,7 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1509",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1542",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5896,7 +5896,7 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1499",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1532",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5906,11 +5906,11 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1501",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1534",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "regeln_geaendert",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1480"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1513"
     },
     {
      "porte": "fgRegelnRepository.setzen",
@@ -5976,9 +5976,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1485)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1518)",
    "tor": "fgRegelnRepository.setzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1485",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1518",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 45,
@@ -6022,7 +6022,7 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1509",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1542",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -6072,9 +6072,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1485)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1518)",
    "tor": "fgRegelnRepository.setzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1485",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1518",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 60,
@@ -6129,7 +6129,7 @@
      "porte": "fgRegelnRepository.setzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1500",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1533",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -20667,9 +20667,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.antwort (src/modules/bestaetigung/repository.js:336)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.antwort (src/modules/bestaetigung/repository.js:337)",
    "tor": "bestaetigungRepository.antwort",
-   "torOrt": "src/modules/bestaetigung/repository.js:336",
+   "torOrt": "src/modules/bestaetigung/repository.js:337",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Camille Perrin",
@@ -20733,7 +20733,7 @@
      "porte": "bestaetigungRepository.antwort",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:588",
+     "zeile": "src/modules/bestaetigung/repository.js:589",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -20783,9 +20783,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:471)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:472)",
    "tor": "bestaetigungRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/bestaetigung/repository.js:471",
+   "torOrt": "src/modules/bestaetigung/repository.js:472",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "abBi": 3,
@@ -20819,7 +20819,7 @@
      "porte": "bestaetigungRepository.bloeckeVerschieben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:588",
+     "zeile": "src/modules/bestaetigung/repository.js:589",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -20867,9 +20867,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.wocheBestaetigen (src/modules/bestaetigung/repository.js:374)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.wocheBestaetigen (src/modules/bestaetigung/repository.js:375)",
    "tor": "bestaetigungRepository.wocheBestaetigen",
-   "torOrt": "src/modules/bestaetigung/repository.js:374",
+   "torOrt": "src/modules/bestaetigung/repository.js:375",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Lukas Brandt",
@@ -20946,7 +20946,7 @@
      "porte": "bestaetigungRepository.wocheBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:588",
+     "zeile": "src/modules/bestaetigung/repository.js:589",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -20994,9 +20994,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:556)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:557)",
    "tor": "bestaetigungRepository.zeileEntfernt",
-   "torOrt": "src/modules/bestaetigung/repository.js:556",
+   "torOrt": "src/modules/bestaetigung/repository.js:557",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 2,
@@ -21032,7 +21032,7 @@
      "porte": "bestaetigungRepository.zeileEntfernt",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:588",
+     "zeile": "src/modules/bestaetigung/repository.js:589",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -21077,9 +21077,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:415)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:416)",
    "tor": "bestaetigungRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:415",
+   "torOrt": "src/modules/bestaetigung/repository.js:416",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Lukas Brandt",
@@ -21114,7 +21114,7 @@
      "porte": "bestaetigungRepository.zuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:588",
+     "zeile": "src/modules/bestaetigung/repository.js:589",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -21162,9 +21162,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:896)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:897)",
    "tor": "rueckRepository.abwesenheitAbgleichen",
-   "torOrt": "src/modules/bestaetigung/repository.js:896",
+   "torOrt": "src/modules/bestaetigung/repository.js:897",
    "eingabe": {
     "week": {
      "tag": "23.11-29.11.26",
@@ -21193,7 +21193,7 @@
      "porte": "rueckRepository.abwesenheitAbgleichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -21232,9 +21232,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:617)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:618)",
    "tor": "rueckRepository.erfassen",
-   "torOrt": "src/modules/bestaetigung/repository.js:617",
+   "torOrt": "src/modules/bestaetigung/repository.js:618",
    "eingabe": {
     "rueck": {
      "id": "wr-vt2609-k4-erfassen-1",
@@ -21287,7 +21287,7 @@
      "porte": "rueckRepository.erfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -21335,9 +21335,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:692)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:693)",
    "tor": "rueckRepository.erinnern",
-   "torOrt": "src/modules/bestaetigung/repository.js:692",
+   "torOrt": "src/modules/bestaetigung/repository.js:693",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "namen": [
@@ -21375,7 +21375,7 @@
      "porte": "rueckRepository.erinnern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -21424,9 +21424,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:866)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:867)",
    "tor": "rueckRepository.fallErledigt",
-   "torOrt": "src/modules/bestaetigung/repository.js:866",
+   "torOrt": "src/modules/bestaetigung/repository.js:867",
    "eingabe": {
     "id": "pf-vt2609-k4-01",
     "entschiedenVon": "Marek Wolf",
@@ -21460,7 +21460,7 @@
      "porte": "rueckRepository.fallErledigt",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -21508,9 +21508,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:765)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:766)",
    "tor": "rueckRepository.validieren",
-   "torOrt": "src/modules/bestaetigung/repository.js:765",
+   "torOrt": "src/modules/bestaetigung/repository.js:766",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -21540,7 +21540,7 @@
      "porte": "rueckRepository.validieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -21588,9 +21588,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:838)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:839)",
    "tor": "rueckRepository.verwerfen",
-   "torOrt": "src/modules/bestaetigung/repository.js:838",
+   "torOrt": "src/modules/bestaetigung/repository.js:839",
    "eingabe": {
     "id": "wr-vt2609-k4-verwerfen-1",
     "entschiedenVon": "Marek Wolf",
@@ -21625,7 +21625,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -21673,9 +21673,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:729)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:730)",
    "tor": "rueckRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:729",
+   "torOrt": "src/modules/bestaetigung/repository.js:730",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -21706,7 +21706,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -23966,9 +23966,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1348)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1381)",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1348",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1381",
    "eingabe": {
     "tag": "{tag de la semaine du 2026-11-29}",
     "week": "{semaine dépliée avec la Schicht VT2609-B06 du 29.11 en statut Storniert}",
@@ -24634,9 +24634,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:838)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:839)",
    "tor": "rueckRepository.verwerfen",
-   "torOrt": "src/modules/bestaetigung/repository.js:838",
+   "torOrt": "src/modules/bestaetigung/repository.js:839",
    "eingabe": {
     "id": "wr-vt2609-k4-verwerfen-3",
     "entschiedenVon": "Marek Wolf",
@@ -24698,9 +24698,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:838)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:839)",
    "tor": "rueckRepository.verwerfen",
-   "torOrt": "src/modules/bestaetigung/repository.js:838",
+   "torOrt": "src/modules/bestaetigung/repository.js:839",
    "eingabe": {
     "id": "wr-vt2609-k4-verwerfen-1",
     "entschiedenVon": "Marek Wolf",
@@ -24756,7 +24756,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -24764,7 +24764,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:840",
+     "zeile": "src/modules/bestaetigung/repository.js:841",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte ne trouve plus de retour offen avec cet id et rend null : aucune seconde écriture de la file, aucune seconde ligne de Verlauf",
@@ -24774,7 +24774,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:853",
+     "zeile": "src/modules/bestaetigung/repository.js:854",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "whatsapp_rueckmeldung_verworfen",
@@ -24863,9 +24863,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:838)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:839)",
    "tor": "rueckRepository.verwerfen",
-   "torOrt": "src/modules/bestaetigung/repository.js:838",
+   "torOrt": "src/modules/bestaetigung/repository.js:839",
    "eingabe": {
     "id": "wr-vt2609-k4-verwerfen-1",
     "entschiedenVon": "Sabine Krug",
@@ -24900,7 +24900,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -24950,9 +24950,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:838)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:839)",
    "tor": "rueckRepository.verwerfen",
-   "torOrt": "src/modules/bestaetigung/repository.js:838",
+   "torOrt": "src/modules/bestaetigung/repository.js:839",
    "eingabe": {
     "id": "wr-vt2609-k4-verwerfen-1",
     "entschiedenVon": "Bettina Rau",
@@ -24998,7 +24998,7 @@
      "porte": "rueckRepository.verwerfen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:848",
+     "zeile": "src/modules/bestaetigung/repository.js:849",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -25044,9 +25044,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:729)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:730)",
    "tor": "rueckRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:729",
+   "torOrt": "src/modules/bestaetigung/repository.js:730",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -25078,7 +25078,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:734",
+     "zeile": "src/modules/bestaetigung/repository.js:735",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -25110,9 +25110,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:729)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:730)",
    "tor": "rueckRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:729",
+   "torOrt": "src/modules/bestaetigung/repository.js:730",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -25168,7 +25168,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -25176,7 +25176,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:737",
+     "zeile": "src/modules/bestaetigung/repository.js:738",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -25186,7 +25186,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:736",
+     "zeile": "src/modules/bestaetigung/repository.js:737",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte ne trouve plus le retour à l'état validiert (il est zurueckgenommen) et rend null : aucune seconde restauration, aucune seconde ligne de Verlauf",
@@ -25196,7 +25196,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:750",
+     "zeile": "src/modules/bestaetigung/repository.js:751",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "whatsapp_rueckmeldung_zurueckgenommen",
@@ -25260,9 +25260,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:729)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:730)",
    "tor": "rueckRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:729",
+   "torOrt": "src/modules/bestaetigung/repository.js:730",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -25293,7 +25293,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:986",
+     "zeile": "src/modules/bestaetigung/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
@@ -25337,9 +25337,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:729)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:730)",
    "tor": "rueckRepository.zuruecknehmen",
-   "torOrt": "src/modules/bestaetigung/repository.js:729",
+   "torOrt": "src/modules/bestaetigung/repository.js:730",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -25388,7 +25388,7 @@
      "porte": "rueckRepository.zuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/repository.js:744",
+     "zeile": "src/modules/bestaetigung/repository.js:745",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -26218,9 +26218,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1123)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1156)",
    "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1123",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1156",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -26269,7 +26269,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -26277,7 +26277,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1131",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1164",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -26287,11 +26287,11 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1140",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1173",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrer_zurueck",
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1091"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1124"
     },
     {
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
@@ -26375,9 +26375,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1123)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1156)",
    "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1123",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1156",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -26404,7 +26404,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1455",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1488",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
@@ -26454,9 +26454,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1123)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1156)",
    "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1123",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1156",
    "eingabe": {
     "maId": "m09",
     "datum": "2026-11-29",
@@ -26502,7 +26502,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1132",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1165",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -26548,9 +26548,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1348)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1381)",
    "tor": "fahrgemeinschaftenRepository.stornoKaskade",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1348",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1381",
    "eingabe": {
     "datum": "2026-11-29",
     "baustelle": "VT2609-B02 Mannheim",
@@ -26595,7 +26595,7 @@
      "porte": "fahrgemeinschaftenRepository.stornoKaskade",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1366",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1399",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -26632,9 +26632,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1348)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1381)",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1348",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1381",
    "eingabe": {
     "tag": "{tag de la semaine du 2026-11-29}",
     "week": "{semaine dépliée avec la Schicht VT2609-B06 du 29.11 en statut Storniert}",
@@ -36830,9 +36830,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:617)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:618)",
    "tor": "rueckRepository.erfassen",
-   "torOrt": "src/modules/bestaetigung/repository.js:617",
+   "torOrt": "src/modules/bestaetigung/repository.js:618",
    "eingabe": {
     "rueck": {
      "id": "wr-vt2609-k4-erfassen-1",
@@ -36934,9 +36934,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:866)",
+   "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:867)",
    "tor": "rueckRepository.fallErledigt",
-   "torOrt": "src/modules/bestaetigung/repository.js:866",
+   "torOrt": "src/modules/bestaetigung/repository.js:867",
    "eingabe": {
     "id": "pf-vt2609-k4-01",
     "entschiedenVon": "Marek Wolf",
@@ -37379,9 +37379,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1086)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1119)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1086",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1119",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -37717,9 +37717,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1485)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1518)",
    "tor": "fgRegelnRepository.setzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1485",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1518",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 45,

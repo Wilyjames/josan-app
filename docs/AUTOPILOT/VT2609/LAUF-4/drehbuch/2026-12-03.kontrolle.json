@@ -6203,9 +6203,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:70)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallNamenRepository.umhaengen (src/modules/lohn/sonderfallNamen.js:71)",
    "tor": "sonderfallNamenRepository.umhaengen",
-   "torOrt": "src/modules/lohn/sonderfallNamen.js:70",
+   "torOrt": "src/modules/lohn/sonderfallNamen.js:71",
    "eingabe": {
     "alt": "Camille Perrin",
     "neu": "Camille Perrin-Roth",
@@ -6232,7 +6232,7 @@
      "porte": "sonderfallNamenRepository.umhaengen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfallNamen.js:95",
+     "zeile": "src/modules/lohn/sonderfallNamen.js:96",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -6808,9 +6808,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:841)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aendern (src/modules/fahrgemeinschaft/repository.js:874)",
    "tor": "fahrgemeinschaftenRepository.aendern",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:841",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:874",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30}",
     "patch": {
@@ -6840,7 +6840,7 @@
      "porte": "fahrgemeinschaftenRepository.aendern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:845",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:878",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -6878,9 +6878,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1396)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.aktualitaetPruefen (src/modules/fahrgemeinschaft/repository.js:1429)",
    "tor": "fahrgemeinschaftenRepository.aktualitaetPruefen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1396",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1429",
    "eingabe": {
     "daten": {
      "datum": "2026-11-26",
@@ -6920,7 +6920,7 @@
      "porte": "fahrgemeinschaftenRepository.aktualitaetPruefen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1408",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1441",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -6955,9 +6955,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigen (src/modules/fahrgemeinschaft/repository.js:745)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigen (src/modules/fahrgemeinschaft/repository.js:778)",
    "tor": "fahrgemeinschaftenRepository.bestaetigen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:745",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:778",
    "eingabe": {
     "daten": {
      "id": "fgv:2026-11-27:vt2609-b04-saarbrücken:m13",
@@ -7011,7 +7011,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:784",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:817",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -7050,9 +7050,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.durchgefuehrtSetzen (src/modules/fahrgemeinschaft/repository.js:1183)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.durchgefuehrtSetzen (src/modules/fahrgemeinschaft/repository.js:1216)",
    "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1183",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1216",
    "eingabe": {
     "id": "<id d'une Fahrgemeinschaft datee du 27.11, statut Bestaetigt>",
     "ja": true,
@@ -7080,7 +7080,7 @@
      "porte": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1197",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1230",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -7118,9 +7118,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1208)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1241)",
    "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1208",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1241",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-27 (m13 + m12)}",
     "person": {
@@ -7150,7 +7150,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1217",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1250",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -7188,9 +7188,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1086)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1119)",
    "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1086",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1119",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -7218,7 +7218,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerAusgefallen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1089",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1122",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -7256,9 +7256,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1153)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.statusSetzen (src/modules/fahrgemeinschaft/repository.js:1186)",
    "tor": "fahrgemeinschaftenRepository.statusSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1153",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1186",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30}",
     "status": "Problem",
@@ -7286,7 +7286,7 @@
      "porte": "fahrgemeinschaftenRepository.statusSetzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1159",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1192",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -7612,9 +7612,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fgVorschlagRepository.speichern (src/modules/fahrgemeinschaft/repository.js:669)",
+   "herkunft": "src/diagnose/gate-sweep.json#fgVorschlagRepository.speichern (src/modules/fahrgemeinschaft/repository.js:699)",
    "tor": "fgVorschlagRepository.speichern",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:669",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:699",
    "eingabe": {
     "datum": "2026-11-26",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -7669,7 +7669,7 @@
      "porte": "fgVorschlagRepository.speichern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:685",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:716",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -13965,9 +13965,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:810)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:843)",
    "tor": "fahrgemeinschaftenRepository.ablehnen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:810",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:843",
    "eingabe": {
     "daten": {
      "id": "fgv:2026-11-30:vt2609-b01-frankfurt:m03",
@@ -14018,7 +14018,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:819",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:852",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -14057,9 +14057,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:899)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigungAufheben (src/modules/fahrgemeinschaft/repository.js:932)",
    "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:899",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:932",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30}",
     "grund": "LAUF 4, essai CLOSED MONTH : retirer une confirmation de novembre après la clôture",
@@ -14086,7 +14086,7 @@
      "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:906",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:939",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -14124,9 +14124,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1253)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1286)",
    "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1253",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1286",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27, m07 a dit « Ich komme »}",
     "person": {
@@ -14157,7 +14157,7 @@
      "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1262",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1295",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -14195,9 +14195,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1123)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:1156)",
    "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1123",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1156",
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
@@ -14224,7 +14224,7 @@
      "porte": "fahrgemeinschaftenRepository.fahrerZurueck",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1126",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1159",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -14262,9 +14262,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1292)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1325)",
    "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1292",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1325",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-27 (m13 + m12)}",
     "person": {
@@ -14295,7 +14295,7 @@
      "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1312",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1345",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
@@ -14333,9 +14333,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1348)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.stornoKaskade (src/modules/fahrgemeinschaft/repository.js:1381)",
    "tor": "fahrgemeinschaftenRepository.stornoKaskade",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1348",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1381",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "schichtKey": "<schichtKey du storno qui déclenche la cascade>",
@@ -14345,7 +14345,7 @@
    "erwartet": {
     "ergebnis": "ok",
     "zaehlt": "la cascade n'a PAS de motif à rendre, et c'est voulu (S133-6, repository.js:1331-1337) : déclenchée par le storno d'une Schicht déjà écrit, elle ÉCARTE chaque Fahrgemeinschaft d'un mois clos (continue) au lieu de lever, sinon elle abandonnerait les voisines à moitié faites. Le FAIT à mesurer : une Fahrgemeinschaft d'un mois clos garde son statut après la cascade, ses voisines d'un mois ouvert passent à Beendet ou Problem (clause src/__tests__/bugs947/l07/S133-7-mois-cloture.test.js)",
-    "quelle": "src/modules/fahrgemeinschaft/repository.js:1334"
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:1367"
    },
    "lesen": [],
    "kontrollen": [
@@ -14356,7 +14356,7 @@
      "porte": "fahrgemeinschaftenRepository.stornoKaskade",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:1357",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1390",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -19204,9 +19204,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnungAufheben (src/modules/fahrgemeinschaft/repository.js:962)",
    "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:929",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:962",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30}",
     "grund": "LAUF 4, essai CLOSED MONTH : lever un refus de novembre après la clôture",
@@ -19233,7 +19233,7 @@
      "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/fahrgemeinschaft/repository.js:936",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:969",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
