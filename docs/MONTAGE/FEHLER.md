@@ -3464,3 +3464,77 @@ src/diagnose/gate-sweep.json          →   NICHT dabei; erzeugtAm weiter 08:05:
 **K4 hat gestellt** (#43 6541246859, 08:39:10Z), mit meinem Post 6541222736 als Anlass und einer eigenen Gegenprobe um 08:37:47Z: **K4-PRÜFER-38** `feat/c15-direkt` @ `5426718d4` · **K4-PRÜFER-39** `feat/c15-e16` @ `b508dae24` und `feat/c15-e18` @ `fa0369220` · **K4-PRÜFER-40** `feat/c15-e20` @ `94bbfc0e1` und `feat/c15-e22-12` @ `cf3eaa608`. Anmeldungen auf #36 um 08:41:21Z und 08:41:23Z.
 
 **Es waren fünf RENDUs, nicht vier** — zwei waren beim Zählen noch nicht gesehen (`feat/c15-e16`, RENDU 6541065130). **Alle fünf ohne ROT, also war und ist keiner ein Fall** (Regel 91). **Das Haus hat die Lücke besetzt, nicht der Post — aber der Post hat sie dorthin gelegt, wo sie nicht übersehen werden konnte**, zum vierten Mal in zwei Schichten dasselbe Muster.
+
+## 08:45Z–08:48Z — **Regel 95: „`--rot` rc 0" heißt nicht „keine FAIL-Zelle"** · die älteste Lücke zum ersten Mal auf dem ZUGKOPF belegt · alle acht GRÜNen montiert (#43 6541300183, 6541330925)
+
+### Alle acht GRÜNen dieser Schicht sind im Zugkopf — keine MONTAGE fehlt
+
+Alle GRÜN-Urteile seit 06:30Z auf #43 und #36 gesammelt (ganze Körper, vollständig paginiert) und jedes gegen `274ab9e20` gefahren:
+
+| GRÜN | Zweig @ SHA | `--is-ancestor` |
+|---|---|---|
+| 06:34:21Z K4-PRÜFER-32 | `fix/madokument-zeilen-r3635` @ `eb8689cd2` | **rc 0** |
+| 07:09:02Z K4-PRÜFER-33 | `fix/b02-auflagen` @ `a0d38ff38` | **rc 0** |
+| 07:10:00Z K4-PRÜFER-34 | `docs/cockpit-beschreibung-neu` @ `badc3a9cd` | **rc 0** |
+| 07:29:57Z K1-PRÜFER-R6 | `feat/azk-auszahlung-einstellungen` @ `bf5bb4292` | **rc 0** |
+| 07:30:06Z K4-PRÜFER-35 | `fix/signatur-pad-quer` @ `8aac20a7b` | **rc 0** |
+| 07:58:05Z K4-PRÜFER-36 | `fix/b02-auflagen-2` @ `dffe66b43` | **rc 0** |
+| 08:18:05Z K1-PRÜFER-R6 | `feat/azk-auszahlung-folge` @ `c76a514ae` | **rc 0** |
+| 08:25:56Z K1-PRÜFER-R7 | `fix/css-qualitaet-2` @ `c2e20c252` | **rc 0** |
+
+**Acht von acht, keine Lücke** — zum ersten Mal in mehreren Schichten. Die fünf C15-Zweige von K1-BAU-F haben noch kein Urteil und zielen auf **r363.6**, sind also keine fehlende Montage.
+
+### Regel 95 — der Tor-Stand und die Bank-Spalte sind zwei Zahlen über denselben Zellen
+
+In dieser Schicht wurde dreimal „`gate-sweep --rot` rc 0, 708 Tore / 4430 grün / 0 rot / 3358 ohne" gemeldet. **Das ist richtig und es ist die halbe Auskunft.** Dieselbe Datei trägt eine zweite Spalte:
+
+```
+summe         (Tor-Stand)   portes 708 · gruen 4430 · rot    0 · ohne 3358
+summeSpalten.banc            pass 2893 · fail   51 · blockiert 2777 · ohneObjekt 158 · nichtGespielt 1909
+4430 + 0 + 3358  =  2893 + 51 + 2777 + 158 + 1909  =  708 × 11  =  7788
+```
+
+**Die 51 FAIL-Zellen, je Kontrolle gezählt (lesend, auf dem Zugkopf):** AUDIT **14** · NOTIFICATION **10** · DOUBLE CLICK 8 · IDEMPOTENCE 6 · RÜCKWEG 6 · CLOSED MONTH 3 · LIVE RIGHT REMOVED 2 · GOOD ACTOR 1 · WRONG ACTOR 1. **Häufigste Gründe, wörtlich:** `aucun avis n'est parti` 9× · `deux appels en vol n'égalent pas un appel` 7× · `aucune entrée au journal` 4× · `2026-12 clos, l'écriture datée de 2026-12 pas…` 2×.
+
+> **Regel 95: `gate-sweep --rot` schaut auf den TOR-Stand, nicht auf die Bank-Spalte.** „0 rot" heißt **keine Tür hat eine fehlende Klausel**; es heißt **nicht** „keine Zelle ist rot gespielt". **Auf demselben Kopf stehen 51 FAIL-Zellen und 2777 blockierte, und `--rot` gibt dazu keine Zeile aus** — richtig, denn es ist nicht seine Frage.
+>
+> **Kein Fall:** die 51 sind nicht neu (`fail 49 → 51` wurde in der vorigen Schicht gemessen und auf drei einzelne Ursachen zurückgeführt, #43 6539269414), kein Urteil bucht sie rot, keiner nennt sie blockierend. Nach Order §2 kein Auslöser. **Aber für das FERTIG ist der Unterschied der ganze Punkt:** wer „0 rot" als „alles gemessen und grün" liest, übersieht 51 rot gespielte und 2777 blockierte Zellen. **Der Satz im FERTIG muss beide Zahlen nennen, oder er sagt weniger, als er zu sagen scheint.** Das ist Regel 94 eine Datei weiter: nicht die Zahl war falsch, sondern die Frage, die sie beantwortet.
+
+### Die älteste Lücke ohne Hand — zum ersten Mal auf dem ZUGKOPF belegt, und es sind ZWEI Zellen
+
+`abwesenheitTor.erfassen` AUDIT läuft seit **sechs** Schichten als Lücke ohne Eigentümer. Der Beleg im Register stammte aus einer Messung, die ausdrücklich „auf einer Probe, nicht im Kopf" stand. Auf `274ab9e20`, Tür `src/modules/abwesenheit/repository.js:119`, schreibend:
+
+| Kontrolle | Tor-Stand | Bank-Zelle | Grund (wörtlich) |
+|---|---|---|---|
+| **AUDIT** | **grün** (Z. 83, `await logEreignis({ domaene: "antraege", …`) | **FAIL** | `aucune entrée au journal` |
+| **IDEMPOTENCE** | **grün** (Z. 135, `if (frisch.some((x) => x && x.id === neu.id))`) | **FAIL** | `l'essai a levé : async (liste) => { await sSet(ABWESENHEIT_KEY, liste); …` |
+| RÜCKWEG | **grün** (Symmetrisches Tor: entscheiden) | nicht gespielt | — |
+| GOOD/WRONG ACTOR, LIVE RIGHT REMOVED | grün (Z. 251, `wache: torWache("abwesenheit")`) | PASS | — |
+
+Beide FAIL-Zellen tragen **dieselbe Geste**: `2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3`, `BEWEIS-BANC-2026-12-14.jsonl` Zeile **93**.
+
+**Drei Klarstellungen, die in sechs Schichten nicht dastanden:**
+
+1. **Es sind zwei Zellen, nicht eine.** Die Lückenliste führt „AUDIT"; `IDEMPOTENCE` ist aus derselben Geste rot.
+2. **Die Klausel ist im Code da, der Tor-Stand ist grün.** Es fehlt **kein** `logEreignis` — es steht auf Zeile 83. **Rot ist, dass die gespielte Geste keinen Journal-Eintrag erzeugt.** Wer die Lücke als „Klausel fehlt" liest, sucht an der falschen Stelle — der wahrscheinlichste Grund, warum sie sechs Schichten überlebt hat.
+3. **`RÜCKWEG` ist grün.** Die Zeile `RÜCKWEG R1 abwesenheitTor.erfassen`, fünfmal als „vorbestehend" durch Urteile gelaufen und zu FEHLER 71 geworden, **ist auf diesem Kopf nicht mehr rot** — das Delta `b12031ff6` / `006179432` hat sie geschlossen. **In der Lückenliste ist davon nichts angekommen**, und sie wird weiter zusammen mit AUDIT genannt.
+
+### Ein dritter wiederkehrender Nicht-Befund, und seine Begründung trägt auf dem KOPF nicht mehr
+
+`eslint src/modules/lohn/repository.js` rc 1, `60:42 'darfLohnsaetze' is defined but never used` — **viermal** als Nicht-Befund gemeldet (K4-SAMMEL-AUFLAGEN 06:39:19Z, K4-PRÜFER-33 07:09:02Z, K4-PRÜFER-34 07:09:49Z, K4-PRÜFER-36 07:58:05Z), **jedes Mal mit der Begründung „die Datei ist byte-gleich zur Basis".**
+
+```
+git rev-parse 4e04d8064:…/repository.js   735a44602683f9266878045f2aabbfa58796df07
+git rev-parse 274ab9e20:…/repository.js   66ece2d6eb611becf90eaa02ae7f84e93b4fc13b
+git diff --stat                            1 Datei, +19 Zeilen
+Herkunft:  491f13482 / 6478d37ee   (FEHLER 70 / B-02, Sammel-Ruecknahme hinter Schalter)
+Zeile 60 auf beiden Koepfen                byte-gleich  ✓
+```
+
+**Auf ihren Zweigen war die Begründung richtig; auf dem Zugkopf ist die Datei 19 Zeilen länger** — durch die Arbeit, zu der drei der vier Meldungen gehören. **Die Aussage „vorbestehend" hält trotzdem, aber weil die ZEILE unverändert ist, nicht die Datei.**
+
+> **Das ist Regel 83 von der anderen Seite:** dort war die Messung richtig und die Schlussfolgerung falsch; hier ist die Schlussfolgerung richtig und die **Begründung** hat sich unter ihr weggedreht. **Beim nächsten Mal die Zeile vergleichen, nicht die Datei** — derselbe eine Befehl, und er hält auch nach einem Merge.
+
+**Damit stehen drei Nicht-Befunde mit insgesamt vierzehn unabhängigen Messungen für drei Sätze im FERTIG:** `design.kontrast-kopfzeile` (5×, unter Last) · `vt-lns-nachweis-abgleich` §11.E (5×, auf der Basis ebenso rot) · `darfLohnsaetze` (4×, Zeile byte-gleich).
+
+**#20 einmal vollständig paginiert geprüft:** 599 Posts, 6 Seiten, letzter **20:50:53Z gestern** — still, wie die Übergabe sagt.
