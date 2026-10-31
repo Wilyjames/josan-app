@@ -698,7 +698,7 @@ const _vorschlaege = {
    *  Une liste vide NETTOIE (le planning a changé, plus rien à proposer). */
   async speichern({ datum, baustelle, vorschlaege = [] }, akteur) {
     if (!datum || !clean(baustelle)) throw new Error("Datum und Baustelle sind Pflicht.");
-    const roh = await _vorschlaege.roh();
+    const s0 = await sGet(FAHRG_VORSCHLAG_KEY, {}), roh = s0 && typeof s0 === "object" && !Array.isArray(s0) ? s0 : {}; // FEHLER 96 : une seule relecture, forme reconnue (= _vorschlaege.roh())
     const alt = Array.isArray(roh.vorschlaege) ? roh.vorschlaege : [];
     // le filtre de remplacement et l'id parlent la MÊME langue (slugig) —
     // sinon deux graphies voisines fabriquent deux entrées au même id.
