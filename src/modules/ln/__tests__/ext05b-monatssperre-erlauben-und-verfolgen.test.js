@@ -30,6 +30,9 @@ vi.mock("../../../lib/storage.js", () => ({
   sGet: async (k, d) => (magazin.has(k) ? magazin.get(k) : d),
   sSet: async (k, v) => { magazin.set(k, v); },
   seriellesRepository: (_key, roh) => roh,
+  // 31.10.2026 (FEHLER 130) : lib/verlauf.js meldet beim Import die eventlog-Tür am KERN an
+  // (U1 c52, zeilenTuerSetzen). Ohne sie im Mock fällt die Datei beim Import (« no tests »).
+  zeilenTuerSetzen: () => {},
 }));
 vi.mock("../../../lib/torwache.js", () => ({ torWache: () => ({}) }));
 vi.mock("../../../data/queryClient.js", () => ({ queryClient: { invalidateQueries: () => {} } }));
