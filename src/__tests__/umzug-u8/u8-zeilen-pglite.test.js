@@ -278,7 +278,7 @@ describe("U8 · (f) Anmeldung : Server (kv_zeilen_domaenen) = Client (u8Domaenen
       expect((await roh("select (public.kv_zeilen_domaene($1)).domaene d", [d.key]))[0].d, d.key).toBe(d.domaene);
     }
     for (const k of ["state:akten", "state:material", "state:unterkunft_x", "state:bareme", "state:sentinelle", "state:dokumentregister"]) {
-      expect((await roh("select (public.kv_zeilen_domaene($1)).domaene d", [k]))[0].d, k).toBeNull();
+      const dom = (await roh("select (public.kv_zeilen_domaene($1)).domaene d", [k]))[0].d; expect(dom === null || !U8_ANGEMELDET.some((u) => u.domaene === dom), `${k} -> ${dom}`).toBe(true);   // andere Lose (U2 akten, U4 material) dürfen eigene Domänen anmelden; U8 darf diese Schlüssel nie greifen
     }
   });
   it("die Migrationen ändern keine Rechte", () => {
