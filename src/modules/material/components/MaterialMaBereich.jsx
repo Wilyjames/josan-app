@@ -22,7 +22,7 @@ import { matDeepLink } from "../../../lib/qr.js";
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../logic.js";
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../logic.js"; import { nichtGesendetIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -93,7 +93,8 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   const mat = useMaterial();
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
-  const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
+  const geparkt = useMemo(() => ausstandEintrag("state:material"), [mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps -- K1-MATERIAL-FIX : la file (et le Papierkorb) se relit avec le magasin
+  const rueckgaben = useMemo(() => mitGeparkten(mat.rueckgaben || [], geparkt), [mat.rueckgaben, geparkt]); const ungesendet = useMemo(() => nichtGesendetIds(geparkt), [geparkt]);   // K1-MATERIAL-FIX-2 : la saisie mise au Papierkorb se VOIT, « nicht gesendet »
   const mein = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
   const baustellen = useMemo(() => meineBaustellen(weeks, maName), [weeks, maName]); const { openId, bsAusgabe, setBsAusgabe, bsOeffnen } = useBaustellenQrDeep({ openIdRoh, laedt: mat.laedt, nurLesen, toast, onOpenConsumed, sperrwort: MA_ANSICHT_SPERRWORT });   // Meldung 11 : ?mat=bs.<jeton> ouvre la liste d'Ausgabe de la Baustelle
   const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
@@ -112,8 +113,8 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
     return (zeileId, zeileName) => (!!id && clean(zeileId) === id)
       || (!!name && clean(zeileName).toLowerCase() === name);
   }, [maId, maName]);
-  const pruefung = useMemo(() => rueckgaben.filter((r) => r.status === "pruefung"
-    && mirZugeordnet(r.maId, r.maName)), [rueckgaben, mirZugeordnet]);
+  const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung"
+    && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);   // K1-MATERIAL-FIX-2 : une Rückgabe garée n'est PAS « in Prüfung »
   const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
   // ============================================================
   //  15.08 · DÉFAUT n°157 — UN REGISTRE À SENS UNIQUE.
@@ -414,13 +415,14 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             : <div className="ma-mat-grid">
                 {mein.map((m) => {
                   const a = inventar.find((x) => x.id === m.artikelId);
-                  const pending = offeneRueckgabeMenge(rueckgaben, { artikelId: m.artikelId, baustelle: m.baustelle, maId, maName });
+                  const anz = maRueckgabeAnzeige({ rueckgaben, ungesendet, artikelId: m.artikelId, baustelle: m.baustelle, maId, maName, menge: m.menge, offeneMenge: (l) => offeneRueckgabeMenge(l, { artikelId: m.artikelId, baustelle: m.baustelle, maId, maName }) }); const pending = anz.pending;   // K1-MATERIAL-FIX-2 : garée ≠ « wird geprüft »
                   return (
                     <article key={m.artikelId + "|" + m.baustelle} className="ma-mat-card">
                       <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{matKategorieIcon(m.kategorie)}</span>
                         <div><b>{m.name}</b><small>{matKategorieLabel(m.kategorie)}</small></div>
                         <strong className="ma-mat-qty">{m.menge}</strong></div>
                       <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span></div>
+                      {anz.ungesendet > 0 && <div className="ma-mat-ungesendet" role="status"><span className="ma-mat-ungesendet-ico" aria-hidden="true">⚠</span><span><b>{anz.ungesendet} · {tt(NICHT_GESENDET_WORT)}</b><small>{tt("Bitte erneut zurückgeben — der Server hat diese Rückgabe nie erhalten.")}</small></span></div>}
                       {pending > 0 && <div className="okrow warte">⏳ <span>{pending} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>}
                       {a && <button className="ma-mat-qr-preview no-print" onClick={() => setAktiv(a)}
                         aria-label={`${tt("QR-Code")} ${m.name}`}>
@@ -429,7 +431,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                       </button>}
                       {a && <button className="ma-mat-return no-print" disabled={nurLesen || pending >= m.menge}
                         title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-                        onClick={() => { if (nurLesen) return; setAktiv(a); }}>↩ {pending >= m.menge ? tt("Rückgabe wird geprüft") : tt("Ins Lager zurückbringen")}</button>}
+                        onClick={() => { if (nurLesen) return; setAktiv(a); }}>↩ {tt(anz.knopf)}</button>}
                     </article>
                   );
                 })}
@@ -450,7 +452,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                     ? (b.quelle === "storno" ? "Ausgabe storniert"
                       : b.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : "zurückgebracht")
                     : b.typ === "pruefung"
-                    ? (b.status === "akzeptiert" ? "Rückgabe akzeptiert" : b.status === "abgelehnt" ? "Rückgabe abgelehnt" : "Rückgabe in Prüfung")
+                    ? (b.status === "akzeptiert" ? "Rückgabe akzeptiert" : b.status === "abgelehnt" ? "Rückgabe abgelehnt" : ungesendet.has(String(b.id).replace(/^pruefung:/, "")) ? NICHT_GESENDET_WORT : "Rückgabe in Prüfung")
                     : "mitgenommen")} · {b.baustelle || "—"}</small>
                   {/* n°157 : une Ausgabe annulée le DIT — et dit pourquoi (règle du 09.08 :
                       un refus exige son motif). Le motif vit déjà sur l'écriture. */}
@@ -468,7 +470,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
         </section>}
 
       {aktiv && (
-        <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={rueckgaben} maName={maName} maId={maId} baustellen={baustellen}
+        <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={ohneUngesendete(rueckgaben, ungesendet)} maName={maName} maId={maId} baustellen={baustellen}
           mein={mein} mat={mat} toast={toast} einheitNr={aktivEinheit} vorgabe={geplanteAusgabe(aktiv,weeks,bewegungen)} nurLesen={nurLesen}
           onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await materialPlanMonatStopp(weeks,v,(k)=>abschlussRepository.istGeschlossen(k));if(motiv){toast&&toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}
           onClose={() => {setAktiv(null);setAktivEinheit(null);}} />
@@ -548,9 +550,9 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
         const pf = await prepFile(foto, 1600);
         const fotoId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "matfoto-" + Date.now();
         await saveFile(fotoId, pf);
-        await mat.rueckgabeEinreichen({ artikelId: artikel.id, baustelle, menge, maId, maName,
+        const rg = await mat.rueckgabeEinreichen({ artikelId: artikel.id, baustelle, menge, maId, maName,
           fotoId, fotoName: pf.name, notiz, zustand, einheitNr });
-        toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht"));
+        if (rg && rg.nichtGesendet) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT), "warn"); else toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht"));   // K1-MATERIAL-FIX-2 : jamais « eingereicht » pour une saisie restée sur l'appareil
       }
       onClose();
     } catch (e) { toast && toast(tt(e.message), "err"); }
