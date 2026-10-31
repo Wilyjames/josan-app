@@ -19,23 +19,32 @@
 //  (la soeur doit etre dans l'objet).
 //
 //  CE QUE CE BANC TIENT :
-//   ① l'instrument : la porte est verte, et la marque PORTE ce vert (sans
-//     elle, ou avec une soeur d'un autre objet, la porte redevient rouge) ;
+//   ① l'instrument : la porte est verte, et la marque PORTE ce vert sur la
+//     soeur toujours ouverte (`entscheiden`) ; sans elle, ⑪ s'appuierait sur
+//     `zurueckziehen`, eteinte en Prod — et sans les deux, rouge comme sur
+//     la base. Une soeur d'un autre objet ne compte jamais ;
 //   ② le geste : `entscheiden` defait vraiment ce que `erfassen` a pose,
 //     pour les trois chemins d'ecriture de `erfassen` (depot, saisie bureau
 //     accordee, Krankmeldung « zu klären » sans ecran) ;
 //   ③ l'ecran : le chemin vers cette soeur existe, sous le droit qui existe.
 //
+//   ④ la reprise PAR LE MITARBEITER LUI-MEME (`zurueckziehen`, FEHLER 71 b) :
+//     derriere `read_from["abwesenheit:selbstrueckzug"]`, STANDARD AUS ;
+//     allumee, seulement sa ligne, seulement non decidee, motif du, une
+//     marque `storniert` et une trace — jamais une suppression.
+//
 //  CE QUE CE BANC NE FAIT PAS : il n'ouvre pas la recherche de soeurs au-dela
-//  de l'objet (Weg B, ferme) et n'ajoute aucune porte, aucun droit, aucun
-//  schalter. Rien n'est ecrit en dehors de tmpdir.
+//  de l'objet (Weg B, ferme), ne touche aucun droit existant et n'allume
+//  aucun schalter hors du banc. Rien n'est ecrit en dehors de tmpdir.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, mkdtempSync, cpSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
-import { abwesenheitTor, ABWESENHEIT_KEY } from "../repository.js";
+import { abwesenheitTor, ABWESENHEIT_KEY, SELBSTRUECKZUG_SCHALTER } from "../repository.js";
+import { abwesenheitUeberschneidung } from "../logic.js";
+import { verlaufListe } from "../../../lib/verlauf.js";
 import { balayen, rueckwegErklaert, RUECKWEG_WORT, SRC } from "../../../../scripts/v10/gardes/gate-sweep.mjs";
 
 const MODUL = join(SRC, "modules", "abwesenheit");
@@ -50,14 +59,20 @@ const rueckwegVon = (wurzel) => {
   return t.kontrollen["RÜCKWEG"];
 };
 
-/** Le module copie sous tmpdir, la marque remplacee par `ersatz`. */
-const mitMarke = (ersatz) => {
+/** Le module copie sous tmpdir, la marque remplacee par `ersatz`.
+ *  `ohneZwilling` : la porte `zurueckziehen` (FEHLER 71 b) est renommee en
+ *  un nom qui ne dit pas « retour » — c'est l'objet tel qu'il etait sur la
+ *  base, ou ⑪ ne trouvait aucune soeur par le nom. */
+const mitMarke = (ersatz, { ohneZwilling = false } = {}) => {
   const bac = mkdtempSync(join(tmpdir(), "fehler71-"));
   cpSync(MODUL, join(bac, "abwesenheit"), { recursive: true, filter: (p) => !p.includes("__tests__") });
   const f = join(bac, "abwesenheit", "repository.js");
   const alt = readFileSync(f, "utf8");
   expect(alt, "la copie porte la marque a remplacer").toContain("@rueckweg entscheiden");
-  writeFileSync(f, alt.replace("@rueckweg entscheiden", ersatz));
+  expect(alt, "la copie porte le zwilling").toContain("async zurueckziehen(");
+  let neu = alt.replace("@rueckweg entscheiden", ersatz);
+  if (ohneZwilling) neu = neu.replace("async zurueckziehen(", "async selbstMarkieren(");
+  writeFileSync(f, neu);
   try { return rueckwegVon(bac); } finally { rmSync(bac, { recursive: true, force: true }); }
 };
 
@@ -77,16 +92,25 @@ describe("① l'instrument — `erfassen` a son retour, et la marque le porte", 
     expect(rueckwegErklaert(zeilen, zeile(/^\s*async liste\(/))).toBe("");
   });
 
-  it("sans la marque, la porte redevient ROUGE (R1) : le vert vient de la declaration, pas d'un hasard de forme", () => {
-    const k = mitMarke("");
+  it("sans la marque NI le zwilling `zurueckziehen` (l'objet de la base), la porte est ROUGE (R1)", () => {
+    const k = mitMarke("", { ohneZwilling: true });
     expect(k.stand).toBe("rot");
     expect(k.grund).toBe("R1");
   });
 
+  it("sans la marque, ⑪ s'appuie sur `zurueckziehen` — une porte STANDARD AUS : la marque met le vert sur la porte toujours ouverte", () => {
+    const k = mitMarke("");
+    expect(k.stand).toBe("gruen");
+    expect(k.beleg, "le vert tomberait sur la porte eteinte en Prod").toBe(RUECKWEG_WORT + "zurueckziehen");
+    expect(rueckwegVon(MODUL).beleg, "avec la marque : la soeur toujours ouverte").toBe(RUECKWEG_WORT + "entscheiden");
+  });
+
   it("une marque vers une soeur d'un AUTRE objet ne vaut rien (Weg B reste ferme)", () => {
-    const k = mitMarke("@rueckweg abwesenheitZuruecknehmen");
+    const k = mitMarke("@rueckweg abwesenheitZuruecknehmen", { ohneZwilling: true });
     expect(k.stand, "zeitbefundRepository.abwesenheitZuruecknehmen n'est pas dans abwesenheitTor").toBe("rot");
     expect(k.grund).toBe("R1");
+    expect(mitMarke("@rueckweg abwesenheitZuruecknehmen").beleg, "refusee, elle ne nomme jamais l'autre objet")
+      .not.toBe(RUECKWEG_WORT + "abwesenheitZuruecknehmen");
   });
 });
 
@@ -158,5 +182,74 @@ describe("③ l'ecran — le chemin vers la soeur existe, sous le droit qui exis
     expect(block).toContain("onClick={()=>antragAblehnen(a)}");
     expect(block).toMatch(/eingabe:\{label:tt\("Grund \(Pflicht\)"\),pflicht:true\}/);
     expect(block).toContain("setStatus(a.id,\"storniert\",(r.text||\"\").trim())");
+  });
+});
+
+// ------------------------------------------------------------
+describe("④ `zurueckziehen` — le Mitarbeiter reprend SA demande ouverte, derriere un schalter STANDARD AUS", () => {
+  const ADEM = "Adem Kılıç";
+  const zurueck = (x) => abwesenheitTor.zurueckziehen({ grund: "Termin hat sich erledigt", schreibe,
+    jetzt: "2026-10-31T09:00:00.000Z", ...x });
+
+  it("STANDARD AUS : sans schalter allume, la porte refuse et n'ecrit RIEN", async () => {
+    await abwesenheitTor.erfassen({ neu: urlaub("s-1"), schreibe });
+    const vorher = JSON.stringify(await magazin());
+    for (const schalter of [undefined, null, false]) {
+      const r = await zurueck({ id: "s-1", wer: ADEM, schalter });
+      expect(r.ok, `schalter ${schalter}`).toBe(false);
+      expect(r.aus).toBe(true);
+    }
+    expect(JSON.stringify(await magazin()), "le magasin est intact").toBe(vorher);
+    expect(SELBSTRUECKZUG_SCHALTER).toBe("abwesenheit:selbstrueckzug");
+  });
+
+  it("allume : SA demande ouverte devient `storniert` — la ligne reste, les jours se liberent, la trace part", async () => {
+    await abwesenheitTor.erfassen({ neu: urlaub("s-1"), schreibe });
+    const r = await zurueck({ id: "s-1", wer: " adem kılıç ", schalter: true });
+    expect(r.ok).toBe(true);
+    const l = await magazin();
+    expect(l.map((x) => x.id), "une marque, jamais une suppression").toEqual(["s-1"]);
+    expect(l[0]).toMatchObject({ status: "storniert", grund: "Termin hat sich erledigt",
+      zurueckgezogenVon: "adem kılıç", zurueckgezogenAm: "2026-10-31T09:00:00.000Z" });
+    expect(abwesenheitUeberschneidung(l, urlaub("s-2")), "plus aucun jour occupe").toBeNull();
+    const spur = (await verlaufListe("antraege")).filter((e) => e && e.aktion === "antrag_storniert");
+    expect(spur).toHaveLength(1);
+    expect(spur[0]).toMatchObject({ vorher: "eingereicht", nachher: "storniert", grund: "Termin hat sich erledigt" });
+    expect(spur[0].ref).toMatchObject({ antragId: "s-1", selbst: true });
+  });
+
+  it("allume : le motif est du — sans lui, rien ne bouge", async () => {
+    await abwesenheitTor.erfassen({ neu: urlaub("s-1"), schreibe });
+    for (const grund of [undefined, "", "   "])
+      await expect(zurueck({ id: "s-1", wer: ADEM, schalter: true, grund })).rejects.toThrow(/Grund ist Pflicht/);
+    expect((await magazin())[0].status).toBe("eingereicht");
+  });
+
+  it("allume : la ligne d'un AUTRE ne se reprend pas, et une ligne absente non plus", async () => {
+    await abwesenheitTor.erfassen({ neu: urlaub("s-1"), schreibe });
+    for (const wer of ["Marek Nowak", "", null]) {
+      const r = await zurueck({ id: "s-1", wer, schalter: true });
+      expect(r.ok, `wer ${wer}`).toBe(false);
+      expect(r.fremd).toBe(true);
+    }
+    expect((await zurueck({ id: "gibt-es-nicht", wer: ADEM, schalter: true })).fehlt).toBe(true);
+    expect((await magazin())[0].status).toBe("eingereicht");
+  });
+
+  it("allume : une absence DEJA DECIDEE reste a la Disposition, et un second clic ne refait rien", async () => {
+    await abwesenheitTor.erfassen({ neu: urlaub("g-1", "genehmigt"), schreibe });
+    const g = await zurueck({ id: "g-1", wer: ADEM, schalter: true });
+    expect([g.ok, g.entschieden], "genehmigt : la reprise passe par « → stornieren » avec motif").toEqual([false, true]);
+    expect((await magazin())[0].status).toBe("genehmigt");
+
+    await sSet(ABWESENHEIT_KEY, [urlaub("s-9", "in_pruefung")]);
+    expect((await zurueck({ id: "s-9", wer: ADEM, schalter: true })).ok, "in_pruefung est encore ouvert").toBe(true);
+    const zwei = await zurueck({ id: "s-9", wer: ADEM, schalter: true });
+    expect([zwei.ok, zwei.entschieden], "storniert est clos : le second appel n'ecrit rien").toEqual([false, true]);
+    expect((await verlaufListe("antraege")).filter((e) => e && e.aktion === "antrag_storniert")).toHaveLength(1);
+  });
+
+  it("l'ecran ne connait pas encore cette porte : allumer le schalter ne change rien tant qu'aucun appelant n'existe", () => {
+    expect(APP.includes("abwesenheitTor.zurueckziehen"), "App.jsx reste a 22520 lignes et sans appel").toBe(false);
   });
 });
