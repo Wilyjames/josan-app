@@ -33,7 +33,7 @@
 //  (20261031099700_lohn_zuschlaege_bearbeiten_recht.sql).
 //  Bank : src/modules/lohn/__tests__/k3-zuschlag-saetze.test.js(x)
 // ============================================================
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { lohnSchreibrecht } from "../../lib/lohnsaetze.js";   // QCM B1.7
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { lohnSchreibrecht } from "../../lib/lohnsaetze.js"; import { euro } from "../../lib/format.js";   // QCM B1.7 ; n°91 : der Betrag geht durch euro()
 import { ZUSCHLAG_DEF, UEZ_TYP, UEZ_REFERENZ_STANDARD, referenzStundenVon, gueltigAbVon, regelGiltAm,
   zuschlagAusserKraftAm, mitFestenLohnarten, naechsteFreieLohnart, prozentSatz, vmaRegelAm } from "../../lib/lohn.js";
 
@@ -161,7 +161,7 @@ export function satzAbDatum(sd, e) {
     liste.push({ satz: zahl(e.wert), schwelle, gueltigAb: ab });
     vma.versionen = liste.sort((a, b) => gueltigAbVon(a).localeCompare(gueltigAbVon(b)));
     const neu = { ...sd, vma };
-    return { sd: neu, vorher: `${vorherR.satz} €/Tag ab ${vorherR.schwelle} h`, nachher: `${zahl(e.wert)} €/Tag ab ${schwelle} h` };
+    return { sd: neu, vorher: `${euro(vorherR.satz)}/Tag ab ${vorherR.schwelle} h`, nachher: `${euro(zahl(e.wert))}/Tag ab ${schwelle} h` };
   }
   const Z = (sd && sd.zuschlaege) || ZUSCHLAG_DEF;
   let regeln = mitFestenLohnarten(Z.regeln || []);
