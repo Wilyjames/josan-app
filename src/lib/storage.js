@@ -2670,5 +2670,6 @@ function teilMitGrund(x){
   return {...x,teilGrund:art,teilText,teilVersuche:Number(e.teilVersuche)||0,teilAutoAus:teilAutoAus(e)};
 }
 // K1-MATERIAL-FIX (31.10.2026, Teil A) — l'entrée en file d'une clé pour le compte connecté : `{ json, grund, teilVersuche, server }`
-// (server = le dernier état lu du serveur, le miroir) ou null. Lecture seule : la file n'est pas touchée (src/modules/material/rueckgabeTuer.js).
-export function ausstandEintrag(rohKey){if(DEMO||!istTeamModus())return null;kontoAngleichen();const key=echteKey(rohKey);const e=ausstandLesen()[key];if(!e||typeof e.json!=="string")return null;let server=null;try{server=typeof localStorage!=="undefined"?localStorage.getItem("spiegel:"+key):null;}catch{server=null;}return {json:e.json,grund:e.grund||"netz",teilVersuche:Number(e.teilVersuche)||0,server};}
+// (server = le dernier état lu du serveur, le miroir) ou null ; sans entrée en file, la saisie « automatisch beiseitegelegt » au Papierkorb
+// (grund « beiseitegelegt », K1-MATERIAL-FIX-2 : c'est là que Prod les a mises, 3 × le 30.10). Lecture seule : ni la file ni le Papierkorb ne sont touchés.
+export function ausstandEintrag(rohKey){if(DEMO||!istTeamModus())return null;const key=echteKey(rohKey);const id=kontoAngleichen();let e=ausstandLesen()[key];if(!e||typeof e.json!=="string"){const k=korbLesen()[key];e=k&&k.verworfenGrund===BEISEITE_GRUND&&typeof k.json==="string"&&(!k.konto||!id||k.konto===id)?{...k,grund:"beiseitegelegt"}:null;}if(!e)return null;let server=null;try{server=typeof localStorage!=="undefined"?localStorage.getItem("spiegel:"+key):null;}catch{/* miroir illisible : server reste null */}return {json:e.json,grund:e.grund||"netz",teilVersuche:Number(e.teilVersuche)||0,server};}

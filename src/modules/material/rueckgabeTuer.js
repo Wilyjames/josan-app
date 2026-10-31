@@ -25,7 +25,11 @@
 
 export const RUECKGABE_TUER = "material_rueckgabe_einreichen";
 export const NACHHOLEN_SCHALTER = "material:rueckgabe_nachholen";
-export const NICHT_GESENDET_WORT = "Nicht gesendet — wird nachgeholt";
+// K1-MATERIAL-FIX-2 : « wird nachgeholt » versprach, was der Schalter (Standard AUS) nicht hält — das Wort sagt, was IST.
+export const NICHT_GESENDET_WORT = "Nicht gesendet — liegt nur auf diesem Gerät";
+/** Die Grunde einer GEPARKTEN Eingabe (die Warteschlange sendet sie nicht mehr selbst) : in der Warteschlange
+ *  zurückgehalten (teil_verweigert, verweigert) oder « automatisch beiseitegelegt » im Papierkorb — so in Prod, 3 × am 30.10. */
+export const GEPARKT_GRUENDE = Object.freeze(["teil_verweigert", "verweigert", "beiseitegelegt"]);
 const GESENDET_KEY = "material:rueckgaben:gesendet";
 const GESENDET_MAX = 200;
 
@@ -91,6 +95,37 @@ export function geparkteRueckgaben(eintrag, { gesendet = gesendeteRueckgaben() }
 /** Für die Anzeige des MA : ist DIESE Rückgabe nur auf dem Gerät ? */
 export function nichtGesendetIds(eintrag, opt) { return new Set(geparkteRueckgaben(eintrag, opt).map((r) => r.id)); }
 
+/** K1-MATERIAL-FIX-2 — was das Telefon des MA zu EINER Position sagt. Eine Rückgabe, die nur auf dem
+ *  Gerät liegt, ist NIE « wird geprüft » : sie zählt nicht als eingereicht, sperrt den Knopf nicht (der MA
+ *  kann sie über die enge Tür neu einreichen) und heißt NICHT_GESENDET_WORT.
+ *  Rend { pending, ungesendet, gesperrt, knopf, zeile } — knopf/zeile sind die (deutschen) Wörter. */
+export function maRueckgabeAnzeige({ rueckgaben = [], ungesendet = new Set(), artikelId, baustelle, maId, maName, menge = 0, offeneMenge } = {}) {
+  const norm = (x) => String(x == null ? "" : x).trim().toLowerCase();
+  const n = norm(maName);
+  const passt = (r) => r && r.status === "pruefung" && (!artikelId || r.artikelId === artikelId)
+    && (!baustelle || norm(r.baustelle) === norm(baustelle)) && (!maId || r.maId === maId) && (!n || norm(r.maName) === n);
+  const summe = (l) => Math.round(l.reduce((s, r) => s + (Number(r.menge) || 0), 0) * 100) / 100;
+  const eigene = (Array.isArray(rueckgaben) ? rueckgaben : []).filter(passt);
+  const pending = typeof offeneMenge === "function" ? offeneMenge(eigene.filter((r) => !ungesendet.has(r.id))) : summe(eigene.filter((r) => !ungesendet.has(r.id)));
+  const nichtGesendet = summe(eigene.filter((r) => ungesendet.has(r.id)));
+  const gesperrt = pending >= menge && menge > 0;
+  return { pending, ungesendet: nichtGesendet, gesperrt,
+    knopf: gesperrt ? "Rückgabe wird geprüft" : "Ins Lager zurückbringen",
+    zeile: nichtGesendet > 0 ? NICHT_GESENDET_WORT : pending > 0 ? "zur Prüfung eingereicht — Bestand noch unverändert" : null };
+}
+/** Die Liste des MA-Telefons : was der Stand trägt, plus die geparkten, die er nicht trägt (eine im Papierkorb
+ *  « beiseitegelegte » Eingabe legt sGet dem Gerät NICHT vor — ohne dies sähe der MA seine Rückgabe gar nicht). */
+export function mitGeparkten(rueckgaben, eintrag) {
+  const l = Array.isArray(rueckgaben) ? rueckgaben : [];
+  const da = new Set(l.map((r) => r && r.id));
+  const dazu = geparkteRueckgaben(eintrag).filter((r) => !da.has(r.id));
+  return dazu.length ? [...l, ...dazu] : l;
+}
+/** Die Rückgaben ohne die nur geparkten — für Zähler (« in Prüfung ») und die Mengenprüfung beim Einreichen. */
+export function ohneUngesendete(rueckgaben, ungesendet = new Set()) {
+  return (Array.isArray(rueckgaben) ? rueckgaben : []).filter((r) => !(r && ungesendet.has(r.id)));
+}
+
 /** Ergänzt den gelesenen Stand um die über die Tür gesendeten Rückgaben, die er
  *  (noch) nicht trägt — ein geparkter alter Stand kennt sie nicht. Fügt nur
  *  hinzu, ersetzt nie : was der Stand trägt, gilt. */
@@ -104,11 +139,14 @@ export function mitGesendeten(rueckgaben, gesendet = gesendeteRueckgaben()) {
 /** Holt die geparkten Rückgaben über die Tür nach — idempotent (die Tür kennt
  *  die id), ohne den geparkten Stand anzufassen. Nur mit Schalter.
  *  Rend { an, gesendet, schon, fehler, offen }. */
-export async function geparkteNachholen({ eintrag, an = false, senden = (a) => rueckgabeTuerSenden(a) } = {}) {
+export async function geparkteNachholen({ eintrag, an = false, senden = (a) => rueckgabeTuerSenden(a), noch = null } = {}) {
   const offen = geparkteRueckgaben(eintrag);
-  const aus = { an: !!an, gesendet: 0, schon: 0, fehler: [], offen: offen.length };
+  const aus = { an: !!an, gesendet: 0, schon: 0, ueberholt: 0, fehler: [], offen: offen.length };
   if (!an || !offen.length) return aus;
   for (const r of offen) {
+    // K1-MATERIAL-FIX-2 : hat der MA seither neu eingereicht (oder das Lager zurückgebucht), trägt er die Menge
+    // nicht mehr offen — die alte geparkte käme als Dublette. Sie bleibt dann auf dem Gerät, nichts wird gesendet.
+    if (typeof noch === "function" && !(noch(r) >= (Number(r.menge) || 0))) { aus.ueberholt++; continue; }
     try {
       const x = await senden({ rueckgabe: r });
       if (x && x.gesendet) { if (x.schon) aus.schon++; else aus.gesendet++; }
@@ -130,9 +168,10 @@ export async function rueckgabenNachholenBeimOeffnen({ an, eintrag, jetzt = Date
   letzterBlick = jetzt;
   try {
     const e = eintrag !== undefined ? eintrag : (await import("../../lib/storage.js")).ausstandEintrag("state:material");
-    if (!e || e.grund !== "teil_verweigert") return { an: false, gesendet: 0, schon: 0, fehler: [], offen: 0 };
+    if (!e || !GEPARKT_GRUENDE.includes(e.grund)) return { an: false, gesendet: 0, schon: 0, ueberholt: 0, fehler: [], offen: 0 };
     const schalter = an !== undefined ? !!an : (await import("../../data/backendFlag.js")).schalterAn(NACHHOLEN_SCHALTER);
-    const r = await geparkteNachholen({ eintrag: e, an: schalter });
+    const noch = schalter ? await nochOffenRechner(e) : null;
+    const r = await geparkteNachholen({ eintrag: e, an: schalter, noch });
     if (schalter) nachholenFertig = true;
     if (r.gesendet || r.schon) {
       try { (await import("../../data/queryClient.js")).queryClient.invalidateQueries({ queryKey: ["material"] }); }
@@ -140,6 +179,18 @@ export async function rueckgabenNachholenBeimOeffnen({ an, eintrag, jetzt = Date
     }
     return r;
   } catch { return null; }
+}
+/** Wie viel der MA laut dem letzten Server-Stand (Spiegel) + den über die Tür gesendeten Rückgaben von einer
+ *  Position noch offen trägt — die Regel von rueckgabeEinreichen (meinMaterial − eingereicht). */
+async function nochOffenRechner(eintrag) {
+  const L = await import("./logic.js");
+  const S = parse(eintrag && eintrag.server) || {};
+  return (r) => {
+    const rueck = mitGesendeten(Array.isArray(S.rueckgaben) ? S.rueckgaben : []);   // je Aufruf : was die Schleife eben gesendet hat, zählt mit
+    const pos = L.meinMaterial(S.inventar || [], S.bewegungen || [], r.maName)
+      .find((x) => x.artikelId === r.artikelId && L.normName(x.baustelle) === L.normName(r.baustelle));
+    return pos ? pos.menge - L.offeneRueckgabeMenge(rueck, { artikelId: r.artikelId, baustelle: r.baustelle, maId: r.maId, maName: r.maName }) : 0;
+  };
 }
 /** Pour les bancs. */
 export function _nachholenFuerBank() { nachholenFertig = false; letzterBlick = 0; }

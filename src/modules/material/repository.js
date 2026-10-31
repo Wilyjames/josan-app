@@ -29,7 +29,7 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite
+import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
@@ -1816,7 +1816,7 @@ const kv = {
     if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
     const offen = meinMaterial(S.inventar, S.bewegungen, maName)
       .find((x) => x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle));
-    const pending = offeneRueckgabeMenge(mitGesendeten(S.rueckgaben), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite
+    const pending = offeneRueckgabeMenge(ohneUngesendete(mitGesendeten(S.rueckgaben), nichtGesendetIds(ausstandEintrag(MATERIAL_KEY))), { artikelId, baustelle, maId, maName });   // K1-MATERIAL-FIX : + ce que CE poste a déjà remis par la porte étroite ; -2 : moins ce qui n'est que garé (le MA la redonne)
     if (!offen || m > Math.max(0, offen.menge - pending))
       throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge"); const einheitProblem = einheitFehler({ artikel, artikelId, einheitNr: unit, typ: "rueckgabe", baustelle }, S.bewegungen); if (einheitProblem) throw new Error(einheitProblem); // 27.10.2026 · audit n°8 ① — le registre de l'unité est lu DÈS le dépôt
     const neu = {
@@ -1850,6 +1850,7 @@ const kv = {
       details: { artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
         baustelle: neu.baustelle, zustand: neu.zustand, maId: neu.maId } });
     materialMelden(materialRueckgabePruefungNotif({ artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName }));
+    if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
     return neu;
   },
 

@@ -3993,7 +3993,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .neg{color:${C.red}}
 /* État « en attente » réutilisable (remplace les styles inline #FFF6E9). */
 .okrow.warte{background:${C.amberSoft};color:${C.amber};border-radius:9px;padding:8px 10px}
-[data-theme=dark] .okrow.warte{background:#2E2412;color:#E4C98D}
+[data-theme=dark] .okrow.warte{background:#2E2412;color:#E4C98D}.ma-mat-ungesendet{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;margin:0 0 10px;padding:10px 12px;border:1px solid #E9C9C5;border-left:4px solid ${C.red};border-radius:12px;background:${C.redSoft};color:${C.red}}.ma-mat-ungesendet-ico{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;font-size:var(--fs-sm);box-shadow:0 1px 3px rgba(162,51,47,.18)}.ma-mat-ungesendet b{display:block;font-size:var(--fs-sm);line-height:1.3}.ma-mat-ungesendet small{display:block;margin-top:3px;color:${C.ink};opacity:.78;font-size:var(--fs-xxs);line-height:1.35}[data-theme=dark] .ma-mat-ungesendet{background:#2E1A19;border-color:#5A2E2B;color:#F0B4AE}[data-theme=dark] .ma-mat-ungesendet small{color:#D9C9C7}[data-theme=dark] .ma-mat-ungesendet-ico{background:#3A2220}
 /* ---------- Dark mode des blocs matériel (aucune règle n'existait) ---------- */
 [data-theme=dark] .mat-pruef-details,[data-theme=dark] .ma-mat-handover-info,[data-theme=dark] .antrag-upload-pruefung{background:#1B222D;border-color:#28323F;color:#C7D0DB}
 [data-theme=dark] .mat-qr-settings{background:#171D26;border-color:#4A3A1E}
