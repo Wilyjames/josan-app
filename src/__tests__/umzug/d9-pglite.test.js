@@ -1,6 +1,6 @@
 // ============================================================
 //  UMZUG D9 (31.10.2026, Los U9/D9 « Rest ») — BANK JE DOMÄNE auf dem KERN
-//  K1-UMZUG-U1 (066f9191b). Harness wie kern-schreib-zeile-pglite (Server
+//  K1-UMZUG-U1 (c52db4b7b, 161100–161500). Harness wie kern-schreib-zeile-pglite (Server
 //  echt : PGlite, ALLE Migrationen ; zwei Geräte = zwei Modulgraphen,
 //  `window.storage` mit der CAS-Mechanik von supabase.js).
 //  JE DOMÄNE (D9_KERN, 24 — 17 bleiben wegen Write-Skew BLOB, D9_BLOB_WRITE_SKEW) :
@@ -101,7 +101,9 @@ const fakeSupabase = {
     try {
       if (name === "kv_zeilen_setzen") {
         mess.rpc = (mess.rpc || 0) + 1;
-        const r = await q("select public.kv_zeilen_setzen($1, $2::jsonb) r", [args.p_key, JSON.stringify(args.p_aenderungen)]);
+        const r = args.p_entfernen   // KERN v2 (161300) : angekündigte Entfernungen für die Listen-Wache
+          ? await q("select public.kv_zeilen_setzen($1, $2::jsonb, $3::jsonb) r", [args.p_key, JSON.stringify(args.p_aenderungen), JSON.stringify(args.p_entfernen)])
+          : await q("select public.kv_zeilen_setzen($1, $2::jsonb) r", [args.p_key, JSON.stringify(args.p_aenderungen)]);
         antworten.push(r[0].r);
         return { data: r[0].r, error: null };
       }
@@ -371,7 +373,10 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
   it("R12 N2/N3 : Umbenennung an Ort und Stelle = gleiche Reihenfolge Browser/Server über die Tür ; reine Umsortierung → der ganze Wert (nie still verworfen)", async () => {
     const key = "state:chatindex";
     await frisch(key, ["a", "b_s_kw_b1_x", "c"], KARTE_EIN, null);
-    const g = EIN[1];
+    // frisches Gerät : frisch() setzt den Server hinter dem Rücken der Geräte zurück ; ein Gerät mit
+    // eigener Zeilen-Basis von vorher (KERN v2b, K2 : eine ältere Lesung ersetzt sie nicht) kollidiert
+    // dann zu Recht — das ist nicht der Gegenstand dieses Falls.
+    const g = await geraet(7, KARTE_EIN);
     await imGeraet(g, async () => { await g.S.sGet(key, []); await g.S.sSet(key, ["a", "b_s_kw_b2_x", "c"]); });   // wie bloeckeVerschieben
     expect(mess.setFamilie, "über die Tür").toBe(0);
     expect(await serverWert(key), "dieselbe Reihenfolge wie im Browser").toEqual(["a", "b_s_kw_b2_x", "c"]);

@@ -1,6 +1,6 @@
 # UMZUG D9 (Los U9 « Rest ») — jede Domäne ihre Zeile
 
-Stand 31.10.2026. Branch `feat/umzug-u9-rest`, auf dem KERN K1-UMZUG-U1 (`066f9191b`, cherry-pick).
+Stand 31.10.2026. Branch `feat/umzug-u9-rest`, auf dem KERN K1-UMZUG-U1 (`c52db4b7b` aus `feat/umzug-u1-eventlog`, gemergt; Migrationen `20261031161100`–`161500`).
 Kein Prod-Zugriff durch das Los. Die Schritte unten führt der Deploy-Agent aus, **je Domäne**, eine nach der anderen.
 
 ## Was gebaut ist
@@ -87,7 +87,8 @@ Die KV bleibt durchgehend gültig, denn der Server zieht sie bei jeder Zeilen-Sc
 - **`monatsabschluss`, `buerokonfig`, `bueroabschluss` (Eigen-Schlüssel).** Ein Konto, das nur seinen Teil liest, rechnet seine Änderung gegen diesen Teilstand. Die Tür vergleicht `alt` mit dem vollen Eintrag und meldet dann einen Konflikt. Daten gehen nicht verloren, aber die Geste wird abgewiesen. Einschalten erst, wenn der KERN die Eigen-Sicht berücksichtigt, oder nur für Konten mit voller Sicht.
 - **Basis fehlt.** Hat der Browser einen Schlüssel nie gelesen, schreibt der Haken den ganzen Wert. Das ist das Verhalten des KERN.
 - **Outbox.** Für die Index-Tür gibt es kein eigenes `nachsenden`. Was offline wartet, geht nach dem Neuladen als Blob, wie bei der generischen KERN-Tür.
-- **KERN `066f9191b`, Nachtrag (8).** Fehlt `kv_zeilen_setzen` auf dem Server (PGRST202), wirft die generische Tür, statt auf den Blob zurückzufallen. Die Bank `d9-pglite` › NACHTRAG (8) ist dafür absichtlich ROT und wird mit dem neuen KERN grün. Die Index-Tür fällt schon heute zurück (grün). **Vor dem Einspielen von 20261031540200 keinen Schalter einschalten.**
+- **KERN Nachtrag (8), erledigt mit `c52db4b7b`.** Fehlt `kv_zeilen_setzen` auf dem Server (PGRST202), fällt die generische Tür jetzt auf den Blob zurück (wie die Index-Tür). Bank `d9-pglite` › NACHTRAG (8) grün. **Vor dem Einspielen von 20261031540200 trotzdem keinen Schalter einschalten.**
+- **KERN v2b, K2 (offen, an U1):** `zeileGelesen` verwirft eine Lesung mit `losAm <= ZEILE_ZEIT` (`src/lib/storage.js`). Startet die nächste Lesung in derselben Millisekunde, in der die eigene Zeile gebucht wurde, bleibt die alte Basis stehen; die nächste Geste bekommt eine falsche (sichere) Kollision. In `d9-pglite` › « je Domäne (a) » und « R12 B1 » sporadisch rot (je Lauf eine andere Domäne); mit `<` 3/3 grün. Nicht im D9-Los geändert.
 - **Beobachtung für K1-U1.** Ein Gerät, das zuvor über die Tür geschrieben hat (`nachlesen`, `nachKollision`), bekommt beim späteren Rückfall auf den Blob `Kollision: <k>`, obwohl es den Schlüssel neu gelesen hat. Mit einem frischen Gerät läuft der Rückfall sauber durch.
 - **Nachtrag (6).** D9 sendet nur `alt`, nie `version`. **Nachtrag (7).** Entfernen über die Tür ist für alle D9-Domänen mit Einträgen grün: Keiner ihrer Schlüssel steht in `LISTEN_FORMEN`, `entfernenNehmen` greift also nicht.
 

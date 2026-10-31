@@ -1,6 +1,6 @@
 -- =============================================================================
 -- UMZUG D9 (31.10.2026, Los U9/D9 « Rest ») — ANMELDUNG DER D9-DOMÄNEN AM KERN
--- (K1-UMZUG-U1, 20261031160000 : kv_zeilen_domaenen → kv_zeilen_setzen).
+-- (K1-UMZUG-U1, 20261031161100–161500 : kv_zeilen_domaenen → kv_zeilen_setzen).
 -- =============================================================================
 -- MANIFEST
 --   Daten     je Domäne EINE Zeile in kv_zeilen_domaenen (los 'D9') : Muster

@@ -1,6 +1,6 @@
 // ============================================================
 //  UMZUG D9 (31.10.2026, Los U9/D9 « Rest ») — JEDE DOMÄNE IHRE ZEILE.
-//  Auf dem KERN K1-UMZUG-U1 (066f9191b : kv_zeilen_setzen, storage.js
+//  Auf dem KERN K1-UMZUG-U1 (c52db4b7b, 161100–161500 : kv_zeilen_setzen, storage.js
 //  zeilenTuerSetzen, lib/schreibZeile.js). Schalter je Domäne :
 //  read_from["schreib_zeile.<d>"] = "ein", Standard AUS (heutiger Weg).
 //

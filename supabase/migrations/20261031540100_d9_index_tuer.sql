@@ -10,7 +10,7 @@
 --             anderer Wert = AUS : die Tür schreibt nichts, Antwort
 --             grund 'aus', der Browser nimmt den heutigen Weg.
 --   KERN      public.schreib_zeile_an(text), kv_zeilen (K1-UMZUG-U1,
---             20261031160000) : Schalter und Zeile je Kennung (daten true = im
+--             20261031161100–161500) : Schalter und Zeile je Kennung (daten true = im
 --             Index, JSON-null = entfernt, version).
 --   Zeilen    trg_98_d9_index_zeilen : bucht kv_zeilen für JEDEN Schreiber des
 --             Index (Tür, trg_97_chatindex_folgen, Blob-Rückfall), selbe Transaktion.
