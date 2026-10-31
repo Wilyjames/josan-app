@@ -111,8 +111,8 @@ export const MA_START_CSS = `
 .maapp .today-dot::before{content:"";width:6px;height:6px;border-radius:var(--r-voll);background:var(--akzent);
  animation:ma-puls 2.6s ease-in-out infinite}
 
-/* ② die Tageskarten */
-.maapp .mcard{--ma-akz:var(--akzent);position:relative;background:var(--flaeche);border:1px solid var(--linie-weich);
+/* ② die Tageskarten (.macontent : über der Telefon-Regel « LES CARTES », die den Rail von 3 px setzt) */
+.maapp .macontent .mcard{--ma-akz:var(--akzent);position:relative;background:var(--flaeche);border:1px solid var(--linie-weich);
  border-radius:var(--r-l);padding:var(--sp-4) var(--sp-4) var(--sp-3) calc(var(--sp-4) + 4px);margin-bottom:var(--sp-3);
  box-shadow:var(--sh-2)}
 .maapp .mcard::before{content:"";position:absolute;left:0;top:var(--sp-4);bottom:var(--sp-4);width:3px;

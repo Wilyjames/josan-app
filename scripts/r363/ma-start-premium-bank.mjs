@@ -143,9 +143,15 @@ async function warte(url, ms = 120000) {
   return false;
 }
 
+// Die Maschine ist geteilt : ein abgestürzter Tab (Speicher) wird einmal neu geöffnet, nie als Befund gezählt.
 async function oeffne(browser, w, h, theme, reduce) {
+  try { return await oeffne1(browser, w, h, theme, reduce); }
+  catch (e) { console.error(`(neu geöffnet nach : ${String(e && e.message || e).split("\n")[0]})`); return oeffne1(browser, w, h, theme, reduce); }
+}
+async function oeffne1(browser, w, h, theme, reduce) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: "de-DE", timezoneId: "Europe/Berlin", hasTouch: w < 600, isMobile: w < 600, reducedMotion: reduce ? "reduce" : "no-preference" });
   const page = await ctx.newPage();
+  page.on("crash", () => ctx.close().catch(() => {}));
   await page.clock.install({ time: UHR });
   await page.goto(`${BASIS}/ma/plan?dev=ma&mid=${MID}`, { waitUntil: "domcontentloaded" });
   const spaeter = page.getByText("Später einrichten", { exact: false }).first();
