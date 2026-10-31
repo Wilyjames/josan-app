@@ -1748,7 +1748,7 @@ function QrNeuKnopf({ artikel, mat, drole, toast = null, mehrdeutig = false }) {
     } finally { setBusy(false); }
   };
   if (!frage) return (
-    <button className={mehrdeutig ? "btn-ghost sm" : "linkbtn"} style={{ marginTop: 4 }} data-anker="material.qr-neu"
+    <button className={(mehrdeutig ? "btn-ghost sm" : "linkbtn") + " mat-qr-neu-knopf"} data-anker="material.qr-neu"
       onClick={() => setFrage(true)}>↻ {tt("Neuen QR-Code erzeugen")}</button>
   );
   return (
