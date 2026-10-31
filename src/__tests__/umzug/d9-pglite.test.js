@@ -13,8 +13,8 @@
 //  echte Schreiber lib/files.js dateiIndexieren.
 //  EIGENER SCHLÜSSEL (file/foto/geo/geoadr/route) : der CAS des Schlüssels
 //  ist der CAS je Zeile — verschiedene Schlüssel 0 Kollision, derselbe 1.
-//  QUERSCHREIBER : duplikationSchreiben, loeschGesteSchreiben, sicherungAblegen
-//  (backup), kvEigen — bei EIN keine Blob-Schreibung ; Grep : keiner schreibt
+//  QUERSCHREIBER : loeschGesteSchreiben über die Tür ; duplikationSchreiben, sicherungAblegen
+//  (backup) neu gebaut → ganzer Wert MIT CAS (Runbook KERN §4, c1b) ; Grep : keiner schreibt
 //  app_state an sSet vorbei.
 //  NEUE SPIEGEL (20261031540000) : kv4-Parität der sieben Schlüssel = 0.
 //  Alle Daten erfunden.
@@ -52,7 +52,7 @@ let KEY = "state:showroom";
 const familie = (k) => String(k) === KEY;
 
 let mess, netzAus = false;
-const messNeu = () => ({ setFamilie: 0, kollisionFamilie: 0, setAndere: {}, kollisionAndere: 0 });
+const messNeu = () => ({ setFamilie: 0, ohneCas: 0, kollisionFamilie: 0, setAndere: {}, kollisionAndere: 0 });   // ohneCas : ganzer Wert OHNE CAS (c1b verlangt: nie)
 const speicher = {
   async get(key) {
     await latenz();
@@ -67,7 +67,7 @@ const speicher = {
   async set(key, value, erw) {
     await latenz();
     if (netzAus) throw new TypeError("Failed to fetch");
-    if (familie(key)) mess.setFamilie++; else mess.setAndere[key] = (mess.setAndere[key] || 0) + 1;
+    if (familie(key)) { mess.setFamilie++; if (!(erw && ((erw.da && erw.v != null) || erw.da === false))) mess.ohneCas++; } else mess.setAndere[key] = (mess.setAndere[key] || 0) + 1;
     const kollision = async () => {
       if (familie(key)) mess.kollisionFamilie++; else mess.kollisionAndere++;
       const z = (await q("select value, version, updated_at from public.app_state where key = $1", [key]))[0];
@@ -249,7 +249,7 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
     const bericht = {};
     for (const c of d.D9_KERN) {
       const key = c.re.source.replace(/^\^/, "").replace(/\$$/, "").replace(".+", "d9-faden");
-      const t = eintragTeil(c.teile);
+      const t = eintragTeil(c.teile), c1bA = !!t && t.pfad !== null;   // c1bA : Einträge unter einem Pfad, Start leer → die erste Geste hat keinen gelesenen Knoten → ganzer Wert mit CAS (c1b)
       const r = {};
       // (a)
       await frisch(key, anfang(c.teile), KARTE_EIN, c.domaene);
@@ -275,14 +275,14 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
       r.paritaet = (await q("select public.kv_zeilen_paritaet($1) p", [c.domaene]))[0].p;
       if (t || c.teile.length > 1) {
         expect(r.fehler, c.domaene).toEqual([]);
-        expect(r.blob, c.domaene + " : kein ganzer Wert").toBe(0);
-        expect(r.kollisionen, c.domaene + " : 0 Kollision").toBe(0);
+        expect([c1bA ? r.blob >= 1 && r.blob <= 2 : r.blob === 0, mess.ohneCas], c.domaene + (c1bA ? " : c1b — nur die ersten Gesten (1–2) ganzer Wert, jeder mit CAS" : " : kein ganzer Wert") + " (" + r.blob + ")").toEqual([true, 0]);
+        expect(r.kollisionen, c.domaene + (c1bA ? " : c1b — höchstens die CAS-Kollision der zweiten ersten Geste" : " : 0 Kollision")).toBeLessThanOrEqual(c1bA ? Math.max(r.blob - 1, 0) : 0);
         expect(r.fehlt, c.domaene + " : 0 Verlust").toBe(0);
       }
       expect(r.paritaet, c.domaene + " : Zeilen = KV-Kopie").toMatchObject({ abweichend: 0, fehlen_in_zeilen: 0 });
       // (b) dieselbe Entität
       const tb = t || c.teile[0];
-      const idb = t ? "gleich" : null;
+      const idb = t ? "gleich" : null, c1b = !t && c.teile.length === 1;   // c1b : ein einziger Wert-Teil, neu gebaut (kein gelesener Knoten) → ganzer Wert mit CAS, Kollision über den CAS des Schlüssels
       // ein unberührter Nachbar-Eintrag : die Erzeugungsbasis (KERN v2c ⑤) erkennt die Lesung an ihm
       await frisch(key, setzen(t ? setzen(anfang(c.teile), c.teile, t, "nachbar", { text: "bleibt" }) : anfang(c.teile), c.teile, tb, idb, { text: "Anfang" }), KARTE_EIN, c.domaene);
       const vorher = await Promise.all(EIN.map((g) => imGeraet(g, () => g.S.sGet(key, null))));
@@ -292,9 +292,9 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
       })));
       r.b = erg;
       expect(erg.filter((x) => x === "ok").length, c.domaene + " : einer gewinnt").toBe(1);
-      expect(erg.find((x) => x !== "ok"), c.domaene + " : benannte Kollision nur dieser Zeile").toEqual({ kollision: { teil: tb.teil, id: idb || "" } });
+      expect(erg.find((x) => x !== "ok"), c.domaene + (c1b ? " : c1b — Kollision über den CAS des Schlüssels" : " : benannte Kollision nur dieser Zeile")).toEqual(c1b ? { kollision: undefined } : { kollision: { teil: tb.teil, id: idb || "" } });
       expect(lesen(await serverWert(key), tb, idb), c.domaene).toEqual(t && t.form === "liste" ? { id: idb, text: "von " + erg.indexOf("ok") } : { text: "von " + erg.indexOf("ok") });
-      expect(mess.setFamilie, c.domaene + " : kein ganzer Wert").toBe(0);
+      expect([mess.setFamilie, mess.ohneCas], c.domaene + (c1b ? " : c1b — ganzer Wert, jeder mit CAS" : " : kein ganzer Wert")).toEqual(c1b ? [2, 0] : [0, 0]);
       // (d) AUS
       await frisch(key, anfang(c.teile), KARTE_AUS, null);
       await imGeraet(AUS, async () => {
@@ -435,7 +435,7 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
     expect(stand[0].n, "kv_dateien_stand : eine Zeile je Datei").toBe(2 * (2 * M + 1));
   });
 
-  it("QUERSCHREIBER bei EIN : duplikationSchreiben, loeschGesteSchreiben, sicherungAblegen (backup) → keine Blob-Schreibung ; Grep : kein app_state an sSet vorbei", async () => {
+  it("QUERSCHREIBER bei EIN : loeschGesteSchreiben über die Tür ; duplikationSchreiben, sicherungAblegen (neu gebaute Werte) → ganzer Wert MIT CAS (c1b) ; Grep : kein app_state an sSet vorbei", async () => {
     const key = "state:showroom";
     await frisch(key, [{ id: "p1", text: "a" }, { id: "p2", text: "b" }], KARTE_EIN, "showroom");
     const g = EIN[0];
@@ -448,8 +448,8 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
       await g.S.sGet(key, []);
       await Bk.sicherungAblegen(key, [{ id: "p2", text: "b2" }, { id: "p3", text: "c" }, { id: "p4", text: "d" }]);
     });
-    expect(mess.setFamilie, "kein ganzer Wert aus den Querschreibern").toBe(0);
-    expect(antworten.filter((a) => a && a.ok).length).toBeGreaterThanOrEqual(3);
+    expect([mess.setFamilie, mess.ohneCas], "c1b : genau duplikationSchreiben + sicherungAblegen als ganzer Wert, beide mit CAS").toEqual([2, 0]);
+    expect(antworten.filter((a) => a && a.ok).length, "loeschGesteSchreiben über die Tür").toBeGreaterThanOrEqual(1);
     expect((await serverWert(key)).map((p) => p.id)).toEqual(["p2", "p3", "p4"]);
     expect((await q("select public.kv_zeilen_paritaet('showroom') p"))[0].p).toMatchObject({ abweichend: 0, fehlen_in_zeilen: 0 });
     const QUER = ["src/lib/baustelleCascade.js", "src/lib/backup.js", "src/modules/demo/global.js", "src/lib/duplikationSchreiben.js",
