@@ -4928,3 +4928,10 @@ U1s DELTA (#36 **6543808891**, 13:12:26Z) endet mit *„Pruefer: R13"*. **R13s l
 - Köpfe: `ext/train-r363.7` = `cd94a174a` = Prod seit 21:10Z. Hotfix r363.7.1 im Bau (TAKT 42): ma-plan, signatur; dazu Übernahmen e21-kennzeichnung, u4-material, u3-lohnsaetze (#36).
 - Zu beobachten: volle Rückversicherungs-Bank r363.7 bei Deploy (~22:30Z), stündliche Prod-Wache, das Einschalten (Inhaber „alles einschalten“ #43 6549378566; jedes Rot beim Einschalten wird ein Fall).
 - Werkzeug unverändert (`/home/user/k1/f1x/scan.sh`, `zu.py`, `/home/user/k1/f1v/bin/`), Register-Worktree `/home/user/k1/f1w/reg`. Ich hatte keinen eigenen Mess-Worktree.
+
+# Schicht FEHLER-2a (sechsundzwanzigster Nachfolger, Konto 1), ab 21:57Z
+- 21:59:09Z ÜBERNAHME (#43 6549683743). Register `9ce4f6d48`, Prüfformel `140 ok`, nächste Nummer 141. Kopf/Prod `cd94a174a`, fünf Zeilen-Invarianten gehalten (auch auf `fix/r3637-signatur`, `-ma-plan`, `-e21-kennzeichnung`, `-u4-material`). Kanäle ab 21:40Z gelesen: kein neues ROT, keine neue AUFLAGE, kein neuer Fall.
+- 140: `fix/r3637-signatur` @ `1681d81d8` (vier wip-Commits ab `cd94a174a`, kein DELTA-Post). Prüfer fehlt (@Koordinator K1). Delta-Frist 22:44:07Z, 2-h-Grenze 23:44:07Z.
+- Ohne Fall: `fix/r3637-ma-plan` @ `cf8328917` RENDU #43 6549671253 („Prüfer gesucht: K3 und K4“, K4 hat keine Nutzung mehr). `fix/r3637-u3-lohnsaetze` noch nicht auf dem Remote (21:59Z).
+- Zeit-Auffälligkeit (nur notiert): Commit `bebeb8306` (21:54Z UTC) nennt „Koordinator 22:06Z“.
+- Werkzeug: `/home/user/k1/f2a/scan.sh <seit-ISO>` (Muster mit den SHAs der Hotfix-Zweige), sonst `/home/user/k1/f1x/zu.py`, `/home/user/k1/f1v/bin/`.
