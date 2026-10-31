@@ -10,6 +10,8 @@ import { urlaubRest } from "../../verwaltung/logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { zielErreichbar } from "../../notifications/logic.js";
 import { krankImUrlaubWirkung } from "../wirkung.js";
+import { KRANK_IM_URLAUB_EMPFAENGER } from "../logic.js";
+import { ALLE_PROFILE, ansichtenVon } from "../../../lib/roles.js";
 import { urlaubGenehmigungVorschau, vorschauZeile, genehmigungDetails, stornoDetails,
   bezahltNichtVomKonto, urlaubKontoZiel } from "../urlaubGenehmigung.js";
 import { anspruchZumSpeichern, anspruchQuelle, anspruchHinweis } from "../../verwaltung/urlaubAnspruch.js";
@@ -46,8 +48,31 @@ describe("19-H2 · ein leerer Anspruch bleibt „aus Stammdaten/Vertrag“", () 
   });
 });
 
+// ----------------------------------------------------------------
+//  31.10.2026 · Zug r363.4s — DIE REGEL BLEIBT, DIE MATRIX IST NICHT MEHR
+//  FESTGESCHRIEBEN. Diese Klausel verlangte wörtlich
+//  `an("lohn").ziel === { view: "abwesenheiten" }`. Das war am 30.10 richtig:
+//  Lohn hatte „Urlaub“ (`urlaubverw`) nicht im Menü, also wich die Glocke auf
+//  die Abwesenheiten aus. Mit `60220d982` (feat(qcm-los-r1) · Inhaber-Entscheid
+//  B7, « la paie voit les jours des congés ») steht `urlaubverw` jetzt in
+//  `DISPO_ALLOW.lohn` (`src/lib/roles.js:198`) — gemessen je Rolle: von den
+//  fünfzehn Profilen hat sich NUR `lohn` bewegt (urlaubverw unerreichbar →
+//  erreichbar), alle anderen stehen wie auf der Zugbasis `0f1b13f0c`.
+//
+//  Das Ziel ist also erreichbar, und der Code hatte recht: `urlaubKontoZiel`
+//  liest `ansichtenVon(rolle)` und wählt je Rolle. Rot war die ZUSICHERUNG,
+//  nicht die Regel — sie hatte eine Momentaufnahme der Rechte-Matrix
+//  eingefroren, die ein Inhaber-Entscheid verschieben darf.
+//
+//  Darum misst die Klausel jetzt, was sie überschrieben hat: JEDE
+//  angeschriebene Rolle bekommt ein Ziel, das sie öffnen kann — und zwar
+//  genau das, was `urlaubKontoZiel(ansichtenVon(rolle))` für sie ergibt. Kein
+//  Rollenname und kein Schirmname steht mehr fest; verschiebt die Matrix sich
+//  wieder, zieht die Bank mit, statt zu lügen. Welcher Schirm bei welcher
+//  Sicht gewählt wird, hält Klausel ② rein und unverändert fest.
+// ----------------------------------------------------------------
 describe("18-H3 · die Glocke „Urlaubskonto prüfen“ hat für jede Rolle ein erreichbares Ziel", () => {
-  it("① Lohn landet auf einem Schirm aus seinem Menü, Verwaltung weiter auf „Urlaub“", () => {
+  it("① jede angeschriebene Rolle bekommt das Ziel, das ihr Menü hergibt — und kann es öffnen", () => {
     const gesendet = [];
     const spy = vi.spyOn(notificationsRepository, "sende").mockImplementation(async (n) => { gesendet.push(n); return n; });
     try {
@@ -56,10 +81,54 @@ describe("18-H3 · die Glocke „Urlaubskonto prüfen“ hat für jede Rolle ein
       expect(r.tage).toBe(1);
     } finally { spy.mockRestore(); }
     const an = (rolle) => gesendet.find((n) => n.an === "dispo:" + rolle);
-    expect(zielErreichbar(an("lohn"), { art: "dispo", drole: "lohn" })).toBe(true);
-    expect(an("lohn").ziel).toEqual({ view: "abwesenheiten" });
-    expect(an("verwaltung").ziel).toEqual({ view: "urlaubverw" });
-    expect(zielErreichbar(an("verwaltung"), { art: "dispo", drole: "verwaltung" })).toBe(true);
+    //  Die Glocke schreibt wirklich jede Rolle an, die sie angehen soll.
+    expect(KRANK_IM_URLAUB_EMPFAENGER.length, "die Glocke hat Empfänger").toBeGreaterThan(1);
+    for (const rolle of KRANK_IM_URLAUB_EMPFAENGER) {
+      const n = an(rolle);
+      expect(n, `die Glocke erreicht « ${rolle} »`).toBeTruthy();
+      //  Erreichbar — das ist die Regel, und sie gilt ohne Ausnahme.
+      expect(zielErreichbar(n, { art: "dispo", drole: rolle }), `« ${rolle} » kann sein Ziel öffnen`).toBe(true);
+      //  Und es ist das Ziel aus SEINEM Menü, nicht ein fest notiertes.
+      const erwartet = urlaubKontoZiel(ansichtenVon(rolle));
+      if (erwartet) expect(n.ziel, `Ziel von « ${rolle} »`).toEqual(erwartet);
+      else expect(n.ziel, `« ${rolle} » hat keinen passenden Schirm — dann kein toter Klick`).toBeUndefined();
+      //  Ein Ziel, das die Rolle hat, ist auch ein Schirm, den sie hat.
+      if (n.ziel) expect(ansichtenVon(rolle), `« ${rolle} » hat ${n.ziel.view} im Menü`).toContain(n.ziel.view);
+    }
+    //  UND DAS ZIEL WIRD WIRKLICH JE ROLLE GERECHNET, nicht notiert.
+    //  Gemessene Lücke (31.10.2026, Mutation M5 dieser Nachlese): schreibt man
+    //  in die Glocke ein festes `ziel: { view: "urlaubverw" }`, bleiben alle
+    //  Zusicherungen oben GRÜN — denn beide Empfänger (`KRANK_IM_URLAUB_
+    //  EMPFAENGER`) erreichen diesen Schirm heute zufällig beide. Auf den
+    //  Daten dieser Glocke ist „je Rolle gerechnet“ von „fest auf den Wert,
+    //  den beide teilen“ nicht zu unterscheiden. Also wird es dort geprüft,
+    //  wo es steht: die Glocke muss ihr Ziel aus `ansichtenVon(rolle)`
+    //  holen. Der Tag, an dem ein Empfänger den Schirm verliert oder ein
+    //  dritter ohne ihn dazukommt, wäre sonst ein toter Klick, den keine Bank
+    //  gesehen hätte.
+    //  Nur DIESE Glocke: die Freigabe-Glocke (:92) trägt mit Recht ein festes
+    //  Ziel, sie schreibt genau eine Rolle an.
+    const quelle = readFileSync("src/modules/abwesenheit/wirkung.js", "utf8");
+    const i0 = quelle.indexOf("for (const rolle of KRANK_IM_URLAUB_EMPFAENGER)");
+    expect(i0, "die Schleife der Glocke steht in wirkung.js").toBeGreaterThan(-1);
+    const glocke = quelle.slice(i0, quelle.indexOf("\n  sage(", i0) + 1 || undefined);
+    expect(glocke, "die Glocke rechnet ihr Ziel je Rolle")
+      .toMatch(/ziel: urlaubKontoZiel\(ansichtenVon\(rolle\)\)/);
+    expect(glocke, "und notiert keinen Schirm fest")
+      .not.toMatch(/ziel: \{ view: "/);
+  });
+
+  //  Und die Regel gilt für ALLE Profile, nicht nur für die angeschriebenen:
+  //  was `urlaubKontoZiel` einer Rolle gibt, muss diese Rolle öffnen können —
+  //  sonst gar nichts. Das ist die Zusicherung, die kein Inhaber-Entscheid
+  //  brechen kann, ohne hier rot zu werden.
+  it("①b für jedes Profil gilt: entweder ein Schirm aus seinem Menü, oder kein Ziel", () => {
+    expect(ALLE_PROFILE.length, "die Profile kommen aus dem Katalog").toBeGreaterThan(10);
+    for (const rolle of ALLE_PROFILE) {
+      const z = urlaubKontoZiel(ansichtenVon(rolle));
+      if (z) expect(ansichtenVon(rolle), `« ${rolle} » → ${z.view}`).toContain(z.view);
+      else expect(z, `« ${rolle} » hat keinen der beiden Schirme`).toBeNull();
+    }
   });
   it("② ohne passenden Schirm: kein Ziel statt eines toten Klicks", () => {
     expect(urlaubKontoZiel(["urlaubverw", "abwesenheiten"])).toEqual({ view: "urlaubverw" });

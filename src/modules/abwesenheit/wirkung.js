@@ -113,7 +113,7 @@ export function krankImUrlaubWirkung(a, { antraege = [], sage = stumm } = {}) {
     notificationsRepository.sende({ an: "dispo:" + rolle, typ: "krank_im_urlaub",
       prioritaet: "wichtig", id: `krank-im-urlaub:${rolle}:${a.id}${au ? ":au" : ""}`,
       titel: tt("Krank im genehmigten Urlaub — Urlaubskonto prüfen"),
-      text: txt, ...(urlaubKontoZiel(ansichtenVon(rolle)) ? { ziel: urlaubKontoZiel(ansichtenVon(rolle)) } : {}) }).catch(() => {});   // 18-H3 (W1-e) : Lohn hat „Urlaub“ nicht im Menü — die Glocke zeigt auf einen Schirm, den die Rolle öffnen kann
+      text: txt, ...(urlaubKontoZiel(ansichtenVon(rolle)) ? { ziel: urlaubKontoZiel(ansichtenVon(rolle)) } : {}) }).catch(() => {});   // 18-H3 (W1-e) : die Glocke zeigt je Rolle auf einen Schirm, den die Rolle öffnen kann — sonst auf keinen (Zug r363.4s : seit QCM B7, `60220d982`, hat auch Lohn „Urlaub“ im Menü ; die Wahl trifft `urlaubKontoZiel`, nicht eine feste Liste)
   sage(`⚠ ${tage} ${tt("Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen")}`, "warn");
   return { tage, au };
 }
