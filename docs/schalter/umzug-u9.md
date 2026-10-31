@@ -122,7 +122,11 @@ Die KV bleibt durchgehend gültig, denn der Server zieht sie bei jeder Zeilen-Sc
 
 **Offen und Befund:**
 - Die Ablage beim Seitentod (`vormerkenWeek`, planung.js:1134) und Backup-Restore schreiben weiter die ganze Woche. Das ist das Sicherheitsnetz von heute: Beim nächsten Start übernimmt die Lese-Abgleichung sie in die Tabellen.
-- **Befund, unabhängig von D9.** Die erste gleichzeitige Bearbeitung einer frisch angelegten, noch nie über den Bildschirm normalisierten Woche ergibt `kasten_geaendert` auch für unberührte Kästen. Ursache: `plan_kasten_hash` der neu gepackten Kästen ≠ gespeicherter `inhalt_hash`, der erste Schreiber schreibt alle Kästen neu. Gemessen mit AUS und EIN gleich. Die Bank normalisiert die Woche deshalb einmal vor dem Szenario.
+- **Befund behoben (unabhängig vom Schalter).** Bisher ergab die erste gleichzeitige Bearbeitung einer frisch angelegten Woche `kasten_geaendert` auch für Kästen, die keiner angefasst hatte.
+  - *Ursache:* Der Server vergleicht je Kasten `md5` über die gesendete Form (`plan_kasten_hash`) und speichert die Form der ersten Schreibung. War die Woche im Speicher nicht über `leererTag` gebaut (fehlende Felder → `null` im Paket), gibt die Relesung `""` zurück. Der unberührte Kasten ging dann mit einer anderen Prüfsumme zurück, der erste Planer schrieb alle Kästen neu, und der zweite bekam eine Kollision.
+  - *Fix (planung.js:536 an Ort und Stelle, Funktion am Dateiende):* `tabellenSchreiben` sendet immer die kanonische Form `packWeek(unpackWeek(packWeek(week)))`. Gemessen: gesendet = gespeichert = gerendert = zurückgeschickt.
+  - *Verträglichkeit:* Keine Migration, kein Server-Code, kein Umschreiben gespeicherter Wochen. Die gespeicherten Prüfsummen bleiben gültig, weil Wochen, die über den Bildschirm geschrieben wurden, schon in dieser Form vorliegen (Prod-Parität 57/57). Eine Altwoche mit `null` im Speicher normalisiert sich bei der nächsten Schreibung, wie heute.
+  - *Bank:* « Empreinte » und « FRISCHE WOCHE » (AUS und EIN). Ohne den Fix sind beide rot, mit dem Fix grün.
 
 ## Vorschlag an K1-U1: kleinste KERN-Ergänzung (falls KERN v2 es nicht kann)
 

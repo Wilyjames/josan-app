@@ -87,13 +87,14 @@ beforeAll(async () => {
 afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G && G.db) await G.db.close(); });
 
 const TITEL = ["Alpha", "Beta", "Gamma", "Delta"];
-async function wocheAnlegen(tag) {
+async function wocheAnlegen(tag, durchDenBildschirm = true) {
+  // Absichtlich NICHT über leererTag : kunde/anr/… fehlen (wie eine Woche aus Import, Semis, altem Code)
   const blocks = TITEL.map((t, n) => ({ ...A.W.emptyBlock(), addr: "", rechnr: "", titles: Array(7).fill(t),
     days: Array.from({ length: 7 }, (_, i) => ({ uhrzeit: i < 5 ? "07:00 - 16:00" : "", sid: `d9-${tag}-${n}-${i}`, status: "", kritisch: "", ln: "", lo: "", re: "" })),
     pers: [] }));
   await im(A, () => A.P.planungRepository.writeWeek(tag, { tag, monday: tag + "T00:00:00.000Z", blocks }));
   // wie im Betrieb : die Woche ist einmal durch den Bildschirm gegangen (gelesen, normalisiert, geschrieben)
-  await im(A, async () => { const w = await A.P.planungRepository.readWeek(tag); w.blocks[3].days[6].uhrzeit = "10:00 - 12:00"; await A.P.planungRepository.writeWeekZusammengefuehrt(tag, w); });
+  if (durchDenBildschirm) await im(A, async () => { const w = await A.P.planungRepository.readWeek(tag); w.blocks[3].days[6].uhrzeit = "10:00 - 12:00"; await A.P.planungRepository.writeWeekZusammengefuehrt(tag, w); });
 }
 const kvSchreibungen = (tag) => G.protokoll.filter((p) => p.tabelle === "app_state" && p.op !== "select" && p.key === "plan:week:" + tag);
 const kvWoche = async (tag) => { const r = (await G.db.query("select value, version from public.app_state where key = $1", ["plan:week:" + tag])).rows[0]; return r ? { w: A.W.unpackWeek(JSON.parse(r.value)), v: Number(r.version) } : null; };
@@ -113,6 +114,38 @@ async function geste(D, tag, bi, wert) {
 async function beideOeffnen(tag) { for (const D of [A, B]) D.schirm = await im(D, () => D.P.planungRepository.readWeek(tag)); }
 
 describe("UMZUG D9 · plan:week:* — die Kopie der Woche zieht der Server nach (schreib_zeile.plan_week)", { timeout: 300000 }, () => {
+  it("Empreinte : eine Woche aus dem Speicher (Felder fehlen → null im Paket) — gespeichert = gerendert = was der Planer für einen unberührten Kasten zurückschickt", async () => {
+    await karte(AUS);
+    const tag = "2026-12-07";
+    await wocheAnlegen(tag, false);
+    await G.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: GERAET_A, role: "authenticated" })]);
+    const render = (await G.db.query("select public.plan_kasten_hash(b) h from jsonb_array_elements((select (public.plan_woche_lesen($1))->'woche'->'blocks')) b", [tag])).rows.map((r) => r.h);
+    await G.db.query("select set_config('request.jwt.claims', '', false)");
+    const st = (await G.db.query("select inhalt_hash from public.plan_bloecke b join public.plan_wochen w on w.id = b.woche_id where w.tag = $1 order by block_index", [tag])).rows.map((r) => r.inhalt_hash);
+    const neu = A.W.packWeek(await im(A, () => A.P.planungRepository.readWeek(tag)));
+    const zurueck = [];
+    for (const b of neu.blocks) zurueck.push((await G.db.query("select public.plan_kasten_hash($1::jsonb) h", [JSON.stringify(b)])).rows[0].h);
+    expect(render, "gerendert = gespeichert").toEqual(st);
+    expect(zurueck, "zurückgeschickt (unberührt) = gespeichert").toEqual(st);
+  });
+
+  it("FRISCHE WOCHE (ohne Normalisierung vorher) : zwei Planer sofort an zwei Kästen → 0 kasten_geaendert ; derselbe Kasten → genau einer — AUS und EIN", async () => {
+    for (const [k, tag, tag2] of [[AUS, "2026-12-14", "2026-12-21"], [EIN, "2026-12-28", "2027-01-04"]]) {
+      await karte(k);
+      await wocheAnlegen(tag, false);
+      await beideOeffnen(tag);
+      const erg = await Promise.all([geste(A, tag, 0, "06:00 - 15:00"), geste(B, tag, 1, "08:00 - 17:00")]);
+      expect(erg, JSON.stringify(k)).toEqual(["ok", "ok"]);
+      const w = await im(A, () => A.P.planungRepository.readWeek(tag));
+      expect([uhr(w, 0), uhr(w, 1), uhr(w, 2)]).toEqual(["06:00 - 15:00", "08:00 - 17:00", "07:00 - 16:00"]);
+      await wocheAnlegen(tag2, false);
+      await beideOeffnen(tag2);
+      const erg2 = await Promise.all([geste(A, tag2, 2, "06:00 - 15:00"), geste(B, tag2, 2, "10:00 - 19:00")]);
+      expect(erg2.filter((x) => x === "ok").length, JSON.stringify(k)).toBe(1);
+      expect(erg2.find((x) => x !== "ok"), JSON.stringify(k)).toEqual({ code: "kasten_geaendert", kaesten: [2] });
+    }
+  });
+
   it("(a0) Basis AUS, dasselbe Szenario (Messung)", async () => {
     await karte(AUS);
     const tag = "2026-10-26";

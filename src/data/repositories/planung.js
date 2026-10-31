@@ -533,7 +533,7 @@ async function tabellenLesen(tag) {
 async function tabellenSchreiben(tag, week) {
   const supabase = await sb();
   const { data, error } = await _d9PlanRpc(supabase, {   // UMZUG D9 : plan_woche_schreiben, bei schreib_zeile.plan_week = ein plan_woche_schreiben_zeile (Kopie serverseitig, fin du fichier)
-    p_tag: tag, p_woche: packWeek(week), p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null,
+    p_tag: tag, p_woche: kanonischPacken(week), p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null,   // UMZUG D9 : la forme CANONIQUE (pack∘unpack∘pack), celle que la relecture rend — l empreinte d un Kasten non touché reste celle du serveur (fin du fichier)
   });
   wurf(error, "plan_woche_schreiben");
   // Le serveur rend ce qu'il tient, refus compris : c'est la nouvelle base des
@@ -1562,3 +1562,20 @@ function kvVomServerMerken(tag, data) {
 function kvVomServerNehmen(tag) { return _d9KvServer.delete(tag); }
 /** Banc : la porte comme au premier appel. */
 export function _d9PlanFuerBank() { _d9TuerFehlt = false; _d9KvServer.clear(); }
+// ============================================================
+//  UMZUG D9 (31.10.2026) — L'EMPREINTE D'UN KASTEN NON TOUCHÉ.
+//  Mesuré (banc umzug/d9-plan-week-pglite, « frische Woche ») : le serveur
+//  juge Kasten par Kasten sur md5 de la forme ENVOYÉE (plan_kasten_hash) et
+//  garde celle de la PREMIÈRE écriture. Une semaine bâtie en mémoire hors de
+//  `leererTag` (champ absent → `null` au paquet) était stockée avec `null` ;
+//  relue, `unpackWeek` rend `""`, et le Kasten que personne n'avait touché
+//  repartait avec une AUTRE empreinte : « changé par moi », réécrit par le
+//  premier planeur, et le second recevait `kasten_geaendert` pour des Kästen
+//  qu'aucun des deux n'avait touchés. Ici : on envoie toujours la forme que
+//  la relecture rendra (pack∘unpack∘pack, idempotente — mesuré : envoyée =
+//  stockée = rendue = renvoyée). Rien n'est perdu que la relecture ne perdait
+//  déjà : c'est exactement ce que chaque lecteur voit. Les empreintes déjà
+//  stockées restent valables (une semaine écrite par l'écran est déjà sous
+//  cette forme : kvKopie = pack∘unpack, parité 57/57 en production).
+// ============================================================
+function kanonischPacken(week) { return packWeek(unpackWeek(packWeek(week))); }
