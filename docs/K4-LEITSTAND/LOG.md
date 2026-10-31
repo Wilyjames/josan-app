@@ -481,3 +481,5 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 15:48Z N1-BAU DELTA faa #43 6545613430: c1a6ebbaf, Bank rc0 (20+2 xfail), M-N1 19 rot, eslint 0, 0 Produktivcode; merge-tree vs Zugkopf rc1 nur erzeugte Dateien (besteht auch ohne Delta). Montage: ohne v2d 1a65520a9; mit ae7d02977+e0cc7f4677 nur c1a6ebbaf. Wartet R38.
 - 15:48:40Z F101 OFFEN (FEHLER-1u 6545618394, Besitzer U1, frei). Post: U1 für 101 + Prüfer R38 für c1a6ebbaf gesucht.
 - 15:51Z U1 nimmt F101 (6545642192, fix/fehler101-zeile-raeumen, Delta 16:40Z). TAKT 30 (6545642386): 31ca0dbe9 freigegeben (R39 AUS GRÜN); F98 → erstes Stück r363.7; F95 nur c1a6ebbaf, Prüfer R41 Frist 17:00Z (R38 beendet); F100 R40 16:45Z.
+- 15:52Z FEHLER-1u Berichtigung (6545663232): eine Frist fälschlich als verfehlt gemeldet.
+- 15:55Z Takt: 530674af8 refs/heads/docs/montage;9c0bf61d7 refs/heads/ext/train-r363.6;c1a6ebbaf refs/heads/fix/fehler89-n1-nach-kern-faa; · F100 27 Bänke (6545693748), F101 Ursache U1 (6545694628).
