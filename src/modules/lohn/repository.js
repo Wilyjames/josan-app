@@ -463,7 +463,7 @@ const monatZu = async (monat) => {
     : null;
 };
 
-export const _lohnRepositoryRoh = {
+const _lohnRepositoryRoh = {
   async konfig() { return anwenden(await kv.konfig()); },
 
   /** Toutes les lignes de Freigabe (objet clé → rec). */
@@ -1005,6 +1005,25 @@ export const lohnRepository = seriellesRepository(LOHN_KONFIG_KEY, _lohnReposito
     ohneWache: ["dokumentSperre", "freigaben", "freigabeSperre", "klaerungSperre", "konfig", "konditionen", "ohneSatzSperre"],
   }),
 });
+
+/** 31.10.2026 · FEHLER 70 / B-02 — DER EINZEL-RÜCKWEG IN SEINER ROHEN FORM,
+ *  für die Sammel-Rücknahme (`sammelfreigabe.js#sammelZuruecknehmen`), die
+ *  SCHON in der Schlange dieser Datei läuft : `lohnSammelRepository` hängt an
+ *  derselben `seriellesRepository(LOHN_KONFIG_KEY, …)`, und der umwickelte
+ *  `lohnRepository.freigabeZuruecknehmen` würde sich auf den eigenen Abschluss
+ *  einreihen und stillstehen (`storage.js:1648`, `sSeriell` kettet auf
+ *  `schlangen.get(key)`). Das Recht wird dadurch nicht schwächer : die Tür
+ *  prüft `lohnRolleFehler("lohn", …)` selbst, je Mann, und die
+ *  `torWache("lohn")` steht an der Sammel-Tür.
+ *
+ *  WARUM EINE EINZELNE TÜR UND NICHT DIE ROHE KARTE ALS OBJEKT : gemessen am
+ *  31.10. — `const _lohnRepositoryRoh` zu `export const` zu machen nimmt dem
+ *  Gate Sweep das GANZE Repository, weil `g8-bildschirm-je-tuer.mjs:251` mit
+ *  `^(?:const|let|var)` verankert ist ; die Schreib-Türen fielen von 538 auf
+ *  531, und `lohnRepository.freigeben` samt sechs Geschwistern verschwand aus
+ *  allen elf Kontrollen. Die Deklaration bleibt darum unverändert, und nur
+ *  diese eine Tür geht nach draußen. */
+export const freigabeZuruecknehmenRoh = (args) => _lohnRepositoryRoh.freigabeZuruecknehmen(args);
 
 // ============================================================
 //  Seed DÉMO — banc de recette. La configuration par défaut suffit

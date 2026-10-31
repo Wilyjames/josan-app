@@ -33,7 +33,7 @@ import { tt } from "../../i18n.js";
 import {
   LOHN_KONFIG_KEY, LOHN_FREIGABE_KEY, LOHN_FREIGABE_QK, FREIGEGEBEN,
   freigabeSchluessel, lohnDokumentSperrText, lohnKlaerungSperrText,
-  lohnOhneSatzSperrText, lohnZeilenVon, gearbeiteteFunktionen, _lohnRepositoryRoh,
+  lohnOhneSatzSperrText, lohnZeilenVon, gearbeiteteFunktionen, freigabeZuruecknehmenRoh,
 } from "./repository.js";
 import * as klaerung from "./klaerung.js";
 import { lohnBlocker } from "./pruefassistent.js";
@@ -202,7 +202,7 @@ const _roh = {
    * Schwester im SELBEN Korpus wie `sammelFreigeben`, und genau das verlangt
    * `gate-sweep.mjs:2004` — eine `@rueckweg`-Marke allein hätte nicht gegriffen.
    *
-   * WARUM DIE ROHE FORM (`_lohnRepositoryRoh`) UND NICHT `lohnRepository` :
+   * WARUM DIE ROHE FORM (`freigabeZuruecknehmenRoh`) UND NICHT `lohnRepository` :
    * beide Repositories hängen an `seriellesRepository(LOHN_KONFIG_KEY, …)`,
    * also an DERSELBEN Schlange. Diese Methode läuft schon IN dieser Schlange ;
    * der umwickelte Aufruf würde sich auf den eigenen Abschluss einreihen und
@@ -247,7 +247,7 @@ const _roh = {
       if (gesehen.has(id)) continue;
       gesehen.add(id);
       try {
-        const rec = await _lohnRepositoryRoh.freigabeZuruecknehmen({ monat: m, mitarbeiterId: id,
+        const rec = await freigabeZuruecknehmenRoh({ monat: m, mitarbeiterId: id,
           grund, akteur, drole, schreibRechte });
         zurueckgenommen.push({ monat: m, mitarbeiterId: id, name: name || (rec && rec.name) || "",
           status: rec && rec.status });
