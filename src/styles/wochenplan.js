@@ -109,7 +109,8 @@ export const WOCHENPLAN_CSS = `
  .wm ${T} .wm-card{padding:var(--sp-3,12px) var(--sp-3,12px) var(--sp-2,8px) var(--sp-4,16px)}
  .wm ${T} .wm-k1{display:flex;align-items:center;gap:4px;min-height:var(--tap,44px);padding:0}
  .wm ${T} .wm-k1 .wm-spur{align-self:center;width:22px;height:22px;font-size:var(--fs-xxs)}
- .wm ${T} .wm-k1 .wm-zeit{font-size:var(--fs-md);font-weight:800;letter-spacing:-.01em;margin-right:auto;padding-left:2px}
+ .wm ${T} .wm-k1 .wm-zeit{font-size:var(--fs-md);font-weight:800;letter-spacing:-.01em;margin-right:2px;padding-left:2px}
+ .wm ${T} .wm-k1 .wm-dup:not(.wm-ztag){margin-left:auto}
  .wm ${T} .wm-crew{gap:6px;margin:var(--sp-1,4px) 0 var(--sp-1,4px);padding-bottom:var(--sp-1,4px)}
  .wm ${T} .wm-crow{align-items:baseline;gap:10px;min-height:24px}
  .wm ${T} .wm-crow .wm-fn{flex:0 0 64px;font-size:var(--fs-xxs);overflow:hidden;text-overflow:ellipsis}
