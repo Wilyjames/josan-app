@@ -279,7 +279,7 @@ import { useKoordination } from "../modules/koordination/hooks.js";
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
-import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; import { bilanzBrauchtKraftstoff } from "../lib/bilanzKraftstoff.js";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
+import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; import { bilanzBrauchtKraftstoff, bilanz04OhneBerechtigung, BILANZ04_HINWEIS } from "../lib/bilanzKraftstoff.js";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl, dateiEntfernen } from "../lib/files.js"; import { rueckmeldung, wartetInSchlange, WARTET_TEXT } from "../lib/ehrlicheRueckmeldung.js"; import { CONF2_KEY } from "../modules/bestaetigung/repository.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from "../lib/dokument/nurPdf.js"; import { anhangOderOhneNetz, KRANK_AU_OHNE_NETZ_TEXT, KRANK_AU_OHNE_NETZ_GLOCKE } from "../lib/files.js";   /* K1-OFFLINE 02-H3 : la Krankmeldung avec photo part aussi sans réseau */
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
@@ -12374,7 +12374,7 @@ function Bilanz({week,sd,drole,anfragen,lnState}){
       <tbody>{Object.entries(S.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
         <tr key={n}><td className="b" data-lbl={tt("Mitarbeiter")}>{n}</td><td className="fns" data-lbl={tt("Funktionen")}>{[...v.fns].join(", ")}</td>
         <td className="r" data-lbl={tt("Einsätze")}>{v.count}</td><td className="r pet" data-lbl={tt("Netto h")}>{fmtH(v.net)}</td></tr>))}</tbody></table></div></Sec>}
-    {showSec("04")&&<FuelSec week={week} sd={sd} anfragen={anfragen}/>}
+    {showSec("04")&&(bilanz04OhneBerechtigung(drole)?<Sec n="04" t="AUTO · KRAFTSTOFF"><Empty>{tt(BILANZ04_HINWEIS)}</Empty></Sec>:<FuelSec week={week} sd={sd} anfragen={anfragen}/>)}   {/* C15 E23 (K1E-03) : Schalter read_from["c15:e23"], Standard AUS */}
     {showSec("05")&&<Sec n="05" t="ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"><ByDay items={EB} render={(e,i)=>(
       <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span>
         <span className="grow fns">{e.baustelle}</span><span className="mono">{e.uhrzeit}</span><span className="pet mono">{fmtH(e.net)}</span></div>)}/></Sec>}
