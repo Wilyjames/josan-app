@@ -399,7 +399,8 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
     expect(n.kopf.standArbeitsvertrag).toContain("Teilzeit 80");
     // Grundlohn (Stunden) : Einsätze 15,5 + UP/Urlaub/Feiertag 24 — le Krank ne
     // compte PAS (Teilzeit, n°64), il reste documenté.
-    expect(n.kopf.grundlohnStunden).toBe(31.5);   // QCM B3/W1I.5 (30.10.2026) : UP en Teilzeit ni payé ni crédité (8 h de moins)
+    // B-05 (K1E-16, 31.10.2026) : août 2026 est avant le Stichtag UP (01.11.2026) — ancienne règle, UP payée et créditée.
+    expect(n.kopf.grundlohnStunden).toBe(39.5);
     // 05.09.2026 · BEFUND LNS-N01 — « Ges. Lohn (Stunden) » recopiait le
     // premier compteur ; il porte désormais le total que le décodage du gabarit
     // lui donne, mot pour mot (docs/VORLAGE-NACHWEIS.md §5) : Grundlohn-Stunden
@@ -407,7 +408,7 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
     // 28.10.2026 · Inhaber : « Zulage-Stunden zählen nicht in Ges. Lohn Stunden »
     // — Ges. Lohn = heures payées (39,5), les 8 h à Zulage gardent leur case.
     expect(n.kopf.zusLohnkStunden).toBe(8);
-    expect(n.kopf.gesLohnStunden).toBe(31.5);   // QCM B3 : UP Teilzeit nicht bezahlt
+    expect(n.kopf.gesLohnStunden).toBe(39.5);
   });
 
   it("② la ligne journalière : Tag, Datum, Funktion, von, bis, Pause, Stunden, ÜZ/NZ/SZ/FZ, Baustelle, VMA", () => {
@@ -426,7 +427,7 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
 
   it("③ Grundlohn, Funktionszusatz, UP/Krank/Urlaub/Feiertag — au taux nu, jamais de Zusatz", () => {
     expect(n.lohnkosten.grundlohn.satz).toBe(15);
-    expect(n.lohnkosten.grundlohn.stunden).toBe(31.5);   // QCM B3/W1I.5 (30.10.2026) : UP en Teilzeit ni payé ni crédité (8 h de moins)
+    expect(n.lohnkosten.grundlohn.stunden).toBe(39.5);
     expect(n.lohnkosten.funktionen["250"].zusatz, "Funktionszusatz BE +1 €").toBe(1);
     expect(n.zaehler.kategorien.up).toBe(8);
     expect(n.zaehler.kategorien.krank).toBe(8);
@@ -457,19 +458,19 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
     // n°104 : « Une catégorie non payée reste DOCUMENTÉE (lignes, damier,
     // AZK-Ist) — seul l'argent ne suit pas. »
     // Ist = 15,5 d'Einsätze + 4 catégories de 8 h = 47,5 face au Soll 80.
-    expect(n.azk.ist, "les heures documentées, payées ou non").toBe(39.5);   // QCM B3/W1I.5 (30.10.2026) : UP en Teilzeit ni payé ni crédité (8 h de moins)
-    expect(n.azk.abbau, "39,5 h documentées sous le Soll 80").toBe(40.5);
-    expect(n.azk.neu).toBe(-30.5);
+    expect(n.azk.ist, "les heures documentées, payées ou non").toBe(47.5);
+    expect(n.azk.abbau, "47,5 h documentées sous le Soll 80").toBe(32.5);
+    expect(n.azk.neu).toBe(-22.5);
     expect(n.kontrollen.azkKette).toBe(true);
   });
 
   it("⑥ les Lohnkosten : Stunden und Zulagen, VMA, Gesamt", () => {
-    expect(n.lohnkosten.stdUndZulagen, "31,5 × 15 + 8 × 1").toBe(480.5);   // QCM B3/W1I.5 (30.10.2026) : UP en Teilzeit ni payé ni crédité (8 h de moins)
+    expect(n.lohnkosten.stdUndZulagen, "39,5 × 15 + 8 × 1").toBe(600.5);
     expect(n.lohnkosten.vma, "la ligne s'imprime : un jour × 14,00 €").toBe(14);
     // BEFUND LNS-005 : régime par défaut « hinweis » — le Gesamt s'arrête aux
     // heures et aux majorations, parce que ces 14,00 € ne sortent par aucune
     // porte de la paie. C'était 614,50 € annoncés pour 600,50 € versés.
-    expect(n.lohnkosten.gesamt).toBe(480.5);   // QCM B3 : UP Teilzeit nicht bezahlt
+    expect(n.lohnkosten.gesamt).toBe(600.5);
   });
 });
 

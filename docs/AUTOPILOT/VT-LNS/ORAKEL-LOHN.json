@@ -60,11 +60,10 @@
       "ursprung": "stammdaten",
       "fall": "400 ATWS B sans taux (satz explicite = 0)",
       "korrektur": "Le taux EXPLICITE `l[\"400 ATWS B\"] = 0` quitte les Stammdaten par `stammdatenSchreiben` (n°370) ; `rateFor` retombe sur Grundlohn 15,20 + Funktionszusatz 1,60 = 16,80 €/h.",
-      "brutto_vor": 3003.8, "_brutto_vor": "hors correction : 2.756,20 € — voir `brutto_vor_roh`",
-      "brutto_vor_roh": 2756.2, "brutto_nach": 2882.2, "wirkung_eur": 126.0,
-      "_qcm_b3": "MIS À JOUR le 30.10.2026, QCM B3 : la UP de NW03 (Teilzeit, 8 h × 15,20 = 121,60 € par mois) n'est plus payée — brutto_vor_roh, brutto_nach, oktober_vor et oktober_nach baissent de 121,60, relus dans le moteur ; les deux wirkung ne bougent pas. `brutto_vor` (mesure d'avant la réparation LNS-002) n'est relu par aucun banc et reste tel quel.",
+      "brutto_vor": 3003.8, "_brutto_vor": "hors correction : 2.877,80 € — voir `brutto_vor_roh`",
+      "brutto_vor_roh": 2877.8, "brutto_nach": 3003.8, "wirkung_eur": 126.0,
       "_oktober": "MIS À JOUR le 22.10.2026, ordre de Wilfrid (plancher 8 h, Lohnart 1006, Stichtag 22.10) : les jours d'octobre sous 8 h portent +198,10 des deux côtés de la clarification — la wirkung de la clarification, elle, ne bouge pas.",
-      "oktober_vor": 2985.1, "oktober_nach": 3363.1, "oktober_wirkung_eur": 378.0,
+      "oktober_vor": 3106.7, "oktober_nach": 3484.7, "oktober_wirkung_eur": 378.0,
       "ohneSatz_vor": 1, "ohneSatz_nach": 0,
       "satz_vor": 0, "satz_nach": 16.8
     }
@@ -107,12 +106,12 @@
     "_": "Décision 1 (le DATEV ne sort que le freigegeben), décision 27 (les quatre autres portes filtrent aussi et RECALCULENT leur Summe, avec la mention), décision 28 (chaque export est une pièce du Datencenter, le second remplace le premier).",
     "freigegeben": ["NW03 Cezary Nowak"],
     "ohne_freigabe": ["NW01 Adrian Kessler", "NW02 Bogdan Ilie"],
-    "zeilen": 5,
-    "lohnarten": [1000, 1003, 8100, 8101, 2000],
-    "_lohnarten": "1000 Grundlohn · 1003 Urlaub · 8100 Nachtzuschlag · 8101 Sonntagszuschlag · 2000 Abzug. Le Krank de NW03 (1002) n'y est PAS : Teilzeit, il est DOCUMENTÉ et non payé (n°64) — et `datevZeilen` n'écrit aucune ligne à 0,00 €. 30.10.2026, QCM B3 : la UP (1001) non plus — Teilzeit, la Schulung n'est payée qu'en Vollzeit ; six lignes deviennent cinq.",
+    "zeilen": 6,
+    "lohnarten": [1000, 1001, 1003, 8100, 8101, 2000],
+    "_lohnarten": "1000 Grundlohn · 1001 UP · 1003 Urlaub · 8100 Nachtzuschlag · 8101 Sonntagszuschlag · 2000 Abzug. Le Krank de NW03 (1002) n'y est PAS : Teilzeit, il est DOCUMENTÉ et non payé (n°64) — et `datevZeilen` n'écrit aucune ligne à 0,00 €.",
     "vermerk": "teilweise — 1 von 3 freigegeben",
     "freigabe_felder": "ja;2",
-    "summe_gefiltert": { "mitarbeiter": 1, "brutto": 2756.2, "abzuege": 40, "auszahlung": 2716.2 },
+    "summe_gefiltert": { "mitarbeiter": 1, "brutto": 2877.8, "abzuege": 40, "auszahlung": 2837.8 },
     "abzug_zeilen": {
       "_": "06.09.2026 — CORRIGÉ PAR LA DÉCISION 2 DE WILFRID (V10/ENTSCHEIDUNGEN-26-2026-09-05.md) : « Lohnart 2000 unique au DATEV — UNE ligne, doctrine n°113 tient ; LE CAHIER SE CORRIGE. » L'oracle portait la lecture du cahier S52 (deux lignes 2000 sur NW01, deux motifs) ; une décision prime le cahier, et c'est cette entrée-ci qui devait bouger, pas le fichier comptable. Le FICHIER garde une ligne 2000 par homme et par mois, portant la SOMME, sous le libellé stable du n°113. Le DÉTAIL des décisions n'est pas perdu : il est dans `abzug_positionen` ci-dessous et se lit à l'ÉCRAN (colonne Abzüge du Lohn-Monat, `abzugPositionen` posé par `mitAbzuegen`).",
       "NW01": [{ "betrag": -325, "bezeichnung": "Abzuege (Vorschuss/Kraftstoff)" }],
@@ -139,9 +138,9 @@
     "monat": "2026-09",
     "NW01": { "brutto": 3817.2, "abzuege": 325.0, "auszahlung": 3492.2, "positionen": 2 },
     "NW02": { "brutto": 3428.45, "abzuege": 200.0, "auszahlung": 3228.45, "positionen": 1 },
-    "NW03": { "brutto": 2756.2, "abzuege": 40.0, "auszahlung": 2716.2, "positionen": 1 },
-    "_oktober_ohne_abzug": "MIS À JOUR le 22.10.2026, ordre de Wilfrid : octobre porte le plancher de 8 h depuis le Stichtag (NW02 +125,10, NW03 +198,10 ; NW01 sans jour court). MIS À JOUR le 30.10.2026, QCM B3 : la UP de NW03 (Teilzeit) n'est plus payée — NW03 −121,60 en septembre et en octobre.",
-    "oktober_ohne_abzug": { "NW01": 4262.8, "NW02": 3492.65, "NW03": 2985.1 }
+    "NW03": { "brutto": 2877.8, "abzuege": 40.0, "auszahlung": 2837.8, "positionen": 1 },
+    "_oktober_ohne_abzug": "MIS À JOUR le 22.10.2026, ordre de Wilfrid : octobre porte le plancher de 8 h depuis le Stichtag (NW02 +125,10, NW03 +198,10 ; NW01 sans jour court).",
+    "oktober_ohne_abzug": { "NW01": 4262.8, "NW02": 3492.65, "NW03": 3106.7 }
   },
 
   "_befunde": "Les identifiants portent le préfixe du territoire (« L » comme Lohn) : les blocs voisins écrivent dans le MÊME docs/AUTOPILOT/VT-LNS/BEFUNDE.jsonl, et une numérotation continue se serait heurtée à celle de la Statistik (LNS-007…010) et du Nachweis (LNS-N01, LNS-N02).",

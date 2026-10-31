@@ -2049,16 +2049,6 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
     journal("urlaubsentgelt_geaendert", { regel: "Urlaubsentgelt" },
       an ? "8 Std. × Grundlohn" : "13-Wochen-Durchschnitt", an ? "13-Wochen-Durchschnitt" : "8 Std. × Grundlohn");
   };
-  // B-05 (K1E-16, K1-Entscheide 31.10.2026) : le Stichtag de la règle UP
-  // (QCM B3/W1I.5) — réglé ici par le Lohn-Manager ; la règle d'abord, le
-  // témoin ensuite (S164-5). Le standard (01.11.2026) n'est pas rangé.
-  const upRegelAbSetzen = (wert) => {
-    const neuWert = String(wert || "").trim(); const vorher = upRegelAb(sd);
-    if (!neuWert || neuWert === vorher) return;
-    const neu = { ...sd }; if (neuWert === UP_REGEL_AB_STANDARD) delete neu.upRegelAb; else neu.upRegelAb = neuWert;
-    setStammdaten(neu);
-    journal("up_regel_ab_geaendert", { regel: "UP-Regel (Schulung) gilt ab" }, vorher, neuWert);
-  };
   const absenzStandard = (vertragId) => {
     const A = { ...(sd.absenzRegeln || {}) };
     delete A[vertragId];
@@ -2308,7 +2298,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               <GeduldigesFeld className="inp" type="date" data-testid="lohn-up-regel-ab"
                 value={upRegelAb(sd)}
                 pruefen={(v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "").trim()) ? "" : "Bitte ein Datum eingeben")}
-                onCommit={(v) => upRegelAbSetzen(v)} />
+                onCommit={(v) => upRegelAbSetzen(sd, setStammdaten, journal, v)} />
             </label>
           </div>
           <div className="hint" style={{ marginTop: 4 }}>{tt("Die Regel „UP nur bei Vollzeit bezahlt, unbezahlte UP nicht im AZK-Ist“ gilt für Monate, die am oder nach diesem Tag beginnen. Frühere Monate rechnen weiter mit der alten Regel (UP für alle bezahlt und im AZK-Ist), auch wenn sie neu gerechnet werden. Standard: 01.11.2026.")}</div>
@@ -2592,6 +2582,17 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
       </section>
     </div>
   );
+}
+
+// B-05 (K1E-16, K1-Entscheide 31.10.2026) : le Stichtag de la règle UP
+// (QCM B3/W1I.5) — réglé dans Konditionen par le Lohn-Manager ; la règle
+// d'abord, le témoin ensuite (S164-5). Le standard (01.11.2026) n'est pas rangé.
+function upRegelAbSetzen(sd, setStammdaten, journal, wert) {
+  const neuWert = String(wert || "").trim(); const vorher = upRegelAb(sd);
+  if (!neuWert || neuWert === vorher) return;
+  const neu = { ...sd }; if (neuWert === UP_REGEL_AB_STANDARD) delete neu.upRegelAb; else neu.upRegelAb = neuWert;
+  setStammdaten(neu);
+  journal("up_regel_ab_geaendert", { regel: "UP-Regel (Schulung) gilt ab" }, vorher, neuWert);
 }
 
 // ============================================================
