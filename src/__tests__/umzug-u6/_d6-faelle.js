@@ -17,8 +17,9 @@ const liste = (e1, e2, a1, a2) => ({
 
 export const FAELLE = [
   { key: "state:conf2", spiegel: "bestaetigungen", ...objekt(
-    { gedeckt: { am: "2026-10-19T08:00:00.000Z", schluessel: [] }, schichten: {}, ts: "2026-10-19T08:00:00.000Z" },
-    { gedeckt: { am: "2026-10-19T08:01:00.000Z", schluessel: [] }, schichten: {}, ts: "2026-10-19T08:01:00.000Z" },
+    // R9 : die Änderung setzt einen Index, den der Eintrag schon trägt (ein NEUER Index nimmt den heutigen Weg, Bank R9)
+    { gedeckt: { am: "2026-10-19T08:00:00.000Z", schluessel: [] }, schichten: { "b8:t1": "offen" }, ts: "2026-10-19T08:00:00.000Z" },
+    { gedeckt: { am: "2026-10-19T08:01:00.000Z", schluessel: [] }, schichten: { "b8:t2": "offen" }, ts: "2026-10-19T08:01:00.000Z" },
     { gedeckt: { am: "2026-10-19T08:00:00.000Z", schluessel: [] }, schichten: { "b8:t1": "bestaetigt" }, ts: "2026-10-19T09:00:00.000Z" },
     { gedeckt: { am: "2026-10-19T08:01:00.000Z", schluessel: [] }, schichten: { "b8:t2": "abgelehnt" }, ts: "2026-10-19T09:01:00.000Z" },
     W + "_anna probe", W + "_bert probe") },
@@ -50,8 +51,9 @@ export const FAELLE = [
     { status: "abgeschlossen", wer: "EL", ts: "2026-10-21T16:00:00Z" }, { status: "abgeschlossen", wer: "EL", bemerkung: "ok" },
     W + "|8|1", W + "|8|2") },
   { key: "state:durchfuehrung", spiegel: "durchfuehrung", ...objekt(
-    { schichten: { "b8:t1": "ok" }, ts: "2026-10-20T16:00:00Z" }, { schichten: {}, ts: "2026-10-20T16:01:00Z" },
-    { schichten: { "b8:t1": "ok", "b8:t2": "ok" }, ts: "2026-10-21T16:00:00Z" }, { schichten: { "b8:t1": "fehlt" }, ts: "2026-10-21T16:01:00Z" },
+    // R9 : Änderungen an Indizes, die der Eintrag schon trägt
+    { schichten: { "b8:t1": "ok" }, ts: "2026-10-20T16:00:00Z" }, { schichten: { "b8:t1": "ok" }, ts: "2026-10-20T16:01:00Z" },
+    { schichten: { "b8:t1": "fehlt" }, ts: "2026-10-21T16:00:00Z" }, { schichten: { "b8:t1": "fehlt" }, ts: "2026-10-21T16:01:00Z" },
     W + "_anna probe", W + "_bert probe") },
   { key: "state:warueck", spiegel: "warueck", ...liste(
     { id: "wr1", tag: W, name: "Anna Probe", antwort: "ja", status: "offen" }, { id: "wr2", tag: W, name: "Bert Probe", antwort: "nein", status: "offen" },

@@ -88,3 +88,38 @@ export async function positionsUmbau(fn) {
   kaskadeTiefe += 1;
   try { return await fn(); } finally { kaskadeTiefe -= 1; }
 }
+
+// ============================================================
+//  R9 (Auflage A6, Prüfer U6) — DER KASTEN-INDEX IM WERT.
+//  state:conf2 und state:durchfuehrung : Schlüssel `<woche>_<name>`, im WERT
+//  `schichten["b<bi>:t<d>[:p<pi>]"]`, `gedeckt.schluessel`, `schichtKey`.
+//  Drei Gesten nummerieren um : Duplizieren eines Kastens
+//  (bestaetigungRepository.bloeckeVerschieben, duplikationSchreiben), Löschen
+//  einer Zeile (bestaetigungRepository.zeileEntfernt, App.jsx delPersonenZeile)
+//  und die Kaskade (lotSchreiben). Ein Gerät mit altem Plan, das einen Index
+//  NEU in einen Eintrag setzt, den die Umnummerierung nicht berührt hat,
+//  kommt mit `alt` durch → still beim falschen Kasten / der falschen Zeile.
+//  ENGER GEFASST, ohne Sicherheit zu verlieren : nur ein Index, der in der
+//  Basis DIESES Eintrags noch nicht vorkommt, nimmt den heutigen Weg. Steht
+//  der Index schon im Eintrag (Ändern, Entfernen), hätte jede Umnummerierung,
+//  die ihn verschiebt, genau diesen Eintrag geändert → Kollision über `alt`.
+//  Die Umnummerierer selbst laufen in positionsUmbau (immer heutiger Weg).
+// ============================================================
+export const D6_WERT_INDEX_SCHLUESSEL = Object.freeze(["state:conf2", "state:durchfuehrung"]);
+const SCHICHT_INDEX = /^b\d+:t\d+(?::p\d+)?$/;
+function indexeImEintrag(e, out = new Set()) {
+  if (typeof e === "string") { if (SCHICHT_INDEX.test(e)) out.add(e); return out; }
+  if (Array.isArray(e)) { e.forEach((x) => indexeImEintrag(x, out)); return out; }
+  if (istObjekt(e)) for (const [k, v] of Object.entries(e)) { if (SCHICHT_INDEX.test(k)) out.add(k); indexeImEintrag(v, out); }
+  return out;
+}
+/** true = ein Eintrag bekommt einen Kasten-Index, den seine Basis nicht trägt (R9). */
+export function schichtIndexGeburt(basis, wert) {
+  if (!istObjekt(wert)) return true;
+  const b = istObjekt(basis) ? basis : {};
+  return Object.keys(wert).some((k) => {
+    if (kanonD6(wert[k]) === kanonD6(b[k])) return false;
+    const alt = indexeImEintrag(b[k]);
+    return [...indexeImEintrag(wert[k])].some((i) => !alt.has(i));
+  });
+}

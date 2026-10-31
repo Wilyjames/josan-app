@@ -549,3 +549,95 @@ describe("D6 · Write-Skew R8 : Kaskade verschiebt den Index des Kastens", { tim
     expect((await zeile(key)).wert).toEqual({ [k(2)]: y });
   });
 });
+
+// ============================================================
+//  R9 (Auflage A6) — DER KASTEN-INDEX IM WERT (conf2, durchfuehrung :
+//  `schichten["b<bi>:t<d>[:p<pi>]"]`). Drei Gesten nummerieren um :
+//   dup    — Kasten 2 dupliziert : b≥3 → +1 (bloeckeVerschieben, duplikationSchreiben) ;
+//   zeile  — Zeile 0 in Kasten 3 gelöscht : p>0 → p−1 (zeileEntfernt, delPersonenZeile) ;
+//   kaskade — Kasten 2 gelöscht : b3 → b2 (lotSchreiben).
+//  Anna trägt den verschobenen Index ; Bert (von der Umnummerierung NICHT
+//  berührt) bekommt von Gerät A mit ALTEM Plan einen neuen Index.
+// ============================================================
+const R9_GESTEN = {
+  dup: { alt: "b3:t1", neu: "b4:t1" },
+  zeile: { alt: "b3:t1:p1", neu: "b3:t1:p0" },
+  kaskade: { alt: "b3:t1", neu: "b2:t1" },
+};
+const R9_WIE = {
+  "state:conf2": { dup: "bestaetigungRepository.bloeckeVerschieben", zeile: "bestaetigungRepository.zeileEntfernt", kaskade: "lotSchreiben" },
+  "state:durchfuehrung": { dup: "duplikationSchreiben", zeile: "App.jsx delPersonenZeile", kaskade: "lotSchreiben" },
+};
+describe("D6 · Write-Skew R9 : Umnummerierung des Kasten-Index im Wert", { timeout: 120000 }, () => {
+  const ka = W + "_anna probe", kb = W + "_bert probe";
+  for (const key of ["state:conf2", "state:durchfuehrung"]) {
+    for (const [geste, g] of Object.entries(R9_GESTEN)) {
+      const vorher = { [ka]: { schichten: { [g.alt]: "ok" } }, [kb]: { schichten: { "b1:t1": "ok" } } };
+      const nachher = { [ka]: { schichten: { [g.neu]: "ok" } }, [kb]: vorher[kb] };
+      const bertAlt = { schichten: { "b1:t1": "ok", [g.alt]: "ok" } };   // A meint den alten Kasten / die alte Zeile
+
+      for (const an of [true, false]) {
+        it(`R9 ${key} · ${geste} (${an ? "EIN" : "AUS"}) : B nummeriert um, A setzt GLEICHZEITIG ${g.alt} mit altem Plan → Kollision, kein stiller Eintrag`, async () => {
+          const r = an ? await frischStart(key, vorher) : await startAus(key, vorher);
+          expect(await bSchreibt(key, nachher)).toHaveLength(1);
+          G.protokoll.length = 0;
+          const e = await S.sSet(key, { ...r, [kb]: bertAlt }).then(() => null, (z) => z);
+          expect((await zeile(key)).wert, "kein Index des alten Plans : " + nachweis(e)).toEqual(nachher);
+          expect(e && e.kollision, "benannte Kollision").toBe(true);
+          expect(G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen"), "neuer Index nicht durch die Tür").toEqual([]);
+        });
+      }
+
+      it(`R9b ${key} · ${geste} : umgekehrt — B setzt ${g.alt} (alter Plan), DANN nummeriert A um (${R9_WIE[key][geste]}) → nie durch die Tür, nie ein still falscher Index`, async () => {
+        const r = await frischStart(key, vorher);
+        const mitB = { ...vorher, [kb]: bertAlt };
+        expect(await bSchreibt(key, mitB)).toHaveLength(1);
+        G.protokoll.length = 0;
+        const { positionsUmbau } = await import("../../lib/umzug/d6Ziele.js");
+        let e;
+        if (key === "state:conf2" && geste === "dup") {
+          const { bestaetigungRepository } = await import("../../modules/bestaetigung/repository.js");
+          e = await bestaetigungRepository.bloeckeVerschieben(W, 3).then(() => null, (z) => z);
+        } else if (key === "state:conf2" && geste === "zeile") {
+          const { bestaetigungRepository } = await import("../../modules/bestaetigung/repository.js");
+          e = await bestaetigungRepository.zeileEntfernt(W, 3, 0, "R9-Bank").then(() => null, (z) => z);
+        } else if (key === "state:durchfuehrung" && geste === "dup") {
+          const { duplikationSchreiben } = await import("../../lib/duplikationSchreiben.js");
+          const [erg] = await duplikationSchreiben([[key, { ...r, [ka]: nachher[ka] }]], { [key]: r });
+          e = erg.status === "rejected" ? erg.reason : null;
+        } else {
+          e = await positionsUmbau(() => S.sSet(key, { ...r, [ka]: nachher[ka] })).then(() => null, (z) => z);
+        }
+        const w = (await zeile(key)).wert;
+        expect(G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen"), "Umnummerierung nicht durch die Tür").toEqual([]);
+        // entweder Kollision (nichts umnummeriert, B steht) oder die Umnummerierung hat B MITgenommen
+        if (e) {
+          expect(e.kollision, nachweis(e)).toBe(true);
+          expect(w).toEqual(mitB);
+        } else {
+          expect(w[kb].schichten[g.alt], "Bert darf nicht still am alten Index stehen : " + JSON.stringify(w)).toBeUndefined();
+        }
+      });
+    }
+  }
+
+  it("R9c conf2 : Änderung an einem Index, den der Eintrag schon trägt, bleibt je Zeile ; die Umnummerierung hat den Eintrag geändert → Kollision über `alt`", async () => {
+    const key = "state:conf2";
+    const vorher = { [ka]: { schichten: { "b3:t1": "offen" } } };
+    const r = await frischStart(key, vorher);
+    expect(await bSchreibt(key, { [ka]: { schichten: { "b4:t1": "offen" } } })).toHaveLength(1);
+    G.protokoll.length = 0;
+    const e = await S.sSet(key, { ...r, [ka]: { schichten: { "b3:t1": "bestaetigt" } } }).then(() => null, (z) => z);
+    expect(e && e.zeilenKonflikt, nachweis(e)).toEqual({ teil: "", id: ka });
+    expect(G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen").length, "je Zeile").toBeGreaterThan(0);
+  });
+
+  it("R9d Grep : jede Umnummerierung läuft in positionsUmbau", () => {
+    const lies = (p) => fs.readFileSync(new URL("../../" + p, import.meta.url), "utf8");
+    expect(lies("lib/baustelleCascade.js")).toMatch(/positionsUmbau\(\(\) => lotSchreiben\(/);
+    expect(lies("lib/duplikationSchreiben.js")).toMatch(/return positionsUmbau\(\(\) => Promise\.allSettled/);
+    const rep = lies("modules/bestaetigung/repository.js");
+    expect(rep.match(/positionsUmbau\(\(\) => sSet\(CONF2_KEY/g) || []).toHaveLength(3);
+    expect(lies("legacy/App.jsx")).toMatch(/positionsUmbau\(\(\)=>sSeriell\("state:durchfuehrung"/);
+  });
+});
