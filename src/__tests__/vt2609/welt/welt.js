@@ -24,6 +24,7 @@
 //
 //  IDEMPOTENT : deux appels rendent le même monde.
 // ============================================================
+import { vi } from "vitest";
 import { DATENSATZ as SOL_ENTFALTEN } from "./entfalten.js";
 import { MEM, sGet, sSet, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
@@ -155,6 +156,81 @@ export async function stammdatenLesenNorm() {
 }
 
 // ------------------------------------------------------------
+//  LE JOUR DU MONDE (J0) — et pourquoi la pose du SOL s'y attache
+// ------------------------------------------------------------
+//  31.10.2026 · train r363.4s — WELT ÄLTER ALS REP.1 (`cf332e112`, décision
+//  de l'Inhaber « REP.1 an beiden Zuordnungstüren », mergée dans le train) :
+//  le SOL de VT2609 a été semé quand la porte de la Zuordnung ne demandait
+//  pas encore le TÜV. Deux de ses huit véhicules portent un TÜV qui expire
+//  DANS la fenêtre, et ce n'est pas un oubli, c'est du contenu :
+//    · `vt2609-fz-04` SB-VT 2604, `tuevBis 2026-12-03`, `tuevAblauf: true`
+//      → chaîne T10 ⑤ du Drehbuch, ancre `fuhrpark-tuev` (le Kraftstoff
+//        REFUSE la demande nr 29 en nommant le TÜV) ;
+//    · `vt2609-fz-07` KL-VT 2607, `tuevBis 2026-12-07`, `nachuntersuchung:
+//      true` → chaîne T10 ⑥, ancre `fuhrpark-nachuntersuchung` ;
+//    · `drehbuch.mjs#tuevHaelt` filtre les trajets sur ces deux dates.
+//  Les repousser casserait deux chaînes nommées et deux ancres. On ne touche
+//  donc NI la serrure (elle est juste, et entière), NI les dates du SOL.
+//
+//  CE QUI ÉTAIT FAUX, c'est que `weltBauen()` posait son stock contre
+//  l'horloge AMBIANTE. `beforeAll` la met une fois sur J0, puis kalender.js
+//  la pousse jusqu'au 16.12 et dans la semaine du nouvel Auftrag ; tout
+//  REBÂTI après ce point (les mondes « rejoué au 30.11 / 05.12 / 09.12 »,
+//  et « weltBauen() est idempotent ») posait le stock un jour où le TÜV de
+//  `fz-04` est VRAIMENT périmé. L'étape ⑤ jetait, la pose s'arrêtait AVANT
+//  l'étape ⑥, et c'est pourquoi on lisait `belegungen: 0` au lieu de `10` :
+//  ce sont les belegungen des UNTERKÜNFTE, pas des véhicules. Sur la base
+//  `0f1b13f0c` la serrure n'existait pas, donc rebâtir à n'importe quelle
+//  heure passait.
+//
+//  Le stock est daté : permis `gueltigBis`, documents `ablaufAm`, Kosten,
+//  Rechnungen — tout porte sa date en clair. La seule chose qui lisait un
+//  « maintenant » À TRAVERS UNE PORTE DE PRODUCTION était la serrure du TÜV.
+//  C'est donc l'étape ⑤ — et elle seule — qui s'attache au JOUR DU MONDE,
+//  puis rend l'horloge. Un « aujourd'hui » réel ne peut plus y entrer.
+//
+//  POURQUOI PAS TOUTE LA POSE : mesuré, pas supposé. Attacher les neuf
+//  étapes déplace `urlaubKonto.zugeordnetAm` (l. 284, `urlaubSpeichern`
+//  horodate l'attribution) de « 2026-12-16 » à « 2026-09-23 », et l'oracle
+//  porte le premier (`winterGesten["2027-01-04"].urlaub`) : ce champ est un
+//  FAIT D'AUDIT que l'oracle observe à bon droit — le jour où la Verwaltung
+//  a attribué —, pas une dépendance à réparer ici. L'oracle ne s'ajuste
+//  pas ; c'est la portée de l'attache qui se règle sur lui. Résultat : pas
+//  un octet de l'oracle ne bouge, et l'étape ⑤ devient indépendante de
+//  l'heure. (Le piège de fuseau de ce même champ est déjà noté dans
+//  messung.js, au-dessus de `urlaubOhneInstant`.)
+//
+/** J0 — le jour où le SOL est semé : « semis de septembre », stand
+ *  « J0 · 2026-09-23 » de docs/AUTOPILOT/VT2609/WELT-D0-DUMP.json
+ *  (generieren.mjs l'exige mot pour mot, l. 322). Jamais `new Date()`. */
+export const WELT_J0 = "2026-09-23";
+
+/** L'instant de la pose : minuit LOCAL du J0 — exactement ce que pose
+ *  `vi.useFakeTimers({ now: new Date(2026, 8, 23) })` des bancs. On construit
+ *  la date par ses TROIS NOMBRES (pas par `Date.parse` d'un ISO, qui serait
+ *  lu en UTC) ; `berlinTag` reste le seul chemin vers un jour calendaire. */
+function j0Uhr() {
+  const [j, m, t] = WELT_J0.split("-").map(Number);
+  return new Date(j, m - 1, t);
+}
+
+/** Pose `fn` au JOUR DU MONDE, puis rend l'horloge telle qu'elle était.
+ *  Hors banc (scripts .mjs sans faux timers) on les installe le temps de la
+ *  pose et on les retire : le monde est le même des deux côtés. */
+async function amWelttag(fn) {
+  const falsch = vi.isFakeTimers();
+  const vorher = falsch ? new Date() : null;
+  if (falsch) vi.setSystemTime(j0Uhr());
+  else vi.useFakeTimers({ now: j0Uhr(), toFake: ["Date"] });
+  try {
+    return await fn();
+  } finally {
+    if (falsch) vi.setSystemTime(vorher);
+    else vi.useRealTimers();
+  }
+}
+
+// ------------------------------------------------------------
 //  LE MONDE
 // ------------------------------------------------------------
 export async function weltBauen() {
@@ -233,7 +309,12 @@ export async function weltBauen() {
   });
 
   // ⑤ les HUIT Fahrzeuge, les permis des huit conducteurs, les Zuordnungen.
-  await alsAkteur(AKTEURE.fuhrpark, async () => {
+  //  AU JOUR DU MONDE (voir le bloc J0 plus haut) : `zuordnen` refuse un
+  //  véhicule dont le TÜV est périmé LE JOUR DE LA POSE (REP.1, serrure
+  //  entière), et deux des huit expirent dans la fenêtre — exprès, le
+  //  Drehbuch s'appuie dessus. Sans l'attache, tout rebâti après le 03.12
+  //  jetait ici et la pose s'arrêtait avant l'étape ⑥.
+  await amWelttag(() => alsAkteur(AKTEURE.fuhrpark, async () => {
     for (const f of DATENSATZ.fahrzeuge) {
       const fz = await fuhrparkRepository.speichern({ ...f, rolle: "fuhrpark" });
       ids.fahrzeuge[f.id] = fz.id;
@@ -249,7 +330,7 @@ export async function weltBauen() {
         mitarbeiterName: ma.name, akteur: AKTEURE.fuhrpark.name, rolle: "fuhrpark",
       });
     }
-  });
+  }));
 
   // ⑥ les QUATRE Unterkünfte et leur répartition par Baustelle (§5 O et la
   //    matrice §5 I) : chaque logement nomme ses chantiers et leur part en
