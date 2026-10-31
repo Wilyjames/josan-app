@@ -28,6 +28,16 @@
 //                   Animation (Heldenkarte, Tage, Puls, Aufleuchten) ;
 //    ⑧ kontrast   : Text der Heldenkarte, der Uhrzeit-Pille, der freien Tage
 //                   oder des HEUTE-Chips unter 4,5:1 gegen seinen Grund.
+//  Δ2 (K1, 31.10. 11:30Z) :
+//    ⑨ raster     : in der heutigen Tageskarte liegen die Antwortknöpfe der
+//                   Bestätigung nicht auf EINER Zeile in gleicher Höhe ; die drei
+//                   Anwesenheitsknöpfe nicht auf einer Zeile in gleicher Breite ;
+//                   « Route » steht nicht in der Treffpunkt-Zeile ; SAP-Nr. und
+//                   Share-ID belegen zwei Zeilen ;
+//    ⑩ countdown  : der Countdown der Heldenkarte rutscht unter den Kicker ;
+//    ⑪ ueberdeckt : die Hinweisleiste (.cbar-hint) liegt unter dem J-Knopf ;
+//    ⑫ punkt      : der Statuspunkt vor « HEUTE » ist grau (Buntheit < 60),
+//                   pulsiert nicht oder verblasst im Puls unter 60 % Deckkraft.
 //
 //    node scripts/r363/ma-start-premium-bank.mjs [--basis http://127.0.0.1:5287] [--port 5196] [--aus <dir>] [--nur 390-hell,…]
 //  --basis : einen schon laufenden Vite benutzen (sonst startet die Bank einen).
@@ -54,7 +64,7 @@ const LAEUFE = [[390, 844, "hell"], [390, 844, "dunkel"], [1440, 900, "hell"], [
 /** Die Messung im Browser (ohne Wunsch nach Ruhe). */
 function messen() {
   const W = document.documentElement.clientWidth;
-  const r = { querscroll: [], ausbruch: [], ziel: [], route: [], akzent: [], bewegung: [], kontrast: [] };
+  const r = { querscroll: [], ausbruch: [], ziel: [], route: [], akzent: [], bewegung: [], kontrast: [], raster: [], countdown: [], ueberdeckt: [], punkt: [] };
   const sw = document.scrollingElement.scrollWidth - W; if (sw > 0) r.querscroll.push(`${sw} px`);
   const vis = (e) => { const b = e.getBoundingClientRect(); const s = getComputedStyle(e); return b.width > 1 && b.height > 1 && s.display !== "none" && s.visibility !== "hidden"; };
   const nm = (e) => e.tagName.toLowerCase() + "." + String(e.className || "").trim().split(/\s+/).slice(0, 2).join(".") + " «" + (e.innerText || "").replace(/\s+/g, " ").trim().slice(0, 26) + "»";
@@ -120,6 +130,38 @@ function messen() {
     const f = rgb(getComputedStyle(e).color); const g = grund(e);
     const k = kr(misch(f, g), g); if (k < 4.5) r.kontrast.push(`${sel} ${k.toFixed(2)}:1`);
   }
+  // ⑨ das Raster der heutigen Karte
+  const gleich = (a, b, tol = 2) => Math.abs(a - b) <= tol;
+  const heuteKarte = document.querySelector(".maapp .mday.today .mcard");
+  if (heuteKarte) {
+    const knoepfe = [...heuteKarte.querySelectorAll(".bst-row > button")].filter(vis).map((e) => e.getBoundingClientRect());
+    if (knoepfe.length > 1 && !knoepfe.every((b) => gleich(b.top, knoepfe[0].top) && gleich(b.height, knoepfe[0].height))) r.raster.push(`Bestätigung : ${knoepfe.length} Knöpfe nicht auf einer Zeile (${knoepfe.map((b) => Math.round(b.top) + "/" + Math.round(b.width)).join(" ")})`);
+    const anw = [...heuteKarte.querySelectorAll(".anw-btns > button.anw")].filter(vis).map((e) => e.getBoundingClientRect());
+    if (anw.length === 3 && !anw.every((b) => gleich(b.top, anw[0].top) && gleich(b.width, anw[0].width))) r.raster.push(`Anwesenheit : nicht eine 3er-Zeile (${anw.map((b) => Math.round(b.top) + "/" + Math.round(b.width)).join(" ")})`);
+    const tp = heuteKarte.querySelector(".tp-zeile");
+    if (tp && !tp.querySelector("a[href]")) r.raster.push("Route nicht in der Treffpunkt-Zeile");
+    if (tp) { const a = tp.querySelector("a[href]"); if (a && !(a.getBoundingClientRect().top < tp.getBoundingClientRect().top + 20)) r.raster.push("Route unter dem Treffpunkt statt daneben"); }
+    const sap = heuteKarte.querySelector('[data-anker="ma-schicht-sap"]'), share = heuteKarte.querySelector('[data-anker="ma-schicht-share"]');
+    if (sap && share && !gleich(sap.getBoundingClientRect().top, share.getBoundingClientRect().top, 4)) r.raster.push("SAP-Nr. und Share-ID auf zwei Zeilen");
+  }
+  // ⑩ Countdown neben dem Kicker
+  const kick = document.querySelector(".maapp .next-card .next-kick"), cnt = document.querySelector(".maapp .next-card .next-count");
+  if (kick && cnt && vis(cnt)) { const a = kick.getBoundingClientRect(), b = cnt.getBoundingClientRect(); if (b.top >= a.bottom - 2) r.countdown.push(`Countdown unter dem Kicker (${Math.round(b.top)} ≥ ${Math.round(a.bottom)})`); }
+  // ⑪ Hinweisleiste und J-Knopf
+  const hint = [...document.querySelectorAll(".maapp .cbar-hint, .maapp .cbar .cbtn")].find(vis), jk = [...document.querySelectorAll(".jd-knopf")].find(vis);
+  if (hint && jk) { const a = hint.getBoundingClientRect(), b = jk.getBoundingClientRect(); if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) r.ueberdeckt.push(`${nm(hint).slice(0, 40)} ∩ J-Knopf`); }
+  // ⑫ der Statuspunkt
+  if (held && held.matches(".today")) {
+    const ps = getComputedStyle(kick, "::before"); const c = rgb(ps.backgroundColor);
+    if (!c || ps.content === "none") r.punkt.push("kein Statuspunkt");
+    else {
+      const bunt = Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b);
+      if (bunt < 60 || c.a < 0.9) r.punkt.push(`Punkt grau (${ps.backgroundColor})`);
+      if (ps.animationName === "none") r.punkt.push("Punkt pulsiert nicht");
+      const kf = keyframes[ps.animationName];
+      if (kf) for (const f of kf.cssRules) { const o = f.style.opacity; if (o !== "" && Number(o) < 0.6) { r.punkt.push(`Puls verblasst auf ${o}`); break; } }
+    }
+  }
   return r;
 }
 
@@ -130,6 +172,7 @@ function ruhe() {
   const held = document.querySelector(".maapp .next-card"); if (an(held)) r.push("Heldenkarte animiert");
   const tag = document.querySelector(".maapp .mdays > .mday"); if (an(tag)) r.push("Tag animiert");
   const heute = document.querySelector(".maapp .today-dot"); if (an(heute, "::before")) r.push("HEUTE-Puls läuft");
+  const kick = document.querySelector(".maapp .next-card.today .next-kick"); if (an(kick, "::before")) r.push("Statuspunkt pulsiert");
   const karte = document.querySelector(".maapp .mcard");
   if (karte) { karte.classList.add("mcard-flash"); if (an(karte) || an(karte, "::after")) r.push("Aufleuchten animiert"); karte.classList.remove("mcard-flash"); }
   return r;
