@@ -2204,7 +2204,7 @@ const ECRANS = (() => {
   const FORTSETZUNG_ENDE = /(=|,|\(|\[|\?|:|\+|-|\*|\/|&&|\|\||=>|\.|\?\?)\s*$/;
 
   /** Les instructions de premier niveau d'un fichier et ses unités. */
-  function analysieren(rel, raw) {
+  function analysieren(rel, raw, opts = {}) {
     const { nackt: n, top, ok } = scanne(raw);
     const starts = zeilenAnfaenge(raw);
     const nZeilen = starts.length;
@@ -2239,13 +2239,20 @@ const ECRANS = (() => {
       if ((m = /^import\s*(?=[\w${*"'])/.exec(kopf))) {
         ausgeschlossen.push([st.a, st.e]);
         const seg = n.slice(st.a, st.e);
-        const fm = /\bfrom\s*["']/.exec(seg) || /^import\s*["']/.exec(seg);
-        if (!fm) continue;
-        const qOff = st.a + fm.index + fm[0].length - 1;
-        const q = stringAb(raw, qOff);
-        if (!q) continue;
-        const klausel = /\bfrom\s*["']/.test(seg) ? seg.slice(6, fm.index).trim() : "";
-        statisch.push({ art: "import", spez: q.wert, klausel, zeile: st.von });
+        // r363.6 (31.10.2026, K1-BAU-3636-B) : PLUSIEURS imports sur UNE ligne (`import A from "a"; import B from "b"`,
+        // App.jsx:225 et :409, zeilenneutral). L'instruction se lit par ligne : sans l'option, seul le PREMIER est lié
+        // (LageSchirm, UnbestaetigtBoard… sans vue). `importsJeZeile` les lie tous ; sans elle, rien ne change.
+        const teile = [0];
+        if (opts.importsJeZeile) { const re = /;\s*(?=import\s*[\w${*"'])/g; let t; while ((t = re.exec(seg))) teile.push(t.index + t[0].length); }
+        for (let k = 0; k < teile.length; k++) {
+          const off = teile[k], sub = seg.slice(off, k + 1 < teile.length ? teile[k + 1] : seg.length);
+          const fm = /\bfrom\s*["']/.exec(sub) || /^import\s*["']/.exec(sub);
+          if (!fm) continue;
+          const q = stringAb(raw, st.a + off + fm.index + fm[0].length - 1);
+          if (!q) continue;
+          const klausel = /\bfrom\s*["']/.test(sub) ? sub.slice(6, fm.index).trim() : "";
+          statisch.push({ art: "import", spez: q.wert, klausel, zeile: st.von });
+        }
         continue;
       }
       if ((m = /^export\s*(\*|\{)/.exec(kopf))) {
@@ -2361,11 +2368,11 @@ const ECRANS = (() => {
   // ------------------------------------------------------------
   //  3-4-5. LA CARTE.
   // ------------------------------------------------------------
-  async function ecranKarte(racine) {
+  async function ecranKarte(racine, opts = {}) {
     const dateiListe = dateienSammeln(racine);
     const dateiSet = new Set(dateiListe);
     const D = new Map();
-    for (const rel of dateiListe) D.set(rel, analysieren(rel, readFileSync(join(racine, rel), "utf8")));
+    for (const rel of dateiListe) D.set(rel, analysieren(rel, readFileSync(join(racine, rel), "utf8"), opts));
 
     // Liaisons d'import statiques (nom local → {datei, name} | {datei, ns}).
     for (const f of D.values()) {
@@ -6635,7 +6642,8 @@ async function main(argv) {
   }
   // --ancres : les ancres que chaque vue porte vraiment, et les candidates des introuvables
   if (argv.includes("--ancres")) {
-    const karte = await ECRANS.ecranKarte(RACINE);
+    // r363.6 : la table des ancres lie TOUS les imports d'une ligne (ANCRES_OPTS) ; les autres relevés gardent leur carte.
+    const karte = await ECRANS.ecranKarte(RACINE, ANCRES_OPTS);
     const plan = existsSync(join(RACINE, PLAN_REL)) ? JSON.parse(readFileSync(join(RACINE, PLAN_REL), "utf8")) : null;
     const a = ancresKarte(RACINE, karte, plan);
     writeFileSync(join(RACINE, ANCRES_REL), JSON.stringify(a, null, 1) + "\n");
@@ -7749,6 +7757,12 @@ export function tablesKarte(erg, server) {
 // ------------------------------------------------------------
 
 export const ANCRES_REL = "docs/AUTOPILOT/VT2609/LAUF-4/ANCRES-PAR-VUE-LAUF-4.json";
+/** r363.6 (31.10.2026) : la carte de la table des ancres lit chaque `import` d'une ligne, pas seulement le premier. */
+export const ANCRES_OPTS = Object.freeze({ importsJeZeile: true });
+/** Les ancres par vue d'une racine, calculées comme `--ancres` les écrit, sans rien écrire (pour les bancs). */
+export async function ancresBerechnen(racine = RACINE, opts = ANCRES_OPTS) {
+  return ancresParVue(racine, await ECRANS.ecranKarte(racine, opts));
+}
 
 const mots = (a) => String(a).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
 
