@@ -1,9 +1,12 @@
 {
   "herkunft": {
-    "kopf": "f23fd4db9a6a735bbcb7f43a8484383ad582fcc2",
-    "kopfKurz": "f23fd4db9",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "fe8bbe3431018f70b8710d67eb6ad7cb5ea0561b",
+    "kopfKurz": "fe8bbe343",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "scripts/v10/lauf4/banc/aufrufer.mjs",
+      "src/__tests__/lauf4/urlaubverw-tage-aufrufer-urlaubjahr-trois-positions.test.js"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2027-01-04T22:59:00.000Z"

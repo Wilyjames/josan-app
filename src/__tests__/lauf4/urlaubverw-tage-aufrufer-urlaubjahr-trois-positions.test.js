@@ -148,17 +148,35 @@ describe("Nachlauf FEHLER 53 · l'appel de urlaubJahrUebernehmen", () => {
     expect(Object.keys(u.urlaubKonto || {})).not.toContain("m16");
   });
 
-  // LES SIX AUTRES GESTES NE DOIVENT RIEN PERDRE. Ils nomment `maId` et un
-  // `akteur`, et passaient déjà ; un adaptateur qui les détournerait coûterait
-  // plus que ce correctif ne rapporte.
-  it("la forme des six gestes qui nomment maId passe toujours, et sur le même homme", async () => {
+  // LES SIX AUTRES GESTES NE DOIVENT RIEN PERDRE, et c'est la question la plus
+  // sérieuse que pose ce correctif : l'adaptateur passe AVANT la lecture de
+  // signature, donc les six qui passaient par elle passeront désormais par lui.
+  //
+  // CE QUI DOIT ÊTRE ÉGAL, ce n'est pas le CHEMIN mais les TROIS POSITIONS.
+  // Par la signature, elles valaient [eingabe.maId, eingabe.jahr,
+  // SITZUNGSFELD.akteur(ctx)] — et `akteur` est un champ de SESSION
+  // (aufrufer.mjs:871 : `akteur: (ctx) => ctx.akteur.name`), donc le nom que
+  // le geste écrit lui-même (« Petra Sommer ») n'a JAMAIS été celui qui part
+  // à la porte. Par l'adaptateur elles valent [personVon(maId).id, +jahr,
+  // ctx.akteur.name] : les mêmes, tant que `personVon("m03")` rend « m03 ».
+  // C'est cela que mesure cette clause.
+  //
+  // (Ce banc ne peut PAS mesurer le chemin lui-même : son `ctx.tor` est nul,
+  // donc `namenAusDeklaration` n'a pas de fichier à lire et la signature
+  // décline ici même pour la forme qui passe en vrai. La preuve du chemin est
+  // ailleurs, et elle est committée : `modus: "signature"` sur les lignes
+  // 2026-11-26 z570/z572/z573/z894/z928, 2026-11-27 z509 et 2026-12-04 z446.
+  // La contre-épreuve JOUÉE du 26.11 est au rapport.)
+  it("la forme des six gestes qui nomment maId rend les MÊMES trois positions", async () => {
     await monde();
     const e = { maId: MA, jahr: ZIEL, akteur: "Petra Sommer",
       basis: { art: "rest", tabelle: "app_state", methode: "PATCH", filter: { key: "eq.state:verwaltung" } } };
     const built = await alsSitzung(akteur, () => argumenteBauen(TOR, e, { ...ctx, geste: { ...ctx.geste, eingabe: e } }));
     expect(built.monde ?? null).toBe(null);
     expect(built.unspielbar ?? null).toBe(null);
-    expect(built.args[0]).toBe(MA);
-    expect(built.args[1]).toBe(ZIEL);
+    // Les trois positions, à l'identique de ce que rendait la signature.
+    expect(built.args).toEqual([MA, ZIEL, akteur.name]);
+    // Et le nom que le geste écrit n'est PAS celui qui part : il ne l'a jamais été.
+    expect(built.args[2]).not.toBe("Petra Sommer");
   });
 });
