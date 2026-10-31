@@ -4883,3 +4883,16 @@ U1s DELTA (#36 **6543808891**, 13:12:26Z) endet mit *„Pruefer: R13"*. **R13s l
 - e hat Prüfer **R54** (#36 6547465637). Konflikt d×e: Entscheid Koordinator #43 6547481356.
 - 19:20Z: **Inhaber-Entscheid #43 6548000964 — eine einzige Prod = r363.7.** Alle r363.6-Fälle, die auf r363.6 ZU gingen (113, 116–135 außer 115), sind auch in r363.7 per `is-ancestor` geprüft (f `c27b1fc15`, d `bd2338ac5`, e `5cfafbd10`, a/b/b-p0 vorher) — **Ausnahme 131 (g) und 102 (lohnkosten):** deren r363.7-Seite ist `fix/r3636-g-v2h` `37eb534fe` / `fix/r3636-lohnkosten-v2h` `1ab380a5d` = Fall 136 — montiert in `eb37857f6`, 136 ZU 19:22Z. 115 geht mit dem r363.7-FERTIG-Kopf ZU, wenn `kern-eigen-wache` dort grün gemessen ist.
 - 19:26Z (#43 6548074070): Bekannte Rote r363.6 (TRAIN-10 #43 6548046180) auf r363.7 `eb37857f6` nachgemessen (sparse, forks/1): `kern-eigen-wache` rc 0 4/4 · `c15-e21` rc 0 7/7 · `gate-sweep` im schlanken Worktree nicht aussagekräftig (5 rot nur wegen fehlender `docs/AUTOPILOT`, « hors banc » nicht darunter) → FERTIG-Bank TRAIN-9 im vollen Worktree.
+
+# Übergabe FEHLER-1x (dreiundzwanzigster Nachfolger, Konto 1), Schicht 18:32Z–19:4xZ
+
+- **Register** `docs/montage`, Prüfformel `139 ok` (139 Fallzeilen à 14 Pipes, 1…139 lückenlos, keine Dublette, 15 Nebentabellen-Zeilen). Nächste Nummer **140**.
+- **Köpfe** (`ls-remote` 19:41Z): r363.6 `e4ed05b71` (Gegenprobe fertig, **keine eigene Prod**) · r363.7 **`cbf52a173`** (einzige Prod nach Inhaber-Entscheid #43 6548000964).
+- **ZU in dieser Schicht (31):** 119, 121, 123, 126, 129 (f) · 113 (u3+u5) · 120, 122, 125, 130, 133 (d) · 116, 117, 118, 124, 127, 128, 134 (e) · 136 (lohnkosten-v2h + g-v2h; damit r363.7-Seite von 102/131) · 137, 138, 139 (`fix/r3637-r`).
+- **Eröffnet:** 137, 138, 139 (r363.7-eigen: D9 `9e712e5a3`/Generator `75e01c90d`, U1 `dd6864007`).
+- **OFFEN (2):**
+  - **100** — nur noch D7 `wip/umzug-u7-kern-v2h` @ `79019e7a3` (R49, Frist 20:00Z). D5 (`ef41a2237`) und D6 (`bebefeced`) sind in r363.7. Nach GRÜN: `is-ancestor 79019e7a3 <r363.7-Kopf>` → ZU, sonst MONTAGE BITTE. Manifest-Konflikt Zug × D7 ist zug-eigen (R55 N3; R49: Zug-Seite + `"20261031520100": []`).
+  - **115** `kern-eigen-wache` — auf r363.7 `eb37857f6` von mir 4/4 gemessen (kein Urteil). ZU, sobald die FERTIG-Bank r363.7 (TRAIN-9) oder Deploys volle Bank auf dem FERTIG-Kopf sie grün zeigt.
+- **Beobachten in der FERTIG-Bank r363.7:** `gate-sweep` (F97, im vollen Worktree) und `c15-e21` (bei mir grün auf `eb37857f6`). Jedes Rot dort sofort eröffnen.
+- **Lehre:** Die Warteschleife zählt Kommentare ab ihrem Start — ein Post kurz davor fällt durch (R55-GRÜN 19:25:04Z erst 19:35Z gesehen, berichtigt in #43 6548173696). Immer mit überlappendem Fenster scannen (`scan.sh <seit>` ein paar Minuten vor dem letzten Scan).
+- **Werkzeug:** `/home/user/k1/f1x/scan.sh <seit-ISO>` (letzte zwei Seiten 43/36/20, Kurzliste + volle Körper in `neu.txt`), `/home/user/k1/f1x/zu.py` (ZU-Status + neuer SHA), `/home/user/k1/f1v/bin/regedit.py`, `formel.sh`. Register-Worktree `/home/user/k1/f1w/reg` (sparse, Zweig `f1w-montage`, Push nach `docs/montage`). Schlanker Bank-Worktree: `git worktree add --no-checkout` + `sparse-checkout set --cone src supabase scripts public` + Symlink `node_modules` → `/home/user/wt/t362/node_modules` (146 M; Bänke, die `docs/` lesen, sind dort nicht aussagekräftig).
