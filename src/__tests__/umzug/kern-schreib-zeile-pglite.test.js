@@ -1021,4 +1021,26 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     expect(ra).toBe("ok");
     expect(rb, "die zweite Bestellung zählt nicht still als « schon erledigt »").toBe("kollision");
   });
+
+  it("(fr) v2h (D) Deploy/D8 « alter Client zuerst » : Schreibung an der Tür vorbei, dann eine Geste mit Regel (pruefen *blob) → Kollision ; ohne Regel → durch (D6 a)", async () => {
+    await frisch(KARTE_EIN);
+    await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify([{ id: "fr-0", name: "Saat" }])]);
+    const A = await geraet(0, KARTE_EIN);
+    const alt = await imGeraet(A, () => A.S.sGet(KEY, []));
+    await bSchreibtGanz(KEY, (w) => [...w, { id: "fr-b", name: "Haus Nord" }]);   // der alte Client, ganzer Wert, ohne Wächter
+    const r1 = await imGeraet(A, async () => { try { await A.S.sSet(KEY, [...alt, { id: "fr-a", name: "Haus Nord" }], { pruefen: [{ teil: "*blob" }] }); return "ok"; } catch (e) { return e && e.kollision ? "kollision " + JSON.stringify(e.zeilenKonflikt) : "fehler " + e.message; } });
+    const w1 = await serverWert();
+    console.log("[U1-KERN] (fr) " + JSON.stringify({ r1, w1, fremd: await q("select * from public.kv_zeilen_fremd where schluessel = $1", [KEY]) }));
+    expect(r1, "keine stille Verletzung : die Regel-Geste sieht die Schreibung an der Tür vorbei").toMatch(/^kollision/);
+    expect(w1.map((e) => e.id), "nichts geschrieben").toEqual(["fr-0", "fr-b"]);
+    // nach dem Neulesen geht die Geste durch (die Regel entscheidet jetzt auf dem echten Stand)
+    const r2 = await imGeraet(A, async () => { const neu = await A.S.sGet(KEY, []); try { await A.S.sSet(KEY, [...neu, { id: "fr-c", name: "Haus Süd" }], { pruefen: [{ teil: "*blob" }] }); return "ok"; } catch (e) { return "fehler " + e.message; } });
+    expect(r2).toBe("ok");
+    // ohne Prüfzeile : verschiedene Einträge neben einem alten Client bleiben ohne Kollision (D6 (a))
+    const alt3 = await imGeraet(A, () => A.S.sGet(KEY, []));
+    await bSchreibtGanz(KEY, (w) => [...w, { id: "fr-d", name: "B" }]);
+    const r3 = await imGeraet(A, async () => { try { await A.S.sSet(KEY, [...alt3, { id: "fr-e", name: "A" }]); return "ok"; } catch (e) { return "fehler " + e.message; } });
+    expect(r3).toBe("ok");
+    expect((await serverWert()).map((e) => e.id).sort()).toEqual(["fr-0", "fr-b", "fr-c", "fr-d", "fr-e"]);
+  });
 });
