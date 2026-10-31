@@ -16,10 +16,10 @@
 // ============================================================
 import { useState } from "react";
 import { ABLEHNUNG_GRUENDE } from "../management.js";
-import { korrekturGrundText } from "../korrekturGrund.js";
+import { korrekturGrundText, korrekturGrundCode } from "../korrekturGrund.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
-export default function KorrekturGrundFeld({ vorschlag = "", laeuft = false, tt = (s) => s, onSenden, onAbbrechen }) {
+export default function KorrekturGrundFeld({ vorschlag = "", laeuft = false, tt = (s) => s, onSenden, onAbbrechen, children = null }) {   // B-06 (K1E-08) : `onSenden(text, code)` — le code du motif voyage avec le texte ; `children` = la ligne du réglage (LnPruefDialog)
   const [grundId, setGrundId] = useState("");
   const [notiz, setNotiz] = useState(String(vorschlag || ""));
   const text = korrekturGrundText(grundId, notiz);
@@ -38,12 +38,13 @@ export default function KorrekturGrundFeld({ vorschlag = "", laeuft = false, tt 
         <input className="inp" type="text" value={notiz} data-anker="ln-postfach.korrektur-notiz"
           onChange={(e) => setNotiz(e.target.value)} />
       </label>
+      {grundId === "sonstiges" && !notiz.trim() && <p className="lnp-hinweis" role="status">{tt("„Sonstiges“ braucht eine Notiz.")}</p>}
       <div className="lnp-akt">
         <button type="button" className="btn-dark" data-anker="ln-postfach.korrektur-senden"
           disabled={laeuft || !text}
           title={text ? tt("Die Korrektur mit diesem Grund anfordern")
             : tt("Ohne genannten Grund wird keine Korrektur angefordert.")}
-          onClick={() => text && onSenden && onSenden(text)}>
+          onClick={() => text && onSenden && onSenden(text, korrekturGrundCode(grundId))}>
           {tt("Korrektur anfordern")}
         </button>
         <button type="button" className="btn-ghost" data-anker="ln-postfach.korrektur-abbrechen"
@@ -51,6 +52,7 @@ export default function KorrekturGrundFeld({ vorschlag = "", laeuft = false, tt 
           {tt("Abbrechen")}
         </button>
       </div>
+      {children}
     </div>
   );
 }

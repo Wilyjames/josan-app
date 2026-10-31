@@ -462,7 +462,7 @@ export function entscheidungEintrag(e) {
     vorher: e.vorher && typeof e.vorher === "object" ? { ...e.vorher } : null,
     nachher: e.nachher && typeof e.nachher === "object" ? { ...e.nachher } : null,
     schirm: txt(e.schirm) || null,
-    anfrageArt: txt(e.anfrageArt) || null,
+    anfrageArt: txt(e.anfrageArt) || null, ...(txt(e.grundCode) ? { grundCode: txt(e.grundCode) } : {}),   // B-06 (K1E-08) : le code du motif, seulement s'il a été choisi — une demande ancienne en texte libre reste telle quelle
     zellen: zel === null ? null : zel.map((z) => ({
       tabelle: txt(z && z.tabelle) || null,
       //  BUGS-947/S052-7 — `Number(null)` et `Number("")` valent ZÉRO, donc

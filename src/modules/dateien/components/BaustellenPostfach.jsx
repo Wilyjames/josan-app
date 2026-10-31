@@ -1340,7 +1340,7 @@ export default function BaustellenPostfach(props) {
               est dedans. Celle-ci nomme le volet de CE chantier. */}
           <h4 className="ln-h4" data-anker="bau-postfach-ln">{tt("LEISTUNGSNACHWEIS-POSTFACH")}</h4>
           <LnPostfach
-            data={data}
+            data={data} stammdaten={data && data.stammdaten}
             /* `lnState` arrive en prop de cet écran avec `{}` pour défaut ;
                `null` rétablit la différence entre « pas lu » et « lu, vide ». */
             lnState={props.lnState != null ? props.lnState : null}

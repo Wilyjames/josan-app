@@ -1048,7 +1048,7 @@ const _ablageRoh = {
    *  @leser korrekturAnfragen src/modules/dateien/components/DokumentAnsicht.jsx
    *  ============================================================
    */
-  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null, imAuftragVon = null } = {}) {
+  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null, imAuftragVon = null, grundCode = null } = {}) {   // B-06 (K1E-08) : `grundCode` = le code du motif choisi dans la liste du LN (facultatif ; le texte reste la demande)
     const a = String(art || "").trim();
     if (!Object.values(KORREKTUR_ANFRAGE_ART).includes(a)) {
       return { refus: refus("korrektur_unbekannte_art", { art: a || null }) };
@@ -1079,7 +1079,7 @@ const _ablageRoh = {
     }
     const jetzt = new Date().toISOString();
     const eintrag = entscheidungEintrag({
-      art: D_KORREKTUR, am: jetzt, von: person, version: dok.version, grund,
+      art: D_KORREKTUR, am: jetzt, von: person, version: dok.version, grund, grundCode,
       anfrageArt: a, zellen,
     });
     if (!eintrag) return { refus: refus("ohne_person") };
