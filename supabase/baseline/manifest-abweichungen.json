@@ -2813,6 +2813,14 @@
       "koerper:eventlog_kv_reparieren(p_seit timestamp with time zone, p_anwenden boolean)",
       "koerper:eventlog_kv_tranche_anhaengen(p_key text, p_eintraege jsonb)",
       "trigger:event_log.trg_u1_eventlog_kv_satz"
+    ],
+    "20261031160400": [
+      "constraint:kv_zeilen_domaenen.kv_zeilen_domaenen_tuer_check",
+      "funktion:kv_zeilen_eid(e jsonb, s jsonb)",
+      "funktion:kv_zeilen_liste_text(p_text text, p_s jsonb, p_id text, p_neu text)",
+      "koerper:kv_zeilen_eid(e jsonb, s jsonb)",
+      "koerper:kv_zeilen_liste_text(p_text text, p_s jsonb, p_id text, p_neu text)",
+      "spalte:kv_zeilen_domaenen.tuer"
     ]
   }
 }
