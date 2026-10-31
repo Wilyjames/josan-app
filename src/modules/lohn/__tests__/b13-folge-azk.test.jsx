@@ -87,13 +87,13 @@ describe("① Hand-Vormonat als Geldquelle : Pflichtgrund, Akteur, Verlauf", () 
   it("NachweisTab : fragt vor dem Schreiben, schreibt nie ohne Grund, trägt Grund + Akteur in den Verlauf ; zeilenneutral", () => {
     const S = lies("../components/NachweisTab.jsx");
     expect(S.split("\n").length - 1).toBe(644);
-    expect(S).toContain("const g = await azkVormonatGrundFragen({ sd, monat, eingabe: v, handWert, name: ma && ma.name }); if (g.ok) await setVormonat(v, g.grund);");
-    expect(S, "die Tür in setVormonat selbst").toContain('if (azkVormonatGrundNoetig({ sd, monat, eingabe: v, handWert }) && !String(grundHand || "").trim()) { toast && toast(tt(AZK_VORMONAT_GRUND_FEHLT), "err"); return; }');
+    expect(S, "die Tür in setVormonat selbst, vor jedem Lesen und Schreiben").toContain('if (!merkKey) return; const g = await azkVormonatGrundFragen({ sd, monat, eingabe: v, handWert, name: ma && ma.name }); if (!g.ok) { if (!g.unveraendert) toast && toast(tt(AZK_VORMONAT_GRUND_FEHLT), "err"); return; } const grundHand = g.grund;');
+    expect(S, "der Blur bleibt der eine Geste (R02)").toContain("try { await setVormonat(v); } finally { setVormTipp(null); }");
     expect(S).toContain('...(String(grundHand || "").trim() ? { grund: String(grundHand).trim() } : {}) });');
     expect(S).toContain("grund: azkVormonatVerlaufGrund({ name: ma.name, monat, zurueck: r.zurueck, grund: grundHand }),");
     expect(S).toContain('aktion: "azk_korrektur", ...(grundHand ? { akteur: wer } : {}),');
     // die Tür steht VOR dem Schreiben
-    const tuer = S.indexOf("if (azkVormonatGrundNoetig("), schreib = S.indexOf("await sSet(NACHWEIS_KEY, r.merk);");
+    const tuer = S.indexOf("const g = await azkVormonatGrundFragen("), schreib = S.indexOf("await sSet(NACHWEIS_KEY, r.merk);");
     expect(tuer).toBeGreaterThan(0); expect(schreib).toBeGreaterThan(tuer);
   });
 });

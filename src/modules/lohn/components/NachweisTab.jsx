@@ -20,7 +20,7 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 import { bueroRepository } from "../buero.js"; import { monatsendeSchichten, NACHTSCHICHT_MONATSENDE_TEXT } from "../monatsgrenze.js";   // 15-K4
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js"; import IstzeitFehltHinweis from "./IstzeitFehltHinweis.jsx"; // ABW-NULL-OHNE-IST-01 — pose EN FIN DE LIGNE : ce fichier est cite par numero de ligne dans docs/AUTOPILOT/VT2609 (159 citations sur la seule l.309), rien ne doit se decaler
 // 22.10, ordre de Wilfrid (23 h) : la porte du réglage manuel de l'AZK.
-import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY, azkEinstellungenFuer } from "../azkEinstellungenRegel.js"; import { azkGuthabenBezahlbarSchirm } from "../azkAuszahlungMonat.js"; import { azkVormonatGrundFragen, azkVormonatGrundNoetig, azkVormonatVerlaufGrund, AZK_VORMONAT_GRUND_FEHLT } from "../azkVormonatGrund.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen)
+import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY, azkEinstellungenFuer } from "../azkEinstellungenRegel.js"; import { azkGuthabenBezahlbarSchirm } from "../azkAuszahlungMonat.js"; import { azkVormonatGrundFragen, azkVormonatVerlaufGrund, AZK_VORMONAT_GRUND_FEHLT } from "../azkVormonatGrund.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen)
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
 // écran la demandent, ils ne la recopient pas (gabarit pur, pas nachweisPdf.js).
 import { vmaLabel, mindestLabel } from "../nachweisVorlage.js"; import NachweisSammelPdf from "./NachweisSammelPdf.jsx";   // 15-M4 (W2-e)
@@ -134,8 +134,8 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
   // n°228 : la décision (« poser » ou « champ vidé = la chaîne reprend la
   // main ») vit dans `azkMerkSchreiben` — l'écran ne fait que l'appliquer.
   // Bloc 12 : une correction manuelle est un MOUVEMENT du journal (Verlauf).
-  const setVormonat = async (v, grundHand = null) => {   // B-13 Folge (r363.6) : `grundHand` = Pflichtgrund, wenn der Vormonat Geldquelle ist (azkVormonatGrund.js)
-    if (!merkKey) return; if (azkVormonatGrundNoetig({ sd, monat, eingabe: v, handWert }) && !String(grundHand || "").trim()) { toast && toast(tt(AZK_VORMONAT_GRUND_FEHLT), "err"); return; }
+  const setVormonat = async (v) => {   // B-13 Folge (r363.6) : ist der Vormonat Geldquelle, fragt die Tür zuerst den Pflichtgrund (azkVormonatGrund.js) — ohne Grund wird nichts geschrieben
+    if (!merkKey) return; const g = await azkVormonatGrundFragen({ sd, monat, eingabe: v, handWert, name: ma && ma.name }); if (!g.ok) { if (!g.unveraendert) toast && toast(tt(AZK_VORMONAT_GRUND_FEHLT), "err"); return; } const grundHand = g.grund;
     const alt = await sGet(NACHWEIS_KEY, {});
     // 03.09.2026, agents (R02 ③) — LA RELECTURE TOMBÉE RÉÉCRIVAIT TOUT LE MAGASIN.
     // `state:nachweis` porte les corrections AZK de TOUS les Mitarbeiter, et ces
@@ -193,7 +193,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     if (v == null) return;                       // le champ n'a pas été touché
     // `v === ""` reste le retrait du n°228 : `azkMerkSchreiben` rend la main à
     // la chaîne automatique (nachweis.js) — l'écran ne tranche pas à sa place.
-    try { const g = await azkVormonatGrundFragen({ sd, monat, eingabe: v, handWert, name: ma && ma.name }); if (g.ok) await setVormonat(v, g.grund); else if (!g.unveraendert) toast && toast(tt(AZK_VORMONAT_GRUND_FEHLT), "err"); } finally { setVormTipp(null); }   // B-13 Folge : Pflichtgrund, wenn Geldquelle
+    try { await setVormonat(v); } finally { setVormTipp(null); }
   };
 
   const nBaustelle = useMemo(() => {
