@@ -109,8 +109,8 @@ export const QUELLEN_REGISTER = Object.freeze({
             { wer: "queueTablesWrite (Spiegel 'dual')", bedingung: "write_to=tables" }], kopie: null, topic: [KV_RT] },
         tables: { autoritativ: "rpc:plan_woche_schreiben", version: "Empreintes `gelesen` je Kasten (plan_wochen)",
           schreiber: [{ wer: "wocheAblage.ablegen → tabellenSchreiben", bedingung: "read_from=tables" }],
-          kopie: "kv:plan:week:<tag> (kvKopie)", topic: [KV_RT] },
-        code: [{ datei: "src/data/repositories/planung.js", muster: "const gespeichert = await tabellenSchreiben\\(tag, week\\);\\s*await kvKopie\\(tag, gespeichert\\);" }],
+          kopie: "kv:plan:week:<tag> (kvKopie ; UMZUG D9, schreib_zeile.plan_week = ein, Standard AUS : serverseitig in plan_woche_schreiben_zeile)", topic: [KV_RT] },
+        code: [{ datei: "src/data/repositories/planung.js", muster: "const gespeichert = await tabellenSchreiben\\(tag, week\\);\\s*if \\(!kvVomServerNehmen\\(tag\\)\\) await kvKopie\\(tag, gespeichert\\);" }],   // r363.7 : D9 (9e712e5a3, R40 GRÜN) — AUS = kvKopie wie zuvor
       },
       wochenListe: {
         kv: { autoritativ: "kv:plan:index", version: KV_VERSION,
