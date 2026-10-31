@@ -46,10 +46,30 @@ export function unterschriftMaId({ konto = null, mitarbeiter = null, nameId = nu
   return txt(nameId) || null;
 }
 
+// K1 (Koordinator 22:06Z, Prod-Abfrage Deploy) — DAS KONTO OHNE AKTE. Findet
+// der Server weder über `mitarbeiter_id` noch über die E-Mail eine Akte in den
+// Stammdaten, entfernt trg_15 alles. Das Gerät sieht dieselbe Lage: die Ids
+// ALLER Akten sind für ein MA-Konto lesbar ({id, name}), die eigene Akte ganz
+// (mit E-Mail) — `app_state_ma_stammdaten_sicht`, 20261029180600. Ohne
+// geladene Stammdaten oder ohne Profilangaben wird NICHTS behauptet.
+export const KONTO_OHNE_AKTE_TEXT = "Dein Konto ist keinem Mitarbeiter-Datensatz zugeordnet. Bitte Büro informieren.";
+
+/** `true` nur, wenn sicher: Profilangaben da, Stammdaten geladen, kein Treffer. */
+export function kontoOhneAkte({ konto = null, mitarbeiter = null } = {}) {
+  const mid = txt(konto && konto.mitarbeiter_id);
+  const email = txt(konto && konto.email).toLowerCase();
+  if (!mid && !email) return false;
+  if (!Array.isArray(mitarbeiter) || !mitarbeiter.length) return false;
+  return !mitarbeiter.some((x) => x && ((mid && txt(x.id) === mid) || (email && txt(x.email).toLowerCase() === email)));
+}
+
 /** Die Person für die Unterschrift: dieselbe wie `person`, nur mit der
- *  Server-Kennung. Gleiche Kennung → dasselbe Objekt (keine neue Identität). */
+ *  Server-Kennung (und `ohneAkte`, wenn der Server keine Akte findet).
+ *  Gleiche Lage → dasselbe Objekt (keine neue Identität). */
 export function unterschriftPerson(person, { konto = null, mitarbeiter = null } = {}) {
   if (!person || typeof person !== "object") return person;
   const maId = unterschriftMaId({ konto, mitarbeiter, nameId: person.maId });
-  return txt(maId) === txt(person.maId) ? person : { ...person, maId };
+  const ohne = kontoOhneAkte({ konto, mitarbeiter });
+  if (txt(maId) === txt(person.maId) && !ohne) return person;
+  return ohne ? { ...person, maId, ohneAkte: true } : { ...person, maId };
 }

@@ -47,7 +47,7 @@ const melden = () => { const l = nichtUebernommeneNachgesendet(); for (const f o
 /** Beim Unterschreiben, wenn die Schreibung in der Warteschlange hängt. */
 export function nachpruefenVormerken({ id, u, person = null, kundenModus = null } = {}) {
   if (!txt(id) || !u || !mussPruefen({ person, kundenModus })) return false;
-  const e = { id: txt(id), u: { zone: txt(u.zone), name: txt(u.name), zeit: txt(u.zeit), ereignisId: txt(u.ereignisId) } };
+  const e = { id: txt(id), u: { zone: txt(u.zone), name: txt(u.name), zeit: txt(u.zeit), ereignisId: txt(u.ereignisId) }, ...(person && person.ohneAkte ? { ohneAkte: true } : {}) };
   const l = liste(MERK).filter((x) => schluessel(x) !== schluessel(e));
   schreiben(MERK, [...l, e]);
   return true;
