@@ -20903,7 +20903,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
               <div className="mc-r"><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="mc-k">{sm.kunde}{sm.anr?` · ${sm.anr}`:""}</span></div>
               {e.tp&&(()=>{const t=treffpunktTeile(e.tp);return(
                 <div className="mc-line tp-zeile">{tt("📍 Treffpunkt:")} {t.text&&<b>{t.text}</b>}
-                  {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
+                  {t.url?<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>:treffpunktRoute(e.tp)&&<a className="tp-link" href={treffpunktRoute(e.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
                 </div>);})()}
               {sm.ap&&<div className="mc-line">{tt("👤 Ansprechpartner:")} <b>{sm.ap}</b></div>}
               {/* n°322 : sur un nom divergent, le Sakra se voyait annoncé comme
@@ -20931,7 +20931,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                   ses propres classes et ses propres mots. */}
               <RichtigstellungMarke bezug={{weekTag:week.tag,bi:e.block,tag:d}}/>
               <div className="mc-actions no-print">
-                {treffpunktRoute(e.tp)&&<a className="linkbtn" href={treffpunktRoute(e.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
+                {/* r363.6 Δ2 (K1, 31.10.) : « 🗺 Route » steht jetzt in der Treffpunkt-Zeile oben, derselbe Link (treffpunktRoute) */}
                 {(()=>{const t=(sm.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>{tt("📞 Ansprechpartner")}</a>:null;})()}
                 {isToday&&(()=>{const a=anwesen[e.id];
                   return(<span className="anw-btns">

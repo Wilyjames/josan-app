@@ -50,15 +50,15 @@ export const MA_START_CSS = `
   0 1px 2px color-mix(in srgb,var(--ma-nacht) 30%,transparent),0 24px 48px -20px color-mix(in srgb,var(--ma-nacht) 75%,transparent)}
 .maapp .next-card::before{content:"";position:absolute;left:var(--sp-5);right:var(--sp-5);top:0;height:1px;
  background:var(--nacht-gold);opacity:.7;pointer-events:none}
-.maapp .next-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);flex-wrap:wrap}
-.maapp .next-kick{display:inline-flex;align-items:center;gap:var(--sp-2);min-width:0;font-size:var(--t-klein);
+.maapp .next-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-3);flex-wrap:nowrap}
+.maapp .next-kick{display:inline-flex;align-items:center;gap:var(--sp-2);flex:1 1 auto;min-width:0;padding-top:3px;font-size:var(--t-klein);
  font-weight:var(--fw-stark);letter-spacing:.14em;text-transform:uppercase;color:var(--nacht-gold);line-height:var(--lh-eng)}
 .maapp .next-card.far .next-kick{color:var(--nacht-dunst)}
 .maapp .next-card.today .next-kick::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:var(--r-voll);
- background:var(--nacht-gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--nacht-gold) 20%,transparent);
- animation:ma-puls 2.6s ease-in-out infinite}
+ background:var(--nacht-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--nacht-gold) 28%,transparent),0 0 10px 1px var(--nacht-gold);
+ animation:ma-glimmen 2.4s ease-in-out infinite}
 .maapp .next-count{font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--nacht-dunst);
- font-variant-numeric:tabular-nums;padding:2px var(--sp-3);border-radius:var(--r-voll);white-space:nowrap;
+ font-variant-numeric:tabular-nums;padding:2px var(--sp-3);border-radius:var(--r-voll);white-space:nowrap;flex:0 0 auto;
  border:1px solid color-mix(in srgb,var(--nacht-dunst) 30%,transparent)}
 .maapp .next-main{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-top:var(--sp-4)}
 .maapp .next-main b{font-size:var(--fs-4xl);letter-spacing:-.015em;line-height:1.15;color:var(--nacht-elfenbein)}
@@ -145,6 +145,34 @@ export const MA_START_CSS = `
 .maapp .mcard .anw{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--tap);
  padding:0 var(--sp-4);border-radius:var(--r-voll);border:1px solid var(--linie);background:var(--flaeche);
  color:var(--tx-body);font-weight:var(--fw-text)}
+/* Δ2 (K1, 31.10. 11:30Z) · die Tageskarte als ruhiges Raster — keine Funktion entfällt, nur Anordnung.
+   Treffpunkt mit « 🗺 Route » rechts in derselben Zeile. */
+.maapp .macontent .mcard .tp-zeile{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1) 6px}
+.maapp .macontent .mcard .tp-zeile .tp-link{margin:0 0 0 auto;min-height:36px;padding:0 var(--sp-3);font-size:var(--t-klein)}
+/* SAP-Nr. / Share-ID : bleiben (A4), aber als zwei kleine Angaben in EINER Zeile */
+.maapp .macontent .mcard :is([data-anker=ma-schicht-sap],[data-anker=ma-schicht-share]){display:inline-flex;align-items:baseline;gap:4px;
+ margin:var(--sp-1) var(--sp-4) 0 0;font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-eng)}
+.maapp .macontent .mcard :is([data-anker=ma-schicht-sap],[data-anker=ma-schicht-share]) b{font-weight:var(--fw-text);color:var(--tx-body)}
+/* Bestätigung : eine Segmentzeile — bestätigt | unsicher | ablehnen. Der Status ist das gewählte Segment ;
+   steht « Bestätigen » zur Wahl, wird er die Überschrift der Zeile. Grund, Vertretung und Sperre darunter. */
+.maapp .macontent .mcard .bst-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;padding:4px;margin-top:var(--sp-2);
+ background:var(--flaeche-tief);border:1px solid var(--linie-weich);border-radius:var(--r-l)}
+.maapp .macontent .mcard .bst-row>:is(.bst-pill,.bst-ok,.bst-later,.bst-nein){flex:1 1 0;min-width:0;min-height:var(--tap);margin:0;
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:var(--sp-1) var(--sp-2);border:0;border-radius:var(--r-m);
+ background:transparent;box-shadow:none;font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-eng);
+ text-align:center;white-space:normal;letter-spacing:0;order:1}
+.maapp .macontent .mcard .bst-row>.bst-pill{background:var(--flaeche);box-shadow:var(--sh-1)}
+.maapp .macontent .mcard .bst-row>.bst-ok{background:var(--st-ok);color:var(--flaeche)}
+.maapp .macontent .mcard .bst-row>.bst-later{order:2;color:var(--st-warn)}
+.maapp .macontent .mcard .bst-row>.bst-nein{order:3;color:var(--st-gefahr)}
+.maapp .macontent .mcard .bst-row>:is(.bst-later,.bst-nein):hover:not(:disabled){background:var(--flaeche);box-shadow:none}
+.maapp .macontent .mcard .bst-row:has(>.bst-ok)>.bst-pill:not(.orange),.maapp .macontent .mcard .bst-row>.bst-pill.orange{flex:1 1 100%;order:0;
+ min-height:0;justify-content:flex-start;padding:2px var(--sp-2);background:none;box-shadow:none}
+.maapp .macontent .mcard .bst-row>.bst-grund{flex:1 1 100%;order:0;padding:2px var(--sp-2)}
+.maapp .macontent .mcard .bst-row>.bst-hint{flex:1 1 100%;order:4;padding:2px var(--sp-2);font-size:var(--t-klein)}
+/* unterwegs · vor Ort · feierabend : eine gleichmäßige 3er-Zeile */
+.maapp .macontent .mcard .mc-actions>.anw-btns{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+.maapp .macontent .mcard .mc-actions>.anw-btns>.anw{min-width:0;padding:2px var(--sp-1);font-size:var(--t-klein);line-height:var(--lh-eng);text-align:center;white-space:normal}
 /* « Kann nicht » : vorher fest Creme im Stil-Attribut, auch im dunklen Modus ; jetzt der Bernstein-Status beider Modi */
 .maapp .btn-problem.ma-kann-nicht{background:var(--st-warn-fl);border-color:color-mix(in srgb,var(--st-warn) 32%,transparent);color:var(--st-warn)}
 .maapp .mcard .anw.on{background:var(--akzent-weich);border-color:color-mix(in srgb,var(--akzent) 60%,transparent);
@@ -152,6 +180,7 @@ export const MA_START_CSS = `
 
 /* ⑤ Bewegung : gestaffeltes Einblenden, weiches Aufleuchten, ruhiger Puls, Druck */
 @keyframes ma-auf{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ma-glimmen{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.8;transform:scale(1.3)}}
 @keyframes ma-puls{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
 @keyframes ma-leuchten{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
 @keyframes ma-heben{0%,100%{transform:none}25%{transform:scale(1.012)}}
@@ -182,6 +211,10 @@ export const MA_START_CSS = `
  .maapp .next-main b{font-size:var(--fs-3xl)}
  .maapp .next-kick{letter-spacing:.1em}
  .maapp .next-count{padding:1px var(--sp-2)}
+}
+/* Δ2 · die Hinweisleiste (.cbar) endet vor dem runden J-Knopf (48 px, rechts var(--sp-3)) */
+@media (max-width:620px){
+ .maapp .cbar{padding-right:calc(48px + var(--sp-3) + var(--sp-2))}
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;
