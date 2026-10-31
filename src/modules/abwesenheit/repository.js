@@ -50,7 +50,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js";
-import { abwesenheitUeberschneidung, abwesenheitDatumFehler } from "./logic.js";
+import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
 
 /** Urlaub/Krank vivent ici — la cle que `setAntraege` ecrit (App.jsx). */
@@ -106,6 +106,15 @@ const kv = {
    *     faute ;
    *   · `ok` faux sans conflit : l'ecriture elle-meme n'a pas tenu, et
    *     `spiegelSchreiben` l'a deja dit a l'utilisateur.
+   *
+   * 31.10.2026 · FEHLER 71 — CE QUE CETTE PORTE POSE, SA SOEUR LE REPREND.
+   * @rueckweg entscheiden
+   *   Une absence deposee ne s'efface jamais : la decision la CLOT, sur la
+   *   meme cle, dans la meme file, par le meme ecrivain — `abgelehnt` pour
+   *   une demande ouverte, `storniert` (motif obligatoire a l'ecran) pour une
+   *   absence accordee. Ces statuts n'occupent plus aucun jour
+   *   (`abwesenheitUeberschneidung`), la ligne reste. Le balayage ne lisait
+   *   pas cette paire : le nom `entscheiden` ne dit pas « retour ».
    */
   async erfassen({ neu, schreibe, akteur = null } = {}) {
     if (!neu || !neu.id) throw new Error("Antrag ohne Kennung");
@@ -173,7 +182,63 @@ const kv = {
       verdikt: null, konflikt: null, antrag: a, antraege: liste, fehlt: false };
   },
 
+  /**
+   * 31.10.2026 · FEHLER 71 (b) — LE MITARBEITER REPREND SA PROPRE DEMANDE.
+   * Derriere le schalter `read_from["abwesenheit:selbstrueckzug"] = "an"`.
+   * STANDARD AUS (absent ou toute autre valeur) : la porte refuse et n'ecrit
+   * rien — l'etat de Prod ne change pas.
+   *   · seulement SA ligne (`name` = `wer`), et seulement tant que personne
+   *     n'a tranche (`abwesenheitUnentschieden`) : une decision prise reste
+   *     a la Disposition (`entscheiden`, « → stornieren » avec motif) ;
+   *   · une MARQUE, jamais une suppression : `storniert`, le statut que tous
+   *     les lecteurs connaissent deja (groupe « Storniert », jours liberes,
+   *     aucun jour n'etait decompte), plus `zurueckgezogenVon/Am` ;
+   *   · le motif est du, et la trace part (n°158) ;
+   *   · aucun droit neuf : la porte ne s'ouvre qu'a l'auteur de la ligne.
+   *   · un second clic sur SA reprise deja posee rend { ok, unveraendert }
+   *     sans ecrire (ni ecrivain, ni seconde trace) ;
+   * → { ok, unveraendert?, aus, fehlt, fremd, entschieden, antrag, antraege }
+   */
+  async zurueckziehen({ id, wer, grund, jetzt = null, schreibe, schalter = null } = {}) {
+    const frisch = await frischeListe();
+    const nein = (was) => ({ ok: false, aus: false, fehlt: false, fremd: false,
+      entschieden: false, ...was, antrag: null, antraege: frisch });
+    if (!(await selbstrueckzugAn(schalter))) return nein({ aus: true });
+    if (!String(grund || "").trim()) throw new Error("Grund ist Pflicht");
+    const a = frisch.find((x) => x && x.id === id) || null;
+    if (!a || a.deletedAt) return nein({ fehlt: true });
+    const ich = String(wer || "").trim().toLowerCase();
+    if (!ich || String(a.name || "").trim().toLowerCase() !== ich) return nein({ fremd: true });
+    // Un second clic n'est pas une seconde reprise : SA reprise est deja posee
+    // sur l'etat frais, rien a ecrire (meme regle que `entscheiden`, l.174).
+    if (a.status === "storniert" && String(a.zurueckgezogenVon || "").trim().toLowerCase() === ich)
+      return { ok: true, unveraendert: true, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: a, antraege: frisch };
+    if (!abwesenheitUnentschieden(a.status)) return nein({ entschieden: true });
+    const stempel = jetzt || new Date().toISOString();
+    const neu = { ...a, status: "storniert", grund: String(grund).trim(),
+      zurueckgezogenVon: String(wer).trim(), zurueckgezogenAm: stempel };
+    const liste = frisch.map((x) => (x && x.id === id ? neu : x));
+    const ok = await durchSchreiber(schreibe, liste);
+    if (ok) await logEreignis({ domaene: "antraege", aktion: "antrag_zurueckgezogen", akteur: neu.zurueckgezogenVon,
+      vorher: a.status, nachher: "storniert", grund: neu.grund,
+      ref: { antragId: a.id, typ: a.typ, name: a.name, von: a.von || null, bis: a.bis || null, selbst: true } })
+      .catch((e) => console.warn("[abwesenheit] Verlauf", e));
+    return { ok, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: neu, antraege: liste };
+  },
+
 };
+
+/** Le schalter de `zurueckziehen` — STANDARD AUS. Un booleen passe par
+ *  l'appelant (banc) l'emporte ; sinon `read_from` (backendFlag.schalterAn),
+ *  et toute erreur de lecture vaut AUS. */
+export const SELBSTRUECKZUG_SCHALTER = "abwesenheit:selbstrueckzug";
+async function selbstrueckzugAn(schalter) {
+  if (typeof schalter === "boolean") return schalter;
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(SELBSTRUECKZUG_SCHALTER) === true;
+  } catch { return false; }
+}
 
 export const _abwesenheitTorRoh = kv;
 /** La porte, dans la file d'ecriture de SA cle : deux gestes ne se
