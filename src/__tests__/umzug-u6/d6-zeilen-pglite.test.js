@@ -67,11 +67,14 @@ const schalter = async (karte) => {
   await roh(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
              on conflict (key) do update set value = excluded.value`, [JSON.stringify(karte || {})]);
 };
+// KERN v2d/B1 : die Schlange (localStorage « ausstand:* ») trägt Basis und Prüfzeilen über Gesten hinweg —
+// jeder Fall beginnt ohne die Warteschlange des vorigen (sonst rechnet er gegen dessen gesendete Basis).
+const ausstandLeeren = () => { const ls = globalThis.localStorage; for (let i = ls.length - 1; i >= 0; i--) { const k = ls.key(i); if (k && k.startsWith("ausstand:")) ls.removeItem(k); } };
 const AN = (key) => ({ ["schreib_zeile." + D6_ZIELE[key].domaene]: "ein" });
 const start = async (f, an) => {
   await schalter(an ? AN(f.key) : null);
   await roh("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(f.start()), f.key]);
-  S._resetFuerTests && S._resetFuerTests();
+  S._resetFuerTests && S._resetFuerTests(); ausstandLeeren();
   return S.sGet(f.key, null, { frisch: true });
 };
 // die Einträge der KV-Kopie, wie der Spiegel sie zählt (eintrag_id → Wert)
@@ -359,7 +362,7 @@ const tuerB = async (key, aend) => (await alsKonto(B, "select public.kv_zeilen_s
 const frischStart = async (key, wert) => {
   await schalter({ ["schreib_zeile." + D6_ZIELE[key].domaene]: "ein" });
   await roh("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(wert), key]);
-  S._resetFuerTests && S._resetFuerTests();
+  S._resetFuerTests && S._resetFuerTests(); ausstandLeeren();
   return S.sGet(key, null, { frisch: true });
 };
 const W = "19.10-25.10.26";
@@ -486,7 +489,7 @@ const POS = {
 const startAus = async (key, wert) => {
   await schalter(null);
   await roh("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(wert), key]);
-  S._resetFuerTests && S._resetFuerTests();
+  S._resetFuerTests && S._resetFuerTests(); ausstandLeeren();
   return S.sGet(key, null, { frisch: true });
 };
 

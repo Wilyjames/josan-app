@@ -36,7 +36,7 @@ const t = (x) => JSON.stringify(x);
 // [[id, text]] einer Liste (id eindeutig) bzw. eines Objekts ; null = nicht ausdrückbar
 // K1-UMZUG-U1 KERN v2b (D9 a) : l'id d'une entrée selon le champ du TEIL — `id` (défaut),
 // un autre champ ("nummer"), ou plusieurs (["a","b"], joints par "|", comme kv_zeilen_eid).
-const idWert = (x) => (typeof x === "string" || (typeof x === "number" && Number.isFinite(x)) ? String(x) : null);
+const idWert = (x) => (typeof x === "string" ? x : typeof x === "number" && Number.isSafeInteger(x) ? String(x) : null);   // v2e (LOW) : 1e21, 1e-7, 1.5 → pas exprimable (le serveur écrirait le nombre autrement) → le chemin d'aujourd'hui
 export function eintragIdNach(e, idFeld) {
   if (!istObjekt(e)) return "";
   if (Array.isArray(idFeld)) {
@@ -115,7 +115,7 @@ export function eintragAenderungenNachSpec(spec, basisText, neuText) {
         if (!hatN && hatB) return null;   // ein ganzer Objekt-Teil verschwindet : nicht je Eintrag
         if (!hatN) continue;
         const vorher = aus.length;
-        const x = teilAendern(s.teil, s.form, hatB ? b[s.pfad] : {}, n[s.pfad], aus, s.id);
+        const x = teilAendern(s.teil, s.form, hatB ? b[s.pfad] : s.form === "liste" ? [] : {}, n[s.pfad], aus, s.id);   // v2e (LOW) : un teil liste absent = liste vide
         if (x === null) return null;
         if (aus.length > vorher) setze(s.pfad, x);
       }
@@ -125,4 +125,20 @@ export function eintragAenderungenNachSpec(spec, basisText, neuText) {
   if (!aus.length || aus.length > EINTRAEGE_MAX) return null;
   // der Server baut aus dem Text der Basis ; nur bei kompakter Basis ist `text` vorhersagbar
   return { aenderungen: aus, text: t(b) === basisText ? text : null };
+}
+
+// K1-UMZUG-U1 KERN v2e (Write-Skew) : le contenu d'UNE entrée (teil, id) dans un texte de base — pour une
+// ligne de contrôle `pruefen` (CAS sans écriture). null = l'entrée n'existe pas ; undefined = pas exprimable.
+export function eintragAltNachSpec(spec, basisText, teil, id) {
+  if (!spec || typeof basisText !== "string") return undefined;
+  let b;
+  try { b = JSON.parse(basisText); } catch { return undefined; }
+  const s = spec.teile.find((x) => (x.teil || "") === (teil || ""));
+  if (!s) return undefined;
+  const sub = s.pfad === null ? b : istObjekt(b) ? b[s.pfad] : undefined;
+  if (s.form === "wert") return sub === undefined ? null : sub;
+  const paare = s.form === "liste" ? paareListe(sub === undefined ? [] : sub, s.id) : paareObjekt(sub === undefined ? {} : sub);
+  if (!paare) return undefined;
+  const f = paare.find(([k]) => k === String(id));
+  return f ? f[1] : null;
 }

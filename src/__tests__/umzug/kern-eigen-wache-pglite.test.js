@@ -106,7 +106,10 @@ const TEILE_CLIENT = ["inventar", "bewegungen", "rueckgaben", "verbrauch", "nich
   .concat([{ teil: "vorschlagEntscheidungen", pfad: "vorschlagEntscheidungen", form: "objekt" }, { teil: "qrEinzelKategorien", pfad: "qrEinzelKategorien", form: "objekt" }]);
 const SPEC_SERVER = JSON.stringify(TEILE_CLIENT.map((t) => ({ teil: t.teil, pfad: [t.pfad], form: t.form })));
 const tuerGerufen = () => G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen");
-const eigenWeg = () => G.protokoll.filter((p) => p.rpc === "app_state_eigen_schreiben");
+// Zulässige MA-Wege : der Eigen-Weg von heute ODER die enge Tür von MAT3 (material_rueckgabe_einreichen, Koordinator nach U4 b8e2b4661).
+// Die Kernaussage bleibt : kv_zeilen_setzen wird für einen Eigen-Schlüssel NIE gerufen.
+const MA_WEGE = new Set(["app_state_eigen_schreiben", "material_rueckgabe_einreichen"]);
+const eigenWeg = () => G.protokoll.filter((p) => MA_WEGE.has(p.rpc));
 
 beforeAll(async () => {
   G.db = new PGlite({ extensions: { pgcrypto } });
@@ -144,7 +147,7 @@ for (const EIN of [false, true]) describe(`K1-UMZUG-U1 · KERN v2c · Eigen-Wach
     await ruhe();
     expect(fehler).toBeNull();
     expect(tuerGerufen(), "die Zeilen-Tür bleibt für einen Eigen-Schlüssel zu").toEqual([]);
-    expect(eigenWeg().map((p) => p.status), "der heutige Eigen-Weg").toEqual([200]);
+    expect(eigenWeg().map((p) => p.status), "ein zulässiger MA-Weg (Eigen-Weg oder enge MAT3-Tür), genau einmal").toEqual([200]);
     const s = await server();
     expect(s.rueckgaben.map((x) => x.id)).toEqual(expect.arrayContaining(["r-dora-alt", neuR.id]));
   });
@@ -154,7 +157,7 @@ for (const EIN of [false, true]) describe(`K1-UMZUG-U1 · KERN v2c · Eigen-Wach
     expect(fehler).toBeNull();
     expect(tuerGerufen(), "die Zeilen-Tür bleibt für einen Eigen-Schlüssel zu").toEqual([]);
     expect(fehlerAm().map((p) => ({ rpc: p.rpc, status: p.status, fehler: p.fehler })), "keine Ablehnung am Server").toEqual([]);
-    expect(eigenWeg().map((p) => p.status), "der heutige Eigen-Weg").toEqual([200]);
+    expect(eigenWeg().map((p) => p.status), "ein zulässiger MA-Weg (Eigen-Weg oder enge MAT3-Tür), genau einmal").toEqual([200]);
     expect(matQueue(B.S)).toEqual([]);
     const s = await server();
     expect(s.rueckgaben.find((x) => x.id === neu.id)).toMatchObject({ status: "pruefung", maId: "ma-berta", menge: 4 });

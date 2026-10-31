@@ -29,7 +29,7 @@
 // ============================================================
 import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
 import { schreibZeile } from "../data/backendFlag.js";
-import { eintragAenderungenNachSpec } from "./kvEintraege.js";
+import { eintragAenderungenNachSpec, eintragAltNachSpec } from "./kvEintraege.js";
 
 export const ZEILEN_DOMAENEN = new Map();
 
@@ -54,10 +54,25 @@ export function tuerFehlt(error) {
   return c === "PGRST202" || c === "42883";
 }
 
-export async function zeileSchreiben(key, wert, basis, spec, ent = null) {
+export async function zeileSchreiben(key, wert, basis, spec, ent = null, pruefen = null) {
   if (basis === undefined) return ZEILE_BLOB;   // nichts gelesen : keine Basis, der heutige Weg
   const d = eintragAenderungenNachSpec(spec, JSON.stringify(basis === null ? leer(spec.teile) : basis), JSON.stringify(wert));
   if (!d) return ZEILE_BLOB;
+  // v2e (Write-Skew) : lignes de CONTRÔLE — {teil, id, alt?} ; alt absent = l'entrée telle que la base de génération la montre
+  if (Array.isArray(pruefen) && pruefen.length) {
+    const basisText = JSON.stringify(basis === null ? leer(spec.teile) : basis);
+    const schon = new Set(d.aenderungen.map((x) => (x.teil || "") + "\u0000" + x.id));
+    for (const p of pruefen) {
+      if (!p || p.id == null) continue;
+      const teil = p.teil || "", id = String(p.id);
+      if (schon.has(teil + "\u0000" + id)) continue;   // déjà écrite par la geste : son CAS la couvre
+      const alt = p.alt !== undefined ? p.alt : eintragAltNachSpec(spec, basisText, teil, id);
+      if (alt === undefined) return ZEILE_BLOB;           // pas exprimable : le chemin d'aujourd'hui (CAS de la clé)
+      d.aenderungen.push({ teil, id, alt, pruefen: true });
+      schon.add(teil + "\u0000" + id);
+    }
+    if (d.aenderungen.length > 200) return ZEILE_BLOB;
+  }
   const { supabase } = await import("../supabase.js");
   let antwort;
   const args = { p_key: key, p_aenderungen: d.aenderungen };
@@ -70,10 +85,10 @@ export async function zeileSchreiben(key, wert, basis, spec, ent = null) {
     if (tuerFehlt(error)) { console.warn("[schreibZeile] kv_zeilen_setzen fehlt — der heutige Weg", key); return ZEILE_BLOB; }
     throw Object.assign(new Error("kv_zeilen_setzen : " + (error.message || error.code)), { cause: error, code: error.code });
   }
-  if (data && data.ok) return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true };
+  if (data && data.ok) return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true, ...(typeof data.basis === "string" ? { basis: data.basis } : {}) };   // v2d (B5) : le texte stocké quand un déclencheur a réécrit
   if (data && data.grund === "aus") return ZEILE_BLOB;   // Server noch AUS (Schalter nur hier umgelegt) : der heutige Weg
   const k = new Error(`Kollision: ${key} — Eintrag ${(data && data.id) || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);
-  k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "" };
+  k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "", ...(data && data.pruefen ? { pruefen: true } : {}) };
   throw k;
 }
 
@@ -84,15 +99,15 @@ export function zeilenDomaeneAnmelden({ domaene, re, teile }) {
   ZEILEN_DOMAENEN.set(domaene, { domaene, re, teile });
   zeilenTuerSetzen({
     domaene,
-    passt: (key) => !String(key || "").startsWith("demo:") && re.test(String(key || "")),
+    passt: (key) => !/^demo:/.test(String(key || "")) && re.test(String(key || "")),   // regex, pas de chaîne « demo: » : la carte temps réel (scripts/echtzeit-karte.mjs) ne doit pas prêter demo: aux lecteurs du verlauf
     an: () => zeileSchreibenAn(domaene),
-    schreiben: (key, wert, basis, ent) => zeileSchreiben(key, wert, basis, spec, ent),
+    schreiben: (key, wert, basis, ent, pruefen) => zeileSchreiben(key, wert, basis, spec, ent, pruefen),
     // v2 (D5 e) : l'attente repart EN LIGNES depuis la base d'avant la coupure ; sans base (attente d'avant la porte) : le rejeu d'aujourd'hui
     nachsenden: (key, json, eintrag) => {
       if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
       let wert, basis;
       try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
-      return zeileSchreiben(key, wert, basis, spec, null);
+      return zeileSchreiben(key, wert, basis, spec, eintrag.entfernen || null, eintrag.zeilePruefen || null);   // v2c ② : l'annonce attend AVEC la valeur (Listen-Wache)
     },
   });
 }

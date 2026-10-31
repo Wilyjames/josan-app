@@ -78,14 +78,15 @@ for (const [key, z] of Object.entries(D6_ZIELE)) {
     domaene: z.domaene,
     passt: (k) => String(k || "") === key && !alsTeilGelesen(k),
     an: () => zeileSchreibenAn(z.domaene),
-    schreiben: (k, wert, basis, ent) => (blob && blob(basis, wert, ent) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec, ent)),
+    schreiben: (k, wert, basis, ent, pruefen) => (blob && blob(basis, wert, ent) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec, ent, pruefen)),   // KERN v2e : Prüfzeilen durchreichen
     // KERN v2 (D5 e) : eine offline an der Tür gehangene Geste geht als ZEILE nach, gegen ihre Basis von
     // vor der Unterbrechung ; dieselben Gesten des heutigen Wegs (R2, R8, R9, Listen-Wache) bleiben Blob.
     nachsenden: (k, json, eintrag) => {
       if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
       let wert, basis;
       try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
-      return blob && blob(basis, wert, null) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec, null);
+      const ent = eintrag.entfernen || null;   // KERN v2c ② : die Ankündigung wartet mit dem Wert
+      return blob && blob(basis, wert, ent) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec, ent, eintrag.zeilePruefen || null);
     },
   });
 }
