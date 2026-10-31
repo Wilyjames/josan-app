@@ -17,14 +17,15 @@
 //  Rend `Promise.allSettled` dans l'ordre des paires (App.jsx le lit ainsi).
 // ============================================================
 import { sSet, sSeriell } from "./storage.js";
+import { positionsUmbau } from "./umzug/d6Ziele.js";   // UMZUG U6 R8/R9 : die Umnummerierung nimmt den heutigen Weg
 import { fehlendeEintraege } from "./schrumpfRefus.js";
 
 export const DUPLIKATION_GRUND = "Baustelle dupliziert — Nummerierung nachgezogen";
 
 export function duplikationSchreiben(paare, gelesen) {
   const alt = gelesen || {};
-  return Promise.allSettled((paare || []).map(([k, v]) => {
+  return positionsUmbau(() => Promise.allSettled((paare || []).map(([k, v]) => {
     const weg = fehlendeEintraege(k, alt[k], v);
     return sSeriell(k, () => (weg.length ? sSet(k, v, { entfernen: weg, grund: DUPLIKATION_GRUND }) : sSet(k, v)));
-  }));
+  })));
 }
