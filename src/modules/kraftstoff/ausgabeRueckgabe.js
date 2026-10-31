@@ -33,7 +33,7 @@
 import { kraftstoffZeile } from "./navigation.js";
 import { belegFehlt, istGenehmigt, anfrageZeitpunkt } from "./logic.js";
 
-const euro = (n) => (n == null ? "" : `${Number(n).toFixed(2).replace(".", ",")} €`);
+import { euro as euroFormat } from "../../lib/format.js"; const euro = (n) => (n == null ? "" : euroFormat(n));   // n°91 : das € kommt aus lib/format.js (r363.6 FEHLER 126)
 const kmText = (n) => (n == null || !Number.isFinite(Number(n)) ? "" : `${String(Math.round(Number(n) * 10) / 10).replace(".", ",")} km`);
 
 function grundzeile(a, z) {
