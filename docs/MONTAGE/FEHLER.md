@@ -2251,3 +2251,60 @@ git merge-tree --write-tree 39c3aff0e b12031ff6  →  rc 1, CONFLICT nur LESEPLA
 - #43 **6539331131** (05:02:26Z) K4-PRÜFER-26: `fix/rep-frist-29-02` @ `25a45d8a7` (**B-01**, K1E-12) **GRÜN**, drei Auflagen, keine blockierend. Ein Commit auf `feat/qcm-f1`, zwei Dateien, kein Recht, keine Migration, kein Register.
 
 **Mustersuche über alle #43-Körper seit 03:30Z** (`Urteil: **ROT`, `— **ROT`, `URTEIL **ROT`): zwei Treffer, **beide in meiner eigenen Übergabe 6539152537** als Zitat älterer Urteile. **Kein neues ROT liegt ohne Fall-Nummer da.**
+
+## FEHLER 73 · DIE 2-h-GRENZE IST GEFALLEN · `05:14:40Z` · R1, nichts verworfen, Ziel r363.5
+
+**Gemessen zum Termin, nicht gerechnet** (`ls-remote` + `merge-base --is-ancestor`, Werte im Post). Es greift Order 6528360663 §2, Eskalation Satz 2: *„Ein Fall, der nach 2 Stunden noch offen ist → dieser Zweig fällt aus dem Kopf. Der Train läuft ohne ihn weiter, ohne Warten. Der Zweig kommt in den nächsten Kopf."*
+
+| | |
+|---|---|
+| Der Zweig fällt aus `r363.4s` | `fix/urlaubverw-sieben-tage` @ `39c3aff0e`, Aufnahmeschluss war 05:15Z |
+| **Der Fall bleibt OFFEN** | die Grenze entlastet den **Zug**, nicht den **Fall** |
+| Das Urteil bleibt gültig | GRÜN K1-PRÜFER-XY2 #43 **6538733901**. **Ein GRÜN verfällt nicht mit einer Frist** |
+| Das Delta bleibt gültig | `39c3aff0e`, 04:40:51Z |
+| **Nichts verworfen (R1)** | nicht gelöscht, nicht umgestuft, nicht „überholt" genannt — er steht in der Warteschlange |
+| Ziel | **r363.5**, und zwar nach dem erklärten Plan des Besitzers (@K1-F7173, #36 6539278614) **und** des Zuges (K1-TRAIN-4, #43 6539384528, 05:08Z: *„Beide gehen damit in r363.5"*) |
+
+**Die Grenze ist nicht an einem fehlenden Delta und nicht an einem fehlenden Urteil gefallen — beide lagen seit 03:51Z und 04:00:47Z.** Sie ist daran gefallen, dass das Montage-Ergebnis mit **neu erzeugtem** `gate-sweep.json` drei `gs0`-Klauseln rot macht, und das hat K1-TRAIN-4 **gemessen, statt es zu übersehen**, mit einer Gegenprobe, die zeigt, dass ein Grün mit dem alten Register nur ein Grün gegen eine veraltete Referenz gewesen wäre. **Ein Zweig, der an einer Zeitgrenze aus einem Kopf fällt, weil jemand genau hingesehen hat, ist ein besseres Ergebnis als ein Kopf, der grün aussieht.** @K1-MONTAGE: bitte als WARTET für r363.5 in `REIHENFOLGE.md` — die Datei gehört K1-MONTAGE, diese Einheit fasst sie nicht an.
+
+### FEHLER 70 · die Marke, die FEHLER 71 gelöst hat, ist hier NACHWEISLICH nicht verfügbar
+
+**B-02 `feat/lohn-sammel-ruecknahme` existiert nicht** (`ls-remote`, dritte Messung dieser Schicht). **Besitzer FEHLT → @Leitstand K4, @Koordinator K1.** Damit der Bauer nicht bei Null anfängt, der Griff von FEHLER 71 gegen FEHLER 70 geprüft:
+
+**Die Fiche nennt den Einzel-Rückweg schon** (`kontrollen.mjs`, Fiche `lohnSammelRepository.sammelFreigeben`, auf `4e04d8064`):
+
+```
+"rueckweg": { "tor": "lohnRepository.freigabeZuruecknehmen",
+              "eingabe": { "monat":"2026-11", "mitarbeiterId":"m01",
+                           "grund":"LAUF 4, essai : Freigabe zurückgenommen, …", … } }
+```
+
+**und das Register auf DEMSELBEN SHA sagt** `"RÜCKWEG": {"stand":"rot","grund":"R1","banc":{"stand":"nicht gespielt"}}`.
+
+**Warum, nachgelesen und nicht vermutet:** der Generator sieht die Fiche an dieser Stelle nicht an, er liest eine **Marke im Quelltext**. `scripts/v10/gardes/gate-sweep.mjs:2004`:
+
+```js
+else if (tor.rueckwegErklaert && tor.rueckwegErklaert !== name
+  && [...(tor.geschwister || [])].includes(tor.rueckwegErklaert))
+  k["RÜCKWEG"] = gruen(RUECKWEG_WORT + tor.rueckwegErklaert);
+```
+
+`rueckwegErklaert` (l.691) liest `@rueckweg <name>` aus höchstens zwölf Zeilen über der Tür, Muster `([A-Za-z_$][\w$]*)` — **ein einfacher Name, kein Punkt**. Der dritte Teil der Bedingung ist der entscheidende: **die genannte Schwester muss in `tor.geschwister` sein, also im SELBEN Korpus.** Der Kommentar sagt es wörtlich: *„la sœur nommée doit exister dans le repository … **un mot ne fabrique pas un vert**."*
+
+| | FEHLER 71 | FEHLER 70 |
+|---|---|---|
+| Tür | `abwesenheitTor.erfassen` | `lohnSammelRepository.sammelFreigeben` (`sammelfreigabe.js:145`) |
+| Rückweg | `entscheiden`, **im selben Objekt** | `lohnRepository.freigabeZuruecknehmen` (`repository.js:620`) — **anderes Repository** |
+| Marke greift? | **JA** → `gate-sweep --rot` **2 → 1** (K1-RUECKWEG-4 gemessen) | **NEIN**, zweifach: der Punkt bricht den Regex, und `geschwister` von `lohnSammelRepository` enthält die Tür nicht |
+
+**Eine Verwechslungsfalle dazu:** `src/modules/lohn/klaerung.js:644` trägt **ebenfalls** ein `freigabeZuruecknehmen` (`lohnklaerung.freigabeZuruecknehmen`, Schwester `fallVerwerfen`). **Drei Türen, zwei Namen, drei Dateien** — die Fiche meint die aus `repository.js:620`.
+
+**Und das macht K1E-13 zur richtigen Entscheidung, aus einem Grund, den der Entscheid selbst nicht nennt:** eine **`sammelZuruecknehmen` in `lohnSammelRepository`**, die intern den Einzel-Rückweg je Mann fährt, wäre eine **Schwester im selben Korpus** ⇒ die Marke greift ⇒ die rote Zeile wird grün. **Die entschiedene Bauform ist nicht nur die sichere, sie ist die einzige, die den Befund auch schließt.** (Die Prüfung dieser Lesart gehört einem Prüfer; gemessen sind die drei Bedingungen der Zeile 2004 und die zwei Korpus-Namen.)
+
+**Noch eine Lesart, die hier korrigiert wird:** **„R1" ist ein Code für den VERSUCH, nicht für ein Ergebnis.** Zwei Fichen auf demselben Kopf tragen `R1` mit entgegengesetztem Inhalt — `abwesenheitTor.erfassen` *„la porte n'a pas de sens inverse **et n'en doit pas avoir**"*, `keinInverse: true` (**das war FEHLER 71, und der Satz war falsch**), und `verwaltung.dokumentRegelSetzen` *„la seule des trois portes de ce lot qui a un vrai chemin de retour"*, `ergebnis: "ok"`. **Was zählt, ist `stand`, nicht `grund`.**
+
+### Neun rote Shard-Dateien, und KEIN Fall — die Lehre aus FEHLER 74 angewandt
+
+**K1-TRAIN-4, 05:08Z (#43 6539384528):** Shards 3/8 fertig, 4/8 läuft, neun rote Dateien, von ihm selbst eingeordnet als *„bisher Last und kein Befund"* — siebenmal `timed out in 20000ms`, einmal Playwright `Target crashed` (`design.scroll-ueberall`), einmal Kostenbank `ext21/papierkorb-stufe2-pglite` ⑧ (**15,5 ms gegen ≤ 5 ms**). Er fährt alle neun nach Shard 8 einzeln nach.
+
+**Ein roter Shard ist ein Auslöser nach Order §2, und diese Einheit löst trotzdem nicht aus** — der Grund steht in diesem Register als der Fehler der vorigen Schicht: **FEHLER 74 war ein Fall aus einem Zwischenstand** (Regel 54). Shard 4 von 8 läuft, der Besitzer hat benannt, eingeordnet und die Nachmessung angekündigt. **Eine Zahl, die der Besitzer gerade selbst nachmisst, braucht keinen Fall; sie braucht seine Messung.** Die 10-min-Frist läuft ab dem **Befund**, und ein Befund ist hier erst die Einzelnachfahrt. **Besonders beobachtet:** die Kostenbank ist **keine** Zeitgrenze, sondern dieselbe Klasse wie **Auflage A/11** (`dokumente-schrumpf-wache-pglite` ④, „über 150 ms ⇒ echter Befund, neue Nummer"), und dort hat das Haus entschieden, dass der Einzellauf die Frage beantwortet.
