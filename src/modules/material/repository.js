@@ -1849,8 +1849,7 @@ const kv = {
       grund: neu.notiz || null, dateien: neu.fotoId ? [neu.fotoId] : null,
       details: { artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
         baustelle: neu.baustelle, zustand: neu.zustand, maId: neu.maId } });
-    materialMelden(materialRueckgabePruefungNotif({ artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName }));
-    if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
+    materialMelden(materialRueckgabePruefungNotif({ artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName })); if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
     return neu;
   },
 
