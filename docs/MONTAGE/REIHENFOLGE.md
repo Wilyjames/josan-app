@@ -15,7 +15,7 @@ Einzige Quelle für die Reihenfolge nach Prod. **Stand 2026-10-31 11:53Z** für 
 | 4 | **r363.4s `4e04d8064`** (`ext/train-r363.4s`) | K3-TRAIN-2 → K1-TRAIN-3 → **K1-TRAIN-4** | r363.3m `0f1b13f0c` ⊂ ✓ | **79 Train-Merges** seit `0f1b13f0c` (Liste mit Urteils-IDs: FERTIG #43 6539879179), **22 Migrationen** (§1a) | 8/8 auf genau diesem Kopf: Dateien 20 rot / 3918 grün / 1 übersprungen (3939), Tests 12 rot / 46162 grün (46265). 18 der 20 roten Dateien sind allein grün, 1 ist ein Artefakt der Messumgebung, 1 ist echt rot (Zahl veraltet, siehe FERTIG) | **FERTIG → Deploy** |
 | 5 | **r363.5 `6da8927e0`** (`ext/train-r363.5`) | K1-TRAIN-5 → K1-TRAIN-6 → **K1-TRAIN-7** | r363.4s `4e04d8064` ⊂ ✓ | **26 Zweig-Merges** seit `4e04d8064` (Liste §1c), **1 Migration** (§1c) | 8/8 auf genau diesem Kopf: Dateien 16 rot / 3944 grün / 1 übersprungen / 2 ohne Ergebnis (OOM), Tests 13 rot / 46474 grün (46548). Einzeln: 7 Last, 1 Hook-Zeitgrenze, 1 Umgebung, **7 echt rot** (Bank-Zusagen, §1c), 3 ungemessen (OOM) | **FERTIG → Deploy** |
 | 6 | **r363.6 `e4ed05b71`** (`ext/train-r363.6`) | **K1-TRAIN-8**, Hotfix **K1-TRAIN-10** | r363.5 `6da8927e0` ⊂ ✓ (r363.5.1 Hotfix `2af984358` ⊂ ✓) | **45 Zweig-Merges** bis `9c0bf61d7` (§1e) + **8 Hotfix-Merges** (lohnkosten 77bbe3f0c, b 06a641e70, b-p0 c72625d49, a 608858f55, g f1ee7827b, f 4f2cf25e8, d 158a8e423, e 382329a62; #43 6547986360), **42+1 Migrationen** (+`20261031536360`) | Kette/Pforten 0; Gegenprobe 71 Dateien einzeln: 68 grün, 3 rot = bekannte Rote (F97 gate-sweep, kern-eigen-wache 2/4, c15-e21 ①) | **KEINE eigene Prod** (Inhaber, #43 6548000964) → geht mit r363.7 |
-| 7 | r363.7 | offen | r363.6 | siehe §1e „→ r363.7“ | – | WARTET |
+| 7 | **r363.7 `cd94a174a`** (`ext/train-r363.7`) | **K1-TRAIN-9** | r363.6 `9c0bf61d7` ⊂ ✓ (r363.5.1 `2af984358` ⊂ ✓; r363.6b `e4ed05b71` nicht Vorfahr, Inhalt über dieselben Fix-Zweige / v2h, §1f) | **24 Zweig-Merges** seit `9c0bf61d7` (Liste §1f), **54 Migrationen** gegenüber Prod-Basis `2af9843589` (12 neu ab `9c0bf61d7`, §1f) | Bank im Zug (210 Dateien inkl. w4): **0 rot**, rc 0 | **FERTIG → Deploy** (eine einzige Prod) |
 
 Prüfung vor jedem FERTIG: `git merge-base --is-ancestor <voriger> <neuer>`. Stand jetzt: ad11ace5f ⊂ 3dad955a1 ⊂ b8bed05fb ⊂ 0f1b13f0c ⊂ 4e04d8064 ⊂ 6da8927e0 ⊂ 9c0bf61d7 ✓. **Achtung:** Das erste FERTIG r363.4s `deea68a79` (6536940339) ist überholt. Es ist Vorfahr des neuen Kopfes und wird nicht einzeln deployt.
 
@@ -275,6 +275,70 @@ Basis r363.5 `6da8927e0` ⊂ Kopf ✓ (`git merge-base --is-ancestor 6da8927e0 9
 
 **Volle Bank in 8 Shards: bitte durch DEPLOY auf seiner Maschine** (unsere Maschine stirbt am Speichermangel; r363.5: 3 Dateien OOM ungemessen).
 
+### 1f. r363.7 `cd94a174a` (`ext/train-r363.7`): Migrationen, Zweige, Auflagen (K1-TRAIN-9)
+
+**Eine einzige Prod = r363.7** (Inhaber-Entscheid, Koordinator; r363.6 / r363.6b `e4ed05b71` gehen nicht separat in Prod). Basis r363.6 `9c0bf61d7` ⊂ Kopf ✓, r363.5.1 `2af984358` ⊂ Kopf ✓ (`git merge-base --is-ancestor`, je rc 0). `e4ed05b71` (r363.6b, TRAIN-10) ist **kein** Vorfahr: sein Inhalt kommt über dieselben Fix-Zweige bzw. deren v2h-Fassung (siehe unten). **24 Zweig-Merges** (`git log --merges --first-parent 9c0bf61d7..cd94a174a`, zweiter Elternteil = gelisteter Kopf, 24/24), dazu 3 Register-Commits der Kette (`75e01c90d`, `bd2338ac5`, `cd94a174a`). Je Zweig der neueste SHA mit GRÜN auf genau diesem SHA, `ls-remote` vor jedem Merge, Merge statt Rebase. Zeilen App.jsx/styles.js/roles.js **22520/21440/1901** unverändert.
+
+**Migrationen: 54 neu gegenüber der Prod-Basis `2af9843589`** (42 aus r363.6 §1e + 12 ab `9c0bf61d7`), alle (A), **keine geändert** (`git diff --name-status` gegen `9c0bf61d7`, `e4ed05b71` und `2af9843589`: nur `A`), keine Dublette. Prüfung V1 #43 6548258557 (GRÜN, PGlite: Prod-Weg 54/54, Staging-Weg 43+11, rejouable, Manifest 0 Abweichungen, role_permissions identisch). **Prod:** `supabase db push --include-all`, Versionsreihenfolge (110300 außer der Reihe, dann 151000 … 520000, **520100**, 530000, 536360, 537100, 540000 … 540300). **Staging (r363.6b, eingespielt bis 536360):** die 11 Nachzügler in Versionsreihenfolge. Neu ab `9c0bf61d7`:
+
+| # | Migration | Herkunft |
+|---|---|---|
+| 1 | `20261031161600_u1_kern_v2d` | KERN `31ca0dbe9` (U1) |
+| 2 | `20261031161700_u1_kern_v2e_pruefen` | KERN `31ca0dbe9` |
+| 3 | `20261031161800_u1_kern_v2g_geste_blob` | KERN `31ca0dbe9` |
+| 4 | `20261031161900_u1_kern_v2h_fremd` | KERN `31ca0dbe9` |
+| 5 | `20261031161950_u1_kern_n1_muster_schutz` | KERN-N1 `c14295287` |
+| 6 | `20261031520100_umzug_d7_lohnkonfig_abmelden` | D7-v2h `79019e7a3` (Folge-Migration; 520000 byte-gleich zu r363.6) |
+| 7 | `20261031536360_r3636e_kv_zeilen_klassen` | `fix/r3636-e` `382329a62` (schon auf Staging) |
+| 8 | `20261031537100_r3637r_kv_zeilen_fremd_klasse` | `fix/r3637-r` `4cefef99c` |
+| 9 | `20261031540000_d9_zeilentabelle_ohne_spiegel` | D9 `c8c6fe758` |
+| 10 | `20261031540100_d9_index_tuer` | D9 `c8c6fe758` |
+| 11 | `20261031540200_d9_kern_anmeldung` | D9 `c8c6fe758` |
+| 12 | `20261031540300_d9_plan_woche_zeile` | D9 `c8c6fe758` |
+
+**Zweige (24), in Merge-Reihenfolge:**
+
+| # | Merge | Zweig | Kopf | Urteil |
+|---|---|---|---|---|
+| 1 | `64be90a26` | `fix/sentinelle-ma-ueberspringen` | `0527544c8` | FEHLER 98, R36 #43 6544685999 (wip-Commit `d32dae0f6` bleibt in der Geschichte) |
+| 2 | `79b0bf627` | `fix/c15-e21-kennzeichnung-schalter` | `0986fb32f` | R36 #43 6544685999 |
+| 3 | `dd6864007` | `feat/umzug-u1-eventlog` (KERN v2h) | `31ca0dbe9` | R39 #43 6545626151; storage.js beide Hunks KERN-Seite (Blob `0240d8fde` = Vergleich R40), Manifest Vereinigung |
+| 4 | `364f8aee2` | `feat/umzug-u2-dokumente` | `ae7d02977` | R37 #43 6545018314; storage.js Zug-Seite (v2h ⊃ v2f), zusammen mit 5 (FEHLER 100) |
+| 5 | `17d3bf8d7` | `wip/umzug-u8-kern-faa` (D8) | `e0cc7f467` | R40 #43 6545724658; gate-sweep.json --ours, Kette |
+| 6 | `8edfd592e` | `fix/kern-n1-muster-schutz` | `c14295287` | R44 #43 6545930778 |
+| 7 | `87e2c170a` | `fix/bank6-zuschlagregelzusatz` | `e9388b79d` | R43 #43 6545944589 |
+| 8 | `cc3277e54` | `fix/f91-auflagen` | `ecc54ea01` | R43 #43 6545949983 |
+| 9 | `9e712e5a3` | `wip/umzug-u9-kern-faa` (D9) | `c8c6fe758` | R40 #43 6545724887; main.jsx:12 beide Importe, Manifest Vereinigung, gate-sweep --ours |
+| 10 | `dd4ca1a7b` | `fix/fehler89-n1-nach-kern-faa` | `98297b774` | R41 #43 6546036186 (FEHLER 95/101) |
+| 11 | `d077467d8` | `fix/r3636-b` | `06a641e70` | R45 #43 6547114790; ANCRES per `liens --ancres` neu (Obermenge) |
+| 12 | `031a78f94` | `fix/r3636-b-p0` | `c72625d49` | R45 #43 6547131989 |
+| 13 | `320af6179` | `fix/r3636-a` | `608858f55` | R47 Nachprüfung #43 6547253531 |
+| 14 | `44635e643` | `fix/u3-kern-v2h` | `7e8ed13c2` | R48 #43 6547255459 (FEHLER 113) |
+| 15 | `9d57dc50c` | `fix/u5-kern-v2h` | `c7cec1306` | R48 #43 6547510695 (FEHLER 113) |
+| 16 | `ef41a2237` | `wip/umzug-u5-kern-v2h` (D5) | `445c744a6` | R49 #43 6547511541 |
+| 17 | `c27b1fc15` | `fix/r3636-f` | `4f2cf25e8` | R53 #43 6547520048 |
+| 18 | `c589466e2` | `fix/r3636-d` | `158a8e423` | R52 #43 6547582601; verlauf.js:1556 r363.7-Seite (Entscheid #43 6547481356), echtzeitKarte neu (`bd2338ac5`) |
+| 19 | `5cfafbd10` | `fix/r3636-e` | `382329a62` | R54 #43 6547614013 |
+| 20 | `bebefeced` | `wip/umzug-u6-kern-v2h` (D6) | `54a849f20` | R49 #43 6547879193 |
+| 21 | `87f7fbcfc` | `fix/r3636-lohnkosten-v2h` | `1ab380a5d` | R51 #43 6547974515 |
+| 22 | `eb37857f6` | `fix/r3636-g-v2h` | `37eb534fe` | R51 #43 6547978217 |
+| 23 | `cbf52a173` | `fix/r3637-r` | `4cefef99c` | R55 #43 6548060597 (FEHLER 137–139) |
+| 24 | `8606581ee` | `wip/umzug-u7-kern-v2h` (D7) | `79019e7a3` | R49 #43 6548257344; Manifest Zug-Seite + `"20261031520100": []` |
+
+**is-ancestor gegen den Kopf (rc 0 = enthalten):** alle 24 Köpfe oben rc 0; `9c0bf61d7` 0; `2af9843589` 0. **Bewusst NICHT enthalten (rc 1):** `77bbe3f0c` (lohnkosten auf c52; ersetzt durch `1ab380a5d`), `f1ee7827b` (r3636-g auf c52; ersetzt durch `37eb534fe`), `3c4328d6d` (`fix/fehler101-zeile-raeumen`, add/add mit `98297b774`, R41 A1; **nicht montiert, überlagert durch 98297b774**, bleibt in der Warteschlange R1), `e4ed05b71` (r363.6b-Kopf). Gegen `e4ed05b71` weichen außerhalb docs/ nur 4 Dateien ab, alle erklärt: `storage.js` (v2h statt c52-lohnkosten), `f3-die-zeile-schreibt-zuerst.test.js` (g-v2h), `echtzeitKarte.js` (neu erzeugt), `quellenRegister.js` (r3637-r).
+**Nicht in r363.7 (kein Verwerfen, R1):** die kern-faa-Linien D5/D6/D7 von Deploy (`aa5c95487`, `c05d28dd8c`, `51268d855`; ersetzt durch die v2h-Linien) · `3c4328d6d` (s. o.) · `fix/fehler89-n1-nach-kern-faa` ältere Köpfe `c1a6ebbaf`/`ef4d32b3c`/`1a65520a9` (überholt durch `98297b774`).
+
+**Bindende, nicht blockierende Auflagen:**
+- **Alle Schalter AUS** (wie §1e; AZK-Ausnahme durch Inhaber-Entscheid unverändert). Umzug (KERN v2h, U2, U3, U5, D5–D9): GRÜN für AUS; EIN je Domäne nach Runbook (`docs/schalter/umzug-kern.md`, R44 N2 erfüllt).
+- **Deploy nach 161950:** `convalidated = true` für den CHECK `kv_zeilen_domaenen_muster_gueltig` bestätigen (Koordinator, V1). Die R39-Sonde SRX ist auf dem Kopf **gewollt rot** (der CHECK lehnt `(` ab) — kein Zug-Rot.
+- **D7:** 520100 muss nach 520000 laufen (R49 N3); läuft 520000 ohne 520100, gilt Client ≠ Server (8:7), harmlos bei AUS.
+- **F91 (R43):** Methoden mit Klammern in den Parametern zählen nicht mehr als Definition (heute 0 Fälle im Skript), nicht blockierend.
+- R40 D8 A1/A2 (Nachsende-`*blob` ohne Bank), R40 D9 A2 (« 0 ganze Werte ohne CAS » je gemessener Familie), R42/R49 D5 N1 (kein Fänger für `pruefen`/`entfernen` beim Nachsenden), R48 U3 Auflage 3 (volle w4-Bank im Zug: hier gefahren), R51 g-v2h N1 (f3-Bank-Lücke) — alle nicht blockierend.
+
+**Kette, Pforten, Bank auf `cd94a174a`:** Kette auf `8606581ee`, jeder Schritt `> log; echo $?`: `echtzeit-karte` 0 (+`--check` 0) · `ERZEUGEN=1 gate-sweep` **0** (FEHLER 97 weg) · `kontrollen` 0, Fixpunkt nach 1 Passage · `liens` 0 (5667 liens, 539 portes sur 539) · `--plan`/`--tabellen`/`--ancres` 0 · `profil-tage` 0 · `joubar` 0 · `leseplan` 0 · `leser-anker` ×3 0 · `leser-anker-poser` 0 · `wortlaut-abdeckung` 0 · `kontrollen --pruefen` **0** · `db-manifest vergleich` **0** (2523 akzeptiert). Vorher `recale-un-passage storage.js 9c0bf61d7` (1 Remap). **Pforten:** `liens --plan --controle` **0** · `refus-motif-leer` **0**. **Bank** (EINE Liste, 210 Dateien: 12 lauf4-Bänke aus dem Skill + `m16-kette-wurzel`, `woche3`, `ancres-imports-je-zeile`, `ecran-verbot` + `gate-sweep` + alle Lotbänke seit r363.5 (`6da8927e0..`) + volle w4-Bank (95) + `design.klassen-existieren`, `interaktion.backup-portee`, `s01-quellen-register`, `wache1`, `kern-eigen-wache`, `c15-e21`; `--pool=forks --maxWorkers=2`, nach der Kette, auf `cd94a174a`): **rc 0 · Dateien 210/210 grün · Tests 3770 grün / 2 expected fail (3772).** `lauf4/banc-spielen` einzeln: rc 0, 164/164, Laufzeit 74 s (forks, maxWorkers=1, `cd94a174a`, 20:31–20:33Z); Worktree voll materialisiert (docs/AUTOPILOT echt, kein Symlink). `lauf4/liens.test.js` bewusst nicht in der Liste (beforeAll-Grenze 600 s, ~22 min je Aufruf; gedeckt durch Kette + Pforte).
+**Tor-Stand / Bank-Spalte** (`gate-sweep.json` auf dem Kopf): 709 Tore · 4430 grün · **0 rot** · 3369 ohne; Bank-Spalte 2896 pass · 51 fail · 2775 blockiert · 157 ohne Objekt · 1920 nicht gespielt. Thermometer: `JOUBAR 4455/7467 (59,7 %) ; Kopf: cd94a174a ; instrument scripts/v10/lauf4/joubar.mjs`.
+**Bekannte Rote aus r363.6 (§1e) jetzt grün:** FEHLER 97 gate-sweep « hors banc », `kern-eigen-wache` (Fall 115), `c15-e21-kennzeichnung` ①. Die r363.6-Regressionen (FEHLER 102–139) sind über die Fix-Zweige oben im Kopf.
+
 ## 2. Zweige mit 2×GRÜN auf genau ihrem SHA, noch nicht in Prod
 
 Spalte „Kopf?“: steckt der SHA in einem Train-Kopf (2k `ebb3cbae3`, 2m `b8bed05fb`, 2n `5379969a6`, 2bn `1e730bde9`, 3 `098ed14b1`, 3n `5fe555a77`, 4k `d0f4aacde`, 4n `38cfb23f3`, r364 `df8f2b8fa`). `.3-k4` ist noch nicht gepusht.
@@ -383,3 +447,4 @@ Für jeden Lauf: Vorschau, Sicherung, Rückweg; STOPP, wenn die Zahlen abweichen
 - 31.10. 06:05Z K1-TRAIN-4: §1 auf r363.3m PROD und r363.4s `4e04d8064` FERTIG nachgeführt, §1a (22 Migrationen, 20 außer der Reihe), §1b (r363.5), §3 (DOK-SCHLANK, ÜZ). §2 unverändert (Stand 30.10.).
 - 31.10. 11:53Z K1-TRAIN-7: §1 Zeile 5 auf r363.5 `6da8927e0` FERTIG, neue Zeile 6 r363.6, §1c (1 Migration, 26 Zweige mit Urteils-IDs, Auflagen, Shards, Tor-Stand und Bank-Spalte), §1d (→ r363.6), §3 (ÜZ-Lauf mit r363.5, C1-Werkzeug im Kopf).
 - 31.10. 16:01Z K1-TRAIN-8: §1 Zeile 6 auf r363.6 `9c0bf61d7` FERTIG, neue Zeile 7 r363.7; §1e (42 Migrationen, 45 Zweige mit Urteils-IDs, Auflagen, bekannte Rote mit Besitzer, Kette/Pforten/Bank, Tor-Stand und Bank-Spalte, → r363.7). Neuere Köpfe ohne GRÜN in §1e vermerkt.
+- 31.10. 20:33Z K1-TRAIN-9: §1 Zeile 7 auf r363.7 `cd94a174a` FERTIG; §1f (eine Prod = r363.7, 24 Zweige mit Urteils-IDs, 12 neue Migrationen ab `9c0bf61d7` / 54 gegenüber Prod-Basis, is-ancestor-Liste, nicht montiert mit Grund, Auflagen inkl. `convalidated` nach 161950, Kette/Pforten/Bank, Tor-Stand und Bank-Spalte).
