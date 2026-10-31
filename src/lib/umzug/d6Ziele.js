@@ -45,3 +45,46 @@ export function planIndexAenderung(basis, neu) {
   if (hinzu.length + weg.length > 200) return null;
   return { hinzu, weg };
 }
+
+// ============================================================
+//  R8 (Auflage A5, Prüfer U6) — POSITIONSINDIZIERTE SCHLÜSSEL.
+//  state:ist / anwesen / psaq (`<woche>_<bi>_<tag>_<person>`), state:hinweise
+//  (`<wi>_<bi>`) und state:elkontrolle (`<tag>|<bi>|<d>`) tragen das INDEX
+//  des Kastens im Schlüssel. Die Baustellen-Löschkaskade
+//  (baustelleCascade.js remapEinsatzMap / remapHinweise / remapMap) verschiebt
+//  sie. Ein Gerät mit altem Plan meint mit demselben Schlüssel danach einen
+//  ANDEREN Kasten (oder keinen). Das CAS je Zeile sieht das nicht :
+//   · Geburt (alt = null) auf einem nach der Verschiebung leeren Index → still
+//     angelegt, beim falschen Kasten oder nirgends ;
+//   · Änderung / Entfernen mit `alt` = v, wenn der hineingeschobene Eintrag
+//     inhaltsgleich v ist (ABA) → still beim falschen Kasten ;
+//   · die Kaskade selbst je Zeile : eine gleichzeitige Geburt am alten Index
+//     (unbekannt in ihrer Basis) wird nicht mitverschoben.
+//  Lösung (a), Muster R2 : diese Gesten nehmen den heutigen Weg (CAS des
+//  ganzen Schlüssels ; die Tür hebt die Version bei JEDER Zeile, also sieht
+//  das CAS jede Verschiebung). Jede andere Änderung bleibt je Zeile : ein
+//  verschobener, NICHT inhaltsgleicher Eintrag kollidiert dort schon über `alt`.
+// ============================================================
+export const D6_POSITIONS_SCHLUESSEL = Object.freeze(["state:ist", "state:anwesen", "state:psaq", "state:hinweise", "state:elkontrolle"]);
+const istObjekt = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+const kanonD6 = (x) => JSON.stringify(x === undefined ? null : x, (k, v) => (istObjekt(v) ? Object.fromEntries(Object.keys(v).sort().map((y) => [y, v[y]])) : v));
+/** true = die Geste braucht das CAS des ganzen Schlüssels (R8). */
+export function positionsGeste(basis, wert) {
+  if (!istObjekt(wert)) return true;
+  const b = istObjekt(basis) ? basis : {};
+  const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  if (Object.keys(wert).some((k) => !hat(b, k))) return true;   // Geburt
+  const zahl = new Map();
+  for (const v of Object.values(b)) { const s = kanonD6(v); zahl.set(s, (zahl.get(s) || 0) + 1); }
+  // Änderung oder Entfernen eines Eintrags, dessen Inhalt noch an einem anderen Index steht (ABA)
+  return Object.keys(b).some((k) => (!hat(wert, k) || kanonD6(wert[k]) !== kanonD6(b[k])) && zahl.get(kanonD6(b[k])) > 1);
+}
+// Die Kaskade schreibt ihre Verschiebung IMMER über den heutigen Weg : eine
+// Geburt eines anderen Geräts am alten Index fehlt in ihrer Basis, nur das CAS
+// des Schlüssels sieht sie. Ein Zähler (kein Seiteneffekt beim Import).
+let kaskadeTiefe = 0;
+export const positionsUmbauLaeuft = () => kaskadeTiefe > 0;
+export async function positionsUmbau(fn) {
+  kaskadeTiefe += 1;
+  try { return await fn(); } finally { kaskadeTiefe -= 1; }
+}

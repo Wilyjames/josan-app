@@ -468,3 +468,84 @@ describe("D6 · Write-Skew : Regeln über mehrere Einträge", { timeout: 120000 
     expect((await zeile("plan:index")).wert).toEqual(["05.10-11.10.26"]);
   });
 });
+
+// ============================================================
+//  R8 (Auflage A5) — POSITIONSINDIZIERTE SCHLÜSSEL gegen die Baustellen-
+//  Löschkaskade. Plan : Kasten 2 (X, wird gelöscht), 3 (Y), 4 (Z). Die Kaskade
+//  (remapEinsatzMap / remapHinweise / remapMap) entfernt Index 2 und schiebt
+//  3 → 2, 4 → 3. Ein Gerät mit ALTEM Plan meint mit Index 4 noch Z, danach
+//  ist dort nichts ; mit Index 2 noch X, danach steht dort Y.
+//  Erwartet : genau eines kommt durch, das andere bekommt eine benannte
+//  Kollision, nie ein stiller Eintrag am falschen (oder keinem) Kasten.
+// ============================================================
+const POS = {
+  "state:ist": (bi) => `${W}_${bi}_1_0`,
+  "state:anwesen": (bi) => `${W}_${bi}_1_0`,
+  "state:psaq": (bi) => `${W}_${bi}_1_0`,
+  "state:hinweise": (bi) => `0_${bi}`,
+  "state:elkontrolle": (bi) => `${W}|${bi}|1`,
+};
+const startAus = async (key, wert) => {
+  await schalter(null);
+  await roh("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(wert), key]);
+  S._resetFuerTests && S._resetFuerTests();
+  return S.sGet(key, null, { frisch: true });
+};
+
+describe("D6 · Write-Skew R8 : Kaskade verschiebt den Index des Kastens", { timeout: 120000 }, () => {
+  for (const [key, k] of Object.entries(POS)) {
+    const f = FAELLE.find((x) => x.key === key);
+    const [x, y] = [f.start()[f.ids[0]], f.start()[f.ids[1]]];   // x = Eintrag von X, y = Eintrag von Y
+    const nZ = f.neu1;                                           // neuer Eintrag für Z (alter Index 4)
+    const vorher = { [k(2)]: x, [k(3)]: y };
+    const nachKaskade = { [k(2)]: y };
+
+    for (const an of [true, false]) {
+      it(`R8 ${key} (${an ? "EIN" : "AUS"}) : Kaskade löscht Kasten 2, Gerät A legt GLEICHZEITIG mit altem Plan Z (Index 4) an → Kollision, kein stiller Eintrag`, async () => {
+        const r = an ? await frischStart(key, vorher) : await startAus(key, vorher);
+        // Gerät B : die Kaskade (heutiger Weg, CAS des Schlüssels)
+        expect(await bSchreibt(key, nachKaskade)).toHaveLength(1);
+        G.protokoll.length = 0;
+        const e = await S.sSet(key, { ...r, [k(4)]: nZ }).then(() => null, (z) => z);
+        const w = (await zeile(key)).wert;
+        expect(w, "kein Eintrag am alten Index : " + nachweis(e)).toEqual(nachKaskade);
+        expect(e && e.kollision, "benannte Kollision").toBe(true);
+        expect(G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen"), "Geburt nicht durch die Tür").toEqual([]);
+      });
+    }
+
+    it(`R8b ${key} : umgekehrt — B legt Z am alten Index 4 an, DANN schreibt A die Kaskade mit alter Basis → Kollision, Z bleibt sichtbar`, async () => {
+      const r = await frischStart(key, vorher);
+      const mitZ = { ...vorher, [k(4)]: nZ };
+      expect(await bSchreibt(key, mitZ)).toHaveLength(1);
+      G.protokoll.length = 0;
+      const { positionsUmbau } = await import("../../lib/umzug/d6Ziele.js");
+      const e = await positionsUmbau(() => S.sSet(key, { [k(2)]: r[k(3)] })).then(() => null, (z) => z);
+      expect(e && e.kollision, "die Kaskade sieht die fremde Geburt nur über das CAS des Schlüssels : " + nachweis(e)).toBe(true);
+      expect((await zeile(key)).wert, "nichts verschoben, Z nicht verwaist").toEqual(mitZ);
+      expect(G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen"), "Kaskade nicht durch die Tür").toEqual([]);
+    });
+
+    it(`R8c ${key} : ABA — X und Y tragen denselben Inhalt ; A ändert mit altem Plan X (Index 2), die Kaskade schob Y dorthin → Kollision`, async () => {
+      const gleich = { [k(2)]: y, [k(3)]: y };
+      const r = await frischStart(key, gleich);
+      expect(await bSchreibt(key, { [k(2)]: y })).toHaveLength(1);
+      G.protokoll.length = 0;
+      const e = await S.sSet(key, { ...r, [k(2)]: nZ }).then(() => null, (z) => z);
+      expect((await zeile(key)).wert, "Y nicht still überschrieben : " + nachweis(e)).toEqual({ [k(2)]: y });
+      expect(e && e.kollision, "benannte Kollision").toBe(true);
+    });
+  }
+
+  it("R8d ist : eine Änderung an einem verschobenen, NICHT inhaltsgleichen Eintrag bleibt je Zeile und kollidiert über `alt`", async () => {
+    const key = "state:ist", k = POS[key], f = FAELLE.find((x) => x.key === key);
+    const [x, y] = [f.start()[f.ids[0]], f.start()[f.ids[1]]];
+    const r = await frischStart(key, { [k(2)]: x, [k(3)]: y });
+    expect((await tuerB(key, [{ id: k(2), alt: x, neu: y }, { id: k(3), alt: y, neu: null }])).ok).toBe(true);   // Kaskade, wie sie je Zeile aussähe
+    G.protokoll.length = 0;
+    const e = await S.sSet(key, { ...r, [k(2)]: f.neu1 }).then(() => null, (z) => z);
+    expect(e && e.zeilenKonflikt, nachweis(e)).toEqual({ teil: "", id: k(2) });
+    expect(G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen").length, "je Zeile, nicht der ganze Wert").toBeGreaterThan(0);
+    expect((await zeile(key)).wert).toEqual({ [k(2)]: y });
+  });
+});

@@ -3,7 +3,7 @@
 Branch `feat/umzug-u6-zeiten`. KERN `066f9191b` von K1-UMZUG-U1 ist per Cherry-pick übernommen.
 Migration `20261031510000_umzug_d6_zeilen_ziele.sql`.
 Client: `src/lib/umzug/d6Ziele.js` und `src/lib/umzug/d6Anmelden.js`. `src/main.jsx:145` lädt die Anmeldung.
-Bank: `src/__tests__/umzug-u6/d6-zeilen-pglite.test.js` (128 Fälle, davon 29 als `it.fails` in der Liste `KERN_ROT`), `d6-ma-eigen-pglite.test.js` (6) und `d6-schreibstellen.test.js` (6).
+Bank: `src/__tests__/umzug-u6/d6-zeilen-pglite.test.js` (158 Fälle, davon 29 als `it.fails` in der Liste `KERN_ROT`), `d6-ma-eigen-pglite.test.js` (6) und `d6-schreibstellen.test.js` (6).
 
 ## Domänen
 
@@ -69,8 +69,10 @@ Beim Schreiben je Zeile kollidieren nur noch Schreibungen auf **dieselbe** Zeile
 | R5 | wa | „Schon gesendet“ je Woche und Person (`planSenden.js` `nurNeue`) | Die Regel betrifft nur einen Eintrag. | R5 |
 | R6 | durchfuehrung | Die Massengeste „Alle als durchgeführt“ darf ein „nicht durchgeführt“ nicht überschreiben (`durchfuehrung/repository.js:560ff`) | Jede Schicht liegt im Eintrag ihrer Person. Die Massengeste ist **eine** Änderung über mehrere Zeilen mit `alt` je Zeile, also ganz oder gar nicht. | R6: Kollision, nichts geschrieben, B steht |
 | R7 | plan:index | Die Reihenfolge ist chronologisch (`ladeplan.js indexMitWoche`), jeder Tag kommt nur einmal vor | **(c)** Server: `plan_index_setzen` fügt chronologisch ein (`umzug_d6_tag_ende`) und ist idempotent. Entfernen verlangt, dass der Tag noch da ist. | R7 und R7b. Gegenprobe ohne die Regel (Anhängen am Ende): rot. |
-| — | ist, anwesen | Ist-Summen und Stunden | Es gibt keine Regel beim Schreiben. Summen werden beim Lesen gebildet. Jede Zelle ist ein eigener Eintrag. | (a)/(b) je Domäne |
-| — | elkontrolle, psaq, hinweise, verf, msgs | Keine Regel über mehrere Einträge gefunden (`.some`/`.find`/Summen geprüft). msgs-Geburten tragen eine eindeutige `uid()`. | — | (a)/(b) je Domäne |
+| R8 | ist, anwesen, psaq, hinweise, elkontrolle | Der Schlüssel trägt den **Index des Kastens** (`<woche>_<bi>_<tag>_<person>`, `<wi>_<bi>`, `<tag>\|<bi>\|<d>`). Beim Löschen einer Baustelle verschiebt die Kaskade die Schlüssel (`baustelleCascade.js` `remapEinsatzMap`, `remapHinweise`, `remapMap`; Zeilen 1357, 1362, 1521). Ein Gerät mit altem Plan meint danach mit demselben Schlüssel einen anderen Kasten oder keinen. Das CAS je Zeile sieht das in drei Fällen nicht: (1) **Geburt** (`alt: null`) an einem Index, der nach der Verschiebung leer ist; (2) **Änderung oder Entfernen**, wenn der hineingeschobene Eintrag inhaltsgleich ist (ABA, z. B. derselbe Hinweistext an zwei Kästen); (3) **die Kaskade selbst** je Zeile: eine gleichzeitige Geburt am alten Index fehlt in ihrer Basis und wird nicht mitverschoben. | **(a)**, Muster R2 (`d6Ziele.js` `positionsGeste`, `d6Anmelden.js` `D6_BLOB_GESTEN`): Geburten, ABA-Änderungen (der alte Inhalt steht in der Basis an mehr als einem Index) und jede Schreibung der Kaskade (`positionsUmbau` um `lotSchreiben`, `baustelleCascade.js:1982`) nehmen den heutigen Weg mit CAS des ganzen Schlüssels. Die Tür hebt die Version des Schlüssels bei jeder Zeile, also sieht dieses CAS jede Verschiebung. Jede andere Änderung und jedes Entfernen bleibt je Zeile: ein verschobener, nicht inhaltsgleicher Eintrag kollidiert dort schon über `alt` (R8d). Folge: Neuanlagen dieser Domänen (bei `ist` die erste Erfassung einer Zelle) kollidieren weiter auf dem Schlüssel wie heute; der Gewinn des Umzugs liegt hier bei Korrekturen. | R8 (je Domäne, EIN und AUS): Kaskade gegen Geburt am alten Index, benannte Kollision, kein Eintrag am alten Index. R8b: umgekehrt, Kaskade nach fremder Geburt, Kollision. R8c: ABA, Kollision. R8d: Änderung je Zeile kollidiert über `alt`. Mutationsprobe: ohne Umleitung 15 rot (R8 EIN, R8b, R8c), ohne Kaskaden-Zähler 5 rot (R8b), ohne ABA-Regel 5 rot (R8c). |
+| — | ist, anwesen | Ist-Summen und Stunden | Es gibt keine Regel beim Schreiben. Summen werden beim Lesen gebildet. Jede Zelle ist ein eigener Eintrag. Die Positionsregel steht in R8. | (a)/(b) je Domäne |
+| — | verf, msgs | Keine Regel über mehrere Einträge gefunden (`.some`/`.find`/Summen geprüft). msgs-Geburten tragen eine eindeutige `uid()`. | — | (a)/(b) je Domäne |
+| — | elkontrolle, psaq, hinweise | Außer R8 keine Regel über mehrere Einträge gefunden. | — | (a)/(b) je Domäne |
 | — | conf (v1), conf2 ↔ warueck | `conf[k]` folgt „alle Schichten grün“ aus conf2. „Validieren“ schreibt conf2 und warueck. | Diese Regeln gehen über **zwei Schlüssel**. Das CAS des Schlüssels hat sie auch heute nicht geschützt, der Umzug verschlechtert hier nichts. Sie bleiben offen und gehören zum KERN (`pruefen` / mehrere Schlüssel). | — |
 
 ## Vorschau (nur lesen, service_role / SQL-Editor)
@@ -83,6 +85,7 @@ select public.kvs_plan_index_paritaet();    -- plan:index (erst nach Spiegel an)
 ```
 
 Bedingung zum Einschalten:
+- Für ist, anwesen, psaq, hinweise und elkontrolle: der Stand enthält R8 (`positionsGeste` in `src/lib/umzug/d6Ziele.js`, Auflage A5).
 - Der Spiegel der Domäne ist an.
 - Die Spiegel-Parität zeigt `fehlt` = 0 und `fehler_24h` = 0.
 
@@ -152,4 +155,5 @@ update public.app_config set value = value - 'schreib_zeile.<domäne>' where key
   - Bank (h) ist für 14 Domänen rot und zeigt den Verlust.
   - plan:index (eigene Tür, gemerkte Basis) ist grün.
   - **Erst einschalten, wenn der neue KERN ① bis ③ behebt.**
+- **R8, Restfall.** Die ABA-Regel prüft die Basis des Geräts. Wird ein Inhalt erst **nach** dem Lesen an einem zweiten Index gleich (dritte gleichzeitige Geste plus Kaskade), bleibt ein ABA möglich. Schließen lässt es sich mit dem CAS auf die Zeilen-Version (`version` in `kv_zeilen_setzen`), sobald der Client sie mitführt (KERN), oder mit `pruefen`.
 - verf und erinner sind beim KERN gröber angemeldet (objekt), weil der KERN `objekt2` und `objektliste` nicht kennt. Zwei Geräte an derselben Person bekommen eine benannte Kollision dieser Zeile.

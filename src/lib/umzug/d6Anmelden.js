@@ -13,7 +13,7 @@
 // ============================================================
 import { zeileSchreibenAn, zeileSchreiben, netzFehler } from "../schreibZeile.js";
 import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET } from "../storage.js";
-import { D6_ZIELE, planIndexAenderung } from "./d6Ziele.js";
+import { D6_ZIELE, planIndexAenderung, D6_POSITIONS_SCHLUESSEL, positionsGeste, positionsUmbauLaeuft } from "./d6Ziele.js";
 
 // Ein Schlüssel, den DIESES Konto « en part » gelesen hat (Mitarbeiter :
 // state:msgs, state:anwesen, state:psaq, state:zeitbefunde — lib/kvEigen.js
@@ -52,10 +52,15 @@ export function neueEintraege(basis, wert) {
   const da = new Set(basis.map((e) => e && e.id));
   return wert.some((e) => !e || !da.has(e.id));
 }
+// R8 (Auflage A5) : positionsindizierte Schlüssel (d6Ziele.js positionsGeste) —
+// Geburt, ABA-Änderung und die Verschiebung der Baustellen-Löschkaskade nehmen
+// den heutigen Weg ; jede andere Änderung die Zeile.
+const positionsWeg = (basis, wert) => positionsUmbauLaeuft() || positionsGeste(basis, wert);
 // je Schlüssel : welche Geste den heutigen Weg nimmt (sonst die Zeile)
 export const D6_BLOB_GESTEN = Object.freeze({
   "state:zeitbefunde": entferntEintraege,   // Listen-Wache (Ankündigung)
   "state:warueck": neueEintraege,           // Write-Skew clientRequestId
+  ...Object.fromEntries(D6_POSITIONS_SCHLUESSEL.map((k) => [k, positionsWeg])),   // Write-Skew R8 : Index des Kastens im Schlüssel
 });
 
 // Die 14 Domänen der generischen Tür (kv_zeilen_setzen) : wie zeilenDomaeneAnmelden,

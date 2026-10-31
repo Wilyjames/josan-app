@@ -4,7 +4,7 @@
 // afin que LN, fichiers, factures et notifications continuent de viser la bonne
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
 import { sGet, sSet, sSeriell, DEMO, istGlobalDemo } from "./storage.js"; import { mitLoeschGeste, loeschGesteSchreiben, LOESCH_IDS } from "./dokument/loeschGeste.js"; import { listenFormen, fehlendeEintraege } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) · 3.5.4 : les clés de la Listen-Wache
-import { FILEINDEX_KEY } from "./fileindex.js"; import { weekLabel } from "./dates.js";
+import { FILEINDEX_KEY } from "./fileindex.js"; import { positionsUmbau } from "./umzug/d6Ziele.js"; import { weekLabel } from "./dates.js";
 import { logEreignis, verlaufAkteur } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
@@ -1979,7 +1979,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
 
   // n°77 : tout part d'un coup — mais un lot qui tombe à moitié se DIT
   // désormais, se rejoue une fois, et laisse sa trace (R08, 03.09.2026).
-  const gescheitert = await lotSchreiben(zuSchreiben);
+  const gescheitert = await positionsUmbau(() => lotSchreiben(zuSchreiben));   // UMZUG U6 R8 : die Verschiebung positionsindizierter Schlüssel (ist/anwesen/psaq/hinweise/elkontrolle) nimmt den heutigen Weg, nie die Tür je Zeile
   // R3.4 · P1 — LES SEMAINES HORS ÉCRAN suivent leurs magasins, comme l'écran
   //  écrit les siennes après la cascade (`baustellenLoeschplanAlle`). Seulement
   //  si le lot est passé : sinon la semaine garde ses Kästen ET ses magasins
