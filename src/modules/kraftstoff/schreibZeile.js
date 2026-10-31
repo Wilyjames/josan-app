@@ -26,11 +26,28 @@ import { zeileSchreibenAn, zeileSchreiben, ZEILEN_DOMAENEN } from "../../lib/sch
 const L = (teil) => ({ teil, pfad: teil, form: "liste" });
 
 export const KRAFTSTOFF_ZEILEN = Object.freeze([
-  { domaene: "fuelreq", re: /^state:fuelreq$/, teile: [
-    L("anfragen"), L("transaktionen"), L("belege"), L("bewegungen"), { teil: "konten", pfad: "konten", form: "objekt" },
-    L("chats"), L("rueckzahlungen"), L("lohnabzuege"), L("belegverluste"), { teil: "verbrauchRegeln", pfad: "verbrauchRegeln", form: "wert" },
-    L("doppelFreigaben"), L("doppelVersuche"),
-  ] },
+  { domaene: "fuelreq", re: /^state:fuelreq$/,
+    // Je Zeile NUR die Teile ohne Regel über mehrere Einträge (Migration 20261031190300) :
+    // chats (Nachricht anhängen ; liest nur die Transaktion, die nie entfernt wird) und
+    // verbrauchRegeln (ein Wert, eine Zeile).
+    teile: [L("chats"), { teil: "verbrauchRegeln", pfad: "verbrauchRegeln", form: "wert" }],
+    // WRITE-SKEW (Deploy-Review KERN v2, 31.10. 11:07Z ; Koordinator an U5) : je Zeile kollidieren
+    // nur GEMEINSAME Zeilen — eine Regel über MEHRERE Einträge schützte bisher nur das CAS des
+    // Schlüssels. Diese Teile stehen deshalb NICHT in der Spezifikation : eine Geste, die einen davon
+    // ändert, ist nicht je Zeile ausdrückbar (eintragAenderungenNachSpec → null) und geht auch bei
+    // EIN den heutigen Weg (ganzer Wert, CAS des Schlüssels). Die Regeln (Inventar DELTA #36) :
+    //   anfragen      clientRequestId einmal (einreichen) ; Wiederöffnen liest belege/transaktionen
+    //   transaktionen eine je angenommener Anfrage (annehmen, Saldo über bewegungen)
+    //   belege        Doppelbeleg-Sperre über alle belege (doppelTor) ; ein Beleg je Transaktion
+    //   bewegungen    Saldo/Schuld = Summe über bewegungen ; storno_vorschuss(_storno) je refId einmal
+    //   konten        Saldo je Mitarbeiter, aus bewegungen gerechnet
+    //   lohnabzuege   ein « vorgeschlagen » je Mitarbeiter ; Bestätigen gedeckelt auf die Schuld
+    //   rueckzahlungen eine « offen » je Anfrage (anfordern, wieder öffnen)
+    //   belegverluste Prüfung über transaktionen/belege, bucht bewegungen
+    //   doppelFreigaben / doppelVersuche  einmal verbraucht / ein offener Versuch je Schlüssel
+    // Zurück auf Zeilen erst mit Prüfzeilen des KERNS (pruefen [{teil,id,alt}]).
+    blobTeile: Object.freeze(["anfragen", "transaktionen", "belege", "bewegungen", "konten", "lohnabzuege",
+      "rueckzahlungen", "belegverluste", "doppelFreigaben", "doppelVersuche"]) },
   // eine Zeile je Beleg (Schlüssel = Beleg-id) ; Schreiber : Leitstand-Zuordnung und LN-Management
   { domaene: "tankbelegzuordnung", re: /^state:tankbelegzuordnung$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   // eine Zeile je Woche (Schlüssel = Woche) ; Schreiber : legacy/App.jsx spiegelSchreiben nach calcFuelWeek
