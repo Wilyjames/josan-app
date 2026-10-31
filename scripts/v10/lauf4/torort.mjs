@@ -52,18 +52,37 @@ export const schreiberVon = (tor, signiert) => String(signiert.get(tor) || tor).
 //  DÉFINITION, hors commentaires. Le jugement ancien reste lisible pour
 //  comparer (`{ erwaehnung: true }`, `--erwaehnung`), il n'est plus le défaut.
 const rx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-/** Le motif d'une DÉFINITION de `nom`, ou `null` si `nom` n'est pas un identifiant. */
+/** Le motif d'une DÉFINITION de `nom`, ou `null` si `nom` n'est pas un identifiant.
+ *  31.10.2026 · K1-BAU-R3637B (r363.7, auflage N2 de K1-PRÜFER-R32, #43 6543463427) :
+ *  la méthode n'est prise qu'en tête de ligne et sans parenthèse dans ses
+ *  paramètres (`if (a && foo(b)) {`, `foo(items, function (x) {` ne sont pas
+ *  des définitions) ; `=` et `:` veulent une vraie fonction — `(…) =>`, ou une
+ *  parenthèse qui ouvre des paramètres sur plusieurs lignes — et pas de `.` à
+ *  gauche (`x.foo = (a || b)`) ; `as nom` ne compte pas dans un `import`. Ce
+ *  motif se teste sur la ligne AUX CHAÎNES VIDÉES (`log("const foo = …")`). */
 export function definitionMuster(nom) {
   if (!/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(String(nom || ""))) return null;
   const n = rx(nom);
+  const fn = `(?:async\\s*)?(?:function\\b|\\((?:[^()]*\\)\\s*=>|\\s*$)|[A-Za-z_$][\\w$]*\\s*=>)`;   // une fonction : function / (…) => / ( en fin de ligne / x =>
   return new RegExp([
     `\\b(?:const|let|var|function\\*?|class|async)\\s+${n}\\b`,                          // const n / function n / async n(
-    `(?:^|[\\s,{;])(?:static\\s+|get\\s+|set\\s+)*${n}\\s*\\(.*\\)\\s*\\{`,                  // méthode : n(…) {
-    `(?:^|[\\s,{;(])["']?${n}["']?\\s*:\\s*(?:async\\s*)?(?:function\\b|\\(|[A-Za-z_$][\\w$]*\\s*=>)`, // n: (…) => / n: function
-    `\\b${n}\\s*=\\s*(?:async\\s*)?(?:function\\b|\\(|[A-Za-z_$][\\w$]*\\s*=>|useCallback\\b)`, // n = (…) => / n = useCallback(
-    `\\bas\\s+${n}\\b`,                                                               // export { x as n }
+    `^\\s*(?:async\\s+|static\\s+|get\\s+|set\\s+)*${n}\\s*\\([^()]*\\)\\s*\\{`,           // méthode, en tête de ligne : n(…) {
+    `(?:^|[\\s,{;(])${n}\\s*:\\s*${fn}`,                                                 // n: (…) => / n: function
+    `(?<![\\w$.])${n}\\s*=\\s*(?:${fn}|useCallback\\b)`,                                // n = (…) => / n = useCallback(
+    `^(?!\\s*import\\b).*\\bas\\s+${n}\\b`,                                             // export { x as n } — pas import { x as n }
+  ].join("|"));
+}
+/** Le motif d'une définition qui VIT dans une chaîne : branche d'action (`case "n":`,
+ *  `action === "n"`) et clef entre guillemets (`"n": (…) =>`). Testé sur la ligne
+ *  avec ses chaînes. `type|typ|art === "n"` n'en est plus (N2 de R32 : `r.type === "n"`
+ *  est une comparaison, pas une branche) ; `case` couvre les réducteurs. */
+export function aktionsMuster(nom) {
+  if (!/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(String(nom || ""))) return null;
+  const n = rx(nom);
+  return new RegExp([
     `\\bcase\\s+["'\`]${n}["'\`]\\s*:`,                                                 // branche d'action : case "n":
-    `\\b(?:action|aktion|op|type|typ|art)\\s*===?\\s*["'\`]${n}["'\`]`,                    // branche d'action : action === "n"
+    `\\b(?:action|aktion|op)\\s*===?\\s*["'\`]${n}["'\`]`,                                 // branche d'action : action === "n"
+    `(?:^|[\\s,{;(])["']${n}["']\\s*:\\s*(?:async\\s*)?(?:function\\b|\\([^()]*\\)\\s*=>|[A-Za-z_$][\\w$]*\\s*=>)`, // "n": (…) =>
   ].join("|"));
 }
 /** La part CODE d'une ligne : une ligne de commentaire ne compte pas, ni la fin `// …`, ni un `/* … *\/` en ligne. */
@@ -72,11 +91,19 @@ export function codeTeil(zeile) {
   if (t.startsWith("//") || t.startsWith("*") || t.startsWith("/*")) return "";
   return String(zeile).replace(/\/\*.*?\*\//g, " ").replace(/(^|[\s;,{}()\]])\/\/.*$/, "$1");
 }
+/** La ligne aux chaînes VIDÉES (N2) : `"…"`, `'…'` et `` `…` `` gardent leurs guillemets, pas leur contenu. */
+export function ohneStrings(code) {
+  return String(code || "").replace(/(["'`])(?:\\.|(?!\1)[^\\])*\1/g, "$1$1");
+}
 /** La première ligne (1-based) qui DÉFINIT `nom`, ou -1. */
 export function definitionsZeile(zeilen, nom, von = 0, bis = zeilen.length) {
   const def = definitionMuster(nom);
   if (!def) return -1;
-  for (let i = Math.max(0, von); i < Math.min(zeilen.length, bis); i++) if (def.test(codeTeil(zeilen[i]))) return i + 1;
+  const akt = aktionsMuster(nom);
+  for (let i = Math.max(0, von); i < Math.min(zeilen.length, bis); i++) {
+    const code = codeTeil(zeilen[i]);
+    if (def.test(ohneStrings(code)) || akt.test(code)) return i + 1;
+  }
   return -1;
 }
 
