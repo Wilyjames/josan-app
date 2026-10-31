@@ -17,7 +17,9 @@
 -- app_state_ma_lese_urteil und app_state_schreibbar bleiben unberührt (andere
 -- C15-Türen schreiben app_state_lesbar und app_state_ma_lese_urteil um).
 -- SCHALTER AUS (Standard): c15_e19_urteil ist null, das Urteil rechnet wie heute.
--- SCHALTER EIN, nur für eine Dispo-Sitzung (die MA-Sitzung bleibt, wie sie ist):
+-- SCHALTER EIN, nur für eine Dispo-Sitzung (die MA-Sitzung bleibt, wie sie ist),
+-- NUR ENTZUG (die Tür sagt false oder schweigt ; true öffnet nichts, was die
+-- Lesematrix heute schließt):
 --   chat:konv:a_<abteilung>_* (auch demo:) liest — und damit schreibt — nur,
 --   wer sonder.chat_alle_abteilungen hat (Recht, im Editor einstellbar) oder
 --   eine Rolle, die in c15_e19_abteilung_rollen für diese Abteilung steht.
@@ -74,7 +76,8 @@ revoke all on function public.c15_tuer_zu(text) from public, anon;
 grant execute on function public.c15_tuer_zu(text) to authenticated, service_role;
 
 insert into public.app_state_c15_schalter (tuer, scharf, notiz) values
-  ('e19', false, 'C15 E19 (38-6) : Chat-Abteilungspostfaecher nur fuer die eigene Abteilung oder sonder.chat_alle_abteilungen. Standard AUS.')
+  ('e19', false, 'C15 E19 (38-6) : Chat-Abteilungspostfaecher chat:konv:a_<abteilung>_* nur fuer die eigene Abteilung (c15_e19_abteilung_rollen) oder sonder.chat_alle_abteilungen. '
+          'EIN entzieht jeder Dispo-Rolle ohne dieses Recht Lesen UND Schreiben der fremden Abteilungen (z.B. EL, Statistiker, Lohn, Kraftstoff, Material, Fuhrpark, Verwaltung, LN, UK, FG fuer die jeweils anderen) ; MA-Sitzung unveraendert ; nur Entzug, kein Zugewinn. Standard AUS.')
 on conflict (tuer) do nothing;
 
 -- Die Zuordnung Abteilung → Rolle (Saat = CHAT_ABTEILUNGEN[].rollen). Kein Client
@@ -146,7 +149,10 @@ $$;
 revoke all on function public.c15_e19_urteil(text) from public, anon, authenticated;
 grant execute on function public.c15_e19_urteil(text) to service_role;
 
--- Die Fassung 20261027040700, mit EINEM neuen ersten Zweig.
+-- Die Fassung 20261027040700, mit EINEM neuen ersten Zweig. Er kann nur
+-- SCHLIESSEN (false), nie öffnen: sagt die Tür true oder null, entscheidet die
+-- Fassung 20261027040700 wie heute (FEHLER 81 / #43 6541459136 B1, Lehre aus E20:
+-- UND-verknüpfen statt ersetzen — kein Zugewinn gegen eine armierte Matrix-Zeile).
 create or replace function public.app_state_lese_urteil(p_key text)
 returns boolean
 language sql
@@ -154,7 +160,7 @@ stable
 security definer
 set search_path to 'public', 'pg_temp'
 as $$
-  select case when public.c15_e19_urteil(p_key) is not null then public.c15_e19_urteil(p_key)
+  select case when public.c15_e19_urteil(p_key) is false then false
   else (
   with g as (
     select case when public.app_state_grundschluessel(p_key) like 'backup:vor_wiederherstellung:t:%'

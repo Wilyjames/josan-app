@@ -2733,6 +2733,31 @@
       "funktion:lohn_zuschlaege_recht_pruefen()",
       "koerper:lohn_zuschlaege_recht_pruefen()",
       "trigger:app_state.trg_12_lohn_zuschlaege_recht"
+    ],
+    "20261031160500": [
+      "constraint:app_state_c15_schalter.app_state_c15_schalter_pkey",
+      "constraint:app_state_c15_schalter.app_state_c15_schalter_tuer_check",
+      "constraint:c15_e19_abteilung_rollen.c15_e19_abteilung_rollen_abteilung_check",
+      "constraint:c15_e19_abteilung_rollen.c15_e19_abteilung_rollen_pkey",
+      "funktion:c15_e19_urteil(p_key text)",
+      "funktion:c15_tuer_zu(p_tuer text)",
+      "index:app_state_c15_schalter_pkey",
+      "index:c15_e19_abteilung_rollen_pkey",
+      "koerper:c15_e19_urteil(p_key text)",
+      "koerper:c15_tuer_zu(p_tuer text)",
+      "recht:app_state_c15_schalter anon",
+      "recht:app_state_c15_schalter authenticated",
+      "recht:app_state_c15_schalter service_role",
+      "recht:c15_e19_abteilung_rollen anon",
+      "recht:c15_e19_abteilung_rollen authenticated",
+      "recht:c15_e19_abteilung_rollen service_role",
+      "spalte:app_state_c15_schalter.notiz",
+      "spalte:app_state_c15_schalter.scharf",
+      "spalte:app_state_c15_schalter.tuer",
+      "spalte:c15_e19_abteilung_rollen.abteilung",
+      "spalte:c15_e19_abteilung_rollen.rolle",
+      "tabelle:app_state_c15_schalter",
+      "tabelle:c15_e19_abteilung_rollen"
     ]
   }
 }

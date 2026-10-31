@@ -10,7 +10,11 @@
 //  ② EIN: a_<abteilung>_* nur für die eigene Abteilung oder
 //    sonder.chat_alle_abteilungen — Lesen UND Schreiben ; alles andere wie heute ;
 //  ③ der Schalter: Zeile e19 AUS ; kein Client liest Tafel oder Zuordnung ;
-//    AUS → EIN → AUS kehrt zurück.
+//    AUS → EIN → AUS kehrt zurück ;
+//  ④ nur Entzug, nie ein Zugewinn (FEHLER 81, #43 6541459136 B1): eine
+//    armierte Lesematrix-Zeile auf a_lohn_* mit einem Recht, das niemand hat,
+//    bleibt bei EIN zu — auch für Lohn (eigene Abteilung) und GF
+//    (sonder.chat_alle_abteilungen).
 // ============================================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -83,10 +87,10 @@ async function bauen(mitNeu) {
     return r;
   };
   const schalte = (an) => q("update public.app_state_c15_schalter set scharf = $1 where tuer = 'e19'", [an]);
-  return { db, q, als, messen, schalte };
+  return { db, q, als, liest, schreibt, messen, schalte };
 }
 
-let A, heute, aus, ein, zuordnung, alleLeser, clientSicht;
+let A, heute, aus, ein, zuordnung, alleLeser, clientSicht, sondeAus, sondeEin;
 beforeAll(async () => {
   const OHNE = await bauen(false);
   heute = await OHNE.messen();
@@ -101,11 +105,25 @@ beforeAll(async () => {
     clientSicht[n] = await A.als(sub, async () => {
       const out = {};
       for (const sql of ["select * from public.app_state_c15_schalter", "select * from public.c15_e19_abteilung_rollen", "select public.c15_e19_urteil('chat:konv:a_lohn_x')"]) {
-        try { await A.q(sql); out[sql] = "offen"; } catch (e) { out[sql] = /permission denied/.test(String(e.message)) ? "zu" : String(e.message); }
+        // Der PGlite-Dekor gibt jede Tabelle an authenticated (Supabase-Standard) ; zu heißt dann: RLS ohne Policy, 0 Zeilen.
+        try { const r = await A.q(sql); out[sql] = r.length ? "offen" : "zu"; } catch (e) { out[sql] = /permission denied/.test(String(e.message)) ? "zu" : String(e.message); }
       }
       return out;
     });
   }
+  // ④ Sonde: eine armierte Matrix-Zeile, deren Recht kein Profil hat (Fixture, nur in dieser PGlite).
+  await A.q("insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz) values ('chat:konv:a_lohn_*', 'c15.sonde.niemand', true, 'Bank C15 E19 Sonde')");
+  const sonde = async () => {
+    const r = {};
+    for (const n of ["lohn", "chefin", "einsatzleiter"]) for (const k of LOHN) {
+      r["L|" + n + "|" + k] = await A.liest(U[n], k);
+      r["S|" + n + "|" + k] = await A.schreibt(U[n], k);
+    }
+    return r;
+  };
+  sondeAus = await sonde();
+  await A.schalte(true); sondeEin = await sonde(); await A.schalte(false);
+  await A.q("delete from public.app_state_lesematrix where grundschluessel = 'chat:konv:a_lohn_*'");
 }, 1_800_000);
 afterAll(async () => { if (A) await A.db.close(); });
 
@@ -119,7 +137,8 @@ describe("C15 · E19 · ⓪ wörtlich", () => {
     const alt = koerper(fs.readFileSync(path.join(MIG, ALT), "utf8"));
     const neu = koerper(fs.readFileSync(path.join(MIG, NEU), "utf8"));
     expect(alt && neu).toBeTruthy();
-    const kopf = "\n  select case when public.c15_e19_urteil(p_key) is not null then public.c15_e19_urteil(p_key)\n  else (";
+    // Nur schließen: die Tür sagt false → false ; sonst die Fassung 040700 wie heute (FEHLER 81, UND statt ersetzen).
+    const kopf = "\n  select case when public.c15_e19_urteil(p_key) is false then false\n  else (";
     const fuss = "\n  ) end;\n";
     expect(neu.startsWith(kopf)).toBe(true);
     expect(neu.endsWith(fuss)).toBe(true);
@@ -186,5 +205,13 @@ describe("C15 · E19 · ③ der Schalter", () => {
   it("AUS → EIN → AUS: wieder wie heute", async () => {
     await A.schalte(true); await A.schalte(false);
     expect(await A.messen()).toEqual(heute);
+  });
+});
+
+describe("C15 · E19 · ④ nur Entzug, nie ein Zugewinn (FEHLER 81)", () => {
+  it("armierte Matrix-Zeile ohne Träger: bei AUS zu, und bei EIN genauso zu — auch für Lohn und GF", () => {
+    expect(Object.keys(sondeAus).length).toBe(3 * LOHN.length * 2);
+    for (const [k, v] of Object.entries(sondeAus)) expect(v, "AUS " + k).toEqual(k.startsWith("L|") ? { zeile: null, tuer: null, spiegel: 0 } : { zeilen: 0 });
+    expect(sondeEin).toEqual(sondeAus);
   });
 });
