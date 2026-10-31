@@ -1,0 +1,68 @@
+// ============================================================
+//  r363.5 · 31.10.2026 — K1-CSS-AUDIT : DIE SICHTBAREN MÄNGEL DER NEUEN SCHIRME.
+//
+//  Fotos 390×844 und 1440×900 (lokal, `?dev=dispo` / `?dev=ma`), jedes Bild
+//  angesehen ; die Mängelliste steht im RENDU (#43). Hier stehen NUR die
+//  Regeln, für die styles.js keine bestehende Zeile hat, an der man sie
+//  ändern könnte. Alles andere ist eine Änderung an einer bestehenden Zeile
+//  von styles.js (zeilenneutral). Nichts wird ausgeblendet, nichts wird
+//  unter die lesbare Größe verkleinert ; es gelten die Jetons der Maison
+//  (C, --tap, --sp-*, --fs-*).
+//
+//  Eigene Datei nach dem Muster von styles/tablet.js : styles.js hängt
+//  QUALITAET_CSS an das Ende seines css an.
+//
+//  Bank : scripts/r363/css-qualitaet-bank.mjs (vorher rot, nachher grün).
+// ============================================================
+import { C } from "./tokens.js";
+
+export const QUALITAET_CSS = `
+/* Q1 · DIE KLEBENDE ERSTE SPALTE TRÄGT DEN GRUND IHRER UMGEBUNG.
+   .table-scroll .tbl td.b:first-child bekam fest #fff : auf dem Seitengrund
+   (Unterkunft › Woche, Baustellen-Adressen, Bedarf aus dem Plan) stand eine
+   weiße Spalte auf Elfenbein, und in jeder Karte brach sie das Zebra (die
+   geraden Zeilen waren ab der zweiten Spalte grau, die erste weiß).
+   Der Grund kommt jetzt aus der Umgebung (--tbl-grund) und bleibt deckend ;
+   das Zebra und das Hover-Licht liegen als Bild darüber. */
+.content{--tbl-grund:${C.paper}}
+.sec,.card,.kf-item,.modal,.sheet{--tbl-grund:${C.card}}
+[data-theme=dark] .content{--tbl-grund:#12171F}
+[data-theme=dark] :is(.sec,.card,.kf-item,.modal,.sheet){--tbl-grund:#1B222D}
+.table-scroll .tbl tbody tr:nth-child(even) td.b:first-child{background-image:linear-gradient(rgba(26,39,56,.024),rgba(26,39,56,.024))}
+.table-scroll .tbl tbody tr:hover td.b:first-child{background-image:linear-gradient(rgba(176,137,60,.07),rgba(176,137,60,.07))}
+[data-theme=dark] .table-scroll .tbl tbody tr:nth-child(even) td.b:first-child{background-image:linear-gradient(rgba(255,255,255,.024),rgba(255,255,255,.024))}
+
+/* Q2 · LOHN › KONDITIONEN : « URLAUBSENTGELT » HATTE KEINE REGEL.
+   .urlaubsentgelt-wahl war nirgends definiert : die zwei Optionen standen in
+   der Grundschrift (größer als alles ringsum), der Radioknopf schwebte vor
+   der ersten Zeile, die zweite Zeile lief unter ihn. Jetzt : Satzgröße der
+   Karte, hängender Einzug, der Knopf auf der ersten Zeile. */
+.urlaubsentgelt-wahl{font-size:var(--fs-sm);color:var(--tx-body,${C.body});line-height:1.5}
+.urlaubsentgelt-wahl>b{display:block;font-size:var(--fs-md);color:${C.ink};margin-bottom:var(--sp-1)}
+.urlaubsentgelt-wahl>label{position:relative;padding:6px 0 6px 30px;min-height:var(--tap);box-sizing:border-box;cursor:pointer}
+.urlaubsentgelt-wahl>label>input[type=radio]{position:absolute;left:4px;top:7px;margin:0;width:18px;height:18px;accent-color:${C.prim}}
+
+/* Q3 · DIE EINHEIT STEHT NEBEN IHREM FELD, NICHT DARUNTER.
+   (.st-form label ist eine Spalte : « % » hinter dem Feld wurde eine eigene
+   Zeile unter dem Feld, linksbündig.) */
+.inp-einheit{display:flex;align-items:center;gap:var(--sp-2)}
+.inp-einheit>.inp{flex:1 1 auto;min-width:0}
+.inp-einheit>.inp-einheit-z{flex:0 0 auto;font-weight:700;color:var(--tx-muted)}
+
+/* Q4 · DIE AKTIONEN EINER KLEINEN SEKTION DER MA-MAPPE KLEBEN NICHT.
+   Am Telefon klebt .aktionen-unten am unteren Rand. In der Mappe (Heute :
+   Unterwegs, Leistungsnachweis, Material …) ist die Sektion kurz und steht
+   mitten in der Seite : der klebende Fuß wurde nach OBEN in die Sektion
+   gezogen, lag über ihrem Text (« Jetzt übertragen » über « Vom Server
+   gelesen ») und ließ darunter eine leere Fläche. Dasselbe Mittel wie beim
+   Kompass (.kp .aktionen-unten, styles.js) : in der Einbettung steht der Fuß
+   an seinem Platz, am Ende der Sektion. */
+.maapp :is(.sm-abs,.sm-unterwegs) .aktionen-unten.sm-akt{position:static;z-index:auto;padding-bottom:var(--sp-2)}
+
+/* Q5 · DIE REITERLEISTE NIMMT AM TELEFON DIE GANZE BREITE.
+   In einer Werkzeugleiste (.plan-toolbar, Lohn) schrumpfte das Raster der
+   Reiter auf seinen Inhalt : 294 von 370 px, rechts ein leerer Streifen. */
+@media screen and (max-width:620px){
+ .plan-toolbar>.seg2:not(.ln-reiter):not(.mat-reiter){flex:1 1 100%;width:100%;box-sizing:border-box}
+}
+`;
