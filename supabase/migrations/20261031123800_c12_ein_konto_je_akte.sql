@@ -59,6 +59,17 @@ revoke all on public.app_state_c12_schalter from public, anon, authenticated;
 -- Keine Policy : kein Client liest oder schreibt den Schalter. Nur
 -- service_role und die SECURITY-DEFINER-Funktionen unten kommen heran.
 
+-- FEHLER 54 (#43 6536324825) : die Klasse, in der Migration, die die Tabelle
+-- erzeugt (Garde ① wache1). « system » wie app_state_matrix_schalter : ein
+-- Scharf-Schalter, den Deploy nach der Bereinigung umlegt ; eine Werksreset
+-- darf ihn nicht still entschärfen.
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
+  ('app_state_c12_schalter', 'system',
+   'QCM LOS-D1 C12 (30.10.2026) : der Scharf-Schalter der Kontrolle « ein Konto je MA-Akte ». '
+   'Ein Systemzustand wie app_state_matrix_schalter, nie von einer Werksreset geloescht : entschaerfen ist eine Geste, keine Reinigung.',
+   null)
+on conflict (tabelle) do nothing;
+
 -- ─────────────────────────────────────────────────────────────────────────────
 --  2 · DIE BEZIFFERTE LISTE, OHNE NAMEN (C12 zweiter Teil, D14).
 --      Sie zählt nur und nennt IDs — keine Namen, keine E-Mail. Sie ist die
