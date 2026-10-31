@@ -26,7 +26,9 @@
 //  (d) Schalter AUS : die Tür schreibt nichts ; das Repository schreibt wie
 //      heute den ganzen Wert und ruft die Tür nicht.
 //  (e) Parität : material_kv_eintraege = KV-Kopie (kv4_paritaet 0/0/0).
-//  (f) Rechte unverändert : das MA-Konto ändert über die Tür kein Inventar.
+//  (f) Rechte unverändert : das MA-Konto ändert über die Tür nichts.
+//  r363.7.1 (K1-BAU-U4E) : die Tür-Fälle (a)(b)(c)(e)(f) laufen auf den 4 Zeilen-Teilen
+//  der engen Anmeldung (20261031560200) ; Regel-Teile an der Tür = 22023.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
@@ -180,68 +182,66 @@ describe("U4 material · die Zeilen-Tür am Server (Schalter AN)", () => {
     // Rückfüllen KV → Zeilen, wie Deploy es vor dem Einschalten fährt (KERN ⑤)
     await admin("select public.kv_zeilen_rueckfuellen('material', true)").catch(() => null); }, 120000);
 
+  // r363.7.1 (K1-BAU-U4E, R27 A1) : die Anmeldung trägt nur noch die 4 Zeilen-Teile (20261031560200) — die
+  // Tür-Fälle laufen auf diesen Teilen ; ein Regel-Teil an der Tür ist 22023 (Bank r3637-u4-material-anmeldung-eng).
   it("(a) zwei Geräte, zwei verschiedene Einheiten auf derselben Version : beide bleiben, 0 Kollisionen", async () => {
     const { version: v } = await zeile();
-    const s = await server();
-    const sh2 = s.inventar.find((a) => a.id === "art-sh2");
-    const b2 = { id: "b-lena-fern", artikelId: "art-fern", typ: "ausgabe", menge: 1, baustelle: BS, wer: "Lena Lager", empfaenger: "Berta Muster", empfaengerId: "ma-berta", einheitNr: null, ts: vor(0) };
     const ra = await tuer(MONA_U, [
-      { teil: "inventar", id: "art-sh2", alt: sh2, neu: t({ ...sh2, standort: "Regal 9" }) },
-      { teil: "audit", id: "a-mona-1", alt: null, neu: t({ id: "a-mona-1", aktion: "inventar_geaendert", zielId: "art-sh2", wer: "Mona Lager", ts: vor(0) }) },
+      { teil: "qrEinzelKategorien", id: "Signale", alt: null, neu: t(true) },
+      { teil: "audit", id: "a-mona-1", alt: null, neu: t({ id: "a-mona-1", aktion: "qr_einzel_kategorie", zielId: "Signale", wer: "Mona Lager", ts: vor(0) }) },
     ], v);
     const rb = await tuer(LENA_U, [
-      { teil: "bewegungen", id: b2.id, alt: null, neu: t(b2) },
-      { teil: "audit", id: "a-lena-1", alt: null, neu: t({ id: "a-lena-1", aktion: "ausgabe_gebucht", zielId: b2.id, wer: "Lena Lager", ts: vor(0) }) },
+      { teil: "vorschlagEntscheidungen", id: "art-fern|nachbestellen", alt: null, neu: t({ status: "angenommen", wer: "Lena Lager", ts: vor(0) }) },
+      { teil: "audit", id: "a-lena-1", alt: null, neu: t({ id: "a-lena-1", aktion: "vorschlag_entschieden", zielId: "art-fern", wer: "Lena Lager", ts: vor(0) }) },
     ], v);
     expect(ra && ra.ok, `Mona : ${t(ra)}`).toBe(true);
     expect(rb && rb.ok, `Lena (gleiche gelesene Version) : ${t(rb)}`).toBe(true);
     const n = await server();
-    expect(n.inventar.find((a) => a.id === "art-sh2").standort).toBe("Regal 9");
-    expect(n.bewegungen.map((b) => b.id)).toEqual(["b-berta-sh2", "b-lena-fern"]);
+    expect(n.qrEinzelKategorien).toEqual({ Signale: true });
+    expect(n.vorschlagEntscheidungen["art-fern|nachbestellen"].wer).toBe("Lena Lager");
     expect(n.audit.map((a) => a.id)).toEqual(["a-1", "a-mona-1", "a-lena-1"]);
-    // nichts Fremdes verloren : Felder außerhalb der Teile bleiben
+    // nichts Fremdes verloren : die Regel-Teile bleiben
     expect(n.baustellenQr).toEqual(START().baustellenQr);
-    expect(n.vorschlagEntscheidungen).toEqual(START().vorschlagEntscheidungen);
+    expect(n.bewegungen).toEqual(START().bewegungen);
+    expect(n.vorschlagEntscheidungen["art-sh2|nachbestellen"]).toEqual(START().vorschlagEntscheidungen["art-sh2|nachbestellen"]);
     expect((await zeile()).version).toBe(v + 2);
   }, 240000);
 
   it("(b) zwei Geräte, dieselbe Einheit : der zweite bekommt den Konflikt mit teil/id, nichts wird geschrieben, nichts still verloren", async () => {
     const { version: v } = await zeile();
-    const s = await server();
-    const fern = s.inventar.find((a) => a.id === "art-fern");
-    const ra = await tuer(MONA_U, [{ teil: "inventar", id: "art-fern", alt: fern, neu: t({ ...fern, bestand: 5 }) }], v);
+    const K = "art-sh2|nachbestellen";
+    const alt = (await server()).vorschlagEntscheidungen[K];
+    const ra = await tuer(MONA_U, [{ teil: "vorschlagEntscheidungen", id: K, alt, neu: t({ ...alt, status: "angenommen", wer: "Mona Lager" }) }], v);
     expect(ra && ra.ok, t(ra)).toBe(true);
     const vorher = await zeile();
-    const rb = await tuer(LENA_U, [{ teil: "inventar", id: "art-fern", alt: fern, neu: t({ ...fern, bestand: 4 }) },
-      { teil: "audit", id: "a-lena-2", alt: null, neu: t({ id: "a-lena-2", aktion: "inventar_geaendert", zielId: "art-fern", ts: vor(0) }) }], v);
-    expect(rb && { ok: rb.ok, grund: rb.grund, teil: rb.teil, id: rb.id }, t(rb)).toEqual({ ok: false, grund: "konflikt", teil: "inventar", id: "art-fern" });
+    const rb = await tuer(LENA_U, [{ teil: "vorschlagEntscheidungen", id: K, alt, neu: t({ ...alt, status: "zurueckgestellt", wer: "Lena Lager" }) },
+      { teil: "audit", id: "a-lena-2", alt: null, neu: t({ id: "a-lena-2", aktion: "vorschlag_entschieden", zielId: "art-sh2", ts: vor(0) }) }], v);
+    expect(rb && { ok: rb.ok, grund: rb.grund, teil: rb.teil, id: rb.id }, t(rb)).toEqual({ ok: false, grund: "konflikt", teil: "vorschlagEntscheidungen", id: K });
     const nachher = await zeile();
     expect(nachher.version, "der Konflikt schreibt nichts").toBe(vorher.version);
     expect(nachher.value).toBe(vorher.value);
-    expect((await server()).inventar.find((a) => a.id === "art-fern").bestand, "Monas Wert bleibt").toBe(5);
+    expect((await server()).vorschlagEntscheidungen[K].status, "Monas Wert bleibt").toBe("angenommen");
     // ein Anlegen derselben id durch zwei Geräte ist ebenfalls ein Konflikt
-    const neu = { id: "b-doppelt", artikelId: "art-lampe", typ: "ausgabe", menge: 1, baustelle: BS, wer: "Mona Lager", ts: vor(0) };
+    const neu = { id: "a-doppelt", aktion: "notiz", wer: "Mona Lager", ts: vor(0) };
     const v2 = (await zeile()).version;
-    expect((await tuer(MONA_U, [{ teil: "bewegungen", id: neu.id, alt: null, neu: t(neu) }], v2)).ok).toBe(true);
-    const r2 = await tuer(LENA_U, [{ teil: "bewegungen", id: neu.id, alt: null, neu: t({ ...neu, wer: "Lena Lager" }) }], v2);
+    expect((await tuer(MONA_U, [{ teil: "audit", id: neu.id, alt: null, neu: t(neu) }], v2)).ok).toBe(true);
+    const r2 = await tuer(LENA_U, [{ teil: "audit", id: neu.id, alt: null, neu: t({ ...neu, wer: "Lena Lager" }) }], v2);
     expect(r2 && r2.grund).toBe("konflikt");
-    expect((await server()).bewegungen.filter((b) => b.id === "b-doppelt").map((b) => b.wer)).toEqual(["Mona Lager"]);
+    expect((await server()).audit.filter((b) => b.id === "a-doppelt").map((b) => b.wer)).toEqual(["Mona Lager"]);
   }, 240000);
 
   it("(c) material und eine zweite Domäne gleichzeitig : keine Wechselwirkung", async () => {
     const m0 = await zeile(), n0 = await zeile(ANDERE);
-    const s = await server();
-    const lampe = s.inventar.find((a) => a.id === "art-lampe");
     // verschränkt auf EINER Verbindung (PGlite) : beide lesen, die zweite Domäne schreibt, dann material auf seinem Stand
     const rn = await admin("update public.app_state set value = $1, version = version + 1 where key = $2 and version = $3 returning version",
       [t({ eintraege: [...NOTATION().eintraege, { id: "n-2", text: "Zweite", ts: vor(0) }] }), ANDERE, n0.version]);
-    const rm = await tuer(MONA_U, [{ teil: "inventar", id: "art-lampe", alt: lampe, neu: t({ ...lampe, mindest: 2 }) }], m0.version);
+    const rm = await tuer(MONA_U, [{ teil: "qrEinzelKategorien", id: "Sicherung", alt: null, neu: t(true) }], m0.version);
     expect(rm && rm.ok, t(rm)).toBe(true);
     expect(rn.length, "die zweite Domäne geschrieben").toBe(1);
     expect((await zeile()).version).toBe(m0.version + 1);
     expect((await zeile(ANDERE)).version).toBe(n0.version + 1);
     expect((await server(ANDERE)).eintraege.map((e) => e.id)).toEqual(["n-1", "n-2"]);
-    expect((await server()).inventar.find((a) => a.id === "art-lampe").mindest).toBe(2);
+    expect((await server()).qrEinzelKategorien.Sicherung).toBe(true);
   }, 240000);
 
   it("(e) Parität : die Zeilen von material_kv_eintraege sind die KV-Kopie (fehlt/überzählig/abweichend = 0)", async () => {
@@ -250,17 +250,16 @@ describe("U4 material · die Zeilen-Tür am Server (Schalter AN)", () => {
     expect({ fehlt: p.fehlt, ueberzaehlig: p.ueberzaehlig, abweichend: p.abweichend }, t(p)).toEqual({ fehlt: 0, ueberzaehlig: 0, abweichend: 0 });
     expect(p.kv).toBeGreaterThan(0);
     // die Zeile je Einheit (KERN kv_zeilen) mit Versionsfeld : jede Änderung zählt es hoch ; Zeilen = KV-Kopie
-    const z = await admin("select version from public.kv_zeilen where schluessel = $1 and teil = 'inventar' and eintrag_id = 'art-fern'", [KEY]);
+    const z = await admin("select version from public.kv_zeilen where schluessel = $1 and teil = 'vorschlagEntscheidungen' and eintrag_id = 'art-sh2|nachbestellen'", [KEY]);
     expect(Number(z[0] && z[0].version)).toBeGreaterThan(1);
     const kp = (await admin("select public.kv_zeilen_paritaet('material') as p"))[0].p;
     expect(kp && { abweichend: kp.abweichend, fehlen: kp.fehlen_in_zeilen }, t(kp)).toEqual({ abweichend: 0, fehlen: 0 });
   }, 240000);
 
-  it("(f) Rechte unverändert : das MA-Konto ändert über die Tür kein Inventar ; anonym gar nichts", async () => {
+  it("(f) Rechte unverändert : das MA-Konto ändert über die Tür nichts ; anonym gar nichts", async () => {
     const vorher = await zeile();
-    const s = await server();
-    const sh2 = s.inventar.find((a) => a.id === "art-sh2");
-    const r = await tuer(BERTA_U, [{ teil: "inventar", id: "art-sh2", alt: sh2, neu: t({ ...sh2, bestand: 999 }) }], vorher.version);
+    // r363.7.1 : ein Teil der Anmeldung (ein Regel-Teil wäre schon 22023, 20261031560200)
+    const r = await tuer(BERTA_U, [{ teil: "qrEinzelKategorien", id: "Signale", alt: null, neu: t(true) }], vorher.version);
     const verweigert = (r && r.fehler && r.fehler.code === "42501") || (r && r.ok === false && r.grund === "verweigert");
     expect(verweigert, t(r)).toBe(true);
     expect((await zeile()).value).toBe(vorher.value);
