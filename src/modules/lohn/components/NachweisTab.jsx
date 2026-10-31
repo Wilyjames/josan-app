@@ -20,7 +20,7 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 import { bueroRepository } from "../buero.js"; import { monatsendeSchichten, NACHTSCHICHT_MONATSENDE_TEXT } from "../monatsgrenze.js";   // 15-K4
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js"; import IstzeitFehltHinweis from "./IstzeitFehltHinweis.jsx"; // ABW-NULL-OHNE-IST-01 — pose EN FIN DE LIGNE : ce fichier est cite par numero de ligne dans docs/AUTOPILOT/VT2609 (159 citations sur la seule l.309), rien ne doit se decaler
 // 22.10, ordre de Wilfrid (23 h) : la porte du réglage manuel de l'AZK.
-import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY, azkEinstellungenFuer } from "../azkEinstellungenRegel.js"; import { azkGuthabenBezahlbarFuer } from "../azkAuszahlungMonat.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen)
+import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY, azkEinstellungenFuer } from "../azkEinstellungenRegel.js"; import { azkGuthabenBezahlbarSchirm } from "../azkAuszahlungMonat.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen)
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
 // écran la demandent, ils ne la recopient pas (gabarit pur, pas nachweisPdf.js).
 import { vmaLabel, mindestLabel } from "../nachweisVorlage.js"; import NachweisSammelPdf from "./NachweisSammelPdf.jsx";   // 15-M4 (W2-e)
@@ -129,7 +129,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
   }, [ma, monat, sd, einsaetze, ist, quellen, handWert, aktiv, nurBuero, sollAktiv]);
-  const azkVormonat = handWert != null ? handWert : (autoWert || 0); const azkGuthaben = useMemo(() => (ma ? azkGuthabenBezahlbarFuer({ monat, name: ma.name, sd, einsaetze: aktiv === "buero" ? [] : einsaetze, ist, merk: quellen.merk || {}, maId: ma.id, bereich: aktiv, sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }), kategorienVon: (m) => { const alle = kategorienAusDaten({ monat: m, ma, antraege: quellen.antraege || [], schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], buero: quellen.buero || [], feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd }); return aktiv !== "buero" ? alle.filter((k) => !istBueroKategorie(k)) : (nurBuero ? alle : alle.filter(istBueroKategorie)); } }) : null), [ma, monat, sd, einsaetze, ist, quellen, aktiv, nurBuero, sollAktiv]);   // 31.10.2026 · B-13 (K1E-17) : das bezahlbare AZK-Guthaben (nur wenn der Lohn-Manager den Abbau bezahlen lässt ; sonst null, keine Rechnung)
+  const azkVormonat = handWert != null ? handWert : (autoWert || 0); const azkGuthaben = useMemo(() => azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze, ist, merk: quellen.merk || {}, bereich: aktiv, nurBuero, sollStunden: sollAktiv, azkEinstellungen: ma ? azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }) : [], azkKorrekturen: ma ? azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) : [], antraege: quellen.antraege || [], schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], buero: quellen.buero || [] }), [ma, monat, sd, einsaetze, ist, quellen, aktiv, nurBuero, sollAktiv]);   // 31.10.2026 · B-13 (K1E-17) : das bezahlbare AZK-Guthaben (nur wenn der Lohn-Manager den Abbau bezahlen lässt ; sonst null, keine Rechnung)
 
   // n°228 : la décision (« poser » ou « champ vidé = la chaîne reprend la
   // main ») vit dans `azkMerkSchreiben` — l'écran ne fait que l'appliquer.
@@ -203,7 +203,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund,
       kategorien: aufteilung.baustelleKategorien, azkVormonat, azkGuthabenBezahlbar: aktiv !== "buero" ? azkGuthaben : null, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" }) });
-  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, nurBuero, quellen, sonderfaelle, aktiv, azkGuthaben]);   // R3.3 : nachweisMonat lit le drapeau des Sonderfaelle — la carte chargée relance le calcul
+  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, aktiv, azkGuthaben, nurBuero, quellen, sonderfaelle]);   // R3.3 : nachweisMonat lit le drapeau des Sonderfaelle — la carte chargée relance le calcul
 
   const nBuero = useMemo(() => {
     if (!ma || !bueroTage.length) return null;

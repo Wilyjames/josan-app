@@ -31,7 +31,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
 import { nachweisMonat, azkJournalFuer, azkVormonatAuto } from "../nachweis.js";
-import { azkAuszahlungJeMa, azkGuthabenBezahlbarFuer } from "../azkAuszahlungMonat.js";
+import { azkAuszahlungJeMa, azkGuthabenBezahlbarFuer, azkGuthabenBezahlbarSchirm } from "../azkAuszahlungMonat.js";
 import { berechneLohnMonat, datevZeilen } from "../logic.js";
 import { azkAuszahlungEinstellungen, azkAuszahlungGilt, azkGuthabenAusJournal, azkAuszahlungSetzen, AZK_AUSZAHLUNG_AB_STANDARD } from "../azkAuszahlungRegel.js";
 import { AZK_ABBAU_LOHNART } from "../../../lib/lohnarten.js";
@@ -177,6 +177,11 @@ describe("B-13 ③ die Kette : bezahlbar ist nur, was nicht schon Einsatzlohn wa
     expect(z.filter((x) => x.lohnart === AZK_ABBAU_LOHNART)).toEqual([expect.objectContaining({ stunden: 10, betrag: 150 })]);
     expect(r2(z.reduce((s, x) => s + x.betrag, 0)), "Summe der Lohnarten = Brutto").toBe(870);
     expect(azkAuszahlungJeMa({ monat: DEZ, sd, einsaetze: E, azkKorrekturen: kor }).size).toBe(0);
+    // der Nachweis-Schirm fragt dieselbe Kette (NachweisTab → azkGuthabenBezahlbarSchirm)
+    const ma = sd.mitarbeiter.find((m) => m.id === "m1");
+    expect(azkGuthabenBezahlbarSchirm({ monat: NOV, ma, sd, einsaetze: E, bereich: "baustelle", azkKorrekturen: kor })).toBe(10);
+    expect(azkGuthabenBezahlbarSchirm({ monat: DEZ, ma, sd, einsaetze: E, bereich: "baustelle", azkKorrekturen: kor })).toBe(0);
+    expect(azkGuthabenBezahlbarSchirm({ monat: NOV, ma, sd: sdMit(null), einsaetze: E, bereich: "baustelle", azkKorrekturen: kor }), "Abbau nicht bezahlt : keine Rechnung").toBeNull();
   });
   it("Korrektur −5 im November : Saldo −5 → 0 € im Nachweis, im Lohn-Monat, im DATEV", () => {
     const sd = sdMit(EIN); const E = woche("Lili", "2026-11-02");

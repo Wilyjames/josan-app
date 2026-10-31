@@ -14,7 +14,7 @@
 //  Zeilennummern zitiert werden (sim5-stundenprotag ⑩) : dort wird ersetzt,
 //  nie eingefügt.
 // ============================================================
-import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto, azkJournalFuer, istBueroKategorie } from "./nachweis.js";
+import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto, azkJournalFuer, istBueroKategorie, kategorienAusDaten } from "./nachweis.js";
 import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";
 import { azkAuszahlungGilt, azkAuszahlungEinstellungen, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js";
 import { namensSchluessel } from "../../lib/format.js";
@@ -30,6 +30,19 @@ export function azkGuthabenBezahlbarFuer({ monat, name, sd, einsaetze = [], kate
   if (!azkBrauchtGuthaben(sd, monat)) return null;
   const journal = azkJournalFuer({ name, sd, einsaetze, kategorienVon, merk, maId, bisMonat: monat, bereich, sollStunden, ist, azkKorrekturen, azkEinstellungen });
   return azkGuthabenAusJournal(journal, monat, sd);
+}
+
+/** Für den Nachweis-Schirm (NachweisTab) : dieselben Quellen wie seine Kette
+ *  (`azkVormonatAuto`, Journal), die Kategorien je Monat wie dort gebaut. */
+export function azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze = [], ist = {}, merk = {}, bereich = null, nurBuero = false,
+  sollStunden = null, azkEinstellungen = null, azkKorrekturen = null, antraege = [], schulungen = [], buero = [] } = {}) {
+  if (!ma || !azkBrauchtGuthaben(sd, monat)) return null;
+  const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  const kategorienVon = (m) => {
+    const alle = kategorienAusDaten({ monat: m, ma, antraege, schulungen, buero, feiertage, einsaetze, sd });
+    return bereich !== "buero" ? alle.filter((k) => !istBueroKategorie(k)) : (nurBuero ? alle : alle.filter(istBueroKategorie));
+  };
+  return azkGuthabenBezahlbarFuer({ monat, name: ma.name, sd, einsaetze, kategorienVon, merk, maId: ma.id, ist, bereich, sollStunden, azkKorrekturen, azkEinstellungen });
 }
 
 /** Map namensSchluessel(name) → { abbauStunden, abbauEuro, betrag }.
