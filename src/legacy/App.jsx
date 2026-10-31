@@ -20850,7 +20850,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         <div className="next-main" data-anker="ma-plan-naechste"><b>{next.baustelle}</b><span>{next.uhrzeit} · {funktionAnzeige(next.funktion,next.zweitfunktion)}</span></div>
         {next.tp&&(()=>{const t=treffpunktTeile(next.tp);return(
           <div className="next-psa soft tp-zeile">📍 {t.text}
-            {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
+            {t.url?<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>:treffpunktRoute(next.tp)&&<a className="tp-link" href={treffpunktRoute(next.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
           </div>);})()}
         {(u==="d1"||u==="today")&&<div className="next-psa">{tt("⚑ Bereitlegen:")} {psaFuer(data.stammdaten,next.funktion,next.zweitfunktion).slice(0,3).map(tt).join(" · ")} …</div>}
         {/* Le seau « d3 » couvre 2 ET 3 jours : la phrase annonçait « In 3 Tagen »
@@ -21109,7 +21109,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                       <button className="linkbtn" onClick={()=>{Promise.resolve(saveIst(e,dd,v,b2)).catch(err=>console.warn("[ma] Ist-Zeit",err));delete istTipp.current[e.id];setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button></span>);})()}
                 </div>);})()}
               {geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>}
-              {geplanteSchicht(e)&&<button className="btn-problem" style={{background:"#FCF2E7",borderColor:"#EFD8BD",color:C.amber}} {...gesperrt}
+              {geplanteSchicht(e)&&<button className="btn-problem ma-kann-nicht" {...gesperrt}
                 onClick={async()=>{if(nurLesen)return sperrHinweis();
                   const a=await frage({titel:tt("Kann nicht — Einsatzleitung informieren"),
                     text:`${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}`,
