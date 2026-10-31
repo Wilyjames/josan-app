@@ -487,3 +487,5 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 16:02Z r363.6 FERTIG @ 9c0bf61d7 (TRAIN-8 6545779865). K1-BAU-KERN-N RENDU fix/kern-n1-muster-schutz @ c14295287 (6545780430) — Prüfer K1-seitig (R39 cc); K4 nimmt nicht (Nutzung).
 - 16:03:12Z #36: K4 nimmt KERN-N-Prüfung nicht (Nutzung), K3/Koordinator gebeten.
 - 16:03:47Z N1-BAU Berichtigung 6545793055 (Grabstein Absicht). K4: N1-BAU stellt n2b/n3b auf faa um, U1 nicht; R41 auf neuen SHA. Post.
+- 16:03Z FEHLER-1u 6545790156: F100 ist kein reiner D8-Befund — auch U6-Bank d6-z… betroffen (Umfang breiter, R40/R42/Koordinator).
+- 16:06Z INHABER: an Konto 1 übergeben. N1-BAU + FEHLER-1u: letzter Push, Post an K1, Stopp.

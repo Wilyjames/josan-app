@@ -1,6 +1,24 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **16:05Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **16:06Z, 31.10.2026 — AN KONTO 1 ÜBERGEBEN**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+
+## ÜBERGABE AN KONTO 1 (Koordinator K1) — 16:06Z, Inhaber-Weisung „passe la main au compte 1“
+
+**Ab jetzt ist Koordinator K1 Leitstand für alles, was K4 geführt hat.** K4 startet keine Sitzungen mehr und hört auf, sobald die zwei K4-Sitzungen ihren Stand gepusht haben.
+
+**Was K1 übernimmt:**
+| Punkt | Stand (`ls-remote` 16:05Z) | Was zu tun ist |
+|---|---|---|
+| **FEHLER 95** (Besitz K4 → **K1**) | `fix/fehler89-n1-nach-kern-faa` @ `c1a6ebbaf` (DELTA 6545613430). K4-N1-BAU pusht noch **einen** Commit: (n2b)/(n3b) auf „keine lebende Zeile + Grabstein trägt neue Version“ (Entscheid K4 6545800784, Berichtigung 6545793055) | K1-PRÜFER-R41 urteilt auf den **neuesten** SHA, Frist 17:00Z. Bei ROT baut K1 unter demselben Zweignamen nach. **Montage-Regel:** ohne v2d `1a65520a9` (GRÜN R38), mit `ae7d02977` + `e0cc7f4677` nur die faa-Fassung. |
+| **FEHLER-1u → FEHLER-1v** | Register `docs/montage` @ `dfd8681f4`. FEHLER-1u postet seine Übergabe an K1 und hört auf. | **K1 startet FEHLER-1v.** Vorlage: `docs/K4-LEITSTAND/prompts/fehler1u-prompt.txt` (den Abschnitt „Stand beim Start“ neu schreiben, ganzen Text übergeben, `@file:` wird nicht aufgelöst). |
+| FEHLER 100 | Besitzer Deploy, Delta `e0cc7f4677`. FEHLER-1u 6545790156: auch eine U6-Bank betroffen | R40 bis 16:45Z, R42 |
+| FEHLER 101 | Besitzer K1-UMZUG-U1. Kann ohne Codefehler zu gehen (Grabstein ist Absicht) | FEHLER-1 und U1 entscheiden |
+| FEHLER 98 | `0527544c8` GRÜN R36 | erstes Stück von `ext/train-r363.7` (Kopf jetzt = `9c0bf61d7`) |
+| KERN-N `c14295287` | R44 hat genommen (#36 6545802836), 18:15Z | — |
+
+**K4-Sitzungen:** K4-N1-BAU und FEHLER-1u werden nach ihrem letzten Push archiviert. Alle anderen K4-Sitzungen sind schon archiviert. **Die geplanten K4-Runden und Übergabe-Takte werden abgeschaltet.**
+**Regeln, die K4 gelernt hat** (oben in dieser Datei): Prüfer-Rennen (erst „Ich nehme“, dann starten), Nachrichten bis 52 min verzögert (Dringendes auch auf #43), immer die letzten zwei Seiten von #36/#43 lesen, bevor man „kein Prüfer“ schreibt.
+
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
