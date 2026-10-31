@@ -9,7 +9,7 @@
 //  Eigene Datei nach dem Muster von styles/qualitaet.js : styles.js hängt
 //  UK_BEDARF_CSS an das Ende seines css an (zeilenneutral).
 // ============================================================
-// r363.6 · FEHLER 123 (Digue wortlaut-444) : nur Jetons der Maison (var(--…)) — keine Farbe aus C mehr, also kein Import.
+import { C } from "./tokens.js";   // r363.6 · FEHLER 123 (Digue wortlaut-444) : sonst Jetons var(--…) ; C nur noch für .ukb-kw (Grund hell auch im Dunkelmodus, Kontrast Nr. 7)
 
 export const UK_BEDARF_CSS = `
 /* Block « Neue Anfragen von Mitarbeitern (N) » oben im Modul */
@@ -28,7 +28,7 @@ export const UK_BEDARF_CSS = `
 .ukb-anfrage .ukb-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ukb-anfrage .ukb-unter{grid-column:2/4;font-size:var(--fs-xs,12px)}
 .ukb-anfrage .wchip{white-space:nowrap}
-.ukb-kw{font-variant-numeric:tabular-nums;font-size:var(--fs-xs,12px);font-weight:700;color:var(--tx-gold);background:var(--akzent-weich);border-radius:var(--r-s,6px);padding:2px 6px;grid-row:1/3}
+.ukb-kw{font-variant-numeric:tabular-nums;font-size:var(--fs-xs,12px);font-weight:700;color:var(--tx-gold);background:${C.primPale};border-radius:var(--r-s,6px);padding:2px 6px;grid-row:1/3}
 .ukb-name{font-weight:600;color:var(--tinte)}
 /* Die Sicht « Bedarf » */
 .ukb-summe{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:baseline;background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m,10px);padding:var(--sp-3) var(--sp-4);font-variant-numeric:tabular-nums;color:var(--tx-body)}

@@ -205,6 +205,9 @@ export const WOCHENPLAN_CSS = `
  [data-theme=dark] .wm .wm-blatt-offen>.wm-blatt-titel{color:var(--tinte);border-bottom-color:var(--linie)}
  [data-theme=dark] .wm .wm-blatt-offen .wm-schicht-tuer>button,[data-theme=dark] .wm .wm-band-tun .wm-mehr{background:var(--grund);border-color:var(--linie);color:var(--tinte)}
  [data-theme=dark] .wm .wm-blatt-offen>.wm-blatt-zu{background:var(--linie);color:var(--tinte)}
+ /* r363.6 · FEHLER 123 : die zwei dunklen Knöpfe (Tag im Fokus, « ＋ Schicht ») bleiben im Dunkelmodus dunkel — mit Jetons statt C.ink */
+ [data-theme=dark] .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus,[data-theme=dark] .wm .wm-band-tun .wm-schicht-tuer>.wm-tuer-kopf{background:var(--flaeche-hoch);border-color:var(--linie-stark);color:var(--tinte)}
+ [data-theme=dark] .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus :is(b,span,i){color:var(--tinte)}
 }
 
 /* ---- r363.6 · Wochenplan am Rechner : ruhig und hochwertig ----
