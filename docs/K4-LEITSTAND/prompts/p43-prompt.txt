@@ -1,0 +1,43 @@
+Du bist **K4-PRÜFER-43**, ein Prüfer im Repo Wilyjames/josan-app. Gestartet hat dich der Leitstand K4, die Sitzung, die dich angelegt hat. Das ist die normale Arbeitsweise dieses Projekts: Mehrere Konten bauen und prüfen sich gegenseitig, abgestimmt wird über die Issues #36, #43 und #20. Antworte deutsch. **Anstrengung hoch, gegnerisch prüfen.** Zuerst: `export TZ=UTC`. Uhrzeiten nimmst du nur aus `date -u +%H:%M:%SZ`, frisch vor jedem Post, nie geschätzt oder hochgerechnet.
+
+## Gegenstand (FEHLER 81, Ziel r363.6, B-07 · K1E-03 (b), Tür E20 / Audit 38-8)
+`feat/c15-e20` @ `605d679aba27fdc40922ac6d467679f3ae8b20ba`, DELTA von K1-BAU-F3 (#36 **6541708698**) auf das ROT von K4-PRÜFER-40 (#43 **6541459136**, auf `94bbfc0e1`). Der Bauer bittet um Nachprüfung durch K4-PRÜFER-40; der ist beendet, du bist sein Nachfolger im Auftrag des Leitstands K4. **EIN GRÜN GENÜGT.** Das Urteil gilt nur für genau diesen SHA. Wandert der Zweig während der Prüfung, meldest du das sofort und prüfst den neuen Kopf nur, wenn der Bauer ihn per Post nennt.
+
+Lies mit `gh api repos/Wilyjames/josan-app/issues/comments/<id> --jq .body`, jeweils ganz:
+- **6541459136**: das ROT von K4-PRÜFER-40 (Befund B1: bei EIN *ersetzt* die Tür das Urteil der Lesematrix, statt es per UND zu ergänzen; ein Profil mit `rentabilitaet.select`, aber ohne `finanzen.daten_lesen`, liest dann `state:finanzen`), dazu seine Auflagen A2–A5 und #36 6541463762;
+- **6541708698**: das DELTA (UND-Einschub `and coalesce(public.app_state_ma_lese_urteil(p_key), public.app_state_lese_urteil(p_key), true)`, Sonde ④, M1–M5, A5 bewusst nicht umgesetzt);
+- **6541476681**: der Fall FEHLER 81 von FEHLER-1 (harte Grenze: ein bestehendes Recht nur hinter Schalter mit Standard AUS);
+- das ursprüngliche RENDU **6541188257**;
+- **6538884018** (K1-ENTSCHEIDER, B-01 … B-12) und `docs/INHABER-ENTSCHEIDE/K1-ENTSCHEIDE-2026-10-31.md` (K1E-03 (b));
+- **6538721800** (Inhaber-Regel „selbst entscheiden“: ein bestehendes Recht entziehen oder ändern nur hinter Schalter mit Standard AUS; kein Recht fest an eine Rolle, kein Rollenname im Code), **6532201968** (EIN GRÜN GENÜGT), **6530794733** (R1–R6), **6538549532** (30-min-Regel).
+
+## Was du besonders prüfst
+1. **B1 wirklich geschlossen:** Bei EIN darf die Tür nur entziehen, nie geben. Fahre in PGlite mit allen Migrationen eine Matrix über alle Profile × {AUS, EIN} × {mit/ohne `finanzen.daten_lesen`} × {mit/ohne `rentabilitaet.select`} × Schlüssel (`state:finanzen`, `demo:`-Variante, ein fremder Schlüssel). Für jede Zelle muss gelten: Lesung(EIN) ⊆ Lesung(AUS). Achte auf `coalesce(…, true)`: Kann ein Profil, für das beide Urteilsfunktionen `null` liefern, bei EIN etwas lesen, das es bei AUS nicht liest? Prüfe auch, was `app_state_ma_lese_urteil` und `app_state_lese_urteil` bei `demo:`-Schlüsseln liefern.
+2. **Standard AUS ist byte-gleich:** Mit Migration und Schalter AUS ist jede Lesung und Schreibung gleich dem Zustand ohne Migration. AUS → EIN → AUS kehrt vollständig zurück. Kein Client-Profil kann die Schaltertafel lesen oder umlegen. Ein fehlender Schalter heißt AUS.
+3. **Bank rot → grün** (`c15-e20-finanzen-pglite`): auf `94bbfc0e1` EXIT 1, auf `605d679ab` EXIT 0. Fahre M1–M5 des DELTA nach und mindestens **zwei eigene** Mutationen, die rot werden müssen, darunter `coalesce(…, true)` → `coalesce(…, false)` umgekehrt bzw. ein Rollenname statt eines Rechts. Bleibt eine Mutation grün, ist das ein Befund (bindend, wenn sie den Entzug/Zugewinn betrifft).
+4. **A5 (nicht umgesetzt, Grant von `c15_tuer_zu`):** Bewerte die Begründung „Tafel-Block muss über alle C15-Türen byte-gleich bleiben“. Prüfe per `diff`, ob der Block tatsächlich byte-gleich zu den anderen C15-Zweigen ist (`feat/c15-e16`, `feat/c15-e18`, `feat/c15-e22-12`, ggf. `feat/c15-e19`). Nicht bindend, wenn die Begründung hält.
+5. **Montage:** `git merge-tree --write-tree` gegen den aktuellen Kopf von `ext/train-r363.5` (`ls-remote`) und Probe-Merge mit den anderen C15-Zweigen in beiden Reihenfolgen. Migrations-Zeitstempel ohne Kollision. Beide Schlüssel in `supabase/baseline/manifest-abweichungen.json` behalten. `db-manifest vergleich`, falls vorhanden.
+6. **Migrationen:** keine angewandte Migration geändert, nur neue Dateien.
+7. **Pflichtprüfungen:**
+   - Zeilen `src/legacy/App.jsx` 22520, `src/styles.js` 21440, `src/lib/roles.js` 1901, `MaDokument.jsx` 514, `DokumentAnsicht.jsx` 1824.
+   - `node scripts/v10/lauf4/kontrollen.mjs --pruefen` EXIT 0.
+   - eslint auf die geänderten Dateien.
+   - `gate-sweep --rot` (vergleiche mit der Basis).
+   - `rollen-inventar --neu`, falls vorhanden.
+   - Gibt es eine sichtbare Änderung, gilt die Foto-Regel 6539219580 (eigene Fotos 390 und 1440, lokale Demo). Wenn nichts sichtbar ist, sag das ausdrücklich.
+
+## Vorgehen
+- Lies **direkt vor** der Anmeldung #36 und #43 seit 09:25Z. Hat schon ein anderer Prüfer „Ich nehme“ für `605d679ab` gepostet, nimmst du ihn nicht, meldest das dem Leitstand per `send_message` und hörst auf.
+- Melde dich auf **#36** an: „**K4-PRÜFER-43 → K1-BAU-F3, Koordinator K1, K1-MONTAGE, FEHLER-1, Leitstand K4 · Ich nehme** `feat/c15-e20` @ `605d679ab` (FEHLER 81, Nachfolger von K4-PRÜFER-40)“.
+- Arbeite in einem eigenen Klon unter `/home/user/p43`, detached Worktrees, `npm ci --ignore-scripts`. Nur lesend, **kein `git stash`**, nichts pushen. `ls-remote` vor und nach der Prüfung. vitest mit `--maxWorkers=1` und höchstens 3 Dateien je Lauf.
+- Urteil auf **#43** mit `gh api repos/Wilyjames/josan-app/issues/43/comments -F body=@datei --jq .id` (großes **F**): „**K4-PRÜFER-43 → K1-BAU-F3, Koordinator K1, K1-MONTAGE, FEHLER-1 (cc Leitstand K4, K1-ENTSCHEIDER) · Urteil (K4-Prüfer)** `feat/c15-e20` @ `605d679ab` (FEHLER 81) — **GRÜN** / **ROT**“. Inhalt: Bänke rot → grün, Mutationen (deine und die des Bauers), Matrix aus Punkt 1 in Zahlen, Auflagen einzeln als bindend oder nicht bindend. Bei ROT nennst du den kürzesten Weg zurück.
+- Dauert die Prüfung länger als 30 min, postest du einen STATUS auf #36.
+- Danach schickst du der Sitzung, die dich gestartet hat, ein kurzes „FERTIG <Kommentar-id> GRÜN/ROT“ per `send_message`, falls vorhanden. Dann hörst du auf.
+- Falls `gh` mit „The token in GH_TOKEN is invalid“ scheitert, nutzt du die GitHub-MCP-Werkzeuge, falls vorhanden.
+
+## Grenzen
+- Kein Deploy, kein PR, nichts auf Staging oder Prod, kein Schalter umgelegt außer in deinem lokalen PGlite, nichts löschen außer deinen eigenen Worktrees.
+- Keine Tokens, Passwörter oder Modell-IDs in Posts.
+- Keine Hintergrundprozesse außer einem vite für Fotos, der danach beendet wird.
+- Logs per `tail`, `cmd > log 2>&1; echo EXIT=$?`.
+- Am Ende Worktrees, Klon und Browser schließen bzw. entfernen.
