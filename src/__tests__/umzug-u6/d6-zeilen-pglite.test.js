@@ -33,7 +33,20 @@ vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.j
 
 const A = "00000000-0000-4000-8000-0000000d6a01";
 const B = "00000000-0000-4000-8000-0000000d6b02";
+const MA = "00000000-0000-4000-8000-0000000d6c03";
 const SPIEGEL = [...new Set(FAELLE.map((f) => f.spiegel))];
+// ERWARTET ROT bis zum neuen KERN (NACHTRAG KERN.txt, Review U1) — als it.fails geführt :
+// wird einer davon grün, schlägt die Bank an (dann von der Liste nehmen).
+//  (f) zeitbefunde : Entfernen über die Tür (Listen-Wache, Nachtrag 7) ;
+//  (g) generische Tür ohne RPC fällt nicht auf ZEILE_BLOB zurück (Nachtrag 8) ;
+//  (h) generische Tür ohne `nachsenden` : die Schlange sendet den Blob (Verlust fremder Änderung).
+const GENERISCH = FAELLE.filter((f) => !f.menge).map((f) => f.key);
+const KERN_ROT = Object.freeze(new Set([
+  "(f) state:zeitbefunde",
+  ...GENERISCH.map((k) => "(g) " + k),
+  ...GENERISCH.map((k) => "(h) " + k),
+]));
+const fall = (tag, key) => (KERN_ROT.has(tag + " " + key) ? it.fails : it);
 
 const roh = async (text, p) => (await G.db.query(text, p)).rows;
 const ruhe = async () => { for (let i = 0; i < 12; i++) await new Promise((r) => setTimeout(r, 20)); };
@@ -96,6 +109,8 @@ beforeAll(async () => {
     await roh("insert into auth.users (id, email) values ($1, $2)", [id, m]);
     await roh("insert into public.profiles (id, email, role, drole) values ($1, $2, 'disposition', 'master')", [id, m]);
   }
+  await roh("insert into auth.users (id, email) values ($1, 'ma@d6.test')", [MA]);
+  await roh("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'ma@d6.test', 'mitarbeiter', 'm-9', 'Mia Probe')", [MA]);
   await roh(`insert into public.app_config (key, value) values ('kv_spiegel', $1::jsonb)
              on conflict (key) do update set value = excluded.value`, [JSON.stringify(Object.fromEntries(SPIEGEL.map((d) => [d, "an"])))]);
   for (const f of FAELLE) {
@@ -155,6 +170,34 @@ describe("D6 · SQL : Ziele, Zeilen-Lesung, plan:index-Spiegel, Glocken", { time
     await expect(alsKonto(A, "select public.umzug_d6_vorschau()")).rejects.toThrow(/permission/);
     const v = (await roh("select public.umzug_d6_vorschau() v"))[0].v;
     expect(Object.keys(v).sort()).toEqual(Object.keys(D6_ZIELE).sort());
+  });
+
+  it("umzug_d6_zeile : ohne Leserecht auf den Schlüssel KEINE Zeile, mit Leserecht die Zeile", async () => {
+    // ein D6-Schlüssel, den der Mitarbeiter NICHT lesen darf
+    let f = null;
+    for (const x of FAELLE) if (!(await alsKonto(MA, "select public.app_state_lesbar($1) l", [x.key]))[0].l) { f = x; break; }
+    expect(f, "Vorbedingung : ein D6-Schlüssel ohne Leserecht für den MA").not.toBeNull();
+    await roh("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(f.start()), f.key]);
+    expect((await alsKonto(A, "select public.umzug_d6_zeile($1, '', $2) d", [f.key, f.ids[0]]))[0].d, f.key + " · Dispo : die Zeile").not.toBeNull();
+    expect((await alsKonto(MA, "select public.umzug_d6_zeile($1, '', $2) d", [f.key, f.ids[0]]))[0].d, f.key + " · MA : nichts").toBeNull();
+  });
+
+  it("plan_kv_index : gelesen wird je Zeile nach der Regel ihrer Quelle (app_state_lesbar), nie mehr", async () => {
+    await roh("update public.app_state set value = $1, version = version + 1 where key = 'plan:index'", [JSON.stringify(["a-tag"])]);
+    // eine Quelle, die der MA nicht lesen darf (Fremdzeile von Hand, nur für die Probe der Policy)
+    const FREMD = "state:lohnsaetze";
+    await roh("insert into public.plan_kv_index (quelle, teil, eintrag_id, daten) values ($1, '', 'fremd', to_jsonb('x'::text)) on conflict do nothing", [FREMD]);
+    try {
+      expect((await alsKonto(MA, "select public.app_state_lesbar($1) l", [FREMD]))[0].l, "Vorbedingung").toBe(false);
+      const ma = (await alsKonto(MA, "select quelle, eintrag_id from public.plan_kv_index order by 1, 2"));
+      expect(ma.filter((z) => z.quelle === FREMD), "fremde Quelle unsichtbar").toEqual([]);
+      const lesbar = (await alsKonto(MA, "select public.app_state_lesbar('plan:index') l"))[0].l;
+      expect(ma.some((z) => z.quelle === "plan:index"), "plan:index nach Leserecht").toBe(lesbar);
+      expect((await alsKonto(A, "select quelle from public.plan_kv_index where quelle = $1", [FREMD])).length, "Dispo (master) liest sie").toBe(1);
+      await expect(alsKonto(A, "insert into public.plan_kv_index (quelle, eintrag_id, daten) values ('plan:index', 'x', '1')"), "schreiben : nur der Spiegel").rejects.toThrow(/permission|row-level/);
+    } finally {
+      await roh("delete from public.plan_kv_index where quelle = $1", [FREMD]);
+    }
   });
 
   it("Migration : kein bestehendes Recht berührt, keine Schreibung in app_state / app_config", () => {
@@ -252,7 +295,7 @@ for (const f of FAELLE) {
     });
 
     // NACHTRAG KERN (7) : Entfernen über die Tür — darf rot sein, bis der neue KERN kommt
-    it("(f) ENTFERNEN über die Tür : B ändert Eintrag 1, A entfernt Eintrag 2 → beide stehen, kein ganzer Wert", async () => {
+    fall("(f)", f.key)("(f) ENTFERNEN über die Tür : B ändert Eintrag 1, A entfernt Eintrag 2 → beide stehen, kein ganzer Wert", async () => {
       const r = await start(f, true);
       await bSchreibt(f.key, f.aendere(f.start(), 1, f.neu1));
       G.protokoll.length = 0;
@@ -268,7 +311,7 @@ for (const f of FAELLE) {
     });
 
     // NACHTRAG KERN (8) : fehlt die RPC der Tür, fällt der Client auf den heutigen Weg zurück — darf rot sein
-    it("(g) Tür-RPC fehlt (Server ohne Migration) → der heutige Weg, nichts verloren", async () => {
+    fall("(g)", f.key)("(g) Tür-RPC fehlt (Server ohne Migration) → der heutige Weg, nichts verloren", async () => {
       const fn = f.menge ? "plan_index_setzen(jsonb, jsonb)" : "kv_zeilen_setzen(text, jsonb)";
       const r = await start(f, true);
       await roh(`alter function public.${fn} rename to ${fn.split("(")[0]}_weg`);
@@ -283,7 +326,7 @@ for (const f of FAELLE) {
 
     // Schlange : eine Geste, die offline an der Tür hing, geht als ZEILE nach (nicht als Blob) — KERN-Lücke für
     // die generische Tür (zeilenDomaeneAnmelden gibt kein `nachsenden`) : darf rot sein
-    it("(h) Schlange : offline gemerkt, beim Nachsenden die Zeile, nicht der ganze Wert", async () => {
+    fall("(h)", f.key)("(h) Schlange : offline gemerkt, beim Nachsenden die Zeile, nicht der ganze Wert", async () => {
       const r = await start(f, true);
       const sp = vi.spyOn(SB.supabase, "rpc").mockImplementationOnce(() => Promise.reject(new TypeError("Failed to fetch")));
       try { await S.sSet(f.key, f.aendere(r, 2, f.neu2)); } finally { sp.mockRestore(); }

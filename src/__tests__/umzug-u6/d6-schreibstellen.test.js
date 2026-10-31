@@ -8,6 +8,7 @@
 import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
 import { D6_ZIELE, D6_SCHLUESSEL, planIndexAenderung } from "../../lib/umzug/d6Ziele.js";
 
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
@@ -62,6 +63,15 @@ describe("D6 · Schreibstellen", () => {
       expect(t.passt("demo:" + key), "demo: nie").toBe(false);
       expect(t.passt(key + "x"), "genau der Schlüssel").toBe(false);
     }
+    // R14 : ein Schlüssel, den DIESES Konto « en part » gelesen hat, nie durch die Tür
+    const vorher = globalThis.window;
+    globalThis.window = { storage: { alsTeilGelesen: (k) => k === "state:msgs" || k === "plan:index" } };
+    try {
+      for (const [key, z] of Object.entries(D6_ZIELE)) {
+        const t = [...gesetzt].reverse().find((x) => x.domaene === z.domaene);
+        expect(t.passt(key), key + " en part").toBe(!(key === "state:msgs" || key === "plan:index"));
+      }
+    } finally { globalThis.window = vorher; }
     vi.doUnmock("../../lib/storage.js");
   });
 });

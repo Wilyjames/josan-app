@@ -3,7 +3,7 @@
 Branch `feat/umzug-u6-zeiten`. KERN `066f9191b` von K1-UMZUG-U1 ist per Cherry-pick übernommen.
 Migration `20261031510000_umzug_d6_zeilen_ziele.sql`.
 Client: `src/lib/umzug/d6Ziele.js` und `src/lib/umzug/d6Anmelden.js`. `src/main.jsx:145` lädt die Anmeldung.
-Bank: `src/__tests__/umzug-u6/d6-zeilen-pglite.test.js` (126 Fälle) und `d6-schreibstellen.test.js` (6 Fälle).
+Bank: `src/__tests__/umzug-u6/d6-zeilen-pglite.test.js` (128 Fälle, davon 29 als `it.fails` in der Liste `KERN_ROT`), `d6-ma-eigen-pglite.test.js` (6) und `d6-schreibstellen.test.js` (6).
 
 ## Domänen
 
@@ -47,7 +47,8 @@ Alle Schreibstellen gehen über `sSet`. Der KERN-Haken steht in `src/lib/storage
   - `src/modules/demo/global.js:855`. `demo:` geht nie durch die Tür.
 
   Wie der KERN es verlangt, ist hier nichts umgebaut. Die Bank prüft in Fall (e), dass bei EIN kein Blob geschrieben wird.
-- `src/lib/kvEigen.js` ist ein reiner Lesepfad. `kvEigen.js` und `src/lib/duplikationSchreiben.js` schreiben keinen D6-Schlüssel.
+- `src/lib/kvEigen.js` ist **kein** reiner Lesepfad. Ein Mitarbeiter (oder ein Profil ohne Vollrecht) liest seine Part über `app_state_eigen_lesen` und **schreibt** sie über `app_state_eigen_schreiben`. Betroffen sind die D6-Schlüssel `state:msgs`, `state:anwesen`, `state:psaq` und `state:zeitbefunde` (EIGEN_SCHLUESSEL). Ein Schlüssel, den dieses Konto „en part“ gelesen hat (`window.storage.alsTeilGelesen(key)`), geht **nie** durch die Tür. Er bleibt bei AUS und bei EIN auf dem Eigen-Weg (`d6Anmelden.js`, Review R14). Bank: `d6-ma-eigen-pglite`, MA-Konto unter RLS, AUS und EIN, 0 Fehler.
+- `src/lib/duplikationSchreiben.js` schreibt keinen D6-Schlüssel.
 - `src/lib/dokument/loeschGeste.js` schreibt keinen D6-Schlüssel.
 
 Die Grep-Bank `d6-schreibstellen` prüft zwei Dinge:

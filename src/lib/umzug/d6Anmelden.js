@@ -2,8 +2,8 @@
 //  K1-UMZUG-D6 (U6, 31.10.2026) — DIE ANMELDUNG DER D6-DOMÄNEN AM KERN
 //  (066f9191b, lib/schreibZeile.js + storage.js zeilenTuerSetzen).
 //
-//  Seiteneffekt beim Import (main.jsx) : 14 Domänen über
-//  zeilenDomaeneAnmelden (generische Tür kv_zeilen_setzen), plan:index über
+//  Seiteneffekt beim Import (main.jsx) : 14 Domänen an der generischen Tür
+//  kv_zeilen_setzen (KERN zeileSchreiben, zeilenTuerSetzen), plan:index über
 //  seine eigene Tür plan_index_setzen (Liste von Texten, keine Form des
 //  KERNS ; Muster : eventlog in U1). Danach gilt NUR bei
 //  read_from["schreib_zeile.<domaene>"] = "ein" (Standard AUS) : jede
@@ -11,16 +11,20 @@
 //  (spiegelSchreiben), Kaskade, Backup/Reset, Demo, Nachsenden der Schlange —
 //  schreibt die Zeile, nicht den Blob. Schalter AUS : nichts ändert sich.
 // ============================================================
-import { zeilenDomaeneAnmelden, zeileSchreibenAn, zeileSchreiben, netzFehler } from "../schreibZeile.js";
+import { zeileSchreibenAn, zeileSchreiben, netzFehler } from "../schreibZeile.js";
 import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET } from "../storage.js";
 import { D6_ZIELE, planIndexAenderung } from "./d6Ziele.js";
 
-const reVon = (key) => new RegExp("^" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$");
-
-for (const [key, z] of Object.entries(D6_ZIELE)) {
-  if (!z.form) continue;
-  zeilenDomaeneAnmelden({ domaene: z.domaene, re: reVon(key), teile: [{ teil: "", pfad: null, form: z.form }] });
-}
+// Ein Schlüssel, den DIESES Konto « en part » gelesen hat (Mitarbeiter :
+// state:msgs, state:anwesen, state:psaq, state:zeitbefunde — lib/kvEigen.js
+// EIGEN_SCHLUESSEL), geht NIE durch die Tür : er schreibt über
+// app_state_eigen_schreiben, wie heute (Review R14 #43 6542491639 ; Muster D5,
+// lib/umzug/d5Zeilen.js). Die Tür würde die ganze Zeile mit den Rechten des
+// MA sperren (RLS : unsichtbar → 42501), nichts würde geschrieben.
+export const alsTeilGelesen = (key) => {
+  try { const st = typeof window !== "undefined" && window.storage; return !!(st && typeof st.alsTeilGelesen === "function" && st.alsTeilGelesen(key)); }
+  catch { return false; }
+};
 
 // state:zeitbefunde steht unter der Listen-Wache (trg_19, 20261030290000) : ein
 // Entfernen gilt dort nur, wenn die Lösch-Geste es ANKÜNDIGT
@@ -35,14 +39,18 @@ export function entferntEintraege(basis, wert) {
   if (!wert || typeof wert !== "object" || Array.isArray(wert)) return true;
   return Object.keys(basis).some((k) => !Object.prototype.hasOwnProperty.call(wert, k));
 }
-for (const key of D6_LISTEN_WACHE) {
-  const z = D6_ZIELE[key];
+
+// Die 14 Domänen der generischen Tür (kv_zeilen_setzen) : wie zeilenDomaeneAnmelden,
+// plus die Wache « en part » und die Listen-Wache.
+for (const [key, z] of Object.entries(D6_ZIELE)) {
+  if (!z.form) continue;
   const spec = { domaene: z.domaene, teile: [{ teil: "", pfad: null, form: z.form }] };
+  const wache = D6_LISTEN_WACHE.includes(key);
   zeilenTuerSetzen({
     domaene: z.domaene,
-    passt: (k) => String(k || "") === key,
+    passt: (k) => String(k || "") === key && !alsTeilGelesen(k),
     an: () => zeileSchreibenAn(z.domaene),
-    schreiben: (k, wert, basis) => (entferntEintraege(basis, wert) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec)),
+    schreiben: (k, wert, basis) => (wache && entferntEintraege(basis, wert) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec)),
   });
 }
 
@@ -101,7 +109,7 @@ export async function planIndexNachsenden(key, json) {
 function anmelden() {
   const tuer = {
     domaene: "plan_index",
-    passt: (key) => String(key || "") === "plan:index",
+    passt: (key) => String(key || "") === "plan:index" && !alsTeilGelesen(key),
     an: () => zeileSchreibenAn("plan_index"),
     schreiben: planIndexSchreiben,
   };
