@@ -16,11 +16,14 @@
 //      (ZEILE_BLOB) — das Entfernen hat seine Geste und seine Wache ;
 //    · dieselbe Zeile inzwischen geändert : Kollision (`k.kollision`,
 //      `k.zeilenKonflikt`), NICHTS wird überschrieben ;
-//    · Netz weg : die Schlange wie heute (ZEILE_WARTET).
+//    · Netz weg : die Schlange des Kerns mit ihrer Basis (ZEILE_WARTET,
+//      Nachsenden als Zeilen) bzw. bei `netz: "blob"` der heutige Weg ;
+//    · von einem Auslöser umgeschriebene Einträge (`umgeschrieben`) werden
+//      in den geschriebenen Wert eingesetzt : die Basis ist der gespeicherte Text.
 //  Ein Fall je Domäne, angemeldet in der Datei der Domäne.
 // ============================================================
 import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET } from "./storage.js";
-import { zeileSchreibenAn, netzFehler } from "./schreibZeile.js";
+import { zeileSchreibenAn, netzFehler, tuerFehlt } from "./schreibZeile.js";
 
 const istObjekt = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
 
@@ -57,31 +60,62 @@ export function listenAenderungen(basis, wert, { idFeld = "id", pfad = null } = 
   return { aenderungen };
 }
 
-/** Meldet die Listen-Tür einer Domäne am Kern an. */
-export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = null }) {
+/** Die von einem Auslöser (MA-Wache) umgeschriebenen Einträge an ihre Stelle im
+ *  geschriebenen Wert : der Kern merkt danach GENAU diesen Wert als Basis
+ *  (Deploy-Review Befund 5) — und das Gerät zeigt, was gespeichert ist. */
+function umgeschriebenEinsetzen(wert, umgeschrieben, { idFeld, pfad }) {
+  if (!Array.isArray(umgeschrieben) || !umgeschrieben.length) return;
+  const liste = pfad ? wert && wert[pfad] : wert;
+  if (!Array.isArray(liste)) return;
+  for (const u of umgeschrieben) {
+    let d; try { d = JSON.parse(u.text); } catch { continue; }
+    const i = liste.findIndex((e) => istObjekt(e) && e[idFeld] === u.id);
+    if (i >= 0) liste[i] = d;
+  }
+}
+
+/** Meldet die Listen-Tür einer Domäne am Kern an. `netz: "blob"` : bei
+ *  Netzausfall der heutige Weg (Schlange mit seiner Fiche-Basis, dokumente) ;
+ *  sonst wartet der Wert in der Schlange des Kerns MIT seiner Basis
+ *  (KERN v2 D5 e) und geht beim Nachsenden als Zeilen durch die Tür. */
+export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = null, netz = "warten" }) {
+  const senden = async (key, wert, basis) => {
+    const plan = listenAenderungen(basis, wert, { idFeld, pfad });
+    if (!plan) return ZEILE_BLOB;
+    const { supabase } = await import("../supabase.js");
+    const offline = netz === "blob" ? ZEILE_BLOB : ZEILE_WARTET;
+    let antwort;
+    try { antwort = await supabase.rpc(rpc, { p_key: key, p_aenderungen: plan.aenderungen }); }
+    catch (e) { if (netzFehler(e)) return offline; if (tuerFehlt(e)) return ZEILE_BLOB; throw e; }
+    const { data, error } = antwort || {};
+    if (error) {
+      if (netzFehler(error)) return offline;
+      if (tuerFehlt(error)) return ZEILE_BLOB;   // Tür noch nicht eingespielt (KERN v2 ⑧)
+      throw Object.assign(new Error(rpc + " : " + (error.message || error.code)), { cause: error, code: error.code });
+    }
+    if (data && data.ok) {
+      umgeschriebenEinsetzen(wert, data.umgeschrieben, { idFeld, pfad });
+      return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true };
+    }
+    if (data && data.grund === "aus") return ZEILE_BLOB;
+    const k = new Error(`Kollision: ${key} — Eintrag ${(data && data.id) || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);
+    k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "" };
+    throw k;
+  };
   zeilenTuerSetzen({
     domaene,
     passt: (key) => !String(key || "").startsWith("demo:") && re.test(String(key || "")),
     an: () => zeileSchreibenAn(domaene),
-    async schreiben(key, wert, basis) {
+    async schreiben(key, wert, basis, ent) {
       if (basis === undefined) return ZEILE_BLOB;
-      const plan = listenAenderungen(basis, wert, { idFeld, pfad });
-      if (!plan) return ZEILE_BLOB;
-      const { supabase } = await import("../supabase.js");
-      let antwort;
-      try { antwort = await supabase.rpc(rpc, { p_key: key, p_aenderungen: plan.aenderungen }); }
-      catch (e) { if (netzFehler(e)) return ZEILE_WARTET; throw e; }
-      const { data, error } = antwort || {};
-      if (error) {
-        if (netzFehler(error)) return ZEILE_WARTET;
-        if (error.code === "PGRST202" || error.code === "42883") return ZEILE_BLOB;   // Tür noch nicht eingespielt
-        throw Object.assign(new Error(rpc + " : " + (error.message || error.code)), { cause: error, code: error.code });
-      }
-      if (data && data.ok) return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true };
-      if (data && data.grund === "aus") return ZEILE_BLOB;
-      const k = new Error(`Kollision: ${key} — Eintrag ${(data && data.id) || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);
-      k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "" };
-      throw k;
+      if (ent && Array.isArray(ent.ids) && ent.ids.length) return ZEILE_BLOB;   // angekündigtes Entfernen : seine Geste, seine Wache (der Kern gibt die Ankündigung zurück)
+      return senden(key, wert, basis);
+    },
+    async nachsenden(key, json, eintrag) {
+      if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;   // ohne Basis (Schlange von vor der Tür) : der heutige Weg
+      let wert, basis;
+      try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
+      return senden(key, wert, basis);
     },
   });
 }

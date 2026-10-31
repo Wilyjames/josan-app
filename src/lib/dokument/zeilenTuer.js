@@ -6,4 +6,5 @@
 // damit durch dieselbe Tür.
 import { listenTuerAnmelden } from "../zeilenListeTuer.js";
 
-listenTuerAnmelden({ domaene: "dokumente", re: /^state:dokumente$/, rpc: "dokumente_zeilen_setzen" });
+// netz "blob" : bei Netzausfall die Schlange von heute MIT ihrer Fiche-Basis (dokumenteNachspielen, Fiche für Fiche) — Deploy-Review Befund 4
+listenTuerAnmelden({ domaene: "dokumente", re: /^state:dokumente$/, rpc: "dokumente_zeilen_setzen", netz: "blob" });

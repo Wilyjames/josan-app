@@ -94,4 +94,23 @@ describe("U2 · akten · zwei Geräte, eine Zeile je Akte", () => {
     await S.sSet(KEY, reg(r2.eintraege[0], akte(2, { kunde: "C" }))).then(() => null, (x) => x);
     expect(ganz(KEY).some((p) => p.status >= 400) || G.protokoll.some((p) => p.tabelle === "app_state" && p.op === "select"), "heute : CAS der ganzen Zeile, Konflikt gesehen").toBe(true);
   });
+
+  it("(f) Befund 4 / KERN v2 : Netz weg an der Tür → die Schlange mit Basis ; Nachsenden geht als Zeilen, B bleibt, kein ganzer Wert", async () => {
+    const r = await start(KEY, "akten", true, reg(akte(1), akte(2)));
+    const m = await import("../../supabase.js");
+    const echt = m.supabase.rpc;
+    m.supabase.rpc = () => Promise.reject(new TypeError("Failed to fetch"));
+    let e;
+    try { e = await S.sSet(KEY, reg(r.eintraege[0], akte(2, { kunde: "A offline" }))).then(() => null, (x) => x); } finally { m.supabase.rpc = echt; }
+    expect(nachweis(e)).toBeNull();
+    expect(S.ausstehendeSchreibungen().map((k) => k.key || k)).toContain(KEY);
+    await bSchreibt(KEY, reg(akte(1, { kunde: "B" }), akte(2)));
+    G.protokoll.length = 0;
+    await S.ausstandSenden();
+    expect(S.ausstehendeSchreibungen().map((k) => k.key || k), "nachgesendet").not.toContain(KEY);
+    expect(G.protokoll.filter((p) => p.rpc === "akten_zeilen_setzen").map((p) => p.status)).toEqual([200]);
+    expect(ganz(KEY)).toEqual([]);
+    expect((await zeile(KEY)).wert).toEqual(reg(akte(1, { kunde: "B" }), akte(2, { kunde: "A offline" })));
+    await paritaet();
+  });
 });

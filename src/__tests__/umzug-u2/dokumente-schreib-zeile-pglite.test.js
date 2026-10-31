@@ -185,4 +185,82 @@ describe("U2 · dokumente · zwei Geräte, eine Zeile je Fiche", () => {
     const e = await S.sSet(KEY, setze(l2, n2), { dok: n2 }).then(() => null, (x) => x);
     expect(e && e.kollision, nachweis(e)).toBe(true);
   });
+
+  // ---------- Deploy-Review zu 463a148bb ----------
+  const netz = async (aus) => {
+    const m = await import("../../supabase.js");
+    if (aus) { m.supabase.__rpc = m.supabase.rpc; m.supabase.rpc = () => Promise.reject(new TypeError("Failed to fetch")); }
+    else if (m.supabase.__rpc) { m.supabase.rpc = m.supabase.__rpc; delete m.supabase.__rpc; }
+  };
+
+  it("(f) Befund 4 : Netz weg an der Tür → die Schlange von heute MIT Fiche-Basis ; Nachsenden : beide bleiben, 0 Kollision", async () => {
+    const liste = await start(true);
+    const neu = dok(3, { zustand: "unterschrieben" });
+    await netz(true);
+    let e;
+    try { e = await S.sSet(KEY, setze(liste, neu), { dok: neu }).then(() => null, (x) => x); } finally { await netz(false); }
+    expect(S.ausstehendeSchreibungen().map((k) => k.key || k), "die Geste wartet in der Schlange" + (e ? " · " + nachweis(e) : "")).toContain(KEY);
+    const fremd = dok(1, { zustand: "abgelehnt" });
+    await bSchreibt(fremd);
+    G.protokoll.length = 0;
+    await S.ausstandSenden();
+    expect(S.ausstehendeSchreibungen().map((k) => k.key || k), "nachgesendet, nicht geparkt").not.toContain(KEY);
+    expect((await zeile()).liste).toEqual([fremd, dok(2), neu]);
+    expect(ganz(), "kein ganzer KV-Wert beim Nachsenden").toEqual([]);
+  });
+
+  it("(g) Befund 5 : eine Wache schreibt die Fiche um → die Basis ist der GESPEICHERTE Text, die nächste Änderung kollidiert nicht", async () => {
+    await admin(`create or replace function public.u2_bank_wache() returns trigger language plpgsql as $f$
+      begin
+        if new.key = 'state:dokumente' then
+          new.value := (select coalesce(jsonb_agg(case when e ->> 'id' = 'dok-3' then jsonb_set(e, '{stempel}', '"wache"') else e end order by o), '[]'::jsonb)::text
+                          from jsonb_array_elements(new.value::jsonb) with ordinality t(e, o));
+        end if;
+        return new;
+      end $f$;
+      create trigger trg_00_u2_bank_wache before update on public.app_state for each row execute function public.u2_bank_wache();`);
+    try {
+      const liste = await start(true);
+      const n1 = dok(3, { zustand: "unterschrieben" });
+      const l1 = setze(liste, n1);
+      expect(nachweis(await S.sSet(KEY, l1).then(() => null, (x) => x))).toBeNull();
+      expect((await zeile()).liste.find((d) => d.id === "dok-3").stempel, "die Wache hat umgeschrieben").toBe("wache");
+      expect(l1.find((d) => d.id === "dok-3").stempel, "der geschriebene Wert trägt den gespeicherten Text").toBe("wache");
+      // die nächste Geste, ohne Neulesen, auf dem eigenen Wert
+      const n2 = { ...l1.find((d) => d.id === "dok-3"), zustand: "gesendet" };
+      const e = await S.sSet(KEY, setze(l1, n2)).then(() => null, (x) => x);
+      expect(nachweis(e), "keine falsche Kollision").toBeNull();
+      expect((await zeile()).liste.find((d) => d.id === "dok-3").zustand).toBe("gesendet");
+    } finally {
+      await admin("drop trigger if exists trg_00_u2_bank_wache on public.app_state; drop function if exists public.u2_bank_wache()");
+    }
+  });
+
+  it("(h) Befund 1 : 1,2 MB / 186 Fiches, Kaskade über 40 Fiches → EIN Update, Latenz in der Größenordnung der ganzen Schreibung", async () => {
+    const gross = (i, extra = {}) => dok(i, { felder: { a: { wert: "w" + i }, text: { wert: "x".repeat(6300) } }, ...extra });
+    const basis = Array.from({ length: 186 }, (_, i) => gross(i + 1));
+    expect(JSON.stringify(basis).length).toBeGreaterThan(1.15e6);
+    // heute (AUS) : dieselbe Kaskade als ganze Schreibung
+    let l = await start(false, basis);
+    const kaskade = (liste) => liste.map((d, i) => (i < 40 ? { ...d, zustand: "abgelehnt" } : d));
+    let t0 = Date.now();
+    await S.sSet(KEY, kaskade(l));
+    const msHeute = Date.now() - t0;
+    // EIN : B schreibt Fiche 100, A die Kaskade über 40 Fiches durch die Tür
+    l = await start(true, basis);
+    await bSchreibt(gross(100, { zustand: "gesendet" }));
+    const v0 = (await zeile()).v;
+    G.protokoll.length = 0;
+    t0 = Date.now();
+    const e = await S.sSet(KEY, kaskade(l)).then(() => null, (x) => x);
+    const msTuer = Date.now() - t0;
+    expect(nachweis(e), "0 Kollision").toBeNull();
+    const z = await zeile();
+    expect(z.v, "EIN Update für 40 Fiches (vorher +40)").toBe(v0 + 1);
+    expect(z.liste.filter((d) => d.zustand === "abgelehnt")).toHaveLength(40);
+    expect(z.liste.find((d) => d.id === "dok-100").zustand, "die Fiche von B bleibt").toBe("gesendet");
+    globalThis.process.stderr.write(`[U2-BANK] (h) 186 Fiches ${(JSON.stringify(basis).length / 1e6).toFixed(2)} MB : heute ${msHeute} ms, Tür ${msTuer} ms\n`);
+    expect(msTuer, `Tür ${msTuer} ms gegen heute ${msHeute} ms`).toBeLessThan(Math.max(3 * msHeute, 4000));
+    await paritaet();
+  }, 120000);
 });
