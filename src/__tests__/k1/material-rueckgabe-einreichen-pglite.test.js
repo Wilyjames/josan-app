@@ -205,7 +205,7 @@ for (const MODUS of ["tables", "kv"]) describe(`K1-MATERIAL-FIX Teil A · jede M
     expect(s.rueckgaben.filter((x) => x.id === R_PARK.id).map((x) => x.status)).toEqual(["pruefung"]);
     expect(pruefListe(s).map((x) => x.id)).toEqual(expect.arrayContaining([R_PARK.id, neuId]));
     // zweites Öffnen, auch wenn das Gerät nichts mehr weiß (localStorage der Tür geleert)
-    B.ls.delete("material:rueckgaben:gesendet");
+    B.ls.delete(B.T.kontoSchluessel(B.T.GESENDET_BASIS));   // K1-BAU-MAT3 (L2) : der Merker liegt jetzt je Konto
     B.T._nachholenFuerBank();
     const r2 = await B.T.rueckgabenNachholenBeimOeffnen({ an: true });
     await ruhe();
