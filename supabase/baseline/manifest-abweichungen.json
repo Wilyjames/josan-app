@@ -2701,6 +2701,12 @@
     "20261031124001": [
       "funktion:dokument_kette_archiv(p_key text, p_wurzel text, p_schon jsonb)",
       "koerper:dokument_kette_archiv(p_key text, p_wurzel text, p_schon jsonb)"
+    ],
+    "20261031123600": [
+      "koerper:glocke_senden(p_liste jsonb)"
+    ],
+    "20261031123601": [
+      "koerper:zuweisung_benachrichtigen()"
     ]
   }
 }
