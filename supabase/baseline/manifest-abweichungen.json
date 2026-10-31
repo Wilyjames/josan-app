@@ -2855,6 +2855,29 @@
       "spalte:app_state_c15_schalter.tuer",
       "tabelle:app_state_c15_schalter",
       "trigger:app_state.trg_17_c15_e21_entscheiden"
+    ],
+    "20261031160700": [
+      "constraint:app_state_c15_schalter.app_state_c15_schalter_pkey",
+      "constraint:app_state_c15_schalter.app_state_c15_schalter_tuer_check",
+      "funktion:c15_e22_14_zu()",
+      "funktion:c15_tuer_zu(p_tuer text)",
+      "index:app_state_c15_schalter_pkey",
+      "koerper:betriebsdaten_zaehlen()",
+      "koerper:c15_e22_14_zu()",
+      "koerper:c15_tuer_zu(p_tuer text)",
+      "policy:ansicht_rechte.c15_e22_14_nur_dispo",
+      "policy:anzeige_standard.c15_e22_14_nur_dispo",
+      "policy:plan_spalten_rechte.c15_e22_14_nur_dispo",
+      "policy:profilbilder.c15_e22_14_nur_dispo",
+      "policy:statistik_wirtschaftsregeln.c15_e22_14_nur_dispo",
+      "policy:verlauf_domaene_recht.c15_e22_14_nur_dispo",
+      "recht:app_state_c15_schalter anon",
+      "recht:app_state_c15_schalter authenticated",
+      "recht:app_state_c15_schalter service_role",
+      "spalte:app_state_c15_schalter.notiz",
+      "spalte:app_state_c15_schalter.scharf",
+      "spalte:app_state_c15_schalter.tuer",
+      "tabelle:app_state_c15_schalter"
     ]
   }
 }
