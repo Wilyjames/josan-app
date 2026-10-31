@@ -582,7 +582,10 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
     const garde = pad.slice(pad.indexOf("export function padImBlick("));
     expect(garde).toMatch(/addEventListener\("touchstart", beruehrt, \{ capture: true, passive: true \}\)/);
     expect(garde).toMatch(/pad\.addEventListener\("pointerdown"/);
-    expect(garde).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    //  Ce qui rend le `pointerup` GLOBAL inoffensif : rien sans trait commence dans le champ.
+    expect(garde).toMatch(/if \(!zeichnet\) return;/);
+    expect(garde).toMatch(/closest\("\.signatur-wrap"\)/);
+    expect(pad, "tout le fichier, pas seulement la garde").not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
     const geo = readFileSync(join(SRC, "lib", "geo.js"), "utf8");
     const geste = geo.slice(geo.indexOf("export function geoCacheGeste("), geo.indexOf("return l.length; }", geo.indexOf("export function geoCacheGeste(")));
     expect(geste).toMatch(/ev\.isTrusted === false/);
