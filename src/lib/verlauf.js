@@ -1553,7 +1553,7 @@ async function kvMitTabelle(kvLesen, tabelleLesenP) {
 //  (trg_u1_eventlog_kv_satz, 20261031161400) — nichts wird gelöscht, nichts
 //  geht verloren, die Tabelle ist die Quelle. Netz weg : die Schlange.
 // ============================================================
-const eventlogSchluessel = (k) => { const s = String(k || ""); return s === EVENTLOG_KEY || s.startsWith("state:eventlog_"); };
+const eventlogSchluessel = (k) => { const s = String(k || ""); return s === EVENTLOG_KEY || s.startsWith(EVENTLOG_KEY + "_"); };   // FEHLER 120 : kein Schlüssel-Literal — scripts/echtzeit-karte.mjs hielt dieses Schreib-Prädikat für eine Lesung (state:eventlog_* → 40 Wurzeln, P04)
 // v2 (Deploy-Review ⑤) : ce que la porte refuserait (verlauf_anhaengen) est SAUTÉ et COMPTÉ, jamais
 // le lot entier ; une entrée plus vieille que 34 jours (restauration, sauvegarde) part MARQUÉE
 // `wiederhergestellt` (le serveur garde son ts d'origine dans la copie) ; ce qui n'est pas une liste
