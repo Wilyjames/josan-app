@@ -63,7 +63,7 @@ export function sichtBand(doc, win, { kopf = ".mahead,.mainbar", fuss = ".tabbar
 /** Amène le champ du trait et le bouton « Unterschrift speichern » du bloc
  *  `pad` dans la bande libre. Rend le décalage appliqué (0 : rien bougé). */
 export function padInSicht(pad, win = typeof window !== "undefined" ? window : null) {
-  if (!pad || !win || typeof pad.querySelector !== "function") return 0;
+  if (!pad || !win || typeof pad.querySelector !== "function" || (typeof win.getComputedStyle === "function" && win.getComputedStyle(pad).position === "fixed")) return 0; // B-04 v2 : quer ist das Pad eine fixierte Vollbild-Ansicht, da gibt es nichts zu scrollen
   const teile = [pad.querySelector(".signatur-wrap"), pad.querySelector(".dka-pad-akt")].filter(SICHTBAR);
   if (!teile.length) {
     if (typeof pad.scrollIntoView === "function") pad.scrollIntoView({ block: "center" });
