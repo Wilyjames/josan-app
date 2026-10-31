@@ -136,7 +136,7 @@ export function eingabePruefen(e, { sd = null, geschlossen = [] } = {}) {
     if (!(w >= 0 && w <= 100) || nachkomma(e.wert) > 2) f.push("Satz: 0 bis 100 €, höchstens 2 Nachkommastellen");
     if (e.schwelle != null && e.schwelle !== "") { const s = zahl(e.schwelle); if (!(s > 0 && s <= 24) || nachkomma(e.schwelle) > 2) f.push("Schwelle: mehr als 0 bis 24 h"); }
   } else if (art && e.einheit === EINHEIT_EUR) {   // K1-LOHN-ZUSCHLAG : € pro Stunde
-    if (!(w >= 0 && w <= EUR_PRO_STUNDE_MAX) || nachkomma(e.wert) > 2) f.push(`Satz: 0 bis ${EUR_PRO_STUNDE_MAX} € pro Stunde, höchstens 2 Nachkommastellen`);
+    if (!(w >= 0 && w <= EUR_PRO_STUNDE_MAX) || nachkomma(e.wert) > 2) f.push(`Satz: 0 bis ${euro(EUR_PRO_STUNDE_MAX)} pro Stunde, höchstens 2 Nachkommastellen`);
   } else if (art) {
     if (!(w >= 0 && w <= 300) || nachkomma(e.wert) > 1) f.push("Satz: 0 bis 300 %, höchstens 1 Nachkommastelle");
   }

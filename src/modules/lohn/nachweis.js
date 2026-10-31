@@ -28,7 +28,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // Anträge (saisis). La question « est-ce le même homme ? » passe désormais ici
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
-import { gleicherName } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
+import { gleicherName, euro } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
 import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu } from "../../lib/vertrag.js";
@@ -120,7 +120,7 @@ export const nachweisSaetze = (sd, datum = null) => {
  *  ne renomme rien, on délègue. `vmaRegel(sd)` sans date répond pour
  *  AUJOURD'HUI, comme avant ; le document, lui, demande le régime de SON mois
  *  (`vmaRegelAm(sd, monat)`, plus bas). */
-export const VMA_STANDARD = { satz: VMA_DEF.satz, abStunden: VMA_DEF.schwelle }; export const zuschlagSatzLabel = (x) => (x && x.eurProStunde != null ? `${Number(x.eurProStunde).toFixed(2).replace(".", ",")} €/h` : `${x ? x.prozent : ""}%`);   // K1-LOHN-ZUSCHLAG 30.10.2026 : l'étiquette du taux d'une ligne de Zuschlag — « 25% » ou « 3,00 €/h » (posé EN FIN DE LIGNE : ce fichier est cité par numéro de ligne)
+export const VMA_STANDARD = { satz: VMA_DEF.satz, abStunden: VMA_DEF.schwelle }; export const zuschlagSatzLabel = (x) => (x && x.eurProStunde != null ? `${euro(x.eurProStunde)}/h` : `${x ? x.prozent : ""}%`);   // K1-LOHN-ZUSCHLAG 30.10.2026 : l'étiquette du taux d'une ligne de Zuschlag — « 25% » ou « 3,00 €/h » (posé EN FIN DE LIGNE : ce fichier est cité par numéro de ligne)
 export const vmaRegel = (sd, datum = null) => vmaRegelAm(sd, datum);
 
 const H = (min) => Math.round((min / 60) * 100) / 100; // minutes → heures (2 déc.)

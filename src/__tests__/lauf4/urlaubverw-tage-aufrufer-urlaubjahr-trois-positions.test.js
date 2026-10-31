@@ -138,14 +138,16 @@ describe("Nachlauf FEHLER 53 · l'appel de urlaubJahrUebernehmen", () => {
 
   it("un homme que le monde NE porte pas : un « monde » nommé, et aucun compte écrit", async () => {
     await monde();
-    const e = eingabeDuGeste("Nadia Schäfer");
+    // 31.10.2026 · K1-TRAIN-5 (r363.5) — l'exemple change, pas la clause, comme K1-M16-BAU l'a fait
+    //  pour la sœur f53 (5d8bf1037) : « Nadia Schäfer » est un homme du monde depuis M16 (fb2c97120).
+    const e = eingabeDuGeste("Niemand Unbekannt (M99)");
     const built = await alsSitzung(akteur, () => argumenteBauen(TOR, e, { ...ctx, geste: { ...ctx.geste, eingabe: e } }));
-    expect(String(built.monde || "")).toMatch(/aucun Mitarbeiter « Nadia Schäfer » dans le monde/);
+    expect(String(built.monde || "")).toMatch(/aucun Mitarbeiter « Niemand Unbekannt \(M99\) » dans le monde/);
     expect(built.args ?? null).toBe(null);
-    // Rien sous une clef inventée : ni le nom, ni « m16 ».
+    // Rien sous une clef inventée : ni le nom, ni « m99 ».
     const u = await verwaltungRepository.uebersicht();
-    expect(Object.keys(u.urlaubKonto || {})).not.toContain("Nadia Schäfer");
-    expect(Object.keys(u.urlaubKonto || {})).not.toContain("m16");
+    expect(Object.keys(u.urlaubKonto || {})).not.toContain("Niemand Unbekannt (M99)");
+    expect(Object.keys(u.urlaubKonto || {})).not.toContain("m99");
   });
 
   // LES SIX AUTRES GESTES NE DOIVENT RIEN PERDRE, et c'est la question la plus
