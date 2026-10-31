@@ -44,7 +44,7 @@ export function Ordnungsleiste({ nav, baustellen = [], status = null, typ = null
   const f = nav.filter || {};
   return (
     <div className="no-print" data-ordnung="leiste" style={{ ...LEISTE, flexDirection: nav.schmal ? "column" : "row", alignItems: nav.schmal ? "stretch" : "center" }}>
-      <div className="wm-head" style={{ margin: 0, flexWrap: "wrap" }}>
+      <div className="wm-head" style={{ margin: 0, flexWrap: "wrap", borderBottom: 0, paddingBottom: 0 }}>
         <KwSchalter nav={nav} onKw={onKw} heuteText="Diese KW" />
       </div>
       <div style={{ minWidth: nav.schmal ? 0 : 240, flex: nav.schmal ? "1 1 auto" : "0 1 280px" }} data-ordnung="baustelle">

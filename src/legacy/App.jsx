@@ -719,7 +719,7 @@ const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonst
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
 const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaege.jsx"));
 // 12.09.2026, décision ⑬ — « Mein Buch » : le livre d'un homme, tiré par lui-même.
-const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));
+const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));const MaterialAusgabeRueckgabe=faul(()=>import("../modules/material/components/MaterialAusgabeRueckgabe.jsx")); /* K1-AUSGABE-RUECKGABE 31.10 : an diese Zeile geklebt, App.jsx bleibt zeilenneutral */
 const MaterialLage=faul(()=>import("../modules/material/components/MaterialLage.jsx"));
 // 30.09.2026 · F1 (update 12, clause 219) — « Material-Lage mit Verbrauch » :
 // le plan contre le geste, une ligne par article, et la seule colonne qui
@@ -15610,7 +15610,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
     return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?" "+dateLabel(dd):"");}).join(" · ");};
   const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
-  return(<div>
+  return(<div><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
     <div className="plan-toolbar no-print">
       <div className="seg2 mat-reiter">
         <button className={seg==="woche"?"on":""} data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
@@ -15627,7 +15627,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
         {/* Konzept Optimierung 08.08 §6 : l'état RÉEL, la réutilisation et
             ce que le matériel coûte pour rien. */}
         <button className={seg==="lage"?"on":""} onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button><button className={seg==="abgleich"?"on":""} data-anker="mat-volet-abgleich" onClick={()=>setSeg("abgleich")}>⚖️ {tt("Lager-Abgleich")}</button></div>
-      {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}
+      {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}<button type="button" className={"chip-pick"+(seg==="ar"?" on":"")} aria-pressed={seg==="ar"} data-anker="mat-volet-ausgabe-rueckgabe" onClick={()=>setSeg(seg==="ar"?"woche":"ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>{/* K1-AUSGABE-RUECKGABE 31.10 : NEUE Ansicht neben den Reitern (die sieben Reiter bleiben unverändert), Standard bleibt « Woche » */}
     </div>
     {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
         annulant qu'on doit apprendre ce que ça déclenche, pas en allant
@@ -15637,7 +15637,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       <button className="linkbtn no-print" style={{marginLeft:8}}
         onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
     </div>}
-    {seg==="abgleich"&&<LagerAbgleich mat={mat} weeks={data.weeks} updateWeek={updateWeek} kannSchreiben={kannMaterial} now={heute} toast={toast}/>}{seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
+    {seg==="abgleich"&&<LagerAbgleich mat={mat} weeks={data.weeks} updateWeek={updateWeek} kannSchreiben={kannMaterial} now={heute} toast={toast}/>}{seg==="ar"&&<MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week}/>}{seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
       <b>{tt("Materialprüfung vor Einsatz erforderlich")}</b><small>{tt("Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.")}</small></div></div>
       {/* 08.10.2026 · Wortlaut 457 : « Rien dans l app ne doit etre long a caise des donnés ». Une ligne par
           matériel (le nom, ce qui manque), le détail au dépli ; la liste défile dans sa borne
