@@ -127,7 +127,7 @@ describe("② DATEV : gesperrt, solange die AZK-Kette lädt UND wenn sie nicht g
   });
   it("LohnBereich : der Export fragt die Sperre zuerst ; Knopf-Titel und Chip nennen den Grund ; zeilenneutral", () => {
     const S = lies("../components/LohnBereich.jsx");
-    expect(S.split("\n").length - 1).toBe(2784);
+    expect(S.split("\n").length - 1).toBe(2807);   // r363.5 (K1-TRAIN-5) : 2784 auf der Basis bf5bb4292 ; B-05 (649488cf0, 2807) kam im Zug davor. Zeilenneutral heißt : B-13-Folge fügt keine Zeile hinzu
     expect(S).toMatch(/const datev = async \(\) => \{ if \(azkSperre\) \{ toast && toast\(tt\(azkSperre\.text\)/);
     expect(S).toContain('azkSperre.art === "fehler" ? "err" : undefined); return; }');
     expect(S).toContain("const { fuer: azkAuszahlungFuer, sperre: azkSperre } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund });");
