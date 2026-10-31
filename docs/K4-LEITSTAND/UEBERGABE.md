@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **13:18Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **13:29Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -26,7 +26,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 | `session_01UVC4Sr8PVZyGGVX1ezpMbQ` | FEHLER-1s | Fehler-Einheit, Register `docs/montage` (`93 ok`), offen 89, 90, 92, 93; Vorgänger-Übergabe #43 6543718264 | gestartet 13:05Z | Übergabe nach ~60–75 min (~14:15Z) → Nachfolger „FEHLER-1t“ aus `prompts/fehler1s-prompt.txt` |
 | `session_01UVC4Sswj6tqdwtARHsTRmn` | K4-PRÜFER-63 | LN-Auflage DELTA `61862a719` (#36 6542741424); Anspruch vom Leitstand vorab gepostet (#36 6542749311) | R20 hat um 11:32Z schon GRÜN (#43 6542819610); P63 schließt kurz ab (Anweisung 11:35Z) | FERTIG → archivieren |
 
-**Geplante Runde:** 13:23Z (Erinnerung in der K4-Sitzung). Übergabe-Takt alle 10 min. Monitor-Skript: `prompts/mon.sh`.
+**Geplante Runde:** 13:55Z (Erinnerung in der K4-Sitzung). Übergabe-Takt alle 10 min. Monitor-Skript: `prompts/mon.sh`.
 
 ## Offen, was K4 zugesagt hat
 1. **Material-AR `4cd792378` (FEHLER 87) und Kraftstoff-AR `adea2b1dc` (FEHLER 86):** Prüfer ist **K1-PRÜFER-R20** (beide). K4 stellt keinen mehr.
@@ -40,7 +40,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 9. **Nicht K4:** FEHLER 89 (D8 `c8db2636e`, Besitzer Deploy D8, Prüfer R18); Unterkunft-DELTA `45dce32eb` → R24; MAT3 DELTA 2/2 `817257bc5` → Deploy.
 10. **FEHLER 88** (`feat/umzug-u6-zeiten`, Los D6 = Deploy): Besitzer fehlte; gehört Deploy.
 
-**Zug:** r363.5 FERTIG auf `6da8927e0` (#43 6543031129). K1-TRAIN-8 montiert `ext/train-r363.6`, Aufnahmeschluss 14:00Z (#36 6543065357). Kopf um 13:12Z `6ba1f7ad3` (40+ Merges). **FEHLER 93 ZU** @ `15f7a87f6` (#43 6543839140). Offen nur noch **89, 90, 92** (Besitzer/Prüfer bei K1 und Deploy, es fehlt die Montage). Bank-Lücke N1 zu 89 ist der einzige unbewachte Faden (FEHLER-1s, #43 6543828841). **FEHLER 88 ZU** @ `63a0b7e4a` (#43 6543482831), **FEHLER 91 ZU** @ `265a3850e` (#43 6543569631, GRÜN R32). FEHLER 90 + 92 (KERN): ein Fix `faa4c2e47`, aber **nicht montiert** wegen Konflikt in `src/lib/storage.js` (K1-TRAIN-8 #43 6543545321, liegt bei U1/U2/Koordinator). FEHLER 89 (D8): Konflikt in `main.jsx` (#43 6543579419). Zentrale Runbook-Zeile zur Parität fehlt noch bei U1 (#43 6543511425). **FEHLER 81–87 ZU** (FEHLER-1r, #43 6543212043 … 6543213018; F82 GRÜN R21 6543053954, F83 GRÜN R21 6543065901). Offen: F88 (D6, neuer Kopf `63a0b7e4a` mit KERN-Nachzug, R14 nimmt #36 6543153616, Urteil bis 13:30Z), F89 (D8, GRÜN mit bindender Merge-Auflage), F90 (KERN v2c, U1, R13, Delta-Frist 12:51Z).
+**Zug:** r363.5 FERTIG auf `6da8927e0` (#43 6543031129). K1-TRAIN-8 montiert `ext/train-r363.6`, Aufnahmeschluss 14:00Z (#36 6543065357). Kopf um 13:12Z `6ba1f7ad3` (40+ Merges). **FEHLER 93 ZU** @ `15f7a87f6` (#43 6543839140). Offen: **89** (D8, Merge mit T1; Probe berichtigt: `grep -c "lib/umzug"` = **3**, #43 6543981801), **90/92** (neuer Träger-Zweig, keine Frist heute, #43 6543928298), **94** (D8-Bankannahme `state:akten`, Deploy). U4 `f44400c9c` GRÜN R27 (#43 6543933798), K4 stellt dort keinen Prüfer. Bank-Lücke N1 zu 89 ist der einzige unbewachte Faden (FEHLER-1s, #43 6543828841). **FEHLER 88 ZU** @ `63a0b7e4a` (#43 6543482831), **FEHLER 91 ZU** @ `265a3850e` (#43 6543569631, GRÜN R32). FEHLER 90 + 92 (KERN): ein Fix `faa4c2e47`, aber **nicht montiert** wegen Konflikt in `src/lib/storage.js` (K1-TRAIN-8 #43 6543545321, liegt bei U1/U2/Koordinator). FEHLER 89 (D8): Konflikt in `main.jsx` (#43 6543579419). Zentrale Runbook-Zeile zur Parität fehlt noch bei U1 (#43 6543511425). **FEHLER 81–87 ZU** (FEHLER-1r, #43 6543212043 … 6543213018; F82 GRÜN R21 6543053954, F83 GRÜN R21 6543065901). Offen: F88 (D6, neuer Kopf `63a0b7e4a` mit KERN-Nachzug, R14 nimmt #36 6543153616, Urteil bis 13:30Z), F89 (D8, GRÜN mit bindender Merge-Auflage), F90 (KERN v2c, U1, R13, Delta-Frist 12:51Z).
 
 **FEHLER 91** (⑨ Erwähnung statt Definition): K4 hatte den Besitz genommen (#43 6543287975), aber K1-BAU-BANK6 lieferte gleichzeitig. K4 ist zurückgetreten, die K4-Bausitzung ist archiviert und hat nichts gepusht. Jetzt prüft K4 (P64).
 

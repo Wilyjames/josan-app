@@ -441,3 +441,5 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 13:07Z FEHLER-1r Schlussmeldung (Schlusszeile #43 6543727307, Register a373a2ac3, 93 ok, Hand-Lücken null). LEHRE: send_message an eine laufende Sitzung kam 52 min verspätet an (12:12 → 13:05). Eilige Berichtigungen zusätzlich auf #43 posten.
 - 13:15Z FEHLER-1s Übernahme #43 6543828841: F93 geht ZU; drei Zweige gewandert; N6 jetzt Auflage R26, N1 einziger unbewachter Faden (kein Fall vor Aufnahmeschluss). Kein K4-Auftrag. Zug 6ba1f7ad3.
 - 13:18Z F93 ZU @ 15f7a87f6 (#43 6543839140). Offen: 89, 90, 92 (alle bei K1/Deploy, Montage). Zug 6ba1f7ad3, Aufnahmeschluss 14:00Z.
+- 13:24:07Z AGENTEN-BERICHT #43. MAT3/U4 f44400c9c: R27 + Deploy-GRÜN (TAKT 13:19) → K4 stellt keinen. F94 offen (D8, Deploy). Monitor bs3hxr28b.
+- 13:29Z U4 f44400c9c GRÜN R27 (#43 6543933798). F90/92 neuer Träger-Zweig, keine Frist heute (#43 6543928298). T1-Probe berichtigt: grep -c = 3 (#43 6543981801). R35 ROT auf wip/k1-train-8.
