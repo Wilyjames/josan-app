@@ -151,6 +151,18 @@ export const WOCHENPLAN_CSS = `
     am Telefon ist die Zelle ohnehin höhen-offen (height:auto). */
  .wm ${WO} .wm-linien .wm-k1{flex-wrap:wrap;row-gap:var(--sp-1,4px)}
  .wm ${WO} .wm-linien .wm-k1 .wm-zeit{min-width:max-content;overflow:visible;text-overflow:clip}
+ /* Damit die zweite Zeile nichts verdrängt : die Karte gibt ihre feste Höhe
+    (height:100%) auf und streckt sich nur noch über die Zelle (align-items:
+    stretch). Die Mindesthöhe (min-height:var(--wm-karte-h)) bleibt
+    unangetastet : reicht der Platz, steht alles auf den Pixel wie bisher ; braucht die Karte mehr — die umgebrochene
+    Kopfzeile, eine vierte Person —, wächst die Zelle mit, statt den Namen
+    oder den Fuß abzuschneiden. Dazu gehört, dass die Mannschaft nicht mehr
+    gestaucht wird (flex:1 → flex:0 0 auto) : das ist genau ③ aus Phase 1
+    (« die Karte zeigt alle Personen ganz »), hier für die Ansicht « Woche ».
+    Nichts wird kleiner (R3). */
+ .wm ${WO} .wm-linien .wm-linie:not(.wm-linie-neu) .wm-zelle{height:auto;max-height:none;overflow:visible}
+ .wm ${WO} .wm-linien .wm-linie:not(.wm-linie-neu) .wm-card{height:auto;max-height:none}
+ .wm ${WO} .wm-linien .wm-linie:not(.wm-linie-neu) .wm-crew{flex:0 0 auto;max-height:none;overflow:visible}
 
  /* ② die Werkzeugleiste : « ＋ Schicht » und « ⋯ », der Rest im Blatt */
  .wm .wm-band-tun:not(.wm-blatt-offen){display:flex;flex-wrap:nowrap;gap:var(--sp-2,8px);width:100%}
