@@ -24,7 +24,7 @@ import { setActiveLang } from "../../i18n.js";
 import { unterkunftRepository } from "../../modules/unterkunft/repository.js";
 import { unterkunftZuordnen } from "../../lib/befehle.metier.js";
 import { hausKonfliktSatz, bettKonfliktSatz } from "../../modules/unterkunft/logic.js";
-import { ukBedarf, neueAnfragen, sammelZuweisen, sammelMeldungen } from "../../modules/unterkunft/ukBedarf.js";
+import { ukBedarf, neueAnfragen, haeuserInDerNaehe, sammelZuweisen, sammelMeldungen } from "../../modules/unterkunft/ukBedarf.js";
 import UnterkunftBedarf, { NeueAnfragen } from "../../modules/unterkunft/components/UnterkunftBedarf.jsx";
 import { UK_BEDARF_CSS } from "../../styles/unterkunft-bedarf.js";
 
@@ -51,7 +51,7 @@ const belegungen = async (id) => ((await unterkunftRepository.liste()).find((x) 
 describe("UKN2 ① · Sammel-Zuweisen : die Warnung der Tür erreicht den, der drückt", () => {
   it("4 Köpfe in ein Haus mit 2 Betten : alle geschrieben (Regel 15), Erfolg UND warn-Toast mit dem Satz", async () => {
     const u = await haus("P-UKN2-PENSION", 2);
-    const erg = await sammelZuweisen({ haus: { id: u.id, name: u.name, freiMin: 2 }, wahl: VIER, rufe: {},
+    const erg = await sammelZuweisen({ haus: { id: u.id, name: u.name, freiMin: 2 }, unterkunft: u, wahl: VIER, rufe: {},
       zuordnen: unterkunftZuordnen, akteur: AKTEUR, drole: "unterkunft", neuerRuf });
     expect(erg.gut, "Regel 15 : Warnung, nie Blockade — alle vier stehen drin").toBe(4);
     expect(await belegungen(u.id)).toHaveLength(4);
@@ -61,7 +61,7 @@ describe("UKN2 ① · Sammel-Zuweisen : die Warnung der Tür erreicht den, der d
     expect(m[0]).toEqual([`🏠 P-UKN2-PENSION: 4 zugewiesen ✓`, "ok"]);
     const warn = m.filter(([, typ]) => typ === "warn");
     expect(warn, "der Überbelegungs-Satz kommt als warn").toHaveLength(1);
-    expect(warn[0][0]).toBe("⚠ P-UKN2-PENSION: überbelegt · 4 zugewiesen, frei waren 2 (26.10.2026–30.10.2026) — 2 ohne Bett");
+    expect(warn[0][0]).toBe("⚠ P-UKN2-PENSION: überbelegt · 26.10.2026–30.10.2026: 4 Köpfe auf 2 Betten — 2 ohne Bett");
     expect(m.some(([, typ]) => typ === "err")).toBe(false);
   });
 
@@ -69,7 +69,7 @@ describe("UKN2 ① · Sammel-Zuweisen : die Warnung der Tür erreicht den, der d
     const ost = await haus("P-UKN2-HAUS-OST", 3);
     await unterkunftRepository.belegen(ost.id, { maId: "m3", name: "P-UKN2-CARLO", von: VON, bis: "2026-10-27", bett: "" }, AKTEUR);
     const u = await haus("P-UKN2-PENSION", 2);
-    const erg = await sammelZuweisen({ haus: { id: u.id, name: u.name, freiMin: 2 }, wahl: VIER, rufe: {},
+    const erg = await sammelZuweisen({ haus: { id: u.id, name: u.name, freiMin: 2 }, unterkunft: u, wahl: VIER, rufe: {},
       zuordnen: unterkunftZuordnen, akteur: AKTEUR, drole: "unterkunft", neuerRuf });
     expect(erg.gut).toBe(4);
     expect(erg.warnungen.map((w) => [w.name, w.art])).toEqual([["P-UKN2-CARLO", "haus"]]);
@@ -107,8 +107,57 @@ describe("UKN2 ① · Sammel-Zuweisen : die Warnung der Tür erreicht den, der d
     const src = quelle("src/modules/unterkunft/components/UnterkunftBedarf.jsx");
     const z = src.slice(src.indexOf("const zuweisen = async"), src.indexOf("const filter = ["));
     expect(z).toMatch(/await sammelZuweisen\(\{ haus, wahl, rufe: rufe\.current, zuordnen: unterkunftZuordnen,/);
+    expect(z, "das Haus VOR dem Geste, für die Nächte").toMatch(/unterkunft: unterkuenfte\.find\(\(u\) => u && u\.id === haus\.id\) \|\| null, zuordnungen \}\);/);
     expect(z).toMatch(/for \(const \[text, typ\] of sammelMeldungen\(haus, erg\)\) toast\(text, typ\);/);
     expect(z, "kein eigener Erfolgstoast neben den Meldungen").not.toMatch(/toast\(`/);
+  });
+});
+
+// ---------------- A1 (K1-PRÜFER-R19 #43 6542746581) : je Nacht, nicht je Gruppe ----------------
+//  Der Schirm reicht das Haus VOR dem Geste und `freiMin` (Zeitraum der Gruppe) ;
+//  gewarnt wird nur, wo in EINER Nacht « schon da » + « neu » > Betten.
+const wieSchirm = async (u, wahl, gruppe = [VON, BIS]) => {
+  const roh = (await unterkunftRepository.liste()).find((x) => x.id === u.id);
+  const [h] = haeuserInDerNaehe({ baustelle: "Hbf Speyer", von: gruppe[0], bis: gruppe[1], unterkuenfte: [roh] });
+  const erg = await sammelZuweisen({ haus: h, unterkunft: roh, zuordnungen: [], wahl, rufe: {},
+    zuordnen: unterkunftZuordnen, akteur: AKTEUR, drole: "unterkunft", neuerRuf });
+  return { h, erg, m: sammelMeldungen(h, erg) };
+};
+
+describe("UKN2 A1 · die Überbelegung wird je Nacht gerechnet", () => {
+  it("P1 : 1 Bett, A schläft 26.–27.10., B 29.–30.10. — getrennte Nächte, KEINE Warnung", async () => {
+    const u = await haus("P-UKN2-H1", 1);
+    const wahl = [{ ...VIER[0], von: VON, bis: "2026-10-27" }, { ...VIER[1], von: "2026-10-29", bis: BIS }];
+    const { h, erg, m } = await wieSchirm(u, wahl);
+    expect(h.freiMin).toBe(1);
+    expect(erg.gut).toBe(2);
+    expect(erg.ueber).toBe(0);
+    expect(m).toEqual([["🏠 P-UKN2-H1: 2 zugewiesen ✓", "ok"]]);
+  });
+
+  it("P2 : Haus nur am Fr voll, angekreuzt eine Person Mo–Di — dort ist ein Bett frei, KEINE Warnung", async () => {
+    const u = await haus("P-UKN2-H2", 1);
+    await unterkunftRepository.belegen(u.id, { maId: "mx", name: "P-UKN2-FREITAG", von: BIS, bis: BIS, bett: "" }, AKTEUR);
+    const { h, erg, m } = await wieSchirm(u, [{ ...VIER[0], von: VON, bis: "2026-10-27" }]);
+    expect(h.freiMin, "über die Gruppe Mo–Fr gerechnet ist 0 frei").toBe(0);
+    expect(erg.ueber).toBe(0);
+    expect(m.map(([, t]) => t)).toEqual(["ok"]);
+  });
+
+  it("echte Überbelegung bleibt Warnung, und der Satz nennt NUR die Nächte, in denen es nicht reicht", async () => {
+    const u = await haus("P-UKN2-H3", 2);
+    await unterkunftRepository.belegen(u.id, { maId: "mx", name: "P-UKN2-SCHON-DA", von: "2026-10-29", bis: BIS, bett: "" }, AKTEUR);
+    const { erg, m } = await wieSchirm(u, [VIER[0], VIER[1]]);
+    expect(erg.gut).toBe(2);
+    expect(erg.ueber).toBe(1);
+    expect(m.map(([, t]) => t)).toEqual(["ok", "warn"]);
+    expect(m[1][0]).toBe("⚠ P-UKN2-H3: überbelegt · 29.10.2026–30.10.2026: 3 Köpfe auf 2 Betten — 1 ohne Bett");
+  });
+
+  it("eine einzelne Nacht steht mit einem Datum, ein Bett im Singular", async () => {
+    const u = await haus("P-UKN2-H4", 1);
+    const { m } = await wieSchirm(u, [{ ...VIER[0], von: "2026-10-28", bis: "2026-10-28" }, { ...VIER[1], von: "2026-10-28", bis: "2026-10-28" }], ["2026-10-28", "2026-10-28"]);
+    expect(m[1]).toEqual(["⚠ P-UKN2-H4: überbelegt · 28.10.2026: 2 Köpfe auf 1 Bett — 1 ohne Bett", "warn"]);
   });
 });
 

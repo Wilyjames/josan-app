@@ -24,9 +24,9 @@
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
 import { adresseZerlegen, baustellenAdresse } from "../../lib/baustellen-adresse.js";
-import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel, zahlDe, datumDe } from "../gemeinsam/modulNavigation.js";
+import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel, zahlDe, datumDe, einheitFuer } from "../gemeinsam/modulNavigation.js";
 import { planImKw, kwTage } from "./kwBelegung.js";
-import { maHausStatus, maUnterkunftAm, koepfeAm, hausKonfliktSatz, bettKonfliktSatz } from "./logic.js";
+import { maHausStatus, maUnterkunftAm, koepfeAm, belegungAm, hausKonfliktSatz, bettKonfliktSatz } from "./logic.js";
 import { tt } from "../../i18n.js";
 
 export const BEDARF_STATUS = Object.freeze({
@@ -185,6 +185,14 @@ export function neueAnfragen({ ab, wochen = 4, ...rest } = {}) {
   return alle.sort((a, b) => a.baustelle.localeCompare(b.baustelle, "de") || a.kw.localeCompare(b.kw) || a.name.localeCompare(b.name, "de"));
 }
 
+/** Die Kalendertage von `von` bis `bis` (offen → nur `von`), höchstens 62. */
+function tageVonBis(von, bis) {
+  const out = []; if (!von) return out;
+  let t = von; const ende = bis || von;
+  while (t <= ende && out.length < 62) { out.push(t); const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 1); t = d.toISOString().slice(0, 10); }
+  return out;
+}
+
 /**
  * Die Häuser für eine Baustelle, sortiert nach Nähe, mit freien Betten im
  * Zeitraum. Ohne Koordinaten : dieselbe Baustelle (Haus dort eingetragen) →
@@ -193,10 +201,7 @@ export function neueAnfragen({ ab, wochen = 4, ...rest } = {}) {
  */
 export function haeuserInDerNaehe({ baustelle = "", adresse = "", von = "", bis = "", tage = null, unterkuenfte = [], zuordnungen = [] } = {}) {
   const ziel = adresseLage(adresse);
-  const naechte = Array.isArray(tage) && tage.length ? tage
-    : (von ? (() => { const out = []; let t = von; const ende = bis || von; let n = 0;
-      while (t <= ende && n < 62) { out.push(t); const d = new Date(`${t}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 1); t = d.toISOString().slice(0, 10); n += 1; }
-      return out; })() : []);
+  const naechte = Array.isArray(tage) && tage.length ? tage : tageVonBis(von, bis);
   const NAEHE_TEXT = ["an dieser Baustelle", "gleiche PLZ", "gleiche PLZ-Region", "gleicher Ort", "weiter weg / unbekannt"];
   return (unterkuenfte || []).filter((u) => u && clean(u.status || "Aktiv") !== "Beendet" && clean(u.status) !== "Nicht verfügbar").map((u) => {
     const h = adresseLage(u.adresse);
@@ -227,23 +232,54 @@ export const BEDARF_PERSON_PRUEFER = Object.freeze({
 //  Bett (`bett_doppelt`, S98). Der Schirm nahm die Meldung nicht entgegen —
 //  « n zugewiesen ✓ » war der einzige Toast. Hier wird sie je Person
 //  gesammelt und nach der Schleife GESAGT, Haus vor Bett wie in
-//  UnterkunftHaeuser.jsx ; dazu die Überbelegung (mehr Köpfe als freie
-//  Betten im Zeitraum), die der Schirm neben dem Knopf schon zeigt.
+//  UnterkunftHaeuser.jsx ; dazu die Überbelegung.
+//
+//  r363.6 A1 (K1-PRÜFER-R19 #43 6542746581) : die Überbelegung wird JE NACHT
+//  gerechnet — pro Nacht « schon da » (`koepfeAm`, dieselbe Zahl wie « frei »
+//  neben dem Knopf) + « neu da » (die geschriebenen Personen, die diese Nacht
+//  decken, gezählt wie `belegungAm`) gegen die Betten. Zwei Personen an
+//  getrennten Nächten teilen sich ein Bett ohne Warnung ; gewarnt wird nur
+//  für die Nächte, in denen es wirklich nicht reicht, und diese stehen im Satz.
 /**
- * @param {{haus:{id:string,name:string,freiMin?:number}, wahl:Array<{id,maId,name,von,bis}>,
+ * Die Nächte, in denen das Sammel-Zuweisen mehr Köpfe als Betten ergibt.
+ * @param {{unterkunft:object, neue:Array<{von,bis}>, zuordnungen?:Array}} a
+ * @returns {Array<{von:string,bis:string,koepfe:number,plaetze:number,ohne:number}>} zusammenhängende Nächte mit gleichen Zahlen
+ */
+export function ueberbelegungJeNacht({ unterkunft, neue = [], zuordnungen = [] } = {}) {
+  const plaetze = +(unterkunft && unterkunft.plaetze) || 0;
+  if (!unterkunft || !plaetze || !neue.length) return [];
+  const tage = [...new Set(neue.flatMap((b) => tageVonBis(b.von, b.bis)))].sort();
+  const stuecke = [];
+  for (const t of tage) {
+    const neu = neue.filter((b) => belegungAm({ belegungen: [b] }, t).length > 0).length;
+    if (!neu) continue;
+    const koepfe = koepfeAm(unterkunft, t, zuordnungen) + neu;
+    const ohne = Math.min(neu, koepfe - plaetze);
+    if (ohne <= 0) continue;
+    const letzt = stuecke[stuecke.length - 1];
+    const gestern = new Date(`${t}T12:00:00Z`); gestern.setUTCDate(gestern.getUTCDate() - 1);
+    if (letzt && letzt.bis === gestern.toISOString().slice(0, 10) && letzt.koepfe === koepfe && letzt.ohne === ohne) letzt.bis = t;
+    else stuecke.push({ von: t, bis: t, koepfe, plaetze, ohne });
+  }
+  return stuecke;
+}
+
+/**
+ * @param {{haus:{id:string,name:string}, unterkunft?:object, zuordnungen?:Array, wahl:Array<{id,maId,name,von,bis}>,
  *   rufe:Object<string,string>, zuordnen:Function, akteur:string, drole:string, neuerRuf:()=>string}} a
  *   `rufe` ist das ref des Schirms : ein Schlüssel je Geste, bis die Tür antwortet (Idempotenz).
- * @returns {Promise<{gut:number, erledigt:string[], fehler:string[], warnungen:Array<{name,art,satz}>, ueber:number, von:string, bis:string}>}
+ *   `unterkunft` ist das Haus VOR dem Geste (aus den Props des Schirms) : daraus die Nächte.
+ * @returns {Promise<{gut:number, erledigt:string[], fehler:string[], warnungen:Array<{name,art,satz}>, ueber:number, naechte:Array}>}
  */
-export async function sammelZuweisen({ haus, wahl = [], rufe, zuordnen, akteur, drole, neuerRuf }) {
-  let gut = 0; const erledigt = [], fehler = [], warnungen = [];
+export async function sammelZuweisen({ haus, unterkunft = null, zuordnungen = [], wahl = [], rufe, zuordnen, akteur, drole, neuerRuf }) {
+  let gut = 0; const erledigt = [], fehler = [], warnungen = [], neue = [];
   for (const p of wahl) {
     const k = `${haus.id}\u0000${p.id}\u0000${p.von}`;
     if (!rufe[k]) rufe[k] = neuerRuf();
     try {
-      const r = await zuordnen({ unterkunftId: haus.id, akteur, drole,
-        belegung: { maId: p.maId, name: p.name, von: p.von, bis: p.bis, bett: "", clientRequestId: rufe[k] } });
-      delete rufe[k]; gut += 1; erledigt.push(p.id);
+      const belegung = { maId: p.maId, name: p.name, von: p.von, bis: p.bis, bett: "", clientRequestId: rufe[k] };
+      const r = await zuordnen({ unterkunftId: haus.id, akteur, drole, belegung });
+      delete rufe[k]; gut += 1; erledigt.push(p.id); neue.push(belegung);
       const aw = (r && r.auswirkungen) || [];
       const h = aw.find((a) => a && a.was === "haus_doppelt");
       const b = aw.find((a) => a && a.was === "bett_doppelt");
@@ -251,10 +287,8 @@ export async function sammelZuweisen({ haus, wahl = [], rufe, zuordnen, akteur, 
       if (satz) warnungen.push({ name: p.name, art: h ? "haus" : "bett", satz });
     } catch (e) { fehler.push(`${p.name}: ${(e && e.message) || tt("abgelehnt")}`); }
   }
-  const frei = haus && Number.isFinite(haus.freiMin) ? haus.freiMin : null;
-  const von = wahl.reduce((m, p) => (!m || (p.von && p.von < m) ? p.von : m), "");
-  const bis = wahl.reduce((m, p) => (p.bis > m ? p.bis : m), "");
-  return { gut, erledigt, fehler, warnungen, ueber: frei === null ? 0 : Math.max(0, gut - frei), frei, von, bis };
+  const naechte = ueberbelegungJeNacht({ unterkunft, neue, zuordnungen });
+  return { gut, erledigt, fehler, warnungen, naechte, ueber: naechte.reduce((m, n) => Math.max(m, n.ohne), 0) };
 }
 
 /** Was der Schirm danach sagt : [Text, Typ] — Erfolg, dann die Warnungen der
@@ -263,8 +297,8 @@ export function sammelMeldungen(haus, erg) {
   const m = [];
   if (erg.gut) m.push([`🏠 ${haus.name}: ${zahlDe(erg.gut)} ${tt("zugewiesen")} ✓`, "ok"]);
   if (erg.warnungen.length) m.push([erg.warnungen.map((w) => `${w.name}: ${w.satz}`).join(" · "), "warn"]);
-  if (erg.ueber > 0) m.push([`⚠ ${haus.name}: ${tt("überbelegt")} · ${zahlDe(erg.gut)} ${tt("zugewiesen")}, ${tt("frei waren")} ${zahlDe(erg.frei)}`
-    + ` (${erg.von === erg.bis ? datumDe(erg.von) : `${datumDe(erg.von)}–${datumDe(erg.bis)}`}) — ${zahlDe(erg.ueber)} ${tt("ohne Bett")}`, "warn"]);
+  if (erg.ueber > 0) m.push([`⚠ ${haus.name}: ${tt("überbelegt")} · ` + erg.naechte.map((n) => `${n.von === n.bis ? datumDe(n.von) : `${datumDe(n.von)}–${datumDe(n.bis)}`}: `
+    + `${zahlDe(n.koepfe)} ${tt("Köpfe auf")} ${zahlDe(n.plaetze)} ${tt(einheitFuer(n.plaetze, ["Bett", "Betten"]))} — ${zahlDe(n.ohne)} ${tt("ohne Bett")}`).join(" · "), "warn"]);
   if (erg.fehler.length) m.push([erg.fehler.join(" · "), "err"]);
   return m;
 }

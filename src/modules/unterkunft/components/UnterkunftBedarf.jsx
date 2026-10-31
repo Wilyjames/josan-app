@@ -214,7 +214,8 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
     setLaeuft(true);
     // r363.6 DELTA : die Meldungen der Tür (Haus/Bett doppelt) und die Überbelegung
     // werden GESAGT, als « warn » — Regel 15 : geschrieben ist geschrieben, gewarnt wird trotzdem.
-    const erg = await sammelZuweisen({ haus, wahl, rufe: rufe.current, zuordnen: unterkunftZuordnen, akteur, drole, neuerRuf });
+    const erg = await sammelZuweisen({ haus, wahl, rufe: rufe.current, zuordnen: unterkunftZuordnen, akteur, drole, neuerRuf,
+      unterkunft: unterkuenfte.find((u) => u && u.id === haus.id) || null, zuordnungen });
     setLaeuft(false);
     setGewaehlt((s) => { const n = new Set(s); for (const id of erg.erledigt) n.delete(id); return n; });
     if (toast) for (const [text, typ] of sammelMeldungen(haus, erg)) toast(text, typ);
