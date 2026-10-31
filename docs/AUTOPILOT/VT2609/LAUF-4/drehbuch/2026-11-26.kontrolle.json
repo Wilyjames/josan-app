@@ -22330,15 +22330,14 @@
     "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "MISSING REASON",
-    "RÜCKWEG"
+    "MISSING REASON"
    ],
    "pruefungen": [
     {
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:195",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:280",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -22391,15 +22390,6 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : la Sammel-Freigabe se donne sans aucun motif, comme freigeben ; seule sa reprise (par homme) exige un motif"
-    },
-    {
-     "porte": "lohnSammelRepository.sammelFreigeben",
-     "kontrolle": "RÜCKWEG",
-     "stand": "rot",
-     "grund": "R1",
-     "bedeutung": "Kein symmetrisches Tor in diesem Repository: was das Tor setzt, lässt sich nicht zurücknehmen",
-     "ergebnis": "ok",
-     "erwartung": "rot R1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
@@ -22409,7 +22399,6 @@
     "kontrolle:lohnSammelRepository.sammelFreigeben|AUDIT",
     "kontrolle:lohnSammelRepository.sammelFreigeben|NOTIFICATION",
     "kontrolle:lohnSammelRepository.sammelFreigeben|MISSING REASON",
-    "kontrolle:lohnSammelRepository.sammelFreigeben|RÜCKWEG",
     "tor:lohnSammelRepository.sammelFreigeben"
    ],
    "banc": {
@@ -22490,7 +22479,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:195",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:280",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -69529,6 +69518,76 @@
    ]
   },
   {
+   "id": "2026-11-26|lohn|rueckweg|lohnSammelRepository.sammelFreigeben#kontrolle",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T23:26",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:145)",
+   "tor": "lohnRepository.freigabeZuruecknehmen",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:145",
+   "eingabe": {
+    "monat": "2026-11",
+    "mitarbeiterId": "m01",
+    "grund": "LAUF 4, essai : Freigabe zurückgenommen, Stunden werden korrigiert",
+    "akteur": "Sabine Krug",
+    "drole": "lohn"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn.sammelfreigabe",
+     "ort": "Lohn (automatisch) › Lohn-Monat",
+     "zustand": "l'état d'avant le passage"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lohnSammelRepository.sammelFreigeben",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "lohnRepository.freigabeZuruecknehmen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lohnSammelRepository.sammelFreigeben|RÜCKWEG",
+    "tor:lohnSammelRepository.sammelFreigeben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Sabine Krug défait lohnSammelRepository.sammelFreigeben par lohnRepository.freigabeZuruecknehmen : l'état d'avant revient",
+   "rezept": {
+    "schirm": "lohnauto",
+    "anker": [
+     "lohn.sammelfreigabe"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/SammelFreigabeKnopf.jsx:46 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnSammelRepository.sammelFreigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+   },
+   "funktion": [
+    "BE|lohn|lohn-freigeben"
+   ],
+   "nach": [
+    "2026-11-26|lohn|passage|lohnSammelRepository.sammelFreigeben#kontrolle"
+   ]
+  },
+  {
    "id": "2026-11-26|material|rueckweg|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T23:26",
@@ -69597,7 +69656,7 @@
   {
    "id": "2026-11-26|material|rueckweg|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:26",
+   "uhr": "2026-11-26T23:27",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -69732,7 +69791,7 @@
   {
    "id": "2026-11-26|projektmanager|rueckweg|projekteRepository.nachtragErfassen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:27",
+   "uhr": "2026-11-26T23:28",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -69867,7 +69926,7 @@
   {
    "id": "2026-11-26|verwaltung|rueckweg|verwaltungRepository.psaBestellungLiefern#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:28",
+   "uhr": "2026-11-26T23:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"

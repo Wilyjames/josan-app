@@ -156,6 +156,7 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
 export const ECHTZEIT_OHNE_LESER = [
   "backup:excel-import:latest",
   "demo:push",
+  "lohn:sammelruecknahme",
   "state:dokumentkatalog",
   "state:nachfassen",
   "state:sentinelle"

@@ -6155,7 +6155,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:195",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:280",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
