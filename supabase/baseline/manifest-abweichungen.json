@@ -2707,6 +2707,11 @@
     ],
     "20261031123601": [
       "koerper:zuweisung_benachrichtigen()"
+    ],
+    "20261031099700": [
+      "funktion:lohn_zuschlaege_recht_pruefen()",
+      "koerper:lohn_zuschlaege_recht_pruefen()",
+      "trigger:app_state.trg_12_lohn_zuschlaege_recht"
     ]
   }
 }

@@ -407,7 +407,7 @@ export const normVmaRegel = (r) => {
     schwelle: Number.isFinite(schwelle) && schwelle > 0 ? schwelle : VMA_DEF.schwelle,
     gueltigAb: gueltigAbVon(roh),
   };
-  if (+roh.lohnart > 0) out.lohnart = Math.trunc(+roh.lohnart);
+  if (+roh.lohnart > 0) out.lohnart = Math.trunc(+roh.lohnart); if (Array.isArray(roh.versionen) && roh.versionen.length) out.versionen = roh.versionen;   // K3-ZUSCHLAG-SAETZE 30.10.2026 : l'historique « ab Datum » du Satz (zuschlagSaetze.js) traverse la porte intact
   return out;
 };
 
