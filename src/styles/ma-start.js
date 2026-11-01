@@ -443,6 +443,22 @@ export const MA_START_CSS = `
 /* r363.8 J-FREI */ .maapp .ma-blick-schicht{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:var(--sp-2);row-gap:0;padding-right:48px} /* DELTA a : rechts bleibt in jeder Zeile die Höhe des J-Knopfs (48 px) frei - der ruhende Knopf liegt bei keiner Bildschirmhöhe auf Ort oder Zeit */
 /* r363.8 J-FREI */ .maapp .ma-blick-schicht .ma-blick-ort{line-height:var(--lh-eng)}
 /* r363.8 J-FREI */ .maapp .ma-blick-schicht .ma-blick-zeit{grid-column:2;line-height:var(--lh-eng)} /* Zeit unter dem Ort : die Zeile bleibt 44 px hoch (Tippfläche), kein Höhenverlust */
+/* ============================================================
+   01.11 · MEHR FARBE (Inhaber, Foto 09:17 : « ici n'est pas beau, mets plus de couleurs »).
+   Unter der roten Schichtkarte : Tagesplättchen rot wie die Karte, Schichtkarte warm getönt
+   mit Goldkante, Uhrzeit als volle Goldpille, freie Tage als grüne Chips, Zähler und
+   « Plan bestätigt » grün gefüllt. Nur Jetons, kein Hex, kein !important.
+   ============================================================ */
+/* 01.11 FARBE */ .maapp .mday-date{background:var(--st-gefahr);box-shadow:0 8px 18px -10px color-mix(in srgb,var(--st-gefahr) 80%,transparent)}
+/* 01.11 FARBE */ .maapp .mday-date :is(b,em){color:var(--flaeche)}
+/* 01.11 FARBE */ .maapp .mday-name{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+/* 01.11 FARBE */ .maapp .macontent .mcard{background:color-mix(in srgb,var(--akzent) 9%,var(--flaeche));border-color:color-mix(in srgb,var(--akzent) 45%,var(--linie-weich));box-shadow:var(--sh-2)}
+/* 01.11 FARBE */ .maapp .mc-time{background:var(--akzent);color:var(--auf-akzent)}
+/* 01.11 FARBE */ .maapp .frei-strip .ma-ic,.maapp .frei-strip .fs-l{color:var(--st-ok)}
+/* 01.11 FARBE */ .maapp .frei-strip .fs-day{min-height:28px;padding:2px var(--sp-3);background:var(--st-ok-fl);color:var(--st-ok);border:1px solid color-mix(in srgb,var(--st-ok) 35%,transparent);border-radius:var(--r-voll);font-weight:var(--fw-stark)}
+/* 01.11 FARBE */ .maapp .frei-strip .fs-day+.fs-day::before{content:none}
+/* 01.11 FARBE */ .maapp .bst-zaehler .bz-wert{color:var(--st-ok)}
+/* 01.11 FARBE */ .maapp .cbar-status .cok{background:var(--st-ok);border-color:var(--st-ok);color:var(--flaeche);box-shadow:var(--sh-2)}
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;
