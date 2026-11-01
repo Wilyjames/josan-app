@@ -111,11 +111,11 @@ function archivHolen() {
 //  redemande maintenant la paire, seule, aux deux sources.
 // ------------------------------------------------------------
 export function markenHolen(bezug) {
-  const log = logHolen();
-  return Promise.all([log, archivHolen()])
-    .then(([l, archiv]) => richtigstellungenZu(l, bezug, archiv))
+  const logP = logHolen();
+  return Promise.all([logP, archivHolen()])
+    .then(([log, archiv]) => richtigstellungenZu(log, bezug, archiv))
     .catch((e) => {
-      if (e && e.archivNichtGelesen) { ARCHIV_CACHE = null; return Promise.resolve(log).then((l) => archivFehlt(richtigstellungenZu(l, bezug, [])), () => archivFehlt([])); }   // r363.8 ARCHIV-LAZY (DELTA R66 B1) : sous verlauf:kv=aus, archive non lue → la fenêtre vive seule, MARQUÉE ; la marque le montre (markeAnzeige)
+      if (e && e.archivNichtGelesen) { ARCHIV_CACHE = null; return Promise.resolve(logP).then((log) => archivFehlt(richtigstellungenZu(log, bezug, [])), () => archivFehlt([])); }   // r363.8 ARCHIV-LAZY (DELTA R66 B1) : sous verlauf:kv=aus, archive non lue → la fenêtre vive seule, MARQUÉE ; la marque le montre (markeAnzeige)
       LOG_CACHE = null; ARCHIV_CACHE = null;
       return richtigstellungenMitArchiv(bezug).catch(() => []);
     });
@@ -166,8 +166,8 @@ export default function RichtigstellungMarke({ bezug }) {
       .catch(() => { if (aktiv) setTreffer([]); });
     return () => { aktiv = false; };
   }, [schluessel]);
-  const a = markeAnzeige(treffer);   // r363.8 ARCHIV-LAZY : hors archive non lue, le même texte qu'avant (« ✎ n »)
-  if (!a) return null;
+  if (!treffer.length && !treffer.archivFehlt) return null;   // r363.8 ARCHIV-LAZY (R66 B1) : rien à afficher = rien affiché — SAUF une archive non lue, qui se dit
+  const a = markeAnzeige(treffer);   // hors archive non lue, le même texte qu'avant (« ✎ n »)
   return (
     <span className="richtig-marke" title={a.titel}
       aria-label={a.label} data-archiv-fehlt={a.archivFehlt ? "1" : undefined}>

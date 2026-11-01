@@ -110,7 +110,8 @@ describe("n°160 · KETTE — du journal jusqu'au jour affiché", () => {
     expect(MARKE).toMatch(/import\s*\{[^}]*\bverlaufListe\b[^}]*\brichtigstellungenZu\b[^}]*\}\s*from\s*"\.\.\/lib\/verlauf\.js"/);
     expect(MARKE).toMatch(/richtigstellungenZu\(log,/);
     // rien à afficher = rien affiché : une marque vide serait un faux signal
-    expect(MARKE).toMatch(/if\s*\(!treffer\.length\)\s*return null/);
+    // r363.8 ARCHIV-LAZY (R66 B1) : seule exception, une archive NON LUE (verlauf:kv=aus, porte tombée) se dit « ✎ ? ».
+    expect(MARKE).toMatch(/if\s*\(!treffer\.length(\s*&&\s*!treffer\.archivFehlt)?\)\s*return null/);
   });
 
   it("⑦bis UNE lecture pour tous les jours — pas une requête par panneau", () => {

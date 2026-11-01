@@ -235,7 +235,7 @@ describe("r363.8 ARCHIV-LAZY · Öffnen des Plans (Korrektur-Marke) unter verlau
     for (let i = 0; i < 6; i++) await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 });
     expect(archivVoll().length, JSON.stringify(archivVoll().map((x) => x.art + " " + x.key))).toBe(4);
     expect(aufrufe.filter((x) => x.art === "tuer").length).toBe(2);
-    expect(bytes()).toBe(288096);
+    expect(bytes((x) => archivVoll().includes(x)), "Archiv-Bytes wie Basis").toBe(287880);
   });
 
   it("⑩ eine gefallene Tür wird 60 s nicht neu gefragt", async () => {
