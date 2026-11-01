@@ -77,7 +77,13 @@ Die Browser lesen innerhalb von 5 Minuten wieder den Blob. `kv_zeilen_form` darf
 ## Schritt 2: generisch und „Blob aus“ (Stand dieses Zweigs)
 
 - **Generisch:** Der Lese-Weg gilt schon jetzt für jede KERN-Domäne, die der Client angemeldet hat (`ZEILEN_DOMAENEN`) und die am Server in `kv_zeilen_domaenen` steht. Der Schalter `lies_zeile.<d>` genügt dafür, ohne weiteren Code. Ausnahmen: Domänen mit eigener Tür (`tuer` nicht null, z. B. akten) prüft dieser Zweig nicht. Dort vor dem Einschalten die Lese-Parität fahren.
-- **Blob aus (`<d>:blob=aus`):** in diesem Zweig NICHT gebaut. Grund: Die Form und die Version des CAS kommen noch aus der KV-Schreibung, die die Tür in derselben Transaktion macht. Bei fuelreq liegen die zehn Write-Skew-Teile nur im Blob. Für „Blob aus“ muss die Tür die Form und eine eigene Schlüssel-Version selbst führen, und die Write-Skew-Teile brauchen eine Wächter-Zeile (Auftrag ZEILE-A). Das geht als nächster Schritt in eine neue Migration.
+- **Blob aus (`<d>:blob=aus`):** in diesem Zug noch offen (Frist 02:45Z, Neustart). Es gibt einen gemeinsamen harten Grund und je Domäne eigene.
+  - **Gemeinsam:** Die Tür `kv_zeilen_setzen` (v2h/v2i) baut den neuen Wert aus `app_state.value`. Den CAS je Zeile prüft sie gegen den Eintrag IM BLOB, nicht gegen `kv_zeilen`. Ein eingefrorener Blob hätte falsche Kollisionen zur Folge oder das Zurückschreiben alter Stände. Vorher braucht es eine neue Tür, die den Wert aus Zeilen + Form nimmt und bei Lücken sichtbar abbricht. Sie baut auf v2i (ZEILE-A) auf, weil beide `kv_zeilen_setzen` ersetzen. Folge-Auftrag nach dem Zug.
+  - **fuelreq:** Die zehn Write-Skew-Teile gibt es nur im Blob (20261031190300). Die Part des Mitarbeiters wird serverseitig in den Blob gemischt (`app_state_eigen_schreiben`). Die Doppelbeleg-Sperre (20261027120000) liest `belege` aus dem Blob.
+  - **tankbelegzuordnung:** Die W4-Schreibwachen (20261027035900, 20261027050000) vergleichen `OLD.value` mit `NEW.value` je Eintrag. Ein eingefrorenes OLD schriebe fremde Änderungen dem Schreiber zu.
+  - **ln:** Der Mitarbeiter liest eine Projektion aus dem Blob (r32 Feldprojektion, r35). Die Listen-Wache (ext19) vergleicht alt und neu im Blob.
+  - **chat:** `chat_faden_bilanz` (ext32) liest `chat:konv:*` serverseitig. Dazu kommt die Projektion des Mitarbeiters (c1b), und der Client listet Fäden per Präfix-Lesung direkt aus `app_state`.
+  - **fuelwk:** Ausser dem Spiegel `kraftstoff_wochen` gibt es keinen Server-Leser. Hier steht nur der gemeinsame Grund im Weg. Das ist die erste Domäne für „Blob aus“, sobald die neue Tür steht.
 
 ## Messung (PGlite, Bank „Messung“, 40 Lesungen je Domäne)
 

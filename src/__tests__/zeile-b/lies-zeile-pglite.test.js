@@ -60,7 +60,7 @@ const DOM = {
     setze: (w, id, neu) => ({ ...w, [id]: neu }), get: (w, id) => w[id], aendern: (x, wer) => ({ ...x, baustelle: x.baustelle + "-" + wer }) },
   ln: { key: LK, w0: L0, teil: "", id: "k-1", id2: "k-2",
     setze: (w, id, neu) => ({ ...w, [id]: neu }), get: (w, id) => w[id], aendern: (x, wer) => ({ ...x, st: "geprueft-" + wer }) },
-  chat: { key: CK, w0: C0, teil: "messages", id: "m-1", id2: "m-9",
+  chat: { key: CK, w0: C0, teil: "", id: "m-1", id2: "m-9",
     setze: (w, id, neu) => ({ ...w, messages: w.messages.map((c) => (c.id === id ? neu : c)) }), get: (w, id) => w.messages.find((c) => c.id === id),
     aendern: (x, wer) => ({ ...x, text: x.text + " · " + wer }) },
 };
@@ -105,10 +105,10 @@ describe("K1-BAU-ZEILE-B · Lesen aus den Zeilen", { timeout: 300000 }, () => {
   for (const [D, X] of Object.entries(DOM)) {
     describe(D, () => {
       beforeAll(async () => {
-        if (D === "chat") {   // Bank-Welt : die Domäne chat wie K1-BAU-ZEILE-A sie anmelden wird (Liste messages)
+        if (D === "chat") {   // Bank-Welt : die Domäne chat genau wie K1-BAU-ZEILE-A sie anmeldet (20261101565100 : teil "", pfad messages)
           await admin(`insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('chat', '^chat:konv:.+$',
-            '[{"teil": "messages", "pfad": ["messages"], "form": "liste"}]'::jsonb, 'Bank ZEILE-B') on conflict (domaene) do nothing`);
-          (await import("../../lib/schreibZeile.js")).zeilenDomaeneAnmelden({ domaene: "chat", re: /^chat:konv:.+$/, teile: [{ teil: "messages", pfad: "messages", form: "liste" }] });
+            '[{"teil": "", "pfad": ["messages"], "form": "liste"}]'::jsonb, 'Bank ZEILE-B') on conflict (domaene) do nothing`);
+          (await import("../../lib/schreibZeile.js")).zeilenDomaeneAnmelden({ domaene: "chat", re: /^chat:konv:.+$/, teile: [{ teil: "", pfad: "messages", form: "liste" }] });
         }
       });
 
@@ -289,7 +289,7 @@ describe("K1-BAU-ZEILE-B · Lesen aus den Zeilen", { timeout: 300000 }, () => {
   it("Messung : Bytes und Zeit, Lesen Blob vs Zeilen (je Domäne klein und gross, 40 Lesungen, PGlite)", async () => {
     const N = 40, mess = {};
     await admin(`insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('chat', '^chat:konv:.+$',
-      '[{"teil": "messages", "pfad": ["messages"], "form": "liste"}]'::jsonb, 'Bank ZEILE-B') on conflict (domaene) do nothing`);
+      '[{"teil": "", "pfad": ["messages"], "form": "liste"}]'::jsonb, 'Bank ZEILE-B') on conflict (domaene) do nothing`);
     await schalter(Object.assign({}, ...Object.keys(DOM).map((d) => karte(d))));
     const gross = {
       fuelreq: () => ({ ...F0(), anfragen: Array.from({ length: 200 }, (_, i) => ({ id: "an-" + i, maId: "u5-ma", status: "eingereicht", km: i })),
