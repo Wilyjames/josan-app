@@ -133,3 +133,56 @@ export function treffpunktFuerBaustelle({ baustelle = "", eintraege = [] } = {})
     quelle: "wochenplan",
   };
 }
+
+// ============================================================
+//  r363.8 · 01.11. — DER TREFFPUNKT DER SCHICHT WIRD DAS ZIEL.
+//
+//  Inhaber, 01.11. 02:03 Paris (Nachricht an den Koordinator K1, Screenshot
+//  MA « Neue Anfrage » ; Auftrag K1-BAU-FUELZIEL) : « Quand on fait le
+//  anfrage pour le carburant et qu'on choisit une mission qui est dans le
+//  wochebplan, le ziel adresse de la mission, c'est le treffpunkt qui est
+//  entré dans le Warenplan concernant cette mission. Corrige »
+//
+//  Dieser neuere Wortlaut geht der Regel « propose, jamais impose » vom 22.10.
+//  vor : der Treffpunkt DIESER Schicht belegt die Ziel-Adresse automatisch
+//  vor — sichtbar markiert, jederzeit aenderbar. Was bleibt, ist der Schutz
+//  vor der Uhrzeit : eingesetzt wird nur, was nach dem Entfernen von Etikett,
+//  Uhrzeiten und Datumsangaben NOCH eine Adresse ist. « Treffpunkt: 07:00 »
+//  bleibt draussen, auch wenn `treffpunktAdresse` es als Text gelten liesse.
+// ============================================================
+
+/** Woher die Ziel-Adresse kommt — die Marke am Feld liest das. */
+export const ZIEL_QUELLE = Object.freeze({
+  treffpunkt: "treffpunkt", baustelle: "baustelle", manuell: "manuell",
+});
+
+const ETIKETT_RE = /^\s*treffpunkt\s*(ist|am|um|:|-)?\s*/i;
+const UHRZEIT_RE = /\b(um|ab|gegen)?\s*\d{1,2}\s*[:.]\s*\d{2}(\s*(uhr|h)\b)?|\b(um|ab|gegen)?\s*\d{1,2}\s*uhr\b/gi;
+const DATUM_RE = /\b\d{1,2}\.\s*\d{1,2}\.(\s*\d{2,4})?/g;
+
+/** Der Treffpunkt als ZIEL-Adresse : der Adress-Text ohne Etikett, Uhrzeit
+ *  und Datum — oder `null`, wenn danach keine Adresse mehr uebrig ist. */
+export function treffpunktZiel(tp) {
+  const r = treffpunktAdresse(tp);
+  if (!r || !r.adresse) return null;
+  const rest = clean(r.adresse.replace(ETIKETT_RE, "").replace(DATUM_RE, " ").replace(UHRZEIT_RE, " ")
+    .replace(/\s*,(\s*,)+/g, ",").replace(/^[\s,;·-]+|[\s,;·-]+$/g, ""));
+  if (!rest || ZEIT_RE.test(rest)) return null;
+  if (!plzVon(rest) && !STRASSE_RE.test(rest)) return null;
+  return rest;
+}
+
+/** DIE ZIEL-ADRESSE BEI DER WAHL EINER SCHICHT. Rend `{ zielAdresse, zielQuelle }`.
+ *  ① Hat der MA das Ziel bei einer vorher gewaehlten Schicht selbst geaendert
+ *    (`zielQuelle === "manuell"`, nicht leer) : es bleibt.
+ *  ② Sonst : der Treffpunkt dieser Schicht, wenn er eine Adresse ist.
+ *  ③ Sonst : wie bisher die Adresse des Kastens/der Baustelle. */
+export function zielBeiSchichtwahl({ schicht = null, entwurf = {} } = {}) {
+  const s = schicht || {};
+  const e = entwurf || {};
+  if (!e.besonderheit && e.schichtId && e.zielQuelle === ZIEL_QUELLE.manuell && clean(e.zielAdresse))
+    return { zielAdresse: e.zielAdresse, zielQuelle: ZIEL_QUELLE.manuell };
+  const ziel = treffpunktZiel(s.tp);
+  if (ziel) return { zielAdresse: ziel, zielQuelle: ZIEL_QUELLE.treffpunkt };
+  return { zielAdresse: s.zielAdresse, zielQuelle: ZIEL_QUELLE.baustelle };
+}
