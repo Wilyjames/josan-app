@@ -8,19 +8,26 @@
 //     (richtigstellungenZu(verlaufListe(), bezug, richtigstellungsArchivGezielt(verlaufListe())))
 //     für Marken aus dem KV, Richtigstellungen in der Tabelle (ref als Text, wie
 //     verlauf_seite sie liefert), Ziele in KV und Tabelle, mehrere Bezüge.
-//   ③ Selbstprüfung : trägt eine Tabellenzeile `ref` als OBJEKT, liest die Marke
-//     wieder die ganze Liste (gleiches Ergebnis).
+//   ③ (Folge fix/r3638-tempo-folge) die Tür verlauf_richtigstellungen fehlt :
+//     volle Lesung, gleiches Ergebnis. Die alte Selbstprüfung (ref als Objekt →
+//     volle Lesung) entfällt : eintragAusZeile liefert ref jetzt immer als Objekt
+//     (refAusText), die Marke liest gezielt über verlauf_richtigstellungen.
 //   ④ Schalter read_from.verlauf_marke = "aus" : volle Lesung.
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
-const z = vi.hoisted(() => ({ modus: "dual", einfuegen: true, zeilen: [], aufrufe: [], karte: {}, refObjekt: false }));
+const z = vi.hoisted(() => ({ modus: "dual", einfuegen: true, zeilen: [], aufrufe: [], karte: {}, ohneTuer: false }));
 
 vi.mock("../../supabase.js", () => ({
   supabase: {
     rpc: async (name, a) => {
       z.aufrufe.push({ name, fenster: !!a.p_von, archiv: !!a.p_bis && !a.p_von });
+      if (name === "verlauf_richtigstellungen" && !z.ohneTuer) {
+        const ziele = new Set([...(a.p_ziele || []), ...z.zeilen.filter((r) => r.aktion === "eintrag_richtiggestellt").map((r) => (/"korrigiert"\s*:\s*"([^"\\]*)"/.exec(r.ref || "") || [])[1]).filter(Boolean)]);
+        const l = z.zeilen.filter((r) => r.aktion === "eintrag_richtiggestellt" || ziele.has(r.id)).sort((x, y) => (y.ts.localeCompare(x.ts)) || (y.server_id - x.server_id));
+        return { data: l, error: null };
+      }
       if (name !== "verlauf_seite") return { data: null, error: { code: "PGRST202", message: name } };
       const lim = Math.min(Math.max(a.p_limit || 200, 1), 500);
       const l = z.zeilen
@@ -38,7 +45,6 @@ vi.mock("../verlaufTabelle.js", async (orig) => {
     ...echt,
     verlaufModus: () => z.modus,
     verlaufNurEinfuegen: () => z.modus === "dual" && z.einfuegen,
-    eintragAusZeile: (r) => { const e = echt.eintragAusZeile(r); if (z.refObjekt && typeof e.ref === "string") { try { e.ref = JSON.parse(e.ref); } catch { /* Text */ } } return e; },
   };
 });
 vi.mock("../../data/backendFlag.js", async (orig) => {
@@ -58,7 +64,7 @@ function tabelle(n = 3500) {
   const zeilen = [];
   for (let i = 0; i < n; i++) zeilen.push({ server_id: i + 1, id: "t-" + i, ts: vorMin(2 + Math.floor((i / n) * 13.5 * 1440)), domaene: "plan",
     aktion: "plan_" + (i % 5), akteur: "Bank Person", rolle: "einsatzleiter", ref: JSON.stringify({ weekTag: "45-26", bi: i % 4, tag: i % 7 }), details: { text: "x".repeat(100) }, demo: false });
-  // Richtigstellung IN DER TABELLE (ref als Text) auf ein Tabellenziel — heute ohne Marke.
+  // Richtigstellung IN DER TABELLE (ref als Text) auf ein Tabellenziel — vor der Folge ohne Marke.
   zeilen.push({ server_id: n + 1, id: "t-r1", ts: vorMin(1), domaene: "plan", aktion: R, akteur: "Bank Chefin", rolle: "chefin", ref: JSON.stringify({ korrigiert: "t-10" }), grund: "falsch", details: null, demo: false });
   // Tabellenkopie eines KV-Ziels (gleiche id) und eines KV-Richtigstellers.
   zeilen.push({ server_id: n + 2, id: "kv-ziel-1", ts: vorMin(30), domaene: "plan", aktion: "status", akteur: "B", rolle: "einsatzleiter", ref: JSON.stringify(B1), details: null, demo: false });
@@ -78,7 +84,7 @@ function kv() {
 }
 
 beforeEach(async () => {
-  Object.assign(z, { modus: "dual", einfuegen: true, zeilen: tabelle(), aufrufe: [], karte: {}, refObjekt: false });
+  Object.assign(z, { modus: "dual", einfuegen: true, zeilen: tabelle(), aufrufe: [], karte: {}, ohneTuer: false });
   vi.resetModules();
 });
 
@@ -112,7 +118,8 @@ describe("r3638 TEMPO · die Marke des Plans", () => {
     const ist = { b1: await m.markenHolen(B1), b2: await m.markenHolen(B2), b3: await m.markenHolen(B3), t: await m.markenHolen({ weekTag: "45-26", bi: 0 }) };
     const soll = { b1: await heute(v, B1), b2: await heute(v, B2), b3: await heute(v, B3), t: await heute(v, { weekTag: "45-26", bi: 0 }) };
     expect(ist).toEqual(soll);
-    expect(ist.b1.map((r) => r.grund)).toEqual(["war NICHT ausgefallen"]);
+    // Folge : die Richtigstellung IN DER TABELLE (t-r1 auf t-10, Koordinaten = B1) trägt jetzt ihre Marke.
+    expect(ist.b1.map((r) => r.grund)).toEqual(["falsch", "war NICHT ausgefallen"]);
     expect(ist.b2.map((r) => r.grund)).toEqual(["zweite"]);
   });
 
@@ -122,8 +129,8 @@ describe("r3638 TEMPO · die Marke des Plans", () => {
     for (const b of [B1, B2, B3, { weekTag: "45-26", bi: 2 }]) expect(await m.markenHolen(b), JSON.stringify(b)).toEqual(await heute(v, b));
   });
 
-  it("③ Selbstprüfung : ref als Objekt aus der Tabelle → volle Lesung, gleiches Ergebnis", async () => {
-    z.refObjekt = true;
+  it("③ Tür verlauf_richtigstellungen fehlt : volle Lesung, gleiches Ergebnis", async () => {
+    z.ohneTuer = true;
     const { v, m } = await frisch(true);
     z.aufrufe = [];
     const ist = await m.markenHolen({ weekTag: "45-26", bi: 2, tag: 3 });

@@ -61,7 +61,7 @@ export function eintragAusZeile(z) {
   const e = {
     id: z.id, ts: typeof z.ts === "string" ? new Date(z.ts).toISOString() : z.ts,
     domaene: z.domaene, aktion: z.aktion, akteur: z.akteur, rolle: z.rolle ?? null,
-    ref: z.ref ?? null, details: z.details ?? null, demo: !!z.demo,
+    ref: refAusText(z.ref), details: z.details ?? null, demo: !!z.demo,
   };
   if (z.vorher != null || z.nachher != null) { e.vorher = z.vorher; e.nachher = z.nachher; }
   if (z.grund) e.grund = z.grund;
@@ -70,12 +70,58 @@ export function eintragAusZeile(z) {
   return e;
 }
 
+/** r3638 TEMPO Folge (01.11.2026) — LA RÉFÉRENCE REDEVIENT UN OBJET.
+ *  `verlauf_anhaengen` range `ref` en TEXTE (`ref_text` = e ->> 'ref') : un
+ *  objet ({ korrigiert }, { weekTag, bi, tag }) revenait donc en chaîne JSON,
+ *  et la marque de rectification (`richtigstellungenZu` : `ref.korrigiert`,
+ *  `passt(quelle.ref)`) ne trouvait plus rien dès que l'entrée n'existait que
+ *  dans la table — c'est-à-dire pour TOUTE entrée écrite sous
+ *  read_from["verlauf:kv"] = "aus" (Prod depuis le 31.10, 23:50Z). La forme du
+ *  KV est un objet : un texte qui EST un objet JSON redevient cet objet ; tout
+ *  autre texte (une id, un libellé) reste tel quel. */
+export function refAusText(r) {
+  if (typeof r !== "string") return r ?? null;
+  const t = r.trim();
+  if (t.length < 2 || t[0] !== "{" || t[t.length - 1] !== "}") return r;
+  try { const o = JSON.parse(t); return o && typeof o === "object" && !Array.isArray(o) ? o : r; } catch { return r; }
+}
+
+/** r3638 TEMPO Folge — qui veut savoir qu'une entrée vient de partir à la table
+ *  (la marque de rectification jette ses caches : sous verlauf:kv = aus, aucune
+ *  clé `state:eventlog*` n'est plus écrite, le bus `aufSchreiben` restait muet). */
+const TABELLE_HORCHER = new Set();
+export function aufTabellenEintrag(fn) {
+  if (typeof fn !== "function") return () => {};
+  TABELLE_HORCHER.add(fn);
+  return () => TABELLE_HORCHER.delete(fn);
+}
+
+/** r3638 TEMPO Folge — les rectifications et les entrées qu'elles visent, de
+ *  tout âge, par la porte `verlauf_richtigstellungen` (migration 20261101572000,
+ *  même règle de lecture que verlauf_seite). Lève sur refus. */
+export async function tabelleRichtigstellungen(ziele = []) {
+  const supabase = await sb();
+  const z = Array.isArray(ziele) ? [...new Set(ziele.filter((x) => typeof x === "string" && x))].slice(0, 500) : [];
+  const { data, error } = await supabase.rpc("verlauf_richtigstellungen", z.length ? { p_ziele: z } : {});
+  if (error) throw Object.assign(new Error("verlauf_richtigstellungen : " + (error.message || error.code)), { cause: error });
+  return (Array.isArray(data) ? data : []).map(eintragAusZeile);
+}
+
+/** r3638 Folge · Lage-Bilanz : die Zeilen zu genau diesen Bezügen (ref oder ref.entscheidung), Leseregel wie verlauf_seite. */
+export async function tabelleZuRefs(refs = []) {
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("verlauf_zu_refs", { p_refs: refs });
+  if (error) throw Object.assign(new Error("verlauf_zu_refs : " + (error.message || error.code)), { cause: error });
+  return (Array.isArray(data) ? data : []).map(eintragAusZeile);
+}
+
 /** Écrit des entrées dans la table. Lève sur refus : l'appelant décide du repli. */
 export async function tabelleAnhaengen(eintraege) {
   const liste = (Array.isArray(eintraege) ? eintraege : [eintraege]).map(zeileAusEintrag);
   const supabase = await sb();
   const { data, error } = await supabase.rpc("verlauf_anhaengen", { p_eintraege: liste });
   if (error) throw Object.assign(new Error("verlauf_anhaengen : " + (error.message || error.code)), { cause: error });
+  for (const fn of TABELLE_HORCHER) { try { fn(liste); } catch { /* un lecteur ne bloque pas l'écriture */ } }
   if (data && Number(data.konflikt) > 0) console.warn("[verlauf] " + data.konflikt + " Eintrag/Einträge mit schon vergebener id und anderem Inhalt : als Konflikt abgelegt, nichts verworfen (K1-UMZUG-U1)");
   return data || { neu: 0, bereits: 0 };
 }

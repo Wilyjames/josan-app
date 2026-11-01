@@ -22,7 +22,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { verlaufListe, richtigstellungsArchivGezielt, richtigstellungenZu,
   richtigstellungenMitArchiv } from "../lib/verlauf.js";
-import { aufSchreiben } from "../lib/storage.js"; import { verlaufFuerMarke } from "../lib/verlaufMarke.js";   // r3638 TEMPO : la fenêtre vive sans feuilleter la table (voir verlaufMarke.js)
+import { aufSchreiben } from "../lib/storage.js"; import { verlaufFuerMarke, aufTabellenEintrag } from "../lib/verlaufMarke.js";   // r3638 TEMPO : la fenêtre vive sans feuilleter la table (voir verlaufMarke.js)
 import { berlinZeit } from "../lib/dates.js";
 
 // ------------------------------------------------------------
@@ -54,7 +54,7 @@ function logHolen() {
     // tranches, archives — toutes sous `state:eventlog`) les fait tomber. Au
     // repos, la présence du plan, les sentinelles et la cloche écrivent sans
     // cesse : chaque marque remontée relisait alors tout le Verlauf.
-    if (!HORCHT) { HORCHT = true; try { aufSchreiben((key) => { if (journalSchluessel(key)) LOG_CACHE = null; }); aufSchreiben((key) => { if (journalSchluessel(key)) ARCHIV_CACHE = null; }); } catch { /* hors app */ } }
+    if (!HORCHT) { HORCHT = true; try { aufSchreiben((key) => { if (journalSchluessel(key)) LOG_CACHE = null; }); aufSchreiben((key) => { if (journalSchluessel(key)) ARCHIV_CACHE = null; }); aufTabellenEintrag(() => { LOG_CACHE = null; ARCHIV_CACHE = null; }); } catch { /* hors app */ } }   // r3638 TEMPO Folge : sous verlauf:kv = aus, l'écriture part à la TABLE seule — aucune clé state:eventlog*, le bus aufSchreiben se taisait et la marque gardait l'ancienne liste
   }
   return LOG_CACHE;
 }

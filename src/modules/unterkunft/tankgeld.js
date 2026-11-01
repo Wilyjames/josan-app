@@ -133,9 +133,18 @@ export function tankTagIso(a, weeks = []) {
   // r3638 TEMPO (01.11.2026, Profil Deploy kraftstoff/fuel) : gemerkt je (Wochen-Array, Anfrage) —
   // der Leitstand fragt jede Anfrage bei jeder Prüfung jeder offenen Anfrage neu. Neue Wochen /
   // neue Anfrage (neues Objekt) = neue Rechnung. Ergebnis ist ein Text (unveränderlich).
+  // GRENZE (R73 A1) : der Schlüssel ist die Objekt-Identität. Abgesichert (billig) : eine andere
+  //   Länge des Wochen-Arrays (push/splice an Ort und Stelle) und ein anderes schichtId/createdAt der
+  //   Anfrage rechnen neu. NICHT abgesichert : eine Woche, die an Ort und Stelle umgeschrieben wird
+  //   (w.tag / w.monday) — die App ersetzt Wochen immer durch neue Objekte (React-State) ; wer das
+  //   nicht tut, bekommt den alten Tag (Pin : r3638-tempo-tankgeld-memo.test.js).
   if (a && typeof a === "object" && Array.isArray(weeks)) {
-    let je = TAG_MERK.get(weeks); if (!je) { je = new WeakMap(); TAG_MERK.set(weeks, je); }
-    let r = je.get(a); if (r === undefined) { r = tankTagIsoRoh(a, weeks); je.set(a, r); }
+    let je = TAG_MERK.get(weeks);
+    if (!je || je.n !== weeks.length) { je = { n: weeks.length, m: new WeakMap() }; TAG_MERK.set(weeks, je); }
+    const e = je.m.get(a);
+    if (e && e.sid === a.schichtId && e.c === a.createdAt) return e.r;
+    const r = tankTagIsoRoh(a, weeks);
+    je.m.set(a, { sid: a.schichtId, c: a.createdAt, r });
     return r;
   }
   return tankTagIsoRoh(a, weeks);
@@ -180,9 +189,11 @@ function derselbe(a, maId, name) {
 const KAND_MERK = new WeakMap();
 function kandidaten(anfragen, maId, name) {
   if (!Array.isArray(anfragen)) return anfragen || [];
+  // GRENZE (R73 A1) : je Array-Identität ; eine andere Länge (push an Ort und Stelle) baut neu.
+  //   Eine Anfrage, deren maId/name an Ort und Stelle umgeschrieben wird, bleibt im alten Fach.
   let ix = KAND_MERK.get(anfragen);
-  if (!ix) {
-    ix = { id: new Map(), name: new Map(), nameOhneId: new Map() };
+  if (!ix || ix.n !== anfragen.length) {
+    ix = { n: anfragen.length, id: new Map(), name: new Map(), nameOhneId: new Map() };
     const dazu = (m, k, i) => { const l = m.get(k); if (l) l.push(i); else m.set(k, [i]); };
     anfragen.forEach((a, i) => {
       if (!a) return;
@@ -211,10 +222,14 @@ export function planTageAufBaustelle({ weeks = [], maName = "", baustelle = "" }
   // r3638 TEMPO (01.11.2026, Profil Deploy kraftstoff/fuel :172) : gemerkt je (Wochen-Array, Name,
   // Baustelle) — jede Prüfung lief durch alle Wochen × Blöcke × 7 Tage × Personen. Neues Wochen-Array
   // = neue Rechnung ; der Aufrufer bekommt eine eigene Kopie der Tage (er darf sie verändern).
+  // GRENZE (R73 A1) : je Array-Identität ; eine andere Länge (push/splice an Ort und Stelle) rechnet
+  //   neu. Ein Block/Tag, der an Ort und Stelle umgeschrieben wird, bleibt gemerkt (die App ersetzt
+  //   Wochen durch neue Objekte ; Pin : r3638-tempo-tankgeld-memo.test.js).
   if (!Array.isArray(weeks)) return planTageAufBaustelleRoh({ weeks, maName, baustelle });
-  let je = PLAN_MERK.get(weeks); if (!je) { je = new Map(); PLAN_MERK.set(weeks, je); }
+  let je = PLAN_MERK.get(weeks);
+  if (!je || je.n !== weeks.length) { je = { n: weeks.length, m: new Map() }; PLAN_MERK.set(weeks, je); }
   const k = String(maName ?? "") + "\u0001" + String(baustelle ?? "");
-  let r = je.get(k); if (!r) { r = planTageAufBaustelleRoh({ weeks, maName, baustelle }); je.set(k, r); }
+  let r = je.m.get(k); if (!r) { r = planTageAufBaustelleRoh({ weeks, maName, baustelle }); je.m.set(k, r); }
   return { tage: r.tage.slice(), nacht: r.nacht };
 }
 const PLAN_MERK = new WeakMap();

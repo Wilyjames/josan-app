@@ -8,6 +8,14 @@
     "constraint:profiles.profiles_role_check": "CHECK role in (disposition, mitarbeiter) non rattrapé : db-test et ~30 bancs src/__tests__ posent role='dispo'. Suivi : corriger les jeux d'essai, puis rattraper."
   },
   "ausstehend": {
+    "20261101573000": [
+      "funktion:verlauf_zu_refs(p_refs text[], p_limit integer)",
+      "koerper:verlauf_zu_refs(p_refs text[], p_limit integer)"
+    ],
+    "20261101572000": [
+      "funktion:verlauf_richtigstellungen(p_aktion text, p_limit integer, p_ziele text[])",
+      "koerper:verlauf_richtigstellungen(p_aktion text, p_limit integer, p_ziele text[])"
+    ],
     "20261031123500": [
       "constraint:papierkorb_verfallen.papierkorb_verfallen_pkey",
       "index:papierkorb_verfallen_am_idx",
