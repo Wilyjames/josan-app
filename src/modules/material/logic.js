@@ -125,8 +125,17 @@ export function mengeZahl(menge) {
 /** Clé de rapprochement d'un nom d'article (Verlauf ↔ inventaire) :
  *  minuscules, trim, espaces compactés. */
 export function normName(s) {
-  return String(s == null ? "" : s).trim().toLowerCase().replace(/\s+/g, " ");
+  const roh = String(s == null ? "" : s);
+  if (roh.length > 256) return normNameRoh(roh);
+  let r = NORM_NAME_PUFFER.get(roh);
+  if (r === undefined) { r = normNameRoh(roh); if (NORM_NAME_PUFFER.size >= 20000) NORM_NAME_PUFFER.clear(); NORM_NAME_PUFFER.set(roh, r); }
+  return r;
 }
+// r3638 TEMPO-MAT (Deploy-Profil 01:29Z, material/logic.js:127) : normName läuft in den
+// Schleifen der Kette je Bewegung × Paar. Eine reine Funktion der Zeichenkette — dasselbe
+// Ergebnis, aus dem Puffer (Muster funktionen.js:27 GROSS_PUFFER).
+const NORM_NAME_PUFFER = new Map();
+function normNameRoh(roh) { return roh.trim().toLowerCase().replace(/\s+/g, " "); }
 /** 16.10.2026 (ordre de Wilfrid) — l'unité se compare par sa famille, pas
  *  par sa lettre : « m », « Meter », « meter » sont UNE unité ; « Stk »,
  *  « Stück » aussi. Tout le reste se compare tel quel, en minuscules. */
@@ -301,6 +310,9 @@ export function matKategorieIcon(k) {
 /** Aplati le matériel programmé dans la mosaïque en lignes de mouvement,
  *  enrichies (Baustelle, date du jour, statut du jour). Plus récentes d'abord. */
 export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckgaben = [] } = {}) {
+  const jeArtikel = new Map(), zuName = new Map(), staende = new Map();   // r3638 TEMPO-MAT : je Artikel EINMAL die Teilliste (artikelBewegungen) und der Stand ; je (Name, Id) einmal die Zuordnung
+  const bewVon = (m) => { const n = m && m.name, i = m && m.artikelId, k = `${typeof n}:${n}\u0001${typeof i}:${i}`; if (!zuName.has(k)) zuName.set(k, artikelFuerName(n, inventar, i)); const a = zuName.get(k); if (!a || a.id == null) return bewegungen; if (!jeArtikel.has(a.id)) jeArtikel.set(a.id, artikelBewegungen(bewegungen, a.id)); return jeArtikel.get(a.id); };
+  const standVon = (a, bew) => { const s0 = staende.get(a); if (s0 && s0.bew === bew) return s0.st; const st = artikelStand(a, bew); staende.set(a, { bew, st }); return st; };
   const out = []; const statusJe = new Map(); // K4-PERF-MATERIAL 30.10 : materialPlanStatus ne lit de `m` que `name` et `artikelId` — un calcul par (artikelId, nom, Baustelle), pas par ligne (la chaîne était quadratique)
   (weeks || []).forEach((w, wi) => {
     // AUDIT G16 — UN BLOC NULL NE DOIT PAS ÉTEINDRE TOUT LE MATÉRIEL.
@@ -319,7 +331,7 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
         if (!clean(m && m.name)) return; // keine leeren Platzhalter im Verlauf
         const dtag = m.tag ?? 0;
         const date = dayDate(w.monday, dtag);
-        const sk = `${typeof (m && m.artikelId)}:${m && m.artikelId}\u0001${typeof (m && m.name)}:${m && m.name}\u0001${titel(dtag)}`; if (!statusJe.has(sk)) statusJe.set(sk, materialPlanStatus(m, titel(dtag), inventar, bewegungen, rueckgaben)); const ableitung = statusJe.get(sk);
+        const sk = `${typeof (m && m.artikelId)}:${m && m.artikelId}\u0001${typeof (m && m.name)}:${m && m.name}\u0001${titel(dtag)}`; if (!statusJe.has(sk)) statusJe.set(sk, materialPlanStatus(m, titel(dtag), inventar, bewVon(m), rueckgaben, standVon)); const ableitung = statusJe.get(sk);
         out.push({
           wi, bi, mi, tag: w.tag, monday: revDate(w.monday), baustelle: titel(dtag),
           dtag, date, dateIso: date ? isoDay(date) : null,
@@ -1374,6 +1386,11 @@ export function unterwegsAnteile(bewegungen = [], { artikelId, baustelle, drauss
   // `draussen` est un RACCOURCI de calcul, jamais une deuxième vérité :
   // l'appelant qui tient déjà `artikelStand` évite de le refaire par
   // Baustelle. Absent, on lit l'autorité ici même.
+  const offene = (bewegungen || [])
+    .filter((b) => uebergabeUnbeantwortet(b) && b.artikelId === artikelId
+      && normName(clean(b.baustelle) || "—") === normName(baustelle))
+    .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
+  if (!offene.length) return [];   // r3638 TEMPO-MAT : keine offene Übergabe → kein Anteil ; Bestand und Träger (reine Lesungen) werden dann nicht gerechnet
   let rest = draussen;
   if (rest == null) {
     const st = artikelStand({ id: artikelId }, bewegungen);
@@ -1381,10 +1398,6 @@ export function unterwegsAnteile(bewegungen = [], { artikelId, baustelle, drauss
     rest = key ? st.jeBaustelle[key] : 0;
   }
   const anteile = []; const traegerRest = unterwegsTraegerRest(bewegungen, { artikelId, baustelle, draussen: rest }); // 27.10.2026 · audit n°2 — et ce que SON destinataire porte encore (fin de fichier)
-  const offene = (bewegungen || [])
-    .filter((b) => uebergabeUnbeantwortet(b) && b.artikelId === artikelId
-      && normName(clean(b.baustelle) || "—") === normName(baustelle))
-    .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
   for (const b of offene) {
     if (rest <= 0) break;
     const teil = Math.round(Math.min(mengeZahl(b.menge) || 0, rest, traegerRest(b)) * 100) / 100;
@@ -1681,13 +1694,45 @@ export function offeneRueckgabeMenge(rueckgaben = [], { artikelId, baustelle, ma
     .reduce((s, r) => s + (mengeZahl(r.menge) || 0), 0) * 100) / 100;
 }
 
+// ============================================================
+//  r3638 · 01.11.2026 — K1-BAU-TEMPO-MAT : DIE BEWEGUNGEN EINES ARTIKELS.
+//
+//  Prod (master/Material) : längste JS-Task 8,6 s bei 2–4 Requests. Gemessen
+//  (Node, 6000 Planzeilen, 4000 Bewegungen) : `materialVerlauf` 12,8 s, fast
+//  alles in `materialPlanStatus` → `unterwegsAnteile`/`traegerAnteile`/
+//  `artikelStand`, die je (Artikel, Baustelle) die GANZE Liste lesen.
+//
+//  Die Kette eines Artikels liest von fremden Artikeln nur drei Dinge, und
+//  genau diese bleiben in der Teilliste, in der Originalreihenfolge :
+//   · seine eigenen Bewegungen (`b.artikelId === id`) ;
+//   · ALLE `verbrauch`-Zeilen (`artikelStand` fragt « gibt es irgendwo
+//     einen verirrten Verbrauch ? » über die ganze Liste) ;
+//   · jede Bewegung, deren Id eine eigene über `stornoVon`/`fehlschlagVon`/
+//     `annahmeVon` nennt (`verteilungRejeu` schlägt sie über `jeId` nach).
+//  Alles andere filtert jede Funktion der Kette selbst nach `artikelId`.
+//  Die Teilliste einer Teilliste ist dieselbe Liste (idempotent) : wer schon
+//  geteilt hat (`materialVerlauf`), zahlt hier nur noch die kurze Liste.
+// ============================================================
+export function artikelBewegungen(bewegungen, id) {
+  if (!Array.isArray(bewegungen) || id == null) return bewegungen;
+  const bezug = new Set();
+  for (const b of bewegungen) {
+    if (!b || b.artikelId !== id) continue;
+    if (b.stornoVon) bezug.add(b.stornoVon);
+    if (b.fehlschlagVon) bezug.add(b.fehlschlagVon);
+    if (b.annahmeVon) bezug.add(b.annahmeVon);
+  }
+  return bewegungen.filter((b) => b && (b.artikelId === id || b.typ === "verbrauch" || bezug.has(b.id)));
+}
+
 /** Automatischer Status einer Einsatzplan-Position. QR-Bewegungen sind die
  * Quelle; `m.status` bleibt nur ein expliziter manueller Override in der UI. */
-export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [], rueckgaben = []) {
+export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [], rueckgaben = [], standVon = null) {   // r3638 TEMPO-MAT : `standVon(artikel, bewegungen)` = derselbe artikelStand, vom Aufrufer gemerkt (materialVerlauf)
   // 21.10.2026 · Wortlaut 555 : l'identifiant d'abord, puis le nom par sa clé (« Sh2 Scheiben » = « SH2 Scheibe »), un seul article.
   const artikel = artikelFuerName(m && m.name, inventar, m && m.artikelId);
   if (!artikel) return { artikelId: null, status: "nicht im Bestand", standort: "—", mengeDraussen: 0 };
   const bs = clean(baustelle) || "—";
+  bewegungen = artikelBewegungen(bewegungen, artikel.id);   // r3638 TEMPO-MAT : die Bewegungen DIESES Artikels (samt allem, was die Kette sonst noch liest), einmal statt sechsmal die ganze Liste
   const pending = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel.id, baustelle: bs });
   if (pending > 0) return { artikelId: artikel.id, status: "Rückgabe in Prüfung", standort: bs, mengeDraussen: pending };
   // ------------------------------------------------------------------
@@ -1725,7 +1770,7 @@ export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [],
   if (pendingUebergabe) return { artikelId: artikel.id, status: "Ausgabe in Prüfung",
     standort: clean(pendingUebergabe.bewegung.empfaenger) || bs,
     mengeDraussen: pendingUebergabe.menge };
-  const st = artikelStand(artikel, bewegungen);
+  const st = standVon ? standVon(artikel, bewegungen) : artikelStand(artikel, bewegungen);
   const key = Object.keys(st.jeBaustelle).find((k) => normName(k) === normName(bs));
   const draussen = key ? st.jeBaustelle[key] : 0;
   if (draussen > 0) {
@@ -1788,6 +1833,38 @@ export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [],
       letzteBewegungId: letzteBewegung.id };
   }
   return { artikelId: artikel.id, status: "Ausgabe geplant", standort: bs, mengeDraussen: 0 };
+}
+
+/** r3638 TEMPO-MAT (Deploy-Profil 01:29Z, material/logic.js:1795) — DIESELBE
+ *  Antwort wie `baustelleEnde(weeks, name)`, aber der Plan wird EINMAL gelesen :
+ *  `baustelleEnde` lief je (Artikel × Baustelle) über alle Wochen und Kästen.
+ *  Rückgabe : (name) => Date|null, jedes Mal ein neues Date (wie das Original). */
+export function baustelleEnden(weeks) {
+  let je = null;
+  const aufbauen = () => {
+    je = new Map();
+    for (const w of weeks || []) {
+      const monday = w && w.monday ? revDate(w.monday) : null;
+      if (!monday || isNaN(monday)) continue;
+      for (const b of w.blocks || []) { if (!b) continue;
+        const k = normName((b.titles || []).find(Boolean) || "");
+        for (let d = 0; d < 7; d++) {
+          const D = (b.days || [])[d];
+          if (!D || !(tagGeplant(D))) continue;
+          const dd = dayDate(monday, d);
+          const alt = je.get(k);
+          if (dd && (!alt || dd > alt)) je.set(k, dd);
+        }
+      }
+    }
+  };
+  return (baustelleName) => {
+    const ziel = normName(baustelleName);
+    if (!ziel || ziel === "—") return null;
+    if (!je) aufbauen();
+    const ende = je.get(ziel);
+    return ende ? berlinTagEnde(ende) : null;
+  };
 }
 
 /** Dernier jour planifié d'une Baustelle dans le plan (pour repérer un matériel
@@ -1939,20 +2016,20 @@ export function ueberfaelligGrundLabel(grund) {
  *  producteurs de relance (Vorschlag `rueckgabe_faellig`, notification
  *  « bitte zurückbringen ») continuent de le lire seul — voir leur commentaire. */
 export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
-  const out = [];
+  const out = []; const endeVon = baustelleEnden(weeks);   // r3638 TEMPO-MAT : der Plan einmal, nicht je (Artikel × Baustelle)
   for (const a of inventar || []) {
-    const st = artikelStand(a, bewegungen);
+    const st = artikelStand(a, bewegungen); let eigene = null;
     for (const [baustelle, menge] of Object.entries(st.jeBaustelle)) {
+      if (!eigene) eigene = (bewegungen || []).filter((b) => b.artikelId === a.id && b.typ === "ausgabe");   // r3638 TEMPO-MAT : die Ausgaben des Artikels einmal, je Baustelle nur noch diese
       // BUGS-947 · S175-4 — SEULE UNE AUSGABE DATE UNE SORTIE.
       // Le filtre n'ecartait que `rueckgabe` : un `verlust` et un `schaden`
       // entraient dans `seitFuerMenge` comme des sorties et consommaient le
       // `rest`. La date « dehors depuis » pouvait donc etre celle d'une PERTE
       // — et le radar des sept jours partait de la mauvaise date, voire se
       // taisait. `verbrauch` non plus n'est pas une sortie de Lager.
-      const ausg = (bewegungen || [])
-        .filter((b) => b.artikelId === a.id && b.typ === "ausgabe"
-          && (clean(b.baustelle) || "—") === baustelle && b.ts);
-      const ende = baustelleEnde(weeks, baustelle);
+      const ausg = eigene
+        .filter((b) => (clean(b.baustelle) || "—") === baustelle && b.ts);
+      const ende = endeVon(baustelle);
       // Rückgaben déjà soumises à la Prüfung (photo envoyée, en attente de
       // Freigabe) : elles ne comptent plus comme « à réclamer » à 100 %.
       const inPruefung = Math.min(menge, offeneRueckgabeMenge(rueckgaben, { artikelId: a.id, baustelle }));
@@ -2780,7 +2857,7 @@ export function materialEngpass(inventar, bewegungen, weeks, { now = new Date(),
   // ============================================================
   const positionen = lagerPositionen(materialVerlauf(weeks), inventar, {
     weeks, now, ohneAusgang: keinMaterialAusgang, mengeZahl,
-    ende: (bs) => baustelleEnde(weeks, bs),
+    ende: baustelleEnden(weeks),   // r3638 TEMPO-MAT : dieselbe Antwort, der Plan einmal gelesen
   });
   const verteilt = lagerVerteilen(positionen, { stand: (art) => artikelStand(art, bewegungen) });
   // `alle` rend chaque position, servie ou non : c'est la matière de l'onglet « Lager-Abgleich ».
