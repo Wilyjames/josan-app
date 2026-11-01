@@ -45,7 +45,7 @@
 //  Verlauf, chacun avec son libellé allemand dans `verlauf/aktionen.js` et ses
 //  cinq traductions (banc k1676).
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js"; import { uebernahmePruefen } from "./unterschriftUebernommen.js"; import { nachpruefenVormerken } from "./unterschriftNachpruefen.js";   // K4-SIGNATUR (r363.1)
+import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js"; import { kettenDerIdsLesen, dokumentMaSetzen } from "./dokumentKetten.js"; import { uebernahmePruefen } from "./unterschriftUebernommen.js"; import { nachpruefenVormerken } from "./unterschriftNachpruefen.js";   // K4-SIGNATUR (r363.1) · r363.8 dokumentKetten : MA-Türen ohne die ganze Liste
 import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
@@ -177,6 +177,38 @@ const lies = async () => {
   const liste = Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : [];
   schnappMerken(liste);
   return liste;
+};
+// r363.8 · 01.11.2026 (Datenschutz, #20) — DIE TÜR EINER MA-GESTE OHNE DIE GANZE LISTE.
+// Ist die Zeile dem Konto verborgen (Schalter e16_01 EIN, eingeschränkte MA-Sitzung : `sGet` antwortet
+// vom Server « keine Zeile », da === false), liest die Tür die Kette ihrer Fiche über die Server-Tür
+// (dokumentKetten.js) und schreibt die EINE Fiche über dokument_ma_setzen (CAS auf die mitgelesene
+// Version, MA-Wache unverändert). Wer die Zeile sieht (heute jeder ; bei EIN Büro, LN-Manager …) : `lies()`
+// und `sSet` wie bisher, byte-gleich. Bänke : src/__tests__/r3638/dokumente-ma-lesen.test.jsx
+const kettenStaende = new WeakMap();   // Liste aus der Kette → { version }
+const liesFuer = async (id) => {
+  const liste = await lies();
+  const gv = gelesenVersion(DOKUMENTE_KEY);
+  if (!gv || gv.da !== false || !String(id || "").trim()) return liste;
+  const k = await kettenDerIdsLesen([String(id).trim()]);
+  if (!k) return liste;
+  const aus = k.liste.map(normDokument).filter(Boolean);
+  kettenStaende.set(aus, { version: k.version });
+  return aus;
+};
+const schreibeFuer = async (liste, dok, ohneGeste = false) => {
+  const stand = kettenStaende.get(liste);
+  if (!stand) return sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok, ohneGeste));
+  let r = await dokumentMaSetzen(dok, stand.version);
+  if (r && !r.ok && r.grund === "kollision") {
+    // Jemand schrieb dazwischen : die Fiche frisch lesen ; unverändert → auf die neue Version, sonst Kollision.
+    const k = await kettenDerIdsLesen([dok.id]);
+    const vorher = liste.find((d) => d.id === dok.id);
+    const jetzt = k && k.liste.map(normDokument).find((d) => d && d.id === dok.id);
+    if (k && vorher && jetzt && JSON.stringify(jetzt) === JSON.stringify(vorher)) r = await dokumentMaSetzen(dok, k.version);
+  }
+  if (!r || !r.ok) { const e = new Error("Kollision: " + DOKUMENTE_KEY + " (" + String((r && r.grund) || "ohne_antwort") + ")"); e.kollision = r && r.grund === "kollision"; throw e; }
+  stand.version = r.version;
+  return r;
 };
 // R3.5.5 · EXT-27 (28.10.2026, Koordinator #20 6480827831) — LE CLICHÉ DU TAB, POUR LE PASSAGE DU planFolger.
 // `nachfuehren(…, { gebuendelt: true })` reprend la liste que CE tab vient de lire ou d'écrire, tant que la
@@ -1057,7 +1089,7 @@ const _ablageRoh = {
       const nein = wache("korrekturAnfordern");
       if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     }
-    const liste = await lies();
+    const liste = await liesFuer(id);   // r363.8
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     if (!istLeistungsnachweisVorlage(dok.vorlage)) {
@@ -1105,7 +1137,7 @@ const _ablageRoh = {
       return { dokument: dok, korrektur: gleicheOffen, anfrage: schon, aufgabe: schon ? schon.aufgabe : null, wiederholung: true };
     }
     const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
+    await schreibeFuer(liste, neu);   // r363.8
     invalidateDokumente();
     const gelesen = korrekturAnfrageAusEntscheidung(eintrag);
     dokumentSpur("ausgangsdokument_korrektur_angefordert", neu, {
@@ -1137,7 +1169,7 @@ const _ablageRoh = {
    *  @feststellung
    */
   async geoeffnet(id, { von = null, maId = null } = {}) {
-    const liste = await lies();
+    const liste = await liesFuer(id);   // r363.8
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const person = akteurPerson(von);
@@ -1147,7 +1179,7 @@ const _ablageRoh = {
     });
     if (r.refus) return r;
     if (r.wiederholung) return { dokument: dok, eintrag: r.eintrag, wiederholung: true };
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
+    await schreibeFuer(liste, r.dokument);   // r363.8
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_geoeffnet", r.dokument, { wer: person, maId: maId || null });
     return { dokument: r.dokument, eintrag: r.eintrag, wiederholung: false };
@@ -1188,7 +1220,7 @@ const _ablageRoh = {
    *  @feststellung
    */
   async heruntergeladen(id, { von = null } = {}) {
-    const liste = await lies();
+    const liste = await liesFuer(id);   // r363.8
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const person = akteurPerson(von);
@@ -1208,7 +1240,7 @@ const _ablageRoh = {
     // `teilen`, et le fait du téléchargement est déjà écrit par la ligne
     // ci-dessus. `verteilt` rend l'état du document, pas l'effet de ce geste.
     const neu = r.dokument;
-    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
+    await schreibeFuer(liste, neu);   // r363.8
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_heruntergeladen", neu, { wer: person, datei: dateiId });
     return { dokument: neu, eintrag: r.eintrag, verteilt: !!neu.verteilt };
@@ -1242,7 +1274,7 @@ const _ablageRoh = {
    *  @recht-folgt-tatsache unterschriften
    */
   async anManagerZurueck(id, gabarit, { von = null } = {}) {
-    const liste = await lies();
+    const liste = await liesFuer(id);   // r363.8
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     {
@@ -1275,7 +1307,7 @@ const _ablageRoh = {
         rueckmeldung: r.rueckmeldung, datei: null, plan: null,
       };
     }
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
+    await schreibeFuer(liste, r.dokument);   // r363.8
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_zurueck_an_manager", r.dokument, {
       datei: r.datei.name, seiten: r.plan.seiten, ueberlaeufe: r.plan.ueberlaeufe.length,
@@ -1982,7 +2014,7 @@ const _ablageRoh = {
     // L5, §3.5 — la session du mode client (`kundenModusSitzung`), ou `null`.
     kundenModus = null,
   } = {}) {
-    const liste = await lies();
+    const liste = await liesFuer(id);   // r363.8
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     // ------------------------------------------------------------
@@ -2083,7 +2115,7 @@ const _ablageRoh = {
         }) };
       }
     }
-    await sSet(DOKUMENTE_KEY, setze(liste, fertig), nurDok(fertig)); { const nein = await uebernahmePruefen({ id: fertig.id, u, person, kundenModus, lies, wartet: () => ausstehendeSchreibungen().some((x) => x && typeof x.key === "string" && x.key.endsWith(DOKUMENTE_KEY)), vormerken: () => nachpruefenVormerken({ id: fertig.id, u, person, kundenModus }) }); if (nein) { invalidateDokumente(); dokumentSpur("ausgangsdokument_unterschrift_nicht_uebernommen", fertig, { zone: u.zone, name: u.name, ereignisId: u.ereignisId || null, imAuftragVon: u.von || null }); return nein; } }   // K4-SIGNATUR (r363.1) : erst « gespeichert », wenn der Server die Unterschrift trägt — die MA-Wache näht still um (unterschriftUebernommen.js)
+    await schreibeFuer(liste, fertig); { const nein = await uebernahmePruefen({ id: fertig.id, u, person, kundenModus, lies: kettenStaende.has(liste) ? () => liesFuer(fertig.id) : lies, wartet: () => ausstehendeSchreibungen().some((x) => x && typeof x.key === "string" && x.key.endsWith(DOKUMENTE_KEY)), vormerken: () => nachpruefenVormerken({ id: fertig.id, u, person, kundenModus }) }); if (nein) { invalidateDokumente(); dokumentSpur("ausgangsdokument_unterschrift_nicht_uebernommen", fertig, { zone: u.zone, name: u.name, ereignisId: u.ereignisId || null, imAuftragVon: u.von || null }); return nein; } }   // K4-SIGNATUR (r363.1) : erst « gespeichert », wenn der Server die Unterschrift trägt — die MA-Wache näht still um (unterschriftUebernommen.js)
     invalidateDokumente();
     // Wortlaut 526 ② — une signature qui ne clôt pas le LN sonne aussi chez
     // le manager (`unterschriftMeldungen`). Après l'écriture : une cloche ne

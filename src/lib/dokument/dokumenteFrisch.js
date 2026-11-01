@@ -22,10 +22,14 @@
 //  chunk de l'hôte du document n'emporte pas le catalogue).
 //  Banc : src/__tests__/r3638/dokumente-frisch.test.jsx
 // ============================================================
-import { frischGelesen, kontoAktuell } from "../storage.js";
-
-/** = ablage.js#DOKUMENTE_KEY (non importé : ablage.js tire toute la porte). */
-const SCHLUESSEL = "state:dokumente";
+//
+//  r363.8 · 01.11.2026 (Datenschutz, #20) — LA MARQUE NAÎT DE LA SEULE LECTURE
+//  SERVEUR. Le Mitarbeiter ne lit plus la clé entière (Schalter e16_01 : la
+//  ligne lui est cachée ; dokumentKetten.js) : une lecture KV de la clé ne
+//  compte plus. Fraîche = la dernière lecture des documents par les portes
+//  serveur a abouti pour CE compte (maKatalog, et la file `synchronisieren`
+//  par dokumente_ketten_der_ids). Démo et poste seul : vrai, comme avant.
+import { DEMO, istTeamModus, kontoAktuell } from "../storage.js";
 
 let serverLesung = null;   // { konto } : la dernière lecture serveur des documents a abouti
 
@@ -35,11 +39,11 @@ export function dokumenteServerGelesen(ok) {
   serverLesung = ok ? { konto: kontoAktuell() } : null;
 }
 
-/** Vrai quand les documents de cet onglet sont lus frais : lecture KV de la
- *  clé (`frischGelesen`, inchangé), ou lecture serveur aboutie pour le compte
- *  connecté. Démo et poste seul : vrai (frischGelesen). */
+/** Vrai quand les documents de cet onglet sont lus frais : lecture serveur
+ *  aboutie pour le compte connecté (r363.8 : plus la lecture KV de la clé).
+ *  Démo et poste seul : vrai. */
 export function dokumenteFrisch() {
-  if (frischGelesen(SCHLUESSEL)) return true;
+  if (DEMO || !istTeamModus()) return true;
   return !!serverLesung && serverLesung.konto === kontoAktuell();
 }
 
