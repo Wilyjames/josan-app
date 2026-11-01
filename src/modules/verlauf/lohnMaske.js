@@ -11,10 +11,18 @@ import { siehtLohnJePerson } from "../../lib/roles.js";
 
 export const GEHALT_AKTIONEN = Object.freeze(["buero_kondition", "buero_kondition_entfernt"]);
 
+// r3638 (01.11.2026, R61 A1 ; ENTSCHIEDEN Koordinator après ROT R63) : la surface comme avant, puis une simple recherche
+// du nom dans le RESTE normalisé (`JSON.stringify` : ni échappement \u ASCII, chaque " d'une chaîne écrit \") — un
+// « fixgehalt » plus profond (ou comme valeur) : tout le texte « — ». Rien n'est reconstruit ; trop profond pour
+// JSON.stringify → l'erreur tombe dans le `catch` → « — ». Même règle côté serveur (verlauf_ohne_fixgehalt, 20261101563800).
 const ohneBetrag = (v) => {
   if (v == null) return v;
   try {
     const o = JSON.parse(v);
+    if (o && typeof o === "object") {
+      const rest = Array.isArray(o) ? o : { ...o, fixgehalt: undefined };
+      if (JSON.stringify(rest).includes("fixgehalt")) return "—";
+    }
     if (o && typeof o === "object" && "fixgehalt" in o) return JSON.stringify({ ...o, fixgehalt: o.fixgehalt == null ? null : "—" });
   } catch { /* pas du JSON : on ne montre rien de ce qu'on ne sait pas lire */ return "—"; }
   return v;
