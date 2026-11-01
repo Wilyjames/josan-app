@@ -24,12 +24,19 @@
 -- DIE ÄNDERUNG (eng) :
 --   ① c15_e16_dokp_beteiligt(key) : wahr NUR für eine MA-Sitzung, einen
 --      Schlüssel file:dokp-* und
---        (a) eine Datei, die ER angelegt hat (app_state_ma_dateiautor — die
---            Garde der MA-Schreibungen trägt den Autor ein, BEVOR die RLS prüft,
---            und nur für eine NEUE Zeile), solange er an mindestens einem
---            unterschriebenen Dokument beteiligt ist ; oder
---        (b) eine Datei, auf die ein Dokument zeigt, an dem er beteiligt ist
---            (ausgabe.dateiId oder rueckmeldung.dateiId).
+--        eine Datei, die ER angelegt hat (app_state_ma_dateiautor — die
+--        Garde der MA-Schreibungen trägt den Autor ein, BEVOR die RLS prüft,
+--        und nur für eine NEUE Zeile), solange er an mindestens einem
+--        unterschriebenen Dokument beteiligt ist.
+--      KEIN Zeiger-Zweig (ausgabe.dateiId / rueckmeldung.dateiId) : diese Felder
+--      schreibt der MA selbst über dokument_setzen — ein Zeiger auf eine fremde
+--      Datei öffnete sie zum Lesen (R74 #20 6552276534, Proben P1/P2). Die
+--      MA-Ansicht braucht die abgelegte PDF nicht : sie rendert aus den Daten
+--      (MaDokument.jsx : dokumentPdfDatenUrl(gabarit, dokument)).
+--      Bekannt (R74 N1, nicht blockierend) : die Beteiligung selbst kann der MA
+--      per Selbsteintrag im Umlauf herstellen (Garde app_state_ma_dokumente,
+--      älter als dieser Zweig) — dann legt er NEUE eigene dokp-Dateien an ; er
+--      liest dadurch nichts Fremdes und überschreibt nichts.
 --      « Beteiligt » = Umlauf oder Unterschrift nennt ihn (maId = seine Akte-ID
 --      oder der Name = sein Namensschlüssel) — dieselbe Lesart wie die Garde
 --      app_state_ma_dokumente und anManagerZurueck (ablage.js : signiert ||
@@ -72,18 +79,16 @@ set search_path to 'public', 'pg_temp'
 as $function$
 declare
   v_gk    text := public.app_state_grundschluessel(p_key);
-  v_fid   text;
   v_akte  record;
-  v_autor boolean;
   v_dok   jsonb;
 begin
   if v_gk is null or v_gk not like 'file:dokp-%' then return false; end if;
   if not public.app_state_ma_sitzung() then return false; end if;
-  v_fid := substr(v_gk, length('file:') + 1);
+  -- NUR die eigene Datei (Autor) : kein Zeiger aus dem Dokument (R74 B1).
+  if not exists (select 1 from public.app_state_ma_dateiautor d
+                  where d.key = p_key and d.profil = auth.uid()) then return false; end if;
   select a.ma_id, a.ma_name into v_akte from public.app_state_ma_akte() a;
   if v_akte.ma_id is null and v_akte.ma_name is null then return false; end if;
-  v_autor := exists (select 1 from public.app_state_ma_dateiautor d
-                      where d.key = p_key and d.profil = auth.uid());
   begin
     select s.value::jsonb into v_dok from public.app_state s
      where s.key = case when p_key like 'demo:%' then 'demo:state:dokumente' else 'state:dokumente' end;
@@ -95,10 +100,8 @@ begin
     select 1
       from jsonb_array_elements(v_dok) d
      where jsonb_typeof(d) = 'object'
-       and (   (v_autor and jsonb_typeof(d -> 'unterschriften') = 'array'
-                        and jsonb_array_length(d -> 'unterschriften') > 0)
-            or d -> 'ausgabe' ->> 'dateiId' = v_fid
-            or d -> 'rueckmeldung' ->> 'dateiId' = v_fid)
+       and jsonb_typeof(d -> 'unterschriften') = 'array'
+       and jsonb_array_length(d -> 'unterschriften') > 0
        and exists (
              select 1
                from jsonb_array_elements(
@@ -112,7 +115,7 @@ begin
 end $function$;
 revoke all on function public.c15_e16_dokp_beteiligt(text) from public, anon, authenticated;
 comment on function public.c15_e16_dokp_beteiligt(text) is
-  'r3638 LN-Rueckgabe : MA-Sitzung und file:dokp-* — eigene Datei (Autor) bei Beteiligung an einem unterschriebenen Dokument, oder Datei eines Dokuments, an dem er beteiligt ist (ausgabe/rueckmeldung.dateiId). Ausnahme der Tuer e16, sonst nichts.';
+  'r3638 LN-Rueckgabe : MA-Sitzung und file:dokp-* — nur die eigene Datei (Autor) bei Beteiligung an einem unterschriebenen Dokument ; kein Zeiger aus dem Dokument (R74 B1). Ausnahme der Tuer e16, sonst nichts.';
 
 -- ② Das MA-Urteil : wörtlich 20261031160100, der e16-Zweig mit der Ausnahme ①.
 do $do$

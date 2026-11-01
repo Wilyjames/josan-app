@@ -14,6 +14,8 @@
 //  (e) die alte Rückgabe aus der Warteschlange (Unterschrift + Rückgabe) geht
 //      beim nächsten « Jetzt übertragen » durch
 //  (f) der volle Kreislauf : Unterschrift → Rückgabe → der LN-Manager sieht sie
+//  (g) R74 B1 (#20 6552276534) : was der MA selbst schreibt (Umlauf-Eintrag,
+//      ausgabe/rueckmeldung.dateiId), öffnet KEINE fremde Datei zum Lesen
 // ============================================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -210,7 +212,29 @@ describe("(f) der volle Kreislauf : Unterschrift → Rückgabe → der LN-Manage
     const mgrDoks = JSON.parse(await liest(MGR, "state:dokumente"));
     expect(mgrDoks.find((d) => d.id === "dok-1").rueckmeldung.dateiId).toBe("dokp-rueck-f");
     expect(JSON.parse(await liest(MGR, "file:dokp-rueck-f")).name).toBe("LN.pdf");
-    // und der MA liest die PDF seines Dokuments wieder (Zeiger rueckmeldung.dateiId)
+    // und der MA liest seine PDF wieder — als ihr Autor, nicht über einen Zeiger (R74 B1)
     expect(await liest(MA, "file:dokp-rueck-f")).not.toBe(null);
+  });
+});
+
+// R74-Probe (/home/user/k1/r74w/r74-probe.test.js) als feste Bank, ZULETZT : P1
+// trägt den fremden MA in den Umlauf von dok-x ein (die Fälle davor messen ihn
+// als unbeteiligt).
+describe("(g) gefälschte Beteiligung öffnet keine fremde Datei (R74 B1)", () => {
+  it("P1 : der fremde MA trägt sich per dokument_setzen in den Umlauf von dok-x ein — file:dokp-fremd bleibt zu", async () => {
+    const x = (await dokumente()).find((d) => d.id === "dok-x");
+    const s = await dokSetzen(FREMD, { ...x, umlauf: [...x.umlauf, { id: "uml-f", maId: "m-2", von: "Bert Beispiel", am: "2026-11-01T02:20:00.000Z" }] });
+    expect(s && s.ok, JSON.stringify(s)).toBe(true);   // die Garde nimmt den Eintrag (älter als dieser Zweig, R74 N2)
+    expect((await dokumente()).find((d) => d.id === "dok-x").umlauf.map((u) => u.maId)).toContain("m-2");
+    expect(await liest(FREMD, "file:dokp-fremd")).toBe(null);
+  });
+  it("P2 : der MA zeigt mit ausgabe/rueckmeldung seines dok-1 auf eine fremde Datei — sie bleibt zu und unverändert", async () => {
+    const d1 = (await dokumente()).find((d) => d.id === "dok-1");
+    const s = await dokSetzen(MA, { ...d1, ausgabe: { dateiId: "dokp-fremd" }, rueckmeldung: { am: "2026-11-01T02:21:00.000Z", von: "Anna Muster", dateiId: "dokp-fremd" } });
+    expect(s && s.ok, JSON.stringify(s)).toBe(true);
+    expect(await liest(MA, "file:dokp-fremd")).toBe(null);
+    const w = await dateiAblegen(MA, "file:dokp-fremd", { ...PDF, name: "ueber.pdf" });
+    expect(fehler(w)).not.toBe("");
+    expect(JSON.parse((await q("select value from public.app_state where key = 'file:dokp-fremd'"))[0].value).name).toBe("fremd.pdf");
   });
 });
