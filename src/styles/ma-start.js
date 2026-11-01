@@ -501,6 +501,34 @@ export const MA_START_CSS = `
 /* 01.11 FARBEN */ .maapp .mday-date b{color:var(--nacht-gold)}
 /* 01.11 FARBEN */ .maapp .mday-date em{color:var(--flaeche)}
 /* 01.11 FARBEN */ .maapp .mday-name{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+/* 01.11 HORIZONTAL (Inhaber : « les cartes sont sur la verticale, peux-tu les disposer sur l'horizontal ») :
+   am Telefon liegen die Tage nebeneinander — wischen, jede Karte rastet ein, die nächste lugt rechts hervor.
+   Am Bildschirm bleibt das Raster (2/3 Spalten). */
+@media (max-width:899px){
+/* 01.11 HORIZONTAL */ .maapp .mdays{display:flex;align-items:flex-start;gap:var(--sp-3);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--sp-1);padding:var(--sp-1) var(--sp-1) var(--sp-3);scrollbar-width:none}
+/* 01.11 HORIZONTAL */ .maapp .mdays::-webkit-scrollbar{display:none}
+/* 01.11 HORIZONTAL */ .maapp .mdays>.mday{flex:0 0 86%;min-width:0;margin:0;scroll-snap-align:start}
+/* 01.11 HORIZONTAL */ .maapp .mdays>:not(.mday){flex:0 0 100%}
+}
+/* 01.11 WOCHE QUER (Inhaber : « planning sur l'horizontal : Mo Di Mi … ») : die Woche als EINE Reihe von sieben
+   Kacheln — Tag, Datum, Uhrzeit ; grün bestätigt, gold offen, rot abgelehnt, heute mit Goldrahmen. Antippen springt zur Karte. */
+/* 01.11 WOCHE QUER */ .maapp .ma-blick{margin:0 0 var(--sp-3);border:0;background:none;box-shadow:none;overflow:visible}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-liste{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-tag{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;min-height:78px;padding:6px 2px;border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche);text-align:center}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-tag:first-child{border-top:1px solid var(--linie-weich)}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-tag.ma-blick-frei{min-height:78px;background:color-mix(in srgb,var(--tinte) 3%,var(--flaeche))}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-tag:has(.ma-blick-punkt){background:color-mix(in srgb,var(--nacht-gold) 16%,var(--flaeche));border-color:var(--nacht-gold)}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-tag:has(.ma-blick-punkt.ok){background:var(--st-ok-fl);border-color:var(--st-ok)}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-tag:has(.ma-blick-punkt.abgelehnt){background:var(--st-gefahr-fl);border-color:var(--st-gefahr)}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-tag.heute{box-shadow:0 0 0 2px var(--st-gefahr)}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-datum{flex:none;flex-direction:column-reverse;align-items:center;gap:0}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-datum em{font-size:var(--t-mikro);font-weight:var(--fw-stark);color:var(--tx-muted)}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-datum b{font-size:var(--t-text)}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-schichten{align-items:stretch}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-schicht{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0;padding:0}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-ort,.maapp .ma-blick-punkt{display:none}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-schicht .ma-blick-zeit{font-size:10px;line-height:1.2;font-weight:var(--fw-stark);color:var(--tinte);white-space:normal;word-break:normal;overflow-wrap:normal}
+/* 01.11 WOCHE QUER */ .maapp .ma-blick-leer{justify-content:center;min-height:0;font-size:var(--t-mikro);color:var(--tx-muted)}
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;
