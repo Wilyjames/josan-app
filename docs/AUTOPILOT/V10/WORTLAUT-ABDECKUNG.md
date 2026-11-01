@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-01 03:21.
+Compile le 2026-11-01 03:47.
 
 ## Le compte
 
@@ -636,7 +636,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 472 | LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE | Revier seul | FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit) | 0 | — |
 | 473 | LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS | code | FENSTER-Koordination (Los H2: die Seitenabdeckung geht auf 100 %, fehlende Bildschirme entstehen) | 17 | — |
 | 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | code | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 16 | — |
-| 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | code | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 10 | — |
+| 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | code | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 11 | — |
 | 476 | LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU | Revier seul | FENSTER-Koordination (die Atmung des Menues ist angenommen, die Charta des Menues geschlossen; kein Fenster Menue) | 0 | — |
 | 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | code | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 17 | — |
 | 478 | LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR | Revier seul | FENSTER-Koordination (die Seitenabdeckung ist nicht in Kette 7, sie geht in eigener Kette) | 0 | — |
@@ -711,5 +711,5 @@ aller lire, et le compte ne doit pas monter en silence.
 | 553 | UN CHANGEMENT DE SIGLE NE DEMANDE JAMAIS UNE NOUVELLE CONFIRMATION : CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT. Re | code | — | 20 | — |
 | 554 | LA SCHICHT DU MITARBEITER DIT LE STATUT DU MATÉRIEL DU JOUR ET SON UNITÉ ; ET UN RENOMMAGE DE FONCTION NE CHANG | aucune | — | 0 | — |
 | 555 | LE LAGER CALCULE DANS L'UNITÉ DE CHAQUE ARTICLE ET DIT AU LAGERIST CE QUI MANQUE ET CE QUI EST DISPONIBLE ; UN | code | — | 6 | — |
-| 556 | « JOSAN DENKT MIT » STEHT NIE OBEN — AUF KEINEM SCHIRM, IN KEINER ROLLE. Reçu le 01.11.2026. La bande de Josan | code | — | 8 | — |
+| 556 | « JOSAN DENKT MIT » STEHT NIE OBEN — AUF KEINEM SCHIRM, IN KEINER ROLLE. Reçu le 01.11.2026. La bande de Josan | code | — | 9 | — |
 | 557 | L'ACCUEIL EST CHALEUREUX — AU TÉLÉPHONE COMME AU BUREAU, UNE PAGE QUI DONNE ENVIE, PAS UN MUR DE TÂCHES. Reçu l | code | — | 1 | — |

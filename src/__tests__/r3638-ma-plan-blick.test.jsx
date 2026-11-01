@@ -62,8 +62,8 @@ describe("② MaWochenBlick : eine dichte Liste, antippbar, Texte mit title", ()
 describe("③ MaPlan : die Woche direkt unter der Schichtkarte, Tageskarten eingeklappt, nichts entfernt", () => {
   it("Reihenfolge : Schichtkarte < Deine Woche < LN-Zeile < Tage", () => {
     const i = (s) => MAPLAN.indexOf(s);
-    expect(i("<MaWochenBlick ")).toBeGreaterThan(i('className={"next-card'));
-    expect(i("<MaWochenBlick ")).toBeLessThan(i("{lnZeile}"));
+    expect(i("<MaWochenBlickAusPlan ")).toBeGreaterThan(i('className={"next-card'));
+    expect(i("<MaWochenBlickAusPlan ")).toBeLessThan(i("{lnZeile}"));
     expect(i("{lnZeile}")).toBeLessThan(i('className="mdays"'));
   });
   it("Antippen öffnet die Tageskarte und springt hin ; das Ziel aus Glocke/LN klappt auch auf", () => {
@@ -84,5 +84,54 @@ describe("③ MaPlan : die Woche direkt unter der Schichtkarte, Tageskarten eing
     const z = (css.match(/\/\* r363\.8 PREMIUM \*\/ \.maapp \.(ma-blick|mc-auf-knopf|macontent \.mcard\.mc-zu)[^\n]*/g) || []);
     expect(z.length).toBeGreaterThan(15);
     for (const x of z) expect(x).not.toMatch(/rgba?\(|#[0-9a-fA-F]{3,6}\b|!important|gradient/);
+  });
+});
+
+describe("④ gerendert (R67 A3) : « Deine Woche » aus echten Plan-Daten, so wie MaPlan sie durchreicht", () => {
+  // Montag 26.10.2026 als ISO-Zeichenkette wie im Plan (woche.js : monday:…toISOString()) ; zwei Einsätze am Montag, einer Freitag, Mittwoch Urlaub.
+  const WEEK = { monday: new Date(2026, 9, 26).toISOString() };
+  const EINS = [
+    { id: "a", block: 0, tag: 0, baustelle: "TEST A", uhrzeit: "07:00-15:00", wirk: { zaehlt: true } },
+    { id: "b", block: 1, tag: 0, baustelle: "TEST B", uhrzeit: "16:00-22:00", wirk: { zaehlt: true } },
+    { id: "c", block: 0, tag: 4, baustelle: "TEST C", uhrzeit: "08:00-16:00", wirk: { zaehlt: true } },
+  ];
+  const ST = { a: "bestaetigt", b: "abgelehnt", c: "offen" };
+  const props = async () => {
+    const { isoDay } = await import("../lib/dates.js");
+    const { clean } = await import("../lib/format.js");
+    const abs = new Map([[clean("Test Person") + "|" + isoDay(new Date(2026, 9, 28)), "Urlaub"]]); // Schlüssel wie woche.js absKey
+    return { week: WEEK, eins: EINS, statusVon: (e) => ({ st: ST[e.id] }), abs, name: "Test Person", heute: new Date(2026, 9, 30, 12), onSchicht: () => {} };
+  };
+  it("MaPlan montiert genau diesen Weg und reicht Woche, Einsätze, Status, Abwesenheit und heute durch", () => {
+    expect(MAPLAN).toContain("{week&&<MaWochenBlickAusPlan week={week} eins={eins} statusVon={(e)=>best.statusVon(e)} abs={abs} name={name} heute={now} onSchicht={");
+    expect(APP).toMatch(/import \{[^}]*\bMaWochenBlickAusPlan\b[^}]*\} from "\.\.\/modules\/ma\/maPlanSchirm\.jsx"/);
+  });
+  it("rendert « Deine Woche » : sieben Tage mit Datum, Schichten als Knöpfe mit Status-Punkt, Urlaub, frei, heute markiert", async () => {
+    const { MaWochenBlickAusPlan } = await import("../modules/ma/maPlanSchirm.jsx");
+    const html = renderToStaticMarkup(createElement(MaWochenBlickAusPlan, await props()));
+    expect(html).toMatch(/^<section class="ma-blick" data-anker="ma-plan-wochenblick" aria-label="Deine Woche">/);
+    expect((html.match(/<li /g) || []).length).toBe(7);
+    expect([...html.matchAll(/<b>(\d\d)<\/b>/g)].map((m) => m[1])).toEqual(["26", "27", "28", "29", "30", "31", "01"]);
+    expect((html.match(/data-anker="ma-plan-wochenblick-schicht"/g) || []).length).toBe(3);
+    expect(html).toContain('title="TEST A · 07:00-15:00 · bestätigt"');
+    expect(html).toContain('title="TEST B · 16:00-22:00 · abgelehnt"');
+    expect(html).toContain('title="TEST C · 08:00-16:00 · offen"');
+    expect([...html.matchAll(/class="ma-blick-punkt (\w+)"/g)].map((m) => m[1])).toEqual(["ok", "abgelehnt", "offen"]);
+    expect(html).toContain(">Urlaub<");
+    expect((html.match(/>frei</g) || []).length).toBe(4); // Di, Do, Sa, So
+    expect((html.match(/class="ma-blick-tag heute"/g) || []).length).toBe(1);
+    expect(html).toMatch(/class="ma-blick-tag heute"><span class="ma-blick-datum"><b>30<\/b>/);
+  });
+  it("ohne Woche nichts ; ohne Einsätze trotzdem sieben freie Tage", async () => {
+    const { MaWochenBlickAusPlan } = await import("../modules/ma/maPlanSchirm.jsx");
+    const p = await props();
+    expect(renderToStaticMarkup(createElement(MaWochenBlickAusPlan, { ...p, week: null }))).toBe("");
+    const leer = renderToStaticMarkup(createElement(MaWochenBlickAusPlan, { ...p, eins: [], abs: new Map() }));
+    expect((leer.match(/>frei</g) || []).length).toBe(7);
+  });
+  it("Tippflächen (R67 A4) : jede Schicht-Zeile mindestens --tap (44 px)", () => {
+    expect(css).toMatch(/\.maapp \.ma-blick-schicht\{[^}]*min-height:var\(--tap\)/);
+    expect(css).toMatch(/\.maapp \.next-card:is\(\.today,\.d1,\.d3\) \.tp-link\{min-height:var\(--tap\)/);
+    expect(css).not.toMatch(/\.maapp \.next-card:is\(\.today,\.d1,\.d3\) \.tp-link\{min-height:36px/);
   });
 });

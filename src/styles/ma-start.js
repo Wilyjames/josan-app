@@ -38,7 +38,7 @@ import { C } from "./tokens.js";
 
 export const MA_START_CSS = `
 /* ---- r363.6 · MA-Start premium (K1-MA-PREMIUM) ---- */
-.maapp{--ma-nacht:${C.shell2};--ma-ein:cubic-bezier(.2,.7,.3,1)}
+.maapp{--ma-nacht:${C.shell2};--ma-gold-hell:${C.primSoft};--ma-ein:cubic-bezier(.2,.7,.3,1)}
 
 /* ① die Heldenkarte : der nächste Einsatz */
 .maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){position:relative;overflow:hidden;
@@ -394,17 +394,17 @@ export const MA_START_CSS = `
    Nur Jetons, kein neuer Verlauf, kein Hex, kein !important.
    ============================================================ */
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3){border:0;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 22%,transparent),inset 0 -56px 72px -48px color-mix(in srgb,black 38%,transparent),var(--sh-3)}
-/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-kick{color:var(--nacht-gold);letter-spacing:.16em}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-kick{color:var(--ma-gold-hell);letter-spacing:.16em}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-count{padding:3px var(--sp-3);border:0;border-radius:var(--r-voll);background:var(--nacht-gold);color:var(--auf-akzent);font-weight:var(--fw-stark);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 60%,transparent),inset 0 -1px 0 color-mix(in srgb,black 22%,transparent),0 6px 14px -8px color-mix(in srgb,black 60%,transparent)}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-main b{color:var(--nacht-elfenbein);letter-spacing:-.01em}
-/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-main span{color:var(--nacht-gold)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-main span{color:var(--ma-gold-hell)}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa:not(.tp-zeile){margin-top:var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);background:color-mix(in srgb,black 28%,transparent);border:1px solid color-mix(in srgb,var(--nacht-gold) 22%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,black 18%,transparent)}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{border:0;background:var(--nacht-gold);color:var(--auf-akzent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 60%,transparent),inset 0 -1px 0 color-mix(in srgb,black 22%,transparent)}
 /* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics{color:var(--auf-akzent)}
 /* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics :is(.ma-ic,.warn-zeile-pfeil,small){color:color-mix(in srgb,var(--auf-akzent) 78%,transparent)}
 /* r363.8 PREMIUM */ .maapp .ma-blick{margin:0 0 var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-l);background:var(--flaeche);box-shadow:var(--sh-1);overflow:hidden}
 /* r363.8 PREMIUM */ .maapp .ma-blick-liste{list-style:none;margin:0;padding:0}
-/* r363.8 PREMIUM */ .maapp .ma-blick-tag{display:flex;align-items:center;gap:var(--sp-3);min-height:40px;padding:2px var(--sp-3);border-top:1px solid var(--linie-weich)}
+/* r363.8 PREMIUM */ .maapp .ma-blick-tag{display:flex;align-items:center;gap:var(--sp-3);min-height:40px;padding:0 var(--sp-3);border-top:1px solid var(--linie-weich)}
 /* r363.8 PREMIUM */ .maapp .ma-blick-tag:first-child{border-top:0}
 /* r363.8 PREMIUM */ .maapp .ma-blick-tag.ma-blick-frei{min-height:0}
 /* r363.8 PREMIUM */ .maapp .ma-blick-tag.heute{background:color-mix(in srgb,var(--akzent) 12%,var(--flaeche));box-shadow:inset 3px 0 0 var(--akzent)}
@@ -412,7 +412,7 @@ export const MA_START_CSS = `
 /* r363.8 PREMIUM */ .maapp .ma-blick-datum b{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte);font-variant-numeric:tabular-nums}
 /* r363.8 PREMIUM */ .maapp .ma-blick-datum em{font-style:normal;font-size:var(--t-mikro);font-weight:var(--fw-text);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.06em}
 /* r363.8 PREMIUM */ .maapp .ma-blick-schichten{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
-/* r363.8 PREMIUM */ .maapp .ma-blick-schicht{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:30px;margin:0;padding:0;border:0;background:none;color:var(--tinte);font:inherit;font-size:var(--t-klein);text-align:left;cursor:pointer}
+/* r363.8 PREMIUM */ .maapp .ma-blick-schicht{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:var(--tap);margin:0;padding:0;border:0;background:none;color:var(--tinte);font:inherit;font-size:var(--t-klein);text-align:left;cursor:pointer}
 /* r363.8 PREMIUM */ .maapp .ma-blick-schicht:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
 /* r363.8 PREMIUM */ .maapp .ma-blick-punkt{flex:0 0 auto;width:8px;height:8px;border-radius:var(--r-voll);background:var(--st-warn)}
 /* r363.8 PREMIUM */ .maapp .ma-blick-punkt.ok{background:var(--st-ok)}
@@ -420,7 +420,7 @@ export const MA_START_CSS = `
 /* r363.8 PREMIUM */ .maapp .ma-blick-punkt.storno{background:var(--st-neutral)}
 /* r363.8 PREMIUM */ .maapp .ma-blick-ort{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:var(--fw-stark)}
 /* r363.8 PREMIUM */ .maapp .ma-blick-zeit{flex:0 0 auto;color:var(--tx-muted);font-variant-numeric:tabular-nums}
-/* r363.8 PREMIUM */ .maapp .ma-blick-leer{flex:1 1 auto;min-height:28px;display:flex;align-items:center;color:var(--tx-muted);font-size:var(--t-klein)}
+/* r363.8 PREMIUM */ .maapp .ma-blick-leer{flex:1 1 auto;min-height:22px;display:flex;align-items:center;color:var(--tx-muted);font-size:var(--t-klein)}
 /* r363.8 PREMIUM */ .maapp .ma-blick-tag.ma-blick-frei .ma-blick-datum b{color:var(--tx-muted);font-weight:var(--fw-text)}
 /* r363.8 PREMIUM */ .maapp .macontent .mcard.mc-zu>:not(.mc-t,.mc-r,.bst,.ma-warn,.richtig-marke){display:none}
 /* r363.8 PREMIUM */ .maapp .macontent .mcard.mc-zu>.bst:has(.bst-pill.gruen):not(:has(.bst-band)){display:none}
@@ -435,9 +435,10 @@ export const MA_START_CSS = `
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-top{flex-wrap:nowrap;align-items:center}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-kick{font-size:var(--fs-xxs);letter-spacing:.03em;padding-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-count{font-size:var(--fs-xxs);padding:2px var(--sp-2)}
-/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{min-height:36px;padding:0 var(--sp-3);font-size:var(--t-mikro)}
-/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa:not(.tp-zeile){font-size:var(--t-mikro);line-height:var(--lh-eng)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{min-height:var(--tap);padding:0 var(--sp-3);font-size:var(--t-mikro)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa:not(.tp-zeile){margin-top:var(--sp-2);font-size:var(--t-mikro);line-height:var(--lh-eng);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;padding-bottom:0;border-bottom:var(--sp-2) solid transparent;box-shadow:inset 0 1px 0 color-mix(in srgb,black 18%,transparent),0 1px 0 color-mix(in srgb,var(--nacht-gold) 22%,transparent)} /* R67 A4 : zwei Zeilen ; der untere Abstand als durchsichtiger Rand, damit die dritte Zeile nicht im Innenabstand durchscheint (overflow schneidet an der Innenkante) */
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa.tp-zeile{font-size:var(--t-klein)}
+/* r363.8 A1 */ .maapp .jd-band-ende{padding-right:calc(48px + var(--sp-3))} /* R67 A1 : auf kurzen Seiten (Anträge, 360) liegt der J-Knopf in Ruhe rechts neben dem Etikett, nicht darauf */
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;

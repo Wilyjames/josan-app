@@ -11,9 +11,10 @@
 //  bzw. Route bleibt.
 // ============================================================
 import { tt } from "../../i18n.js";
-import { dateLabel, revDate } from "../../lib/dates.js";
+import { dateLabel, revDate, DAYS_S, dayDate } from "../../lib/dates.js";
 import { treffpunktTeile, treffpunktLinkLabel, treffpunktRoute } from "../../lib/treffpunkt.js";
-import { ohneEmoji } from "./maPlanLogik.js";
+import { ohneEmoji, wochenBlickTage } from "./maPlanLogik.js";
+import { isAbsent } from "../../lib/woche.js";
 
 /** Der Treffpunkt der Schichtkarte : Ort nur wenn vorhanden, ein Knopf. */
 export function MaTreffpunkt({ tp }) {
@@ -137,4 +138,16 @@ export function MaWochenBlick({ tage = [], onSchicht = null }) {
       </ol>
     </section>
   );
+}
+
+/** « Deine Woche » direkt aus den Plan-Daten (R67 A3) : MaPlan reicht nur
+ *  durch, was es hat (Woche, Einsätze, Status, Abwesenheiten) ; die Bank
+ *  rendert genau diesen Weg, nicht nur den Quelltext. Ohne Woche : nichts. */
+export function MaWochenBlickAusPlan({ week = null, eins = [], statusVon = null, abs = null, name = "", heute = null, onSchicht = null }) {
+  if (!week) return null;
+  const tage = wochenBlickTage({
+    tage: DAYS_S.map((x) => tt(x)), datumVon: (d) => dayDate(week.monday, d), eins, statusVon,
+    abwesend: (dd) => (abs && isAbsent(abs, name, dd)) || null, heute,
+  });
+  return <MaWochenBlick tage={tage} onSchicht={onSchicht} />;
 }
