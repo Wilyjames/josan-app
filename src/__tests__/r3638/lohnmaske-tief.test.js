@@ -38,4 +38,16 @@ describe("r3638 · gehaltMaskieren auf allen Ebenen", () => {
   it("④ kein JSON → « — »", () => {
     expect(gehaltMaskieren(e("kein json"), "einsatzleiter").vorher).toBe("—");
   });
+  it("⑤ DELTA R63 : 600 und 5000 Ebenen (Objekt und Array) — kein Fehler, kein Fixgehalt, mit Recht unverändert", () => {
+    const arr = (n, innen) => "[".repeat(n) + innen + "]".repeat(n);
+    const obj = (n, innen) => '{"a":'.repeat(n) + innen + "}".repeat(n);
+    for (const v of [arr(600, '{"fixgehalt":3210}'), arr(5000, '{"fixgehalt":3210}'), obj(600, '{"fixgehalt":3210,"modus":"fix"}'),
+      obj(5000, '{"fixgehalt":3210}'), obj(600, '{"fixgehalt":{"euro":3210}}'), arr(5000, '{"fixgehalt":[3210]}')]) {
+      const m = gehaltMaskieren(e(v), "teamleiter");
+      expect(m.vorher.includes("3210"), v.slice(-40)).toBe(false);
+      expect(gehaltMaskieren(e(v), "lohn").vorher).toBe(v);
+    }
+    // mehr als 8 Fixgehalt-Schlüssel : im Zweifel ganz « — » (wie der Server)
+    expect(gehaltMaskieren(e(JSON.stringify(Array.from({ length: 9 }, () => ({ fixgehalt: 1 })))), "teamleiter").vorher).toBe("—");
+  });
 });

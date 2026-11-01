@@ -43,6 +43,9 @@ const FAELLE = [
   ["array-text", ["abweichungCent", "satzCentProStunde", 3], ["abweichungCent", "satzCentProStunde", 3]],
   ["ohne-betrag", { stunden: 8, k: [1, 2, { m: null }] }, { stunden: 8, k: [1, 2, { m: null }] }],
   ["text-wert", { notiz: "abweichungCent ist 7" }, { notiz: "abweichungCent ist 7" }],
+  // DELTA R63 N2 : nur satzCentProStunde, verschachtelt (deckt den Vortest von verlauf_seite ab).
+  ["nur-satz", { pos: { satzCentProStunde: 9, z: 1 } }, { pos: { z: 1 } }],
+  ["satz-text-esc", { a: [{ satzCentProStunde: "x\"y, }", b: "c" }], abweichungCent: { y: 1 } }, { a: [{ b: "c" }] }],
   ["zahl", 5, 5],
   ["text", "abweichungCent", "abweichungCent"],
   ["wahr", true, true],
