@@ -43,6 +43,8 @@ const DOKUMENTE = [
   dok("d-b1", { baustelle: "KW44|1", zeitraum: { tage: [0] } }),                                  // Bert
   dok("d-c1", { baustelle: "KW43|0", zeitraum: { von: "2026-10-19", bis: "2026-11-01" } }),       // LN-Grappe, Anna in KW44
   dok("d-d1", { baustelle: "KW45|0", zeitraum: { von: "2026-11-02", bis: "2026-11-08" } }),       // fremd
+  // 400 fremde Fiches (Kästen ohne Anna) : die Größenordnung für die Messung ⑤.
+  ...Array.from({ length: 400 }, (_, i) => dok("f-" + i, { baustelle: `KW${46 + (i % 4)}|${i % 6}`, zeitraum: { tage: [i % 7] } })),
 ];
 const ANNA = ["d-a1", "d-c1"].sort();
 
@@ -73,6 +75,7 @@ async function bauen(mitNeu) {
     const [r] = await q(`select public.${name}(${ph}) as r`, args);
     return r ? r.r : null;
   };
+  const neu = async () => (await q("select to_regprocedure('public.dokumente_ma_koepfe_lesen()') is not null as da"))[0].da;
   const liest = (sub) => als(sub, async () => {
     const z = await q("select value from public.app_state where key = 'state:dokumente'");
     const [t] = await q("select value, da from public.kv_tabellen_lesen($1::text[])", [["state:dokumente"]]);
@@ -81,6 +84,8 @@ async function bauen(mitNeu) {
       zeile: z.length ? z[0].value : null, tuer: t && t.da ? t.value : null, lesbar: l.l,
       koepfe: await rpc("dokumente_wahlkoepfe_lesen"),
       ketten: await rpc("dokumente_ketten_lesen", [["d-a1", "d-b1", "d-c1", "d-d1"]]),
+      maKoepfe: (await neu()) ? await rpc("dokumente_ma_koepfe_lesen") : "fehlt",
+      kettenIds: (await neu()) ? await rpc("dokumente_ketten_der_ids", [["d-a1", "d-b1", "d-c1", "d-d1"]]) : "fehlt",
     };
   });
   const schalte = (an) => q("update public.app_state_c15_schalter set scharf = $1 where tuer = 'e16_01'", [an]);
@@ -88,6 +93,7 @@ async function bauen(mitNeu) {
   return { db, q, als, rpc, liest, schalte, rechte };
 }
 
+const alt = (m) => Object.fromEntries(Object.entries(m).map(([w, r]) => [w, { zeile: r.zeile, tuer: r.tuer, lesbar: r.lesbar, koepfe: r.koepfe, ketten: r.ketten }]));
 const wurzeln = (r) => [...new Set(((r && r.liste) || []).map((d) => d.wurzel || d.id))].sort();
 // `am` (updated_at) ist die Uhr des Aufbaus, kein Inhalt : verglichen wird ohne sie.
 const ohneUhr = (r) => JSON.parse(JSON.stringify(r, (k, v) => (k === "am" ? undefined : v)));
@@ -110,8 +116,13 @@ describe("r3638 dokumente-ma-lesen · ① Schalter AUS = heute", () => {
     expect(JSON.parse(heute.ma.zeile).length).toBe(DOKUMENTE.length);
     expect(heute.ma.lesbar).toBe(true);
   });
-  it("Zeile, Tür, Köpfe, Ketten — MA und Büro — gleich wie ohne die Migration", () => {
-    expect(aus).toEqual(heute);
+  it("Zeile, Tür, Köpfe, Ketten (die Türen von 20261029160620) — MA und Büro — gleich wie ohne die Migration", () => {
+    expect(alt(aus)).toEqual(alt(heute));
+  });
+  it("AUS : die neuen Türen — MA-Köpfe NULL ; Ketten der Ids wie die Zeile (alle genannten, MA und Büro)", () => {
+    expect(aus.ma.maKoepfe).toBe(null);
+    expect(aus.buero.maKoepfe).toBe(null);
+    for (const w of ["ma", "buero"]) expect(wurzeln(aus[w].kettenIds), w).toEqual(["d-a1", "d-b1", "d-c1", "d-d1"]);
   });
   it("role_permissions unverändert (Rechte-Matrix diff 0)", async () => {
     expect(await A.rechte()).toEqual(rechteHeute);
@@ -125,20 +136,26 @@ describe("r3638 dokumente-ma-lesen · ② Schalter EIN : MA liest nur die eigene
   it("MA : die Zeile ist verweigert (RLS, kv_tabellen_lesen, app_state_lesbar)", () => {
     expect({ zeile: ein.ma.zeile, tuer: ein.ma.tuer, lesbar: ein.ma.lesbar }).toEqual({ zeile: null, tuer: null, lesbar: false });
   });
+  it("MA : die alten Türen (INVOKER) sehen die Zeile nicht mehr (NULL)", () => {
+    expect({ koepfe: ein.ma.koepfe, ketten: ein.ma.ketten }).toEqual({ koepfe: null, ketten: null });
+  });
   it("MA : Köpfe nur der eigenen Ketten (Kasten + LN-Grappe über die Woche), Version mit", () => {
-    expect(wurzeln(ein.ma.koepfe)).toEqual(ANNA);
-    expect(ein.ma.koepfe.version).toBe(heute.ma.koepfe.version);
+    expect(wurzeln(ein.ma.maKoepfe)).toEqual(ANNA);
+    expect(ein.ma.maKoepfe.version).toBe(heute.ma.koepfe.version);
+    expect(Object.keys(ein.ma.maKoepfe.liste[0]).sort()).toEqual(["baustelle", "id", "version", "vorlage", "zeitraum", "zustand"]);
   });
   it("MA : Ketten mit fremden Wurzeln bleiben leer, die eigenen kommen ganz (beide Versionen)", () => {
-    expect(wurzeln(ein.ma.ketten)).toEqual(ANNA);
-    expect(ein.ma.ketten.liste.map((d) => d.id).sort()).toEqual(["d-a1", "d-a2", "d-c1"]);
+    expect(wurzeln(ein.ma.kettenIds)).toEqual(ANNA);
+    expect(ein.ma.kettenIds.liste.map((d) => d.id).sort()).toEqual(["d-a1", "d-a2", "d-c1"]);
   });
-  it("Büro (Rolle mit Rechten) liest alles wie heute", () => {
-    expect(ein.buero).toEqual(heute.buero);
+  it("Büro (Rolle mit Rechten) liest alles wie heute ; die MA-Köpfe-Tür antwortet ihr NULL, Ketten der Ids ganz", () => {
+    expect(alt({ b: ein.buero })).toEqual(alt({ b: heute.buero }));
+    expect(ein.buero.maKoepfe).toBe(null);
+    expect(wurzeln(ein.buero.kettenIds)).toEqual(["d-a1", "d-b1", "d-c1", "d-d1"]);
   });
   it("eine MA-Sitzung ohne Schicht bekommt keine Kette", async () => {
     await A.schalte(true);
-    const r = await A.als(MA2, () => A.rpc("dokumente_wahlkoepfe_lesen"));
+    const r = await A.als(MA2, () => A.rpc("dokumente_ma_koepfe_lesen"));
     await A.schalte(false);
     expect(r.liste).toEqual([]);
   });
@@ -181,6 +198,16 @@ describe("r3638 dokumente-ma-lesen · ③ die MA-Geste unter EIN", () => {
     expect(liste.find((d) => d.id === "d-b1").umlauf).toEqual([]);
     expect(liste.length).toBe(DOKUMENTE.length);
   });
+  it("EIN : die MA-Wache bleibt — ein Eintrag mit fremder maId wird über dokument_ma_setzen nicht übernommen", async () => {
+    await A.schalte(true);
+    const v = Number((await A.q("select version from public.app_state where key = 'state:dokumente'"))[0].version);
+    const d = JSON.parse((await A.q("select value from public.app_state where key = 'state:dokumente'"))[0].value).find((x) => x.id === "d-c1");
+    d.umlauf = [...(d.umlauf || []), { id: "u-fremd", art: "geoeffnet", am: "2026-11-01T01:05:00.000Z", von: "Bert Beispiel", maId: "m-2" }];
+    const r = await A.als(MA, () => A.rpc("dokument_ma_setzen", ["state:dokumente", JSON.stringify(d), v]));
+    await A.schalte(false);
+    const nach = JSON.parse((await A.q("select value from public.app_state where key = 'state:dokumente'"))[0].value).find((x) => x.id === "d-c1");
+    expect(r && r.fehler ? "abgelehnt" : (nach.umlauf || []).map((u) => u.id)).not.toContain("u-fremd");
+  });
 });
 
 describe("r3638 dokumente-ma-lesen · ④ der Schalter", () => {
@@ -195,14 +222,30 @@ describe("r3638 dokumente-ma-lesen · ④ der Schalter", () => {
   });
 });
 
-describe("r3638 dokumente-ma-lesen · ⑤ Messung (Bytes einer MA-Dokumentlesung)", () => {
-  it("ganz (sGet) gegen Kette (dokumente_ketten_der_ids)", async () => {
+describe("r3638 dokumente-ma-lesen · ⑤ Messung (Bytes der Dokument-Lesungen einer MA-Sitzung)", () => {
+  it("Boot (Köpfe + eigene Ketten) und Warteschlange : heute / AUS / EIN", async () => {
+    const B = (x) => Buffer.byteLength(typeof x === "string" ? x : JSON.stringify(x), "utf8");
+    const boot = async () => A.als(MA, async () => {
+      const ein = await A.rpc("dokumente_wahlkoepfe_lesen") === null;
+      const k = ein ? await A.rpc("dokumente_ma_koepfe_lesen") : await A.rpc("dokumente_wahlkoepfe_lesen");
+      const w = [...new Set(k.liste.filter((d) => ["d-a1", "d-c1"].includes(d.wurzel || d.id)).map((d) => d.wurzel || d.id))];
+      const c = ein ? await A.rpc("dokumente_ketten_der_ids", [w]) : await A.rpc("dokumente_ketten_lesen", [w]);
+      const q = await A.rpc("dokumente_ketten_der_ids", [["d-a2"]]);
+      return { koepfe: B(k), ketten: B(c), warteschlange: B(q) };
+    });
+    const aus = await boot();
     await A.schalte(true);
-    const kette = await A.als(MA, () => A.rpc("dokumente_ketten_der_ids", [["d-a2"]]));
+    const ein = await boot();
     await A.schalte(false);
-    const ganz = Buffer.byteLength(heute.ma.zeile, "utf8");
-    const teil = Buffer.byteLength(JSON.stringify(kette.liste), "utf8");
-    console.log(`[MESSUNG] MA-Dokumentlesung: ganz ${ganz} B, Kette ${teil} B (${DOKUMENTE.length} Fiches im Banc)`);
-    expect(teil).toBeLessThan(ganz);
+    const m = {
+      fiches: DOKUMENTE.length,
+      heute: { koepfe: aus.koepfe, ketten: aus.ketten, warteschlange_sGet_ganz: B(heute.ma.zeile) },
+      aus: { koepfe: aus.koepfe, ketten: aus.ketten, warteschlange: aus.warteschlange },
+      ein: { koepfe: ein.koepfe, ketten: ein.ketten, warteschlange: ein.warteschlange, zeile: 0 },
+    };
+    if (process.env.DOKSCHUTZ_MESSUNG) fs.writeFileSync(process.env.DOKSCHUTZ_MESSUNG, JSON.stringify(m, null, 1));
+    expect(ein.koepfe).toBeLessThan(aus.koepfe);
+    expect(aus.warteschlange).toBeLessThan(B(heute.ma.zeile));
+    expect(ein.warteschlange).toBe(aus.warteschlange);
   });
 });

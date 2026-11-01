@@ -97,12 +97,16 @@ export async function maDokumenteLesen({ data, person, auch = [], rpc = standard
   const vor = kopfNehmen();
   if (ausServer) {
     try {
-      const k = (vor && await vor) || await rpc("dokumente_wahlkoepfe_lesen");
-      if (k.error) { if (k.status === 404 || /PGRST202|42883/.test(String(k.error.code || ""))) tuerFehlt = true; }
+      let k = (vor && await vor) || await rpc("dokumente_wahlkoepfe_lesen");
+      // r363.8 (Datenschutz, Schalter e16_01 EIN) : die Zeile ist der MA-Sitzung verborgen (NULL, kein Fehler) →
+      // die Köpfe der EIGENEN Ketten (dokumente_ma_koepfe_lesen), die Ketten über ihre Wurzel-Ids (dokumente_ketten_der_ids).
+      const ma = !k.error && k.data == null;
+      if (ma) k = await rpc("dokumente_ma_koepfe_lesen");
+      if (k.error) { if (!ma && (k.status === 404 || /PGRST202|42883/.test(String(k.error.code || "")))) tuerFehlt = true; }
       else if (k.data && Array.isArray(k.data.liste)) {
         const wurzeln = [...maRelevanteWurzeln(data, k.data.liste, person, auch)];
         if (!wurzeln.length) { dokumenteServerGelesen(true); return []; }
-        const v = await rpc("dokumente_ketten_lesen", { p_wurzeln: wurzeln });
+        const v = ma ? await rpc("dokumente_ketten_der_ids", { p_ids: wurzeln }) : await rpc("dokumente_ketten_lesen", { p_wurzeln: wurzeln });
         if (!v.error && v.data && Array.isArray(v.data.liste)) { dokumenteServerGelesen(true); return v.data.liste.map(normDokument).filter(Boolean); }
       }
     } catch { /* réseau : le catalogue, comme avant */ }

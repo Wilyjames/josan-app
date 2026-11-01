@@ -12,15 +12,16 @@
 --   Lesen     app_state_ma_lese_urteil : EIN + MA-Sitzung + state:dokumente
 --             (auch demo:) → false. Damit verweigern die Zeile (RLS
 --             app_state_lesen) und jede Tür, die app_state_lesbar fragt.
---   Türen     dokumente_wahlkoepfe_lesen(), dokumente_ketten_lesen(text[]) :
---             SECURITY DEFINER mit Wache. Wer die Zeile lesen darf
---             (app_state_lesbar, dieselbe Prüfung wie die Policy) : Ergebnis
---             byte-gleich wie bisher. EIN + MA-Sitzung : nur die Ketten, die
---             die Person betreffen (dokumente_ma_wurzeln). Sonst NULL (wie
---             bisher bei verborgener Zeile).
+--   Türen     dokumente_wahlkoepfe_lesen(), dokumente_ketten_lesen(text[])
+--             (SECURITY INVOKER) : UNVERÄNDERT ; bei EIN gibt die Zeile der
+--             MA-Sitzung NULL (wie jede verborgene Zeile).
+--             NEU dokumente_ma_koepfe_lesen() : die Köpfe der Ketten, die die
+--             Person betreffen (nur EIN + MA-Sitzung, sonst NULL).
 --             NEU dokumente_ketten_der_ids(text[]) : die Ketten, die eine der
---             Fiches enthalten (für die Warteschlange `synchronisieren`, die
---             nur dokumentId/wurzel ihrer Gesten kennt) — dieselbe Wache.
+--             Fiches enthalten (Warteschlange `synchronisieren`, Türen,
+--             Katalog über die Wurzel-Ids). Wache : app_state_lesbar (wie die
+--             Policy) → jede genannte Kette ; EIN + MA-Sitzung → nur ihre ;
+--             sonst NULL.
 --             NEU dokument_ma_setzen(text, text, bigint) : nur EIN +
 --             MA-Sitzung, nur eine bestehende Fiche einer Kette der Person ;
 --             ruft dokument_setzen (Text, CAS, Spiegel, MA-Wache trg_16
@@ -39,19 +40,20 @@
 --     [von − 6 Tage, bis] eine Zelle hat (die Grappe über mehrere Wochen).
 -- Erkannt wird die Person wie in r35 (app_state_ma_akte : maId, sonst Name).
 --
--- VOR DEM UMLEGEN (Client) : MA-Katalog, Warteschlange und Türen lesen über
--- diese Türen (r3638 dokumente-ma-lesen) ; einDokument unter
--- read_from["kvs:dokumente"] = tables fragt dokument_lesen → für die
--- MA-Sitzung « verweigert » bei EIN (Rückfall des Clients auf den Katalog).
+-- VOR DEM UMLEGEN (Client r3638 dokumente-ma-lesen ausgerollt) : MA-Katalog
+-- (maKatalog : wahlkoepfe NULL → dokumente_ma_koepfe_lesen + ketten_der_ids),
+-- Warteschlange, Türen (ablage.js) und einDokument (dokument_lesen /
+-- dokument_kette_lesen antworten der MA-Sitzung « verweigert » → Kette über
+-- dokumente_ketten_der_ids) lesen dann über diese Türen.
 --
 -- Rejouable : create if not exists, on conflict do nothing, create or replace.
 -- Banc : src/__tests__/r3638/dokumente-ma-lesen-pglite.test.js
 --
 -- ROLLBACK :
 --   update public.app_state_c15_schalter set scharf = false where tuer = 'e16_01';
---   (die Funktionen dokumente_wahlkoepfe_lesen / dokumente_ketten_lesen in der
---    Fassung 20261029160620 und app_state_ma_lese_urteil in der Fassung
---    20261031160100 wiederherstellen ; die neuen Funktionen dürfen bleiben.)
+--   (app_state_ma_lese_urteil in der Fassung 20261031160100 wiederherstellen ;
+--    die neuen Funktionen dürfen bleiben, sie antworten bei AUS NULL bzw. wie
+--    die Zeile.)
 -- =============================================================================
 
 create table if not exists public.app_state_c15_schalter (
@@ -86,14 +88,18 @@ insert into public.app_state_c15_schalter (tuer, scharf, notiz) values
 on conflict (tuer) do nothing;
 
 -- Die eingeschränkte Sitzung : Schalter EIN und MA-Sitzung (aus role_permissions).
+-- plpgsql : der Schalter zuerst (AUS = keine Rollenprüfung, kein Mehraufwand ; EXT-13 : ma_sitzung kostet).
 create or replace function public.dokumente_ma_eingeschraenkt()
 returns boolean
-language sql
+language plpgsql
 stable
 security definer
 set search_path = public, pg_temp
 as $$
-  select public.c15_tuer_zu('e16_01') and public.app_state_ma_sitzung();
+begin
+  if not public.c15_tuer_zu('e16_01') then return false; end if;
+  return public.app_state_ma_sitzung();
+end;
 $$;
 revoke all on function public.dokumente_ma_eingeschraenkt() from public, anon;
 grant execute on function public.dokumente_ma_eingeschraenkt() to authenticated, service_role;
@@ -157,14 +163,16 @@ end;
 $$;
 revoke all on function public.dokumente_ma_wurzeln(jsonb, boolean) from public, anon, authenticated;
 
--- Das MA-Urteil : die Zweige von 20261031160100 wörtlich, dazu e16_01.
+-- Das MA-Urteil : die Zweige von 20261031160100 wörtlich, dazu e16_01. In einer
+-- Welt ohne E16 (c15_e16_schluessel fehlt) : der r35-Zweig und e16_01.
 do $do$
 begin
   if to_regprocedure('public.app_state_ma_verborgen(text)') is null then
     raise notice 'r3638 e16_01 : app_state_ma_verborgen fehlt in dieser Welt, Urteil unveraendert';
     return;
   end if;
-  execute $fn$
+  if to_regprocedure('public.c15_e16_schluessel(text)') is not null then
+    execute $fn$
 create or replace function public.app_state_ma_lese_urteil(p_key text)
 returns boolean
 language sql
@@ -176,55 +184,34 @@ as $$
               when public.c15_tuer_zu('e16') and public.c15_e16_schluessel(p_key)
                    and public.app_state_ma_sitzung() then false
               when public.app_state_grundschluessel(p_key) = 'state:dokumente'
-                   and public.dokumente_ma_eingeschraenkt() then false end;
+                   then case when public.dokumente_ma_eingeschraenkt() then false end end;
 $$
 $fn$;
+  else
+    execute $fn$
+create or replace function public.app_state_ma_lese_urteil(p_key text)
+returns boolean
+language sql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+  select case when public.app_state_ma_verborgen(p_key) then false
+              when public.app_state_grundschluessel(p_key) = 'state:dokumente'
+                   then case when public.dokumente_ma_eingeschraenkt() then false end end;
+$$
+$fn$;
+  end if;
   revoke all on function public.app_state_ma_lese_urteil(text) from public, anon, authenticated;
 end
 $do$;
 
--- Die Köpfe : wer die Zeile liest, wie bisher ; die MA-Sitzung bei EIN : nur ihre Ketten.
-create or replace function public.dokumente_wahlkoepfe_lesen()
-returns jsonb
-language plpgsql
-stable
-security definer
-set search_path = public, pg_temp
-as $$
-declare
-  v_ganz   boolean := public.app_state_lesbar('state:dokumente');
-  v_wurzel text[];
-  v_liste  jsonb;
-  v_ver    bigint;
-  v_am     timestamptz;
-begin
-  if not v_ganz and not public.dokumente_ma_eingeschraenkt() then return null; end if;
-  select a.value::jsonb, a.version, a.updated_at into v_liste, v_ver, v_am
-    from public.app_state a where a.key = 'state:dokumente' and a.value is not null;
-  if not found then return null; end if;
-  if not v_ganz then
-    v_wurzel := public.dokumente_ma_wurzeln(v_liste, false);
-    v_liste := case when jsonb_typeof(v_liste) <> 'array' then '[]'::jsonb else coalesce((
-      select jsonb_agg(d.dok order by d.n) from jsonb_array_elements(v_liste) with ordinality d(dok, n)
-       where jsonb_typeof(d.dok) = 'object'
-         and coalesce(nullif(d.dok ->> 'wurzel', ''), d.dok ->> 'id') = any (v_wurzel)), '[]'::jsonb) end;
-  end if;
-  return jsonb_build_object(
-    'liste', case when jsonb_typeof(v_liste) <> 'array' then v_liste else coalesce((
-      select jsonb_agg(
-               case when jsonb_typeof(d.dok) <> 'object' then d.dok
-                    else (select coalesce(jsonb_object_agg(f.key, f.value), '{}'::jsonb)
-                            from jsonb_each(d.dok) f
-                           where f.key in ('id', 'wurzel', 'version', 'zustand', 'vorlage', 'baustelle', 'anr', 'zeitraum'))
-               end
-               order by d.n)
-        from jsonb_array_elements(v_liste) with ordinality d(dok, n)), '[]'::jsonb) end,
-    'version', v_ver,
-    'am', v_am);
-end;
-$$;
+-- dokumente_wahlkoepfe_lesen / dokumente_ketten_lesen (20261029160620, SECURITY
+-- INVOKER) bleiben UNVERÄNDERT : wer die Zeile liest, liest dort wie heute ; bei
+-- EIN gibt die Zeile der MA-Sitzung NULL. Für sie zwei neue Türen :
 
-create or replace function public.dokumente_ketten_lesen(p_wurzeln text[])
+-- NEU : die Köpfe der eigenen Ketten (eingeschränkte MA-Sitzung) ; sonst NULL.
+create or replace function public.dokumente_ma_koepfe_lesen()
 returns jsonb
 language plpgsql
 stable
@@ -232,23 +219,22 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  v_ganz   boolean := public.app_state_lesbar('state:dokumente');
-  v_wurzel text[] := coalesce(p_wurzeln, '{}'::text[]);
   v_liste  jsonb;
   v_ver    bigint;
   v_am     timestamptz;
+  v_wurzel text[];
 begin
-  if not v_ganz and not public.dokumente_ma_eingeschraenkt() then return null; end if;
+  if not public.dokumente_ma_eingeschraenkt() then return null; end if;
   select a.value::jsonb, a.version, a.updated_at into v_liste, v_ver, v_am
     from public.app_state a where a.key = 'state:dokumente' and a.value is not null;
   if not found then return null; end if;
-  if not v_ganz then
-    select coalesce(array_agg(w), '{}'::text[]) into v_wurzel
-      from unnest(v_wurzel) w where w = any (public.dokumente_ma_wurzeln(v_liste, false));
-  end if;
+  v_wurzel := public.dokumente_ma_wurzeln(v_liste, false);
   return jsonb_build_object(
     'liste', case when jsonb_typeof(v_liste) <> 'array' then '[]'::jsonb else coalesce((
-      select jsonb_agg(d.dok order by d.n)
+      select jsonb_agg((select coalesce(jsonb_object_agg(f.key, f.value), '{}'::jsonb)
+                          from jsonb_each(d.dok) f
+                         where f.key in ('id', 'wurzel', 'version', 'zustand', 'vorlage', 'baustelle', 'anr', 'zeitraum'))
+                       order by d.n)
         from jsonb_array_elements(v_liste) with ordinality d(dok, n)
        where jsonb_typeof(d.dok) = 'object'
          and coalesce(nullif(d.dok ->> 'wurzel', ''), d.dok ->> 'id') = any (v_wurzel)), '[]'::jsonb) end,
@@ -257,7 +243,10 @@ begin
 end;
 $$;
 
--- NEU : die Ketten, die eine der genannten Fiches enthalten (Warteschlange).
+-- NEU : die vollständigen Ketten, die eine der Fiches enthalten (Warteschlange,
+-- Türen, Katalog der MA-Sitzung über ihre Wurzel-Ids). Wache : wer die Zeile
+-- liest (app_state_lesbar, wie die Policy), bekommt jede genannte Kette ; die
+-- eingeschränkte MA-Sitzung nur ihre ; sonst NULL.
 create or replace function public.dokumente_ketten_der_ids(p_ids text[])
 returns jsonb
 language plpgsql
@@ -266,15 +255,34 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
+  v_ganz   boolean := public.app_state_lesbar('state:dokumente');
+  v_liste  jsonb;
+  v_ver    bigint;
+  v_am     timestamptz;
   v_wurzel text[];
 begin
-  if not public.app_state_lesbar('state:dokumente') and not public.dokumente_ma_eingeschraenkt() then return null; end if;
+  if not v_ganz and not public.dokumente_ma_eingeschraenkt() then return null; end if;
+  select a.value::jsonb, a.version, a.updated_at into v_liste, v_ver, v_am
+    from public.app_state a where a.key = 'state:dokumente' and a.value is not null;
+  if not found then return null; end if;
+  if jsonb_typeof(v_liste) <> 'array' then
+    return jsonb_build_object('liste', '[]'::jsonb, 'version', v_ver, 'am', v_am);
+  end if;
   select coalesce(array_agg(distinct coalesce(nullif(d.x ->> 'wurzel', ''), d.x ->> 'id')), '{}'::text[]) into v_wurzel
-    from public.app_state a
-   cross join lateral jsonb_array_elements(case when jsonb_typeof(a.value::jsonb) = 'array' then a.value::jsonb else '[]'::jsonb end) d(x)
-   where a.key = 'state:dokumente' and a.value is not null
-     and jsonb_typeof(d.x) = 'object' and d.x ->> 'id' = any (coalesce(p_ids, '{}'::text[]));
-  return public.dokumente_ketten_lesen(v_wurzel);
+    from jsonb_array_elements(v_liste) d(x)
+   where jsonb_typeof(d.x) = 'object' and d.x ->> 'id' = any (coalesce(p_ids, '{}'::text[]));
+  if not v_ganz then
+    select coalesce(array_agg(w), '{}'::text[]) into v_wurzel
+      from unnest(v_wurzel) w where w = any (public.dokumente_ma_wurzeln(v_liste, false));
+  end if;
+  return jsonb_build_object(
+    'liste', coalesce((
+      select jsonb_agg(d.dok order by d.n)
+        from jsonb_array_elements(v_liste) with ordinality d(dok, n)
+       where jsonb_typeof(d.dok) = 'object'
+         and coalesce(nullif(d.dok ->> 'wurzel', ''), d.dok ->> 'id') = any (v_wurzel)), '[]'::jsonb),
+    'version', v_ver,
+    'am', v_am);
 end;
 $$;
 
@@ -312,15 +320,15 @@ begin
 end;
 $$;
 
-revoke all on function public.dokumente_wahlkoepfe_lesen() from public, anon;
-grant execute on function public.dokumente_wahlkoepfe_lesen() to authenticated, service_role;
-revoke all on function public.dokumente_ketten_lesen(text[]) from public, anon;
-grant execute on function public.dokumente_ketten_lesen(text[]) to authenticated, service_role;
+revoke all on function public.dokumente_ma_koepfe_lesen() from public, anon;
+grant execute on function public.dokumente_ma_koepfe_lesen() to authenticated, service_role;
 revoke all on function public.dokumente_ketten_der_ids(text[]) from public, anon;
 grant execute on function public.dokumente_ketten_der_ids(text[]) to authenticated, service_role;
 revoke all on function public.dokument_ma_setzen(text, text, bigint) from public, anon;
 grant execute on function public.dokument_ma_setzen(text, text, bigint) to authenticated, service_role;
+comment on function public.dokumente_ma_koepfe_lesen() is
+  'r363.8 : die Wahlkoepfe (id/wurzel/version/zustand/vorlage/baustelle/anr/zeitraum) der Ketten der eingeschraenkten MA-Sitzung (e16_01) ; sonst NULL.';
 comment on function public.dokumente_ketten_der_ids(text[]) is
-  'r363.8 : die vollstaendigen Ketten, die eine der Fiches enthalten (Warteschlange synchronisieren). Wache wie dokumente_ketten_lesen : app_state_lesbar ganz, eingeschraenkte MA-Sitzung (e16_01) nur ihre Ketten, sonst NULL.';
+  'r363.8 : die vollstaendigen Ketten, die eine der Fiches enthalten (Warteschlange synchronisieren). Wache : app_state_lesbar ganz, eingeschraenkte MA-Sitzung (e16_01) nur ihre Ketten, sonst NULL.';
 comment on function public.dokument_ma_setzen(text, text, bigint) is
   'r363.8 : dokument_setzen fuer die eingeschraenkte MA-Sitzung (e16_01), nur eine bestehende Fiche einer ihrer Ketten ; MA-Wache unveraendert.';

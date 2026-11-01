@@ -26,10 +26,12 @@ import process from "node:process";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { PAUSE_DEF, setPausenregel } from "../../lib/lohn.js";
 
+const S = vi.hoisted(() => ({ modus: "kv", rpc: async () => ({ data: null, error: { message: "keine Tür im Banc", code: "PGRST202" } }) }));
 vi.mock("../../supabase.js", () => ({
-  supabase: null, IST_STAGING: false, UMGEBUNG: "test",
+  supabase: { rpc: (...a) => S.rpc(...a) }, IST_STAGING: false, UMGEBUNG: "test",
   sitzungOertlichSchliessen: () => {},
 }));
+vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), modusFuer: (d) => (d === "kvs:dokumente" ? S.modus : "kv") }));
 vi.mock("../../modules/notifications/repository.js", () => ({
   notificationsRepository: { async sendeAlle(l) { return l; }, async sende(n) { return n; } },
 }));
@@ -153,7 +155,7 @@ async function onglet({ fuelle = 0 } = {}) {
 }
 
 beforeEach(() => { setPausenregel(PAUSE_DEF()); });
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); S.modus = "kv"; S.rpc = async () => ({ data: null, error: { message: "keine Tür im Banc", code: "PGRST202" } }); });
 
 describe("r3638 · dokumente-ma-lesen (Client)", () => {
   it("(1) die Warteschlange urteilt über die Kette ihrer Geste — ohne die ganze Liste zu lesen", async () => {
@@ -243,6 +245,41 @@ describe("r3638 · dokumente-ma-lesen (Client)", () => {
     o.prodGeste("unt-r3638-ma-7");
     await o.lauf();
     expect(o.m.frisch.dokumenteFrisch(), "nach der Server-Lesung der Warteschlange : frisch").toBe(true);
+  });
+
+  it("(9) einDokument unter kvs:dokumente = tables : « verweigert » (Zeile verborgen) → die Fiche und ihre Kette über die Server-Tür", async () => {
+    const o = await onglet();
+    o.W.netz.verborgen = true;
+    S.modus = "tables";
+    S.rpc = async (name) => (name === "dokument_lesen" ? { data: { da: false, quelle: "verweigert" }, error: null }
+      : name === "dokument_kette_lesen" ? { data: { da: false, kette: [], quelle: "verweigert" }, error: null }
+      : { data: null, error: { message: "?" } });
+    const { einDokument } = await import("../../lib/dokument/einDokument.js");
+    const r = await einDokument.lesen(o.dok.id);
+    expect(r).toMatchObject({ da: true, quelle: "kette" });
+    expect(r.dokument.id).toBe(o.dok.id);
+    const k = await einDokument.kette(o.dok.wurzel || o.dok.id);
+    expect(k.kette.map((d) => d.id)).toEqual([o.dok.id]);
+  });
+
+  it("(10) MA-Katalog bei verborgener Zeile : wahlkoepfe NULL → eigene Köpfe + Ketten der Wurzel-Ids, frisch", async () => {
+    const o = await onglet();
+    o.W.netz.verborgen = true;
+    const kat = await import("../../lib/dokument/maKatalog.js");
+    kat._maKatalogVergessen();
+    o.W.zaehler.ganzLesen = 0;
+    const aufrufe = [];
+    const rpc = async (name, args) => {
+      aufrufe.push(name);
+      if (name === "dokumente_wahlkoepfe_lesen") return { data: null, error: null };   // INVOKER : Zeile verborgen
+      if (name === "dokumente_ma_koepfe_lesen") return { data: { liste: o.W.liste().map(({ id, wurzel, version, zustand, vorlage, baustelle, anr, zeitraum }) => ({ id, wurzel, version, zustand, vorlage, baustelle, anr, zeitraum })) }, error: null };
+      return o.W.rpc(name, args);
+    };
+    const liste = await kat.maDokumenteLesen({ data: { weeks: [], stammdaten: { mitarbeiter: [] } }, person: BERTA, auch: [o.dok.id], rpc });
+    expect(aufrufe).toEqual(["dokumente_wahlkoepfe_lesen", "dokumente_ma_koepfe_lesen", "dokumente_ketten_der_ids"]);
+    expect(liste.map((d) => d.id)).toEqual([o.dok.id]);
+    expect(kat.maKatalogFrisch()).toBe(true);
+    expect(o.W.zaehler.ganzLesen).toBe(0);
   });
 
   it("(8) Messung : Bytes der Dokument-Lesung der Warteschlange (ganze Liste gegen Kette)", async () => {
