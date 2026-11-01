@@ -111,12 +111,49 @@ function archivHolen() {
 //  redemande maintenant la paire, seule, aux deux sources.
 // ------------------------------------------------------------
 export function markenHolen(bezug) {
-  return Promise.all([logHolen(), archivHolen()])
+  const logP = logHolen();
+  return Promise.all([logP, archivHolen()])
     .then(([log, archiv]) => richtigstellungenZu(log, bezug, archiv))
-    .catch(() => {
+    .catch((e) => {
+      if (e && e.archivNichtGelesen) { ARCHIV_CACHE = null; return Promise.resolve(logP).then((log) => archivFehlt(richtigstellungenZu(log, bezug, [])), () => archivFehlt([])); }   // r363.8 ARCHIV-LAZY (DELTA R66 B1) : sous verlauf:kv=aus, archive non lue → la fenêtre vive seule, MARQUÉE ; la marque le montre (markeAnzeige)
       LOG_CACHE = null; ARCHIV_CACHE = null;
       return richtigstellungenMitArchiv(bezug).catch(() => []);
     });
+}
+
+// ------------------------------------------------------------
+//  r363.8 · ARCHIV-LAZY, DELTA R66 B1 — UNE ARCHIVE NON LUE SE VOIT.
+//  Sous verlauf:kv=aus, quand la porte ciblée de l'archive tombe, la marque
+//  ne relit plus l'archive entière (4,9 Mo, lib/verlauf.js fin de fichier).
+//  Rester muette serait le n°160 : l'écran remontrerait la valeur démentie
+//  comme si personne ne l'avait contestée. Elle affiche donc « ✎ ? » (ou
+//  « ✎ n? » à côté de ce que la fenêtre vive a trouvé) et dit au survol que
+//  les corrections plus anciennes n'ont pas pu être vérifiées. L'ouverture
+//  suivante redemande (après la pause de la porte). Additif : hors ce cas,
+//  la marque est celle d'avant, au caractère près.
+// ------------------------------------------------------------
+export const ARCHIV_FEHLT_TEXT = "Ältere Korrekturen (Archiv) konnten nicht geprüft werden — diese Angabe kann überholt sein. Beim nächsten Öffnen wird erneut gelesen.";
+function archivFehlt(liste) {
+  const a = Array.isArray(liste) ? liste : [];
+  try { Object.defineProperty(a, "archivFehlt", { value: true, enumerable: false }); } catch { /* figé */ }
+  return a;
+}
+/** Ce que la marque montre pour ces treffer : `null` (rien), ou `{ text, titel, label, archivFehlt }`. */
+export function markeAnzeige(treffer) {
+  const t = Array.isArray(treffer) ? treffer : [];
+  const fehlt = !!t.archivFehlt;
+  if (!t.length && !fehlt) return null;
+  // Le titre reprend le mot de l'app — « Korrektur einer früheren Eintragung »,
+  // déjà traduit dans les six langues : la marque n'invente aucun vocabulaire.
+  const zeilen = t.length ? [tt("Korrektur einer früheren Eintragung"),
+    ...t.map((r) => `• ${r.grund} — ${r.akteur} · ${berlinZeit(r.ts)}`
+      + (r.vorher || r.nachher ? ` (${r.vorher ?? "—"} → ${r.nachher ?? "—"})` : ""))] : [];
+  return {
+    text: "✎ " + (t.length ? t.length : "") + (fehlt ? "?" : ""),
+    titel: [...zeilen, ...(fehlt ? [tt(ARCHIV_FEHLT_TEXT)] : [])].join("\n"),
+    label: t.length ? tt("Korrektur einer früheren Eintragung") : tt("Korrekturen nicht vollständig geprüft"),
+    archivFehlt: fehlt,
+  };
 }
 
 export default function RichtigstellungMarke({ bezug }) {
@@ -129,16 +166,12 @@ export default function RichtigstellungMarke({ bezug }) {
       .catch(() => { if (aktiv) setTreffer([]); });
     return () => { aktiv = false; };
   }, [schluessel]);
-  if (!treffer.length) return null;
-  // Le titre reprend le mot de l'app — « Korrektur einer früheren Eintragung »,
-  // déjà traduit dans les six langues : la marque n'invente aucun vocabulaire.
-  const titel = [tt("Korrektur einer früheren Eintragung"),
-    ...treffer.map((r) => `• ${r.grund} — ${r.akteur} · ${berlinZeit(r.ts)}`
-      + (r.vorher || r.nachher ? ` (${r.vorher ?? "—"} → ${r.nachher ?? "—"})` : ""))].join("\n");
+  if (!treffer.length && !treffer.archivFehlt) return null;   // r363.8 ARCHIV-LAZY (R66 B1) : rien à afficher = rien affiché — SAUF une archive non lue, qui se dit
+  const a = markeAnzeige(treffer);   // hors archive non lue, le même texte qu'avant (« ✎ n »)
   return (
-    <span className="richtig-marke" title={titel}
-      aria-label={tt("Korrektur einer früheren Eintragung")}>
-      ✎ {treffer.length}
+    <span className="richtig-marke" title={a.titel}
+      aria-label={a.label} data-archiv-fehlt={a.archivFehlt ? "1" : undefined}>
+      {a.text}
     </span>
   );
 }

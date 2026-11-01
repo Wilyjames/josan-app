@@ -27,7 +27,7 @@ import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchre
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben } from "./verlaufTabelle.js";
-import { netzFehler } from "./schreibZeile.js";
+import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -1488,7 +1488,7 @@ export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
   const passt = (e) => !!e && (akt.has(e.aktion) || (e.id != null && idSet.has(String(e.id))));
   let arr, luecke = false;
   try {
-    if (verlaufModus() === "tables") throw TABELLE_ALLEIN;   // r35 (Entscheid a) : en 'tables' l'archive est la table — pas de lecture du KV
+    if (verlaufModus() === "tables") throw TABELLE_ALLEIN; torPause();   // r35 (Entscheid a) : en 'tables' l'archive est la table — pas de lecture du KV · r363.8 ARCHIV-LAZY : porte tombée sous verlauf:kv=aus → 60 s sans la redemander (fin de fichier)
     const { zeilen, abgeschnitten } = await sGetPraefixMit(EVENTLOG_ARCHIV_KEY, [...akt, ...idSet]);
     if (abgeschnitten) {
       luecke = true;
@@ -1502,8 +1502,8 @@ export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
     }
     arr = [...alt, ...scheiben].sort(nachTsAbsteigend);
   } catch (e) {
-    if (e !== TABELLE_ALLEIN) console.warn("[verlauf] lecture ciblée de l'archive impossible ; relecture entière", e);
-    arr = await verlaufArchiv();
+    if (e !== TABELLE_ALLEIN && !kvArchivFigiert()) console.warn("[verlauf] lecture ciblée de l'archive impossible ; relecture entière", e);
+    arr = e !== TABELLE_ALLEIN && kvArchivFigiert() ? archivOhneVollLesung(e) : await verlaufArchiv();   // r363.8 ARCHIV-LAZY : sous verlauf:kv=aus, PAS de relecture entière — la lecture LÈVE `archivNichtGelesen` (fin de fichier)
     luecke = !!arr.unvollstaendig;
   }
   return verlaufMarkiert(arr.filter(passt), luecke);
@@ -1606,3 +1606,49 @@ zeilenTuerSetzen({
   schreiben: (key, wert) => eventlogZurTuer(key, wert, { warten: true }),
   nachsenden: (key, json) => { let w = null; try { w = JSON.parse(json); } catch { /* illisible : rien à envoyer */ } return eventlogZurTuer(key, w); },
 });
+
+// ============================================================
+//  r363.8 · ARCHIV-LAZY (Deploy-Messung r363.7.1, 01.11.2026) — LE KV FIGÉ
+//  NE SE RELIT PAS EN ENTIER À L'OUVERTURE D'UN ÉCRAN.
+//
+//  MESURÉ (Deploy, CPU×4) : à l'ouverture du plan (kraftstoff) et de la
+//  Durchführung (lohn/master), `app_state_praefix_lesen` sur
+//  `state:eventlog_archiv_tag_` (4,9 Mo, 3,8–4,1 s serveur) et le GET de
+//  `state:eventlog_archiv` (227 Ko), puis 3,4–5,4 s de JS bloqué. Ce sont
+//  exactement les deux lectures de `verlaufArchiv()` sans spanne — et c'est
+//  là que `verlaufArchivGezielt` (marque de rectification des trois tableaux
+//  du plan, carte Erfahrung) retombait à CHAQUE échec de la porte ciblée.
+//
+//  SOUS `read_from["verlauf:kv"] = "aus"` (avec verlauf = 'dual') le KV du
+//  journal est FIGÉ : aucun poste ne l'écrit plus. Une porte ciblée tombée ne
+//  fait donc plus relire l'archive entière : la lecture LÈVE une erreur
+//  `archivNichtGelesen` — jamais un tableau vide qui se lirait « aucune
+//  rectification » (DELTA R66 B1). La marque l'AFFICHE (« ✎ ? », motif au
+//  survol, RichtigstellungMarke.jsx), la carte Erfahrung dit « Verlauf nicht
+//  gelesen » (son catch existant). La porte tombée n'est redemandée qu'après
+//  `TOR_PAUSE_MS` : un 57014 (statement timeout) coûte sinon tout le délai du
+//  serveur à chaque ouverture. L'archive entière reste lisible au CLIC
+//  (VerlaufView, `verlaufArchiv`), comme avant. Interrupteur absent ou autre
+//  valeur : la relecture entière d'aujourd'hui, inchangée, octet pour octet
+//  (DELTA R66 B2 : rien d'autre ne change hors verlauf:kv=aus).
+// ============================================================
+export const TOR_PAUSE_MS = 60_000;
+let torGefallenAm = 0;
+function kvArchivFigiert() {
+  try { return verlaufModus() === "dual" && verlaufKvAus(); } catch { return false; }
+}
+function torPause() {
+  const d = Date.now() - torGefallenAm;   // R66 A3 : une horloge RECULÉE (d < 0) lève la pause au lieu de la prolonger jusqu'au rattrapage
+  if (torGefallenAm && d >= 0 && d < TOR_PAUSE_MS && kvArchivFigiert()) {
+    throw Object.assign(new Error("porte ciblée de l'archive en pause (tombée il y a moins de " + TOR_PAUSE_MS / 1000 + " s)"), { torPause: true });
+  }
+}
+function archivOhneVollLesung(e) {
+  if (!(e && e.torPause)) {
+    torGefallenAm = Date.now();
+    console.warn("[verlauf] lecture ciblée de l'archive impossible ; verlauf:kv=aus — pas de relecture entière du KV figé, archive « nicht gelesen »", e);
+  }
+  throw Object.assign(new Error("archive du journal non lue (verlauf:kv=aus, porte ciblée tombée)"), { archivNichtGelesen: true, cause: e });
+}
+/** Banc : la porte comme au premier appel. */
+export function _torPauseFuerBank() { torGefallenAm = 0; }
