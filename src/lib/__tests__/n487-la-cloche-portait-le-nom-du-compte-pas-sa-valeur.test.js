@@ -215,8 +215,10 @@ describe("n°487 · le compte arrive jusqu'à la cloche — par ses trois portes
     //  pour la cloche Dispo, on épingle ici les trois gestes — sans eux, ⑧
     //  resterait vrai en théorie et faux à l'écran.
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    //  r363.7.2 : la signature (fix/r3637-signatur, merge f046eb676) ajoute
+    //  `konto=null` APRÈS `kontoId=null` — l'épingle suit la liste exacte.
     expect(app, "la coquille MA reçoit le compte, null par défaut")
-      .toMatch(/onProfilwahl=null,kontoId=null\}\)\{/);
+      .toMatch(/onProfilwahl=null,kontoId=null,konto=null\}\)\{/);
     expect(app, "le VRAI écran salarié le reçoit (double casquette comprise)")
       .toMatch(/\{screen==="ma"&&data&&<MA \{\.\.\.shared\} name=\{session\.name\} kontoId=\{\(account&&account\.id\)\|\|null\}/);
     expect(app, "et la cloche le porte")
