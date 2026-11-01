@@ -141,10 +141,13 @@ describe("⑤ kein Josan am Seitenanfang", () => {
     expect(auftraege).toContain("jd-marke");
     expect(auftraege).toContain("Dein Assistent für das System");
   });
-  it("die JosanBand-Zeilen der Schalen sind unberührt (eigener Zweig fix/r3638-josan-unten)", () => {
+  it("die JosanBand-Zeilen der Schalen stehen am Seitenende, nie über der Begrüßung (R68 A1, nach fix/r3638-josan-unten, Wortlaut 556)", () => {
     const app = lies("legacy", "App.jsx");
     expect(app).toContain("{!bandUnten&&<JosanBand beifahrer={josanBeifahrer}");
-    expect(app).toContain('{!maDokId&&tab!=="plan"&&maBand(false)}');
+    // MA : die Bande oben ({…maBand(false)}) ist weg, sie steht am Ende (josan-band-ende), eingeklappt.
+    expect(app).not.toContain('{!maDokId&&tab!=="plan"&&maBand(false)}');
+    expect(app).not.toMatch(/maBand\(false\)/);
+    expect(app).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}');
   });
 });
 
