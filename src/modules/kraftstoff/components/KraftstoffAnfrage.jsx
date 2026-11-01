@@ -12,10 +12,13 @@ import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel } from "../../../lib/dates.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { stufeFehler } from "../stufeFehler.js";
-import { treffpunktVorschlag, zielBeiSchichtwahl, treffpunktAdresse, treffpunktZiel, ZIEL_QUELLE } from "../treffpunkt.js";
+import { treffpunktVorschlag, zielBeiSchichtwahl, treffpunktAdresse, treffpunktZiel, ZIEL_QUELLE,
+  treffpunktOrt, treffpunktZielAufloesen, zielNachAufloesung } from "../treffpunkt.js";
+import { treffpunktRoute } from "../../../lib/treffpunkt.js";
+import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
 import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig } from "../logic.js";
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
-import { adressePruefen, adresseBlockiert, adresseAusText } from "../../../lib/geo.js";
+import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } from "../../../lib/geo.js";
 // ORDRE DE WILFRID (23.10, §0 bis) : « le systeme doit etre capable de tirer
 // l adresse de ce qui est ecrit ». AUCUNE AUTORITE NEUVE — la proposition
 // (recherche a la sortie du champ/Entrée, jamais à chaque frappe ; le
@@ -121,13 +124,24 @@ export function TreffpunktUebernehmenKnopf({ vorschlag, onUebernehmen }) {
 // r363.8 (Inhaber 01.11.) : die Ziel-Adresse kommt aus dem Wochenplan — das
 // Feld SAGT es (und bleibt aenderbar). Ist der Treffpunkt der Schicht keine
 // Adresse (z. B. « 07:00 »), wird er nicht eingesetzt, aber genannt.
-export function ZielQuelleMarke({ quelle, tpRoh = "" }) {
+export function ZielQuelleMarke({ quelle, tpRoh = "", lauf = null }) {
   if (quelle === ZIEL_QUELLE.treffpunkt)
     return (
       <span className="kf-chip" data-anker="kraftstoff.ziel-aus-treffpunkt">
         📍 {tt("aus dem Wochenplan (Treffpunkt)")} · {tt("änderbar")}
       </span>);
   if (quelle === ZIEL_QUELLE.manuell) return null;
+  // Zusatz 01.11. : Karten-Link/Koordinate — die Adresse wird gesucht, oder
+  // es hat nicht geklappt : dann heutiges Ziel, ein Hinweis und der Link.
+  if (lauf && lauf.status === "laedt")
+    return <div className="hint" data-anker="kraftstoff.treffpunkt-wird-aufgeloest">⏳ {tt("Adresse zum Treffpunkt-Link wird gesucht …")}</div>;
+  if (lauf && lauf.status === "fehler")
+    return (
+      <div className="hint" data-anker="kraftstoff.treffpunkt-link-fehler">
+        {tt("Treffpunkt-Link konnte nicht in eine Adresse umgewandelt werden")}
+        {lauf.url && <> · <a className="linkbtn" href={lauf.url} target="_blank" rel="noopener noreferrer"
+          data-anker="kraftstoff.treffpunkt-link-oeffnen">🗺 {tt("Link öffnen")}</a></>}
+      </div>);
   const r = treffpunktAdresse(tpRoh);
   if (!r || treffpunktZiel(tpRoh)) return null;
   const text = clean(String(tpRoh).replace(/https?:\/\/\S+/gi, "")) || tt("Kartenlink");
@@ -138,7 +152,8 @@ export function ZielQuelleMarke({ quelle, tpRoh = "" }) {
 }
 
 export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZurBestaetigung,
-  adresseSuchen = adresseAusText }) {
+  adresseSuchen = adresseAusText,
+  treffpunktAufloesen = (tp) => treffpunktZielAufloesen(tp, { adresseAusPunkt, kurzLinkPunkt }) }) {
   const maId = me && me.id;
   const [entwurf, setEntwurf] = useState(() => ladeEntwurf(maId));
   const [schritt, setSchritt] = useState(() => Math.min(4, ersteOffeneStufe(ladeEntwurf(maId))));
@@ -422,16 +437,37 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     return true;
   };
 
+  // Zusatz 01.11. : die Suche der Adresse zu einem Treffpunkt-Link. Nur die
+  // JUENGSTE Suche zaehlt (Schichtwechsel waehrend der Suche).
+  const [tpLauf, setTpLauf] = useState(null);
+  const tpLaufNr = useRef(0);
+  const zielAusTreffpunktOrt = (s) => {
+    const nr = ++tpLaufNr.current;
+    setTpLauf({ schichtId: s.schichtId, status: "laedt", url: null });
+    Promise.resolve().then(() => treffpunktAufloesen(s.tp)).catch(() => null).then((r) => {
+      if (nr !== tpLaufNr.current) return;
+      if (r && r.adresse) {
+        setEntwurf((e) => zielNachAufloesung(e, s.schichtId, r));
+        setTpLauf(null);
+      } else setTpLauf({ schichtId: s.schichtId, status: "fehler", url: (r && r.url) || treffpunktRoute(s.tp) });
+    });
+  };
+
   const waehleSchicht = (s) => {
     // Bloc 17 : « Une Tank-Anfrage ne peut être créée que pour une Schicht
     // confirmée » — bloqué ICI, avec notification et chemin vers la
     // confirmation (bouton « Zur Bestätigung » sous la liste).
     if (bestaetigungFehlt(s)) return;
+    const ziel = zielBeiSchichtwahl({ schicht: s, entwurf });
+    // Zusatz 01.11. : Karten-Link/Koordinate → Adresse suchen (nebenher ; das
+    // Feld bleibt frei, eine Eingabe des MA gewinnt immer).
+    if (ziel.zielQuelle === ZIEL_QUELLE.baustelle && treffpunktOrt(s.tp)) zielAusTreffpunktOrt(s);
+    else { tpLaufNr.current++; setTpLauf(null); }
     patch({
       besonderheit: false, besonderheitGrund: "", motiv: null,
       // r363.8 (Inhaber 01.11.) : Ziel = Treffpunkt DIESER Schicht, wenn er eine
       // Adresse ist ; ein selbst geaendertes Ziel bleibt (treffpunkt.js).
-      schichtId: s.schichtId, ...zielBeiSchichtwahl({ schicht: s, entwurf }),
+      schichtId: s.schichtId, ...ziel,
       schichtInfo: { baustelle: s.baustelle, uhrzeit: s.uhrzeit, tagLabel: DAYS[s.tag], datum: dateLabel(s.datum) },
       baustellen: [],
     });
@@ -801,7 +837,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           )}
           {!entwurf.besonderheit && entwurf.schichtId && (
             <ZielQuelleMarke quelle={entwurf.zielQuelle}
-              tpRoh={(schichten.find((x) => x.schichtId === entwurf.schichtId) || {}).tp || ""} />
+              tpRoh={(schichten.find((x) => x.schichtId === entwurf.schichtId) || {}).tp || ""}
+              lauf={tpLauf && tpLauf.schichtId === entwurf.schichtId ? tpLauf : null} />
           )}
           <div className="hint">{tt("Vorausgefüllt aus dem Treffpunkt der Schicht (Wochenplan), sonst aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht (n°76), sonst kann die Anfrage nicht gesendet werden.")}</div>
         </div>

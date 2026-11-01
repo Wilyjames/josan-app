@@ -342,6 +342,30 @@ export async function adresseAusText(text){
   if(adresse)grund=null;
   if(!grund){ADRESSE_CACHE[key]=adresse;if(adresse)cacheSchreiben(key,adresse);}
   return{adresse,punkt:adresse?adresse.punkt:null,quelle,grund};}
+// r363.8 · 01.11. (Inhaber, Zusatz ~02:10 Paris : « Le trèffpunkt peut être un
+// lien map ou un point cardinal … trouver … l'adresse correspondante ») — DIE
+// ADRESSE ZU EINEM PUNKT (Rueckwaerts-Geocoding). Dieselben Quellen und Regeln
+// wie `adresseAusText` : Nominatim, dann Photon, Deutschland allein (n°140),
+// Cadence (geoPause), Empreinte als Clef (n°443), ein Refus nie im Cache.
+export async function adresseAusPunkt(p){
+  const lat=p&&+p.lat,lon=p&&+p.lon;
+  if(!Number.isFinite(lat)||!Number.isFinite(lon))return{adresse:null,punkt:null,quelle:null,grund:"leer"};
+  const key=await cacheSchluessel("geoadr:",`punkt:${lat.toFixed(5)},${lon.toFixed(5)}`);
+  if(ADRESSE_CACHE[key]!==undefined){const a=ADRESSE_CACHE[key];
+    return{adresse:a,punkt:a?a.punkt:null,quelle:a?ADRESSE_QUELLE.CACHE:null,grund:null};}
+  const st=await sGet(key,undefined);
+  if(st!==undefined&&st!==null&&typeof st==="object"&&st.anzeige){ADRESSE_CACHE[key]=st;
+    return{adresse:st,punkt:st.punkt||null,quelle:ADRESSE_QUELLE.CACHE,grund:null};}
+  let adresse=null,quelle=null,grund=null;
+  await geoPause();
+  { const a=await geoFrage(`https://nominatim.openstreetmap.org/reverse?format=json&addressdetails=1&zoom=18&lat=${lat}&lon=${lon}`,
+      (j)=>adresseAusNominatim(j&&!Array.isArray(j)?[j]:j));
+    if(a.punkt){adresse=a.punkt;quelle=ADRESSE_QUELLE.NOMINATIM;}if(a.grund)grund=a.grund;}
+  if(!adresse){const b=await geoFrage(`https://photon.komoot.io/reverse?lang=de&lat=${lat}&lon=${lon}`,adresseAusPhoton);
+    if(b.punkt){adresse=b.punkt;quelle=ADRESSE_QUELLE.PHOTON;}if(b.grund)grund=b.grund;}
+  if(adresse)grund=null;
+  if(!grund){ADRESSE_CACHE[key]=adresse;if(adresse)cacheSchreiben(key,adresse);}
+  return{adresse,punkt:adresse?adresse.punkt||{lat,lon}:null,quelle,grund};}
 export function hav(a,b){const R=6371,t=x=>x*Math.PI/180;
   const dA=t(b.lat-a.lat),dO=t(b.lon-a.lon);
   const h=Math.sin(dA/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dO/2)**2;

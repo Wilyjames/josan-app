@@ -34,6 +34,7 @@
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
+import { punktAusKartenUrl, punktAusText, istKurzLink, istKartenLink } from "../../lib/kartenpunkt.js";
 import { plzVon } from "../../lib/geo.js";
 
 /** Le motif du refus — ce que le banc relit, et ce que l'ecran peut dire au
@@ -185,4 +186,69 @@ export function zielBeiSchichtwahl({ schicht = null, entwurf = {} } = {}) {
   const ziel = treffpunktZiel(s.tp);
   if (ziel) return { zielAdresse: ziel, zielQuelle: ZIEL_QUELLE.treffpunkt };
   return { zielAdresse: s.zielAdresse, zielQuelle: ZIEL_QUELLE.baustelle };
+}
+
+// ============================================================
+//  r363.8 · 01.11. — KARTEN-LINK ODER KOORDINATE : DAS SYSTEM SUCHT DIE ADRESSE.
+//
+//  Inhaber, 01.11. ~02:10 Paris (Zusatz an den Koordinator K1, Auftrag
+//  K1-BAU-FUELZIEL, gekuerzt) : « Le trèffpunkt peut être un lien map ou un
+//  point cardinal. Il faudrait que le système puisse [trouver] de ce genre de
+//  choses l'adresse correspondante. … Mais le style adresse doit rester
+//  éditable. On doit pouvoir, malgré tout, mettre l'adresse qu'on veut. »
+//
+//  Die Reihenfolge : ① ein Adress-TEXT im Treffpunkt gewinnt (sofort, ohne
+//  Netz, `zielBeiSchichtwahl`) ; ② sonst ein Punkt — aus einem Karten-Link
+//  oder einer Koordinate im Text, ein Kurz-Link ueber den Server — und dessen
+//  Adresse (Rueckwaerts-Geocoding). Scheitert das, bleibt das heutige Ziel,
+//  und das Ecran sagt es, mit dem Link zum Oeffnen. Eine Uhrzeit ist nie ein
+//  Punkt (`punktAusText` verlangt drei Nachkommastellen).
+// ============================================================
+
+/** Was am Treffpunkt ein ORT ist, wenn er keine Adresse als Text ist.
+ *  `{ art: "punkt", punkt, url }` | `{ art: "kurzlink", url }` |
+ *  `{ art: "link", url }` (Karten-Link ohne lesbaren Punkt) | `null`. */
+export function treffpunktOrt(tp) {
+  const roh = clean(tp);
+  if (!roh || treffpunktZiel(roh)) return null;
+  const { text, url } = treffpunktTeile(roh);
+  if (url) {
+    const p = punktAusKartenUrl(url);
+    if (p) return { art: "punkt", punkt: p, url };
+    if (istKurzLink(url)) return { art: "kurzlink", url };
+  }
+  const pt = punktAusText(url ? text : roh);
+  if (pt) return { art: "punkt", punkt: pt, url: url || null };
+  if (url && istKartenLink(url)) return { art: "link", url };
+  return null;
+}
+
+/** Die ADRESSE zum Treffpunkt-Ort. Die Wege werden hineingereicht (Bank :
+ *  Netz gemockt) : `adresseAusPunkt` (lib/geo.js), `kurzLinkPunkt`
+ *  (lib/kartenlink.js). Rend `null` (kein Ort) oder
+ *  `{ adresse, url, punkt, grund }` — `adresse` null heisst : gescheitert. */
+export async function treffpunktZielAufloesen(tp, { adresseAusPunkt, kurzLinkPunkt } = {}) {
+  const ort = treffpunktOrt(tp);
+  if (!ort) return null;
+  let p = ort.punkt || null;
+  if (!p && ort.art === "kurzlink" && kurzLinkPunkt) {
+    try { const r = await kurzLinkPunkt(ort.url); p = (r && r.punkt) || null; } catch { p = null; }
+  }
+  if (!p) return { adresse: null, url: ort.url, punkt: null, grund: ort.art === "kurzlink" ? "kurzlink" : "kein_punkt" };
+  let a;
+  try { a = adresseAusPunkt ? await adresseAusPunkt(p) : null; } catch { a = null; }
+  const anzeige = clean(a && a.adresse && a.adresse.anzeige);
+  if (!anzeige || ZEIT_RE.test(anzeige))
+    return { adresse: null, url: ort.url, punkt: p, grund: (a && a.grund) || "keine_adresse" };
+  return { adresse: anzeige, url: ort.url, punkt: p, grund: "" };
+}
+
+/** Das Ergebnis der Aufloesung auf den Entwurf legen — NUR wenn noch dieselbe
+ *  Schicht gewaehlt ist und der MA das Ziel nicht inzwischen selbst geaendert
+ *  hat. Sonst bleibt der Entwurf, wie er ist (dasselbe Objekt). */
+export function zielNachAufloesung(entwurf, schichtId, ergebnis) {
+  const e = entwurf || {};
+  if (!ergebnis || !ergebnis.adresse) return e;
+  if (e.besonderheit || e.schichtId !== schichtId || e.zielQuelle === ZIEL_QUELLE.manuell) return e;
+  return { ...e, zielAdresse: ergebnis.adresse, zielQuelle: ZIEL_QUELLE.treffpunkt };
 }
