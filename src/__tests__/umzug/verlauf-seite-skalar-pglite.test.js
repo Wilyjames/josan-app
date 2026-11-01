@@ -36,8 +36,8 @@ const FAELLE = [
   ["text", '{"details": "frei"}', "frei", "frei"],
   ["wahr", '{"details": true}', true, true],
   ["jnull", '{"details": null}', null, null],
-  // r3638 (R61 A2, #43 6550069938) : der Betrag IM Array ist ohne Recht unsichtbar (vorher als Lücke festgehalten) ; der Text "abweichungCent" ist ein Wert und bleibt.
-  ["array", '{"details": [1, "abweichungCent", {"abweichungCent": 7}]}', [1, "abweichungCent", { abweichungCent: 7 }], [1, "abweichungCent", {}]],
+  // r3638 (R61 A2, #43 6550069938) : ein Betrag tiefer als die oberste Ebene (hier im Array) → details ohne Recht ganz "—" (vorher als Lücke festgehalten).
+  ["array", '{"details": [1, "abweichungCent", {"abweichungCent": 7}]}', [1, "abweichungCent", { abweichungCent: 7 }], "—"],
   ["objekt", JSON.stringify({ details: OBJ }), OBJ, { stunden: 8 }],
   ["p-zahl", "7", null, null],
   ["p-array", '["a", 1]', null, null],

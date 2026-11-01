@@ -11,7 +11,7 @@
 //   ④ gleiche Signatur, SECURITY DEFINER, search_path, Rechte ; Hilfsfunktion
 //     intern ; role_permissions unverändert ;
 //   ⑤ dieselbe Lücke in der Fixgehalt-Maske (buero_kondition, vorher/nachher) :
-//     verschachtelt/Array ohne Recht "—", mit Recht sichtbar ; flache Form wie vorher.
+//     tiefer/Array ohne Recht ganzer Text "—", mit Recht sichtbar ; flache Form wie vorher.
 //  ROT OHNE DIE MIGRATION (MASKE_OHNE=1) : ① ⑤. ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -32,20 +32,24 @@ const SUB = Object.fromEntries(ROLLEN.map((r, i) => [r, uid(i)]));
 const mig = (f) => fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations", f), "utf8");
 
 // [fall, details, erwartet ohne Recht] — mit Recht immer unverändert.
+// ENTSCHIEDEN Koordinator (#20, nach ROT R63) : oberste Ebene wie in der Basis ; steht ein Betragsname
+// tiefer (oder als Wert), ist details als Ganzes "—" (im Zweifel überdeckend).
+const S = "—";
 const FAELLE = [
   ["flach", { abweichungCent: 100, satzCentProStunde: 2500, stunden: 8 }, { stunden: 8 }],
-  ["array-obj", [{ abweichungCent: 7, satzCentProStunde: 2500, x: 1 }, { y: 2 }], [{ x: 1 }, { y: 2 }]],
-  ["verschachtelt", { pos: { abweichungCent: 7, z: 1 }, satzCentProStunde: 2500, y: 2 }, { pos: { z: 1 }, y: 2 }],
-  ["tief", { a: [{ b: { c: [{ abweichungCent: 1, z: 3 }, [{ satzCentProStunde: 9 }]] } }], abweichungCent: 5 },
-    { a: [{ b: { c: [{ z: 3 }, [{}]] } }] }],
-  ["obj-in-array-in-obj", { korrekturen: [{ satzCentProStunde: 2600, abweichungCent: -50, tag: "2026-10-01" }] },
-    { korrekturen: [{ tag: "2026-10-01" }] }],
-  ["array-text", ["abweichungCent", "satzCentProStunde", 3], ["abweichungCent", "satzCentProStunde", 3]],
+  ["array-obj", [{ abweichungCent: 7, satzCentProStunde: 2500, x: 1 }, { y: 2 }], S],
+  ["verschachtelt", { pos: { abweichungCent: 7, z: 1 }, satzCentProStunde: 2500, y: 2 }, S],
+  ["tief", { a: [{ b: { c: [{ abweichungCent: 1, z: 3 }, [{ satzCentProStunde: 9 }]] } }], abweichungCent: 5 }, S],
+  ["obj-in-array-in-obj", { korrekturen: [{ satzCentProStunde: 2600, abweichungCent: -50, tag: "2026-10-01" }] }, S],
+  ["array-text", ["abweichungCent", "satzCentProStunde", 3], S],
   ["ohne-betrag", { stunden: 8, k: [1, 2, { m: null }] }, { stunden: 8, k: [1, 2, { m: null }] }],
-  ["text-wert", { notiz: "abweichungCent ist 7" }, { notiz: "abweichungCent ist 7" }],
-  // DELTA R63 N2 : nur satzCentProStunde, verschachtelt (deckt den Vortest von verlauf_seite ab).
-  ["nur-satz", { pos: { satzCentProStunde: 9, z: 1 } }, { pos: { z: 1 } }],
-  ["satz-text-esc", { a: [{ satzCentProStunde: "x\"y, }", b: "c" }], abweichungCent: { y: 1 } }, { a: [{ b: "c" }] }],
+  ["text-wert", { notiz: "abweichungCent ist 7" }, S],
+  // R63 N2 : nur satzCentProStunde, verschachtelt.
+  ["nur-satz", { pos: { satzCentProStunde: 9, z: 1 } }, S],
+  ["satz-text-esc", { a: [{ satzCentProStunde: "x\"y, }", b: "c" }], abweichungCent: { y: 1 } }, S],
+  // R63 B2 : Schlüssel mit maskiertem Anführungszeichen — kein 22P02, kein Betrag.
+  ["schluessel-esc", { a: { "\"abweichungCent": 1 }, b: 2 }, S],
+  ["oben-wert-objekt", { abweichungCent: { euro: 5 }, stunden: 8 }, { stunden: 8 }],
   ["zahl", 5, 5],
   ["text", "abweichungCent", "abweichungCent"],
   ["wahr", true, true],
@@ -71,14 +75,15 @@ const lese = (r) => als(r, async () => {
   return { euro, nachRef: Object.fromEntries(z.map((x) => [x.ref, x.details])) };
 });
 
-// [fall, vorher (Text), erwartet ohne Recht (geparst oder Text)]
+// [fall, vorher (Text), erwartet ohne Recht (geparst, oder der Text "—")]
 const KOND = [
   ["k-flach", JSON.stringify({ modus: "fix", fixgehalt: 3210 }), { modus: "fix", fixgehalt: "—" }],
   ["k-null", JSON.stringify({ modus: "stunden", fixgehalt: null }), { modus: "stunden", fixgehalt: null }],
-  ["k-tief", JSON.stringify({ modus: "fix", alt: { fixgehalt: 3000 }, liste: [{ fixgehalt: 2900, ab: "2026-01" }] }),
-    { modus: "fix", alt: { fixgehalt: "—" }, liste: [{ fixgehalt: "—", ab: "2026-01" }] }],
-  ["k-array", JSON.stringify([{ fixgehalt: 2800 }, 1]), [{ fixgehalt: "—" }, 1]],
+  ["k-tief", JSON.stringify({ modus: "fix", alt: { fixgehalt: 3000 }, liste: [{ fixgehalt: 2900, ab: "2026-01" }] }), S],
+  ["k-array", JSON.stringify([{ fixgehalt: 2800 }, 1]), S],
   ["k-ohne", JSON.stringify({ modus: "x" }), { modus: "x" }],
+  ["k-unicode", '{"modus":"fix","fixgeh\\u0061lt":3210}', { modus: "fix", fixgehalt: "—" }],
+  ["k-unicode-tief", '{"alt":{"fixgeh\\u0061lt":3000}}', S],
 ];
 
 let rpVorher;
@@ -135,8 +140,9 @@ describe("r3638 · verlauf_seite : Betragsmaske auf allen Ebenen", () => {
       expect(Object.keys(nachRef).length, `${r} sieht ${KOND.length} Zeilen`).toBe(KOND.length);
       for (const [fall, vorher, ohne] of KOND) {
         const soll = MIT_RECHT.includes(r) ? JSON.parse(vorher) : ohne;
-        expect(JSON.parse(nachRef[`mk-${fall}-${r}`].vorher), `${r} ${fall} vorher`).toEqual(soll);
-        expect(JSON.parse(nachRef[`mk-${fall}-${r}`].nachher), `${r} ${fall} nachher`).toEqual(soll);
+        const lies = (t) => (t === S ? S : JSON.parse(t));
+        expect(lies(nachRef[`mk-${fall}-${r}`].vorher), `${r} ${fall} vorher`).toEqual(soll);
+        expect(lies(nachRef[`mk-${fall}-${r}`].nachher), `${r} ${fall} nachher`).toEqual(soll);
       }
     }
     expect(rot, "Rollen mit Fehler").toEqual([]);

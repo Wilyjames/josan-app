@@ -18,34 +18,23 @@
 --   ohne Bezug zu Beträgen).
 --
 -- DER GESTE (nur Lesen, KEINE Daten werden geändert) :
---   · NEU public.verlauf_ohne_betraege(jsonb) : entfernt die Schlüssel
---     abweichungCent und satzCentProStunde aus jedem Objekt, auf jeder Ebene,
---     auch in Arrays ; Reihenfolge der Array-Elemente bleibt ; Skalare, Strings
---     (auch der Text "abweichungCent" als WERT) und null gehen unverändert
---     durch — nie 22023. OHNE REKURSION (DELTA R63 B1, #43 6550794634) :
---     ① oberste Ebene mit dem Operator (die Form aller heutigen Schreiber) ;
---     ② tiefer liegende Paare "Schlüssel": Skalar werden in der kanonischen
---     jsonb-Textform samt Trennzeichen entfernt (strpos, keine Rekursion ; ein
---     Schlüssel mit `": ` danach steht nie in einem String, dort ist jedes "
---     als \" geschrieben) ; ③ IM ZWEIFEL MASKIERT — details als Ganzes "—" —
---     wenn ein solcher Wert selbst Objekt/Array ist, mehr als 8 tiefer liegende
---     Beträge stehen oder der Text länger als 8192 Zeichen ist. Nie Fehler, nie
---     Betrag ; keine Tiefe erreicht den Stapel ; Aufwand linear und begrenzt.
---   · NEU public.verlauf_json_wert_laenge(text, integer) : Länge eines skalaren
---     JSON-Werts im Text (0 = Objekt/Array/unklar), ohne Rekursion.
---     Beide intern (wie verlauf_ohne_fixgehalt) : kein EXECUTE für
---     public/anon/authenticated.
+--   · NEU public.verlauf_ohne_betraege(jsonb) (ENTSCHIEDEN Koordinator nach ROT
+--     R63 #43 6550794634 und #20 6551166451 : kein Textumbau, kein Abstieg) :
+--     ① die oberste Ebene wie in der Basis (`jsonb - text[]`) — flach unverändert ;
+--     ② danach nur `position(name in text)` für abweichungCent und
+--     satzCentProStunde (ohne Anführungszeichen, damit auch `\"name` trifft) :
+--     ein Treffer ersetzt details als GANZES durch "—". Ein Name nur als Wert
+--     maskiert zu viel, nie zu wenig. Skalare, null unverändert — nie 22023.
+--     O(Länge), erzeugt nichts aus Text, keine Rekursion, kein Fehler.
+--     Intern (wie verlauf_ohne_fixgehalt) : kein EXECUTE für public/anon/authenticated.
 --   · verlauf_seite : die Maske ruft die neue Funktion für Objekt UND Array
---     (sie wandelt details genau einmal in Text ; DELTA R63 : der frühere
---     Text-Vortest hier kostete zwei weitere Umwandlungen). Sonst Wort für Wort 20261031560300 : gleiche
+--     (sie wandelt details genau einmal in Text). Sonst Wort für Wort 20261031560300 : gleiche
 --     Signatur und RETURNS, STABLE SECURITY DEFINER, search_path public, pg_temp,
 --     gleiche Rechte (REVOKE public, anon / GRANT authenticated, service_role).
 --   · verlauf_ohne_fixgehalt (QCM C3 b) : dieselbe Lücke (nur oberste Ebene von
---     vorher/nachher) — jetzt auf allen Ebenen, nach demselben Muster ② ③
---     (skalarer Wert → "—", null bleibt null ; Wert Objekt/Array, mehr als 8
---     Schlüssel oder mehr als 8192 Zeichen → ganzer Text "—") ;
---     gleiche Signatur und Rechte. Ohne den Schlüssel "fixgehalt" (auch wenn
---     das Wort nur als Wert vorkommt) kommt der Text roh zurück wie bisher.
+--     vorher/nachher). Die Basis-Logik bleibt Wort für Wort ; davor eine Suche
+--     nach "fixgehalt" unterhalb der obersten Ebene (oder als Wert) — Treffer →
+--     ganzer Text "—". Gleiche Signatur und Rechte.
 --     Mitgezogen wie die Client-Maske gehaltMaskieren (src/modules/verlauf/lohnMaske.js).
 -- Rechte : keine Policy, kein GRANT an Rollen neu, keine Zeile von
 --   role_permissions ändert sich ; wer lohn.betraege_lesen hat, sieht alles wie bisher.
@@ -56,135 +45,46 @@
 --   verlauf_seite aus 20261031560300 wieder einspielen ;
 --   verlauf_ohne_fixgehalt aus 20261031138300 wieder einspielen ;
 --   drop function if exists public.verlauf_ohne_betraege(jsonb);
---   drop function if exists public.verlauf_json_wert_laenge(text, integer);
 -- DELTA R63 (01.11.2026) : diese Migration ist im Zweig angepasst, nicht durch
 --   eine zweite ersetzt — 20261101563800 ist noch nirgends eingespielt (kein
 --   Zug, kein Staging, keine Prod ; ROT R63 vor jeder Montage). Eine zweite
 --   Migration hätte nur die eben angelegten Körper sofort wieder ersetzt.
 -- =============================================================================
 
-create or replace function public.verlauf_json_wert_laenge(s text, k integer)
-returns integer
-language plpgsql immutable
-set search_path = public, pg_temp
-as $$
--- Länge des SKALAREN JSON-Werts, der in der kanonischen jsonb-Textform s an
--- Position k beginnt (String, Zahl, true, false, null). 0 = kein Skalar
--- (Objekt/Array) oder nicht sicher erkannt — der Aufrufer maskiert dann ganz.
--- Ohne Rekursion ; Aufwand linear in der Länge von s.
-declare
-  c text := substr(s, k, 1);
-  e integer;
-  q integer;
-  b integer;
-begin
-  if c = '"' then
-    e := k + 1;
-    loop
-      q := strpos(substr(s, e), '"');
-      if q = 0 then
-        return 0;
-      end if;
-      q := e + q - 1;
-      b := 0;
-      while substr(s, q - 1 - b, 1) = '\' loop
-        b := b + 1;
-      end loop;
-      if b % 2 = 0 then
-        return q - k + 1;   -- schließendes " (nicht durch \ geschützt)
-      end if;
-      e := q + 1;
-    end loop;
-  elsif c = 'n' and substr(s, k, 4) = 'null' then
-    return 4;
-  elsif c = 't' and substr(s, k, 4) = 'true' then
-    return 4;
-  elsif c = 'f' and substr(s, k, 5) = 'false' then
-    return 5;
-  elsif c = '-' or c between '0' and '9' then
-    e := length(substring(substr(s, k, 80) from '^-?[0-9][0-9.eE+-]*'));
-    if e is null or e >= 80 then
-      return 0;
-    end if;
-    return e;
-  end if;
-  return 0;
-end;
-$$;
-revoke all on function public.verlauf_json_wert_laenge(text, integer) from public, anon, authenticated;
-grant execute on function public.verlauf_json_wert_laenge(text, integer) to service_role;
-comment on function public.verlauf_json_wert_laenge(text, integer) is
-  'r3638 01.11.2026 (DELTA R63) : Länge eines skalaren JSON-Werts in kanonischem jsonb-Text, 0 = Objekt/Array/unklar. Interne à verlauf_ohne_betraege / verlauf_ohne_fixgehalt.';
-
 create or replace function public.verlauf_ohne_betraege(p jsonb)
 returns jsonb
 language plpgsql immutable
 set search_path = public, pg_temp
 as $$
+-- ① oberste Ebene wie in der Basis (jsonb - text[]) ; ② danach nur eine Suche im
+-- Text : steht einer der Betragsnamen noch irgendwo (Schlüssel jeder Tiefe, auch
+-- mit maskiertem Anführungszeichen, oder als Wert), wird details als GANZES "—".
+-- Kein Abstieg, kein Textumbau, nichts wird aus Text erzeugt : O(Länge), nie Fehler.
 declare
-  s  text;
-  n  integer;
-  i  integer;
-  j  integer;
-  kl integer;
-  l  integer;
+  s text;
 begin
   if p is null or jsonb_typeof(p) not in ('object', 'array') then
     return p;   -- Zahl, Text, true/false, JSON-null : unverändert
   end if;
-  -- ① oberste Ebene wie bisher mit dem Operator (die Form aller heutigen Schreiber).
   if jsonb_typeof(p) = 'object' then
     p := p - array['abweichungCent', 'satzCentProStunde'];
   end if;
   s := p::text;
-  n := (length(s) - length(replace(s, '"abweichungCent": ', ''))) / 18
-     + (length(s) - length(replace(s, '"satzCentProStunde": ', ''))) / 21;
-  if n = 0 then
-    return p;
+  if position('abweichungCent' in s) > 0 or position('satzCentProStunde' in s) > 0 then
+    return to_jsonb('—'::text);   -- im Zweifel überdeckend (ein Name nur als Wert maskiert zu viel, nie zu wenig)
   end if;
-  -- Im Zweifel maskiert (nie Fehler, nie Betrag, Aufwand begrenzt) : mehr als 8
-  -- tiefer liegende Beträge oder mehr als 8192 Zeichen → details als Ganzes "—".
-  if n > 8 or length(s) > 8192 then
-    return to_jsonb('—'::text);
-  end if;
-  -- ② jedes tiefer liegende Paar "Schlüssel": Skalar samt seinem Trennzeichen
-  --   aus dem Text nehmen. Ein Schlüssel mit `": ` danach steht nie in einem
-  --   String (dort ist jedes " als \" geschrieben).
-  loop
-    i := strpos(s, '"abweichungCent": ');
-    j := strpos(s, '"satzCentProStunde": ');
-    if i = 0 or (j > 0 and j < i) then
-      i := j; kl := 21;
-    else
-      kl := 18;
-    end if;
-    exit when i = 0;
-    l := public.verlauf_json_wert_laenge(s, i + kl);
-    if l = 0 then
-      return to_jsonb('—'::text);   -- ③ Wert ist Objekt/Array : im Zweifel ganz maskiert
-    end if;
-    l := kl + l;
-    if substr(s, i - 2, 2) = ', ' then
-      s := left(s, i - 3) || substr(s, i + l);
-    elsif substr(s, i + l, 2) = ', ' then
-      s := left(s, i - 1) || substr(s, i + l + 2);
-    else
-      s := left(s, i - 1) || substr(s, i + l);
-    end if;
-  end loop;
-  return s::jsonb;
+  return p;
 end;
 $$;
 revoke all on function public.verlauf_ohne_betraege(jsonb) from public, anon, authenticated;
 grant execute on function public.verlauf_ohne_betraege(jsonb) to service_role;
 comment on function public.verlauf_ohne_betraege(jsonb) is
-  'r3638 01.11.2026 : details eines Verlaufseintrags ohne abweichungCent/satzCentProStunde, auf allen Ebenen (Objekte und Arrays), ohne Rekursion ; im Zweifel ganz "—". Interne à verlauf_seite.';
+  'r3638 01.11.2026 : details ohne abweichungCent/satzCentProStunde — oberste Ebene entfernt, steht ein Name tiefer (oder als Wert), ganz "—". Interne à verlauf_seite.';
 
 -- Dieselbe Lücke in der Fixgehalt-Maske (QCM C3 b, 20261031138300) : sie ersetzte
--- fixgehalt nur auf der obersten Ebene von vorher/nachher. Jetzt auf jeder Ebene,
--- in Objekten und Arrays, nach demselben Muster (Textstufe ohne Rekursion ; im Zweifel "—").
--- Text ohne den Schlüssel "fixgehalt" geht roh durch ; Nicht-JSON und Skalare wie
--- bisher "—" ; die flache Form gibt Byte für Byte dasselbe wie vorher.
+-- fixgehalt nur auf der obersten Ebene von vorher/nachher. Nach demselben Muster :
+-- die oberste Ebene wie in der Basis (Wort für Wort), danach eine Suche nach dem
+-- Namen im Rest — Treffer → der ganze Text "—". Sonst Byte für Byte wie vorher.
 -- Gleiche Signatur, immutable, search_path, Rechte (intern, nur service_role).
 create or replace function public.verlauf_ohne_fixgehalt(p text)
 returns text
@@ -192,12 +92,7 @@ language plpgsql immutable
 set search_path = public, pg_temp
 as $$
 declare
-  o   jsonb;
-  s   text;
-  n   integer;
-  off integer := 1;
-  i   integer;
-  l   integer;
+  o jsonb;
 begin
   if p is null then
     return null;
@@ -210,31 +105,16 @@ begin
   if jsonb_typeof(o) in ('string', 'number', 'boolean') then
     return '—';
   end if;
-  s := o::text;
-  n := (length(s) - length(replace(s, '"fixgehalt": ', ''))) / 13;
-  if jsonb_typeof(o) = 'null' or n = 0 then
-    return p;   -- kein Schlüssel fixgehalt (auch wenn das Wort als Wert vorkommt) : roh wie bisher
+  -- r3638 : steht "fixgehalt" unterhalb der obersten Ebene (oder als Wert), im Zweifel alles "—".
+  if (jsonb_typeof(o) = 'object' and position('fixgehalt' in (o - 'fixgehalt')::text) > 0)
+     or (jsonb_typeof(o) = 'array' and position('fixgehalt' in o::text) > 0) then
+    return '—';
   end if;
-  if n > 8 or length(s) > 8192 then
-    return '—';   -- im Zweifel maskiert, Aufwand begrenzt
+  if jsonb_typeof(o) = 'object' and o ? 'fixgehalt' then
+    return jsonb_set(o, '{fixgehalt}',
+      case when jsonb_typeof(o -> 'fixgehalt') = 'null' then 'null'::jsonb else to_jsonb('—'::text) end)::text;
   end if;
-  -- Skalarer Wert (nicht null) → "—" ; null bleibt null ; Objekt/Array → ganzer Text "—".
-  loop
-    i := strpos(substr(s, off), '"fixgehalt": ');
-    exit when i = 0;
-    i := off + i - 1;
-    l := public.verlauf_json_wert_laenge(s, i + 13);
-    if l = 0 then
-      return '—';
-    end if;
-    if substr(s, i + 13, l) = 'null' then
-      off := i + 13 + l;
-    else
-      s := left(s, i + 12) || '"—"' || substr(s, i + 13 + l);
-      off := i + 16;
-    end if;
-  end loop;
-  return s;
+  return p;
 end;
 $$;
 revoke all on function public.verlauf_ohne_fixgehalt(text) from public, anon, authenticated;

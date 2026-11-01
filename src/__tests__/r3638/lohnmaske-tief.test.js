@@ -2,7 +2,7 @@
 //  Folge-Lot r3638 · K1-BAU-FOLGE (01.11.2026) — die Client-Maske des Verlaufs
 //  (gehaltMaskieren, src/modules/verlauf/lohnMaske.js) hatte dieselbe Lücke wie
 //  die Server-Maske (R61 A1, #43 6550069938) : fixgehalt nur auf der obersten
-//  Ebene. ① verschachtelt/Array ohne Recht « — » ; ② flache Form wie vorher ;
+//  Ebene. ① tiefer/Array ohne Recht ganzer Text « — » ; ② flache Form wie vorher ;
 //  ③ mit Recht und für andere Aktionen unverändert ; ④ kein JSON → « — ».
 //  ROT AUF DER BASIS : ①. ERFUNDENE DATEN.
 // ============================================================
@@ -13,12 +13,18 @@ const e = (vorher, aktion = "buero_kondition") => ({ aktion, vorher, nachher: vo
 const P = (x) => JSON.parse(x);
 
 describe("r3638 · gehaltMaskieren auf allen Ebenen", () => {
-  it("① verschachtelt und im Array ist das Fixgehalt ohne Recht « — »", () => {
+  it("① tiefer oder im Array : ohne Recht der ganze Text « — » (im Zweifel überdeckend)", () => {
     const tief = JSON.stringify({ modus: "fix", alt: { fixgehalt: 3000 }, liste: [{ fixgehalt: 2900, ab: "2026-01" }] });
     const m = gehaltMaskieren(e(tief), "einsatzleiter");
-    expect(P(m.vorher)).toEqual({ modus: "fix", alt: { fixgehalt: "—" }, liste: [{ fixgehalt: "—", ab: "2026-01" }] });
-    expect(P(m.nachher)).toEqual(P(m.vorher));
-    expect(P(gehaltMaskieren(e(JSON.stringify([{ fixgehalt: 2800 }, 1])), "teamleiter").vorher)).toEqual([{ fixgehalt: "—" }, 1]);
+    expect(m.vorher).toBe("—");
+    expect(m.nachher).toBe("—");
+    expect(gehaltMaskieren(e(JSON.stringify([{ fixgehalt: 2800 }, 1])), "teamleiter").vorher).toBe("—");
+    // R63 B4 : Unicode-Escape im Schlüssel — flach maskiert wie die Basis, tief « — »
+    expect(P(gehaltMaskieren(e('{"modus":"fix","fixgeh\\u0061lt":3210}'), "teamleiter").vorher)).toEqual({ modus: "fix", fixgehalt: "—" });
+    expect(gehaltMaskieren(e('{"alt":{"fixgeh\\u0061lt":3000}}'), "teamleiter").vorher).toBe("—");
+    expect(gehaltMaskieren(e('{"\\u0066ixgehalt":3210}'), "teamleiter").vorher.includes("3210")).toBe(false);
+    // maskiertes Anführungszeichen im Schlüssel
+    expect(gehaltMaskieren(e('{"a":{"\\"fixgehalt":3000}}'), "teamleiter").vorher).toBe("—");
   });
   it("② die flache Form rendert wie vorher", () => {
     expect(P(gehaltMaskieren(e(JSON.stringify({ modus: "fix", fixgehalt: 3210 })), "einsatzleiter").vorher)).toEqual({ modus: "fix", fixgehalt: "—" });
@@ -47,7 +53,5 @@ describe("r3638 · gehaltMaskieren auf allen Ebenen", () => {
       expect(m.vorher.includes("3210"), v.slice(-40)).toBe(false);
       expect(gehaltMaskieren(e(v), "lohn").vorher).toBe(v);
     }
-    // mehr als 8 Fixgehalt-Schlüssel : im Zweifel ganz « — » (wie der Server)
-    expect(gehaltMaskieren(e(JSON.stringify(Array.from({ length: 9 }, () => ({ fixgehalt: 1 })))), "teamleiter").vorher).toBe("—");
   });
 });
