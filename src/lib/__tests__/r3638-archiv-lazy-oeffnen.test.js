@@ -136,7 +136,7 @@ describe("r363.8 ARCHIV-LAZY · Öffnen des Plans (Korrektur-Marke) unter verlau
     const t0 = performance.now();
     await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 });
     const ms = performance.now() - t0;
-    process.stdout.write("[r3638-archiv-lazy ①] Aufrufe " + aufrufe.length + ", Archiv-Volllesungen " + archivVoll().length
+    globalThis.process.stdout.write("[r3638-archiv-lazy ①] Aufrufe " + aufrufe.length + ", Archiv-Volllesungen " + archivVoll().length
       + ", Bytes " + bytes() + ", davon Archiv " + bytes((a) => archivVoll().includes(a)) + ", JS " + ms.toFixed(1) + " ms\n");
     expect(archivVoll(), JSON.stringify(archivVoll().map((a) => a.art + " " + a.key))).toEqual([]);
   });
