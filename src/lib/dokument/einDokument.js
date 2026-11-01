@@ -107,12 +107,21 @@ export const einDokument = einDokumentAnbinden({
     const { supabase } = await import("../../supabase.js");
     const { data, error } = await supabase.rpc("dokument_lesen", { p_id: id, p_demo: !!demo });
     if (error) throw error;
+    if (data && data.quelle === "verweigert" && !demo) {   // r363.8 (Schalter e16_01 EIN, MA-Sitzung) : die Kette über die Server-Tür
+      const k = await (await import("./dokumentKetten.js")).kettenDerIdsLesen([id]);
+      const d = k ? k.liste.find((x) => x && x.id === id) || null : null;
+      if (k) return { da: !!d, dokument: d, version: k.version, quelle: "kette" };
+    }
     return data;
   },
   ketteRpc: async (w, demo) => {
     const { supabase } = await import("../../supabase.js");
     const { data, error } = await supabase.rpc("dokument_kette_lesen", { p_wurzel: w, p_demo: !!demo });
     if (error) throw error;
+    if (data && data.quelle === "verweigert" && !demo) {   // r363.8 : wie oben, die Kette der Wurzel
+      const k = await (await import("./dokumentKetten.js")).kettenDerIdsLesen([w]);
+      if (k) return { da: k.liste.length > 0, kette: k.liste, version: k.version, quelle: "kette" };
+    }
     return data;
   },
   katalog: async () => (await import("./ablage.js")).dokumentAblage.liste(),
