@@ -317,10 +317,8 @@ export function ErfahrungKarte({
           <span className="sm-stumm-t">{tt("Ältere Einträge (Archiv)")}</span>
           <em className="sm-stumm-w">{tt("Nicht geladen — berücksichtigt sind nur die letzten Wochen.")}</em>
           {typeof onArchivLaden === "function"
-            ? <div className="aktionen-unten kp-akt">
-              <button type="button" className="btn-ghost" data-archiv-laden="1" onClick={onArchivLaden}>
-                {tt("Archiv laden")}</button>
-            </div>
+            ? <button type="button" className="btn-ghost" data-archiv-laden="1" onClick={onArchivLaden}>
+              {tt("Archiv laden")}</button>
             : null}
         </div>
         : null}

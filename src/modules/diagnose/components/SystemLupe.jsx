@@ -191,7 +191,7 @@ export function DateiIntegritaet({ befund = null, schnappschuss = null }) {
         </div>
       )}
       {!befund && b && b.quelle === "koepfe" && (
-        <div className="aktionen-unten">
+        <div className="kf-item-z">
           <button type="button" className="btn-ghost" disabled={inhalteLaufen} onClick={inhaltePruefen}
             title={tt("Lädt jede Datei vollständig — kann viele MB übertragen.")}>
             {inhalteLaufen ? tt("Lädt …") : tt("Dateiinhalte vollständig prüfen")}</button>
