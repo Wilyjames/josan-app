@@ -3168,6 +3168,10 @@
       "koerper:verlauf_ohne_betraege(p jsonb)",
       "koerper:verlauf_ohne_fixgehalt(p text)",
       "koerper:verlauf_seite(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)"
+    ],
+    "20261101571000": [
+      "funktion:verlauf_nutzung(p_rolle text, p_von timestamp with time zone, p_ohne_ids text[])",
+      "koerper:verlauf_nutzung(p_rolle text, p_von timestamp with time zone, p_ohne_ids text[])"
     ]
   }
 }
