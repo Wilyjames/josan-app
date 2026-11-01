@@ -3162,6 +3162,37 @@
       "koerper:eventlog_kv_anfuegen(p_eintraege jsonb)",
       "koerper:eventlog_kv_tranche_anhaengen(p_key text, p_eintraege jsonb)",
       "koerper:verlauf_seite(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)"
+    ],
+    "20261101570000": [
+      "constraint:kv_zeilen_form.kv_zeilen_form_pkey",
+      "funktion:kv_zeilen_abdruck(p_z jsonb)",
+      "funktion:kv_zeilen_form_bauen(p_key text, p_value text, p_dom kv_zeilen_domaenen)",
+      "funktion:kv_zeilen_form_rueckfuellen(p_domaene text)",
+      "funktion:kv_zeilen_form_trg()",
+      "funktion:kv_zeilen_lese_paritaet(p_domaene text)",
+      "funktion:kv_zeilen_lesen(p_keys text[])",
+      "funktion:lies_zeile_an(p_domaene text)",
+      "funktion:lies_zeile_irgendeins()",
+      "index:kv_zeilen_form_pkey",
+      "koerper:kv_zeilen_abdruck(p_z jsonb)",
+      "koerper:kv_zeilen_form_bauen(p_key text, p_value text, p_dom kv_zeilen_domaenen)",
+      "koerper:kv_zeilen_form_rueckfuellen(p_domaene text)",
+      "koerper:kv_zeilen_form_trg()",
+      "koerper:kv_zeilen_lese_paritaet(p_domaene text)",
+      "koerper:kv_zeilen_lesen(p_keys text[])",
+      "koerper:lies_zeile_an(p_domaene text)",
+      "koerper:lies_zeile_irgendeins()",
+      "recht:kv_zeilen_form anon",
+      "recht:kv_zeilen_form authenticated",
+      "recht:kv_zeilen_form service_role",
+      "spalte:kv_zeilen_form.domaene",
+      "spalte:kv_zeilen_form.form",
+      "spalte:kv_zeilen_form.kv_version",
+      "spalte:kv_zeilen_form.schluessel",
+      "spalte:kv_zeilen_form.updated_at",
+      "tabelle:kv_zeilen_form",
+      "trigger:app_state.trg_96_kv_zeilen_form",
+      "trigger:app_state.trg_96_kv_zeilen_form_weg"
     ]
   }
 }
