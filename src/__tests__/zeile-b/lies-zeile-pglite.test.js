@@ -30,6 +30,7 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { Buffer } from "node:buffer";
 import { G, B, MA, FK, TK, WK, U, admin, roh, zeile, tuer, tuerB, alsKonto, schalter, aufbauen, abbauen } from "../umzug-u5/_u5-pglite.js";
 
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
@@ -83,7 +84,7 @@ let LZ;
 beforeAll(async () => {
   await aufbauen({ [FK]: F0(), [TK]: T0(), [WK]: W0(), [LK]: L0(), [CK]: C0() });
   await import("../../lib/umzug/d7Zeilen.js");   // wie main.jsx : ln meldet seine Zeilen-Tür an
-  LZ = await import("../../lib/liesZeile.js");
+  LZ = await import("../../lib/liesZeile.js").catch(() => null);   // Basis ohne den Zweig : die Bank wird an ihren Aussagen rot, nicht am Import
   for (let i = 0; i < 40 && typeof window.storage._liesZeileFuerBank !== "function"; i++) await new Promise((r) => setTimeout(r, 25));
 }, 300000);
 afterAll(abbauen);
@@ -235,8 +236,8 @@ describe("K1-BAU-ZEILE-B · Lesen aus den Zeilen", { timeout: 300000 }, () => {
     expect(await U.S.sGet(CK, null)).toEqual(C0());
     expect((await tuerLesen([CK], G.sub))[0]).toMatchObject({ quelle: "blob", grund: "nicht_angemeldet" });
     expect(blobLesungen(CK).length).toBeGreaterThan(0);
-    expect(LZ.liesZeileDomaene(CK)).toBe("chat");
-    expect(LZ.liesZeileDomaene("demo:" + CK)).toBe(null);
+    expect(LZ && LZ.liesZeileDomaene(CK)).toBe("chat");
+    expect(LZ && LZ.liesZeileDomaene("demo:" + CK)).toBe(null);
   });
 
   it("Rechte : Mitarbeiter = verweigert (seine Part wie heute), anon ohne Zugang, Form-Tabelle für niemanden lesbar", async () => {
@@ -285,28 +286,36 @@ describe("K1-BAU-ZEILE-B · Lesen aus den Zeilen", { timeout: 300000 }, () => {
     U.BF._readFromFuerBank({});
   });
 
-  it("Messung : Bytes und Zeit, Lesen Blob vs Zeilen (je Domäne, 40 Lesungen, PGlite)", async () => {
+  it("Messung : Bytes und Zeit, Lesen Blob vs Zeilen (je Domäne klein und gross, 40 Lesungen, PGlite)", async () => {
     const N = 40, mess = {};
-    for (const [D, X] of Object.entries(DOM)) {
-      if (D === "chat") await admin(`insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('chat', '^chat:konv:.+$',
-        '[{"teil": "messages", "pfad": ["messages"], "form": "liste"}]'::jsonb, 'Bank ZEILE-B') on conflict (domaene) do nothing`);
-      const karteAlle = Object.assign({}, ...Object.keys(DOM).map((d) => karte(d)));
-      await schalter(karteAlle);
-      await neu(X.key, X.w0());
+    await admin(`insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('chat', '^chat:konv:.+$',
+      '[{"teil": "messages", "pfad": ["messages"], "form": "liste"}]'::jsonb, 'Bank ZEILE-B') on conflict (domaene) do nothing`);
+    await schalter(Object.assign({}, ...Object.keys(DOM).map((d) => karte(d))));
+    const gross = {
+      fuelreq: () => ({ ...F0(), anfragen: Array.from({ length: 200 }, (_, i) => ({ id: "an-" + i, maId: "u5-ma", status: "eingereicht", km: i })),
+        chats: Array.from({ length: 300 }, (_, i) => ({ id: "c-" + (300 - i), text: "Nachricht " + i + " aus Musterstadt", am: "2026-10-31T07:00:00Z" })) }),
+      ln: () => Object.fromEntries(Array.from({ length: 500 }, (_, i) => ["k-" + i, { st: i % 3 ? "offen" : "geprueft", anr: String(i), baustelle: "Musterstadt " + (i % 17), stunden: i % 9 }])),
+      chat: () => ({ ...C0(), messages: Array.from({ length: 500 }, (_, i) => ({ id: "m-" + (500 - i), text: "Probe " + i, von: i % 2 ? "a" : "b" })) }),
+    };
+    const faelle = [...Object.entries(DOM).map(([D, X]) => [D, X.key, X.w0]), ...Object.entries(gross).map(([D, w]) => [D + "_gross", DOM[D].key, w])];
+    for (const [name, key, w0] of faelle) {
+      await neu(key, w0());
       const m = await alsKonto(G.sub, async () => {
         let t0 = performance.now(), bb = 0;
-        for (let i = 0; i < N; i++) bb = Buffer.byteLength((await roh("select value, version, updated_at from public.app_state where key = $1", [X.key]))[0].value);
+        for (let i = 0; i < N; i++) bb = Buffer.byteLength((await roh("select value, version, updated_at from public.app_state where key = $1", [key]))[0].value);
         const tb = (performance.now() - t0) / N;
-        t0 = performance.now(); let bz = 0, q = null;
-        for (let i = 0; i < N; i++) { const r = (await roh("select * from public.kv_zeilen_lesen($1::text[])", [[X.key]]))[0]; bz = Buffer.byteLength(r.value); q = r.quelle; }
+        t0 = performance.now(); let bz = 0, q = null, txt = null;
+        for (let i = 0; i < N; i++) { const r = (await roh("select * from public.kv_zeilen_lesen($1::text[])", [[key]]))[0]; bz = Buffer.byteLength(r.value || ""); q = r.quelle; txt = r.value; }
         const tz = (performance.now() - t0) / N;
-        return { quelle: q, bytes_blob: bb, bytes_zeilen: bz, ms_blob: +tb.toFixed(2), ms_zeilen: +tz.toFixed(2) };
+        return { quelle: q, txt, bytes_blob: bb, bytes_zeilen_server: bz, ms_blob: +tb.toFixed(2), ms_zeilen: +tz.toFixed(2) };
       });
-      const kv = await zeile(X.key);
-      const zt = JSON.stringify(JSON.parse((await tuerLesen([X.key], G.sub))[0].value));
-      mess[D] = { ...m, byte_gleich_nach_client: zt === kv.text, inhalt_gleich: JSON.stringify(JSON.parse(zt)) === JSON.stringify(JSON.parse(zt)) && deepGleich(JSON.parse(zt), kv.wert) };
-      expect(m.quelle, D).toBe("zeilen");
-      expect(mess[D].inhalt_gleich, D).toBe(true);
+      const kv = await zeile(key);
+      const zt = JSON.stringify(JSON.parse(m.txt));
+      mess[name] = { quelle: m.quelle, bytes_blob: m.bytes_blob, bytes_zeilen_server: m.bytes_zeilen_server, bytes_zeilen_client: Buffer.byteLength(zt),
+        ms_blob: m.ms_blob, ms_zeilen: m.ms_zeilen, byte_gleich_nach_client: zt === kv.text, inhalt_gleich: deepGleich(JSON.parse(zt), kv.wert) };
+      expect(m.quelle, name).toBe("zeilen");
+      expect(mess[name].inhalt_gleich, name).toBe(true);
+      expect(mess[name].bytes_zeilen_client, name).toBe(mess[name].bytes_blob);
     }
     if (process.env.ZEILE_B_MESSUNG) fs.writeFileSync(process.env.ZEILE_B_MESSUNG, JSON.stringify(mess, null, 1));
   });
