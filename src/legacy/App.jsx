@@ -4209,10 +4209,10 @@ function Dispo(props){
   //  et l'ordre du code tient sans qu'on prétende l'avoir mesuré.
   // ------------------------------------------------------------
   const[verlaufFuerMenue,setVerlaufFuerMenue]=useState(null);
-  useEffect(()=>{let lebt=true;
+  useEffect(()=>{let lebt=true;const los=()=>   // r3638 TEMPO : au démarrage, en période creuse (hors du chemin du boot) ; à l'ouverture du menu, tout de suite
     verlaufNutzungLesen(drole).then(n=>{if(lebt)setVerlaufFuerMenue(n);})   // r3638 TEMPO : compté par le serveur (verlauf_nutzung), plus les 6–8 pages de verlauf_seite ; repli = la lecture entière
-      .catch(e=>{console.warn("[menue] Verlauf",e);});
-    return()=>{lebt=false;};},[menuOpen,drole]);
+      .catch(e=>{console.warn("[menue] Verlauf",e);});const ab=menuOpen?(los(),null):imLeerlauf(los,4000);
+    return()=>{lebt=false;if(ab)ab();};},[menuOpen,drole]);
   const nutzung=useMemo(()=>(verlaufFuerMenue===null||verlaufFuerMenue.profil!==String(drole==null?"":drole).trim()
     ?{gemessen:false,jeAnsicht:{}}
     :{gemessen:verlaufFuerMenue.gemessen,jeAnsicht:verlaufFuerMenue.jeAnsicht}),[verlaufFuerMenue,drole]);

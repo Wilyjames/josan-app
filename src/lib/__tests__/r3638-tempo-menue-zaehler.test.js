@@ -90,7 +90,7 @@ function menueAufruferAusApp() {
   const src = fs.readFileSync(fileURLToPath(new URL("../../legacy/App.jsx", import.meta.url)), "utf8");
   const i = src.indexOf("const[verlaufFuerMenue,setVerlaufFuerMenue]=useState(null);");
   expect(i, "Menü-Zustand in App.jsx").toBeGreaterThan(0);
-  const m = /useEffect\(\(\)=>\{let lebt=true;\s*([A-Za-z_$][\w$]*)\(([^)]*)\)/.exec(src.slice(i, i + 800));
+  const m = /useEffect\(\(\)=>\{let lebt=true;(?:const los=\(\)=>[^\n]*)?\s*([A-Za-z_$][\w$]*)\(([^)]*)\)/.exec(src.slice(i, i + 1000));
   expect(m, "Menü-Effekt in App.jsx").toBeTruthy();
   return { name: m[1], arg: m[2].trim() };
 }
