@@ -19,7 +19,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const z = vi.hoisted(() => ({ modus: "tables", einfuegen: false, zeilen: [], aufrufe: [], nutzungFehler: null, karte: {} }));
 
@@ -87,7 +87,7 @@ function welt(n = 3500) {
 
 /** Die Funktion, die App.jsx im Menü-Effekt ruft (`verlaufFuerMenue`), wie App sie ruft. */
 function menueAufruferAusApp() {
-  const src = fs.readFileSync(path.resolve(__dirname, "../../legacy/App.jsx"), "utf8");
+  const src = fs.readFileSync(fileURLToPath(new URL("../../legacy/App.jsx", import.meta.url)), "utf8");
   const i = src.indexOf("const[verlaufFuerMenue,setVerlaufFuerMenue]=useState(null);");
   expect(i, "Menü-Zustand in App.jsx").toBeGreaterThan(0);
   const m = /useEffect\(\(\)=>\{let lebt=true;\s*([A-Za-z_$][\w$]*)\(([^)]*)\)/.exec(src.slice(i, i + 800));
