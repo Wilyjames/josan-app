@@ -323,7 +323,7 @@ export const MA_START_CSS = `
 /* r363.8 REST */ .maapp .jd-zeile-knopf .jd-zeile-art{padding:0 var(--sp-1);letter-spacing:0;line-height:1.4}
 /* r363.8 REST */ .maapp .macontent .mcard :is(.mc-actions,.mc-ln,.mc-acc){border-top:0}
 /* r363.8 REST */ .maapp .macontent .mcard .mc-actions{margin-top:var(--sp-2);padding-top:0}
-/* r363.8 REST */ .maapp .macontent .mcard .mc-ln{margin-top:var(--sp-1);padding-top:var(--sp-1);padding-bottom:0}
+/* r363.8 REST */ .maapp .macontent .mcard .mc-ln{margin-top:var(--sp-1);padding:var(--sp-1) 0 0}
 /* r363.8 REST */ .maapp .macontent .mcard .bst{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
 /* r363.8 REST */ .maapp .macontent .mcard .autochip.mc-fahrzeug{display:flex;align-items:baseline;gap:var(--sp-1);width:auto;min-height:0;margin:var(--sp-2) 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tinte);font-size:var(--t-klein);font-weight:var(--fw-stark)}
 /* r363.8 REST */ .maapp .macontent .mcard :is(.tp-link,.mc-actions>.linkbtn){box-shadow:none}
@@ -331,7 +331,8 @@ export const MA_START_CSS = `
 /* r363.8 REST */ .maapp .macontent .mcard .mc-acc{display:flex;flex-direction:column;margin-top:var(--sp-2);padding-top:0}
 /* r363.8 REST */ .maapp .macontent .mcard .mc-acc>.acc{min-height:var(--tap);margin:0;padding:0 var(--sp-1);border-radius:0;background:none;color:var(--tx-body);font-size:var(--t-klein);font-weight:var(--fw-stark)}
 @media (max-width:620px){
-/* r363.8 REST */ .maapp .ma-erinnerungen .autochip,.maapp .frei-strip{padding-right:calc(48px + var(--sp-3) + var(--sp-2))}
+/* r363.8 REST */ .maapp .ma-erinnerungen .autochip,.maapp .frei-strip,.maapp .bst-zaehler{padding-right:calc(48px + var(--sp-3) + var(--sp-2))}
+/* r363.8 REST */ .maapp .bst-zaehler .bz-filter{margin-left:auto}
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;
