@@ -343,3 +343,11 @@ export const TABLES_WEICHE_VERALTET = Object.freeze({
 export function tablesWeicheVeraltet(domain) {
   return Object.prototype.hasOwnProperty.call(TABLES_WEICHE_VERALTET, domain);
 }
+
+/** K1-BAU-ZEILE-C (01.11.2026) — BLOB AUS : `read_from["<d>:blob"] = "aus"`. Für den Browser nur der
+ *  Hinweis « nie auf den Blob zurückfallen » : wirksam macht es erst die Marke am Server
+ *  (kv_blob_aus_setzen, Wache : schreib_zeile + lies_zeile EIN, Parität 0 ; 20261101570100). */
+export function blobAus(domain) {
+  ladeKonfig();
+  return !!konfig && konfig[domain + ":blob"] === "aus";
+}
