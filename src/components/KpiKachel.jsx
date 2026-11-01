@@ -15,7 +15,7 @@ import { tt } from "../i18n.js";
 import { C } from "../styles.js";
 
 /** Die Zusatz-Eigenschaften einer öffnenden Kachel ; {} ohne Ziel. */
-export function kpiKlick(onOpen, titel = "Öffnen") {
+function kpiKlick(onOpen, titel = "Öffnen") {
   if (typeof onOpen !== "function") return {};
   return {
     role: "button", tabIndex: 0, title: tt(titel), onClick: onOpen,

@@ -20,7 +20,7 @@
 export const MATERIAL_UX_CSS = `
 /* ---- r3638 · Material-UX (K1-BAU-MATUX) ---- */
 .mat-verf .kf-liste .kf-item.mv-ruhig,.kf-item.mv-ruhig{gap:var(--sp-3);padding:var(--sp-4);border:var(--bd-soft);border-left:3px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
-.kf-item.mv-ruhig.rot{border-left-color:color-mix(in srgb,var(--st-gefahr) 72%,var(--tinte))}
+.mat-verf .kf-liste .kf-item.mv-ruhig.rot,.kf-item.mv-ruhig.rot{border-left-color:color-mix(in srgb,var(--st-gefahr) 72%,var(--tinte))}
 .kf-item.mv-ruhig .kf-item-h{gap:var(--sp-2);align-items:baseline}
 .kf-item.mv-ruhig .kf-item-t{font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte);line-height:var(--lh-eng);overflow-wrap:break-word}
 .kf-item.mv-ruhig .kf-item-h .kf-chip{background:var(--akzent-weich);color:var(--akzent-tx);border:0;font-weight:var(--fw-text)}
@@ -31,21 +31,28 @@ export const MATERIAL_UX_CSS = `
 .mv-ruhig .mat-vorschlag-actions{gap:var(--sp-2);padding-top:var(--sp-3);border-top:var(--bd-soft)}
 .mv-ruhig .mat-vorschlag-actions button{min-height:var(--tap)}
 
+/* Der Sprung einer Kachel landet unter der Kopfzeile, nicht dahinter */
+.mat-verf [data-anker="material-rueckgaben-offen"],.mat-verf [data-anker="material-je-baustelle"]{scroll-margin-top:calc(var(--tap) * 2)}
+@media(max-width:700px){.mat-verf [data-anker="material-rueckgaben-offen"],.mat-verf [data-anker="material-je-baustelle"]{scroll-margin-top:calc(var(--tap) * 3)}}
+
 /* Die Plan-Liste der Baustelle */
 .mv-plan{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--r-s);background:color-mix(in srgb,var(--akzent-weich) 45%,var(--flaeche));min-width:0}
 .mv-plan-t{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--akzent-tx);text-transform:uppercase;letter-spacing:.5px}
 .mv-plan-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;min-width:0}
-.mv-plan-z{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:var(--sp-1) var(--sp-3);align-items:baseline;padding:var(--sp-1) 0;border-bottom:1px solid color-mix(in srgb,var(--akzent) 18%,transparent);font-size:var(--t-text);color:var(--tinte);font-variant-numeric:tabular-nums}
+.mv-plan-z{display:grid;grid-template-columns:minmax(0,1fr) 7em 6.5em 10em;gap:var(--sp-1) var(--sp-3);align-items:baseline;padding:var(--sp-1) 0;border-bottom:1px solid color-mix(in srgb,var(--akzent) 18%,transparent);font-size:var(--t-text);color:var(--tinte);font-variant-numeric:tabular-nums}
 .mv-plan-z:last-child{border-bottom:0}
 .mv-plan-z.hier{font-weight:var(--fw-stark)}
 .mv-plan-z.hier .mv-plan-name::before{content:"";display:inline-block;width:6px;height:6px;margin-right:var(--sp-1);border-radius:var(--r-voll);background:var(--akzent);vertical-align:middle}
 .mv-plan-kopf{font-size:var(--t-mikro);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.4px}
 .mv-plan-name{min-width:0;overflow-wrap:break-word}
+.mv-plan-menge{white-space:nowrap}
+.mv-plan-z>span:not(:first-child){text-align:right}
 .mv-plan-regel{color:var(--tx-muted)}
 .mv-plan-aus{color:var(--akzent-tx);font-weight:var(--fw-stark)}
 .mv-plan-leer{font-size:var(--t-klein);color:var(--tx-muted)}
 @media(max-width:560px){
- .mv-plan-z{grid-template-columns:minmax(0,1fr) auto}
+ .mv-plan-z{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mv-plan-z>span:not(:first-child){text-align:left}
  .mv-plan-name{grid-column:1/-1}
  .mv-plan-kopf{display:none}
 }
@@ -57,6 +64,7 @@ export const MATERIAL_UX_CSS = `
 .erf-kompakt summary.erf-k-zeile::-webkit-details-marker{display:none}
 .erf-kompakt summary.erf-k-zeile:hover{border-color:var(--akzent);background:color-mix(in srgb,var(--akzent-weich) 50%,transparent)}
 .erf-kompakt summary.erf-k-zeile:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.erf-k-auf{display:block}
 .erf-k-titel{font-weight:var(--fw-stark);color:var(--tinte)}
 .erf-k-leise{flex:1 1 auto;min-width:0;color:var(--tx-muted);overflow-wrap:break-word}
 .erf-k-plus{margin-left:auto;font-weight:var(--fw-stark);color:var(--akzent-tx);white-space:nowrap}

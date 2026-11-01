@@ -8,6 +8,10 @@
     "constraint:profiles.profiles_role_check": "CHECK role in (disposition, mitarbeiter) non rattrapé : db-test et ~30 bancs src/__tests__ posent role='dispo'. Suivi : corriger les jeux d'essai, puis rattraper."
   },
   "ausstehend": {
+    "20261101574000": [
+      "funktion:material_bs_qr_ergaenzen(p_baustellen jsonb)",
+      "koerper:material_bs_qr_ergaenzen(p_baustellen jsonb)"
+    ],
     "20261101573000": [
       "funktion:verlauf_zu_refs(p_refs text[], p_limit integer)",
       "koerper:verlauf_zu_refs(p_refs text[], p_limit integer)"
