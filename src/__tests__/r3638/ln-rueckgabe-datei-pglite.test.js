@@ -44,6 +44,8 @@ const DOKS = [
   // eine Kette für die Archivierung : a-v1 ist abgelöst, ohne Unterschrift, ohne Ausgang
   { id: "a-v1", wurzel: "a", version: 1, vorlage: "JOS-QM-CL-BAU-001", zustand: "Entwurf" },
   { id: "a-v2", wurzel: "a", vorgaenger: "a-v1", version: 2, vorlage: "JOS-QM-CL-BAU-001", zustand: "Entwurf" },
+  { id: "b-v1", wurzel: "b", version: 1, vorlage: "JOS-QM-CL-BAU-001", zustand: "Entwurf" },
+  { id: "b-v2", wurzel: "b", vorgaenger: "b-v1", version: 2, vorlage: "JOS-QM-CL-BAU-001", zustand: "Entwurf" },
 ];
 
 let db, q, als;
@@ -163,13 +165,18 @@ describe("(d) die lnb-Archivierung läuft durch", () => {
     expect((await q("select id from public.dokumente_versionen where id = 'a-v1'")).length).toBe(1);
     expect((await dokumente()).map((d) => d.id)).not.toContain("a-v1");
   });
-  it("der MA (ohne dateien.write) archiviert nicht", async () => {
+  it("ohne dateien.write archiviert niemand — die Wache nennt den Grund (auch ohne MA-Garde)", async () => {
+    // Die MA-Garde (trg_15) würde das Schrumpfen der Liste ohnehin ablehnen ; aus,
+    // damit hier allein die Wache der Tür gemessen wird (Mutation « Wache weg »).
+    await q("update public.app_state_ma_schalter set scharf = false");
     const r = await als(MA, async () => {
       const [{ version }] = await q("select version from public.app_state where key = 'state:dokumente'");
-      return (await q("select public.dokument_version_archivieren('state:dokumente', 'a-v2', $1) as r", [version]))[0].r;
+      return (await q("select public.dokument_version_archivieren('state:dokumente', 'b-v1', $1) as r", [version]))[0].r;
     });
-    expect(fehler(r) || (r && r.ok === false ? "nein" : "")).not.toBe("");
-    expect((await dokumente()).map((d) => d.id)).toContain("a-v2");
+    await q("update public.app_state_ma_schalter set scharf = true");
+    expect(fehler(r)).toMatch(/dateien\.write/);
+    expect((await dokumente()).map((d) => d.id)).toContain("b-v1");
+    expect((await q("select id from public.dokumente_versionen where id = 'b-v1'")).length).toBe(0);
   });
 });
 
