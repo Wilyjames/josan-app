@@ -203,11 +203,11 @@ describe("⑨ Auflage 5 : ruhiger — Karte ohne Kästen, « Erinnerungen & Anfa
     expect(html).toContain("Musterallee 1");
     expect(html).toContain('class="autochip"');
     expect((html.match(/class="ma-ic"/g) || []).length).toBe(3);
-    expect(html).not.toMatch(EMOJI);
+    expect(html).toContain("⏰ Wecker laden (.ics)"); // 01.11 Inhaber, Bild vom 26.10 : die Kacheln von damals, mit Emoji
     const aktiv = renderToStaticMarkup(createElement(MaErinnerungen, { notif: "aktiv", onIcs: () => {}, onNotif: () => {} }));
     expect(aktiv).toContain("Push ist aktiv");
     expect(aktiv).not.toContain("autochip");
-    expect(aktiv).not.toMatch(EMOJI);
+    expect(aktiv).toContain("🔔 Push ist aktiv");
     const gesperrt = renderToStaticMarkup(createElement(MaErinnerungen, { notif: "aktiv", nurLesen: true, sperrwort: "Nur Ansicht", onIcs: () => {} }));
     expect(gesperrt).toMatch(/class="btn-notif on"[^>]*title="Nur Ansicht"[^>]*disabled/);
   });
@@ -217,7 +217,7 @@ describe("⑨ Auflage 5 : ruhiger — Karte ohne Kästen, « Erinnerungen & Anfa
     expect(html).toContain('class="frei-strip"');
     expect(html).toContain("Freie Tage:");
     expect((html.match(/class="fs-day"/g) || []).length).toBe(2);
-    expect(html).not.toMatch(EMOJI);
+    expect(html).toContain("🌿 Freie Tage:"); // 01.11 Inhaber, Bild vom 26.10
     expect(renderToStaticMarkup(createElement(MaFreieTage, { tage: [] }))).toBe("");
   });
   it("MaPlan nutzt die Gruppe ; keine Emoji-Kacheln mehr direkt in App.jsx", () => {

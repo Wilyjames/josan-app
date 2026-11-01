@@ -444,41 +444,24 @@ export const MA_START_CSS = `
 /* r363.8 J-FREI */ .maapp .ma-blick-schicht .ma-blick-ort{line-height:var(--lh-eng)}
 /* r363.8 J-FREI */ .maapp .ma-blick-schicht .ma-blick-zeit{grid-column:2;line-height:var(--lh-eng)} /* Zeit unter dem Ort : die Zeile bleibt 44 px hoch (Tippfläche), kein Höhenverlust */
 /* ============================================================
-   01.11 · PREMIUM « BILLET » (Inhaber : « rends ça encore plus premium »). Jede Schichtkarte
-   wie ein edles Ticket : Kopf als Nachtblau-Band (Baustelle in Elfenbein, Uhrzeit als
-   Goldpille), Körper weiß mit Luft, Goldfaden links. Antworten : Bestätigen in Gold
-   (gefüllt), « bestätigt » als Nachtblau-Plakette mit Gold, unsicher/ablehnen fein umrandet.
-   Datum als Goldplättchen, freie Tage als Elfenbein-Chips mit Goldfaden. Uhrzeit-Änderung
-   als eine leise Zeile. Nur Jetons, kein Hex, kein Verlauf, kein !important.
+   01.11 · WIE AM 26.10 (Inhaber, Bild vom 26.10 : « c'était très beau »). Unter der roten
+   Karte wieder die Kacheln von damals : goldene Wecker-Kachel mit ⏰, eigene Push-Kachel,
+   « 🌿 Freie Tage » als Kasten mit Datums-Chips ; keine Gruppenüberschrift, keine
+   Strich-Icons. Die Schichtkarten bleiben wie in Prod. Nur Jetons, kein neuer Verlauf.
    ============================================================ */
-/* 01.11 BILLET */ .maapp .mday-h{padding:var(--sp-3) 2px var(--sp-3)}
-/* 01.11 BILLET */ .maapp .mday-date{background:var(--nacht-gold);box-shadow:0 10px 22px -12px var(--nacht-gold)}
-/* 01.11 BILLET */ .maapp .mday-date :is(b,em){color:var(--ma-nacht)}
-/* 01.11 BILLET */ .maapp .mday-name{color:var(--ma-nacht);font-weight:var(--fw-stark);letter-spacing:.18em}
-/* 01.11 BILLET */ .maapp .macontent .mcard{--ma-akz:var(--nacht-gold);overflow:hidden;background:var(--flaeche);border:1px solid color-mix(in srgb,var(--nacht-gold) 40%,var(--linie-weich));border-radius:var(--r-l);padding:0 var(--sp-4) var(--sp-4) calc(var(--sp-4) + 4px);box-shadow:0 2px 4px color-mix(in srgb,var(--ma-nacht) 10%,transparent),0 22px 44px -24px color-mix(in srgb,var(--ma-nacht) 60%,transparent)}
-/* 01.11 BILLET */ .maapp .macontent .mcard:is(.mc-zu,.mc-auf){padding-top:0}
-/* 01.11 BILLET */ .maapp .macontent .mcard>.mc-t .wchip{background:var(--flaeche);border-color:var(--flaeche)}
-/* 01.11 BILLET */ .maapp .macontent .mcard::before{top:0;bottom:0;width:4px;border-radius:0}
-/* 01.11 BILLET */ .maapp .macontent .mcard>.mc-t{margin:0 calc(var(--sp-4) * -1) var(--sp-3) calc((var(--sp-4) + 4px) * -1);padding:var(--sp-3) var(--sp-4) var(--sp-3) calc(var(--sp-4) + 4px);background:var(--ma-nacht);border-bottom:1px solid color-mix(in srgb,var(--nacht-gold) 55%,transparent)}
-/* 01.11 BILLET */ .maapp .macontent .mcard>.mc-t b{color:var(--nacht-elfenbein);font-size:var(--fs-xl);font-weight:var(--fw-stark);letter-spacing:-.01em}
-/* 01.11 BILLET */ .maapp .macontent .mcard .mc-time{background:var(--nacht-gold);color:var(--ma-nacht);padding:4px var(--sp-3);border-radius:var(--r-voll);font-weight:var(--fw-stark);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 55%,transparent)}
-/* 01.11 BILLET */ .maapp .macontent .mcard .mc-auf-knopf{color:var(--akzent-tx)}
-/* 01.11 BILLET */ .maapp .mcard .bst-band{display:block;margin-top:var(--sp-2);padding:0;background:none;border:0;border-radius:0;font-size:var(--t-klein);color:var(--tx-muted)}
-/* 01.11 BILLET */ .maapp .mcard .bst-band>:is(b,.bst-hint,.btn-ghost){display:none}
-/* 01.11 BILLET */ .maapp .mcard .bst-band .bst-diff b{color:var(--akzent-tx)}
-/* 01.11 BILLET */ .maapp .macontent .mcard.mc-zu>.bst{display:block}
-/* 01.11 BILLET */ .maapp .macontent .mcard .bst-row{gap:var(--sp-2);padding:0;margin-top:var(--sp-3);background:none;border:0}
-/* 01.11 BILLET */ .maapp .macontent .mcard .bst-row>:is(.bst-pill,.bst-ok,.bst-later,.bst-nein){min-height:46px;border:1px solid var(--linie);border-radius:var(--r-voll);background:var(--flaeche);font-size:var(--t-klein);font-weight:var(--fw-stark);letter-spacing:.01em;box-shadow:none}
-/* 01.11 BILLET */ .maapp .macontent .mcard .bst-row>.bst-ok{background:var(--nacht-gold);border-color:var(--nacht-gold);color:var(--ma-nacht);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 55%,transparent),0 10px 18px -12px var(--nacht-gold)}
-/* 01.11 BILLET */ .maapp .macontent .mcard .bst-row>.bst-pill{background:var(--ma-nacht);border-color:var(--ma-nacht);color:var(--nacht-gold)}
-/* 01.11 BILLET */ .maapp .macontent .mcard .bst-row>.bst-later{color:var(--st-warn)}
-/* 01.11 BILLET */ .maapp .macontent .mcard .bst-row>.bst-nein{color:var(--st-gefahr)}
-/* 01.11 BILLET */ .maapp .macontent .mcard .bst-row>:is(.bst-later,.bst-nein):hover:not(:disabled){background:color-mix(in srgb,currentColor 7%,var(--flaeche));border-color:currentColor}
-/* 01.11 BILLET */ .maapp .frei-strip .ma-ic,.maapp .frei-strip .fs-l{color:var(--ma-nacht)}
-/* 01.11 BILLET */ .maapp .frei-strip .fs-day{min-height:28px;padding:2px var(--sp-3);background:var(--flaeche);color:var(--ma-nacht);border:1px solid color-mix(in srgb,var(--nacht-gold) 60%,transparent);border-radius:var(--r-voll);font-weight:var(--fw-text)}
-/* 01.11 BILLET */ .maapp .frei-strip .fs-day+.fs-day::before{content:none}
-/* 01.11 BILLET */ .maapp .bst-zaehler .bz-wert{color:var(--ma-nacht)}
-/* 01.11 BILLET */ .maapp .cbar-status .cok{background:var(--ma-nacht);border-color:var(--ma-nacht);color:var(--nacht-gold);border-radius:var(--r-voll)}
+/* 01.11 WIE 26.10 */ .maapp .ma-erinnerungen{margin:0;border:0;border-radius:0;background:none;overflow:visible}
+/* 01.11 WIE 26.10 */ .maapp .ma-erinnerungen .ma-er-kopf,.maapp .ma-erinnerungen .ma-ic,.maapp .ma-erinnerungen .warn-zeile-pfeil,.maapp .frei-strip .ma-ic{display:none}
+/* 01.11 WIE 26.10 */ .maapp .ma-erinnerungen .wecker-row{display:flex;flex-direction:column;gap:var(--sp-3);margin:0 0 var(--sp-3)}
+/* 01.11 WIE 26.10 */ .maapp .ma-erinnerungen :is(.btn-ics,.btn-notif){display:block;min-height:0;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-l);font-size:var(--t-text);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+/* 01.11 WIE 26.10 */ .maapp .ma-erinnerungen .btn-ics{color:var(--tinte);box-shadow:var(--sh-2)}
+/* 01.11 WIE 26.10 */ .maapp .ma-erinnerungen .btn-notif{background:var(--flaeche);border:1px solid var(--linie-weich);color:var(--tinte)}
+/* 01.11 WIE 26.10 */ .maapp .ma-erinnerungen .autochip{border:1px solid var(--linie-weich);border-radius:var(--r-l);background:var(--flaeche);margin:0 0 var(--sp-3)}
+/* 01.11 WIE 26.10 */ .maapp .ma-erinnerungen .ma-er-t{display:block}
+/* 01.11 WIE 26.10 */ .maapp .ma-erinnerungen .ma-er-t small{display:block;margin-top:var(--sp-1);font-size:var(--t-klein);font-weight:var(--fw-stark);color:inherit;opacity:.75}
+/* 01.11 WIE 26.10 */ .maapp .frei-strip{gap:var(--sp-2);margin:0 0 var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-l);background:var(--flaeche)}
+/* 01.11 WIE 26.10 */ .maapp .frei-strip .fs-l{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--st-ok)}
+/* 01.11 WIE 26.10 */ .maapp .frei-strip .fs-day{padding:var(--sp-1) var(--sp-3);border-radius:var(--r-s);background:color-mix(in srgb,var(--tinte) 4%,var(--flaeche));color:var(--tinte);font-weight:var(--fw-stark)}
+/* 01.11 WIE 26.10 */ .maapp .frei-strip .fs-day+.fs-day::before{content:none}
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;

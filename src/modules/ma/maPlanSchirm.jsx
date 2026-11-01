@@ -13,7 +13,7 @@
 import { tt } from "../../i18n.js";
 import { dateLabel, revDate, DAYS_S, dayDate } from "../../lib/dates.js";
 import { treffpunktTeile, treffpunktLinkLabel, treffpunktRoute } from "../../lib/treffpunkt.js";
-import { ohneEmoji, wochenBlickTage } from "./maPlanLogik.js";
+import { wochenBlickTage } from "./maPlanLogik.js";
 import { isAbsent } from "../../lib/woche.js";
 
 /** Der Treffpunkt der Schichtkarte : Ort nur wenn vorhanden, ein Knopf. */
@@ -84,12 +84,12 @@ export function MaErinnerungen({ onIcs, notif = "", onNotif, nurLesen = false, s
       <h3 className="ma-er-kopf">{tt("Erinnerungen & Anfahrt")}</h3>
       <div className="wecker-row">
         <button type="button" className="btn-ics" onClick={onIcs}>
-          <MaIcon n="uhr" /><span className="ma-er-t">{ohneEmoji(tt("⏰ Wecker laden (.ics)"))}<small>{tt("3 Tage · 1 Tag · 2 Std vorher")}</small></span><span className="warn-zeile-pfeil" aria-hidden="true">›</span></button>
+          <MaIcon n="uhr" /><span className="ma-er-t">{tt("⏰ Wecker laden (.ics)")}<small>{tt("3 Tage · 1 Tag · 2 Std vorher")}</small></span><span className="warn-zeile-pfeil" aria-hidden="true">›</span></button>
         <button type="button" className={"btn-notif " + (aktiv ? "on" : "")} onClick={onNotif} data-anker="ma-plan.push"
           title={nurLesen ? tt(sperrwort) : undefined} disabled={nurLesen || !["aktiv", "inaktiv", "verweigert"].includes(notif)}>
-          <MaIcon n="glocke" /><span className="ma-er-t">{aktiv ? tt("Push ist aktiv") : tt("Push aufs Handy")}<small>{aktiv ? tt("aktiv") : notif === "verweigert" ? tt("Im Browser blockiert") : notif === "inaktiv" ? tt("antippen") : tt("nicht verfügbar")}</small></span><span className="warn-zeile-pfeil" aria-hidden="true">›</span></button>
+          <MaIcon n="glocke" /><span className="ma-er-t">{aktiv ? "🔔 " + tt("Push ist aktiv") : "🔕 " + tt("Push aufs Handy")}<small>{aktiv ? tt("aktiv") : notif === "verweigert" ? tt("Im Browser blockiert") : notif === "inaktiv" ? tt("antippen") : tt("nicht verfügbar")}</small></span><span className="warn-zeile-pfeil" aria-hidden="true">›</span></button>
       </div>
-      {fahrzeugStart ? <div className="autochip" data-anker="ma-plan-fahrzeug"><MaIcon n="auto" /><span className="ma-er-t">{ohneEmoji(tt("🚗 Fahrzeug · Start:"))} {fahrzeugStart}</span></div> : null}
+      {fahrzeugStart ? <div className="autochip" data-anker="ma-plan-fahrzeug"><MaIcon n="auto" /><span className="ma-er-t">{tt("🚗 Fahrzeug · Start:")} {fahrzeugStart}</span></div> : null}
       {children}
     </section>
   );
@@ -100,7 +100,7 @@ export function MaFreieTage({ tage = [] }) {
   if (!tage.length) return null;
   return (
     <div className="frei-strip" data-anker="ma-plan-freie-tage">
-      <MaIcon n="tage" /><span className="fs-l">{tt("Freie Tage:")}</span>
+      <MaIcon n="tage" /><span className="fs-l">🌿 {tt("Freie Tage:")}</span>
       {tage.map((x) => <span key={x.key} className="fs-day">{x.label}</span>)}
     </div>
   );
