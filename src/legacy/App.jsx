@@ -18,7 +18,7 @@ import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, l
 // La logique vit hors de l ecran (`lib/menue.js`) : App.jsx n appelle que des
 // fonctions nommees, et chacune est mesuree par un banc sans React.
 import { menueAnsichtNorm, menueZuSchalten, istGruppeZu, menueZaehler, zaehlerAnzeige,
-  gruppenZaehler, ohneKlammer, nutzungJeAnsicht, gruppenOrdnen, mobbarAnsichten } from "../lib/menue.js";
+  gruppenZaehler, ohneKlammer, gruppenOrdnen, mobbarAnsichten } from "../lib/menue.js"; import { verlaufNutzungLesen } from "../lib/verlaufNutzung.js"; // r3638 TEMPO : le compteur du menu vient du serveur (même ligne)
 // La file unique (F5, D1) : un chiffre par module, une seule source.
 import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.js";
 // Clause 407 (N1, N3) : la file du profil, pour retrouver un dossier par son empreinte et pour la loupe.
@@ -4209,13 +4209,13 @@ function Dispo(props){
   //  et l'ordre du code tient sans qu'on prétende l'avoir mesuré.
   // ------------------------------------------------------------
   const[verlaufFuerMenue,setVerlaufFuerMenue]=useState(null);
-  useEffect(()=>{let lebt=true;
-    verlaufListe().then(l=>{if(lebt)setVerlaufFuerMenue(Array.isArray(l)?l:[]);})
-      .catch(e=>{console.warn("[menue] Verlauf",e);});
-    return()=>{lebt=false;};},[menuOpen,drole]);
-  const nutzung=useMemo(()=>(verlaufFuerMenue===null
+  useEffect(()=>{let lebt=true;const los=()=>   // r3638 TEMPO : au démarrage, en période creuse (hors du chemin du boot) ; à l'ouverture du menu, tout de suite
+    verlaufNutzungLesen(drole).then(n=>{if(lebt)setVerlaufFuerMenue(n);})   // r3638 TEMPO : compté par le serveur (verlauf_nutzung), plus les 6–8 pages de verlauf_seite ; repli = la lecture entière
+      .catch(e=>{console.warn("[menue] Verlauf",e);});const ab=menuOpen?(los(),null):imLeerlauf(los,4000);
+    return()=>{lebt=false;if(ab)ab();};},[menuOpen,drole]);
+  const nutzung=useMemo(()=>(verlaufFuerMenue===null||verlaufFuerMenue.profil!==String(drole==null?"":drole).trim()
     ?{gemessen:false,jeAnsicht:{}}
-    :nutzungJeAnsicht(verlaufFuerMenue,drole)),[verlaufFuerMenue,drole]);
+    :{gemessen:verlaufFuerMenue.gemessen,jeAnsicht:verlaufFuerMenue.jeAnsicht}),[verlaufFuerMenue,drole]);
   /** Le menu du profil, ordonné. `NAV` (l'ordre du code) n'est pas touché :
    *  il reste la référence, et `NAVS` est ce que l'écran rend. */
   //  `NAV` est un tableau NEUF à chaque rendu (il se construit plus haut), donc

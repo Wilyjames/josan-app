@@ -22,7 +22,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { verlaufListe, richtigstellungsArchivGezielt, richtigstellungenZu,
   richtigstellungenMitArchiv } from "../lib/verlauf.js";
-import { aufSchreiben } from "../lib/storage.js";
+import { aufSchreiben } from "../lib/storage.js"; import { verlaufFuerMarke } from "../lib/verlaufMarke.js";   // r3638 TEMPO : la fenêtre vive sans feuilleter la table (voir verlaufMarke.js)
 import { berlinZeit } from "../lib/dates.js";
 
 // ------------------------------------------------------------
@@ -47,7 +47,7 @@ function logHolen() {
     // l'écran réaffichait la valeur démentie : le n°160 sous un troisième
     // visage. L'échec remonte maintenant jusqu'à `markenHolen`, qui jette les
     // caches et redemande la paire à la porte du module.
-    LOG_CACHE = verlaufListe();
+    LOG_CACHE = verlaufFuerMarke(verlaufListe);   // r3638 TEMPO : même résultat, sans les 7–8 pages de verlauf_seite (lib/verlaufMarke.js) ; repli = verlaufListe()
     // 03.09.2026 : les DEUX caches tombent à la première écriture — une marque
     // qui daterait est exactement le défaut n°160 sous un autre visage.
     // 26.10.2026 · PERF WP3 : seule une écriture du JOURNAL (fenêtre vive,
