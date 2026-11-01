@@ -3235,6 +3235,14 @@
       "spalte:kv_blob_aus.paritaet",
       "tabelle:kv_blob_aus",
       "trigger:app_state.trg_zz_kv_blob_aus"
+    ],
+    "20261101570150": [
+      "funktion:kv_blob_aus_form_aus_zeilen(p_key text, p_unused text, p_dom kv_zeilen_domaenen, p_basis jsonb)",
+      "funktion:kv_blob_aus_reparieren(p_domaene text)",
+      "funktion:kv_zeilen_wert_intern(p_key text)",
+      "koerper:kv_blob_aus_form_aus_zeilen(p_key text, p_unused text, p_dom kv_zeilen_domaenen, p_basis jsonb)",
+      "koerper:kv_blob_aus_reparieren(p_domaene text)",
+      "koerper:kv_zeilen_wert_intern(p_key text)"
     ]
   }
 }

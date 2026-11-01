@@ -10,7 +10,8 @@
 //   (3) ganzer Wert an der Tür vorbei : Zeilen folgen, Blob bleibt eingefroren ;
 //   (4) CAS je Zeile gegen die Zeilen : derselbe Eintrag → Kollision, nichts überschrieben ;
 //   (5) fehlende Zeile → sichtbarer Fehler (Lesen und Schreiben), nie der eingefrorene Blob ;
-//   (6) zurück : Blob aus den Zeilen wiederhergestellt, Marke weg, Blob wird wieder geschrieben.
+//   (7) alter Client nach der Marke (R72 B1) ; (8) eingefrorener Text + Version (R72 B2) ; (9) Reparatur ;
+//   (6) zurück (auch mit kaputter Form) : Blob aus den Zeilen wiederhergestellt, Marke weg, Blob wird wieder geschrieben.
 //  Auf der Basis fbc6dfa36 ROT (keine Wache, kein Blob aus). ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -41,8 +42,16 @@ describe("ZEILE-C · Blob aus (fuelwk)", { timeout: 300000 }, () => {
     expect(await setzen()).toMatchObject({ ok: false, grund: "schalter" });
     await schalter(KARTE);
     await admin("delete from public.kv_zeilen where schluessel = $1", [WK]);   // Zeilen fehlen : Parität ≠ 0
-    expect(await setzen()).toMatchObject({ ok: false, grund: "paritaet" });
+    const rp = await setzen();
+    expect(rp).toMatchObject({ ok: false, grund: "paritaet" });
+    expect(rp.paritaet, "R72 N1 : die ERSTE Paritätsprüfung (kv_zeilen_paritaet) greift selbst").toMatchObject({ fehlen_in_zeilen: 2 });
+    expect(rp.lese_paritaet).toBeUndefined();
     expect(await marke()).toBe(0);
+    await admin("select public.kv_zeilen_rueckfuellen($1, true)", [D]);
+    await schalter({ ...KARTE, "kvs:fuelwk": "tables" });   // R72 N2 : der W4-Lesweg läse den eingefrorenen Spiegel
+    expect(await setzen()).toMatchObject({ ok: false, grund: "hindernis" });
+    expect(await marke()).toBe(0);
+    await schalter(KARTE);
     for (const d of ["fuelreq", "tankbelegzuordnung", "ln", "chat"]) {
       await schalter({ ...KARTE, ["schreib_zeile." + d]: "ein", ["lies_zeile." + d]: "ein", [d + ":blob"]: "aus" });
       expect(await setzen(d), d).toMatchObject({ ok: false, grund: "hindernis" });
@@ -93,9 +102,10 @@ describe("ZEILE-C · Blob aus (fuelwk)", { timeout: 300000 }, () => {
     const nach = await zeile(WK);
     expect(nach.text).toBe(vor.text);
     expect(nach.v).toBe(vor.v + 1);
-    expect(await zeilen()).toEqual(ganz);
+    // Delta gegen den eingefrorenen Wert (R72 B1) : W46 neu ; W45 kannte der eingefrorene Blob nie — sie bleibt (nie still löschen, was der Schreiber nicht gelesen haben kann)
+    expect(await zeilen()).toEqual({ ...stand, "2026-W46": wo(10) });
     vergessen();
-    expect(await U.S.sGet(WK, null)).toEqual(ganz);
+    expect(await U.S.sGet(WK, null)).toEqual({ ...stand, "2026-W46": wo(10) });
   });
 
   it("(4) CAS je Zeile gegen die Zeilen : derselbe Eintrag von B → Kollision, nichts überschrieben", async () => {
@@ -130,6 +140,43 @@ describe("ZEILE-C · Blob aus (fuelwk)", { timeout: 300000 }, () => {
     expect(t.fehler).toBe("55000");
     await admin("insert into public.kv_zeilen (schluessel, teil, eintrag_id, domaene, daten) values ($1, '', '2026-W44', $2, $3::jsonb)", [WK, D, JSON.stringify(weg[0].daten)]);
     expect((await zeilenB([WK]))[0].quelle).toBe("zeilen");
+  });
+
+  it("(7) R72 B1 · alter Client nach der Marke : liest den eingefrorenen Blob, schreibt ganz → neuere Zeilen bleiben ; Konflikt sichtbar", async () => {
+    const vorZ = await zeilen();
+    expect(Object.keys(vorZ)).toContain("2026-W45");
+    const alt = await zeile(WK);   // der alte Client sieht den eingefrorenen Text und die aktuelle Version
+    const n = await alsKonto(B, async () => (await roh("update public.app_state set value = $2, version = version + 1, updated_at = now() where key = $1 and version = $3 returning version",
+      [WK, JSON.stringify({ ...alt.wert, "2026-W48": wo(7) }), alt.v])).length);
+    expect(n).toBe(1);
+    expect(await zeilen(), "W45 und alle Änderungen nach dem Einfrieren bleiben, W48 kommt dazu").toEqual({ ...vorZ, "2026-W48": wo(7) });
+    const alt2 = await zeile(WK);
+    const e = await alsKonto(B, () => roh("update public.app_state set value = $2, version = version + 1, updated_at = now() where key = $1 and version = $3 returning version",
+      [WK, JSON.stringify({ ...alt2.wert, "2026-W44": { ...alt2.wert["2026-W44"], km: 1 } }), alt2.v]).then(() => null, (x) => x.code));
+    expect(e, "der Eintrag wurde seit dem Einfrieren geändert : sichtbare Kollision").toBe("40001");
+    expect(await zeilen()).toEqual({ ...vorZ, "2026-W48": wo(7) });
+    expect((await zeilenB([WK]))[0].quelle).toBe("zeilen");
+  });
+
+  it("(8) R72 B2 · derselbe eingefrorene Text mit Version + 1 → keine Blockade : Lesen und Tür gehen weiter", async () => {
+    const alt = await zeile(WK);
+    await alsKonto(B, () => roh("update public.app_state set value = $2, version = version + 1, updated_at = now() where key = $1 and version = $3", [WK, alt.text, alt.v]));
+    expect((await zeilenB([WK]))[0].quelle).toBe("zeilen");
+    const z = await zeilen();
+    const r = await tuerB(WK, [{ teil: "", id: "2026-W48", alt: z["2026-W48"], neu: { ...z["2026-W48"], km: 8 } }], (await zeile(WK)).v);
+    expect(r).toMatchObject({ ok: true });
+  });
+
+  it("(9) Reparatur : Form weg → Lesen meldet die Lücke ; kv_blob_aus_reparieren baut sie aus den Zeilen, nichts gelöscht", async () => {
+    const vorZ = await zeilen();
+    await admin("delete from public.kv_zeilen_form where schluessel = $1", [WK]);
+    expect((await zeilenB([WK]))[0]).toMatchObject({ quelle: "fehler" });
+    expect((await admin("select public.kv_blob_aus_reparieren($1) r", [D]))[0].r).toMatchObject({ ok: true, repariert: 1 });
+    const l = (await zeilenB([WK]))[0];
+    expect(l.quelle).toBe("zeilen");
+    expect(JSON.parse(l.value)).toEqual(vorZ);
+    expect(await zeilen()).toEqual(vorZ);
+    await admin("update public.kv_zeilen_form set kv_version = kv_version - 5 where schluessel = $1", [WK]);   // für (6) : der Rückweg findet auch so zurück
   });
 
   it("(6) zurück : Blob aus den Zeilen hergestellt, Marke weg, der Blob wird wieder geschrieben", async () => {
