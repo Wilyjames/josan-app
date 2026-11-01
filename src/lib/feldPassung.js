@@ -33,7 +33,11 @@ const KNOEPFE = "button, a.btn, [role=button], select, input:not([type=hidden]):
  *  Knopf schneidet. Rückgabe : die neue sichtbare Höhe in px, oder null. */
 export function kanteSetzen(box) {
   if (!box || typeof getComputedStyle !== "function") return null;
-  box.style.maxHeight = "";
+  // r3638 TEMPO-MAT (Deploy-Profil 01:29Z, feldPassung.js:34) : jede Schreibung
+  // in den Stil macht das Layout ungültig, und die Lesung danach erzwingt es neu.
+  // Nur schreiben, was sich ändert : eine leere Höhe nicht noch einmal leeren,
+  // eine gleiche Höhe nicht noch einmal setzen. Das Ergebnis bleibt dasselbe.
+  if (box.style.maxHeight) box.style.maxHeight = "";
   const cs = getComputedStyle(box);
   if (cs.maxHeight === "none" || !/auto|scroll|hidden/.test(cs.overflowY)) return null;
   const hoehe = box.clientHeight;
@@ -55,7 +59,8 @@ export function kanteSetzen(box) {
   const zusatz = cs.boxSizing === "border-box"
     ? px(cs.borderTopWidth) + px(cs.borderBottomWidth)
     : -(px(cs.paddingTop) + px(cs.paddingBottom));
-  box.style.maxHeight = `${Math.floor(kante + zusatz)}px`;
+  const neu = `${Math.floor(kante + zusatz)}px`;
+  if (box.style.maxHeight !== neu) box.style.maxHeight = neu;
   return Math.floor(kante);
 }
 
@@ -86,6 +91,35 @@ export function useKeinAnschnitt() {
   return setBox;
 }
 
+// r3638 TEMPO-MAT (Deploy-Profil 01:29Z, feldPassung.js:90 1,1 s auf master/Stammdaten) :
+// die Messung hängte je Feld und je Größenänderung ein <span> an <body>, las
+// seine Breite und nahm es wieder weg — jedes Mal ein erzwungenes Layout des
+// GANZEN Dokuments. Gemessen wird jetzt mit derselben Schrift auf einer
+// Leinwand (measureText : kein DOM, kein Layout), das Ergebnis je (Schrift,
+// Text) gepuffert. Ohne OffscreenCanvas (jsdom, alter Browser) misst das <span> wie
+// bisher. Die Regel bleibt : passt, wenn Breite ≤ Innenbreite + 1.
+let LEINWAND;   // undefined = noch nicht versucht ; null = keine
+const BREITEN = new Map();
+function leinwandBreite(schrift, cs, text) {
+  if (LEINWAND === undefined) {
+    LEINWAND = null;
+    try { const ctx = typeof OffscreenCanvas === "function" ? new OffscreenCanvas(1, 1).getContext("2d") : null; if (ctx && typeof ctx.measureText === "function") LEINWAND = ctx; } catch { LEINWAND = null; }   // OffscreenCanvas : nie im DOM ; jsdom kennt es nicht und misst wie bisher
+  }
+  if (!LEINWAND) return null;
+  const font = [schrift.fontStyle, schrift.fontWeight, schrift.fontSize, schrift.fontFamily].filter(Boolean).join(" ") || schrift.font || cs.font;
+  const abstand = schrift.letterSpacing && schrift.letterSpacing !== "normal" ? schrift.letterSpacing : "0px";
+  const k = `${font}\u0001${abstand}\u0001${text}`;
+  const alt = BREITEN.get(k);
+  if (alt !== undefined) return alt;
+  LEINWAND.font = font;
+  let b = LEINWAND.measureText(text).width;
+  if (!(b >= 0)) return null;
+  b += (parseFloat(abstand) || 0) * [...text].length;   // letter-spacing : nach jedem Zeichen, wie im <span>
+  if (BREITEN.size >= 2000) BREITEN.clear();
+  BREITEN.set(k, b);
+  return b;
+}
+
 /** Passt `text` in die Innenbreite des Felds ? Ohne messbare Breite : ja. */
 export function platzhalterPasst(feld, text) {
   if (!feld || !text || typeof getComputedStyle !== "function" || typeof document === "undefined") return true;
@@ -93,11 +127,13 @@ export function platzhalterPasst(feld, text) {
   const px = (v) => parseFloat(v) || 0;
   const innen = feld.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight);
   if (innen <= 0) return true;
+  let ps; try { ps = getComputedStyle(feld, "::placeholder"); } catch { ps = null; }
+  const schrift = ps && ps.fontSize ? ps : cs;
+  const lb = leinwandBreite(schrift, cs, text);
+  if (lb != null) return !lb || lb <= innen + 1;
   const mass = document.createElement("span");
   mass.setAttribute("aria-hidden", "true");
   mass.style.cssText = "position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0";
-  let ps; try { ps = getComputedStyle(feld, "::placeholder"); } catch { ps = null; }
-  const schrift = ps && ps.fontSize ? ps : cs;
   mass.style.font = schrift.font || cs.font;
   mass.style.fontSize = schrift.fontSize; mass.style.fontFamily = schrift.fontFamily; mass.style.fontWeight = schrift.fontWeight; mass.style.fontStyle = schrift.fontStyle;
   mass.style.letterSpacing = schrift.letterSpacing;
