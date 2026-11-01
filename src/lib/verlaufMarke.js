@@ -15,7 +15,7 @@
 //  Eine Zeile der TABELLE trägt `ref` als TEXT (`ref_text`, verlauf_seite →
 //  `eintragAusZeile`) : `ref.korrigiert` ist dort `undefined`, `passt` ist
 //  `false`. Eine Tabellenzeile kann also weder Richtigstellung noch Ziel einer
-//  Marke sein — heute. Darum :
+//  Marke sein — heute (s. u. : GENAU DAS WAR DER BUG, behoben in der Folge). Darum (bis zur Folge) :
 //   · 'tables'              : die Liste der Marke ist leer (dasselbe Ergebnis) ;
 //   · 'dual' + insert seul  : nur der KV-Teil (`verlaufListeKv`, gemerkt) —
 //     `vereinigen` hätte nur Tabellenzeilen dazugelegt ;
@@ -24,34 +24,47 @@
 //  (jemand parst ref_text), greift die Abkürzung nicht mehr, und die Marke
 //  liest wieder die ganze Liste — nie ein stilles Verschwinden einer Marke.
 //  Schalter : `read_from["verlauf_marke"] = "aus"` → immer die volle Lesung.
-//  (Befund nebenbei, NICHT geändert, Anzeige gleich : unter verlauf:kv = aus
-//  landen neue Richtigstellungen nur noch in der Tabelle, mit ref als Text —
-//  ihre Marke erscheint darum heute schon nicht. An den Koordinator gemeldet.)
+// ============================================================
+//  r3638 TEMPO Folge (01.11.2026, Koordinator 02:05Z) — DER BUG DAHINTER.
+//  Die Abkürzung oben stimmte nur, weil eine Tabellenzeile `ref` als TEXT trug —
+//  und genau das war der Fehler in Prod : unter verlauf:kv = aus steht eine NEUE
+//  Richtigstellung nur in der Tabelle, und ihre Marke erschien nie. Jetzt trägt
+//  die Tabellenzeile `ref` als Objekt (verlaufTabelle.js `refAusText`), und die
+//  Marke holt die Tabellenzeilen, die eine Marke tragen können, GEZIELT :
+//  `verlauf_richtigstellungen` (Migration 20261101572000) — die Richtig-
+//  stellungen und ihre Ziele, jedes Alters, dieselbe Leseregel wie verlauf_seite.
+//   · 'tables'             : diese Zeilen ;
+//   · 'dual' + insert seul : KV-Teil ∪ diese Zeilen (`vereinigen`, über die id) ;
+//   · sonst ('kv', 'dual') : `verlaufListe()` wie bisher ;
+//   · Tür fehlt / fällt, Schalter `read_from["verlauf_marke"] = "aus"` : die volle
+//     Lesung (die jetzt dank `refAusText` die Marke ebenfalls findet).
 // ============================================================
 import { verlaufListe as verlaufListeVoll, verlaufListeKv } from "./verlauf.js";
-import { verlaufModus, verlaufNurEinfuegen, eintragAusZeile } from "./verlaufTabelle.js";
+import { verlaufModus, verlaufNurEinfuegen, vereinigen, tabelleRichtigstellungen, aufTabellenEintrag } from "./verlaufTabelle.js";
 import { readFromKarte } from "../data/backendFlag.js";
 
-/** Trägt eine Tabellenzeile `ref` als Text (oder gar nicht) — nie als Objekt ? */
-export function tabellenRefOhneObjekt() {
-  try {
-    const e = eintragAusZeile({ server_id: 1, id: "probe", ts: "2026-01-01T00:00:00.000Z", domaene: "plan",
-      aktion: "eintrag_richtiggestellt", ref: '{"korrigiert":"x","weekTag":"w","bi":0,"tag":0}' });
-    return e.ref == null || typeof e.ref !== "object";
-  } catch { return false; }
-}
+export { aufTabellenEintrag };
 
 function schalterAus() {
   try { return readFromKarte().verlauf_marke === "aus"; } catch { return false; }
 }
 
-/** Die Fensterliste, die die Marke braucht — dasselbe Ergebnis wie `verlaufListe()`
- *  für `richtigstellungenZu` / `richtigstellungsArchivGezielt`, ohne die Tabelle zu blättern.
- *  `voll` : die volle Lesung (Standard verlaufListe), für den Rückfall. */
+/** Die Liste, die die Marke braucht (richtigstellungenZu / richtigstellungsArchivGezielt),
+ *  ohne die Fenster-Tabelle zu blättern. `voll` : die volle Lesung, für den Rückfall. */
 export async function verlaufFuerMarke(voll = verlaufListeVoll) {
-  if (schalterAus() || !tabellenRefOhneObjekt()) return voll();
+  if (schalterAus()) return voll();
   const modus = verlaufModus();
-  if (modus === "tables") return [];
-  if (modus === "dual" && verlaufNurEinfuegen()) return verlaufListeKv();
-  return voll();
+  const dualEinfuegen = modus === "dual" && verlaufNurEinfuegen();
+  if (modus !== "tables" && !dualEinfuegen) return voll();
+  try {
+    if (modus === "tables") return await tabelleRichtigstellungen();
+    // Richtigstellungen aus dem eingefrorenen KV, deren Ziel nur in der Tabelle liegt.
+    const kv = await verlaufListeKv();
+    const ids = new Set(kv.map((e) => e?.id));
+    const ziele = kv.map((e) => e?.aktion === "eintrag_richtiggestellt" ? e?.ref?.korrigiert : null).filter((x) => x && !ids.has(x));
+    return vereinigen(kv, await tabelleRichtigstellungen(ziele));
+  } catch (e) {
+    console.warn("[marke] verlauf_richtigstellungen nicht lesbar — volle Lesung wie bisher", e);
+    return voll();
+  }
 }

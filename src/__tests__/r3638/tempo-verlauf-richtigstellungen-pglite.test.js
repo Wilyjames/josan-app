@@ -1,0 +1,142 @@
+// ============================================================
+//  r3638 · K1-BAU-TEMPO Folge (01.11.2026) — verlauf_richtigstellungen liefert
+//  GENAU die Zeilen, die verlauf_seite blättern würde, eingeschränkt auf
+//  Richtigstellungen und ihre Ziele (Migration 20261101572000).
+//   ① jede der 16 Rollen : Zeilen (alle Spalten, Masken inklusive) ==
+//     alle Seiten von verlauf_seite, gefiltert auf aktion = 'eintrag_richtiggestellt'
+//     oder id ∈ "korrigiert" der Richtigstellungen — Ziele jeden Alters, auch 'ev-' || id ;
+//   ② p_ziele : genannte Ids kommen dazu (Ziele aus dem eingefrorenen KV) ;
+//   ③ ohne Anmeldung 42501 ; leere Aktion → keine Zeile ;
+//   ④ STABLE SECURITY DEFINER, EXECUTE nur authenticated/service_role,
+//     role_permissions unverändert, verlauf_seite unverändert.
+//  ROT OHNE DIE MIGRATION (TEMPO_OHNE=1). ERFUNDENE DATEN.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import process from "node:process";
+import { r32Base } from "../w4/_r32.js";
+import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
+import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
+
+const MIGRATION = "20261101572000_r3638_verlauf_richtigstellungen.sql";
+const OHNE = process.env.TEMPO_OHNE === "1";
+const R = "eintrag_richtiggestellt";
+const ROLLEN = ROLLEN_16.map(([r]) => r);
+const uid = (i) => `00000000-0000-4000-8000-0000000e7f${String(i).padStart(2, "0")}`;
+const SUB = Object.fromEntries(ROLLEN.map((r, i) => [r, uid(i)]));
+const DOM = ["plan", "durchfuehrung", "zeitbefund", "lohn", "kraftstoff", "notifications", "system", "material", "ln", "antraege", "quartal"];
+
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+async function als(rolle, fn) {
+  await db.query("select set_config('request.jwt.claims', $1, false)",
+    [JSON.stringify({ sub: SUB[rolle], user_role: rolle, role: "authenticated" })]);
+  await db.exec("set role authenticated");
+  try { return await fn(); } finally {
+    await db.exec("reset role");
+    await db.query("select set_config('request.jwt.claims', '', false)");
+  }
+}
+const fehler = async (fn) => { try { await fn(); return null; } catch (e) { return e.code || e.message; } };
+const rp = async () => (await q("select string_agg(rolle::text || ':' || permission, ',' order by rolle::text, permission) s from public.role_permissions"))[0].s;
+const seiteKoerper = async () => (await q("select md5(prosrc) m from pg_proc where oid = 'public.verlauf_seite(text, timestamptz, timestamptz, text, timestamptz, bigint, integer)'::regprocedure"))[0].m;
+const flach = (rows) => rows.map((r) => JSON.stringify(r));
+
+/** Alle Seiten von verlauf_seite (ohne Fenster), gefiltert auf Richtigstellungen und Ziele. */
+async function perSeiten(ziele) {
+  const aus = []; let vorAm = null; let vorId = null; let n = 0;
+  for (;;) {
+    const z = await q("select * from public.verlauf_seite(p_vor_am => $1, p_vor_id => $2, p_limit => 500)", [vorAm, vorId]);
+    for (const r of z) { n++; if (r.aktion === R || ziele.has(r.id)) aus.push(r); }
+    if (z.length < 500) return { aus, n };
+    vorAm = z[z.length - 1].ts; vorId = z[z.length - 1].server_id;
+  }
+}
+let ZIELE;
+let rpVorher, seiteVorher;
+beforeAll(async () => {
+  db = await r32Base(OHNE ? { ohne: [MIGRATION] } : undefined);
+  seiteVorher = await seiteKoerper();
+  for (const [i, r] of ROLLEN.entries()) {
+    const ma = r === "mitarbeiter";
+    await db.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [uid(i), `${r}.tempo2@test`]);
+    await db.query("insert into public.profiles (id, email, role, drole) values ($1, $2, $3, $4) on conflict (id) do nothing",
+      [uid(i), `${r}.tempo2@test`, ma ? "mitarbeiter" : "disposition", ma ? null : ROLLE_ZU_DROLE[r]]);
+  }
+  // 1 200 Zeilen : Ziele jeden Alters (bis 60 Tage), Beträge (buero_kondition), fremde Quelle, ohne payload-id.
+  const ins = (w) => db.query(
+    `insert into public.event_log (am, typ, domaene, aktion, akteur, akteur_name, rolle, ref_text, vorher, nachher, payload, demo, quelle_key)
+     values ($1, 'tempo.test', $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, false, $11) returning id`, w);
+  for (let i = 0; i < 1200; i++) {
+    const r = ROLLEN[i % ROLLEN.length];
+    const am = new Date(Date.now() - (i % 61) * 86400000 - i * 1000).toISOString();
+    const kond = i % 9 === 0;
+    const payload = { ...(i % 19 === 0 ? {} : { id: "tq-" + i }), details: { wer: i % 5 === 0 ? `${ROLLEN[(i + 1) % 16]}.tempo2` : "Bank Person", text: "x" } };
+    await ins([am, DOM[i % DOM.length], kond ? "buero_kondition" : "tempo_test", uid(ROLLEN.indexOf(r)), `Test ${r}`, ROLLEN[(i * 7) % 16],
+      i % 11 === 0 ? `ma:${uid(i % 16)}` : JSON.stringify({ weekTag: "45-26", bi: i % 4, tag: i % 7 }),
+      kond ? "1 234,00 €" : "A", kond ? "1 500,00 €" : "B", JSON.stringify(payload), i % 31 === 0 ? "andere" : "verlauf"]);
+  }
+  const evIds = (await q("select 'ev-' || id e from public.event_log where payload ->> 'id' is null and quelle_key = 'verlauf' order by id limit 3")).map((x) => x.e);
+  // 70 Richtigstellungen : jsonb-Text (wie verlauf_anhaengen), kompakt, ev-Ziele, Ziele mit Beträgen, ein Ziel, das es nicht gibt.
+  for (let k = 0; k < 70; k++) {
+    const ziel = k < 3 ? evIds[k] : k === 69 ? "gibt-es-nicht" : "tq-" + ((k * 17) % 1200);
+    const ref = k % 4 === 0 ? `{"korrigiert":"${ziel}"}` : JSON.stringify({ korrigiert: ziel }).replace(":", ": ");
+    const r = ROLLEN[(k * 3) % 16];
+    await ins([new Date(Date.now() - (k % 5) * 3600000).toISOString(), "plan", R, uid(ROLLEN.indexOf(r)), `Test ${r}`, r, ref, null, null,
+      JSON.stringify({ id: "rq-" + k, details: { wer: "Bank Chefin" } }), k % 13 === 0 ? "andere" : "verlauf"]);
+  }
+  ZIELE = new Set((await q(`select substring(ref_text from '"korrigiert"\\s*:\\s*"([^"\\\\]*)"') z from public.event_log where quelle_key = 'verlauf' and aktion = $1`, [R])).map((x) => x.z).filter(Boolean));
+  rpVorher = await rp();
+}, 300000);
+afterAll(async () => { if (db) await db.close(); });
+
+describe("r3638 TEMPO Folge · verlauf_richtigstellungen", () => {
+  it("① jede Rolle : genau die gefilterten Zeilen aller Seiten von verlauf_seite (Masken inklusive)", async () => {
+    expect(ZIELE.size, "Ziele inkl. ev-").toBeGreaterThan(50);
+    const rot = []; const jeRolle = new Set(); let summe = 0;
+    for (const r of ROLLEN) {
+      const f = await fehler(() => als(r, async () => {
+        const { aus: soll } = await perSeiten(ZIELE);
+        const ist = await q("select * from public.verlauf_richtigstellungen()");
+        jeRolle.add(ist.length); summe += ist.length;
+        if (JSON.stringify(flach(ist)) !== JSON.stringify(flach(soll))) rot.push(`${r}: ist ${ist.length} soll ${soll.length}`);
+      }));
+      if (f) rot.push(`${r}: ${f}`);
+    }
+    expect(rot, "Abweichungen").toEqual([]);
+    expect(summe, "die Rollen sehen Zeilen").toBeGreaterThan(100);
+    expect(jeRolle.size, "die Leseregel greift").toBeGreaterThan(1);
+    const adm = await als("administrator", () => q("select id, ts from public.verlauf_richtigstellungen() where aktion <> $1", [R]));
+    expect(adm.some((x) => Date.now() - new Date(x.ts).getTime() > 30 * 86400000), "Ziele älter als das Fenster").toBe(true);
+    expect(adm.some((x) => x.id.startsWith("ev-")), "ev-Ziele").toBe(true);
+  }, 300000);
+
+  it("② p_ziele : genannte Ids kommen dazu", async () => {
+    await als("administrator", async () => {
+      const extra = ["tq-1", "tq-2", "tq-3", "unbekannt"].filter((x) => !ZIELE.has(x));
+      const { aus: soll } = await perSeiten(new Set([...ZIELE, ...extra]));
+      const ist = await q("select * from public.verlauf_richtigstellungen(p_ziele => $1::text[])", [extra]);
+      expect(flach(ist)).toEqual(flach(soll));
+      expect(ist.length).toBeGreaterThan((await q("select count(*)::int n from public.verlauf_richtigstellungen()"))[0].n);
+    });
+  }, 120000);
+
+  it("③ ohne Anmeldung 42501 ; leere Aktion → keine Zeile", async () => {
+    await db.exec("set role authenticated");
+    try { expect(await fehler(() => q("select * from public.verlauf_richtigstellungen()"))).toBe("42501"); } finally { await db.exec("reset role"); }
+    expect(await als("administrator", () => q("select * from public.verlauf_richtigstellungen('  ')"))).toEqual([]);
+  }, 120000);
+
+  it("④ STABLE SECURITY DEFINER, Rechte wie verlauf_seite ; role_permissions und verlauf_seite unverändert", async () => {
+    const sig = "public.verlauf_richtigstellungen(text, integer, text[])";
+    const f = (await q(`select p.prosecdef, p.provolatile, p.proconfig c from pg_proc p where p.oid = '${sig}'::regprocedure`))[0];
+    expect(f.prosecdef).toBe(true);
+    expect(f.provolatile).toBe("s");
+    expect(String(f.c)).toMatch(/search_path=public, pg_temp/);
+    const recht = async (rolle) => (await q(`select has_function_privilege('${rolle}', '${sig}', 'execute') x`))[0].x;
+    expect(await recht("authenticated")).toBe(true);
+    expect(await recht("service_role")).toBe(true);
+    expect(await recht("anon")).toBe(false);
+    expect(await rp()).toBe(rpVorher);
+    expect(await seiteKoerper()).toBe(seiteVorher);
+  }, 120000);
+});
