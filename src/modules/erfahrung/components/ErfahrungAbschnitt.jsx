@@ -57,9 +57,9 @@ import {
 import {
   GRENZE_TEXT, KEINE_AUSSAGE_TEXT, VERGLEICH,
 } from "../../../lib/erfahrung/statistik.js";
-import { quelleAufloesen, erfahrungFuer } from "../../../lib/erfahrung/lesen.js";
+import { quelleAufloesen, erfahrungFuer, verlaufOhneArchiv } from "../../../lib/erfahrung/lesen.js";
 import { lehrenRepository, LEHREN_BEREICH } from "../../../lib/erfahrung/repository.js";
-import { useErfahrungsQuellen } from "../hooks.js";
+import { useErfahrungsQuellenAufKlick } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
 
 const datum = (iso) => {
   const s = String(iso || "").slice(0, 10);
@@ -138,7 +138,9 @@ function QuellenListe({ lehre, verlauf }) {
         <li key={(q.verlaufId || q.dokumentId || "q") + i} className="sm-sub">
           {q.dokumentId
             ? <span>{tt("Dokument")} {q.dokumentId}{q.version ? ` · v${q.version}` : ""}</span>
-            : q.fehlt === null
+            : q.archiv === "nicht_geladen"
+              ? <span className="kp-fehlt">{tt("Älterer Eintrag — Archiv nicht geladen")}</span>
+              : q.fehlt === null
               ? <span className="kp-fehlt">{tt("Verlauf nicht gelesen")}</span>
               : q.fehlt
                 ? <span className="kp-fehlt">{tt("Nicht mehr im Verlauf")}</span>
@@ -284,6 +286,7 @@ function Festhalten({ erfahrung, onSchreiben }) {
 export function ErfahrungKarte({
   erfahrung = null, titel = "Erfahrung", kontakte = null, aktionen = null,
   darfSchreiben = false, onSchreiben = null, onSchliessen = null, onWiederoeffnen = null,
+  onArchivLaden = null,
 }) {
   if (!erfahrung || erfahrung.gelesen !== true) {
     return (
@@ -307,6 +310,20 @@ export function ErfahrungKarte({
       </h3>
 
       {erfahrung.bereich === "ln" ? <Statistik s={erfahrung.statistik} /> : null}
+
+      {/* r363.8 TEMPO-ARCH : ohne Archiv gelesen — gesagt, und der Klick holt es (nichts still weggelassen). */}
+      {verlaufOhneArchiv(erfahrung.verlauf)
+        ? <div className="sm-stumm" data-archiv="nicht-geladen">
+          <span className="sm-stumm-t">{tt("Ältere Einträge (Archiv)")}</span>
+          <em className="sm-stumm-w">{tt("Nicht geladen — berücksichtigt sind nur die letzten Wochen.")}</em>
+          {typeof onArchivLaden === "function"
+            ? <div className="aktionen-unten kp-akt">
+              <button type="button" className="btn-ghost" data-archiv-laden="1" onClick={onArchivLaden}>
+                {tt("Archiv laden")}</button>
+            </div>
+            : null}
+        </div>
+        : null}
 
       {lehren == null
         ? <div className="sm-stumm" data-anker="erfahrung.lehren">
@@ -383,9 +400,10 @@ export function ErfahrungKarte({
 // ============================================================
 export default function ErfahrungAbschnitt({
   bereich, kontext = null, weeks = null, stammdaten = null,
-  kontakte = null, aktionen = null, titel = "Erfahrung", toast = null,
+  kontakte = null, aktionen = null, titel = "Erfahrung", toast = null, archiv = "sofort",
 }) {
-  const quellen = useErfahrungsQuellen({ mitLn: bereich === "ln" });
+  const [archivGeklickt, setArchivGeklickt] = useState(false);
+  const quellen = useErfahrungsQuellenAufKlick({ mitLn: bereich === "ln", archivAn: archiv !== "auf-klick" || archivGeklickt });
   const erfahrung = useMemo(
     () => erfahrungFuer({ quellen, bereich, kontext, weeks, stammdaten }),
     [quellen, bereich, kontext, weeks, stammdaten]);
@@ -427,6 +445,6 @@ export default function ErfahrungAbschnitt({
   return (
     <ErfahrungKarte erfahrung={erfahrung} titel={titel} kontakte={kontakte} aktionen={aktionen}
       darfSchreiben={darf} onSchreiben={onSchreiben} onSchliessen={onSchliessen}
-      onWiederoeffnen={onWiederoeffnen} />
+      onWiederoeffnen={onWiederoeffnen} onArchivLaden={() => setArchivGeklickt(true)} />
   );
 }

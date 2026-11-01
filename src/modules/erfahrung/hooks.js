@@ -26,6 +26,31 @@ export function useErfahrungsQuellen({ mitLn = false } = {}) {
   return q.data == null ? null : q.data;
 }
 
+// r363.8 · TEMPO-ARCH (Deploy-Messung r363.7.1) — DAS ARCHIV AUF KLICK.
+//  `archivAn` falsch : nur die Fenster-Hälfte (`mitArchiv: false`, eigener
+//  Schlüssel), KEINE Archiv-Lesung. `archivAn` wahr : genau die Lesung von
+//  `useErfahrungsQuellen` (derselbe Schlüssel, dieselbe Funktion) ; die
+//  schmale Lesung ist dann aus. Liegt die volle Lesung schon im Cache (ein
+//  anderes Erfahrung-Fenster hat sie geholt), wird sie genommen, ohne Netz.
+export function useErfahrungsQuellenAufKlick({ mitLn = false, archivAn = false } = {}) {
+  const schluessel = [...ERFAHRUNG_QK, mitLn ? "ln" : "basis"];
+  const voll = useQuery({
+    queryKey: schluessel,
+    queryFn: () => erfahrungsQuellenLesen({ mitLn }),
+    staleTime: 30000,
+    enabled: !!archivAn,
+  });
+  const vollDa = voll.data != null;
+  const schmal = useQuery({
+    queryKey: [...schluessel, "ohne-archiv"],
+    queryFn: () => erfahrungsQuellenLesen({ mitLn, mitArchiv: false }),
+    staleTime: 30000,
+    enabled: !archivAn && !vollDa,
+  });
+  if (vollDa) return voll.data;
+  return schmal.data == null ? null : schmal.data;
+}
+
 // ============================================================
 //  SMART · LOT J — LES LEÇONS DE LA SEMAINE, POUR LA LAGE ET LA BANDE.
 //  (Concept version 2, §3 ligne Erfahrung, §5 et §9.1.)

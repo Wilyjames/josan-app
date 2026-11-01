@@ -61,13 +61,13 @@ export const QUELLEN_AKTIONEN = Object.freeze({
  *  vaut `null` quand sa source n'a pas répondu. `mitLn` ajoute les deux
  *  sources du LN-Dossier.
  */
-export async function erfahrungsQuellenLesen({ mitLn = false } = {}) {
+export async function erfahrungsQuellenLesen({ mitLn = false, mitArchiv = true } = {}) {   // r363.8 TEMPO-ARCH : `mitArchiv: false` = nur die Fenster-Hälfte, das Archiv erst auf Klick (Ende der Datei)
   let lehren = null, verlauf = null, dokumente = null, lnState = null;
   try { lehren = await lehrenRepository.liste(); }
   catch (e) { console.warn("[erfahrung] Lehren nicht gelesen", e); }
   try {
-    const [vive, archiv] = await Promise.all([verlaufListe(), verlaufArchivGezielt(archivBedarf(lehren))]);   // W2 P16 : l'archive CIBLÉE (voir `archivBedarf`)
-    verlauf = [...nurListe(vive), ...nurListe(archiv)];
+    const [vive, archiv] = await Promise.all([verlaufListe(), mitArchiv ? verlaufArchivGezielt(archivBedarf(lehren)) : null]);   // W2 P16 : l'archive CIBLÉE (voir `archivBedarf`)
+    verlauf = mitArchiv ? [...nurListe(vive), ...nurListe(archiv)] : ohneArchivMarkiert(nurListe(vive));
   } catch (e) { console.warn("[erfahrung] Verlauf nicht gelesen", e); }
   if (mitLn) {
     try {
@@ -211,7 +211,7 @@ export function quelleAufloesen(lehre, verlauf) {
     const e = nachId.get(id) || null;
     return e ? { verlaufId: id, fehlt: false, am: txt(e.ts) || null, aktion: txt(e.aktion),
       text: txt(e.grund) || (e.details && txt(e.details.grund)) || null }
-      : { verlaufId: id, fehlt: true };
+      : verlaufOhneArchiv(verlauf) ? { verlaufId: id, fehlt: null, archiv: "nicht_geladen" } : { verlaufId: id, fehlt: true };   // r363.8 TEMPO-ARCH : Archiv nicht geladen ≠ « nicht mehr im Verlauf »
   });
   for (const d of nurListe(q.dokumente)) raus.push({ dokumentId: d.id, version: d.version, fehlt: false });
   return raus;
@@ -259,4 +259,29 @@ export function erfahrungFuer({ quellen = null, bereich, kontext = null, weeks =
     bereich: b, kontext: k, gelesen: true,
     lehren, statistik: stat, quellenKandidaten: kandidaten, verlauf: quellen.verlauf,
   };
+}
+
+// ============================================================
+//  r363.8 · TEMPO-ARCH (Deploy-Messung r363.7.1, 01.11.2026) — DAS ARCHIV
+//  ERST, WENN JEMAND ES AUFMACHT.
+//
+//  GEMESSEN (Prod, CPU×4) : Unterkunft öffnen (Reiter Entscheidung) liest
+//  per `app_state_praefix_marken` das Archiv `state:eventlog_archiv`
+//  (≈ 900 KB, 1,8 s). Leser ist die Erfahrung-Karte jedes offenen Falls
+//  (`useErfahrungsQuellen` → hier → `verlaufArchivGezielt`).
+//
+//  `mitArchiv: false` liest nur die Fenster-Hälfte (verlaufListe). Die Liste
+//  trägt dann die NICHT aufzählbare Marke `ohneArchiv` : die Karte sagt
+//  « Ältere Einträge (Archiv) nicht geladen » und bietet den Klick an, eine
+//  Quelle außerhalb des Fensters heißt « Archiv nicht geladen » (nie
+//  « nicht mehr im Verlauf »). Der Klick liest wie bisher (`mitArchiv: true`,
+//  dieselbe gezielte Tür, verlauf.js unverändert). Ohne Angabe : wie heute.
+// ============================================================
+function ohneArchivMarkiert(liste) {
+  try { Object.defineProperty(liste, "ohneArchiv", { value: true, enumerable: false }); } catch { /* figé : la carte reste prudente */ }
+  return liste;
+}
+/** Wurde diese Verlauf-Liste OHNE Archiv gelesen? */
+export function verlaufOhneArchiv(verlauf) {
+  return !!(verlauf && verlauf.ohneArchiv === true);
 }
