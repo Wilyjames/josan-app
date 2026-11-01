@@ -86,3 +86,6 @@ hotfix/material-ux b453652c0 PROD LIVE ~06:00Z (index-BraqGMXx, enthält Rot a12
 
 ## NACHTRAG 07:25Z
 BEFUND Prod: dokumente-Parität 207/208 (Feld umlauf, KV 06:55Z, Zeile alt). Spur (unverifiziert): trg_97_u1 überspringt Domänen mit eigener Tür (v_dom.tuer), dokument_setzen (ext28) bucht kv_zeilen nicht, dokument_ma_setzen (566000:313) ruft dokument_setzen → MA-Umlauf bei e16_01 scharf geht am Spiegel vorbei. TODO nächster Zug: Tür bucht kv_zeilen selbst + Bank; lies_zeile.dokumente erst danach.
+
+## NACHTRAG 07:30Z
+URSACHE dokumente 207/208: `src/lib/dokument/ablage.js` geoeffnet() schreibt per sSet(DOKUMENTE_KEY, …) an der Tür dokumente_zeilen_setzen vorbei (u1 überspringt Domänen mit Tür). FIX nächster Zug: über Dokument-Tür schreiben; Bank „Ausgangsdokument öffnen → Parität 0“; Bank „MA bei e16_01 scharf überschreibt nie mit Teil-Liste“. Danach den einen Eintrag über die Tür nachziehen. lies_zeile.dokumente AUS lassen.
