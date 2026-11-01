@@ -27,7 +27,7 @@
 //  statistique, Teamleiter, Projektmanager n'y sont pas). La liste vit dans
 //  `logic.js#CHAT_ABTEILUNGEN`, une seule autorité pour les deux bouts.
 // ============================================================
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { tt } from "../../../i18n.js";
 import { useAbteilungPosteingang } from "../hooks.js";
 import { chatRepository } from "../repository.js";
@@ -46,7 +46,7 @@ function fmtWann(ts) {
     : d.toLocaleDateString(undefined, { day: "2-digit", month: "2-digit", year: "2-digit" });
 }
 
-export default function DispoPosteingang({ data = null, drole = null, michId = null, michName = "", schreibRechte = null, toast = null, nurLesen = false }) {
+export default function DispoPosteingang({ data = null, drole = null, michId = null, michName = "", schreibRechte = null, toast = null, nurLesen = false, onFaden = null }) {
   const meine = useMemo(() => chatAbteilungenFuer(drole), [drole]);
   const [filter, setFilter] = useState("");
   const [maFilter, setMaFilter] = useState("");   // SIM5 — le sous-Postfach d'UN homme
@@ -54,6 +54,19 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
   const [marke, setMarke] = useState(0);         // relire après avoir fermé un fil
   const [zeigeArchiv, setZeigeArchiv] = useState(false);
   const faeden = useAbteilungPosteingang(drole, michId, marke);
+  // r363.8 (01.11.2026) — LE FIL OUVERT EST DIT À L'ÉCRAN VOISIN. `MsgsView`
+  // (App.jsx) a sa propre zone d'écriture sous ce Posteingang ; elle visait
+  // d'office le PREMIER homme du registre, pas celui du fil ouvert ici, et la
+  // réponse partait chez un autre (Deploy WF5, Staging). Le fil se décrit par
+  // ce qu'il PORTE — son `konvId` et la fiche `maId` de l'homme qui a écrit —,
+  // jamais par un nom à rechercher. Fermer le fil (ou quitter l'écran) rend
+  // `null` : l'écran voisin retrouve son comportement d'hier.
+  const offenKonvId = offen ? offen.konvId : null;
+  useEffect(() => {
+    if (typeof onFaden !== "function") return undefined;
+    onFaden(offen ? { konvId: offen.konvId, maId: offen.maId || null, wer: offen.wer || "", abteilungId: offen.abteilungId || null } : null);
+    return () => onFaden(null);
+  }, [offenKonvId, onFaden]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!meine.length) {
     return <div className="hint">{tt("Für dieses Profil ist kein Posteingang hinterlegt.")}</div>;
@@ -68,7 +81,7 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
         faden={{
           id: offen.konvId,
           baustelle: `${offen.abteilung.ikone} ${tt(offen.abteilung.label)} · ${offen.wer}`,
-          team: offen.wer ? [{ name: offen.wer }] : [],
+          team: offen.wer ? [{ name: offen.wer, id: offen.maId || null }] : [],   // r363.8 : la cloche suit la fiche du fil, pas un homonyme
           archiviert: !!offen.archiviert,
           abteilungId: offen.abteilungId,
         }}
