@@ -43,9 +43,9 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { tsLabel } from "../../../lib/format.js";
 import { liesKonstate } from "../../../lib/sentinelle.js";
-import { fileindexZeilenPruefen, fileindexIds, FILEINDEX_KEY } from "../../../lib/fileindex.js";
+import { fileindexZeilenPruefen, fileindexKoepfePruefen, fileindexIds, FILEINDEX_KEY } from "../../../lib/fileindex.js";   // r363.8 TEMPO-ARCH : beim Öffnen nur Köpfe, Inhalte auf Klick
 import { sGet, ausstehendeSchreibungen, ausstehendeFremdeKonten, verworfeneSchreibungen } from "../../../lib/storage.js";
-import { STUFE, konstateUebersicht, verwaisteAusSchnappschuss, warteschlangeUebersicht } from "../logic.js";
+import { STUFE, konstateUebersicht, verwaisteAusSchnappschuss, warteschlangeUebersicht, fmtBytes } from "../logic.js";
 // 05.09.2026 · S97 — les phrases de la file d'attente (module pur, sans magasin).
 import { haltZeile, schluesselText } from "../../../lib/kollisionsText.js";
 
@@ -135,13 +135,20 @@ export function DateiIntegritaet({ befund = null, schnappschuss = null }) {
   // pour recopier une prop qu'on peut lire directement.
   const [gelesen, setGelesen] = useState(null);
   const [waisen, setWaisen] = useState(null);
+  const [inhalteLaufen, setInhalteLaufen] = useState(false);
   const b = befund || gelesen;
   useEffect(() => {
     if (befund) return;
     let lebt = true;
-    fileindexZeilenPruefen().then((r) => { if (lebt) setGelesen(r); }).catch(() => { });
+    fileindexKoepfePruefen().then((r) => { if (lebt) setGelesen(r); }).catch(() => { });   // r363.8 TEMPO-ARCH : Köpfe (Größen), keine Octets
     return () => { lebt = false; };
   }, [befund]);
+  // Die volle Prüfung (lädt jede Datei) : nur auf Klick.
+  const inhaltePruefen = () => {
+    setInhalteLaufen(true);
+    fileindexZeilenPruefen().then((r) => setGelesen({ ...r, quelle: "inhalte" })).catch(() => { })
+      .finally(() => setInhalteLaufen(false));
+  };
   useEffect(() => {
     if (!schnappschuss) return;
     let lebt = true;
@@ -150,7 +157,7 @@ export function DateiIntegritaet({ befund = null, schnappschuss = null }) {
     }).catch(() => { });
     return () => { lebt = false; };
   }, [schnappschuss]);
-  const stufe = !b ? STUFE.OK : (b.stimmt ? STUFE.OK : STUFE.WARN);
+  const stufe = !b ? STUFE.OK : (b.stimmt === true ? STUFE.OK : STUFE.WARN);
   return (
     <LupeSec n="🗂" t="DATEI-INTEGRITÄT" stufe={waisen && waisen.verwaist.length ? STUFE.WARN : stufe}
       sub="Der Datei-Index und die echten Dateien im Abgleich: keine Zeile ohne Datei, keine Datei ohne Zeile.">
@@ -159,9 +166,10 @@ export function DateiIntegritaet({ befund = null, schnappschuss = null }) {
         <div className="kf-item-z">
           <span>{tt("Zeilen")}: <b>{b.zeilen}</b></span>
           <span>{tt("eindeutig")}: <b>{b.eindeutig}</b></span>
-          <span>{tt("Dateien vorhanden")}: <b>{b.dateien}</b></span>
+          <span>{tt("Dateien vorhanden")}: <b>{b.dateien == null ? tt("nicht geprüft") : b.dateien}</b></span>
+          {b.bytes != null && <span>{tt("Größe")}: <b>{fmtBytes(b.bytes)}</b></span>}
         </div>
-        <div className="hint">{b.stimmt ? "✓ " : "⚠ "}{tt(b.text)}</div>
+        <div className="hint">{b.stimmt === true ? "✓ " : "⚠ "}{tt(b.text)}</div>
         {b.zeilenOhneDatei.length > 0 && (
           <div className="kf-item-g dg-log klein">
             <b>{tt("Tote Zeilen (Datei fehlt)")}</b>
@@ -180,6 +188,13 @@ export function DateiIntegritaet({ befund = null, schnappschuss = null }) {
           <b>{tt("Verwaiste Dateien (kein Leser mehr)")}</b>
           <div className="fns">{tt(waisen.text)}</div>
           {waisen.verwaist.slice(0, 50).map((id) => <div key={id} className="fns">{id}</div>)}
+        </div>
+      )}
+      {!befund && b && b.quelle === "koepfe" && (
+        <div className="aktionen-unten">
+          <button type="button" className="btn-ghost" disabled={inhalteLaufen} onClick={inhaltePruefen}
+            title={tt("Lädt jede Datei vollständig — kann viele MB übertragen.")}>
+            {inhalteLaufen ? tt("Lädt …") : tt("Dateiinhalte vollständig prüfen")}</button>
         </div>
       )}
       <div className="hint">ⓘ {tt("Diese Ansicht liest nur — nichts wird gelöscht oder repariert.")}</div>
