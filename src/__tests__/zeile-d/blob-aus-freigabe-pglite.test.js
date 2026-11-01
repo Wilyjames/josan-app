@@ -8,6 +8,8 @@
 //  Tür vorbei → Zeilen folgen, Blob eingefroren ; Rückweg stellt den Blob her.
 //  Je gesperrter Domäne : Wache verweigert mit Grund ; ungeprüft : « nicht geprueft ».
 //  state:azkeinstellungen : Spiegel-Parität 0 und KERN-Anmeldung. ERFUNDENE DATEN.
+//  K1-BAU-ZEILE-D : nach ZEILE-C DELTA (R72 B1) wirkt ein ganzer Wert an der Tür vorbei als DELTA gegen den
+//  eingefrorenen Blob — die Tür-Änderung bleibt stehen ; eine neue Wachen-Zeile sperrt auch eine freigegebene Domäne.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { B, FK, TK, WK, admin, roh, alsKonto, schalter, aufbauen, abbauen } from "../umzug-u5/_u5-pglite.js";
@@ -43,6 +45,18 @@ function aenderung(spec, w) {
   if (s.form === "objekt") return { teil: s.teil || "", id: "k-1", alt: sub["k-1"], neu: JSON.stringify({ x: 99 }) };
   return { teil: s.teil || "", id: "", alt: sub, neu: JSON.stringify({ x: 99 }) };
 }
+/** Was nach dem ganzen Wert in den Zeilen steht : der geschickte Wert, aber mit der Tür-Änderung (dieser Eintrag ist gleich dem Eingefrorenen = unberührt). */
+function mitTuer(spec, w) {
+  const v = JSON.parse(JSON.stringify(w));
+  const s = spec[0];
+  const hat = (s.pfad || []).length;
+  const sub = hat ? v[s.pfad[0]] : v;
+  if (s.form === "liste") sub[0] = { ...sub[0], x: 99 };
+  else if (s.form === "objekt") sub["k-1"] = { x: 99 };
+  else if (hat) v[s.pfad[0]] = { x: 99 };
+  else return { x: 99 };
+  return v;
+}
 const setzen = async (d) => (await admin("select public.kv_blob_aus_setzen($1) r", [d]))[0].r;
 const lesenB = async (k) => (await alsKonto(B, () => roh("select * from public.kv_zeilen_lesen($1::text[])", [[k]])))[0];
 const text = async (k) => (await admin("select value, version from public.app_state where key = $1", [k]))[0];
@@ -69,6 +83,28 @@ describe("ZEILE-D · Blob aus je geprüfter Domäne", { timeout: 600000 }, () =>
     const ungeprueft = Object.keys(DOM).find((d) => !FREI.includes(d) && !GESPERRT.includes(d));
     await schalter({ ["schreib_zeile." + ungeprueft]: "ein", ["lies_zeile." + ungeprueft]: "ein", [ungeprueft + ":blob"]: "aus" });
     expect((await setzen(ungeprueft)).hindernis, ungeprueft).toMatch(/nicht geprueft/);
+  });
+
+  it("Wachen-Tabellen live : eine neue Wache (Teilrecht, Listen-Wache, Feldprojektion, MA-Schreibregel) sperrt auch eine freigegebene Domäne", async () => {
+    const d = "woerterbuch", key = "state:woerterbuch";
+    await admin(`insert into public.app_state (key, value, version) values ($1, '[]', 1) on conflict (key) do nothing`, [key]);
+    expect((await admin("select public.kv_blob_aus_hindernis($1) h", [d]))[0].h, "ohne Wache frei").toBeNull();
+    const proben = [
+      ["insert into public.app_state_teilrecht (grundschluessel, bereich, regel) values ($1, 'zd_probe', '{}'::jsonb)", "delete from public.app_state_teilrecht where grundschluessel = $1 and bereich = 'zd_probe'", /app_state_teilrecht/],
+      ["insert into public.app_state_listen_wache (grundschluessel, teil, form) values ($1, 'zd_probe', 'liste')", "delete from public.app_state_listen_wache where grundschluessel = $1 and teil = 'zd_probe'", /Listen-Wache/],
+      ["insert into public.app_state_feldprojektion (grundschluessel, form, leer) values ($1, '{}'::jsonb, '{}'::jsonb)", "delete from public.app_state_feldprojektion where grundschluessel = $1", /Feldprojektion/],
+      ["insert into public.app_state_ma_schreibregel (muster, regel) values ('state:woerter*', '{\"form\":\"ganz\"}'::jsonb)", "delete from public.app_state_ma_schreibregel where muster = 'state:woerter*'", /MA-Schreibregel/],
+    ];
+    for (const [rein, raus, grund] of proben) {
+      await admin(rein, rein.includes("$1") ? [key] : []);
+      expect((await admin("select public.kv_blob_aus_hindernis($1) h", [d]))[0].h).toMatch(grund);
+      await admin(raus, raus.includes("$1") ? [key] : []);
+    }
+    expect((await admin("select public.kv_blob_aus_hindernis($1) h", [d]))[0].h, "nach dem Entfernen wieder frei").toBeNull();
+    // R72 N2 bleibt (aus 20261101570150) : W4-Lesung dual/tables sperrt
+    await schalter({ ["kvs:" + d]: "dual" });
+    expect((await admin("select public.kv_blob_aus_hindernis($1) h", [d]))[0].h).toMatch(/kvs:woerterbuch/);
+    await schalter({ ["kvs:" + d]: "kv" });
   });
 
   it("state:azkeinstellungen : KERN-Anmeldung, W4-Spiegel mit Parität 0, Zeilen-Parität 0", async () => {
@@ -113,16 +149,17 @@ describe("ZEILE-D · Blob aus je geprüfter Domäne", { timeout: 600000 }, () =>
       const stand = JSON.parse(l.value);
       expect(JSON.stringify(stand), d + " : die Änderung steht in den Zeilen").toContain('"x":99');
       // ganzer Wert an der Tür vorbei (REST mit CAS)
-      const ganz = startwert(spec, 3, 4);
+      // (alter Client : Eintrag 1 unverändert wie gelesen, Eintrag 2 entfernt, Eintrag 4 neu)
+      const ganz = startwert(spec, 1, 4);
       const n = await alsKonto(B, async () => (await roh("update public.app_state set value = $2, version = version + 1, updated_at = now() where key = $1 and version = $3 returning version", [key, JSON.stringify(ganz), nach.version])).length);
       expect(n, d).toBe(1);
       expect((await text(key)).value, d).toBe(eingefroren.value);
       const l2 = await lesenB(key);
       expect(l2.quelle, d).toBe("zeilen");
-      expect(JSON.parse(l2.value), d + " : Zeilen folgen dem ganzen Wert").toEqual(ganz);
+      expect(JSON.parse(l2.value), d + " : Zeilen folgen dem ganzen Wert als Delta, die Tür-Änderung bleibt").toEqual(mitTuer(spec, ganz));
       // Rückweg
       expect((await admin("select public.kv_blob_aus_zurueck($1) r", [d]))[0].r, d).toMatchObject({ ok: true });
-      expect(JSON.parse((await text(key)).value), d + " : Blob aus den Zeilen hergestellt").toEqual(ganz);
+      expect(JSON.parse((await text(key)).value), d + " : Blob aus den Zeilen hergestellt").toEqual(mitTuer(spec, ganz));
       expect((await admin("select count(*)::int n from public.kv_blob_aus where domaene = $1", [d]))[0].n).toBe(0);
     });
   }

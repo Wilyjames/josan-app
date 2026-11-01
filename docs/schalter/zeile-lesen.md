@@ -105,7 +105,52 @@ select public.kv_blob_aus_setzen('<d>');   -- {ok:true} oder {ok:false, grund: s
 | `tankbelegzuordnung` | nein (Wache: Hindernis) | Die W4-Schreibwachen vergleichen OLD/NEW.value je Eintrag (20261027035900, 20261027050000). Ein eingefrorenes OLD schriebe fremde Änderungen dem Schreiber zu. |
 | `ln` | nein (Wache: Hindernis) | Der Mitarbeiter liest eine Projektion aus dem Blob (r32, r35). Die Listen-Wache (ext19) vergleicht alt und neu im Blob. |
 | `chat` | nein (Wache: Hindernis) | `chat_faden_bilanz` (ext32) liest `chat:konv:*` serverseitig. Dazu kommt die MA-Projektion (c1b), und der Client liest Fäden per Präfix aus `app_state`. |
-| übrige KERN-Domänen | prüft die Wache | Gesperrt sind: eigene Tür, Teilsicht (`app_state_hat_eigen`) und CAS je Eintrag (`kv_eintrag_spec`). Benannte Server-Leser trägt `kv_blob_aus_hindernis` ein. Ohne Hindernis und mit Parität 0 lässt sich die Domäne umlegen. |
+| übrige KERN-Domänen | nein, bis geprüft | Seit ZEILE-D (`20261101570200`) lässt die Wache nur **geprüfte und freigegebene** Domänen durch, alle anderen bekommen „nicht geprueft“. Weiter gesperrt: eigene Tür, Teilsicht (`app_state_hat_eigen`), CAS je Eintrag (`kv_eintrag_spec`), W4-Lesung `kvs:<d>` auf dual/tables. |
+
+### ZEILE-D: Prüfung der 35 ZEILE-A-Domänen (+ azkeinstellungen)
+
+Geprüft wurde je Domäne mit `git grep` über `supabase/migrations` nach dem Schlüssel (`state:<d>`, `'<d>'`, Präfix `chat:konv:`), und zwar in der **letzten Fassung** jeder Funktion, in den Wachen-Tabellen (`app_state_teilrecht`, `app_state_listen_wache`, `app_state_feldprojektion`, `app_state_ma_schreibregel`, `app_state_eigen_spec`, `app_state_c15_schalter`) und in den Spiegeln (`kvs_*`, `kv_lese_quellen`). Rechte nach Schlüssel (`app_state_lesbar`, Schreib-/Lesematrix) lesen den Wert nicht und sperren nicht. Echtzeit (ext04) sendet `{}` ohne Inhalt. Die Wache liest die vier Wachen-Tabellen außerdem **live**: Eine neue Zeile dort sperrt auch eine freigegebene Domäne.
+
+**Freigegeben (25; Wache lässt durch, wenn Schalter und Parität stimmen):**
+
+| Domäne | Was am Server sonst den Schlüssel nennt | Warum kein Hindernis |
+|---|---|---|
+| auditmappen, statistik_befunde, statistik_entscheidungen, projekte, nachtraege, ln_postfach, dokumentkatalog, baustelle_delete_audit, anschlaege, woerterbuch, unterkunft_regeln, unterkunft_entscheidung_regeln, fahrgemeinschaft_regeln, lohnkonditionen, azkkorrektur, finanzen | Rechte nach Schlüssel (bugs947, Schreib-/Lesematrix, `app_state_lesbar`, c15 e20), W4-Spiegel (`kvs_*`), Lese-Quellen (ext_f2) | kein Leser des Werts. Der Spiegel bleibt eingefroren; die Wache verlangt `kvs:<d>` = kv (R72 N2). |
+| sakrakanal | `uebernahme_sakrakanal_kv` (einmalige Reprise), Echtzeit-Topic `sakra_kanal` (ext04, ohne Inhalt) | Die Reprise ist gelaufen und wird nach Blob aus nicht mehr gefahren. |
+| baustellenfotos_papierkorb, planungsfaelle | `uebernahme_*` (einmalige Reprisen), W4-Spiegel | wie oben |
+| bareme, lohnkonfig, lohnexporte, sentinelle | `kvs_*_paritaet`, `kvl_zeilen`, `reprise_lohn_buero_*` (einmalig), Spiegel `bareme`/`lohn_konfig`/`lohn_exporte`/`sentinelle_konstate` | nur Spiegel und Reprise. Spiegel eingefroren, `kvs:<d>` muss kv sein. |
+| fuelwk (ZEILE-C), azkeinstellungen (neu, s. u.) | Spiegel `kraftstoff_wochen` bzw. `lohn_kv_eintraege` | wie oben |
+
+**Gesperrt (Wache: Hindernis mit Grund):**
+
+| Domäne | Grund |
+|---|---|
+| chat | `chatindex_folgen` (r33), `app_state_ma_konv_beteiligt` (r35), `chat_faden_bilanz` (ext32) lesen `chat:konv:*`; MA-Schreibregel `chat:konv:*`; Präfix-Lesung des Clients |
+| antraege | Listen-Wache, Feldprojektion, MA-Schreibregel, Eigen-Projektion, `c15_e21_garde`, `mitarbeiter_umbenennen`, `app_state_ma_datei` |
+| sonstige_antraege | Listen-Wache, `app_state_vorschuss_garde`, `app_state_ma_tausch_garde`, `mitarbeiter_umbenennen` |
+| dokumentregister | Listen-Wache, MA-Schreibregel, `app_state_ma_register_zeiger` |
+| lnanfragen | Listen-Wache (ext19) |
+| buero | Eigen-Projektion (`app_state_eigen_spec`) |
+| lnklaerung, nichtkonformitaeten, statistik | W4-Teilrecht-Wache (`app_state_teilrecht`, 20261027050000) vergleicht OLD/NEW.value je Eintrag |
+| lohnklaerung | `lohnklaerung_nur_die_antwort` vergleicht OLD/NEW.value |
+| admin_reset_audit | `c15_e18_garde` (nur anhängen) vergleicht OLD.value als Präfix |
+| notifstatus | MA-Schreibregel (20261027035900) vergleicht OLD/NEW.value im Namensraum `ma:<id>` |
+| fuelreq, tankbelegzuordnung, ln | siehe oben (ZEILE-C) und Umbau-Plan unten |
+
+### state:azkeinstellungen (ZEILE-D)
+
+Wie `state:azkkorrektur`: W4-Spiegel `kvs_azkeinstellungen` in `lohn_kv_eintraege` (Schalter `kv_spiegel.azkeinstellungen`, Standard AUS), Parität `kvs_azkeinstellungen_paritaet()`, Lese-Quelle `kv_lese_quellen`, KERN-Anmeldung `kv_zeilen_domaenen` (Schalter `schreib_zeile.azkeinstellungen`, Standard AUS), Client: `kvLeseQuellen.js`, `kvSpiegelKv4.js`, `zeileA.js` (Wächter je Ziel). Reihenfolge auf Staging: Spiegel an → `select public.kvs_azkeinstellungen_paritaet();` (abweichend 0) → `schreib_zeile` → `kv_zeilen_rueckfuellen('azkeinstellungen', true)` → `kv_zeilen_paritaet` 0 → wie oben weiter. Rechte unverändert (20261031099860).
+
+### Umbau-Plan, damit Blob aus für fuelreq, tankbelegzuordnung, ln und chat geht (nur Plan)
+
+Gemeinsames Muster: Jede Server-Regel, die heute `OLD.value`/`NEW.value` des Blobs vergleicht oder den Blob liest, zieht auf die Zeilen um, und zwar als BEFORE-Auslöser auf `kv_zeilen` (je Zeile `old.daten`/`new.daten`, dieselbe Regelsprache wie `app_state_ma_pruefen`) oder als Lesung über `kv_zeilen`. Je Domäne kommt ein eigener Schalter (Standard AUS). Das Hindernis fällt erst, wenn die Regel auf den Zeilen läuft **und** eine Bank mit zwei Geräten (alter Weg = neuer Weg, vorher rot) grün ist. Reihenfolge nach Aufwand:
+
+1. **tankbelegzuordnung** (klein): Die W4-Schreibwachen 20261027035900 (MA nur eigene Einträge) und 20261027050000 (Teilrecht) laufen je Zeile auf `kv_zeilen` (alt = Zeile vor der Tür, nicht der eingefrorene Blob). Die Teilrecht-Zeile bleibt, ausgewertet wird sie auf der Zeile.
+2. **ln** (mittel): (a) Die MA-Lesung (Feldprojektion r32 `20261028020300`, r35 nur eigene Zeilen) wird zur Lesung `kv_zeilen_lesen` mit Teilsicht: Filter je Zeile auf den Mitarbeiter, Feldprojektion je Zeile. Heute ergibt sie für den MA `verweigert`. (b) Die Listen-Wache (ext19) läuft je Zeile: keine stille Entfernung, eine stabile id. (c) Die MA-Schreibregel `state:ln` und die MA-Gesten (Einreichen, Zurück, Unterschrift) prüfen je Zeile.
+3. **chat** (mittel): (a) `chatindex_folgen` wird ein Auslöser auf `kv_zeilen` (erster Eintrag eines Fadens → Index-Zeile in `state:chatindex`, nur anhängen). (b) `app_state_ma_konv_beteiligt` liest die Teilnehmer aus Zeilen bzw. Form. (c) `chat_faden_bilanz` zählt aus `kv_zeilen` (Anzahl, ungelesen, letzte Zeile je Schlüsselgruppe), das ist auch billiger. (d) Die MA-Schreibregel `chat:konv:*` prüft je Zeile. (e) Client: Die Präfix-Lesung `chat:konv:*` aus `app_state` wird zu `kv_zeilen_lesen` über die Schlüssel aus `state:chatindex`. Echtzeit bleibt (Inhalt `{}`).
+4. **fuelreq** (groß, Geld): (a) Die zehn Write-Skew-Teile (`anfragen`, `transaktionen`, `belege`, `bewegungen`, `konten`, `lohnabzuege`, `rueckzahlungen`, `belegverluste`, `doppelFreigaben`, `doppelVersuche`, heute ganzer Wert, 20261031190300) kommen auf Zeilen, mit **Wächter-Zeilen je Invariante** wie in ZEILE-A: Saldo/Schuld je Mitarbeiter, ein „vorgeschlagen“ je Mitarbeiter, eine offene Rückzahlung je Anfrage, Storno je refId, clientRequestId je Anfrage. (b) Die Doppelbeleg-Sperre (20261027120000) wird ein Auslöser auf den `belege`-Zeilen gegen alle übrigen `belege`-Zeilen (Index auf Datei-Abdruck und Station+Kassennummer); der Abdruck wird weiter am Server berechnet. (c) Der MA-Teil, der heute serverseitig in den Blob gemischt wird, schreibt über die Tür mit Zeilen-Regel, und der MA liest per Teilsicht aus den Zeilen. Bank: Write-Skew rot→grün je Invariante, Doppelbeleg über die Tür und über einen alten Client.
+
+Erst danach trägt `kv_blob_aus_hindernis` die vier Domänen aus der Sperrliste aus, jede einzeln und mit eigener Migration.
 
 ## Messung (PGlite, Bank „Messung“, 40 Lesungen je Domäne)
 
