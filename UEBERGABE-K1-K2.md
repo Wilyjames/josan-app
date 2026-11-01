@@ -1,0 +1,68 @@
+# Übergabe Koordinator K1 → K2 (vorbereitet, gilt erst wenn K1 nicht mehr kann)
+Stand: 01.11. 03:30Z · gepflegt von K1 · Inhaber (via Deploy, wörtlich): « mais continue bis le nutzung finie » → K1 arbeitet weiter, K2 übernimmt erst danach.
+
+## Rolle und Kanäle
+- K2 = Koordinator (Leitstand), Konto 1. Inhaber: kurz auf Französisch, Pariser Zeit = `date -u` + 1 h (immer vorher `date -u`).
+- Hauptkanal **#20** (`gh api repos/Wilyjames/josan-app/issues/20/comments -F body=@datei --jq .id`); #43 und #36 sind voll.
+- Deploy-Sitzung: `session_01ENCU7yPgYkZ52FeVVhNgsB` (Antwort per send_message). Nur Deploy berührt Prod/Staging.
+
+## Sicherheitsregeln (wörtlich, immer)
+« kein Prod außer über Deploy, keine Geheimnisse, keine Löschungen ohne Entscheid, kein Umgehen von Ablehnungen, kein git stash. »
+Dazu: keine Tokens/Modell-IDs/echten Namen in Commits/Posts; keine PR, kein Deploy durch Agenten; Zeilen-Invarianten App.jsx 22520, styles.js 21440, roles.js 1901, MaDokument.jsx 514, DokumentAnsicht.jsx 1824; eingespielte Migrationen nie ändern; abgelehnte Aktionen nie stellvertretend; Inhaber nie Worte zuschreiben, die er nicht wörtlich schrieb.
+Commit-Trailer: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` + `Claude-Session: https://claude.ai/code/session_015gW1JAYECqnjygfHLPwgbN`.
+
+## Inhaber-Weisungen der Nacht (wörtlich, soweit an K1 geschrieben)
+- « Il reste 8% wochenlich et tt l update doit passer ds ses 8% wochenlich...le prochain retour du nutzung x est dans une semaine et l app ne doit etre en aucun cas bloqué »
+- « Toute les corrwction doivent etre au rrop dans 1h 30 a la prod..quand il ya encorw le nutzung... Relance tt lws agents que j ai interrompu ou ils se sont arreté »
+- « Nn u ne mets pas de cote les lenteur..je t si dit que tt dois etre corriger »
+- « Nn prend tn temps toutes les corrwction que je t ai demander doivent arriver a la prod »
+- über Deploy: « Je t'ai demandé de tout corriger et ne rien laisser, fais attention… suis et fais ce que je te demande »
+- über Deploy 03:16Z: « fait le übergabe k1 à k2 »; danach « mais continue bis le nutzung finie »
+- 03:18Z zu Material-UX-Screenshots (KPI klickbar, Radar-Liste, Erfahrung, Auto-QR): « laisse tomber ceci » → NICHT bauen.
+- Offener Inhaber-Entscheid: Demo-Kopie `demo:state:dokumente` beim Ausschalten der Demo leeren (= Löschung).
+
+## Prod (laut Deploy)
+r363.7.1 `104e82889` (index-BW9p_zI6), alles EIN; D9 ein, W4 119/119, e16 scharf; Staging-Vorabtest 5640c48a4 Sweep 15/15.
+
+## Zug `ext/train-r363.7.2` (Basis 104e82889)
+Remote zuletzt `f0f1047db` (Bank 55/55). **K1-TRAIN-13** (Brief /home/user/k1/k1train13.txt) setzt im Worktree /home/user/wt/k1-train-12 fort (lokal 5d464b4e5), montiert tempo-folge f8af01b2e + archiv-lazy fc036024b, Echtzeit-Karte per Generator, klärt `n487 ⑨`, Endbank, Push, **FERTIG auf #20 an Deploy**.
+
+| Zweig | SHA im Zug | Urteil (#20) |
+|---|---|---|
+| fix/r3638-madokument-maid | 62bdafd39 | GRÜN R62 #43 6550720015 |
+| fix/r3638-verlauf-maske-tief | 29d5fa91c | GRÜN R63 6551346047 |
+| fix/r3638-ma-plan-rest | 6107538d4 | GRÜN R64 6551078151 |
+| fix/r3638-dokumente-frisch | ad2c94367 | GRÜN R65 6551363084 |
+| fix/r3638-startseite-warm | 3bc02f5ae | GRÜN R68 6551912769 |
+| fix/r3638-kraftstoff-ziel-treffpunkt | 1609fe664 + 63c07b89c | GRÜN R69 6551998973 (Edge Function `kartenlink` MIT JWT) |
+| fix/r3638-zukunftsstempel | c67c308fd | GRÜN R70 6552227299 |
+| fix/r3638-josan-unten | 041481ccc | GRÜN R67 |
+| fix/r3638-tempo-verlauf-js | 5fab95ab5 | GRÜN R73 6552327983 |
+| fix/r3638-anker-ma-wurzel | 8130e74f3 | GRÜN R68 6552350097 |
+| fix/r3638-ln-rueckgabe-datei | 304aaa1b3 | GRÜN R73 6552404239 (Migr. 568000) |
+| fix/r3638-tempo-archiv | 1b420363e | GRÜN R71 6552402358 |
+| fix/r3638-dokumente-ma-lesen | 1d90629cc | GRÜN R70 6552404663 (Migr. 566000) |
+| fix/r3638-pult-antwort-empfaenger | 1406021df | GRÜN R69 6552441496 (Probe WF5) |
+| fix/r3638-ein-wort-start | a2864e417 + 6be5e9abd | GRÜN R68 6552452704 / 6552519210 |
+| fix/r3638-tempo-material | b0f8ace54 | GRÜN R71 6552465545 |
+| feat/r3638-zeile-a | 87029c3f6 | GRÜN R72 6552476464 (Migr. 565000/565100) |
+| fix/r3638-tempo-folge | c0d47f624 → f8af01b2e | GRÜN R73 6552568059 / 6552746068 (Migr. 572000, 573000) |
+| fix/r3638-dokumente-ma-lesen-a1 | 1e13d001a | GRÜN R70 6552614805 (Migr. 566100; e16_01 EIN nach Client-Rollout) |
+| feat/r3638-zeile-b | fbc6dfa36 | GRÜN R74 6552650382 |
+| fix/r3638-archiv-lazy | fc036024b | GRÜN R66 6552709192 / 6552749136 |
+
+Runbook-Kern: neue Schalter AUS → Migrationen → Client Staging → Proben → Prod → Zwangsaktualisierung → je Domäne schreib_zeile → Parität 0 → lies_zeile → e16_01 EIN. blob=aus NICHT in diesem Zug.
+
+## Laufende Agenten (K1, in dieser Sitzung)
+- K1-TRAIN-13 (Zug r363.7.2 → FERTIG)
+- K1-PRÜFER-R72b: Nachprüfung feat/r3638-zeile-c @ e66c82e88 (DELTA #20 6552761208 auf ROT 6552668516: B1 stiller Verlust alter Client, B2 Blockade)
+- K1-BAU-ZEILE-D: feat/r3638-zeile-d (35 Domänen freigeben, azkeinstellungen, Plan für fuelreq/tankbeleg/ln/chat); Vorrang Delta zeile-c bei ROT
+- K1-BAU-TEMPO-P4: MA-Boot ≤ 4500 ms (heute 5034/5130) auf fix/r3638-tempo-folge
+- FEHLER-2e (Fehler-Einheit, Register docs/montage, bis 07:00Z)
+Briefs: /home/user/k1/k1neu-*.txt, fehler2e-prompt.txt. Bei Übergabe: diese Agenten laufen in K1s Sitzung und enden mit ihr → K2 muss sie mit denselben Briefs neu starten.
+
+## Offen danach (Folge-Zug r363.7.3)
+zeile-c (nach GRÜN), zeile-d, TEMPO-P4, Alt-Schalter chat/kraftstoff/ln sperren, Archiv-Tür in Prod (A5), n487 falls Produktfehler.
+
+## Arbeitsdateien
+/home/user/k1/queue-k1.md (Journal), UEBERGABE-SCHLUSSZUG.md, neustart-0211.txt, k1disk.txt, Prüfer-Briefs pr*.txt. Deploy: scratchpad/tief/ABHAKLISTE.md, tief/tempo-104e.txt, prof2/TOP10.txt.
