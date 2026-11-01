@@ -397,3 +397,21 @@ export async function gesteWiederherstellenMitSpur(ereignisId, { konto = kontoAk
   } catch { /* idem */ }
   return r;
 }
+
+// ============================================================
+//  R3638 · 01.11.2026 (NOTFALL Prod, #20) — LA FILE SE RELANCE À LA LECTURE
+//  FRAÎCHE SUIVANTE. `synchronisieren` ne partait qu'au montage de la bande,
+//  à l'événement `online` et au bouton : un geste mis en file pendant que le
+//  réseau était là (ou juste avant) attendait, réseau présent, jusqu'au
+//  prochain montage. Désormais chaque NOUVELLE lecture fraîche que l'hôte
+//  passe à la bande relance la file — une fois par file : la même liste de
+//  gestes en attente ne repart pas à chaque relecture (sinon un geste qui
+//  reste en attente ferait boucler lecture → passage → lecture).
+//  Pure. Rend la signature de la file à relancer, ou `null`.
+//  Banc : src/__tests__/r3638/dokumente-frisch.test.jsx (c).
+// ============================================================
+export function nachFrischerLesung({ quelle = null, dokumente = null, frisch = false, gesten = null, zuletzt = "" } = {}) {
+  if (quelle !== "live" || !Array.isArray(dokumente) || frisch !== true || !Array.isArray(gesten)) return null;
+  const sig = gesten.filter((g) => g && g.status === GESTE_STATUS.AUSSTEHEND).map((g) => txt(g.ereignisId)).sort().join("|");
+  return sig && sig !== zuletzt ? sig : null;
+}
