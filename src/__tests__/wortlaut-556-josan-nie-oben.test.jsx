@@ -124,8 +124,9 @@ describe("die Schichtkarte des MA-Plans : Rot und Gold, premium (r363.8)", () =>
     const { MA_START_CSS } = await import("../styles/ma-start.js");
     const z = (MA_START_CSS.match(/\/\* r363\.8 (ROT|PREMIUM) \*\/[^\n]*/g) || []).join("\n");
     expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3)::before{left:var(--sp-4);right:var(--sp-4);background:var(--nacht-gold);opacity:.8}");
-    expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3) .next-kick{color:var(--nacht-gold);");
-    expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3) .next-main span{color:var(--nacht-gold)}");
+    // Schrift-Gold = helleres Gold-Jeton (R67 A4 : --nacht-gold hatte auf dem hellen Bordeaux-Ende nur 4,3:1)
+    expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3) .next-kick{color:var(--ma-gold-hell);");
+    expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3) .next-main span{color:var(--ma-gold-hell)}");
     // keine spezifischere Elfenbein-Regel überdeckt Kick und Uhrzeit (im Foto gemessen : vorher weiß statt Gold)
     expect(z).not.toMatch(/:is\([^)]*(\.next-kick|\.next-main span)[^)]*\)\{color:var\(--nacht-elfenbein\)/);
     expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3) :is(.next-main b,.next-psa,.next-psa.tp-zeile){color:var(--nacht-elfenbein)}");
@@ -133,6 +134,23 @@ describe("die Schichtkarte des MA-Plans : Rot und Gold, premium (r363.8)", () =>
     expect(z).toMatch(/:is\(\.today,\.d1,\.d3\) \.tp-link\{[^}]*background:var\(--nacht-gold\)/);
     expect(z).toMatch(/:is\(\.today,\.d1,\.d3\) \.next-main b\{color:var\(--nacht-elfenbein\)/);
     expect(z).toMatch(/:is\(\.today,\.d1,\.d3\) \.next-psa:not\(\.tp-zeile\)\{[^}]*background:color-mix\(in srgb,black 28%,transparent\)/);
+  });
+  it("Kontrast (R67 A4) : Gold-Schrift erreicht auf beiden Enden des Bordeaux-Verlaufs >= 4,5:1 (WCAG AA)", async () => {
+    const { C } = await import("../styles/tokens.js");
+    const { MA_START_CSS } = await import("../styles/ma-start.js");
+    const { css } = await import("../styles.js");
+    const lum = (hex) => {
+      const k = hex.replace("#", "").match(/../g).map((h) => parseInt(h, 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * k[0] + 0.7152 * k[1] + 0.0722 * k[2];
+    };
+    const kontrast = (a, b) => { const [h, d] = [lum(a), lum(b)].sort((x, y) => y - x); return (h + 0.05) / (d + 0.05); };
+    const m = MA_START_CSS.match(/--ma-gold-hell:(#[0-9A-Fa-f]{6})/);
+    expect(m && m[1]).toBe(C.primSoft);
+    const verlauf = css.match(/\.next-card\.d1,\.next-card\.today\{background:linear-gradient\(155deg,(#[0-9A-Fa-f]{6}),(#[0-9A-Fa-f]{6})\)\}/);
+    expect(verlauf).toBeTruthy();
+    for (const ende of [verlauf[1], verlauf[2]]) expect(kontrast(m[1], ende)).toBeGreaterThanOrEqual(4.5);
+    // Gegenprobe : das alte Schrift-Gold fiel am hellen Ende durch
+    expect(kontrast("#C9A55C", verlauf[2])).toBeLessThan(4.5);
   });
   it("Wecker : wieder die goldene Kachel von damals (styles.js .btn-ics), nicht mehr von « background:none » überdeckt", async () => {
     const { css } = await import("../styles.js");
