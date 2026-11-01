@@ -127,9 +127,9 @@ export function TreffpunktUebernehmenKnopf({ vorschlag, onUebernehmen }) {
 export function ZielQuelleMarke({ quelle, tpRoh = "", lauf = null }) {
   if (quelle === ZIEL_QUELLE.treffpunkt)
     return (
-      <span className="kf-chip" data-anker="kraftstoff.ziel-aus-treffpunkt">
-        📍 {tt("aus dem Wochenplan (Treffpunkt)")} · {tt("änderbar")}
-      </span>);
+      <div className="hint" data-anker="kraftstoff.ziel-aus-treffpunkt">
+        📍 <b>{tt("aus dem Wochenplan (Treffpunkt)")}</b> — {tt("du kannst die Adresse jederzeit ändern.")}
+      </div>);
   if (quelle === ZIEL_QUELLE.manuell) return null;
   // Zusatz 01.11. : Karten-Link/Koordinate — die Adresse wird gesucht, oder
   // es hat nicht geklappt : dann heutiges Ziel, ein Hinweis und der Link.
@@ -139,8 +139,8 @@ export function ZielQuelleMarke({ quelle, tpRoh = "", lauf = null }) {
     return (
       <div className="hint" data-anker="kraftstoff.treffpunkt-link-fehler">
         {tt("Treffpunkt-Link konnte nicht in eine Adresse umgewandelt werden")}
-        {lauf.url && <> · <a className="linkbtn" href={lauf.url} target="_blank" rel="noopener noreferrer"
-          data-anker="kraftstoff.treffpunkt-link-oeffnen">🗺 {tt("Link öffnen")}</a></>}
+        {lauf.url && <div><a className="linkbtn" href={lauf.url} target="_blank" rel="noopener noreferrer"
+          data-anker="kraftstoff.treffpunkt-link-oeffnen">🗺 {tt("Link öffnen")}</a></div>}
       </div>);
   const r = treffpunktAdresse(tpRoh);
   if (!r || treffpunktZiel(tpRoh)) return null;
