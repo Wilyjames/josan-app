@@ -83,3 +83,6 @@ HOTFIX `hotfix/material-ux` @ b453652c0 GRÜN (HMX #20 6554082782) → FERTIG an
 
 ## NACHTRAG 06:02Z
 hotfix/material-ux b453652c0 PROD LIVE ~06:00Z (index-BraqGMXx, enthält Rot a128bd9da). QR: 35 Baustellen werden beim ersten Öffnen durch Nutzer mit Schreibrecht ergänzt; Scan-Probe Prod offen. Nächster Zug MUSS auf b453652c0 aufsetzen bzw. ihn enthalten.
+
+## NACHTRAG 07:25Z
+BEFUND Prod: dokumente-Parität 207/208 (Feld umlauf, KV 06:55Z, Zeile alt). Spur (unverifiziert): trg_97_u1 überspringt Domänen mit eigener Tür (v_dom.tuer), dokument_setzen (ext28) bucht kv_zeilen nicht, dokument_ma_setzen (566000:313) ruft dokument_setzen → MA-Umlauf bei e16_01 scharf geht am Spiegel vorbei. TODO nächster Zug: Tür bucht kv_zeilen selbst + Bank; lies_zeile.dokumente erst danach.
