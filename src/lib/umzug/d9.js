@@ -21,6 +21,7 @@
 // ============================================================
 import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET } from "../storage.js";
 import { ZEILEN_DOMAENEN, zeileSchreiben, zeileSchreibenAn, netzFehler } from "../schreibZeile.js";
+import { ZEILE_A_DOMAENEN, zeileAWaechterBereiche } from "./zeileA.js";
 
 export const D9_KERN = Object.freeze([
   { domaene: "dispomsgs", re: /^state:dispomsgs$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
@@ -60,37 +61,17 @@ export const D9_EIGENER_SCHLUESSEL = Object.freeze([
   { domaene: "statistik_wirtschaftregeln", schluessel: "state:statistik_wirtschaftregeln", tabelle: "statistik_kv_eintraege" },
 ]);
 
-/** Offen (Runbook) : zusammengesetzte Kennung, der KERN kennt nur `id`. */
-export const D9_OFFEN = Object.freeze(["dokumentkatalog", "baustellenfotos_papierkorb"]);
+/** Offen (Runbook) : bis 01.11. dokumentkatalog, baustellenfotos_papierkorb (zusammengesetzte Kennung).
+ *  K1-BAU-ZEILE-A : der KERN liest `id` der Spezifikation (v2b, kv_zeilen_eid) — beide sind jetzt am KERN
+ *  (ZEILE_A_DOMAENEN, gruppe "offen"). Nichts bleibt offen. */
+export const D9_OFFEN = Object.freeze([]);
 
-// WRITE-SKEW (Pflicht-Nachtrag 31.10.) — diese Domänen bleiben BLOB (Lösung a) :
-// eine Regel geht über MEHRERE Einträge desselben Schlüssels (Eindeutigkeit
-// über ein Nicht-id-Feld, « schon offen / schon vorgeschlagen », Nummernkreis,
-// Summe). Heute hält sie das CAS des GANZEN Schlüssels (zwei gleichzeitige
-// Gesten : die zweite kollidiert, liest neu, die Regel greift) ; je Zeile
-// kollidierten nur noch Gesten auf DERSELBEN Zeile. Darum NICHT am KERN
-// angemeldet (weder Migration 20261031540200 noch D9_KERN) : ein Schalter
-// read_from["schreib_zeile.<d>"] = "ein" bliebe wirkungslos (Bank).
-// Zurück an den KERN erst mit einer Wächter-Zeile (b) oder `pruefen` (U1).
-export const D9_BLOB_WRITE_SKEW = Object.freeze([
-  { domaene: "chat", schluessel: "chat:konv:d9-ws", pfad: "messages", form: "liste", regel: "sendeSchluessel eindeutig je Faden (chat/repository.js schonGesendet) ; CHAT_MAX-Rückhalt" },
-  { domaene: "nichtkonformitaeten", schluessel: "state:nichtkonformitaeten", pfad: null, form: "liste", regel: "schon_erfasst : eine offene NK je Objekt (lib/audit/nichtkonformitaeten.js)" },
-  { domaene: "auditmappen", schluessel: "state:auditmappen", pfad: null, form: "liste", regel: "schon_angelegt : Titel eindeutig (data/repositories/auditMappe.js:181)" },
-  { domaene: "statistik_befunde", schluessel: "state:statistik_befunde", pfad: "befunde", form: "liste", regel: "ein offener Befund je Gegenstand (statistik/befunde.js:119)" },
-  { domaene: "statistik_entscheidungen", schluessel: "state:statistik_entscheidungen", pfad: "entscheidungen", form: "liste", regel: "ein Vorschlag « Vorgeschlagen » je Gegenstand (statistik/entscheidungen.js:90)" },
-  { domaene: "ln_postfach", schluessel: "state:ln_postfach", pfad: "kwAbschluesse", form: "liste", regel: "woche_schon_abgeschlossen : ein offener Abschluss je KW (ln/postfachRepository.js:200)" },
-  { domaene: "lnklaerung", schluessel: "state:lnklaerung", pfad: null, form: "liste", regel: "schonGefragt : eine offene Klärung je Datei (ln/klaerung.js:82)" },
-  { domaene: "sakrakanal", schluessel: "state:sakrakanal", pfad: "messages", form: "liste", regel: "clientRequestId / Zwilling eindeutig (ln/kanalRepository.js:91)" },
-  { domaene: "projekte", schluessel: "state:projekte", pfad: null, form: "liste", regel: "Projekt-Referenz eindeutig (Doublon-Prüfung über die Liste)" },
-  { domaene: "nachtraege", schluessel: "state:nachtraege", pfad: null, form: "liste", regel: "Nummernkreis / Kandidat « schon gestellt » (nachtragKandidaten)" },
-  { domaene: "finanzen", schluessel: "state:finanzen", pfad: "rechnungen", form: "liste", regel: "Rechnungsnummern, Summen über Teile (rechnungen ↔ ausgaben ↔ kostenmodell)" },
-  { domaene: "statistik", schluessel: "state:statistik", pfad: "eigeneKosten", form: "liste", regel: "Summen über zuordnungen/eigeneKosten, einstellungen ↔ Teile" },
-  { domaene: "baustelle_delete_audit", schluessel: "state:baustelle_delete_audit", pfad: null, form: "liste", regel: "alterVersuch : ein Versuch je Baustelle (Kaskade)" },
-  { domaene: "buero", schluessel: "state:buero", pfad: null, form: "liste", regel: "clientRequestId / gleicher Inhalt eindeutig (lohn/buero.js:261, :299)" },
-  { domaene: "anschlaege", schluessel: "state:anschlaege", pfad: "items", form: "liste", regel: "clientRequestId / gleicher Inhalt über items (anschlaege/repository.js:91, :118) ; rufe ↔ items" },
-  { domaene: "admin_reset_audit", schluessel: "state:admin_reset_audit", pfad: null, form: "liste", regel: "derselbe Ruf (clientRequestId) = derselbe Eintrag, geprüft am LETZTEN Listeneintrag ; neue ids mit Date.now() (lib/backup.js:1055, :1347)" },
-  { domaene: "woerterbuch", schluessel: "state:woerterbuch", pfad: null, form: "liste", regel: "ein Wort, eine Bedeutung : annehmen lehnt ab, wenn ein ANDERER Eintrag mit gleichem wort schon angenommen ist (smart/woerterbuch.js:110)" },
-]);
+// WRITE-SKEW — bis 01.11. blieben hier 17 Domänen BLOB (Lösung a). K1-BAU-ZEILE-A (Inhaber-Weisung 01.11.
+// ~01:55 Paris : « ils doivent basculer..je tai dit que tout doit avoir leur ligne..plus rien ds les block ») :
+// alle 17 schreiben bei EIN je Zeile über den KERN ; die Regel über mehrere Einträge hält eine WÄCHTER-ZEILE
+// je Bereich (KERN v2i, Migration 20261101565000 ; Bereiche in ./zeileA.js). Keine Domäne bleibt BLOB.
+export const D9_BLOB_WRITE_SKEW = Object.freeze([]);
+export { ZEILE_A_DOMAENEN, ZEILE_A_SCHON_AM_KERN, zeileAWaechterBereiche, zeileAServerSpec } from "./zeileA.js";
 
 const kennung = (z) => (z && typeof z === "object" ? String(z.id || "") : String(z == null ? "" : z));
 
@@ -153,6 +134,19 @@ export const alsTeilGelesen = (key) => {
   catch { return false; }
 };
 
+let waechterAn = true;
+/** NUR Bank (Mutationsprobe) : ohne Wächter-Zeilen schreiben — beweist den Write-Skew. */
+export function _waechterFuerBank(an) { waechterAn = !!an; }
+/** Die Tür einer ZEILE-A-Domäne : die Änderungen je Eintrag wie der KERN, dazu je berührtem Bereich die
+ *  Wächter-Zeile ({ teil: "*waechter", id }) und die Prüfung « keine Schreibung an der Tür vorbei » (*blob). */
+export function zeileASchreiben(d, spec, key, wert, basis, ent, pruefen) {
+  if (basis === undefined || !d.waechter) return zeileSchreiben(key, wert, basis, spec, ent, pruefen);
+  const bereiche = waechterAn ? zeileAWaechterBereiche(d, basis, wert) : [];
+  if (!bereiche.length) return zeileSchreiben(key, wert, basis, spec, ent, pruefen);
+  const p = [...(Array.isArray(pruefen) ? pruefen.filter((x) => x && x.teil !== "*waechter") : []), ...bereiche.map((b) => ({ teil: "*waechter", id: b }))];
+  return zeileSchreiben(key, wert, basis, spec, ent, p);
+}
+
 let angemeldet = false;
 /** Meldet alle D9-Domänen am KERN an (einmal ; main.jsx). Wie
  *  zeilenDomaeneAnmelden, plus die Teil-Wache (alsTeilGelesen). */
@@ -167,6 +161,23 @@ export function d9Anmelden() {
       passt: (key) => !String(key || "").startsWith("demo:") && d.re.test(String(key || "")) && !alsTeilGelesen(key),
       an: () => zeileSchreibenAn(d.domaene),
       schreiben: (key, wert, basis) => zeileSchreiben(key, wert, basis, spec),
+    });
+  }
+  // K1-BAU-ZEILE-A : die letzten Blob-Domänen (17 Write-Skew, 2 offen, W4-Spiegel), mit Wächter-Zeilen
+  for (const d of ZEILE_A_DOMAENEN) {
+    const spec = { domaene: d.domaene, teile: d.teile };
+    ZEILEN_DOMAENEN.set(d.domaene, { domaene: d.domaene, re: d.re, teile: d.teile });
+    zeilenTuerSetzen({
+      domaene: d.domaene,
+      passt: (key) => !String(key || "").startsWith("demo:") && d.re.test(String(key || "")) && !alsTeilGelesen(key),
+      an: () => zeileSchreibenAn(d.domaene),
+      schreiben: (key, wert, basis, ent, pruefen) => zeileASchreiben(d, spec, key, wert, basis, ent, pruefen),
+      nachsenden: (key, json, eintrag) => {   // wie der KERN (v2 D5 e) : die Attente geht als Zeilen nach, MIT ihren Wächtern
+        if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
+        let wert, basis;
+        try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
+        return zeileASchreiben(d, spec, key, wert, basis, eintrag.entfernen || null, eintrag.zeilePruefen || null);
+      },
     });
   }
   for (const [key, domaene] of Object.entries(D9_INDEX)) {
