@@ -5631,6 +5631,11 @@ function Dispo(props){
           à décider, trois phrases au plus ; elle se tait sur l'écran du
           Kompass ; « Später » écrit un report sur l'appareil, que le Kompass
           relit (la liste `aufschuebe` que cette coque passait à null). */}
+      {/* r363.8 · JOSAN NIE OBEN (Wortlaut 556, Inhaber 01.11., über Deploy) : « Ça ne doit jamais être en début de page. Jamais. »
+          Hier stand die Bande « Josan denkt mit » im Kopf über jedem Dispo-/Admin-Schirm (Rahmen « josan-kopf »).
+          Sie steht jetzt kompakt und eingeklappt am SEITENENDE, nach dem Inhalt — am Ende von .content (jd-band-ende).
+          Nichts gelöscht : derselbe Rahmen, dieselben Gesten, nur der Ort ; der J-Knopf unten rechts bleibt.
+          Die Zeilen bleiben gezählt (App.jsx 22520, die zitierten Zeilen der Kontrollen rücken nicht). */}
       {/* 07.10.2026 · SMART v2, lot F — LA PAGE DU DOSSIER, en tiroir sur l'écran
           courant : l'événement d'origine, les conséquences module par module,
           la chaîne, les participants, la condition de clôture, le Verlauf. Les
@@ -6132,12 +6137,7 @@ function Dispo(props){
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           dispoMsgs={props.dispoMsgs} setDispoMsgs={props.setDispoMsgs}
           showroom={props.showroom} setShowroom={props.setShowroom}/>}
-      <div className="jd-band-ende" data-anker="josan-band-ende">{/* r363.8 · JOSAN NIE OBEN (Inhaber 01.11., Wortlaut 556) : die Bande steht kompakt und eingeklappt am SEITENENDE, nach dem Inhalt — auf jedem Schirm ; der J-Knopf bleibt */}<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&!!(josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null)} titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null}>{!bandUnten&&<JosanBand beifahrer={josanBeifahrer}
-        onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)}
-        onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
-        onLage={()=>go("lage")}
-        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} kompakt/>}</DispoFalte></div>
-      </div>
+      <div className="jd-band-ende" data-anker="josan-band-ende">{/* r363.8 · JOSAN NIE OBEN (Inhaber 01.11., Wortlaut 556) : die Bande steht kompakt und eingeklappt am SEITENENDE, nach dem Inhalt — auf jedem Schirm ; der J-Knopf bleibt */}<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&!!(josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null)} titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null}>{!bandUnten&&<JosanBand beifahrer={josanBeifahrer} onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)} onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}} onLage={()=>go("lage")} onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} kompakt/>}</DispoFalte></div></div>
     </main>
     {/* 07.10.2026 · SMART v2, lot A — LE BOUTON JOSAN, fixe sur chaque écran
         (concept V2 §2.1). La pastille compte ce qui attend le profil, tous
