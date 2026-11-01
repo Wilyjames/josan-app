@@ -13,10 +13,15 @@
 //     Zeilen aller Seiten von verlauf_seite mit btrim(ref) ∈ p_refs oder
 //     "entscheidung" ∈ p_refs ; > 2000 Bezüge 22023 ; leer → keine Zeile ; 42501 ;
 //     STABLE SECURITY DEFINER, EXECUTE nur authenticated/service_role.
+//   ⑥ (R73 A4) feste Masken-Bank : eine Rolle OHNE lohn.betraege_lesen bekommt aus
+//     BEIDEN neuen Türen keine Beträge (buero_kondition vorher/nachher "—", details
+//     ohne abweichungCent/satzCentProStunde) ; eine Rolle MIT dem Recht sieht sie.
+//     Mutation « Betragsmaske raus » (in einer Transaktion, ROLLBACK) → die Prüfung schlägt an.
 //  ROT OHNE DIE MIGRATIONEN (TEMPO_OHNE=1). ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import process from "node:process";
+import fs from "node:fs";
 import { r32Base } from "../w4/_r32.js";
 import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
@@ -75,7 +80,7 @@ beforeAll(async () => {
     const r = ROLLEN[i % ROLLEN.length];
     const am = new Date(Date.now() - (i % 61) * 86400000 - i * 1000).toISOString();
     const kond = i % 9 === 0;
-    const payload = { ...(i % 19 === 0 ? {} : { id: "tq-" + i }), details: { wer: i % 5 === 0 ? `${ROLLEN[(i + 1) % 16]}.tempo2` : "Bank Person", text: "x" } };
+    const payload = { ...(i % 19 === 0 ? {} : { id: "tq-" + i }), details: { wer: i % 5 === 0 ? `${ROLLEN[(i + 1) % 16]}.tempo2` : "Bank Person", text: "x", ...(kond ? { abweichungCent: 12345, satzCentProStunde: 1890 } : {}) } };
     await ins([am, DOM[i % DOM.length], kond ? "buero_kondition" : "tempo_test", uid(ROLLEN.indexOf(r)), `Test ${r}`, ROLLEN[(i * 7) % 16],
       i % 11 === 0 ? `ma:${uid(i % 16)}` : JSON.stringify({ weekTag: "45-26", bi: i % 4, tag: i % 7 }),
       kond ? "1 234,00 €" : "A", kond ? "1 500,00 €" : "B", JSON.stringify(payload), i % 31 === 0 ? "andere" : "verlauf"]);
@@ -96,7 +101,7 @@ beforeAll(async () => {
     for (let j = 0; j < 16; j++) {
       const r = ROLLEN[(k + j) % 16];
       await ins([new Date(Date.now() - (k * 16 + j) * 3 * 3600000).toISOString(), DOM[(k + j) % DOM.length], aktion, uid(ROLLEN.indexOf(r)), `Test ${r}`, r, ref,
-        "1 234,00 €", "1 500,00 €", JSON.stringify({ id: `gq-${k}-${j}`, details: { wer: j % 3 === 0 ? `${r}.tempo2` : "Bank Person", betrag: 99 } }), j === 7 ? "andere" : "verlauf"]);
+        "1 234,00 €", "1 500,00 €", JSON.stringify({ id: `gq-${k}-${j}`, details: { wer: j % 3 === 0 ? `${r}.tempo2` : "Bank Person", betrag: 99, abweichungCent: 12345, satzCentProStunde: 1890 } }), j === 7 ? "andere" : "verlauf"]);
     }
   }
   ZIELE = new Set((await q(`select substring(ref_text from '"korrigiert"\\s*:\\s*"([^"\\\\]*)"') z from public.event_log where quelle_key = 'verlauf' and aktion = $1`, [R])).map((x) => x.z).filter(Boolean));
@@ -187,5 +192,50 @@ describe("r3638 TEMPO Folge · verlauf_richtigstellungen", () => {
     expect([await recht("authenticated"), await recht("service_role"), await recht("anon")]).toEqual([true, true, false]);
     expect(await rp()).toBe(rpVorher);
     expect(await seiteKoerper()).toBe(seiteVorher);
+  }, 300000);
+
+  // R73 A4 : die Masken-Prüfung beider neuen Türen für eine Rolle.
+  const REFS_A4 = ["urlaub:1", "lohn:8", "plan:9", "kond:1", "plan:4"];
+  const BETRAG_KEYS = ["abweichungCent", "satzCentProStunde"];
+  async function betraegeIn(rolle) {
+    return als(rolle, async () => {
+      const z = [...await q("select 'r' t, * from public.verlauf_richtigstellungen()"), ...await q("select 'z' t, * from public.verlauf_zu_refs($1::text[])", [REFS_A4])];
+      const kond = z.filter((r) => r.aktion === "buero_kondition");
+      const sichtbar = kond.filter((r) => [r.vorher, r.nachher].some((v) => v != null && v !== "—")).length
+        + z.filter((r) => r.details && typeof r.details === "object" && BETRAG_KEYS.some((k) => k in r.details)).length;
+      return { sichtbar, kond: kond.length, tueren: new Set(kond.map((r) => r.t)).size };
+    });
+  }
+  async function rolleOhneBetraege() {
+    for (const r of ROLLEN) {
+      if (r === "mitarbeiter") continue;
+      const [x] = await als(r, () => q("select public.app_state_lese_recht('lohn.betraege_lesen') b, public.app_state_lese_recht('verlauf.alle_lesen') a"));
+      if (!x.b && x.a) return r;
+    }
+    return null;
+  }
+
+  it("⑥ (R73 A4) ohne lohn.betraege_lesen : keine Beträge aus beiden Türen ; mit dem Recht : sichtbar ; Mutation « Maske raus » → rot", async () => {
+    const ohne = await rolleOhneBetraege();
+    expect(ohne, "eine Bank-Rolle ohne lohn.betraege_lesen, die den Verlauf liest").not.toBeNull();
+    const o = await betraegeIn(ohne);
+    expect(o.kond, `${ohne} sieht buero_kondition-Zeilen`).toBeGreaterThan(0);
+    expect(o.tueren, "aus beiden Türen").toBe(2);
+    expect(o.sichtbar, `${ohne} : Beträge sichtbar`).toBe(0);
+    const m = await betraegeIn("administrator");
+    expect(m.sichtbar, "administrator (mit Recht) sieht Beträge").toBeGreaterThan(0);
+    // Mutation : beide Türen ohne Betragsmaske (Fixgehalt und details) — in einer Transaktion.
+    const roh = ["20261101572000_r3638_verlauf_richtigstellungen.sql", "20261101573000_r3638_verlauf_zu_refs.sql"]
+      .map((f) => fs.readFileSync(new URL(`../../../supabase/migrations/${f}`, import.meta.url), "utf8"));
+    const mutiert = roh.map((t) => t.replace(/public\.verlauf_ohne_fixgehalt\((l\.(?:vorher|nachher))\)/g, "$1")
+      .replace(/public\.verlauf_ohne_betraege\(l\.payload -> 'details'\)/g, "l.payload -> 'details'"));
+    expect(mutiert.every((t, i) => t !== roh[i]), "die Mutation trifft beide Türen").toBe(true);
+    await db.exec("begin");
+    try {
+      for (const t of mutiert) await db.exec(t);
+      const mu = await betraegeIn(ohne);
+      expect(mu.sichtbar, "Mutation « Betragsmaske raus » wird rot").toBeGreaterThan(0);
+    } finally { await db.exec("rollback"); }
+    expect((await betraegeIn(ohne)).sichtbar, "nach ROLLBACK wieder maskiert").toBe(0);
   }, 300000);
 });

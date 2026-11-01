@@ -105,6 +105,13 @@ export const rechteStand = () => STAND;
  *  « Mitarbeiter » (lib/rechte.js) ne lit la table qu'à la première question. */
 let BEDARF = null;
 export function setRechteBedarf(fn) { BEDARF = typeof fn === "function" ? fn : null; }
+/** r3638 TEMPO Folge 3) (01.11.2026) — die schlafende Lesung der « Mitarbeiter »-Sitzung (20-M7)
+ *  wecken, OHNE auf die erste Frage zu warten : AuthGate ruft das, wenn das Profil da ist, also
+ *  wenn die Daten-Lesungen der Ansicht starten. Gemessen (tempo-messung, mitarbeiter/390) : die
+ *  erste Frage kam in JEDEM MA-Start, aber erst nach den Daten — eine Welle mehr vor « bedienbar ».
+ *  Dieselbe Lesung, nur parallel zu den Daten ; ohne schlafende Lesung (andere Welt, Tabelle schon
+ *  da) tut es nichts. Kein Login-Lesen : vor dem Profil schläft sie weiter. */
+export function rechteWecken() { if (TABELLE || !BEDARF) return false; BEDARF(); return true; }
 function melden() { STAND++; for (const fn of HOERER) { try { fn(); } catch { /* un abonné ne casse pas les autres */ } } }
 
 /** La table entière (lecture seule) : Map<permission, Set<drole>> ou null. */
