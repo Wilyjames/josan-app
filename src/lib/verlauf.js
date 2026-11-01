@@ -1488,7 +1488,7 @@ export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
   const passt = (e) => !!e && (akt.has(e.aktion) || (e.id != null && idSet.has(String(e.id))));
   let arr, luecke = false;
   try {
-    if (verlaufModus() === "tables") throw TABELLE_ALLEIN;   // r35 (Entscheid a) : en 'tables' l'archive est la table — pas de lecture du KV
+    if (verlaufModus() === "tables") throw TABELLE_ALLEIN; torPause();   // r35 (Entscheid a) : en 'tables' l'archive est la table — pas de lecture du KV · r363.8 ARCHIV-LAZY : porte tombée sous verlauf:kv=aus → 60 s sans la redemander (fin de fichier)
     const { zeilen, abgeschnitten } = await sGetPraefixMit(EVENTLOG_ARCHIV_KEY, [...akt, ...idSet]);
     if (abgeschnitten) {
       luecke = true;
@@ -1503,7 +1503,7 @@ export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
     arr = [...alt, ...scheiben].sort(nachTsAbsteigend);
   } catch (e) {
     if (e !== TABELLE_ALLEIN && !kvArchivFigiert()) console.warn("[verlauf] lecture ciblée de l'archive impossible ; relecture entière", e);
-    arr = e !== TABELLE_ALLEIN && kvArchivFigiert() ? archivOhneVollLesung(e) : await verlaufArchiv();   // r363.8 ARCHIV-LAZY : sous verlauf:kv=aus, PAS de relecture entière (fin de fichier)
+    arr = e !== TABELLE_ALLEIN && kvArchivFigiert() ? archivOhneVollLesung(e) : await verlaufArchiv();   // r363.8 ARCHIV-LAZY : sous verlauf:kv=aus, PAS de relecture entière — la lecture LÈVE `archivNichtGelesen` (fin de fichier)
     luecke = !!arr.unvollstaendig;
   }
   return verlaufMarkiert(arr.filter(passt), luecke);
@@ -1516,8 +1516,8 @@ export async function richtigstellungsArchivGezielt(vive = []) {
   const [v, erst] = await Promise.all([Promise.resolve(vive), verlaufArchivGezielt({ aktionen: [R] })]);
   const ziele = [...new Set([...(Array.isArray(v) ? v : []), ...erst]
     .filter((e) => e && e.aktion === R).map((e) => e.ref && e.ref.korrigiert).filter(Boolean).map(String))];
-  if (!ziele.length) return verlaufMarkiert(richtigstellungsArchiv(erst, v), !!erst.unvollstaendig);   // r363.8 ARCHIV-LAZY : une lecture tombée le reste en sortant (la marque ne la garde pas)
-  const zweite = await verlaufArchivGezielt({ aktionen: [R], ids: ziele }); return verlaufMarkiert(richtigstellungsArchiv(zweite, v), !!erst.unvollstaendig || !!zweite.unvollstaendig);
+  if (!ziele.length) return richtigstellungsArchiv(erst, v);
+  return richtigstellungsArchiv(await verlaufArchivGezielt({ aktionen: [R], ids: ziele }), v);
 }
 /** Une lecture incomplète (plafond touché, tranches tombées) le DIT aussi au
  *  lecteur qui veut l'afficher : `liste.unvollstaendig === true`. Propriété
@@ -1621,17 +1621,33 @@ zeilenTuerSetzen({
 //
 //  SOUS `read_from["verlauf:kv"] = "aus"` (avec verlauf = 'dual') le KV du
 //  journal est FIGÉ : aucun poste ne l'écrit plus. Une porte ciblée tombée ne
-//  fait donc plus relire l'archive entière : le résultat est vide et MARQUÉ
-//  `unvollstaendig` (jamais un zéro muet), la console le dit, la marque ne le
-//  garde pas (RichtigstellungMarke) et la prochaine ouverture redemande la
-//  porte ciblée. L'archive entière reste lisible au CLIC (VerlaufView,
-//  `verlaufArchiv`), comme avant. Interrupteur absent ou autre valeur :
-//  la relecture entière d'aujourd'hui, inchangée.
+//  fait donc plus relire l'archive entière : la lecture LÈVE une erreur
+//  `archivNichtGelesen` — jamais un tableau vide qui se lirait « aucune
+//  rectification » (DELTA R66 B1). La marque l'AFFICHE (« ✎ ? », motif au
+//  survol, RichtigstellungMarke.jsx), la carte Erfahrung dit « Verlauf nicht
+//  gelesen » (son catch existant). La porte tombée n'est redemandée qu'après
+//  `TOR_PAUSE_MS` : un 57014 (statement timeout) coûte sinon tout le délai du
+//  serveur à chaque ouverture. L'archive entière reste lisible au CLIC
+//  (VerlaufView, `verlaufArchiv`), comme avant. Interrupteur absent ou autre
+//  valeur : la relecture entière d'aujourd'hui, inchangée, octet pour octet
+//  (DELTA R66 B2 : rien d'autre ne change hors verlauf:kv=aus).
 // ============================================================
+export const TOR_PAUSE_MS = 60_000;
+let torGefallenAm = 0;
 function kvArchivFigiert() {
   try { return verlaufModus() === "dual" && verlaufKvAus(); } catch { return false; }
 }
-function archivOhneVollLesung(e) {
-  console.warn("[verlauf] lecture ciblée de l'archive impossible ; verlauf:kv=aus — pas de relecture entière du KV figé, archive marquée incomplète (relue à la prochaine ouverture)", e);
-  return verlaufMarkiert([], true);
+function torPause() {
+  if (torGefallenAm && Date.now() - torGefallenAm < TOR_PAUSE_MS && kvArchivFigiert()) {
+    throw Object.assign(new Error("porte ciblée de l'archive en pause (tombée il y a moins de " + TOR_PAUSE_MS / 1000 + " s)"), { torPause: true });
+  }
 }
+function archivOhneVollLesung(e) {
+  if (!(e && e.torPause)) {
+    torGefallenAm = Date.now();
+    console.warn("[verlauf] lecture ciblée de l'archive impossible ; verlauf:kv=aus — pas de relecture entière du KV figé, archive « nicht gelesen »", e);
+  }
+  throw Object.assign(new Error("archive du journal non lue (verlauf:kv=aus, porte ciblée tombée)"), { archivNichtGelesen: true, cause: e });
+}
+/** Banc : la porte comme au premier appel. */
+export function _torPauseFuerBank() { torGefallenAm = 0; }

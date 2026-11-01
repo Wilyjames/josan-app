@@ -19,9 +19,14 @@
 //     Korrektur bleibt sichtbar (nichts entfernt) ;
 //  ③ verlauf:kv≠aus (Schalter respektiert) : Rückfall auf die Volllesung
 //     wie heute ;
-//  ④ kein stilles Falsch-Null : das Ergebnis ist `unvollstaendig`, wird
-//     NICHT gemerkt, und die nächste Öffnung fragt die gezielte Tür neu ;
+//  ④ kein stilles Falsch-Null : die Lesung LÄUFT auf `archivNichtGelesen`,
+//     die Marke merkt nichts davon und kommt zurück, sobald die Tür antwortet ;
 //  ⑤ Erfahrung (dieselbe Tür) : null Volllesungen unter verlauf:kv=aus ;
+//  ⑧ DELTA R66 B1 : die Marke ZEIGT eine nicht gelesene Archiv-Hälfte
+//     (« ✎ ? », Grund im title) — nie still leer ; sonst Text wie vorher ;
+//  ⑨ DELTA R66 B2 : verlauf:kv≠aus, Volllesung unvollständig, 1 + 5
+//     Öffnungen : Aufrufe und Bytes wie auf der Basis (4 Volllesungen) ;
+//  ⑩ eine gefallene Tür wird 60 s nicht neu gefragt (Timeout-Kosten).
 //  ⑥ Historie aufklappen (VerlaufView, Klick) : das Archiv bleibt
 //     erreichbar, bei Bedarf gelesen ;
 //  ⑦ Durchführung : keine ihrer Komponenten/Repositories liest das Archiv.
@@ -50,7 +55,7 @@ const EVENTLOG_KEY = "state:eventlog";
 const ARCHIV_KEY = "state:eventlog_archiv";
 const ARCHIV_TAG = "state:eventlog_archiv_tag_";
 
-let alterWindow, alterLocal, daten, aufrufe, porteKaputt;
+let alterWindow, alterLocal, daten, aufrufe, porteKaputt, praefixAbgeschnitten;
 const serveur = (key, wert) => daten.set(key, { value: JSON.stringify(wert), version: 3 });
 const trier = (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
 const tagPlus = (n) => new Date(Date.UTC(2026, 0, 1) + n * 86400000).toISOString().slice(0, 10);
@@ -67,7 +72,7 @@ const bytes = (art) => aufrufe.filter((a) => !art || art(a)).reduce((s, a) => s 
 
 beforeEach(() => {
   alterWindow = globalThis.window; alterLocal = globalThis.localStorage;
-  daten = new Map(); aufrufe = []; porteKaputt = false;
+  daten = new Map(); aufrufe = []; porteKaputt = false; praefixAbgeschnitten = false;
   Object.assign(zustand, { tabelle: [], tabellenLesungen: [] });
   const lokal = new Map();
   globalThis.localStorage = {
@@ -84,11 +89,12 @@ beforeEach(() => {
     PRAEFIX_MAX: 20000,
     async get(key) { const r = daten.get(key); aufrufe.push({ art: "get", key, bytes: r ? r.value.length : 0 }); return r ? { value: r.value, version: r.version, da: true } : null; },
     async set(key, value) { daten.set(key, { value, version: 4 }); return { version: 4 }; },
-    async getPraefix(p) { return { zeilen: servir("praefix", p, [...daten.entries()].filter(([k]) => k.startsWith(p)).sort(trier)), abgeschnitten: false }; },
+    async getPraefix(p) { return { zeilen: servir("praefix", p, [...daten.entries()].filter(([k]) => k.startsWith(p)).sort(trier)), abgeschnitten: praefixAbgeschnitten }; },
     async getBereich(p, von, bis) { return { zeilen: servir("bereich", p, [...daten.entries()].filter(([k]) => k.startsWith(p) && k >= p + von && k <= p + bis + "￿").sort(trier)), abgeschnitten: false }; },
     // Die gezielte Tür (app_state_praefix_marken) : ein Sur-Ensemble der Tranchen, die einen Jeton tragen.
     async getPraefixMit(p, jetons) {
-      if (porteKaputt) throw Object.assign(new Error("canceling statement due to statement timeout"), { code: "57014", status: 500 });
+      aufrufe.push({ art: "tuer", key: p, bytes: 0 });
+    if (porteKaputt) throw Object.assign(new Error("canceling statement due to statement timeout"), { code: "57014", status: 500 });
       const re = new RegExp(jetons.join("|"));
       return { zeilen: servir("marken", p, [...daten.entries()].filter(([k, r]) => k.startsWith(p) && re.test(r.value)).sort(trier)), abgeschnitten: false };
     },
@@ -161,16 +167,18 @@ describe("r363.8 ARCHIV-LAZY · Öffnen des Plans (Korrektur-Marke) unter verlau
     expect(treffer.map((r) => r.id)).toEqual(["k-arch"]);
   });
 
-  it("④ kein stilles Falsch-Null : `unvollstaendig`, nicht gemerkt, die nächste Öffnung fragt neu", async () => {
+  it("④ kein stilles Falsch-Null : Lesung läuft auf archivNichtGelesen, nichts gemerkt, die Marke kehrt zurück", async () => {
     saat(); porteKaputt = true;
     const { verlauf, marke } = await frisch(KV_AUS);
-    const arch = await verlauf.richtigstellungsArchivGezielt(verlauf.verlaufListe());
-    expect(arch.unvollstaendig, "eine gefallene Lesung sagt es").toBe(true);
+    await expect(verlauf.richtigstellungsArchivGezielt(verlauf.verlaufListe())).rejects.toMatchObject({ archivNichtGelesen: true });
+    verlauf._torPauseFuerBank();
     const leer = await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 });
     expect(leer).toEqual([]);
-    porteKaputt = false; aufrufe = [];
+    expect(leer.archivFehlt, "die leere Liste sagt, dass das Archiv fehlt").toBe(true);
+    porteKaputt = false; verlauf._torPauseFuerBank(); aufrufe = [];
     const danach = await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 });
     expect(danach.map((r) => r.id), "die Marke kommt zurück, sobald die Tür antwortet").toEqual(["k-arch"]);
+    expect(danach.archivFehlt).toBeUndefined();
     expect(aufrufe.some((a) => a.art === "marken")).toBe(true);
     expect(archivVoll()).toEqual([]);
   });
@@ -179,9 +187,9 @@ describe("r363.8 ARCHIV-LAZY · Öffnen des Plans (Korrektur-Marke) unter verlau
     saat(); porteKaputt = true;
     const { verlauf } = await frisch(KV_AUS);
     aufrufe = [];
-    const r = await verlauf.verlaufArchivGezielt({ aktionen: ["material_verbrauch_erfasst"], ids: ["e-0000003"] });
+    await expect(verlauf.verlaufArchivGezielt({ aktionen: ["material_verbrauch_erfasst"], ids: ["e-0000003"] }))
+      .rejects.toMatchObject({ archivNichtGelesen: true });
     expect(archivVoll()).toEqual([]);
-    expect(r.unvollstaendig).toBe(true);
   });
 
   it("⑤b Erfahrung-Karte : gefallene Archiv-Lesung = « nicht gelesen » (null), keine stille Statistik ; Tür gesund = Liste", async () => {
@@ -198,6 +206,47 @@ describe("r363.8 ARCHIV-LAZY · Öffnen des Plans (Korrektur-Marke) unter verlau
     const ok = await erfahrungsQuellenLesen();
     expect(Array.isArray(ok.verlauf)).toBe(true);
     expect(archivVoll()).toEqual([]);
+  });
+
+  it("⑧ B1 : die Marke ZEIGT eine nicht gelesene Archiv-Hälfte, sonst Text wie vorher", async () => {
+    saat(); porteKaputt = true;
+    const { marke } = await frisch(KV_AUS);
+    const leer = await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 });   // Ziel nur im Archiv
+    const a = marke.markeAnzeige(leer);
+    expect(a, "nie still leer (n°160)").not.toBeNull();
+    expect(a.text).toBe("✎ ?");
+    expect(a.titel).toContain("konnten nicht geprüft werden");
+    expect(a.label).toBe("Korrekturen nicht vollständig geprüft");
+    const vive = await marke.markenHolen({ weekTag: "2025-W49", bi: 1, tag: 2 });   // lebende Korrektur, Ziel in der alten Clef
+    const b = marke.markeAnzeige(vive);
+    expect(b.text).toBe("✎ ?");
+    expect(marke.markeAnzeige([]), "ohne Treffer und mit gelesenem Archiv : nichts, wie vorher").toBeNull();
+    const t = [{ id: "k1", grund: "falsch erfasst", akteur: "Testperson GF", ts: "2026-10-01T08:00:00.000Z", vorher: "x", nachher: "y" }];
+    const c = marke.markeAnzeige(t);
+    expect(c.text, "der Text der Marke bleibt « ✎ n »").toBe("✎ 1");
+    expect(c.titel.split("\n")[0]).toBe("Korrektur einer früheren Eintragung");
+    expect(c.titel).not.toContain("nicht geprüft");
+  });
+
+  it("⑨ B2 : verlauf:kv≠aus, Volllesung unvollständig, 1 + 5 Öffnungen : Aufrufe/Bytes wie Basis (4 Volllesungen)", async () => {
+    saat(); porteKaputt = true; praefixAbgeschnitten = true;
+    const { marke } = await frisch(KV_AN);
+    aufrufe = [];
+    for (let i = 0; i < 6; i++) await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 });
+    expect(archivVoll().length, JSON.stringify(archivVoll().map((x) => x.art + " " + x.key))).toBe(4);
+    expect(aufrufe.filter((x) => x.art === "tuer").length).toBe(2);
+    expect(bytes()).toBe(288096);
+  });
+
+  it("⑩ eine gefallene Tür wird 60 s nicht neu gefragt", async () => {
+    saat(); porteKaputt = true;
+    const { verlauf, marke } = await frisch(KV_AUS);
+    aufrufe = [];
+    for (let i = 0; i < 6; i++) expect((await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 })).archivFehlt).toBe(true);
+    expect(aufrufe.filter((x) => x.art === "tuer").length, "eine Tür-Anfrage für sechs Öffnungen").toBe(1);
+    expect(archivVoll()).toEqual([]);
+    verlauf._torPauseFuerBank(); porteKaputt = false;
+    expect((await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 })).map((r) => r.id)).toEqual(["k-arch"]);
   });
 
   it("⑥ Historie aufklappen (Klick) : das Archiv bleibt erreichbar, erst dann gelesen", async () => {

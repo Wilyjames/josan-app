@@ -67,7 +67,7 @@ export async function erfahrungsQuellenLesen({ mitLn = false } = {}) {
   catch (e) { console.warn("[erfahrung] Lehren nicht gelesen", e); }
   try {
     const [vive, archiv] = await Promise.all([verlaufListe(), verlaufArchivGezielt(archivBedarf(lehren))]);   // W2 P16 : l'archive CIBLÉE (voir `archivBedarf`)
-    verlauf = archiv && archiv.unvollstaendig && !nurListe(archiv).length ? null : [...nurListe(vive), ...nurListe(archiv)];   // r363.8 ARCHIV-LAZY : archive tombée sans rien rendre (verlauf:kv=aus, pas de relecture entière) → « nicht gelesen », jamais une statistique muette sur la seule fenêtre vive
+    verlauf = [...nurListe(vive), ...nurListe(archiv)];
   } catch (e) { console.warn("[erfahrung] Verlauf nicht gelesen", e); }
   if (mitLn) {
     try {
