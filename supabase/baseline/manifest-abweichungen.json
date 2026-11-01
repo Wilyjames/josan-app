@@ -3172,6 +3172,13 @@
     "20261101571000": [
       "funktion:verlauf_nutzung(p_rolle text, p_von timestamp with time zone, p_ohne_ids text[])",
       "koerper:verlauf_nutzung(p_rolle text, p_von timestamp with time zone, p_ohne_ids text[])"
+    ],
+    "20261101568000": [
+      "funktion:c15_e16_dokp_beteiligt(p_key text)",
+      "funktion:dokument_version_archivieren(p_key text, p_id text, p_version bigint)",
+      "koerper:app_state_ma_lese_urteil(p_key text)",
+      "koerper:c15_e16_dokp_beteiligt(p_key text)",
+      "koerper:dokument_version_archivieren(p_key text, p_id text, p_version bigint)"
     ]
   }
 }

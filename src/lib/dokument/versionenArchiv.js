@@ -231,6 +231,23 @@ export async function archivKette(wurzel, { demo = false, rpc = null } = {}) {
   } catch { return []; }
 }
 
+/** r3638 · 01.11.2026 — UNE PORTE EN PANNE NE SE TAIT PLUS. Mesuré en
+ *  Staging (Deploy, 01:35Z) : « An den Sakra senden » (lnb) → la porte
+ *  `dokument_version_archivieren` rendait 403 42501 « permission denied for
+ *  table dokumente_versionen », et rien ne le disait. Les réponses de la porte
+ *  (`ok`, `gehalten`, `kollision`, `schalter_aus` …) restent des réponses ; une
+ *  porte qui JETTE (`grund: "porte"`) devient une trace nommée au Verlauf du
+ *  document. Rend les détails de cette trace, ou `null` quand il n'y a rien à
+ *  dire. Le geste, lui, reste bon : la version neuve est déjà rangée. */
+export function archivFehlerSpur(r, alt = null) {
+  if (!r || typeof r !== "object" || r.ok || r.grund !== "porte") return null;
+  const d = alt && typeof alt === "object" ? alt : {};
+  return {
+    wurzel: d.wurzel || d.id || null, version: d.version == null ? null : d.version,
+    fehler: String(r.fehler || "unbekannt").slice(0, 300),
+  };
+}
+
 /** UNE version dépassée s'en va, par la porte serveur — qui juge elle-même.
  *  Rend `{ ok, grund? }` et ne jette pas : un départ qui n'a pas lieu n'est
  *  pas une erreur du geste qui l'a déclenché. Le geste (la version NEUVE) est
