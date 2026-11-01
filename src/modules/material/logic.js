@@ -2050,13 +2050,16 @@ export function ueberfaelligGrundLabel(grund) {
  *  `ueberfaellig` = l'union. `einsatzVorbei` reste nommé à part : les DEUX
  *  producteurs de relance (Vorschlag `rueckgabe_faellig`, notification
  *  « bitte zurückbringen ») continuent de le lire seul — voir leur commentaire. */
+// r3638 TEMPO-MAT : `offeneRueckgaben` liest den Plan einmal (baustelleEnden) und die Bewegungen
+// einmal (bewegungenJeArtikel), nicht je (Artikel × Baustelle) ; die Ausgaben eines Artikels
+// einmal, je Baustelle nur noch diese. Eine Lücke (null) in der Liste wirft wie bisher.
 export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
-  const out = []; const endeVon = baustelleEnden(weeks), teilVon = bewegungenJeArtikel(bewegungen); let luecke;   // r3638 TEMPO-MAT : der Plan einmal, nicht je (Artikel × Baustelle) ; die Bewegungen einmal, nicht je Artikel
+  const out = []; const endeVon = baustelleEnden(weeks), teilVon = bewegungenJeArtikel(bewegungen); let luecke;   // r3638 TEMPO-MAT
   for (const a of inventar || []) {
     const st = artikelStand(a, teilVon(a && a.id)); let eigene = null;
     for (const [baustelle, menge] of Object.entries(st.jeBaustelle)) {
       if (luecke === undefined) luecke = (bewegungen || []).some((b) => !b);
-      if (!eigene) eigene = (luecke ? (bewegungen || []) : teilVon(a.id)).filter((b) => b.artikelId === a.id && b.typ === "ausgabe");   // r3638 TEMPO-MAT : die Ausgaben des Artikels einmal, je Baustelle nur noch diese (eine Lücke in der Liste wirft wie bisher)
+      if (!eigene) eigene = (luecke ? (bewegungen || []) : teilVon(a.id)).filter((b) => b.artikelId === a.id && b.typ === "ausgabe");
       // BUGS-947 · S175-4 — SEULE UNE AUSGABE DATE UNE SORTIE.
       // Le filtre n'ecartait que `rueckgabe` : un `verlust` et un `schaden`
       // entraient dans `seitFuerMenge` comme des sorties et consommaient le

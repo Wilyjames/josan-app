@@ -115,8 +115,8 @@ function leinwandBreite(schrift, cs, text) {
   let b = LEINWAND.measureText(text).width;
   if (!(b >= 0)) return null;
   b += (parseFloat(abstand) || 0) * [...text].length;   // letter-spacing : nach jedem Zeichen, wie im <span>
-  if (BREITEN.size >= 2000) BREITEN.clear();
-  BREITEN.set(k, b);
+  const schriftenDa = typeof document === "undefined" || !document.fonts || document.fonts.status !== "loading";   // R71 : erst puffern, wenn die Webschriften geladen sind (vorher misst die Ersatzschrift)
+  if (schriftenDa) { if (BREITEN.size >= 2000) BREITEN.clear(); BREITEN.set(k, b); }
   return b;
 }
 
