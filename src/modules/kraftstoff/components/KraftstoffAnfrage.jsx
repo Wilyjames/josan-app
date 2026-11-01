@@ -13,7 +13,7 @@ import { DAYS, dateLabel } from "../../../lib/dates.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { stufeFehler } from "../stufeFehler.js";
 import { treffpunktVorschlag, zielBeiSchichtwahl, treffpunktAdresse, treffpunktZiel, ZIEL_QUELLE,
-  treffpunktOrt, treffpunktZielAufloesen, zielNachAufloesung } from "../treffpunkt.js";
+  treffpunktOrt, treffpunktZielAufloesen, zielNachAufloesung, zielBehaltenVorschlag } from "../treffpunkt.js";
 import { treffpunktRoute } from "../../../lib/treffpunkt.js";
 import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
 import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig } from "../logic.js";
@@ -68,6 +68,8 @@ const LEERER_ENTWURF = {
   startAdresse: "", zielAdresse: "", umwege: [],
   // r363.8 (01.11.) : woher die Ziel-Adresse kommt — treffpunkt | baustelle | manuell.
   zielQuelle: null,
+  // Folge-Delta B : die Eingabe des MA ist beim letzten Schichtwechsel geblieben.
+  zielBehalten: false,
   fahrzeugTyp: "auto", fahrzeugId: null, hinRueck: true, privatFahrzeug: "",
   // Wortlaut 19.07 : « ma demande est pour combien de Baustellen ». Le MA peut
   // indiquer que cette fahrt/Tankfüllung a servi à PLUSIEURS chantiers.
@@ -148,6 +150,25 @@ export function ZielQuelleMarke({ quelle, tpRoh = "", lauf = null }) {
   return (
     <div className="hint" data-anker="kraftstoff.treffpunkt-keine-adresse">
       {tt("Treffpunkt im Wochenplan")}: „{text}“ — {tt("keine Adresse erkannt, Ziel bleibt die Baustelle.")}
+    </div>);
+}
+
+// Folge-Delta B (Koordinator 01.11., ENTSCHIEDEN : Hinweis statt Rueckfrage) :
+// die eigene Eingabe des MA blieb beim Schichtwechsel stehen. Das Ecran sagt
+// es und bietet die Adresse der neuen Schicht an — ueberschrieben wird nichts.
+export function ZielBehaltenHinweis({ entwurf, schicht, onUebernehmen }) {
+  const v = zielBehaltenVorschlag(entwurf, schicht);
+  if (!v) return null;
+  return (
+    <div className="hint" data-anker="kraftstoff.ziel-aus-eingabe">
+      ✎ {tt("Ziel stammt aus deiner Eingabe, nicht aus der neuen Schicht.")}
+      <div>
+        <button type="button" className="linkbtn" data-anker="kraftstoff.ziel-schicht-uebernehmen"
+          style={{ textAlign: "left" }} onClick={() => onUebernehmen(v)}>
+          ↩ {v.zielQuelle === ZIEL_QUELLE.treffpunkt ? tt("Treffpunkt der Schicht übernehmen")
+            : tt("Adresse der Baustelle übernehmen")}: {v.zielAdresse}
+        </button>
+      </div>
     </div>);
 }
 
@@ -467,7 +488,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       besonderheit: false, besonderheitGrund: "", motiv: null,
       // r363.8 (Inhaber 01.11.) : Ziel = Treffpunkt DIESER Schicht, wenn er eine
       // Adresse ist ; ein selbst geaendertes Ziel bleibt (treffpunkt.js).
-      schichtId: s.schichtId, ...ziel,
+      schichtId: s.schichtId, ...ziel, zielBehalten: ziel.zielQuelle === ZIEL_QUELLE.manuell,
       schichtInfo: { baustelle: s.baustelle, uhrzeit: s.uhrzeit, tagLabel: DAYS[s.tag], datum: dateLabel(s.datum) },
       baustellen: [],
     });
@@ -839,6 +860,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             <ZielQuelleMarke quelle={entwurf.zielQuelle}
               tpRoh={(schichten.find((x) => x.schichtId === entwurf.schichtId) || {}).tp || ""}
               lauf={tpLauf && tpLauf.schichtId === entwurf.schichtId ? tpLauf : null} />
+          )}
+          {!entwurf.besonderheit && entwurf.schichtId && (
+            <ZielBehaltenHinweis entwurf={entwurf}
+              schicht={schichten.find((x) => x.schichtId === entwurf.schichtId) || null}
+              onUebernehmen={(v) => patch({ ...v, zielBehalten: false })} />
           )}
           <div className="hint">{tt("Vorausgefüllt aus dem Treffpunkt der Schicht (Wochenplan), sonst aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht (n°76), sonst kann die Anfrage nicht gesendet werden.")}</div>
         </div>

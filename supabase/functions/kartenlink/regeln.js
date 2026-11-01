@@ -17,6 +17,9 @@
 export const MAX_SPRUENGE = 5;
 export const ZEIT_MS = 4000;
 export const MAX_LAENGE = 300;
+/** Folge-Delta C : die Anfrage selbst ist klein — `{ "url": "…" }` mit hoechstens
+ *  MAX_LAENGE Zeichen. Alles darueber wird nicht gelesen (413). */
+export const MAX_ANFRAGE = 1024;
 
 const START_HOSTS = new Set(["maps.app.goo.gl", "goo.gl"]);
 const SPRUNG_HOST_RE = /^(maps\.app\.goo\.gl|goo\.gl|(www\.|maps\.)?google\.(com|de)|consent\.google\.(com|de))$/i;
@@ -95,4 +98,15 @@ export async function kurzLinkAufloesen(url, { fetchFn = fetch, zeitMs = ZEIT_MS
   } finally {
     clearTimeout(uhr);
   }
+}
+
+/** Folge-Delta C : der Koerper der Anfrage, mit Groessengrenze, ohne Ausnahme.
+ *  Rend `{ url }` oder `{ url: null, grund: "zu_gross" | "unlesbar" }`. */
+export function anfrageUrlLesen(roh) {
+  const t = typeof roh === "string" ? roh : "";
+  if (t.length > MAX_ANFRAGE) return { url: null, grund: "zu_gross" };
+  let j;
+  try { j = JSON.parse(t); } catch { return { url: null, grund: "unlesbar" }; }
+  const url = j && typeof j.url === "string" ? j.url.trim() : "";
+  return url ? { url } : { url: null, grund: "unlesbar" };
 }
