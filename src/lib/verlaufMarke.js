@@ -40,7 +40,7 @@
 //     Lesung (die jetzt dank `refAusText` die Marke ebenfalls findet).
 // ============================================================
 import { verlaufListe as verlaufListeVoll, verlaufListeKv } from "./verlauf.js";
-import { verlaufModus, verlaufNurEinfuegen, vereinigen, tabelleRichtigstellungen, aufTabellenEintrag } from "./verlaufTabelle.js";
+import { verlaufModus, verlaufNurEinfuegen, vereinigen, tabelleRichtigstellungen, tabelleZuRefs, aufTabellenEintrag } from "./verlaufTabelle.js";
 import { readFromKarte } from "../data/backendFlag.js";
 
 export { aufTabellenEintrag };
@@ -67,4 +67,35 @@ export async function verlaufFuerMarke(voll = verlaufListeVoll) {
     console.warn("[marke] verlauf_richtigstellungen nicht lesbar — volle Lesung wie bisher", e);
     return voll();
   }
+}
+
+// r3638 Folge 2) · DIE LAGE-BILANZ LIEST GEZIELT. `bilanzFuer` (lib/smart/bilanz.js)
+//   braucht aus dem Verlauf nur die Gesten zu verschwundenen Entscheidungen :
+//   ref === id oder ref.entscheidung === id, id aus den Momentaufnahmen (`vorher`).
+//   In 'tables' und 'dual' + insert seul liest die Tür verlauf_zu_refs genau diese
+//   Zeilen (statt 7–8 Seiten verlauf_seite) ; im dual dazu der eingefrorene KV.
+//   KV-Modus, dual mit kv = an, Schalter read_from.verlauf_marke = "aus",
+//   mehr als 2000 Bezüge oder eine fehlende/fallende Tür : volle Lesung wie bisher.
+export function bilanzBezuege(wochen) {
+  const ids = new Set();
+  for (const w of Array.isArray(wochen) ? wochen : []) {
+    for (const e of Array.isArray(w && w.vorher) ? w.vorher : []) {
+      const id = String(e && e.id != null ? e.id : "").trim();
+      if (id) ids.add(id);
+    }
+  }
+  return [...ids].sort();
+}
+export async function verlaufFuerBilanz(wochen, voll = verlaufListeVoll) {
+  if (schalterAus()) return voll();
+  const modus = verlaufModus();
+  const dualEinfuegen = modus === "dual" && verlaufNurEinfuegen();
+  if (modus !== "tables" && !dualEinfuegen) return voll();
+  const refs = bilanzBezuege(wochen);
+  if (refs.length > 2000) return voll();
+  try {
+    const tab = refs.length ? await tabelleZuRefs(refs) : [];
+    if (modus === "tables") return tab;
+    return vereinigen(await verlaufListeKv(), tab);
+  } catch (e) { console.warn("[bilanz] verlauf_zu_refs nicht lesbar — volle Lesung wie bisher", e); return voll(); }
 }

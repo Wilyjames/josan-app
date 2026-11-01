@@ -9,7 +9,11 @@
 //   ③ ohne Anmeldung 42501 ; leere Aktion → keine Zeile ;
 //   ④ STABLE SECURITY DEFINER, EXECUTE nur authenticated/service_role,
 //     role_permissions unverändert, verlauf_seite unverändert.
-//  ROT OHNE DIE MIGRATION (TEMPO_OHNE=1). ERFUNDENE DATEN.
+//   ⑤ (Folge 2, Migration 20261101573000) verlauf_zu_refs : je Rolle genau die
+//     Zeilen aller Seiten von verlauf_seite mit btrim(ref) ∈ p_refs oder
+//     "entscheidung" ∈ p_refs ; > 2000 Bezüge 22023 ; leer → keine Zeile ; 42501 ;
+//     STABLE SECURITY DEFINER, EXECUTE nur authenticated/service_role.
+//  ROT OHNE DIE MIGRATIONEN (TEMPO_OHNE=1). ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import process from "node:process";
@@ -18,6 +22,7 @@ import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 
 const MIGRATION = "20261101572000_r3638_verlauf_richtigstellungen.sql";
+const MIGRATION2 = "20261101573000_r3638_verlauf_zu_refs.sql";
 const OHNE = process.env.TEMPO_OHNE === "1";
 const R = "eintrag_richtiggestellt";
 const ROLLEN = ROLLEN_16.map(([r]) => r);
@@ -42,11 +47,11 @@ const seiteKoerper = async () => (await q("select md5(prosrc) m from pg_proc whe
 const flach = (rows) => rows.map((r) => JSON.stringify(r));
 
 /** Alle Seiten von verlauf_seite (ohne Fenster), gefiltert auf Richtigstellungen und Ziele. */
-async function perSeiten(ziele) {
+async function perSeiten(ziele, passt = (r) => r.aktion === R || ziele.has(r.id)) {
   const aus = []; let vorAm = null; let vorId = null; let n = 0;
   for (;;) {
     const z = await q("select * from public.verlauf_seite(p_vor_am => $1, p_vor_id => $2, p_limit => 500)", [vorAm, vorId]);
-    for (const r of z) { n++; if (r.aktion === R || ziele.has(r.id)) aus.push(r); }
+    for (const r of z) { n++; if (passt(r)) aus.push(r); }
     if (z.length < 500) return { aus, n };
     vorAm = z[z.length - 1].ts; vorId = z[z.length - 1].server_id;
   }
@@ -54,7 +59,7 @@ async function perSeiten(ziele) {
 let ZIELE;
 let rpVorher, seiteVorher;
 beforeAll(async () => {
-  db = await r32Base(OHNE ? { ohne: [MIGRATION] } : undefined);
+  db = await r32Base(OHNE ? { ohne: [MIGRATION, MIGRATION2] } : undefined);
   seiteVorher = await seiteKoerper();
   for (const [i, r] of ROLLEN.entries()) {
     const ma = r === "mitarbeiter";
@@ -83,6 +88,16 @@ beforeAll(async () => {
     const r = ROLLEN[(k * 3) % 16];
     await ins([new Date(Date.now() - (k % 5) * 3600000).toISOString(), "plan", R, uid(ROLLEN.indexOf(r)), `Test ${r}`, r, ref, null, null,
       JSON.stringify({ id: "rq-" + k, details: { wer: "Bank Chefin" } }), k % 13 === 0 ? "andere" : "verlauf"]);
+  }
+  // Gesten zu Entscheidungen (Lage-Bilanz) : ref = id, mit Leerzeichen, ref.entscheidung als jsonb-Text, mit Beträgen, fremde Quelle.
+  const GESTEN = [["urlaub:1", "dossier_entschieden"], [" lohn:8 ", "dossier_entschieden"], ['{"entscheidung": "plan:9", "x": 1}', "dossier_aufgeschoben"],
+    ["kond:1", "buero_kondition"], ["urlaub:1", "dossier_loesung_bestaetigt"], ["plan:4", "dossier_entschieden"], ["{\"weekTag\": \"plan:4\"}", "status"]];
+  for (const [k, [ref, aktion]] of GESTEN.entries()) {
+    for (let j = 0; j < 16; j++) {
+      const r = ROLLEN[(k + j) % 16];
+      await ins([new Date(Date.now() - (k * 16 + j) * 3 * 3600000).toISOString(), DOM[(k + j) % DOM.length], aktion, uid(ROLLEN.indexOf(r)), `Test ${r}`, r, ref,
+        "1 234,00 €", "1 500,00 €", JSON.stringify({ id: `gq-${k}-${j}`, details: { wer: j % 3 === 0 ? `${r}.tempo2` : "Bank Person", betrag: 99 } }), j === 7 ? "andere" : "verlauf"]);
+    }
   }
   ZIELE = new Set((await q(`select substring(ref_text from '"korrigiert"\\s*:\\s*"([^"\\\\]*)"') z from public.event_log where quelle_key = 'verlauf' and aktion = $1`, [R])).map((x) => x.z).filter(Boolean));
   rpVorher = await rp();
@@ -139,4 +154,38 @@ describe("r3638 TEMPO Folge · verlauf_richtigstellungen", () => {
     expect(await rp()).toBe(rpVorher);
     expect(await seiteKoerper()).toBe(seiteVorher);
   }, 120000);
+
+  it("⑤ verlauf_zu_refs : je Rolle genau die gefilterten Zeilen aller Seiten von verlauf_seite ; Grenzen ; Rechte", async () => {
+    const REFS = ["urlaub:1", "lohn:8", "plan:9", "kond:1", "plan:4", "gibt-es-nicht"];
+    const passt = (r) => r.ref != null && (REFS.includes(String(r.ref).trim())
+      || (String(r.ref).startsWith("{") && REFS.includes((/"entscheidung"\s*:\s*"([^"\\]*)"/.exec(r.ref) || [])[1])));
+    const rot = []; const jeRolle = new Set(); let summe = 0;
+    for (const r of ROLLEN) {
+      const f = await fehler(() => als(r, async () => {
+        const { aus: soll } = await perSeiten(null, passt);
+        const ist = await q("select * from public.verlauf_zu_refs($1::text[])", [REFS]);
+        jeRolle.add(ist.length); summe += ist.length;
+        if (JSON.stringify(flach(ist)) !== JSON.stringify(flach(soll))) rot.push(`${r}: ist ${ist.length} soll ${soll.length}`);
+      }));
+      if (f) rot.push(`${r}: ${f}`);
+    }
+    expect(rot, "Abweichungen").toEqual([]);
+    expect(summe).toBeGreaterThan(50);
+    expect(jeRolle.size, "die Leseregel greift").toBeGreaterThan(1);
+    const adm = await als("administrator", () => q("select ref, aktion from public.verlauf_zu_refs($1::text[])", [REFS]));
+    expect(adm.some((x) => x.ref === " lohn:8 ") && adm.some((x) => x.ref.includes("entscheidung")), "Leerzeichen und ref.entscheidung").toBe(true);
+    expect(adm.some((x) => x.aktion === "status"), "weekTag ist kein Bezug").toBe(false);
+    expect(await als("administrator", () => q("select * from public.verlauf_zu_refs('{}'::text[])"))).toEqual([]);
+    expect(await fehler(() => als("lohn", () => q("select * from public.verlauf_zu_refs($1::text[])", [Array.from({ length: 2001 }, (_, i) => "x" + i)])))).toBe("22023");
+    await db.exec("set role authenticated");
+    try { expect(await fehler(() => q("select * from public.verlauf_zu_refs(array['a'])"))).toBe("42501"); } finally { await db.exec("reset role"); }
+    const sig = "public.verlauf_zu_refs(text[], integer)";
+    const f = (await q(`select p.prosecdef, p.provolatile, p.proconfig c from pg_proc p where p.oid = '${sig}'::regprocedure`))[0];
+    expect([f.prosecdef, f.provolatile]).toEqual([true, "s"]);
+    expect(String(f.c)).toMatch(/search_path=public, pg_temp/);
+    const recht = async (rolle) => (await q(`select has_function_privilege('${rolle}', '${sig}', 'execute') x`))[0].x;
+    expect([await recht("authenticated"), await recht("service_role"), await recht("anon")]).toEqual([true, true, false]);
+    expect(await rp()).toBe(rpVorher);
+    expect(await seiteKoerper()).toBe(seiteVorher);
+  }, 300000);
 });

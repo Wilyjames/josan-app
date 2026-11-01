@@ -107,6 +107,14 @@ export async function tabelleRichtigstellungen(ziele = []) {
   return (Array.isArray(data) ? data : []).map(eintragAusZeile);
 }
 
+/** r3638 Folge · Lage-Bilanz : die Zeilen zu genau diesen Bezügen (ref oder ref.entscheidung), Leseregel wie verlauf_seite. */
+export async function tabelleZuRefs(refs = []) {
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("verlauf_zu_refs", { p_refs: refs });
+  if (error) throw Object.assign(new Error("verlauf_zu_refs : " + (error.message || error.code)), { cause: error });
+  return (Array.isArray(data) ? data : []).map(eintragAusZeile);
+}
+
 /** Écrit des entrées dans la table. Lève sur refus : l'appelant décide du repli. */
 export async function tabelleAnhaengen(eintraege) {
   const liste = (Array.isArray(eintraege) ? eintraege : [eintraege]).map(zeileAusEintrag);

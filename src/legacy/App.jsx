@@ -40,7 +40,7 @@ import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag,
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
 // procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
 // même source que le board des Bestätigungen (UnbestaetigtBoard l.130).
-import { setVerlaufAkteur, akteurErwarten, logEreignis, verlaufAkteur, akteurPerson, verlaufListe, verlaufScheibenCache, verlaufScheibenVergessen, EVENTLOG_TAG_PRAEFIX } from "../lib/verlauf.js"; import { fotoLader } from "../lib/fotoLader.js"; // 26.10.2026 PERF WP3 : même ligne (App.jsx est cité par numéro de ligne)
+import { setVerlaufAkteur, akteurErwarten, logEreignis, verlaufAkteur, akteurPerson, verlaufListe, verlaufScheibenCache, verlaufScheibenVergessen, EVENTLOG_TAG_PRAEFIX } from "../lib/verlauf.js"; import { fotoLader } from "../lib/fotoLader.js"; import { verlaufFuerBilanz, bilanzBezuege } from "../lib/verlaufMarke.js"; // 26.10.2026 PERF WP3 : même ligne (App.jsx est cité par numéro de ligne)
 import { schichtStatusSpur } from "../lib/planspur.js";
 // 05.09.2026 (nuit) · S18 KONF2 — NOMMER une Baustelle est un acte, et il
 // n'en restait aucune trace (sa suppression en laissait une, son baptême
@@ -4596,7 +4596,7 @@ function Dispo(props){
   // Le bilan : les photos de la file, les décisions nommées (registre de la
   // Koordination, déjà lu par la coque), les reports, le journal.
   const bilanzW=useBilanzWochen({aktiv:bilanzSichtbar});
-  const verlaufBilanzQ=useQuery({queryKey:["eventlog","bilanz"],enabled:bilanzSichtbar,queryFn:()=>verlaufListe()});
+  const bilanzRefs=bilanzBezuege(bilanzW.wochen);const verlaufBilanzQ=useQuery({queryKey:["eventlog","bilanz",bilanzRefs.join("|")],enabled:bilanzSichtbar&&bilanzW.wochen!=null,queryFn:()=>verlaufFuerBilanz(bilanzW.wochen,verlaufListe)}); // r3638 Folge 2) gezielt (verlauf_zu_refs), Rückfall volle Lesung.
   const bilanzAkten=koSchale.gelesen?(koSchale.entscheidungen||[]):null;
   const bilanzFile=useMemo(()=>bilanzSichtbar?entscheidungenAlle({...menueWelt,...(bilanzAkten?{akten:bilanzAkten}:{})}):null,
     [bilanzSichtbar,menueWelt,bilanzAkten]);
