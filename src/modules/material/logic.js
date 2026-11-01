@@ -310,8 +310,8 @@ export function matKategorieIcon(k) {
 /** Aplati le matériel programmé dans la mosaïque en lignes de mouvement,
  *  enrichies (Baustelle, date du jour, statut du jour). Plus récentes d'abord. */
 export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckgaben = [] } = {}) {
-  const jeArtikel = new Map(), zuName = new Map(), staende = new Map();   // r3638 TEMPO-MAT : je Artikel EINMAL die Teilliste (artikelBewegungen) und der Stand ; je (Name, Id) einmal die Zuordnung
-  const bewVon = (m) => { const n = m && m.name, i = m && m.artikelId, k = `${typeof n}:${n}\u0001${typeof i}:${i}`; if (!zuName.has(k)) zuName.set(k, artikelFuerName(n, inventar, i)); const a = zuName.get(k); if (!a || a.id == null) return bewegungen; if (!jeArtikel.has(a.id)) jeArtikel.set(a.id, artikelBewegungen(bewegungen, a.id)); return jeArtikel.get(a.id); };
+  const teilVon = bewegungenJeArtikel(bewegungen), zuName = new Map(), staende = new Map();   // r3638 TEMPO-MAT : je Artikel EINMAL die Teilliste (bewegungenJeArtikel) und der Stand ; je (Name, Id) einmal die Zuordnung
+  const bewVon = (m) => { const n = m && m.name, i = m && m.artikelId, k = `${typeof n}:${n}\u0001${typeof i}:${i}`; if (!zuName.has(k)) zuName.set(k, artikelFuerName(n, inventar, i)); const a = zuName.get(k); if (!a || a.id == null) return bewegungen; return teilVon(a.id); };
   const standVon = (a, bew) => { const s0 = staende.get(a); if (s0 && s0.bew === bew) return s0.st; const st = artikelStand(a, bew); staende.set(a, { bew, st }); return st; };
   const out = []; const statusJe = new Map(); // K4-PERF-MATERIAL 30.10 : materialPlanStatus ne lit de `m` que `name` et `artikelId` — un calcul par (artikelId, nom, Baustelle), pas par ligne (la chaîne était quadratique)
   (weeks || []).forEach((w, wi) => {
@@ -605,8 +605,9 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null, verbrauch 
   // homonymes — le cas courant d'un doublon de catalogue — s'ecrasaient l'un
   // l'autre, et les DEUX lignes affichaient le stand du DERNIER. L'id est
   // unique par construction ; le nom ne l'est pas, et ne l'a jamais ete.
+  const teilVon = bewegungenJeArtikel(bewegungen);   // r3638 TEMPO-MAT : die Bewegungen einmal gelesen, nicht je Artikel
   const stand = Array.isArray(bewegungen)
-    ? Object.fromEntries((inventar || []).map((a) => [String(a.id), artikelStand(a, bewegungen, { verbrauch })]))
+    ? Object.fromEntries((inventar || []).map((a) => [String(a.id), artikelStand(a, teilVon(a.id), { verbrauch })]))
     : null;
   const draussen = stand ? null : mengeDraussen(verlauf);
   return (inventar || [])
@@ -1725,6 +1726,40 @@ export function artikelBewegungen(bewegungen, id) {
   return bewegungen.filter((b) => b && (b.artikelId === id || b.typ === "verbrauch" || bezug.has(b.id)));
 }
 
+/** r3638 TEMPO-MAT — dieselben Teillisten wie `artikelBewegungen(bewegungen, id)`,
+ *  aber die Liste wird EINMAL gelesen (ein Index je Artikel, je Id, und die
+ *  `verbrauch`-Zeilen), nicht einmal je Artikel. Rückgabe : (id) => Teilliste,
+ *  je Id gemerkt (dieselbe Liste bei derselben Id ; niemand in der Kette
+ *  schreibt in sie). Für einen Aufruf gebaut, nicht über ihn hinaus gehalten. */
+export function bewegungenJeArtikel(bewegungen) {
+  if (!Array.isArray(bewegungen)) return () => bewegungen;
+  let eigen = null, verbrauchIdx = null, jeId = null;
+  const indexieren = () => {
+    eigen = new Map(); verbrauchIdx = []; jeId = new Map();
+    bewegungen.forEach((b, i) => {
+      if (!b) return;
+      if (b.typ === "verbrauch") verbrauchIdx.push(i);
+      let l = eigen.get(b.artikelId); if (!l) { l = []; eigen.set(b.artikelId, l); } l.push(i);
+      let k = jeId.get(b.id); if (!k) { k = []; jeId.set(b.id, k); } k.push(i);
+    });
+  };
+  const fertig = new Map();
+  return (id) => {
+    if (id == null || Number.isNaN(id)) return artikelBewegungen(bewegungen, id);
+    if (fertig.has(id)) return fertig.get(id);
+    if (!eigen) indexieren();
+    const nimm = new Set(eigen.get(id) || []);
+    for (const i of eigen.get(id) || []) {
+      const b = bewegungen[i];
+      for (const ref of [b.stornoVon, b.fehlschlagVon, b.annahmeVon]) if (ref) for (const j of jeId.get(ref) || []) nimm.add(j);
+    }
+    for (const i of verbrauchIdx) nimm.add(i);
+    const teil = [...nimm].sort((x, y) => x - y).map((i) => bewegungen[i]);
+    fertig.set(id, teil);
+    return teil;
+  };
+}
+
 /** Automatischer Status einer Einsatzplan-Position. QR-Bewegungen sind die
  * Quelle; `m.status` bleibt nur ein expliziter manueller Override in der UI. */
 export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [], rueckgaben = [], standVon = null) {   // r3638 TEMPO-MAT : `standVon(artikel, bewegungen)` = derselbe artikelStand, vom Aufrufer gemerkt (materialVerlauf)
@@ -2016,11 +2051,12 @@ export function ueberfaelligGrundLabel(grund) {
  *  producteurs de relance (Vorschlag `rueckgabe_faellig`, notification
  *  « bitte zurückbringen ») continuent de le lire seul — voir leur commentaire. */
 export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
-  const out = []; const endeVon = baustelleEnden(weeks);   // r3638 TEMPO-MAT : der Plan einmal, nicht je (Artikel × Baustelle)
+  const out = []; const endeVon = baustelleEnden(weeks), teilVon = bewegungenJeArtikel(bewegungen); let luecke;   // r3638 TEMPO-MAT : der Plan einmal, nicht je (Artikel × Baustelle) ; die Bewegungen einmal, nicht je Artikel
   for (const a of inventar || []) {
-    const st = artikelStand(a, bewegungen); let eigene = null;
+    const st = artikelStand(a, teilVon(a && a.id)); let eigene = null;
     for (const [baustelle, menge] of Object.entries(st.jeBaustelle)) {
-      if (!eigene) eigene = (bewegungen || []).filter((b) => b.artikelId === a.id && b.typ === "ausgabe");   // r3638 TEMPO-MAT : die Ausgaben des Artikels einmal, je Baustelle nur noch diese
+      if (luecke === undefined) luecke = (bewegungen || []).some((b) => !b);
+      if (!eigene) eigene = (luecke ? (bewegungen || []) : teilVon(a.id)).filter((b) => b.artikelId === a.id && b.typ === "ausgabe");   // r3638 TEMPO-MAT : die Ausgaben des Artikels einmal, je Baustelle nur noch diese (eine Lücke in der Liste wirft wie bisher)
       // BUGS-947 · S175-4 — SEULE UNE AUSGABE DATE UNE SORTIE.
       // Le filtre n'ecartait que `rueckgabe` : un `verlust` et un `schaden`
       // entraient dans `seitFuerMenge` comme des sorties et consommaient le
@@ -2859,7 +2895,8 @@ export function materialEngpass(inventar, bewegungen, weeks, { now = new Date(),
     weeks, now, ohneAusgang: keinMaterialAusgang, mengeZahl,
     ende: baustelleEnden(weeks),   // r3638 TEMPO-MAT : dieselbe Antwort, der Plan einmal gelesen
   });
-  const verteilt = lagerVerteilen(positionen, { stand: (art) => artikelStand(art, bewegungen) });
+  const teilVon = bewegungenJeArtikel(bewegungen);   // r3638 TEMPO-MAT : die Bewegungen einmal gelesen, nicht je Artikel
+  const verteilt = lagerVerteilen(positionen, { stand: (art) => artikelStand(art, teilVon(art && art.id)) });
   // `alle` rend chaque position, servie ou non : c'est la matière de l'onglet « Lager-Abgleich ».
   return alle ? verteilt : engpassZeilen(verteilt);
 }
