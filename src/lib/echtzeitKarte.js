@@ -158,11 +158,8 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
 export const ECHTZEIT_OHNE_LESER = [
   "app:uk-bedarf:geo-extern",
   "backup:excel-import:latest",
-  "chat:konv:d9-ws",
   "demo:push",
   "lohn:sammelruecknahme",
-  "state:admin_reset_audit",
-  "state:baustelle_delete_audit",
   "state:dokumentkatalog",
   "state:nachfassen",
   "state:sentinelle"
