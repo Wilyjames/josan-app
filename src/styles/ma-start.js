@@ -483,6 +483,24 @@ export const MA_START_CSS = `
 /* 01.11 KARTE */ .maapp .macontent .mcard .bst-row>.bst-nein{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 /* 01.11 KARTE */ .maapp .macontent .mcard .bst-row>:is(.bst-later,.bst-nein):hover:not(:disabled){border-color:currentColor}
 /* 01.11 KARTE */ .maapp .macontent .mcard .bst-row>:is(.bst-ok,.bst-later,.bst-nein):active:not(:disabled){transform:translateY(1px)}
+/* 01.11 KOMPAKT (Inhaber : « la carte est trop espacée pour rien, ça fait grossier ») */ .maapp .macontent .mcard:is(.mc-zu,.mc-auf){padding:var(--sp-3) var(--sp-3) var(--sp-3) calc(var(--sp-3) + 4px)}
+/* 01.11 KOMPAKT */ .maapp .macontent .mcard .mc-t{margin-bottom:var(--sp-1)}
+/* 01.11 KOMPAKT */ .maapp .macontent .mcard .mc-r{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--sp-2);margin:0}
+/* 01.11 KOMPAKT */ .maapp .macontent .mcard .mc-r .tagfn{flex:0 0 auto;white-space:nowrap}
+/* 01.11 KOMPAKT */ .maapp .macontent .mcard .mc-r .mc-k{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 01.11 KOMPAKT */ .maapp .macontent .mcard .mc-auf-knopf{flex:0 0 auto;min-height:32px;margin-left:auto;padding:0 0 0 var(--sp-2)}
+/* 01.11 KOMPAKT */ .maapp .macontent .mcard .bst{margin-top:var(--sp-2);padding-top:0;border-top:0}
+/* 01.11 KOMPAKT */ .maapp .macontent .mcard .bst-row{margin-top:var(--sp-2)}
+/* 01.11 KOMPAKT */ .maapp .macontent .mcard .bst-row>:is(.bst-pill,.bst-ok,.bst-later,.bst-nein){min-height:44px}
+/* 01.11 KOMPAKT */ .maapp .mcard .bst-band{margin-top:var(--sp-1)}
+/* 01.11 FARBEN (Inhaber : « j'aime le vert, jaune, or, rouge ») */ .maapp .macontent .mcard{--ma-akz:var(--nacht-gold);background:color-mix(in srgb,var(--nacht-gold) 6%,var(--flaeche))}
+/* 01.11 FARBEN */ .maapp .macontent .mcard:has(.bst-pill.gruen){--ma-akz:var(--st-ok);background:color-mix(in srgb,var(--st-ok) 5%,var(--flaeche));border-color:color-mix(in srgb,var(--st-ok) 35%,var(--linie-weich))}
+/* 01.11 FARBEN */ .maapp .macontent .mcard.bst-abgelehnt{--ma-akz:var(--st-gefahr);background:color-mix(in srgb,var(--st-gefahr) 5%,var(--flaeche))}
+/* 01.11 FARBEN */ .maapp .macontent .mcard::before{top:0;bottom:0;width:5px;border-radius:0}
+/* 01.11 FARBEN */ .maapp .mday-date{background:var(--st-gefahr);box-shadow:0 8px 16px -10px var(--st-gefahr)}
+/* 01.11 FARBEN */ .maapp .mday-date b{color:var(--nacht-gold)}
+/* 01.11 FARBEN */ .maapp .mday-date em{color:var(--flaeche)}
+/* 01.11 FARBEN */ .maapp .mday-name{color:var(--st-gefahr);font-weight:var(--fw-stark)}
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;

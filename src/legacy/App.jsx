@@ -20857,7 +20857,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
             dans les deux cas — un nombre codé en dur, contredit par le titre de
             sa propre carte. Elle ne dit plus le nombre : il est déjà écrit deux
             fois au-dessus. Elle dit ce qu'il faut FAIRE. */}
-        {u==="d3"&&<div className="next-psa soft">{tt("Einsatz rückt näher — Anfahrt & Ausrüstung prüfen.")}</div>}</div>);})()}{!next&&<div className="next-card d1" data-anker="ma-plan-keine-naechste">{/* 01.11.2026 · Inhaber « où est le rouge » : ohne kommende Schicht stand oben keine Karte — jetzt die rote Karte, die das sagt */}<div className="next-top"><span className="next-kick">{tt("NÄCHSTE SCHICHT")}</span></div><div className="next-main"><b>{tt("Noch keine neue Schicht geplant")}</b><span>{tt("Sobald die Dispo plant, steht sie hier.")}</span></div></div>}{/* 01.11.2026 · Inhaber « enlève les frei — l'espace intermédiaire où il y a le calendrier » : « Deine Woche » steht nicht mehr auf dem Plan */}{lnZeile}{josanZeile}
+        {u==="d3"&&<div className="next-psa soft">{tt("Einsatz rückt näher — Anfahrt & Ausrüstung prüfen.")}</div>}</div>);})()}{!next&&<div className="next-card d1" data-anker="ma-plan-keine-naechste">{/* 01.11.2026 · Inhaber « où est le rouge » : ohne kommende Schicht stand oben keine Karte — jetzt die rote Karte, die das sagt */}<div className="next-top"><span className="next-kick">{tt("NÄCHSTE SCHICHT")}</span></div><div className="next-main"><b>{tt("Noch keine neue Schicht geplant")}</b><span>{tt("Sobald die Dispo plant, steht sie hier.")}</span></div></div>}{/* 01.11.2026 · Inhaber « enlève les frei — l'espace intermédiaire où il y a le calendrier » : « Deine Woche » steht nicht mehr auf dem Plan */}
     {/* r363.7.2 · MA-PLAN RUHIG (R56 #43 6549778142, Auflage 5) : Wecker, Push und Fahrzeug als EINE Gruppe
         « Erinnerungen & Anfahrt » (maPlanSchirm.jsx MaErinnerungen) — drei schlichte Zeilen mit Strich-Icons,
         alles bleibt antippbar, dieselben Klassen und Wortlaute ; « Freie Tage » als dezente Zeile (MaFreieTage). */}
@@ -20866,7 +20866,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
       fahrzeugStart={me?.start&&eins.some(e=>e.auto)?me.start:null}/>
     {week&&(()=>{const freie=DAYS.map((day,d)=>({day,d,dd:dayDate(week.monday,d)}))
         .filter(x=>!eins.some(e=>e.tag===x.d)&&!isAbsent(abs,name,x.dd));
-      return <MaFreieTage tage={freie.map(x=>({key:x.d,label:tt(DAYS_S[x.d])+" "+(x.dd?dateLabel(x.dd):"")}))}/>;})()}
+      return <MaFreieTage tage={freie.map(x=>({key:x.d,label:tt(DAYS_S[x.d])+" "+(x.dd?dateLabel(x.dd):"")}))}/>;})()}{/* 01.11 Inhaber : « mets Leistungsnachweis fehlt en bas des Freie Tage » */}{lnZeile}{josanZeile}
     {/* « Freie Tage » steht NACH der Gruppe, als eigene leise Zeile (gehört nicht zu den Erinnerungen). */}
     {/* Grund : Foto des Inhabers « surchargé et moche » — drei große Kacheln mit Emoji unter den Hinweiszeilen.
         Nichts entfernt : .ics, Push (mit Sperre der Ansicht), Fahrzeug-Start, freie Tage bleiben, gleiche Bedingungen.
