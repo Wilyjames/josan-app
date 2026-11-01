@@ -31,8 +31,11 @@
 --      den heutigen Weg, die Part des Mitarbeiters). Antwort je Schlüssel :
 --      quelle = 'zeilen' (Wert aus kv_zeilen + Form, Version und Uhr des KV für
 --      den CAS und die Kopf-Prüfung) oder quelle = 'blob' mit grund (aus,
---      nicht_angemeldet, verweigert, fehlt, form, demo) : der Client liest dann
---      wie heute. STABLE : Zeilen, Form und Version aus EINEM Schnappschuss.
+--      nicht_angemeldet, verweigert, fehlt, form, abweichung, demo) : der Client
+--      liest dann wie heute. 'abweichung' : der Abdruck der Zeilen (Teil,
+--      Kennung, Inhalt) ist nicht der der Form (kv_zeilen_abdruck) — eine
+--      fehlende oder abweichende Zeile liest nie einen still unvollständigen
+--      Wert. STABLE : Zeilen, Form und Version aus EINEM Schnappschuss.
 --   ④ kv_zeilen_form_rueckfuellen(p_domaene) / kv_zeilen_lese_paritaet(p_domaene)
 --      — Rückfüllen der Form und Lese-Parität (Zeilen+Form = KV, nur Zähler).
 --      Nur Eigentümer (Deploy).
@@ -51,6 +54,7 @@
 --   drop function if exists public.kv_zeilen_lesen(text[]);
 --   drop function if exists public.kv_zeilen_form_trg();
 --   drop function if exists public.kv_zeilen_form_bauen(text, text, public.kv_zeilen_domaenen);
+--   drop function if exists public.kv_zeilen_abdruck(jsonb);
 --   drop function if exists public.lies_zeile_irgendeins();
 --   drop function if exists public.lies_zeile_an(text);
 --   delete from public.tabellen_klassen where tabelle = 'kv_zeilen_form';
@@ -107,7 +111,25 @@ values ('kv_zeilen_form', 'system',
   null)
 on conflict (tabelle) do nothing;
 
--- Die Form eines KV-Werts nach der Spezifikation der KERN-Domäne (Entitäten wie kv_zeilen_eintraege).
+-- Der Fingerabdruck einer Menge von Zeilen [{t, i, d}] : Teil, Kennung und Inhalt (jsonb kanonisch),
+-- sortiert. Die Lese-Tür vergleicht den Abdruck der Zeilen mit dem der Form : fehlt eine Zeile,
+-- ist eine zu viel oder weicht ein Inhalt ab, liest sie den Blob (grund 'abweichung') — nie ein
+-- still unvollständiger Wert (leere Bildschirme, Falle 24.07).
+create or replace function public.kv_zeilen_abdruck(p_z jsonb)
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select md5(coalesce(string_agg(coalesce(x ->> 't', '') || chr(31) || coalesce(x ->> 'i', '') || chr(31) || (x -> 'd')::text,
+                                 chr(30) order by coalesce(x ->> 't', '') collate "C", coalesce(x ->> 'i', '') collate "C"), ''))
+    from jsonb_array_elements(coalesce(p_z, '[]'::jsonb)) x
+   where x -> 'd' is not null and jsonb_typeof(x -> 'd') <> 'null';
+$$;
+revoke all on function public.kv_zeilen_abdruck(jsonb) from public, anon, authenticated;
+
+-- Die Form eines KV-Werts nach der Spezifikation der KERN-Domäne (Entitäten wie kv_zeilen_eintraege),
+-- mit dem Abdruck der Entitäten (h) und ihrer Zahl (n).
 create or replace function public.kv_zeilen_form_bauen(p_key text, p_value text, p_dom public.kv_zeilen_domaenen)
 returns jsonb
 language sql
@@ -115,9 +137,11 @@ stable
 security definer
 set search_path = public, pg_temp
 as $$
-  select public.kvl_form(p_dom.spec, p_value::jsonb,
-           coalesce((select jsonb_agg(jsonb_build_object('t', e.teil, 'i', e.eintrag_id, 'd', e.daten))
-                       from public.kv_zeilen_eintraege(p_value, p_dom.spec) e), '[]'::jsonb));
+  select public.kvl_form(p_dom.spec, p_value::jsonb, e.z)
+         || jsonb_build_object('h', public.kv_zeilen_abdruck(e.z),
+                               'n', (select count(*) from jsonb_array_elements(e.z) x where jsonb_typeof(x -> 'd') <> 'null'))
+    from (select coalesce((select jsonb_agg(jsonb_build_object('t', t.teil, 'i', t.eintrag_id, 'd', t.daten))
+                             from public.kv_zeilen_eintraege(p_value, p_dom.spec) t), '[]'::jsonb) as z) e;
 $$;
 revoke all on function public.kv_zeilen_form_bauen(text, text, public.kv_zeilen_domaenen) from public, anon, authenticated;
 
@@ -200,6 +224,7 @@ begin
     if f.schluessel is null or f.kv_version is distinct from v_ver then grund := 'form'; return next; continue; end if;
     select coalesce(jsonb_agg(jsonb_build_object('t', z.teil, 'i', z.eintrag_id, 'd', z.daten)), '[]'::jsonb) into v_z
       from public.kv_zeilen z where z.schluessel = k and z.daten is not null;
+    if public.kv_zeilen_abdruck(v_z) is distinct from (f.form ->> 'h') then grund := 'abweichung'; return next; continue; end if;
     value := public.kvl_zusammensetzen(v_dom.spec, v_z, true, f.form)::text;
     version := v_ver; am := v_am; da := true; quelle := 'zeilen'; grund := null;
     return next;
@@ -269,10 +294,11 @@ begin
     begin
       select * into f from public.kv_zeilen_form x where x.schluessel = z.key;
       if f.schluessel is null or f.kv_version is distinct from z.version then v_form := v_form + 1; continue; end if;
-      if f.form ? 'r' then v_r := v_r + 1; end if;
-      if f.form ? 'w' then v_w := v_w + 1; end if;
       select coalesce(jsonb_agg(jsonb_build_object('t', k.teil, 'i', k.eintrag_id, 'd', k.daten)), '[]'::jsonb) into v_zz
         from public.kv_zeilen k where k.schluessel = z.key and k.daten is not null;
+      if public.kv_zeilen_abdruck(v_zz) is distinct from (f.form ->> 'h') then v_abw := v_abw + 1; continue; end if;
+      if f.form ? 'r' then v_r := v_r + 1; end if;
+      if f.form ? 'w' then v_w := v_w + 1; end if;
       v_bk := v_bk + octet_length(z.value);
       v_bz := v_bz + octet_length(public.kvl_zusammensetzen(v_dom.spec, v_zz, true, f.form)::text);
       if public.kvl_zusammensetzen(v_dom.spec, v_zz, true, f.form) = z.value::jsonb then v_gl := v_gl + 1; else v_abw := v_abw + 1; end if;
