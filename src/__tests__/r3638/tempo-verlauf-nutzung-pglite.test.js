@@ -9,7 +9,9 @@
 //   ③ ohne Anmeldung 42501 ; mehr als 20 000 Ids 22023 ; leere Rolle → {} ;
 //   ④ STABLE SECURITY DEFINER, EXECUTE nur authenticated/service_role,
 //     role_permissions unverändert, verlauf_seite unverändert.
-//  ROT OHNE DIE MIGRATION (TEMPO_OHNE=1) : ① ② ③ ④. ERFUNDENE DATEN.
+//   ⑤ (R73 A2) Zeilen, die NUR über die Domänen-Rechte sichtbar sind (fremder
+//     Akteur, fremder Bezug, kein Name in details) : verlauf_nutzung == verlauf_seite.
+//  ROT OHNE DIE MIGRATION (TEMPO_OHNE=1) : ① ② ③ ④ ⑤. ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import process from "node:process";
@@ -21,6 +23,7 @@ const MIGRATION = "20261101571000_r3638_verlauf_nutzung.sql";
 const OHNE = process.env.TEMPO_OHNE === "1";
 const ROLLEN = ROLLEN_16.map(([r]) => r);
 const uid = (i) => `00000000-0000-4000-8000-0000000e7e${String(i).padStart(2, "0")}`;
+const FREMD = "00000000-0000-4000-8000-0000000e7eff";
 const SUB = Object.fromEntries(ROLLEN.map((r, i) => [r, uid(i)]));
 const DOM = ["plan", "durchfuehrung", "zeitbefund", "lohn", "kraftstoff", "notifications", "system", "material", "ln", "antraege", "quartal"];
 
@@ -80,6 +83,16 @@ beforeAll(async () => {
     await db.query(
       `insert into public.event_log (am, typ, domaene, aktion, akteur, akteur_name, rolle, ref_text, payload, demo, quelle_key)
        values ($1, 'tempo.test', $2, 'tempo_test', $3, $4, $5, $6, $7::jsonb, false, $8)`, w);
+  }
+  // R73 A2 : je Domäne 3 Zeilen eines FREMDEN Kontos (nicht unter den 16), Bezug ohne Konto, details ohne Namen.
+  await db.query("insert into auth.users (id, email) values ($1, 'fremd.tempo@test') on conflict do nothing", [FREMD]);
+  for (const [k, dom] of DOM.entries()) {
+    for (let j = 0; j < 3; j++) {
+      await db.query(
+        `insert into public.event_log (am, typ, domaene, aktion, akteur, akteur_name, rolle, ref_text, payload, demo, quelle_key)
+         values ($1, 'tempo.test', $2, 'tempo_test', $3, 'Bank Fremd', 'nur-domaene', 'nur-domaene', $4::jsonb, false, 'verlauf')`,
+        [new Date(Date.now() - (k + j) * 3600000).toISOString(), dom, FREMD, JSON.stringify({ id: `nd-${k}-${j}`, details: { text: "y" } })]);
+    }
   }
   rpVorher = await rp();
 }, 300000);
@@ -141,4 +154,26 @@ describe("r3638 TEMPO · verlauf_nutzung", () => {
     expect(await rp()).toBe(rpVorher);
     expect(await seiteKoerper()).toBe(seiteVorher);
   }, 120000);
+
+  it("⑤ (R73 A2) nur über Domänen-Rechte sichtbar : verlauf_nutzung == verlauf_seite", async () => {
+    // Alle 16 Rollen der Bank lesen den ganzen Verlauf (verlauf.alle_lesen). Damit die Domänen-Regel greift,
+    // nimmt die Bank drei Rollen das Recht NUR in einer Transaktion (ROLLBACK) — role_permissions bleibt (④).
+    const rot = []; const teil = [];
+    for (const r of ["kraftstoff", "materialwirtschaft", "ln_manager"]) {
+      await db.exec("begin");
+      try {
+        await db.query("delete from public.role_permissions where rolle::text = $1 and permission = 'verlauf.alle_lesen'", [ROLLE_ZU_DROLE[r] || r]);
+        await als(r, async () => {
+          const { aus: soll } = await perSeiten(VON, "nur-domaene");
+          const n = Object.values(soll).reduce((x, y) => x + y, 0);
+          if (n > 0 && n < DOM.length * 3) teil.push(`${r}:${n}`);
+          const ist = (await q("select public.verlauf_nutzung('nur-domaene', $1) j", [VON]))[0].j;
+          if (JSON.stringify(norm(ist)) !== JSON.stringify(norm(soll))) rot.push(`${r}: ist ${JSON.stringify(norm(ist))} soll ${JSON.stringify(norm(soll))}`);
+        });
+      } finally { await db.exec("rollback"); }
+    }
+    expect(rot).toEqual([]);
+    expect(teil.length, `Rollen, die nur einen Teil der Domänen sehen : ${teil.join(", ")}`).toBeGreaterThan(0);
+    expect(await rp()).toBe(rpVorher);
+  }, 300000);
 });
