@@ -883,7 +883,7 @@ export async function richtigstellungenMitArchiv(bezug) {
 }
 
 /** La fenêtre vive du KV, le plus récent d'abord ; filtrable par domaine. */
-async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
+export async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
   const log = await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : une ligne en route se relit
   const heute = Array.isArray(log) ? log : [];
   // ============================================================
