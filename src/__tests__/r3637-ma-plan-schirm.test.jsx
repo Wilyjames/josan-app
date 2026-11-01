@@ -248,8 +248,8 @@ const REST = css.match(/\/\* r363\.8 REST \*\/[^\n]*/g) || [];
 const regel = (sel) => REST.find((z) => z.includes(" " + sel + "{")) || "";
 
 describe("⑪ Auflage 1 : der J-Knopf verdeckt in Ruhe nichts (360 und 412 px)", () => {
-  it("am Telefon halten Fahrzeug-Zeile, « Freie Tage » und der Bestätigungszähler rechts den Platz des Knopfs frei (dieselbe Reserve wie .cbar)", () => {
-    expect(css).toMatch(/@media \(max-width:620px\)\{\n\/\* r363\.8 REST \*\/ \.maapp \.ma-erinnerungen \.autochip,\.maapp \.frei-strip,\.maapp \.bst-zaehler\{padding-right:calc\(48px \+ var\(--sp-3\) \+ var\(--sp-2\)\)\}\n/);
+  it("am Telefon halten die Fahrzeug-Zeile und der Bestätigungszähler rechts den Platz des Knopfs frei (48 px + --sp-1)", () => {
+    expect(css).toMatch(/@media \(max-width:620px\)\{\n\/\* r363\.8 REST \*\/ \.maapp \.ma-erinnerungen \.autochip,\.maapp \.bst-zaehler\{padding-right:calc\(48px \+ var\(--sp-1\)\)\}\n/);
   });
 });
 

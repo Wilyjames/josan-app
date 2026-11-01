@@ -307,10 +307,10 @@ export const MA_START_CSS = `
 }
 /* ============================================================
    r363.8 · MA-PLAN REST (Auflagen R56 #43 6550056847, Punkte 1, 4, 5).
-   ① J-Knopf in Ruhe : die Textzeilen ohne Pfeil am Fuß der Gruppe
-     (Fahrzeug-Start) und « Freie Tage » halten rechts den Platz des
-     Knopfs frei (dieselbe Reserve wie .cbar) — der Text bricht um statt
-     unter J zu liegen. ④ Josan-Zeile : der Satz darf zwei Zeilen haben,
+   ① J-Knopf in Ruhe : die Textzeile ohne Pfeil am Fuß der Gruppe
+     (Fahrzeug-Start) und der Bestätigungszähler halten rechts den Platz
+     des Knopfs frei (J 48 px + Rand − Spaltenrand ≈ 48 px + --sp-1) —
+     der Text bricht um statt unter J zu liegen. ④ Josan-Zeile : der Satz darf zwei Zeilen haben,
      das Etikett der Art ist kompakter. ⑤ Tageskarten ruhiger : EINE
      Haarlinie unter dem Kopf (Baustelle, Zeit, Funktion), EINE vor den
      Antworten (.bst) — die übrigen Trennlinien und Kastenflächen
@@ -331,7 +331,7 @@ export const MA_START_CSS = `
 /* r363.8 REST */ .maapp .macontent .mcard .mc-acc{display:flex;flex-direction:column;margin-top:var(--sp-2);padding-top:0}
 /* r363.8 REST */ .maapp .macontent .mcard .mc-acc>.acc{min-height:var(--tap);margin:0;padding:0 var(--sp-1);border-radius:0;background:none;color:var(--tx-body);font-size:var(--t-klein);font-weight:var(--fw-stark)}
 @media (max-width:620px){
-/* r363.8 REST */ .maapp .ma-erinnerungen .autochip,.maapp .frei-strip,.maapp .bst-zaehler{padding-right:calc(48px + var(--sp-3) + var(--sp-2))}
+/* r363.8 REST */ .maapp .ma-erinnerungen .autochip,.maapp .bst-zaehler{padding-right:calc(48px + var(--sp-1))}
 /* r363.8 REST */ .maapp .bst-zaehler .bz-filter{margin-left:auto}
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
