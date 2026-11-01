@@ -82,6 +82,7 @@ export async function zeileSchreiben(key, wert, basis, spec, ent = null, pruefen
     const schon = new Set(d.aenderungen.map((x) => (x.teil || "") + "\u0000" + x.id));
     for (const p of pruefen) {
       if (p && p.teil === "*blob") { if (!schon.has("*blob\u0000")) { d.aenderungen.push({ teil: "*blob", id: "", pruefen: true }); schon.add("*blob\u0000"); } continue; }   // v2h (D) : aucune écriture à côté de la porte depuis ma base
+      if (p && p.teil === "*waechter") { const w = String(p.id || ""); if (!w) continue; if (basisV == null) return ZEILE_BLOB; if (!schon.has("*waechter\u0000" + w)) { d.aenderungen.push({ teil: "*waechter", id: w }); schon.add("*waechter\u0000" + w); } continue; }   // v2i (ZEILE-A) : la ligne-gardienne du domaine (CAS contre basis_v, KERN 20261101565000) ; base sans version = le chemin d'aujourd'hui
       if (!p || p.id == null) continue;
       const teil = p.teil || "", id = String(p.id);
       if (schon.has(teil + "\u0000" + id)) continue;   // déjà écrite par la geste : son CAS la couvre
@@ -92,7 +93,7 @@ export async function zeileSchreiben(key, wert, basis, spec, ent = null, pruefen
     }
     if (d.aenderungen.length > 200) return ZEILE_BLOB;
   }
-  if (geste) for (const x of d.aenderungen) if (!x.pruefen) x.geste = geste;   // v2g (C) : idempotent seulement pour la MÊME geste
+  if (geste) for (const x of d.aenderungen) if (!x.pruefen && x.teil !== "*waechter") x.geste = geste;   // v2g (C) : idempotent seulement pour la MÊME geste
   if (basisV != null) for (const x of d.aenderungen) x.basis_v = basisV;   // v2h (D)
   const { supabase } = await import("../supabase.js");
   let antwort;
@@ -110,7 +111,7 @@ export async function zeileSchreiben(key, wert, basis, spec, ent = null, pruefen
     // v2d (B5) + v2f (R13 B1) : un déclencheur a réécrit → la base suivante = l'ENVOYÉ, où seules NOS lignes prennent le texte stocké
     let basisNeu;
     if (typeof data.basis === "string") {
-      const schreib = d.aenderungen.filter((x) => !x.pruefen);
+      const schreib = d.aenderungen.filter((x) => !x.pruefen && x.teil !== "*waechter");   // v2i : la gardienne n'est pas une entrée de la valeur
       // la base D'OÙ la geste est partie (G), où ses lignes écrites prennent leur texte stocké — les autres lignes restent celles de G
       // (une réécriture connue y reste ; les lignes étrangères du texte stocké n'y entrent jamais)
       basisNeu = basisMitGespeichert(spec, JSON.stringify(basis === null ? leer(spec.teile) : basis), data.basis, schreib);
