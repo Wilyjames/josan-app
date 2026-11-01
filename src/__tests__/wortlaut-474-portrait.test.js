@@ -61,8 +61,11 @@ describe("Wortlaut 474 ① — l'ordre des blocs, une seule source", () => {
     expect(TELEFON_HOCH).toBe("(max-width:620px)");
     expect(CSS).toContain(".pa2-koerper.pa2-auf");
   });
-  it("la bande Josan descend au téléphone, sur le Wochenplan seulement", () => {
-    expect(bandInDerReihe(true, "plan")).toBe(true);
+  // r363.8 · Wortlaut 556 (Inhaber 01.11., über Deploy) : « Ça ne doit jamais être en début de page. Jamais. »
+  // La rangée des dépliants est EN HAUT du Wochenplan au téléphone (502) : la bande n'y descend plus,
+  // la coque la pose repliée en FIN de page (banc wortlaut-556-josan-nie-oben). Avant : (true,"plan") → true.
+  it("la bande Josan ne descend plus dans la rangée du haut (556) : ni au téléphone, ni au bureau", () => {
+    expect(bandInDerReihe(true, "plan")).toBe(false);
     expect(bandInDerReihe(true, "lage")).toBe(false);
     expect(bandInDerReihe(false, "plan")).toBe(false);
   });

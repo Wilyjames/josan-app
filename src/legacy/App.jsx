@@ -373,7 +373,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
-import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms
+import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, MaWochenBlick } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse, wochenBlickTage } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms
 import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
 import { maPasst } from "../lib/maSuche.js"; import { maKennungen } from "../lib/maKennungen.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
@@ -5630,12 +5630,12 @@ function Dispo(props){
           réponse 5 : tous les écrans dès le lot A). Elle dit ce que CET écran a
           à décider, trois phrases au plus ; elle se tait sur l'écran du
           Kompass ; « Später » écrit un report sur l'appareil, que le Kompass
-          relit (la liste `aufschuebe` que cette coque passait à null). */}<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&!!(josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null)} titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null}>
-      {!bandUnten&&<JosanBand beifahrer={josanBeifahrer}
-        onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)}
-        onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
-        onLage={()=>go("lage")}
-        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/>}</DispoFalte>
+          relit (la liste `aufschuebe` que cette coque passait à null). */}
+      {/* r363.8 · JOSAN NIE OBEN (Wortlaut 556, Inhaber 01.11., über Deploy) : « Ça ne doit jamais être en début de page. Jamais. »
+          Hier stand die Bande « Josan denkt mit » im Kopf über jedem Dispo-/Admin-Schirm (Rahmen « josan-kopf »).
+          Sie steht jetzt kompakt und eingeklappt am SEITENENDE, nach dem Inhalt — am Ende von .content (jd-band-ende).
+          Nichts gelöscht : derselbe Rahmen, dieselben Gesten, nur der Ort ; der J-Knopf unten rechts bleibt.
+          Die Zeilen bleiben gezählt (App.jsx 22520, die zitierten Zeilen der Kontrollen rücken nicht). */}
       {/* 07.10.2026 · SMART v2, lot F — LA PAGE DU DOSSIER, en tiroir sur l'écran
           courant : l'événement d'origine, les conséquences module par module,
           la chaîne, les participants, la condition de clôture, le Verlauf. Les
@@ -6137,7 +6137,7 @@ function Dispo(props){
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           dispoMsgs={props.dispoMsgs} setDispoMsgs={props.setDispoMsgs}
           showroom={props.showroom} setShowroom={props.setShowroom}/>}
-      </div>
+      <div className="jd-band-ende" data-anker="josan-band-ende">{/* r363.8 · JOSAN NIE OBEN (Inhaber 01.11., Wortlaut 556) : die Bande steht kompakt und eingeklappt am SEITENENDE, nach dem Inhalt — auf jedem Schirm ; der J-Knopf bleibt */}<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&!!(josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null)} titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null}>{!bandUnten&&<JosanBand beifahrer={josanBeifahrer} onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)} onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}} onLage={()=>go("lage")} onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} kompakt/>}</DispoFalte></div></div>
     </main>
     {/* 07.10.2026 · SMART v2, lot A — LE BOUTON JOSAN, fixe sur chaque écran
         (concept V2 §2.1). La pastille compte ce qui attend le profil, tous
@@ -19933,8 +19933,8 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           en attente ; une source non lue le DIT. « Erledigen » change d'onglet,
           et rien de plus : une lecture n'est pas un acte. Pas sur un document
           ouvert (il lit, il ne décide pas). */}
-      {!maDokId&&tab!=="plan"&&maBand(false)}
-      {/* r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z) : auf dem Plan-Reiter steht zuerst der Plan ; die Bande wird dort EINE Zeile unter der Schichtkarte (MaPlan josanZeile). */}
+      {/* r363.8 · JOSAN NIE OBEN (Inhaber 01.11., Wortlaut 556) : die Bande steht auf KEINEM Reiter mehr oben (vorher hier : die offene Bande über Heute, Stunden, Chat, Material, Anträge, Profil) ; */}
+      {/* sie steht kompakt und eingeklappt am SEITENENDE jedes Reiters, auch auf dem Plan-Reiter (vorher unter der Schichtkarte, MaPlan josanZeile) — siehe Ende von .macontent. */}
       {/* ============================================================
           30.09.2026 · D5 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE.
           « L'écran où toutes les fondations deviennent visibles pour celui
@@ -20002,7 +20002,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           onOeffnen={setMaDokId} onSchliessen={()=>setMaDokId(null)}/></div>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
       {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me}/>}
-      {tab==="plan"&&<MaPlan lnZeile={<MaGrosseWarnung data={data} name={name} me={me} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("antr");setAntrOeffne({bereich:"kraftstoff",t:Date.now()});}}/>} josanZeile={!maDokId&&maBand(true)}   /* r363.7 · MA-PLAN : LN-Hinweis und Josan als je EINE Zeile unter der Schichtkarte (Heute behält beide groß) */
+      {tab==="plan"&&<MaPlan lnZeile={<MaGrosseWarnung data={data} name={name} me={me} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("antr");setAntrOeffne({bereich:"kraftstoff",t:Date.now()});}}/>}   /* r363.7 · MA-PLAN : LN-Hinweis als EINE Zeile unter der Schichtkarte ; r363.8 : Josan nicht mehr hier (josanZeile leer), sondern am Seitenende */
         wocheFreigegeben={schichtFreigegeben({tag:week&&week.tag,monday:week&&week.monday,name,waState})} data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgsSicht} setMsgs={setMsgsSicht}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
@@ -20055,7 +20055,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           Treffpunkt, heure, conducteur/passagers. Jamais les coûts internes
           ni les adresses privées des autres. */}
       {tab==="profil"&&<MaFahrgemeinschaftPanel me={me} name={name} toast={toast} nurLesen={nurLesen} weeks={data.weeks}/>}
-    </div>
+      {!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}</div>
     {maSuche&&<MaSearch data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)}
       onNavigate={(zielTab,z)=>{if(zielTab)setTab(zielTab);
         if(zielTab==="plan"&&z){if(z.wi!=null&&data.weeks[z.wi])setWi(z.wi);
@@ -20497,11 +20497,11 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
   // les Schichten, l'équipe, le Treffpunkt, la PSA, les statuts restent lus.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
-  const lnFileRef=useRef();const[lnForm,setLnForm]=useState(null);const lnMonatZu=useGeschlosseneMonate(week&&week.monday?[0,1,2,3,4,5,6].map(d=>{const dd=dayDate(week.monday,d);return dd?monthKey(dd):null;}):[]);   // R3.5.1 L-B1 : mois clos de la semaine, lus une fois (même autorité que « digital erfasst »)
+  const[mcAuf,setMcAuf]=useState({});/* r363.8 · Tageskarten eingeklappt, Details je Karte (Schlüssel block-tag) */const lnFileRef=useRef();const[lnForm,setLnForm]=useState(null);const lnMonatZu=useGeschlosseneMonate(week&&week.monday?[0,1,2,3,4,5,6].map(d=>{const dd=dayDate(week.monday,d);return dd?monthKey(dd):null;}):[]);   // R3.5.1 L-B1 : mois clos de la semaine, lus une fois (même autorité que « digital erfasst »)
   // Deep-link cloche (Wortlaut 18.07) : ouvrir/agrandir le Schicht concerné et
   // montrer avec qui je suis eingeplant (l'équipe est déjà rendue en temps réel).
   useEffect(()=>{if(!schichtZiel||schichtZiel.block==null)return;
-    const id=`mcard-${schichtZiel.block}-${schichtZiel.tag}`;
+    const id=`mcard-${schichtZiel.block}-${schichtZiel.tag}`;setMcAuf(p=>({...p,[schichtZiel.block+"-"+schichtZiel.tag]:true}));/* r363.8 : das Ziel klappt auf */
     setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById(id);
       if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("mcard-flash");
         setTimeout(()=>el.classList.remove("mcard-flash"),1800);}},120);
@@ -20857,7 +20857,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
             dans les deux cas — un nombre codé en dur, contredit par le titre de
             sa propre carte. Elle ne dit plus le nombre : il est déjà écrit deux
             fois au-dessus. Elle dit ce qu'il faut FAIRE. */}
-        {u==="d3"&&<div className="next-psa soft">{tt("Einsatz rückt näher — Anfahrt & Ausrüstung prüfen.")}</div>}</div>);})()}{lnZeile}{josanZeile}
+        {u==="d3"&&<div className="next-psa soft">{tt("Einsatz rückt näher — Anfahrt & Ausrüstung prüfen.")}</div>}</div>);})()}{week&&<MaWochenBlick tage={wochenBlickTage({tage:DAYS_S.map(x=>tt(x)),datumVon:(d)=>dayDate(week.monday,d),eins,statusVon:(e)=>best.statusVon(e),abwesend:(dd)=>isAbsent(abs,name,dd)||null,heute:now})} onSchicht={(s)=>{const k=s.block+"-"+s.tag;setMcAuf(p=>({...p,[k]:true}));setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("mcard-"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},80);}}/>}{lnZeile}{josanZeile}
     {/* r363.7.2 · MA-PLAN RUHIG (R56 #43 6549778142, Auflage 5) : Wecker, Push und Fahrzeug als EINE Gruppe
         « Erinnerungen & Anfahrt » (maPlanSchirm.jsx MaErinnerungen) — drei schlichte Zeilen mit Strich-Icons,
         alles bleibt antippbar, dieselben Klassen und Wortlaute ; « Freie Tage » als dezente Zeile (MaFreieTage). */}
@@ -20897,10 +20897,10 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
             const sm=schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks});
             const sak=sakraOf(week,e.block,d,data.stammdaten,all);
             const bst={...best.statusVon(e),sperre:!wocheFreigegeben?"plan":!selbstAntwortErlaubt(e,week.monday)?"vorbei":null}; /* W3 : la RAISON du verrou voyage avec le statut (la ligne de la carte et son `busy` sont épinglés) */
-            return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt&&!e.unbestaetigt?" storno":"")+ /* 14.10.2026, Wilfrid : « nicht bestätigt » ist nicht « storniert » — kein durchgestrichener Titel */(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>
+            return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt&&!e.unbestaetigt?" storno":"")+ /* 14.10.2026, Wilfrid : « nicht bestätigt » ist nicht « storniert » — kein durchgestrichener Titel */(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")+((mcAuf[e.block+"-"+e.tag]??isToday)?" mc-auf":" mc-zu")}>
               <div className="mc-t"><b>{e.baustelle}</b><span className="mc-time">{e.uhrzeit}</span>
                 {e.wirk.label&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
-              <div className="mc-r"><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="mc-k">{sm.kunde}{sm.anr?` · ${sm.anr}`:""}</span></div>
+              <div className="mc-r"><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="mc-k">{sm.kunde}{sm.anr?` · ${sm.anr}`:""}</span><button type="button" className="mc-auf-knopf no-print" data-anker="ma-plan-karte-details" aria-expanded={!!(mcAuf[e.block+"-"+e.tag]??isToday)} onClick={()=>setMcAuf(p=>({...p,[e.block+"-"+e.tag]:!(p[e.block+"-"+e.tag]??isToday)}))}>{(mcAuf[e.block+"-"+e.tag]??isToday)?tt("Weniger"):tt("Details")} <span aria-hidden="true">{(mcAuf[e.block+"-"+e.tag]??isToday)?"▴":"▾"}</span></button></div>
               {e.tp&&(()=>{const t=treffpunktTeile(e.tp);return(
                 <div className="mc-line tp-zeile">{tt("📍 Treffpunkt:")} {t.text&&<b>{t.text}</b>}
                   {t.url?<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>:treffpunktRoute(e.tp)&&<a className="tp-link" href={treffpunktRoute(e.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}

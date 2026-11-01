@@ -2,17 +2,17 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-01 02:56.
+Compile le 2026-11-01 03:21.
 
 ## Le compte
 
-535 entrees marquees dans le Wortlaut, dont 5 aux numeros
+536 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 527 portent au moins une preuve (citation au code
+autres, 528 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 3 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 527, 131 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 528, 131 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -609,7 +609,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 445 | L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE | code | FENSTER-Koordination (die Widmung, im Kern als Quellkommentar) | 1 | — |
 | 446 | LA CONSÉCRATION (445) VIT DANS LES QUATRE FORMES, MAIS RIEN N'EST | code | — | 2 | — |
 | 447 | LE MENU MOBILE EST TROP SERRÉ ET L'APP MITARBEITER SUR MOBILE TROP | code | — | 2 | — |
-| 448 | ON SIGNE DIRECTEMENT DANS L'APP SUR LE LEISTUNGSNACHWEIS, ET CELA DOIT | code | — | 6 | — |
+| 448 | ON SIGNE DIRECTEMENT DANS L'APP SUR LE LEISTUNGSNACHWEIS, ET CELA DOIT | code | — | 7 | — |
 | 449 | LA VERSION DU LEISTUNGSNACHWEIS EST UNIQUEMENT CELLE DU TEMPLATE | code | — | 8 | — |
 | 450 | LE « BEIBLATT ZUR VORBEREITUNG » FABRIQUÉ PAR LE SYSTÈME N'A PAS SA | code | — | 7 | — |
 | 451 | POUR TROIS CATÉGORIES DE DOCUMENTS, LEISTUNGSNACHWEIS, CHECKLISTE ET | code | — | 21 | — |
@@ -711,4 +711,5 @@ aller lire, et le compte ne doit pas monter en silence.
 | 553 | UN CHANGEMENT DE SIGLE NE DEMANDE JAMAIS UNE NOUVELLE CONFIRMATION : CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT. Re | code | — | 20 | — |
 | 554 | LA SCHICHT DU MITARBEITER DIT LE STATUT DU MATÉRIEL DU JOUR ET SON UNITÉ ; ET UN RENOMMAGE DE FONCTION NE CHANG | aucune | — | 0 | — |
 | 555 | LE LAGER CALCULE DANS L'UNITÉ DE CHAQUE ARTICLE ET DIT AU LAGERIST CE QUI MANQUE ET CE QUI EST DISPONIBLE ; UN | code | — | 6 | — |
+| 556 | « JOSAN DENKT MIT » STEHT NIE OBEN — AUF KEINEM SCHIRM, IN KEINER ROLLE. Reçu le 01.11.2026. La bande de Josan | code | — | 8 | — |
 | 557 | L'ACCUEIL EST CHALEUREUX — AU TÉLÉPHONE COMME AU BUREAU, UNE PAGE QUI DONNE ENVIE, PAS UN MUR DE TÂCHES. Reçu l | code | — | 1 | — |

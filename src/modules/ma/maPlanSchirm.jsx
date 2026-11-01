@@ -104,3 +104,37 @@ export function MaFreieTage({ tage = [] }) {
     </div>
   );
 }
+
+// ============================================================
+//  r363.8 · PLAN AUF EINEN BLICK — die ganze Woche unter der Schichtkarte :
+//  je Tag eine dichte Zeile (Datum, Baustelle, Zeit, Status-Punkt). Antippen
+//  springt zur Tageskarte und klappt ihre Details auf. Nichts entfernt : die
+//  Tageskarten bleiben darunter, mit allen Angaben und Gesten.
+// ============================================================
+const PUNKT_WORT = { ok: "bestätigt", offen: "offen", geaendert: "geändert", abgelehnt: "abgelehnt", storno: "storniert" };
+
+/** Die Woche auf einen Blick. */
+export function MaWochenBlick({ tage = [], onSchicht = null }) {
+  if (!tage.length) return null;
+  return (
+    <section className="ma-blick" data-anker="ma-plan-wochenblick" aria-label={tt("Deine Woche")}>
+      <ol className="ma-blick-liste">
+        {tage.map((t) => (
+          <li key={t.key} className={"ma-blick-tag" + (t.heute ? " heute" : "") + (t.schichten.length ? "" : " ma-blick-frei")}>
+            <span className="ma-blick-datum"><b>{t.datum}</b><em>{t.kurz}</em></span>
+            {t.schichten.length
+              ? <span className="ma-blick-schichten">{t.schichten.map((s) => (
+                <button key={s.id} type="button" className="ma-blick-schicht" data-anker="ma-plan-wochenblick-schicht"
+                  title={s.baustelle + " · " + s.zeit + " · " + tt(PUNKT_WORT[s.punkt] || PUNKT_WORT.offen)}
+                  onClick={onSchicht ? () => onSchicht(s) : undefined}>
+                  <i className={"ma-blick-punkt " + s.punkt} aria-label={tt(PUNKT_WORT[s.punkt] || PUNKT_WORT.offen)} />
+                  <span className="ma-blick-ort">{s.baustelle}</span>
+                  <span className="ma-blick-zeit">{s.zeit}</span>
+                </button>))}</span>
+              : <span className="ma-blick-leer">{t.abw ? t.abw : tt("frei")}</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
