@@ -14,7 +14,7 @@
 --   · verlauf_nutzung(p_rolle, p_von, p_ohne_ids) : je Domäne (wie die Zeile sie
 --     dem Client gibt : coalesce(payload ->> 'domaene_roh', domaene)) die Zahl
 --     der Zeilen mit rolle = p_rolle ab p_von. DIESELBE Leseregel wie
---     verlauf_seite (20261031560300), Wort für Wort : wer eine Zeile nicht
+--     verlauf_seite (20261101563800, gleich seit 20261031560300), Wort für Wort : wer eine Zeile nicht
 --     blättern darf, zählt sie auch nicht. Es kommt also nichts heraus, was
 --     verlauf_seite nicht schon zeigt — nur gezählt statt geliefert.
 --   · p_ohne_ids : Ids (wie verlauf_seite sie liefert : payload ->> 'id' bzw.
@@ -58,7 +58,7 @@ begin
   if p_rolle is null or btrim(p_rolle) = '' then
     return '{}'::jsonb;
   end if;
-  -- Leseregel von verlauf_seite (20261031560300), Wort für Wort.
+  -- Leseregel von verlauf_seite (20261101563800 = 20261031560300), Wort für Wort.
   v_alle := public.app_state_lesbar('state:eventlog') and public.app_state_lese_recht('verlauf.alle_lesen');
   if not v_alle then
     v_ids  := public.app_state_eigene_ids();
