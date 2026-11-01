@@ -462,6 +462,27 @@ export const MA_START_CSS = `
 /* 01.11 WIE 26.10 */ .maapp .frei-strip .fs-l{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--st-ok)}
 /* 01.11 WIE 26.10 */ .maapp .frei-strip .fs-day{padding:var(--sp-1) var(--sp-3);border-radius:var(--r-s);background:color-mix(in srgb,var(--tinte) 4%,var(--flaeche));color:var(--tinte);font-weight:var(--fw-stark)}
 /* 01.11 WIE 26.10 */ .maapp .frei-strip .fs-day+.fs-day::before{content:none}
+/* ============================================================
+   01.11 · DIE SCHICHTKARTE, DIE ZUM BESTÄTIGEN EINLÄDT (Inhaber : « où est la carte premium
+   et raffinée qui donne envie de bestätigen »). Weiß, Goldkante, tiefer weicher Schatten,
+   Uhrzeit als Goldpille ; die Antwort ist der Held der Karte : großer grüner « Bestätigen »
+   (wie der grüne Knopf vom 26.10), daneben « Noch unsicher » (Bernstein) und « Ablehnen »
+   (Rot) als weiche Flächen — immer sichtbar, auch eingeklappt. Uhrzeit-Änderung als eine Zeile.
+   ============================================================ */
+/* 01.11 KARTE */ .maapp .macontent .mcard{border:1px solid color-mix(in srgb,var(--nacht-gold) 45%,var(--linie-weich));border-radius:var(--r-l);box-shadow:0 1px 2px color-mix(in srgb,var(--tinte) 6%,transparent),0 16px 32px -18px color-mix(in srgb,var(--nacht-gold) 70%,transparent)}
+/* 01.11 KARTE */ .maapp .macontent .mcard .mc-time{background:var(--nacht-gold);color:var(--tinte);padding:4px var(--sp-3);border-radius:var(--r-voll);font-weight:var(--fw-stark)}
+/* 01.11 KARTE */ .maapp .mcard .bst-band{display:block;margin-top:var(--sp-2);padding:0;background:none;border:0;border-radius:0;font-size:var(--t-klein);color:var(--tx-muted)}
+/* 01.11 KARTE */ .maapp .mcard .bst-band>:is(b,.bst-hint,.btn-ghost){display:none}
+/* 01.11 KARTE */ .maapp .mcard .bst-band .bst-diff b{color:var(--akzent-tx)}
+/* 01.11 KARTE */ .maapp .macontent .mcard.mc-zu>.bst{display:block}
+/* 01.11 KARTE */ .maapp .macontent .mcard .bst-row{gap:var(--sp-2);padding:0;margin-top:var(--sp-3);background:none;border:0}
+/* 01.11 KARTE */ .maapp .macontent .mcard .bst-row>:is(.bst-pill,.bst-ok,.bst-later,.bst-nein){min-height:50px;flex-direction:row;white-space:nowrap;border:1px solid transparent;border-radius:var(--r-l);font-size:var(--t-klein);font-weight:var(--fw-stark);box-shadow:none}
+/* 01.11 KARTE */ .maapp .macontent .mcard .bst-row>.bst-ok{flex:1 1 100%;background:var(--st-ok);border-color:var(--st-ok);color:var(--flaeche);box-shadow:0 10px 20px -10px var(--st-ok)}
+/* 01.11 KARTE */ .maapp .macontent .mcard .bst-row>.bst-pill{background:var(--st-ok-fl);border-color:color-mix(in srgb,currentColor 40%,transparent)}
+/* 01.11 KARTE */ .maapp .macontent .mcard .bst-row>.bst-later{background:var(--st-warn-fl);color:var(--st-warn)}
+/* 01.11 KARTE */ .maapp .macontent .mcard .bst-row>.bst-nein{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+/* 01.11 KARTE */ .maapp .macontent .mcard .bst-row>:is(.bst-later,.bst-nein):hover:not(:disabled){border-color:currentColor}
+/* 01.11 KARTE */ .maapp .macontent .mcard .bst-row>:is(.bst-ok,.bst-later,.bst-nein):active:not(:disabled){transform:translateY(1px)}
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;
