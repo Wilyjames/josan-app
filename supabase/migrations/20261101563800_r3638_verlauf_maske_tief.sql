@@ -35,9 +35,9 @@
 --     JSON-Werts im Text (0 = Objekt/Array/unklar), ohne Rekursion.
 --     Beide intern (wie verlauf_ohne_fixgehalt) : kein EXECUTE für
 --     public/anon/authenticated.
---   · verlauf_seite : die Maske ruft die neue Funktion für Objekt UND Array ;
---     enthält details keinen der beiden Schlüssel (Text-Vortest), geht es ohne
---     Aufruf durch (Leistung). Sonst Wort für Wort 20261031560300 : gleiche
+--   · verlauf_seite : die Maske ruft die neue Funktion für Objekt UND Array
+--     (sie wandelt details genau einmal in Text ; DELTA R63 : der frühere
+--     Text-Vortest hier kostete zwei weitere Umwandlungen). Sonst Wort für Wort 20261031560300 : gleiche
 --     Signatur und RETURNS, STABLE SECURITY DEFINER, search_path public, pg_temp,
 --     gleiche Rechte (REVOKE public, anon / GRANT authenticated, service_role).
 --   · verlauf_ohne_fixgehalt (QCM C3 b) : dieselbe Lücke (nur oberste Ebene von
@@ -282,9 +282,7 @@ begin
            -- 27.10.2026 : les montants d'une Abrechnung pour lohn.betraege_lesen seul.
            -- Hotfix r363.7.1 31.10.2026 : Skalar/null unverändert (sonst 22023).
            -- r3638 01.11.2026 : die Maske auf allen Ebenen, Objekte und Arrays (verlauf_ohne_betraege).
-           case when v_euro or coalesce(jsonb_typeof(l.payload -> 'details'), 'null') not in ('object', 'array')
-                  or ((l.payload -> 'details')::text not like '%abweichungCent%'
-                      and (l.payload -> 'details')::text not like '%satzCentProStunde%') then l.payload -> 'details'
+           case when v_euro or coalesce(jsonb_typeof(l.payload -> 'details'), 'null') not in ('object', 'array') then l.payload -> 'details'
                 else public.verlauf_ohne_betraege(l.payload -> 'details') end,
            l.payload -> 'dateien', l.demo
       from public.event_log l
