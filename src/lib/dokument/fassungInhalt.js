@@ -17,7 +17,7 @@
 // ============================================================
 import { normDokument, inhaltSpur } from "./objekt.js";
 import { quittungenUebernehmen } from "./quittung.js";
-import { dokumentLetzterStand, STAND_AKTION } from "../lnwStand.js";
+import { dokumentLetzterStand, letzterStandInhalt, STAND_AKTION } from "../lnwStand.js";
 
 // DOK-SCHLANK B : l'empreinte vit dans objekt.js#inhaltSpur — UNE seule, que
 // `neueVersion` pèse aussi (sa seconde serrure). La copie qui était ici a
@@ -62,8 +62,14 @@ function ohneSpaltenIn(tabellen, ohne) {
  *  app_state_stammdaten_projektion : stammdaten.adressen_lesen) ; recalculée
  *  chez lui, la colonne serait toujours « autre ». Elle ne vient pas du plan :
  *  elle ne fait pas une fassung « dépassée par le plan ». */
-export function fassungInhaltlichVeraltet({ dokument = null, entwurf = null, zeilen = [], planStaende = [], periode = null, akte = null, ohneSpalten = [] } = {}) {
-  const r = dokumentLetzterStand({ entwurf, zeilen, dokument, planStaende, periode });
+export function fassungInhaltlichVeraltet({ dokument = null, entwurf = null, zeilen = [], planStaende = [], periode = null, akte = null, ohneSpalten = [], jetzt = null } = {}) {
+  // R3638 : `jetzt` (optionnel) — une date du plan postérieure ne compte pas (lnwStand.js#standInDerZukunft).
+  const r0 = dokumentLetzterStand({ entwurf, zeilen, dokument, planStaende, periode, jetzt });
+  // R3638 : des dates du plan dans le futur (heure inconnue) — le contenu se compare quand même :
+  // le plan d'aujourd'hui, les corrections posées dessus (une case sans date fiable : la correction
+  // l'emporte), contre la Fassung. Un plan vraiment changé reste « veraltet », la date fausse ne bloque plus.
+  const zukunft = r0.stand && r0.stand.veraltet !== true && r0.stand.plan && r0.stand.plan.zukunft > 0 && entwurf && dokument;
+  const r = zukunft ? { ...r0, aktion: STAND_AKTION.NACHZIEHEN, inhalt: letzterStandInhalt({ entwurf, zeilen, dokument, planStaende, jetzt }) } : r0;
   const aus = { stand: r.stand, aktion: r.aktion, neueVersion: r.neueVersion };
   if (r.aktion !== STAND_AKTION.NACHZIEHEN || !r.inhalt || !dokument) {
     return { ...aus, inhalt: null, veraltet: r.stand && r.stand.veraltet === null ? null : false };
