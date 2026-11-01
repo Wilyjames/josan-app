@@ -184,6 +184,22 @@ describe("r363.8 ARCHIV-LAZY · Öffnen des Plans (Korrektur-Marke) unter verlau
     expect(r.unvollstaendig).toBe(true);
   });
 
+  it("⑤b Erfahrung-Karte : gefallene Archiv-Lesung = « nicht gelesen » (null), keine stille Statistik ; Tür gesund = Liste", async () => {
+    saat(); porteKaputt = true;
+    await frisch(KV_AUS);
+    let { erfahrungsQuellenLesen } = await import("../erfahrung/lesen.js");
+    aufrufe = [];
+    const q = await erfahrungsQuellenLesen();
+    expect(archivVoll()).toEqual([]);
+    expect(q.verlauf, "Quelle fehlt, kein Zähler auf der Fenster-Hälfte").toBeNull();
+    porteKaputt = false;
+    await frisch(KV_AUS);
+    ({ erfahrungsQuellenLesen } = await import("../erfahrung/lesen.js"));
+    const ok = await erfahrungsQuellenLesen();
+    expect(Array.isArray(ok.verlauf)).toBe(true);
+    expect(archivVoll()).toEqual([]);
+  });
+
   it("⑥ Historie aufklappen (Klick) : das Archiv bleibt erreichbar, erst dann gelesen", async () => {
     saat();
     const { verlauf } = await frisch(KV_AUS);
