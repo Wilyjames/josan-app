@@ -59,7 +59,7 @@ export function materialWelt({ vielfalt = false, wochen = 52, kaesten = 25, matJ
       if (q > 0.9 && bew.length) {
         const ziel = bew[Math.floor(r() * bew.length)];
         x.typ = "rueckgabe"; x[pick(["stornoVon", "fehlschlagVon", "annahmeVon"])] = ziel.id;
-        if (r() < 0.5) ziel.storniert = true; else if (r() < 0.5) ziel.fehlgeschlagen = true;
+        const wahl = r(); if (wahl < 0.5) ziel.storniert = true; else if (wahl < 0.75) ziel.fehlgeschlagen = true;
       }
       if (q > 0.85 && q <= 0.9) x.typ = "verbrauch";
       if (x.typ === "rueckgabe" && r() < 0.1) x.zustand = "defekt";
