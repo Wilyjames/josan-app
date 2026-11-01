@@ -13,6 +13,7 @@
 //  die drei dringendsten Aufgaben, und der volle Kompass mit ALLEN Knöpfen
 //  eingeklappt unter « Alle Aufgaben ». MA-Heute : Begrüßung mit der
 //  nächsten Schicht und dem, was heute offen ist.
+//  Wortlaut 557 (docs/ANFORDERUNGEN-WORTLAUT.md), nachgetragen bei der Montage r363.7.2.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
