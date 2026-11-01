@@ -433,7 +433,7 @@ import { useNkQuellen } from "../lib/audit/nkLage.js";
 import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/hooks.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
-import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js";
+import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js"; import { pultAntwortZiel, pultAntwortSenden, pultFadenInhaber } from "../modules/chat/pultAntwort.js";
 import { seedeDemoDateien } from "../modules/dateien/repository.js";
 import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; import FahrzeugProtokollSheet from "../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx"; import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
@@ -4463,7 +4463,7 @@ function Dispo(props){
   // Lot J (fenêtre Reprise) : l'écran du Lohn remonte { monatNichtAbschliessbar }
   // quand il a lu sa Prüfung ; tant qu'il n'a pas été ouvert, la clé reste
   // absente et la règle dit « nicht gelesen ». La coque ne recalcule rien.
-  const[lohnVorschau,setLohnVorschau]=useState(null);
+  const[lohnVorschau,setLohnVorschau]=useState(null);const[pultFaden,setPultFaden]=useState(null);   // r363.8 : le fil d'Abteilung ouvert au Posteingang — MsgsView répond à SON propriétaire
   // Lot D3 : la cloche du profil, passée sans filtre à l'assistant.
   // 08.10.2026 · Wortlaut 477 — LA CLOCHE PORTE ENFIN LE COMPTE. Les avis
   // `konto:<id>` (Recht geändert, Zugang deaktiviert, Q21) partaient depuis le
@@ -5820,8 +5820,8 @@ function Dispo(props){
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
           michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null}
           michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}
-          toast={props.toast}/>}
-        {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
+          toast={props.toast} onFaden={setPultFaden}/>}
+        {view==="msgs"&&<MsgsView {...props} topics={topics} pultFaden={pultFaden} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}/>}
         {view==="antr"&&<>
           {/* n°96 (06.08) : « tout doit être visible par ces Abteilungen
               (Verwaltung, Einsatzplanung, Lohn) » — le Lohn voit désormais
@@ -13647,7 +13647,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
 // ne sait pas reconnaître la signature d'un bureau (`d:<prénom>`) sous son
 // adresse (`dispo:<rôle>`). Il arrive déjà par `{...props}` — seul le nom
 // manquait à cette ligne.
-function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
+function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=null,michId=null,michName=""}){
   const[editId,setEditId]=useState(null);const[editTxt,setEditTxt]=useState("");
   // Test final 10.08 · S-127 — DÉFAUT n°51 : UNE LISTE VIDE VOULAIT DIRE
   // « TOUT ». `ROLE_TOPICS.statistiker` vaut `[]` — le cahier dit qu'il ne
@@ -13663,7 +13663,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
   const vis=(m)=>allowed.includes(msgTopic(m));
   const mas=data.stammdaten.mitarbeiter;
   const[sel,setSel]=useState(mas[0]?.id||"");
-  const[txt,setTxt]=useState("");
+  const[txt,setTxt]=useState("");const pultInhaber=pultFadenInhaber(pultFaden,mas);useEffect(()=>{if(pultInhaber&&pultInhaber.maId)setSel(pultInhaber.maId);},[pultInhaber&&pultInhaber.konvId,pultInhaber&&pultInhaber.maId]);   // r363.8 : un fil d'Abteilung ouvert au-dessus → la sélection suit SON propriétaire, jamais « le premier du registre »
   const[topic,setTopic]=useState(allowed[0]||"allgemein");
   const[q,setQ]=useState("");
   const[fTopic,setFTopic]=useState("");
@@ -13695,8 +13695,8 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
   // tombée.
   const laeute=(liste)=>{const n=(liste||[]).filter(Boolean);
     if(n.length)notificationsRepository.sendeAlle(n).catch(e=>console.warn("[msgs] notification",e));};
-  const send=()=>{const t=clean(txt);if(!t||!sel)return;
-    const ma=mas.find(m=>m.id===sel);
+  const send=()=>{const t=clean(txt);const ziel=pultAntwortZiel({pultFaden,sel,mitarbeiter:mas});if(t&&ziel.weg==="faden"){pultAntwortSenden({ziel,text:t,vonId:michId,vonName:michName,drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null,chat:chatRepository}).then(r=>{if(r&&!r.verboten&&!r.leer){setTxt("");}else toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");}).catch(e=>{console.warn("[msgs] pult-antwort",e);toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");});return;}   // r363.8 : fil d'Abteilung ouvert → la réponse va dans CE fil (chat:konv), à son propriétaire ; rien dans state:msgs
+    if(!t||!sel)return;const ma=mas.find(m=>m.id===sel);
     const mid=uid();
     setMsgs([...msgs,{id:mid,maId:sel,name:ma?.name||"",from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);
     laeute([mitteilungNotif(sel,{msgId:mid,text:t,von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",thema:TOPICS[topic]||""})]);

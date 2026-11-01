@@ -58,7 +58,8 @@
 import { useState, useMemo, useCallback, useEffect, useRef, Fragment } from "react";
 import { useKonversation, useSchichtUnread, eigeneZeigen } from "../hooks.js";
 import { chatRepository } from "../repository.js";
-import { wochenFaeden, darfDispoChatSchreiben, partnerAus,
+import { fadenGlockenEmpfaenger } from "../pultAntwort.js";
+import { wochenFaeden, darfDispoChatSchreiben,
   neuerSendeSchluessel, sendeGelungen, todayMitternacht,
   // BUGS-947 S099-2 — le droit d'ecrire sur le fil d'une ABTEILUNG ne se lit
   // pas dans la matrice du plan : c'est le LIEN DIRECT avec les hommes qui
@@ -291,10 +292,10 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
   const darf = darfSchreibenHier && !nurLesen && !faden.archiviert;
 
   // La cloche part à l'ÉQUIPE du chantier, jamais à celui qui écrit.
+  // r363.8 : l'id que le fil PORTE (`team[i].id`, Posteingang) passe avant la
+  // recherche par nom — `maByName` rend le premier homonyme du registre.
   const empfaenger = useMemo(
-    () => (faden.team || [])
-      .filter((m) => m && m.name && m.name !== michName)
-      .map((m) => partnerAus(data, m.name)),
+    () => fadenGlockenEmpfaenger(data, faden.team, michName),
     [faden.team, data, michName]
   );
 
