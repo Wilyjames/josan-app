@@ -80,3 +80,6 @@ Prod 04:17Z (Inhaber-Auftrag an Deploy): e16_01 scharf; lies_zeile chat/ln/fuelr
 
 ## NACHTRAG 05:49Z
 HOTFIX `hotfix/material-ux` @ b453652c0 GRÜN (HMX #20 6554082782) → FERTIG an Deploy #20 6554087723 (Migr. 574000 vor Client). Beide Hotfixes (a128bd9da, b453652c0) in den nächsten Zug; dabei Generator für docs (kontrollen-Delta 5, nur Zeilennummern).
+
+## NACHTRAG 06:02Z
+hotfix/material-ux b453652c0 PROD LIVE ~06:00Z (index-BraqGMXx, enthält Rot a128bd9da). QR: 35 Baustellen werden beim ersten Öffnen durch Nutzer mit Schreibrecht ergänzt; Scan-Probe Prod offen. Nächster Zug MUSS auf b453652c0 aufsetzen bzw. ihn enthalten.
