@@ -9,9 +9,11 @@
 --             role_permissions KEIN Recht tragen (r35/E16, aus der Matrix
 --             gelesen, keine Rolle beim Namen). Jede Rolle mit einem Recht
 --             (Büro, LN-Manager, Dispo …) liest wie heute.
---   Lesen     app_state_ma_lese_urteil : EIN + MA-Sitzung + state:dokumente
---             (auch demo:) → false. Damit verweigern die Zeile (RLS
+--   Lesen     app_state_ma_verborgen (von jeder Fassung des MA-Urteils
+--             zuerst gefragt) : EIN + MA-Sitzung + state:dokumente (auch
+--             demo:) → true, also verborgen. Damit verweigern die Zeile (RLS
 --             app_state_lesen) und jede Tür, die app_state_lesbar fragt.
+--             app_state_ma_lese_urteil selbst : NICHT berührt.
 --   Türen     dokumente_wahlkoepfe_lesen(), dokumente_ketten_lesen(text[])
 --             (SECURITY INVOKER) : UNVERÄNDERT ; bei EIN gibt die Zeile der
 --             MA-Sitzung NULL (wie jede verborgene Zeile).
@@ -51,7 +53,7 @@
 --
 -- ROLLBACK :
 --   update public.app_state_c15_schalter set scharf = false where tuer = 'e16_01';
---   (app_state_ma_lese_urteil in der Fassung 20261031160100 wiederherstellen ;
+--   (app_state_ma_verborgen in der Fassung 20261031127000 wiederherstellen ;
 --    die neuen Funktionen dürfen bleiben, sie antworten bei AUS NULL bzw. wie
 --    die Zeile.)
 -- =============================================================================
@@ -163,48 +165,40 @@ end;
 $$;
 revoke all on function public.dokumente_ma_wurzeln(jsonb, boolean) from public, anon, authenticated;
 
--- Das MA-Urteil : die Zweige von 20261031160100 wörtlich, dazu e16_01. In einer
--- Welt ohne E16 (c15_e16_schluessel fehlt) : der r35-Zweig und e16_01.
-do $do$
+-- Die Sperre sitzt in app_state_ma_verborgen (Fassung 20261031127000 wörtlich,
+-- davor EIN Zweig) : JEDE Fassung von app_state_ma_lese_urteil (r35, E16,
+-- 20261101568000 LN-Rückgabe …) fragt sie zuerst (« verborgen → false »). So
+-- bleibt app_state_ma_lese_urteil unberührt — keine Kollision mit den Türen,
+-- die es neu fassen. Schalter AUS : der neue Zweig antwortet nicht (false →
+-- weiter wie bisher).
+create or replace function public.app_state_ma_verborgen(p_key text)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+declare
+  v_gk   text := public.app_state_grundschluessel(p_key);
+  v_spec jsonb;
 begin
-  if to_regprocedure('public.app_state_ma_verborgen(text)') is null then
-    raise notice 'r3638 e16_01 : app_state_ma_verborgen fehlt in dieser Welt, Urteil unveraendert';
-    return;
+  -- r363.8 (Datenschutz, Schalter e16_01) : die eingeschränkte MA-Sitzung liest state:dokumente nicht ganz.
+  if v_gk = 'state:dokumente' then
+    return public.dokumente_ma_eingeschraenkt();
   end if;
-  if to_regprocedure('public.c15_e16_schluessel(text)') is not null then
-    execute $fn$
-create or replace function public.app_state_ma_lese_urteil(p_key text)
-returns boolean
-language sql
-stable
-security definer
-set search_path to 'public', 'pg_temp'
-as $$
-  select case when public.app_state_ma_verborgen(p_key) then false
-              when public.c15_tuer_zu('e16') and public.c15_e16_schluessel(p_key)
-                   and public.app_state_ma_sitzung() then false
-              when public.app_state_grundschluessel(p_key) = 'state:dokumente'
-                   then case when public.dokumente_ma_eingeschraenkt() then false end end;
-$$
-$fn$;
-  else
-    execute $fn$
-create or replace function public.app_state_ma_lese_urteil(p_key text)
-returns boolean
-language sql
-stable
-security definer
-set search_path to 'public', 'pg_temp'
-as $$
-  select case when public.app_state_ma_verborgen(p_key) then false
-              when public.app_state_grundschluessel(p_key) = 'state:dokumente'
-                   then case when public.dokumente_ma_eingeschraenkt() then false end end;
-$$
-$fn$;
+  -- C1.b (Inhaber 30.10.) : chat:konv:* ohne Beteiligungs-Prüfung, wie am 27.10.
+  if not (v_gk like 'plan:week:%' or v_gk in ('state:msgs', 'state:material', 'state:anwesen', 'state:ln',
+                                               'state:psaq', 'state:fahrgemeinschaften', 'state:fahrgemeinschaft',
+                                               'state:fahrgemeinschaft_vorschlaege', 'state:fahrgemeinschaft_probleme')) then
+    return false;
   end if;
-  revoke all on function public.app_state_ma_lese_urteil(text) from public, anon, authenticated;
-end
-$do$;
+  v_spec := public.app_state_eigen_spec_von(v_gk);
+  return v_spec is not null and coalesce((v_spec -> 'ma' ->> 'verbergen')::boolean, false)
+     and public.app_state_ma_sitzung()
+     and exists (select 1 from public.app_state a where a.key = p_key);
+end;
+$$;
+revoke all on function public.app_state_ma_verborgen(text) from public, anon, authenticated;
 
 -- dokumente_wahlkoepfe_lesen / dokumente_ketten_lesen (20261029160620, SECURITY
 -- INVOKER) bleiben UNVERÄNDERT : wer die Zeile liest, liest dort wie heute ; bei
