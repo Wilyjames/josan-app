@@ -38,7 +38,7 @@ import { C } from "./tokens.js";
 
 export const MA_START_CSS = `
 /* ---- r363.6 · MA-Start premium (K1-MA-PREMIUM) ---- */
-.maapp{--ma-nacht:${C.shell2};--ma-gold-hell:${C.primSoft};--ma-ein:cubic-bezier(.2,.7,.3,1)}
+.maapp{--ma-nacht:${C.shell2};--ma-gold-hell:${C.primSoft};--ma-gold-blass:${C.primPale};--ma-ein:cubic-bezier(.2,.7,.3,1)}
 
 /* ① die Heldenkarte : der nächste Einsatz */
 .maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){position:relative;overflow:hidden;
@@ -400,6 +400,7 @@ export const MA_START_CSS = `
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-main span{color:var(--ma-gold-hell)}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa:not(.tp-zeile){margin-top:var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);background:color-mix(in srgb,black 28%,transparent);border:1px solid color-mix(in srgb,var(--nacht-gold) 22%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,black 18%,transparent)}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{border:0;background:var(--nacht-gold);color:var(--auf-akzent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 60%,transparent),inset 0 -1px 0 color-mix(in srgb,black 22%,transparent)}
+/* r363.8 N1 */ .maapp .next-card.d3 :is(.next-kick,.next-main span){color:var(--ma-gold-blass)} /* R68 N1 : auf dem Amber-Verlauf der d3-Karte (#9A4E17 → C.amber) hatte --ma-gold-hell nur 3,26/3,46:1 ; blasses Gold 5,09/5,41:1 */
 /* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics{color:var(--auf-akzent)}
 /* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics :is(.ma-ic,.warn-zeile-pfeil,small){color:color-mix(in srgb,var(--auf-akzent) 78%,transparent)}
 /* r363.8 PREMIUM */ .maapp .ma-blick{margin:0 0 var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-l);background:var(--flaeche);box-shadow:var(--sh-1);overflow:hidden}
