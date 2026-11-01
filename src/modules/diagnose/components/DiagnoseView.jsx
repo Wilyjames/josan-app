@@ -608,11 +608,14 @@ export default function DiagnoseView(props) {
   //      read_from). Écriture protégée par la RLS (config.write = Admin/GF).
   const [rfBusy, setRfBusy] = useState(false);
   const [rfMap, setRfMap] = useState(null);
+  const [rfVeraltetFn, setRfVeraltetFn] = useState(null);   // K1-BAU-ZEILE-B : tablesWeicheVeraltet, chargé avec la carte
+  const rfVeraltet = (d) => (rfVeraltetFn ? rfVeraltetFn(d) : ["chat", "kraftstoff", "ln"].includes(d));
   const rfLaden = async () => {
     if (DEMO) { toast && toast(tt("Im Demo-Modus nicht verfügbar"), "warn"); return; }
     setRfBusy(true);
     try {
-      const { leseReadFrom } = await import("../../../data/backendFlag.js");
+      const { leseReadFrom, tablesWeicheVeraltet } = await import("../../../data/backendFlag.js");
+      setRfVeraltetFn(() => tablesWeicheVeraltet);
       setRfMap(await leseReadFrom());
     } catch (e) { toast && toast(tt(e.message || "Laden fehlgeschlagen"), "err"); }
     setRfBusy(false);
@@ -650,6 +653,8 @@ export default function DiagnoseView(props) {
   };
 
   const rfSetzen = async (domain, wert) => {
+    // K1-BAU-ZEILE-B (01.11.2026) : « tables » pour chat/kraftstoff/ln lit les ANCIENNES tables, vides en Prod — veraltet, gesperrt (backendFlag.tablesWeicheVeraltet) ; le retour sur KV reste libre.
+    if (wert === "tables" && rfVeraltet(domain)) { toast && toast(tt("Veraltet — würde leer lesen. Lesen aus den Zeilen: lies_zeile.<Domäne>"), "warn"); return; }
     // Garde-fou : basculer un domaine « non prêt » viderait les écrans de
     // ceux dont le compte n'est pas encore relié (RLS) — on prévient.
     const brauchtRolle = domain !== "notifications" && domain !== "chat";
@@ -1284,8 +1289,9 @@ export default function DiagnoseView(props) {
                 disabled={rfBusy}
                 onClick={() => rfSetzen(d, "kv")}>{(rfMap[d] || "kv") !== "tables" ? "✓ " : ""}{tt("KV")}</button>
               <button className={"btn-ghost sm" + (rfMap[d] === "tables" ? " dg-an" : "")}
-                disabled={rfBusy}
+                disabled={rfBusy || rfVeraltet(d)} title={rfVeraltet(d) ? tt("Veraltet — würde leer lesen") : undefined}
                 onClick={() => rfSetzen(d, "tables")}>{rfMap[d] === "tables" ? "✓ " : ""}{tt("Tables")}</button>
+              {rfVeraltet(d) && <span className="dg-mono-z leise">{tt("veraltet — würde leer lesen")}</span>}
             </div>
           ))}
           {rfMap && <div className="fns dg-mono leise">

@@ -1047,3 +1047,7 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
     return r;
   }
 };
+// K1-BAU-ZEILE-B (01.11.2026, fin de fichier : liens LAUF 4) — LESEN AUS DEN ZEILEN : read_from["lies_zeile.<d>"] = "ein"
+// (avec schreib_zeile.<d>) → la porte kv_zeilen_lesen (20261101570000) ; réponse « blob », porte absente, réseau : le chemin
+// d'aujourd'hui (lib/liesZeile.js). La part du Mitarbeiter ne passe jamais par les lignes ; la base du CAS je Eintrag est notée.
+import("./lib/liesZeile.js").then((m) => { if (typeof SUPABASE_SPEICHER.get === "function") m.zeilenLesenUmhuellen(SUPABASE_SPEICHER, { rpc: (n, a) => supabase.rpc(n, a), eigen: (k) => eigenGelesen.hat(aktuellesKonto, k), nachLesen: (k, r) => { if (eintragSpecFuer(k)) eintragBasisMerken(k, r); } }); }).catch((e) => console.warn("[lies-zeile] lib/liesZeile.js nicht ladbar — alles liest den Blob, wie heute", e));
