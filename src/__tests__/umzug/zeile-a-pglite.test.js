@@ -20,8 +20,8 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
-import { execSync } from "node:child_process";
 import { AsyncLocalStorage } from "node:async_hooks";
+import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
@@ -419,6 +419,24 @@ describe("K1-BAU-ZEILE-A · jede Domäne ihre Zeile, Regel über mehrere Einträ
       expect([erg, offen], d.domaene + " : ohne Wächter beide durch, Regel verletzt").toEqual([["ok", "ok"], 2]);
     }
     console.log("[ZEILE-A] Mutationsprobe ohne Wächter " + JSON.stringify(bericht));
+  });
+
+  it("EINSTELLUNGEN mit Zahlenwerten (lohnkonfig, fahrgemeinschaft_regeln, unterkunft_regeln, unterkunft_entscheidung_regeln) : ein Feld je Zeile über die Tür (KERN v2g A, Werte ohne Objekt-Knoten), zwei Geräte an zwei Feldern → die Wächter-Zeile reiht sie, 0 Verlust, kein ganzer Wert", async () => {
+    const z = await zeileA();
+    const bericht = {};
+    for (const dom of ["lohnkonfig", "fahrgemeinschaft_regeln", "unterkunft_regeln", "unterkunft_entscheidung_regeln"]) {
+      const d = z.ZEILE_A_DOMAENEN.find((x) => x.domaene === dom), key = schluessel(d);
+      await frisch(key, { schwelleA: 3, schwelleB: 5, text: "bleibt" }, KARTE_EIN, d.domaene);
+      for (const g of EIN) { g.kollisionen = 0; g.konflikte = []; }
+      await Promise.all(EIN.map((g) => imGeraet(g, () => geste(g, key, (alt) => ({ ...alt, [g.d ? "schwelleB" : "schwelleA"]: 10 + g.d })))));
+      const w = await serverWert(key);
+      bericht[dom] = { blob: mess.setFamilie, rpc: antworten.length, konflikte: EIN.flatMap((g) => g.konflikte) };
+      expect(w, dom + " : beide Felder, nichts verloren").toEqual({ schwelleA: 10, schwelleB: 11, text: "bleibt" });
+      expect([mess.setFamilie, mess.ohneCas], dom + " : kein ganzer Wert (" + JSON.stringify(bericht[dom]) + ")").toEqual([0, 0]);
+      expect(bericht[dom].konflikte.every((k) => k && k.teil === "*waechter"), dom + " : höchstens die Wächter-Kollision").toBe(true);
+      expect((await q("select public.kv_zeilen_paritaet($1) p", [d.domaene]))[0].p, dom).toMatchObject({ abweichend: 0, fehlen_in_zeilen: 0 });
+    }
+    console.log("[ZEILE-A] Einstellungen mit Zahlenwerten " + JSON.stringify(bericht));
   });
 
   it("(b) Domänen ohne Regel : dieselbe Entität auf zwei Geräten → genau eine benannte Kollision der Zeile, der Sieger steht, kein ganzer Wert", async () => {
