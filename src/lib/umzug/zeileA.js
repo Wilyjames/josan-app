@@ -27,6 +27,25 @@ export const bereich = (praefix, ...teile) => [praefix + ":" + (teile.some((t) =
 const wenn = (praefix, ...teile) => (teile.some((t) => nz(t) !== "") ? bereich(praefix, ...teile) : []);
 const ganz = (praefix) => () => [praefix + ":*"];
 
+// Die Schicht-Adresse wie data/schichtTor.js:98 schichtOrt (dieselben drei Formen ; hier abgeschrieben, weil
+// dieses Modul ohne Importe bleibt — Generator der Migration). Bereich des Tauschs = antraege/repository.js:161 schichtSchluessel.
+const zahl = (x) => (/^\d+$/.test(String(x)) ? +x : null);
+export function schichtOrtA(ref) {
+  if (!ref) return null;
+  if (typeof ref === "object") {
+    const weekTag = ref.weekTag || ref.tagLabel || null;
+    const block = zahl(ref.block), tag = zahl(ref.tag);
+    if (weekTag && block != null && tag != null) return { weekTag: String(weekTag), block, tag };
+    return schichtOrtA(ref.schichtId || ref.zuweisungRef || ref.ref || null);
+  }
+  const s = String(ref), sep = s.includes(":") ? ":" : "_", teile = s.split(sep);
+  if (teile.length < 4) return null;
+  teile.pop();
+  const tag = zahl(teile.pop()), block = zahl(teile.pop()), weekTag = teile.join(sep);
+  return !weekTag || block == null || tag == null ? null : { weekTag, block, tag };
+}
+const schichtA = (ref) => { const o = schichtOrtA(ref); return o ? `${o.weekTag}|${o.block}|${o.tag}` : null; };
+
 const L = (teil, pfad, extra = {}) => ({ teil, pfad, form: "liste", ...extra });
 const O = (teil, pfad) => ({ teil, pfad, form: "objekt" });
 const W = (teil, pfad) => ({ teil, pfad, form: "wert" });
@@ -101,8 +120,8 @@ export const ZEILE_A_DOMAENEN = Object.freeze([
     "keine : ein Eintrag je Kasten × Foto (Kennung), Ersetzen am Ort (modules/dateien/repository.js:539) — das CAS je Zeile ist die Regel"),
   // ---- W4-Spiegel ohne KERN-Anmeldung (kaskaden = kaskade_journal, U3 : schon am KERN) ----
   D("w4", "antraege", "state:antraege", [L("", null)],
-    { "": (a) => [...bereich("p", a.maId || a.mitarbeiterId || a.name), ...wenn("ruf", a.clientRequestId)] },
-    "Überschneidung Urlaub/Abwesenheit je Person (abwesenheitUeberschneidung) ; Doppel je clientRequestId (lib/umzug/d7Zeilen.js D7_BLOB)"),
+    { "": (a) => [...bereich("p", a.name), ...wenn("ruf", a.clientRequestId)] },
+    "Überschneidung Urlaub/Abwesenheit je Person — die Regel vergleicht NUR `name` (modules/abwesenheit/logic.js:673 abwesenheitUeberschneidung, :675/:683), darum der Bereich nach `name` (MA-Weg ohne maId, Büro-Weg mit maId = derselbe Bereich) ; Doppel je clientRequestId (D7_BLOB)"),
   D("w4", "azkkorrektur", "state:azkkorrektur", [L("", null)],
     { "": (k) => bereich("ma", k.maId || k.mitarbeiterId || k.name) },
     "Inhalts-Garde (gleiche Korrektur in der Minute) — AZK-Summe je Person (D7_BLOB)"),
@@ -119,8 +138,8 @@ export const ZEILE_A_DOMAENEN = Object.freeze([
     { "": (a) => bereich("a", a.key) },
     "eine offene Anforderung je Kasten (modules/ln/anfrageRepository.js:61) ; Mahnzähler im Eintrag (D7_BLOB)"),
   D("w4", "lohnexporte", "state:lohnexporte", [L("items", "items")],
-    { items: (e) => bereich("ex", e.schluessel) },
-    "ein « aktuell » je exportSchluessel (modules/dateien/lohnexport.js:205, D7_BLOB)"),
+    { items: (e) => bereich("ex", e.monat, e.typ, e.mitarbeiter) },
+    "ein « aktuell » je exportSchluessel = monat|typ|mitarbeiter[|kanal] (modules/dateien/lohnexport.js:205, D7_BLOB) — Bereich ohne Kanal (gröber, nie zu fein)"),
   D("w4", "lohnklaerung", "state:lohnklaerung", [L("", null)],
     { "": ganz("nummernkreis") },
     "Nummernkreis K-<monat>-NNN, höchste + 1 (modules/lohn/klaerung.js:122, D7_BLOB)"),
@@ -140,9 +159,9 @@ export const ZEILE_A_DOMAENEN = Object.freeze([
     null,
     "keine über Einträge : die Kennung art × schluessel × am ist die Eindeutigkeit"),
   D("w4", "sonstige_antraege", "state:sonstige_antraege", [L("antraege", "antraege"), L("checkins", "checkins")],
-    { antraege: (a) => (a.typ === "tausch" ? bereich("tausch", a.schichtRef && (a.schichtRef.key || a.schichtRef.tag)) : wenn("ruf", a.clientRequestId)),
+    { antraege: (a) => (a.typ === "tausch" ? bereich("tausch", schichtA(a.schichtRef)) : wenn("ruf", a.clientRequestId)),
       checkins: (c) => bereich("ci", c.zuweisungRef) },
-    "ein offener Tausch je Schicht (gleicheTauschCase, modules/antraege/repository.js:164) ; ein Check-in je zuweisungRef (D7_BLOB)"),
+    "ein offener Tausch je Schicht (gleicheTauschCase über schichtSchluessel = schichtOrt, modules/antraege/repository.js:161–164 ; Bereich je Schicht, die Zeile pi gröber) ; ein Check-in je zuweisungRef (D7_BLOB)"),
   D("w4", "unterkunft_entscheidung_regeln", "state:unterkunft_entscheidung_regeln", [O("", null)],
     { "": ganz("regeln") },
     "Schwellen gegeneinander (U8 : blob) — ein Bereich für den ganzen Wert, Felder je Zeile"),

@@ -315,20 +315,20 @@ Client: `src/lib/umzug/zeileA.js` enthält die Domänen und Bereiche und hat kei
 | woerterbuch | ein Wort, eine Bedeutung (smart/woerterbuch.js:110) | ja, `wort:<wort>` |
 | dokumentkatalog | eine Beobachtung je Katalog-Version (katalogRepository.js:76) | ja, `v:<version>` |
 | baustellenfotos_papierkorb | keine: Kennung Kasten × Foto, Ersetzen am Ort | **nein**, das CAS je Zeile genügt |
-| antraege | Überschneidung je Person; Doppel je clientRequestId (D7_BLOB) | ja, `p:<ma>` + `ruf:` |
+| antraege | Überschneidung je Person, die Regel vergleicht nur `name` (abwesenheit/logic.js:673); Doppel je clientRequestId (D7_BLOB) | ja, `p:<name>` + `ruf:`. Nicht nach maId (R72 B1: der MA-Weg hat keine maId) |
 | azkkorrektur | Inhalts-Garde je Person in der Minute (D7_BLOB) | ja, `ma:<ma>` |
 | bareme | keine: die Kennung abIso × baremId ist die Eindeutigkeit | **nein** |
 | dokumentregister | keine: eine Zeile je Wurzel | **nein** |
 | fahrgemeinschaft_regeln, unterkunft_regeln, unterkunft_entscheidung_regeln | Schwellen über mehrere Felder (U8 hatte blob) | ja, `regeln:*`. Ein Feld je Zeile (Form `objekt`) |
 | lnanfragen | eine offene Anforderung je Kasten (anfrageRepository.js:61) | ja, `a:<key>` |
-| lohnexporte | ein « aktuell » je exportSchluessel (lohnexport.js:205) | ja, `ex:<schluessel>` |
+| lohnexporte | ein « aktuell » je exportSchluessel (lohnexport.js:205) | ja, `ex:<monat|typ|mitarbeiter>` (ohne Kanal, also gröber) |
 | lohnklaerung | Nummernkreis K-<monat>-NNN, höchste + 1 (klaerung.js:122) | ja, `nummernkreis:*` |
 | lohnkonditionen | eine Kondition je Schlüssel + gültig ab (konditionen.js:245) | ja, `kond:<schluessel>` |
 | lohnkonfig | Werte, die zusammen gelten | ja, `konfig:*` |
 | notifstatus | keine: ein Eintrag je Namensraum (`ma:<id>`, `dispo:<drole>`) | **nein** (Form `objekt` statt `notifstatus`) |
 | planungsfaelle | offener Fall tag × name × schichtKey (U8 hatte blob, weil die Wurzel-Liste keinen Platz hatte) | ja, `pf:…` (die Wächter-Zeile liegt am Server) |
 | sentinelle | keine: die Kennung art × schluessel × am | **nein** |
-| sonstige_antraege | ein offener Tausch je Schicht; ein Check-in je zuweisungRef | ja, `tausch:` / `ruf:`, `ci:` |
+| sonstige_antraege | ein offener Tausch je Schicht (schichtSchluessel = schichtOrt, antraege/repository.js:161); ein Check-in je zuweisungRef | ja, `tausch:<weekTag|block|tag>` / `ruf:`, `ci:` |
 | monatsabschluss, buerokonfig, bueroabschluss | schon am KERN (D9); die Regel liegt in der Zeile (Abschnitt « Zeilen-Regeln ») | **nein** (zeilenlokal). Teilsicht → Tür `aus` (`eigen`) |
 | kaskaden | — | schon am KERN als `kaskade_journal` (U3, Schlüssel `state:kaskade_journal`) |
 

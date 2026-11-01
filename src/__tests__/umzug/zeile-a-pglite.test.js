@@ -194,13 +194,13 @@ const MERKMALE = {
   admin_reset_audit: (b) => ({ ruf: "ruf-" + b }),
   woerterbuch: (b) => ({ wort: "wort-" + b }),
   dokumentkatalog: (b) => ({ version: "v" + b }),
-  antraege: (b) => ({ maId: "ma-" + b }),
+  antraege: (b) => ({ name: "Person " + b }),
   azkkorrektur: (b) => ({ maId: "ma-" + b }),
   lnanfragen: (b) => ({ key: "kasten-" + b }),
-  lohnexporte: (b) => ({ schluessel: "ex-" + b }),
+  lohnexporte: (b) => ({ monat: "2026-10", typ: "lohn", mitarbeiter: "M" + b }),
   lohnkonditionen: (b) => ({ schluessel: "kond-" + b }),
   planungsfaelle: (b) => ({ tag: "2026-11-02", name: "N", schichtKey: "s" + b }),
-  sonstige_antraege: (b) => ({ typ: "tausch", schichtRef: { key: "sch-" + b } }),
+  sonstige_antraege: (b) => ({ typ: "tausch", schichtRef: { weekTag: "2026-11-02", block: String(b), tag: "1" } }),
 };
 const merkmale = (d, b) => (MERKMALE[d.domaene] ? MERKMALE[d.domaene](b) : { nr: b });
 const regelTeil = (d) => d.teile.find((t) => t.form !== "wert" && d.waechter && d.waechter[t.teil]) || null;
@@ -438,6 +438,29 @@ describe("K1-BAU-ZEILE-A · jede Domäne ihre Zeile, Regel über mehrere Einträ
       expect((await q("select public.kv_zeilen_paritaet($1) p", [d.domaene]))[0].p, dom).toMatchObject({ abweichend: 0, fehlen_in_zeilen: 0 });
     }
     console.log("[ZEILE-A] Einstellungen mit Zahlenwerten " + JSON.stringify(bericht));
+  });
+
+  it("R72 B1 antraege : dieselbe Person, eine Seite NUR mit maId (Büro-Weg), die andere NUR mit name (MA-Weg) — gleichzeitig → derselbe Wächter-Bereich, genau einer durch, die Überschneidung hält ; N1 sonstige_antraege : drei Formen derselben Schicht = ein Bereich", async () => {
+    const z = await zeileA();
+    const d = z.ZEILE_A_DOMAENEN.find((x) => x.domaene === "antraege"), key = schluessel(d), t = d.teile[0];
+    const buero = { maId: "ma-7", name: "Anna Probe", typ: "urlaub", von: "2026-11-10", bis: "2026-11-12", status: "offen" };
+    const ma = { name: "Anna Probe", typ: "urlaub", von: "2026-11-11", bis: "2026-11-11", status: "offen" };
+    expect(d.waechter[""](buero), "maId-Seite und name-Seite : derselbe Bereich").toEqual(d.waechter[""](ma));
+    await frisch(key, start(d), KARTE_EIN, d.domaene);
+    for (const g of EIN) { g.kollisionen = 0; g.konflikte = []; }
+    const offen = (w) => alle(w, t).filter((x) => x.e && x.e.name === "Anna Probe" && x.e.status === "offen");
+    const erg = await zweiGleichzeitig(EIN, key, (alt) => offen(alt).length > 0,
+      (alt, g) => setzen(alt, d.teile, t, "abw-" + g.d, g.d === 0 ? buero : ma));
+    expect([erg.slice().sort(), offen(await serverWert(key)).length], "Überschneidung hält").toEqual([["ok", "regel"], 1]);
+    expect(EIN.flatMap((g) => g.konflikte), "Kollision an der Wächter-Zeile der Person").toEqual([{ teil: "*waechter", id: "p:anna probe" }]);
+    expect(mess.setFamilie).toBe(0);
+    const s = z.ZEILE_A_DOMAENEN.find((x) => x.domaene === "sonstige_antraege");
+    const w = (ref) => s.waechter.antraege({ typ: "tausch", schichtRef: ref });
+    expect(w("2026-11-02:3:1:ma-9"), "Text-Form = Objekt-Form").toEqual(w({ weekTag: "2026-11-02", block: 3, tag: 1 }));
+    expect(w({ schichtId: "2026-11-02_3_1_ma-4" }), "schichtId-Form").toEqual(w({ weekTag: "2026-11-02", block: "3", tag: "1" }));
+    expect(w({ weekTag: "2026-11-02", block: 4, tag: 1 }), "andere Schicht").not.toEqual(w({ weekTag: "2026-11-02", block: 3, tag: 1 }));
+    const l = z.ZEILE_A_DOMAENEN.find((x) => x.domaene === "lohnexporte");
+    expect(l.waechter.items({ monat: "2026-10", typ: "lohn", mitarbeiter: "M1", kanal: "x" }), "N2 : Kanal gröber").toEqual(l.waechter.items({ monat: "2026-10", typ: "lohn", mitarbeiter: "M1" }));
   });
 
   it("(b) Domänen ohne Regel : dieselbe Entität auf zwei Geräten → genau eine benannte Kollision der Zeile, der Sieger steht, kein ganzer Wert", async () => {
