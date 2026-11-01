@@ -27,7 +27,7 @@ import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchre
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben } from "./verlaufTabelle.js";
-import { netzFehler } from "./schreibZeile.js";
+import { netzFehler } from "./schreibZeile.js"; import { verlaufKvAus } from "../data/backendFlag.js";   // r363.8 ARCHIV-LAZY : le KV figé ne se relit pas en entier (fin de fichier)
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -1502,8 +1502,8 @@ export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
     }
     arr = [...alt, ...scheiben].sort(nachTsAbsteigend);
   } catch (e) {
-    if (e !== TABELLE_ALLEIN) console.warn("[verlauf] lecture ciblée de l'archive impossible ; relecture entière", e);
-    arr = await verlaufArchiv();
+    if (e !== TABELLE_ALLEIN && !kvArchivFigiert()) console.warn("[verlauf] lecture ciblée de l'archive impossible ; relecture entière", e);
+    arr = e !== TABELLE_ALLEIN && kvArchivFigiert() ? archivOhneVollLesung(e) : await verlaufArchiv();   // r363.8 ARCHIV-LAZY : sous verlauf:kv=aus, PAS de relecture entière (fin de fichier)
     luecke = !!arr.unvollstaendig;
   }
   return verlaufMarkiert(arr.filter(passt), luecke);
@@ -1516,8 +1516,8 @@ export async function richtigstellungsArchivGezielt(vive = []) {
   const [v, erst] = await Promise.all([Promise.resolve(vive), verlaufArchivGezielt({ aktionen: [R] })]);
   const ziele = [...new Set([...(Array.isArray(v) ? v : []), ...erst]
     .filter((e) => e && e.aktion === R).map((e) => e.ref && e.ref.korrigiert).filter(Boolean).map(String))];
-  if (!ziele.length) return richtigstellungsArchiv(erst, v);
-  return richtigstellungsArchiv(await verlaufArchivGezielt({ aktionen: [R], ids: ziele }), v);
+  if (!ziele.length) return verlaufMarkiert(richtigstellungsArchiv(erst, v), !!erst.unvollstaendig);   // r363.8 ARCHIV-LAZY : une lecture tombée le reste en sortant (la marque ne la garde pas)
+  const zweite = await verlaufArchivGezielt({ aktionen: [R], ids: ziele }); return verlaufMarkiert(richtigstellungsArchiv(zweite, v), !!erst.unvollstaendig || !!zweite.unvollstaendig);
 }
 /** Une lecture incomplète (plafond touché, tranches tombées) le DIT aussi au
  *  lecteur qui veut l'afficher : `liste.unvollstaendig === true`. Propriété
@@ -1606,3 +1606,32 @@ zeilenTuerSetzen({
   schreiben: (key, wert) => eventlogZurTuer(key, wert, { warten: true }),
   nachsenden: (key, json) => { let w = null; try { w = JSON.parse(json); } catch { /* illisible : rien à envoyer */ } return eventlogZurTuer(key, w); },
 });
+
+// ============================================================
+//  r363.8 · ARCHIV-LAZY (Deploy-Messung r363.7.1, 01.11.2026) — LE KV FIGÉ
+//  NE SE RELIT PAS EN ENTIER À L'OUVERTURE D'UN ÉCRAN.
+//
+//  MESURÉ (Deploy, CPU×4) : à l'ouverture du plan (kraftstoff) et de la
+//  Durchführung (lohn/master), `app_state_praefix_lesen` sur
+//  `state:eventlog_archiv_tag_` (4,9 Mo, 3,8–4,1 s serveur) et le GET de
+//  `state:eventlog_archiv` (227 Ko), puis 3,4–5,4 s de JS bloqué. Ce sont
+//  exactement les deux lectures de `verlaufArchiv()` sans spanne — et c'est
+//  là que `verlaufArchivGezielt` (marque de rectification des trois tableaux
+//  du plan, carte Erfahrung) retombait à CHAQUE échec de la porte ciblée.
+//
+//  SOUS `read_from["verlauf:kv"] = "aus"` (avec verlauf = 'dual') le KV du
+//  journal est FIGÉ : aucun poste ne l'écrit plus. Une porte ciblée tombée ne
+//  fait donc plus relire l'archive entière : le résultat est vide et MARQUÉ
+//  `unvollstaendig` (jamais un zéro muet), la console le dit, la marque ne le
+//  garde pas (RichtigstellungMarke) et la prochaine ouverture redemande la
+//  porte ciblée. L'archive entière reste lisible au CLIC (VerlaufView,
+//  `verlaufArchiv`), comme avant. Interrupteur absent ou autre valeur :
+//  la relecture entière d'aujourd'hui, inchangée.
+// ============================================================
+function kvArchivFigiert() {
+  try { return verlaufModus() === "dual" && verlaufKvAus(); } catch { return false; }
+}
+function archivOhneVollLesung(e) {
+  console.warn("[verlauf] lecture ciblée de l'archive impossible ; verlauf:kv=aus — pas de relecture entière du KV figé, archive marquée incomplète (relue à la prochaine ouverture)", e);
+  return verlaufMarkiert([], true);
+}

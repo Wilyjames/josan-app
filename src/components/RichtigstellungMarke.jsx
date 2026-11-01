@@ -81,7 +81,8 @@ function logHolen() {
 // ------------------------------------------------------------
 function archivHolen() {
   if (!ARCHIV_CACHE) {
-    ARCHIV_CACHE = richtigstellungsArchivGezielt(logHolen());   // 26.10.2026 · W2 P16 : verlaufArchiv() réduit, lu CIBLÉ (lib/verlauf.js)
+    const p = ARCHIV_CACHE = richtigstellungsArchivGezielt(logHolen());   // 26.10.2026 · W2 P16 : verlaufArchiv() réduit, lu CIBLÉ (lib/verlauf.js)
+    p.then((a) => { if (a && a.unvollstaendig && ARCHIV_CACHE === p) ARCHIV_CACHE = null; }, () => {});   // r363.8 ARCHIV-LAZY : une lecture tombée (verlauf:kv=aus : sans relecture entière) ne se garde pas — la prochaine ouverture redemande
     // — seules les tranches qui portent une rectification ou sa cible quittent la base (≈ 33 Mo → quelques tranches).
   }
   return ARCHIV_CACHE;
