@@ -101,6 +101,18 @@ describe("R3638 — Zukunftsstempel im Wochenplan", () => {
     expect(pruef(v2, plan, SD_DISPO)).toBe(null);
   });
 
+  it("Toleranz 5 min (R70 N1) : ein echter Stempel bis +4 min nach der Prüfer-Uhr (Uhr des Prüfers etwas nach) sperrt weiter", () => {
+    const dok = abgelegt(welt(FRUEHER));
+    const knapp = { am: new Date(JETZT + 4 * 60_000).toISOString(), von: "P-Planer" };
+    const geaendert = welt(knapp, { uhrzeit0: "06:00-14:00" });
+    expect(pruef(dok, geaendert)?.code, "ohne Stammdaten : Datum").toBe("fassung_vom_plan_ueberholt");
+    expect(pruef(dok, geaendert)?.planAm).toBe(knapp.am);
+    // jenseits der Toleranz (+6 min) : Zeit unbekannt — ohne Stammdaten keine Datums-Sperre
+    const weit = welt({ am: new Date(JETZT + 6 * 60_000).toISOString(), von: "P-Planer" }, { uhrzeit0: "06:00-14:00" });
+    expect(pruef(dok, weit)).toBe(null);
+    expect(pruef(dok, weit, SD_SAKRA)?.code, "mit Stammdaten sperrt der Inhalt").toBe("fassung_vom_plan_ueberholt");
+  });
+
   it("Wortlaut 448/452 bleibt : ein Plan ohne Datum sperrt nicht, ohne `jetzt` gilt der alte Vergleich", () => {
     const dok = abgelegt(welt(FRUEHER));
     expect(pruef(dok, welt(null))).toBe(null);
@@ -126,6 +138,15 @@ describe("R3638 — Glocke je abgelehntem Versuch", () => {
     // eine neue Fassung, wieder überholt : sie läutet für SICH
     await LA.lnAktualisierungFordern({ ...dok, version: 4 }, nein, { sende });
     expect(gesendet.length).toBe(2);
+  });
+
+  it("(d'') zwei MA auf demselben Gerät, dieselbe Fassung : jede Person läutet einmal (R70 N5)", async () => {
+    const gesendet = [];
+    const sende = async (m) => { gesendet.push(m.text); return m; };
+    for (let i = 0; i < 3; i += 1) await LA.lnAktualisierungFordern(dok, nein, { person: { name: "P-Sakra Muster" }, sende });
+    for (let i = 0; i < 3; i += 1) await LA.lnAktualisierungFordern(dok, nein, { person: { name: "P-Zweiter Muster" }, sende });
+    expect(gesendet.length).toBe(2);
+    expect(gesendet[1]).toContain("P-Zweiter Muster");
   });
 
   it("(d') ein fehlgeschlagenes Senden wird nicht gemerkt : der nächste Versuch läutet", async () => {

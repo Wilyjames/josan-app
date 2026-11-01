@@ -57,14 +57,14 @@ export function lnAktualisierungRefus(nein) {
 //  (glocke_senden, et sa ligne au Verlauf) : une cloche par essai. L'id stable
 //  ne suffisait pas (la copie en double écriture rappelle le serveur à chaque
 //  envoi). Ici, la source se retient : une fois la cloche d'une Fassung
-//  (même id) partie avec succès, les refus suivants de cette Fassung disent
+//  (même id, même personne) partie avec succès, les refus suivants disent
 //  « informiert » sans renvoyer, pendant `LN_AKTUALISIEREN_PAUSE_MS` (réglable ;
 //  après, un rappel peut repartir, le serveur absorbe l'identique). Une version
 //  neuve a un autre id : elle sonne de nouveau. Un envoi en échec n'est pas
 //  retenu. La ligne au Verlauf du PREMIER envoi reste.
 // ============================================================
 export const LN_AKTUALISIEREN_PAUSE_MS = 60 * 60_000;
-const gemeldet = new Map();   // quelleId -> ms du dernier envoi réussi
+const gemeldet = new Map();   // quelleId|personne -> ms du dernier envoi réussi
 /** Pour les bancs. */
 export function _lnAktualisierungVergessen() { gemeldet.clear(); }
 
@@ -75,10 +75,11 @@ export async function lnAktualisierungFordern(dok, nein, { person = null, sende,
   if (!nein) return null;
   const m = lnAktualisierungMeldung(dok, { person });
   if (!m || typeof sende !== "function") return { refus: nein };
-  const zuletzt = gemeldet.get(m.id);
+  const merk = `${m.id}|${txt(person && person.name).toLowerCase()}`;   // R70 N5 : je Fassung UND Person (zwei MA auf einem Gerät)
+  const zuletzt = gemeldet.get(merk);
   if (zuletzt != null && jetzt - zuletzt >= 0 && jetzt - zuletzt < pauseMs) return { refus: lnAktualisierungRefus(nein), gedrosselt: true };
   try { await sende(m); } catch { return { refus: nein }; }
-  gemeldet.set(m.id, jetzt);
+  gemeldet.set(merk, jetzt);
   return { refus: lnAktualisierungRefus(nein) };
 }
 

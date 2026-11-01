@@ -91,9 +91,7 @@ describe("R35 MA-LN — plan changé → refus + cloche → lnb met à jour → 
 
     // le plan change VRAIMENT
     const neu = plan(SPAETER, "06:00-14:00");
-    // R3638 : une date du plan postérieure à l'heure du juge ne prouve rien (fassungStand.js) ;
-    // le juge regarde donc APRÈS le changement daté (+2 h), comme dans la vraie vie.
-    const pruefe = (d) => fassungUeberholt(d, neu, SD, { jetzt: Date.now() + 2 * 3600e3 });
+    const pruefe = (d) => fassungUeberholt(d, neu, SD);
     const nein = pruefe(v1);
     expect(nein && nein.code).toBe("fassung_vom_plan_ueberholt");
 
