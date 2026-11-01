@@ -79,8 +79,9 @@ export const MA_START_CSS = `
 /* ④ Wecker und Push : zwei ruhige Kacheln */
 .maapp .wecker-row{gap:var(--sp-3);margin-bottom:var(--sp-4)}
 .maapp :is(.btn-ics,.btn-notif){min-height:var(--tap);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-m);
- background:var(--flaeche);border:1px solid var(--linie-weich);color:var(--tinte);box-shadow:var(--sh-1);
+ border:1px solid var(--linie-weich);color:var(--tinte);box-shadow:var(--sh-1);
  font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.maapp .btn-notif{background:var(--flaeche)}
 .maapp .btn-ics{border-color:color-mix(in srgb,var(--akzent) 45%,var(--linie-weich))}
 .maapp :is(.btn-ics,.btn-notif) small{color:var(--tx-muted);opacity:1;font-weight:var(--fw-text);margin-top:var(--sp-1)}
 .maapp .btn-notif.on{border-color:color-mix(in srgb,var(--st-ok) 50%,var(--linie-weich));color:var(--st-ok)}
@@ -277,7 +278,8 @@ export const MA_START_CSS = `
 /* r363.7.2 RUHIG */ .maapp .ma-erinnerungen{margin:0 0 var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);overflow:hidden}
 /* r363.7.2 RUHIG */ .maapp .ma-er-kopf{margin:0;padding:var(--sp-2) var(--sp-3) 0;font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
 /* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .wecker-row{display:flex;flex-direction:column;gap:0;margin:0}
-/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen :is(.btn-ics,.btn-notif,.autochip){display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:var(--tap);margin:0;padding:var(--sp-2) var(--sp-3);border:0;border-radius:0;background:none;box-shadow:none;color:var(--tinte);font:inherit;font-size:var(--t-klein);font-weight:var(--fw-text);line-height:var(--lh-eng);text-align:left}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen :is(.btn-ics,.btn-notif,.autochip){display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:var(--tap);margin:0;padding:var(--sp-2) var(--sp-3);border:0;border-radius:0;box-shadow:none;color:var(--tinte);font:inherit;font-size:var(--t-klein);font-weight:var(--fw-text);line-height:var(--lh-eng);text-align:left}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen :is(.btn-notif,.autochip){background:none}
 /* r363.7.2 RUHIG */ .maapp .ma-erinnerungen :is(.btn-notif,.autochip){border-top:1px solid var(--linie-weich)}
 /* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .btn-notif.on{color:var(--tinte)}
 /* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .btn-notif.on .ma-ic{color:var(--st-ok)}
@@ -365,10 +367,51 @@ export const MA_START_CSS = `
    ============================================================ */
 /* r363.8 ROT */ .maapp .next-card:not(.today,.d1,.d3){background:var(--ma-nacht)}
 /* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3){border-color:transparent;box-shadow:var(--sh-2)}
-/* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3)::before{display:none}
+/* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3)::before{left:var(--sp-4);right:var(--sp-4);background:var(--nacht-gold);opacity:.8}
 /* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3) :is(.next-kick,.next-main b,.next-main span,.next-psa,.next-psa.tp-zeile,.next-count){color:var(--nacht-elfenbein)}
 /* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3) .next-count{border-color:color-mix(in srgb,var(--nacht-elfenbein) 45%,transparent)}
 /* r363.8 ROT */ .maapp .next-card.today .next-kick::before{background:var(--nacht-elfenbein);box-shadow:0 0 0 3px color-mix(in srgb,var(--nacht-elfenbein) 25%,transparent)}
 /* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{color:var(--nacht-elfenbein);border-color:var(--nacht-elfenbein)}
+/* ============================================================
+   r363.8 · ROT UND GOLD, PREMIUM — PLAN AUF EINEN BLICK (Inhaber 01.11.,
+   über Deploy, mit seinem Bild vom 26.10. : « Il y avait le rouge, il y
+   avait le jaune. C'était très beau. Mais je veux quelque chose qui est
+   encore bien plus beau et bien plus premium … il doit pouvoir voir tout
+   son plan d'un coup d'œil. Il ne doit pas trop scroller. »).
+   ① Schichtkarte : Rot und Gold wie im Bild vom 26.10., edler : der Verlauf
+     von styles.js .next-card.d1/.today an Ort und Stelle zu tiefem Bordeaux
+     vertieft (kein neuer Verlauf, gleich viele Farben), Goldfaden oben,
+     Kick und Uhrzeit in Gold, dazu Tiefe aus inneren
+     Schatten, ein heller Glanzrand oben, Elfenbein-Typografie, die Uhrzeit
+     in Creme ; die Countdown-Pille und der Route-Knopf in Gold mit
+     Metall-Kante (innere Licht-/Schattenkante statt Verlauf) ; « Bereit-
+     legen » wieder als dunkler Info-Kasten. Kompakt am Telefon.
+   ② Wecker : wieder die goldene Kachel (der Gold-Verlauf von damals,
+     styles.js .btn-ics) in der Gruppe « Erinnerungen & Anfahrt ».
+   ③ « Deine Woche » (.ma-blick) : alle Tage dicht, Datum · Baustelle ·
+     Zeit · Status-Punkt ; die Tageskarten darunter eingeklappt (.mc-zu,
+     Kopf + offene Antwort sichtbar, « Details » klappt auf ; heute offen).
+   Nur Jetons, kein neuer Verlauf, kein Hex, kein !important.
+   ============================================================ */
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3){border:0;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 22%,transparent),inset 0 -56px 72px -48px color-mix(in srgb,black 38%,transparent),var(--sh-3)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-kick{color:var(--nacht-gold);letter-spacing:.16em}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-count{padding:3px var(--sp-3);border:0;border-radius:var(--r-voll);background:var(--nacht-gold);color:var(--auf-akzent);font-weight:var(--fw-stark);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 60%,transparent),inset 0 -1px 0 color-mix(in srgb,black 22%,transparent),0 6px 14px -8px color-mix(in srgb,black 60%,transparent)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-main b{color:var(--nacht-elfenbein);letter-spacing:-.01em}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-main span{color:var(--nacht-gold)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa:not(.tp-zeile){margin-top:var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);background:color-mix(in srgb,black 28%,transparent);border:1px solid color-mix(in srgb,var(--nacht-gold) 22%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,black 18%,transparent)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{border:0;background:var(--nacht-gold);color:var(--auf-akzent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 60%,transparent),inset 0 -1px 0 color-mix(in srgb,black 22%,transparent)}
+/* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics{color:var(--auf-akzent)}
+/* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics :is(.ma-ic,.warn-zeile-pfeil,small){color:color-mix(in srgb,var(--auf-akzent) 78%,transparent)}
+@media (max-width:620px){
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3){padding:var(--sp-4)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-main{margin-top:var(--sp-2)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa.tp-zeile{margin-top:var(--sp-2)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-top{flex-wrap:nowrap;align-items:center}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-kick{font-size:var(--fs-xxs);letter-spacing:.03em;padding-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-count{font-size:var(--fs-xxs);padding:2px var(--sp-2)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{min-height:36px;padding:0 var(--sp-3);font-size:var(--t-mikro)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa:not(.tp-zeile){font-size:var(--t-mikro);line-height:var(--lh-eng)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa.tp-zeile{font-size:var(--t-klein)}
+}
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;

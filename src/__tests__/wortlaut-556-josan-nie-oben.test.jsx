@@ -100,30 +100,51 @@ describe("die Bande am Ende ist eingeklappt, nichts gelöscht", () => {
 });
 
 // ============================================================
-//  Zusatz (Inhaber 01.11., über Deploy) : « Pareil pour la pastille qui
-//  montre la prochaine prestation. Je préférais la couleur rouge d'avant.
-//  La couleur bleue est si monotone. La couleur rouge qui était là avant est
-//  mieux. » — die Schichtkarte (HEUTE/MORGEN · NÄCHSTE SCHICHT) trägt wieder
-//  die Farbgebung vor r363.6 (150bbc0d0) : rot (heute, morgen), bernstein
-//  (2–3 Tage), Nachtblau (weiter weg).
+//  Zusatz Schichtkarte (Inhaber 01.11., über Deploy) : erst « Je préférais la
+//  couleur rouge d'avant », dann zum ersten Rot « Non, le rouge, là, est trop
+//  moche … Je veux quelque chose de plus beau, plus raffiné », dann mit dem
+//  Bild vom 26.10. : « Il y avait le rouge, il y avait le jaune. C'était très
+//  beau. Mais je veux quelque chose qui est encore bien plus beau et bien plus
+//  premium que ceci. » — Rot und Gold, edler : tiefes Bordeaux mit Goldfaden,
+//  Gold-Kick, Gold-Pille, goldene Wecker-Kachel ; kein neuer Verlauf.
 // ============================================================
-describe("die Schichtkarte des MA-Plans ist wieder rot (frühere Farbgebung)", () => {
-  it("die alten Verläufe stehen unverändert in styles.js und werden für heute/morgen/2–3 Tage nicht mehr überdeckt", async () => {
+describe("die Schichtkarte des MA-Plans : Rot und Gold, premium (r363.8)", () => {
+  it("heute/morgen : der Verlauf von damals an Ort und Stelle zu tiefem Bordeaux vertieft, nicht mehr von Nachtblau überdeckt", async () => {
     const { css } = await import("../styles.js");
     const { MA_START_CSS } = await import("../styles/ma-start.js");
-    expect(css).toMatch(/\.next-card\.d1,\.next-card\.today\{background:linear-gradient\(135deg,#7A1A1A,#A2332F\)\}/);
+    expect(css).toContain(".next-card.d1,.next-card.today{background:linear-gradient(155deg,#43101A,#8A1A2A)}");
+    expect(css).not.toContain("linear-gradient(135deg,#7A1A1A,");
     expect(css).toMatch(/\.next-card\.d3\{background:linear-gradient\(135deg,#9A4E17,/);
     const held = MA_START_CSS.slice(MA_START_CSS.indexOf(".maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){"));
     expect(held.slice(0, held.indexOf("}"))).not.toContain("background");
     expect(MA_START_CSS).toContain("/* r363.8 ROT */ .maapp .next-card:not(.today,.d1,.d3){background:var(--ma-nacht)}");
-    // kein anderer Block setzt den Grund der roten Karte
-    for (const z of MA_START_CSS.split("\n").filter((x) => /next-card[^{]*:is\(\.today,\.d1,\.d3\)[^{]*\{/.test(x))) expect(z.slice(z.indexOf("{"))).not.toMatch(/background:/);
+    for (const z of MA_START_CSS.split("\n").filter((x) => /next-card[^{]*:is\(\.today,\.d1,\.d3\)[^{]*\{/.test(x))) expect(z.slice(z.indexOf("{"))).not.toMatch(/background:linear|background:var\(--ma-nacht\)/);
   });
-  it("Text hell auf Rot, lesbar ; Goldfaden nur auf Nachtblau ; nur Jetons", async () => {
+  it("Gold : Faden, Kick, Uhrzeit, Countdown-Pille und Route in Gold ; Text Elfenbein ; Bereitlegen als dunkler Kasten", async () => {
     const { MA_START_CSS } = await import("../styles/ma-start.js");
-    const rot = MA_START_CSS.match(/\/\* r363\.8 ROT \*\/[^\n]*/g) || [];
-    expect(rot.join("\n")).toMatch(/:is\(\.today,\.d1,\.d3\) :is\(\.next-kick,\.next-main b,\.next-main span,\.next-psa,\.next-psa\.tp-zeile,\.next-count\)\{color:var\(--nacht-elfenbein\)\}/);
-    expect(rot.join("\n")).toContain(".maapp .next-card:is(.today,.d1,.d3)::before{display:none}");
-    for (const z of rot) expect(z).not.toMatch(/rgba?\(|#[0-9a-fA-F]{3,6}\b|!important|gradient/);
+    const z = (MA_START_CSS.match(/\/\* r363\.8 (ROT|PREMIUM) \*\/[^\n]*/g) || []).join("\n");
+    expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3)::before{left:var(--sp-4);right:var(--sp-4);background:var(--nacht-gold);opacity:.8}");
+    expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3) .next-kick{color:var(--nacht-gold);");
+    expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3) .next-main span{color:var(--nacht-gold)}");
+    expect(z).toMatch(/:is\(\.today,\.d1,\.d3\) \.next-count\{[^}]*background:var\(--nacht-gold\);color:var\(--auf-akzent\)/);
+    expect(z).toMatch(/:is\(\.today,\.d1,\.d3\) \.tp-link\{[^}]*background:var\(--nacht-gold\)/);
+    expect(z).toMatch(/:is\(\.today,\.d1,\.d3\) \.next-main b\{color:var\(--nacht-elfenbein\)/);
+    expect(z).toMatch(/:is\(\.today,\.d1,\.d3\) \.next-psa:not\(\.tp-zeile\)\{[^}]*background:color-mix\(in srgb,black 28%,transparent\)/);
+  });
+  it("Wecker : wieder die goldene Kachel von damals (styles.js .btn-ics), nicht mehr von « background:none » überdeckt", async () => {
+    const { css } = await import("../styles.js");
+    const { MA_START_CSS } = await import("../styles/ma-start.js");
+    expect(css).toMatch(/\.btn-ics\{background:linear-gradient\(180deg,/);
+    for (const z of MA_START_CSS.split("\n").filter((x) => x.includes(".btn-ics") && /background:(none|var\(--flaeche\))/.test(x))) expect(z, z).toMatch(/:active/);
+    expect(MA_START_CSS).toContain("/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen :is(.btn-notif,.autochip){background:none}");
+    expect(MA_START_CSS).toContain(".maapp .btn-notif{background:var(--flaeche)}");
+    expect(MA_START_CSS).toContain("/* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics{color:var(--auf-akzent)}");
+  });
+  it("kein neuer Verlauf, kein neues !important (Plafonds 180 / 100), nur Jetons in den neuen Regeln", async () => {
+    const { css } = await import("../styles.js");
+    const { MA_START_CSS } = await import("../styles/ma-start.js");
+    const ohne = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "");
+    expect((ohne(css).match(/(linear|radial|conic)-gradient/g) || []).length).toBeLessThanOrEqual(180);
+    for (const z of MA_START_CSS.match(/\/\* r363\.8 (ROT|PREMIUM) \*\/[^\n]*/g) || []) expect(z).not.toMatch(/rgba?\(|#[0-9a-fA-F]{3,6}\b|!important|gradient/);
   });
 });
