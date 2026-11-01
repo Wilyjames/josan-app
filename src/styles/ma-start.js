@@ -287,7 +287,7 @@ export const MA_START_CSS = `
 /* r363.7.2 RUHIG */ .maapp .ma-erinnerungen :is(.btn-ics,.btn-notif):focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
 /* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .ma-er-t{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:var(--sp-2)}
 /* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .ma-er-t small{display:inline;margin:0;font-size:var(--t-mikro);font-weight:var(--fw-text);color:var(--tx-muted);opacity:1}
-/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .autochip .ma-er-t{display:block;overflow-wrap:anywhere}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .autochip .ma-er-t{display:block;overflow-wrap:break-word}
 /* r363.7.2 RUHIG */ .maapp .ma-ic{flex:0 0 auto;color:var(--akzent)}
 /* r363.7.2 RUHIG */ .maapp .frei-strip{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2);margin:0 0 var(--sp-3);padding:0 var(--sp-1);border:0;border-radius:0;background:none;box-shadow:none;color:var(--tx-muted);font-size:var(--t-klein)}
 /* r363.7.2 RUHIG */ .maapp .frei-strip .ma-ic{color:var(--tx-muted)}
