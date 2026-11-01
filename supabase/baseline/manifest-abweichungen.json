@@ -3189,6 +3189,7 @@
       "koerper:dokument_version_archivieren(p_key text, p_id text, p_version bigint)"
     ],
     "20261101566000": [
+      "koerper:app_state_ma_verborgen(p_key text)",
       "funktion:dokument_ma_setzen(p_key text, p_dok text, p_version bigint)",
       "funktion:dokumente_ketten_der_ids(p_ids text[])",
       "funktion:dokumente_ma_koepfe_lesen()",
@@ -3219,6 +3220,11 @@
       "spalte:kv_zeilen_waechter.version",
       "tabelle:kv_zeilen_waechter"
     ],
-    "20261101565100": []
+    "20261101565100": [],
+    "20261101566100": [
+      "funktion:dokumente_ma_beteiligt(p_dok jsonb, p_id text, p_name text)",
+      "koerper:dokumente_ma_beteiligt(p_dok jsonb, p_id text, p_name text)",
+      "koerper:dokumente_ma_wurzeln(p_liste jsonb, p_demo boolean)"
+    ]
   }
 }

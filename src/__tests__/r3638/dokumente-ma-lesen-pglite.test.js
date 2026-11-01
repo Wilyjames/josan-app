@@ -14,6 +14,9 @@
 //  ④ der Schalter : eine Zeile, AUS ; AUS → EIN → AUS kehrt zurück.
 //  ⑤ Messung : Bytes der Dokument-Lesung einer MA-Sitzung (ganz / Kette).
 //  Rot ohne die Migration : DOKSCHUTZ_OHNE=1.
+//  A1 (20261101566100) : zugestellt (umlauf an = maId) oder Unterzeichnerin
+//  OHNE Plan-Zelle → ihre Kette, ihre Geste ; fremd bleibt verweigert ; Demo
+//  (Kopie des echten Schlüssels) bei EIN verweigert. Rot ohne A1 : DOKSCHUTZ_A1_OHNE=1.
 // ============================================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -24,7 +27,9 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 const NEU = "20261101566000_r3638_dokumente_ma_lesen.sql";
+const A1 = "20261101566100_r3638_dokumente_ma_beteiligt.sql";
 const OHNE = process.env.DOKSCHUTZ_OHNE === "1";
+const A1_OHNE = process.env.DOKSCHUTZ_A1_OHNE === "1";
 const MA = "00000000-0000-4000-8000-00003638d501";
 const BUERO = "00000000-0000-4000-8000-00003638d502";
 const MA2 = "00000000-0000-4000-8000-00003638d503";
@@ -43,15 +48,19 @@ const DOKUMENTE = [
   dok("d-b1", { baustelle: "KW44|1", zeitraum: { tage: [0] } }),                                  // Bert
   dok("d-c1", { baustelle: "KW43|0", zeitraum: { von: "2026-10-19", bis: "2026-11-01" } }),       // LN-Grappe, Anna in KW44
   dok("d-d1", { baustelle: "KW45|0", zeitraum: { von: "2026-11-02", bis: "2026-11-08" } }),       // fremd
+  // A1 : ohne Plan-Zelle der Person, aber zugestellt bzw. als Unterzeichnerin eingetragen.
+  dok("d-u1", { baustelle: "KW47|0", zeitraum: { tage: [1] }, umlauf: [{ art: "app_gesendet", am: "2026-10-31T10:00:00.000Z", von: "Frida Muster", version: 1, an: ["m-1"] }] }),
+  dok("d-s1", { baustelle: "KW47|1", zeitraum: { tage: [2] }, unterschriften: [{ zone: "sakra", name: "Anna Muster", maId: "m-1", zeit: "2026-10-31T11:00:00.000Z" }] }),
+  dok("d-x1", { baustelle: "KW47|2", zeitraum: { tage: [3] }, umlauf: [{ art: "app_gesendet", am: "2026-10-31T10:00:00.000Z", von: "Frida Muster", version: 1, an: ["m-2"] }] }),   // an Bert : fremd
   // 400 fremde Fiches (Kästen ohne Anna) : die Größenordnung für die Messung ⑤.
   ...Array.from({ length: 400 }, (_, i) => dok("f-" + i, { baustelle: `KW${46 + (i % 4)}|${i % 6}`, zeitraum: { tage: [i % 7] } })),
 ];
-const ANNA = ["d-a1", "d-c1"].sort();
+const ANNA = ["d-a1", "d-c1", "d-s1", "d-u1"].sort();   // A1 : + zugestellt, + Unterzeichnerin
 
 async function bauen(mitNeu) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (mitNeu || f !== NEU) await spielen(db, f);
+  for (const f of migrationsListe()) if ((mitNeu || (f !== NEU && f !== A1)) && !(A1_OHNE && f === A1)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -59,7 +68,8 @@ async function bauen(mitNeu) {
   await q("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'ma@d.test', 'mitarbeiter', 'm-1', 'Anna Muster')", [MA]);
   await q("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'ma2@d.test', 'mitarbeiter', 'm-9', 'Nora Niemand')", [MA2]);
   await q("insert into public.profiles (id, email, role, drole) values ($1, 'buero@d.test', 'dispo', 'master')", [BUERO]);
-  const W = { "state:dokumente": DOKUMENTE, "plan:week:KW44": WOCHE44, "app:stammdaten": STAMM };
+  const W = { "state:dokumente": DOKUMENTE, "plan:week:KW44": WOCHE44, "app:stammdaten": STAMM,
+    "demo:state:dokumente": [dok("demo-1", { baustelle: "KW44|1", zeitraum: { tage: [0] } })] };
   for (const [k, v] of Object.entries(W))
     await q("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = 1", [k, JSON.stringify(v)]);
   const als = async (sub, fn) => {
@@ -83,9 +93,9 @@ async function bauen(mitNeu) {
     return {
       zeile: z.length ? z[0].value : null, tuer: t && t.da ? t.value : null, lesbar: l.l,
       koepfe: await rpc("dokumente_wahlkoepfe_lesen"),
-      ketten: await rpc("dokumente_ketten_lesen", [["d-a1", "d-b1", "d-c1", "d-d1"]]),
+      ketten: await rpc("dokumente_ketten_lesen", [["d-a1", "d-b1", "d-c1", "d-d1", "d-u1", "d-s1", "d-x1"]]),
       maKoepfe: (await neu()) ? await rpc("dokumente_ma_koepfe_lesen") : "fehlt",
-      kettenIds: (await neu()) ? await rpc("dokumente_ketten_der_ids", [["d-a1", "d-b1", "d-c1", "d-d1"]]) : "fehlt",
+      kettenIds: (await neu()) ? await rpc("dokumente_ketten_der_ids", [["d-a1", "d-b1", "d-c1", "d-d1", "d-u1", "d-s1", "d-x1"]]) : "fehlt",
     };
   });
   const schalte = (an) => q("update public.app_state_c15_schalter set scharf = $1 where tuer = 'e16_01'", [an]);
@@ -122,7 +132,7 @@ describe("r3638 dokumente-ma-lesen · ① Schalter AUS = heute", () => {
   it("AUS : die neuen Türen — MA-Köpfe NULL ; Ketten der Ids wie die Zeile (alle genannten, MA und Büro)", () => {
     expect(aus.ma.maKoepfe).toBe(null);
     expect(aus.buero.maKoepfe).toBe(null);
-    for (const w of ["ma", "buero"]) expect(wurzeln(aus[w].kettenIds), w).toEqual(["d-a1", "d-b1", "d-c1", "d-d1"]);
+    for (const w of ["ma", "buero"]) expect(wurzeln(aus[w].kettenIds), w).toEqual(["d-a1", "d-b1", "d-c1", "d-d1", "d-s1", "d-u1", "d-x1"]);
   });
   it("role_permissions unverändert (Rechte-Matrix diff 0)", async () => {
     expect(await A.rechte()).toEqual(rechteHeute);
@@ -146,12 +156,12 @@ describe("r3638 dokumente-ma-lesen · ② Schalter EIN : MA liest nur die eigene
   });
   it("MA : Ketten mit fremden Wurzeln bleiben leer, die eigenen kommen ganz (beide Versionen)", () => {
     expect(wurzeln(ein.ma.kettenIds)).toEqual(ANNA);
-    expect(ein.ma.kettenIds.liste.map((d) => d.id).sort()).toEqual(["d-a1", "d-a2", "d-c1"]);
+    expect(ein.ma.kettenIds.liste.map((d) => d.id).sort()).toEqual(["d-a1", "d-a2", "d-c1", "d-s1", "d-u1"]);
   });
   it("Büro (Rolle mit Rechten) liest alles wie heute ; die MA-Köpfe-Tür antwortet ihr NULL, Ketten der Ids ganz", () => {
     expect(alt({ b: ein.buero })).toEqual(alt({ b: heute.buero }));
     expect(ein.buero.maKoepfe).toBe(null);
-    expect(wurzeln(ein.buero.kettenIds)).toEqual(["d-a1", "d-b1", "d-c1", "d-d1"]);
+    expect(wurzeln(ein.buero.kettenIds)).toEqual(["d-a1", "d-b1", "d-c1", "d-d1", "d-s1", "d-u1", "d-x1"]);
   });
   it("eine MA-Sitzung ohne Schicht bekommt keine Kette", async () => {
     await A.schalte(true);
@@ -207,6 +217,47 @@ describe("r3638 dokumente-ma-lesen · ③ die MA-Geste unter EIN", () => {
     await A.schalte(false);
     const nach = JSON.parse((await A.q("select value from public.app_state where key = 'state:dokumente'"))[0].value).find((x) => x.id === "d-c1");
     expect(r && r.fehler ? "abgelehnt" : (nach.umlauf || []).map((u) => u.id)).not.toContain("u-fremd");
+  });
+});
+
+describe("r3638 dokumente-ma-lesen · A1 : zugestellt / Unterzeichnerin ohne Plan-Zelle (EIN)", () => {
+  const geste = (id) => {
+    const d = JSON.parse(JSON.stringify(DOKUMENTE.find((x) => x.id === id)));
+    d.umlauf = [...(d.umlauf || []), { id: "u-a1-" + id, art: "app_geoeffnet", am: "2026-11-01T02:00:00.000Z", von: "Anna Muster", maId: "m-1" }];
+    return JSON.stringify(d);
+  };
+  it("die Ketten kommen : zugestellt (umlauf an = maId) und Unterzeichnerin ; an Bert zugestellt bleibt fremd", async () => {
+    await A.schalte(true);
+    const eigen = await A.als(MA, () => A.rpc("dokumente_ketten_der_ids", [["d-u1", "d-s1"]]));
+    const fremd = await A.als(MA, () => A.rpc("dokumente_ketten_der_ids", [["d-x1"]]));
+    const koepfe = await A.als(MA, () => A.rpc("dokumente_ma_koepfe_lesen"));
+    await A.schalte(false);
+    expect(eigen.liste.map((d) => d.id).sort()).toEqual(["d-s1", "d-u1"]);
+    expect(fremd.liste).toEqual([]);
+    expect(koepfe.liste.map((d) => d.id)).not.toContain("d-x1");
+  });
+  it("die Geste kommt an (zugestellt ohne Plan-Zelle) ; fremd : nicht_zugewiesen", async () => {
+    await A.schalte(true);
+    const v = Number((await A.q("select version from public.app_state where key = 'state:dokumente'"))[0].version);
+    const fremd = await A.als(MA, () => A.rpc("dokument_ma_setzen", ["state:dokumente", geste("d-x1"), v]));
+    const eigen = await A.als(MA, () => A.rpc("dokument_ma_setzen", ["state:dokumente", geste("d-u1"), v]));
+    await A.schalte(false);
+    expect(fremd).toEqual({ ok: false, grund: "nicht_zugewiesen" });
+    expect(eigen && eigen.ok, JSON.stringify(eigen)).toBe(true);
+    const liste = JSON.parse((await A.q("select value from public.app_state where key = 'state:dokumente'"))[0].value);
+    expect(liste.find((d) => d.id === "d-u1").umlauf.map((u) => u.id || u.art)).toContain("u-a1-d-u1");
+  });
+  it("ENTSCHIEDEN Demo (R70) : demo:state:dokumente — eine Kopie des echten Schlüssels — ist der MA-Sitzung bei EIN verweigert ; Büro liest, AUS liest die MA wie heute", async () => {
+    const lies = (sub) => A.als(sub, () => A.q("select key from public.app_state where key = 'demo:state:dokumente'"));
+    expect(await lies(MA), "AUS").toEqual([{ key: "demo:state:dokumente" }]);
+    await A.schalte(true);
+    const ma = await lies(MA);
+    const b = await lies(BUERO);
+    const l = await A.als(MA, () => A.q("select public.app_state_lesbar('demo:state:dokumente') as l"));
+    await A.schalte(false);
+    expect(ma).toEqual([]);
+    expect(l).toEqual([{ l: false }]);
+    expect(b).toEqual([{ key: "demo:state:dokumente" }]);
   });
 });
 
