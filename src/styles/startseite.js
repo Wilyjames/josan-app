@@ -45,7 +45,7 @@ export const STARTSEITE_CSS = `
 .start-zahl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:var(--sp-2);
  border-radius:var(--r-m);background:color-mix(in srgb,var(--flaeche) 78%,transparent);border:var(--bd-soft)}
 .start-zahl-n{font-size:var(--fs-3xl);line-height:1.1;font-weight:var(--fw-stark);font-variant-numeric:tabular-nums;color:var(--tinte)}
-.start-zahl-w{font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:anywhere}
+.start-zahl-w{font-size:var(--t-klein);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
 .start-kacheln{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);min-width:0}
 .start-kachel{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:start;

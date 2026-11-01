@@ -91,7 +91,7 @@ function Begruessung({ lage, name, jetzt, onPlan }) {
   const naechsteInhalt = n ? (<>
     <span className="start-kachel-w">{tt(n.heute ? "Heute im Einsatz" : "Nächste Schicht")}</span>
     <b className="start-naechste-ort">{n.baustelle || tt("Baustelle offen")}</b>
-    <span className="start-naechste-zeit">{n.heute ? tt("Heute") : n.wochentag}{n.uhrzeit ? ` · ${n.uhrzeit}` : ""}</span>
+    <span className="start-naechste-zeit">{n.heute ? (n.uhrzeit || tt("Heute")) : `${n.wochentag}${n.uhrzeit ? ` · ${n.uhrzeit}` : ""}`}</span>
   </>) : (<>
     <span className="start-kachel-w">{tt("Nächste Schicht")}</span>
     <b className="start-naechste-ort">{tt("Keine Schicht geplant")}</b>
