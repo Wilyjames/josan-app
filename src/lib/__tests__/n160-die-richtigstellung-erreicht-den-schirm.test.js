@@ -117,7 +117,7 @@ describe("n°160 · KETTE — du journal jusqu'au jour affiché", () => {
     // `sGet` ne cache rien en mode équipe : quinze panneaux = quinze requêtes
     // si chacun lit pour soi. La promesse est partagée…
     expect(MARKE).toMatch(/function logHolen\(\)/);
-    expect(MARKE).toMatch(/LOG_CACHE\s*=\s*verlaufListe\(\)/);
+    expect(MARKE).toMatch(/LOG_CACHE\s*=\s*(?:verlaufListe\(\)|verlaufFuerMarke\(verlaufListe\))/);   // r3638 TEMPO : dieselbe EINE geteilte Lesung, ohne die Tabelle zu blättern (lib/verlaufMarke.js, Bank r3638-tempo-marke)
     expect(MARKE, "le composant lit encore le journal pour lui seul")
       .not.toMatch(/useEffect[\s\S]{0,200}verlaufListe\(\)/);
     // …et jetée dès qu'une écriture passe, sinon la marque daterait.
