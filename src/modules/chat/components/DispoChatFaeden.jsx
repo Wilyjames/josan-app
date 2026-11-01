@@ -295,7 +295,8 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
   // r363.8 : l'id que le fil PORTE (`team[i].id`, Posteingang) passe avant la
   // recherche par nom — `maByName` rend le premier homonyme du registre.
   const empfaenger = useMemo(
-    () => fadenGlockenEmpfaenger(data, faden.team, michName),
+    () => fadenGlockenEmpfaenger(data,
+      (faden.team || []).filter((m) => m && m.name && m.name !== michName), michName),
     [faden.team, data, michName]
   );
 

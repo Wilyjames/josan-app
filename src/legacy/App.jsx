@@ -13662,7 +13662,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
   const ohneThemen=allowed.length===0;
   const vis=(m)=>allowed.includes(msgTopic(m));
   const mas=data.stammdaten.mitarbeiter;
-  const[sel,setSel]=useState(mas[0]?.id||"");
+  const[sel,setSel]=useState("");   // r363.8 · N1 : plus de pré-sélection muette du PREMIER homme du registre — sans choix conscient, rien ne part
   const[txt,setTxt]=useState("");const pultInhaber=pultFadenInhaber(pultFaden,mas);useEffect(()=>{if(pultInhaber&&pultInhaber.maId)setSel(pultInhaber.maId);},[pultInhaber&&pultInhaber.konvId,pultInhaber&&pultInhaber.maId]);   // r363.8 : un fil d'Abteilung ouvert au-dessus → la sélection suit SON propriétaire, jamais « le premier du registre »
   const[topic,setTopic]=useState(allowed[0]||"allgemein");
   const[q,setQ]=useState("");
@@ -13696,7 +13696,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
   const laeute=(liste)=>{const n=(liste||[]).filter(Boolean);
     if(n.length)notificationsRepository.sendeAlle(n).catch(e=>console.warn("[msgs] notification",e));};
   const send=()=>{const t=clean(txt);const ziel=pultAntwortZiel({pultFaden,sel,mitarbeiter:mas});if(t&&ziel.weg==="faden"){pultAntwortSenden({ziel,text:t,vonId:michId,vonName:michName,drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null,chat:chatRepository}).then(r=>{if(r&&!r.verboten&&!r.leer){setTxt("");}else toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");}).catch(e=>{console.warn("[msgs] pult-antwort",e);toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");});return;}   // r363.8 : fil d'Abteilung ouvert → la réponse va dans CE fil (chat:konv), à son propriétaire ; rien dans state:msgs
-    if(!t||!sel)return;const ma=mas.find(m=>m.id===sel);
+    if(!t)return;if(!sel){toast&&toast(tt("Bitte MA wählen"),"warn");return;}const ma=mas.find(m=>m.id===sel);
     const mid=uid();
     setMsgs([...msgs,{id:mid,maId:sel,name:ma?.name||"",from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);
     laeute([mitteilungNotif(sel,{msgId:mid,text:t,von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",thema:TOPICS[topic]||""})]);
@@ -13788,7 +13788,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
     <div className="msgs-list">
       <input className="inp msearch" placeholder={tt("🔎 Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
       {list.map(({m,u,last})=>(
-        <button key={m.id} className={"msgs-item"+(sel===m.id?" on":"")} onClick={()=>{setSel(m.id);setMobV("thread");}}>
+        <button key={m.id} className={"msgs-item"+(sel===m.id?" on":"")} disabled={!!pultInhaber} title={pultInhaber?tt("Antwort geht in den Faden von")+" "+pultInhaber.name:undefined} onClick={()=>{setSel(m.id);setMobV("thread");}}>
           <Avatar id={m.id} name={m.name} size={36}/>
           <span className="mi-body"><b>{m.name}{u>0?" •":""}</b>
             <em title={last?last.text:undefined}>{last?(last.from==="dispo"?"Du: ":"")+last.text:tt("— noch keine Nachrichten —")}</em></span>
@@ -13828,7 +13828,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
         <div ref={endRef}/>
       </div>
       <div className="chat-input big no-print">
-        <textarea className="inp chat-ta" rows={3} placeholder={themenSatz(INVITE_AN_MITARBEITER,TOPICS[topic])} value={txt}
+        <textarea className="inp chat-ta" rows={3} placeholder={pultInhaber?tt("Antwort geht in den Faden von")+" "+pultInhaber.name+" …":(sel?themenSatz(INVITE_AN_MITARBEITER,TOPICS[topic]):tt("Bitte MA wählen"))} value={txt}
           onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}}}/>
         <div className="chat-send-row">
           {allowed.length>1&&<JosanWahl className="inp tsel" value={topic} onChange={e=>setTopic(e.target.value)}>
@@ -13837,7 +13837,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
           <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
         </div>
       </div>
-      <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
+      {pultInhaber?<div className="chat-note" role="status">↪ {tt("Antwort geht in den Faden von")} {pultInhaber.name}</div>:(!sel?<div className="chat-note" role="status">{tt("Bitte MA wählen")}</div>:null)}<div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
     </div>
     </div>
     </>}

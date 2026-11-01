@@ -197,9 +197,26 @@ describe("R3638 Pult-Antwort · (f) la source relie le fil ouvert à MsgsView", 
     expect(msgsView).toMatch(/setSel\(pultInhaber\.maId\)/);
   });
 
+  it("N1 · MsgsView ne pré-sélectionne plus le premier homme ; sans choix, `send` s'arrête et le dit", () => {
+    expect(msgsView).not.toMatch(/const\[sel,setSel\]=useState\(mas\[0\]/);
+    expect(msgsView).toMatch(/const\[sel,setSel\]=useState\(""\)/);
+    const send = msgsView.slice(msgsView.indexOf("const send=()=>"), msgsView.indexOf("const broadcast="));
+    const iStop = send.indexOf('if(!sel){toast&&toast(tt("Bitte MA wählen"),"warn");return;}');
+    expect(iStop, "sans choix, send ne s'arrête pas en le disant").toBeGreaterThan(-1);
+    expect(send.indexOf("setMsgs(")).toBeGreaterThan(iStop);
+    expect(msgsView).toMatch(/!sel\?<div className="chat-note" role="status">\{tt\("Bitte MA wählen"\)\}/);
+  });
+
+  it("N2 · fil ouvert : la liste des hommes est verrouillée et l'écran dit où va la réponse", () => {
+    expect(msgsView).toMatch(/className=\{"msgs-item"\+\(sel===m\.id\?" on":""\)\} disabled=\{!!pultInhaber\}/);
+    expect(msgsView).toMatch(/pultInhaber\?<div className="chat-note" role="status">↪ \{tt\("Antwort geht in den Faden von"\)\} \{pultInhaber\.name\}/);
+    expect(msgsView).toMatch(/placeholder=\{pultInhaber\?tt\("Antwort geht in den Faden von"\)/);
+  });
+
   it("DispoPosteingang dit le fil ouvert par ce qu'il PORTE (konvId, maId)", () => {
     expect(POST).toMatch(/onFaden\(offen \? \{ konvId: offen\.konvId, maId: offen\.maId/);
     expect(POST).toMatch(/team: offen\.wer \? \[\{ name: offen\.wer, id: offen\.maId/);
-    expect(FADEN).toMatch(/fadenGlockenEmpfaenger\(data, faden\.team, michName\)/);
+    expect(FADEN).toContain("fadenGlockenEmpfaenger(data,");
+    expect(FADEN).toContain("m.name !== michName");
   });
 });
