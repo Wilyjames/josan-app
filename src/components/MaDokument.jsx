@@ -36,7 +36,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
 import { clean } from "../lib/format.js";
 import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, praesentierteEmpreinte } from "../lib/dokument/ablage.js"; import { useEinDokument, vomServer } from "../lib/dokument/useEinDokument.js";   // EXT-28 D2 : la fiche et sa chaîne par einDokument (read_from["kvs:dokumente"] = tables), sinon le catalogue
-import { ausstehendeSchreibungen, frischGelesen, gelesenVersion, kontoAktuell } from "../lib/storage.js";
+import { ausstehendeSchreibungen, gelesenVersion, kontoAktuell } from "../lib/storage.js"; import { dokumenteFrisch } from "../lib/dokument/dokumenteFrisch.js";   // R3638 (NOTFALL Prod) : la lecture par les portes serveur compte comme fraîche — sinon chaque geste en ligne partait en file
 import { versionsKette, refus } from "../lib/dokument/objekt.js";
 import { useVolleVersionsKette } from "../lib/dokument/useVersionenArchiv.js";   // DOK-SCHLANK A : « Versionen » recharge ce qui a quitté la clé
 import { gabaritFuerDokument } from "../lib/dokument/gabarite.js";
@@ -111,7 +111,7 @@ export default function MaDokument({
   /** Le geste part-il dans la file de l'appareil ? Jugé AU GESTE, pas au rendu. */
   const inDieFile = () => gesteGehtInDieFile({
     quelle,
-    frisch: frischGelesen(DOKUMENTE_KEY),
+    frisch: dokumenteFrisch(),
     online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false,
   });
 
@@ -171,7 +171,7 @@ export default function MaDokument({
   // fraîche. L'ouverture hors ligne n'est donc pas consignée (rapport L6, offen).
   useEffect(() => {
     if (!dokId || nurLesen) return;
-    if (gesteGehtInDieFile({ quelle, frisch: frischGelesen(DOKUMENTE_KEY), online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false })) return; if (!einmalJeTab("geoeffnet|" + dokId + "|" + (((person && person.id) || clean(person && person.name)) || ""))) return;   // R3.4 : une tentative par document et par personne dans cet onglet — `person` change d'identité à chaque rendu, et un échec (statement timeout, Staging) se rejouait à chaque fois
+    if (gesteGehtInDieFile({ quelle, frisch: dokumenteFrisch(), online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false })) return; if (!einmalJeTab("geoeffnet|" + dokId + "|" + (((person && person.id) || clean(person && person.name)) || ""))) return;   // R3.4 : une tentative par document et par personne dans cet onglet — `person` change d'identité à chaque rendu, et un échec (statement timeout, Staging) se rejouait à chaque fois
     dokumentAblage.geoeffnet(dokId, { von: clean(person && person.name), maId: (person && person.id) || null });
   }, [dokId, nurLesen, person, quelle]);
 

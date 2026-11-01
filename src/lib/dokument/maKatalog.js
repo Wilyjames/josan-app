@@ -29,7 +29,8 @@ import { normDokument, aktuelleVersion } from "./objekt.js";
 import { einsaetzeDesDokuments } from "../sakra-mappe.js";
 import { weekEinsaetze } from "../woche.js";
 import { clean, gleicherName } from "../format.js";
-import { DEMO, istTeamModus, ausstehendeSchreibungen, frischGelesen } from "../storage.js";
+import { DEMO, istTeamModus, ausstehendeSchreibungen } from "../storage.js";
+import { dokumenteServerGelesen, dokumenteFrisch, _dokumenteFrischVergessen } from "./dokumenteFrisch.js";   // R3638 : la lecture serveur aboutie compte comme fraîche, pour MaDokument aussi
 
 export const WAHLKOPF_FELDER = Object.freeze(["id", "wurzel", "version", "zustand", "vorlage", "baustelle", "anr", "zeitraum"]);
 
@@ -73,7 +74,6 @@ export function maRelevanteWurzeln(data, koepfe, person = {}, auch = []) {
 }
 
 let tuerFehlt = false;
-let zuletztServer = false;
 const standardRpc = async (name, args) => (await import("../../supabase.js")).supabase.rpc(name, args);
 
 // R3.5.5 · EXT-27 · H6b (28.10.2026) — die Köpfe (ohne Argument) laufen mit dem Profil
@@ -101,20 +101,20 @@ export async function maDokumenteLesen({ data, person, auch = [], rpc = standard
       if (k.error) { if (k.status === 404 || /PGRST202|42883/.test(String(k.error.code || ""))) tuerFehlt = true; }
       else if (k.data && Array.isArray(k.data.liste)) {
         const wurzeln = [...maRelevanteWurzeln(data, k.data.liste, person, auch)];
-        if (!wurzeln.length) { zuletztServer = true; return []; }
+        if (!wurzeln.length) { dokumenteServerGelesen(true); return []; }
         const v = await rpc("dokumente_ketten_lesen", { p_wurzeln: wurzeln });
-        if (!v.error && v.data && Array.isArray(v.data.liste)) { zuletztServer = true; return v.data.liste.map(normDokument).filter(Boolean); }
+        if (!v.error && v.data && Array.isArray(v.data.liste)) { dokumenteServerGelesen(true); return v.data.liste.map(normDokument).filter(Boolean); }
       }
     } catch { /* réseau : le catalogue, comme avant */ }
   }
-  zuletztServer = false;
+  dokumenteServerGelesen(false);
   const alle = await dokumentAblage.liste();
   const wurzeln = maRelevanteWurzeln(data, alle, person, auch);
   return alle.filter((d) => { const n = normDokument(d); return n && wurzeln.has(n.wurzel || n.id); });
 }
 
 /** Lu frais : par la porte, ou par le catalogue lu frais (règle d'avant). */
-export function maKatalogFrisch() { return zuletztServer || frischGelesen(DOKUMENTE_KEY); }
+export function maKatalogFrisch() { return dokumenteFrisch(); }   // R3638 : même témoin que MaDokument (dokumenteFrisch.js), lié au compte
 
 /** Pour les bancs. */
-export function _maKatalogVergessen() { tuerFehlt = false; zuletztServer = false; vorgelesen = null; }
+export function _maKatalogVergessen() { tuerFehlt = false; _dokumenteFrischVergessen(); vorgelesen = null; }
