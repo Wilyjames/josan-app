@@ -57,7 +57,7 @@ import {
 import {
   GRENZE_TEXT, KEINE_AUSSAGE_TEXT, VERGLEICH,
 } from "../../../lib/erfahrung/statistik.js";
-import { quelleAufloesen, erfahrungFuer, verlaufOhneArchiv } from "../../../lib/erfahrung/lesen.js";
+import { quelleAufloesen, erfahrungFuer, archivNichtGeladen } from "../../../lib/erfahrung/lesen.js";
 import { lehrenRepository, LEHREN_BEREICH } from "../../../lib/erfahrung/repository.js";
 import { useErfahrungsQuellenAufKlick } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
 
@@ -130,8 +130,8 @@ function Statistik({ s }) {
   );
 }
 
-function QuellenListe({ lehre, verlauf }) {
-  const liste = quelleAufloesen(lehre, verlauf);
+function QuellenListe({ lehre, verlauf, archiv = null }) {
+  const liste = quelleAufloesen(lehre, verlauf, { archiv });
   return (
     <ul className="sm-liste" data-anker="erfahrung.lehre-quelle-liste">
       {liste.map((q, i) => (
@@ -166,7 +166,7 @@ function Kontakte({ kontakte }) {
   );
 }
 
-function Lehre({ l, verlauf, kontakte, aktionen, onSchliessen }) {
+function Lehre({ l, verlauf, archiv = null, kontakte, aktionen, onSchliessen }) {
   const [quelleAuf, setQuelleAuf] = useState(false);
   const [kontaktAuf, setKontaktAuf] = useState(false);
   const def = l.aktion ? LEHRE_AKTIONEN[l.aktion] : null;
@@ -193,7 +193,7 @@ function Lehre({ l, verlauf, kontakte, aktionen, onSchliessen }) {
         <dd><span className="sm-chip">{quellen}</span></dd>
       </dl>
       {kontaktAuf ? <Kontakte kontakte={kontakte} /> : null}
-      {quelleAuf ? <QuellenListe lehre={l} verlauf={verlauf} /> : null}
+      {quelleAuf ? <QuellenListe lehre={l} verlauf={verlauf} archiv={archiv} /> : null}
       <div className="aktionen-unten kp-akt">
         {aktionMoeglich
           ? <button type="button" className="btn-prim" data-anker="erfahrung.lehre-aktion" data-lehre={l.id}
@@ -273,7 +273,7 @@ function Festhalten({ erfahrung, onSchreiben }) {
               {q.baustelle ? ` · ${q.baustelle}` : ""}{q.text ? ` — ${q.text}` : ""}
             </span>
           </label>))
-        : <p className="sm-leer">{tt("Keine Erfahrung aus dem Verlauf zu dieser Situation — ohne Quelle wird keine Lehre festgehalten.")}</p>}
+        : <p className="sm-leer">{tt("Keine Erfahrung aus dem Verlauf zu dieser Situation — ohne Quelle wird keine Lehre festgehalten.")}{archivNichtGeladen(erfahrung) ? ` (${tt("nur die letzten Wochen — Archiv nicht geladen")})` : ""}</p>}
       {refus ? <p className="sm-warn" role="alert" data-anker="erfahrung.refus">{tt(refus)}</p> : null}
       <div className="aktionen-unten kp-akt">
         <button type="button" className="btn-prim" disabled={laeuft} data-anker="erfahrung.festhalten-speichern"
@@ -312,7 +312,7 @@ export function ErfahrungKarte({
       {erfahrung.bereich === "ln" ? <Statistik s={erfahrung.statistik} /> : null}
 
       {/* r363.8 TEMPO-ARCH : ohne Archiv gelesen — gesagt, und der Klick holt es (nichts still weggelassen). */}
-      {verlaufOhneArchiv(erfahrung.verlauf)
+      {archivNichtGeladen(erfahrung)
         ? <div className="sm-stumm" data-archiv="nicht-geladen">
           <span className="sm-stumm-t">{tt("Ältere Einträge (Archiv)")}</span>
           <em className="sm-stumm-w">{tt("Nicht geladen — berücksichtigt sind nur die letzten Wochen.")}</em>
@@ -331,7 +331,7 @@ export function ErfahrungKarte({
         : treffen.length
           ? <ul className="kp-liste" data-anker="erfahrung.lehren">
             {treffen.map(({ lehre }) => (
-              <Lehre key={lehre.id} l={lehre} verlauf={erfahrung.verlauf} kontakte={kontakte}
+              <Lehre key={lehre.id} l={lehre} verlauf={erfahrung.verlauf} archiv={erfahrung.archiv || null} kontakte={kontakte}
                 aktionen={aktionen} onSchliessen={schliessen} />))}
           </ul>
           : <p className="sm-leer" data-anker="erfahrung.leer">{tt("Für diese Vorbereitung gibt es keine Lehre.")}</p>}

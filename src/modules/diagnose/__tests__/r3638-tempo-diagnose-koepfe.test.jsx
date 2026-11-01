@@ -70,12 +70,13 @@ afterEach(() => {
   if (alterLocal === undefined) delete globalThis.localStorage; else globalThis.localStorage = alterLocal;
 });
 
-/** Index : a, b, a (doppelt), c (Datei fehlt), d (Datei ohne data). */
+/** Index : a, b, a (doppelt), c (Datei fehlt), d (Datei ohne data), e (data leer : R71 M4). */
 function saat() {
-  serveur("state:fileindex", ["f-a", { id: "f-b", name: "b.png" }, "f-a", "f-c", "f-d"]);
+  serveur("state:fileindex", ["f-a", { id: "f-b", name: "b.png" }, "f-a", "f-c", "f-d", "f-e"]);
   serveur("file:f-a", { name: "a.pdf", type: "application/pdf", data: GROSS });
   serveur("file:f-b", { name: "b.png", type: "image/png", data: GROSS });
   serveur("file:f-d", { name: "d.pdf", type: "application/pdf" });
+  serveur("file:f-e", { name: "e.pdf", type: "application/pdf", data: "" });   // groesse 0 = keine Datei, wie `!!f.data`
 }
 async function frisch({ demo = false } = {}) {
   vi.resetModules();
@@ -114,7 +115,7 @@ describe("r363.8 TEMPO-ARCH · Diagnose öffnen", () => {
     for (const f of ["zeilen", "eindeutig", "dateien", "zeilenOhneDatei", "dateienOhneZeile", "doppelt", "stimmt", "text", "geprueft"]) {
       expect(k[f], f).toEqual(voll[f]);
     }
-    expect(k.zeilenOhneDatei.sort()).toEqual(["f-c", "f-d"]);
+    expect(k.zeilenOhneDatei.sort()).toEqual(["f-c", "f-d", "f-e"]);
     expect(k.doppelt).toEqual(["f-a"]);
     expect(k.bytes).toBe(2 * GROSS.length);
   });

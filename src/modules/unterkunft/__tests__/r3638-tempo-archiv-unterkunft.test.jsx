@@ -179,7 +179,9 @@ describe("r363.8 TEMPO-ARCH · Unterkunft öffnen", () => {
     await frisch();
     const { erfahrungsQuellenLesen, quelleAufloesen } = await import("../../../lib/erfahrung/lesen.js");
     const q = await erfahrungsQuellenLesen({ mitArchiv: false });
-    const [r] = quelleAufloesen({ quelle: { verlaufIds: ["a-uk"], dokumente: [] } }, q.verlauf);
+    expect(q.archiv, "aufzählbares Feld am Ergebnis (R71 B1)").toBe("nicht_geladen");
+    expect(Object.keys(q)).toContain("archiv");
+    const [r] = quelleAufloesen({ quelle: { verlaufIds: ["a-uk"], dokumente: [] } }, q.verlauf, { archiv: q.archiv });
     expect(r.fehlt).not.toBe(true);
     expect(r.archiv).toBe("nicht_geladen");
     const { ErfahrungKarte } = await import("../../erfahrung/components/ErfahrungAbschnitt.jsx");
