@@ -427,10 +427,11 @@ describe("K1-BAU-ZEILE-A · jede Domäne ihre Zeile, Regel über mehrere Einträ
     for (const dom of ["lohnkonfig", "fahrgemeinschaft_regeln", "unterkunft_regeln", "unterkunft_entscheidung_regeln"]) {
       const d = z.ZEILE_A_DOMAENEN.find((x) => x.domaene === dom), key = schluessel(d);
       await frisch(key, { schwelleA: 3, schwelleB: 5, text: "bleibt" }, KARTE_EIN, d.domaene);
-      for (const g of EIN) { g.kollisionen = 0; g.konflikte = []; }
-      await Promise.all(EIN.map((g) => imGeraet(g, () => geste(g, key, (alt) => ({ ...alt, [g.d ? "schwelleB" : "schwelleA"]: 10 + g.d })))));
+      // frische Geräte : frisch() setzt den Schlüssel mit Version 1 neu auf — ein Gerät aus (a) kennt Version 1 mit anderem Text
+      const G = [await geraet(30, KARTE_EIN), await geraet(31, KARTE_EIN)];
+      await Promise.all(G.map((g) => imGeraet(g, () => geste(g, key, (alt) => ({ ...alt, [g.d === 31 ? "schwelleB" : "schwelleA"]: g.d === 31 ? 11 : 10 })))));
       const w = await serverWert(key);
-      bericht[dom] = { blob: mess.setFamilie, rpc: antworten.length, konflikte: EIN.flatMap((g) => g.konflikte) };
+      bericht[dom] = { blob: mess.setFamilie, rpc: antworten.length, konflikte: G.flatMap((g) => g.konflikte) };
       expect(w, dom + " : beide Felder, nichts verloren").toEqual({ schwelleA: 10, schwelleB: 11, text: "bleibt" });
       expect([mess.setFamilie, mess.ohneCas], dom + " : kein ganzer Wert (" + JSON.stringify(bericht[dom]) + ")").toEqual([0, 0]);
       expect(bericht[dom].konflikte.every((k) => k && k.teil === "*waechter"), dom + " : höchstens die Wächter-Kollision").toBe(true);
