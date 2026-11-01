@@ -75,7 +75,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { sGet } from "../../../lib/storage.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
-import { projekteRepository } from "../../projekte/repository.js"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
+import { projekteRepository } from "../../projekte/repository.js"; import KpiKachel from "../../../components/KpiKachel.jsx"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND } from "../ausgabeRueckgabe.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
@@ -96,11 +96,8 @@ function Sec({ n, t, sub, actions, children, anker }) {
       <div className="sec-b">{children}</div>
     </section>);
 }
-function Kpi({ l, v, c }) {
-  return (<div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
-    <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
-    <div className="kl">{tt(l)}</div></div>);
-}
+// r3638 · K1-BAU-MATUX : die gemeinsame Kachel — `onOpen` macht sie klickbar (Tastatur, Fokus, Zeiger).
+const Kpi = KpiKachel;
 // Provenance d'un LN (Wortlaut §92 : 3 sources — Sakra, Mitarbeiter, ou upload
 // direct par le LN-Manager). Affichée dès qu'un LN est arrivé (rien à montrer
 // tant qu'il est seulement « angefordert »).
@@ -1190,9 +1187,9 @@ export default function LnManagementView(props) {
  {/* K1-AUSGABE-RUECKGABE : was Mitarbeiter eingereicht haben, oben, je Baustelle und KW. */} <MaAnfragen nav={arNav} anfragen={ar.maAnfragen} titel="Neue LN von Mitarbeitern" einheit={["Nachweis", "Nachweise"]} leer="Kein neuer Leistungsnachweis von Mitarbeitern offen." />
       {/* KPI-Bandeau */}
       <div className="kpis">
-        <Kpi l="Ohne LN" v={bilanz.ohneLn} c={bilanz.ohneLn ? C.red : C.green} />
-        <Kpi l="Ohne RE" v={bilanz.ohneRe} c={bilanz.ohneRe ? C.amber : C.green} />
-        <Kpi l="Zu prüfen" v={bilanz.zuPruefen} c={bilanz.zuPruefen ? C.blue : C.slate} />
+        <Kpi l="Ohne LN" v={bilanz.ohneLn} c={bilanz.ohneLn ? C.red : C.green} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
+        <Kpi l="Ohne RE" v={bilanz.ohneRe} c={bilanz.ohneRe ? C.amber : C.green} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
+        <Kpi l="Zu prüfen" v={bilanz.zuPruefen} c={bilanz.zuPruefen ? C.blue : C.slate} titel="Liste ohne LN/RE öffnen" onOpen={() => setSeg("offen")} />
         <Kpi l="Komplett (LN & RE)" v={`${bilanz.komplett}/${bilanz.gesamt}`} c={C.prim} />
       </div>
 

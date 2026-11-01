@@ -6348,15 +6348,15 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
       {week&&<Ring pct={confGesamt?confN/confGesamt:0} label={`${confN}/${confGesamt} ${tt("bestätigt")}`}/>}
     </div>
     <div className="kpis big">
-      <Kpi l="Einsätze heute" v={heute.length} c={C.prim} ic={I.clock}/>
-      <Kpi l="Schichten Woche" v={S?S.schichten:0}/>
-      <Kpi l="Netto-h Woche" v={S?fmtH(S.net):"0:00"} c={C.prim}/>
+      <Kpi l="Einsätze heute" v={heute.length} c={C.prim} ic={I.clock} onOpen={week?()=>goto("plan",twi):undefined}/>
+      <Kpi l="Schichten Woche" v={S?S.schichten:0} onOpen={week?()=>goto("plan",twi):undefined}/>
+      <Kpi l="Netto-h Woche" v={S?fmtH(S.net):"0:00"} c={C.prim} onOpen={week?()=>goto("plan",twi):undefined}/>
       {/* C-2 : les deux `goto` existaient déjà quinze lignes plus bas — ce n'est
           pas une invention, c'est le même geste posé sur la tuile qui l'annonce. */}
       <Kpi l="Offene Anträge" v={openA.length} c={openA.length?C.amber:C.slate} ic={I.inbox} onOpen={()=>goto("antr")}/>
       <Kpi l="Neue Mitteilungen" v={unread} c={unread?C.amber:C.slate} ic={I.mail} onOpen={()=>goto("msgs")}/>
-      <Kpi l="Unbestätigt" v={week?confGesamt-confN:0} c={(week&&confGesamt-confN)?C.amber:C.slate}/>
-      <Kpi l="Kritisch" v={S?S.kritisch:0} c={S&&S.kritisch?C.red:C.slate} ic={I.alert}/>
+      <Kpi l="Unbestätigt" v={week?confGesamt-confN:0} c={(week&&confGesamt-confN)?C.amber:C.slate} onOpen={week?()=>goto("plan",twi):undefined}/>
+      <Kpi l="Kritisch" v={S?S.kritisch:0} c={S&&S.kritisch?C.red:C.slate} ic={I.alert} onOpen={week?()=>goto("plan",twi):undefined}/>
       <Kpi l="Warnungen" v={uw.length} c={uw.length?C.red:C.green}/>
     </div>
     <div className="cock-cols" data-anker="einsatzleiter-cockpit-accueil">

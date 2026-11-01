@@ -20,7 +20,7 @@
 //  Regel selbst ist `baustellenFiltern` (baustellenSicht.js); ein Prop
 //  `filter` ersetzt den Zustand der Leiste (Bänke).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
@@ -38,18 +38,29 @@ const tageText = (t) => (t == null ? "—" : t === 0 ? tt("heute") : t === 1 ? "
 
 export default function MaterialBaustellen({ mat, inventar = [], bewegungen = [], rueckgaben = [], verbrauch = null, weeks = [],
   mitarbeiter = [], wer = null, toast = null, darfSchreiben = false, baustellen = [], geplanteAuf = () => [],
-  filter = null }) {
+  filter = null, sprung = null }) {
   const gruppenAlle = useMemo(() => baustellenGruppen({ inventar, bewegungen, rueckgaben, weeks, now: new Date() }),
     [inventar, bewegungen, rueckgaben, weeks]);
   const nav = useModulNavigation("material", { standard: { gruppe: "baustelle", filter: { baustelle: [], status: "", kategorie: "", zeitraum: "" } } });
   const wirkFilter = useMemo(() => filter || navFilter(nav), [filter, nav]);
+  // r3638 · K1-BAU-MATUX — eine KPI-Kachel der QR-Verfolgung springt hierher :
+  // sie setzt den Status-Filter (offen | ueberfaellig) und bringt die Liste ins Bild.
+  // Einmal je Sprung (`n`), nie im Leerlauf.
+  const selbstRef = useRef(null);
+  const sprungN = sprung && sprung.n;
+  useEffect(() => {
+    if (!sprung || !sprung.status) return;
+    nav.setFilter("status", sprung.status);
+    const el = selbstRef.current;
+    if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.focus({ preventScroll: true }); } catch { /* alter Browser */ } }
+  }, [sprungN]); // eslint-disable-line react-hooks/exhaustive-deps -- nur ein neuer Sprung setzt den Filter
   const gruppen = useMemo(() => baustellenFiltern(gruppenAlle, wirkFilter), [gruppenAlle, wirkFilter]);
   const navFilterDefs = useMemo(() => {
     const kat = new Map();
     for (const g of gruppenAlle) for (const z of [...g.positionen, ...g.zurueck]) if (z.kategorie) kat.set(z.kategorie, (kat.get(z.kategorie) || 0) + 1);
     return [
       { id: "baustelle", label: "Baustelle", mehrfach: true, optionen: gruppenAlle.map((g) => ({ wert: g.baustelle, label: g.baustelle, anzahl: g.positionenOffen })) },
-      { id: "status", label: "Status", optionen: [{ wert: "offen", label: tt("offen"), anzahl: zaehlerAlle(gruppenAlle, "positionen") }, { wert: "zurueck", label: tt("zurück"), anzahl: zaehlerAlle(gruppenAlle, "zurueck") }] },
+      { id: "status", label: "Status", optionen: [{ wert: "offen", label: tt("offen"), anzahl: zaehlerAlle(gruppenAlle, "positionen") }, { wert: "zurueck", label: tt("zurück"), anzahl: zaehlerAlle(gruppenAlle, "zurueck") }, { wert: "ueberfaellig", label: tt("überfällig"), anzahl: gruppenAlle.reduce((s, g) => s + (g.ueberfaellig || 0), 0) }] },
       { id: "kategorie", label: "Kategorie", optionen: [...kat.entries()].sort((a, b) => a[0].localeCompare(b[0], "de")).map(([wert, anzahl]) => ({ wert, label: tt(wert), anzahl })) },
       { id: "zeitraum", label: "Zeitraum", optionen: [{ wert: "kw", label: tt("gewählte KW") }, { wert: "7", label: tt("letzte 7 Tage") }, { wert: "30", label: tt("letzte 30 Tage") }] },
     ];
@@ -163,7 +174,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
   };
 
   return (
-    <section className="sec" data-anker="material-je-baustelle">
+    <section className="sec" data-anker="material-je-baustelle" ref={selbstRef} tabIndex={-1}>
       <div className="sec-h"><span className="sec-n">🏗</span>
         <span className="sec-t">{tt("MATERIAL JE BAUSTELLE")} ({gruppen.length})</span>
         <span className="grow" />

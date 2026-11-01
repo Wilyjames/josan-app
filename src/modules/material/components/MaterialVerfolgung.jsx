@@ -50,6 +50,8 @@ import MaterialScan from "./MaterialScan.jsx";
 import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
 import MaterialBaustellen from "./MaterialBaustellen.jsx";
 import { einheitenAufBaustelle } from "../baustellenSicht.js";
+import KpiKachel from "../../../components/KpiKachel.jsx";
+import { verfolgungKpiKacheln } from "../verfolgungKpis.js";
 
 // Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
 // afficher uniquement le nom de la Baustelle. Chaque entrée doit avoir une
@@ -57,11 +59,8 @@ import { einheitenAufBaustelle } from "../baustellenSicht.js";
 const zeit = (iso) => berlinDatum(iso);
 const zeitLang = (iso) => berlinZeit(iso);
 
-function Kpi({ l, v, c }) {
-  return (<div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
-    <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
-    <div className="kl">{tt(l)}</div></div>);
-}
+// r3638 · K1-BAU-MATUX : die Kachel ist die gemeinsame KpiKachel (Untertitel, öffnet ihr Ziel).
+const Kpi = KpiKachel;
 
 function PruefFoto({ fileId, name, onLoaded, onOpen }) {
   // Aperçu INTÉGRÉ (DateiVorschau) — un lien direct vers une data:-URL est
@@ -315,6 +314,17 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // le deep-link `openId` (il force « artikel », l.255). L'appelant qui sait
   // où il envoie l'utilisateur le dit ; le défaut ne change pas.
   const [tab, setTab] = useState(startTab);
+  // r3638 · K1-BAU-MATUX — der Sprung einer Kachel : zur Liste der offenen
+  // Positionen, oder Filter der Liste je Baustelle (MaterialBaustellen setzt ihn).
+  const offenRef = useRef(null);
+  const [bstSprung, setBstSprung] = useState(null);
+  const kpiSprung = (z) => {
+    if (!z) return;
+    setTab("uebersicht");
+    if (z.status) { setBstSprung((alt) => ({ status: z.status, n: ((alt && alt.n) || 0) + 1 })); return; }
+    const el = offenRef.current;
+    if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.focus({ preventScroll: true }); } catch { /* alter Browser */ } }
+  };
   const [aktiv, setAktiv] = useState(null);
   const [aktivEinheit, setAktivEinheit] = useState(null);
   const [vorschlagAktion, setVorschlagAktion] = useState(null);
@@ -824,14 +834,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       </div>
 
       {tab === "uebersicht" && <>
+        {/* r3638 · K1-BAU-MATUX (Inhaber 01.11.) — die Kacheln sagen, was sie zählen
+            (Artikelarten / Stück gesamt, mit Untertitel), und jede öffnet ihr Ziel. */}
         <div className="kpis">
-          <Kpi l="Artikel draußen" v={kz.artikelDraussen} c={kz.artikelDraussen ? C.amber : C.green} />
-          <Kpi l="Baustellen mit Material" v={kz.baustellenMitMaterial} c={C.blue} />
-          <Kpi l="Menge draußen" v={kz.mengeDraussen} c={C.ink} />
-          <Kpi l="Überfällig" v={kz.ueberfaellig} c={kz.ueberfaellig ? C.red : C.green} />
+          {verfolgungKpiKacheln(kz, C).map((k) => (
+            <Kpi key={k.id} l={k.l} v={k.v} c={k.c} sub={k.sub} anker={"material-kpi-" + k.id}
+              titel="Zur Liste" onOpen={() => kpiSprung(k.sprung)} />))}
         </div>
         {/* 30.10.2026 · Inhaber-Auftrag — die Hauptansicht gruppiert nach Baustelle: Ausgabe und Rückgabe Baustelle für Baustelle (MaterialBaustellen.jsx, baustellenSicht.js). */}
-        <MaterialBaustellen mat={mat} inventar={inventar} bewegungen={bewegungen} rueckgaben={rueckgaben} verbrauch={mat.verbrauch} weeks={weeks} mitarbeiter={mitarbeiter} wer={wer} toast={toast} darfSchreiben={darfIchSchreiben} baustellen={baustellen} geplanteAuf={geplanteAuf} />
+        <MaterialBaustellen sprung={bstSprung} mat={mat} inventar={inventar} bewegungen={bewegungen} rueckgaben={rueckgaben} verbrauch={mat.verbrauch} weeks={weeks} mitarbeiter={mitarbeiter} wer={wer} toast={toast} darfSchreiben={darfIchSchreiben} baustellen={baustellen} geplanteAuf={geplanteAuf} />
 
         {/* ---------- Bloc 18 : L'APERÇU ECHTZEIT — huit colonnes ---------- */}
         <section className="sec">
@@ -882,7 +893,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             onKeyDown={(e) => { if (e.key !== "Enter" && e.key !== " ") return; e.preventDefault(); setTab("vorschlaege"); }}>
             🤖 <span>{vorschlaege.length} {tt("offene Vorschläge des Radars — ansehen")}</span></div>}
 
-        <section className="sec">
+        <section className="sec" data-anker="material-rueckgaben-offen" ref={offenRef} tabIndex={-1}>
           <div className="sec-h"><span className="sec-n">↩</span>
             <span className="sec-t">{tt("RÜCKGABEN OFFEN")} ({offen.length})</span></div>
           <div className="sec-b">

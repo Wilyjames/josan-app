@@ -121,6 +121,7 @@ const norm = (s) => normName(s).normalize("NFD").replace(/[̀-ͯ]/g, "");
  *  suche     : Artikel, Nummer/QR-Code (auch „#3“ für die Einheit 3), Baustelle, Person
  *  baustelle : nur diese Baustelle(n) — Name oder Liste
  *  status    : "offen" (nur Offenes) · "zurueck" (nur Zurückgebuchtes) · "" (beides)
+ *              · "ueberfaellig" (nur überfällige offene Positionen — r3638 K1-BAU-MATUX, Kachel « Überfällig »)
  *  kategorie : Kategorie des Artikels
  *  von, bis  : Zeitraum (JJJJ-MM-TT) — Ausgabe seit / Rückgabe am
  * Eine Baustelle bleibt, wenn sie selbst passt (dann alles) oder wenn eine
@@ -143,9 +144,9 @@ export function baustellenFiltern(gruppen = [], { suche = "", baustelle = "", st
     if (bsListe.length && !bsListe.some((b) => normName(b) === normName(g.baustelle))) continue;
     const bsPasst = !!q && norm(g.baustelle).includes(q);
     const positionen = status === "zurueck" ? [] : g.positionen.filter((p) =>
-      (!kategorie || p.kategorie === kategorie) && imZeitraum(p.seit)
+      (status !== "ueberfaellig" || p.ueberfaellig) && (!kategorie || p.kategorie === kategorie) && imZeitraum(p.seit)
       && (bsPasst || passtZeile(p, p.traeger.map((t) => t.name))));
-    const zurueck = status === "offen" ? [] : g.zurueck.filter((z) =>
+    const zurueck = status === "offen" || status === "ueberfaellig" ? [] : g.zurueck.filter((z) =>
       (!kategorie || z.kategorie === kategorie) && imZeitraum(z.ts)
       && (bsPasst || passtZeile(z, [z.wer])));
     if (!positionen.length && !zurueck.length) continue;

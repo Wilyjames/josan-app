@@ -45,12 +45,10 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js";
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx";
+import KpiKachel from "../../../components/KpiKachel.jsx";
 
-function Kpi({ l, v, c }) {
-  return (<div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
-    <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
-    <div className="kl">{tt(l)}</div></div>);
-}
+// r3638 · K1-BAU-MATUX : die gemeinsame Kachel — `onOpen` macht sie klickbar (Tastatur, Fokus, Zeiger).
+const Kpi = KpiKachel;
 
 export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist = {}, anwesen = {},
   setIst, setAnwesen, mutiereAnwesen = null, schreibRechte = null }) {
@@ -485,8 +483,8 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         <div className="sec-sub">{tt("Nach der Schicht: hat der Mitarbeiter sie tatsächlich geleistet? Das ist NICHT die Bestätigung (Zusage vorher), sondern die Feststellung danach. Eine nicht durchgeführte Schicht wird nicht vergütet.")}</div>
         <div className="sec-b">
           <div className="kpis">
-            <Kpi l="Beendet" v={df.bilanz.faellig} />
-            <Kpi l="Noch offen" v={df.bilanz.offen} c={df.bilanz.offen ? C.amber : C.green} />
+            <Kpi l="Beendet" v={df.bilanz.faellig} titel="Alle Schichten zeigen" onOpen={() => setFilter("alle")} />
+            <Kpi l="Noch offen" v={df.bilanz.offen} c={df.bilanz.offen ? C.amber : C.green} titel="Nur offene zeigen" onOpen={() => setFilter("offen")} />
             <Kpi l="Durchgeführt" v={df.bilanz.durchgefuehrt} c={C.green} />
             <Kpi l="Nicht durchgeführt" v={df.bilanz.nichtDurchgefuehrt} c={df.bilanz.nichtDurchgefuehrt ? C.red : C.ink} />
           </div>
