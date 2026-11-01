@@ -402,6 +402,32 @@ export const MA_START_CSS = `
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{border:0;background:var(--nacht-gold);color:var(--auf-akzent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 60%,transparent),inset 0 -1px 0 color-mix(in srgb,black 22%,transparent)}
 /* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics{color:var(--auf-akzent)}
 /* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics :is(.ma-ic,.warn-zeile-pfeil,small){color:color-mix(in srgb,var(--auf-akzent) 78%,transparent)}
+/* r363.8 PREMIUM */ .maapp .ma-blick{margin:0 0 var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-l);background:var(--flaeche);box-shadow:var(--sh-1);overflow:hidden}
+/* r363.8 PREMIUM */ .maapp .ma-blick-liste{list-style:none;margin:0;padding:0}
+/* r363.8 PREMIUM */ .maapp .ma-blick-tag{display:flex;align-items:center;gap:var(--sp-3);min-height:40px;padding:2px var(--sp-3);border-top:1px solid var(--linie-weich)}
+/* r363.8 PREMIUM */ .maapp .ma-blick-tag:first-child{border-top:0}
+/* r363.8 PREMIUM */ .maapp .ma-blick-tag.ma-blick-frei{min-height:0}
+/* r363.8 PREMIUM */ .maapp .ma-blick-tag.heute{background:color-mix(in srgb,var(--akzent) 12%,var(--flaeche));box-shadow:inset 3px 0 0 var(--akzent)}
+/* r363.8 PREMIUM */ .maapp .ma-blick-datum{flex:0 0 56px;display:flex;align-items:baseline;gap:var(--sp-1)}
+/* r363.8 PREMIUM */ .maapp .ma-blick-datum b{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte);font-variant-numeric:tabular-nums}
+/* r363.8 PREMIUM */ .maapp .ma-blick-datum em{font-style:normal;font-size:var(--t-mikro);font-weight:var(--fw-text);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.06em}
+/* r363.8 PREMIUM */ .maapp .ma-blick-schichten{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+/* r363.8 PREMIUM */ .maapp .ma-blick-schicht{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:30px;margin:0;padding:0;border:0;background:none;color:var(--tinte);font:inherit;font-size:var(--t-klein);text-align:left;cursor:pointer}
+/* r363.8 PREMIUM */ .maapp .ma-blick-schicht:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+/* r363.8 PREMIUM */ .maapp .ma-blick-punkt{flex:0 0 auto;width:8px;height:8px;border-radius:var(--r-voll);background:var(--st-warn)}
+/* r363.8 PREMIUM */ .maapp .ma-blick-punkt.ok{background:var(--st-ok)}
+/* r363.8 PREMIUM */ .maapp .ma-blick-punkt.abgelehnt{background:var(--st-gefahr)}
+/* r363.8 PREMIUM */ .maapp .ma-blick-punkt.storno{background:var(--st-neutral)}
+/* r363.8 PREMIUM */ .maapp .ma-blick-ort{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:var(--fw-stark)}
+/* r363.8 PREMIUM */ .maapp .ma-blick-zeit{flex:0 0 auto;color:var(--tx-muted);font-variant-numeric:tabular-nums}
+/* r363.8 PREMIUM */ .maapp .ma-blick-leer{flex:1 1 auto;min-height:28px;display:flex;align-items:center;color:var(--tx-muted);font-size:var(--t-klein)}
+/* r363.8 PREMIUM */ .maapp .ma-blick-tag.ma-blick-frei .ma-blick-datum b{color:var(--tx-muted);font-weight:var(--fw-text)}
+/* r363.8 PREMIUM */ .maapp .macontent .mcard.mc-zu>:not(.mc-t,.mc-r,.bst,.ma-warn,.richtig-marke){display:none}
+/* r363.8 PREMIUM */ .maapp .macontent .mcard.mc-zu>.bst:has(.bst-pill.gruen):not(:has(.bst-band)){display:none}
+/* r363.8 PREMIUM */ .maapp .macontent .mcard.mc-zu{padding-top:var(--sp-3);padding-bottom:var(--sp-2)}
+/* r363.8 PREMIUM */ .maapp .macontent .mcard.mc-zu .mc-r{margin-bottom:0}
+/* r363.8 PREMIUM */ .maapp .mc-auf-knopf{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);margin-left:auto;padding:0 var(--sp-2);border:0;background:none;color:var(--akzent-tx);font:inherit;font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer}
+/* r363.8 PREMIUM */ .maapp .mc-auf-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 @media (max-width:620px){
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3){padding:var(--sp-4)}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-main{margin-top:var(--sp-2)}
