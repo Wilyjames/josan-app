@@ -72,3 +72,8 @@ r363.7.2 `89b2c6be7` **PROD LIVE 03:58Z** (index-J3qexkVj). ZEILE-A schreib_zeil
 
 ## NACHTRAG 04:25Z
 Prod 04:17Z (Inhaber-Auftrag an Deploy): e16_01 scharf; lies_zeile chat/ln/fuelreq/fuelwk/tankbelegzuordnung ein, Parität 0, Sweep 15/15. Rückweg: tief/cfg-prod-vor-lz.json bei Deploy. Offen nur noch: Zwangsabmeldung (Klassifizierer), Proben WF5 + LN-Rückgabe auf neuem Build, Folge-Zug (zeile-c, zeile-d, TEMPO-P4, kartenlink-Skript).
+
+## NACHTRAG 05:05Z
+- Hotfix MA-Plan rot PROD LIVE 04:58Z, `hotfix/ma-plan-rot` @ a128bd9da (Basis 89b2c6be7) — **muss in den nächsten Zug**, sonst überschreibt ein Deploy das Rot (« Deine Woche » dort entfernt; Konflikt mit ein-wort/MaWochenBlickAusPlan beachten).
+- Deploy-Übergabe: docs/deploy-uebergabe/DEPLOY-UEBERGABE-2026-11-01.md auf hotfix/ma-plan-rot.
+- K1-BAU-MATUX läuft (Brief /home/user/k1/k1bauMATUX.txt): `fix/r3638-material-ux` ab a128bd9da — KPI-Beschriftung, Kacheln klickbar (Material + App), Radar-Materialliste je Baustelle, Erfahrung kompakt, Auto-QR je Baustelle. Danach Prüfer + Zug.
