@@ -1153,7 +1153,7 @@ export default function UnterkunftEntscheidung({
                   est une adresse web. */}
               {!eintrag && (
                 <div data-anker="erfahrung.wirt">
-                  <ErfahrungAbschnitt bereich="unterkunft" toast={toast}
+                  <ErfahrungAbschnitt bereich="unterkunft" toast={toast} archiv="auf-klick"
                     kontext={{ baustelle: clean(d.baustelle) || null, unterkunft: clean(ang.name) || null,
                       kunde: kundeFuerBaustelle(weeks, d.baustelle) }}
                     aktionen={/^https?:\/\//i.test(clean(ang.lien))
