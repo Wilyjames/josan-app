@@ -66,3 +66,6 @@ zeile-c (nach GRÜN), zeile-d, TEMPO-P4, Alt-Schalter chat/kraftstoff/ln sperren
 
 ## Arbeitsdateien
 /home/user/k1/queue-k1.md (Journal), UEBERGABE-SCHLUSSZUG.md, neustart-0211.txt, k1disk.txt, Prüfer-Briefs pr*.txt. Deploy: scratchpad/tief/ABHAKLISTE.md, tief/tempo-104e.txt, prof2/TOP10.txt.
+
+## NACHTRAG 04:17Z
+r363.7.2 `89b2c6be7` **PROD LIVE 03:58Z** (index-J3qexkVj). ZEILE-A schreib_zeile Prod 04:06Z (Parität 0 außer kaskade_journal 6). OFFEN: e16_01 scharf + Zwangsabmeldung (vom Klassifizierer blockiert → nur mit Inhaber); lies_zeile chat/kraftstoff/ln (erst Zwei-Geräte-Probe); Proben WF5/LN-Rückgabe auf neuem Build; Deploy-Skript kartenlink fixen (Windows-Pfad, regeln.js fehlt); Folge-Zug: zeile-c (R72b offen), zeile-d, TEMPO-P4, baustelle_delete_audit Doppel-id (Staging).
