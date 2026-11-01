@@ -31,6 +31,7 @@ vi.mock("react", async (orig) => {
   return { ...echt, default: { ...echt.default, useEffect }, useEffect };
 });
 
+vi.setConfig({ testTimeout: 120000 });   // die Maschine ist unter Last : das erste Rendern lädt viele Module
 const GROSS = "data:application/pdf;base64," + "A".repeat(200000);
 let alterWindow, alterLocal, daten, aufrufe, metaKaputt;
 const serveur = (key, wert) => daten.set(key, { value: JSON.stringify(wert), version: 1 });

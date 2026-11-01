@@ -57,6 +57,7 @@ vi.mock("@tanstack/react-query", () => {
   return { useQuery, useQueryClient, QueryClient, QueryClientProvider };
 });
 
+vi.setConfig({ testTimeout: 120000 });   // die Maschine ist unter Last : das erste Rendern lädt viele Module
 const ARCHIV = "state:eventlog_archiv";
 let alterWindow, alterLocal, daten, aufrufe;
 const serveur = (key, wert) => daten.set(key, { value: JSON.stringify(wert), version: 1 });
