@@ -435,10 +435,13 @@ export const MA_START_CSS = `
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-top{flex-wrap:nowrap;align-items:center}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-kick{font-size:var(--fs-xxs);letter-spacing:.03em;padding-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-count{font-size:var(--fs-xxs);padding:2px var(--sp-2)}
-/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{min-height:var(--tap);padding:0 var(--sp-3);font-size:var(--t-mikro)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{min-height:var(--tap);padding:0 var(--sp-2);font-size:var(--t-mikro)}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa:not(.tp-zeile){margin-top:var(--sp-2);font-size:var(--t-mikro);line-height:var(--lh-eng);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;padding-bottom:0;border-bottom:var(--sp-2) solid transparent;box-shadow:inset 0 1px 0 color-mix(in srgb,black 18%,transparent),0 1px 0 color-mix(in srgb,var(--nacht-gold) 22%,transparent)} /* R67 A4 : zwei Zeilen ; der untere Abstand als durchsichtiger Rand, damit die dritte Zeile nicht im Innenabstand durchscheint (overflow schneidet an der Innenkante) */
-/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa.tp-zeile{font-size:var(--t-klein)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa.tp-zeile{font-size:var(--t-klein);gap:var(--sp-2)} /* DELTA b : Route-Knopf 8 px schmaler, Abstand 8 px : « Empfangsgebäude, Bahnsteig 1 » (216 px) passt in eine Zeile ; Höhe bleibt die des Knopfs (44 px) */
 /* r363.8 A1 */ .maapp .jd-band-ende{padding-right:calc(48px + var(--sp-3))} /* R67 A1 : auf kurzen Seiten (Anträge, 360) liegt der J-Knopf in Ruhe rechts neben dem Etikett, nicht darauf */
+/* r363.8 J-FREI */ .maapp .ma-blick-schicht{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:var(--sp-2);row-gap:0;padding-right:48px} /* DELTA a : rechts bleibt in jeder Zeile die Höhe des J-Knopfs (48 px) frei - der ruhende Knopf liegt bei keiner Bildschirmhöhe auf Ort oder Zeit */
+/* r363.8 J-FREI */ .maapp .ma-blick-schicht .ma-blick-ort{line-height:var(--lh-eng)}
+/* r363.8 J-FREI */ .maapp .ma-blick-schicht .ma-blick-zeit{grid-column:2;line-height:var(--lh-eng)} /* Zeit unter dem Ort : die Zeile bleibt 44 px hoch (Tippfläche), kein Höhenverlust */
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;

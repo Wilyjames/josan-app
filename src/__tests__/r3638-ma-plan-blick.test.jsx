@@ -135,3 +135,20 @@ describe("④ gerendert (R67 A3) : « Deine Woche » aus echten Plan-Daten, so w
     expect(css).not.toMatch(/\.maapp \.next-card:is\(\.today,\.d1,\.d3\) \.tp-link\{min-height:36px/);
   });
 });
+
+describe("⑤ nichts verdecken (DELTA zu R67) : der ruhende J-Knopf liegt nie auf Ort oder Zeit der Woche", () => {
+  it("jede Schicht-Zeile hält rechts mindestens die Knopfhöhe frei ; die Zeit steht unter dem Ort, die Zeile bleibt eine Tippfläche", () => {
+    const k = css.match(/\.maapp \.jd-knopf\{width:(\d+)px;height:(\d+)px/);
+    expect(k).toBeTruthy();
+    const knopf = Math.max(Number(k[1]), Number(k[2]));
+    const regel = (css.match(/\/\* r363\.8 J-FREI \*\/ \.maapp \.ma-blick-schicht\{[^}]*\}/) || [""])[0];
+    const frei = regel.match(/padding-right:(\d+)px/);
+    expect(frei, "padding-right in px fehlt").toBeTruthy();
+    expect(Number(frei[1])).toBeGreaterThanOrEqual(knopf);
+    expect(regel).toContain("display:grid");
+    expect(css).toContain("/* r363.8 J-FREI */ .maapp .ma-blick-schicht .ma-blick-zeit{grid-column:2;");
+    // die J-FREI-Regel steht NACH der Grundregel (gleiche Spezifität, spätere gewinnt)
+    expect(css.indexOf("/* r363.8 J-FREI */ .maapp .ma-blick-schicht{")).toBeGreaterThan(css.indexOf("/* r363.8 PREMIUM */ .maapp .ma-blick-schicht{"));
+    expect(css).toMatch(/\.maapp \.ma-blick-schicht\{[^}]*min-height:var\(--tap\)/);
+  });
+});
