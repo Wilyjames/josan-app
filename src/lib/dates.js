@@ -121,7 +121,7 @@ const DTF_PUFFER=new Map(),REV_PUFFER=new Map();export function datumsFormat(loc
 //  que le lot L06 a mesure rouge est donc a corriger CHEZ LUI, avec
 //  `berlinTag` ; il est signale a la coordination.
 // ============================================================
-export function isoDay(d){return d instanceof Date&&!isNaN(d)?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:"";}
+export function isoDay(d){return d instanceof Date&&!isNaN(d)?`${d.getFullYear()}-${ZWEI[d.getMonth()+1]}-${ZWEI[d.getDate()]}`:"";}const ZWEI=Array.from({length:32},(_,i)=>String(i).padStart(2,"0"));   // r3638 TEMPO (Profil Deploy dates.js:124) : même texte, sans padStart à chaque appel
 // 03.09 (banc zeit-datumsautoritaet ⑥) — `mon.getTime()` sans garde levait un
 // TypeError sur le `monday` que la maison stocke elle-même en CHAÎNE ISO
 // (`monday: …toISOString()`, cf. woche.test.js). `weekLabel`, sa voisine immédiate,
@@ -378,8 +378,10 @@ export const BERLIN_TZ="Europe/Berlin";
 const BERLIN_TAG_FMT=new Intl.DateTimeFormat("en-CA",{timeZone:BERLIN_TZ,year:"numeric",month:"2-digit",day:"2-digit"});
 /** Le jour CALENDAIRE de Berlin auquel un instant appartient, « AAAA-MM-JJ ». */
 export function berlinTag(x){const d=revDate(x);if(!d||isNaN(d))return "";
+  const ms=d.getTime();const stunde=ms>=BERLIN_MERK_AB&&ms<BERLIN_MERK_BIS?Math.floor(ms/3600000):null;if(stunde!==null){const m=BERLIN_TAG_MERK.get(stunde);if(m!==undefined)return m;}   // r3638 TEMPO (Profil Deploy dates.js:380) : Berlin wechselt Tag und Offset nur zur vollen UTC-Stunde (1980–2100) — eine Stunde, ein Tag
   const p={};for(const t of BERLIN_TAG_FMT.formatToParts(d))if(t.type!=="literal")p[t.type]=t.value;
-  return `${p.year}-${p.month}-${p.day}`;}
+  const r=`${p.year}-${p.month}-${p.day}`;if(stunde!==null){if(BERLIN_TAG_MERK.size>=50000)BERLIN_TAG_MERK.clear();BERLIN_TAG_MERK.set(stunde,r);}return r;}
+const BERLIN_TAG_MERK=new Map(),BERLIN_MERK_AB=Date.UTC(1980,0,1),BERLIN_MERK_BIS=Date.UTC(2100,0,1);
 /** Un jour de Berlin avancé de `n` jours calendaires. L'arithmétique se fait en
  *  UTC, où aucun jour ne dure 23 ni 25 heures : seule la DATE est en jeu. */
 export function berlinTagPlus(tag,n){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tag||""));
@@ -644,6 +646,17 @@ export function monatsLeiste(monateMitDaten = [], heute = new Date()) {
 //  changement d'heure bouge, et c'est précisément là qu'elle doit bouger.
 // ============================================================
 export function minutenSeitBasis(basis, tage, minuten) {
+  // r3638 TEMPO (Profil Deploy dates.js:646) : même basis (texte), mêmes jours, mêmes minutes → même nombre.
+  if (typeof basis === "string" && typeof tage === "number" && typeof minuten === "number") {
+    const k = basis + "\u0001" + tage + "\u0001" + minuten;
+    let r = MINUTEN_MERK.get(k);
+    if (r === undefined) { r = minutenSeitBasisRoh(basis, tage, minuten); if (MINUTEN_MERK.size >= 50000) MINUTEN_MERK.clear(); MINUTEN_MERK.set(k, r); }
+    return r;
+  }
+  return minutenSeitBasisRoh(basis, tage, minuten);
+}
+const MINUTEN_MERK = new Map();
+function minutenSeitBasisRoh(basis, tage, minuten) {
   const b = revDate(basis);
   const t = Number(tage), m = Number(minuten);
   if (!b || !Number.isFinite(t) || !Number.isFinite(m)) return null;
