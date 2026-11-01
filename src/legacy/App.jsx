@@ -19958,7 +19958,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           Schichten, sans doubler ce que la Mappe montre Schicht par Schicht.
           La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
           et la carte dit « nicht gemessen ». */}
-      {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN}
+      {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN} name={name} onPlan={()=>setTab("plan")}
         lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())})}
         onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
       {tab==="heute"&&!maDokId&&<SakraMappe name={name}
@@ -20073,7 +20073,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         (concept V2 §2.1 : « le même pour chaque profil »). Il mène à l'onglet
         Heute, où l'assistant de sa Schicht répond. La pastille vient avec sa
         Lage (lot B) : sans lecture, il ne compte rien et le dit. */}
-    {!maDokId&&<JosanKnopf zahl={null} beruf={assistentBeruf("")} onOeffnen={()=>{setTab("heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/>}
+    {!maDokId&&<JosanKnopf rolltWeg zahl={null} beruf={assistentBeruf("")} onOeffnen={()=>{setTab("heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/>}
   </div>);
 }
 

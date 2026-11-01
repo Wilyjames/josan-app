@@ -9,7 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { css } from "../styles.js";
@@ -164,7 +164,7 @@ describe("⑥ Auflage 1 : Josan kompakt — auch « nicht gelesen » EINE Zeile 
 describe("⑦ Auflage 3 : der J-Knopf verdeckt beim Scrollen nichts", () => {
   it("JosanKnopf trägt die Scroll-Wache, das CSS blendet ihn in der MA-App am Telefon beim Scrollen aus", async () => {
     const mod = await import("../modules/smart/components/JosanKnopf.jsx");
-    expect(lies("modules/smart/components/JosanKnopf.jsx")).toMatch(/addEventListener\("scroll"/);
+    expect(lies("lib/smart/rolltWache.js")).toMatch(/addEventListener\("scroll"/); // r363.8 : die Wache wohnt jetzt in lib/smart/rolltWache.js (Auflage 2, Bank ⑫)
     const html = renderToStaticMarkup(createElement(mod.default, { zahl: { gelesen: true, zahl: 2 }, onOeffnen: () => {} }));
     expect(html).toMatch(/class="jd-knopf no-print"/); // in Ruhe sichtbar, ohne jd-knopf-rollt
     expect(lies("modules/smart/components/JosanKnopf.jsx")).toContain('(rollt ? " jd-knopf-rollt" : "")');
@@ -238,5 +238,95 @@ describe("⑨ Auflage 5 : ruhiger — Karte ohne Kästen, « Erinnerungen & Anfa
 describe("⑩ Auflage 6 : die doppelte .cbar-Regel ist bereinigt", () => {
   it("« .maapp .cbar{padding-right…} » steht genau einmal im CSS", () => {
     expect((css.match(/\.maapp \.cbar\{padding-right:calc\(48px \+ var\(--sp-3\) \+ var\(--sp-2\)\)\}/g) || []).length).toBe(1);
+  });
+});
+
+// ============================================================
+//  r363.8 · MA-PLAN REST — Auflagen R56 (#43 6550056847) 1 bis 5.
+// ============================================================
+const REST = css.match(/\/\* r363\.8 REST \*\/[^\n]*/g) || [];
+const regel = (sel) => REST.find((z) => z.includes(" " + sel + "{")) || "";
+
+describe("⑪ Auflage 1 : der J-Knopf verdeckt in Ruhe nichts (360 und 412 px)", () => {
+  it("am Telefon halten die Fahrzeug-Zeile und der Bestätigungszähler rechts den Platz des Knopfs frei (48 px + --sp-1)", () => {
+    expect(css).toMatch(/@media \(max-width:620px\)\{\n\/\* r363\.8 REST \*\/ \.maapp \.ma-erinnerungen \.autochip,\.maapp \.bst-zaehler\{padding-right:calc\(48px \+ var\(--sp-1\)\)\}\n/);
+  });
+});
+
+describe("⑫ Auflage 2 : die Scroll-Wache läuft nur in der MA-Ansicht", () => {
+  const fenster = () => { const l = []; return { l, addEventListener: (t, f) => l.push([t, f]), removeEventListener: (t, f) => { const i = l.findIndex((x) => x[0] === t && x[1] === f); if (i >= 0) l.splice(i, 1); } }; };
+  it("rolltWache : ohne Fenster nichts ; mit Fenster genau ein scroll-Listener, Aufräumen entfernt ihn", async () => {
+    const { rolltWache } = await import("../lib/smart/rolltWache.js");
+    expect(rolltWache(null, () => {})).toBeUndefined();
+    const w = fenster(); const meld = [];
+    const weg = rolltWache(w, (r) => meld.push(r), 5);
+    expect(w.l.map((x) => x[0])).toEqual(["scroll"]);
+    w.l[0][1](); expect(meld).toEqual([true]);
+    weg(); expect(w.l).toEqual([]);
+  });
+  it("JosanKnopf ohne `rolltWeg` (Dispo-Schale) hängt keinen Listener an ; mit `rolltWeg` (MA) genau einen", async () => {
+    const w = fenster(); const altesFenster = globalThis.window; globalThis.window = w;
+    vi.resetModules();
+    vi.doMock("react", async (orig) => ({ ...(await orig()), useEffect: (f) => { f(); }, useState: (v) => [v, () => {}] }));
+    try {
+      const { default: JosanKnopf } = await import("../modules/smart/components/JosanKnopf.jsx");
+      const vorher = w.l.length; // Module dürfen beim Import eigene Listener setzen ; gezählt wird nur, was der Knopf anhängt
+      JosanKnopf({ zahl: { gelesen: true, zahl: 1 }, onOeffnen: () => {} });
+      expect(w.l.slice(vorher).map((x) => x[0])).toEqual([]);
+      JosanKnopf({ zahl: { gelesen: true, zahl: 1 }, onOeffnen: () => {}, rolltWeg: true });
+      expect(w.l.slice(vorher).map((x) => x[0])).toEqual(["scroll"]);
+    } finally {
+      vi.doUnmock("react"); vi.resetModules();
+      if (altesFenster === undefined) delete globalThis.window; else globalThis.window = altesFenster;
+    }
+  });
+  it("App.jsx : nur der MA-Knopf setzt rolltWeg, der Knopf der Dispo-Schale nicht", () => {
+    const knoepfe = APP.split("\n").filter((z) => z.includes("<JosanKnopf "));
+    expect(knoepfe.length).toBe(2);
+    expect(MA).toContain("<JosanKnopf rolltWeg ");
+    expect(knoepfe.filter((k) => k.includes("rolltWeg")).length).toBe(1);
+    expect(knoepfe.find((k) => k.includes("setJosanTiroir"))).not.toContain("rolltWeg");
+  });
+});
+
+describe("⑬ Auflage 3 : die neuen Wortlaute stehen im Register (App nur Deutsch, keine Übersetzungsdateien)", () => {
+  it("i18n.js ist eine Identität (keine Wörterbücher) ; das Handbuch des Mitarbeiters nennt « Erinnerungen & Anfahrt » und « Einklappen », wie der Schirm sie rendert", async () => {
+    const { tt, LANGS } = await import("../i18n.js");
+    expect(LANGS).toEqual([["de", "Deutsch"]]);
+    expect(tt("Erinnerungen & Anfahrt")).toBe("Erinnerungen & Anfahrt");
+    const hb = fs.readFileSync(path.join(SRC, "..", "scripts/handbuch/inhalt/de-mitarbeiter.mjs"), "utf8");
+    expect(hb).toContain("**Erinnerungen & Anfahrt**");
+    expect(hb).toContain("**Einklappen**");
+    expect(hb).not.toContain("**⏰ Wecker laden (.ics)**");
+    const { MaErinnerungen } = await import("../modules/ma/maPlanSchirm.jsx");
+    expect(renderToStaticMarkup(createElement(MaErinnerungen, { notif: "inaktiv", onIcs: () => {}, onNotif: () => {} }))).toContain("Erinnerungen &amp; Anfahrt");
+    const { default: JosanBand } = await import("../modules/smart/components/JosanBand.jsx");
+    const auf = renderToStaticMarkup(createElement(JosanBand, { beifahrer: { gelesen: true, grund: "hier", weitere: 0, saetze: [satz("Ein Antrag von dir wartet noch auf eine Antwort.", ["tausch"])] }, kompakt: true, anfangsAuf: true }));
+    expect(auf).toContain(">Einklappen <");
+  });
+});
+
+describe("⑭ Auflage 4 : bei 360 px bleibt der Josan-Satz lesbar (zwei Zeilen, kompaktes Etikett)", () => {
+  it("der Satz der Josan-Zeile darf zwei Zeilen haben ; das Etikett ist schmaler", () => {
+    expect(regel(".maapp .jd-zeile-knopf .jd-zeile-text")).toMatch(/-webkit-line-clamp:2;[^}]*white-space:normal/);
+    expect(regel(".maapp .jd-zeile-knopf .jd-zeile-art")).toMatch(/padding:0 var\(--sp-1\)/);
+  });
+});
+
+describe("⑮ Auflage 5 : Tageskarten ruhiger — weniger Linien und Kästen, klare Hierarchie, nichts entfernt", () => {
+  it("nur zwei Haarlinien (unter dem Kopf, vor den Antworten) ; Aktionen, LN/Ist und PSA ohne eigene Trennlinie", () => {
+    expect(regel(".maapp .macontent .mcard :is(.mc-actions,.mc-ln,.mc-acc)")).toContain("{border-top:0}");
+    expect(regel(".maapp .macontent .mcard .bst")).toMatch(/border-top:1px solid var\(--linie-weich\)/);
+    expect(css).toMatch(/\.maapp \.mcard \.mc-r\+\.mc-line\{[^}]*border-top:1px solid var\(--linie-weich\)/);
+  });
+  it("Fahrzeug als klare Textzeile, Problem/Kann-nicht und PSA/Sicherheit ohne Kastenfläche — nur Jetons", () => {
+    expect(regel(".maapp .macontent .mcard .autochip.mc-fahrzeug")).toMatch(/border:0;[^}]*background:none;box-shadow:none;[^}]*font-weight:var\(--fw-stark\)/);
+    expect(regel(".maapp .macontent .mcard .btn-problem")).toMatch(/min-height:var\(--tap\);[^}]*background:none/);
+    expect(regel(".maapp .macontent .mcard .mc-acc>.acc")).toMatch(/min-height:var\(--tap\);[^}]*background:none/);
+    expect(REST.length).toBeGreaterThan(8);
+    for (const z of REST) expect(z).not.toMatch(/rgba?\(|#[0-9a-fA-F]{3,6}\b|!important/);
+  });
+  it("nichts entfernt : MaPlan rendert weiter Problem, Kann nicht, PSA, Sicherheit, LN, Ist, Bestätigung", () => {
+    for (const s of ['className="btn-problem"', 'className="btn-problem ma-kann-nicht"', '{tt("🦺 PSA & Kleidung")}', '{tt("🛡 Sicherheit")}', 'data-testid="mc-ln-nachweis"', 'data-testid="mc-ln-ist"', "<SchichtBestaetigung "]) expect(MAPLAN, s).toContain(s);
   });
 });

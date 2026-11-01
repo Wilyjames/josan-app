@@ -17,6 +17,7 @@
 import { C } from "./tokens.js";
 import { WOCHENPLAN_CSS } from "./wochenplan.js";   // r363.6 : der Wochenplan am Telefon und am Rechner (eigene Datei)
 
+import { STARTSEITE_CSS } from "./startseite.js";   // r363.8 : die Startseite warm (eigene Datei, K1-BAU-START)
 import { MA_START_CSS } from "./ma-start.js"; export const QUALITAET_CSS = MA_START_CSS + `
 /* Q1 · DIE KLEBENDE ERSTE SPALTE TRÄGT DEN GRUND IHRER UMGEBUNG.
    .table-scroll .tbl td.b:first-child bekam fest #fff : auf dem Seitengrund
@@ -174,4 +175,4 @@ import { MA_START_CSS } from "./ma-start.js"; export const QUALITAET_CSS = MA_ST
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten tbody td.r{text-align:left}
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten tbody tr:nth-child(2n) td{background:transparent}
 }
-` + WOCHENPLAN_CSS;
+` + WOCHENPLAN_CSS + STARTSEITE_CSS;

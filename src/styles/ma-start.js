@@ -305,5 +305,34 @@ export const MA_START_CSS = `
 @media (prefers-reduced-motion:reduce){
 /* r363.7.2 RUHIG */ .maapp button.jd-knopf{transition:none}
 }
+/* ============================================================
+   r363.8 · MA-PLAN REST (Auflagen R56 #43 6550056847, Punkte 1, 4, 5).
+   ① J-Knopf in Ruhe : die Textzeile ohne Pfeil am Fuß der Gruppe
+     (Fahrzeug-Start) und der Bestätigungszähler halten rechts den Platz
+     des Knopfs frei (J 48 px + Rand − Spaltenrand ≈ 48 px + --sp-1) —
+     der Text bricht um statt unter J zu liegen. ④ Josan-Zeile : der Satz darf zwei Zeilen haben,
+     das Etikett der Art ist kompakter. ⑤ Tageskarten ruhiger : EINE
+     Haarlinie unter dem Kopf (Baustelle, Zeit, Funktion), EINE vor den
+     Antworten (.bst) — die übrigen Trennlinien und Kastenflächen
+     entfallen (Abstand statt Linie) ; Fahrzeug als klare Textzeile ;
+     Problem/Kann-nicht und PSA/Sicherheit als leise Umriss- bzw.
+     Textzeilen. Nichts entfernt, jede Funktion bleibt antippbar.
+     Nur Jetons : kein Hex, kein rgba, kein !important.
+   ============================================================ */
+/* r363.8 REST */ .maapp .jd-zeile-knopf .jd-zeile-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;overflow-wrap:break-word}
+/* r363.8 REST */ .maapp .jd-zeile-knopf .jd-zeile-art{padding:0 var(--sp-1);letter-spacing:0;line-height:1.4}
+/* r363.8 REST */ .maapp .macontent .mcard :is(.mc-actions,.mc-ln,.mc-acc){border-top:0}
+/* r363.8 REST */ .maapp .macontent .mcard .mc-actions{margin-top:var(--sp-2);padding-top:0}
+/* r363.8 REST */ .maapp .macontent .mcard .mc-ln{margin-top:var(--sp-1);padding:var(--sp-1) 0 0}
+/* r363.8 REST */ .maapp .macontent .mcard .bst{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+/* r363.8 REST */ .maapp .macontent .mcard .autochip.mc-fahrzeug{display:flex;align-items:baseline;gap:var(--sp-1);width:auto;min-height:0;margin:var(--sp-2) 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tinte);font-size:var(--t-klein);font-weight:var(--fw-stark)}
+/* r363.8 REST */ .maapp .macontent .mcard :is(.tp-link,.mc-actions>.linkbtn){box-shadow:none}
+/* r363.8 REST */ .maapp .macontent .mcard .btn-problem{min-height:var(--tap);margin-top:var(--sp-2);background:none;border-color:var(--linie);font-size:var(--t-klein);font-weight:var(--fw-stark)}
+/* r363.8 REST */ .maapp .macontent .mcard .mc-acc{display:flex;flex-direction:column;margin-top:var(--sp-2);padding-top:0}
+/* r363.8 REST */ .maapp .macontent .mcard .mc-acc>.acc{min-height:var(--tap);margin:0;padding:0 var(--sp-1);border-radius:0;background:none;color:var(--tx-body);font-size:var(--t-klein);font-weight:var(--fw-stark)}
+@media (max-width:620px){
+/* r363.8 REST */ .maapp .ma-erinnerungen .autochip,.maapp .bst-zaehler{padding-right:calc(48px + var(--sp-1))}
+/* r363.8 REST */ .maapp .bst-zaehler .bz-filter{margin-left:auto}
+}
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;

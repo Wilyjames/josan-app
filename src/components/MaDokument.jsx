@@ -171,8 +171,8 @@ export default function MaDokument({
   // fraîche. L'ouverture hors ligne n'est donc pas consignée (rapport L6, offen).
   useEffect(() => {
     if (!dokId || nurLesen) return;
-    if (gesteGehtInDieFile({ quelle, frisch: dokumenteFrisch(), online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false })) return; if (!einmalJeTab("geoeffnet|" + dokId + "|" + (((person && person.id) || clean(person && person.name)) || ""))) return;   // R3.4 : une tentative par document et par personne dans cet onglet — `person` change d'identité à chaque rendu, et un échec (statement timeout, Staging) se rejouait à chaque fois
-    dokumentAblage.geoeffnet(dokId, { von: clean(person && person.name), maId: (person && person.id) || null });
+    if (gesteGehtInDieFile({ quelle, frisch: dokumenteFrisch(), online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false })) return; if (!einmalJeTab("geoeffnet|" + dokId + "|" + (((person && (person.maId || person.id)) || clean(person && person.name)) || ""))) return;   // R3.4 : une tentative par document et par personne dans cet onglet — `person` change d'identité à chaque rendu, et un échec (statement timeout, Staging) se rejouait à chaque fois
+    dokumentAblage.geoeffnet(dokId, { von: clean(person && person.name), maId: (person && (person.maId || person.id)) || null });   // r3638 (#43 6550385670) : la personne de l'hôte est `unterschriftPerson` ({ name, maId, drole }, sans `id`) — la maId est celle du serveur (unterschriftKennung.js)
   }, [dokId, nurLesen, person, quelle]);
 
   const sag = (t) => { if (typeof toast === "function" && t) toast(t); };
