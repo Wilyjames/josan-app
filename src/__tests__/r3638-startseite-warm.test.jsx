@@ -141,10 +141,13 @@ describe("⑤ kein Josan am Seitenanfang", () => {
     expect(auftraege).toContain("jd-marke");
     expect(auftraege).toContain("Dein Assistent für das System");
   });
-  it("die JosanBand-Zeilen der Schalen sind unberührt (eigener Zweig fix/r3638-josan-unten)", () => {
+  // r363.8 · mit fix/r3638-josan-unten montiert (Wortlaut 556, Inhaber 01.11. : « Ça ne doit jamais être en
+  // début de page. Jamais. ») : die Bande der Schalen steht jetzt am Seitenende — die alte MA-Zeile oben ist weg.
+  it("die JosanBand-Zeilen der Schalen folgen Wortlaut 556 (fix/r3638-josan-unten) : Bande am Seitenende, nie oben", () => {
     const app = lies("legacy", "App.jsx");
     expect(app).toContain("{!bandUnten&&<JosanBand beifahrer={josanBeifahrer}");
-    expect(app).toContain('{!maDokId&&tab!=="plan"&&maBand(false)}');
+    expect(app).not.toContain('{!maDokId&&tab!=="plan"&&maBand(false)}');
+    expect(app).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}');
   });
 });
 
