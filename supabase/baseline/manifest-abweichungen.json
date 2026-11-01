@@ -3211,6 +3211,30 @@
       "tabelle:kv_zeilen_form",
       "trigger:app_state.trg_96_kv_zeilen_form",
       "trigger:app_state.trg_96_kv_zeilen_form_weg"
+    ],
+    "20261101570100": [
+      "constraint:kv_blob_aus.kv_blob_aus_pkey",
+      "funktion:kv_blob_aus_an(p_domaene text)",
+      "funktion:kv_blob_aus_hindernis(p_domaene text)",
+      "funktion:kv_blob_aus_setzen(p_domaene text)",
+      "funktion:kv_blob_aus_trg()",
+      "funktion:kv_blob_aus_zurueck(p_domaene text)",
+      "funktion:kv_zeilen_wert(p_key text)",
+      "index:kv_blob_aus_pkey",
+      "koerper:kv_blob_aus_an(p_domaene text)",
+      "koerper:kv_blob_aus_hindernis(p_domaene text)",
+      "koerper:kv_blob_aus_setzen(p_domaene text)",
+      "koerper:kv_blob_aus_trg()",
+      "koerper:kv_blob_aus_zurueck(p_domaene text)",
+      "koerper:kv_zeilen_wert(p_key text)",
+      "recht:kv_blob_aus anon",
+      "recht:kv_blob_aus authenticated",
+      "recht:kv_blob_aus service_role",
+      "spalte:kv_blob_aus.domaene",
+      "spalte:kv_blob_aus.gesetzt_am",
+      "spalte:kv_blob_aus.paritaet",
+      "tabelle:kv_blob_aus",
+      "trigger:app_state.trg_zz_kv_blob_aus"
     ]
   }
 }
