@@ -170,6 +170,8 @@ export const AKTION_LABEL = {
   // la version précédente, dépassée par la neuve et sans signature ni sortie,
   // part aux archives. Le balayage voyait le code, la table non (k1676 ②).
   ausgangsdokument_version_archiviert: "Vorversion des Ausgangsdokuments archiviert",
+  // r3638 · 01.11.2026 : la porte de l'archive a JETÉ (droit, réseau) — dit au Verlauf au lieu d'être avalé.
+  ausgangsdokument_version_archiv_fehler: "Vorversion nicht archiviert (Fehler der Archiv-Tür)",
   ausgangsdokument_exportiert: "Ausgangsdokument als PDF ausgegeben",
   ausgangsdokument_gesendet: "Ausgangsdokument versendet",
   ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",

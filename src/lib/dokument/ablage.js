@@ -70,7 +70,7 @@ import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } 
 // peut quitter la clé chaude » et les deux portes serveur vivent dans
 // versionenArchiv.js ; ce fichier ne fait que les appeler, derrière
 // read_from["dokumente:archiv"] (Standard AUS : rien ne change).
-import { archivAktiv, archivKette, ketteVereinen, haltegrundVon, auslagerPlan } from "./versionenArchiv.js";
+import { archivAktiv, archivKette, ketteVereinen, haltegrundVon, auslagerPlan, archivFehlerSpur } from "./versionenArchiv.js";
 import {
   zonenVon, papierPflichten,
   unterschreiben as unterschreibenAufObjekt,
@@ -488,6 +488,8 @@ async function vorgaengerAuslagern(vorgaenger, listeNachher) {
   const { versionArchivieren } = await import("./versionenArchiv.js");
   const r = await versionArchivieren(DOKUMENTE_KEY, alt.id, gv.v);
   if (r && r.ok) dokumentSpur("ausgangsdokument_version_archiviert", alt, { wurzel: alt.wurzel || alt.id, version: alt.version });
+  // r3638 : une porte qui jette (droit, réseau) entre au Verlauf, nommée — elle ne se tait plus.
+  else { const fehler = archivFehlerSpur(r, alt); if (fehler) dokumentSpur("ausgangsdokument_version_archiv_fehler", alt, fehler); }
   return r;
 }
 
