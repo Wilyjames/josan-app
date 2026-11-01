@@ -501,15 +501,6 @@ export const MA_START_CSS = `
 /* 01.11 FARBEN */ .maapp .mday-date b{color:var(--nacht-gold)}
 /* 01.11 FARBEN */ .maapp .mday-date em{color:var(--flaeche)}
 /* 01.11 FARBEN */ .maapp .mday-name{color:var(--tinte);font-weight:var(--fw-stark)}
-/* 01.11 HORIZONTAL (Inhaber : « les cartes sont sur la verticale, peux-tu les disposer sur l'horizontal ») :
-   am Telefon liegen die Tage nebeneinander — wischen, jede Karte rastet ein, die nächste lugt rechts hervor.
-   Am Bildschirm bleibt das Raster (2/3 Spalten). */
-@media (max-width:899px){
-/* 01.11 HORIZONTAL */ .maapp .mdays{display:flex;align-items:flex-start;gap:var(--sp-3);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--sp-1);padding:var(--sp-1) var(--sp-1) var(--sp-3);scrollbar-width:none}
-/* 01.11 HORIZONTAL */ .maapp .mdays::-webkit-scrollbar{display:none}
-/* 01.11 HORIZONTAL */ .maapp .mdays>.mday{flex:0 0 86%;min-width:0;margin:0;scroll-snap-align:start}
-/* 01.11 HORIZONTAL */ .maapp .mdays>:not(.mday){flex:0 0 100%}
-}
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;
