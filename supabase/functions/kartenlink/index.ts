@@ -11,9 +11,9 @@
 // 30 Aufrufe je Konto und zehn Minuten (je Instanz). Die URL wird nie
 // protokolliert. Keine Secrets ausser den Standard-Variablen der Plattform.
 //
-// body : { url: "https://maps.app.goo.gl/…" } → { punkt: { lat, lon } | null, grund? }
+// body : { url: "https://maps.app.goo.gl/…" } (hoechstens 1024 Byte) → { punkt: { lat, lon } | null, grund? }
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { kurzLinkAufloesen, startErlaubt } from "./regeln.js";
+import { kurzLinkAufloesen, startErlaubt, anfrageUrlLesen, MAX_ANFRAGE } from "./regeln.js";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -42,8 +42,12 @@ Deno.serve(async (req) => {
     if (spur.length >= PLAFOND) return json({ punkt: null, grund: "zu_viele_anfragen" }, 429);
     spur.push(jetzt); zaehler.set(u.user.id, spur);
 
-    const body = await req.json().catch(() => ({}));
-    const url = typeof body?.url === "string" ? body.url.trim() : "";
+    // Folge-Delta C : Groessengrenze — erst die angesagte Laenge, dann die gelesene.
+    const angesagt = Number(req.headers.get("content-length") || 0);
+    if (angesagt > MAX_ANFRAGE) return json({ punkt: null, grund: "zu_gross" }, 413);
+    const gelesen = anfrageUrlLesen(await req.text().catch(() => ""));
+    if (gelesen.grund === "zu_gross") return json({ punkt: null, grund: "zu_gross" }, 413);
+    const url = gelesen.url || "";
     if (!startErlaubt(url)) return json({ punkt: null, grund: "nicht_erlaubt" }, 400);
     const r = await kurzLinkAufloesen(url);
     return json(r);

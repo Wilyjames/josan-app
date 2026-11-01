@@ -253,3 +253,51 @@ describe("⑨ Rueckwaerts-Geocoding (lib/geo.js), Netz gemockt", () => {
     expect(r.adresse).toBe(null);
   });
 });
+
+// ------------------------------------------------------------
+//  FOLGE-DELTA A (Koordinator K1, 01.11. 01:55Z) — kein offener Proxy,
+//  gemessen an dem, was ein Angreifer versucht : Loopback-IP, localhost,
+//  IPv6, Ports, userinfo — beim START und bei jeder WEITERLEITUNG. Die
+//  Mutation « Host-Pruefung beim Start entfernt » macht ⑩ ROT (Start-URLs
+//  mit Pfad /maps/, die NUR die Host-Liste aufhaelt).
+// ------------------------------------------------------------
+describe("⑩ (Folge-Delta A) Start : Loopback, localhost, IPv6, Ports, userinfo — nie abgerufen", () => {
+  const BOESE = [
+    "https://127.0.0.1/maps/x", "https://127.1/maps/x", "https://2130706433/maps/x", "https://0x7f000001/maps/x",
+    "https://10.0.0.5/maps/x", "https://169.254.169.254/maps/latest", "https://localhost/maps/x",
+    "https://localhost./maps/x", "https://[::1]/maps/x", "https://[::ffff:127.0.0.1]/maps/x",
+    "https://maps.app.goo.gl:8443/x", "https://goo.gl:444/maps/x", "https://127.0.0.1:8080/maps/x",
+    "https://user@maps.app.goo.gl/x", "https://user:pw@maps.app.goo.gl/x", "https://maps.app.goo.gl@127.0.0.1/maps/x",
+    "https://maps.app.goo.gl.evil.example/maps/x", "https://evil.example/maps/x",
+  ];
+  for (const u of BOESE)
+    it(u, async () => {
+      expect(fn(regeln, "startErlaubt")(u)).toBe(false);
+      const fetchFn = vi.fn(async () => ({ status: 302, headers: { get: () => "https://www.google.com/maps/@49.4,8.4,17z" } }));
+      const r = await fn(regeln, "kurzLinkAufloesen")(u, { fetchFn });
+      expect(r).toEqual({ punkt: null, grund: "nicht_erlaubt" });
+      expect(fetchFn, "ein verbotener Start darf NIE abgerufen werden").not.toHaveBeenCalled();
+    });
+
+  it("Gegenprobe : der echte Kurz-Link ist erlaubt", () => {
+    expect(fn(regeln, "startErlaubt")("https://maps.app.goo.gl/Test123Abc")).toBe(true);
+    expect(fn(regeln, "startErlaubt")("https://goo.gl/maps/Test123Abc")).toBe(true);
+  });
+});
+
+describe("⑪ (Folge-Delta A) Weiterleitung auf IP, localhost, Port, userinfo — nicht verfolgt", () => {
+  const ZIELE = [
+    "https://127.0.0.1/maps/@49.4,8.4,17z", "https://localhost/maps/@49.4,8.4,17z", "https://[::1]/maps/@49.4,8.4,17z",
+    "https://169.254.169.254/latest/meta-data", "https://www.google.com:8080/maps/@49.4,8.4,17z",
+    "https://user:pw@www.google.com/maps/@49.4,8.4,17z", "https://www.google.com@127.0.0.1/maps/@49.4,8.4,17z",
+    "http://www.google.com/maps/@49.4,8.4,17z", "//127.0.0.1/maps/@49.4,8.4,17z",
+  ];
+  for (const ziel of ZIELE)
+    it(ziel, async () => {
+      const fetchFn = vi.fn(async () => ({ status: 302, headers: { get: () => ziel } }));
+      const r = await fn(regeln, "kurzLinkAufloesen")("https://maps.app.goo.gl/Boese2", { fetchFn });
+      expect(r).toEqual({ punkt: null, grund: "nicht_erlaubt" });
+      expect(fetchFn, "nach dem verbotenen Sprung kein zweiter Abruf").toHaveBeenCalledTimes(1);
+      expect(fn(regeln, "sprungErlaubt")(new URL(ziel, "https://maps.app.goo.gl/").href)).toBe(false);
+    });
+});

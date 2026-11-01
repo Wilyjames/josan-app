@@ -183,9 +183,29 @@ export function zielBeiSchichtwahl({ schicht = null, entwurf = {} } = {}) {
   const e = entwurf || {};
   if (!e.besonderheit && e.schichtId && e.zielQuelle === ZIEL_QUELLE.manuell && clean(e.zielAdresse))
     return { zielAdresse: e.zielAdresse, zielQuelle: ZIEL_QUELLE.manuell };
+  return zielVorschlagDerSchicht(s);
+}
+
+/** Was die Schicht SELBST als Ziel vorschlaegt, ohne Ruecksicht auf eine
+ *  Eingabe des MA : der Treffpunkt, wenn er eine Adresse ist, sonst die
+ *  Adresse des Kastens/der Baustelle. */
+export function zielVorschlagDerSchicht(schicht) {
+  const s = schicht || {};
   const ziel = treffpunktZiel(s.tp);
   if (ziel) return { zielAdresse: ziel, zielQuelle: ZIEL_QUELLE.treffpunkt };
   return { zielAdresse: s.zielAdresse, zielQuelle: ZIEL_QUELLE.baustelle };
+}
+
+/** Folge-Delta B (01.11.) : die Eingabe des MA ist beim Schichtwechsel
+ *  GEBLIEBEN (`zielBehalten`) und weicht vom Vorschlag der neuen Schicht ab.
+ *  Dann sagt das Ecran es und bietet den Vorschlag an — es ueberschreibt nie.
+ *  Rend den Vorschlag `{ zielAdresse, zielQuelle }` oder `null`. */
+export function zielBehaltenVorschlag(entwurf, schicht) {
+  const e = entwurf || {};
+  if (!e.zielBehalten || e.besonderheit || e.zielQuelle !== ZIEL_QUELLE.manuell || !schicht) return null;
+  const v = zielVorschlagDerSchicht(schicht);
+  if (!clean(v.zielAdresse) || clean(v.zielAdresse) === clean(e.zielAdresse)) return null;
+  return v;
 }
 
 // ============================================================
