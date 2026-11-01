@@ -3182,6 +3182,12 @@
       "koerper:dokumente_ma_koepfe_lesen()",
       "koerper:dokumente_ma_kaesten(p_demo boolean)",
       "koerper:dokumente_ma_wurzeln(p_liste jsonb, p_demo boolean)"
+    ],
+    "20261101566100": [
+      "funktion:dokumente_ma_beteiligt(p_dok jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_verborgen(p_key text)",
+      "koerper:dokumente_ma_beteiligt(p_dok jsonb, p_id text, p_name text)",
+      "koerper:dokumente_ma_wurzeln(p_liste jsonb, p_demo boolean)"
     ]
   }
 }
