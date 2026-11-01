@@ -10,8 +10,22 @@
 //
 //  UN GESTE SANS PORTE N'EST PAS RENDU ; AUCUN NOMBRE DANS UNE PHRASE ; UN
 //  COMPTE ABSENT N'EST PAS ZÉRO. Les trois règles de la maison, encore.
+//
+//  r363.8 · 01.11.2026 — DIE STARTSEITE WIRD WARM (K1-BAU-START). Inhaber,
+//  01.11. über Deploy : « L'accueil dans l'application doit être chaleureux.
+//  Ça doit être une page très belle, très très rafraîchissante, qui donne
+//  envie. Ça, c'est trop morose. » Oben steht jetzt die Begrüßung (Tageszeit,
+//  Vorname, Datum) auf einer ruhigen warmen Fläche, darunter die Kacheln mit
+//  dem, was der Kompass schon zählt (je Regel, ein Tipp führt dorthin, wo man
+//  handelt), dann die drei dringendsten Aufgaben ; der volle Kompass mit
+//  ALLEN Knöpfen (Öffnen, Vertagen …) liegt unverändert in « Alle Aufgaben »
+//  zum Aufklappen. Nichts entfernt, keine neue Zahl erfunden : jede Zahl ist
+//  eine Länge, die lageFuer schon geliefert hat. Josan steht nicht mehr am
+//  Seitenanfang (Wortlaut 556) : sein Zeichen und sein Posten stehen bei
+//  « Deine Aufträge an Josan ».
 // ============================================================
 import { useState } from "react";
+import { startKacheln, startDringend, startTageszeit, startDatum } from "../../../lib/smart/startseite.js";
 import { tt } from "../../../i18n.js";
 import Kompass from "../../../components/Kompass.jsx";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
@@ -71,24 +85,85 @@ export default function Lage({
   dossiers = null, onDossiers = null,
 }) {
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
+  const [alleAuf, setAlleAuf] = useState(false);
   const l = lage || null;
   if (!l) return null;
   const vn = vorname(name);
   const saetze = l.horizonte[horizont] || [];
+  const zeit = jetzt ? new Date(jetzt) : new Date();
+  const k = l.kompass || null;
+  const kacheln = startKacheln(k);
+  const dringend = startDringend(k);
+  const offen = k && k.gelesen ? k.aufgaben.length : null;
+  const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : null;
   return (
-    <section className="lage" data-anker="lage.schirm">
-      <header className="lage-kopf" data-anker="lage.kopf">
-        <JosanMarke gross />
-        <div className="lage-kopf-text">
-          <h2 className="lage-gruss">{tt(grussFuer(jetzt ? new Date(jetzt) : new Date()))}{vn ? `, ${vn}` : ""}</h2>
-          <p className="lage-beruf">{tt(berufFuer(drole))}</p>
+    <section className="lage start-seite" data-anker="lage.schirm">
+      <header className="lage-kopf start-held" data-anker="lage.kopf">
+        <div className="lage-kopf-text start-held-text">
+          <p className="start-datum" data-anker="start.datum"><span aria-hidden="true">{startTageszeit(zeit)}</span> {startDatum(zeit)}</p>
+          <h2 className="lage-gruss" data-anker="start.gruss">{tt(grussFuer(zeit))}{vn ? `, ${vn}` : ""}</h2>
+          <p className="start-satz">{tt("Schön, dass du da bist. Hier ist dein Überblick.")}</p>
         </div>
+        {l.gelesen ? (
+          <ul className="start-zahlen" data-anker="start.zahlen" aria-label={tt("Überblick")}>
+            {[[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"]].map(([h, w]) => (
+              <li key={h} className="start-zahl"><b className="start-zahl-n">{l.horizontZahlen[h]}</b><span className="start-zahl-w">{tt(w)}</span></li>))}
+            {offen !== null ? <li className="start-zahl"><b className="start-zahl-n">{offen}</b><span className="start-zahl-w">{tt("Offen")}</span></li> : null}
+          </ul>
+        ) : null}
       </header>
 
-      <div data-anker="lage.kompass">
-        <Kompass kompass={l.kompass} titel="Kompass" onGehZu={onGehZu ? (v, anker) => onGehZu({ view: v, anker: anker || null }) : null}
-          onVertagen={onVertagen} />
-      </div>
+      {kacheln.length ? (
+        <section className="start-kacheln" data-anker="start.kacheln" aria-label={tt("Das Wichtigste")}>
+          {kacheln.map((ka) => {
+            const inhalt = (<>
+              <span className="start-kachel-ic" aria-hidden="true">{ka.ic || "•"}</span>
+              <b className="start-kachel-n">{ka.zahl}</b>
+              <span className="start-kachel-w">{tt(ka.text)}</span>
+            </>);
+            return geh
+              ? <button key={ka.regel} type="button" className={"start-kachel start-kachel-" + (ka.schwere || "info")} data-anker="start.kachel" data-regel={ka.regel}
+                onClick={() => geh(ka.erste)}>{inhalt}<span className="start-kachel-pfeil" aria-hidden="true">→</span></button>
+              : <div key={ka.regel} className={"start-kachel start-kachel-" + (ka.schwere || "info")} data-anker="start.kachel" data-regel={ka.regel}>{inhalt}</div>;
+          })}
+        </section>
+      ) : null}
+
+      <section className="start-aufgaben" data-anker="start.aufgaben" aria-label={tt("Deine Aufgaben")}>
+        <h3 className="start-aufgaben-kopf">
+          <span>{tt("Deine Aufgaben")}</span>
+          {offen !== null ? <span className="sm-chip" data-anker="start.aufgaben.zahl">{offen}</span> : null}
+        </h3>
+        {dringend.length ? (
+          <ul className="start-dringend-liste" aria-label={tt("Am dringendsten")}>
+            {dringend.map((a) => (
+              <li key={a.id} className={"start-dringend start-dringend-" + (a.schwere || "info")} data-anker="start.dringend" data-entscheidung={a.id}>
+                <span className="start-dringend-ic" aria-hidden="true">{a.ic || "•"}</span>
+                <span className="start-dringend-text">
+                  <b>{tt(a.text)}</b>
+                  {a.namen ? <span className="start-dringend-namen">{a.namen}</span> : null}
+                </span>
+                {geh ? <button type="button" className="jd-g start-dringend-knopf" data-anker="start.dringend.oeffnen" data-entscheidung={a.id}
+                  onClick={() => geh(a)}>{tt("Öffnen")}</button> : null}
+              </li>))}
+          </ul>
+        ) : null}
+        {/* LE KOMPASS ENTIER, INCHANGÉ, REPLIÉ : toutes ses tâches et tous ses
+            gestes (Öffnen, Vertagen, Mit Grund ablehnen) restent dans le DOM,
+            un toucher les déplie. Rien n'est retiré, la liste n'est plus le
+            premier mur de la page. */}
+        <details className="start-alle" data-anker="start.alle" open={alleAuf}
+          onToggle={(e) => setAlleAuf(!!(e && e.currentTarget && e.currentTarget.open))}>
+          <summary className="start-alle-knopf" data-anker="start.alle.oeffnen">
+            <span>{tt(alleAuf ? "Aufgaben einklappen" : "Alle Aufgaben")}</span>
+            {offen !== null ? <span className="sm-chip">{offen}</span> : null}
+          </summary>
+          <div data-anker="lage.kompass">
+            <Kompass kompass={l.kompass} titel="Kompass" onGehZu={onGehZu ? (v, anker) => onGehZu({ view: v, anker: anker || null }) : null}
+              onVertagen={onVertagen} />
+          </div>
+        </details>
+      </section>
 
       <section className="lage-horizonte" data-anker="lage.horizonte" aria-label={tt("Vorschau")}>
         <div className="lage-tabs" role="tablist">
@@ -143,6 +218,7 @@ export default function Lage({
 
       <section className="lage-auftraege" data-anker="lage.auftraege" aria-label={tt("Deine Aufträge an Josan")}>
         <h3 className="lage-h">{tt("Deine Aufträge an Josan")}</h3>
+        <p className="lage-beruf start-josan" data-anker="lage.beruf"><JosanMarke /> <span>{tt(berufFuer(drole))}</span></p>
         <AuftraegeListe auftraege={l.auftraege.gelesen ? l.auftraege.liste : null}
           lage={l.auftraege.gelesen ? auftraegeLage(l.auftraege.liste, { jetzt: jetzt ? String(jetzt) : null }) : null}
           onAnnehmen={onAuftragAnnehmen} onVerwerfen={onAuftragVerwerfen} />

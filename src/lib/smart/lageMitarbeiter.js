@@ -162,6 +162,13 @@ export function lageMitarbeiter({
       ? (horizonte.some((h) => h.stand === LAGE_STAND.OFFEN) ? LAGE_STAND.OFFEN : LAGE_STAND.LEER)
       : LAGE_STAND.NICHT_GELESEN,
     heute, horizonte, dimensionen,
+    // r363.8 · DIE STARTSEITE, WARM : die nächste Schicht, die `nextShifts`
+    // oben schon gelesen hat (die erste ab heute), für die Begrüßung. Nichts
+    // Neues gelesen ; ohne Plan `null` (die Seite sagt dann nichts).
+    naechste: (() => {
+      const e = planGelesen ? schichten.find((x) => schichtTag(x) >= heute) : null;
+      return e ? { baustelle: txt(e.baustelle) || null, tag: schichtTag(e), uhrzeit: txt(e.uhrzeit) || null } : null;
+    })(),
   };
 }
 
