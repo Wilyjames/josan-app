@@ -20,17 +20,30 @@ const LADER = {
   "modules/assistent/components/AssistentFrage.jsx": () => import("../modules/assistent/components/AssistentFrage.jsx"),
 };
 let gestartet = false;
+let codeGestartet = false;
+
+/** r3638 TEMPO Folge 3) (01.11.2026) — NUR DER CODE der « Heute »-Ansicht, schon beim Token :
+ *  AuthGate ruft das, wenn das Gerät zuletzt einen Mitarbeiter sah (lib/letzteRolle.js). Keine
+ *  Daten, kein Plan, kein Katalog (die bleiben beim Profil, für das RICHTIGE Konto) — dieselben
+ *  import() wie unten, `faul()` findet die Chunks geladen. Sieht das Gerät dann eine andere Rolle,
+ *  sind nur drei kleine Chunks umsonst geladen. Ein Fehler schweigt. */
+export function maStartCodeVorladen(lade = (m) => LADER[m]()) {
+  if (codeGestartet) return false;
+  codeGestartet = true;
+  for (const m of MA_START_MODULE) Promise.resolve().then(() => lade(m)).catch(() => {});
+  return true;
+}
 
 /** `role` des gelesenen Profils ; true = angestoßen. Ein Fehler schweigt. */
 export function maStartVorladen(role, lade = (m) => LADER[m]()) {
   maStartPlan(role);   // r363.2 K3-MA-START-PLAN : der Start ist der Plan (lib/maStartPlan.js) — vor dem « einmal » : nach jedem Login
   if (gestartet || role !== "mitarbeiter") return false;
   gestartet = true;
-  for (const m of MA_START_MODULE) Promise.resolve().then(() => lade(m)).catch(() => {});
+  if (!codeGestartet) { codeGestartet = true; for (const m of MA_START_MODULE) Promise.resolve().then(() => lade(m)).catch(() => {}); }
   // H6b : der Katalog der « Heute »-Ansicht und seine Köpfe (dokument/maKatalog.js#kopfVorlesen)
   Promise.resolve().then(() => import("./dokument/maKatalog.js").then((m) => m.kopfVorlesen())).catch(() => {});
   return true;
 }
 
 /** Pour les bancs. */
-export function _maStartVergessen() { gestartet = false; }
+export function _maStartVergessen() { gestartet = false; codeGestartet = false; }
