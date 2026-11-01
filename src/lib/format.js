@@ -101,7 +101,7 @@ export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;
 //  chargement, EN MÉMOIRE (R3.4 : plus de ré-écriture au chargement) ;
 //  la clé normalisée part au magasin avec le prochain geste.
 // ------------------------------------------------------------
-const NAMENS_PUFFER=new Map();const namensSchluesselRoh=(x)=>clean(x).toLowerCase();export const namensSchluessel=(x)=>gepuffert(NAMENS_PUFFER,x,namensSchluesselRoh);   // r3638 TEMPO (Profil Deploy format.js:104) : même résultat, mis en mémoire comme `clean` (chaînes courtes, borné)
+export const namensSchluessel=(x)=>clean(x).toLowerCase();
 export const gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b);
 // ------------------------------------------------------------
 //  n°393 — LA CLÉ ARBZG N'ÉTAIT NORMALISÉE QUE DU CÔTÉ DE L'ÉCRIVAIN.

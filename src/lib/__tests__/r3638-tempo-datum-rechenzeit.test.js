@@ -1,7 +1,8 @@
 // ============================================================
 //  r3638 · K1-BAU-TEMPO (01.11.2026) — DATUM UND NAMEN, GEMERKT.
 //  Profil Deploy (Staging, CPU×4, 01:29Z) : dates.js :380 berlinTag (kraftstoff/fuel),
-//  :646 minutenSeitBasis (Boot), :124 isoDay, format.js :104 namensSchluessel.
+//  :646 minutenSeitBasis (Boot), :124 isoDay (format.js :104 namensSchluessel bleibt wortgleich —
+//  zwei Bänke nageln den Text fest ; hier nur gegengeprüft).
 //   ① berlinTag : jede volle Stunde 2020–2032 und Minuten dazwischen, gleich dem
 //     ungemerkten Formatter ; 300 000 Aufrufe auf 3 000 Zeitpunkte ≤ 30 % der Zeit
 //     des ungemerkten Formatters.
