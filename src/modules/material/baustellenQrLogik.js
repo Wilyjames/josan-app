@@ -132,3 +132,29 @@ export function bsAusgabeZeilen(eingabe = [], inventar = []) {
 // ============================================================
 export const BS_QR_SCHALTER = "material:baustellen_qr";
 export const BS_QR_AUS = "Der Ausgabe-QR je Baustelle ist ausgeschaltet — bitte den QR-Code am Material scannen.";
+
+// ============================================================
+//  HOTFIX material-ux · K1-BAU-MATUX (Inhaber 01.11.2026) — « Ausgabe-QR je
+//  Baustelle für ALLE Baustellen automatisch da, ohne Klick. »
+//  Die Tokens legt der SERVER an (material_bs_qr_ergaenzen, Migration
+//  20261101574000) ; hier nur die reine Auswahl : welche Baustellen haben
+//  noch KEINEN Eintrag (ein gesperrter Eintrag zählt als Eintrag — gesperrt
+//  bleibt gesperrt), und die Zeilen, die die Tür erwartet.
+// ============================================================
+/** Die Baustellen ohne Eintrag in `baustellenQr`, einmal je Schlüssel. */
+export function bsQrFehlend(baustellen = [], baustellenQr = {}) {
+  const gesehen = new Set();
+  const out = [];
+  for (const b of baustellen || []) {
+    const key = bsQrSchluessel(b);
+    if (!key || gesehen.has(key)) continue;
+    gesehen.add(key);
+    if (!(baustellenQr || {})[key]) out.push(clean(b));
+  }
+  return out;
+}
+
+/** Die Zeilen für material_bs_qr_ergaenzen : { schluessel, name }. */
+export function bsQrErgaenzenZeilen(baustellen = []) {
+  return (baustellen || []).map((b) => ({ schluessel: bsQrSchluessel(b), name: clean(b) })).filter((z) => z.schluessel);
+}

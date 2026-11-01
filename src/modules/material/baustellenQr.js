@@ -24,7 +24,7 @@ import { darfSchreiben } from "../../lib/roles.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
 import { MATERIAL_KEY, materialRepository } from "./repository.js";
-import { bsQrNeu, bsQrSchluessel, bsAusgabeZeilen, bsQrTokenAusText, bsQrAufloesen, BS_QR_ERSETZT, BS_QR_UNBEKANNT, BS_QR_SCHALTER, BS_QR_AUS } from "./baustellenQrLogik.js"; import { schalterAn } from "../../data/backendFlag.js";   // K1-MATERIAL-FIX-2 : derrière un Schalter, Standard AUS
+import { bsQrNeu, bsQrSchluessel, bsAusgabeZeilen, bsQrTokenAusText, bsQrAufloesen, BS_QR_ERSETZT, BS_QR_UNBEKANNT, BS_QR_SCHALTER, BS_QR_AUS, bsQrErgaenzenZeilen } from "./baustellenQrLogik.js"; import { DEMO, istGlobalDemo } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js";   // K1-MATERIAL-FIX-2 : derrière un Schalter, Standard AUS
 import { tt } from "../../i18n.js";
 
 export const BS_QR_OHNE_RECHT = "Nur die Materialverwaltung darf einen Baustellen-QR-Code erzeugen.";
@@ -107,10 +107,51 @@ export async function baustellenAusgabeBuchen({ buchen = (a) => materialReposito
   return gebucht;
 }
 
+// ============================================================
+//  HOTFIX material-ux · K1-BAU-MATUX — DIE FEHLENDEN TOKENS, SERVERSEITIG.
+//  `bsQrAutoVersuch` : jede Baustelle höchstens EINMAL je Sitzung (auch wenn
+//  der Aufruf fällt) — kein Wiederholen, keine Schleife, kein Leerlauf-
+//  Schreiben. `baustellenQrErgaenzen` ruft die idempotente Tür
+//  material_bs_qr_ergaenzen (Migration 20261101574000) ; in der Demo und
+//  ohne Tür geschieht nichts (der Knopf « QR-Code erzeugen » bleibt).
+// ============================================================
+const BS_QR_VERSUCHT = new Set();
+export function bsQrAutoVersuch(baustellen = []) {
+  const neu = [];
+  for (const b of baustellen || []) {
+    const key = bsQrSchluessel(b);
+    if (!key || BS_QR_VERSUCHT.has(key)) continue;
+    BS_QR_VERSUCHT.add(key);
+    neu.push(b);
+  }
+  return neu;
+}
+export function _bsQrAutoVergessen() { BS_QR_VERSUCHT.clear(); }   // Bänke
+
+export async function baustellenQrErgaenzen(baustellen = [], { rpc = null } = {}) {
+  const zeilen = bsQrErgaenzenZeilen(baustellen);
+  if (!zeilen.length) return { ok: true, neu: 0 };
+  let ruf = rpc;
+  if (!ruf) {
+    if (DEMO || istGlobalDemo()) return { ok: false, grund: "demo" };
+    const m = await import("../../supabase.js");
+    ruf = (name, args) => m.supabase.rpc(name, args);
+  }
+  const { data, error } = await ruf("material_bs_qr_ergaenzen", { p_baustellen: zeilen });
+  if (error) throw Object.assign(new Error("material_bs_qr_ergaenzen : " + (error.message || error.code)), { cause: error });
+  return data && typeof data === "object" ? data : { ok: false };
+}
+
 /** Les QR de Baustelle, lus dans la même requête que `useMaterial`. */
 export function useBaustellenQr() {
   const q = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht() });
   return useMemo(() => ({
+    geladen: !!q.data,
+    ergaenzen: async (baustellen) => {
+      const r = await baustellenQrErgaenzen(baustellen);
+      if (r && r.neu > 0) queryClient.invalidateQueries({ queryKey: ["material"] });
+      return r;
+    },
     baustellenQr: (q.data && q.data.baustellenQr) || {},
     erzeugen: async (a) => {
       const r = await baustellenQrRepository.baustellenQrErzeugen(a);

@@ -9,18 +9,29 @@
 //     articles du Lager, une quantité par ligne, puis UNE Ausgabe par ligne
 //     sur la Baustelle du QR (`bewegungBuchen`, inchangée).
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { artikelStand, matKategorieIcon } from "../logic.js";
-import { bsQrLink, bsQrSchluessel } from "../baustellenQrLogik.js";
-import { useBaustellenQr, baustellenAusgabeBuchen } from "../baustellenQr.js";
+import { bsQrLink, bsQrSchluessel, bsQrFehlend } from "../baustellenQrLogik.js";
+import { useBaustellenQr, baustellenAusgabeBuchen, bsQrAutoVersuch } from "../baustellenQr.js";
 
 export function BaustellenQrVerwaltung({ baustellen = [], drole = "material", wer = null, toast = null }) {
-  const { baustellenQr, erzeugen, entziehen } = useBaustellenQr();
+  const { baustellenQr, erzeugen, entziehen, geladen, ergaenzen } = useBaustellenQr();
   const darf = darfSchreiben("material", drole);
+  // HOTFIX material-ux (Inhaber 01.11.) — der QR ist für ALLE Baustellen da, ohne
+  // Klick : fehlt einer Baustelle der Eintrag, legt der SERVER das Token an
+  // (idempotent). Höchstens EIN Aufruf je Baustelle und Sitzung (bsQrAutoVersuch),
+  // nur für wer Material schreibt, erst wenn der Stand gelesen ist.
+  const fehlendSchluessel = bsQrFehlend(baustellen, baustellenQr).map(bsQrSchluessel).join("|");
+  useEffect(() => {
+    if (!geladen || !darf || !fehlendSchluessel) return;
+    const neu = bsQrAutoVersuch(bsQrFehlend(baustellen, baustellenQr));
+    if (!neu.length) return;
+    ergaenzen(neu).catch(() => { /* ohne Tür (Demo, alte Datenbank) bleibt « QR-Code erzeugen » */ });
+  }, [geladen, darf, fehlendSchluessel]); // eslint-disable-line react-hooks/exhaustive-deps -- nur eine neue Lücke löst den (einmaligen) Aufruf aus
   const [frage, setFrage] = useState(null);   // clé de la Baustelle dont le renouvellement est demandé
   const [busy, setBusy] = useState(null);
   const los = async (b) => {
