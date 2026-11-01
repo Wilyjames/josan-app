@@ -2699,12 +2699,20 @@ const ECRANS = (() => {
         const bl = bloeckeLesen(app, u, "view");
         if (bl.length > bestN) { bestN = bl.length; dispoWurzel = { u, bloecke: bl }; }
       }
-      // le Mitarbeiter : le composant qu'App rend sous `screen==="ma"`
+      // le Mitarbeiter : le composant qu'App rend sous `screen==="ma"`.
+      // FEHLER 143 : App rend plusieurs composants sous `screen==="ma"` (p. ex.
+      // UnterschriftNachgesendetHinweis, App.jsx:3150, avant <MA>). La racine
+      // est le candidat qui porte le plus de blocs `tab===` (les onglets MA),
+      // pas le premier trouvé ; à égalité, le premier (comportement d'avant).
       const appU = app.einheitNach.get("App") || app.einheiten.find((x) => app.exporte.direkt.get("default")?.lokal === x.name);
       if (appU) {
-        const sm = /\{\s*screen\s*===\s*"ma"\s*&&[^<]*<([A-Z][\w$]*)/.exec(app.raw.slice(appU.a, appU.e));
-        const mu = sm && app.einheitNach.get(sm[1]);
-        if (mu) maWurzel = { u: mu, bloecke: bloeckeLesen(app, mu, "tab").map((b) => ({ ...b, ansichten: b.ansichten.map((t) => "ma:" + t) })) };
+        let bestMa = -1;
+        for (const sm of app.raw.slice(appU.a, appU.e).matchAll(/\{\s*screen\s*===\s*"ma"\s*&&[^<]*<([A-Z][\w$]*)/g)) {
+          const mu = app.einheitNach.get(sm[1]);
+          if (!mu) continue;
+          const bl = bloeckeLesen(app, mu, "tab");
+          if (bl.length > bestMa) { bestMa = bl.length; maWurzel = { u: mu, bloecke: bl.map((b) => ({ ...b, ansichten: b.ansichten.map((t) => "ma:" + t) })) }; }
+        }
       }
     }
     if (dispoWurzel) fest.set(APP_DATEI + "#" + dispoWurzel.u.name, { f: app, u: dispoWurzel.u, basis: ["*dispo"], bloecke: dispoWurzel.bloecke });
