@@ -3166,12 +3166,14 @@
     "20261101566000": [
       "funktion:dokument_ma_setzen(p_key text, p_dok text, p_version bigint)",
       "funktion:dokumente_ketten_der_ids(p_ids text[])",
+      "funktion:dokumente_ma_koepfe_lesen()",
       "funktion:dokumente_ma_eingeschraenkt()",
       "funktion:dokumente_ma_kaesten(p_demo boolean)",
       "funktion:dokumente_ma_wurzeln(p_liste jsonb, p_demo boolean)",
       "koerper:dokument_ma_setzen(p_key text, p_dok text, p_version bigint)",
       "koerper:dokumente_ketten_der_ids(p_ids text[])",
       "koerper:dokumente_ma_eingeschraenkt()",
+      "koerper:dokumente_ma_koepfe_lesen()",
       "koerper:dokumente_ma_kaesten(p_demo boolean)",
       "koerper:dokumente_ma_wurzeln(p_liste jsonb, p_demo boolean)"
     ]
