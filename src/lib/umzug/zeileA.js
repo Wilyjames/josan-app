@@ -125,6 +125,10 @@ export const ZEILE_A_DOMAENEN = Object.freeze([
   D("w4", "azkkorrektur", "state:azkkorrektur", [L("", null)],
     { "": (k) => bereich("ma", k.maId || k.mitarbeiterId || k.name) },
     "Inhalts-Garde (gleiche Korrektur in der Minute) — AZK-Summe je Person (D7_BLOB)"),
+  // K1-BAU-ZEILE-B · ZEILE-D (01.11.2026) : state:azkeinstellungen wie azkkorrektur — W4-Spiegel und KERN-Anmeldung in 20261101570200
+  D("w4", "azkeinstellungen", "state:azkeinstellungen", [L("", null)],
+    { "": (e) => bereich("ma", e.ziel || e.maId || e.name) },
+    "Inhalts-Garde (gleiche Einstellung in der Minute) je Ziel (Standard oder maId), modules/lohn/azkEinstellungen.js (D7_BLOB)"),
   D("w4", "bareme", "state:bareme", [L("", "historie", { id: ["abIso", "baremId"] })],
     null,
     "keine über Einträge : die Kennung abIso × baremId ist die Eindeutigkeit (CAS je Zeile)"),

@@ -196,6 +196,7 @@ const MERKMALE = {
   dokumentkatalog: (b) => ({ version: "v" + b }),
   antraege: (b) => ({ name: "Person " + b }),
   azkkorrektur: (b) => ({ maId: "ma-" + b }),
+  azkeinstellungen: (b) => ({ ziel: "ma-" + b }),   // ZEILE-D
   lnanfragen: (b) => ({ key: "kasten-" + b }),
   lohnexporte: (b) => ({ monat: "2026-10", typ: "lohn", mitarbeiter: "M" + b }),
   lohnkonditionen: (b) => ({ schluessel: "kond-" + b }),
