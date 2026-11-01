@@ -76,4 +76,7 @@ Prod 04:17Z (Inhaber-Auftrag an Deploy): e16_01 scharf; lies_zeile chat/ln/fuelr
 ## NACHTRAG 05:05Z
 - Hotfix MA-Plan rot PROD LIVE 04:58Z, `hotfix/ma-plan-rot` @ a128bd9da (Basis 89b2c6be7) — **muss in den nächsten Zug**, sonst überschreibt ein Deploy das Rot (« Deine Woche » dort entfernt; Konflikt mit ein-wort/MaWochenBlickAusPlan beachten).
 - Deploy-Übergabe: docs/deploy-uebergabe/DEPLOY-UEBERGABE-2026-11-01.md auf hotfix/ma-plan-rot.
-- K1-BAU-MATUX läuft (Brief /home/user/k1/k1bauMATUX.txt): `fix/r3638-material-ux` ab a128bd9da — KPI-Beschriftung, Kacheln klickbar (Material + App), Radar-Materialliste je Baustelle, Erfahrung kompakt, Auto-QR je Baustelle. Danach Prüfer + Zug.
+- K1-BAU-MATUX läuft (Brief /home/user/k1/k1bauMATUX.txt): `hotfix/material-ux` (HOTFIX, Inhaber) ab a128bd9da — KPI-Beschriftung, Kacheln klickbar (Material + App), Radar-Materialliste je Baustelle, Erfahrung kompakt, Auto-QR je Baustelle. Danach Prüfer + Zug.
+
+## NACHTRAG 05:49Z
+HOTFIX `hotfix/material-ux` @ b453652c0 GRÜN (HMX #20 6554082782) → FERTIG an Deploy #20 6554087723 (Migr. 574000 vor Client). Beide Hotfixes (a128bd9da, b453652c0) in den nächsten Zug; dabei Generator für docs (kontrollen-Delta 5, nur Zeilennummern).
