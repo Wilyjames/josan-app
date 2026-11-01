@@ -373,7 +373,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
-import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, MaWochenBlickAusPlan } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms
+import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms
 import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
 import { maPasst } from "../lib/maSuche.js"; import { maKennungen } from "../lib/maKennungen.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
@@ -20880,7 +20880,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
       // RÉELLEMENT dû ; les jours écartés sont nommés par la barre du bas.
       return <GanzeWocheLeiste anzahl={best.faellige.length} neue={ns.neue} gedecktAm={ns.am}
         busy={bstBusy||nurLesen||!wocheFreigegeben} onAlle={wocheOk}/>;})()}
-    {/* 01.11 Inhaber : « planning sur l'horizontal : Mo Di Mi … » */}{week&&<MaWochenBlickAusPlan week={week} eins={eins} statusVon={(e)=>best.statusVon(e)} abs={abs} name={name} heute={now} onSchicht={(s)=>{const k=s.block+"-"+s.tag;setMcAuf(p=>({...p,[k]:true}));setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("mcard-"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});},80);}}/>}{week&&<MaBestZaehler week={week} name={name} best={best} nurUnbestaetigte={nurUnbest} setNurUnbestaetigte={setNurUnbest}/>}<div className="mdays">
+    {week&&<MaBestZaehler week={week} name={name} best={best} nurUnbestaetigte={nurUnbest} setNurUnbestaetigte={setNurUnbest}/>}<div className="mdays">
       {week?DAYS.map((day,d)=>{const list=maSichtbareKarten(eins,best,nurUnbest,week,name).filter(e=>e.tag===d);
         const dd=dayDate(week.monday,d);const isToday=dd&&dd.toDateString()===now.toDateString();
         const a=isAbsent(abs,name,dd);

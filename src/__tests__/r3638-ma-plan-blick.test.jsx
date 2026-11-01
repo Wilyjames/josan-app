@@ -62,8 +62,7 @@ describe("② MaWochenBlick : eine dichte Liste, antippbar, Texte mit title", ()
 describe("③ MaPlan : die Woche direkt unter der Schichtkarte, Tageskarten eingeklappt, nichts entfernt", () => {
   it("Reihenfolge : Schichtkarte < LN-Zeile < Tage — « Deine Woche » entfällt (Inhaber 01.11. : die Wochenübersicht sind die Karten zum Bestätigen)", () => {
     const i = (s) => MAPLAN.indexOf(s);
-    expect(i('className={"next-card')).toBeLessThan(i("<MaWochenBlickAusPlan ")); // 01.11 : die Woche quer, direkt über den Tageskarten
-    expect(i("<MaWochenBlickAusPlan ")).toBeLessThan(i('className="mdays"'));
+    expect(i("<MaWochenBlickAusPlan ")).toBe(-1); // 01.11 Inhaber : Wochenleiste wieder entfernt
     expect(i('className={"next-card')).toBeLessThan(i("{lnZeile}"));
     expect(i("{lnZeile}")).toBeLessThan(i('className="mdays"'));
   });
@@ -103,7 +102,7 @@ describe("④ gerendert (R67 A3) : « Deine Woche » aus echten Plan-Daten, so w
     return { week: WEEK, eins: EINS, statusVon: (e) => ({ st: ST[e.id] }), abs, name: "Test Person", heute: new Date(2026, 9, 30, 12), onSchicht: () => {} };
   };
   it("MaPlan zeigt « Deine Woche » nicht mehr (Inhaber 01.11.) ; der Baustein bleibt importierbar", () => {
-    expect(MAPLAN).toContain("<MaWochenBlickAusPlan "); // 01.11 Inhaber : « planning sur l'horizontal »
+    expect(MAPLAN).not.toContain("<MaWochenBlickAusPlan "); // 01.11 Inhaber : « enlève ça »
   });
   it("rendert « Deine Woche » : sieben Tage mit Datum, Schichten als Knöpfe mit Status-Punkt, Urlaub, frei, heute markiert", async () => {
     const { MaWochenBlickAusPlan } = await import("../modules/ma/maPlanSchirm.jsx");
