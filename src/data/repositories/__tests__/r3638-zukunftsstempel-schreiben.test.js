@@ -43,7 +43,7 @@ function stubLocalStorage() {
     key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; },
   };
 }
-const b64url = (o) => Buffer.from(JSON.stringify(o)).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64url = (o) => btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const jwt = (payload) => `${b64url({ alg: "HS256", typ: "JWT" })}.${b64url(payload)}.signatur`;
 
 const leerTag = (s) => [null, null, null, null, null, null, null, null, "", "", "", "", "", s];

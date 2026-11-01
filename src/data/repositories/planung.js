@@ -48,8 +48,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { verlaufAkteur, logEreignis, akteurPerson } from "../../lib/verlauf.js";
 // 07.10.2026 · Wortlaut 410 ① : chaque Schicht changée est datée à l'écriture.
 import { planStandStempeln, ohneStand } from "../../lib/planStand.js";
-import { standNormalisieren } from "../../lib/schichtStand.js";
-import { stempelZeit, uhrGrenzenDerSitzung } from "../../lib/serverUhr.js";
+import { standNormalisieren } from "../../lib/schichtStand.js"; import { stempelZeit, uhrGrenzenDerSitzung } from "../../lib/serverUhr.js";   // R3638 : borne de l'horloge (jeton de session)
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { abgleichBeimLesen } from "../quellenRegister.js"; import { abgleichZaehlen } from "../abgleichBilanz.js";   // 26.10.2026 · S01/S02
 // ------------------------------------------------------------
