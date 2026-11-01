@@ -69,3 +69,6 @@ zeile-c (nach GRÜN), zeile-d, TEMPO-P4, Alt-Schalter chat/kraftstoff/ln sperren
 
 ## NACHTRAG 04:17Z
 r363.7.2 `89b2c6be7` **PROD LIVE 03:58Z** (index-J3qexkVj). ZEILE-A schreib_zeile Prod 04:06Z (Parität 0 außer kaskade_journal 6). OFFEN: e16_01 scharf + Zwangsabmeldung (vom Klassifizierer blockiert → nur mit Inhaber); lies_zeile chat/kraftstoff/ln (erst Zwei-Geräte-Probe); Proben WF5/LN-Rückgabe auf neuem Build; Deploy-Skript kartenlink fixen (Windows-Pfad, regeln.js fehlt); Folge-Zug: zeile-c (R72b offen), zeile-d, TEMPO-P4, baustelle_delete_audit Doppel-id (Staging).
+
+## NACHTRAG 04:25Z
+Prod 04:17Z (Inhaber-Auftrag an Deploy): e16_01 scharf; lies_zeile chat/ln/fuelreq/fuelwk/tankbelegzuordnung ein, Parität 0, Sweep 15/15. Rückweg: tief/cfg-prod-vor-lz.json bei Deploy. Offen nur noch: Zwangsabmeldung (Klassifizierer), Proben WF5 + LN-Rückgabe auf neuem Build, Folge-Zug (zeile-c, zeile-d, TEMPO-P4, kartenlink-Skript).
