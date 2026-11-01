@@ -89,3 +89,6 @@ BEFUND Prod: dokumente-Parität 207/208 (Feld umlauf, KV 06:55Z, Zeile alt). Spu
 
 ## NACHTRAG 07:30Z
 URSACHE dokumente 207/208: `src/lib/dokument/ablage.js` geoeffnet() schreibt per sSet(DOKUMENTE_KEY, …) an der Tür dokumente_zeilen_setzen vorbei (u1 überspringt Domänen mit Tür). FIX nächster Zug: über Dokument-Tür schreiben; Bank „Ausgangsdokument öffnen → Parität 0“; Bank „MA bei e16_01 scharf überschreibt nie mit Teil-Liste“. Danach den einen Eintrag über die Tür nachziehen. lies_zeile.dokumente AUS lassen.
+
+## NACHTRAG 09:31Z
+NEUER PROD-STAND: hotfix/ma-plan-farbe @ 07537263c PROD LIVE ~09:45Z (index-Cz61TEsl), enthält material-ux b453652c0 und Rot a128bd9da. MaWochenBlickAusPlan dort entfernt. **Nächster Zug muss auf 07537263c aufsetzen** (bzw. ihn als ersten Merge nehmen); Konflikte mit ein-wort/MaPlan-Bänken erwartbar. n301 und lauf4/kontrollen datumsabhängig rot (vorbestehend).
