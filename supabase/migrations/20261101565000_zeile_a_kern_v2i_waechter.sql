@@ -23,9 +23,11 @@
 --               seit basis_v (kv_zeilen_fremd, v2h), oder basis_v fehlt → konflikt {teil:'*waechter', id,
 --               waechter:true}, NICHTS geschrieben. Sonst nach der KV-Schreibung : Bereich := neue Version.
 --               Die Wächter-Zeile steht NICHT im KV-Wert (Byte-Gleichheit des Blobs, Parität unberührt).
---             ② Teilsicht : app_state_hat_eigen(key) und NICHT app_state_lesbar(key) → {ok:false, grund:'aus',
---               eigen:true} (der Client nimmt den heutigen Eigen-Weg). Vorher lief so ein Konto in den
---               Vergleich `alt` ↔ voller Eintrag (Runbook U9 « Bewusst offen », Vorschlag ②).
+--             ② Teilsicht : Domäne der Lose D9 / ZEILE-A, app_state_hat_eigen(key) und NICHT
+--               app_state_lesbar(key) → {ok:false, grund:'aus', eigen:true} (der Client nimmt den heutigen
+--               Eigen-Weg). Vorher lief so ein Konto in den Vergleich `alt` ↔ voller Eintrag (Runbook U9
+--               « Bewusst offen », Vorschlag ②). Andere Lose (D6 zeitbefunde, D7 ln, U8 …) unverändert :
+--               dort hält die zentrale Client-Wache (storage.js zeileEigen) wie bisher.
 --   Ohne `*waechter` : Verhalten Zeichen für Zeichen v2h (alle 64 angemeldeten Domänen unverändert).
 --   Rechte    unverändert : keine Policy auf bestehenden Tabellen, kein role_permissions, Tür INVOKER.
 --   Schalter  keiner (schreib_zeile.<d> wie bisher, Standard AUS).
@@ -128,7 +130,7 @@ begin
   -- v2i (ZEILE-A, Eigen-Schlüssel) : ein Konto, das den Schlüssel nur zum TEIL liest (app_state_eigen_spec,
   -- ohne volles Leserecht), vergliche `alt` mit einem Teilstand gegen den vollen Eintrag. Es nimmt die Tür
   -- nie (Client-Wache zeileEigen) ; hier die zweite Sicherung : der heutige Eigen-Weg (Client : ZEILE_BLOB).
-  if public.app_state_hat_eigen(p_key) and not public.app_state_lesbar(p_key) then
+  if v_dom.los in ('D9', 'ZEILE-A') and public.app_state_hat_eigen(p_key) and not public.app_state_lesbar(p_key) then   -- nur die Lose dieses Auftrags ; D6/D7/U8 unverändert (eigene Client-Wache)
     return jsonb_build_object('ok', false, 'grund', 'aus', 'domaene', v_dom.domaene, 'eigen', true);
   end if;
   v_spec := v_dom.spec;

@@ -3162,6 +3162,24 @@
       "koerper:eventlog_kv_anfuegen(p_eintraege jsonb)",
       "koerper:eventlog_kv_tranche_anhaengen(p_key text, p_eintraege jsonb)",
       "koerper:verlauf_seite(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)"
-    ]
+    ],
+    "20261101565000": [
+      "constraint:kv_zeilen_waechter.kv_zeilen_waechter_bereich_check",
+      "constraint:kv_zeilen_waechter.kv_zeilen_waechter_pkey",
+      "funktion:kv_zeilen_waechter_buchen(p_key text, p_bereiche text[], p_kv_version bigint)",
+      "funktion:kv_zeilen_waechter_version(p_key text, p_bereich text)",
+      "index:kv_zeilen_waechter_pkey",
+      "koerper:kv_zeilen_waechter_buchen(p_key text, p_bereiche text[], p_kv_version bigint)",
+      "koerper:kv_zeilen_waechter_version(p_key text, p_bereich text)",
+      "recht:kv_zeilen_waechter anon",
+      "recht:kv_zeilen_waechter authenticated",
+      "recht:kv_zeilen_waechter service_role",
+      "spalte:kv_zeilen_waechter.am",
+      "spalte:kv_zeilen_waechter.bereich",
+      "spalte:kv_zeilen_waechter.schluessel",
+      "spalte:kv_zeilen_waechter.version",
+      "tabelle:kv_zeilen_waechter"
+    ],
+    "20261101565100": []
   }
 }

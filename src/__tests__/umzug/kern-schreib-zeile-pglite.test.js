@@ -145,6 +145,9 @@ beforeAll(async () => {
   // Die Anmeldung der Probe-Domäne, wie ein U-Los sie in seiner Migration setzt.
   try { await q(`insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('u1kern', '^state:u1kern$', '[{"teil": "", "pfad": [], "form": "liste"}]', 'U1-Bank')`); }
   catch (e) { console.warn("[U1-KERN] ohne Kern : " + e.message); }   // vorher (Basis) : die Bänke laufen und zeigen den heutigen Blob
+  // seit 01.11. ist state:lnanfragen eine echte Domäne (ZEILE-A, 20261101565100) ; die Bank leiht sich den Schlüssel
+  // (Listen-Wache) für ihre eigene Domäne u1wache — kv_zeilen_domaene wählt nach Namen, also die echte Zeile beiseite
+  await q("delete from public.kv_zeilen_domaenen where domaene = 'lnanfragen' and los = 'ZEILE-A'");
   try { await q(`insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('u1wache', '^state:lnanfragen$', '[{"teil": "", "pfad": [], "form": "liste"}]', 'U1-Bank')`); } catch { /* vorher */ }
   for (const [d, m, sp] of [["u1zb", "^state:zeitbefunde$", '[{"teil": "", "pfad": [], "form": "objekt"}]'],
     ["u1nr", "^state:u1nummer$", '[{"teil": "", "pfad": [], "form": "liste", "id": "nummer"}]'],

@@ -3,7 +3,7 @@
 //  K1-UMZUG-U1 (c52db4b7b, 161100–161500). Harness wie kern-schreib-zeile-pglite (Server
 //  echt : PGlite, ALLE Migrationen ; zwei Geräte = zwei Modulgraphen,
 //  `window.storage` mit der CAS-Mechanik von supabase.js).
-//  JE DOMÄNE (D9_KERN, 24 — 17 bleiben wegen Write-Skew BLOB, D9_BLOB_WRITE_SKEW) :
+//  JE DOMÄNE (D9_KERN, 24 ; die 17 Write-Skew-Domänen seit 01.11. am KERN mit Wächter-Zeile, zeile-a-pglite) :
 //   (a) EIN : zwei Geräte, verschiedene Einträge gleichzeitig → 0 Kollision,
 //       0 Verlust, 0 Blob-Schreibung ; Parität Zeilen = KV-Kopie ;
 //   (b) EIN : dieselbe Entität auf zwei Geräten → genau EINE benannte
@@ -632,51 +632,58 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
     })));
   }
 
-  it("WRITE-SKEW (a) : 17 Domänen bleiben BLOB — weder Server noch Client angemeldet, Schalter EIN wirkungslos ; je Regel zwei Geräte gleichzeitig → genau einer durch, der andere kollidiert (ganzer Schlüssel), liest neu, die Regel hält", async () => {
+  // UMGESTELLT 01.11. (K1-BAU-ZEILE-A) — bis dahin bewies dieser Test, dass der Schalter für die 17 Write-Skew-Domänen
+  // WIRKUNGSLOS ist (Blob, nicht angemeldet). Inhaber-Weisung 01.11. (~01:55 Paris, Auftrag K1-BAU-ZEILE-A,
+  // /home/user/k1/k1bauZEILEA.txt) : « ils doivent basculer..je tai dit que tout doit avoir leur ligne..plus rien ds les block ».
+  // Jetzt : alle 17 am KERN (los ZEILE-A, Migration 20261101565100), die Regel über mehrere Einträge hält die
+  // Wächter-Zeile (KERN v2i, 20261101565000). Je Domäne ausführlich : src/__tests__/umzug/zeile-a-pglite.test.js.
+  const WS17 = async () => (await import("../../lib/umzug/zeileA.js")).ZEILE_A_DOMAENEN.filter((x) => x.gruppe === "ws");
+  it("WRITE-SKEW (umgestellt, Inhaber 01.11. « plus rien ds les block ») : die 17 Domänen sind am KERN, Schalter EIN wirksam ; je Regel zwei Geräte gleichzeitig → genau einer durch, der andere kollidiert an der WÄCHTER-ZEILE (nicht am ganzen Schlüssel), liest neu, die Regel hält ; kein Blob", async () => {
     rpcFehlt = false;
     const d = await domaenen();
+    const ws = await WS17();
     const kern = new Set(d.D9_KERN.map((x) => x.domaene));
-    const karte = { ...KARTE_EIN, ...Object.fromEntries(d.D9_BLOB_WRITE_SKEW.map((x) => ["schreib_zeile." + x.domaene, "ein"])) };
+    const karte = { ...KARTE_EIN, ...Object.fromEntries(ws.map((x) => ["schreib_zeile." + x.domaene, "ein"])) };
     const G = [await geraet(10, karte), await geraet(11, karte)];
     const bericht = {};
-    expect(d.D9_BLOB_WRITE_SKEW.length).toBe(17);
+    expect(d.D9_BLOB_WRITE_SKEW, "keine Domäne bleibt BLOB").toEqual([]);
+    expect(ws.length).toBe(17);
     expect(d.D9_KERN.length).toBe(24);
-    for (const r of d.D9_BLOB_WRITE_SKEW) {
-      expect(kern.has(r.domaene), r.domaene + " : nicht in D9_KERN").toBe(false);
-      expect((await q("select count(*)::int n from public.kv_zeilen_domaenen where domaene = $1", [r.domaene]))[0].n, r.domaene + " : nicht am Server angemeldet").toBe(0);
-      const lese = (await q("select spec from public.kv_lese_quellen where domaene = $1", [r.domaene]))[0];
-      expect(lese && lese.spec.some((t) => (t.pfad.length ? t.pfad[0] : null) === r.pfad && t.form === r.form), r.domaene + " : Teil wie kv_lese_quellen").toBe(true);
-      const t = { teil: "", pfad: r.pfad, form: r.form };
-      await frisch(r.schluessel, r.pfad === null ? [] : { kopf: "bleibt", [r.pfad]: [] }, karte, null);
-      for (const g of G) { g.kollisionen = 0; g.konflikte = []; expect(g.Z.ZEILEN_DOMAENEN.has(r.domaene), r.domaene + " : keine Tür am Client").toBe(false); }
-      const liste = (w) => ((r.pfad === null ? w : w && w[r.pfad]) || []);
+    for (const r of ws) {
+      expect(kern.has(r.domaene), r.domaene + " : nicht in D9_KERN (eigene Liste ZEILE-A)").toBe(false);
+      expect((await q("select los from public.kv_zeilen_domaenen where domaene = $1", [r.domaene])).map((x) => x.los), r.domaene + " : am Server angemeldet").toEqual(["ZEILE-A"]);
+      const t0 = r.teile.find((t) => r.waechter[t.teil] && t.form === "liste");
+      const t = { teil: t0.teil, pfad: t0.pfad, form: t0.form };
+      const key = r.domaene === "chat" ? "chat:konv:d9-ws" : r.schluessel;
+      const anfangsWert = t.pfad === null ? [] : Object.fromEntries(r.teile.map((x) => [x.pfad, x.form === "liste" ? [] : x.form === "objekt" ? {} : { stufe: 0 }]));
+      await frisch(key, setzen(anfangsWert, [t], t, "nachbar", { merkmal: "M-0", status: "alt" }), karte, r.domaene);   // Nachbar : Erzeugungsbasis (KERN v2c ⑤)
+      for (const g of G) { g.kollisionen = 0; g.konflikte = []; expect(g.Z.ZEILEN_DOMAENEN.has(r.domaene), r.domaene + " : Tür am Client").toBe(true); }
+      const liste = (w) => ((t.pfad === null ? w : w && w[t.pfad]) || []);
       // die Regel (Form aller 17) : höchstens EIN offener Eintrag mit demselben Nicht-id-Merkmal
-      const erg = await zweiGleichzeitig(G, r.schluessel,
+      const erg = await zweiGleichzeitig(G, key,
         (alt) => liste(alt).some((e) => e && e.merkmal === "M-1" && e.status === "offen"),
-        (alt, g) => setzen(alt, [t], t, "ws-" + g.d, { merkmal: "M-1", status: "offen" }));
-      const offen = liste(await serverWert(r.schluessel)).filter((e) => e.merkmal === "M-1" && e.status === "offen").length;
+        (alt, g) => setzen(alt, [t], t, "ws-" + g.d, { merkmal: "M-1", status: "offen", sendeSchluessel: "M-1" }));
+      const offen = liste(await serverWert(key)).filter((e) => e.merkmal === "M-1" && e.status === "offen").length;
       expect(erg.slice().sort(), r.domaene).toEqual(["ok", "regel"]);
       expect(offen, r.domaene + " : die Regel hält").toBe(1);
-      expect(G.flatMap((g) => g.konflikte), r.domaene + " : genau eine Kollision, ganzer Schlüssel").toEqual(["ganzer Schlüssel"]);
-      expect(antworten.length, r.domaene + " : keine Zeilen-RPC").toBe(0);
-      expect(mess.setFamilie, r.domaene + " : der ganze Wert, zweimal versucht").toBe(2);
-      await expect(q("select public.kv_zeilen_setzen($1, $2::jsonb) r", [r.schluessel, JSON.stringify([{ teil: "", id: "x", alt: null, neu: "1" }])]), r.domaene)
-        .rejects.toThrow(/nicht angemeldet/);
+      expect(G.flatMap((g) => g.konflikte).map((k) => k && k.teil), r.domaene + " : genau eine Kollision, an der Wächter-Zeile").toEqual(["*waechter"]);
+      expect(antworten.length, r.domaene + " : über die Tür (Zeilen-RPC)").toBeGreaterThan(0);
+      expect(mess.setFamilie, r.domaene + " : kein ganzer Wert").toBe(0);
       bericht[r.domaene] = erg.join("/");
     }
-    console.log("[UMZUG-D9] WRITE-SKEW (a) BLOB " + JSON.stringify(bericht));
+    console.log("[UMZUG-D9] WRITE-SKEW umgestellt (Wächter) " + JSON.stringify(bericht));
   });
 
-  it("WRITE-SKEW (a) woerterbuch mit dem echten annehmen (smart/woerterbuch.js:110) : zwei Geräte nehmen GLEICHZEITIG zwei Bedeutungen desselben Worts an → genau eine angenommen, der andere bekommt schon_angenommen", async () => {
+  it("WRITE-SKEW woerterbuch mit dem echten annehmen (smart/woerterbuch.js:110) : zwei Geräte nehmen GLEICHZEITIG zwei Bedeutungen desselben Worts an → genau eine angenommen, der andere bekommt schon_angenommen — über die Tür, Kollision an der Wächter-Zeile des Worts", async () => {
     rpcFehlt = false;
-    const d = await domaenen();
+    const ws = await WS17();
     const W = await import("../../lib/smart/woerterbuch.js");
-    const karte = { ...KARTE_EIN, ...Object.fromEntries(d.D9_BLOB_WRITE_SKEW.map((x) => ["schreib_zeile." + x.domaene, "ein"])) };
+    const karte = { ...KARTE_EIN, ...Object.fromEntries(ws.map((x) => ["schreib_zeile." + x.domaene, "ein"])) };
     const G = [await geraet(16, karte), await geraet(17, karte)];
     let liste = [];
     for (const name of ["Kranplatz Nord", "Kranplatz Süd"]) liste = W.vorschlagen(liste, { wort: "Kran", bedeutung: { art: "ort", name }, von: "Probe" }).liste;
     const ids = liste.map((e) => e.id);
-    await frisch("state:woerterbuch", liste, karte, null);
+    await frisch("state:woerterbuch", liste, karte, "woerterbuch");
     for (const g of G) { g.kollisionen = 0; g.konflikte = []; }
     const verweigert = [];
     const erg = await zweiGleichzeitig(G, "state:woerterbuch",
@@ -686,8 +693,11 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
     expect(erg, "beide Gesten enden").toEqual(["ok", "ok"]);
     expect(w.filter((e) => e.stand === W.WB_STAND.ANGENOMMEN).length, "ein Wort, eine Bedeutung").toBe(1);
     expect(verweigert, "der zweite liest neu und wird verweigert").toEqual(["schon_angenommen"]);
-    expect(G.flatMap((g) => g.konflikte), "genau eine Kollision, ganzer Schlüssel").toEqual(["ganzer Schlüssel"]);
-    expect(antworten.length, "keine Zeilen-RPC").toBe(0);
+    expect(G.flatMap((g) => g.konflikte), "genau eine Kollision, an der Wächter-Zeile des Worts").toEqual([{ teil: "*waechter", id: "wort:kran" }]);
+    expect(antworten.length, "über die Tür").toBeGreaterThan(0);
+    // die verweigerte Geste der Bank schreibt ihren UNVERÄNDERTEN Stand (aendern → alt) : keine Änderung je Eintrag,
+    // also der heutige Weg MIT CAS — wie vor der Umstellung ; die Annahme selbst ging über die Tür
+    expect([mess.setFamilie <= 1, mess.ohneCas], "höchstens die No-op-Schreibung der Verweigerten, immer mit CAS").toEqual([true, 0]);
   });
 
   it("WRITE-SKEW Zeilen-Regeln (bleiben am KERN) : die Regel liegt IN der Zeile — zwei Geräte gleichzeitig auf denselben Eintrag → genau einer durch, der andere bekommt die benannte Kollision dieser Zeile, liest neu, die Regel hält ; kein ganzer Wert", async () => {
