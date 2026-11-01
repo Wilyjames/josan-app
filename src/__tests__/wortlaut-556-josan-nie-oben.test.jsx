@@ -98,3 +98,32 @@ describe("die Bande am Ende ist eingeklappt, nichts gelöscht", () => {
     expect(w).toContain("[→ (556)");
   });
 });
+
+// ============================================================
+//  Zusatz (Inhaber 01.11., über Deploy) : « Pareil pour la pastille qui
+//  montre la prochaine prestation. Je préférais la couleur rouge d'avant.
+//  La couleur bleue est si monotone. La couleur rouge qui était là avant est
+//  mieux. » — die Schichtkarte (HEUTE/MORGEN · NÄCHSTE SCHICHT) trägt wieder
+//  die Farbgebung vor r363.6 (150bbc0d0) : rot (heute, morgen), bernstein
+//  (2–3 Tage), Nachtblau (weiter weg).
+// ============================================================
+describe("die Schichtkarte des MA-Plans ist wieder rot (frühere Farbgebung)", () => {
+  it("die alten Verläufe stehen unverändert in styles.js und werden für heute/morgen/2–3 Tage nicht mehr überdeckt", async () => {
+    const { css } = await import("../styles.js");
+    const { MA_START_CSS } = await import("../styles/ma-start.js");
+    expect(css).toMatch(/\.next-card\.d1,\.next-card\.today\{background:linear-gradient\(135deg,#7A1A1A,#A2332F\)\}/);
+    expect(css).toMatch(/\.next-card\.d3\{background:linear-gradient\(135deg,#9A4E17,/);
+    const held = MA_START_CSS.slice(MA_START_CSS.indexOf(".maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){"));
+    expect(held.slice(0, held.indexOf("}"))).not.toContain("background");
+    expect(MA_START_CSS).toContain("/* r363.8 ROT */ .maapp .next-card:not(.today,.d1,.d3){background:var(--ma-nacht)}");
+    // kein anderer Block setzt den Grund der roten Karte
+    for (const z of MA_START_CSS.split("\n").filter((x) => /next-card[^{]*:is\(\.today,\.d1,\.d3\)[^{]*\{/.test(x))) expect(z.slice(z.indexOf("{"))).not.toMatch(/background:/);
+  });
+  it("Text hell auf Rot, lesbar ; Goldfaden nur auf Nachtblau ; nur Jetons", async () => {
+    const { MA_START_CSS } = await import("../styles/ma-start.js");
+    const rot = MA_START_CSS.match(/\/\* r363\.8 ROT \*\/[^\n]*/g) || [];
+    expect(rot.join("\n")).toMatch(/:is\(\.today,\.d1,\.d3\) :is\(\.next-kick,\.next-main b,\.next-main span,\.next-psa,\.next-psa\.tp-zeile,\.next-count\)\{color:var\(--nacht-elfenbein\)\}/);
+    expect(rot.join("\n")).toContain(".maapp .next-card:is(.today,.d1,.d3)::before{display:none}");
+    for (const z of rot) expect(z).not.toMatch(/rgba?\(|#[0-9a-fA-F]{3,6}\b|!important|gradient/);
+  });
+});

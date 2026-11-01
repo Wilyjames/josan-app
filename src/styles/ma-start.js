@@ -42,7 +42,6 @@ export const MA_START_CSS = `
 
 /* ① die Heldenkarte : der nächste Einsatz */
 .maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){position:relative;overflow:hidden;
- background:var(--ma-nacht);
  color:var(--nacht-elfenbein);border:1px solid color-mix(in srgb,var(--nacht-gold) 30%,transparent);
  border-radius:var(--r-l);padding:var(--sp-5) var(--sp-5) var(--sp-4);margin-bottom:var(--sp-4);
  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 10%,transparent),
@@ -354,5 +353,22 @@ export const MA_START_CSS = `
 /* r363.8 JOSAN UNTEN */ .jd-band-zeile.jd-band-stumm .jd-zeile-knopf{border-left-color:var(--linie-stark);color:var(--tx-muted)}
 /* r363.8 JOSAN UNTEN */ .jd-band-auf>.jd-band{margin-bottom:var(--sp-2)}
 /* r363.8 JOSAN UNTEN */ .jd-einklappen{display:flex;align-items:center;justify-content:center;gap:var(--sp-1);width:100%;min-height:var(--tap);margin:0;padding:0 var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tx-muted);font:inherit;font-size:var(--t-klein);cursor:pointer}
+/* ============================================================
+   r363.8 · DIE SCHICHTKARTE WIEDER ROT (Inhaber 01.11., über Deploy :
+   « Je préférais la couleur rouge d'avant. La couleur bleue est si
+   monotone. »). Die frühere Farbgebung vor r363.6 (150bbc0d0, die
+   Nachtblau-Umstellung) gilt wieder : HEUTE und MORGEN rot, in 2–3 Tagen
+   bernstein (die Verläufe stehen unverändert in styles.js .next-card.d1 /
+   .today / .d3 — kein neuer Verlauf, keine neue Farbe), weiter weg
+   Nachtblau wie damals. Text hell auf Rot, lesbar ; der Goldfaden und der
+   goldene Puls nur noch auf der Nachtblau-Karte. Nur Jetons.
+   ============================================================ */
+/* r363.8 ROT */ .maapp .next-card:not(.today,.d1,.d3){background:var(--ma-nacht)}
+/* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3){border-color:transparent;box-shadow:var(--sh-2)}
+/* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3)::before{display:none}
+/* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3) :is(.next-kick,.next-main b,.next-main span,.next-psa,.next-psa.tp-zeile,.next-count){color:var(--nacht-elfenbein)}
+/* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3) .next-count{border-color:color-mix(in srgb,var(--nacht-elfenbein) 45%,transparent)}
+/* r363.8 ROT */ .maapp .next-card.today .next-kick::before{background:var(--nacht-elfenbein);box-shadow:0 0 0 3px color-mix(in srgb,var(--nacht-elfenbein) 25%,transparent)}
+/* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{color:var(--nacht-elfenbein);border-color:var(--nacht-elfenbein)}
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;
