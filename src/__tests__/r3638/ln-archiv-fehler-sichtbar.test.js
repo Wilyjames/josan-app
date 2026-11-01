@@ -11,6 +11,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
 import * as A from "../../lib/dokument/versionenArchiv.js";
 import { AKTION_LABEL } from "../../modules/verlauf/aktionen.js";
 

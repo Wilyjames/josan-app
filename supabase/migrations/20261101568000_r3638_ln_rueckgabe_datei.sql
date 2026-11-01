@@ -141,13 +141,22 @@ end
 $do$;
 
 -- ③ Die Archiv-Tür : SECURITY DEFINER mit Wache, sonst der Körper von 20261031124000.
+-- Nur in einer Welt mit dem Archiv (20261031124000) : ein Banc, der es auslässt
+-- (« ROUGE sans la migration »), behält seine Welt ohne diese Tür.
+do $do$
+begin
+  if to_regclass('public.dokumente_versionen') is null then
+    raise notice 'r3638 LN-Rueckgabe : dokumente_versionen fehlt in dieser Welt, Archiv-Tuer unveraendert';
+    return;
+  end if;
+  execute $fn$
 create or replace function public.dokument_version_archivieren(p_key text, p_id text, p_version bigint)
 returns jsonb
 language plpgsql
 volatile
 security definer
 set search_path = public, pg_temp
-as $$
+as $body$
 declare
   v_id   text := nullif(btrim(coalesce(p_id, '')), '');
   v_alt  text;
@@ -221,8 +230,11 @@ begin
   return jsonb_build_object('ok', true, 'id', v_id, 'wurzel', p.wurzel,
     'version', v_ver, 'archiviert', 1);
 end;
-$$;
-revoke all on function public.dokument_version_archivieren(text, text, bigint) from public, anon;
-grant execute on function public.dokument_version_archivieren(text, text, bigint) to authenticated, service_role;
-comment on function public.dokument_version_archivieren(text, text, bigint) is
-  'DOK-SCHLANK A : EINE abgeloeste Vorversion (ohne Unterschrift, ohne Ausgang — der Server prueft es selbst) aus state:dokumente ins Archiv umlagern. CAS auf version. r3638 : SECURITY DEFINER mit Wache (dateien.write UND app_state_schreibbar(p_key)) — Prod gibt authenticated kein Tabellenrecht auf dokumente_versionen.';
+$body$
+$fn$;
+  revoke all on function public.dokument_version_archivieren(text, text, bigint) from public, anon;
+  grant execute on function public.dokument_version_archivieren(text, text, bigint) to authenticated, service_role;
+  comment on function public.dokument_version_archivieren(text, text, bigint) is
+    'DOK-SCHLANK A : EINE abgeloeste Vorversion (ohne Unterschrift, ohne Ausgang — der Server prueft es selbst) aus state:dokumente ins Archiv umlagern. CAS auf version. r3638 : SECURITY DEFINER mit Wache (dateien.write UND app_state_schreibbar(p_key)) — Prod gibt authenticated kein Tabellenrecht auf dokumente_versionen.';
+end
+$do$;

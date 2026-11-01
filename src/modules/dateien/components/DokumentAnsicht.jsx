@@ -535,10 +535,10 @@ export default function DokumentAnsicht({
     if (!m.zone) { setMeinRefus(m.text); if (toast) toast(m.text, "warn"); if (typeof onGesteVerweigert === "function") onGesteVerweigert(); return; }
     setMeinRefus("");
     setRefusText("");
-    // Wortlaut 475 : lire en pleine taille, puis le pad depuis le lecteur ;
-    // sans feuille peinte, le pad directement.
-    if (seitenDa) setLeser({ zone: m.zone.id });
-    else { setZeichnen({ zone: m.zone.id, bild: null, kundenName: "" }); zumPad.current = true; }
+    // r3638 (UX, Deploy 01.11.) : le pad DIRECTEMENT, comme la touche de la zone — le lecteur ouvert ici se posait
+    // sur le pad et le trait tombait sur un DIV. Lire en pleine taille (475) reste à un geste : « Vor dem Unterschreiben ganz lesen ».
+    setLeser(null);
+    setZeichnen({ zone: m.zone.id, bild: null, kundenName: "" }); zumPad.current = true;
   };
   const leserZone = leser && leser.zone ? stand.zonen.find((z) => z.id === leser.zone) || null : null;
   // ------------------------------------------------------------
