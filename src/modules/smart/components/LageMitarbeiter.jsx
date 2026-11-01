@@ -15,9 +15,19 @@
 //  ANCRES : lage-ma, lage-ma-stumm, lage-ma-horizont (data-horizont),
 //  lage-ma-punkt, lage-ma-nachweis, lage-ma-dimension (data-dimension),
 //  lage-ma-dimension-oeffnen.
+//
+//  r363.8 · 01.11.2026 — DIE STARTSEITE, WARM (K1-BAU-START ; Inhaber 01.11. :
+//  « L'accueil dans l'application doit être chaleureux… qui donne envie »).
+//  Über « Deine Lage » steht eine Begrüßung : Datum mit Tageszeit, « Schön,
+//  dass du da bist » mit dem Vornamen, die nächste Schicht (ein Tipp öffnet
+//  den Plan, wenn das Hôte `onPlan` gibt) und was heute offen ist. Nur was
+//  `lageMitarbeiter` schon gelesen hat ; ohne Plan sagt die Kachel nichts
+//  Erfundenes. Ancres : start.ma, start.ma.naechste, start.ma.heute.
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
+import { vorname } from "../../../lib/assistent/lesart.js";
+import { startTageszeit, startDatum, startNaechste } from "../../../lib/smart/startseite.js";
 
 const MAX_PUNKTE = 3;
 
@@ -70,17 +80,60 @@ function Horizont({ h }) {
   );
 }
 
-export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimension = null }) {
+
+/** r363.8 — die Begrüßung des Mitarbeiters über seiner Lage. */
+function Begruessung({ lage, name, jetzt, onPlan }) {
+  const zeit = jetzt instanceof Date && !Number.isNaN(jetzt.getTime()) ? jetzt : new Date();
+  const vn = vorname(name);
+  const n = lage ? startNaechste(lage, zeit) : null;
+  const h = lage && Array.isArray(lage.horizonte) ? lage.horizonte[0] : null;
+  const planGelesen = !!(lage && lage.stand !== LAGE_STAND.NICHT_GELESEN);
+  const naechsteInhalt = n ? (<>
+    <span className="start-kachel-w">{tt(n.heute ? "Heute im Einsatz" : "Nächste Schicht")}</span>
+    <b className="start-naechste-ort">{n.baustelle || tt("Baustelle offen")}</b>
+    <span className="start-naechste-zeit">{n.heute ? tt("Heute") : n.wochentag}{n.uhrzeit ? ` · ${n.uhrzeit}` : ""}</span>
+  </>) : (<>
+    <span className="start-kachel-w">{tt("Nächste Schicht")}</span>
+    <b className="start-naechste-ort">{tt("Keine Schicht geplant")}</b>
+  </>);
+  return (
+    <section className="start-held start-held-ma" data-anker="start.ma">
+      <div className="start-held-text">
+        <p className="start-datum"><span aria-hidden="true">{startTageszeit(zeit)}</span> {startDatum(zeit)}</p>
+        <h2 className="lage-gruss">{tt("Schön, dass du da bist")}{vn ? `, ${vn}` : ""}</h2>
+      </div>
+      {planGelesen ? (
+        <div className="start-ma-reihe">
+          {typeof onPlan === "function"
+            ? <button type="button" className="start-kachel start-naechste" data-anker="start.ma.naechste" onClick={onPlan}>
+              {naechsteInhalt}<span className="start-kachel-pfeil" aria-hidden="true">→</span></button>
+            : <div className="start-kachel start-naechste" data-anker="start.ma.naechste">{naechsteInhalt}</div>}
+          {h ? (
+            <div className="start-kachel start-ma-heute" data-anker="start.ma.heute">
+              <span className="start-kachel-w">{tt("Heute zu tun")}</span>
+              {h.stand === LAGE_STAND.OFFEN && (h.offen || 0) > 0
+                ? <><b className="start-kachel-n">{h.offen}</b><span className="start-naechste-zeit">{tt("offen")}</span></>
+                : <b className="start-naechste-ort">{tt("Alles erledigt")}</b>}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimension = null, name = "", jetzt = null, onPlan = null }) {
+  const gruss = <Begruessung lage={lage} name={name} jetzt={jetzt} onPlan={onPlan} />;
   if (!lage) {
-    return (
+    return (<>{gruss}
       <section className="lma card" data-anker="lage-ma">
         <h3 className="lma-t">{tt("Deine Lage")}</h3>
         <p className="lma-leer" data-anker="lage-ma-stumm">{tt("nicht gemessen")}</p>
-      </section>
+      </section></>
     );
   }
   const tabelle = new Map((Array.isArray(dimensionen) ? dimensionen : []).map((d) => [d && d.id, d]));
-  return (
+  return (<>{gruss}
     <section className="lma card" data-anker="lage-ma">
       <h3 className="lma-t">{tt("Deine Lage")}</h3>
       <ul className="lma-horizonte">
@@ -126,6 +179,6 @@ export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimen
             {namen.join(", ")}{" · "}{tt(grund || "nicht gemessen")}
           </p>));
       })()}
-    </section>
+    </section></>
   );
 }
