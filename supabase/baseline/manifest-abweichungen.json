@@ -3170,6 +3170,7 @@
       "koerper:verlauf_seite(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)"
     ],
     "20261101566000": [
+      "koerper:app_state_ma_verborgen(p_key text)",
       "funktion:dokument_ma_setzen(p_key text, p_dok text, p_version bigint)",
       "funktion:dokumente_ketten_der_ids(p_ids text[])",
       "funktion:dokumente_ma_koepfe_lesen()",
@@ -3185,7 +3186,6 @@
     ],
     "20261101566100": [
       "funktion:dokumente_ma_beteiligt(p_dok jsonb, p_id text, p_name text)",
-      "koerper:app_state_ma_verborgen(p_key text)",
       "koerper:dokumente_ma_beteiligt(p_dok jsonb, p_id text, p_name text)",
       "koerper:dokumente_ma_wurzeln(p_liste jsonb, p_demo boolean)"
     ]

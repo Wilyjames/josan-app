@@ -5,9 +5,9 @@
 -- MANIFEST
 --   Funktionen dokumente_ma_wurzeln (neu gefasst : Plan-Zellen WIE BISHER,
 --             dazu dokumente_ma_beteiligt), NEU dokumente_ma_beteiligt(jsonb,
---             text, text) (immutable, ohne Rechte für Clients),
---             app_state_ma_verborgen (Fassung 20261101566000, der
---             state:dokumente-Zweig nur noch für den echten Schlüssel).
+--             text, text) (immutable, ohne Rechte für Clients).
+--             app_state_ma_verborgen : UNVERÄNDERT (Fassung 20261101566000,
+--             sperrt state:dokumente UND demo:state:dokumente).
 --   Schalter  e16_01 unverändert (Standard AUS). AUS : nichts ändert sich
 --             (beide Funktionen werden nur bei EIN befragt).
 --   Rechte    role_permissions, Policies, GRANTs : NICHT berührt.
@@ -26,13 +26,15 @@
 --   · sammelverantwortlicher : maId = ihre maId oder name = ihr Name.
 -- Fremde Dokumente (nichts davon) bleiben verweigert.
 --
--- ENTSCHIEDEN (Demo-MA bei EIN) : demo:state:dokumente bleibt lesbar wie heute.
--- Grund : erfundene Demo-Welt ; die Ketten-Türen bedienen nur den echten
--- Schlüssel, eine Sperre ließe die Demo-MA ganz ohne Dokumente (nichts
--- entfernen, heutiges Verhalten behalten).
+-- ENTSCHIEDEN (Koordinator, R70 #20 6552538891, sicherste Variante) : die
+-- Demo-MA bleibt bei EIN gesperrt wie in 20261101566000. demo:state:dokumente
+-- ist eine KOPIE des echten Schlüssels (src/modules/demo/global.js:168-172) und
+-- wird beim Ausschalten der Demo nicht geleert : eine Ausnahme öffnete alle
+-- echten Dokumente. OFFEN für den Inhaber (Löschung, nicht gebaut) : die
+-- Demo-Kopie beim Ausschalten leeren.
 --
 -- Rejouable : create or replace. Banc : src/__tests__/r3638/dokumente-ma-lesen-pglite.test.js (A1).
--- ROLLBACK : die beiden Funktionen in der Fassung 20261101566000 wiederherstellen ;
+-- ROLLBACK : dokumente_ma_wurzeln in der Fassung 20261101566000 wiederherstellen ;
 --            drop function if exists public.dokumente_ma_beteiligt(jsonb, text, text);
 -- =============================================================================
 
@@ -91,32 +93,3 @@ end;
 $$;
 revoke all on function public.dokumente_ma_wurzeln(jsonb, boolean) from public, anon, authenticated;
 
-create or replace function public.app_state_ma_verborgen(p_key text)
-returns boolean
-language plpgsql
-stable
-security definer
-set search_path to 'public', 'pg_temp'
-as $$
-declare
-  v_gk   text := public.app_state_grundschluessel(p_key);
-  v_spec jsonb;
-begin
-  -- r363.8 (Datenschutz, Schalter e16_01) : die eingeschränkte MA-Sitzung liest state:dokumente nicht ganz.
-  -- A1 : nur der echte Schlüssel ; demo:state:dokumente (erfundene Demo-Welt, keine Ketten-Tür für demo:) wie heute.
-  if v_gk = 'state:dokumente' then
-    return p_key not like 'demo:%' and public.dokumente_ma_eingeschraenkt();
-  end if;
-  -- C1.b (Inhaber 30.10.) : chat:konv:* ohne Beteiligungs-Prüfung, wie am 27.10.
-  if not (v_gk like 'plan:week:%' or v_gk in ('state:msgs', 'state:material', 'state:anwesen', 'state:ln',
-                                               'state:psaq', 'state:fahrgemeinschaften', 'state:fahrgemeinschaft',
-                                               'state:fahrgemeinschaft_vorschlaege', 'state:fahrgemeinschaft_probleme')) then
-    return false;
-  end if;
-  v_spec := public.app_state_eigen_spec_von(v_gk);
-  return v_spec is not null and coalesce((v_spec -> 'ma' ->> 'verbergen')::boolean, false)
-     and public.app_state_ma_sitzung()
-     and exists (select 1 from public.app_state a where a.key = p_key);
-end;
-$$;
-revoke all on function public.app_state_ma_verborgen(text) from public, anon, authenticated;

@@ -16,7 +16,7 @@
 //  Rot ohne die Migration : DOKSCHUTZ_OHNE=1.
 //  A1 (20261101566100) : zugestellt (umlauf an = maId) oder Unterzeichnerin
 //  OHNE Plan-Zelle → ihre Kette, ihre Geste ; fremd bleibt verweigert ; Demo
-//  bleibt lesbar. Rot ohne A1 : DOKSCHUTZ_A1_OHNE=1.
+//  (Kopie des echten Schlüssels) bei EIN verweigert. Rot ohne A1 : DOKSCHUTZ_A1_OHNE=1.
 // ============================================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -247,11 +247,17 @@ describe("r3638 dokumente-ma-lesen · A1 : zugestellt / Unterzeichnerin ohne Pla
     const liste = JSON.parse((await A.q("select value from public.app_state where key = 'state:dokumente'"))[0].value);
     expect(liste.find((d) => d.id === "d-u1").umlauf.map((u) => u.id || u.art)).toContain("u-a1-d-u1");
   });
-  it("ENTSCHIEDEN Demo : demo:state:dokumente bleibt der MA-Sitzung bei EIN lesbar (wie heute)", async () => {
+  it("ENTSCHIEDEN Demo (R70) : demo:state:dokumente — eine Kopie des echten Schlüssels — ist der MA-Sitzung bei EIN verweigert ; Büro liest, AUS liest die MA wie heute", async () => {
+    const lies = (sub) => A.als(sub, () => A.q("select key from public.app_state where key = 'demo:state:dokumente'"));
+    expect(await lies(MA), "AUS").toEqual([{ key: "demo:state:dokumente" }]);
     await A.schalte(true);
-    const r = await A.als(MA, () => A.q("select key from public.app_state where key = 'demo:state:dokumente'"));
+    const ma = await lies(MA);
+    const b = await lies(BUERO);
+    const l = await A.als(MA, () => A.q("select public.app_state_lesbar('demo:state:dokumente') as l"));
     await A.schalte(false);
-    expect(r).toEqual([{ key: "demo:state:dokumente" }]);
+    expect(ma).toEqual([]);
+    expect(l).toEqual([{ l: false }]);
+    expect(b).toEqual([{ key: "demo:state:dokumente" }]);
   });
 });
 
