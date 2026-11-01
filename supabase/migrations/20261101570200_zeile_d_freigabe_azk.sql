@@ -16,10 +16,11 @@
 --      und KERN-Anmeldung (kv_zeilen_domaenen, los ZEILE-A wie die übrigen D7-Blob-Domänen,
 --      Wächter je Ziel im Client src/lib/umzug/zeileA.js ; Schalter schreib_zeile.azkeinstellungen,
 --      Standard AUS).
+--   ③ BEFUND ZEILE-C : kv_blob_aus_zurueck nimmt kv_zeilen_wert_intern (ohne Sitzungs-Prüfung, nur Eigentümer).
 --   Rechte : keine Policy, kein GRANT geändert (Lesen/Schreiben von state:azkeinstellungen wie
 --     20261031099860). Daten : keine.
 -- ROLLBACK :
---   kv_blob_aus_hindernis aus 20261101570100 erneut einspielen ;
+--   kv_blob_aus_hindernis und kv_blob_aus_zurueck aus 20261101570100 erneut einspielen ; drop function if exists public.kv_zeilen_wert_intern(text) ;
 --   delete from public.kv_zeilen_domaenen where domaene = 'azkeinstellungen' ;
 --   delete from public.kv_lese_quellen where domaene = 'azkeinstellungen' ;
 --   delete from public.kv_lese_form where domaene = 'azkeinstellungen' ;
@@ -122,3 +123,65 @@ begin
 end;
 $$;
 revoke all on function public.kv_blob_aus_hindernis(text) from public, anon, authenticated;
+
+-- ③ BEFUND ZEILE-C (Bank ZEILE-D, Rückweg) : kv_blob_aus_zurueck (nur Eigentümer, ohne Sitzung) nahm
+-- kv_zeilen_wert, das app_state_lesbar prüft — ohne Sitzung falsch für Lohn-/Finanz-/Projekt-Schlüssel →
+-- « luecke », der Rückweg ging dort NIE. Jetzt : derselbe Stand ohne Sitzungs-Prüfung, nur für den Eigentümer.
+create or replace function public.kv_zeilen_wert_intern(p_key text)
+returns text
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_dom public.kv_zeilen_domaenen;
+  f     public.kv_zeilen_form;
+  v_ver bigint;
+  v_z   jsonb;
+begin
+  v_dom := public.kv_zeilen_domaene(p_key);
+  if v_dom.domaene is null then return null; end if;
+  select s.version into v_ver from public.app_state s where s.key = p_key;
+  select * into f from public.kv_zeilen_form x where x.schluessel = p_key;
+  if f.schluessel is null or f.kv_version is distinct from v_ver then return null; end if;
+  select coalesce(jsonb_agg(jsonb_build_object('t', z.teil, 'i', z.eintrag_id, 'd', z.daten)), '[]'::jsonb) into v_z
+    from public.kv_zeilen z where z.schluessel = p_key and z.daten is not null;
+  if public.kv_zeilen_abdruck(v_z) is distinct from (f.form ->> 'h') then return null; end if;
+  return public.kvl_zusammensetzen(v_dom.spec, v_z, true, f.form)::text;
+end;
+$$;
+revoke all on function public.kv_zeilen_wert_intern(text) from public, anon, authenticated, service_role;
+
+create or replace function public.kv_blob_aus_zurueck(p_domaene text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_dom public.kv_zeilen_domaenen;
+  z     record;
+  v_w   text;
+  v_n   int := 0;
+  v_l   int := 0;
+  v_werte jsonb := '{}'::jsonb;
+begin
+  select * into v_dom from public.kv_zeilen_domaenen d where d.domaene = p_domaene;
+  if not found or not public.kv_blob_aus_an(p_domaene) then
+    return jsonb_build_object('ok', false, 'domaene', p_domaene, 'grund', 'keine_marke');
+  end if;
+  for z in select a.key from public.app_state a where a.key ~ v_dom.muster and a.key not like 'demo:%' loop
+    v_w := public.kv_zeilen_wert_intern(z.key);
+    if v_w is null then v_l := v_l + 1; else v_werte := v_werte || jsonb_build_object(z.key, v_w); end if;
+  end loop;
+  if v_l > 0 then return jsonb_build_object('ok', false, 'domaene', p_domaene, 'grund', 'luecke', 'schluessel_mit_luecke', v_l); end if;
+  delete from public.kv_blob_aus where domaene = p_domaene;
+  for z in select e.key, e.value from jsonb_each_text(v_werte) e loop
+    update public.app_state set value = z.value, version = version + 1, updated_at = now() where key = z.key;
+    v_n := v_n + 1;
+  end loop;
+  return jsonb_build_object('ok', true, 'domaene', p_domaene, 'zurueck', v_n);
+end;
+$$;
+revoke all on function public.kv_blob_aus_zurueck(text) from public, anon, authenticated, service_role;
