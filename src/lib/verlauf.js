@@ -1638,7 +1638,8 @@ function kvArchivFigiert() {
   try { return verlaufModus() === "dual" && verlaufKvAus(); } catch { return false; }
 }
 function torPause() {
-  if (torGefallenAm && Date.now() - torGefallenAm < TOR_PAUSE_MS && kvArchivFigiert()) {
+  const d = Date.now() - torGefallenAm;   // R66 A3 : une horloge RECULÉE (d < 0) lève la pause au lieu de la prolonger jusqu'au rattrapage
+  if (torGefallenAm && d >= 0 && d < TOR_PAUSE_MS && kvArchivFigiert()) {
     throw Object.assign(new Error("porte ciblée de l'archive en pause (tombée il y a moins de " + TOR_PAUSE_MS / 1000 + " s)"), { torPause: true });
   }
 }

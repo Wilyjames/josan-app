@@ -26,7 +26,8 @@
 //     (« ✎ ? », Grund im title) — nie still leer ; sonst Text wie vorher ;
 //  ⑨ DELTA R66 B2 : verlauf:kv≠aus, Volllesung unvollständig, 1 + 5
 //     Öffnungen : Aufrufe und Bytes wie auf der Basis (4 Volllesungen) ;
-//  ⑩ eine gefallene Tür wird 60 s nicht neu gefragt (Timeout-Kosten).
+//  ⑩ eine gefallene Tür wird 60 s nicht neu gefragt (Timeout-Kosten) ;
+//  ⑩b R66 A2/A3 : die Pause läuft ab, eine zurückgestellte Uhr hebt sie auf.
 //  ⑥ Historie aufklappen (VerlaufView, Klick) : das Archiv bleibt
 //     erreichbar, bei Bedarf gelesen ;
 //  ⑦ Durchführung : keine ihrer Komponenten/Repositories liest das Archiv.
@@ -226,6 +227,12 @@ describe("r363.8 ARCHIV-LAZY · Öffnen des Plans (Korrektur-Marke) unter verlau
     expect(c.text, "der Text der Marke bleibt « ✎ n »").toBe("✎ 1");
     expect(c.titel.split("\n")[0]).toBe("Korrektur einer früheren Eintragung");
     expect(c.titel).not.toContain("nicht geprüft");
+    // R66 A1 : der Wächter im BAUTEIL — ohne die Ausnahme rendert die Marke bei `archivFehlt` gar nichts (n°160).
+    const quelle = readFileSync(fileURLToPath(new URL("../../components/RichtigstellungMarke.jsx", import.meta.url)), "utf8");
+    const render = quelle.slice(quelle.indexOf("export default function RichtigstellungMarke"));
+    expect(render, "Leer-Regel mit der einen Ausnahme").toMatch(/if\s*\(!treffer\.length\s*&&\s*!treffer\.archivFehlt\)\s*return null/);
+    expect(render, "keine zweite, ausnahmslose Leer-Regel").not.toMatch(/if\s*\(!treffer\.length\)\s*return null/);
+    expect(render).toMatch(/markeAnzeige\(treffer\)/);
   });
 
   it("⑨ B2 : verlauf:kv≠aus, Volllesung unvollständig, 1 + 5 Öffnungen : Aufrufe/Bytes wie Basis (4 Volllesungen)", async () => {
@@ -247,6 +254,31 @@ describe("r363.8 ARCHIV-LAZY · Öffnen des Plans (Korrektur-Marke) unter verlau
     expect(archivVoll()).toEqual([]);
     verlauf._torPauseFuerBank(); porteKaputt = false;
     expect((await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 })).map((r) => r.id)).toEqual(["k-arch"]);
+  });
+
+  it("⑩b R66 A2/A3 : die Pause läuft nach 60 s ab ; eine zurückgestellte Uhr hebt sie auf", async () => {
+    saat(); porteKaputt = true;
+    const echt = Date.now.bind(Date); let versatz = 0;
+    const uhr = vi.spyOn(Date, "now").mockImplementation(() => echt() + versatz);
+    try {
+      const { marke } = await frisch(KV_AUS);
+      const tuer = () => aufrufe.filter((x) => x.art === "tuer").length;
+      aufrufe = [];
+      expect((await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 })).archivFehlt).toBe(true);
+      expect(tuer()).toBe(1);
+      versatz = 59_000;
+      expect((await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 })).archivFehlt, "noch in der Pause").toBe(true);
+      expect(tuer()).toBe(1);
+      versatz = 60_001; porteKaputt = false;   // A2 : abgelaufen → neuer Tür-Versuch, Marke zurück
+      expect((await marke.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 })).map((r) => r.id)).toEqual(["k-arch"]);
+      expect(tuer()).toBeGreaterThan(1);
+      // A3 : Tür fällt erneut, dann wird die Uhr um eine Stunde zurückgestellt → keine Pause bis zum Aufholen
+      const { marke: m2 } = await frisch(KV_AUS);
+      porteKaputt = true; versatz = 0; aufrufe = [];
+      expect((await m2.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 })).archivFehlt).toBe(true);
+      versatz = -3_600_000; porteKaputt = false;
+      expect((await m2.markenHolen({ weekTag: "2026-W10", bi: 0, tag: 2 })).map((r) => r.id), "Uhr zurück : die Sperre gilt nicht").toEqual(["k-arch"]);
+    } finally { uhr.mockRestore(); }
   });
 
   it("⑥ Historie aufklappen (Klick) : das Archiv bleibt erreichbar, erst dann gelesen", async () => {
