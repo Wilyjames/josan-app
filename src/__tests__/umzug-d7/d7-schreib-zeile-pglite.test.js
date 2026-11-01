@@ -31,6 +31,11 @@ import { G } from "../w4/_pglite-rest.js";
 import { buehne, abbau, zeile, ganz, nachweis, admin, alsB, bSchreibt } from "./_zwei-geraete.js";
 import { D7_DOMAENEN as D7_ZIELE, D7_BLOB, D7_SCHREIBSTELLEN } from "../../lib/umzug/d7Zeilen.js";
 import { eintragAenderungenNachSpec } from "../../lib/kvEintraege.js";
+import { ZEILE_A_DOMAENEN } from "../../lib/umzug/zeileA.js";
+// K1-BAU-ZEILE-A (01.11.) : Inhaber-Weisung 01.11. (~01:55 Paris, Auftrag K1-BAU-ZEILE-A) « ils doivent basculer..je tai dit que
+// tout doit avoir leur ligne..plus rien ds les block ». Die D7-BLOB-Schlüssel mit W4-Spiegel sind jetzt am KERN (los ZEILE-A,
+// Migration 20261101565100), ihre Regel hält die Wächter-Zeile (zeile-a-pglite). Diese Bank prüft für sie : angemeldet von ZEILE-A.
+const ZEILE_A_KEYS = new Set(ZEILE_A_DOMAENEN.map((d) => d.schluessel));
 
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
 
@@ -193,7 +198,11 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
     const dom = await admin("select domaene, muster, spec, los from public.kv_zeilen_domaenen where los = 'D7' order by domaene", []);
     expect(dom.map((x) => x.domaene).sort()).toEqual(ZKEYS.map((k) => D7_ZIELE[k].domaene).sort());
     expect([...ZKEYS, ...BKEYS].sort(), "jede Domäne entschieden : Zeile oder BLOB").toEqual([...KEYS].sort());
-    for (const k of BKEYS) expect((await admin("select (public.kv_zeilen_domaene($1)).domaene d", [k]))[0].d, k + " bleibt BLOB").toBeNull();
+    for (const k of BKEYS) {
+      const z = (await admin("select (public.kv_zeilen_domaene($1)).domaene d, (public.kv_zeilen_domaene($1)).los l", [k]))[0];
+      if (ZEILE_A_KEYS.has(k)) expect(z, k + " : seit 01.11. am KERN (ZEILE-A, Wächter-Zeile)").toMatchObject({ l: "ZEILE-A" });
+      else expect(z.d, k + " bleibt BLOB").toBeNull();
+    }
     for (const k of ZKEYS) {
       const z = (await admin("select (public.kv_zeilen_domaene($1)).*", [k]))[0];
       expect(z.domaene, k).toBe(D7_ZIELE[k].domaene);
@@ -260,7 +269,13 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
     const LK = "select domaene, muster, spec, los from public.kv_zeilen_domaenen where domaene = 'lohnkonfig'";
     const ANGEMELDET = [{ domaene: "lohnkonfig", muster: "^state:lohnkonfig$", spec: [{ teil: "", pfad: [], form: "objekt" }], los: "D7" }];
     const folge = migSql(MIG_FOLGE);
-    expect(await admin(LK, []), "nach der Kette : lohnkonfig nicht angemeldet (Client = Server)").toEqual([]);
+    // nach der GANZEN Kette meldet ZEILE-A (20261101565100) lohnkonfig neu an — 520100 betrifft nur die D7-Zeile ;
+    // für die Prüfung von 520100 wird die ZEILE-A-Zeile beiseitegelegt und am Ende wiederhergestellt
+    const za = await admin(LK, []);
+    expect(za.map((x) => x.los), "nach der Kette : lohnkonfig von ZEILE-A angemeldet, nicht von D7").toEqual(["ZEILE-A"]);
+    await admin("delete from public.kv_zeilen_domaenen where domaene = 'lohnkonfig' and los = 'ZEILE-A'", []);
+    try {
+    expect(await admin(LK, []), "ohne ZEILE-A : lohnkonfig nicht angemeldet").toEqual([]);
     // Server, auf dem 20261031520000 (r363.6) schon lief : die Folge meldet ab, wiederholt ändert sich nichts
     await admin(migSql(MIG));
     expect(await admin(LK, []), "520000 (r363.6) meldet lohnkonfig an").toEqual(ANGEMELDET);
@@ -287,6 +302,10 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
     expect(await admin(LK, []), "Rücknahme = Stand nach 520000").toEqual(ANGEMELDET);
     await admin(folge);
     expect(await admin(LK, []), "Endzustand").toEqual([]);
+    } finally {
+      await admin("insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ($1, $2, $3::jsonb, $4) on conflict (domaene) do update set muster = excluded.muster, spec = excluded.spec, los = excluded.los",
+        [za[0].domaene, za[0].muster, JSON.stringify(za[0].spec), za[0].los]);
+    }
   }, 300000);
 
   it("Rechte : 20261031520000 + 20261031520100 ändern role_permissions, Policies, Grants, Matrizen nicht", async () => {
@@ -486,7 +505,8 @@ describe("D7 · Write-Skew : jede Regel über mehrere Einträge hält", () => {
     expect(e && e.kollision, R.regel + " : A bekommt die Kollision · " + nachweis(e)).toBe(true);
     expect((await zeile(KEY)).wert, R.regel + " : nur B steht").toEqual(R.b(FAELLE[KEY].w0()));
     const tf = await admin("select public.kv_zeilen_setzen($1, '[]'::jsonb) r", [KEY]).then(() => null, (x) => String(x.message || x));
-    expect(tf, "Server : Schlüssel nicht angemeldet").toMatch(/nicht angemeldet/);
+    if (ZEILE_A_KEYS.has(KEY)) expect((await admin("select (public.kv_zeilen_domaene($1)).los l", [KEY]))[0].l, "Server : seit 01.11. am KERN (ZEILE-A) — Regel dort über die Wächter-Zeile, zeile-a-pglite").toBe("ZEILE-A");
+    else expect(tf, "Server : Schlüssel nicht angemeldet").toMatch(/nicht angemeldet/);
   });
 
   it.each(ZKEYS)("ZEILE %s : zwei Geräte gleichzeitig an der Regel-Zeile → genau eines, benannte Kollision", async (KEY) => {

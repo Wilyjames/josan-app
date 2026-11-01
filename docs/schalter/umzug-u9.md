@@ -22,7 +22,7 @@ Client: `src/lib/umzug/d9.js` meldet dieselben 24 Domänen an (`zeilenDomaeneAnm
 Domänen am KERN (`<d>` = Name in `kv_zeilen_domaenen`):
 dispomsgs, baustellenfotos, dateien_status, dateien_archiv, dokumentation_regeln, kundenkataloge, qm_freigaben, nachfassen, anschlag_lesungen, brett, brettack, ketten, lehren, steuerfaelle, distanzmatrix, aufgabenerinnerung, aufgabenerinnerung_zurueck, bueroabschluss, buerokonfig, monatsabschluss, showroom, abschluss, app_ui, erloeszuordnung (24).
 
-**Nicht am KERN (Write-Skew, bleiben BLOB):** chat, nichtkonformitaeten, auditmappen, statistik_befunde, statistik_entscheidungen, ln_postfach, lnklaerung, sakrakanal, projekte, nachtraege, finanzen, statistik, baustelle_delete_audit, buero, anschlaege, admin_reset_audit, woerterbuch (17). Ein Schalter `schreib_zeile.<d>` für diese Domänen bleibt wirkungslos. Die Bank beweist das.
+**Seit 01.11. ebenfalls am KERN (K1-BAU-ZEILE-A, mit Wächter-Zeile):** chat, nichtkonformitaeten, auditmappen, statistik_befunde, statistik_entscheidungen, ln_postfach, lnklaerung, sakrakanal, projekte, nachtraege, finanzen, statistik, baustelle_delete_audit, buero, anschlaege, admin_reset_audit, woerterbuch (17), dazu dokumentkatalog, baustellenfotos_papierkorb und 16 W4-Spiegel. Bis 01.11. blieben die 17 BLOB, und der Schalter war wirkungslos. Abschnitt « ZEILE-A » unten.
 
 Domänen an der Index-Tür: fileindex, chatindex.
 
@@ -83,8 +83,8 @@ Die KV bleibt durchgehend gültig, denn der Server zieht sie bei jeder Zeilen-Sc
 
 ## Bewusst offen
 
-- **`dokumentkatalog`, `baustellenfotos_papierkorb`.** Die Kennung ist zusammengesetzt (`kv_lese_quellen.spec.id` = `[version, beobachtetAb]` bzw. `[baustelleKey, id]`). Der KERN schreibt Listen nur über `id`. Bis der KERN eine Kennungsregel je Teil kennt, bleibt es beim heutigen Weg, ohne Schalter.
-- **`monatsabschluss`, `buerokonfig`, `bueroabschluss` (Eigen-Schlüssel).** Ein Konto, das nur seinen Teil liest, rechnet seine Änderung gegen diesen Teilstand. Die Tür vergleicht `alt` mit dem vollen Eintrag und meldet dann einen Konflikt. Daten gehen nicht verloren, aber die Geste wird abgewiesen. Einschalten erst, wenn der KERN die Eigen-Sicht berücksichtigt, oder nur für Konten mit voller Sicht.
+- **Erledigt 01.11. (ZEILE-A):** Der KERN liest `id` der Spezifikation seit v2b (`kv_zeilen_eid`). Beide Domänen sind jetzt angemeldet. Alter Text: **`dokumentkatalog`, `baustellenfotos_papierkorb`.** Die Kennung ist zusammengesetzt (`kv_lese_quellen.spec.id` = `[version, beobachtetAb]` bzw. `[baustelleKey, id]`). Der KERN schreibt Listen nur über `id`. Bis der KERN eine Kennungsregel je Teil kennt, bleibt es beim heutigen Weg, ohne Schalter.
+- **Erledigt 01.11. (ZEILE-A, Vorschlag ② Server):** Die Tür antwortet einem Konto mit Teilsicht `aus` (`eigen: true`). Alter Text: **`monatsabschluss`, `buerokonfig`, `bueroabschluss` (Eigen-Schlüssel).** Ein Konto, das nur seinen Teil liest, rechnet seine Änderung gegen diesen Teilstand. Die Tür vergleicht `alt` mit dem vollen Eintrag und meldet dann einen Konflikt. Daten gehen nicht verloren, aber die Geste wird abgewiesen. Einschalten erst, wenn der KERN die Eigen-Sicht berücksichtigt, oder nur für Konten mit voller Sicht.
 - **Basis fehlt.** Hat der Browser einen Schlüssel nie gelesen, schreibt der Haken den ganzen Wert. Das ist das Verhalten des KERN.
 - **Outbox.** Für die Index-Tür gibt es kein eigenes `nachsenden`. Was offline wartet, geht nach dem Neuladen als Blob, wie bei der generischen KERN-Tür.
 - **KERN Nachtrag (8), erledigt mit `c52db4b7b`.** Fehlt `kv_zeilen_setzen` auf dem Server (PGRST202), fällt die generische Tür jetzt auf den Blob zurück (wie die Index-Tür). Bank `d9-pglite` › NACHTRAG (8) grün. **Vor dem Einspielen von 20261031540200 trotzdem keinen Schalter einschalten.**
@@ -271,3 +271,87 @@ Gesucht im Client-Code je Schreiber (`.some(`, `.find(`, `.filter(...).length`, 
   - Das CAS je Kasten (`plan_woche_schreiben`, `p_gelesen`) ist schon heute die Regel im Tabellen-Modus. D9 legt nur die KV-Kopie auf den Server.
   - Bank `d9-plan-week-pglite`: gleicher Kasten → genau ein `kasten_geaendert`.
   - Dieselbe Person in zwei verschiedenen Kästen gleichzeitig ist im Tabellen-Modus heute schon möglich und durch D9 unverändert. Es ist kein neuer Write-Skew. Vermerkt als offener Punkt Planung, nicht D9.
+
+## ZEILE-A (01.11.2026) — keine Domäne bleibt im Blob
+
+Auftrag K1-BAU-ZEILE-A, Zweig `feat/r3638-zeile-a`. Inhaber-Weisung vom 01.11. gegen 01:55 Paris, wörtlich im Auftrag (`/home/user/k1/k1bauZEILEA.txt`): « ils doivent basculer..je tai dit que tout doit avoir leur ligne..plus rien ds les block ».
+
+### Was gebaut ist
+
+| Migration | Inhalt |
+|---|---|
+| `20261101565000_zeile_a_kern_v2i_waechter.sql` | **KERN v2i.** Tabelle `kv_zeilen_waechter`: RLS an, keine Policy, nur über DEFINER-Helfer. Eine Änderung `{ teil: "*waechter", id: <bereich> }` in `kv_zeilen_setzen` ist die **Wächter-Zeile**: CAS gegen die Basis der Geste (`basis_v`). Ein Konto mit Teilsicht bekommt von der Tür `aus` (`eigen: true`). Ohne `*waechter` gilt Zeichen für Zeichen v2h. |
+| `20261101565100_zeile_a_kern_anmeldung.sql` | 35 Zeilen in `kv_zeilen_domaenen` (`los = 'ZEILE-A'`). Die Spezifikation wird aus `src/lib/umzug/zeileA.js` erzeugt; die Bank prüft, dass beide gleich sind. |
+
+Client: `src/lib/umzug/zeileA.js` enthält die Domänen und Bereiche und hat keine Importe. Angemeldet werden sie in `d9.js` (`d9Anmelden`, über `zeileASchreiben`). `lib/schreibZeile.js` trägt `*waechter`. Fehlt die Basis-Version, gilt der heutige Weg.
+
+**Wächter-Zeile.** Jede Geste, die einen Eintrag eines Bereichs anlegt, ändert oder entfernt, schickt den Bereich mit, und zwar vom alten wie vom neuen Eintrag.
+- Der Server vergleicht die Version der Wächter-Zeile mit `basis_v`. Ist sie neuer, hat eine andere Geste denselben Bereich nach meiner Basis geschrieben. Dann kommt `konflikt {teil:"*waechter", id}`, und nichts wird geschrieben. Die Geste liest neu, und die Regel greift.
+- Dasselbe gilt, wenn seit `basis_v` jemand an der Tür vorbei geschrieben hat (alter Client, `kv_zeilen_fremd` aus v2h).
+- Gesten in verschiedenen Bereichen kollidieren nicht.
+- Die Wächter-Zeile steht **nicht** im KV-Wert. Der Blob bleibt byte-gleich, die Parität ist unberührt.
+- Fehlt ein Merkmal (Altdaten), wird der Bereich `<präfix>:*` (der ganze Teil). Für eine Domäne mit Regel gibt es also nie „keinen Wächter“.
+
+### Je Domäne: Regel, Wächter, Grund
+
+| Domäne | Regel über mehrere Einträge (Fundstelle) | Wächter (Bereich) |
+|---|---|---|
+| chat (`chat:konv:*`) | sendeSchluessel eindeutig je Faden (chat/repository.js:81, :345). Der Rückhalt CHAT_MAX entfernt den ältesten Eintrag; das schützt das CAS je Zeile des entfernten Eintrags | ja, `sk:<sendeSchluessel>` |
+| nichtkonformitaeten | eine offene NK je Titel × Herkunft × Ziel (audit/nichtkonformitaeten.js:542) | ja, `nk:<titel|art|ref|zielart|zielid>` |
+| auditmappen | Titel eindeutig (auditMappe.js:181) | ja, `titel:<titel>` |
+| statistik_befunde | ein offener Befund je Baustelle × Titel × Besitzer (statistik/befunde.js:119) | ja, `bf:…` |
+| statistik_entscheidungen | ein « Vorgeschlagen » je Baustelle × Problem × Maßnahme × Verantwortlich (entscheidungen.js:90) | ja, `ent:…` |
+| ln_postfach | ein offener Abschluss je KW (postfachRepository.js:200); die letzte Erwartung je Schicht (:303) | ja, `kw:<kw>`, `sid:<sid>` |
+| lnklaerung | eine offene Klärung je Schicht-Ref × Frage (klaerung.js:82) | ja, `kl:<frage>` (gröber) |
+| sakrakanal | clientRequestId eindeutig; Zwilling ohne Ruf (kanalRepository.js:91) | ja, `ruf:` / `text:<von|text>` |
+| projekte | Doublon Titel × Projekt-Nr × Kunde (projekte/repository.js:337) | ja, `p:…` |
+| nachtraege | derselbe Nachtrag « erfasst » je Projekt; Nummernkreis je Projekt (:614) | ja, `pj:<projektId>` |
+| finanzen | Rechnungsnummern, Summen über rechnungen, ausgaben und kostenmodell | ja, `summen:*` (ein Bereich); matpreise, reglinks und regZeit ohne Regel |
+| statistik | Summen über zuordnungen und eigeneKosten; einstellungen hängt daran | ja, `summen:*`; papierkorb ohne Regel |
+| baustelle_delete_audit | ein Wiederaufnahme-Versuch je Kaskade (baustelleCascade.js:2118) | ja, `kaskade:<kaskade>` |
+| buero | clientRequestId (lohn/buero.js:261); gleicher Inhalt je Person × Tag (:299) | ja, `ruf:` / `inhalt:<ma|datum>` |
+| anschlaege | clientRequestId oder gleicher Inhalt über items (:91, :118). `rufe` ist ein einziger Wert, also eine Zeile | ja, `ruf:` / `inhalt:<titel>` |
+| admin_reset_audit | derselbe Ruf am letzten Eintrag (backup.js:1055, :1347) | ja, `ruf:<ruf>` |
+| woerterbuch | ein Wort, eine Bedeutung (smart/woerterbuch.js:110) | ja, `wort:<wort>` |
+| dokumentkatalog | eine Beobachtung je Katalog-Version (katalogRepository.js:76) | ja, `v:<version>` |
+| baustellenfotos_papierkorb | keine: Kennung Kasten × Foto, Ersetzen am Ort | **nein**, das CAS je Zeile genügt |
+| antraege | Überschneidung je Person, die Regel vergleicht nur `name` (abwesenheit/logic.js:673); Doppel je clientRequestId (D7_BLOB) | ja, `p:<name>` + `ruf:`. Nicht nach maId (R72 B1: der MA-Weg hat keine maId) |
+| azkkorrektur | Inhalts-Garde je Person in der Minute (D7_BLOB) | ja, `ma:<ma>` |
+| bareme | keine: die Kennung abIso × baremId ist die Eindeutigkeit | **nein** |
+| dokumentregister | keine: eine Zeile je Wurzel | **nein** |
+| fahrgemeinschaft_regeln, unterkunft_regeln, unterkunft_entscheidung_regeln | Schwellen über mehrere Felder (U8 hatte blob) | ja, `regeln:*`. Ein Feld je Zeile (Form `objekt`) |
+| lnanfragen | eine offene Anforderung je Kasten (anfrageRepository.js:61) | ja, `a:<key>` |
+| lohnexporte | ein « aktuell » je exportSchluessel (lohnexport.js:205) | ja, `ex:<monat|typ|mitarbeiter>` (ohne Kanal, also gröber) |
+| lohnklaerung | Nummernkreis K-<monat>-NNN, höchste + 1 (klaerung.js:122) | ja, `nummernkreis:*` |
+| lohnkonditionen | eine Kondition je Schlüssel + gültig ab (konditionen.js:245) | ja, `kond:<schluessel>` |
+| lohnkonfig | Werte, die zusammen gelten | ja, `konfig:*` |
+| notifstatus | keine: ein Eintrag je Namensraum (`ma:<id>`, `dispo:<drole>`) | **nein** (Form `objekt` statt `notifstatus`) |
+| planungsfaelle | offener Fall tag × name × schichtKey (U8 hatte blob, weil die Wurzel-Liste keinen Platz hatte) | ja, `pf:…` (die Wächter-Zeile liegt am Server) |
+| sentinelle | keine: die Kennung art × schluessel × am | **nein** |
+| sonstige_antraege | ein offener Tausch je Schicht (schichtSchluessel = schichtOrt, antraege/repository.js:161); ein Check-in je zuweisungRef | ja, `tausch:<weekTag|block|tag>` / `ruf:`, `ci:` |
+| monatsabschluss, buerokonfig, bueroabschluss | schon am KERN (D9); die Regel liegt in der Zeile (Abschnitt « Zeilen-Regeln ») | **nein** (zeilenlokal). Teilsicht → Tür `aus` (`eigen`) |
+| kaskaden | — | schon am KERN als `kaskade_journal` (U3, Schlüssel `state:kaskade_journal`) |
+
+### Runbook je Domäne `<d>` (Schlüssel `<k>`)
+
+Dieselben Schritte wie oben (« Runbook je Domäne »), in dieser Reihenfolge:
+
+1. **Vorschau:** `select public.kv_zeilen_rueckfuellen('<d>', false);`
+2. **Sicherung:** `copy (select key, version, value from public.app_state where key = '<k>') to stdout;` Für chat `key like 'chat:konv:%'`.
+3. **Rückfüllen:** `select public.kv_zeilen_rueckfuellen('<d>', true);`. Wächter-Zeilen braucht es dafür nicht: Eine fehlende Wächter-Zeile hat die Version 0, die erste Geste des Bereichs legt sie an.
+4. **Schalter an:** `update public.app_config set value = value || '{"schreib_zeile.<d>": "ein"}' where key = 'read_from';`
+5. **Parität:** `select public.kv_zeilen_paritaet('<d>');`, Vorgabe `abweichend = 0` und `fehlen_in_zeilen = 0`. Dazu 24 h lang `ausstand_*` für `<k>` beobachten. Wächter: `select count(*) from public.kv_zeilen_waechter where schluessel = '<k>';` (als service_role).
+6. **Rollback:** `update public.app_config set value = value - 'schreib_zeile.<d>' where key = 'read_from';`. Die KV bleibt gültig, und die Wächter-Zeilen bleiben ohne Wirkung stehen.
+
+**Reihenfolge des Einspielens:** zuerst 20261101565000 (KERN v2i), dann 20261101565100. Kein Schalter vor beiden. Ein Client ohne ZEILE-A schickt keinen `*waechter` und schreibt bei EIN den ganzen Wert an der Tür vorbei. Die Marke `kv_zeilen_fremd` sorgt dann dafür, dass die nächste Wächter-Geste eines neuen Clients kollidiert und neu liest. Den Schalter je Domäne also erst einschalten, wenn alle Clients die neue Version haben (wie bei v2h).
+
+**Bank** `src/__tests__/umzug/zeile-a-pglite.test.js` (9 Tests):
+- Anmeldung Server = Client.
+- Je Domäne (a): verschiedene Bereiche, 0 Verlust, 0 Blob, Parität 0.
+- (w): selber Bereich gleichzeitig, genau einer kommt durch, eine benannte Wächter-Kollision, die Regel hält.
+- **Mutationsprobe ohne Wächter:** In jeder Domäne mit Regel sind dann zwei Einträge offen. Das ist der nachgewiesene Write-Skew.
+- (b): dieselbe Entität ohne Regel ergibt eine Zeilen-Kollision.
+- (d): AUS ist byte-gleich, ohne RPC.
+- Alter Client (fremd), Wächter-Tabelle und Tür, Teilsicht (`eigen`).
+
+`d9-pglite` › « WRITE-SKEW (umgestellt) »: Bis 01.11. bewies dieser Test, dass der Schalter wirkungslos ist. Jetzt beweist er die Regel über die Wächter-Zeile.
