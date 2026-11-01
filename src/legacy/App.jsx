@@ -373,7 +373,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
-import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, MaWochenBlickAusPlan } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms
+import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage } from "../modules/ma/maPlanSchirm.jsx"; import { cbarKlasse } from "../modules/ma/maPlanLogik.js"; import { lnZiel } from "../modules/ma/lnZiel.js";   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms
 import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
 import { maPasst } from "../lib/maSuche.js"; import { maKennungen } from "../lib/maKennungen.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
@@ -20783,7 +20783,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
     m.getPushStatus().then(setNotif,()=>{});};
   return(<>
     <div className="ma-week"><WeekPicker data={data} wi={wi} setWi={setWi}/>
-      <span className="ma-hsum">{eins.length} {tt("Einsätze ·")} {fmtH(total)} h</span></div>
+      <span className="ma-hsum">{eins.length} {eins.length===1?tt("Einsatz ·"):tt("Einsätze ·")} {fmtH(total)} h</span></div>
     {/* ============================================================
         29.09.2026 · Z4, CLAUSE 226 — LA MAPPE DU SAKRA REÇOIT LA VUE DU JOUR.
         « Le Sakra signale pour sa propre équipe et le jour même » : la vue
@@ -20834,7 +20834,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
       // ============================================================
       const dLeft=tageBis(next.start,now);
       const u=dLeft<=0?"today":dLeft<=1?"d1":dLeft<=3?"d3":"far";
-      return(<div className={"next-card "+u}>
+      return(<div className={"next-card "+(u==="today"?"today":u==="far"?"far d1":"d1")}>{/* 01.11.2026 · Inhaber « où est le rouge » : die Heldenkarte ist IMMER rot (Bordeaux + Gold), auch wenn die Schicht weiter weg ist — kein Nachtblau mehr */}
         {/* Wilfrid, 09.08 : « ab heute c'est pas 3 jours ». Le nombre était juste
             — dimanche → mercredi FONT trois jours — mais la carte le posait à
             côté d'un décompte de durée (« in 2 Tagen 7 Std ») : deux nombres,
@@ -20857,7 +20857,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
             dans les deux cas — un nombre codé en dur, contredit par le titre de
             sa propre carte. Elle ne dit plus le nombre : il est déjà écrit deux
             fois au-dessus. Elle dit ce qu'il faut FAIRE. */}
-        {u==="d3"&&<div className="next-psa soft">{tt("Einsatz rückt näher — Anfahrt & Ausrüstung prüfen.")}</div>}</div>);})()}{week&&<MaWochenBlickAusPlan week={week} eins={eins} statusVon={(e)=>best.statusVon(e)} abs={abs} name={name} heute={now} onSchicht={(s)=>{const k=s.block+"-"+s.tag;setMcAuf(p=>({...p,[k]:true}));setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("mcard-"+k);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},80);}}/>}{lnZeile}{josanZeile}
+        {u==="d3"&&<div className="next-psa soft">{tt("Einsatz rückt näher — Anfahrt & Ausrüstung prüfen.")}</div>}</div>);})()}{!next&&<div className="next-card d1" data-anker="ma-plan-keine-naechste">{/* 01.11.2026 · Inhaber « où est le rouge » : ohne kommende Schicht stand oben keine Karte — jetzt die rote Karte, die das sagt */}<div className="next-top"><span className="next-kick">{tt("NÄCHSTE SCHICHT")}</span></div><div className="next-main"><b>{tt("Noch keine neue Schicht geplant")}</b><span>{tt("Sobald die Dispo plant, steht sie hier.")}</span></div></div>}{/* 01.11.2026 · Inhaber « enlève les frei — l'espace intermédiaire où il y a le calendrier » : « Deine Woche » steht nicht mehr auf dem Plan */}{lnZeile}{josanZeile}
     {/* r363.7.2 · MA-PLAN RUHIG (R56 #43 6549778142, Auflage 5) : Wecker, Push und Fahrzeug als EINE Gruppe
         « Erinnerungen & Anfahrt » (maPlanSchirm.jsx MaErinnerungen) — drei schlichte Zeilen mit Strich-Icons,
         alles bleibt antippbar, dieselben Klassen und Wortlaute ; « Freie Tage » als dezente Zeile (MaFreieTage). */}

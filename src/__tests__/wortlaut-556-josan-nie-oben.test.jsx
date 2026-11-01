@@ -112,7 +112,7 @@ describe("die Schichtkarte des MA-Plans : Rot und Gold, premium (r363.8)", () =>
   it("heute/morgen : der Verlauf von damals an Ort und Stelle zu tiefem Bordeaux vertieft, nicht mehr von Nachtblau überdeckt", async () => {
     const { css } = await import("../styles.js");
     const { MA_START_CSS } = await import("../styles/ma-start.js");
-    expect(css).toContain(".next-card.d1,.next-card.today{background:linear-gradient(155deg,#43101A,#7F1D1D)}"); // ${C.bordeaux} : gleich viele Farben in dur (Plafond 1746)
+    expect(css).toContain(".next-card.d1,.next-card.today{background:linear-gradient(155deg,#7A1A1A,#A2332F)}"); // 01.11 Inhaber « où est le rouge » : wieder das Rot von damals (C.red) // ${C.bordeaux} : gleich viele Farben in dur (Plafond 1746)
     expect(css).not.toContain("linear-gradient(135deg,#7A1A1A,");
     expect(css).toMatch(/\.next-card\.d3\{background:linear-gradient\(135deg,#9A4E17,/);
     const held = MA_START_CSS.slice(MA_START_CSS.indexOf(".maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){"));
@@ -148,7 +148,8 @@ describe("die Schichtkarte des MA-Plans : Rot und Gold, premium (r363.8)", () =>
     expect(m && m[1]).toBe(C.primSoft);
     const verlauf = css.match(/\.next-card\.d1,\.next-card\.today\{background:linear-gradient\(155deg,(#[0-9A-Fa-f]{6}),(#[0-9A-Fa-f]{6})\)\}/);
     expect(verlauf).toBeTruthy();
-    for (const ende of [verlauf[1], verlauf[2]]) expect(kontrast(m[1], ende)).toBeGreaterThanOrEqual(4.5);
+    expect(MA_START_CSS).toContain(".maapp .next-card:is(.today,.d1) :is(.next-kick,.next-main span){color:var(--ma-gold-blass)}");
+    for (const ende of [verlauf[1], verlauf[2]]) expect(kontrast(C.primPale, ende)).toBeGreaterThanOrEqual(4.5);
     // R68 N1 : die d3-Karte (Amber-Verlauf) hat ein eigenes, blasseres Schrift-Gold
     const d3 = css.match(/\.next-card\.d3\{background:linear-gradient\(135deg,(#[0-9A-Fa-f]{6}),\$\{C\.amber\}\)\}|\.next-card\.d3\{background:linear-gradient\(135deg,(#[0-9A-Fa-f]{6}),(#[0-9A-Fa-f]{6})\)\}/);
     expect(d3).toBeTruthy();

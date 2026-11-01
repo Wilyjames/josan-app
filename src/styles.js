@@ -808,7 +808,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .ma-week{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .ma-hsum{font-size:var(--fs-sm);font-weight:800;color:var(--tx-muted)}
 .next-card{border-radius:var(--r2);padding:14px 16px;color:#fff;background:linear-gradient(135deg,${C.shell2},${C.shell});box-shadow:var(--sh2);margin-bottom:10px}
-.next-card.d1,.next-card.today{background:linear-gradient(155deg,#43101A,${C.bordeaux})}
+.next-card.d1,.next-card.today{background:linear-gradient(155deg,#7A1A1A,${C.red})}
 .next-card.d3{background:linear-gradient(135deg,#9A4E17,${C.amber})}
 .next-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .next-kick{font-size:var(--fs-3xs);font-weight:900;letter-spacing:1.4px;color:rgba(255,255,255,.8)}

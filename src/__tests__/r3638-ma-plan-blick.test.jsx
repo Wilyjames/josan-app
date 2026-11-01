@@ -60,14 +60,13 @@ describe("② MaWochenBlick : eine dichte Liste, antippbar, Texte mit title", ()
 });
 
 describe("③ MaPlan : die Woche direkt unter der Schichtkarte, Tageskarten eingeklappt, nichts entfernt", () => {
-  it("Reihenfolge : Schichtkarte < Deine Woche < LN-Zeile < Tage", () => {
+  it("Reihenfolge : Schichtkarte < LN-Zeile < Tage — « Deine Woche » entfällt (Inhaber 01.11. : die Wochenübersicht sind die Karten zum Bestätigen)", () => {
     const i = (s) => MAPLAN.indexOf(s);
-    expect(i("<MaWochenBlickAusPlan ")).toBeGreaterThan(i('className={"next-card'));
-    expect(i("<MaWochenBlickAusPlan ")).toBeLessThan(i("{lnZeile}"));
+    expect(i("<MaWochenBlickAusPlan ")).toBe(-1);
+    expect(i('className={"next-card')).toBeLessThan(i("{lnZeile}"));
     expect(i("{lnZeile}")).toBeLessThan(i('className="mdays"'));
   });
-  it("Antippen öffnet die Tageskarte und springt hin ; das Ziel aus Glocke/LN klappt auch auf", () => {
-    expect(MAPLAN).toContain('onSchicht={(s)=>{const k=s.block+"-"+s.tag;setMcAuf(p=>({...p,[k]:true}));');
+  it("das Ziel aus Glocke/LN klappt die Tageskarte auf", () => {
     expect(MAPLAN).toContain('setMcAuf(p=>({...p,[schichtZiel.block+"-"+schichtZiel.tag]:true}))');
   });
   it("jede Tageskarte trägt mc-zu oder mc-auf (heute offen) und einen Knopf « Details »/« Weniger » mit aria-expanded", () => {
@@ -102,9 +101,8 @@ describe("④ gerendert (R67 A3) : « Deine Woche » aus echten Plan-Daten, so w
     const abs = new Map([[clean("Test Person") + "|" + isoDay(new Date(2026, 9, 28)), "Urlaub"]]); // Schlüssel wie woche.js absKey
     return { week: WEEK, eins: EINS, statusVon: (e) => ({ st: ST[e.id] }), abs, name: "Test Person", heute: new Date(2026, 9, 30, 12), onSchicht: () => {} };
   };
-  it("MaPlan montiert genau diesen Weg und reicht Woche, Einsätze, Status, Abwesenheit und heute durch", () => {
-    expect(MAPLAN).toContain("{week&&<MaWochenBlickAusPlan week={week} eins={eins} statusVon={(e)=>best.statusVon(e)} abs={abs} name={name} heute={now} onSchicht={");
-    expect(APP).toMatch(/import \{[^}]*\bMaWochenBlickAusPlan\b[^}]*\} from "\.\.\/modules\/ma\/maPlanSchirm\.jsx"/);
+  it("MaPlan zeigt « Deine Woche » nicht mehr (Inhaber 01.11.) ; der Baustein bleibt importierbar", () => {
+    expect(MAPLAN).not.toContain("<MaWochenBlickAusPlan "); // 01.11.2026 Inhaber : « enlève … l'espace intermédiaire où il y a le calendrier »
   });
   it("rendert « Deine Woche » : sieben Tage mit Datum, Schichten als Knöpfe mit Status-Punkt, Urlaub, frei, heute markiert", async () => {
     const { MaWochenBlickAusPlan } = await import("../modules/ma/maPlanSchirm.jsx");
