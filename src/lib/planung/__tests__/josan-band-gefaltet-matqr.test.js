@@ -19,7 +19,7 @@ describe("La bande Josan se plie sur Material-QR, au téléphone seulement", () 
     expect(bandGefaltet(false, "matverfolgung")).toBe(false);   // bureau : en tête, ouverte
     expect(bandGefaltet(true, "material")).toBe(false);         // Material n'est pas touché
     expect(bandGefaltet(true, "plan")).toBe(false);             // le Wochenplan garde sa règle (Wortlaut 474)
-    expect(bandInDerReihe(true, "plan")).toBe(true);
+    expect(bandInDerReihe(true, "plan")).toBe(false);          // r363.8 · Wortlaut 556 (Inhaber 01.11.) : la bande ne va plus dans la rangée du haut ; elle est en fin de page
   });
   it("l'hôte plie la bande de tête dans un dépliant, sans toucher son montage", () => {
     const i = APP.indexOf('<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&');

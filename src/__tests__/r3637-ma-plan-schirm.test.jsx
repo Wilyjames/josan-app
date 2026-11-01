@@ -45,12 +45,14 @@ describe("① MA landet auf Plan", () => {
 describe("② Plan-Schirm-Reihenfolge : Schichtkarte vor LN-Hinweis und Josan-Zeile", () => {
   it("auf dem Plan-Reiter steht keine große Bande und keine große Warnung VOR dem Plan", () => {
     expect(MA).not.toMatch(/\{tab==="plan"&&<MaGrosseWarnung/);
-    expect(MA).toContain('{!maDokId&&tab!=="plan"&&maBand(false)}');
+    // r363.8 · Wortlaut 556 (Inhaber 01.11.) : die Bande steht auf KEINEM Reiter oben, auch nicht auf Heute & Co. (vorher maBand(false) oben)
+    expect(MA).not.toContain("maBand(false)");
     expect(MA).toContain("const maBand=(kompakt)=><JosanBand kompakt={kompakt} ");
   });
-  it("MaPlan bekommt die kompakte LN-Zeile und die kompakte Josan-Zeile", () => {
+  it("MaPlan bekommt die kompakte LN-Zeile ; die Josan-Zeile steht seit r363.8 am Seitenende, nicht mehr unter der Schichtkarte", () => {
     expect(MA).toMatch(/<MaPlan lnZeile=\{<MaGrosseWarnung[^>]*kompakt/);
-    expect(MA).toContain("josanZeile={!maDokId&&maBand(true)}");
+    expect(MA).not.toContain("josanZeile={");
+    expect(MA).toContain('{!maDokId&&<div className="jd-band-ende" data-anker="josan-band-ende">{maBand(true)}</div>}');
   });
   it("in MaPlan : Wochenwahl < Schichtkarte < LN-Zeile < Josan-Zeile < Tage", () => {
     const i = (s) => MAPLAN.indexOf(s);

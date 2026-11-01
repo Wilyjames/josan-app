@@ -334,5 +334,25 @@ export const MA_START_CSS = `
 /* r363.8 REST */ .maapp .ma-erinnerungen .autochip,.maapp .bst-zaehler{padding-right:calc(48px + var(--sp-1))}
 /* r363.8 REST */ .maapp .bst-zaehler .bz-filter{margin-left:auto}
 }
+/* ============================================================
+   r363.8 · JOSAN NIE OBEN (Wortlaut 556, Inhaber 01.11.) — die Bande
+   « Josan denkt mit » steht auf jedem Schirm (Dispo, Admin, Mitarbeiter)
+   kompakt und eingeklappt am SEITENENDE (.jd-band-ende), nach dem Inhalt.
+   Die kompakte Zeile gilt jetzt in allen Schalen (vorher nur .maapp) ;
+   unten Luft für den J-Knopf, damit er die Zeile am Ende nicht verdeckt.
+   Nur Jetons : kein Hex, kein rgba, kein !important.
+   ============================================================ */
+/* r363.8 JOSAN UNTEN */ .jd-band-ende{margin:var(--sp-5) 0 calc(56px + var(--sp-4))}
+/* r363.8 JOSAN UNTEN */ .jd-band-ende:empty{display:none}
+/* r363.8 JOSAN UNTEN */ .jd-band.jd-band-zeile{padding:0;margin:0;border:0;box-shadow:none;background:none}
+/* r363.8 JOSAN UNTEN */ .jd-zeile-knopf{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:var(--tap);margin:0;padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie);border-left:3px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--t-klein);line-height:var(--lh-eng);text-align:left;box-shadow:none;cursor:pointer}
+/* r363.8 JOSAN UNTEN */ .jd-zeile-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* r363.8 JOSAN UNTEN */ .jd-zeile-knopf .jd-marke{flex:0 0 auto;color:var(--akzent)}
+/* r363.8 JOSAN UNTEN */ .jd-zeile-knopf .jd-zeile-text{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:break-word}
+/* r363.8 JOSAN UNTEN */ .jd-zeile-knopf .warn-zeile-pfeil{flex:0 0 auto;margin-left:auto;color:var(--tx-muted)}
+/* r363.8 JOSAN UNTEN */ .jd-zeile-knopf .jd-zeile-art{flex:0 0 auto;padding:0 var(--sp-1);border:1px solid var(--linie);border-radius:var(--r-voll);font-size:var(--t-mikro);line-height:1.4;color:var(--tx-muted);white-space:nowrap}
+/* r363.8 JOSAN UNTEN */ .jd-band-zeile.jd-band-stumm .jd-zeile-knopf{border-left-color:var(--linie-stark);color:var(--tx-muted)}
+/* r363.8 JOSAN UNTEN */ .jd-band-auf>.jd-band{margin-bottom:var(--sp-2)}
+/* r363.8 JOSAN UNTEN */ .jd-einklappen{display:flex;align-items:center;justify-content:center;gap:var(--sp-1);width:100%;min-height:var(--tap);margin:0;padding:0 var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tx-muted);font:inherit;font-size:var(--t-klein);cursor:pointer}
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;
