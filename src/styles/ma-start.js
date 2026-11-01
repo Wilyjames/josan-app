@@ -38,7 +38,7 @@ import { C } from "./tokens.js";
 
 export const MA_START_CSS = `
 /* ---- r363.6 · MA-Start premium (K1-MA-PREMIUM) ---- */
-.maapp{--ma-nacht:${C.shell2};--ma-gold-hell:${C.primSoft};--ma-ein:cubic-bezier(.2,.7,.3,1)}
+.maapp{--ma-nacht:${C.shell2};--ma-gold-hell:${C.primSoft};--ma-gold-blass:${C.primPale};--ma-ein:cubic-bezier(.2,.7,.3,1)}
 
 /* ① die Heldenkarte : der nächste Einsatz */
 .maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){position:relative;overflow:hidden;
@@ -400,6 +400,7 @@ export const MA_START_CSS = `
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-main span{color:var(--ma-gold-hell)}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa:not(.tp-zeile){margin-top:var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);background:color-mix(in srgb,black 28%,transparent);border:1px solid color-mix(in srgb,var(--nacht-gold) 22%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,black 18%,transparent)}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{border:0;background:var(--nacht-gold);color:var(--auf-akzent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 60%,transparent),inset 0 -1px 0 color-mix(in srgb,black 22%,transparent)}
+/* r363.8 N1 */ .maapp .next-card.d3 :is(.next-kick,.next-main span){color:var(--ma-gold-blass)} /* R68 N1 : auf dem Amber-Verlauf der d3-Karte (#9A4E17 → C.amber) hatte --ma-gold-hell nur 3,26/3,46:1 ; blasses Gold 5,09/5,41:1 */
 /* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics{color:var(--auf-akzent)}
 /* r363.8 PREMIUM */ .maapp .ma-erinnerungen .btn-ics :is(.ma-ic,.warn-zeile-pfeil,small){color:color-mix(in srgb,var(--auf-akzent) 78%,transparent)}
 /* r363.8 PREMIUM */ .maapp .ma-blick{margin:0 0 var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-l);background:var(--flaeche);box-shadow:var(--sh-1);overflow:hidden}
@@ -435,10 +436,13 @@ export const MA_START_CSS = `
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-top{flex-wrap:nowrap;align-items:center}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-kick{font-size:var(--fs-xxs);letter-spacing:.03em;padding-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-count{font-size:var(--fs-xxs);padding:2px var(--sp-2)}
-/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{min-height:var(--tap);padding:0 var(--sp-3);font-size:var(--t-mikro)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{min-height:var(--tap);padding:0 var(--sp-2);font-size:var(--t-mikro)}
 /* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa:not(.tp-zeile){margin-top:var(--sp-2);font-size:var(--t-mikro);line-height:var(--lh-eng);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;padding-bottom:0;border-bottom:var(--sp-2) solid transparent;box-shadow:inset 0 1px 0 color-mix(in srgb,black 18%,transparent),0 1px 0 color-mix(in srgb,var(--nacht-gold) 22%,transparent)} /* R67 A4 : zwei Zeilen ; der untere Abstand als durchsichtiger Rand, damit die dritte Zeile nicht im Innenabstand durchscheint (overflow schneidet an der Innenkante) */
-/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa.tp-zeile{font-size:var(--t-klein)}
+/* r363.8 PREMIUM */ .maapp .next-card:is(.today,.d1,.d3) .next-psa.tp-zeile{font-size:var(--t-klein);gap:var(--sp-2)} /* DELTA b : Route-Knopf 8 px schmaler, Abstand 8 px : « Empfangsgebäude, Bahnsteig 1 » (216 px) passt in eine Zeile ; Höhe bleibt die des Knopfs (44 px) */
 /* r363.8 A1 */ .maapp .jd-band-ende{padding-right:calc(48px + var(--sp-3))} /* R67 A1 : auf kurzen Seiten (Anträge, 360) liegt der J-Knopf in Ruhe rechts neben dem Etikett, nicht darauf */
+/* r363.8 J-FREI */ .maapp .ma-blick-schicht{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:var(--sp-2);row-gap:0;padding-right:48px} /* DELTA a : rechts bleibt in jeder Zeile die Höhe des J-Knopfs (48 px) frei - der ruhende Knopf liegt bei keiner Bildschirmhöhe auf Ort oder Zeit */
+/* r363.8 J-FREI */ .maapp .ma-blick-schicht .ma-blick-ort{line-height:var(--lh-eng)}
+/* r363.8 J-FREI */ .maapp .ma-blick-schicht .ma-blick-zeit{grid-column:2;line-height:var(--lh-eng)} /* Zeit unter dem Ort : die Zeile bleibt 44 px hoch (Tippfläche), kein Höhenverlust */
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;

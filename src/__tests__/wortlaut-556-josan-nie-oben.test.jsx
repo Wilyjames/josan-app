@@ -149,6 +149,16 @@ describe("die Schichtkarte des MA-Plans : Rot und Gold, premium (r363.8)", () =>
     const verlauf = css.match(/\.next-card\.d1,\.next-card\.today\{background:linear-gradient\(155deg,(#[0-9A-Fa-f]{6}),(#[0-9A-Fa-f]{6})\)\}/);
     expect(verlauf).toBeTruthy();
     for (const ende of [verlauf[1], verlauf[2]]) expect(kontrast(m[1], ende)).toBeGreaterThanOrEqual(4.5);
+    // R68 N1 : die d3-Karte (Amber-Verlauf) hat ein eigenes, blasseres Schrift-Gold
+    const d3 = css.match(/\.next-card\.d3\{background:linear-gradient\(135deg,(#[0-9A-Fa-f]{6}),\$\{C\.amber\}\)\}|\.next-card\.d3\{background:linear-gradient\(135deg,(#[0-9A-Fa-f]{6}),(#[0-9A-Fa-f]{6})\)\}/);
+    expect(d3).toBeTruthy();
+    const d3Enden = [d3[1] || d3[2], d3[3] || C.amber];
+    const blass = MA_START_CSS.match(/--ma-gold-blass:(#[0-9A-Fa-f]{6})/);
+    expect(blass && blass[1]).toBe(C.primPale);
+    expect(MA_START_CSS).toContain("/* r363.8 N1 */ .maapp .next-card.d3 :is(.next-kick,.next-main span){color:var(--ma-gold-blass)}");
+    expect(MA_START_CSS.indexOf("/* r363.8 N1 */")).toBeGreaterThan(MA_START_CSS.indexOf(".next-card:is(.today,.d1,.d3) .next-main span{color:var(--ma-gold-hell)}"));
+    for (const ende of d3Enden) expect(kontrast(blass[1], ende)).toBeGreaterThanOrEqual(4.5);
+    for (const ende of d3Enden) expect(kontrast(m[1], ende)).toBeLessThan(4.5); // Gegenprobe : --ma-gold-hell fiel auf Amber durch
     // Gegenprobe : das alte Schrift-Gold fiel am hellen Ende durch
     expect(kontrast("#C9A55C", verlauf[2])).toBeLessThan(4.5);
   });
