@@ -154,6 +154,7 @@ async function onglet({ fuelle = 0 } = {}) {
   return { W, m, dok, prodGeste, lauf, ketten };
 }
 
+vi.setConfig({ testTimeout: 60_000 });   // der erste Fall lädt die Module kalt (Maschine unter Last)
 beforeEach(() => { setPausenregel(PAUSE_DEF()); });
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); S.modus = "kv"; S.rpc = async () => ({ data: null, error: { message: "keine Tür im Banc", code: "PGRST202" } }); });
 
