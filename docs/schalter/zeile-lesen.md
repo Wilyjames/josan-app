@@ -77,13 +77,32 @@ Die Browser lesen innerhalb von 5 Minuten wieder den Blob. `kv_zeilen_form` darf
 ## Schritt 2: generisch und „Blob aus“ (Stand dieses Zweigs)
 
 - **Generisch:** Der Lese-Weg gilt schon jetzt für jede KERN-Domäne, die der Client angemeldet hat (`ZEILEN_DOMAENEN`) und die am Server in `kv_zeilen_domaenen` steht. Der Schalter `lies_zeile.<d>` genügt dafür, ohne weiteren Code. Ausnahmen: Domänen mit eigener Tür (`tuer` nicht null, z. B. akten) prüft dieser Zweig nicht. Dort vor dem Einschalten die Lese-Parität fahren.
-- **Blob aus (`<d>:blob=aus`):** in diesem Zug noch offen (Frist 02:45Z, Neustart). Es gibt einen gemeinsamen harten Grund und je Domäne eigene.
-  - **Gemeinsam:** Die Tür `kv_zeilen_setzen` (v2h/v2i) baut den neuen Wert aus `app_state.value`. Den CAS je Zeile prüft sie gegen den Eintrag IM BLOB, nicht gegen `kv_zeilen`. Ein eingefrorener Blob hätte falsche Kollisionen zur Folge oder das Zurückschreiben alter Stände. Vorher braucht es eine neue Tür, die den Wert aus Zeilen + Form nimmt und bei Lücken sichtbar abbricht. Sie baut auf v2i (ZEILE-A) auf, weil beide `kv_zeilen_setzen` ersetzen. Folge-Auftrag nach dem Zug.
-  - **fuelreq:** Die zehn Write-Skew-Teile gibt es nur im Blob (20261031190300). Die Part des Mitarbeiters wird serverseitig in den Blob gemischt (`app_state_eigen_schreiben`). Die Doppelbeleg-Sperre (20261027120000) liest `belege` aus dem Blob.
-  - **tankbelegzuordnung:** Die W4-Schreibwachen (20261027035900, 20261027050000) vergleichen `OLD.value` mit `NEW.value` je Eintrag. Ein eingefrorenes OLD schriebe fremde Änderungen dem Schreiber zu.
-  - **ln:** Der Mitarbeiter liest eine Projektion aus dem Blob (r32 Feldprojektion, r35). Die Listen-Wache (ext19) vergleicht alt und neu im Blob.
-  - **chat:** `chat_faden_bilanz` (ext32) liest `chat:konv:*` serverseitig. Dazu kommt die Projektion des Mitarbeiters (c1b), und der Client listet Fäden per Präfix-Lesung direkt aus `app_state`.
-  - **fuelwk:** Ausser dem Spiegel `kraftstoff_wochen` gibt es keinen Server-Leser. Hier steht nur der gemeinsame Grund im Weg. Das ist die erste Domäne für „Blob aus“, sobald die neue Tür steht.
+- **Blob aus (`<d>:blob=aus`):** gebaut auf Zweig `feat/r3638-zeile-c` (Migration `20261101570100`, Bank `src/__tests__/zeile-c/blob-aus-pglite.test.js`). Der Zweig setzt auf ZEILE-A (KERN v2i) auf.
+
+### Blob aus je Domäne: zuerst Staging, eine Domäne nach der anderen
+
+Reihenfolge: `schreib_zeile` → Parität → `lies_zeile` → Beobachtung → `blob=aus`.
+
+```sql
+-- 1.–4. wie oben (schreib_zeile, Parität 0, lies_zeile + Form, Lese-Parität 0, Workflow-Probe, 24 h beobachten)
+-- 5. Schalter und Wache :
+update public.app_config set value = value || '{"<d>:blob": "aus"}'::jsonb where key = 'read_from';
+select public.kv_blob_aus_setzen('<d>');   -- {ok:true} oder {ok:false, grund: schalter | hindernis | paritaet}
+```
+
+- **Wirkung:** Erst die Marke (`kv_blob_aus`) macht „Blob aus“ wirksam, der Schalter in der Karte allein nicht. Die Tür baut den Stand aus Zeilen + Form, und der CAS je Zeile läuft gegen die Zeilen. `app_state.value` bleibt **eingefroren** als Sicherung. Version und Uhr laufen weiter, also funktionieren CAS, Echtzeit und Kopf-Prüfung. Eine Schreibung des ganzen Werts an der Tür vorbei zieht ihre Zeilen nach, der Blob bleibt trotzdem eingefroren.
+- **Lücke:** Fehlt eine Zeile, liefert die Tür `quelle: "fehler"`. Der Browser meldet einen Lesefehler (`ZEILE_FEHLT`) und zeigt den letzten bekannten Stand, nicht frisch. Eine Schreibung endet dann mit 55000, und nichts wird geschrieben. Den eingefrorenen Blob liest der Browser nie.
+- **Solange die Marke steht,** sind `schreib_zeile_an` und `lies_zeile_an` am Server wahr. Den Kartenwert `<d>:blob = "aus"` stehen lassen, sonst fällt der Browser bei einem Tür-Ausfall auf den Blob zurück.
+- **Zurück (kein Deploy):** `select public.kv_blob_aus_zurueck('<d>');` stellt zuerst alle Blobs aus den Zeilen her. Bei einer Lücke geht nichts zurück, und die Marke bleibt. Danach `update public.app_config set value = value - '<d>:blob' where key = 'read_from';`.
+
+| Domäne | Blob aus | Grund |
+|---|---|---|
+| `fuelwk` | **ja** (Bank grün) | Es gibt keinen Server-Leser ausser dem Spiegel `kraftstoff_wochen`. Der Spiegel bleibt als Sicherung eingefroren. |
+| `fuelreq` | nein (Wache: Hindernis) | Die Write-Skew-Teile gibt es nur im Blob (20261031190300). Die MA-Part wird serverseitig in den Blob gemischt. Die Doppelbeleg-Sperre (20261027120000) liest den Blob. |
+| `tankbelegzuordnung` | nein (Wache: Hindernis) | Die W4-Schreibwachen vergleichen OLD/NEW.value je Eintrag (20261027035900, 20261027050000). Ein eingefrorenes OLD schriebe fremde Änderungen dem Schreiber zu. |
+| `ln` | nein (Wache: Hindernis) | Der Mitarbeiter liest eine Projektion aus dem Blob (r32, r35). Die Listen-Wache (ext19) vergleicht alt und neu im Blob. |
+| `chat` | nein (Wache: Hindernis) | `chat_faden_bilanz` (ext32) liest `chat:konv:*` serverseitig. Dazu kommt die MA-Projektion (c1b), und der Client liest Fäden per Präfix aus `app_state`. |
+| übrige KERN-Domänen | prüft die Wache | Gesperrt sind: eigene Tür, Teilsicht (`app_state_hat_eigen`) und CAS je Eintrag (`kv_eintrag_spec`). Benannte Server-Leser trägt `kv_blob_aus_hindernis` ein. Ohne Hindernis und mit Parität 0 lässt sich die Domäne umlegen. |
 
 ## Messung (PGlite, Bank „Messung“, 40 Lesungen je Domäne)
 
