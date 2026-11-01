@@ -331,11 +331,15 @@ export function konditionHistorie(liste, schluessel, datum) {
  *  n'appartient pas à cette mission. On ajoute la question ici, à la porte
  *  qui en a besoin : le jour reconstruit doit se relire identique. */
 export function istEchterTag(iso) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(clean(iso));
-  if (!m) return false;
-  const d = new Date(+m[1], +m[2] - 1, +m[3]);
-  return isoDay(d) === m[0];
+  const roh = clean(iso);
+  const alt = ECHTE_TAGE.get(roh);   // r3638 TEMPO-MAT (konditionen.js:291, 2,2 s im Deploy-Profil) : eine reine Funktion der Zeichenkette, gemerkt
+  if (alt !== undefined) return alt;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(roh);
+  const echt = !!m && isoDay(new Date(+m[1], +m[2] - 1, +m[3])) === m[0];
+  if (typeof roh === "string" && roh.length <= 32) { if (ECHTE_TAGE.size >= 5000) ECHTE_TAGE.clear(); ECHTE_TAGE.set(roh, echt); }
+  return echt;
 }
+const ECHTE_TAGE = new Map();
 
 /** La veille d'un jour ISO, en heure LOCALE. Une frontière d'argent ne se
  *  franchit pas à cause d'un fuseau (même précaution que `regelStichtag`). */

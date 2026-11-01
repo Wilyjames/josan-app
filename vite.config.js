@@ -15,6 +15,7 @@ const ZEITBAENKE = [
   'src/__tests__/ext17/dokumente-koepfe-ein-parse-pglite.test.js',
   'src/__tests__/w4/r332-spiegel-inkrementell-pglite.test.js',
   'src/__tests__/ext03/dokumente-wache-kosten-pglite.test.js',
+  'src/__tests__/r3638/tempo-mat-*.test.{js,jsx}',   // r3638 TEMPO-MAT : CPU-Zeit-Bänke Material/Konditionen
 ]
 const AUSSCHLUSS = [
       '**/node_modules/**', '**/dist/**', '**/cypress/**',
