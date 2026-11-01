@@ -126,6 +126,9 @@ describe("die Schichtkarte des MA-Plans : Rot und Gold, premium (r363.8)", () =>
     expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3)::before{left:var(--sp-4);right:var(--sp-4);background:var(--nacht-gold);opacity:.8}");
     expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3) .next-kick{color:var(--nacht-gold);");
     expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3) .next-main span{color:var(--nacht-gold)}");
+    // keine spezifischere Elfenbein-Regel überdeckt Kick und Uhrzeit (im Foto gemessen : vorher weiß statt Gold)
+    expect(z).not.toMatch(/:is\([^)]*(\.next-kick|\.next-main span)[^)]*\)\{color:var\(--nacht-elfenbein\)/);
+    expect(z).toContain(".maapp .next-card:is(.today,.d1,.d3) :is(.next-main b,.next-psa,.next-psa.tp-zeile){color:var(--nacht-elfenbein)}");
     expect(z).toMatch(/:is\(\.today,\.d1,\.d3\) \.next-count\{[^}]*background:var\(--nacht-gold\);color:var\(--auf-akzent\)/);
     expect(z).toMatch(/:is\(\.today,\.d1,\.d3\) \.tp-link\{[^}]*background:var\(--nacht-gold\)/);
     expect(z).toMatch(/:is\(\.today,\.d1,\.d3\) \.next-main b\{color:var\(--nacht-elfenbein\)/);

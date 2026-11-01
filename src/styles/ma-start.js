@@ -368,7 +368,7 @@ export const MA_START_CSS = `
 /* r363.8 ROT */ .maapp .next-card:not(.today,.d1,.d3){background:var(--ma-nacht)}
 /* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3){border-color:transparent;box-shadow:var(--sh-2)}
 /* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3)::before{left:var(--sp-4);right:var(--sp-4);background:var(--nacht-gold);opacity:.8}
-/* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3) :is(.next-kick,.next-main b,.next-main span,.next-psa,.next-psa.tp-zeile,.next-count){color:var(--nacht-elfenbein)}
+/* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3) :is(.next-main b,.next-psa,.next-psa.tp-zeile){color:var(--nacht-elfenbein)}
 /* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3) .next-count{border-color:color-mix(in srgb,var(--nacht-elfenbein) 45%,transparent)}
 /* r363.8 ROT */ .maapp .next-card.today .next-kick::before{background:var(--nacht-elfenbein);box-shadow:0 0 0 3px color-mix(in srgb,var(--nacht-elfenbein) 25%,transparent)}
 /* r363.8 ROT */ .maapp .next-card:is(.today,.d1,.d3) .tp-link{color:var(--nacht-elfenbein);border-color:var(--nacht-elfenbein)}
