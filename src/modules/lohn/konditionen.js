@@ -254,6 +254,48 @@ export function konditionAm(liste, schluessel, datum) {
   return beste;
 }
 
+// ============================================================
+//  r3638 · 01.11.2026 — K1-BAU-TEMPO-MAT : EINE LISTE, EINMAL GELESEN.
+//
+//  Deploy-Profil (Staging, master/Stammdaten, CPU×4) : konditionen.js:291
+//  (`istEchterTag`) 2,2 s und :176 (`normKondition`) 0,7 s. Ursache : `sdAm`
+//  (über `setLohnSdAm` je Stammdaten-Stand und Tag) und `satzAm` riefen
+//  `konditionSerien` und dann JE SERIE `konditionAm` — und jede dieser Lesungen
+//  normalisierte die GANZE Liste neu (S Serien × n Versionen, quadratisch).
+//  Die « Sicht » normalisiert einmal und gruppiert nach Schlüssel ; die
+//  Antworten sind dieselben (gleiche Reihenfolge, gleiche Gleichstand-Regel :
+//  bei gleichem `gueltigAb` gewinnt die erste Version der Liste). Kein Puffer
+//  über den Aufruf hinaus : der Funktionskatalog (`funktionsCode`) kann sich
+//  zwischen zwei Aufrufen ändern.
+// ============================================================
+function konditionenSicht(liste) {
+  const gruppen = new Map();
+  for (const k of konditionenNorm(liste)) {
+    const s = konditionSchluessel(k);
+    if (!s) continue;
+    let g = gruppen.get(s);
+    if (!g) { g = []; gruppen.set(s, g); }
+    g.push(k);
+  }
+  return gruppen;
+}
+/** = `konditionAm(liste, schluessel, datum)`, mit `tag = konditionTag(datum)`. */
+function amInSicht(gruppen, schluessel, tag) {
+  if (!tag || !clean(schluessel)) return null;
+  let beste = null;
+  for (const k of gruppen.get(schluessel) || []) {
+    if (k.gueltigAb > tag) continue;
+    if (!beste || k.gueltigAb > beste.gueltigAb) beste = k;
+  }
+  return beste;
+}
+/** = `konditionSerien(liste)`. */
+function serienInSicht(gruppen) {
+  const out = [];
+  for (const [s, g] of gruppen) { const k = g[0]; out.push({ schluessel: s, mitarbeiterId: k.mitarbeiterId, art: k.art, funktion: k.schluessel }); }
+  return out.sort((a, b) => a.schluessel.localeCompare(b.schluessel, "de"));
+}
+
 /** L'HISTOIRE D'UNE SÉRIE, du plus ancien au plus récent, chaque version
  *  sachant dire jusqu'à quand elle a valu.
  *  `bis` est le jour de la veille de la suivante, ou `null` (« encore »).
@@ -289,11 +331,15 @@ export function konditionHistorie(liste, schluessel, datum) {
  *  n'appartient pas à cette mission. On ajoute la question ici, à la porte
  *  qui en a besoin : le jour reconstruit doit se relire identique. */
 export function istEchterTag(iso) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(clean(iso));
-  if (!m) return false;
-  const d = new Date(+m[1], +m[2] - 1, +m[3]);
-  return isoDay(d) === m[0];
+  const roh = clean(iso);
+  const alt = ECHTE_TAGE.get(roh);   // r3638 TEMPO-MAT (konditionen.js:291, 2,2 s im Deploy-Profil) : eine reine Funktion der Zeichenkette, gemerkt
+  if (alt !== undefined) return alt;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(roh);
+  const echt = !!m && isoDay(new Date(+m[1], +m[2] - 1, +m[3])) === m[0];
+  if (typeof roh === "string" && roh.length <= 32) { if (ECHTE_TAGE.size >= 5000) ECHTE_TAGE.clear(); ECHTE_TAGE.set(roh, echt); }
+  return echt;
 }
+const ECHTE_TAGE = new Map();
 
 /** La veille d'un jour ISO, en heure LOCALE. Une frontière d'argent ne se
  *  franchit pas à cause d'un fuseau (même précaution que `regelStichtag`). */
@@ -336,9 +382,10 @@ export function konditionSerien(liste) {
  *
  *  Ce n'est pas un `x || {}` : `sd.loehne` absent rend `sd.loehne` absent, et
  *  `rateFor` répond alors ce qu'il répondait déjà (0, « pas de fiche »). */
-export function loehneAm(sd, konditionen, datum) {
+export function loehneAm(sd, konditionen, datum) { return loehneInSicht(sd, konditionenSicht(konditionen), datum); }   // r3638 TEMPO-MAT : einmal normalisiert
+function loehneInSicht(sd, gruppen, datum) {
   const basis = sd && sd.loehne;
-  const serien = konditionSerien(konditionen);
+  const serien = serienInSicht(gruppen);
   if (!serien.length) return basis;
   const tag = konditionTag(datum);
   if (!tag) return basis;
@@ -346,7 +393,7 @@ export function loehneAm(sd, konditionen, datum) {
   for (const serie of serien) {
     // Le supplément de tous ne vit pas dans `loehne` : `funktionsZusaetzeAm`.
     if (OHNE_MITARBEITER[serie.art]) continue;
-    const k = konditionAm(konditionen, serie.schluessel, datum);
+    const k = amInSicht(gruppen, serie.schluessel, tag);
     if (!k) continue;
     if (!kopie) kopie = { ...(basis || {}) };
     const zeile = { ...(kopie[k.mitarbeiterId] || {}) };
@@ -365,14 +412,16 @@ export function loehneAm(sd, konditionen, datum) {
  *  sinon une COPIE où seuls les codes versionnés sont remplacés. Absent reste
  *  absent tant que rien ne s'applique : aucun garde-fou ne fabrique une table
  *  que personne n'a posée. */
-export function funktionsZusaetzeAm(sd, konditionen, datum) {
+export function funktionsZusaetzeAm(sd, konditionen, datum) { return zusaetzeInSicht(sd, konditionenSicht(konditionen), datum); }   // r3638 TEMPO-MAT : einmal normalisiert
+function zusaetzeInSicht(sd, gruppen, datum) {
   const basis = sd && sd.funktionsZusaetze;
-  const serien = konditionSerien(konditionen).filter((s) => OHNE_MITARBEITER[s.art]);
+  const serien = serienInSicht(gruppen).filter((s) => OHNE_MITARBEITER[s.art]);
   if (!serien.length) return basis;
-  if (!konditionTag(datum)) return basis;
+  const tag = konditionTag(datum);
+  if (!tag) return basis;
   let kopie = null;
   for (const serie of serien) {
-    const k = konditionAm(konditionen, serie.schluessel, datum);
+    const k = amInSicht(gruppen, serie.schluessel, tag);
     if (!k) continue;
     if (!kopie) kopie = { ...(basis || {}) };
     kopie[k.schluessel] = k.wert;
@@ -385,10 +434,11 @@ export function funktionsZusaetzeAm(sd, konditionen, datum) {
  *  `berechneLohnMonat`, `nachweisMonat` et aux portes d'export pour qu'un
  *  mois se recalcule AVEC SON PROPRE BARÈME. Depuis la décision 46, le
  *  barème du jour comprend aussi le supplément global des codes. */
-export function sdAm(sd, konditionen, datum) {
+export function sdAm(sd, konditionen, datum) { return sd ? sdInSicht(sd, konditionenSicht(konditionen), datum) : sd; }   // r3638 TEMPO-MAT : eine Sicht für beide
+function sdInSicht(sd, gruppen, datum) {
   if (!sd) return sd;
-  const neuL = loehneAm(sd, konditionen, datum);
-  const neuZ = funktionsZusaetzeAm(sd, konditionen, datum);
+  const neuL = loehneInSicht(sd, gruppen, datum);
+  const neuZ = zusaetzeInSicht(sd, gruppen, datum);
   const anders = {};
   if (neuL !== sd.loehne) anders.loehne = neuL;
   if (neuZ !== sd.funktionsZusaetze) anders.funktionsZusaetze = neuZ;
@@ -509,15 +559,16 @@ export function konditionGeschlossenerMonat(liste, kondition, geschlossene) {
  *  barème nu) | "kein_satz" (aucune fiche ne porte ce taux — l'état, pas un
  *  zéro muet). */
 export function satzAm(sd, konditionen, maId, fn, datum) {
-  const sdTag = sdAm(sd, konditionen, datum);
+  const gruppen = konditionenSicht(konditionen); const tag = konditionTag(datum);   // r3638 TEMPO-MAT : einmal normalisiert, für sdAm und die vier Lesungen
+  const sdTag = sdInSicht(sd, gruppen, datum);
   const h = satzHerkunft(sdTag || {}, maId, fn);
-  const vFest = konditionAm(konditionen, konditionSchluessel({ mitarbeiterId: maId, art: "fest", schluessel: fn }), datum);
-  const vGrund = konditionAm(konditionen, konditionSchluessel({ mitarbeiterId: maId, art: "grundlohn" }), datum);
-  const vZusatz = konditionAm(konditionen, konditionSchluessel({ mitarbeiterId: maId, art: "zusatz", schluessel: fn }), datum);
+  const vFest = amInSicht(gruppen, konditionSchluessel({ mitarbeiterId: maId, art: "fest", schluessel: fn }), tag);
+  const vGrund = amInSicht(gruppen, konditionSchluessel({ mitarbeiterId: maId, art: "grundlohn" }), tag);
+  const vZusatz = amInSicht(gruppen, konditionSchluessel({ mitarbeiterId: maId, art: "zusatz", schluessel: fn }), tag);
   // Décision 46 : le supplément de tous a sa version datée, et elle ne compte
   // QUE si c'est bien lui qui a donné le Zusatz (`zusatzQuelle: "global"`).
   const vGlobal = h.zusatzQuelle === "global"
-    ? konditionAm(konditionen, konditionSchluessel({ art: "zusatz_global", schluessel: fn }), datum)
+    ? amInSicht(gruppen, konditionSchluessel({ art: "zusatz_global", schluessel: fn }), tag)
     : null;
   const version = h.art === "fest" ? vFest : (vGrund || vZusatz || vGlobal);
   return {
