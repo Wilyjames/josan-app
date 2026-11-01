@@ -317,3 +317,29 @@ export function schreibZeile(domain) {
   ladeKonfig();
   return !!konfig && konfig["schreib_zeile." + domain] === "ein";
 }
+
+/** K1-BAU-ZEILE-B (01.11.2026) — LESEN AUS DEN ZEILEN : `read_from["lies_zeile.<d>"] = "ein"`,
+ *  nur zusammen mit `schreib_zeile.<d>` = "ein" (ohne Schreiben je Zeile folgen die
+ *  Zeilen dem KV nicht). Absent, oder jeder andere Wert : AUS (der heutige Weg).
+ *  Der Server liest dieselbe Bedingung (`lies_zeile_an`, 20261101570000).
+ *  Retour : retirer la valeur (le cache se relit toutes les 5 minutes). */
+export function liesZeile(domain) {
+  ladeKonfig();
+  return !!konfig && konfig["lies_zeile." + domain] === "ein" && konfig["schreib_zeile." + domain] === "ein";
+}
+
+/** K1-BAU-ZEILE-B (01.11.2026, Befund Deploy, Prod nur lesend) — DIE ALTE WEICHE
+ *  `read_from[chat|kraftstoff|ln] = "tables"` liest die ALTEN relationalen Tabellen
+ *  (nachrichten/konversationen, kraftstoff_anfragen/tankbelege/kraftstoff_transaktionen,
+ *  leistungsnachweise) — in Prod leer, kein Spiegel schreibt sie : Umschalten =
+ *  leere Bildschirme (Falle wie 24.07). Veraltet, NICHT gelöscht : `backendFuer`
+ *  bleibt unverändert ; System-Health sperrt den Knopf « Tables » für diese drei.
+ *  Der Weg aus den Zeilen ist `lies_zeile.<d>` (oben). */
+export const TABLES_WEICHE_VERALTET = Object.freeze({
+  chat: "nachrichten, konversationen",
+  kraftstoff: "kraftstoff_anfragen, tankbelege, kraftstoff_transaktionen",
+  ln: "leistungsnachweise",
+});
+export function tablesWeicheVeraltet(domain) {
+  return Object.prototype.hasOwnProperty.call(TABLES_WEICHE_VERALTET, domain);
+}
