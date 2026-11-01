@@ -2494,6 +2494,49 @@ export function positionsTraeger(bewegungen, { artikelId, baustelle, menge } = {
 export const MAT_VORSCHLAG_TYP = ["rueckgabe_faellig", "nachbestellen", "ausgeben_geplant"];
 const VOR_RANG = { hoch: 0, mittel: 1, niedrig: 2 };
 
+/** r3638 · K1-BAU-MATUX — DIE FALTUNG DES PLANS, EINMAL GESCHRIEBEN.
+ *  Was der Plan je (Artikel × Baustelle) vorsieht : Vorhaltung = der größte
+ *  Tag (dieselben Stücke bleiben), « taeglich » = die Summe der Tage ; die
+ *  Einheiten des Plans reisen mit. Ein storniertes/gelöschtes/Ausfall-Datum
+ *  und eine Zeile « im Lager » zählen nicht (Bloc 23). Gelesen vom Radar
+ *  (`ausgeben_geplant`, unten) und von der Plan-Liste seiner Karte
+ *  (radarPlan.js) — eine Regel, zwei Leser.
+ *  @returns {{ [k: string]: { name, artikelId, baustelle, menge, jeTag, einheiten: Set, taeglich } }} */
+export function planBedarfJeArtikelBaustelle(weeks = [], inventar = []) {
+  const geplant = {};
+  for (const v of materialVerlauf(weeks)) {
+    if (!v.name || !v.baustelle || v.status === "im Lager") continue;
+    // Bloc 23 : une Schicht storniert/gelöscht/Ausfall n'a AUCUN besoin
+    // actif — le radar ne propose jamais de sortir du matériel pour une
+    // prestation qui ne s'exécute pas réellement.
+    const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
+    if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue;
+    const k = `${(artikelFuerName(v.name, inventar, v.artikelId) || { id: "n:" + normName(v.name) }).id}|${normName(v.baustelle)}`;
+    if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), taeglich: false };
+    const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
+    geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
+    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
+    //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
+    //  une ligne marquee « taeglich » fait compter la semaine PAR JOUR (la
+    //  somme) ; sans la marque, c'est le sejour (Vorhaltung, le plus gros
+    //  jour). Meme hierarchie que planBedarf : la ligne parle, le concept
+    //  n'est que le silence.
+    if (v.regel === "taeglich") geplant[k].taeglich = true;
+    geplant[k].menge = geplant[k].taeglich
+      ? Object.values(geplant[k].jeTag).reduce((s, w2) => s + w2, 0)
+      : Math.max(...Object.values(geplant[k].jeTag));
+    //  16.10.2026 · ORDRE DE WILFRID — « les mêmes Einheiten doivent être
+    //  dans le Lager : 60 Meter ATWS au plan s'abgleicht avec 60 + Meter ».
+    //  L'unité du plan voyage avec la demande ; elle se comparera à celle de
+    //  l'article, et un désaccord SE DIT au lieu de comparer deux nombres
+    //  qui ne parlent pas de la même chose (doctrine de planBedarf : les
+    //  unités ne se mélangent pas).
+    const e1 = clean(v.einheit);
+    if (e1) geplant[k].einheiten.add(normEinheit(e1));
+  }
+  return geplant;
+}
+
 export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], { now = new Date(), entscheidungen = {}, rueckgaben = [] } = {}) {
   const vor = [];
   const push = (v) => { if (!entscheidungen[v.key]) vor.push(v); };
@@ -2600,37 +2643,7 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
   //  on plie désormais PAR JOUR (deux Kästen du même chantier le même jour
   //  s'additionnent — deux équipes, deux lots), puis le besoin de la
   //  Baustelle est le plus gros jour.
-  const geplant = {};
-  for (const v of materialVerlauf(weeks)) {
-    if (!v.name || !v.baustelle || v.status === "im Lager") continue;
-    // Bloc 23 : une Schicht storniert/gelöscht/Ausfall n'a AUCUN besoin
-    // actif — le radar ne propose jamais de sortir du matériel pour une
-    // prestation qui ne s'exécute pas réellement.
-    const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
-    if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue;
-    const k = `${(artikelFuerName(v.name, inventar, v.artikelId) || { id: "n:" + normName(v.name) }).id}|${normName(v.baustelle)}`;
-    if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, jeTag: {}, einheiten: new Set(), taeglich: false };
-    const tag = v.dateIso || `${v.wi || 0}|${v.d != null ? v.d : v.tag || "?"}`;
-    geplant[k].jeTag[tag] = (geplant[k].jeTag[tag] || 0) + (mengeZahl(v.menge) || 0);
-    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
-    //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
-    //  une ligne marquee « taeglich » fait compter la semaine PAR JOUR (la
-    //  somme) ; sans la marque, c'est le sejour (Vorhaltung, le plus gros
-    //  jour). Meme hierarchie que planBedarf : la ligne parle, le concept
-    //  n'est que le silence.
-    if (v.regel === "taeglich") geplant[k].taeglich = true;
-    geplant[k].menge = geplant[k].taeglich
-      ? Object.values(geplant[k].jeTag).reduce((s, w2) => s + w2, 0)
-      : Math.max(...Object.values(geplant[k].jeTag));
-    //  16.10.2026 · ORDRE DE WILFRID — « les mêmes Einheiten doivent être
-    //  dans le Lager : 60 Meter ATWS au plan s'abgleicht avec 60 + Meter ».
-    //  L'unité du plan voyage avec la demande ; elle se comparera à celle de
-    //  l'article, et un désaccord SE DIT au lieu de comparer deux nombres
-    //  qui ne parlent pas de la même chose (doctrine de planBedarf : les
-    //  unités ne se mélangent pas).
-    const e1 = clean(v.einheit);
-    if (e1) geplant[k].einheiten.add(normEinheit(e1));
-  }
+  const geplant = planBedarfJeArtikelBaustelle(weeks, inventar);   // r3638 K1-BAU-MATUX : dieselbe Faltung liest die Plan-Liste der Karte (radarPlan.js)
   for (const g of Object.values(geplant)) {
     if (!(g.menge > 0)) continue;
     const art = artikelFuerName(g.name, inventar, g.artikelId);

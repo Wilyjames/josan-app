@@ -18,7 +18,7 @@ import { C } from "./tokens.js";
 import { WOCHENPLAN_CSS } from "./wochenplan.js";   // r363.6 : der Wochenplan am Telefon und am Rechner (eigene Datei)
 
 import { STARTSEITE_CSS } from "./startseite.js";   // r363.8 : die Startseite warm (eigene Datei, K1-BAU-START)
-import { MA_START_CSS } from "./ma-start.js"; export const QUALITAET_CSS = MA_START_CSS + `
+import { MA_START_CSS } from "./ma-start.js"; import { MATERIAL_UX_CSS } from "./material-ux.js"; export const QUALITAET_CSS = MA_START_CSS + MATERIAL_UX_CSS + `
 /* Q1 · DIE KLEBENDE ERSTE SPALTE TRÄGT DEN GRUND IHRER UMGEBUNG.
    .table-scroll .tbl td.b:first-child bekam fest #fff : auf dem Seitengrund
    (Unterkunft › Woche, Baustellen-Adressen, Bedarf aus dem Plan) stand eine
