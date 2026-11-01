@@ -87,24 +87,36 @@ export function planStaendeDesDokuments(weeks, dok) {
  *  Quand la fassung ne se calcule pas (Kunde aux Istzeiten, période absente
  *  du plan), rien n'est bloqué sur une inconnue — la règle de ce fichier.
  *  Sans `stammdaten` (appel à deux arguments), la fassung ne se calcule pas :
- *  la date seule tranche, comme avant (repli des anciens appelants). */
-export function fassungUeberholt(dok, weeks, stammdaten = undefined) {
+ *  la date seule tranche, comme avant (repli des anciens appelants).
+ *
+ *  R3638 · 01.11.2026 — LA DATE DU PLAN DANS LE FUTUR. Staging, LN VT2609-B01 :
+ *  un plan daté du 26.11.2026 (horloge d'appareil en avance) refusait TOUTE
+ *  version tirée ensuite, même après « Auf den letzten Stand bringen ». Une
+ *  date du plan postérieure à `jetzt` + 5 min compte comme inconnue
+ *  (`lnwStand.js#standInDerZukunft`) : elle ne bloque pas ; un plan VRAIMENT
+ *  changé après la version (date passée) bloque comme avant. `jetzt` : pas de
+ *  référence d'heure serveur dans le client (cherchée : aucune), donc l'heure
+ *  de l'appareil qui juge, passée en option ; ce fichier n'écrit toujours rien. */
+export function fassungUeberholt(dok, weeks, stammdaten = undefined, { jetzt = Date.now() } = {}) {
   if (!dok || !istLnwVorlageId(dok.vorlage)) return null;
   const planStaende = planStaendeDesDokuments(weeks, dok);
   if (!planStaende) return null;
   const periode = dok.zeitraum || null;
-  const r = dokumentLetzterStand({ dokument: dok, planStaende, periode });
-  if (!r || !r.stand || r.stand.veraltet !== true) return null;
+  const r = dokumentLetzterStand({ dokument: dok, planStaende, periode, jetzt });
+  // R3638 : des dates futures (heure inconnue) ne bloquent pas par la date ; avec les Stammdaten,
+  // le contenu tranche (fassungInhalt.js), sans elles rien n'est bloqué sur une inconnue.
+  const zukunft = !!(r && r.stand && r.stand.plan && r.stand.plan.zukunft > 0);
+  if (!r || !r.stand || (r.stand.veraltet !== true && !zukunft)) return null;
   const nein = refus("fassung_vom_plan_ueberholt", {
-    version: dok.version || null, planAm: r.stand.am || null, planVon: r.stand.von || null,
+    version: dok.version || null, planAm: (r.stand.veraltet === true && r.stand.am) || null, planVon: (r.stand.veraltet === true && r.stand.von) || null,
   });
-  if (stammdaten === undefined) return nein;
+  if (stammdaten === undefined) return r.stand.veraltet === true ? nein : null;
   const g = gruppeDesDokuments(weeks, dok);
   const fassung = g ? lnwPlanFassung({ weeks, stammdaten }, g) : null;
   const v = fassung && periode
     ? fassung.vorbereitungen.find((x) => x && x.periode && x.periode.von === periode.von && x.periode.bis === periode.bis)
     : null;
   if (!v) return null;
-  const urteil = fassungInhaltlichVeraltet({ dokument: dok, entwurf: v.entwurf, zeilen: v.zeilen || [], planStaende, periode, ohneSpalten: ["personalnr"] });
+  const urteil = fassungInhaltlichVeraltet({ dokument: dok, entwurf: v.entwurf, zeilen: v.zeilen || [], planStaende, periode, ohneSpalten: ["personalnr"], jetzt });
   return urteil.veraltet === true ? nein : null;
 }

@@ -94,6 +94,28 @@ const spaeter = (a, b) => {
   const v = amVergleich(a, b);
   return v != null && v > 0;
 };
+
+// ============================================================
+//  R3638 · 01.11.2026 — UNE DATE DU PLAN DANS LE FUTUR NE PROUVE RIEN.
+//  Mesuré sur Staging (LN VT2609-B01, KW43) : « geändert am 26.11.2026 06:02 »,
+//  25 jours devant l'heure réelle (l'horloge de l'appareil d'un planificateur).
+//  Comparée telle quelle, elle était plus récente que TOUTE version tirée
+//  ensuite : chaque signature se refusait, même juste après « Auf den letzten
+//  Stand bringen ». Une date postérieure à `jetzt` (+ tolérance) ne dit donc ni
+//  « plus ancien » ni « plus récent » : elle compte comme une Schicht sans date
+//  (la règle déjà écrite plus haut : on ne bloque pas sur une inconnue). Les
+//  données ne sont pas touchées ; seule la lecture la tient pour inconnue.
+//  `jetzt` vient de l'appelant (ce fichier ne lit aucune horloge) ; absent, la
+//  comparaison reste celle d'avant.
+// ============================================================
+export const PLAN_ZUKUNFT_TOLERANZ_MS = 5 * 60_000;
+const alsMs = (x) => (x instanceof Date ? x.getTime() : typeof x === "number" ? x : (typeof x === "string" && x.trim() ? Date.parse(x) : NaN));
+/** La date `am` est-elle postérieure à `jetzt` + la tolérance ? `false` sans `jetzt`. */
+export function standInDerZukunft(am, jetzt, toleranzMs = PLAN_ZUKUNFT_TOLERANZ_MS) {
+  const j = alsMs(jetzt);
+  const a = amNormalisieren(am) ? Date.parse(am) : NaN;
+  return Number.isFinite(j) && Number.isFinite(a) && a > j + toleranzMs;
+}
 const neuester = (liste) => liste.reduce((best, x) => (!best || spaeter(x.am, best.am) ? x : best), null);
 
 /**
@@ -102,7 +124,7 @@ const neuester = (liste) => liste.reduce((best, x) => (!best || spaeter(x.am, be
  *  (même vide : vider une Schicht est un changement du plan).
  *  Rend `{ bekannt, am, von, datum, sid, undatiert, proTag }`.
  */
-export function planStand(planStaende, periode = null) {
+export function planStand(planStaende, periode = null, { jetzt = null } = {}) {
   const von = txt(periode && periode.von);
   const bis = txt(periode && periode.bis);
   const drin = (Array.isArray(planStaende) ? planStaende : []).filter((p) => {
@@ -112,8 +134,10 @@ export function planStand(planStaende, periode = null) {
   const proTag = {};
   const datiert = [];
   let undatiert = 0;
+  let zukunft = 0;
   for (const p of drin) {
     const st = standNormalisieren(p.stand);
+    if (st && standInDerZukunft(st.am, jetzt)) { zukunft += 1; if (p.inhalt) undatiert += 1; continue; }
     if (!st) { if (p.inhalt) undatiert += 1; continue; }
     const e = { am: st.am, von: st.von, datum: txt(p.datum), sid: txt(p.sid) || null };
     datiert.push(e);
@@ -121,8 +145,8 @@ export function planStand(planStaende, periode = null) {
   }
   const n = neuester(datiert);
   return n
-    ? { bekannt: true, am: n.am, von: n.von, datum: n.datum, sid: n.sid, undatiert, proTag }
-    : { bekannt: false, am: null, von: null, datum: null, sid: null, undatiert, proTag };
+    ? { bekannt: true, am: n.am, von: n.von, datum: n.datum, sid: n.sid, undatiert, zukunft, proTag }
+    : { bekannt: false, am: null, von: null, datum: null, sid: null, undatiert, zukunft, proTag };
 }
 
 /** Toutes les cases corrigées à la main d'un document, avec leur date.
@@ -171,8 +195,8 @@ export function korrekturStand(dokument) {
  *  sa dernière correction ; `false` quand non ; `null` quand on ne sait pas
  *  (le plan ne porte pas encore de date, ou rien n'est déposé).
  */
-export function letzterStand({ planStaende = [], periode = null, dokument = null } = {}) {
-  const plan = planStand(planStaende, periode);
+export function letzterStand({ planStaende = [], periode = null, dokument = null, jetzt = null } = {}) {
+  const plan = planStand(planStaende, periode, { jetzt });
   const korrektur = korrekturStand(dokument);
   const vAm = dokument ? amNormalisieren(dokument.erstelltAm) : null;
   const vorbereitung = dokument
@@ -234,7 +258,7 @@ const istBlatt = (t) => /^blatt\d+$/.test(t);
  *  Rend `{ felder, tabellen, zuErgaenzen, behalten, ueberholt, ohneZeile,
  *  ohneDatum }`, les quatre listes en `{ art, tabelle, zeile, feld, am }`.
  */
-export function letzterStandInhalt({ entwurf, zeilen = [], dokument = null, planStaende = [], schluessel = null, tagVon: tagVonRoh = null } = {}) {
+export function letzterStandInhalt({ entwurf, zeilen = [], dokument = null, planStaende = [], schluessel = null, tagVon: tagVonRoh = null, jetzt = null } = {}) {
   const e = entwurf && typeof entwurf === "object" ? entwurf : {};
   const felder = { ...(e.felder || {}) };
   const tabellen = {};
@@ -250,7 +274,7 @@ export function letzterStandInhalt({ entwurf, zeilen = [], dokument = null, plan
     return { felder, tabellen, zuErgaenzen, behalten, ueberholt, ohneZeile, ohneDatum };
   }
 
-  const plan = planStand(planStaende, e.zeitraum || null);
+  const plan = planStand(planStaende, e.zeitraum || null, { jetzt });
   // Wortlaut 452 : la même règle pour les trois documents. Par défaut, celle
   // du Leistungsnachweis (feuilles `blatt<n>`, ligne = jour imprimé + nom) ;
   // la Checkliste et la Kontrolle passent leur propre clé de ligne et leur
@@ -387,10 +411,10 @@ export const STAND_AKTION = Object.freeze({
 
 export function dokumentLetzterStand({
   entwurf = null, dokument = null, planStaende = [], periode = null,
-  zeilen = [], schluessel = null, tagVon = null,
+  zeilen = [], schluessel = null, tagVon = null, jetzt = null,
 } = {}) {
   const zeitraum = periode || (entwurf && entwurf.zeitraum) || (dokument && dokument.zeitraum) || null;
-  const stand = letzterStand({ planStaende, periode: zeitraum, dokument });
+  const stand = letzterStand({ planStaende, periode: zeitraum, dokument, jetzt });
   if (!dokument) {
     return { stand, aktion: STAND_AKTION.ANLEGEN, inhalt: null, neueVersion: false };
   }
@@ -399,7 +423,7 @@ export function dokumentLetzterStand({
   if (stand.veraltet === true && entwurf) {
     return {
       stand, aktion: STAND_AKTION.NACHZIEHEN, neueVersion,
-      inhalt: letzterStandInhalt({ entwurf, zeilen, dokument, planStaende, schluessel, tagVon }),
+      inhalt: letzterStandInhalt({ entwurf, zeilen, dokument, planStaende, schluessel, tagVon, jetzt }),
     };
   }
   return {

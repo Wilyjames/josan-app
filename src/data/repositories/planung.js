@@ -49,6 +49,7 @@ import { verlaufAkteur, logEreignis, akteurPerson } from "../../lib/verlauf.js";
 // 07.10.2026 · Wortlaut 410 ① : chaque Schicht changée est datée à l'écriture.
 import { planStandStempeln, ohneStand } from "../../lib/planStand.js";
 import { standNormalisieren } from "../../lib/schichtStand.js";
+import { stempelZeit, uhrGrenzenDerSitzung } from "../../lib/serverUhr.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { abgleichBeimLesen } from "../quellenRegister.js"; import { abgleichZaehlen } from "../abgleichBilanz.js";   // 26.10.2026 · S01/S02
 // ------------------------------------------------------------
@@ -846,7 +847,7 @@ const wocheAblage = {
     const vorher = planBasis(tag);
     const a = verlaufAkteur();
     const week = planStandStempeln(vorher, roh, {
-      jetzt: new Date().toISOString(), von: akteurPerson(a && a.name),
+      jetzt: stempelZeit(Date.now(), uhrGrenzenDerSitzung()), von: akteurPerson(a && a.name),   // R3638 : une horloge d'appareil en avance ne pose plus de date future (serverUhr.js)
     }).woche;
     // ABW-PLAN-MAGAZIN-STANDARD-01 : la décision d'équipe est ATTENDUE, pas
     // devinée, avant la première écriture d'un onglet.
