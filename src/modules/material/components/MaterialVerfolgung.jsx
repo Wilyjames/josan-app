@@ -15,7 +15,7 @@ import { frage } from "../../../lib/frage.js";
 // 04.09.2026, R7 — la matrice d'écriture, lue par l'écran (comme
 // UnterkunftHaeuser.jsx depuis la ronde 13) : le démenti d'une décision de
 // Rückgabe appartient au domaine `material`, pas à qui a le menu.
-import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { BaustellenQrVerwaltung } from "./BaustellenQr.jsx"; import { baustellenQrAn } from "../baustellenQr.js"; import { QrDoppelte, QrCodeAendern, QrVerlauf } from "./MaterialQrCodes.jsx"; import { bsQrTokenAusText, BS_QR_AUS } from "../baustellenQrLogik.js";   // Meldung 11 : Ausgabe-QR je Baustelle
+import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { baustellenQrAn } from "../baustellenQr.js"; import { QrDoppelte, QrCodeAendern, QrVerlauf } from "./MaterialQrCodes.jsx"; import { bsQrTokenAusText, BS_QR_AUS } from "../baustellenQrLogik.js";   // Meldung 11 : Ausgabe-QR je Baustelle
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
@@ -1620,7 +1620,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           {!druckGesperrt && !druckEtiketten
             && <span className="kf-chip rot">🚫 {tt("Keine Etiketten für diese Auswahl — nichts zu drucken")}</span>}
         </div>
-        {baustellenQrAn() && <BaustellenQrVerwaltung baustellen={baustellen} drole={drole} wer={wer} toast={toast} />}<QrDoppelte inventar={inventar} darf={darfIchSchreiben} NeuKnopf={QrNeuKnopf} knopfProps={{ mat, drole, toast }} />{admin && <div className="mat-qr-settings no-print"><b>◈ {tt("Individuelle QR-Codes je Kategorie")}</b>
+        {/* HOTFIX material-artikelweise (Inhaber 02.11.) : « le QR code c'est seulement pour les articles » — die Ausgabe-QR-Tafel je Baustelle wird nicht mehr gezeigt ; Daten und Türen bleiben. */}<QrDoppelte inventar={inventar} darf={darfIchSchreiben} NeuKnopf={QrNeuKnopf} knopfProps={{ mat, drole, toast }} />{admin && <div className="mat-qr-settings no-print"><b>◈ {tt("Individuelle QR-Codes je Kategorie")}</b>
           <div className="fns">{tt("Nur aktivierte Kategorien erhalten einen eigenen QR-Code pro physischem Stück, zum Beispiel GMSR 1 bis GMSR 6.")}</div>
           <div className="mat-qr-switches">{kategorien.map((k)=>{const on=!!mat.qrEinzelKategorien?.[k];return <label key={k} className={`mat-qr-switch ${on?"on":""}`}>
             <input type="checkbox" checked={on} onChange={(e)=>qrKategorieRuf(qrRufe,mat,k,e.target.checked,wer,toast)}/>{matKategorieIcon(k)} {tt(matKategorieLabel(k))}</label>;})}</div></div>}

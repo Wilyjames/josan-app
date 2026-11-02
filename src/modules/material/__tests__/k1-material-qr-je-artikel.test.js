@@ -138,7 +138,8 @@ describe("K1-MATERIAL-FIX-2 Teil B ④ · QR je Baustelle : Schalter AUS, nichts
     expect(typeof B.baustellenAusgabeBuchen).toBe("function");
     expect(typeof Logik.bsQrNeu).toBe("function");
     const v = src("../components/MaterialVerfolgung.jsx");
-    expect(v).toMatch(/\{baustellenQrAn\(\) && <BaustellenQrVerwaltung /);
+    // HOTFIX material-artikelweise (Inhaber 02.11.) : « le QR code c'est seulement pour les articles » — die Tafel je Baustelle ist weg, auch mit Schalter.
+    expect(v).not.toMatch(/<BaustellenQrVerwaltung /);
     expect(v).toMatch(/baustellenQrAn\(\) \? "Baustellen-QR-Code[^"]*" : BS_QR_AUS/);
     const scan = src("../components/MaterialScan.jsx");
     expect(scan).toMatch(/if \(!schalterAn\(BS_QR_SCHALTER\)\) \{ toast && toast\(tt\(BS_QR_AUS\), "warn"\); return false; \}/);
