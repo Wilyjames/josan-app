@@ -213,6 +213,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                     onChange={(e) => setAw((x) => ({ ...x, [z.artikelId]: e.target.value }))} />}</td>
                 <td data-l="">{z.imBestand && (
                   <button className="btn-prim sm" data-anker="material-artikel-ausgeben" disabled={busy || !(z.imLager > 0)}
+                    title={!(z.imLager > 0) ? tt("Nichts davon im Lager — nicht ausgebbar") : ""}
                     onClick={() => ausgabeArtikel(bs, z)}>↗ {tt("Ausgeben")}</button>)}</td>
               </tr>))}
             {!liste.length && <tr><td colSpan={7} className="fns">{tt("Für diese Baustelle ist kein Material geplant. Artikel-QR scannen oder unten einen Artikel wählen.")}</td></tr>}

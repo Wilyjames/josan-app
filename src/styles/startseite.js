@@ -119,6 +119,10 @@ button.start-kachel:focus-visible{outline:none;box-shadow:var(--ring)}
 .start-held .lage-gruss{font-size:clamp(30px,7vw,52px);font-weight:var(--fw-stark);line-height:1.08;letter-spacing:-.8px}
 .start-satz{font-size:var(--fs-xl)}
 .start-stand{margin:var(--sp-1) 0 0;display:inline-flex;align-items:center;gap:var(--sp-2);font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+/* Hotfix 02.11. (Inhaber) : die aktuelle KW in der Begrüßung des MA ; « Deine Ziele » auf dem Empfang. Nur Jetons. */
+.start-kw{display:inline-block;padding:0 var(--sp-2);border-radius:var(--r-voll);background:color-mix(in srgb,var(--st-ok) 14%,transparent);color:var(--tx-body);font-weight:var(--fw-stark);letter-spacing:.02em}
+.lage-ziele-liste{list-style:none;margin:var(--sp-2) 0;padding:0;display:grid;gap:var(--sp-2)}
+.lage-ziele-liste>li{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);border-left:3px solid var(--st-ok);background:color-mix(in srgb,var(--st-ok) 6%,transparent)}
 .start-stand-punkt{width:8px;height:8px;border-radius:var(--r-voll);background:var(--st-ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--st-ok) 25%,transparent);animation:start-puls 2.4s ease-in-out infinite}
 .start-kopf-zahlen{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 .start-kennzahlen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--sp-3)}

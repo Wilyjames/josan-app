@@ -11,8 +11,8 @@
 //  (`zieleMeinerAbteilung` — rolle === drole oder an « dispo »), nur lesend ;
 //  Melden und Prüfen bleiben, wo sie sind (Aufgaben).
 // ============================================================
-import { useContext } from "react";
-import { QueryClientContext } from "@tanstack/react-query";
+import { createContext, useContext } from "react";
+import * as RQ from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { useKoordination } from "../../koordination/hooks.js";
 import { lageZieleVon } from "../lageZiele.js";
@@ -44,9 +44,13 @@ function LageZieleGelesen({ drole, onGehZu }) {
   return <LageZieleTafel ziele={ko && ko.ziele} drole={drole} onGehZu={onGehZu} />;
 }
 
+// Ohne den Kontext der Bibliothek (Bänke mit einem Ersatz-Modul) : ein leerer Kontext, der immer null gibt.
+const OHNE_CLIENT = createContext(null);
+const clientKontext = (() => { try { return RQ.QueryClientContext || OHNE_CLIENT; } catch { return OHNE_CLIENT; } })();
+
 /** Ohne Datenquelle (Bänke, statisches Rendu) schweigt der Block, statt zu werfen. */
 export default function LageZiele({ drole, onGehZu = null }) {
-  const client = useContext(QueryClientContext);
+  const client = useContext(clientKontext);
   if (!client || !drole) return null;
   return <LageZieleGelesen drole={drole} onGehZu={onGehZu} />;
 }
