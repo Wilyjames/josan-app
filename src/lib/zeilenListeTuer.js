@@ -33,7 +33,7 @@ import { zeileSchreibenAn, netzFehler, tuerFehlt } from "./schreibZeile.js";
 const istObjekt = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
 
 /** Die geänderten Einträge (null = nicht als Zeilen ausdrückbar → heutiger Weg). */
-export function listenAenderungen(basis, wert, { idFeld = "id", pfad = null } = {}) {
+export function listenAenderungen(basis, wert, { idFeld = "id", pfad = null, fehlendBleibt = false } = {}) {   // Hotfix 02.11. : `fehlendBleibt` (dokumente) — eine Fiche, die der Wert nicht mehr trägt, ist kein Entfernen (das hat seine Geste) : die übrigen Änderungen gehen durch die Tür
   let b = basis, n = wert;
   if (pfad) {
     if (!istObjekt(b) || !istObjekt(n)) return null;
@@ -60,7 +60,7 @@ export function listenAenderungen(basis, wert, { idFeld = "id", pfad = null } = 
     if (a && JSON.stringify(a) === text) continue;
     aenderungen.push({ teil: "", id, alt: a || null, neu: text });
   }
-  for (const id of alt.keys()) if (!gesehen.has(id)) return null;
+  if (!fehlendBleibt) for (const id of alt.keys()) if (!gesehen.has(id)) return null;
   if (!aenderungen.length || aenderungen.length > 200) return null;
   return { aenderungen };
 }
@@ -117,9 +117,9 @@ function alterCache(key, aenderungen) {
  *  Netzausfall der heutige Weg (Schlange mit seiner Fiche-Basis, dokumente) ;
  *  sonst wartet der Wert in der Schlange des Kerns MIT seiner Basis
  *  (KERN v2 D5 e) und geht beim Nachsenden als Zeilen durch die Tür. */
-export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = null, netz = "warten", anreichern = null }) {
+export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = null, netz = "warten", anreichern = null, fehlendBleibt = false }) {
   const senden = async (key, wert, basis) => {
-    const plan = listenAenderungen(basis, wert, { idFeld, pfad });
+    const plan = listenAenderungen(basis, wert, { idFeld, pfad, fehlendBleibt });
     if (!plan) return ZEILE_BLOB;
     const { bleiben, ersatz } = alterCache(key, plan.aenderungen);   // B2 : der alte Cache eines umgeschriebenen Eintrags geht nicht noch einmal
     if (!bleiben.length) return { ok: true, zeilen: [], basis: basisNachSpeichern(wert, ersatz, { idFeld, pfad }) };

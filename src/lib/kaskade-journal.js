@@ -206,7 +206,30 @@ export async function absichtSchreiben({ id = null, art = null, wer = null, drol
         // nouvellement faite le remet à zéro (`zweigErledigt`).
         wiederaufnahmen: 0, letzteWiederaufnahmeAm: null,
         details: details ?? null };
-    return [beschneiden([...alt.filter((e) => !(e && e.id === kid && e.offen)), eintrag]), eintrag];
+    return [beschneiden([...archivEindeutig(alt.filter((e) => !(e && e.id === kid && e.offen)), kid), eintrag]), eintrag];
+  });
+}
+
+/** Hotfix 02.11.2026 (Inhaber : « corrige tous les écarts », ZEILE kaskade_journal) —
+ *  EINE ID, EINE ABSICHT. Öffnet sich eine Absicht neu, deren id schon GESCHLOSSEN
+ *  im Archiv steht (« baustelle_geloescht:alles », Prod : 7 Mal), trägt die
+ *  geschlossene fortan `id@beendetAm` (sonst begonnenAm) : nichts geht verloren,
+ *  die Zeile je id (KERN) trägt jede, und `kaskadeLesen(id)` findet die laufende,
+ *  nicht die älteste. Deterministisch (aus den Zeitstempeln) : zwei Geräte
+ *  benennen gleich. Offene werden nie umbenannt. */
+export function archivEindeutig(liste, kid = null) {
+  const zaehler = new Map();
+  for (const e of liste) if (e && e.id) zaehler.set(e.id, (zaehler.get(e.id) || 0) + 1);
+  const vergeben = new Set(liste.filter((e) => e && e.id).map((e) => e.id));
+  return liste.map((e) => {
+    if (!e || !e.id || e.offen || String(e.id).includes("@")) return e;
+    if (!(e.id === kid || zaehler.get(e.id) > 1)) return e;
+    const basis = `${e.id}@${e.beendetAm || e.begonnenAm || "ohne-zeit"}`;
+    let neu = basis, n = 2;
+    while (vergeben.has(neu)) neu = `${basis}#${n++}`;
+    vergeben.add(neu);
+    zaehler.set(e.id, zaehler.get(e.id) - 1);
+    return { ...e, id: neu, archivVon: e.id };
   });
 }
 

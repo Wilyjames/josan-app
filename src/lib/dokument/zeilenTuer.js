@@ -20,4 +20,7 @@ function kastenBasis(aenderungen, basis) {
     a.kasten_basis = basis.filter((e) => e && typeof e === "object" && !t(e.vorgaenger) && t(e.vorlage) === t(d.vorlage)).map((e) => e.id);
   }
 }
-listenTuerAnmelden({ domaene: "dokumente", re: /^state:dokumente$/, rpc: "dokumente_zeilen_setzen", anreichern: kastenBasis });
+// Hotfix 02.11.2026 : `fehlendBleibt` — nach einer Archivierung (dokument_version_archivieren) trägt die Basis
+// des Geräts die archivierte Fiche noch ; ohne dies ging die nächste Geburt an der Tür vorbei (ZEILE_BLOB →
+// dokument_setzen : ohne Zeile, ohne Ketten-Regeln). Weglassen entfernt hier nie (trg_19, dokumente_entfernen).
+listenTuerAnmelden({ domaene: "dokumente", re: /^state:dokumente$/, rpc: "dokumente_zeilen_setzen", anreichern: kastenBasis, fehlendBleibt: true });
