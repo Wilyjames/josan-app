@@ -1061,7 +1061,10 @@ Relevé.prototype.leserVon = function (fakt) {
         const dyn = r.form && /^import\s*\(/.test(String(r.form));
         const bindung = dyn ? (/(?:^|[^\w$.])([A-Za-z_$][\w$]*)\s*[:=]\s*(?:async\s*)?(?:\(\s*\)|[\w$]+)\s*=>\s*import\s*\(/.exec(roh) || [])[1] || null : null;
         const form = dyn ? bindung : r.form;
-        const als = form && !String(form).includes(String(z.name).split(".").pop()) ? String(form) : null;
+        // 02.11.2026 · HOTFIX (volle Bank) : der Name wird als BEZEICHNER verglichen, nicht als Teilwort —
+        // `verlaufListe as verlaufListeVoll` (lib/verlaufMarke.js, r363.8) « enthielt » den Namen und verlor sein `als`.
+        const formLetzt = form ? String(form).split(/[.(\s]/).filter(Boolean).pop() : "";
+        const als = form && formLetzt !== String(z.name).split(".").pop() ? String(form) : null;
         stapel.push({ datei: r.datei, zeile: r.zeile, weg: "aufruf", via: [...s.via, z.via], tiefe: s.tiefe + 1, domaene, ...(als ? { als } : {}) });
         if (nurEcran) continue;   // la dernière marche ne suit pas les props : elle ne sert qu'à nommer l'écran
         // …et l'écran à qui ce référent PASSE l'objet du hook par une prop
@@ -1819,21 +1822,51 @@ export function dokumenteKonfrontieren(erg, deps) {
   // compare par son chemin (`repository.js` existe dans trente modules), une
   // méthode seule n'est prise que dans son fichier.
   const dateiPasst = (t, datei) => t.art === "datei" && (t.pfad === datei || datei.endsWith("/" + String(t.wert).replace(/^src\//, "")));
+  // 02.11.2026 · HOTFIX (volle Bank) — DIESELBE REGEL, EINMAL VORBEREITET.
+  // `passt` läuft für jeden Eintrag der Karten gegen JEDEN Lien (K × L) ; jede
+  // Runde zerlegte `l.fait` und `l.ecrivain.porte` neu und baute `alle` und
+  // `namen` neu — mit dem Wachstum der Karten und Liens (r363.7/8) über 25 min
+  // je Erhebung, der Hook von liens.test.js (2 Erhebungen, 600 s) fiel. Hier
+  // werden die Teile je Lien und je Eintrag EINMAL gerechnet ; die Bedingungen
+  // sind wörtlich dieselben, das Ergebnis ist dasselbe.
+  const lienTeile = new Map();
+  const teileVon = (l) => {
+    let x = lienTeile.get(l);
+    if (!x) {
+      const [art, ...r] = l.fait.split(":");
+      x = { art, wert: r.join(":"), methode: l.ecrivain.porte.split(".")[1],
+        via: (l.ecrivain.via || []).map((v) => String(v).split("@")[0]) };
+      lienTeile.set(l, x);
+    }
+    return x;
+  };
+  const eintragTeile = new Map();
+  const eintragVon = (e) => {
+    let x = eintragTeile.get(e);
+    if (!x) {
+      const alle = [...e.schreiber, ...e.leser, ...e.sonst];
+      x = { alle, seite: e.schreiber.length ? e.schreiber : alle,
+        portenNamen: new Set(alle.filter((t) => t.art === "porte").map((t) => t.wert)),
+        namen: new Set(alle.filter((t) => ["funktion", "ecran"].includes(t.art)).map((t) => t.wert)),
+        schluessel: alle.filter((t) => t.art === "schluessel"),
+        tabellen: new Set(alle.filter((t) => t.art === "tabelle").map((t) => t.wert)),
+        dateien: alle.filter((t) => t.art === "datei") };
+      eintragTeile.set(e, x);
+    }
+    return x;
+  };
   const passt = (e, l) => {
-    const alle = [...e.schreiber, ...e.leser, ...e.sonst];
-    const [art, ...r] = l.fait.split(":"); const wert = r.join(":");
-    const fakt = alle.some((t) => (t.art === "schluessel" && art === "kv" && schluesselTreffen(t.basis || t.wert, wert))
-      || (t.art === "tabelle" && art === "tabelle" && t.wert === wert));
-    const methode = l.ecrivain.porte.split(".")[1];
-    const seite = e.schreiber.length ? e.schreiber : alle;
-    const schreibDirekt = alle.some((t) => t.art === "porte" && t.wert === l.ecrivain.porte)
-      || seite.some((t) => dateiPasst(t, l.ecrivain.datei) && t.fn === methode);
+    const E = eintragVon(e); const L = teileVon(l);
+    const { art, wert, methode } = L;
+    const fakt = (art === "kv" && E.schluessel.some((t) => schluesselTreffen(t.basis || t.wert, wert)))
+      || (art === "tabelle" && E.tabellen.has(wert));
+    const schreibDirekt = E.portenNamen.has(l.ecrivain.porte)
+      || E.seite.some((t) => dateiPasst(t, l.ecrivain.datei) && t.fn === methode);
     // par délégation (métier seulement) : la porte appelée est nommée
-    const schreibVia = (l.ecrivain.via || []).some((v) => { const name = String(v).split("@")[0]; return alle.some((t) => t.art === "porte" && t.wert === name); });
-    const namen = new Set(alle.filter((t) => ["funktion", "ecran"].includes(t.art)).map((t) => t.wert));
-    const les = l.lecteurs.some((x) => alle.some((t) => dateiPasst(t, x.datei) && (!t.fn || t.fn === (x.ecran || x.fonction)))
-      || namen.has(x.ecran || x.fonction)
-      || (x.via || []).some((v) => alle.some((t) => t.art === "porte" && t.wert === v)));
+    const schreibVia = L.via.some((name) => E.portenNamen.has(name));
+    const les = l.lecteurs.some((x) => E.dateien.some((t) => dateiPasst(t, x.datei) && (!t.fn || t.fn === (x.ecran || x.fonction)))
+      || E.namen.has(x.ecran || x.fonction)
+      || (x.via || []).some((v) => E.portenNamen.has(v)));
     // le journal et la cloche traversent toutes les portes : sans la porte nommée, rien n'est confirmé
     if (l.art !== "metier") return schreibDirekt && (fakt || les);
     const schreib = schreibDirekt || schreibVia;
@@ -6450,7 +6483,14 @@ export async function liensBerechnen(racine = RACINE) {
   // composants ; le quatorzième, src/data/repositories/planung.js:180
   // (leseSyncFehler), n'a qu'UNE occurrence dans tout le dépôt, sa propre
   // définition, donc aucun appelant même par un nom calculé.
+  // 02.11.2026 · HOTFIX (volle Bank) : dieselbe Datei wird für viele Liens gefragt ;
+  // die Antwort hängt nur von `rel` ab (erg.q ist hier fest) — einmal rechnen.
+  const importeureCache = new Map();
   const importeursJsx = (rel) => {
+    if (!importeureCache.has(rel)) importeureCache.set(rel, importeursJsxRoh(rel));
+    return importeureCache.get(rel);
+  };
+  const importeursJsxRoh = (rel) => {
     const nom = rel.replace(/^src\//, "").replace(/\.jsx?$/, "");
     const queue = [nom], vus = new Set([nom]), ecrans = new Set();
     for (let tour = 0; tour < 2 && queue.length; tour++) {
