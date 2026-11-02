@@ -266,6 +266,10 @@ describe("S72 ③ · une signature ne vaut que pour le texte qu elle a signe", (
     const offen = offeneLeser(r.anschlag, les, {
       mitarbeiter: [{ id: "p-kette-ayse", name: "Ayşe Demir" }, { id: "p-kette-marek", name: "Marek Nowak" }],
       droles: [],
+      // L avis vaut jusqu au 31.10.2026 : on le lit PENDANT sa validite (le
+      // scenario se joue fin septembre). Sans `jetzt`, l horloge reelle passe
+      // le 31.10 et R3.3 (avis expire → personne a relancer) rend [].
+      jetzt: new Date("2026-09-28T12:00:00"),
     });
     expect(offen.map((p) => p.id).sort()).toEqual(["p-kette-ayse", "p-kette-marek"]);
   });
