@@ -32,6 +32,10 @@ import {
   baustellenGruppen, baustellenZaehler, baustellenFiltern, navFilter,
   sammelRueckgabePlan, sammelAusgabePlan, sammelAusfuehren,
 } from "../baustellenSicht.js";
+// HOTFIX material-artikelweise (Inhaber 02.11.) — je Baustelle die geplanten Artikel, Ausgabe und Rückgabe Artikel für Artikel ; der QR gilt nur dem Artikel.
+import { planListeJeBaustelle, planListeFuer } from "../radarPlan.js";
+import { ausgabeListe, ausgabeStand, baustellenMitPlan, scanZiel } from "../baustelleArtikelweise.js";
+import MaterialScan from "./MaterialScan.jsx";
 
 const zahlDe = (x) => (Math.round((Number(x) || 0) * 100) / 100).toLocaleString("de-DE");
 const tageText = (t) => (t == null ? "—" : t === 0 ? tt("heute") : t === 1 ? "1 " + tt("Tag") : `${t} ${tt("Tage")}`);
@@ -54,7 +58,9 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     const el = selbstRef.current;
     if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.focus({ preventScroll: true }); } catch { /* alter Browser */ } }
   }, [sprungN]); // eslint-disable-line react-hooks/exhaustive-deps -- nur ein neuer Sprung setzt den Filter
-  const gruppen = useMemo(() => baustellenFiltern(gruppenAlle, wirkFilter), [gruppenAlle, wirkFilter]);
+  const planListe = useMemo(() => planListeJeBaustelle(weeks, inventar, bewegungen), [weeks, inventar, bewegungen]);
+  const gruppen = useMemo(() => baustellenMitPlan(baustellenFiltern(gruppenAlle, wirkFilter), planListe, baustellen, wirkFilter),
+    [gruppenAlle, wirkFilter, planListe, baustellen]);
   const navFilterDefs = useMemo(() => {
     const kat = new Map();
     for (const g of gruppenAlle) for (const z of [...g.positionen, ...g.zurueck]) if (z.kategorie) kat.set(z.kategorie, (kat.get(z.kategorie) || 0) + 1);
@@ -75,12 +81,20 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
   const [empf, setEmpf] = useState({ name: "", grund: "" });
   const [neuBs, setNeuBs] = useState("");
   const [busy, setBusy] = useState(false);
+  const [extraJe, setExtraJe] = useState({});      // normName(Baustelle) → [artikelId] nicht geplant, aber gewählt/gescannt
+  const [fokus, setFokus] = useState(null);         // zuletzt gescannter Artikel (Zeile hervorgehoben)
+  const [scan, setScan] = useState(false);
+  const [zusatz, setZusatz] = useState("");
 
   const lager = useMemo(() => (inventar || []).map((a) => ({ a, frei: artikelStand(a, bewegungen, { verbrauch }).imLager }))
     .filter((x) => x.frei > 0).sort((x, y) => String(x.a.name).localeCompare(String(y.a.name), "de")), [inventar, bewegungen, verbrauch]);
+  const freiJe = useMemo(() => new Map(lager.map(({ a, frei }) => [a.id, frei])), [lager]);
+  const gruppeVon = (bs) => gruppenAlle.find((g) => normName(g.baustelle) === normName(bs)) || null;
+  const ausgabeVon = (bs) => ausgabeListe({ planZeilen: planListeFuer(planListe, bs), gruppe: gruppeVon(bs), frei: freiJe,
+    inventar, extra: extraJe[normName(bs)] || [] });
 
   const oeffne = (bs, art) => {
-    setModus(art ? { bs, art } : null); setAuf(normName(bs)); setRw({}); setAw({}); setEmpf({ name: "", grund: "" });
+    setModus(art ? { bs, art } : null); setAuf(normName(bs)); setRw({}); setAw({}); setEmpf({ name: "", grund: "" }); setFokus(null); setZusatz("");
   };
 
   const ergebnisMelden = (r, wort) => {
@@ -91,31 +105,30 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
       + r.abgelehnt.map((x) => tt(x.fehler)).join(" · "), n ? "warn" : "err");
   };
 
-  const rueckgabeBuchen = async (g) => {
-    const auswahl = {};
-    for (const p of g.positionen) {
-      const w = rw[p.artikelId];
-      const v = w || { ok: p.frei };
-      const defektNr = String((w && w.defektNr) || "").split(/[ ,;]+/).map(Number).filter((n) => p.einheiten.includes(n));
-      auswahl[p.artikelId] = { ok: v.ok ?? 0, defekt: v.defekt ?? 0, fehlt: v.fehlt ?? 0,
-        einheiten: defektNr.length ? [...p.einheiten.filter((n) => !defektNr.includes(n)), ...defektNr] : undefined };
-    }
-    const plan = sammelRueckgabePlan(g, auswahl, { wer });
+  // Artikel für Artikel (Inhaber 02.11.) : EINE Position dieser Baustelle, über dieselbe Tür.
+  const rueckgabeArtikel = async (g, p) => {
+    const w = rw[p.artikelId];
+    const v = w || { ok: p.frei };
+    const defektNr = String((w && w.defektNr) || "").split(/[ ,;]+/).map(Number).filter((n) => p.einheiten.includes(n));
+    const auswahl = { [p.artikelId]: { ok: v.ok ?? 0, defekt: v.defekt ?? 0, fehlt: v.fehlt ?? 0,
+      einheiten: defektNr.length ? [...p.einheiten.filter((n) => !defektNr.includes(n)), ...defektNr] : undefined } };
+    const plan = sammelRueckgabePlan({ ...g, positionen: [p] }, auswahl, { wer });
     if (plan.fehler.length) { toast && toast(plan.fehler.map((x) => tt(x)).join(" · "), "err"); return; }
     if (!plan.buchungen.length) { toast && toast(tt("Nichts zurückzubuchen"), "warn"); return; }
     setBusy(true);
     try {
       const r = await sammelAusfuehren(mat, plan);
       ergebnisMelden(r, "Rückgabe(n) gebucht");
-      if (!r.abgelehnt.length) setModus(null);
+      if (!r.abgelehnt.length) setRw((x) => { const n = { ...x }; delete n[p.artikelId]; return n; });
     } finally { setBusy(false); }
   };
 
-  const ausgabeBuchen = async (bs) => {
+  const ausgabeArtikel = async (bs, z) => {
     const geplant = geplanteAuf(bs) || [];
     const name = clean(empf.name);
     const ma = (mitarbeiter || []).find((m) => normName(m.name) === normName(name));
-    const plan = sammelAusgabePlan(bs, Object.entries(aw).map(([artikelId, menge]) => ({ artikelId, menge })), {
+    const menge = aw[z.artikelId] ?? z.vorschlag;
+    const plan = sammelAusgabePlan(bs, [{ artikelId: z.artikelId, menge }], {
       wer, empfaenger: name, empfaengerId: (ma && ma.id) || null,
       empfaengerGeplant: name ? geplant.some((n) => normName(n) === normName(name)) : null,
       abweichungGrund: empf.grund, gueltigeBaustellen: baustellen && baustellen.length ? baustellen : null, inventar });
@@ -124,19 +137,47 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     try {
       const r = await sammelAusfuehren(mat, plan);
       ergebnisMelden(r, "Ausgabe(n) gebucht");
-      if (!r.abgelehnt.length) { setModus(null); setNeuBs(""); }
+      if (!r.abgelehnt.length) setAw((x) => { const n = { ...x }; delete n[z.artikelId]; return n; });
     } finally { setBusy(false); }
+  };
+
+  // Der QR gilt dem ARTIKEL : gescannt, wird er in der Liste DIESER Baustelle gesucht.
+  const gescannt = (artikelId) => {
+    setScan(false);
+    if (!modus) return;
+    const k = normName(modus.bs);
+    const ziel = scanZiel(artikelId, { ausgabe: ausgabeVon(modus.bs), gruppe: gruppeVon(modus.bs) });
+    const a = (inventar || []).find((x) => x.id === artikelId);
+    if (modus.art === "rueckgabe" && !ziel.draussen) {
+      toast && toast(`${(a && a.name) || tt("Artikel")}: ${tt("ist nicht auf dieser Baustelle draußen")}`, "warn"); return;
+    }
+    if (modus.art === "ausgabe" && !ziel.imPlan) {
+      setExtraJe((x) => ({ ...x, [k]: [...new Set([...(x[k] || []), artikelId])] }));
+      toast && toast(`${(a && a.name) || tt("Artikel")}: ${tt("nicht für diese Baustelle geplant — zur Liste hinzugefügt")}`, "warn");
+    }
+    setFokus(artikelId);
+    setTimeout(() => { try { const el = document.querySelector(`[data-artikel-zeile="${artikelId}"]`); el && el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch { /* ohne DOM */ } }, 50);
   };
 
   const setzeRw = (id, feld, wert) => setRw((x) => ({ ...x, [id]: { ...(x[id] || {}), [feld]: wert } }));
 
+  const scanKnopf = () => (
+    <button className="btn-ghost sm no-print" data-anker="material-baustelle-artikel-scannen" onClick={() => setScan(true)}>
+      📷 {tt("Artikel-QR scannen")}</button>);
+
   const ausgabeFormular = (bs) => {
     const geplant = geplanteAuf(bs) || [];
     const nichtGeplant = clean(empf.name) && !geplant.some((n) => normName(n) === normName(empf.name));
+    const liste = ausgabeVon(bs);
+    const st = ausgabeStand(liste);
+    const k = normName(bs);
     return (
       <div className="kf-item blau" data-anker="material-sammel-ausgabe-formular" style={{ marginTop: 8 }}>
-        <div className="kf-item-h"><b className="kf-item-t">↗ {tt("Sammel-Ausgabe auf")} {bs}</b></div>
-        <div className="hint">{tt("Mengen je Artikel eintragen — alles geht in einem Schritt an einen Empfänger auf dieser Baustelle.")}</div>
+        <div className="kf-item-h" style={{ flexWrap: "wrap", gap: 6 }}><b className="kf-item-t">↗ {tt("Ausgabe auf")} {bs}</b>
+          {st.artikel > 0 && <span className={"kf-chip " + (st.fehlen ? "orange" : "gruen")} data-anker="material-ausgabe-stand">
+            {st.fehlen ? `${st.fehlen} ${tt("von")} ${st.artikel} ${tt("Artikeln fehlen noch")}` : `✓ ${tt("alle geplanten Artikel draußen")}`}</span>}
+          <span className="grow" />{scanKnopf()}</div>
+        <div className="hint">{tt("Alle Artikel, die laut Planung auf diese Baustelle müssen. Artikel für Artikel ausgeben — den Artikel-QR scannen oder in der Liste wählen.")}</div>
         <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
           <label className="lbl">{tt("Empfänger")}
             <JosanWahl className="inp sm w-kurz" value={empf.name} onChange={(e) => setEmpf((x) => ({ ...x, name: e.target.value }))}>
@@ -151,24 +192,38 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
         </div>
         <div className="table-scroll tbl-karten" style={{ marginTop: 8 }}>
           <table className="tbl"><thead><tr>
-            <th>{tt("Material")}</th><th className="r">{tt("im Lager")}</th><th className="r">{tt("Menge")}</th>
+            <th>{tt("Material")}</th><th className="r">{tt("geplant")}</th><th className="r">{tt("draußen")}</th>
+            <th className="r">{tt("noch")}</th><th className="r">{tt("im Lager")}</th><th className="r">{tt("Menge")}</th><th />
           </tr></thead><tbody>
-            {lager.map(({ a, frei }) => (
-              <tr key={a.id}>
-                <td className="b" data-l={tt("Material")}>📦 {a.name}</td>
-                <td className="r tnum" data-l={tt("im Lager")}>{zahlDe(frei)} {a.einheit || "Stück"}</td>
+            {liste.map((z) => (
+              <tr key={z.artikelId || "n:" + z.name} data-artikel-zeile={z.artikelId || undefined}
+                className={fokus && fokus === z.artikelId ? "zeile-fokus" : undefined} style={fokus && fokus === z.artikelId ? { outline: "2px solid var(--jf-gold, currentColor)" } : undefined}>
+                <td className="b" data-l={tt("Material")}>📦 {z.name}{!z.geplantJa && <span className="kf-chip grau" style={{ marginLeft: 6 }}>{tt("nicht geplant")}</span>}
+                  {!z.imBestand && <div className="fns">{tt("nicht im Lagerbestand — erst im Lager anlegen")}</div>}</td>
+                <td className="r tnum" data-l={tt("geplant")}>{zahlDe(z.geplant)} {z.einheit}</td>
+                <td className="r tnum" data-l={tt("draußen")}>{zahlDe(z.draussen)}</td>
+                <td className="r tnum" data-l={tt("noch")}>{z.noch > 0 ? <b>{zahlDe(z.noch)}</b> : (z.geplantJa ? "✓" : "—")}</td>
+                <td className="r tnum" data-l={tt("im Lager")}>{zahlDe(z.imLager)}</td>
                 <td className="r" data-l={tt("Menge")}>
-                  <input className="inp sm w-menge" type="number" min="0" max={frei} value={aw[a.id] ?? ""}
-                    aria-label={tt("Menge") + " " + a.name}
-                    onChange={(e) => setAw((x) => ({ ...x, [a.id]: e.target.value }))} /></td>
+                  {z.imBestand && <input className="inp sm w-menge" type="number" min="0" max={z.imLager} value={aw[z.artikelId] ?? (z.vorschlag || "")}
+                    aria-label={tt("Menge") + " " + z.name}
+                    onChange={(e) => setAw((x) => ({ ...x, [z.artikelId]: e.target.value }))} />}</td>
+                <td data-l="">{z.imBestand && (
+                  <button className="btn-prim sm" data-anker="material-artikel-ausgeben" disabled={busy || !(z.imLager > 0)}
+                    onClick={() => ausgabeArtikel(bs, z)}>↗ {tt("Ausgeben")}</button>)}</td>
               </tr>))}
-            {!lager.length && <tr><td colSpan={3} className="fns">{tt("Nichts im Lager verfügbar.")}</td></tr>}
+            {!liste.length && <tr><td colSpan={7} className="fns">{tt("Für diese Baustelle ist kein Material geplant. Artikel-QR scannen oder unten einen Artikel wählen.")}</td></tr>}
           </tbody></table>
         </div>
-        <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
-          <button className="btn-prim" data-anker="material-sammel-ausgabe-buchen" disabled={busy} onClick={() => ausgabeBuchen(bs)}>
-            {tt("Ausgeben")}</button>
-          <button className="btn-ghost" onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
+        <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
+          <JosanWahl className="inp sm w-text" value={zusatz} aria-label={tt("Weiteren Artikel hinzufügen")} onChange={(e) => {
+            const id = e.target.value; setZusatz("");
+            if (id) { setExtraJe((x) => ({ ...x, [k]: [...new Set([...(x[k] || []), id])] })); setFokus(id); }
+          }}>
+            <option value="">{tt("+ Weiteren Artikel (nicht geplant) hinzufügen …")}</option>
+            {lager.filter(({ a }) => !liste.some((z) => z.artikelId === a.id)).map(({ a, frei }) => <option key={a.id} value={a.id}>{a.name} ({zahlDe(frei)})</option>)}
+          </JosanWahl>
+          <button className="btn-ghost" onClick={() => setModus(null)}>{tt("Schließen")}</button>
         </div>
       </div>);
   };
@@ -190,8 +245,8 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
         <div className="hint">{tt("Je Baustelle: was dort ist (ausgegeben, noch nicht zurück), wie viel, bei wem und seit wie vielen Tagen. Ausgabe und Rückgabe gehen Baustelle für Baustelle in einem Schritt; jede Position bleibt im Journal einzeln sichtbar.")}</div>
         {darfSchreiben && (
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>
-            <JosanWahl className="inp sm w-text" value={neuBs} onChange={(e) => { setNeuBs(e.target.value); if (e.target.value) oeffne(e.target.value, "ausgabe"); }}>
-              <option value="">{tt("Sammel-Ausgabe: Baustelle wählen …")}</option>
+            <JosanWahl className="inp sm w-text" value={neuBs} onChange={(e) => { const b = e.target.value; setNeuBs(""); if (b) oeffne(b, "ausgabe"); }}>
+              <option value="">{tt("Ausgabe: Baustelle wählen …")}</option>
               {(baustellen || []).map((b) => <option key={b} value={b}>{b}</option>)}
             </JosanWahl>
           </div>)}
@@ -209,29 +264,32 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                   <div className="kf-item-h" style={{ flexWrap: "wrap", gap: 6 }}>
                     <button className="linkbtn" aria-expanded={istAuf} onClick={() => setAuf(istAuf ? null : k)}>
                       {istAuf ? "▾" : "▸"} <b className="kf-item-t">🏗 {g.baustelle}</b></button>
-                    <span className={"kf-chip " + (g.positionenOffen ? "orange" : "gruen")}>{g.positionenOffen} {tt("Position(en) offen")} · {zahlDe(g.mengeOffen)}</span>
+                    {g.nurPlan
+                      ? <span className="kf-chip grau" data-anker="material-baustelle-nur-plan">{planListeFuer(planListe, g.baustelle).length} {tt("Artikel geplant · noch nichts draußen")}</span>
+                      : <span className={"kf-chip " + (g.positionenOffen ? "orange" : "gruen")}>{g.positionenOffen} {tt("Position(en) offen")} · {zahlDe(g.mengeOffen)}</span>}
                     {g.ueberfaellig > 0 && <span className="kf-chip rot">⚠ {g.ueberfaellig} {tt("überfällig")}</span>}
                     {g.aeltesteTage != null && <span className="kf-chip grau">{tt("seit")} {tageText(g.aeltesteTage)}</span>}
                     {g.personen.length > 0 && <span className="fns">👷 {g.personen.join(", ")}</span>}
                     <span className="grow" /><span className="kf-lt-akt no-print">
                     {darfSchreiben && g.positionenOffen > 0 && (
                       <button className="btn-ghost sm no-print" data-anker="material-sammel-rueckgabe-baustelle"
-                        onClick={() => (rueck ? setModus(null) : oeffne(g.baustelle, "rueckgabe"))}>↩ {tt("Sammel-Rückgabe")}</button>)}
+                        onClick={() => (rueck ? setModus(null) : oeffne(g.baustelle, "rueckgabe"))}>↩ {tt("Rückgabe")}</button>)}
                     {darfSchreiben && (
                       <button className="btn-ghost sm no-print" data-anker="material-sammel-ausgabe-baustelle"
-                        onClick={() => (ausg ? setModus(null) : oeffne(g.baustelle, "ausgabe"))}>↗ {tt("Sammel-Ausgabe")}</button>)}</span>
+                        onClick={() => (ausg ? setModus(null) : oeffne(g.baustelle, "ausgabe"))}>↗ {tt("Ausgabe")}</button>)}</span>
                   </div>
                   {(istAuf || rueck) && g.positionen.length > 0 && (
                     <div className="table-scroll tbl-karten" style={{ marginTop: 6 }}>
                       <table className="tbl"><thead><tr>
                         <th>{tt("Material")}</th><th className="r">{tt("Menge")}</th><th>{tt("bei")}</th>
                         <th>{tt("QR-Einheiten")}</th><th>{tt("seit")}</th>
-                        {rueck && <><th className="r">{tt("ok")}</th><th className="r">{tt("defekt")}</th><th className="r">{tt("fehlt")}</th></>}
+                        {rueck && <><th className="r">{tt("ok")}</th><th className="r">{tt("defekt")}</th><th className="r">{tt("fehlt")}</th><th /></>}
                       </tr></thead><tbody>
                         {g.positionen.map((p) => {
                           const w = rw[p.artikelId] || {};
                           return (
-                            <tr key={p.artikelId}>
+                            <tr key={p.artikelId} data-artikel-zeile={p.artikelId}
+                              style={rueck && fokus === p.artikelId ? { outline: "2px solid var(--jf-gold, currentColor)" } : undefined}>
                               <td className="b" data-l={tt("Material")}>📦 {p.name}{p.code ? <span className="fns"> · {p.code}</span> : null}</td>
                               <td className="r tnum" data-l={tt("Menge")}>{zahlDe(p.menge)} {p.einheit}{p.inPruefung > 0 ? <div className="fns">{zahlDe(p.inPruefung)} {tt("in Prüfung")}</div> : null}</td>
                               <td data-l={tt("bei")}>{p.traeger.map((t) => `${t.name} (${zahlDe(t.menge)})`).join(", ") || "—"}</td>
@@ -248,6 +306,8 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                                       value={w.defektNr || ""} onChange={(e) => setzeRw(p.artikelId, "defektNr", e.target.value)} />)}</td>
                                 <td className="r" data-l={tt("fehlt")}><input className="inp sm w-menge" type="number" min="0" max={p.frei}
                                   aria-label={tt("fehlt") + " " + p.name} value={w.fehlt ?? ""} onChange={(e) => setzeRw(p.artikelId, "fehlt", e.target.value)} /></td>
+                                <td data-l=""><button className="btn-prim sm" data-anker="material-artikel-zurueck" disabled={busy}
+                                  onClick={() => rueckgabeArtikel(g, p)}>↩ {tt("Zurück")}</button></td>
                               </>}
                             </tr>);
                         })}
@@ -255,10 +315,9 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                     </div>)}
                   {rueck && (
                     <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>
-                      <div className="hint">{tt("Alles gilt als ok zurück. Tragen Sie nur ab, was defekt ist oder fehlt; was fehlt, bleibt offen. Eine Teilrückgabe lässt den Rest offen.")}</div>
-                      <button className="btn-prim" data-anker="material-sammel-rueckgabe-buchen" disabled={busy} onClick={() => rueckgabeBuchen(g)}>
-                        {tt("Zurückbuchen")}</button>
-                      <button className="btn-ghost" onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
+                      <div className="hint">{tt("Alle Artikel, die auf dieser Baustelle draußen sind. Artikel für Artikel zurückbuchen — den Artikel-QR scannen oder in der Liste wählen. Vorgabe: alles ok; nur abtragen, was defekt ist oder fehlt (was fehlt, bleibt offen).")}</div>
+                      {scanKnopf()}
+                      <button className="btn-ghost" onClick={() => setModus(null)}>{tt("Schließen")}</button>
                     </div>)}
                   {ausg && ausgabeFormular(g.baustelle)}
                   {istAuf && g.zurueck.length > 0 && (
@@ -269,6 +328,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                 </div>);
             })}
           </div>}
+        {scan && <MaterialScan inventar={inventar} toast={toast} onErkannt={(id) => gescannt(id)} onClose={() => setScan(false)} />}
       </div>
     </section>
   );
