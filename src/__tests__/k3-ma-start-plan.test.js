@@ -53,20 +53,20 @@ describe("K3-MA-START-PLAN · Start auf dem Plan", () => {
   it("① Kaltstart « / » : Profil mitarbeiter → /ma/plan, vor dem ersten Rendu", () => {
     globalThis.window = scheinFenster("/");
     maStartVorladen("mitarbeiter", async () => ({}));
-    expect(window.location.pathname).toBe("/ma/plan");
+    expect(window.location.pathname).toBe("/ma/heute");
   });
   it("① nach dem Login (zweiter Login derselben Seite) : wieder /ma/plan", () => {
     globalThis.window = scheinFenster("/");
     maStartVorladen("mitarbeiter", async () => ({}));
     window.location.pathname = "/ma";   // abgemeldet, neu angemeldet : keine MA-Oberfläche dazwischen
     maStartVorladen("mitarbeiter", async () => ({}));
-    expect(window.location.pathname).toBe("/ma/plan");
+    expect(window.location.pathname).toBe("/ma/heute");
   });
   it("② der zuletzt gewählte Reiter weicht beim Start dem Plan", () => {
     for (const p of ["/ma", "/ma/", "/ma/heute", "/ma/stunden", "/ma/profil"]) {
       globalThis.window = scheinFenster(p);
       maStartVorladen("mitarbeiter", async () => ({}));
-      expect(window.location.pathname, p).toBe("/ma/plan");
+      expect(window.location.pathname, p).toBe("/ma/heute");
       _maStartVergessen();
     }
   });

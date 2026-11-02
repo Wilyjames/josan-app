@@ -19540,7 +19540,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // nom (menus sacrés, n°60) : il reste à sa place, juste à côté. Ce qui
   // change, c'est l'écran sur lequel on ARRIVE — celui qui dit ce qui se passe
   // aujourd'hui, au lieu d'une semaine entière qu'il faut parcourir.
-  const[tab,setTab]=useState(MA_START_TAB);   // r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z) : er landet auf seinem Plan (adresse.js MA_START_TAB) ; Heute bleibt einen Tipp daneben
+  const[tab,setTab]=useState(MA_START_TAB);   // r363.8 · MA-START-HEUTE (Auftrag Inhaber 02.11.) : er landet auf dem Empfang « heute » (adresse.js MA_START_TAB) ; der Plan bleibt einen Tipp daneben
   // ============================================================
   //  07.10.2026 · CLAUSE 407, LOT N6 — L'ONGLET DU MITARBEITER A UNE ADRESSE.
   //  (`/ma/<onglet>`, `lib/navigation/adresse.js`.) Le téléphone est son

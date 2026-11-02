@@ -26,12 +26,12 @@ describe("① MA landet auf Plan", () => {
     const { MA_START_TAB, MA_ADRESS_TABS } = await import("../lib/navigation/adresse.js");
     const { MA_START_REITER } = await import("../ma/maSchale.js");
     const plan = await import("../lib/maStartPlan.js");
-    expect(MA_START_TAB).toBe("plan");
+    expect(MA_START_TAB).toBe("heute");
     expect(MA_START_REITER).toBe(MA_START_TAB);
     expect(plan.MA_START_REITER).toBe(MA_START_TAB);
     expect(MA_ADRESS_TABS).toContain(MA_START_TAB);
   });
-  it("App.jsx MA öffnet mit MA_START_TAB, nicht mehr mit « heute »", () => {
+  it("App.jsx MA öffnet mit MA_START_TAB (r363.8 : wieder « heute »)", () => {
     expect(MA).toContain("useState(MA_START_TAB)");
     expect(MA).not.toContain('const[tab,setTab]=useState("heute")');
   });
