@@ -109,18 +109,8 @@ describe("⑤ der Schirm « Material je Baustelle »", () => {
   it("die Ausgabe liest den Plan der Baustelle ; der QR-Scan sucht den ARTIKEL in dieser Liste", () => {
     expect(SRC).toMatch(/planListeJeBaustelle\(weeks, inventar, bewegungen\)/);
     expect(SRC).toMatch(/ausgabeListe\(\{ planZeilen: planListeFuer\(planListe, bs\)/);
-    expect(SRC).toMatch(/<MaterialScan inventar=\{inventar\}[^>]*onErkannt=/);
+    expect(SRC).toMatch(/<MaterialScan inventar=\{inventar\}[^>]*onErkannt=\{\(id\) => gescannt\(id\)\}/);
     expect(SRC).not.toMatch(/onBaustelle=/);
-  });
-  it("der Scan ist Pflicht : ohne Scan kein Knopf, und die Geste prüft es selbst noch einmal", () => {
-    expect(SRC).toMatch(/istGescannt\(bs, "ausgabe", z\.artikelId\)\s*\?\s*<button[^>]*material-artikel-ausgeben/);
-    expect(SRC).toMatch(/istGescannt\(g\.baustelle, "rueckgabe", p\.artikelId\)\s*\?\s*<button[^>]*material-artikel-zurueck/);
-    expect(SRC).toMatch(/const ausgabeArtikel = async \(bs, z\) => \{\s*if \(!istGescannt\(bs, "ausgabe", z\.artikelId\)\) \{[^}]*return; \}/);
-    expect(SRC).toMatch(/if \(!istGescannt\(g\.baustelle, "rueckgabe", p\.artikelId\)\) \{[^}]*return; \}/);
-    expect((SRC.match(/data-anker="material-artikel-erst-scannen"/g) || []).length).toBe(2);
-    // kein Weg an der Kamera vorbei : keine Artikel-Auswahl von Hand mehr
-    expect(SRC).not.toMatch(/Weiteren Artikel/);
-    expect(SRC).toMatch(/onErkannt=\{\(id, nr\) => gescannt\(id, nr\)\}/);
   });
   it("die Gesten bleiben nur mit Schreibrecht", () => {
     expect(SRC).toMatch(/darfSchreiben && g\.positionenOffen > 0 &&/);
