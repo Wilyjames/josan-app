@@ -885,27 +885,6 @@ function WelcomeSplash({name,id,role,onDone}){
   </div>);
 }
 
-// Appariement compte Supabase → fiche Mitarbeiter des Stammdaten.
-// Robuste : id, puis e-mail (insensible à la casse/espaces), puis nom du profil,
-// puis partie locale de l'e-mail comparée au slug du nom (p. ex. max.mustermann@…).
-function findMaForAccount(mas,account){
-  const list=mas||[];if(!list.length||!account)return null;
-  const mail=clean(account.email).toLowerCase();
-  const byId=account.mitarbeiter_id&&list.find(x=>x.id===account.mitarbeiter_id);
-  if(byId)return byId;
-  if(mail){
-    const byMail=list.find(x=>clean(x.email).toLowerCase()===mail);
-    if(byMail)return byMail;
-  }
-  const nm=slug(account.name||account.full_name||"");
-  if(nm){const byName=list.find(x=>slug(x.name)===nm);if(byName)return byName;}
-  if(mail){
-    const loc=slug(mail.split("@")[0]);
-    if(loc){const byLoc=list.find(x=>slug(x.name)===loc);if(byLoc)return byLoc;}
-  }
-  return null;
-}
-
 // ================================================================
 // ROOT
 // ================================================================
@@ -915,7 +894,6 @@ export default function App({account,onSignOut}={}){
   const[screen,setScreen]=useState("landing");
   const[session,setSession]=useState(null);
   const[viewAsMa,setViewAsMa]=useState(null);   // Master/Chefin : voir la vue d'un Mitarbeiter précis
-  const[maUnmatched,setMaUnmatched]=useState(false); // compte MA sans fiche dans les Stammdaten
   const[welcome,setWelcome]=useState(null);     // accueil premium à la connexion
   const welcomedRef=useRef(false);
   const routedRef=useRef(false);
@@ -970,9 +948,10 @@ export default function App({account,onSignOut}={}){
       setScreen("dispo");routedRef.current=true;
     }else if(account.role==="mitarbeiter"){
       if(!data)return; // on retrouve le nom une fois les données chargées
-      const m=findMaForAccount(data.stammdaten?.mitarbeiter,account);
-      if(m){setSession({role:"ma",name:m.name});setScreen("ma");routedRef.current=true;setMaUnmatched(false);}
-      else setMaUnmatched(true);   // plus de blocage silencieux sur « Lädt … »
+      const mas=data.stammdaten?.mitarbeiter||[];
+      const m=mas.find(x=>x.id===account.mitarbeiter_id)
+           ||mas.find(x=>x.email&&account.email&&x.email===account.email);
+      if(m){setSession({role:"ma",name:m.name});setScreen("ma");routedRef.current=true;}
     }
   },[account,data]);
 
@@ -1185,19 +1164,6 @@ export default function App({account,onSignOut}={}){
       </div>
       <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}} onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
     </div>);
-  // Compte Mitarbeiter sans fiche correspondante dans les Stammdaten :
-  // on l'explique au lieu de laisser l'écran bloqué sur « Lädt … ».
-  if(account&&!session&&maUnmatched)
-    return(<div className="app-bg"><style>{css}</style>
-      <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily:"Inter, sans-serif"}}>
-        <div style={{fontSize:40}}>👤</div>
-        <div style={{fontWeight:900,fontSize:19}}>Konto noch nicht zugeordnet</div>
-        <div style={{color:"#7E8B9C",maxWidth:360,fontSize:14,lineHeight:1.5}}>
-          Dieses Konto ({account.email||"—"}) ist noch keiner Mitarbeiter-Stammdatei zugeordnet.
-          Die Disposition verknüpft es unter <b>Stammdaten → Zugriff</b> mit deinem Namen.
-        </div>
-        {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
-      </div></div>);
   // Auto-connexion en cours (données présentes, session en attribution)
   if(account&&!session)
     return(<div className="app-bg"><style>{css}</style>
