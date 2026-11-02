@@ -72,7 +72,26 @@ const LN = readFileSync(
  *  pas ici : les props portent des flèches (`()=>`), donc des `>`. */
 function montage(quelle, nom) {
   const i = quelle.indexOf(`<${nom} `);
-  return i < 0 ? "" : bisElementende(quelle, i);
+  if (i < 0) return "";
+  // r363.7 : une prop peut porter un ELEMENT JSX (`lnZeile={<MaGrosseWarnung …/>}`) —
+  // son `/>` n est pas la fin du montage. On ne cherche donc la borne
+  // (`bisElementende`) qu en dehors des accolades, chaines sautees.
+  let tiefe = 0;
+  let saite = "";
+  for (let p = i; p < quelle.length; p++) {
+    const c = quelle[p];
+    if (saite) {
+      if (c === "\\") { p++; continue; }
+      if (c === saite) saite = "";
+      continue;
+    }
+    if (tiefe > 0 && (c === "'" || c === '"' || c === "`")) { saite = c; continue; }
+    if (c === "{") tiefe++;
+    else if (c === "}") tiefe--;
+    else if (tiefe === 0 && (quelle.startsWith("/>", p) || quelle.startsWith("</", p)))
+      return quelle.slice(i, p);
+  }
+  return bisElementende(quelle, i);
 }
 
 // ============================================================
