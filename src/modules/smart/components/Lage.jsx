@@ -36,7 +36,7 @@ import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
 // 07.10.2026 · lot I (fenêtre « Tâches manquantes ») — LA HERKUNFT : chaque
 // compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
 // ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
-import Herkunft from "./Herkunft.jsx";
+import Herkunft from "./Herkunft.jsx"; import LageZiele from "./LageZiele.jsx";   // Hotfix 02.11. : die Ziele der Abteilung auf dem Empfang
 import { herkunftVon } from "../../../lib/smart/herkunft.js";
 
 function Dimension({ d, lage, onGehZu }) {
@@ -237,6 +237,8 @@ export default function Lage({
       </section>
 
       {bilanz ? <section className="lage-bilanz" data-anker="lage.bilanz">{bilanz}</section> : null}
+
+      <LageZiele drole={drole} onGehZu={onGehZu} />
 
       <section className="lage-auftraege" data-anker="lage.auftraege" aria-label={tt("Deine Aufträge an Josan")}>
         <h3 className="lage-h">{tt("Deine Aufträge an Josan")}</h3>
