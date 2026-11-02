@@ -809,7 +809,6 @@ function demoData(){
 // ---------- Icons ----------
 const Ic=({d,size=18,sw=1.8})=><svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">{d}</svg>;
 const I={
- home:<Ic d={<><path d="M4 10.5 12 4l8 6.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5V14h4v5.5"/></>}/>,
  cockpit:<Ic d={<><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></>}/>,
  plan:<Ic d={<><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></>}/>,
  chart:<Ic d={<><path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx=".8"/><rect x="10.5" y="6" width="3" height="12" rx=".8"/><rect x="16" y="9" width="3" height="9" rx=".8"/></>}/>,
@@ -4144,7 +4143,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
 // MITARBEITER — 5 Tabs: Plan · Geld · Chat · Anträge · Profil
 // ================================================================
 function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,brett,brettAck,setBrettAck,ui,setUi,viewAs}){
-  const[tab,setTab]=useState("start");   // le compte Mitarbeiter s'ouvre TOUJOURS sur l'accueil
+  const[tab,setTab]=useState("plan");
   const week=data.weeks[wi];
   const me=data.stammdaten.mitarbeiter.find(m=>m.name===name);
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
@@ -4184,9 +4183,6 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
         <Avatar id={me?.id} name={name} size={36}/>
         <button className="iconbtn" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button></div></header>
     <div className="macontent">
-      {tab==="start"&&<MaStart data={data} name={name} me={me} week={week} abs={abs}
-        antraege={antraege} dispoUnread={dispoUnread} brett={brett} brettAck={brettAck}
-        setTab={setTab} setModal={setModal}/>}
       {tab==="plan"&&<MaPlan data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
@@ -4197,90 +4193,13 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
       {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} viewAs={viewAs}/>}
     </div>
     <nav className="tabbar">
-      {[["start",tt("Start"),I.home],["plan",tt("Plan"),I.plan],["geld",tt("Geld"),I.wallet],["chat",tt("Chat"),I.chat],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
+      {[["plan",tt("Plan"),I.plan],["geld",tt("Geld"),I.wallet],["chat",tt("Chat"),I.chat],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
         <button key={id} className={tab===id?"on":""} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
           {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}</button>))}
     </nav>
     {modal&&<AntragModal typ={modal} onClose={()=>setModal(null)} onSubmit={submit}
       shifts={nextShifts(data,name).slice(0,15)}/>}
     {me&&!me.setupOk&&<FirstLogin me={me} sd={data.stammdaten} setStammdaten={setStammdaten} toast={toast}/>}
-  </div>);
-}
-
-// ---------- MA · START (accueil du compte Mitarbeiter) ----------
-function MaStart({data,name,me,week,abs,antraege,dispoUnread,brett,brettAck,setTab,setModal}){
-  const now=new Date();
-  const h=now.getHours();
-  const greet=h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend");
-  const vor=(name||"").split(" ")[0]||name;
-  const all=useMemo(()=>week?weekEinsaetze(week):[],[week]);
-  const eins=useMemo(()=>all.filter(e=>e.name===name),[all,name]);
-  const total=eins.filter(e=>e.wirk.zaehlt).reduce((s,e)=>s+e.net,0);
-  const upcoming=useMemo(()=>nextShifts(data,name),[data,name]);
-  const next=upcoming[0];
-  const heute=week?eins.filter(e=>{const dd=dayDate(week.monday,e.tag);return dd&&dd.toDateString()===now.toDateString();}):[];
-  const offeneAntr=(antraege||[]).filter(a=>a.name===name&&a.status==="eingereicht").length;
-  const freie=week?DAYS.filter((d,i)=>{const dd=dayDate(week.monday,i);
-    return !eins.some(e=>e.tag===i)&&!isAbsent(abs,name,dd);}).length:0;
-  const brettNeu=(brett||[]).filter(b=>!(brettAck||{})[b.id]).length;
-  const dStr=`${tt(DAYS[(now.getDay()+6)%7])} · ${dateLabel(now)}`;
-  return(<div className="mstart">
-    <div className="ms-hero">
-      <div className="ms-hero-t"><b>{greet}, {vor}</b><span>{dStr}</span></div>
-      <Avatar id={me?.id} name={name} size={44}/>
-    </div>
-
-    {next?(()=>{const diff=next.start-now;const dLeft=Math.floor(diff/864e5);
-      const u=dLeft<=0?"today":dLeft<=1?"d1":dLeft<=3?"d3":"far";
-      return(<div className={"next-card "+u}>
-        <div className="next-top"><span className="next-kick">{dLeft<=0?tt("HEUTE"):dLeft===1?tt("MORGEN"):`${tt("IN")} ${dLeft} ${tt("TAGEN")}`} · {tt("NÄCHSTE SCHICHT")}</span>
-          <span className="next-count">{diff>0?fmtCountdown(diff):tt("läuft gerade")}</span></div>
-        <div className="next-main"><b>{next.baustelle}</b><span>{next.uhrzeit} · {next.funktion}</span></div>
-        {next.tp&&<div className="next-psa soft">📍 {next.tp}</div>}
-      </div>);})()
-      :<div className="ms-empty">🌿 {tt("Kein Einsatz geplant — geniesse die freie Zeit.")}</div>}
-
-    {heute.length>0&&<div className="ms-today">
-      <div className="ms-sec">{tt("Heute")}</div>
-      {heute.map(e=><div key={e.id} className="ms-today-row">
-        <span className="ms-time">{e.uhrzeit}</span>
-        <span className="grow"><b>{e.baustelle}</b><small>{e.funktion}{e.tp?` · 📍 ${e.tp}`:""}</small></span>
-      </div>)}
-    </div>}
-
-    <div className="ms-tiles">
-      <button className="ms-tile" onClick={()=>setTab("plan")}>
-        <span className="ms-n">{eins.length}</span><span className="ms-l">{tt("Einsätze diese Woche")}</span>
-        <span className="ms-s">{fmtH(total)} h</span></button>
-      <button className="ms-tile" onClick={()=>setTab("chat")}>
-        <span className={"ms-n"+(dispoUnread>0?" hot":"")}>{dispoUnread}</span><span className="ms-l">{tt("Neue Nachrichten")}</span>
-        <span className="ms-s">{brettNeu>0?`${brettNeu} × ${tt("Schwarzes Brett")}`:tt("Chat öffnen")}</span></button>
-      <button className="ms-tile" onClick={()=>setTab("antr")}>
-        <span className={"ms-n"+(offeneAntr>0?" warn":"")}>{offeneAntr}</span><span className="ms-l">{tt("Offene Anträge")}</span>
-        <span className="ms-s">{tt("Anträge öffnen")}</span></button>
-      <button className="ms-tile" onClick={()=>setTab("plan")}>
-        <span className="ms-n">{freie}</span><span className="ms-l">{tt("Freie Tage")}</span>
-        <span className="ms-s">{tt("Wochenplan")}</span></button>
-    </div>
-
-    <div className="ms-sec">{tt("Schnellzugriff")}</div>
-    <div className="ms-acts">
-      <button onClick={()=>setTab("plan")}>🗓<span>{tt("Mein Plan")}</span></button>
-      <button onClick={()=>setTab("geld")}>💶<span>{tt("Mein Geld")}</span></button>
-      <button onClick={()=>setModal("krank")}>🤒<span>{tt("Krankmeldung")}</span></button>
-      <button onClick={()=>setModal("urlaub")}>🏖<span>{tt("Urlaub")}</span></button>
-      <button onClick={()=>setTab("chat")}>💬<span>{tt("Chat")}</span></button>
-      <button onClick={()=>setTab("profil")}>👤<span>{tt("Profil")}</span></button>
-    </div>
-
-    {upcoming.length>1&&<>
-      <div className="ms-sec">{tt("Demnächst")}</div>
-      <div className="ms-next-list">
-        {upcoming.slice(1,4).map(e=><div key={e.id+"_"+e.start} className="ms-next-row">
-          <span className="ms-date">{dateLabel(e.start)}</span>
-          <span className="grow"><b>{e.baustelle}</b><small>{e.uhrzeit} · {e.funktion}</small></span>
-        </div>)}
-      </div></>}
   </div>);
 }
 

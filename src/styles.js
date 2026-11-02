@@ -1535,34 +1535,4 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .bst-storno{background:#F7E9E7;border:1px solid #EBC9C6;border-left:3px solid #A2332F;color:#8A2A26;border-radius:10px;padding:9px 12px;margin:2px 0 8px;font-size:12.5px;font-weight:700;line-height:1.45}
 [data-theme=dark] .bst-storno{background:#271615;border-color:#4A2B27;color:#E4A6A2}
 
-
-/* ---------- MA · Accueil (onglet Start) ---------- */
-.mstart{display:flex;flex-direction:column;gap:10px}
-.ms-hero{display:flex;align-items:center;gap:12px;background:${C.card};border:1px solid ${C.line};border-radius:var(--r2);padding:13px 15px;box-shadow:var(--sh)}
-.ms-hero-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.ms-hero-t b{font-size:17px;font-weight:900;color:${C.ink};letter-spacing:-.3px}
-.ms-hero-t span{font-size:12px;font-weight:700;color:${C.slate2}}
-.ms-empty{background:${C.card};border:1px dashed ${C.line};border-radius:var(--r2);padding:16px;text-align:center;font-size:13px;font-weight:700;color:${C.slate}}
-.ms-sec{font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:${C.slate2};margin:4px 2px 0}
-.ms-today{background:${C.card};border:1px solid ${C.line};border-radius:var(--r2);padding:10px 12px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px}
-.ms-today-row,.ms-next-row{display:flex;align-items:center;gap:10px}
-.ms-today-row .grow,.ms-next-row .grow{display:flex;flex-direction:column;min-width:0}
-.ms-today-row b,.ms-next-row b{font-size:13.5px;font-weight:800;color:${C.ink};overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ms-today-row small,.ms-next-row small{font-size:11.5px;font-weight:600;color:${C.slate2}}
-.ms-time,.ms-date{flex:0 0 auto;background:${C.primPale};color:${C.primDeep};border-radius:9px;padding:5px 8px;font-size:11.5px;font-weight:900}
-.ms-tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.ms-tile{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:${C.card};border:1px solid ${C.line};border-radius:var(--r2);padding:12px 13px;box-shadow:var(--sh);text-align:left;cursor:pointer;font-family:inherit}
-.ms-tile:active{transform:scale(.985)}
-.ms-n{font-size:23px;font-weight:900;color:${C.ink};line-height:1.1}
-.ms-n.hot{color:${C.red}}
-.ms-n.warn{color:${C.amber}}
-.ms-l{font-size:12px;font-weight:800;color:${C.ink2}}
-.ms-s{font-size:11px;font-weight:700;color:${C.slate2}}
-.ms-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.ms-acts button{display:flex;flex-direction:column;align-items:center;gap:5px;background:${C.card};border:1px solid ${C.line};border-radius:var(--r2);padding:12px 6px;box-shadow:var(--sh);font-size:19px;cursor:pointer;font-family:inherit}
-.ms-acts button span{font-size:11px;font-weight:800;color:${C.ink2}}
-.ms-acts button:active{transform:scale(.97)}
-.ms-next-list{display:flex;flex-direction:column;gap:8px;background:${C.card};border:1px solid ${C.line};border-radius:var(--r2);padding:10px 12px;box-shadow:var(--sh)}
-[data-theme=dark] .ms-hero,[data-theme=dark] .ms-today,[data-theme=dark] .ms-tile,[data-theme=dark] .ms-acts button,[data-theme=dark] .ms-next-list{background:#16202C;border-color:#28394B}
-
 `;
