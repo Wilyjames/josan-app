@@ -1,0 +1,150 @@
+{
+ "tor": "dokumentregisterRepository.ficheZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ficheZuruecknehmen (src/modules/datencenter/registerRepository.js:268)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "wurzel": 8,
+  "von": 8,
+  "jetzt": 7,
+  "grund": 8,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
+  "master: verlauf",
+  "master: glocke",
+  "statistiker: Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
+  "gf: Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
+  "master: aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
+  "lnb: Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "wurzel": "dr:q:re:RE-VT2609-9001",
+   "von": "Wilfrid Nya",
+   "jetzt": "2026-11-28T09:30:00.000Z",
+   "grund": "LAUF 4, essai : fiche déposée par erreur",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumentregister"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : retire du registre une fiche que rien n'a jamais utilisée (aucun Zeiger), avec son motif ; la pièce reste chez sa source (dokumentregisterRepository.ficheZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|ohne-grund|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "wurzel",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|passage|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "wurzel",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "wurzel",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "wurzel",
+    "von",
+    "jetzt",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|ohne-i0|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "wurzel",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|rueckweg|dokumentregisterRepository.ablegenViele#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "wurzel",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "wurzel",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "wurzel",
+    "von",
+    "jetzt",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

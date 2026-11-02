@@ -1,0 +1,1795 @@
+{
+  "quoi": "Copie figée du paquet en ligne pour le LAUF 4 (concept §12, décision 2)",
+  "paket": "index-B5qs7fIN.js",
+  "quelle": "C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-537\\dist (build du 11.10.2026, déployé vers 19 h 06 sur les deux mondes)",
+  "kopie": "C:\\Users\\wilfr\\JosanV10\\lauf4-dist-B5qs7fIN",
+  "gemessen": "2026-10-11T18:26:53.137Z",
+  "methode": "sha256 de chaque fichier local de assets/ ; le même chemin lu en GET sur les deux mondes et comparé octet pour octet",
+  "mondes": {
+    "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+    "produktion": "https://josan-cockpit.de"
+  },
+  "assets": {
+    "anzahl": 250,
+    "octets": 20520722,
+    "empreinte_de_la_liste": "7c71d2ae3ed531602449d13093db5d8ec83f7c4c0db067a38949114a1ffac51a"
+  },
+  "racine": {
+    "index.html": {
+      "octets": 5957,
+      "sha256": "4925caa0a1da8533563b6ce6b43078cfbd090748da6b14e9621809cb3a456355",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    "sw.js": {
+      "octets": 15975,
+      "sha256": "cabd00d670199970652806bafb0ea20520f1ddefbb67eefcd6e0fed4b5a0ea49",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    "_headers": {
+      "octets": 6561,
+      "sha256": "d57be08b01e8295b7ce3d97648d03010f66d4e073f91bfa72c413f7c895c8fb4",
+      "note": "en-têtes du Worker, non servis comme fichier"
+    },
+    "manifest.webmanifest": {
+      "octets": 822,
+      "sha256": "e176c7adc648a023dc6f19727d818bda4743e0754976e35ea18262e12e94fe40",
+      "staging": "identique",
+      "produktion": "identique"
+    }
+  },
+  "ecarts": [],
+  "fichiers": [
+    {
+      "datei": "assets/ablage-DDbQVeRY.js",
+      "octets": 33871,
+      "sha256": "3a25798979208fad5c8efa61acf99eca61bbd77ce457c8a666153909450263d9",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/abwesenheit-CMhA_qfq.js",
+      "octets": 11369,
+      "sha256": "f8010de999a25ff3d01e15c8e1edb1b2300f5d78b489b190cb735fd0943bfbd6",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/AbwesenheitenView-BZ4kbvxh.js",
+      "octets": 12579,
+      "sha256": "f4e807fe79d7d165ed7cebb0ca0dd6ac20efce67cb5d89731bac1df7f679dd9b",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/adresse-2t7PA52l.js",
+      "octets": 3522,
+      "sha256": "4bc810e821b13c78d3e8a156e309711727a0cea5d93561b4320584de63750e1e",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/aktionen-ZYptqYCz.js",
+      "octets": 36312,
+      "sha256": "4ad1f3b34d83fecce29db113ef5b837ca984b6086fe628bb43dfa6d06d9e8f82",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/altSchirme.demodata-PhRlpz7u.js",
+      "octets": 3900,
+      "sha256": "920b133553754e0ac6e26fbf65ac5671c9b5ef13cee2b3b240506f1519eec089",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/anfrageRepository-QqokTOc9.js",
+      "octets": 3175,
+      "sha256": "87afbf54829833d2f3001a493175269a723905433f0051bdc1f01d41ec27b8a9",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/App-i6RqPNMs.js",
+      "octets": 3811085,
+      "sha256": "a74858d6ab5253be9973efba84b3e761bae7ab0db3e23bb6bc1dba348fb3fb26",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/arbzg-D2z6Fena.js",
+      "octets": 2716,
+      "sha256": "a00a7d50cfd572c06ee9e8e5fc8897478b3ccb1aea75e564b8be6dd29c2ee08a",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/AssistentFrage-CdmLbJdG.js",
+      "octets": 68236,
+      "sha256": "d894802dd3207b9316a7c8d5594c14e6bf10a4ab877711366e93e0953ba118b1",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/auditMappe-CWoXM-V4.js",
+      "octets": 13711,
+      "sha256": "736d973a55f35382fd11c3276e0a97ecb3245537d3bc04315f60bc6182d19db6",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/AuditMappe-DUjELqIX.js",
+      "octets": 16732,
+      "sha256": "b6aaf691da778237c7ea7d107054dcdfd79bab56ee6068e266197f846da48441",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/auditMappe.demodata-ZsNt4wqs.js",
+      "octets": 3323,
+      "sha256": "b40ceec23b101365d9ee48e71f2bf958e135668d4442b604e2123d3051003246",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/AufgabenKetteBlock-DFUerF6T.js",
+      "octets": 12631,
+      "sha256": "03c0fe476bb62f441279b102fce4af88f41ee151e1399230c2ae9e4c5d948063",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/AufgabeSchirm-CFBU6WGs.js",
+      "octets": 13981,
+      "sha256": "bf29e1a5fbd1ea0e3ab5e8e41165f5447403b6bf03182075641d40559e0bc3bd",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/auftraege-wwpUb2FE.js",
+      "octets": 3679,
+      "sha256": "df50e463c7247a51fe7f45a29650e7fc3a753918dfc73d67d8bf7f9bd224d9a8",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/AuftraegeListe-zil68HtV.js",
+      "octets": 6645,
+      "sha256": "5cd92fe347f6518e409624ebb32004c4d2ecc06cc4e4d3fe376f9c28d5214eab",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/backfill-BKuCtqpK.js",
+      "octets": 642,
+      "sha256": "c6b105b61b519f871a50aa304743e4f3b12131d4264f3caed449dcfae7ced9a0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/baustelleCascade-DlWhD80t.js",
+      "octets": 30924,
+      "sha256": "44cc918de630e447030c8165f88b6d2897e6e3d8b67e995ea648773bdf544ddf",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/baustellen-checkliste-Ct--YV9e.js",
+      "octets": 72,
+      "sha256": "128881a43787d6ca74009488a4f6d55f1ea3ae1bb979320fdcbbe8a00b682d07",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/baustellen-checkliste-XS3Lh0jJ.pdf",
+      "octets": 88369,
+      "sha256": "96472e82281978a8c677309111b854e2f9e3593da1e99a1534cecbb5b7141c3c",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/BaustellenPostfach-Ch4spmjr.js",
+      "octets": 92,
+      "sha256": "e08b045f461d6452ca2fde451a125a0732e37fc1cd7d735ac4e16a437a9c2ed7",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/bedarfsprognose-CrW0m6Gc.js",
+      "octets": 6080,
+      "sha256": "62d61d863b9102ab7ff3d254636dd75708c2c95d70a699c036ed283e68c43697",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/befehle-DRiux6iK.js",
+      "octets": 1964,
+      "sha256": "c4f3ae7beb41b5cd5585271393bdcce32a91d7ee256a6ee3a348c5215a9253fe",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/befehle.metier-B-ja_9v4.js",
+      "octets": 8235,
+      "sha256": "558ee9c0d2853edc7a02ff438b2cd16cc5f52f78d322265c90aba37509abbca3",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/beifahrer-Ci3G8Bf8.js",
+      "octets": 4450,
+      "sha256": "0afbefe7948b8c48993bbaaf1a13ab6b5a710da1e6c2dfdf18727dc08ba08bd5",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/BerichtEingang-BSSeoLAh.js",
+      "octets": 3357,
+      "sha256": "a280df758c9749b3cddaf9cec748b7e3d04157c62a8a0e64868805ff2e14a4f5",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/BerichtLeser-Cbz7izH5.js",
+      "octets": 17229,
+      "sha256": "3ec599f00ada1dc910469a5ff2c5271c53ad90a38a54862a9ba53e09a56e4506",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/bestandslage-QDniC8Li.js",
+      "octets": 7581,
+      "sha256": "3503929f0fb977938736aedce69921d919aa64b207ca4388a79fbffcc9c1b95b",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/bilanzRepository-D1pQ29rb.js",
+      "octets": 69,
+      "sha256": "f26605186c6d695fca083fd9fc26f048b00a3c6317f87456f620d216755ea901",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/broadcast-C2vW8dsb.js",
+      "octets": 1366,
+      "sha256": "aeda0450bd6a59f9cab27a39e4920dee312a8e0ee43be9a18d677036d41714a5",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/browser-DEYugRT4.js",
+      "octets": 31787,
+      "sha256": "4143c82bd730d0e7ccdee8c3a8d55146177922cde75212aec73f90b961bf303e",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/buero-sIzM1EII.js",
+      "octets": 16503,
+      "sha256": "42bf458023f04a01e290fcaba6da6742884ee3f588dc716811d7435c665ec502",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/checkliste-BNf6D5S2.js",
+      "octets": 24735,
+      "sha256": "9f9496639254ef49895f00dad677d939c8076b024b66ce080067f4d7c102a7ed",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/ContactActions-DAlP8AX2.js",
+      "octets": 1108,
+      "sha256": "609768dc46d79a298c9e7880d5f2bb86f937c6f4faa9ae6c1583620dea49f2d2",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/DateiLink-RB5gTHlE.js",
+      "octets": 1015,
+      "sha256": "44ee46b41e1fa6af75b15f432ffbf6d379b105602a5f77b3ea1908ddcdb182c3",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/DateiVorschau-DIVXq_jV.js",
+      "octets": 3073,
+      "sha256": "cda8c66196a2a482a10f0abbe3848c648b14f68c018ec94604d940da8df78cd5",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/datencenter.demodata-CPjiC0gv.js",
+      "octets": 1148,
+      "sha256": "4ae22696a06d98d61b4aba6de3d3e68e38f93b90603d83e146c036eabb26f2f2",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/DatencenterView-BTGoEIAG.js",
+      "octets": 73081,
+      "sha256": "a135fbef93319189be2be49f212d58ffebde9e383a6ad6e83ce1b4c1598969b7",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/datencenterVorschlaege.demodata-zHR4B0-4.js",
+      "octets": 1413,
+      "sha256": "e2696f4cb8ce385af7352dd1daeb5a52eed9127e688be9e626073894b7b6921a",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/dates-Bt_6xpC5.js",
+      "octets": 4579,
+      "sha256": "feaf97e4c7b2969d2da1a581b37a06a222259827ffb650f0191ba4993ef2a019",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/DatumFeld-C0vLLRaX.js",
+      "octets": 1112,
+      "sha256": "c1805986b5bc1d11827d11489b2f3c24d61262a280fb46d1f4c4d6c99b4c83d4",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/deckungLage-DjliGPNK.js",
+      "octets": 4020,
+      "sha256": "5fda2b5f76507bc742988b23b43beafa1d63b289da46a0235b4b7f8b36fcabfa",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/demoWeltOktober-D9Wl-Qtg.js",
+      "octets": 4694,
+      "sha256": "04d08cabb9b94e3b397b89acbea403454e27a5e58b2025d4f2a4190db9c4baf7",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/demoWeltRest-DFSM79Ts.js",
+      "octets": 10960,
+      "sha256": "b1bf2e2dd6579357c75b45e8152bc7d643c78c36186610ba9110a46badd86410",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/DiagnoseView-CYeS57kB.js",
+      "octets": 59,
+      "sha256": "d67821f4a2a66dd50bf344fd49e1108b1efcb9138c743773003c182944ab66e0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/dienste-VyjkyDyw.js",
+      "octets": 1062,
+      "sha256": "b442cf31ba2a08a8ec728a33a5bc6154a09a3ca4a56305af90c40636b36a1d52",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/dimensionen-19S7T7m_.js",
+      "octets": 2247,
+      "sha256": "c5b0c315f6599f4772201c962dab8e6f7cfbbca4b55ffbcc9bee94f112a6f21a",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/DispoChatFaeden-DOstRqYo.js",
+      "octets": 7571,
+      "sha256": "1e2d1518bf5198a100e4a7db3655a2e48048964582527230e4531b08e257cdc3",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/dispoImport-DN7Voe5v.js",
+      "octets": 30279,
+      "sha256": "0db25f31a19244950dd40c7db508f37a3682e6b7163b150862f5b9da7a0a525f",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/DispoPosteingang-Cd-iYaLW.js",
+      "octets": 4180,
+      "sha256": "4d15884521376f505072354b6a9af5270607cc4e88749e7ad31fa673a72adb5e",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/DokumentAnsicht-BFl-KRP7.js",
+      "octets": 51186,
+      "sha256": "50df9baffa654561064477cf605bfbf8b06b00c77ea56d68226648a4b2bd51e5",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/DokumentationBereich-DqqgRqgp.js",
+      "octets": 20370,
+      "sha256": "6dd613513d06170408d46dd72437e08ff03b541c455464ca1712d9ea8fe88b33",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/dokumente.demodata-Zjdm6vIS.js",
+      "octets": 2693,
+      "sha256": "e855c96d3b9f61377e07ab6479221818fd39d357f63d349b65992f43459799ab",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/DokumentLeser-DvJF1Wuf.js",
+      "octets": 12298,
+      "sha256": "bc7a42bbdb41a4bbcbe1b1c80b200200d036a33b87810602dba3e6e499b7bf65",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/dossier-D_t4YbW2.js",
+      "octets": 11837,
+      "sha256": "9b610aadbfd54f1893d00cf5a92f713bed386654db608fa46b74e7f0226e59be",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/dossierRepository-B9q6G8BJ.js",
+      "octets": 69,
+      "sha256": "cabc68d3369825e4910d5232feac29b6e16e124396e1af4ea89b302a9c2a93cb",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/entscheidungen-rdIQg1Jk.js",
+      "octets": 33398,
+      "sha256": "bebfdbd79b86486b8fe4ea34972a70e39e8d13cbca5ca44acf83d324cf72103b",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/ereignisse-FCOl0cxe.js",
+      "octets": 55638,
+      "sha256": "363f4a2092a8e3772d3b8dcf5ffc74d7653ba3ad1ac5babe0ef9f03c71ace9e1",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/erfahrung.demodata-D-RJ5sW_.js",
+      "octets": 1498,
+      "sha256": "65b72ee0affcef6c176b6a4d552f48908eba1a8228049566e05387da255c60b0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/ErfahrungAbschnitt-bHjw9WPH.js",
+      "octets": 27614,
+      "sha256": "5c45b6b4cc9cdef0e06d2fccc12aee35533c54c873537dc921b39b2a4b0aaaf2",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/ErsatzKetteHost--bdgbJCy.js",
+      "octets": 17400,
+      "sha256": "9faec0d70f2605c8fcc209abaf6a91fc9a79523dbf0b6ef15ff21085c43c60ce",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/excel-8HNj_ooS.js",
+      "octets": 500127,
+      "sha256": "9425ffccae725f94921f2a5927c375da206c8ed2d17aace462296a6785723e36",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/excel-BshPzhg0.js",
+      "octets": 3219,
+      "sha256": "081d24c00f88a2d2ab3b354ecff2bd57f1c05c0a5676ccb26d2877c817e1c41e",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/exceljs.min-BSnPgFSx.js",
+      "octets": 929905,
+      "sha256": "69bc1883f12f634fb0d4438176df8671cdec730c8d1d5e3c9de9d73b047836a0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/export-YcbIHk6O.js",
+      "octets": 2219,
+      "sha256": "fa8b173980df54ae4cc2d3301516b5b647afd65bc25b464bd17a72cb25dcc78f",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/FahrgemeinschaftBereich-MGCpIbqi.js",
+      "octets": 59562,
+      "sha256": "05f74179215e3f95868b24dccc70c41b314482468d388ffbb77824b10a29750e",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/fassungStand-ak3ppKNt.js",
+      "octets": 1193,
+      "sha256": "d184dcec2f0d83c6329da4ce24f1a42b534d602f2ed1c94f98ee9e128ee0e7c4",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/frage-CugNs1r0.js",
+      "octets": 370,
+      "sha256": "f69511a4956ffed7b08e6cf7f98748235aa1b753051071a92f6496f15cdf1d8a",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/FuhrparkBereich-eKEsJuwb.js",
+      "octets": 89374,
+      "sha256": "3bfe47352dd939d5f81c8847a091457a96c3079bfd5c8a1bd4ec35deb47047bd",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/FunktionsListe-9da9s_gu.js",
+      "octets": 11775,
+      "sha256": "869c43a3750a1e40a00e5eee00b3449c5fe8bd07b114fa6897176f67ab8cfd22",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/funktionsliste-CjiWiENw.js",
+      "octets": 6057,
+      "sha256": "4237d0e3b2cb3c604beb693e3c06103c2aeed258dee029c5b6db6243ca90144d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/gabarite-DIokBUVl.js",
+      "octets": 1376,
+      "sha256": "36946187804da45da97dae45aab3202f5f42330add1f493d630b5c059655005a",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/GeduldigesFeld-BMyJWrdY.js",
+      "octets": 2774,
+      "sha256": "7717c1a73349bf5e8e13f837a3892b9169d549b71f33bbe5e5ced4bbd210c470",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/geraet-BIYPoSnf.js",
+      "octets": 4718,
+      "sha256": "410799370924976f89e9a17b688923c4d517a669a222864c1802603d3504c6a0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/GfCockpit-BmwweiJT.js",
+      "octets": 216,
+      "sha256": "0ebf2a11afbc46416771129e666b46ae0c96247ef457614bef79be5fb2ffeb1c",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/gruppe-DS6FATy6.js",
+      "octets": 415,
+      "sha256": "4c5b0d1e5bc78ca130963eafbec69914a589cbd023957f4f327c6ed746b810e2",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hooks-_tJGgGdq.js",
+      "octets": 1884,
+      "sha256": "b386ef57884bf45f9f763fb9572b04a09b8f9a93d66dc9bdaffbf7493b758dad",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hooks-B9uBLctW.js",
+      "octets": 3082,
+      "sha256": "dad51725b0d6747acc4b5ba27e0956bfda9e65e775fc8fdae8e1aa187e273800",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hooks-BrmBpDOy.js",
+      "octets": 6398,
+      "sha256": "c747fa835a1f6812e6593296d38c0836ea09c3b42a3b583fcd5dcee73c42b14b",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hooks-BvjGSvk0.js",
+      "octets": 3706,
+      "sha256": "9bb136dab7b2e6cd68eef75234e4ccd1b0b11ed50217284c196c1566237f21e6",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hooks-CzsxVfCy.js",
+      "octets": 7050,
+      "sha256": "6f54f6d0c08f8cd5c50ae001f74bfce2de8baf34a3b336e1c6ba2921a1c05f42",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hooks-DBguk8dl.js",
+      "octets": 13289,
+      "sha256": "8fc90a40b7d32211fd5193ad8a910ba71a732e7d4bcbfdac307db40d04e319db",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hooks-fTHuzKY1.js",
+      "octets": 3495,
+      "sha256": "857cd74717eb355f5f2ca6957344d613d3b4a2f05f40a7c9b61b68a67a3deee3",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hooks-jAo5gtoC.js",
+      "octets": 3086,
+      "sha256": "e1df5d9ece9dfc3b8891a2b20f8e7708c8e4cb2e518f73d6ed7b2a372f9954dc",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hooks-L7j7dIsW.js",
+      "octets": 2310,
+      "sha256": "f2ca81f21730af78e399adb03edde4b75669ab120d2d78a69c071d318ffb1f66",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hooks-qUyPMlyJ2.js",
+      "octets": 1382,
+      "sha256": "a6d25276014b65c84f51bfd217351c15d9f5ddd299e3fd6ab51f41a0f9c2ffff",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hooks-TJhhZa0-.js",
+      "octets": 4256,
+      "sha256": "6261f6e92931746caf44da2267c13e0ef70dd79e0077df03f6f9c5b32fb23a22",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/hostMagazine.demodata-Cv8GgoX0.js",
+      "octets": 793,
+      "sha256": "c5762bd7ca50b21e20c45354f1a9e6261c5797e88a4cf8ce6b784893bd23c6bc",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/html2canvas-CNGsUNfu.js",
+      "octets": 199565,
+      "sha256": "b9041e6f70ad230d0f32251c2a1eba4a6e59a882725afe41262ce4f27f187655",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/i18n-DJUwANlh.js",
+      "octets": 306874,
+      "sha256": "a43ebf8472310ca1cd5d2af96967640abf7fb8644d759739ef9b882c9ef75d97",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/i18n.auto-d0ffVJo_.js",
+      "octets": 5420645,
+      "sha256": "0a411aea3c930a3bd553ca911080395a3e2ca61c0e201d45c1b876776c5dd44c",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/index-B5qs7fIN.js",
+      "octets": 1999668,
+      "sha256": "dbd7abfc46c112675cf3940b9f33eb86600a476b2bce9462cdf4b36c85dc528a",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/index.es-DtTUUMVc.js",
+      "octets": 151365,
+      "sha256": "612f58d4122b3a051ccb19346eac72eac19808362e843e6ec64eb9b1b5046e9b",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/interne-baustellenkontrolle-pTNELDOs.js",
+      "octets": 78,
+      "sha256": "4b0a52791f2d179799ea894876993e882211aa76712c491215b4b562d43e6e5f",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/interne-baustellenkontrolle-xh6xu8hD.pdf",
+      "octets": 231139,
+      "sha256": "b875fec6feb293244546a8b0253527b1e58075ace01965090c60f24a1e2d2249",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/jspdf.es.min-sfkBM1IB.js",
+      "octets": 392260,
+      "sha256": "0af623cba237d38937f43a3f6ff9bf4e5613b87ed067c621cf2e20d737d47177",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/jspdf.plugin.autotable-GudEMuKW.js",
+      "octets": 29921,
+      "sha256": "232c52af10f3d697fc05863e20f3b0ea55291d566e7a4d5ae6f9f4783a1225cb",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/kanalRepository-CEtMqjar.js",
+      "octets": 5697,
+      "sha256": "ae92a82d42696785bb3cad05897cafdb8bc3f1fd12fb72c2baaba5e945f26016",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/katalog-cd20JlPH.js",
+      "octets": 13769,
+      "sha256": "02af3d9baee0f0f5f4d68efc0d26df44289e205787b8d62c8230b1ca40c56387",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/klaerung-BYEfngVz.js",
+      "octets": 10691,
+      "sha256": "be8526042b33e6ba0bf685ae2b5ba368bc64d57b3d96a4188b6aab91c851d78a",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/klaerung-DMzlV7v7.js",
+      "octets": 5377,
+      "sha256": "f0374b18d629b66603125f2401d3328abaa42a3159116b6458a19adb6de2b961",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/kollisionsText-B95ZyQyG.js",
+      "octets": 4075,
+      "sha256": "7946e772780a92b6c14efc2d8f9ddbe497141a7119cdf183ff36d21fc0b03a68",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/kompass-CGSHBTuJ.js",
+      "octets": 8824,
+      "sha256": "ab0c81ec20c9489bbf43a7ae6339f77f00ea508e5664c690e7602f44d30f1770",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/KonditionenGueltigAb-DDBM8jFQ.js",
+      "octets": 12123,
+      "sha256": "4d501b00cfb4bebe52730857abbf275ca34ecc4108bb9352f287a63e5a01a14d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/konsequenzen-yCbqh0-U.js",
+      "octets": 3173,
+      "sha256": "16fcc5f3b22a12bdd27b1cbe9b40ce671d8c4162535c2036f2327416d7f20b02",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/kontrolle-BOlvUI15.js",
+      "octets": 14883,
+      "sha256": "ed3ffae8bfd9df73c2ff4cca8da666811275b3e153cbc0944a901f11dca13a26",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/kontrolle.demodata-Dh1wqnqd.js",
+      "octets": 1194,
+      "sha256": "7cb7ab334e2659968d45c291f052eeaf4d41b26546a0c1899a4087f8df37c92c",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/KraftstoffAbweichungen-B8ew6wNQ.js",
+      "octets": 3330,
+      "sha256": "e5807c61f0104fa9303bc26af969fb04d4b7609009868867a18365dfc3b02aed",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/KraftstoffBereich-D8ahTSOH.js",
+      "octets": 59,
+      "sha256": "dd00c3ee1a4db9372e42abf97c3faff2d6bc8f71a47b393d90c5605abb59c5bf",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/KraftstoffLeitstand-Br8TUsmB.js",
+      "octets": 59,
+      "sha256": "80254af50937daae5df9594c117b7edaf324ddfc455a59af4bfc08c3be53e499",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/kunden-ClErwK-f.js",
+      "octets": 8955,
+      "sha256": "1941f0c3b9697c3a63b722595ac24750f1e4eb45d96c73d014214130fc7c57ed",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/KundenModus-Bm_IRX7Z.js",
+      "octets": 15913,
+      "sha256": "b4d8b356cc2877b8af8a15b0273d30a88285d1a77f931a25ace9cdcc2395c026",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/kundenmodus-gastgeber-D4nm0aJp.js",
+      "octets": 1958,
+      "sha256": "d63fba38352385d706c95734d748414b2bea24b679acc8193e72e8497758266f",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/kundenmodus-k5A3IZWQ.js",
+      "octets": 3589,
+      "sha256": "d768040a6da5df4d784f45c2a60a1fad06d83c6af21e9c4176d36d4811a78e7b",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/kundenmodus-sperre-Cbt2qRGm.js",
+      "octets": 567,
+      "sha256": "068c93ec0490228567e024f3cd3831c92ceda28f5f2ed4d1b36d24ee39df10b9",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/KundenStammdaten-C4ekzQT_.js",
+      "octets": 59,
+      "sha256": "a7e12d4e37e099649f5c80e15eef3fff2df8af0e4a1f311f7f999e1c2faa40e9",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/laden-BvaB3Wc7.js",
+      "octets": 927,
+      "sha256": "aeb81714c961eb3074043ff29766434e93f29a01cd7b09bb8d653c3baa92bcda",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/lehren-tUkXaxgD.js",
+      "octets": 5095,
+      "sha256": "6c23b42b45009b0cb148efd22c1d0a2c09f6862a7192bdbd54b2a01eb9c8f5bd",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/LnDossier-D4oKX5DW.js",
+      "octets": 14824,
+      "sha256": "57f4e6bdeb0402b79ee290fff26ba08f703614935dcce303397f41a780624ad0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/LnManagementView-BYq3rVSd.js",
+      "octets": 59,
+      "sha256": "29f791cb27b353ec9dfaab43cba60eabbb49d9951f274085041fc0790025b703",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/LnNachweisListe-C3giRv1e.js",
+      "octets": 6233,
+      "sha256": "76e043d22cfd2447339cbaf1a06e1101da63477a422e322a695eaf40058f0ae9",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/LnPostfach-BJOy-1o4.js",
+      "octets": 54209,
+      "sha256": "23e223c2e7340e44e08497bad048c5e02c2931d5fe6e7658ac56484e0a03985a",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/lnw-BwfuxZ6w.js",
+      "octets": 13014,
+      "sha256": "7f66c438c4e44be36e788ee07a0e3d07ad3d37370b89b1477729b194929696ea",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/lnw-fwd-DnRDOy4n.pdf",
+      "octets": 30299,
+      "sha256": "4c52507988d38b63cd31169c14ab70245bf7ec87015d03e6700827350cc8f16d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/lnw-fwd-NRkJFAEE.js",
+      "octets": 58,
+      "sha256": "c6d531e3ab7de5dd475c874cf848863fc9dd3281f69102be1be20f9087349b1c",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/lnw-infrago-C1TqNTUE.pdf",
+      "octets": 267226,
+      "sha256": "132c7b055054f827284a595cda5dcac0ea3ad1af3ee6e68247a69eaf7860378c",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/lnw-infrago-MTkYMrvy.js",
+      "octets": 62,
+      "sha256": "b86978a1b67d1b26d4bf1e51bb179fe37bc969937e73e7259c7e5b49a852c62d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/lnwStand-CoR4o2V9.js",
+      "octets": 6576,
+      "sha256": "2977b43694ea89c50b1fc2b768ac59840c80da78c20943f2dd74d9f393e98095",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/logic-BqEWRS-y.js",
+      "octets": 38926,
+      "sha256": "5bd9119e6a2a7d92ace7f4819fd0cd0efa26c555030c4fe9ed51ff8060c0b79d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/logic-BT1qyCIZ.js",
+      "octets": 21415,
+      "sha256": "682973370d859baabd0924f32f74f7329bcd69cf736a0781490a0adaa8ad8604",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/logic-D0zXs_AE.js",
+      "octets": 19486,
+      "sha256": "4d6b533bc95abc6170c02bd59d719293fd699db7fc7e7b0a2909cf5c6c88684a",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/LohnBereich-IXDcalG8.js",
+      "octets": 59,
+      "sha256": "9e44907183c2c38c2c1a17fb3d5b427ef182c7023a7ee3a8781095cc50173c42",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/MaAbweichungMelden-Dbc6ddau.js",
+      "octets": 6109,
+      "sha256": "2665ff9231c6b3bf7d61352873966cd226916f21e29f5805175b9383ab6879d8",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/MaAnschlaege-BSfKFxUl.js",
+      "octets": 59,
+      "sha256": "773637079ca8d755c262f52f7f569f37c6f65603c31d83ea4665b7e6d3c5079d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/MaChatSchichten-DzweAetV.js",
+      "octets": 59,
+      "sha256": "248abe4b43b84b441f9a25a9a2e861c2880543f6984f85eae324d195c69fdf2c",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/machbarkeit-ByTYni0t.js",
+      "octets": 21106,
+      "sha256": "f36db998e68fc353065640f493b686eb5ad79aa442da488d3d483891d2262a60",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/MaDokument-Xr0cdfvP.js",
+      "octets": 10698,
+      "sha256": "d6cd8c37c6a777609e2857fe5be4dda834e88ab9cb5befcff16803b4fb55d6bc",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/managementRepository-Bz2RE66b.js",
+      "octets": 42838,
+      "sha256": "775b1caf13b2cf32a7becf7a7a50120e0e9de2270caed6a01e4c6445af9ae647",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/MaSonstigeAntraege-C79s3fpc.js",
+      "octets": 59,
+      "sha256": "1b736bfba1917d1f890a663ee059ef4261fb79da151add057452002b6dac8143",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/MaterialLage-DFXlnaDs.js",
+      "octets": 7406,
+      "sha256": "a5eae96772f1e532de2a9266a2781e00cc00d09c26d2c66b74836d83265896e7",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/MaterialLageVerbrauch-C3aWOqgi.js",
+      "octets": 11885,
+      "sha256": "c936ccb45d05e47b6d05c8e844141254b4258fc6f5fdaa3b71aa9493083b7771",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/MaterialMaBereich-Df1WeH72.js",
+      "octets": 59,
+      "sha256": "9402d19a91b50c0bc421ffc755e8b4b4dc884cc1e1902cd10de7bdc8b7b43642",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/MaterialScan-SozNuSa6.js",
+      "octets": 4682,
+      "sha256": "5bd1e628c98505338d506c5ef8c4561d325aceb2f3f74d9a607c8ddf9f5b8c83",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/MaterialVerbrauchsart-Dec-JrUF.js",
+      "octets": 2660,
+      "sha256": "8c46764652dd0d015e706d330f4951e96f5d85e63087eff73cabee1ce42373a4",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/MaterialVerfolgung-DRBb2sP9.js",
+      "octets": 59,
+      "sha256": "4615105666094cd92a4114755bc097e71a35d12f8d8b35b8ca348496b167235f",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/nachweis-Du6X6XbZ.js",
+      "octets": 30649,
+      "sha256": "8d21fc725587e3026a0804331aa357ba10eedad76ea8dbb3eadd4b1b334678a7",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/nachweisPaket-Ba8aGNLX.js",
+      "octets": 7898,
+      "sha256": "8fc239b96f4bf7301abc6313752ec0a3dc92a811514c9549ae6d55fb0156c364",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/nachweisPaketDokument-B5Yshh7x.js",
+      "octets": 5945,
+      "sha256": "fab1587b8b294faa018388daae29395f81d66ae4f03f5b1d7e7f9f1b6d7bfaac",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/nachweisPaketVorbereiten-vsysRvuL.js",
+      "octets": 8856,
+      "sha256": "cbbbfe9cadbf7090e8276308b85f3d68b54cf798041bb661c0f497f7b1a6162d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/nachweisPdf-C76zXL5p.js",
+      "octets": 7446,
+      "sha256": "b246d13038af3a85b5e606ed834d40a2acda35a2d49c468a7c695b4d3d419f01",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/nachweisVorlage-rOwMy1b0.js",
+      "octets": 5492,
+      "sha256": "2dd603d8bacbf8724056e265db6361e374dcf59cbac588a693c3d0494b8953da",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/NkRegister-hSkGwOl2.js",
+      "octets": 23138,
+      "sha256": "36de936c48144a6307dca99cdabc1ea1562e6edff5544a18d5034ee4b6754b7d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/ocr-yCUZw9si.js",
+      "octets": 2062,
+      "sha256": "43d9e20a722c62eb17ad0dc651ca2fc14f7391fc0829239a60c6e1351c8e1caf",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/original-WcL1yHg-.js",
+      "octets": 439286,
+      "sha256": "ccd8a667855b521d20196eebf827b0be01519ea6c70afecf8db4046bb1bfffde",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/ort-CEGMRjjJ.js",
+      "octets": 262,
+      "sha256": "69a472e745cc3e49004986f205ff887d5ef0775d725f55daa862e46bab0706a5",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/pdf-CG5zOlkn.js",
+      "octets": 6846,
+      "sha256": "108ad3d8e340c7bb475f547eb0e3c35de9df103caf64eda430256a93f9678f7d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/pdf-Cm4LcGAZ.js",
+      "octets": 15107,
+      "sha256": "dbc59f3a42ba7cd784ad01ff4011dab9295e9724debb17049fc9f113bde45ca9",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/pdf-EQHMWEbX.js",
+      "octets": 427548,
+      "sha256": "72d96aa7c844e0a30a048042d1a9c7a75917c27e71fb1751c749d1b8f08e7955",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/pdf.worker.min-C8Ts8bNu.js",
+      "octets": 65,
+      "sha256": "4ec90201b2c847d81e8ec736624e5d168a888b09f89e159d70f10e06c2a743c6",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/pdf.worker.min-CHFwMXne.mjs",
+      "octets": 1262398,
+      "sha256": "0613f41490dd6aaceed7a93fbbd38c85e6d6aa60474b6588c6e7709cfbe18cb3",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/pdfjsLaden-CzdDxUeb.js",
+      "octets": 717,
+      "sha256": "74b06499beeb4e555f963d2c5749fbf068dc9b7d4947049eb38dfbb17a13ddb9",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/phasec-DH0KeWa5.js",
+      "octets": 1095,
+      "sha256": "902bec5b2afbafecfa138fdc0e4e08b56bc3e43a206660024368b58a84ba1f7b",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/PhaseCSchirme-DkKkExlj.js",
+      "octets": 66577,
+      "sha256": "5ec794aa1a5642cebea2629826c2e780ec5c89272ed0bf1306446f2fedde3c90",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/planFolger-9nkCyeHd.js",
+      "octets": 5190,
+      "sha256": "288dbd77ec288c6502258e3e2f925d45434fa589be32c50bf069ae44aabd968b",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/planung-CJDx9kym.js",
+      "octets": 18157,
+      "sha256": "4cf94a137f0c32eefa2bbe8bc9c7fe23e3ef21155b82da577b611e7745ced128",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/PlanungsPanel-DU2zet42.js",
+      "octets": 46424,
+      "sha256": "6afa45acbed1a36b9f752bcd5be061c8a461d9bf7d14b46c8355c887ecee4e26",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/postfach-DmHY_noz.js",
+      "octets": 20906,
+      "sha256": "659f0c321d646f0ba398d4c66d84d5ae8ff37af89592d705ac2005a21458cce1",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/postfachAdapter-Bvs0qwK-.js",
+      "octets": 498179,
+      "sha256": "f559c615fdfea5ea85c46cd1bfcab2d15056d823db8e48f2f46ff3c8f6f20816",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/postfachLage-BiykYfDv.js",
+      "octets": 17414,
+      "sha256": "1360e0514803b60152140d4a1ff919aaa4e73aa83c1e07e2d65a80c42b2bc18e",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/preload-helper-Czpn1I53.js",
+      "octets": 1196,
+      "sha256": "aba87f2a53e45ecdc9113fc30387d16e449d1676428cf5f82dd624c1df97d152",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/ProjekteBereich-C5RYn0pJ.js",
+      "octets": 57478,
+      "sha256": "6964f7e8e30735f0ba0dd709b85fec0a59bd14a1e80437e3a54877edf2133729",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/purify.es-B9QMXtAM.js",
+      "octets": 26937,
+      "sha256": "3960a2850cac2e86ac0b58355f79d5bfb82368fd987ae5ec717c8988dbaa054a",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/push-Co1fPivt.js",
+      "octets": 5516,
+      "sha256": "dc1d4e7c3712a2e58a963f124266f5697597ae03e7f2cdbaa82391582d6a7a52",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/qmFreigabe-XoWWvXQU.js",
+      "octets": 3303,
+      "sha256": "eb0ed86368ee000dd4b6a5224b534015568aef560570d98c5a85c8766832c0ec",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/QmUebersicht-CG_69Yy-.js",
+      "octets": 9790,
+      "sha256": "944a195245f912b72989bd68c679cb017b6bbc4155416b63b4dee638ac91af83",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/QrCode-C9TDqcOg.js",
+      "octets": 27214,
+      "sha256": "a98fd9e7c34474f1dfedd6bb9885f323aeb9a15ab72a0a7fb56a7a82776b1ecd",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/qualisStand-CihpeYWD.js",
+      "octets": 25035,
+      "sha256": "92a9b9123d1fc5e414c682944d600e9a4f8c99e37ad5db5d19f7a0681fa11f26",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/qualitaet.demodata-B635A8I4.js",
+      "octets": 4519,
+      "sha256": "3ca2be5abaa81e310ce02a3b6b7d5d3b4a21e9b8dcfa9fbd22a7a9d944038368",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/react-6VEytVQP.js",
+      "octets": 7899,
+      "sha256": "f413afe144bb33ec00919f4c3bf7b3843d91f28b7899ed2b67f6ba9255be8e9d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/realtimeTabellen-C2dMLmGp.js",
+      "octets": 827,
+      "sha256": "fb94da22a91fe91197c316a4b0e8a374a3a74ce159be484e648dd729007fbc73",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/rechnung-DLllH9Vd.js",
+      "octets": 5875,
+      "sha256": "8b85062cf92ec647bd438fb28e2eded55eda056f486b488eecf820a19c975d05",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/rechnungRepository-D0ocF8QK.js",
+      "octets": 4436,
+      "sha256": "60364639d414b40903c33640a9ed09106f4b26f86e9af85eef43a5153254dea5",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/registerNachfuehrung-BGYihB-Y.js",
+      "octets": 3154,
+      "sha256": "7e169ac0ef6f8425da8ecbdaf5cd7c7a3cd38c5c03e3ae2cfecc12929cce3a3b",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/registerRepository-BuLd3rr0.js",
+      "octets": 13876,
+      "sha256": "a3dc8649fe35be928d04256750ab0f985fce9cdeaa90baeecaf2f36a54d041dd",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/registerSaat-SCbDj77x.js",
+      "octets": 3303,
+      "sha256": "488befca1b15aabc7c4ea371101a9de4a4ca13fff8ed21386dbd9b5a92ab4cb0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/registre-BNAU2wsQ.js",
+      "octets": 11670,
+      "sha256": "e331a4ad4ad93be0bd472b3dfd5062e7c5c7d51d31284004fe470aea84d34527",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-2Bwn_zDn.js",
+      "octets": 8487,
+      "sha256": "0558607c9e1cb9630a69fccc61e0e4f8d1d9d535cee57f11e211d83adb3419ec",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-B0Mtl6NF.js",
+      "octets": 42311,
+      "sha256": "0a53744bb03d00e6dd914c5aae73898c21d94919a38fa48bc4149fbeda759a73",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-B76VnRo62.js",
+      "octets": 66,
+      "sha256": "49211c7128991c4a087d8d293d466a47c823b439aba7fcc7cfc4a7eddeb73aec",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-Bd0WH_X4.js",
+      "octets": 73805,
+      "sha256": "dcd1624024061dd273c96e0f5f3572aa4a3ed3f5466a95d7ea265d7fb2c157d0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-Bg2B7hS2.js",
+      "octets": 4344,
+      "sha256": "76eef4961862d1bc411bbe0d327ba79b5708ed35901bfdce35a4549558c80ccb",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-BGEOrsGb.js",
+      "octets": 48299,
+      "sha256": "8e3345261327b1e427b2f59b3a4827113d74be4a50aedda32e6c58c43265ed82",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-Bp8cRSGA.js",
+      "octets": 96383,
+      "sha256": "cfc11aee76480502b55bd265b17d107e3cecaf056cf7e1f16bf6893b08f90ffb",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-BuBGH7dl.js",
+      "octets": 19975,
+      "sha256": "39f56af22ef2caa9acb4683105922e58a487d1107f91dc649d400a672bf245d0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-Bum-K5af.js",
+      "octets": 11153,
+      "sha256": "1d996030b053326e5f5a64e807c94c235385a8f2554f55c957c9b1fca7827adb",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-BvhUpJzb.js",
+      "octets": 75806,
+      "sha256": "f598a4c700bcb2abcb915bbc87fb5c2f9f0066a151a965d922c9d9d1b17df2ef",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-BwFNxahS.js",
+      "octets": 4419,
+      "sha256": "b79243b2579f383f62551cbbbce95c578a5b5f9b830e1d5ee376279f151a8ad8",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-BYsjySQ8.js",
+      "octets": 30473,
+      "sha256": "fdc820c8dbedfaf91807d2e95b363a1c6f11562623ef2f72fb5096291c72e86b",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-C4VM6Pio.js",
+      "octets": 11933,
+      "sha256": "b19b1f8624f53b923047f4959853fc6f426c913cf15e7dd0db1add25ee2a0dfe",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-CGuM8hkU.js",
+      "octets": 18001,
+      "sha256": "33ca389442ffd919ac64851a27d02379441835e5c0a39a27cf84a8c263dda46b",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-CihU6JCu.js",
+      "octets": 69217,
+      "sha256": "e62af0b9b4c60b8a873bcecd3611dbde1fe9be11e1f41984373083f578858b83",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-Co8E1ht1.js",
+      "octets": 286772,
+      "sha256": "311d75b4a1c2099ee9164cbcd2a77d3a290d729f09d3d2df0ace8a8af833adf8",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-D2oPo9iY.js",
+      "octets": 35158,
+      "sha256": "369f688d35093e8066897d29b476e99b6e7f2019a5cc727c5369feacabd04ad0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-DB2_Fekv.js",
+      "octets": 15596,
+      "sha256": "04937249463d58b469df2b6db21bb314d2bfec858bf9a284b1a34cab1b56cf3d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-Q89bS_Xe.js",
+      "octets": 28626,
+      "sha256": "bdb5e14569f4f2f1818f961ed8b30b63ae4585280ef6996b5153ae071c4ce7e6",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/repository-Q9y7bNh7.js",
+      "octets": 34058,
+      "sha256": "36278ed5c2baa7e81b50bc05c5254d09aa6a92a231c452e4ab452476cb6699a4",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/rolldown-runtime-DAXXjFlN.js",
+      "octets": 1269,
+      "sha256": "152d561ebfda45259b1bd8a6ea69fdfd98bb2ea4f7a1bf1e0eba68b2d08cca41",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/sakra-mappe-Ro3VlGDy.js",
+      "octets": 10969,
+      "sha256": "276925e9a181c01c274db8355ccde07799b9659b3ecad68ac61d87b51d9040aa",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/SakraKanal-BlpjaFh4.js",
+      "octets": 31593,
+      "sha256": "c1275baf600b46f7d6a05269c7fbb32448b441841f43de665804d661b2a25282",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/SakraLnBereich-BJbZJ1_N.js",
+      "octets": 59,
+      "sha256": "9d2361f15acb835820ab454aae36892813d9a8870fcdf7e5cb53e6e9c230d449",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/SakraMappe-BvStQyZw.js",
+      "octets": 29531,
+      "sha256": "1d9258104180c4e390372725fd8223acda75b1c4844767f79c84b572dac30a77",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/sammler-Clz27CTa.js",
+      "octets": 7726,
+      "sha256": "abc41b4e29429c44825483371c5d3f61688da66a278a9ed10c5a4753911af8ea",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/satzPost-BJH0UfTR.js",
+      "octets": 54560,
+      "sha256": "4bea230c1527c5ae32ed775804d5c4f4d4924a7f976f530a8ad9214c681b8e60",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/schichtDetail.demodata-C3_KC1Qs.js",
+      "octets": 1769,
+      "sha256": "0c885c123a8d84b82634de6ed544a0adb43d1bdbd7ceffc726902b25399c90a0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/schichtSpuren-AqNPrRQ-.js",
+      "octets": 3203,
+      "sha256": "36751a929f9e53ea9f5294a23dbda7af5e7c9b48275b400a94945f63bb47684a",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/schichtTor-DMERsY7Z.js",
+      "octets": 1163,
+      "sha256": "07727a863709b8965e33e110887dfdcf75f77caa6035dfb7a59f87b4aad11586",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/SchwarzesBrett-BJoFbJZz.js",
+      "octets": 59,
+      "sha256": "1b070aa29eb5447f59ab927fece7b48d5d5bffea6e1bb62abc69c5fcbd310e3e",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/sharepoint-DWQ5-vvx.js",
+      "octets": 233556,
+      "sha256": "16ee84d27608ce79f786f9b07be89febd0fbfa1d24de5514c9166337b1a02c53",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/sichten-tVMO3MbR.js",
+      "octets": 3003,
+      "sha256": "4447d50e5ea0a670b95be766206379ee3e90a54efbee78b343421a5f5bbd8322",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/SignaturPad-BimuwTWx.js",
+      "octets": 1650,
+      "sha256": "0562535f888a76fc3fb2b191dc1df44deb775468b849c838b3838b29d915cbc2",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/smart.demodata-RpiBRRIn.js",
+      "octets": 11529,
+      "sha256": "83be85f7af8c76749be7d50315a80e412e0a7839a07be78664e661640354f9ce",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/SonstigeAntraegeBereich-DRra2MAl.js",
+      "octets": 111,
+      "sha256": "0eef80d6ed50542bfb6fe8acf96c7056e073f476603b4233cc407435eded0aaa",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/src-BHyPwket.js",
+      "octets": 17248,
+      "sha256": "b442efb44047fa9b669dfcf36bc31ebec9a5a41d00fb42d034bff78c8a365754",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/staffelstab-B8xk-ksd.js",
+      "octets": 2546,
+      "sha256": "3968281f1e787aae35acfe8d720a5720b0eb567024e9c607669b1bbe19104da5",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/StatistikBereich-CIzcGMaJ.js",
+      "octets": 291,
+      "sha256": "ec2c66cdfca922cd4a78f6dccdaa3df4565a9fc271e3fd096f432e1af1719294",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/StellungnahmeBereich-0R9Wd_gj.js",
+      "octets": 152,
+      "sha256": "890dbb7483158603f9e894b2752f4c49f78d48bc87693f48964af54b766cd3b0",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/stimme-BLUJ_Aua.js",
+      "octets": 5434,
+      "sha256": "8b985cfd9814b01cbc1aeddabe8b9fe3fa218056dc0647dcdbdd0d6ed96be6ff",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/storage-DS5v4ysy.js",
+      "octets": 16372,
+      "sha256": "9e493504e6878166be187b8a779b4347b7ee5b2b163ebb6c6cace6392390eb13",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/tabelle-B39PDT4G.js",
+      "octets": 387,
+      "sha256": "a40c9d28a20c8a7e3d7c10f43916232d915c54e88f06859b54a5424e0b81e8a4",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/TeamleiterBereich-BCteX19h.js",
+      "octets": 360,
+      "sha256": "069dbce193f6bc711f4b82df98c57621b812a05bfc13ad72dbaed31f5de2b2d8",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/teilen-_coWUOwY.js",
+      "octets": 3660,
+      "sha256": "f818e297935ae7dc0d5e07bc15ff49f8da2d89ff49bdfce6ab228688258d7a80",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/TodoEcke-CilLTd6v.js",
+      "octets": 32717,
+      "sha256": "08ca1a02658f42f0be47e16a3061ac2dbcbc222bac1c458b058ec5f8d8396e65",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/treffpunkt-grVhquLF.js",
+      "octets": 802,
+      "sha256": "63d227ea62ebe492d3765e04f7acdc410d46066142d549378e02f6915ae09558",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/typeof-B5XbjTb1.js",
+      "octets": 271,
+      "sha256": "a018c0f2b55a5dbeeb62334a5437c26a040d27303c72982b08859b3e12c9d2f6",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/UnterkunftBereich-tgtx7YZT.js",
+      "octets": 124491,
+      "sha256": "8ea67fae3e87f1ba1ffb6a7ebc6c7df4fe304458001a689725403b8f74bc3988",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/unterkunftPruefung.demodata-Dio130NS.js",
+      "octets": 3996,
+      "sha256": "7dfe6fe07c18ed691f891ea3114e439f0d4fc1fb7c9d66e54a0cb6fe7dd34662",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/unterschrift-DASVBPMd.js",
+      "octets": 8131,
+      "sha256": "91c8ca311e7d1f6978fb4a5038b11c9286d60aa6a703b56aeb5c597606e09e3d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/unterschriftFelder-EBtVvS_h.js",
+      "octets": 1327,
+      "sha256": "f9e84847995084bfc54c5a5257fd479fae289b57ae30be279e5aff1360a5267d",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/unterwegs-sync-Baax0hFT.js",
+      "octets": 10358,
+      "sha256": "f06ba31aab14604efa42b4287ac4ee79e14b425ad0790c102bc62b38729c8219",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/VerbrauchWoche-EWuBum3R.js",
+      "octets": 10257,
+      "sha256": "1dfb869754b213818ae9b2096a5ed91de745c346b362dafce95c9e40d52f9662",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/verlauf-CTJL8zBL.js",
+      "octets": 6175,
+      "sha256": "e2fe11b4d6fb3f0746b4ce62e23c88f231287bdb3117427daaadf9731508dbd5",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/VerlaufView-C1iEFrlQ.js",
+      "octets": 18433,
+      "sha256": "fa3e136fd176231aea02d33a246c50cbb3dd8b7a8ddf531e89e0fe1332135e15",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/vertrauen-B9qIA_-b.js",
+      "octets": 17215,
+      "sha256": "f8097e92209a01abc0bd33f861b41c5e64d2919aab24ac910fdf249197764aff",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/VerwaltungBereich-DbJuzzwS.js",
+      "octets": 59,
+      "sha256": "c2ae76f999e5a032b35b5d6a4a5ac1215ca15ad03ea47e65cb073339f6603dba",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/vorschauAblauf-BFUuWyOm.js",
+      "octets": 8977,
+      "sha256": "90f191e48ca41be7748da6b18d06bf5edd8bfd6a1fb5ea2916eafefbdae31565",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/vorschlagLauf-r0LUblsh.js",
+      "octets": 5488,
+      "sha256": "93fcaac44551895b9f56693874889fedb9d0c0cbc327c207e5d6e6f2def9d858",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/woerterbuchRepository-qJlK6kh0.js",
+      "octets": 74,
+      "sha256": "68335d19ebc277bc98406f7d30a14d352444cf3a236921092fa621ccdc22b48e",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/zip-BGIy8Nwm.js",
+      "octets": 2793,
+      "sha256": "c4b32915a4d9bad0b05dc19cdf3e2a37cd7f9062b2a8489d88db226c30fdb6ed",
+      "staging": "identique",
+      "produktion": "identique"
+    },
+    {
+      "datei": "assets/zwillingKette.demodata-BpcXSqh3.js",
+      "octets": 3879,
+      "sha256": "4fd58071c55f991f3451955627e6cb13f5566d14432090d576b554f22a955413",
+      "staging": "identique",
+      "produktion": "identique"
+    }
+  ]
+}

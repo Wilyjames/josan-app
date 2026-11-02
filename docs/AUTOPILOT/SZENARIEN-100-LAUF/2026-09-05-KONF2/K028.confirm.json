@@ -1,0 +1,13 @@
+{
+  "nr": "K028",
+  "titre": "Décision 11 — l'en-tête contraire corrigé (doctrine de fahrzeugNutzungssperre)",
+  "quelle": "KORREKTUREN-REGISTER.json — K028 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ANNULE",
+  "motif": "kein Bildschirm — la ligne décrit un changement de COMMENTAIRE/doctrine dans le source (l'en-tête de `fahrzeugNutzungssperre` cite désormais la décision 11 au lieu de la doctrine opposée que 44.fix.json dénonçait) et le dit elle-même explicitement : « LA SERRURE ELLE-MÊME N'A PAS BOUGÉ D'UN CARACTÈRE ». Aucun comportement observable n'est propre à cette ligne : le comportement du verrou lui-même (blocage de la Zuordnung / avertissement à la sélection dans la Kraftstoff-Anfrage) est celui déjà mesuré séparément par K026/K027/K030. Une correction de commentaire n'a, par construction, aucune surface d'écran qui lui soit propre.",
+  "akte": [],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Vérifié par lecture directe du principe (le comportement associé est inchangé et déjà confirmé ailleurs) ; aucune capture d'écran dédiée n'a de sens pour un changement de commentaire."
+}

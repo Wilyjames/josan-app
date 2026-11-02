@@ -1,0 +1,264 @@
+
+ RUN  v4.1.10 C:/Users/wilfr/josan-app
+
+ ❯ src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js (9 tests | 7 failed) 29ms
+     × ② véhicule sans conducteur courant : il n'y a RIEN à dater 5ms
+     × ③ conducteur courant : sa période à lui, et la bonne date 1ms
+     × ④ PIRE CAS — on ne date jamais un homme avec la période d'un autre 10ms
+     × ⑤ sans véhicule, sans jour, sans période : rien, jamais d'exception 1ms
+     × ⑦ AVAL — et la carte n'a alors AUCUNE date à écrire 1ms
+     × ⑧ AMONT → AVAL — une période OUVERTE nomme ET date le même homme 1ms
+     × ⑨ AVAL — libérer le véhicule efface la date avec le nom 1ms
+ ❯ src/modules/fuhrpark/__tests__/n331-die-schluesseluebergabe-schwieg-ueber-den-tuev.test.js (9 tests | 1 failed) 25ms
+     × ⑨ L'ÉCRAN — la ligne de choix lit désormais la serrure 10ms
+ ❯ src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js (10 tests | 8 failed) 21ms
+     × ① l'entretien du 15.10 est À VENIR, et de 54 jours exactement 4ms
+     × ② l'entretien du 10.08 a eu lieu — et il a douze jours 0ms
+     × ③ le jour même n'est pas « à venir » : il est fait 0ms
+     × ④ demain bascule, et d'un seul jour 0ms
+     × ⑤ sans date lisible, on ne prétend rien 0ms
+     × ⑥ MÊME convention de jour que la TÜV-Ampel du même écran 1ms
+     × ⑧ AMONT → RÈGLE — la boîte peut enfin séparer le prévu du réalisé 1ms
+     × ⑩ AVAL — la ligne d'argent que le Statistiker reçoit est bien datée du passé 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js > n°329 · UNIT — un entretien daté de demain n'a pas eu lieu > ① l'entretien du 15.10 est À VENIR, et de 54 jours exactement
+TypeError: ereignisZeitlage is not a function
+ ❯ src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js:72:15
+     70| describe("n°329 · UNIT — un entretien daté de demain n'a pas eu lieu",…
+     71|   it("① l'entretien du 15.10 est À VENIR, et de 54 jours exactement", …
+     72|     const z = ereignisZeitlage("2026-10-15", AUJ);
+       |               ^
+     73|     expect(z.kuenftig, "le 15.10 est après le 22.08").toBe(true);
+     74|     // 22.08 → 01.09 = 10 j ; 01.09 → 01.10 = 30 j ; 01.10 → 15.10 = 1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js > n°329 · UNIT — un entretien daté de demain n'a pas eu lieu > ② l'entretien du 10.08 a eu lieu — et il a douze jours
+TypeError: ereignisZeitlage is not a function
+ ❯ src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js:79:15
+     77|
+     78|   it("② l'entretien du 10.08 a eu lieu — et il a douze jours", () => {
+     79|     const z = ereignisZeitlage("2026-08-10", AUJ);
+       |               ^
+     80|     expect(z.kuenftig).toBe(false);
+     81|     expect(z.tage).toBe(-12);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js > n°329 · UNIT — un entretien daté de demain n'a pas eu lieu > ③ le jour même n'est pas « à venir » : il est fait
+TypeError: ereignisZeitlage is not a function
+ ❯ src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js:85:15
+     83|
+     84|   it("③ le jour même n'est pas « à venir » : il est fait", () => {
+     85|     const z = ereignisZeitlage("2026-08-22", AUJ);
+       |               ^
+     86|     expect(z.kuenftig, "aujourd'hui n'est pas demain").toBe(false);
+     87|     expect(z.tage).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js > n°329 · UNIT — un entretien daté de demain n'a pas eu lieu > ④ demain bascule, et d'un seul jour
+TypeError: ereignisZeitlage is not a function
+ ❯ src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js:91:15
+     89|
+     90|   it("④ demain bascule, et d'un seul jour", () => {
+     91|     const z = ereignisZeitlage("2026-08-23", AUJ);
+       |               ^
+     92|     expect(z.kuenftig).toBe(true);
+     93|     expect(z.tage).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js > n°329 · UNIT — un entretien daté de demain n'a pas eu lieu > ⑤ sans date lisible, on ne prétend rien
+TypeError: ereignisZeitlage is not a function
+ ❯ src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js:97:12
+     95|
+     96|   it("⑤ sans date lisible, on ne prétend rien", () => {
+     97|     expect(ereignisZeitlage(null, AUJ)).toBeNull();
+       |            ^
+     98|     expect(ereignisZeitlage("", AUJ)).toBeNull();
+     99|     expect(ereignisZeitlage("pas-une-date", AUJ)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js > n°329 · UNIT — un entretien daté de demain n'a pas eu lieu > ⑥ MÊME convention de jour que la TÜV-Ampel du même écran
+TypeError: ereignisZeitlage is not a function
+ ❯ src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js:106:12
+    104|     // la boîte du dessous doit compter les jours de la même façon.
+    105|     expect(tuevWartungInfo("2026-09-11", AUJ).tage).toBe(20);
+    106|     expect(ereignisZeitlage("2026-09-11", AUJ).tage).toBe(20);
+       |            ^
+    107|     // et « abgelaufen · 21 Tage überfällig » pour le 01.08.26
+    108|     expect(tuevWartungInfo("2026-08-01", AUJ).tage).toBe(-21);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js > n°329 · KETTE — du dépôt à la boîte, puis à l'argent > ⑧ AMONT → RÈGLE — la boîte peut enfin séparer le prévu du réalisé
+TypeError: ereignisZeitlage is not a function
+ ❯ src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js:148:33
+    146|     const liste = ereignisseAngereichert(S.ereignisse, S.fahrzeuge, fz…
+    147|     const marques = liste.map((e) => ({
+    148|       datum: e.datum, kuenftig: ereignisZeitlage(e.datum, AUJ).kuenfti…
+       |                                 ^
+    149|     expect(marques).toEqual([
+    150|       { datum: "2026-10-15", kuenftig: true },
+ ❯ src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js:147:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js > n°329 · KETTE — du dépôt à la boîte, puis à l'argent > ⑩ AVAL — la ligne d'argent que le Statistiker reçoit est bien datée du passé
+TypeError: ereignisZeitlage is not a function
+ ❯ src/modules/fuhrpark/__tests__/n329-die-letzte-wartung-lag-in-der-zukunft.test.js:176:14
+    174|     const S = await fuhrparkRepository.uebersicht();
+    175|     for (const k of kostenAusEreignissen(S))
+    176|       expect(ereignisZeitlage(k.datum, AUJ).kuenftig,
+       |              ^
+    177|         "aucun euro déjà dépensé ne peut porter une date à venir").toB…
+    178|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js > n°330 · UNIT — le nom et la date viennent de la même période > ② véhicule sans conducteur courant : il n'y a RIEN à dater
+TypeError: laufendePeriodeDesFahrers is not a function
+ ❯ src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js:75:12
+     73|   it("② véhicule sans conducteur courant : il n'y a RIEN à dater", () …
+     74|     const libre = { id: "fz1", kennzeichen: "P-TEST70-FZ", mitarbeiter…
+     75|     expect(laufendePeriodeDesFahrers([BORNEE], libre, JOUR),
+       |            ^
+     76|       "« niemand zugeordnet » ne se date pas").toBeNull();
+     77|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js > n°330 · UNIT — le nom et la date viennent de la même période > ③ conducteur courant : sa période à lui, et la bonne date
+TypeError: laufendePeriodeDesFahrers is not a function
+ ❯ src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js:83:15
+     81|       mitarbeiterName: "T4-MA-STORNO", von: "2026-08-16T00:00:00.000Z"…
+     82|     const pris = { id: "fz1", kennzeichen: "DA-AB 1100", mitarbeiterId…
+     83|     const p = laufendePeriodeDesFahrers([ouverte], pris, JOUR);
+       |               ^
+     84|     expect(p.mitarbeiterName).toBe("T4-MA-STORNO");
+     85|     expect(p.von.slice(0, 10)).toBe("2026-08-16");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js > n°330 · UNIT — le nom et la date viennent de la même période > ④ PIRE CAS — on ne date jamais un homme avec la période d'un autre
+TypeError: laufendePeriodeDesFahrers is not a function
+ ❯ src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js:97:12
+     95|     expect(mitarbeiterFuerFahrzeugAm([ouverte, autre], "fz1", JOUR).mi…
+     96|     // la nouvelle refuse de dater T4-MA-STORNO avec la période de T14…
+     97|     expect(laufendePeriodeDesFahrers([ouverte, autre], pris, JOUR)).to…
+       |            ^
+     98|   });
+     99|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js > n°330 · UNIT — le nom et la date viennent de la même période > ⑤ sans véhicule, sans jour, sans période : rien, jamais d'exception
+TypeError: laufendePeriodeDesFahrers is not a function
+ ❯ src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js:101:12
+     99|
+    100|   it("⑤ sans véhicule, sans jour, sans période : rien, jamais d'except…
+    101|     expect(laufendePeriodeDesFahrers([], { id: "fz1", mitarbeiterId: "…
+       |            ^
+    102|     expect(laufendePeriodeDesFahrers(null, { id: "fz1", mitarbeiterId:…
+    103|     expect(laufendePeriodeDesFahrers([BORNEE], null, JOUR)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js > n°330 · KETTE — ce que le dépôt promet, ce que la carte affiche > ⑦ AVAL — et la carte n'a alors AUCUNE date à écrire
+TypeError: laufendePeriodeDesFahrers is not a function
+ ❯ src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js:145:12
+    143|     expect(mitarbeiterFuerFahrzeugAm(S.zuordnungen, fz.id, JOUR)).not.…
+    144|     // APRÈS : plus de date sous « niemand zugeordnet »
+    145|     expect(laufendePeriodeDesFahrers(S.zuordnungen, apres, JOUR)).toBe…
+       |            ^
+    146|   });
+    147|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js > n°330 · KETTE — ce que le dépôt promet, ce que la carte affiche > ⑧ AMONT → AVAL — une période OUVERTE nomme ET date le même homme
+TypeError: laufendePeriodeDesFahrers is not a function
+ ❯ src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js:157:15
+    155|     const apres = S.fahrzeuge.find((x) => x.id === fz.id);
+    156|     expect(apres.mitarbeiterId, "« Offene Periode = neuer aktueller Fa…
+    157|     const p = laufendePeriodeDesFahrers(S.zuordnungen, apres, JOUR);
+       |               ^
+    158|     expect(p).not.toBeNull();
+    159|     expect(p.mitarbeiterId).toBe(apres.mitarbeiterId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js > n°330 · KETTE — ce que le dépôt promet, ce que la carte affiche > ⑨ AVAL — libérer le véhicule efface la date avec le nom
+TypeError: laufendePeriodeDesFahrers is not a function
+ ❯ src/modules/fuhrpark/__tests__/n330-niemand-zugeordnet-seit-dem-22-august.test.js:174:12
+    172|     const apres = S.fahrzeuge.find((x) => x.id === fz.id);
+    173|     expect(apres.mitarbeiterId).toBeFalsy();
+    174|     expect(laufendePeriodeDesFahrers(S.zuordnungen, apres, JOUR),
+       |            ^
+    175|       "un véhicule rendu n'est « à personne depuis » aucune date").toB…
+    176|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/n331-die-schluesseluebergabe-schwieg-ueber-den-tuev.test.js > n°331 · KETTE — de la fiche véhicule à la remise des clés > ⑨ L'ÉCRAN — la ligne de choix lit désormais la serrure
+AssertionError: et elle interroge la serrure: expected 'ÜBERGABE / RÜCKGABE JE FAHRZEUG")} ({…' to contain 'fahrzeugNutzungssperre(f)'
+
+- Expected
++ Received
+
+- fahrzeugNutzungssperre(f)
++ ÜBERGABE / RÜCKGABE JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
++       <div className="sec-b">
++         <div className="hint">{tt("Übergabe und Rückgabe finden im Betrieb statt: Protokoll in der App, Unterschrift auf dem Telefon — oder das PAPIER-Protokoll hier hochladen. Der QR am Fahrzeug erlaubt die Übernahme, wenn der Manager nicht da ist.")}</div>
++         <div className="kf-liste" style={{ marginTop: 10 }}>
++           {fp.fahrzeuge.map((f) => {
++             const fahrer = f.mitarbeiterId ? maVon(f.mitarbeiterId) : null;
++             return (
++               <div key={f.id} className="kf-item">
++                 <div className="kf-item-h"><b className="kf-item-t">🚗 {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
++                   <span className="grow" />
++                   {fahrer ? <span className="kf-chip blau">👤 {fahrer.name}</span> : <span className="kf-chip grau">{tt("frei")}</span>}</div>
++                 <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
++                   <button className="btn-prim fp-einst-btn" onClick={() => setProtFz(f)}>📝 {tt("Protokoll unterschreiben")}</button>
++                   <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Papier-Protokoll hochladen")}</button>
++                   {/* n°289 : la liste est écrite en dur (une étiquette, vérifié
++                       à l'écran le 20.08) — mais le motif de la porte se montre. */}
++                   <button className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
++                     if (fe) toast && toast(tt(fe), "warn"); }}>🖨 {tt("Fahrzeug-QR")}</button>
++                 </div>
++               </div>
++             );
++           })}
++         </div>
++       </div>
++     </section>
++     <ProtokollListe fp={fp} toast={toast} />
++     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
++       wer="Fuhrpark-Manager" toast={toast} onClose={() => setProtFz(null)} />}
++     {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer="Fuhrpark-Manager"
++       artStart={postfach.artStart} toast={toast} onClose={() => setPostfach(null)} />}
++   </>);
++ }
++ 
++
+
+ ❯ src/modules/fuhrpark/__tests__/n331-die-schluesseluebergabe-schwieg-ueber-den-tuev.test.js:153:50
+    151|       VUE.indexOf("function PostfachTab"));
+    152|     expect(bloc, "la section existe toujours").toContain("Protokoll un…
+    153|     expect(bloc, "et elle interroge la serrure").toContain("fahrzeugNu…
+       |                                                  ^
+    154|     expect(bloc, "et elle montre le motif, pas seulement une couleur")…
+    155|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  16 failed | 12 passed (28)
+   Start at  07:24:17
+   Duration  2.15s (transform 3.56s, setup 0ms, import 5.43s, tests 74ms, environment 0ms)
+

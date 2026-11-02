@@ -1,0 +1,80 @@
+{
+ "am": "2026-08-28T13:01:34.458Z",
+ "rollen": {
+  "lohn": {
+   "attendu": "ECRIT+CLOTURE",
+   "verdict": "vert",
+   "stundenloehne": {
+    "table_presente": true,
+    "lignes": 78,
+    "inputs_total": 1071,
+    "inputs_editables": 1071
+   },
+   "lohnmonat": {
+    "cases_abgerechnet": 9,
+    "cases_cliquables": 9,
+    "bouton_datev_present": true,
+    "bouton_csv_present": true
+   },
+   "motif": "Stundenloehne: 1071/1071 inputs editables sur 78 lignes · Lohn-Monat: 9/9 cases abgerechnet cliquables, DATEV+CSV presents"
+  },
+  "master": {
+   "attendu": "ECRIT+CLOTURE",
+   "verdict": "vert",
+   "stundenloehne": {
+    "table_presente": true,
+    "lignes": 78,
+    "inputs_total": 1071,
+    "inputs_editables": 1071
+   },
+   "lohnmonat": {
+    "cases_abgerechnet": 9,
+    "cases_cliquables": 9,
+    "bouton_datev_present": true,
+    "bouton_csv_present": true
+   },
+   "motif": "Stundenloehne: 1071/1071 inputs editables sur 78 lignes · Lohn-Monat: 9/9 cases abgerechnet cliquables, DATEV+CSV presents"
+  },
+  "chefin": {
+   "attendu": "ECRIT+CLOTURE",
+   "verdict": "vert",
+   "stundenloehne": {
+    "table_presente": true,
+    "lignes": 78,
+    "inputs_total": 1071,
+    "inputs_editables": 1071
+   },
+   "lohnmonat": {
+    "cases_abgerechnet": 9,
+    "cases_cliquables": 9,
+    "bouton_datev_present": true,
+    "bouton_csv_present": true
+   },
+   "motif": "Stundenloehne: 1071/1071 inputs editables sur 78 lignes · Lohn-Monat: 9/9 cases abgerechnet cliquables, DATEV+CSV presents"
+  },
+  "einsatzleiter": {
+   "attendu": "LECTURE-SEULE",
+   "verdict": "vert",
+   "lohnauto": {
+    "inputs_texte_nombre": 0,
+    "checkboxes": 0,
+    "menu_porte_loehne": false,
+    "menu_porte_lohnmonat": false,
+    "menu_porte_lohn": false
+   },
+   "motif": "lohnauto sans aucune saisie/validation, et Stundenloehne/Lohn-Monat/Lohnabrechnungen absents du menu"
+  },
+  "verwaltung": {
+   "attendu": "AUCUNE-VUE",
+   "verdict": "vert",
+   "menu": {
+    "menu_porte_lohnauto": false,
+    "menu_porte_loehne": false,
+    "menu_porte_lohnmonat": false,
+    "menu_porte_lohn": false,
+    "texte_mentionne_lohn": false
+   },
+   "motif": "aucune vue de paie dans le menu (lohnauto/loehne/lohnmonat/lohn tous absents)"
+  }
+ }
+}

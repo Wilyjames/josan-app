@@ -1,0 +1,57 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o1
+
+ ❯ src/__tests__/sim5-x18-die-schicht-kennt-ihren-tag-im-wochenplan.test.js (8 tests | 2 failed) 80ms
+     × ① `istMeldung` — celui qui ÉCRIT la différence au journal 27ms
+     × ② `istAbweichung` — celui qui MONTRE la différence sur la cellule du plan 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x18-die-schicht-kennt-ihren-tag-im-wochenplan.test.js > X18 · les deux appels d'App.jsx passent le jour de la Schicht > ① `istMeldung` — celui qui ÉCRIT la différence au journal
+AssertionError: sans `datum`, la différence écrite au Lohn se compte au tour d'horloge: expected 'istMeldung({vorher:ist[e.id],plan:{vo…' to match /datum:/
+
+- Expected:
+/datum:/
+
++ Received:
+"istMeldung({vorher:ist[e.id],plan:{von:e.von,bis:e.bis},ist:{von,bis}});
+    if(meldung.neu){
+      setIst(p=>({...(p||{}),[e.id]:{von,bis,st,ts:new Date().toIS"
+
+ ❯ src/__tests__/sim5-x18-die-schicht-kennt-ihren-tag-im-wochenplan.test.js:60:8
+     58|     expect(APP.indexOf("istMeldung({"), "l'appel a disparu d'App.jsx")…
+     59|     expect(appel, "sans `datum`, la différence écrite au Lohn se compt…
+     60|       .toMatch(/datum:/);
+       |        ^
+     61|   });
+     62|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/sim5-x18-die-schicht-kennt-ihren-tag-im-wochenplan.test.js > X18 · les deux appels d'App.jsx passent le jour de la Schicht > ② `istAbweichung` — celui qui MONTRE la différence sur la cellule du plan
+AssertionError: sans `datum`, la cellule affiche un chiffre que la décision de Wilfrid écarte: expected 'istAbweichung({plan:{von:e.von,bis:e.…' to match /datum:/
+
+- Expected:
+/datum:/
+
++ Received:
+"istAbweichung({plan:{von:e.von,bis:e.bis},ist:{von:rec.von,bis:rec.bis}}):null;
+                return(<div className=\"mc-ln no-print\" data-testid=\"mc-ln-ist\">
+"
+
+ ❯ src/__tests__/sim5-x18-die-schicht-kennt-ihren-tag-im-wochenplan.test.js:67:8
+     65|     expect(APP.indexOf("istAbweichung({"), "l'appel a disparu d'App.js…
+     66|     expect(appel, "sans `datum`, la cellule affiche un chiffre que la …
+     67|       .toMatch(/datum:/);
+       |        ^
+     68|   });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  06:06:19
+   Duration  10.56s (transform 7.34s, setup 8.78s, import 615ms, tests 80ms, environment 0ms)
+

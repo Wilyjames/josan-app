@@ -1,0 +1,52 @@
+{
+ "schema": "sim5-s5-formes-x15-v1",
+ "ligne": "S5",
+ "transversal": "X15 — inconnu / vide / zero : une source non lue reste NON EVALUEE, distincte d une collection vide et d un montant nul.",
+ "source": "extrait tel quel de ist/formes-X18-X15.json (cle X15-EMPTY), mesure le 2026-10-21T15:35:00+02:00, niveau_preuve BROWSER_STAGING, comptes [\"p-rolle-unterkunft\"].",
+ "avertissement_build": "Cette mesure date de 15h35, avant les bascules de 13h06 (deja passee), et surtout avant le lot Lager/unites de 18h52 (clause 555, build_servi actuel index-DDW1eYaE.js/f7c4044bd). Le lot 555 touche Material/Lager, pas /lage, /unterkunft ni /fahrgemeinschaft : les trois ecrans mesures ici ne sont pas dans son perimetre annonce (CONSIGNES-SIM5.md 0 ter). A RECONFIRMER si une ligne future constate un ecart ici, avant de l imputer a Josan plutot qu a une bascule.",
+ "build_servi_au_moment_de_la_mesure": "non capture par l instrument d origine (regle 0 ter posterieure) ; build_servi actuel relu le 21.10 20:00:49 = index-DDW1eYaE.js (f7c4044bd)",
+ "X15-EMPTY": {
+  "titre": "Inconnu/vide/zéro",
+  "soll": "Source non lue ou indisponible reste non évaluée, distincte de collection vide et de montant nul.",
+  "statut": "PASS_PARTIEL",
+  "ecarts": [],
+  "pass": [
+   {
+    "id": "X15-EMPTY/lage",
+    "ecran": "/lage",
+    "constat": "les trois états sont distincts et nommés, sur le même écran. NON ÉVALUÉ : « nicht gemessen » sur chaque dimension, et « Die Dossiers wurden noch nicht gelesen. », et « Keine Quelle liest diese Dimension noch. » VIDE : « Die Warteschlange wurde gelesen: für diese Rolle steht nichts offen. » — la file a bien été LUE et elle est vide, ce qui est dit. « Für diesen Horizont steht nichts an. » ZÉRO : une valeur nulle affichée comme telle. Le contraste « lu et vide » contre « pas encore lu » est écrit, pas déduit.",
+    "niveau_preuve": "BROWSER_STAGING"
+   },
+   {
+    "id": "X15-EMPTY/unterkunft",
+    "ecran": "/unterkunft",
+    "constat": "les trois états sont distincts. NON ÉVALUÉ : « unbekannt », « Entfernung unbekannt », « Preis pro Nacht unbekannt », « Fahrt oder Unterkunft unbekannt », et la phrase qui tranche explicitement : « Nicht gelesen — das ist nicht „keine Lehre“ ». VIDE / ZÉRO : « Kein Prüfbedarf · 0 » — une collection comptée à zéro, qui n'est pas la même chose qu'une source non lue. Le compteur « Bilgi eksik · 7 » (information manquante) est encore un troisième état, compté à part.",
+    "niveau_preuve": "BROWSER_STAGING",
+    "remarque": "c'est le meilleur cas vu par S5 : l'app y écrit elle-même la distinction que le contrat demande."
+   }
+  ],
+  "blancs": [
+   {
+    "id": "BL-X15-01",
+    "instance": "X15-EMPTY/fahrgemeinschaft",
+    "quoi": "la distinction inconnu / vide / zéro sur /fahrgemeinschaft",
+    "cause": "cas absent : l'écran ne présente aucune source non lue (0 mention d'inconnu relevée). Il dit bien le VIDE (« Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. »), mais sans un cas inconnu en regard, la distinction ne peut pas être observée. Non évalué n'est pas réussi.",
+    "ferme_quand": "une source du module est indisponible ou non lue — par exemple après le chapitre 13, ou sur un trajet dont la distance n'est pas calculée"
+   },
+   {
+    "id": "BL-X15-02",
+    "instance": "X15-EMPTY/monat-bilanz",
+    "quoi": "la distinction sur /monat et /bilanz, là où les montants sont",
+    "cause": "cas absent : les deux écrans montrent le VIDE (« Keine Daten. », « Keine Status gesetzt. », « Keine Doppelschichten. ») et le ZÉRO (0 €), mais aucun état « source non lue » n'y apparaît. La paire vide/zéro est donc distincte, le triplet ne l'est pas.",
+    "ferme_quand": "une source économique est indisponible sur ces écrans (chapitres 23-25, ligne S4)"
+   },
+   {
+    "id": "BL-X15-03",
+    "instance": "X15-EMPTY/source-indisponible",
+    "quoi": "une source réellement INDISPONIBLE (et non simplement pas encore lue) : un service coupé, une réponse en erreur",
+    "cause": "moyen manquant : la garde réseau du jeu réel laisse passer tout le staging et n'interdit que la production. Couper une source pour voir ce que l'écran en dit serait fabriquer une panne, pas la mesurer.",
+    "ferme_quand": "X13 (offline, porté par S1) traverse ce cas, ou une panne réelle survient pendant une mesure"
+   }
+  ]
+ }
+}

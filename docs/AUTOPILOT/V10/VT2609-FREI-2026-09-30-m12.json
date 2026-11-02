@@ -1,0 +1,59 @@
+{
+  "joue_le": "2026-09-11T01:25:36.575Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m12",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|mitarbeiter|20#krank-offline · Krank hors ligne (M12), deconnexion : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-30|mitarbeiter|20#krank-offline": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "lignes": [
+                "🏖 Concediu / absență Urlaub · 2026-10-05→2026-10-05 APROBAT",
+                "🤒 Concediu medical (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 APROBAT"
+              ]
+            },
+            "offlineOk": true,
+            "etatHorsLigne": {
+              "modaleOuverte": true,
+              "erreurVisible": null
+            },
+            "apresReconnexion": {
+              "lignes": [
+                "🏖 Concediu / absență Urlaub · 2026-10-05→2026-10-05 APROBAT",
+                "🤒 Concediu medical (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 APROBAT"
+              ]
+            },
+            "ligneApparue": true,
+            "logout": {
+              "ok": true
+            },
+            "apresLogout": {
+              "formulaire": true,
+              "maapp": false,
+              "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

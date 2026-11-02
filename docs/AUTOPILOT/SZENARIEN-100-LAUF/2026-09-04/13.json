@@ -1,0 +1,41 @@
+{
+  "nr": "S13",
+  "titre": "Ein geschlossener Monat, den man aufbrechen will",
+  "verdikt": "SANS_MESURE",
+  "motif": "DECISION DE SECURITE, ASSUMEE : ce scenario demande de fermer puis rouvrir le Monatsabschluss de « 2026-09 ». Or 2026-09 EST le mois reel en cours (aujourd'hui : 04.09.2026) pour les 66 Mitarbeiter reels de l'exploitation — ce n'est pas un objet seme, prefixable ou jetable comme le reste de la troupe : c'est un singleton d'etat partage par toute la maison. Le fermer POUR DE VRAI, meme brievement pour le test, bloquerait reellement la saisie des Ist-Zeiten/Schichten du reste du mois pour tout le monde, et une reouverture immediate ne garantit pas l'absence d'effet de bord (verrous, notifications reelles a la chefin/statisticien, etc.) sur une exploitation reelle. Ce n'est pas le cas « impossible en machine » prevu par la consigne (appareil photo, clavier virtuel) mais un cas ou l'execution reelle causerait un dommage reel non reversible avec certitude — j'ai choisi de NE PAS cliquer « Monat schließen » sur le mois reel, et je le dis clairement plutot que de le cacher ou de fabriquer un resultat. Le bouton et l'ecran EXISTENT et repondent (verifie visuellement) ; le texte « Monat wieder öffnen » n'apparait pas tant que le mois n'est pas ferme, ce qui est attendu. Point a signaler au correcteur/a Wilfrid : soit rejouer ce scenario une fois que 2026-09 sera reellement clos (debut octobre reel), soit demander a Wilfrid un mois de test dedie si l'app permet de choisir un mois hors du mois courant reel.",
+  "akte": [
+    {
+      "akt": "Navigation VERWALTUNG > Lohn (automatisch) > segment Lohn-Monat",
+      "bildschirm": "MONATSABSCHLUSS — September 2026",
+      "knopf": "🔒 Monat schließen — PRESENT, role Administrator/master, NON CLIQUE (decision de securite ci-dessus)",
+      "gelesen": "bouton visible et actif a l'ecran ; aucun clic tente",
+      "verdikt": "SANS_MESURE — l'ecran existe et repond, l'acte central n'a pas ete joue par choix de securite"
+    },
+    {
+      "akt": "Lecture du corps de la page pour « wieder öffnen »",
+      "bildschirm": "meme ecran, avant toute cloture",
+      "knopf": "n/a",
+      "gelesen": "texte « wieder öffnen » absent (attendu : le mois n'est pas ferme)",
+      "verdikt": "VERT (coherent avec l'etat attendu)"
+    },
+    {
+      "akt": "Navigation VERWALTUNG > Speicher",
+      "bildschirm": "SPEICHER-ÜBERSICHT / WARTUNG · CACHE & UPLOADS",
+      "knopf": "aucun bouton « Backup / Sicherung / Wiederherstellung » repere dans le releve des boutons de cet ecran",
+      "gelesen": "deux sections trouvees, aucune mention explicite de point de restauration/backup dans les libelles de bouton captures",
+      "verdikt": "A VERIFIER — pas assez de preuve pour trancher ROUGE (le releve n'a peut-etre pas balaye tout le contenu de la page) ni VERT ; signale au correcteur pour un controle plus approfondi de l'ecran Speicher"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Point de restauration / Backup avant reouverture de mois (impact attendu par S13)",
+      "wo": "VERWALTUNG > Speicher",
+      "erwartet": "un bouton ou une entree « Backup », datee, apparaissant avant/apres une reouverture de mois",
+      "gelesen": "aucun bouton de ce nom trouve dans le releve de boutons de l'ecran Speicher (releve partiel, non exhaustif)",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Rien seme, rien a rendre. Aucune ecriture globale n'a ete faite sur l'etat reel de septembre.",
+  "sonde": "scripts/v10/schirm/proben/s1x-voie3-recon.schirm.mjs + s1x-voie3-recon2.schirm.mjs (reconnaissance uniquement)",
+  "joue_par": "voie3 (Sonnet, mesureur), 2026-09-04 soir"
+}

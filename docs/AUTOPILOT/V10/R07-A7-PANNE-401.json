@@ -1,0 +1,13 @@
+{
+ "am": "2026-09-02T23:45:45.272Z",
+ "etapes": [],
+ "erreur": "la connexion n'aboutit pas",
+ "erreur_stack": "Error: la connexion n'aboutit pas\n    at anmelden (file:///C:/Users/wilfr/josan-app/scripts/v10/oeil/r07-a7-panne-401-probe.mjs:100:22)\n    at async file:///C:/Users/wilfr/josan-app/scripts/v10/oeil/r07-a7-panne-401-probe.mjs:365:3",
+ "erreurs_console": [
+  "Failed to load resource: the server responded with a status of 402 ()"
+ ],
+ "nettoyage": {
+  "lecture_ok": false,
+  "motif_echec_lecture": "Service for this project is restricted due to the following violations: exceed_egress_quota. The project owner must upgrade their plan or remove spend caps to restore service."
+ }
+}

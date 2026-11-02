@@ -1,0 +1,22 @@
+# SIM5 · X05 MISSING REASON — VERT DES SEPT CHEMINS
+# Commande : npx vitest run src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx --maxWorkers=1
+#
+# Les 5 rouges de rouge-soeurs.txt sont verts, et les 31 deja verts le restent :
+# 36/36. Le domaine « verwaltung » est desormais couvert en entier a l ecran —
+# ses SEPT portes demandent la garde avant le clic et disent le refus a demeure.
+#
+# LA FAMILLE (A) N A PAS BOUGE D UN MOT sur les sept : le correctif est
+# ENTIEREMENT a l ecran, aucune porte n est touchee. Le Gate Sweep le confirme
+# par ailleurs — 673 portes, 4206 gruen, 0 rot, identique aux deux releves
+# precedents.
+# Tete : 9ee492c1e  ·  Date : 2026-10-22T14:44:17+02:00
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+
+ Test Files  1 passed (1)
+      Tests  36 passed (36)
+   Start at  14:44:17
+   Duration  8.49s (transform 7.00s, setup 3.79s, import 4.23s, tests 283ms, environment 0ms)
+

@@ -1,0 +1,122 @@
+{
+ "tor": "fgVorschlagRepository.entfernen",
+ "herkunft": "src/diagnose/gate-sweep.json#fgVorschlagRepository.entfernen (src/modules/fahrgemeinschaft/repository.js:688)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "akteur": 6,
+  "grund": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "fahrgemeinschaft: aucun écran propre : atteinte par Fahrgemeinschaft › Vorschläge › Bestätigen et Ablehnen",
+  "master: verlauf",
+  "fahrgemeinschaft: glocke",
+  "statistiker: aucun écran propre : atteinte par Fahrgemeinschaft › Vorschläge › Bestätigen et Ablehnen",
+  "gf: aucun écran propre : atteinte par Fahrgemeinschaft › Vorschläge › Bestätigen et Ablehnen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.entfernen#kontrolle",
+  "akteur": {
+   "profil": "fahrgemeinschaft",
+   "konto": "p-rolle-fahrgemeinschaft"
+  },
+  "eingabe": {
+   "id": "fgv:2026-11-26:vt2609-b02-mannheim:m09",
+   "akteur": "Nils Broder",
+   "grund": "bestätigt",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:fahrgemeinschaft_vorschlaege"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Nils Broder : un Vorschlag calculé quitte la file des propositions (state:fahrgemeinschaft_vorschlaege), avec son motif (fgVorschlagRepository.entfernen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|fahrgemeinschaft|ohne-grund|fgVorschlagRepository.entfernen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.entfernen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|fgVorschlagRepository.entfernen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|fgVorschlagRepository.entfernen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgVorschlagRepository.entfernen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|fahrgemeinschaft|ohne-m2|fgVorschlagRepository.entfernen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

@@ -1,0 +1,12 @@
+{
+  "familie": "tor-aktenRepository-konsolidieren",
+  "schirm": "postfach",
+  "braucht": ["gruppe"],
+  "toren": ["aktenRepository.konsolidieren"],
+  "schritte": [
+    { "waehle": ".plan-toolbar .jw-knopf", "text": "${eingabe.gruppe.baustelle}" },
+    { "klick": "button:has-text(\"Akte\")", "nav": true },
+    { "klick": "button:has-text(\"Akte anlegen und Entwurf erzeugen\")" }
+  ],
+  "anmerkung": "Chemin déjà établi en W33 (rechnungRepository.zeitraumZuordnen) : écran autonome « postfach », sélecteur de dossier (.plan-toolbar .jw-knopf, JosanWahl par b.title en clair) → BaustellenPostfach.jsx:1117 bouton « Akte » (phaseCTor(PHASEC_SCHIRME.AKTE), baustelleKey=kasten.key) ouvre PhaseCSchirme.jsx avec la Checkliste du groupe (checklistenGruppe dérivé de ziel.baustelleKey) → projekte/components/Checkliste.jsx:273-277 bouton « Akte anlegen und Entwurf erzeugen » (rendu seulement si abgleich.stand===OHNE_AKTE, darfSchreiben) → onAkteAnlegen(gruppe) → PhaseCSchirme.jsx:271-275 akteAnlegen(g) → aktenRepository.konsolidieren({gruppe:g, kunde:kasten.kunde}, {drole,schreibRechte,akteur}). kunde vient du kasten déjà ouvert (jamais ressaisi) ; eingabe.gruppe.baustelle correspond au b.title du sélecteur de dossier. Catalogue vérifié sans doublon."
+}

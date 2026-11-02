@@ -1,0 +1,35 @@
+{
+  "mission": "Créneau Lohn (4e et dernier avant la production du train 2) : ÜZ/ABW-LOHN-UEZ-01 + A17 (paie au centime M01-M05) + clause 143, script corrigé, UNE connexion",
+  "connexion": {
+    "compte": "p-rolle-lohn",
+    "debut_reel_utc": "2026-10-23T02:03:58Z",
+    "fin_reel_utc": "2026-10-23T02:04:30Z",
+    "build_servi": "index-6_SYAMZ3.js (confirmé == build attendu après la pose du train 2)"
+  },
+  "correction_des_deux_bugs_precedents": {
+    "selecteur_mitarbeiter": "CONFIRMÉ CORRIGÉ -- les 5/5 sujets ont été sélectionnés et lus avec succès cette fois (sujets_scannes sans aucune erreur), contre 0/5 au tour précédent.",
+    "clause143_lecture_value": "CONFIRMÉ CORRIGÉ -- lecture de .value du champ Grundlohn (Std.) réussie : Elena Beispiel affiche 20 (€/h), ce qui CONCORDE avec buero_rate_cents=2000 de la fixture (20,00 €/h). Son Vertragsart reste « — kein Vertrag — » (constat réel mais SANS RAPPORT avec la clause 143, comme établi à la passe précédente -- le Vertragsart gouverne le volume contractuel/AZK, pas le taux horaire)."
+  },
+  "clause_143_partie_a": {
+    "statut": "CONFIRMÉ PASS (partiel -- partie a seulement)",
+    "preuve": "Le taux Grundlohn (Std.) de M05 (Elena Beispiel) affiche 20 sur /loehne, conforme au buero_rate_cents=2000 (20,00 €/h) de la fixture paket/03-FIXTURE-5-MA.json.",
+    "reserve_inchangee": "Partie (b) -- deux Nachweise indépendants Baustelle/Büro -- reste BLOCKED_CALENDAR : le 06.11.2026 est futur au 23.10 réel. Aucune capture d'écran produite cette passe (boundingBox() de la ligne a rendu null malgré la lecture .value réussie via evaluate -- pas un problème pour la preuve de VALEUR, juste l'absence d'une image en plus ; pas de risque §7, aucune image = aucun risque)."
+  },
+  "preuve_uez_ordre_paie_2": {
+    "statut": "CONCLUSION VALIDE CETTE FOIS (contrairement au tour précédent) : AUCUNE_INSTANCE_TROUVEE, AVEC CONFIRMATION QUE LA LECTURE A RÉUSSI POUR LES 5/5 SUJETS",
+    "detail": "Chacun des 5 sujets du jeu porte exactement 1 ligne journalière visible sur son Nachweis d'octobre 2026, et AUCUNE de ces 5 lignes ne dépasse 8 h. Il n'existe donc, à cet instant, AUCUNE instance réelle où tester si le ÜZ se déclenche correctement -- ce n'est ni un PASS ni un FAILED, c'est un BLANC D'INSTANCE, et il est cette fois-ci fiable (les 5 lectures ont réussi, ce n'est pas un échec d'outil comme au tour précédent).",
+    "verdict_ABW_LOHN_UEZ_01": "TOUJOURS PAS DE VERDICT POSSIBLE -- il faut qu'une ligne Durchführung/bureau sème une journée réelle >8h pour un des 5 sujets avant que cette preuve puisse être jouée. Istzeiten (cd5e0f63b) : voici enfin une conclusion fiable, mais ce n'est toujours pas la preuve attendue -- c'est la confirmation qu'aucune instance n'existe encore pour la jouer."
+  },
+  "a17_paie_au_centime": {
+    "lecture_brute": "Les 5/5 sujets affichent EXACTEMENT 0,00 € de Lohnkosten-Gesamt pour octobre 2026 sur /lohnauto (Nachweis), contre un recalcul indépendant (SOLL-RECALCUL.json, checkpoint BASE) de 144,00 à 184,00 € chacun.",
+    "verdict_ecrit_par_le_script": "ECART_ABW-LOHN-A17-CENTIME-01 (généré automatiquement par le script sur un simple écart != 0)",
+    "MISE_EN_GARDE_AVANT_DE_LE_CROIRE": "Je NE POSE PAS cet écart comme confirmé. Trois raisons de douter, dans l'ordre de plausibilité : (1) LE PLUS PROBABLE -- l'oracle SOLL-RECALCUL.json a été calculé ce matin à partir de la fixture STATIQUE (paket/03-FIXTURE-5-MA.json), mais les données réelles d'octobre (Baustellen A-G, Schichten) ont été récrites et re-réparées PLUSIEURS FOIS au cours de cette même journée par d'autres lignes (S1-planung : chapitre 6, Baustelle G recréée 3 fois avec un doublon découvert, persistance différée de plusieurs heures signalée explicitement) -- l'oracle peut simplement ne plus correspondre à l'état réel des Einsätze/Schichten après tous ces remaniements, sans qu'aucun calcul de paie ne soit en cause. (2) Chaque sujet n'a qu'UNE SEULE ligne journalière visible sur son Nachweis d'octobre (voir sujets_scannes) -- si cette unique journée ne porte aucune heure facturable (Baustelle non confirmée, Schicht annulée, etc.), 0,00 € serait le résultat EXACT et CORRECT du mois tel qu'il est actuellement peuplé, pas un défaut. (3) Possible effet de bord d'un train de migration tout juste posé (train 2, index-6_SYAMZ3.js) sur des données encore en recalcul. Les CINQ sujets à EXACTEMENT 0,00 € (jamais un montant partiel, jamais une petite différence) est un signal fort d'une cause SYSTÉMIQUE (donnée manquante/pas encore repeuplée) plutôt que cinq erreurs de calcul indépendantes.",
+    "ce_qui_manque_pour_trancher": "(a) Le contenu brut de l'unique ligne journalière de chaque sujet (Std., Baustelle) n'a PAS été conservé dans ce passage (seul le filtre >8h l'a été) -- à ajouter au script. (b) Une vérification indépendante de l'état ACTUEL des Baustellen/Schichten d'octobre (via une autre ligne ou le chapitre 6/26) avant de comparer à l'oracle. (c) Si les lignes journalières sont bien vides/à 0h pour les 5 sujets, le SOLL-RECALCUL.json devra être REFAIT contre l'état réel actuel, pas contre la fixture d'origine, avant tout verdict A17.",
+    "decision": "AUCUN ÉCART POSÉ cette passe. Remonté comme CANDIDAT à vérifier (pas un BLANC, pas un ABW) -- la coordination décide si une ligne distincte doit confirmer l'état réel des données d'octobre avant que je ne reprenne cette mesure."
+  },
+  "note_jours_sans_baustelle_lot_a": {
+    "resultat": "Aucun sujet ne porte de jour payé sans chantier détecté (liste vide) -- cohérent avec l'hypothèse (2) ci-dessus (les lignes journalières existantes pourraient simplement ne porter aucune heure du tout, pas même une heure sans Baustelle)."
+  },
+  "lecon_additionnelle": "Les DEUX bugs du tour précédent (sélecteur, lecture .value) sont bien corrigés et confirmés par CE tour -- bonne nouvelle. Mais un résultat net et propre (5/5 lus, zéro erreur) peut encore cacher un problème de DONNÉES plutôt que d'outil : je dois continuer à questionner un résultat inhabituel (ici : uniformité parfaite à 0,00 €) même quand l'outil fonctionne correctement.",
+  "prochaine_action_exacte": "Si un tour revient à Lohn : (1) lire le contenu brut de la ligne journalière unique de chaque sujet (pas seulement filtrer >8h) pour voir si elle porte des heures et une Baustelle ; (2) si elle en porte, le 0,00 € redevient un vrai candidat d'écart A17 et un ABW peut être posé avec preuve complète ; (3) si elle n'en porte pas (0h, Baustelle vide), le sujet est un BLANC de données post-migration, pas un écart de paie -- à signaler au chapitre 6/26 pour réconciliation, PAS à poser comme ABW-LOHN-A17-CENTIME-01."
+}

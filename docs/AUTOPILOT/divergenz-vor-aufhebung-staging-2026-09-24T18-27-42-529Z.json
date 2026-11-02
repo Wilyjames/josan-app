@@ -1,0 +1,14 @@
+{
+ "welt": "staging",
+ "am": "2026-09-24T18:27:42.533Z",
+ "zeilen": [
+  {
+   "id": "a1118ff7-5655-4968-94dc-b080b32092db",
+   "geste": "manuell",
+   "gesetzt_am": "2026-09-12 10:03:51.59756+00",
+   "wer": "Migration K2",
+   "grund": "Audit du 12.09 : la sortie d'usine et la restauration n'atteignent aucune table.",
+   "aufgehoben_am": null
+  }
+ ]
+}

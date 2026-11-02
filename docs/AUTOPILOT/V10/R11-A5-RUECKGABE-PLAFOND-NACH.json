@@ -1,0 +1,52 @@
+{
+ "am": "2026-08-29T13:22:04.292Z",
+ "artikel": "P-TEST40-Kegel",
+ "schritte": {
+  "menue": true,
+  "sheetOeffnet": true
+ },
+ "swEntfernt": 1,
+ "bundle": [
+  "https://josan-cockpit.de/assets/index-Dtf96YWh.js"
+ ],
+ "standAvant": "📦 P-TEST40-Kegel 🚧 T12-A ⏰ ÜBERFÄLLIG 1 draußen · seit 22.08.2026 👤 noch bei T4-MA-STORNO · 1 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 T4-MA-STORNO — KEINE KONTAKTDATEN HINTERLEGT",
+ "standImSheet": "📦 P-TEST40-Kegel × 📦M-DAFD86 Sonstiges · Einheit: Stück 9 im Lager 1 draußen (auf Baustellen) Bestand gesamt: 10 🖨 Etikett drucken Aktuell auf Baustellen: 🚧 T12-A 1 Ausgeben = aus dem Lager RAUS auf eine Baustelle. Zurücknehmen = zurück INS Lager. ➡ Materialausgabe starten ↩ Zurücknehmen (zurück ins Lager)",
+ "A_ausgabe": {
+  "warnrows": [
+   "⚠️ Nicht genügend Bestand: benötigt 1005, im Lager 9, fehlt 996."
+  ],
+  "knopfGefunden": true,
+  "knopfDeaktiviert": true,
+  "mengePlatzhalter": "max 9",
+  "baustelle": "P-R01-A12-MITTERNACHT",
+  "menge": 1005
+ },
+ "B_rueckgabe": {
+  "warnrows": [
+   "⚠️ Rückgabemenge ist höher als die ausgegebene Menge: gewählt 999, möglich 1, zu viel 998."
+  ],
+  "knopfGefunden": true,
+  "knopfDeaktiviert": true,
+  "mengePlatzhalter": "max 1",
+  "baustelle": "T12-A (1)",
+  "menge": 999
+ },
+ "plafondGelesen": 1,
+ "C_rueckgabe": {
+  "warnrows": [],
+  "knopfGefunden": true,
+  "knopfDeaktiviert": false,
+  "mengePlatzhalter": "max 1",
+  "baustelle": "T12-A (1)",
+  "menge": 1
+ },
+ "standApres": "📦 P-TEST40-Kegel 🚧 T12-A ⏰ ÜBERFÄLLIG 1 draußen · seit 22.08.2026 👤 noch bei T4-MA-STORNO · 1 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 T4-MA-STORNO — KEINE KONTAKTDATEN HINTERLEGT",
+ "solIdentique": true,
+ "erreursConsole": [],
+ "verdict": "VERT — le refus du retour se voit AVANT le clic, comme celui de la sortie ; la quantite possible reste possible ; le sol est rendu.",
+ "details": {
+  "aOk": true,
+  "bOk": true,
+  "cOk": true
+ }
+}

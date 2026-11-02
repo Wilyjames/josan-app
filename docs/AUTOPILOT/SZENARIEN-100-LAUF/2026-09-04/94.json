@@ -1,0 +1,24 @@
+{
+  "nr": "S94",
+  "titre": "Das gebaute Foto, die Platte voll, und die Blobs zuerst",
+  "verdikt": "SANS_MESURE",
+  "motif": "Le terrain exige de restaurer une photo par-dessus l'etat courant, avec une coupure de quota simulee au milieu — une ECRITURE GLOBALE ecrasant la base d'exploitation partagee, interdite au mesureur (ecriture hors semis prefixe) et au cadre SCHIRM (meme doctrine que le Werksreset), d'autant plus dangereuse ici que quatre autres voies sement et lisent EN CE MOMENT sur la meme base : une restauration ecraserait leur sol sous elles sans preavis. Le mecanisme (blobs avant index, reprise apres coupure, idempotence) est deja banc cote machine (src/lib/__tests__/backup.test.js, src/__tests__/interaktion.backup-portee.test.js). Ce qui a ete verifie EN VRAI, sans rien restaurer : les deux ecrans que le terrain nomme existent et se rendent pour le master (System-Health, ou vit backupWiederherstellen) et pour le Baustellen-Postfach (verwaltung dans le terrain, groupe PLANUNG) — sans y semer ni y toucher.",
+  "sonde": "scripts/v10/schirm/proben/s94-gebautes-foto-platte-voll.schirm.mjs (4/4 assertions VERT, lecture seule)",
+  "akte": [
+    {
+      "akt": "Administrator navigue SYSTEM > System-Health",
+      "bildschirm": "System-Health (DiagnoseView, ou vit backupWiederherstellen)",
+      "knopf": "n/a",
+      "gelesen": "ecran rendu",
+      "verdikt": "porte du terrain S94 atteinte pour le master"
+    },
+    {
+      "akt": "Administrator navigue PLANUNG > Baustellen-Postfach",
+      "bildschirm": "Baustellen-Postfach",
+      "knopf": "entree de menu « Baustellen-Postfach »",
+      "gelesen": "ecran rendu",
+      "verdikt": "l'ecran ou verwaltung depose (S94) existe et se rend"
+    }
+  ],
+  "rot": []
+}

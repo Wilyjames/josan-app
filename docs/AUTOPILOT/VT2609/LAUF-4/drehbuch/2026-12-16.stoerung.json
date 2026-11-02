@@ -1,0 +1,602 @@
+{
+ "tag": "2026-12-16",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S21 (fait imposé) : de 08:00 à 08:20 le domaine « Kosten-Zuordnung » n'a que master et chefin ; l'écriture du Statistiker est refusée sans rechargement, puis le droit revient et le même geste passe (sans rien changer). Les gestes woche3 du Statistiker commencent après 08:30. Aucun argent. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-12-16|statistiker|kostenzuordnung-oeffnen|leasing-B03#stoerung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T07:55",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S21",
+   "modul": "statistik",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kosten-Zuordnung",
+      "wert": "Leasingrate Dezember 300,00 € → B03 (01.12), Vorschlag du sol"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "statzuord",
+     "anker": "statistiker-vorschlag-entscheiden",
+     "wert": "300,00 € → B03"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:statzuord"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S21",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Statistiker à 08:00 le droit d'écriture « Kosten-Zuordnung », la session est refusée, à 08:20 le droit revient",
+    "module": [
+     "rechte",
+     "statistik",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Le Statistiker ouvre la Kosten-Zuordnung pour la journée"
+  },
+  {
+   "id": "2026-12-16|master|schreibrecht-entziehen|kosten#stoerung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T08:00",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S21",
+   "modul": "rechte",
+   "tor": "stammdaten.rechtUmschalten",
+   "torOrt": "src/legacy/App.jsx:18377",
+   "eingabe": {
+    "bereich": "Kosten-Zuordnung",
+    "rolle": "Statistiker",
+    "haken": "aus"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Schreibrechte « Kosten-Zuordnung »",
+      "wert": "Administrator, Geschäftsführung"
+     },
+     {
+      "was": "Cloche dispo:statistiker",
+      "wert": "Schreibrecht entzogen"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "stamm",
+     "anker": "stammdaten.schreibrechte",
+     "wert": "Kosten-Zuordnung : Administrator, Geschäftsführung"
+    },
+    {
+     "profil": "gf",
+     "schirm": "stamm",
+     "anker": "stammdaten.schreibrechte",
+     "wert": "Kosten-Zuordnung",
+     "ankerQuelle": "src/legacy/App.jsx:19139"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case",
+    "funktion:BE|gf|chefin-schreibrechte"
+   ],
+   "nach": [
+    "2026-12-16|statistiker|kostenzuordnung-oeffnen|leasing-B03#stoerung"
+   ],
+   "liens": [
+    "rechte › statistik",
+    "rechte › notifications"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "la matrice des droits d ecriture en Stammdaten ne porte aucune ancre (aucun data-anker ne contient « recht ») ; le nom de la porte est d ailleurs un nom SIGNE le 12.10, dont la porte reste a creer"
+   },
+   "stoerung": {
+    "id": "S21",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Statistiker à 08:00 le droit d'écriture « Kosten-Zuordnung », la session est refusée, à 08:20 le droit revient",
+    "module": [
+     "rechte",
+     "statistik",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Le Master retire au Statistiker le droit d'écrire la Kosten-Zuordnung, session ouverte",
+   "torImSweep": false,
+   "torSchreiber": "App.setStammdaten"
+  },
+  {
+   "id": "2026-12-16|statistiker|glocke-entzogen|kosten#stoerung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T08:02",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S21",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche kritisch dispo:statistiker",
+      "wert": "Schreibrecht entzogen · Kosten-Zuordnung - Du darfst hier nicht mehr schreiben."
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "statzuord",
+     "anker": "schale-glocke-panel",
+     "wert": "Schreibrecht entzogen",
+     "zustand": "kritisch"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationBell.jsx"
+   ],
+   "nach": [
+    "2026-12-16|master|schreibrecht-entziehen|kosten#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S21",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Statistiker à 08:00 le droit d'écriture « Kosten-Zuordnung », la session est refusée, à 08:20 le droit revient",
+    "module": [
+     "rechte",
+     "statistik",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "La cloche du Statistiker dit le retrait, sa session reste ouverte"
+  },
+  {
+   "id": "2026-12-16|statistiker|zuordnung-refus|leasing-KA-VT2603#stoerung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T08:05",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S21",
+   "modul": "statistik",
+   "tor": "statistikRepository.zuordnungSetzen",
+   "torOrt": "src/modules/statistik/repository.js:794",
+   "eingabe": {
+    "position": "Leasingrate Dezember · KA-VT 2603 · 300,00 €",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "geste": "Zuordnung bestätigen"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
+    "werte": [
+     {
+      "was": "Zuordnung",
+      "wert": "inchangée (B03, comme la position le dit déjà)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "statzuord",
+     "anker": "statistiker-vorschlag-entscheiden",
+     "wert": "300,00 € → B03"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "deckt": [
+    "tor:statistikRepository.zuordnungSetzen"
+   ],
+   "nach": [
+    "2026-12-16|statistiker|glocke-entzogen|kosten#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S21",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Statistiker à 08:00 le droit d'écriture « Kosten-Zuordnung », la session est refusée, à 08:20 le droit revient",
+    "module": [
+     "rechte",
+     "statistik",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Sans recharger, le Statistiker confirme une Zuordnung : refus de la porte",
+   "rezept": {
+    "familie": "zuordnung-refus",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-16|master|verlauf-lesen|recht-kosten#stoerung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T08:10",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S21",
+   "modul": "verlauf",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Verlauf",
+      "wert": "schreibrechte_geaendert (Kosten-Zuordnung) puis le refus tracé de zuordnungSetzen pour le Statistiker"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.filter-bereich",
+     "wert": "kosten"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf.koerper",
+     "wert": "schreibrechte_geaendert",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:verlauf"
+   ],
+   "nach": [
+    "2026-12-16|statistiker|zuordnung-refus|leasing-KA-VT2603#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S21",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Statistiker à 08:00 le droit d'écriture « Kosten-Zuordnung », la session est refusée, à 08:20 le droit revient",
+    "module": [
+     "rechte",
+     "statistik",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Le Verlauf garde le retrait et le refus"
+  },
+  {
+   "id": "2026-12-16|master|schreibrecht-standard|kosten#stoerung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T08:20",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S21",
+   "modul": "rechte",
+   "tor": "stammdaten.rechteStandard",
+   "torOrt": "src/legacy/App.jsx:18380",
+   "eingabe": {
+    "bereich": "Kosten-Zuordnung",
+    "geste": "Standard"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Schreibrechte « Kosten-Zuordnung »",
+      "wert": "Standard : Administrator, Geschäftsführung, Statistiker"
+     },
+     {
+      "was": "Cloche dispo:statistiker",
+      "wert": "Schreibrecht erhalten"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "stamm",
+     "anker": "stammdaten.schreibrechte",
+     "wert": "Kosten-Zuordnung : Standard"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-standard · H2|master|master-schreibrecht-standard"
+   ],
+   "nach": [
+    "2026-12-16|master|verlauf-lesen|recht-kosten#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "meme raison : aucune ancre sur la matrice des droits, et le nom est un nom signe dont la porte reste a creer"
+   },
+   "stoerung": {
+    "id": "S21",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Statistiker à 08:00 le droit d'écriture « Kosten-Zuordnung », la session est refusée, à 08:20 le droit revient",
+    "module": [
+     "rechte",
+     "statistik",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Rückweg : le Master rend le droit (Standard)",
+   "torImSweep": false,
+   "torSchreiber": "App.setStammdaten"
+  },
+  {
+   "id": "2026-12-16|statistiker|glocke-erhalten|kosten#stoerung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T08:22",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S21",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche dispo:statistiker",
+      "wert": "Schreibrecht erhalten · Kosten-Zuordnung - Du darfst hier jetzt schreiben."
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "statzuord",
+     "anker": "schale-glocke-panel",
+     "wert": "Schreibrecht erhalten"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationCenter.jsx"
+   ],
+   "nach": [
+    "2026-12-16|master|schreibrecht-standard|kosten#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S21",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Statistiker à 08:00 le droit d'écriture « Kosten-Zuordnung », la session est refusée, à 08:20 le droit revient",
+    "module": [
+     "rechte",
+     "statistik",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Le Statistiker lit le retour de son droit"
+  },
+  {
+   "id": "2026-12-16|statistiker|zuordnung-wiederholt|leasing-KA-VT2603#stoerung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T08:25",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S21",
+   "modul": "statistik",
+   "tor": "statistikRepository.zuordnungSetzen",
+   "torOrt": "src/modules/statistik/repository.js:794",
+   "eingabe": {
+    "position": "Leasingrate Dezember · KA-VT 2603 · 300,00 €",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "geste": "Zuordnung bestätigen (même valeur)"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Zuordnung",
+      "wert": "B03, inchangée ; aucun euro ne bouge, aucune ligne de Verlauf nouvelle"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "statzuord",
+     "anker": "statistiker-vorschlag-entscheiden",
+     "wert": "300,00 € → B03"
+    },
+    {
+     "profil": "gf",
+     "schirm": "rentab",
+     "anker": "statistiker-rentab-analysieren",
+     "wert": "B03 · Fuhrpark 300,00 €"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE"
+   ],
+   "deckt": [
+    "tor:statistikRepository.zuordnungSetzen"
+   ],
+   "nach": [
+    "2026-12-16|statistiker|glocke-erhalten|kosten#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S21",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Statistiker à 08:00 le droit d'écriture « Kosten-Zuordnung », la session est refusée, à 08:20 le droit revient",
+    "module": [
+     "rechte",
+     "statistik",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Le même geste passe, et ne change rien",
+   "rezept": {
+    "familie": "zuordnung-wiederholt",
+    "schirm": "statzuord",
+    "schritte": [
+     {
+      "klick": "statistiker-vorschlag-entscheiden"
+     }
+    ],
+    "quelle": "fiche BE|statistiker|statistiker-vorschlag-entscheiden de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehnen »",
+    "ankerVorschlag": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-16|teamleiter|verlauf-lesen|recht-kosten#stoerung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T08:28",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S21",
+   "modul": "verlauf",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Verlauf",
+      "wert": "retour au standard de « Kosten-Zuordnung »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf.koerper",
+     "wert": "schreibrechte_geaendert · Standard",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|teamleiter|teamleiter-verlauf-lire"
+   ],
+   "nach": [
+    "2026-12-16|statistiker|zuordnung-wiederholt|leasing-KA-VT2603#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S21",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Statistiker à 08:00 le droit d'écriture « Kosten-Zuordnung », la session est refusée, à 08:20 le droit revient",
+    "module": [
+     "rechte",
+     "statistik",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Le Teamleiter relit l'aller et le retour du droit"
+  }
+ ]
+}

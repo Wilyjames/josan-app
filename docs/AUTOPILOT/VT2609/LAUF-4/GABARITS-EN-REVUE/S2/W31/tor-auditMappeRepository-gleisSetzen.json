@@ -1,0 +1,19 @@
+{
+  "familie": "tor-auditMappeRepository-gleisSetzen",
+  "schirm": "auditmappe",
+  "braucht": ["id", "aNummer", "sicherungsplan", "posten"],
+  "toren": ["auditMappeRepository.gleisSetzen"],
+  "schritte": [
+    { "waehle": "auditmappe.wahl", "wert": "$eingabe.id" },
+    { "klick": "[data-anker=\"auditmappe.baustelle\"][data-anummer=\"${eingabe.aNummer}\"] [data-anker=\"auditmappe.baustelle.oeffnen\"]", "nav": true },
+    { "waehle": "[data-anker=\"auditmappe.gleis.erwartet\"]", "wert": "${eingabe.sicherungsplan.erwartet}" },
+    { "waehle": "[data-anker=\"auditmappe.gleis.vorhanden\"]", "wert": "${eingabe.sicherungsplan.vorhanden}" },
+    { "klick": "auditmappe.gleis.hinzufuegen", "nav": true },
+    { "fuelle": "[data-anker=\"auditmappe.gleis.person\"] input", "wert": "${eingabe.posten.0.name}" },
+    { "waehle": "[data-anker=\"auditmappe.gleis.person\"] [aria-label=\"Funktion\"]", "wert": "${eingabe.posten.0.funktion}" },
+    { "fuelle": "[data-anker=\"auditmappe.gleis.person\"] input[type=\"date\"]", "wert": "${eingabe.posten.0.fortbildung}" },
+    { "waehle": "[data-anker=\"auditmappe.gleis.person\"] [aria-label=\"Befähigungsnachweis\"]", "wert": "${eingabe.posten.0.nachweisArt}" },
+    { "klick": "auditmappe.gleis.speichern" }
+  ],
+  "anmerkung": "src/modules/audit/components/AuditMappe.jsx:290-293 (auditmappe.wahl, wert=$eingabe.id) → ligne Baustelle data-anummer={k.aNummer} (:400, = eingabe.aNummer) dépliée (:401-402, nav) → GleisFormular (:95-186, monté PAR aNummer, un seul ouvert à la fois donc ses ancres internes restent uniques sans re-scoper) : Sicherungsplan Gefordert/Vorhanden (JosanWahl auditmappe.gleis.erwartet/.vorhanden, :111-126) → bouton \"Person hinzufügen\" (auditmappe.gleis.hinzufuegen, :176-180) AJOUTE une ligne .amp-posten-z vide à la fin (id généré p+timestamp, :177 — PAS \"p1\" de l'eingabe, mais cet id n'est lu nulle part ailleurs ni affirmé par erwartet.werte, accepté) ; une seule ligne data-anker=\"auditmappe.gleis.person\" existe alors (:138-171) : Name (input, :139-141), Funktion (JosanWahl aria-label=\"Funktion\" — JosanWahl.jsx:234 {...reste} pose aria-label sur le bouton .jw-knopf lui-même, donc [aria-label=\"Funktion\"] la vise sans ambiguïté parmi les deux JosanWahl de la ligne ; option value={code} donc wert=code marche directement, :142-148), Letzte Fortbildung (DatumFeld, :149-153, input[type=date] sans classe propre), Befähigungsnachweis (JosanWahl aria-label=\"Befähigungsnachweis\", :154-159, option value=\"ELBA\"/\"PAPIER\", wert direct) → bouton \"Speichern\" (auditmappe.gleis.speichern, :178-181) → onSpeichern({sicherungsplan,posten}) → MAGASIN.gleisSetzen({id,basis,aNummer,sicherungsplan,posten}). DOUTE (mesuré, pas supposé) : la variante \"ohne-r2\" du dossier porte posten=[] et sicherungsplan={erwartet:\"\",vorhanden:\"\"} (eingabe ok attendu, un passage qui VIDE au lieu de remplir) — ${eingabe.posten.0.name} y lève \"valeur introuvable\" (index 0 absent d'un tableau vide) avant le clic Speichern, donc cette variante précise RESTE non jouable avec ce gabarit (elle l'était déjà sans lui — aucune régression, regress.mjs confirme DEVENUS FAUTIFS 0, seule sa raison de non-jeu change). Un pas conditionnel qui ne cliquerait \"Person hinzufügen\" que si posten a au moins un élément manque au DSL."
+}

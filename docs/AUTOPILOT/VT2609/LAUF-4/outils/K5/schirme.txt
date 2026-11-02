@@ -1,0 +1,140 @@
+ANSICHTEN (id [profile])
+datencenter [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+dokumentation [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+abweichungen [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+qmcockpit [master,chefin,qm]
+unterkunft [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,verwaltung,qm]
+fahrgemeinschaft [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,fuhrpark,qm]
+cockpit [master,chefin,teamleiter,einsatzleiter]
+gfcockpit [master,chefin]
+berichte [master,chefin,qm]
+koord [master,chefin,teamleiter]
+todosall [master,chefin,teamleiter]
+ziele [master,chefin,teamleiter]
+ueberwachung [master,chefin,teamleiter]
+monat [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+finanzen [master,chefin,teamleiter,statistiker]
+rentab [master,chefin,teamleiter,statistiker,projektmanager]
+statzuord [master,chefin,statistiker]
+statkosten [master,chefin,statistiker]
+defizit [master,chefin,statistiker]
+plan [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+quartal [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+bilanz [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+postfach [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+fuel [master,chefin,teamleiter,kraftstoff,lohn,qm]
+fzliste [master,chefin,einsatzleiter,fahrgemeinschaft,kraftstoff,fuhrpark,qm]
+fzzuord [master,chefin,einsatzleiter,fahrgemeinschaft,kraftstoff,fuhrpark]
+fzprotokoll [master,chefin,einsatzleiter,kraftstoff,fuhrpark]
+fzpostfach [master,chefin,einsatzleiter,kraftstoff,fuhrpark]
+fzfuehrerschein [master,chefin,einsatzleiter,kraftstoff,fuhrpark]
+fzadac [master,chefin,einsatzleiter,kraftstoff,fuhrpark]
+fzwartung [master,chefin,einsatzleiter,kraftstoff,fuhrpark]
+fzereignis [master,chefin,einsatzleiter,kraftstoff,fuhrpark]
+fzfahrten [master,chefin,einsatzleiter,kraftstoff,fuhrpark]
+fzversicherung [master,chefin,kraftstoff,fuhrpark,verwaltung]
+fzkosten [master,chefin,kraftstoff,fuhrpark,verwaltung]
+material [master,chefin,teamleiter,einsatzleiter,material,qm]
+matverfolgung [master,chefin,teamleiter,einsatzleiter,material]
+ln [master,chefin,teamleiter,lnb,qm]
+wa [master,chefin,teamleiter,einsatzleiter]
+unbest [master,chefin,teamleiter,einsatzleiter,lohn]
+durchfuehrung [master,chefin,teamleiter,einsatzleiter,lohn,qm]
+msgs [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+antr [master,chefin,teamleiter,einsatzleiter,verwaltung,lohn]
+abwesenheiten [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,verwaltung,lohn]
+lohnauto [master,chefin,einsatzleiter,lohn,qm]
+lohn [master,chefin,lohn]
+lohnmonat [master,chefin,lohn]
+loehne [master,chefin,lohn,qm]
+speicher [master,chefin,lnb]
+verlauf [master,chefin,teamleiter,qm]
+projekte [master,chefin,teamleiter,statistiker,projektmanager,qm]
+diagnose [master]
+stamm [master,chefin,teamleiter,verwaltung]
+dokumente [master,chefin,verwaltung,qm]
+schulungen [master,chefin,verwaltung,qm]
+urlaubverw [master,chefin,verwaltung]
+bestaetigungen [master,chefin,verwaltung,qm]
+kosten [master,chefin,verwaltung]
+psakleidung [master,chefin,verwaltung,qm]
+medizinisch [master,chefin,verwaltung]
+notation [master,chefin,teamleiter,einsatzleiter]
+todos [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+konto [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+showroom [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+entscheidungen [master,chefin,qm]
+assistent [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+lage [master,chefin,teamleiter,einsatzleiter,unterkunft,fahrgemeinschaft,statistiker,kraftstoff,fuhrpark,verwaltung,lohn,material,lnb,projektmanager,qm]
+auditmappe [master,chefin,qm]
+
+MA-TABS
+antr
+baustellen
+bericht
+blick
+chat
+daten
+dispo
+heute
+ma
+material
+plan
+profil
+renta
+stunden
+zeit
+
+SCHIRME P5
+zeiterfassung
+buero-kalender
+akte
+dokument-ansicht
+baustellen-checkliste
+kontrolle-vorbereiten
+lnw-vorbereitung
+kunden
+import-vorschau
+schicht-detail
+nachweis-panel
+wochenplan-zelle-zusatz
+wochenplan-material
+stammdaten-kombinationen
+menue
+mobbar
+navigation
+kraftstoff-verbrauch-woche
+kraftstoff-meine-woche
+kraftstoff-anfrage-motiv
+nav-lupe
+nav-favoriten
+nav-tasten
+sakra-mappe
+bericht-leser
+wirtschaft
+unterkunft-entscheidung
+unterkunft-uebersicht
+unterkunft-haeuser
+lnw-bearbeiten
+ln-postfach
+datencenter-nachweis-paket
+datencenter-blicke-suche
+datencenter-zu-klaeren
+datencenter-dossiers
+datencenter-fiche
+nk-register
+ln-unterwegs
+ma-dokument
+pflichten-deckung
+machbarkeit
+erfahrung-karte
+lage
+qm-uebersicht
+audit-mappe
+ma-abweichung
+bilanz
+bilanz-listen
+josan-tiroir
+assistent-heute
+assistent-befehl
+telefon-hochformat-474

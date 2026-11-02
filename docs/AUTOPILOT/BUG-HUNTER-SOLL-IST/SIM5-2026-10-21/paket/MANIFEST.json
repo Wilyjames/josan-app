@@ -1,0 +1,59 @@
+{
+  "schema": "josan-bench-package-v1",
+  "source": "PDF fourni par Wilfrid",
+  "prepared_on": "2026-10-21",
+  "files": [
+    {
+      "name": "00-SOURCE-SIMULATION.pdf",
+      "bytes": 636698,
+      "sha256": "311ca6676afd6557720797fbce214e0d84aacc598ac39e268139d730db9ebe72"
+    },
+    {
+      "name": "01-SOLL-JOSAN-5-MA-144-ETAPES.pdf",
+      "bytes": 612523,
+      "sha256": "4904f8cf154623e280432125b866739c1c39ed3e79fc2cc1abe01bf198b69dde"
+    },
+    {
+      "name": "02-SOLL-144-ETAPES.json",
+      "bytes": 1520671,
+      "sha256": "352a78c40e6967b7891cf27918e94f2d0bbc10256f943feae4436888699695f3"
+    },
+    {
+      "name": "03-FIXTURE-5-MA.json",
+      "bytes": 33157,
+      "sha256": "5a48689891fa06cfd205d884c47ad432bda082095add6f9c116eb84af39998c7"
+    },
+    {
+      "name": "04-AGENT-BUG-HUNTER.txt",
+      "bytes": 25474,
+      "sha256": "61c638ac8bc5b113eba4ccff7cae3f08f9d579854d98e588fc374e48b28737be"
+    },
+    {
+      "name": "05-IST-NON-EXECUTE.json",
+      "bytes": 238469,
+      "sha256": "e1ebced24b6820d87c116a2cd484b22380a005ff33c0e8a8875349b026aaf272"
+    },
+    {
+      "name": "06-CONTROLE-REFERENTIEL.json",
+      "bytes": 2855,
+      "sha256": "6c93f37033a5e7ded0968a464438dc2cd68482443b8181300151ebadde2e2f21"
+    },
+    {
+      "name": "07-MODE-EMPLOI.txt",
+      "bytes": 4689,
+      "sha256": "03145fed1edd5e9a4e69a0c4fd778680bd84a18d945f3480d884a4b1db234d95"
+    },
+    {
+      "name": "08-VERIFIER-RESULTATS.mjs",
+      "bytes": 7823,
+      "sha256": "81a90c1de5d1d984fc0caceaf593490434fddd97f2fe99a1a923e164218b9694"
+    },
+    {
+      "name": "09-VERIFICATION-IST.json",
+      "bytes": 52554,
+      "sha256": "df2806adbba3a8622ccd3a27135da42a8f3ac0c1eaf2d2040abd97158d4a44bc"
+    }
+  ],
+  "application_execution_performed": false,
+  "ist_initial_verdict": "NOT_EXECUTED"
+}

@@ -5,19 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A1523">
 <title>JOSAN Cockpit — Einsatzplanung</title>
+<!-- Q42 — « Le manifeste PWA est figé en allemand pour une maison qui parle six
+     langues » (02.09.2026, agents). WILFRID A TRANCHÉ : bug franc, on répare.
+     Des deux voies du dossier R24 (négocier le manifeste par `Accept-Language`
+     côté Worker, ou assumer un nom de produit unique et intraduisible), c'est
+     la seconde qui est posée : `manifest.webmanifest` ne porte plus que le nom
+     de marque « Josan Cockpit » et celui de la maison, et `lang` vaut `mul`
+     (plusieurs langues) au lieu de `de`. La seule surface vue AVANT d'ouvrir
+     l'app ne parle donc plus une seule des six langues au nom des cinq autres.
+     Le commentaire vit ici : un fichier JSON n'en accepte pas. -->
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Josan Cockpit">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>html,body{margin:0;font-family:'Inter',system-ui,sans-serif}#boot0{display:flex;min-height:100vh;align-items:center;justify-content:center;background:#0C1826;color:#8894A2;font-size:14px}</style>
+<!-- 12.09.2026, audit de securite — la police etait chargee chez Google. A chaque
+     ouverture, l adresse IP du salarie partait donc aux Etats-Unis, sans
+     consentement (LG Muenchen I, 20.01.2022, 3 O 17493/20). Elle est desormais
+     servie par notre propre domaine : voir public/fonts/inter.css. Aucune
+     requete ne sort, et la CSP n a plus besoin d ouvrir un tiers. -->
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<style>
+/* UNE SEULE POLICE POUR TOUTE L'APP (08.08.2026). Avant, quatre piles
+   Inter légèrement différentes cohabitaient (index.html, .app-bg, .boot,
+   styles inline) : selon l'écran, le rendu basculait d'une substitution à
+   l'autre. Tout part désormais d'ici et s'hérite. */
+:root{
+  --jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --jf-mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  --fs-3xs:9px;--fs-xxs:10px;--fs-xs:11px;--fs-sm:12px;--fs-md:13px;--fs-lg:15px;--fs-xl:17px;--fs-2xl:19px;--fs-3xl:22px;--fs-4xl:26px;--fs-5xl:30px;
+}
+html,body{margin:0;font-family:var(--jf)}
+/* 28.10.2026 (EXT-51) : APK = TWA, Chrome-Pull-to-refresh aus ab dem ersten Frame (Ladebildschirm inklusive). */
+html,body{overscroll-behavior-y:none}
+/* 04.09.2026 (00 h 30), R24 A9 mesuré par sonde : le voile n'avait qu'un dégradé (fond
+   « jamais peint » pour un lecteur de contraste) et son sous-titre gris tombait à 4,25:1 ;
+   à 360 px la marque débordait à gauche. Fond plein sous le dégradé, encre relevée, marque
+   qui tient dans la fenêtre. */
+#boot0{display:flex;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;
+  background-color:#0C1826;
+  background-image:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%);color:#9AA6B5}
+#boot0 .b0c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:b0in .6s ease;max-width:100%;padding:0 12px;box-sizing:border-box}
+#boot0 .b0logo{height:64px;width:auto;background:#fff;padding:14px 22px;border-radius:20px;
+  box-shadow:0 24px 56px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(194,154,75,.32);
+  animation:b0float 2.8s ease-in-out infinite}
+#boot0 .b0mark{display:flex;flex-direction:column;align-items:center;gap:4px}
+#boot0 .b0mark b{color:#EFE6CE;font-weight:900;font-size:23px;letter-spacing:6px;padding-left:6px}
+#boot0 .b0mark i{color:#C29A4B;font-style:normal;font-weight:800;font-size:11px;letter-spacing:9px}
+#boot0 .b0bar{width:158px;height:3px;border-radius:3px;background:rgba(194,154,75,.16);overflow:hidden}
+#boot0 .b0bar span{display:block;height:100%;width:42%;border-radius:3px;
+  background:linear-gradient(90deg,transparent,#C29A4B,#EAD9AE,transparent);animation:b0slide 1.25s ease-in-out infinite}
+#boot0 .b0sub{font-size:12px;letter-spacing:2.5px;color:#9AA6B5;text-transform:uppercase}
+@keyframes b0in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes b0float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes b0slide{0%{transform:translateX(-170%)}100%{transform:translateX(430%)}}
+</style>
 </head>
 <body>
-<div id="root"><div id="boot0">JOSAN Cockpit wird geladen …</div></div>
-<script type="module" src="/src/main.jsx"></script>
+<div id="root"><div id="boot0"><div class="b0c">
+  <img class="b0logo" src="/logo.png" alt="Josan Cockpit"/>
+  <div class="b0mark"><b>JOSAN</b><i>COCKPIT</i></div>
+  <div class="b0bar"><span></span></div>
+  <div class="b0sub">wird geladen</div>
+</div></div></div>
+<script async src="/boot-wache.js"></script><script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

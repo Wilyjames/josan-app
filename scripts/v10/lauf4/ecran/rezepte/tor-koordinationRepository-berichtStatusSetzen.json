@@ -1,0 +1,10 @@
+{
+  "familie": "tor-koordinationRepository-berichtStatusSetzen",
+  "schirm": "koord",
+  "braucht": ["id", "status"],
+  "toren": ["koordinationRepository.berichtStatusSetzen"],
+  "schritte": [
+    { "klick": "[data-koordination-key=\"${eingabe.id}\"] [data-testid=\"bericht-setz-${eingabe.status}\"]" }
+  ],
+  "anmerkung": "TeamleiterBereich.jsx:295-320 (liste BERICHTE DER ABTEILUNGEN) : chaque ligne porte data-koordination-key={b.id} (:295, l'idiome clef+ancre donné par CET). Le bouton de statut vient de BerichtStatusAktionen (BerichtEingang.jsx:108-117) : data-testid={\"bericht-setz-\"+s} pour chaque s de BERICHT_STATUS (logic.js:738 = [neu,gelesen,in_bearbeitung,erledigt]) SAUF le statut courant et \"neu\" (:111, « un bouton qui ne change rien est un piège à clic ») — s est un libellé fixe posé par l'app, donc data-testid=\"bericht-setz-${eingabe.status}\" est une ancre réelle, pas une transformation. onClick (:113) appelle directement onStatus(b,s) → setzeStatus (TeamleiterBereich.jsx:229-234) → ko.berichtStatusSetzen({id,status,akteur:wer,rolle:drole}), sans frage() : un seul pas qui agit. braucht=[id,status], les deux réels dans l'eingabe du soir (id=\"vt2609-bericht-lohn-01\", status=\"in_bearbeitung\" — PAS un remplacement, contrairement à entscheidungRepository.statusSetzen traité dans le même lot). akteur et rolle ne sont pas lus par les pas (pris sur la session jouée, pas sur l'eingabe)."
+}

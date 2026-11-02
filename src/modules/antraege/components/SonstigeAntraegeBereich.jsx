@@ -1,0 +1,556 @@
+// ============================================================
+//  SonstigeAntraegeBereich — traitement Dispo des Tausch/Vorschuss (P5).
+//    Routage : Tausch → Einsatzleiter ; Vorschuss → Lohn/GF (master/
+//    teamleiter voient tout). genehmigen/ablehnen + Dokumentation.
+//    + Protocole des Check-ins (Pünktlichkeit → Note objective).
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { dateLabel } from "../../../lib/dates.js";
+import { euro, clean } from "../../../lib/format.js";
+import { getFile } from "../../../lib/files.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
+// 04.09.2026 — décision de la session (audit § F) : Genehmigen / Ablehnen d'un
+// Antrag est une décision prise pour quelqu'un d'autre. Elle se demande.
+import { frage } from "../../../lib/frage.js";
+import { useSonstigeAntraege } from "../hooks.js";
+import {
+  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
+  antragOffen,
+  // 06.09.2026 · S30 — ⑬ l'ordre d'une liste de demandes vit dans le module,
+  // pas dans l'écran : la plus RÉCEMMENT déposée en tête, ici comme chez le
+  // Mitarbeiter (`antraegeVon`), la corbeille et les check-ins.
+  nachEingangAbsteigend,
+  // 16.10.2026 · BUGS-947 (S091-2) — l'heure murale de Berlin → l'instant.
+  // Voir `CheckinKorrektur#los` plus bas : la valeur d'un `datetime-local`
+  // est une heure MURALE, sans fuseau.
+  berlinWandMs,
+} from "../logic.js";
+// §7 — la timeline et le chemin autorisé : une seule source pour l'écran
+// et pour le repository.
+import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler } from "../timeline.js";
+
+const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
+const maName = (mitarbeiter, id, fb) => (mitarbeiter.find((m) => m.id === id) || {}).name || fb || id || "—";
+const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
+
+export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }) {
+  const [notiz, setNotiz] = useState("");
+  const [datei, setDatei] = useState(null);
+  const [dateiGeprueft, setDateiGeprueft] = useState(!a.dateiId);
+  const ti = typInfo(a.typ), st = statusInfo(a.status);
+  // ============================================================
+  //  04.09.2026 — DÉCISION DE LA SESSION (audit § F) : « BIST DU SICHER ? »
+  //  AUSSI SUR LES DÉCISIONS QUI SE PRENNENT D'UN CLIC DIRECT.
+  //
+  //  Genehmigen / Ablehnen d'un Antrag Tausch, Vorschuss ou Urlaub ne détruit
+  //  rien — mais c'est une DÉCISION, prise pour quelqu'un d'autre, d'un seul
+  //  clic, au milieu d'une liste où toutes les cartes se ressemblent. La
+  //  session a tranché : elles reçoivent la question, SANS le mot
+  //  d'irréversibilité (elles restent révisables — la porte de retour est
+  //  soixante lignes plus bas, `zuruecknehmen`).
+  //
+  //  Les deux étapes du MILIEU — « In Prüfung nehmen », « Rückfrage stellen »
+  //  — n'en reçoivent pas : elles ne tranchent rien, elles disent où en est le
+  //  dossier. Demander « es-tu sûr ? » pour un geste sans conséquence est ce
+  //  qui apprend à répondre oui sans lire.
+  //
+  //  Le motif (`notiz`) est déjà exigé par le bouton pour un refus : la boîte
+  //  le NOMME au lieu de le redemander. Sans `eingabe`, `frage()` rend un
+  //  BOOLÉEN — d'où `if (!ja) return;`.
+  // ============================================================
+  const wrap = async (status) => {
+    if (a.dateiId && !dateiGeprueft) return toast && toast(tt("Bitte zuerst das hochgeladene Dokument öffnen"), "warn");
+    if (status === "genehmigt" || status === "abgelehnt") {
+      const wer = maName(mitarbeiter, a.mitarbeiterId, a.name);
+      const betrag = a.typ === "vorschuss" && a.betrag != null ? " · " + euro(a.betrag) : "";
+      const ja = await frage({
+        titel: status === "genehmigt"
+          ? tt("Diesen Antrag genehmigen?") : tt("Diesen Antrag ablehnen?"),
+        text: `${tt(ti.label)} — ${wer}${betrag}`,
+        details: [
+          status === "genehmigt"
+            ? tt("Der Mitarbeiter wird benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf.")
+            : tt("Der Mitarbeiter wird mit deinem Grund benachrichtigt. Die Entscheidung steht mit deinem Namen im Verlauf."),
+          clean(notiz) ? `${tt("Notiz")}: „${clean(notiz)}“` : "",
+          tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
+        ].filter(Boolean).join("\n"),
+        gefahr: true,
+        okLabel: status === "genehmigt" ? tt("Genehmigen") : tt("Ablehnen"),
+      });
+      if (!ja) return;
+    }
+    try { await sa.antragBearbeiten({ id: a.id, status, notiz, bearbeitetVon: drole }); toast && toast("✓ " + tt("Antrag bearbeitet")); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  // 11.08 — l'inscription au plan. `tauschUmsetzen` exécute l'écriture AVANT
+  // de marquer l'Antrag : si le plan refuse, l'Antrag reste « genehmigt » et
+  // le travail reste à faire. On ne marque jamais fait ce qui ne l'est pas.
+  const umsetzFehler = a.typ === "tausch" && a.status === "genehmigt"
+    ? tauschUmsetzbarFehler(a) : null;
+  const umsetzen = async () => {
+    try {
+      await sa.tauschUmsetzen({ id: a.id, umgesetztVon: drole,
+        anwenden: tauschAnwenden ? async (x) => tauschAnwenden(x) : null });
+      toast && toast("✓ " + tt("Tausch im Plan eingetragen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  // ============================================================
+  //  04.09.2026 — LES DEUX PORTES DE RETOUR, SUR LA CARTE TRANCHÉE.
+  //
+  //  ① `abgelehnt → pruefung` : LA PORTE EXISTAIT DÉJÀ (timeline.js —
+  //     « une décision se rouvre, elle ne s'efface pas »), et l'écran
+  //     l'ignorait : la ligne `["beantragt","pruefung","rueckfrage"]`
+  //     enfermait TOUT le bloc d'actions. Zéro code de porte, un bouton
+  //     (audit : « RÉVISABLE SANS ÉCRAN »).
+  //  ② `genehmigt → pruefung` : la porte est neuve (`genehmigungZuruecknehmen`).
+  //  Le motif est Pflicht dans les deux cas — même verrou que la Rückfrage et
+  //  l'Ablehnung juste au-dessus : le bouton reste inactif tant que la notiz
+  //  est vide, et il dit pourquoi.
+  // ============================================================
+  const zurueckziehbar = (a.status === "abgelehnt" || a.status === "genehmigt")
+    && kannBearbeiten(drole, a.typ)
+    && !(Array.isArray(a.abzuege) && a.abzuege.length)  // l'argent est parti : autre porte
+    && !(a.typ === "tausch" && a.status === "genehmigt" && a.umgesetztVon);
+  const zuruecknehmen = async () => {
+    if (!clean(notiz)) return toast && toast(tt("Grund ist Pflicht"), "warn");
+    try {
+      if (a.status === "abgelehnt")
+        await sa.antragBearbeiten({ id: a.id, status: "pruefung", notiz, bearbeitetVon: drole });
+      else
+        await sa.genehmigungZuruecknehmen({ id: a.id, grund: notiz, akteur: drole, rolle: drole });
+      toast && toast("↩ " + tt("Entscheidung zurücknehmen") + " — " + tt("Erledigt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
+  // ============================================================
+  //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA DISPOSITION
+  //  N'AVAIT AUCUN BOUTON SUR UN TAUSCH « KOLLEGE ».
+  //
+  //  Mesuré à l'écran : ["beantragt","pruefung","rueckfrage"] (plus bas)
+  //  boutonne seul le bloc d'actions — un Tausch qui « wartet auf die
+  //  Zusage des Kollegen » n'a longtemps eu droit qu'à cette ligne muette.
+  //  Deux Tausch de sonde sont restés ouverts depuis le 17.09, la case du
+  //  demandeur bloquée sans que la Disposition puisse y toucher. La porte
+  //  exige un motif — même verrou que `zuruecknehmen`/`kollegeAntwortZurueck`
+  //  juste au-dessus : le champ `notiz` est partagé, la porte se garde par
+  //  `kannBearbeiten`, comme les autres actes de ce Tausch sur cette carte.
+  // ============================================================
+  const tauschDispoZurueckziehen = async () => {
+    if (!clean(notiz)) return toast && toast(tt("Grund ist Pflicht"), "warn");
+    try {
+      await sa.tauschZurueckziehen({ id: a.id, grund: notiz, akteur: drole, rolle: drole });
+      toast && toast("✕ " + tt("Antrag zurückgezogen"));
+      setNotiz("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  // 04.09.2026 (ronde 7) — reprendre la réponse du collègue. Le magasin
+  // refuse sans droit, sans motif, sur un tausch déjà inscrit au plan ou déjà
+  // tranché ; l'écran dit le refus au lieu de l'avaler.
+  const kollegeAntwortZurueck = async () => {
+    if (!clean(notiz)) return toast && toast(tt("Grund ist Pflicht"), "warn");
+    try {
+      await sa.tauschKollegeAntwortZuruecknehmen({ id: a.id, grund: notiz,
+        akteur: drole, rolle: drole });
+      toast && toast("↩ " + tt("Antwort des Kollegen zurückgenommen"));
+      setNotiz("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
+  const dateiOeffnen = async () => {
+    const f = await getFile(a.dateiId);
+    if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
+    setDateiGeprueft(true);
+    setDatei(f);
+  };
+  return (
+    <div className={"kf-item " + st.farbe} data-anker={"antrag." + a.id}>
+      <div className="kf-item-h">
+        <b className="kf-item-t">{ti.ic} {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
+        <span className="grow" />
+        {a.typ === "vorschuss" && a.betrag != null && <span className="kf-chip grau">{euro(a.betrag)}</span>}
+        <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
+      </div>
+      <div className="kf-item-z">
+        <span>➜ {tt("zuständig")}: {zustaendigFuer(a.typ).map(rolleLabel).join(" / ")}</span>
+        {a.zielMitarbeiterId && <span>🔄 {tt("mit")}: {maName(mitarbeiter, a.zielMitarbeiterId)}</span>}
+        <span>📅 {tagLbl(a.createdAt)}</span>
+      </div>
+      {a.grund && <div className="kf-item-g">{a.grund}</div>}
+      {/* 03.09.2026 — le décideur voit POURQUOI une ligne est tombée sans lui :
+          Schicht annulée, case déjà échangée, ou Mitarbeiter retiré. Sans ce
+          mot, il chercherait une décision qu'il n'a jamais prise. */}
+      {a.entfallenGrund && <div className="kf-item-g">⚠️ {tt(a.entfallenGrund)}</div>}
+      {a.dateiId && <div className="antrag-upload-pruefung">
+        <button className="linkbtn" onClick={dateiOeffnen}>📎 {a.fname || tt("Hochgeladenes Dokument ansehen")}</button>
+        {!dateiGeprueft && <span className="fns">{tt("Vor der Entscheidung öffnen")}</span>}
+        {datei && <DateiVorschau file={datei} onClose={() => setDatei(null)} />}
+      </div>}
+      {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}{a.bearbeitetVon ? " — " + rolleLabel(a.bearbeitetVon) : ""}</div>}
+      {/* §7 — LA TIMELINE. Le demandeur doit voir OÙ en est sa demande
+          sans appeler quelqu'un ; le décideur, ce qu'il en a fait. */}
+      <div className="antrag-timeline">
+        {antragTimeline(a).map((s) => (
+          <span key={s.schritt} className={"antrag-tl-schritt tl-" + s.zustand}>{tt(s.wort)}</span>
+        ))}
+      </div>
+      {["beantragt", "pruefung", "rueckfrage"].includes(a.status) && (kannBearbeiten(drole, a.typ)
+        ? <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+            {/* 04.09 — RÈGLE (3), audit-felder B (l.216) : étiquette VISIBLE
+                (un placeholder disparaît à la frappe et n'est plus une
+                étiquette) et trois lignes — c'est un motif, pas un mot. */}
+            <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Notiz (Dokumentation)")}
+              <textarea className="inp ta" rows={3}
+                value={notiz} onChange={(e) => setNotiz(e.target.value)} /></label>
+            {/* §7 : les deux étapes du milieu. « In Prüfung » dit que
+                quelqu'un s'en occupe ; « Rückfrage » rend la balle au
+                demandeur au lieu de le laisser attendre un refus. */}
+            {ANTRAG_UEBERGANG[a.status].includes("pruefung") &&
+              <button className="btn-ghost sm" onClick={() => wrap("pruefung")}>👁 {tt("In Prüfung nehmen")}</button>}
+            {ANTRAG_UEBERGANG[a.status].includes("rueckfrage") &&
+              <button className="btn-ghost sm" disabled={!clean(notiz)}
+                title={clean(notiz) ? "" : tt("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen")}
+                onClick={() => wrap("rueckfrage")}>❔ {tt("Rückfrage stellen")}</button>}
+            {/* S38 (11.09.2026) — accorder est une DÉCISION : le bouton reprend
+                la phrase de la garde du clic (l.60), la même que le toast. */}
+            {/* R3.3 : depuis « Rückfrage », accorder n'est pas un passage permis
+                (ANTRAG_UEBERGANG) — le bouton n'apporte qu'un toast d'erreur. */}
+            {ANTRAG_UEBERGANG[a.status].includes("genehmigt") &&
+            <button className="btn-ghost sm" disabled={!dateiGeprueft}
+              title={dateiGeprueft ? "" : tt("Bitte zuerst das hochgeladene Dokument öffnen")}
+              onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>}
+            {/* n°221 : même verrou que la Rückfrage une ligne plus haut —
+                un refus exige son motif (décision 09.08 ; frères n214/n220). */}
+            {/* S38 (11.09.2026) — le motif ne couvrait QU'UN des deux verrous :
+                pièce lue ET motif écrit. Un refus dont la pièce n'était pas
+                ouverte se taisait alors même que la notice était remplie. */}
+            <button className="btn-ghost sm" disabled={!dateiGeprueft || !clean(notiz)}
+              title={!dateiGeprueft ? tt("Bitte zuerst das hochgeladene Dokument öffnen")
+                : (!clean(notiz) ? tt("Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen") : "")}
+              onClick={() => wrap("abgelehnt")}>✕ {tt("Ablehnen")}</button>
+          </div>
+        // n°96 : visible pour Verwaltung/Einsatzplanung/Lohn — la décision
+        // attend la GF ou le Teamleiter.
+        : <div className="fns">⏳ {tt("Entscheidung")}: {zustaendigFuer(a.typ).map(rolleLabel).join(" / ")}</div>)}
+      {/* 11.08 — ON N'ÉCHANGE PAS SANS L'ACCORD DU COLLÈGUE. Tant qu'il n'a
+          pas répondu, l'écran dit chez QUI l'affaire attend, au lieu d'offrir
+          un bouton que le magasin refuserait. */}
+      {/* 04.09.2026 — la carte TRANCHÉE reprend une voix : le décideur (ou plus
+          haut) peut rouvrir, avec un motif. Ce qui est déjà EXÉCUTÉ — coupe
+          écrite, plan changé — n'est pas ici : ce sont des faits, ils ont leur
+          propre porte. */}
+      {zurueckziehbar &&
+        <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+          {/* 04.09 — RÈGLE (3) : label + trois lignes (audit-felder l.217). */}
+          <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
+            <textarea className="inp ta" rows={3}
+              value={notiz} onChange={(e) => setNotiz(e.target.value)} /></label>
+          <button className="btn-ghost sm" disabled={!clean(notiz)}
+            title={clean(notiz) ? "" : tt("Grund ist Pflicht")}
+            onClick={zuruecknehmen}>↩ {tt("Entscheidung zurücknehmen")}</button>
+        </div>}
+      {a.status === "genehmigt" && Array.isArray(a.abzuege) && a.abzuege.length > 0 &&
+        <div className="fns">💶 {tt("Vom Lohn abgezogen")} — {tt("Stornieren")}: {tt("Lohn")}</div>}
+      {a.status === "kollege" && (
+        <div className="antrag-kollege-antwort">
+          <div className="fns">⏳ {tt("Wartet auf die Zusage von")} {maName(mitarbeiter, a.zielMitarbeiterId)}</div>
+          {/* 24.09.2026 — le seul geste qui manquait à cette carte : la
+              Disposition retire un Tausch qui attend encore le collègue, au
+              lieu de le laisser dormir sur sa case. */}
+          {kannBearbeiten(drole, a.typ) &&
+            <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+              <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
+                <textarea className="inp ta" rows={3}
+                  value={notiz} onChange={(e) => setNotiz(e.target.value)} /></label>
+              <button className="btn-ghost sm" disabled={!clean(notiz)}
+                title={clean(notiz) ? "" : tt("Grund ist Pflicht")}
+                onClick={tauschDispoZurueckziehen}>✕ {tt("Zurückziehen (Dispo)")}</button>
+            </div>}
+        </div>)}
+      {/* 04.09.2026 (ronde 7) — LA PAROLE DU COLLÈGUE SE REPREND. Son refus
+          ferme l'Antrag et la Dispo pouvait déjà le rouvrir — mais la réponse
+          elle-même restait gravée sur la ligne : l'échange redémarrait avec
+          une vieille absence à l'écran (audit §2). La demande retourne
+          exactement où elle attendait : chez le collègue. */}
+      {a.typ === "tausch" && a.kollegeAntwort && !a.umgesetztVon
+        && a.status !== "umgesetzt" && a.status !== "genehmigt" && (
+        <div className="antrag-kollege-antwort">
+          <div className="fns">
+            {a.kollegeAntwort === "ja" ? "✓ " + tt("Dein Kollege sagt zu") : "✕ " + tt("Dein Kollege sagt ab")}
+            {a.kollegeGrund ? " — " + a.kollegeGrund : ""}
+          </div>
+          {kannBearbeiten(drole, a.typ) &&
+            <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+              {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
+              <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
+                <textarea className="inp ta" rows={3} data-anker="antrag.kollege-antwort-grund" data-id={a.id}
+                  value={notiz} onChange={(e) => setNotiz(e.target.value)} /></label>
+              <button className="btn-ghost sm" data-anker="antrag.kollege-antwort-zuruecknehmen" data-id={a.id} disabled={!clean(notiz)}
+                title={clean(notiz) ? "" : tt("Grund ist Pflicht")}
+                onClick={kollegeAntwortZurueck}>
+                ↩ {tt("Antwort des Kollegen zurücknehmen")}</button>
+            </div>}
+        </div>)}
+      {(a.kollegeRuecknahmen || []).map((r, i) => (
+        <div key={i} className="fns">
+          ↩ {tt("Antwort des Kollegen zurückgenommen")}
+          {r.antwort ? ` (${r.antwort === "ja" ? tt("Zusage") : tt("Absage")})` : ""}
+          {" — "}{r.grund}{r.zurueckVon ? " · " + r.zurueckVon : ""}
+        </div>))}
+      {/* …et l'accord PRODUIT un Vorschlag : c'est ce clic-ci qui écrit le
+          plan. Avant le 11.08, l'accord ne menait nulle part et le plan
+          devait être corrigé de mémoire. */}
+      {a.typ === "tausch" && a.status === "genehmigt" && kannBearbeiten(drole, a.typ) && (
+        umsetzFehler
+          ? <div className="fns">⚠ {tt(umsetzFehler)}</div>
+          : <div className="kf-lt-akt no-print">
+              <button className="btn-prim" disabled={!tauschAnwenden}
+                title={tauschAnwenden ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}
+                onClick={umsetzen}>
+                🔄 {tt("Tausch jetzt im Plan eintragen")}</button>
+              <span className="fns">{tt("Erst dieser Klick ändert den Plan.")}</span>
+            </div>)}
+      {a.status === "umgesetzt" &&
+        <div className="fns">✓ {tt("Im Plan getauscht")}{a.umgesetztVon ? " — " + rolleLabel(a.umgesetztVon) : ""}</div>}
+    </div>
+  );
+}
+
+/** 04.09.2026 (ronde 7) — une ligne du Papierkorb : ce qu'elle portait, et la
+ *  main qui la ramène. Le motif est Pflicht ; le magasin refuse sans lui et
+ *  sans le droit de décider de ce type d'Antrag. */
+export function PapierkorbKarte({ a, sa, drole, toast, mitarbeiter = [] }) {
+  const [grund, setGrund] = useState("");
+  const ti = typInfo(a.typ);
+  const zurueck = async () => {
+    if (!clean(grund)) return toast && toast(tt("Grund ist Pflicht"), "warn");
+    try {
+      await sa.antragWiederherstellen({ id: a.id, grund, akteur: drole, rolle: drole });
+      toast && toast("↩ " + tt("Antrag wiederhergestellt"));
+      setGrund("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  return (
+    <div className="kf-item grau">
+      <div className="kf-item-h">
+        <b className="kf-item-t">🗑 {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
+        <span className="grow" />
+        {a.typ === "vorschuss" && a.betrag != null && <span className="kf-chip grau">{euro(a.betrag)}</span>}
+        <span className="kf-chip grau">📅 {tagLbl(a.deletedAt)}</span>
+      </div>
+      {a.grund && <div className="kf-item-g">{a.grund}</div>}
+      {kannBearbeiten(drole, a.typ) &&
+        <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+          {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
+          <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
+            <textarea className="inp ta" rows={3}
+              value={grund} onChange={(e) => setGrund(e.target.value)} /></label>
+          <button className="btn-ghost sm" disabled={!clean(grund)}
+            title={clean(grund) ? "" : tt("Grund ist Pflicht")}
+            onClick={zurueck}>↩ {tt("Wiederherstellen")}</button>
+        </div>}
+    </div>
+  );
+}
+
+// ============================================================
+//  04.09.2026 — CORRIGER UN CHECK-IN (dignité).
+//
+//  Le pointage horodate le CLIC. Sans réseau sur le chantier, après un
+//  décalage de Schicht, ou pointé de la voiture garée devant, l'heure est
+//  fausse — et son écart au début planifié est descendu dans la NOTE du
+//  Mitarbeiter. Rien ne la relevait.
+//
+//  Le formulaire demande les DEUX choses que le magasin exige : l'heure
+//  réelle et le MOTIF. Le bouton reste inactif tant qu'il manque l'un des
+//  deux, et il dit lequel. Le magasin refuse de toute façon sans droit, sans
+//  motif et sur mois clos (leçon S050 — « le bouton peut se cacher, le
+//  magasin doit refuser ») : l'écran n'est pas la serrure.
+// ============================================================
+function CheckinKorrektur({ c, sa, drole, toast }) {
+  const [offen, setOffen] = useState(false);
+  const [am, setAm] = useState("");
+  const [grund, setGrund] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (!darfSchreiben("durchfuehrung", drole)) return null;
+
+  // ============================================================
+  //  16.10.2026 · BUGS-947 (S091-2) — « 06:00 » EST SIX HEURES À BERLIN,
+  //  PAS DANS LE FUSEAU DU NAVIGATEUR.
+  //
+  //  `new Date("2026-09-01T06:00")` — la valeur brute d'un `datetime-local`,
+  //  sans suffixe de fuseau — est lue par la norme comme une heure LOCALE :
+  //  celle de la machine qui affiche l'écran. Sur un navigateur de la
+  //  Disposition qui n'est pas réglé sur Berlin, l'instant écrit était
+  //  décalé d'une à plusieurs heures.
+  //
+  //  Ce n'est pas un affichage : cette correction RETIRE l'ancien point de
+  //  Puenktlichkeit et pose le nouveau (§2.6). Le décalage entrait donc dans
+  //  la note du salarié — une correction qui PUNIT au lieu de réparer. Et il
+  //  décidait aussi du mois de paie vérifié par le verrou de la porte
+  //  (S092-1) : un mois arrêté pouvait être visé sans que la clôture le sache.
+  //
+  //  Le placeholder du motif juste en dessous dit l'intention sans ambiguïté :
+  //  « Ankunft war 06:00 » — l'heure du chantier, donc l'heure allemande.
+  //  `berlinWandMs` (logic.js) la convertit en instant en NOMMANT
+  //  Europe/Berlin, hiver et été.
+  // ============================================================
+  const los = async () => {
+    const g = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(String(am || "").trim());
+    const ms = g ? berlinWandMs(g[1], +g[2], +g[3]) : null;
+    if (ms == null) { toast && toast(tt("Neue Uhrzeit fehlt oder ist unlesbar"), "err"); return; }
+    setBusy(true);
+    try {
+      await sa.checkinKorrigieren({ checkinId: c.id, amNeu: new Date(ms).toISOString(),
+        grund, akteur: drole, rolle: drole });
+      toast && toast("↩ " + tt("Check-in korrigiert"));
+      setOffen(false); setAm(""); setGrund("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusy(false);
+  };
+
+  if (!offen)
+    return (
+      <div className="kf-lt-akt no-print">
+        <button className="btn-ghost sm" onClick={() => setOffen(true)}
+          title={tt("Die Uhrzeit des Klicks ist nicht immer die Uhrzeit der Ankunft — die Note folgt der Korrektur.")}>
+          ↩ {tt("Check-in korrigieren")}
+        </button>
+      </div>
+    );
+
+  return (
+    <div className="kf-lt-form kf-revision">
+      <label className="lbl">{tt("Tatsächliche Ankunft")}</label>
+      <input className="inp" type="datetime-local" value={am}
+        onChange={(e) => setAm(e.target.value)} />
+      <label className="lbl">{tt("Grund (Pflicht)")}</label>
+      <textarea className="inp ta" rows={2} value={grund}
+        placeholder={tt("z. B. kein Netz auf der Baustelle — Ankunft war 06:00")}
+        onChange={(e) => setGrund(e.target.value)} />
+      <div className="kf-lt-akt">
+        <button className="bst-ok" disabled={busy || !am || !clean(grund)}
+          title={!am ? tt("Tatsächliche Ankunft angeben")
+            : clean(grund) ? "" : tt("Grund ist Pflicht")}
+          onClick={los}>↩ {tt("Korrigieren")}</button>
+        <button className="btn-ghost sm" disabled={busy}
+          onClick={() => { setOffen(false); setAm(""); setGrund(""); }}>{tt("Abbrechen")}</button>
+      </div>
+      <div className="hint">{tt("Der alte Punkt der Pünktlichkeitsnote wird zurückgenommen, der neue gesetzt. Der Mitarbeiter wird benachrichtigt.")}</div>
+    </div>
+  );
+}
+
+export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast, mitarbeiter = [], tauschAnwenden = null }) {
+  const sa = useSonstigeAntraege();
+  const meine = useMemo(() => antraegeFuer(sa.antraege, drole), [sa.antraege, drole]);
+  // n°96 : voir ≠ décider — la corbeille ne montre que les types que ce rôle
+  // a le droit de voir, exactement comme les listes vivantes.
+  const papierkorb = useMemo(
+    () => (sa.papierkorb || []).filter((a) => sichtbarTyp(drole, a.typ)),
+    [sa.papierkorb, drole]);
+  const typen = ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)); // n°96 : voir ≠ décider
+  const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);
+  if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
+
+  return (
+    <div className="kf-lt antrag-dispo-split">
+      {typen.map((typ) => {
+        const info = typInfo(typ);
+        // §7 : « offen » ne veut plus dire « beantragt » seulement — une
+        // demande en Prüfung ou en Rückfrage n'est pas réglée non plus.
+        // n°69 : cette liste vivait ICI, en dur, et oubliait `kollege` puis
+        // `genehmigt`. Or `genehmigt` n'est pas la fin — le Tausch attend son
+        // inscription au plan, le Vorschuss son retrait au 15. La règle vit
+        // maintenant dans le module, et nomme ce qui est CLOS plutôt que ce
+        // qui court : un état ajouté demain reste visible au lieu de tomber.
+        // 06.09.2026 · S30 — ⑬ …et dans l'ORDRE du module : la demande déposée
+        // à l'instant, celle que la cloche vient d'annoncer, se lit EN TÊTE.
+        // Le magasin ajoute à la fin ; sans ce tri, le neuf tombait sous les
+        // demandes des semaines passées, dans le panneau même dont le n°69 dit
+        // qu'il sert à voir « ce qu'il reste à faire ». Ce qui DORT a déjà son
+        // signal (le chip « ⏳ N liegen zu lange »), le neuf n'en avait aucun.
+        const nachTyp = (offenGesucht) => nachEingangAbsteigend(
+          meine.filter((a) => a.typ === typ && antragOffen(a.status) === offenGesucht));
+        const offen = nachTyp(true);
+        const erledigt = nachTyp(false);
+        // §7 : ce qui dort. « Eingereicht depuis dix jours » n'est pas un
+        // statut, c'est un oubli — et il ne se cherche pas, il se voit.
+        const schlaeft = liegengebliebene(offen);
+        return <section className={"sec antrag-einzeln " + typ} key={typ}>
+          <div className="sec-h"><span className="sec-n">{info.ic}</span>
+            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({offen.length} {tt("offen")})</span>
+            {schlaeft.length > 0 &&
+              <span className="kf-chip orange" style={{ marginLeft: 8 }}>
+                ⏳ {schlaeft.length} {tt("liegen zu lange")}</span>}
+          </div>
+          <div className="sec-b">
+            <div className="hint antrag-einzeln-hint">{tt(typ === "tausch"
+              ? "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung."
+              : "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung und Lohnbuchhaltung.")}</div>
+            {!offen.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
+            <div className="kf-liste" style={{ marginTop: "var(--sp-3)" }}>
+              {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} tauschAnwenden={tauschAnwenden} />)}
+            </div>
+            {erledigt.length > 0 && <details className="antrag-archiv"><summary>✓ {tt("Bearbeitet")} ({erledigt.length})</summary>
+              <div className="kf-liste">{erledigt.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} tauschAnwenden={tauschAnwenden} />)}</div>
+            </details>}
+          </div>
+        </section>;
+      })}
+
+      {/* 04.09.2026 (ronde 7) — LE PAPIERKORB. `antragLoeschen` détruisait la
+          ligne : un Vorschuss porte un MONTANT et le motif d'un homme, un
+          Tausch porte l'accord d'un collègue. La pièce est maintenant marquée,
+          elle sort des listes, et elle revient — avec un motif, comme partout
+          ailleurs dans la maison. */}
+      {papierkorb.length > 0 && <section className="sec">
+        <div className="sec-h"><span className="sec-n">🗑</span>
+          <span className="sec-t">{tt("PAPIERKORB")} ({papierkorb.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Gelöschte Anträge werden nicht vernichtet — Betrag, Grund und Dokument bleiben lesbar und lassen sich wiederherstellen.")}</div>
+          <div className="kf-liste" style={{ marginTop: "var(--sp-2)" }}>
+            {papierkorb.map((a) => (
+              <PapierkorbKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast}
+                mitarbeiter={mitarbeiter} />
+            ))}
+          </div>
+        </div>
+      </section>}
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🟢</span>
+          <span className="sec-t">{tt("CHECK-IN-PROTOKOLL")} ({checkins.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("„Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein.")}</div>
+          {!checkins.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt("Noch keine Check-ins.")}</div>}
+          <div className="kf-liste" style={{ marginTop: "var(--sp-2)" }}>
+            {checkins.map((c) => {
+              const pi = puenktlichkeitInfo(c.stufe);
+              return (
+                <div key={c.id} className={"kf-item " + pi.farbe}>
+                  <div className="kf-item-h"><b className="kf-item-t">{pi.ic} {maName(mitarbeiter, c.mitarbeiterId)}</b>
+                    <span className="grow" /><span className="kf-chip grau">{c.baustelle || "—"}</span>
+                    <span className={"kf-chip " + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ? ` +${c.minuten}′` : ""}</span></div>
+                  <div className="kf-item-z"><span>🕒 {tagLbl(c.am)}</span>
+                    {/* Rien n'est effacé : l'heure d'origine reste lisible. */}
+                    {(c.korrekturen || []).length > 0 &&
+                      <span className="kf-chip grau" title={tt("Die ursprüngliche Uhrzeit bleibt im Verlauf lesbar.")}>
+                        ↩ {tt("korrigiert")}</span>}
+                  </div>
+                  {(c.korrekturen || []).map((k, i) => (
+                    <div key={i} className="hint">
+                      ↩ {tagLbl(k.amAlt)} → {tagLbl(k.amNeu)} — {k.grund}
+                      {k.akteur ? " · " + k.akteur : ""}
+                    </div>))}
+                  <CheckinKorrektur c={c} sa={sa} drole={drole} toast={toast} />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

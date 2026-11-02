@@ -1,0 +1,118 @@
+{
+ "tor": "lnAnfrageRepository.erledigen",
+ "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:113)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "key": 7,
+  "grund": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: Leistungsnachweise",
+  "master: verlauf",
+  "lnb: glocke",
+  "statistiker: Leistungsnachweise",
+  "gf: Leistungsnachweise",
+  "lnb: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|lnb|passage|lnAnfrageRepository.erledigen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "key": "23.11-29.11.26|6|box",
+   "grund": "hochgeladen",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lnanfragen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : la réclamation ouverte d'une box (status offen devient erledigt, avec erledigtAm et erledigtGrund) (lnAnfrageRepository.erledigen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|lnb|ohne-g0|lnAnfrageRepository.erledigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|passage|lnAnfrageRepository.erledigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|lnAnfrageRepository.erledigen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|lnAnfrageRepository.erledigen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|recht-entzogen|lnAnfrageRepository.erledigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|rueckweg|lnAnfrageRepository.anfordern#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|lnAnfrageRepository.erledigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

@@ -1,0 +1,27 @@
+{
+ "nr": "K024",
+ "lot": "K017-K024 (territoire phase1-3 · antraege & abwesenheit — decision 9 et decision 15)",
+ "role": "MESUREUR (Sonnet), voie1 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K024",
+ "verdikt": "ANNULE",
+ "motif": "kein Bildschirm — la ligne decrit une VERIFICATION DE NON-REGRESSION (une liste de bancs etrangers nommement citee, plus les cinq bancs qui lisent supabase/migrations) apres des Edit dans le fichier partage App.jsx. C'est une mesure de banc (execution de suites de tests existantes et lecture de leur verdict vert/rouge), jamais un geste d'ecran : aucune cellule, bouton, cloche, export ou ligne de Verlauf ne peut porter la preuve qu'une SUITE DE TESTS EXTERNE reste verte apres un Edit. CONTEXTE (bonus, ne change pas le verdikt) : au cours de la mesure de ce lot (K017-K019), l'ecran KOMMUNIKATION > Anträge — le MEME morceau d'App.jsx que K017-K019 modifient et que K024 protege — a ete navigue, lu et manipule (creation Stammdaten, deux depots bureau, lecture des six groupes) SANS AUCUNE ERREUR CONSOLE (console_erreurs: [] dans le rapport SCHIRM-KONF2-VOIE1.json) : l'app reste saine a l'usage sur ce territoire, ce qui est coherent avec ce que K024 revendique, mais n'est pas une mesure independante des bancs qu'elle cite nommement (n303, n302, n320, n325, n145, agenten-app-boot, etc.), que je n'ai pas rejoues moi-meme (hors mandat d'un mesureur d'ecran, qui ne relance pas la suite vitest — consigne explicite de la mission : « Pas de suite vitest »). ANNULE, jamais VERT.",
+ "akte": [
+  {
+   "akt": "Lecture de la ligne K024 (liste de bancs etrangers nommement cites) ; verification qu'elle decrit exclusivement une execution de suite de tests, jamais un geste d'ecran.",
+   "bildschirm": "(aucun — la non-regression d'une suite de bancs existants ne se lit pas a l'ecran ; la mission d'un mesureur exclut explicitement de rejouer vitest)",
+   "knopf": "n/a",
+   "gelesen": "La ligne cite nommement : n303, n302, n320, n325, n145, agenten-app-boot, agenten-bau-app-ronde6, bau7-monatsschloss, bauD-zusage, S37 (13/13), plus cinq bancs lisant supabase/migrations (n398 inclus) — « tous verts ». Aucune de ces mentions ne designe une surface d'ecran.",
+   "verdikt": "kein Bildschirm"
+  },
+  {
+   "akt": "Contexte (bonus) : au fil de la mesure de K017-K019, le meme morceau d'App.jsx (KOMMUNIKATION > Anträge) a ete largement sollicite a l'ecran ; verification qu'aucune erreur console n'est apparue.",
+   "bildschirm": "KOMMUNIKATION > Anträge, VERWALTUNG > Stammdaten (Administrator) — meme session que K017-K019",
+   "knopf": "— (constat passif sur toute la sonde)",
+   "gelesen": "Rapport SCHIRM-KONF2-VOIE1.json, champ `console_erreurs`: [] pour l'unique sonde jouee — aucune erreur console sur l'ensemble de la navigation, des lectures et des deux depots.",
+   "verdikt": "kein Bildschirm (constat neutre de sante generale, ne prouve pas la ligne K024 elle-meme)"
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k017-024-konf2-voie1.schirm.mjs (constat de contexte) — aucune sonde ne peut mesurer le coeur de la ligne (suite de bancs, hors mandat d'un mesureur d'ecran)",
+ "joue_par": "voie1 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

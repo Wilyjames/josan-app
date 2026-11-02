@@ -1,0 +1,118 @@
+{
+  "joue_le": "2026-09-11T09:05:40.890Z",
+  "rapport": "VT2609-RZ-chefin.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --filtre rz-gf-vorschuss",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-gf-vorschuss",
+      "origine": "VT2609 · famille gf-vorschuss (Drehbuch, profil chefin) — décision genehmigt",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Anträge atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|gf|0 · Vorschuss de M01 (300 €) genehmigt : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|gf|1 · Vorschuss de M14 (400 €) genehmigt : FAIL — l'écran ne relit pas le statut « genehmigt » pour M14 Stefan Huber · 400,00 €"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_kommunikation_antr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 60
+        },
+        "geste:2026-09-24|gf|0": {
+          "statut": "PASS",
+          "lu": {
+            "gefunden": true,
+            "texte": "💶 Vorschuss — M01 Jonas Weber 300,00 € GENEHMIGT ➜ zuständig: Geschäftsführung / Teamleiter 📅 24.09.26 EINGEREICHT IN PRÜFUNG GENEHMIGT UMGESETZT GRUND (PFLICHT) ↩ Entscheidung zurücknehmen",
+            "statusChip": "GENEHMIGT"
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|gf|1": {
+          "statut": "FAIL",
+          "lu": {
+            "gefunden": true,
+            "texte": "💶 Vorschuss — M14 Stefan Huber 400,00 € BEANTRAGT ➜ zuständig: Geschäftsführung / Teamleiter 📅 24.09.26 EINGEREICHT IN PRÜFUNG GENEHMIGT UMGESETZT NOTIZ (DOKUMENTATION) 👁 In Prüfung nehmen ✓ Genehmigen ✕ Ablehnen",
+            "statusChip": "BEANTRAGT"
+          },
+          "grund": "l'écran ne relit pas le statut « genehmigt » pour M14 Stefan Huber · 400,00 €"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.3,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T10:05:43.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

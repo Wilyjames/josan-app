@@ -1,0 +1,26 @@
+=== verwaltungRepository.mitarbeiterEntfernt  src/modules/verwaltung/repository.js:3441  [verwaltung]  SCHREIBT
+  GOOD ACTOR          gruen  3561  wache: torWache("verwaltung", {
+  WRONG ACTOR         gruen  3561  wache: torWache("verwaltung", {
+  LIVE RIGHT REMOVED  gruen  3561  wache: torWache("verwaltung", {
+  CLOSED MONTH        ohne         Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein
+  MISSING REASON      gruen  1098  if (!clean(grund)) throw new Error("Grund ist Pflicht"); try { const { unterkunftRepositor
+  STALE VERSION/CAS   gruen  1104  await sSet(VERWALTUNG_KEY, {
+  DOUBLE CLICK        gruen  1102  if (betroffen.length) {
+  IDEMPOTENCE         ohne         Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an
+  AUDIT               gruen  1109  await spure({ aktion: "dokument_archiviert", akteur: akteur || null, ref: d.id,
+  NOTIFICATION        ohne         Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar
+  RÜCKWEG             ohne         Dieses Tor IST ein Rückweg
+--- Korpus (was das Kehren sieht) ---
+=== unterkunftRepository.mitarbeiterEntfernt  src/modules/unterkunft/repository.js:828  [unterkunft]  SCHREIBT
+  GOOD ACTOR          gruen   828  async mitarbeiterEntfernt(maId, akteur = null, stichtag = null) {
+  WRONG ACTOR         ohne         Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet
+  LIVE RIGHT REMOVED  ohne         Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)
+  CLOSED MONTH        gruen   838  const betroffeneHaeuser = new Set(offen.map((x) => x.u.id)); for (const { b } of offen) fo
+  MISSING REASON      ohne         Kaskade oder Systemtor: der Grund ist das Ereignis, das sie auslöst (Austritt, Storno, Abgleich) — er steht in dessen eigener Zeile, nicht hier
+  STALE VERSION/CAS   gruen   839  await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
+  DOUBLE CLICK        gruen   835  if (b && b.maId === maId && !b.bis) offen.push({ u, b });
+  IDEMPOTENCE         ohne         Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an
+  AUDIT               gruen   847  await logEreignis({ domaene: "unterkunft", aktion: "belegung_beendet", akteur,
+  NOTIFICATION        gruen   854  await melde({ id: `uk-austritt:${maId}`, an: "dispo:unterkunft",
+  RÜCKWEG             ohne         Dieses Tor IST ein Rückweg
+--- Korpus (was das Kehren sieht) ---

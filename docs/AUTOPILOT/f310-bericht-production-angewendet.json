@@ -1,0 +1,80 @@
+{
+ "welt": "production",
+ "anwenden": true,
+ "zeit": "2026-10-14T19:20:35.791Z",
+ "kv": {
+  "app:stammdaten": {
+   "funktion_310_entfernt": [
+    {
+     "code": "310",
+     "kuerzel": "SAT",
+     "name": "Schaltantragsteller"
+    }
+   ],
+   "mitarbeiter_umgeschrieben": 16,
+   "kombinationen_umbenannt": 0,
+   "version_vorher": 2836,
+   "laenge_vorher": 29030,
+   "laenge_nachher": 28930,
+   "version_nachher": 2837
+  },
+  "state:verwaltung": {
+   "maFunktionen_umgeschrieben": 16,
+   "dokumentTypen_entfernt": [
+    "Prüfungsschein 310 SAT Schaltantragsteller"
+   ],
+   "papierkorb_entfernt": [],
+   "dokumentTypen_umbenannt": [
+    "Prüfungsschein 300 SAS Schaltantragsteller"
+   ],
+   "maDokumente_dieser_typen": [],
+   "version_vorher": 699,
+   "laenge_vorher": 187008,
+   "laenge_nachher": 186770,
+   "version_nachher": 700
+  },
+  "state:notifv2": {
+   "texte_umgeschrieben": 4,
+   "version_vorher": 1333,
+   "laenge_vorher": 92461,
+   "laenge_nachher": 92425,
+   "version_nachher": 1334
+  },
+  "state:lohnsaetze": {
+   "zusatz_310_entfernt": 12,
+   "version_vorher": 922,
+   "laenge_vorher": 3819,
+   "laenge_nachher": 3723,
+   "version_nachher": 923
+  }
+ },
+ "tabelle": {
+  "mitarbeiter": {
+   "zeilen": 16,
+   "namen": [
+    "Annie Begue",
+    "Antoine Kamdem",
+    "Alain Pierre Nguemnang",
+    "Khodr Khodr",
+    "Medard Keitchoum Nyanda",
+    "Mohamed Yusuf",
+    "Rodrigue Marc Wandji Nkami",
+    "Yannick Ngomo Fongang",
+    "Christian Tekoh",
+    "Job Franck Njanwouo",
+    "Nazarius Ndong Njuhu",
+    "Lutrin Keitchoum Nzouabet",
+    "Teddy Noumsi",
+    "Franck Nami",
+    "Yusuf Maslah",
+    "Yves Mendoza"
+   ],
+   "geschrieben": 16
+  },
+  "dokument_typen_310": []
+ },
+ "nachher": {
+  "tabelle_310": 0,
+  "kv_310": 0
+ }
+}

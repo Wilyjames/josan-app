@@ -5,7 +5,25 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // `scripts/v10/tmp` est l'atelier JETABLE des ticks du moteur : un
+  // worker y ecrit des sondes d'un instant, les joue, les efface. Git
+  // l'ignore deja (.gitignore l.36) ; eslint, lui, le lisait — et un
+  // fichier supprime PENDANT le lint rendait la Porte ROUGE en ENOENT
+  // sur un fichier qui n'existe plus (mesure du 28.08, 23h). Du code
+  // qui ne part jamais en production ne garde pas la Porte.
+  // n400 (02.09) : la meme course existait HORS de tmp — un worker a efface
+  // scripts/v10/oeil/_tmp-check-protokoll.mjs pendant que la Porte lintait
+  // (ENOENT, P1 rouge, 19:59 le 29.08). Une sonde jetable se reconnait a son
+  // nom (_tmp-*), ou qu'elle vive : elle ne garde pas la Porte.
+  // 10.09.2026 : docs/AUTOPILOT/local (brouillons, ignoré par git) et les
+  // copies de dépôt (_staging-prod-mirror-*, .codex_*) ne sont pas du code
+  // à tenir — les linter faisait rougir P1 sur 5 000 lignes qui ne partent
+  // jamais en production.
+  // 10.10.2026 : les scripts d'orchestration archivés d'une reprise
+  // (docs/AUTOPILOT/**/workflows) sont des corps de Workflow, à `return` au
+  // premier niveau : ce ne sont pas des modules, ils ne partent jamais.
+  // (une seule ligne : le banc v10.moteur ㊼ lit cette liste telle quelle.)
+  globalIgnores(['dist', 'scripts/v10/tmp', '**/_tmp-*', '**/_tmp-*.mjs', 'docs/AUTOPILOT/local', 'docs/AUTOPILOT/**/workflows', '_staging-prod-mirror-*', '.codex_*', '.claude']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -16,6 +34,10 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+    rules: {
+      // Network and local-storage fallbacks are intentionally silent.
+      'no-empty': ['error', { allowEmptyCatch: true }],
     },
   },
 ])

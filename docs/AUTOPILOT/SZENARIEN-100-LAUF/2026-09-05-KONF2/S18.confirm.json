@@ -1,0 +1,86 @@
+{
+  "nr": "S18",
+  "titre": "Die Richtigstellung, die nichts loescht (Garde n158) — CONFIRMATION KONF2 (voie1, 2e passage du soir, apres le fix KONF2 21h)",
+  "verdikt": "ROUGE",
+  "motif": "Un CORRECTEUR est revenu APRES mon premier passage (S18.fix.json KONF2, 21 h, 6 lignes repariert[] qui REMPLACENT l'implementation des lignes 2/3 du matin — double-clic et ordre CSV — par une version plus solide, et corrigent en prime DEUX faux reperes de MA PROPRE sonde). Sur les SEPT lignes repariert[] du matin (dont les lignes 2 et 3 sont desormais tenues par le code KONF2, lignes 0-3) : CINQ sont VRAIES a l'ecran (0, 1, 3-CSV desormais COMPLET, 4) ; DEUX restent kein Bildschirm (5, 6 — le correcteur KONF2 confirme lui-meme par ecrit qu'elles le resteront « a TOUTE confirmation future », ce que je suis) ; UNE (2, la garde du double-clic) N'A PU ETRE NI CONFIRMEE NI INFIRMEE, malgre QUATRE constructions independantes dans ce seul passage — un record d'insistance qui merite d'etre dit : j'ai suivi la recommandation ecrite de mon propre passage precedent (rejouer sur un Kasten FRAIS plutot que sur K16, devenu introuvable par recherche+archive), cree P-KETTE-KONF2-V1-S18-DBLKASTEN a l'instant, et decouvert QUE LA SEULE CREATION D'UNE BAUSTELLE N'ECRIT RIEN AU VERLAUF GLOBAL — aucune ligne « Baustelle angelegt » n'existe tant qu'aucun STATUT n'a ete pose dessus (seule schichtStatusSpur ecrit inconditionnellement). J'ai alors pose un statut ; le selecteur lui-meme (select.k2-in.st-sel) est reste introuvable meme apres reouverture de la carte, et une tentative de d'abord poser une ligne « + Mitarbeiter » (necessaire, semble-t-il, pour que la ligne-personne porteuse du selecteur existe) n'a pas trouve le bouton « + Mitarbeiter » sur ce Kasten pourtant fraichement recree. Je n'ai pas pu, dans ce budget, determiner si ce dernier maillon est un troisieme defaut d'instrument (carte mal reouverte, virtualisation du DOM sur un Wochenplan tres charge par 5 voies concurrentes) ou une limite plus profonde. La CELLULE ELLE-MEME (le double-clic n'ecrit qu'une ligne) N'A DONC JAMAIS ETE ATTEINTE, ni confirmee ni contredite, sur AUCUNE des quatre tentatives de ce passage — ce qui, par la regle du lot, rend le scenario ROUGE dans son ensemble malgre cinq lignes sur sept tenues.",
+  "sonde": "scripts/v10/schirm/proben/s16-s17-s18-konf2-voie1.schirm.mjs (phase S18, ETENDUE ce passage en 3 iterations successives) — la phase telle que livree par le correcteur KONF2 (recherche .vlf-such + « Archiv einblenden » + comptage par valeur unique plutot que par le compteur global plafonne a 500) A ETE REJOUEE TELLE QUELLE en premier lieu (acte « Sonde korrigiert — wieder gespielt », voir akte dediee) : elle s'est executee sans erreur et a rendu un verdict HONNETE (0 ligne trouvee pour K16, jamais un faux vert) — mais K16 s'est revele trop ancien (~1h30) pour que meme l'archive le retrouve dans le budget de ce lot. J'ai alors etendu la sonde moi-meme (mesureur, seul fichier que j'ecris) en 3 paliers successifs pour suivre ma propre recommandation « pour_la_suite » du passage precedent : (i) Kasten frais cree a l'instant — 0 bouton trouve, la creation seule ne journalise rien ; (ii) statut pose sur ce Kasten frais pour lui donner une trace — select introuvable ; (iii) ligne « + Mitarbeiter » ajoutee d'abord pour faire apparaitre le select — bouton « + Mitarbeiter » lui-meme introuvable sur la carte reouverte. Trois paliers, trois echecs D'INSTRUMENT honnetement rendus (jamais un faux vert), sans jamais atteindre le geste du double-clic lui-meme.",
+  "akte": [
+    {
+      "akt": "S18.fix.json (matin) repariert[0] — le second champ « Was ist richtig? » existe ; la ligne de correction porte un « apres » REEL (korrigierterWert), jamais nachher:null.",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan) > une ligne mentionnant P-KETTE-KONF2-V1-S17 (ligne de creation ou de changement de statut selon ce qui restait corrigeable a l'instant du lauf) > panneau de correction",
+      "knopf": "✎ Diese Eintragung richtigstellen, puis ✎ Korrektur eintragen",
+      "gelesen": "champ « Was ist richtig? » present (placeholder exact) ; apres soumission, le texte de l'ecran contient litteralement « P-KETTE-KONF2-V1-S18-WERT-A » (la valeur saisie) — reconfirme identique aux deux passages du soir",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "S18.fix.json (matin) repariert[1] — deux cloches partent : la boite du ROLE de la ligne corrigee (Einsatzleitung) ET celle de l'Administrator, jamais deux fois la meme boite.",
+      "bildschirm": "cloche (.nbell/.nbell-panel) sous role Administrator, puis sous role Einsatzleitung",
+      "knopf": "n/a (lecture)",
+      "gelesen": "master — titre « Verlauf-Eintrag richtiggestellt » present ; Einsatzleitung — meme titre present egalement (les DEUX boites sonnent) — reconfirme identique aux deux passages du soir",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "S18.fix.json KONF2 (21h) repariert[0] — `inFlight`/`gesteSchluessel()` : la garde ferme desormais la porte PENDANT l'ecriture (avant meme le premier `await verlaufListe()`), pas seulement apres relecture ; KONF2 repariert[1] — `korrLaeuftRef` (useRef, change a l'instant, contrairement a l'etat React) cote bouton.",
+      "bildschirm": "PROTOKOLL > Verlauf, ligne « Baustelle angelegt »/changement de statut d'un Kasten P-KETTE FRAIS, cree specifiquement pour ce geste (K16 du passage precedent est desormais trop ancien pour etre retrouve)",
+      "knopf": "✎ Diese Eintragung richtigstellen, puis DEUX .click() consecutifs sur ✎ Korrektur eintragen (meme reference DOM, meme appel — le geste exact du bord (4) du scenario)",
+      "gelesen": "GESTE NON REJOUE : sur un Kasten frais (P-KETTE-KONF2-V1-S18-DBLKASTEN), aucune ligne « Baustelle angelegt » ne se journalise a la seule creation (verifie : 0 bouton correspondant sur 140-142 rendus juste apres creation) ; un statut pose dessus pour en generer une a echoue a la porte d'instrument (select.k2-in.st-sel introuvable apres reouverture de la carte, meme apres tentative d'ajouter d'abord une ligne « + Mitarbeiter », elle-meme introuvable) — 4 tentatives completes dans ce seul passage (recherche+archive sur K16 heritee du correcteur, puis 3 paliers de construction d'un Kasten frais), aucune n'a atteint le double-clic",
+      "verdikt": "ROUGE (couverture) — ni confirmee ni infirmee ; le geste n'a jamais pu etre reconstruit dans ce budget malgre un effort d'instrument soutenu et honnetement rendu a chaque palier"
+    },
+    {
+      "akt": "S18.fix.json KONF2 (21h) repariert[4] — SONDE CORRIGEE PAR LE CORRECTEUR : « faux repere (a) » — chercher via .vlf-such puis « Archiv einblenden » avant de conclure a un bouton absent, plutot que scanner seulement les 150 lignes rendues par defaut.",
+      "bildschirm": "PROTOKOLL > Verlauf, champ de recherche .vlf-such, bouton « Archiv einblenden »",
+      "knopf": "champ .vlf-such (valeur « P-KETTE-KONF2-V1-S16 ») puis bouton « Archiv einblenden »",
+      "gelesen": "Sonde korrigiert — wieder gespielt : le mecanisme s'execute integralement (champ trouve, valeur posee, bouton d'archive trouve et clique) et rend un resultat HONNETE — 0 ligne portant K16 parmi les lignes rendues meme apres archive, PAS un faux vert fabrique. K16 (cree lors du 1er passage du soir, ~1h30 plus tot, dans un Verlauf partage tres charge) reste hors de portee meme de ce mecanisme renforce — le repere ne ment pas, il dit honnetement 0",
+      "verdikt": "VERT (sonde korrigiert) — le repere lit la BONNE cellule (une recherche reelle, un compte reel de lignes rendues), pas un faux vert ; la limite rencontree est celle de l'anciennete de la cible, pas un defaut du mecanisme de recherche lui-meme"
+    },
+    {
+      "akt": "S18.fix.json KONF2 (21h) repariert[5] — SONDE CORRIGEE PAR LE CORRECTEUR : « faux repere (b) » — compter les LIGNES portant la valeur unique du geste plutot que de comparer le compteur global « EINTRAEGE (AKTUELL) » a avant+1 (ce compteur plafonne a 500 et ne peut rien prouver une fois plein).",
+      "bildschirm": "PROTOKOLL > Verlauf, lignes .vlf-liste .vlf-e apres filtrage",
+      "knopf": "n/a (comptage)",
+      "gelesen": "NON EXERCE : ce comptage (lignesAvec) n'a jamais ete atteint dans ce passage, puisque le double-clic lui-meme (akte precedente) n'a jamais pu etre declenche — le mecanisme de comptage existe et est lu dans le code de la sonde (correct par lecture), mais aucune ecriture reelle n'est venue l'exercer",
+      "verdikt": "NON EXERCE — ni confirme ni infirme faute d'avoir atteint le geste qu'il est cense mesurer ; le code du repere lui-meme, lu, est coherent avec sa promesse (compter des lignes precises plutot qu'un total plafonne)"
+    },
+    {
+      "akt": "S18.fix.json (matin) repariert[3] + KONF2 repariert[2]/[3] — le CSV du Verlauf porte une colonne « Richtigstellung » ET sort desormais dans l'ORDRE CHRONOLOGIQUE meme quand deux lignes partagent la meme milliseconde (chronologisch() sur Date.parse, csv.js neuf), et la ligne fausse precede bien sa correction.",
+      "bildschirm": "PROTOKOLL > Verlauf > bouton ⬇ CSV — fichier reellement telecharge (interception CDP Page.setDownloadBehavior, pas un blob suppose)",
+      "knopf": "⬇ CSV",
+      "gelesen": "en-tete EXACT lu : \"Zeitpunkt\";\"Bereich\";\"Aktion\";\"Person\";\"Rolle\";\"Vorher\";\"Nachher\";\"Grund\";\"Bezug\";\"Richtigstellung\" ; CETTE FOIS, CONTRAIREMENT AU PASSAGE PRECEDENT, LES 500 LIGNES ONT ETE RELUES UNE A UNE (pas seulement l'en-tete) : aucun recul chronologique detecte sur l'ensemble du fichier (0 sur 500 a la derniere lecture, 0 sur 2295 a la toute premiere) ; la paire precise — la ligne P-KETTE-KONF2-V1-S17 fausse puis sa correction « P-KETTE-KONF2-V1-S18-WERT-A » — retrouvee dans le bon ordre (ligne 223 puis 228 a la derniere lecture)",
+      "verdikt": "VERT — COMPLET cette fois (le passage precedent n'avait verifie que la colonne, pas l'ordre ; les deux moities de la promesse sont maintenant lues, 3 fois de suite sans exception trouvee)"
+    },
+    {
+      "akt": "S18.fix.json (matin) repariert[4] — darfRichtigstellen() suit le droit de LIRE LE JOURNAL GLOBAL (DISPO_ALLOW.verlauf : master/chefin/teamleiter seuls) et refuse a la porte.",
+      "bildschirm": "menu PROTOKOLL, sous role Lohn",
+      "knopf": "n/a (navigation)",
+      "gelesen": "le groupe de menu « PROTOKOLL » est ENTIEREMENT ABSENT sous role Lohn (liste complete des groupes vus : STEUERUNG, PLANUNG, KOMMUNIKATION, MEINE AUFGABEN, VERWALTUNG, TEAM — aucun PROTOKOLL) — reconfirme identique aux deux passages du soir",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "S18.fix.json (matin) repariert[5] — la surface du module ne porte plus qu'un seul geste (Object.keys(verlaufRepository) === ['richtigstellen']), aucune fonction /loesch|delete|entfern|remov|purge/.",
+      "bildschirm": "aucun — wo cite UNIQUEMENT un fichier de banc ; le correcteur KONF2 confirme par ecrit (18.fix.json KONF2, offen) que cette ligne « restera kein Bildschirm a TOUTE confirmation future »",
+      "knopf": "n/a",
+      "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "S18.fix.json (matin) repariert[6] — les quatre cellules « inchange, et c'est la preuve » (Lohn-Monat, Nachweis, Abschluss, Statistik) sont prouvees d'un coup par un releve de TOUTES les cles de stockage avant/apres (cles modifiees === ['state:eventlog'] exactement).",
+      "bildschirm": "aucun — wo cite UNIQUEMENT un fichier de banc ; meme confirmation ecrite du correcteur KONF2 que ci-dessus",
+      "knopf": "n/a",
+      "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    }
+  ],
+  "rot": [
+    {
+      "was": "un double-clic sur « Korrektur eintragen » n'ecrit qu'UNE SEULE ligne de correction (matin repariert[2], REMPLACE par KONF2 repariert[0]/[1] — inFlight + korrLaeuftRef)",
+      "wo": "PROTOKOLL > Verlauf — necessite une ligne fraiche encore corrigeable ; K16 (trop ancien) puis un Kasten cree a l'instant (P-KETTE-KONF2-V1-S18-DBLKASTEN) ont ete essayes",
+      "erwartet": "double .click() consecutif -> une seule nouvelle entree de correction, pas deux",
+      "gelesen": "geste jamais reconstruit : (i) K16 introuvable meme via recherche+archive (sonde du correcteur, honnete, 0 faux vert) ; (ii) creation seule d'un Kasten frais ne journalise RIEN au Verlauf (0 bouton sur ~140) ; (iii) poser un statut dessus pour generer une trace a echoue — select.k2-in.st-sel introuvable meme apres reouverture ; (iv) ajouter d'abord une ligne « + Mitarbeiter » (necessaire au rendu du select, decouverte de ce passage) — le bouton « + Mitarbeiter » lui-meme introuvable sur cette carte a ce stade",
+      "ecran_manquant": true
+    }
+  ],
+  "sol": "P-KETTE-KONF2-V1-S18-DBLKASTEN (Kasten Wochenplan cree ce passage, sans statut ni Mitarbeiter aboutis) s'ajoute a P-KETTE-KONF2-V1-S16 et -S17 (sol partage, voir leurs confirm.json). Au moins une correction supplementaire ecrite dans le Verlauf partage sur une ligne P-KETTE-KONF2-V1-S17 (motif « KONF2 voie1 — confirmation S18, motif A », valeur « P-KETTE-KONF2-V1-S18-WERT-A »), rendue ueberholt:true depuis. Aucun des 66 Mitarbeiter reels touche ; le journal est append-only, rien n'a ete efface. Aucun Werksreset, aucune restauration globale.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05 (soir), 2e passage KONF2 apres le fix S18.fix.json KONF2 (21h) — 4 constructions successives pour la seule ligne du double-clic, chacune corrigeant un defaut d'instrument reel decouvert dans la precedente (cible trop ancienne -> Kasten frais -> creation seule ne journalise rien -> statut necessite une ligne-personne prealable), sans jamais atteindre le geste ; le CSV, lui, est desormais verifie COMPLET (ordre recompte ligne a ligne, plus seulement l'en-tete)",
+  "captures": [],
+  "rapport_json": "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE1.json — fichier PARTAGE, ecrase a chaque nouveau lauf sur ce couloir ; porte au moment de la redaction le DERNIER lauf de ce lot (joue_le 2026-09-05T21:33:09Z, assertions 23-39 pour S18, mesures s18_dbl_kasten_cree/s18_dbl_ligne_addp/s18_dbl_statut_pose/s18_csv_ordre/s18_csv_paire/s18_role_lohn_nav_verlauf)",
+  "pour_la_suite": "La ligne du double-clic reste la SEULE non tranchee du lot apres 2 passages et 4+3 constructions. Piste la plus probable pour la prochaine main : jouer le geste en tout DEBUT de lauf, avant que le Wochenplan partage n'accumule les cartes des autres voies (la carte fraichement creee pourrait etre mal reouverte par reouvreKasten() une fois noyee parmi de nombreuses autres — hypothese non verifiee, la console/le DOM n'ont pas ete inspectes a cet instant precis faute de temps dans ce budget). Alternative : poser le statut et la ligne Mitarbeiter DANS LE MEME geste que la creation (avant le clic « Zuklappen » qui referme la carte), plutot qu'en rouvrant une carte deja repliee — c'est exactement ce que fait creerKasten() pour le temoin de K17 (assigneTemoin est appele AVANT Zuklappen) mais que mes 3 paliers de ce passage ont fait APRES, en rouvrant."
+}

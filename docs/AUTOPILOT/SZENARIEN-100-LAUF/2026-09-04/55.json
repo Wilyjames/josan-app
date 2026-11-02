@@ -1,0 +1,26 @@
+{
+  "nr": "S55",
+  "titre": "Die Glocke des Namenlosen",
+  "verdikt": "SANS_MESURE",
+  "motif": "Meme sol Auteur 3 absent : aucune occupation P-MA-NOWAK sans compte n'a ete semee (aucune trace de « Nowak » dans Stammdaten), donc le cycle complet de la cloche uk-belegt-namenlos (naissance, survie a la casse/aux espaces via gleicherName, survie a la fin de sejour, retrait au retrait de l'occupation, cascade a la suppression de la maison, disparition sans reconnexion) n'est pas rejouable a ce passage. Point important pour le correcteur/le decideur : cette logique n'est PAS a l'etat de vide — elle vit deja en UNIT et y est PROUVEE (src/modules/unterkunft/repository.js:638-657 poste/retire la cloche par gleicherName ; src/modules/unterkunft/__tests__/n316-die-glocke-blieb-nach-der-miete-und-nach-dem-vertrag.test.js, n318-die-glocke-ohne-haus-hatte-keine-tuer.test.js et n319-ein-zusaetzliches-leerzeichen-loeschte-den-mann.test.js couvrent respectivement la survie apres bis/apres contrat, la cascade a la suppression de la maison, et l'insensibilite a la casse/aux espaces). Ce qui manque a CE passage est le geste a l'ECRAN (creer l'occupation namenlos, la voir sonner, la voir mourir), pas la regle elle-meme. RECON POSITIVE (15/15 assertions) : Stammdaten, Unterkunft > Baustellen (UnterkunftZuordnungen), Mein Konto (Mitarbeiter, telephone), cockpit Einsatzleitung (une icone de cloche est detectee a l'ecran par heuristique DOM), Verlauf, Kostenmodell — tous atteints, aucun ecran/bouton manquant releve.",
+  "sonde": "scripts/v10/schirm/proben/s55-glocke-namenlosen-voie1.schirm.mjs (recon, lecture seule, aucune ecriture)",
+  "akte": [
+    { "akt": "Administrator navigue VERWALTUNG > Stammdaten (verifie P-MA-NOWAK)", "bildschirm": "Stammdaten", "knopf": "n/a (lecture)", "gelesen": "aucune trace de « Nowak »", "verdikt": "ecran atteint, sol absent" },
+    { "akt": "role bascule sur Unterkunft, navigue UNTERKUNFT & FAHRTEN > Unterkunft, onglet Baustellen", "bildschirm": "UnterkunftZuordnungen", "knopf": "onglet 🏗 Baustellen", "gelesen": "onglet cliquable, ecran rendu, aucune occupation namenlos visible (sol absent)", "verdikt": "ecran atteint" },
+    { "akt": "role bascule sur Verwaltung, navigue VERWALTUNG > Stammdaten", "bildschirm": "Stammdaten", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "role bascule sur Mitarbeiter (telephone), navigue TEAM > Mein Konto", "bildschirm": "Mein Konto", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "role bascule sur Einsatzleitung, mesure la presence d'une icone/aria de cloche a l'ecran", "bildschirm": "cockpit Einsatzleitung", "knopf": "icone cloche (heuristique DOM : classe bell/glock ou 🔔)", "gelesen": "une cloche est detectee a l'ecran", "verdikt": "ok, a reverifier au clic avec un sol reel" },
+    { "akt": "retour role Administrator, navigue PROTOKOLL > Verlauf et STATISTIK > Kostenmodell", "bildschirm": "Verlauf / Kostenmodell", "knopf": "n/a (lecture)", "gelesen": "navigation reussie sur les deux", "verdikt": "ecran atteint" }
+  ],
+  "rot": [
+    {
+      "was": "Sol prealable propre a S55 (2 maisons P-UK-*, 3 occupations dont 2 sans compte, 1 compte P-MA-NOWAK)",
+      "wo": "UnterkunftZuordnungen, Stammdaten, cloches unterkunft/verwaltung/Dispo",
+      "erwartet": "occupation namenlos creee, cloche uk-belegt-namenlos nee et visible aux trois destinataires",
+      "gelesen": "base d'exploitation vide de tout semis S55 — logique deja prouvee en UNIT (n316/n318/n319), non rejouee a l'ecran a ce passage",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule). Rien a rendre.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05 nuit"
+}

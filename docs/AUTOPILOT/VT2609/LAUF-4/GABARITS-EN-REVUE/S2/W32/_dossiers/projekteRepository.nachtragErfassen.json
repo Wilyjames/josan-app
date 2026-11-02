@@ -1,0 +1,304 @@
+{
+ "tor": "projekteRepository.nachtragErfassen",
+ "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:440)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "projektId": 6,
+  "ref": 6,
+  "typ": 6,
+  "betreff": 6,
+  "menge": 6,
+  "einheit": 6,
+  "betrag": 6,
+  "begruendung": 6,
+  "dateien": 6,
+  "akteur": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "projektmanager: projekte",
+  "master: verlauf",
+  "projektmanager: glocke",
+  "qm: projekte",
+  "gf: projekte"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle",
+  "akteur": {
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager"
+  },
+  "eingabe": {
+   "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+   "ref": null,
+   "typ": "frei",
+   "betreff": "Stunden über Soll + zusätzliches Fahrzeug",
+   "menge": 1,
+   "einheit": "Fahrzeug",
+   "betrag": 2600,
+   "begruendung": "LAUF 4, essai : Mehrstunden und Zusatzfahrzeug auf VT2609-B03",
+   "dateien": [],
+   "akteur": "Ruben Alt",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:nachtraege"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Ruben Alt : un Nachtrag (avenant) au statut « erfasst » dans state:nachtraege, numéroté N-nnn par projet, saisi depuis un candidat de la machine ou librement (projekteRepository.nachtragErfassen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragErfassen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "ref",
+    "typ",
+    "betreff",
+    "menge",
+    "einheit",
+    "betrag",
+    "begruendung",
+    "dateien",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "ref",
+    "typ",
+    "betreff",
+    "menge",
+    "einheit",
+    "betrag",
+    "begruendung",
+    "dateien",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragErfassen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "ref",
+    "typ",
+    "betreff",
+    "menge",
+    "einheit",
+    "betrag",
+    "begruendung",
+    "dateien",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|projekteRepository.nachtragErfassen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "ref",
+    "typ",
+    "betreff",
+    "menge",
+    "einheit",
+    "betrag",
+    "begruendung",
+    "dateien",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragErfassen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "ref",
+    "typ",
+    "betreff",
+    "menge",
+    "einheit",
+    "betrag",
+    "begruendung",
+    "dateien",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.nachtragErfassen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "ref",
+    "typ",
+    "betreff",
+    "menge",
+    "einheit",
+    "betrag",
+    "begruendung",
+    "dateien",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|projektmanager|funktion|pm-nachtrag-candidat#v3",
+   "rezept": {
+    "familie": "be/projektmanager-1.mjs",
+    "anker": [
+     "pm-nachtrag-candidat"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Nachträge › « Als Nachtrag erfassen » (le candidat détecté par la machine)"
+   }
+  },
+  {
+   "id": "2026-11-26|teamleiter|funktion|teamleiter-nachtrag-einreichen#v3",
+   "rezept": {
+    "familie": "be/teamleiter-3.mjs",
+    "anker": [
+     "teamleiter-nachtrag-einreichen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Projekte › Nachtrag erfassen & einreichen (sans décider)"
+   }
+  },
+  {
+   "id": "2026-12-06|projektmanager|nachtrag-erfassen|B03#v3",
+   "rezept": {
+    "anker": [
+     "pm-nachtrag-circuit",
+     "chefin-nachtrag"
+    ],
+    "schirm": "projekte",
+    "schritte": [
+     {
+      "klick": ".pj-abstand .btn-ghost.sm",
+      "nav": true
+     },
+     {
+      "fuelle": ".fgrid label:nth-child(1) .inp",
+      "wert": "$eingabe.art"
+     },
+     {
+      "fuelle": "input.inp.w-betrag",
+      "wert": "$eingabe.betrag"
+     },
+     {
+      "fuelle": ".fgrid label:nth-child(5) .inp",
+      "wert": "$eingabe.art"
+     },
+     {
+      "klick": ".fgrid .fakt .btn-dark"
+     }
+    ]
+   },
+   "eingabe": {
+    "baustelle": "B03",
+    "art": "Stunden über Soll + zusätzliches Fahrzeug",
+    "betrag": 2600,
+    "status": "eingereicht"
+   }
+  },
+  {
+   "id": "2026-12-06|projektmanager|nachtrag-erfassen|B04#v3",
+   "rezept": {
+    "anker": [
+     "pm-nachtrag-circuit",
+     "chefin-nachtrag"
+    ],
+    "schirm": "projekte",
+    "schritte": [
+     {
+      "klick": ".pj-abstand .btn-ghost.sm",
+      "nav": true
+     },
+     {
+      "fuelle": ".fgrid label:nth-child(1) .inp",
+      "wert": "$eingabe.art"
+     },
+     {
+      "fuelle": ".fgrid label:nth-child(5) .inp",
+      "wert": "$eingabe.art"
+     },
+     {
+      "klick": ".fgrid .fakt .btn-dark"
+     }
+    ]
+   },
+   "eingabe": {
+    "baustelle": "B04",
+    "art": "Material über geplant",
+    "status": "eingereicht"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "teamleiter",
+   "funktion": "Projekte › Nachtrag erfassen & einreichen (sans décider)",
+   "input": "Écran projekte › fiche du projet › « Erfassen » (candidat détecté automatiquement ou saisie libre) → nachtragErfassen({...}) (repository.js:137-155).…",
+   "anker": "teamleiter-nachtrag-einreichen",
+   "szenario": "BE|teamleiter|teamleiter-nachtrag-einreichen"
+  },
+  {
+   "profil": "projektmanager",
+   "funktion": "Nachträge › « Als Nachtrag erfassen » (le candidat détecté par la machine)",
+   "input": "Écran → carte candidat, bouton ⚖ Als Nachtrag erfassen (ProjekteBereich.jsx:922). Calcul source : nachtragKandidaten({projekt, ist, katalogKunde, vor…",
+   "anker": "pm-nachtrag-candidat",
+   "szenario": "BE|projektmanager|pm-nachtrag-candidat"
+  },
+  {
+   "profil": "projektmanager",
+   "funktion": "Nachträge › Faire avancer le circuit (Prüfung → Eingereicht)",
+   "input": "Écran → boutons de transition, libellés AKTION_LABEL (ProjekteBereich.jsx:42) : « zur Prüfung geben », « einreichen ». Porte projekteRepository.nacht…",
+   "anker": "pm-nachtrag-circuit",
+   "szenario": "BE|projektmanager|pm-nachtrag-circuit"
+  }
+ ]
+}

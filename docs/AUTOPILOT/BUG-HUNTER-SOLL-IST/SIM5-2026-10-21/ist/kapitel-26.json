@@ -1,0 +1,617 @@
+{
+  "schema": "sim5-kapitel-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 26,
+  "chapitre_title": "La paie reprend les heures et les absences",
+  "ligne": "Lohn (TRAIN LOHN), 30/30 instances au drapeau calendrier",
+  "mesure_le": "2026-10-22T05:58:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resume": "Les 30 instances (S126-S131 x M01-M05), toutes sous p-rolle-lohn, portent le drapeau calendrier (PLAN-DE-JEU.json#drapeau_calendrier=true) : elles traitent la semaine de paie FIN (02-06.11.2026), future au 22.10.2026. BLOCKED_CALENDAR nomme pour chacune, individuellement, sans horloge truquee (CONSIGNES-SIM5.md §6 — ni page.clock ni Date falsifiee, qui casserait aussi supabase-js). Le Grundlohn par-Mitarbeiter necessaire a ces calculs est deja seme et verifie (ist/kapitel-02.json#S008) ; seul le passage reel du calendrier manque. Decision de Wilfrid (21.10 soir, rappelee en §0 bis de CONSIGNES-SIM5.md) : un ecart de paie se compare au Soll recalcule (SOLL-RECALCUL.json) et n est jamais arrondi — s applique des que ces instances deviennent jouables.",
+  "instances": [
+    {
+      "id": "S126-M01",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S126.P01",
+        "S126.P02",
+        "S126.P03",
+        "S126.N01",
+        "S126.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Traite la semaine de paie FIN (02-06.11.2026), future au 21.10 : BLOCKED_CALENDAR tant que cette semaine n'est pas passee (ou mesure separee en ENGINE/PGLITE, qui ne ferme pas l'ecran).",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S126-M02",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S126.P01",
+        "S126.P02",
+        "S126.P03",
+        "S126.N01",
+        "S126.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Traite la semaine de paie FIN (02-06.11.2026), future au 21.10 : BLOCKED_CALENDAR tant que cette semaine n'est pas passee (ou mesure separee en ENGINE/PGLITE, qui ne ferme pas l'ecran).",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S126-M03",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S126.P01",
+        "S126.P02",
+        "S126.P03",
+        "S126.N01",
+        "S126.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Traite la semaine de paie FIN (02-06.11.2026), future au 21.10 : BLOCKED_CALENDAR tant que cette semaine n'est pas passee (ou mesure separee en ENGINE/PGLITE, qui ne ferme pas l'ecran).",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S126-M04",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S126.P01",
+        "S126.P02",
+        "S126.P03",
+        "S126.N01",
+        "S126.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Traite la semaine de paie FIN (02-06.11.2026), future au 21.10 : BLOCKED_CALENDAR tant que cette semaine n'est pas passee (ou mesure separee en ENGINE/PGLITE, qui ne ferme pas l'ecran).",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S126-M05",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S126.P01",
+        "S126.P02",
+        "S126.P03",
+        "S126.N01",
+        "S126.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Traite la semaine de paie FIN (02-06.11.2026), future au 21.10 : BLOCKED_CALENDAR tant que cette semaine n'est pas passee (ou mesure separee en ENGINE/PGLITE, qui ne ferme pas l'ecran).",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S127-M01",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S127.P01",
+        "S127.P02",
+        "S127.P03",
+        "S127.N01",
+        "S127.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S127-M02",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S127.P01",
+        "S127.P02",
+        "S127.P03",
+        "S127.N01",
+        "S127.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S127-M03",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S127.P01",
+        "S127.P02",
+        "S127.P03",
+        "S127.N01",
+        "S127.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S127-M04",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S127.P01",
+        "S127.P02",
+        "S127.P03",
+        "S127.N01",
+        "S127.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S127-M05",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S127.P01",
+        "S127.P02",
+        "S127.P03",
+        "S127.N01",
+        "S127.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S128-M01",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S128.P01",
+        "S128.P02",
+        "S128.P03",
+        "S128.N01",
+        "S128.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S128-M02",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S128.P01",
+        "S128.P02",
+        "S128.P03",
+        "S128.N01",
+        "S128.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S128-M03",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S128.P01",
+        "S128.P02",
+        "S128.P03",
+        "S128.N01",
+        "S128.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S128-M04",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S128.P01",
+        "S128.P02",
+        "S128.P03",
+        "S128.N01",
+        "S128.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S128-M05",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S128.P01",
+        "S128.P02",
+        "S128.P03",
+        "S128.N01",
+        "S128.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S129-M01",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S129.P01",
+        "S129.P02",
+        "S129.P03",
+        "S129.N01",
+        "S129.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S129-M02",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S129.P01",
+        "S129.P02",
+        "S129.P03",
+        "S129.N01",
+        "S129.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S129-M03",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S129.P01",
+        "S129.P02",
+        "S129.P03",
+        "S129.N01",
+        "S129.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S129-M04",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S129.P01",
+        "S129.P02",
+        "S129.P03",
+        "S129.N01",
+        "S129.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S129-M05",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S129.P01",
+        "S129.P02",
+        "S129.P03",
+        "S129.N01",
+        "S129.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S130-M01",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S130.P01",
+        "S130.P02",
+        "S130.P03",
+        "S130.N01",
+        "S130.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126 ; l'export d'un mois de paie suppose la semaine FIN cloturable.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S130-M02",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S130.P01",
+        "S130.P02",
+        "S130.P03",
+        "S130.N01",
+        "S130.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126 ; l'export d'un mois de paie suppose la semaine FIN cloturable.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S130-M03",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S130.P01",
+        "S130.P02",
+        "S130.P03",
+        "S130.N01",
+        "S130.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126 ; l'export d'un mois de paie suppose la semaine FIN cloturable.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S130-M04",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S130.P01",
+        "S130.P02",
+        "S130.P03",
+        "S130.N01",
+        "S130.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126 ; l'export d'un mois de paie suppose la semaine FIN cloturable.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S130-M05",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S130.P01",
+        "S130.P02",
+        "S130.P03",
+        "S130.N01",
+        "S130.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Meme semaine FIN que S126 ; l'export d'un mois de paie suppose la semaine FIN cloturable.",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S131-M01",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S131.P01",
+        "S131.P02",
+        "S131.P03",
+        "S131.N01"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend du bulletin de la semaine FIN (S126-130).",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S131-M02",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S131.P01",
+        "S131.P02",
+        "S131.P03",
+        "S131.N01"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend du bulletin de la semaine FIN (S126-130).",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S131-M03",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S131.P01",
+        "S131.P02",
+        "S131.P03",
+        "S131.N01"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend du bulletin de la semaine FIN (S126-130).",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S131-M04",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S131.P01",
+        "S131.P02",
+        "S131.P03",
+        "S131.N01"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend du bulletin de la semaine FIN (S126-130).",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    },
+    {
+      "id": "S131-M05",
+      "chapitre": 26,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_CALENDAR",
+      "required_assertion_ids": [
+        "S131.P01",
+        "S131.P02",
+        "S131.P03",
+        "S131.N01"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend du bulletin de la semaine FIN (S126-130).",
+        "ferme_quand": "le calendrier reel atteint la semaine du 02 au 06.11.2026 ; cette instance se rejoue alors sous p-rolle-lohn, comparee a docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL.json (ecart de paie jamais arrondi)"
+      }
+    }
+  ],
+  "compteurs": {
+    "instances": 30,
+    "PASS": 0,
+    "FAILED": 0,
+    "BLOCKED_ENV": 0,
+    "NOT_RUN": 0,
+    "BLOCKED_CALENDAR": 30,
+    "SOLL_TO_DECIDE": 0
+  }
+}

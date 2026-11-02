@@ -1,0 +1,87 @@
+{
+  "nr": "S98",
+  "rolle": "korrektor",
+  "datum": "2026-09-05",
+  "repariert": [
+    {
+      "was": "Le conflit de lit ne quittait jamais le repository : `belegen` rendait le sejour sans un mot du chevauchement. La phrase existait (Verlauf + cloche `dispo:unterkunft` depuis la decision C1 du 04.09) mais celui qui APPUIE sur le bouton n'en lisait rien.",
+      "wo": "src/modules/unterkunft/repository.js — belegen() rend desormais { ...b, bettKonflikte, bettWarnung } ; belegungAendern() de meme (le ✎ ne contourne pas le controle)",
+      "beweis": "agenten-szenario-s98-dasselbe-bett-sagt-sich.test.js ② : zweiter.bettKonflikte[0].wer === 'P-KETTE-S98-MARLENE', bettWarnung contient 'B1 belegt' ; et le magasin ne porte NI bettWarnung NI bettKonflikte (fait de lecture, pas champ du sejour)"
+    },
+    {
+      "was": "La commande `unterkunftZuordnen` n'annoncait que deux effets (kosten, kapazitaet). L'ecran ne pouvait dire que ce que la commande annonce — d'ou le meme toast pour deux gestes opposes.",
+      "wo": "src/lib/befehle.metier.js ⑥ unterkunftZuordnen — auswirkungen: (ctx, ergebnis) => [..., { was: 'bett_doppelt', text, konflikte, bett }]",
+      "beweis": "banc ③ : auswirkungen porte 'bett_doppelt' avec bett='B1' et 1 konflikt nomme, kosten et kapazitaet intacts ; ③b : B2 libre n'annonce rien (le bruit tuerait l'alerte)"
+    },
+    {
+      "was": "Le toast du geste : « Belegt ✓ · … » mot pour mot identique aux deux gestes. Il devient distinct (type 'warn') et NOMME le lit, les nuits et qui dort deja la — regle 15 tenue, le sejour reste ecrit.",
+      "wo": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx — belegen() lit l'effet 'bett_doppelt' ; periodeSetzen() lit nb.bettWarnung",
+      "beweis": "banc ④ : bettKonfliktSatz('B1', [{wer, von, bis}]) contient B1, 2026-09-14, 2026-09-18 et le nom ; vide sans conflit et sur null"
+    },
+    {
+      "was": "Le toast dure 2,6 s, le conflit dure cinq nuits. Le lit etait ECRIT (champ `bett` depuis le 04.09) et rendu NULLE PART : la table des occupations n'avait pas de colonne Bett. Apres F5 la carte ne montrait plus aucune trace du double.",
+      "wo": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx — nouvelle colonne 🛏 Bett dans la table des Belegungen, puce rouge « 🛏 B1 · ⚠ 1 doppelt » (title = la phrase complete) quand bettKonflikte(u, b, {ausser: b.id}) n'est pas vide, data-testid='uk-bett-<id>'",
+      "beweis": "meme autorite que le repository (bettKonflikte de logic.js) ; eslint propre, 587 tests unterkunft + architektur.befehle verts"
+    },
+    {
+      "was": "La phrase du conflit n'existait qu'en allemand (bettWarnungText : « B1 belegt 2026-09-14–2026-09-18 · Marlene »). Signature d'echec nommee par S98 : « le motif affiche en allemand sur un ecran francais ».",
+      "wo": "src/modules/unterkunft/logic.js — bettKonfliktSatz(bett, konflikte) a cote de bettWarnungText : la phrase de l'ECRAN, recomposee des donnees brutes, un seul mot passe par tt()",
+      "beweis": "banc ④ : bettKonfliktSatz(...) !== bettWarnungText(...) — la trace reste en allemand (elle ne se traduit pas), l'ecran parle la langue du lecteur"
+    }
+  ],
+  "faux_rouges": [
+    {
+      "was": "« Speicher/concurrence — le second geste sur B1 ne doit pas passer », attendu « refus explicite »",
+      "urteil": "FAUX ROUGE de l'ATTENDU, pas de la sonde. Le scenario S98 contredit une doctrine ecrite et datee.",
+      "doktrin": "src/modules/unterkunft/logic.js l.31-49 (04.09.2026, ronde ABC, decision C1 de Wilfrid) : « LA REGLE 15 TIENT (alerte, jamais blocage), et Wilfrid l'a confirmee : un lit deja pris n'est PAS un refus. Le chantier tourne la nuit, un homme arrive a 23 h, et une porte qui dit non a 23 h n'aide personne — elle fait saisir le sejour ailleurs, ou pas du tout. Ce qui manquait n'etait pas un verrou : c'etait la PHRASE. » Repete verbatim dans repository.js §belegen.",
+      "gemacht": "Aucun verrou pose. La PHRASE, elle, manquait vraiment a l'ecran : c'est ce qui est repare. Le banc ① grave la doctrine (les deux sejours coexistent, le second ne jette pas) pour qu'un correcteur suivant ne pose pas le verrou par erreur."
+    },
+    {
+      "was": "« Compteur d'occupation de la carte : 0/4 BELEGT persiste apres deux sejours actifs, attendu 2/4 »",
+      "urteil": "FAUX ROUGE — la sonde a lu le bon chiffre au mauvais jour.",
+      "doktrin": "src/modules/unterkunft/logic.js l.101-117, AUDIT G05 : « COMBIEN DE TETES DORMENT ICI CE SOIR : UNE SEULE REPONSE ». `koepfeAm(u, datum)` et `belegungAm(u, datum)` comptent a UNE DATE ; `deckt(b, datum)` exige von <= datum <= bis. La carte appelle heute() — le 05.09.2026 au moment de la mesure.",
+      "gemacht": "Les deux sejours sont du 14 au 18.09 : le 05.09 personne n'y dort, 0/4 est la verite. Aucune correction. La cellule du tableau d'impact se lit le 14.09, pas le 05.09 — un mesureur qui rejoue S98 doit poser des sejours COUVRANT le jour de la mesure, ou lire la colonne 🛏 Bett (nouvelle) qui, elle, montre les sejours futurs et leurs conflits."
+    }
+  ],
+  "offen": [
+    {
+      "was": "Cellule « Unterkunft (cloche) : relance 168 h armee pour B3/B4 seulement, B1/B2 muets »",
+      "wo": "UnterkunftUebersicht",
+      "stand": "non mesuree par la sonde (« non lue, faute de temps »), donc non instruite ici. Le module porte une cloche 168 h (`uk-belegt-namenlos`, Wortlaut 168) mais elle est PAR OCCUPATION SANS COMPTE, pas PAR LIT. Aucun code ne lie une relance a un lit nomme.",
+      "frage_an_wilfrid": "La relance 168 h doit-elle devenir par LIT (donc muette pour un lit vide, comme S98 l'attend) ou rester par OCCUPATION (Wortlaut 168, « la cloche suit l'occupation ») ? Les deux lectures existent noir sur blanc et se contredisent ; je ne tranche pas."
+    },
+    {
+      "was": "Cellules Antraege (1 Schichttausch vivant, 1 doublon refuse, 1 Urlaub), Abwesenheit (26 → 23), Fahrgemeinschaft (4,65 €/pers.), Lohn inchange, PWA (1 entree en file), Notifications (5 cloches), Verlauf (7 lignes)",
+      "wo": "SonstigeAntraegeBereich / AbwesenheitenView / FahrgemeinschaftBereich / LohnBereich / Diagnose / VerlaufView",
+      "stand": "NON LUES par la sonde — les ecrans ont ete atteints, les gestes n'ont pas ete rejoues. Aucun defaut nomme, donc rien a reparer : un correcteur ne repare pas ce que personne n'a mesure.",
+      "frage_an_wilfrid": "Ces sept cellules demandent une remesure S98 complete (double tap sur Envoyer cote mobile, deux Antraege miroirs, equipage P-FG-0912 a 4 personnes). Elles restent OUVERTES."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/unterkunft/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/unterkunft/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+    "C:/Users/wilfr/josan-app/src/lib/befehle.metier.js",
+    "C:/Users/wilfr/josan-app/src/modules/unterkunft/__tests__/agenten-szenario-s98-dasselbe-bett-sagt-sich.test.js"
+  ],
+  "tests_verts": true,
+  "tests": {
+    "kommando": "npx vitest run src/modules/unterkunft src/__tests__/architektur.befehle.test.js --no-file-parallelism",
+    "ergebnis": "43 fichiers, 587 tests verts",
+    "weiter": "npx vitest run src/modules/unterkunft src/lib/__tests__/n252-welcher-tag-ist-heute.test.js src/modules/fahrgemeinschaft --no-file-parallelism → 64 fichiers, 876 tests verts ; src/__tests__/audit.grenzen + audit.problem-schicht + szenario.27b-P15-grenzen → 129 verts",
+    "eslint": "propre sur les 5 fichiers",
+    "fremde_rote": [
+      "src/lib/__tests__/agenten-zeit-anzeige-der-zeit.test.js — 1 rouge (lit le TEXTE SOURCE de DiagnoseView)",
+      "src/lib/__tests__/n136-bezug-nennt-son-sujet.test.js ⑫ — 1 rouge (lit le TEXTE SOURCE de VerlaufView)",
+      "Aucun des deux ne lit un fichier touche ici. Etrangers, non comptes."
+    ]
+  },
+  "i18n_manquant": [
+    { "de": "schon belegt", "fr": "déjà occupé", "en": "already occupied", "tr": "zaten dolu", "pl": "już zajęte", "ro": "deja ocupat" },
+    { "de": "Bett", "fr": "Lit", "en": "Bed", "tr": "Yatak", "pl": "Łóżko", "ro": "Pat" },
+    { "de": "doppelt", "fr": "en double", "en": "double-booked", "tr": "çift", "pl": "podwójnie", "ro": "dublu" },
+    { "de": "belegt", "fr": "occupé", "en": "occupied", "tr": "dolu", "pl": "zajęte", "ro": "ocupat" }
+  ],
+  "css_manquant": [],
+  "notes": "Deux rouges confirmes reduits a UN SEUL defaut reel, et repare a la source : la PHRASE du conflit de lit n'atteignait jamais l'auteur du geste. Le second rouge (compteur 0/4) est un faux rouge de date. L'attendu « refus » du scenario contredit la decision C1 de Wilfrid du 04.09 (regle 15, alerte jamais blocage) — non tranche, doctrine gravee au banc."
+}

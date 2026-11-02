@@ -1,0 +1,5153 @@
+{
+ "tag": "2026-12-15",
+ "quelle": "woche3",
+ "_note": "K7, mardi 15.12.2026 (jour 20). Première Schicht de M16 (T17 10, 13), Akte et plus planifiable de U310 Person B (T17 11, 12), Statistik finale de B03 (T15 17), Soll/Ist de B08 (T16 14), écart signalé par M16 et reçu au registre (T7 12, 13). M10 est malade sans AU (S20, fichier stoerung) : aucune Schicht de M10 du 15.12 n'est jouée ici ; la Zeiterfassung du 14.12 porte sa ligne du 14.12. Les motifs qui contiennent un tiret long dans le code sont cités jusqu'au tiret. Deux gestes attendent « ok » selon la règle métier alors que le code refuse aujourd'hui : la Sofortmaßnahme de l'Einsatzleitung (12:30) et le message du LN-Management au Sakra-Kanal (13:00), défauts rapportés.",
+ "gesten": [
+  {
+   "id": "2026-12-15|mitarbeiter|fg-fahrzeug-lesen|B08-M09#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T04:50",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m09"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {
+    "tab": "profil",
+    "panneaux": [
+     "Mein Fahrzeug",
+     "Meine Fahrgemeinschaft"
+    ],
+    "datum": "2026-12-15"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Mein Fahrzeug",
+      "wert": "MA-VT 2602 (Kombi Mannheim), übernommen am 14.12 für die Woche von B08 (04.01 bis 08.01.2027)"
+     },
+     {
+      "was": "Meine Fahrgemeinschaft",
+      "wert": "DU FÄHRST · B08 · 04.01 · Abfahrt 05:00 · Sammelplatz VT2609 Mannheim · Mitfahrer Andrei Popescu"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "wert": "DU FÄHRST 05:00",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrzeug",
+     "wert": "MA-VT 2602",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-fahrt-anlegen",
+     "wert": "Fahrer Mehmet Yıldız"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzzuord",
+     "anker": "fuhrpark-zuordnen-periode",
+     "wert": "MA-VT 2602 · Mehmet Yıldız · ab 04.01.2027 · B08"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
+    "funktion:BE|mitarbeiter|mitarbeiter-fahrzeug",
+    "ma-tab:profil",
+    "kette:T16"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
+    "2026-12-14|fuhrpark|uebergabe-protokoll|MA-VT2602-M09#woche3",
+    "2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › mitarbeiter",
+    "fuhrpark › mitarbeiter"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M09 relit dans son profil son véhicule MA-VT 2602 et la Fahrgemeinschaft B08 qu'il conduira le 04.01 à 05:00 depuis le Sammelplatz VT2609 Mannheim"
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|fg-lesen|B08-M06#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T05:00",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m06"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {
+    "tab": "profil",
+    "panneau": "Meine Fahrgemeinschaft",
+    "datum": "2026-12-15"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Rolle",
+      "wert": "Mitfahrer"
+     },
+     {
+      "was": "Treffpunkt",
+      "wert": "Sammelplatz VT2609 Mannheim, 05:00, am 04.01.2027"
+     },
+     {
+      "was": "Adressen",
+      "wert": "keine Privatadresse des Kollegen sichtbar"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "wert": "Mitfahrer · Fahrer Mehmet Yıldız",
+     "konto": "p-vt2609-m06"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "wert": "Mitfahrer · Fahrer Mehmet Yıldız",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-einsteigen",
+     "wert": "Andrei Popescu"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
+    "ma-tab:profil",
+    "kette:T16"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › mitarbeiter"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M06 lit sa place de passager dans la Fahrgemeinschaft B08 du 04.01 : le conducteur, le Treffpunkt et l'heure, sans adresse privée"
+  },
+  {
+   "id": "2026-12-15|fahrgemeinschaft|fahrten-lesen|B08#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T05:05",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Fahrten",
+    "datum": "2026-12-15",
+    "baustelle": "VT2609-B08 Ludwigshafen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrt B08 15.12",
+      "wert": "aucune : la semaine de B08 est celle du 04.01.2027"
+     },
+     {
+      "was": "freie Plätze",
+      "wert": "nach Fahrzeug"
+     },
+     {
+      "was": "Fahrten de B08 posées le 12.12",
+      "wert": "5, du 04.01 au 08.01.2027, Fahrer Mehmet Yıldız sur MA-VT 2602"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-fahrt-anlegen",
+     "wert": "0 Fahrt am 15.12, 5 im Januar"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "wert": "aucune Fahrt aujourd'hui",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "wert": "aucune Fahrt aujourd'hui",
+     "konto": "p-vt2609-m06"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzfahrten",
+     "anker": "fuhrpark-fahrten",
+     "wert": "MA-VT 2602 → B08 im Januar"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.zeile",
+     "wert": "B08 04.01 mit Auto"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:fahrgemeinschaft",
+    "komponente:src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "kette:T16"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
+    "2026-12-15|mitarbeiter|fg-lesen|B08-M06#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › fuhrpark",
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Fahrgemeinschaft relit à 05:05 l'onglet Fahrten : aucune Fahrt aujourd'hui, et les cinq Fahrten de B08 attendent le 04.01.2027, M09 au volant de MA-VT 2602 avec M06 à bord"
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|plan-lesen|B08-M16#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T05:30",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m16"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "bestaetigung",
+   "tor": null,
+   "torOrt": null,
+   "eingabe": {
+    "tab": "Plan",
+    "woche": "04.01-10.01.27",
+    "name": "Nadia Schäfer",
+    "quelle": "Plan-Karte, aus der Glocke geöffnet"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Schichten de M16",
+      "wert": "0 : la ligne posée le 13.12 à 18:00 a été retirée à 18:40 (S18)"
+     },
+     {
+      "was": "ce que son Plan dit",
+      "wert": "aucune Schicht à confirmer ; sa première est prévue sur B08 en 2027, après l'Unterweisung lue le 14.12"
+     },
+     {
+      "was": "Glocke « bitte bestätigen »",
+      "wert": "aucune"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "keine Schicht",
+     "konto": "p-vt2609-m16"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "wert": "B08 04.01 · 4"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "unbest",
+     "anker": "teamleiter-unbest-board",
+     "wert": "aucune Schicht de Nadia Schäfer"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
+    "funktion:BE|mitarbeiter|mitarbeiter-cloche",
+    "ma-tab:plan",
+    "kette:T17",
+    "kette:T17|8"
+   ],
+   "nach": [
+    "2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3",
+    "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3"
+   ],
+   "kette": "T17",
+   "glied": 8,
+   "maillon": "erste-schicht",
+   "liens": [
+    "bestaetigung › planung",
+    "bestaetigung › verwaltung",
+    "bestaetigung › notifications"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M16 ouvre son onglet Plan : il n'y a aucune Schicht à confirmer. Sa première est fixée sur B08 pour 2027 par l'Aufgabe de l'Einsatzleitung, et la ligne que le plan avait reçue le 13.12 au soir a été retirée le même soir",
+   "rezept": {
+    "familie": "schicht-bestaetigen",
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|unbest-lesen|KW01-2027-B08#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T05:45",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "bestaetigung",
+   "tor": null,
+   "eingabe": {
+    "woche": "04.01-10.01.27",
+    "tag": "2027-01-05",
+    "baustelle": "VT2609-B08 Ludwigshafen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Nadia Schäfer",
+      "wert": "aucune ligne au plan"
+     },
+     {
+      "was": "M04, M06, M09, M10",
+      "wert": "bestätigt (Woche am 13.12 bestätigt)"
+     },
+     {
+      "was": "Zeile Tobias Reim",
+      "wert": "bestätigt comme les trois autres"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unbest",
+     "anker": "einsatzleiter-unbest-board-lecture",
+     "zustand": "B08 04.01 ohne offene Bestätigung"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "unbest",
+     "anker": "teamleiter-unbest-board",
+     "zustand": "gleich"
+    },
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "chefin-digest",
+     "zustand": "gleiche Zahl unbestätigter Schichten",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|einsatzleiter|einsatzleiter-unbest-board-lecture",
+    "ansicht:unbest",
+    "komponente:src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+    "kette:T17"
+   ],
+   "nach": [
+    "2026-12-15|mitarbeiter|plan-lesen|B08-M16#woche3"
+   ],
+   "liens": [
+    "bestaetigung › einsatzsteuerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Einsatzleitung relit l'Unbestätigt-Board de la semaine de B08 : les quatre ont confirmé le 13.12, et Nadia Schäfer n'y a aucune ligne"
+  },
+  {
+   "id": "2026-12-15|verwaltung|unterweisung-team|B08#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T06:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "abwesenheit",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "eingabe": {
+    "geste": "Anträge › « ☎ Abwesenheit erfassen », type up, une fois par personne",
+    "art": "up",
+    "grund": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)",
+    "von": "2026-12-15",
+    "bis": "2026-12-15",
+    "personen": [
+     "M04 Oliver Grant",
+     "M06 Andrei Popescu",
+     "M09 Mehmet Yıldız",
+     "M10 Tobias Reim"
+    ],
+    "kanal": "buero"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Anträge",
+      "wert": "quatre entrées typ up, von et bis au 15.12, statut genehmigt, quelle buero"
+     },
+     {
+      "was": "Zeitbefund du jour",
+      "wert": "une journée sans Schicht par homme, sa provenance rangée"
+     },
+     {
+      "was": "Kosten de chantier",
+      "wert": "0,00 € : une absence se paie au Grundlohn et la Statistik ne la voit pas"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "zeitbefund_abwesenheit, quatre lignes"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "antr",
+     "anker": "verwaltung-abwesenheit-telefonisch",
+     "wert": "4 Abwesenheiten up am 15.12"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr",
+     "anker": "einsatzleiter-antr-urlaub-voir",
+     "wert": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "UP · Baustelleneinweisung VT2609-B08 Ludwigshafen",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "wert": "quatre journées UP au Grundlohn"
+    }
+   ],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|verwaltung|verwaltung-abwesenheit-telefonisch",
+    "ansicht:antr"
+   ],
+   "nach": [
+    "2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3"
+   ],
+   "liens": [
+    "zeitbefund › lohn",
+    "zeitbefund › verwaltung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "rezept": {
+    "familie": "abwesenheit-telefonisch",
+    "schirm": "antr",
+    "schritte": [
+     {
+      "klick": "verwaltung-abwesenheit-telefonisch"
+     }
+    ],
+    "quelle": "fiche BE|verwaltung|verwaltung-abwesenheit-telefonisch de src/diagnose/seiten-abdeckung.json (écran Anträge, « ☎ Abwesenheit erfassen », src/legacy/App.jsx:7174-7213)",
+    "ankerVorschlag": [
+     "verwaltung-abwesenheit-telefonisch"
+    ]
+   },
+   "text": "Le sol donne à la troisième semaine une seule journée d'Unterweisung : le mardi 15.12, M04, M06, M09 et M10 ont la Baustelleneinweisung de VT2609-B08 Ludwigshafen (jeton P du plan du monde, generieren.mjs:463). La Verwaltung l'inscrit comme absence UP par « Abwesenheit erfassen » : elle se paie au Grundlohn et ne touche aucun chantier"
+  },
+  {
+   "id": "2026-12-15|material|materiallage|B08#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T06:30",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "material",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Material › Lage & Analyse",
+    "baustelle": "VT2609-B08 Ludwigshafen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "im Lager, am Kasten vom 04.01.2027 reserviert",
+      "wert": "2 × Absperrmaterial, 2 × Signalmittel, 1 × ATWS-Set, 2 × Funkgerät, 1 × Warnmittel"
+     },
+     {
+      "was": "Stock bewegt",
+      "wert": "einmal (Ausgabe 14.12)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "material",
+     "anker": "mlv-tbl",
+     "wert": "8 Stück im Lager, am Kasten vom 04.01.2027 reserviert"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:material",
+     "anker": "material-ma-mein-verlauf",
+     "wert": "8 Stück noch bei mir",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan › akte",
+     "anker": "checkliste.teil-b",
+     "wert": "Eigentum Josan, 8 Stück auf B08"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|material|material-lage-bestandslage",
+    "ansicht:material",
+    "kette:T16"
+   ],
+   "nach": [],
+   "liens": [
+    "material › einsatzsteuerung",
+    "material › mitarbeiter"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Material relit la Lage de B08 : les huit articles sont au Lager, réservés au Kasten du 04.01.2027, et le stock n'a pas bougé"
+  },
+  {
+   "id": "2026-12-15|material|position-status|B08-2027-01-05#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T06:35",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "material",
+   "tor": "planungRepository.writeWeek",
+   "torOrt": "src/data/repositories/planung.js:122",
+   "eingabe": {
+    "woche": "04.01-10.01.27",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "tag": "2027-01-05",
+    "spalte": "Material",
+    "positionen": [
+     "Absperrmaterial 2",
+     "Signalmittel 2",
+     "ATWS-Set 1",
+     "Funkgerät 2",
+     "Warnmittel 1"
+    ],
+    "status": "geplant"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Material-Spalte 05.01.2027",
+      "wert": "geplant, Ausgabe am 04.01 um 06:30 per QR an M09"
+     },
+     {
+      "was": "Personen-Zellen",
+      "wert": "unverändert"
+     },
+     {
+      "was": "Recht",
+      "wert": "Material darf nur die Material-Spalte schreiben (planRechtFehler)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.material.status",
+     "wert": "geplant"
+    },
+    {
+     "profil": "material",
+     "schirm": "material",
+     "anker": "mat.position-status",
+     "wert": "geplant"
+    },
+    {
+     "profil": "lnb",
+     "schirm": "ln › lnw-vorbereitung",
+     "anker": "lnw.planzeiten",
+     "zustand": "Bemerkung folgt dem Material"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "STALE VERSION/CAS"
+   ],
+   "deckt": [
+    "funktion:BE|material|material-woche-position-editer",
+    "tor:planungRepository.writeWeek",
+    "schirm-p5:wochenplan-material",
+    "kette:T16"
+   ],
+   "nach": [
+    "2026-12-15|material|materiallage|B08#woche3",
+    "2026-12-11|einsatzleiter|material-planen|B08#woche3"
+   ],
+   "liens": [
+    "material › planung",
+    "material › ln"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Material porte les positions de B08 du 05.01.2027 dans la colonne Material du Wochenplan, la seule que son droit lui ouvre : elles restent « geplant », car une sortie de stock coûterait le jour même",
+   "rezept": {
+    "familie": "position-status",
+    "schirm": "material",
+    "schritte": [
+     {
+      "klick": "material-woche-position-editer"
+     }
+    ],
+    "quelle": "fiche BE|material|material-woche-position-editer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme"
+   }
+  },
+  {
+   "id": "2026-12-15|material|rueckgabe-radar|B03-B08#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T06:45",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "material",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Bestand & Radar › RÜCKGABE-RADAR"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "überfällig",
+      "wert": "0"
+     },
+     {
+      "was": "VT2609-B03 Karlsruhe",
+      "wert": "nichts mehr draußen seit 10.12"
+     },
+     {
+      "was": "VT2609-B08 Ludwigshafen",
+      "wert": "draußen bis 18.12, nicht überfällig"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "material",
+     "anker": "mat.rueckgabe-radar",
+     "wert": "0 überfällig",
+     "ankerQuelle": "src/legacy/App.jsx:15789"
+    },
+    {
+     "profil": "master",
+     "schirm": "diagnose",
+     "anker": "master-warnungen-bereiche",
+     "zustand": "kein Material-Rückstand"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|material|material-rueckgabe-radar",
+    "ansicht:matverfolgung",
+    "kette:T15"
+   ],
+   "nach": [
+    "2026-12-15|material|position-status|B08-2027-01-05#woche3"
+   ],
+   "liens": [
+    "material › diagnose"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Rückgabe-Radar ne porte rien en retard : B03 est soldé depuis le 10.12, le matériel de B08 reste dû le 18.12"
+  },
+  {
+   "id": "2026-12-15|master|warnungen|2026-12-15#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T07:00",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "diagnose",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Diagnose › WARNUNGEN ALLER BEREICHE"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "tote Referenz auf u310-b",
+      "wert": "keine"
+     },
+     {
+      "was": "Konto p-vt2609-m16",
+      "wert": "aktiv"
+     },
+     {
+      "was": "Warnungen B03",
+      "wert": "keine"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "diagnose",
+     "anker": "master-warnungen-bereiche",
+     "zustand": "keine Warnung zu U310 Person B"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "koord",
+     "anker": "teamleiter-koord-cockpit",
+     "zustand": "gleiche Zähler",
+     "ankerQuelle": "src/modules/koordination/sichten.js:70 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:443)"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|master|master-warnungen-bereiche",
+    "ansicht:diagnose",
+    "kette:T17"
+   ],
+   "nach": [
+    "2026-12-14|verwaltung|austritt|U310-B#woche3"
+   ],
+   "liens": [
+    "verwaltung › diagnose"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master ouvre la Diagnose : aucune référence morte à U310 Person B après son Austritt, le compte de M16 est actif"
+  },
+  {
+   "id": "2026-12-15|unterkunft|uebersicht|U01-U04#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T07:00",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "unterkunft",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Unterkunft-Übersicht",
+    "datum": "2026-12-15"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "VT2609-U01 Mannheim",
+      "wert": "leer seit dem Auszug vom 10.12 ; Zuordnung B08 vom 04.01 bis 08.01.2027, 4 geplant"
+     },
+     {
+      "was": "VT2609-U02 Karlsruhe",
+      "wert": "leer seit 10.12, keine Zuordnung mehr an B03"
+     },
+     {
+      "was": "VT2609-U03 Saarbrücken",
+      "wert": "Vertrag endet 31.12"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft › unterkunft-uebersicht",
+     "anker": "unterkunft.uebersicht.kennzahl.kapazitaet",
+     "wert": "U01 0 Bett belegt"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft › unterkunft-haeuser",
+     "anker": "unterkunft.haeuser.karte",
+     "wert": "U01 ohne Belegung"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-unterkunft",
+     "wert": "VT2609-U01 Mannheim, Käfertaler Str. 190",
+     "konto": "p-rolle-unterkunft"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "statzuord",
+     "anker": "statistiker-remontees",
+     "zustand": "U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:U|unterkunft-uebersicht|uu-r1",
+    "schirm-p5:unterkunft-uebersicht",
+    "ansicht:unterkunft",
+    "kette:T16"
+   ],
+   "nach": [
+    "2026-12-10|unterkunft|zuordnung-beenden|U02-B03#woche3"
+   ],
+   "liens": [
+    "unterkunft › statistik",
+    "unterkunft › mitarbeiter"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Unterkunft lit sa vue du matin : VT2609-U01 est vide depuis l'Auszug du 10.12 et rattaché à B08 pour la semaine du 04.01.2027, U02 est vide aussi, et le Vertrag de U03 s'achève au 31.12"
+  },
+  {
+   "id": "2026-12-15|master|verlauf-lesen|U310-B-M16#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T07:10",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "verlauf",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Verlauf",
+    "filter": {
+     "zeitraum": "10.12 bis 15.12",
+     "suche": [
+      "U310 Person B",
+      "Nadia Schäfer"
+     ]
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "U310 Person B",
+      "wert": "mitarbeiter_entfernt 14.12, dokument_archiviert, antrag_archiviert"
+     },
+     {
+      "was": "Nadia Schäfer",
+      "wert": "mitarbeiter_angelegt 10.12, schicht bestätigt 15.12 05:30, checkin_gebucht 06:00"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "zustand": "Einträge vorhanden"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf.koerper",
+     "zustand": "gleiche Einträge",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "stamm",
+     "anker": "verlauf.koerper",
+     "zustand": "Austritt 14.12 von der Verwaltung",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:verlauf",
+    "funktion:BE|teamleiter|teamleiter-verlauf-lire",
+    "kette:T17"
+   ],
+   "nach": [
+    "2026-12-14|verwaltung|austritt|U310-B#woche3",
+    "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3"
+   ],
+   "liens": [
+    "verwaltung › verlauf",
+    "antraege › verlauf"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master relit le Verlauf de l'arrivée et du départ : chaque acte porte son auteur et son heure, rien n'est effacé"
+  },
+  {
+   "id": "2026-12-15|fuhrpark|fahrten-lesen|KA-VT2603#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T07:15",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fuhrpark",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Fahrten je Fahrzeug",
+    "fahrzeug": "KA-VT 2603",
+    "periode": "woche",
+    "anker": "2026-12-15"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrten KW51",
+      "wert": "keine : die Pritsche ist seit dem 10.12 ohne Fahrer"
+     },
+     {
+      "was": "Panne",
+      "wert": "12.12 gemeldet, 14.12 um 04:45 erledigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzfahrten",
+     "anker": "fuhrpark-fahrten",
+     "wert": "0 Fahrt KW51"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fzfahrten",
+     "anker": "fp.fahrzeug",
+     "wert": "gleich, nur lesen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.zeile",
+     "zustand": "mit Auto"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|fuhrpark|fuhrpark-fahrten",
+    "ansicht:fzfahrten",
+    "kette:T16"
+   ],
+   "nach": [
+    "2026-12-14|fuhrpark|uebergabe-protokoll|MA-VT2602-M09#woche3",
+    "2026-12-15|fahrgemeinschaft|fahrten-lesen|B08#woche3"
+   ],
+   "liens": [
+    "planung › fuhrpark",
+    "fahrgemeinschaft › fuhrpark"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Fuhrpark relit les Fahrten de KA-VT 2603 pour la semaine : aucune, la Pritsche est rentrée le 10.12 et réparée le 14.12"
+  },
+  {
+   "id": "2026-12-15|gf|digest|2026-12-15#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T07:30",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "koordination",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Zahlen-Cockpit › Morgen-Digest"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Heute zuerst",
+      "wert": "B03 Statistik final, erste Schicht M16 auf B08, U310 Person B ausgeschieden 14.12"
+     },
+     {
+      "was": "Zähler",
+      "wert": "dieselben Zahlen wie in den Fachschirmen"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "chefin-digest",
+     "zustand": "Heute zuerst",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "gf.gesamtlage",
+     "zustand": "B08 läuft"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "koord",
+     "anker": "teamleiter-koord-cockpit",
+     "zustand": "gleiche Zähler",
+     "ankerQuelle": "src/modules/koordination/sichten.js:70 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:443)"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|gf|chefin-digest",
+    "ansicht:gfcockpit",
+    "kette:T11"
+   ],
+   "nach": [
+    "2026-12-15|einsatzleiter|unbest-lesen|KW01-2027-B08#woche3"
+   ],
+   "liens": [
+    "koordination › gf"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Geschäftsführung lit son Digest du matin : la fin chiffrée de B03, la première Schicht de M16, le départ de U310 Person B"
+  },
+  {
+   "id": "2026-12-15|kraftstoff|leitstand|KW51#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T07:30",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "kraftstoff",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Leitstand › Anfragen und Belege",
+    "woche": "KW51"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Anfrage B08",
+      "wert": "keine : la semaine de B08 est la KW01 2027, et une Anfrage de décembre poserait sa position de coût en 2026 (statistik/sammler.js:301)"
+     },
+     {
+      "was": "Belege offen",
+      "wert": "keiner für B08"
+     },
+     {
+      "was": "neue Anfragen 15.12",
+      "wert": "keine"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.anfrage",
+     "zustand": "0 Anfrage für B08"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.belege-phase",
+     "zustand": "kein Beleg offen"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-pruef-ursachen",
+     "zustand": "kein Abzug vorgeschlagen"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|kraftstoff|kraftstoff-erinnern",
+    "ansicht:fuel",
+    "komponente:src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "kette:T3"
+   ],
+   "nach": [
+    "2026-12-14|kraftstoff|anfrage-offen-lesen|B08-M10#woche3"
+   ],
+   "liens": [
+    "kraftstoff › lohn"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Kraftstoff ouvre son Leitstand : aucune demande pour B08 : la semaine du chantier est celle de janvier, et rien n'est à relancer"
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|urlaub-antrag|M12#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T07:40",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m12"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "abwesenheit",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "eingabe": {
+    "tab": "antr",
+    "typ": "urlaub",
+    "art": "Urlaub",
+    "von": "2026-12-21",
+    "bis": "2026-12-31",
+    "name": "Ioana Dumitru",
+    "bemerkung": "Jahresende"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Antrag",
+      "wert": "eingereicht, 21.12 bis 31.12"
+     },
+     {
+      "was": "Überschneidung",
+      "wert": "keine"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "ma-antrag-urlaub",
+     "zustand": "eingereicht",
+     "konto": "p-vt2609-m12"
+    },
+    {
+     "profil": "gf",
+     "schirm": "antr",
+     "anker": "teamleiter-antrag-urlaub",
+     "zustand": "zu entscheiden"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "abwesenheiten",
+     "anker": "einsatzleiter-antr-urlaub-voir",
+     "zustand": "eingereicht, ohne Entscheidungsrecht"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "urlaubverw",
+     "anker": "verwaltung-urlaubskonto-bearbeiten",
+     "zustand": "Antrag offen"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "tor:abwesenheitTor.erfassen",
+    "ma-tab:antr"
+   ],
+   "nach": [],
+   "liens": [
+    "abwesenheit › antraege",
+    "abwesenheit › verwaltung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M12 (sans chantier cette semaine) demande son Urlaub de fin d'année du 21.12 au 31.12",
+   "rezept": {
+    "familie": "urlaub-antrag",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-urlaub de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Anträge › 🏖 Urlaub beantragen »",
+    "ankerVorschlag": [
+     "mitarbeiter-urlaub"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|teamleiter|cockpit|M16-onboarding#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:00",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "koordination",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Koordinations-Cockpit",
+    "filter": "Aufgaben der Ankunft M16"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Aufgaben der Ankunft",
+      "wert": "vom Teamleiter am 10.12 gegeben, an Verwaltung, Lohn, Einsatzleitung und Fuhrpark"
+     },
+     {
+      "was": "offen",
+      "wert": "die Aufgabe der Einsatzleitung bis zur ersten Schicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "koord",
+     "anker": "teamleiter-koord-cockpit",
+     "zustand": "Aufgaben sichtbar",
+     "ankerQuelle": "src/modules/koordination/sichten.js:70 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:443)"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "todosall",
+     "anker": "teamleiter-ueberwachung-zugewiesen",
+     "zustand": "Stand je Abteilung",
+     "ankerQuelle": "src/modules/koordination/sichten.js:74 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:1583)"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "todos",
+     "anker": "aufgabe-panel-zeile",
+     "zustand": "Aufgabe offen",
+     "ankerQuelle": "src/modules/todo/components/AufgabePanel.jsx:91"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|teamleiter|teamleiter-koord-cockpit",
+    "ansicht:koord",
+    "kette:T11"
+   ],
+   "nach": [
+    "2026-12-10|teamleiter|onboarding-aufgaben|M16#woche3"
+   ],
+   "liens": [
+    "koordination › einsatzsteuerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Teamleiter ouvre son Koordinations-Cockpit : les Aufgaben de l'arrivée de M16 qu'il a données le 10.12, celle de l'Einsatzleitung attend la première Schicht"
+  },
+  {
+   "id": "2026-12-15|verwaltung|radar|nicht-planbar#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "verwaltung",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Dokumente & Scheine › WER IST NICHT PLANBAR"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Nadia Schäfer",
+      "wert": "planbar (Unterweisung 14.12 erfasst)"
+     },
+     {
+      "was": "U310 Person B",
+      "wert": "nicht mehr in der Liste (ausgetreten 14.12)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "verwaltung-radare-dokumente",
+     "zustand": "M16 planbar"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "verwaltung.uebersicht.gesperrt",
+     "zustand": "ohne M16"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "k2-gemeldet",
+     "zustand": "M16 ohne Sperre"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|verwaltung|verwaltung-radare-dokumente",
+    "ansicht:dokumente",
+    "kette:T17"
+   ],
+   "nach": [
+    "2026-12-14|verwaltung|unterweisung|M16#woche3",
+    "2026-12-14|verwaltung|austritt|U310-B#woche3"
+   ],
+   "liens": [
+    "verwaltung › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Verwaltung relit le radar « Wer ist nicht planbar » : M16 est planifiable depuis son Unterweisung, U310 Person B n'y figure plus"
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|urlaub-antrag|M07#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:05",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m07"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "abwesenheit",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "eingabe": {
+    "tab": "antr",
+    "typ": "urlaub",
+    "art": "Urlaub",
+    "von": "2026-12-21",
+    "bis": "2026-12-31",
+    "name": "Kamil Nowak",
+    "bemerkung": "Jahresende"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Antrag",
+      "wert": "eingereicht, 21.12 bis 31.12"
+     },
+     {
+      "was": "Überschneidung",
+      "wert": "keine"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "ma-antrag-urlaub",
+     "zustand": "eingereicht",
+     "konto": "p-vt2609-m07"
+    },
+    {
+     "profil": "gf",
+     "schirm": "antr",
+     "anker": "teamleiter-antrag-urlaub",
+     "zustand": "zu entscheiden"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "abwesenheiten",
+     "anker": "einsatzleiter-antr-urlaub-voir",
+     "zustand": "eingereicht, ohne Entscheidungsrecht"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "urlaubverw",
+     "anker": "verwaltung-urlaubskonto-bearbeiten",
+     "zustand": "Antrag offen"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "tor:abwesenheitTor.erfassen",
+    "ma-tab:antr"
+   ],
+   "nach": [],
+   "liens": [
+    "abwesenheit › antraege",
+    "abwesenheit › verwaltung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M07 (sans chantier cette semaine) demande son Urlaub de fin d'année du 21.12 au 31.12",
+   "rezept": {
+    "familie": "urlaub-antrag",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-urlaub de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Anträge › 🏖 Urlaub beantragen »",
+    "ankerVorschlag": [
+     "mitarbeiter-urlaub"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|lohn-frage|M03#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:10",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m03"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "chat",
+   "tor": "chatRepository.senden",
+   "torOrt": "src/modules/chat/repository.js:560",
+   "eingabe": {
+    "tab": "chat",
+    "faden": "Abteilung Lohn",
+    "text": "Gilt mein neuer Satz von 48,00 € ab dem 01.12? Im Lohnnachweis November steht noch der alte."
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Nachricht",
+      "wert": "im Faden der Lohnbuchhaltung"
+     },
+     {
+      "was": "Glocke",
+      "wert": "dispo:lohn"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-dispo",
+     "zustand": "gesendet",
+     "konto": "p-vt2609-m03"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "msgs",
+     "anker": "lohn-suche-globale",
+     "zustand": "neue Nachricht von Camille Perrin"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-chat-dispo",
+    "tor:chatRepository.senden",
+    "ma-tab:chat",
+    "kette:T13"
+   ],
+   "nach": [],
+   "liens": [
+    "chat › lohn"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M03, sans chantier cette semaine, écrit à la Lohnbuchhaltung pour savoir si son taux de 48,00 € vaut depuis le 01.12",
+   "rezept": {
+    "familie": "lohn-frage",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-schicht"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-chat-schicht de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Chat › Team-Chat par Schicht (groupe et privé) »",
+    "ankerVorschlag": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|lohn|lohnmonat-dezember|2026-12#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:15",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "lohn",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Lohn-Monat",
+    "monat": "2026-12"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Dezember",
+      "wert": "offen, partiell"
+     },
+     {
+      "was": "U310 Person B",
+      "wert": "Zeile mit Marke « ausgeschieden 15.12.2026 »"
+     },
+     {
+      "was": "Nadia Schäfer",
+      "wert": "Eintritt 14.12, Grundlohn 40,80 €, noch ohne Stunden"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-monat-ouvrir",
+     "zustand": "Dezember offen"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lohnauto",
+     "anker": "einsatzleiter-lohn-suivi-lecture",
+     "zustand": "gleiche Zeilen ohne Satz"
+    },
+    {
+     "profil": "gf",
+     "schirm": "lohnauto",
+     "anker": "lohn-freigeben",
+     "zustand": "noch nicht freigegeben",
+     "ankerQuelle": "src/modules/lohn/components/LohnBereich.jsx:1197"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|lohn|lohn-monat-ouvrir",
+    "ansicht:lohnauto",
+    "kette:T17"
+   ],
+   "nach": [
+    "2026-12-14|lohn|letzte-lohn|U310-B#woche3",
+    "2026-12-10|lohn|konditionen-setzen|M16#woche3"
+   ],
+   "liens": [
+    "verwaltung › lohn",
+    "planung › lohn"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Lohn ouvre décembre : U310 Person B y porte sa marque « ausgeschieden 15.12.2026 », M16 son Eintritt du 14.12 et son Grundlohn de 40,80 €"
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|lohnabrechnung-lesen|M01#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:20",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "lohn",
+   "tor": null,
+   "eingabe": {
+    "tab": "profil",
+    "abschnitt": "Meine Lohnabrechnungen",
+    "monat": "2026-11",
+    "aktion": "Herunterladen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Lohnabrechnung November",
+      "wert": "herunterladbar, Monat geschlossen"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-lohnabrechnung",
+     "zustand": "November vorhanden",
+     "konto": "p-vt2609-m01"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohn",
+     "anker": "lohn-verlauf-exports",
+     "zustand": "gleicher Monat"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-lohnabrechnung",
+    "ma-tab:profil",
+    "kette:T8"
+   ],
+   "nach": [],
+   "liens": [
+    "lohn › mitarbeiter"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M01, entre deux chantiers, télécharge sa Lohnabrechnung de novembre depuis son profil"
+  },
+  {
+   "id": "2026-12-15|lohn|antwort|M03#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:25",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "chat",
+   "tor": "chatRepository.senden",
+   "torOrt": "src/modules/chat/repository.js:560",
+   "eingabe": {
+    "faden": "Abteilung Lohn · Camille Perrin",
+    "text": "Ja: 48,00 € gilt ab 01.12. November bleibt bei 45,60 € und ist geschlossen."
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Antwort",
+      "wert": "im Faden, Glocke bei Camille Perrin"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-dispo",
+     "wert": "48,00 € ab 01.12",
+     "konto": "p-vt2609-m03"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohn",
+     "anker": "kondition.version",
+     "wert": "M03 48,00 € gültig ab 01.12",
+     "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:chatRepository.senden",
+    "ansicht:msgs",
+    "kette:T8",
+    "kette:T13"
+   ],
+   "nach": [
+    "2026-12-15|mitarbeiter|lohn-frage|M03#woche3"
+   ],
+   "liens": [
+    "lohn › chat",
+    "chat › mitarbeiter"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "meme raison que le geste du 10.12 : aucune ancre sur l envoi d un message (chat/components, trois fichiers sans data-anker) et aucune commande nommee pour le profil lohn"
+   },
+   "text": "La Lohnbuchhaltung répond à M03 : 48,00 € à partir du 01.12, novembre reste à 45,60 € et clos"
+  },
+  {
+   "id": "2026-12-15|lnb|lnw-vorbereitung|B08-KW01-2027#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:30",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "ln",
+   "tor": null,
+   "eingabe": {
+    "schirm": "LN › LNW-Vorbereitung",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "vorlage": "InfraGO 2.1",
+    "periode": "iso_woche KW01 2027 (14.12 bis 18.12)"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Vorlage",
+      "wert": "InfraGO 2.1 der DB InfraGO · RB Südwest"
+     },
+     {
+      "was": "14.12",
+      "wert": "3 Personen, je 06:00-18:00"
+     },
+     {
+      "was": "Quelle",
+      "wert": "letzter Planstand mit Datum"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "ln › lnw-vorbereitung",
+     "anker": "lnwv.vorlage",
+     "wert": "InfraGO 2.1"
+    },
+    {
+     "profil": "lnb",
+     "schirm": "ln › lnw-vorbereitung",
+     "anker": "lnw.quelle-stand",
+     "zustand": "Stand genannt"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan › akte",
+     "anker": "akte.ln",
+     "zustand": "gleiche Woche"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:U|lnw-vorbereitung|lnw-vorbereitung-r4",
+    "schirm-p5:lnw-vorbereitung",
+    "kette:T16"
+   ],
+   "nach": [
+    "2026-12-10|projektmanager|projekt-anlegen|B08#woche3",
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3"
+   ],
+   "liens": [
+    "planung › ln",
+    "projekte › ln"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le LN-Management prépare le LNW de B08 sur la Vorlage InfraGO 2.1 (une feuille par semaine ISO) ; il dit sa source et la date du plan"
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|stunden-nachtrag|M14#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:40",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m14"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "zeitbefund",
+   "tor": null,
+   "eingabe": {
+    "tab": "stunden",
+    "segment": "Monat",
+    "monat": "2026-11"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Schicht 30.11 B06",
+      "wert": "06:00-19:00 mit Nachtrag +30 Minuten"
+     },
+     {
+      "was": "Nachtrag-Grund",
+      "wert": "Rückfahrt im Stau, Nachweis vom Auftraggeber am 09.12 erhalten"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:stunden",
+     "anker": "ma-stunden-kopf",
+     "zustand": "Nachtrag sichtbar",
+     "konto": "p-vt2609-m14"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "durchfuehrung › zeiterfassung",
+     "anker": "ze-abr-nachtrag-marke",
+     "wert": "+30 min"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-stunden",
+    "ma-tab:stunden",
+    "kette:T8"
+   ],
+   "nach": [
+    "2026-12-10|gf|nachtrag-nach-abschluss|M14-2026-11-30#woche3"
+   ],
+   "liens": [
+    "zeitbefund › mitarbeiter"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M14 relit ses heures de novembre : la Schicht du 30.11 porte le Nachtrag de 30 minutes posé par la Geschäftsführung, avec son motif"
+  },
+  {
+   "id": "2026-12-15|fuhrpark|postfach-rechnung|KA-VT2603#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T09:00",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fuhrpark",
+   "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1489",
+   "eingabe": {
+    "fahrzeug": "KA-VT 2603",
+    "art": "Rechnung",
+    "titel": "Werkstattrechnung Bremsen 14.12",
+    "betragInfo": "180,00 €, noch keine Kfz-Kosten : die Rechnung wird im Januar gebucht, kein Dezember-Euro auf einer Baustelle"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrzeugpostfach KA-VT 2603",
+      "wert": "1 Dokument mehr"
+     },
+     {
+      "was": "Kfz-Kosten",
+      "wert": "keine : das Postfach hält ein Dokument, keine Kostenposition"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzpostfach",
+     "anker": "fuhrpark-postfach-oeffnen",
+     "zustand": "Rechnung lesbar"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fzpostfach",
+     "anker": "fp.fahrzeug",
+     "zustand": "nur lesen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "statkosten",
+     "anker": "statistiker-remontees",
+     "wert": "Reparatur 180,00 € als Schätzung am Ereignis, ohne Baustelle"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fuhrpark|fuhrpark-postfach-hochladen",
+    "tor:fuhrparkRepository.fahrzeugDokumentAnlegen",
+    "ansicht:fzpostfach",
+    "kette:T10"
+   ],
+   "nach": [],
+   "liens": [
+    "fuhrpark › statistik"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Fuhrpark range la facture de l'atelier (freins, 180 €) dans le Fahrzeugpostfach de KA-VT 2603 ; aucune Kfz-Kosten n'est posée : le Postfach garde un document, pas un coût",
+   "rezept": {
+    "familie": "postfach-rechnung",
+    "schirm": "fzpostfach",
+    "schritte": [
+     {
+      "klick": "fuhrpark-postfach-hochladen"
+     }
+    ],
+    "quelle": "fiche BE|fuhrpark|fuhrpark-postfach-hochladen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 3 fiches pour cette porte, choisie sur le titre « Fahrzeugpostfach › 📎 Dokument hochladen »",
+    "ankerVorschlag": [
+     "fuhrpark-postfach-hochladen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|verwaltung|akte-lesen|U310-B#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T09:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "verwaltung",
+   "tor": null,
+   "eingabe": {
+    "maId": "u310-b",
+    "name": "U310 Person B",
+    "personalnr": "P-U310-B",
+    "schirme": [
+     "Archivierte Dokumente",
+     "Bestätigungen",
+     "Funktionsliste › ausgetretene"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Dokumente",
+      "wert": "archiviert mit Grund mitarbeiter_entfernt, lesbar (Sakra-Schein gültig bis 31.12.2027)"
+     },
+     {
+      "was": "Urlaub 12.10 bis 14.10",
+      "wert": "archiviert, im Verlauf lesbar"
+     },
+     {
+      "was": "Funktionsliste",
+      "wert": "U310 Person B unter den Ausgetretenen, 14.12.2026"
+     },
+     {
+      "was": "Personalakte",
+      "wert": "unverändert, nichts gelöscht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "verwaltung.dokument.status",
+     "zustand": "archiviert, nicht gelöscht",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1255"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "stamm",
+     "anker": "funktionsliste.ausgetretene",
+     "wert": "U310 Person B · 14.12.2026"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "bestaetigungen",
+     "anker": "verwaltung-bestaetigungen",
+     "zustand": "Historie erhalten"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-monat-ouvrir",
+     "wert": "ausgeschieden 15.12.2026"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "zustand": "dokument_archiviert"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|verwaltung|verwaltung-eigener-verlauf",
+    "funktion:BE|verwaltung|verwaltung-bestaetigungen",
+    "ansicht:dokumente",
+    "ansicht:bestaetigungen",
+    "kette:T17",
+    "kette:T17|9"
+   ],
+   "nach": [
+    "2026-12-14|verwaltung|austritt|U310-B#woche3"
+   ],
+   "kette": "T17",
+   "glied": 9,
+   "maillon": "akte",
+   "liens": [
+    "verwaltung › lohn",
+    "verwaltung › verlauf"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Akte de U310 Person B après l'Austritt : ses documents sont archivés et lisibles, son Urlaub d'octobre reste au Verlauf, la Personalakte est intacte"
+  },
+  {
+   "id": "2026-12-15|fahrgemeinschaft|nicht-optimiert|B08#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T09:10",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Nicht optimiert",
+    "datum": "2026-12-15"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrten am 15.12",
+      "wert": "keine : B08 roule en janvier"
+     },
+     {
+      "was": "Leerfahrten de la semaine de B08",
+      "wert": "deux : M04 depuis Francfort et M10 depuis Mannheim roulent seuls"
+     },
+     {
+      "was": "Kraftstoff-Konflikt",
+      "wert": "keiner"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-nicht-optimiert",
+     "zustand": "zwei Leerfahrten im Januar"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff-abweichungen",
+     "zustand": "kein Konflikt"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-nicht-optimiert",
+    "komponente:src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
+    "kette:T9"
+   ],
+   "nach": [
+    "2026-12-15|fahrgemeinschaft|fahrten-lesen|B08#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › kraftstoff"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Fahrgemeinschaft lit « Nicht optimiert » : rien aujourd'hui, et pour la semaine de B08 deux voitures à une place prise, M04 depuis Francfort et M10 depuis Mannheim"
+  },
+  {
+   "id": "2026-12-15|lohn|klaerung-anlegen|M09-2026-12-14#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T09:15",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "lohn",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "torOrt": "src/modules/lohn/klaerung.js:478",
+   "eingabe": {
+    "name": "Mehmet Yıldız",
+    "monat": "2026-12",
+    "schicht": "14.12 Bürotag 08:00-12:00",
+    "grund": "Bürotag ohne Baustelle: auf welche Kostenstelle zählt die Stunde?",
+    "frist": "2026-12-16"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fall",
+      "wert": "K-2026-12-…, Status « Klärung erforderlich »"
+     },
+     {
+      "was": "Dezember",
+      "wert": "durch den offenen Fall zurückgehalten"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-klaerung-anlegen",
+     "zustand": "Klärung erforderlich"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-pruef-ursachen",
+     "zustand": "1 offener Fall"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|lohn|lohn-klaerung-anlegen",
+    "tor:lohnKlaerungRepository.anlegen",
+    "kontrolle:lohnKlaerungRepository.anlegen|IDEMPOTENCE"
+   ],
+   "nach": [
+    "2026-12-15|lohn|lohnmonat-dezember|2026-12#woche3"
+   ],
+   "liens": [
+    "lohn › abschluss"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Lohnbuchhaltung ouvre une Klärung sur le Bürotag du 14.12 de M09 : une journée de bureau sans chantier, sur quelle Kostenstelle compte-t-elle ?",
+   "rezept": {
+    "familie": "klaerung-anlegen",
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": "lohn-klaerung-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-klaerung-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lohn-klaerung-anlegen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|lohn|klaerung-fragen|M09-2026-12-14#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T09:16",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "lohn",
+   "tor": "lohnKlaerungRepository.fragen",
+   "torOrt": "src/modules/lohn/klaerung.js:517",
+   "eingabe": {
+    "fall": "M09 14.12",
+    "frage": "Auf welche Kostenstelle zählt der Bürotag von Mehmet Yıldız am 14.12, da keine Baustelle läuft?"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Status",
+      "wert": "Frage gesendet"
+     },
+     {
+      "was": "Glocke",
+      "wert": "dispo:einsatzleiter, Titel mit Fallnummer"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung",
+     "anker": "einsatzleiter-durch-klaerung-lohn",
+     "zustand": "Frage gesendet"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-klaerung-fragen",
+     "zustand": "Frage gesendet"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|lohn|lohn-klaerung-fragen",
+    "tor:lohnKlaerungRepository.fragen",
+    "kontrolle:lohnKlaerungRepository.fragen|NOTIFICATION"
+   ],
+   "nach": [
+    "2026-12-15|lohn|klaerung-anlegen|M09-2026-12-14#woche3"
+   ],
+   "liens": [
+    "lohn › durchfuehrung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Lohn pose la question à l'Einsatzleitung ; la cloche part chez elle avec le numéro du cas",
+   "rezept": {
+    "familie": "klaerung-fragen",
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": "lohn-klaerung-fragen"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-klaerung-fragen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lohn-klaerung-fragen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-N1#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T09:40",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "statistik",
+   "tor": "statistikRepository.rechnungZeitraumSetzen",
+   "torOrt": "src/modules/statistik/repository.js:894",
+   "eingabe": {
+    "nr": "RE-VT2609-9003-N1",
+    "von": "2026-12-01",
+    "bis": "2026-12-09",
+    "akzeptiert": true,
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "betrag": "2 600,00 €"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Leistungszeitraum",
+      "wert": "01.12 bis 09.12, übernommen"
+     },
+     {
+      "was": "Monat des Erlöses",
+      "wert": "Dezember 2026 (offen)"
+     },
+     {
+      "was": "bereits gleich übernommen",
+      "wert": "Verlauf sagt « unverändert »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-leistungszeitraum",
+     "wert": "10.12 bis 10.12"
+    },
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "ln-postfach.zuordnen-form",
+     "wert": "RE-VT2609-9003-N1 → B03",
+     "ankerQuelle": "src/modules/ln/components/LnPostfach.jsx:655"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "finanzen",
+     "anker": "statistiker-finanzen-rechnung",
+     "wert": "1 400,00 € B03"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "CLOSED MONTH",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|statistiker|statistiker-leistungszeitraum",
+    "tor:statistikRepository.rechnungZeitraumSetzen",
+    "ansicht:rentab",
+    "kette:T15",
+    "kette:T15|12"
+   ],
+   "nach": [],
+   "liens": [
+    "ln › statistik"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Statistiker reprend dans la Rentabilität le Leistungszeitraum du Nachtrag RE-VT2609-9003-N1 (01.12 au 09.12) : les 2 600 € restent sur B03 en décembre, et rien ne bouge, la Rechnung le disant déjà",
+   "rezept": {
+    "familie": "zeitraum-uebernehmen",
+    "schirm": "rentab",
+    "schritte": [
+     {
+      "klick": "statistiker-leistungszeitraum"
+     }
+    ],
+    "quelle": "fiche BE|statistiker|statistiker-leistungszeitraum de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "statistiker-leistungszeitraum"
+    ]
+   },
+   "maillon": "leistungszeitraum",
+   "kette": "T15",
+   "glied": 12
+  },
+  {
+   "id": "2026-12-15|statistiker|statistik-final|B03#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T10:00",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "statistik",
+   "tor": null,
+   "eingabe": {
+    "schirme": [
+     "Rentabilität",
+     "Wirtschaft",
+     "Kosten-Zuordnung"
+    ],
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "zeitraum": "26.11 bis 09.12"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Erlös B03",
+      "wert": "30 600,00 € (RE-VT2609-9003 28 000 €, RE-VT2609-9003-N1 2 600 €)"
+     },
+     {
+      "was": "Lohn après le 09.12",
+      "wert": "aucun : plus une heure de chantier sur B03"
+     },
+     {
+      "was": "Unterkunft U02 nach 09.12",
+      "wert": "0,00 €"
+     },
+     {
+      "was": "Fuhrpark KA-VT 2603 nach 09.12",
+      "wert": "0,00 € auf B03"
+     },
+     {
+      "was": "Status",
+      "wert": "Baustelle abgeschlossen"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-rentab-analysieren",
+     "wert": "Erlös 30 600,00 €"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "defizit › wirtschaft",
+     "anker": "wirtschaft.erloes",
+     "wert": "30 600,00 €"
+    },
+    {
+     "profil": "gf",
+     "schirm": "rentab",
+     "anker": "chefin-rentab-defizit",
+     "wert": "30 600,00 €"
+    },
+    {
+     "profil": "projektmanager",
+     "schirm": "rentab",
+     "anker": "pm-rentabilitaet",
+     "wert": "30 600,00 €"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "statzuord",
+     "anker": "statistiker-remontees",
+     "zustand": "keine Kosten nach 10.12"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|statistiker|statistiker-rentab-analysieren",
+    "funktion:BE|statistiker|statistiker-periode",
+    "ansicht:rentab",
+    "schirm-p5:wirtschaft",
+    "kette:T15",
+    "kette:T15|13"
+   ],
+   "nach": [
+    "2026-12-10|unterkunft|zuordnung-beenden|U02-B03#woche3",
+    "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3",
+    "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-N1#woche3"
+   ],
+   "kette": "T15",
+   "glied": 13,
+   "maillon": "statistik-final",
+   "liens": [
+    "statistik › gf",
+    "statistik › projekte"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Statistik et la Rentabilität de B03 sont finales : Erlös 30 600 €, couvert par les deux Rechnungen du sol, plus une heure de chantier après le 09.12, aucun coût d'Unterkunft ni de Fuhrpark après"
+  },
+  {
+   "id": "2026-12-15|projektmanager|rentab-lesen|B03#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T10:15",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "statistik",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Rentabilität je Baustelle",
+    "baustelle": "VT2609-B03 Karlsruhe"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Erlös B03",
+      "wert": "30 600,00 €"
+     },
+     {
+      "was": "Stand",
+      "wert": "final, gleiche Zahl wie Statistik"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "rentab",
+     "anker": "pm-rentabilitaet",
+     "wert": "30 600,00 €"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-rentab-analysieren",
+     "wert": "30 600,00 €"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|projektmanager|pm-rentabilitaet",
+    "ansicht:rentab",
+    "kette:T15"
+   ],
+   "nach": [
+    "2026-12-15|statistiker|statistik-final|B03#woche3"
+   ],
+   "liens": [
+    "statistik › projekte"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Projektmanager relit la Rentabilität finale de B03 : le même Erlös de 32 000 € que la Statistik"
+  },
+  {
+   "id": "2026-12-15|statistiker|aushang-refus|statistiker#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T10:20",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "anschlaege",
+   "tor": "anschlaegeRepository.erstellen",
+   "torOrt": "src/modules/anschlaege/repository.js:72",
+   "eingabe": {
+    "titel": "B03 abgeschlossen",
+    "text": "Ergebnis B03 final",
+    "zielgruppe": "alle",
+    "vonRolle": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:anschlaege"
+     },
+     "hinweis": "la porte écrit la clef « state:anschlaege » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
+    "werte": [
+     {
+      "was": "Aushänge",
+      "wert": "unverändert"
+     }
+    ],
+    "motifQuelle": "la garde du domaine, src/lib/torwache.js:80, avec le libelle du domaine anschlaege de src/lib/roles.js ; la porte n a pas de phrase propre, mesure du banc sur la tete v2-socle 77f29813f"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "msgs",
+     "anker": "statistiker-mitteilungen",
+     "zustand": "Refus angezeigt"
+    },
+    {
+     "profil": "gf",
+     "schirm": "msgs",
+     "anker": "chefin-bericht-lesen",
+     "zustand": "kein neuer Aushang"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "deckt": [
+    "tor:anschlaegeRepository.erstellen",
+    "kontrolle:anschlaegeRepository.erstellen|WRONG ACTOR",
+    "funktion:BE|statistiker|statistiker-mitteilungen"
+   ],
+   "nach": [
+    "2026-12-15|statistiker|statistik-final|B03#woche3"
+   ],
+   "liens": [
+    "anschlaege › statistik"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Statistiker essaie d'afficher au Schwarzes Brett la fin de B03 : la matrice ne lui ouvre pas les Aushänge, la porte refuse avec son motif",
+   "rezept": {
+    "familie": "aushang-refus",
+    "anker": [
+     "statistiker-mitteilungen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|gf|rentab-lesen|B03#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T10:30",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "statistik",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Rentabilität je Baustelle / Defizit-Analyse",
+    "baustelle": "VT2609-B03 Karlsruhe"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Erlös B03",
+      "wert": "30 600,00 €"
+     },
+     {
+      "was": "Defizit-Analyse",
+      "wert": "keine offene Maßnahme"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "rentab",
+     "anker": "chefin-rentab-defizit",
+     "wert": "30 600,00 €"
+    },
+    {
+     "profil": "gf",
+     "schirm": "defizit",
+     "anker": "wirtschaft.urteil",
+     "zustand": "keine Maßnahme",
+     "ankerQuelle": "src/modules/statistik/components/Wirtschaft.jsx:329"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|gf|chefin-rentab-defizit",
+    "ansicht:defizit",
+    "kette:T15"
+   ],
+   "nach": [
+    "2026-12-15|statistiker|statistik-final|B03#woche3"
+   ],
+   "liens": [
+    "statistik › gf"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Geschäftsführung relit la Rentabilität finale de B03 et sa Defizit-Analyse : 32 000 € d'Erlös, rien d'ouvert"
+  },
+  {
+   "id": "2026-12-15|projektmanager|aushang|B08#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T10:40",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "anschlaege",
+   "tor": "anschlaegeRepository.erstellen",
+   "torOrt": "src/modules/anschlaege/repository.js:72",
+   "eingabe": {
+    "titel": "VT2609-B08 Ludwigshafen: Hinweise zum Auftrag",
+    "text": "Zugang über Berliner Platz 1, 67059 Ludwigshafen am Rhein. Leistungsnachweis nach Vorlage InfraGO 2.1 je Kalenderwoche, unterschrieben am letzten Einsatztag. Erster Einsatztag: 04.01.2027.",
+    "zielgruppe": "Team B08",
+    "vonRolle": "projektmanager",
+    "lesebestaetigung": true
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Aushang",
+      "wert": "veröffentlicht, Lesebestätigung verlangt"
+     },
+     {
+      "was": "Zielgruppe",
+      "wert": "Team B08"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-schwarzes-brett",
+     "zustand": "neu, zu bestätigen",
+     "konto": "p-vt2609-m04"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-schwarzes-brett",
+     "zustand": "neu, zu bestätigen",
+     "konto": "p-vt2609-m06"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-schwarzes-brett",
+     "zustand": "neu, zu bestätigen",
+     "konto": "p-vt2609-m16"
+    },
+    {
+     "profil": "projektmanager",
+     "schirm": "msgs",
+     "anker": "pm-aushang-suivi",
+     "wert": "0 gelesen"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:heute",
+     "anker": "sakra-mappe-aushaenge",
+     "zustand": "in der Sakra-Mappe",
+     "konto": "p-vt2609-m04"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:heute",
+     "anker": "sakra-mappe-aushaenge",
+     "zustand": "in der Sakra-Mappe",
+     "konto": "p-vt2609-m06"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:heute",
+     "anker": "sakra-mappe-aushaenge",
+     "zustand": "in der Sakra-Mappe",
+     "konto": "p-vt2609-m16"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|projektmanager|pm-aushang-veroeffentlichen",
+    "tor:anschlaegeRepository.erstellen",
+    "komponente:src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "kette:T16"
+   ],
+   "liens": [
+    "anschlaege › mitarbeiter"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Projektmanager publie pour l'équipe de B08 un Aushang sur l'accès au site et la Vorlage InfraGO du Leistungsnachweis, avec lecture confirmée",
+   "rezept": {
+    "familie": "aushang",
+    "schirm": "msgs",
+    "schritte": [
+     {
+      "klick": "pm-aushang-veroeffentlichen"
+     }
+    ],
+    "quelle": "fiche BE|projektmanager|pm-aushang-veroeffentlichen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "pm-aushang-veroeffentlichen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|nicht-planbar|U310-B#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T11:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "planung",
+   "tor": "darfEingeplantWerden",
+   "torOrt": "src/modules/einsatzsteuerung/logic.js:417",
+   "eingabe": {
+    "woche": "14.12-20.12.26",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "tag": "2026-12-16",
+    "funktion": "150 SA",
+    "feld": "gemeldet",
+    "name": "U310 Person B",
+    "maId": "u310-b"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Kein Mitarbeiter mit diesem Namen",
+    "werte": [
+     {
+      "was": "Namensliste 150 SA",
+      "wert": "U310 Person B nicht vorgeschlagen"
+     },
+     {
+      "was": "Refus unter dem Feld",
+      "wert": "U310 Person B kann nicht eingeplant werden (Kein Mitarbeiter mit diesem Namen)"
+     },
+     {
+      "was": "Woche 14.12-20.12.26",
+      "wert": "nicht geschrieben (writeWeek nicht erreicht)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "k2-gemeldet",
+     "zustand": "Refus, Zelle leer"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan-assistent-knopf",
+     "zustand": "U310 Person B nicht unter den Kandidaten"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "stamm",
+     "anker": "funktionsliste.ausgetretene",
+     "wert": "U310 Person B · 14.12.2026"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-monat-ouvrir",
+     "wert": "ausgeschieden 15.12.2026"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR"
+   ],
+   "deckt": [
+    "funktion:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
+    "komponente:src/modules/einsatzsteuerung/components/NamensWahl.jsx",
+    "ansicht:plan",
+    "kette:T17",
+    "kette:T17|10"
+   ],
+   "nach": [
+    "2026-12-14|verwaltung|austritt|U310-B#woche3"
+   ],
+   "kette": "T17",
+   "glied": 10,
+   "maillon": "nicht-planbar",
+   "liens": [
+    "verwaltung › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "U310 Person B n'est plus planifiable : la liste du Wochenplan ne la propose plus pour B08 le 16.12, et son nom tapé est refusé par la porte du planning avec son motif",
+   "rezept": {
+    "familie": "nicht-planbar",
+    "anker": [
+     "plan-assistent-knopf"
+    ],
+    "ankerQuelle": "l assistant du plan ; « k2-gemeldet » etait un bandeau, pas une commande"
+   }
+  },
+  {
+   "id": "2026-12-15|lohn|urlaubskonto-refus|M16#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T11:15",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "verwaltung",
+   "tor": "verwaltungRepository.urlaubSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3199",
+   "eingabe": {
+    "mitarbeiter": "Nadia Schäfer",
+    "konto": {
+     "jahr": 2026,
+     "anspruch": 0,
+     "uebertrag": 0
+    },
+    "grund": "Eintritt 14.12",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:verwaltung"
+     },
+     "hinweis": "la porte écrit la clef « state:verwaltung » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubskonto M16",
+      "wert": "2026 · Anspruch 0 · Übertrag 0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "urlaubverw",
+     "anker": "verwaltung-urlaubskonto-bearbeiten",
+     "zustand": "Konto gesetzt (Lohn schreibt, QCM B7 b)"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "urlaubverw",
+     "anker": "verwaltung-urlaubskonto-bearbeiten",
+     "zustand": "Konto 2026 · Anspruch 0 · Übertrag 0"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR"
+   ],
+   "deckt": [
+    "tor:verwaltungRepository.urlaubSpeichern",
+    "kontrolle:verwaltungRepository.urlaubSpeichern|GOOD ACTOR",
+    "ansicht:urlaubverw",
+    "kette:T17"
+   ],
+   "nach": [
+    "2026-12-15|lohn|lohnmonat-dezember|2026-12#woche3"
+   ],
+   "liens": [
+    "lohn › verwaltung"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "GESTE RETIRÉE (décision R3 du Leitstand-3, 31.10.2026, suite au jugement de K3-PRÜFER-XY sur FEHLER 53, §7). Le monde du recette VT2609 NE PORTE PAS M16 : aucune geste n'y bâtit sa fiche, et 2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3 (stammdaten.neuerMitarbeiterMitSpur) est elle-même déclarée banc.spielbar: false. Jouée, cette geste rendait donc MONDE : « Urlaubskonto : aucun Mitarbeiter « Nadia Schäfer » dans le monde » : depuis que FEHLER 53 a rendu ses trois positions à la porte (avant, l'appel mal formé levait et masquait l'absence). LES DEUX VOIES ÉTAIENT OUVERTES (§7) : donner la personne au monde du recette, ou retirer la geste en écrivant pourquoi. Le Leitstand-3 a tranché pour le retrait : on ne déplace pas une base de mesure. CE QUI PORTE LA COUVERTURE À SA PLACE, et c'est mesuré, pas supposé : la cellule verwaltungRepository.urlaubSpeichern | GOOD ACTOR du gate-sweep est VERTE sur BEWEIS-BANC-2026-11-27.jsonl:354 (2026-11-27|verwaltung|passage|verwaltungRepository.urlaubSpeichern#kontrolle) ; la mesure propre au profil « lohn » : que le gate-sweep ne suit pas par profil : est figée dans la banque src/__tests__/lauf4/f53-aufrufer-urlaubkonto-trois-positions.test.js, dont la quatrième clause joue TOUT en akteurVonDrole(\"lohn\") et écrit le compte par la vraie porte. Aucune cellule ne perd donc son témoin. La déclaration `ecran` n'est PAS touchée : la table des jouables est le lot de F2/CET, à eux de la refléter s'ils le veulent.",
+    "zurueckgezogen": {
+     "am": "2026-10-31",
+     "durch": "R3 Leitstand-3",
+     "quelle": "#36 6537387851 §7 (Urteil K3-PRÜFER-XY zu FEHLER 53)"
+    }
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Lohnbuchhaltung, en relisant M16, pose elle-même son Urlaubskonto 2026 : depuis le QCM B7 b (Inhaber 30.10.2026 : « la paie voit les jours des congés et peut lire et écrire ») la porte est celle du domaine « urlaubkonto » et la laisse passer ; la Verwaltung relit le même konto. (L'id garde « refus » : il porte les preuves du banc.)",
+   "rezept": {
+    "familie": "urlaubskonto-setzen",
+    "anker": [
+     "verwaltung-urlaubskonto-bearbeiten"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|aushang-gelesen|jahresende-M04#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T11:30",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m04"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "anschlaege",
+   "tor": "anschlaegeRepository.alsGelesen",
+   "torOrt": "src/modules/anschlaege/repository.js:328",
+   "eingabe": {
+    "tab": "chat",
+    "aushang": "Aushang zum Jahresende (GF, 14.12)",
+    "knopf": "gelesen & verstanden"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Lesebestätigung",
+      "wert": "Oliver Grant, 2026-12-15"
+     },
+     {
+      "was": "zweiter Klick",
+      "wert": "keine zweite Bestätigung"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-schwarzes-brett",
+     "zustand": "gelesen",
+     "konto": "p-vt2609-m04"
+    },
+    {
+     "profil": "gf",
+     "schirm": "msgs",
+     "anker": "chefin-bericht-lesen",
+     "wert": "eine Lesebestätigung mehr"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE"
+   ],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-schwarzes-brett",
+    "tor:anschlaegeRepository.alsGelesen",
+    "ma-tab:chat",
+    "kette:T11"
+   ],
+   "nach": [
+    "2026-12-14|gf|aushang|jahresende#woche3"
+   ],
+   "liens": [
+    "anschlaege › gf"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M04, entre deux chantiers, signe « gelesen & verstanden » sous l'Aushang de fin d'année",
+   "rezept": {
+    "familie": "aushang-gelesen",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schwarzes-brett"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schwarzes-brett de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|abweichung-melden|B03-M11#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T12:00",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m11"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "qm",
+   "tor": "nichtkonformitaetenRepository.erfassen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
+   "eingabe": {
+    "tab": "heute",
+    "herkunft": "meldung",
+    "ziel": {
+     "art": "baustelle",
+     "id": "VT2609-B03 Karlsruhe",
+     "bezeichnung": "VT2609-B03 Karlsruhe"
+    },
+    "titel": "Absperrung am Posten Nord unvollständig",
+    "beschreibung": "Zwischen Gleis und Gehweg fehlte ein Element der Absperrung.\nVorfall am 2026-12-09, bei der Abnahme vom 11.12 festgehalten",
+    "von": "Sarah Collins",
+    "drole": "mitarbeiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Dossier",
+      "wert": "NK-20261215-…, Status erfasst"
+     },
+     {
+      "was": "Herkunft",
+      "wert": "Meldung einer Mitarbeiterin oder eines Mitarbeiters"
+     },
+     {
+      "was": "sichtbar für M11",
+      "wert": "nur ihr eigenes Dossier"
+     },
+     {
+      "was": "Glocken",
+      "wert": "teamleiter, chefin, qm, einsatzleiter"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:heute",
+     "anker": "ma.abweichung.meine",
+     "wert": "1 Meldung",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.dossier",
+     "zustand": "erfasst"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "abweichungen",
+     "anker": "nk.status",
+     "zustand": "erfasst"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "abweichungen",
+     "anker": "nk.liste",
+     "zustand": "neu"
+    },
+    {
+     "profil": "gf",
+     "schirm": "qmcockpit",
+     "anker": "qm.summe.offen",
+     "zustand": "1 offen mehr"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:U|ma-abweichung|ma-abw-r1",
+    "tor:nichtkonformitaetenRepository.erfassen",
+    "schirm-p5:ma-abweichung",
+    "ma-tab:heute",
+    "kette:T7",
+    "kontrolle:nichtkonformitaetenRepository.erfassen|NOTIFICATION"
+   ],
+   "nach": [
+    "2026-12-15|mitarbeiter|plan-lesen|B08-M16#woche3"
+   ],
+   "kette": "T7",
+   "glied": 12,
+   "liens": [
+    "qm › einsatzsteuerung",
+    "qm › koordination"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "T7 continue : M11, qui a tenu le Bürotag de l'Abnahme de B03 le 11.12, signale depuis son onglet Heute l'écart qu'elle y a noté (une Absperrung incomplète au poste nord, le 09.12) ; elle ne voit que le sien",
+   "rezept": {
+    "familie": "abweichung-melden",
+    "schirm": "ma:heute",
+    "schritte": [
+     {
+      "klick": "ma.abweichung.senden"
+     }
+    ],
+    "quelle": "MaAbweichungMelden : bouton « ma.abweichung.senden » ; l onglet heute du Mitarbeiter le porte"
+   }
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|sofortmassnahme|B03#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T12:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "qm",
+   "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:518",
+   "eingabe": {
+    "dossier": "NK-20261215 (Absperrung Posten Nord)",
+    "text": "Absperrung am Posten Nord wurde am 09.12 vor Schichtende mit dem vorhandenen Absperrmaterial geschlossen",
+    "drole": "einsatzleiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Sofortmaßnahme",
+      "wert": "festgehalten"
+     },
+     {
+      "was": "Material",
+      "wert": "kein neuer Ausgang (vorhandenes Material umgestellt)"
+     },
+     {
+      "was": "Regel 07.10 Q4",
+      "wert": "die Einsatzleitung behandelt unter nichtkonformitaet_massnahme"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.sofort",
+     "zustand": "Sofortmaßnahme gesetzt"
+    },
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.dossier",
+     "zustand": "Sofortmaßnahme sichtbar"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "abweichungen",
+     "anker": "nk.status",
+     "zustand": "erfasst, Sofortmaßnahme"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:nichtkonformitaetenRepository.sofortmassnahme",
+    "schirm-p5:nk-register",
+    "komponente:src/modules/audit/components/NkRegister.jsx",
+    "kette:T7"
+   ],
+   "nach": [
+    "2026-12-15|mitarbeiter|abweichung-melden|B03-M11#woche3"
+   ],
+   "liens": [
+    "qm › einsatzsteuerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Einsatzleitung, qui reçoit l'écart, pose la Sofortmaßnahme : l'Absperrung du poste nord a été refermée le 09.12 avec le matériel déjà sur place. Attendu ok selon la règle Q4 du 07.10 ; le code refuse aujourd'hui (défaut rapporté)",
+   "rezept": {
+    "familie": "sofortmassnahme",
+    "schirm": "abweichungen › nk-register",
+    "schritte": [
+     {
+      "klick": "nk.dossier",
+      "nav": true
+     },
+     {
+      "klick": "nk.geste.sofort",
+      "nav": true
+     },
+     {
+      "fuelle": "nk.panel.sofort-text",
+      "wert": "$eingabe.text"
+     },
+     {
+      "klick": "nk.panel.senden"
+     }
+    ],
+    "quelle": "NkRegister.jsx : Geste anker « nk.geste.sofort » (:403), panneau « nk.panel.sofort » (:539), champ « nk.panel.sofort-text », envoi « nk.panel.senden » (:484)"
+   }
+  },
+  {
+   "id": "2026-12-15|lnb|sakra-kanal|B08#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T13:00",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "ln",
+   "tor": "kanalRepository.senden",
+   "torOrt": "src/modules/ln/kanalRepository.js:34",
+   "eingabe": {
+    "an": "Mehmet Yıldız",
+    "baustelleRef": "VT2609-B08 Ludwigshafen",
+    "text": "LN B08 KW01 2027: Vorlage InfraGO 2.1, eine Seite je Kalenderwoche, bitte am 18.12 nach Schichtende in der App unterschreiben.",
+    "vonRolle": "lnb"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Nachricht",
+      "wert": "im Sakra-Kanal an Mehmet Yıldız, Baustelle B08"
+     },
+     {
+      "was": "Mitglieder laut KANAL_ROLLEN",
+      "wert": "LN-Management ist Mitglied"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "lnb-sakra-kanal",
+     "zustand": "gesendet"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:heute",
+     "anker": "sakra-mappe",
+     "zustand": "Nachricht in der Sakra-Mappe",
+     "konto": "p-vt2609-m09",
+     "ankerQuelle": "src/components/SakraMappe.jsx:217"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "wa",
+     "anker": "teamleiter-sakra-kanal",
+     "zustand": "lesbar"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|lnb|lnb-sakra-kanal",
+    "tor:kanalRepository.senden",
+    "ansicht:ln",
+    "kette:T16"
+   ],
+   "nach": [
+    "2026-12-15|lnb|lnw-vorbereitung|B08-KW01-2027#woche3"
+   ],
+   "liens": [
+    "ln › mitarbeiter"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le LN-Management écrit à M09, Sakra de B08, dans le Sakra-Kanal : le LN de la KW01 2027 suit la Vorlage InfraGO 2.1 et se signe le 08.01.2027. Attendu ok (fonction lnb-sakra-kanal) ; la garde du code refuse aujourd'hui le LN-Management (défaut rapporté)",
+   "rezept": {
+    "familie": "sakra-kanal",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-sakra-kanal"
+     }
+    ],
+    "quelle": "fiche BE|lnb|lnb-sakra-kanal de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lnb-sakra-kanal"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|klaerung-antworten|M09-2026-12-14#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T13:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "durchfuehrung",
+   "tor": "lohnKlaerungRepository.antworten",
+   "torOrt": "src/modules/lohn/klaerung.js:541",
+   "eingabe": {
+    "fall": "M09 14.12",
+    "antwort": "Bürotag 08:00-12:00 nach Plan, keine Baustelle läuft: die vier Stunden zählen auf die Verwaltung, nicht auf eine Baustelle."
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Status",
+      "wert": "Antwort erhalten"
+     },
+     {
+      "was": "Glocke",
+      "wert": "dispo:lohn"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung",
+     "anker": "einsatzleiter-durch-klaerung-lohn",
+     "zustand": "beantwortet"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-klaerung-geklaert",
+     "zustand": "Antwort erhalten"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn",
+    "tor:lohnKlaerungRepository.antworten",
+    "ansicht:durchfuehrung"
+   ],
+   "nach": [
+    "2026-12-15|lohn|klaerung-fragen|M09-2026-12-14#woche3"
+   ],
+   "liens": [
+    "durchfuehrung › lohn"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Einsatzleitung répond à la Klärung du Lohn depuis le plan : le Bürotag va de 08:00 à 12:00 et ne tombe sur aucun chantier",
+   "rezept": {
+    "familie": "klaerung-antworten",
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-durch-klaerung-lohn"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-durch-klaerung-lohn"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T13:45",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m09"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "antraege",
+   "tor": null,
+   "eingabe": {
+    "tab": "antr",
+    "antrag": "Vorschuss 250 €"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Vorschuss",
+      "wert": "250,00 € genehmigt am 11.12"
+     },
+     {
+      "was": "Abzug",
+      "wert": "vom Lohn Dezember, noch nicht gebucht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "mitarbeiter-vorschuss",
+     "wert": "250,00 € genehmigt",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "vorschuss-summe-abgezogen",
+     "zustand": "zum 15. abzuziehen",
+     "ankerQuelle": "src/modules/lohn/components/LohnabzuegeTab.jsx:440"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-vorschuss",
+    "ma-tab:antr",
+    "kette:T5"
+   ],
+   "nach": [
+    "2026-12-11|gf|vorschuss-entscheiden|M09#woche3"
+   ],
+   "liens": [
+    "antraege › lohn"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M09 relit son Vorschuss de 250 € : genehmigt le 11.12, à retenir sur le Lohn de décembre"
+  },
+  {
+   "id": "2026-12-15|qm|nk-register|B03#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T14:00",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "qm",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Abweichungen & Maßnahmen",
+    "filter": "offen",
+    "dossier": "NK-20261215 (Absperrung Posten Nord, B03)"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Dossier",
+      "wert": "erfasst, Herkunft Meldung, Ziel VT2609-B03 Karlsruhe"
+     },
+     {
+      "was": "fehlende Schritte",
+      "wert": "Bewertung, Ursache, Maßnahme, Wirksamkeit"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.dossier",
+     "zustand": "erfasst"
+    },
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.fehlt",
+     "zustand": "Bewertung fehlt"
+    },
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qm.summe.offen",
+     "wert": "1 offen auf B03"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "abweichungen",
+     "anker": "nk.status",
+     "zustand": "gleich"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:U|nk-register|nk-r1",
+    "schirm-p5:nk-register",
+    "ansicht:abweichungen",
+    "komponente:src/modules/audit/components/NkRegister.jsx",
+    "kette:T7"
+   ],
+   "nach": [
+    "2026-12-15|mitarbeiter|abweichung-melden|B03-M11#woche3",
+    "2026-12-15|einsatzleiter|sofortmassnahme|B03#woche3"
+   ],
+   "kette": "T7",
+   "glied": 13,
+   "liens": [
+    "qm › qm"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "T7 continue : le Qualitätsmanager reçoit l'écart de B03 au registre et ouvre son dossier ; les étapes manquantes sont nommées"
+  },
+  {
+   "id": "2026-12-15|qm|nk-bewerten|B03#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T14:15",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "qm",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:498",
+   "eingabe": {
+    "dossier": "NK-20261215 (Absperrung Posten Nord)",
+    "schwere": "mittel",
+    "wesentlich": true,
+    "begruendung": "Die Absperrung ist Teil der Sicherungspflicht des Auftrags."
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Bewertung",
+      "wert": "mittel · wesentlich"
+     },
+     {
+      "was": "Status",
+      "wert": "bewertet"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.wesentlich",
+     "wert": "wesentlich"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "abweichungen",
+     "anker": "nk.status",
+     "zustand": "bewertet"
+    },
+    {
+     "profil": "gf",
+     "schirm": "qmcockpit",
+     "anker": "qm.raum.offen",
+     "zustand": "bewertet"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:U|nk-register|nk-r2",
+    "tor:nichtkonformitaetenRepository.bewerten",
+    "schirm-p5:nk-register",
+    "kette:T7"
+   ],
+   "nach": [
+    "2026-12-15|qm|nk-register|B03#woche3"
+   ],
+   "liens": [
+    "qm › einsatzsteuerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Qualitätsmanager évalue l'écart : gravité moyenne, « wesentlich » au sens de l'Auftraggeber, avec sa raison",
+   "rezept": {
+    "familie": "nk-bewerten",
+    "schirm": "abweichungen › nk-register",
+    "schritte": [
+     {
+      "klick": "nk.dossier",
+      "nav": true
+     },
+     {
+      "klick": "nk.geste.bewerten",
+      "nav": true
+     },
+     {
+      "waehle": "nk.panel.schwere",
+      "wert": "$eingabe.schwere"
+     },
+     {
+      "fuelle": "nk.panel.begruendung",
+      "wert": "$eingabe.begruendung"
+     },
+     {
+      "klick": "nk.panel.senden"
+     }
+    ],
+    "quelle": "NkRegister.jsx : « nk.geste.bewerten » (:397), panneau « nk.panel.bewerten », champs « nk.panel.schwere » et « nk.panel.begruendung », envoi « nk.panel.senden »"
+   }
+  },
+  {
+   "id": "2026-12-15|qm|schliessen-refus|B03#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T14:20",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "qm",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:807",
+   "eingabe": {
+    "dossier": "NK-20261215 (Absperrung Posten Nord)",
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:nichtkonformitaeten"
+     },
+     "hinweis": "la porte écrit la clef « state:nichtkonformitaeten » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung für diesen Schritt.",
+    "werte": [
+     {
+      "was": "grund",
+      "wert": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+     },
+     {
+      "was": "Dossier",
+      "wert": "bleibt offen"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "abweichungen",
+     "anker": "nk.refus",
+     "zustand": "Refus angezeigt"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "abweichungen",
+     "anker": "nk.status",
+     "zustand": "bewertet, offen"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "deckt": [
+    "tor:nichtkonformitaetenRepository.schliessen",
+    "kontrolle:nichtkonformitaetenRepository.schliessen|WRONG ACTOR",
+    "schirm-p5:nk-register",
+    "kette:T7"
+   ],
+   "nach": [
+    "2026-12-15|qm|nk-bewerten|B03#woche3"
+   ],
+   "liens": [
+    "qm › koordination"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Qualitätsmanager essaie de clore le dossier : clore appartient aux trois décideurs (clause 287, il propose et n'ordonne pas), la porte refuse et nomme le domaine",
+   "rezept": {
+    "familie": "schliessen-refus",
+    "anker": [
+     "nk.geste.schliessen"
+    ],
+    "ankerQuelle": "src/modules/audit/components/NkRegister.jsx : data-anker « nk.geste.schliessen »",
+    "schirm": "abweichungen › nk-register"
+   }
+  },
+  {
+   "id": "2026-12-15|lohn|klaerung-geklaert|M09-2026-12-14#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T14:30",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "lohn",
+   "tor": "lohnKlaerungRepository.geklaert",
+   "torOrt": "src/modules/lohn/klaerung.js:561",
+   "eingabe": {
+    "fall": "M09 14.12",
+    "entscheidung": "Bürotag 08:00-12:00 bleibt, 4 h; keine Baustelle, keine Zuordnung in der Statistik"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Status",
+      "wert": "geklärt"
+     },
+     {
+      "was": "Betrag",
+      "wert": "unverändert"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-klaerung-geklaert",
+     "zustand": "geklärt"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung",
+     "anker": "einsatzleiter-durch-klaerung-lohn",
+     "zustand": "geklärt"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|lohn|lohn-klaerung-geklaert",
+    "tor:lohnKlaerungRepository.geklaert"
+   ],
+   "nach": [
+    "2026-12-15|einsatzleiter|klaerung-antworten|M09-2026-12-14#woche3"
+   ],
+   "liens": [
+    "lohn › durchfuehrung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Lohn tranche la Klärung : le Bürotag reste de 08:00 à 12:00 et ne se rattache à aucun chantier",
+   "rezept": {
+    "familie": "klaerung-geklaert",
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": "lohn-klaerung-geklaert"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-klaerung-geklaert de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lohn-klaerung-geklaert"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|lohn|klaerung-freigeben|M09-2026-12-14#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T14:35",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "lohn",
+   "tor": "lohnKlaerungRepository.freigeben",
+   "torOrt": "src/modules/lohn/klaerung.js:577",
+   "eingabe": {
+    "fall": "M09 14.12"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Status",
+      "wert": "für Lohn freigegeben"
+     },
+     {
+      "was": "offene Fälle Dezember",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-klaerung-freigeben",
+     "zustand": "0 Anfrage für B08"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-pruef-ursachen",
+     "zustand": "kein offener Fall"
+    },
+    {
+     "profil": "gf",
+     "schirm": "lohnauto",
+     "anker": "lohn-freigeben",
+     "zustand": "Klärung erledigt",
+     "ankerQuelle": "src/modules/lohn/components/LohnBereich.jsx:1197"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|lohn|lohn-klaerung-freigeben",
+    "tor:lohnKlaerungRepository.freigeben"
+   ],
+   "nach": [
+    "2026-12-15|lohn|klaerung-geklaert|M09-2026-12-14#woche3"
+   ],
+   "liens": [
+    "lohn › abschluss"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Lohn libère le cas pour la paie : décembre n'est plus retenu par une Klärung ouverte",
+   "rezept": {
+    "familie": "klaerung-freigeben",
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": "lohn-klaerung-freigeben"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-klaerung-freigeben de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lohn-klaerung-freigeben"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|kraftstoff|fuhrpark-lesen|KA-VT2603#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T14:40",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fuhrpark",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Fuhrpark › Kfz-Kosten (Nur-Lesen)",
+    "fahrzeug": "KA-VT 2603"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Reparatur Bremsen",
+      "wert": "180,00 € auf B08 (S17)"
+     },
+     {
+      "was": "Schreibknöpfe",
+      "wert": "keine"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fzkosten",
+     "anker": "fp.fahrzeug",
+     "wert": "180,00 € B08",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-kfzkosten-erfassen",
+     "wert": "180,00 € B08"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|kraftstoff|kraftstoff-fuhrpark-lecture",
+    "ansicht:fzkosten",
+    "kette:T10"
+   ],
+   "nach": [
+    "2026-12-15|fuhrpark|postfach-rechnung|KA-VT2603#woche3"
+   ],
+   "liens": [
+    "fuhrpark › kraftstoff"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Kraftstoff lit en lecture seule les Kfz-Kosten de KA-VT 2603 : la réparation de 180 € est sur B08"
+  },
+  {
+   "id": "2026-12-15|kraftstoff|kfzkosten-refus|KA-VT2603#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T14:45",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fuhrpark",
+   "tor": "fuhrparkRepository.kfzKostenSpeichern",
+   "torOrt": "src/modules/fuhrpark/repository.js:1482",
+   "eingabe": {
+    "fahrzeug": "KA-VT 2603",
+    "art": "sonstiges",
+    "betrag": 0,
+    "notiz": "Tankkarte Dezember",
+    "baustelle": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
+    "werte": [
+     {
+      "was": "Kfz-Kosten",
+      "wert": "unverändert"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fzkosten",
+     "anker": "fp.fahrzeug",
+     "zustand": "Refus, nur lesen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-kfzkosten-erfassen",
+     "zustand": "keine neue Position"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "deckt": [
+    "tor:fuhrparkRepository.kfzKostenSpeichern",
+    "kontrolle:fuhrparkRepository.kfzKostenSpeichern|WRONG ACTOR",
+    "ansicht:fzkosten"
+   ],
+   "nach": [
+    "2026-12-15|kraftstoff|fuhrpark-lesen|KA-VT2603#woche3"
+   ],
+   "liens": [
+    "kraftstoff › fuhrpark"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Kraftstoff essaie de noter une position dans les Kfz-Kosten : le domaine Fuhrpark ne lui est pas ouvert, la porte refuse et nomme le domaine",
+   "rezept": {
+    "familie": "kfzkosten-refus",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ],
+    "ankerQuelle": "inventaire BE|fuhrpark|fuhrpark-kfzkosten-erfassen",
+    "schirm": "fzkosten"
+   }
+  },
+  {
+   "id": "2026-12-15|gf|urlaub-entscheiden|M12#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T15:00",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "abwesenheit",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "eingabe": {
+    "antrag": "Urlaub Ioana Dumitru 21.12 bis 31.12",
+    "status": "genehmigt",
+    "grund": "Jahresende, kein Einsatz geplant"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Antrag",
+      "wert": "genehmigt"
+     },
+     {
+      "was": "Urlaubskonto",
+      "wert": "um die Arbeitstage des Zeitraums gebucht (Wert vom Banc relesen)"
+     },
+     {
+      "was": "Plan 21.12 bis 31.12",
+      "wert": "abwesend"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "ma-antrag-urlaub",
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m12"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "urlaubverw",
+     "anker": "verwaltung-urlaubskonto-bearbeiten",
+     "zustand": "gebucht"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "k2-gemeldet",
+     "zustand": "Sperre Urlaub genehmigt 21.12 bis 31.12"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-absenzen-lohn",
+     "zustand": "Urlaub Dezember"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "tor:abwesenheitTor.entscheiden",
+    "ansicht:antr"
+   ],
+   "nach": [
+    "2026-12-15|mitarbeiter|urlaub-antrag|M12#woche3"
+   ],
+   "liens": [
+    "abwesenheit › planung",
+    "abwesenheit › verwaltung",
+    "abwesenheit › lohn"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de M12 (21.12 au 31.12) ; le plan, le compte de congés et la paie le lisent",
+   "rezept": {
+    "familie": "urlaub-entscheiden",
+    "schirm": "antr",
+    "schritte": [
+     {
+      "klick": "teamleiter-antrag-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr"
+   }
+  },
+  {
+   "id": "2026-12-15|gf|urlaub-entscheiden|M07#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T15:02",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "abwesenheit",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "eingabe": {
+    "antrag": "Urlaub Kamil Nowak 21.12 bis 31.12",
+    "status": "genehmigt",
+    "grund": "Jahresende, kein Einsatz geplant"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Antrag",
+      "wert": "genehmigt"
+     },
+     {
+      "was": "Urlaubskonto",
+      "wert": "um die Arbeitstage des Zeitraums gebucht (Wert vom Banc relesen)"
+     },
+     {
+      "was": "Plan 21.12 bis 31.12",
+      "wert": "abwesend"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "ma-antrag-urlaub",
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m07"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "urlaubverw",
+     "anker": "verwaltung-urlaubskonto-bearbeiten",
+     "zustand": "gebucht"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "k2-gemeldet",
+     "zustand": "Sperre Urlaub genehmigt 21.12 bis 31.12"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "lohn-absenzen-lohn",
+     "zustand": "Urlaub Dezember"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "tor:abwesenheitTor.entscheiden",
+    "ansicht:antr"
+   ],
+   "nach": [
+    "2026-12-15|mitarbeiter|urlaub-antrag|M07#woche3"
+   ],
+   "liens": [
+    "abwesenheit › planung",
+    "abwesenheit › verwaltung",
+    "abwesenheit › lohn"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de M07 (21.12 au 31.12) ; le plan, le compte de congés et la paie le lisent",
+   "rezept": {
+    "familie": "urlaub-entscheiden",
+    "schirm": "antr",
+    "schritte": [
+     {
+      "klick": "teamleiter-antrag-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr"
+   }
+  },
+  {
+   "id": "2026-12-15|unterkunft|nachricht|U01-M16#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T15:10",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "chat",
+   "tor": "chatRepository.senden",
+   "torOrt": "src/modules/chat/repository.js:560",
+   "eingabe": {
+    "faden": "Allgemein · Nadia Schäfer",
+    "text": "Ihr Bett M16 in VT2609-U01 Mannheim (Käfertaler Str. 190) ist bis 18.12 reserviert. Bei Problemen bitte im Profil unter Meine Unterkunft melden."
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Nachricht",
+      "wert": "zugestellt, Glocke bei Nadia Schäfer"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-dispo",
+     "zustand": "neu",
+     "konto": "p-vt2609-m16"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-unterkunft",
+     "wert": "VT2609-U01 Mannheim bis 18.12",
+     "konto": "p-vt2609-m16"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "msgs",
+     "anker": "unterkunft-msgs",
+     "zustand": "gesendet"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|unterkunft|unterkunft-msgs",
+    "tor:chatRepository.senden",
+    "ansicht:msgs",
+    "kette:T17"
+   ],
+   "nach": [
+    "2026-12-15|unterkunft|uebersicht|U01-U04#woche3"
+   ],
+   "liens": [
+    "unterkunft › chat",
+    "chat › mitarbeiter"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Unterkunft écrit à M16 après sa première nuit : son lit M16 à VT2609-U01 Mannheim est réservé jusqu'au 18.12",
+   "rezept": {
+    "familie": "nachricht",
+    "schirm": "msgs",
+    "schritte": [
+     {
+      "klick": "unterkunft-msgs"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-msgs de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "unterkunft-msgs"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|fahrgemeinschaft|zuordnung-refus|MA-VT2602#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T15:20",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fuhrpark",
+   "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
+   "torOrt": "src/modules/fuhrpark/repository.js:1465",
+   "eingabe": {
+    "fahrzeug": "MA-VT 2602",
+    "periode": "B08 ab 04.01.2027",
+    "patch": {
+     "bis": "2027-01-08"
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fuhrpark“ nicht schreiben",
+    "werte": [
+     {
+      "was": "Zuordnung MA-VT 2602",
+      "wert": "unverändert"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fzzuord",
+     "anker": "fuhrpark-periode-bearbeiten",
+     "zustand": "Refus"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzzuord",
+     "anker": "fuhrpark-zuordnen-periode",
+     "zustand": "unverändert"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "deckt": [
+    "tor:fuhrparkRepository.zuordnungPeriodeBearbeiten",
+    "kontrolle:fuhrparkRepository.zuordnungPeriodeBearbeiten|WRONG ACTOR",
+    "ansicht:fzzuord"
+   ],
+   "nach": [
+    "2026-12-15|fahrgemeinschaft|nicht-optimiert|B08#woche3",
+    "2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › fuhrpark"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Fahrgemeinschaft voudrait borner elle-même au 08.01.2027 la période de MA-VT 2602 sur B08 : la Zuordnung est au Fuhrpark, la porte refuse et nomme le domaine",
+   "rezept": {
+    "familie": "zuordnung-refus",
+    "anker": [
+     "fuhrpark-periode-bearbeiten"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|teamleiter|kosten-refus|RE-VT2609-9003-N1#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T15:30",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "statistik",
+   "tor": "statistikRepository.rechnungZeitraumSetzen",
+   "torOrt": "src/modules/statistik/repository.js:894",
+   "eingabe": {
+    "nr": "RE-VT2609-9003-N1",
+    "von": "2026-12-01",
+    "bis": "2026-12-09",
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:statistik"
+     },
+     "hinweis": "la porte écrit la clef « state:statistik » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
+    "werte": [
+     {
+      "was": "Leistungszeitraum",
+      "wert": "unverändert 01.12 bis 09.12"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "rentab",
+     "anker": "statistiker-leistungszeitraum",
+     "zustand": "Refus"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-leistungszeitraum",
+     "wert": "10.12 bis 10.12"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "deckt": [
+    "tor:statistikRepository.rechnungZeitraumSetzen",
+    "kontrolle:statistikRepository.rechnungZeitraumSetzen|WRONG ACTOR",
+    "ansicht:rentab"
+   ],
+   "nach": [
+    "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-N1#woche3"
+   ],
+   "liens": [
+    "statistik › koordination"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Teamleiter, qui relit la fin de B03, essaie de reprendre lui-même le Leistungszeitraum du Nachtrag : la Kosten-Zuordnung appartient au Statistiker, refus nommé",
+   "rezept": {
+    "familie": "kosten-refus",
+    "anker": [
+     "statistiker-leistungszeitraum"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|aufgabe-erledigt|M16-onboarding#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T16:20",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "koordination",
+   "tor": "koordinationRepository.todoStatus",
+   "torOrt": "src/modules/koordination/repository.js:1744",
+   "eingabe": {
+    "aufgabe": "Nadia Schäfer einarbeiten: Unterweisung am 14.12 lesen, erste Schicht auf VT2609-B08 am 04.01.2027",
+    "status": "erledigt",
+    "rolle": "einsatzleiter",
+    "nachweis": "Unterweisung am 14.12 gelesen, Aushang am 15.12 bestätigt, erste Schicht auf B08 für den 04.01.2027 vorgesehen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Status",
+      "wert": "erledigt mit Nachweis"
+     },
+     {
+      "was": "Glocke",
+      "wert": "beim Teamleiter"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "todos",
+     "anker": "aufgabe-panel-zeile",
+     "zustand": "erledigt",
+     "ankerQuelle": "src/modules/todo/components/AufgabePanel.jsx:91"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "todosall",
+     "anker": "teamleiter-aufgabe-pruefung",
+     "zustand": "zu prüfen"
+    },
+    {
+     "profil": "gf",
+     "schirm": "todosall",
+     "anker": "chefin-aufgabe-pruefen",
+     "zustand": "erledigt"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben",
+    "tor:koordinationRepository.todoStatus",
+    "ansicht:todos",
+    "kette:T11"
+   ],
+   "nach": [
+    "2026-12-10|teamleiter|onboarding-aufgaben|M16#woche3"
+   ],
+   "liens": [
+    "koordination › teamleiter"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Einsatzleitung déclare faite son Aufgabe de l'arrivée de M16, preuve à l'appui : l'Unterweisung est lue, l'Aushang confirmé, et la première Schicht est fixée au 04.01.2027",
+   "rezept": {
+    "familie": "aufgabe-erledigt",
+    "schirm": "todos",
+    "schritte": [
+     {
+      "geh": "todos"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-erledigen",
+      "nav": true
+     },
+     {
+      "fuelle": "aufg-eingabe-erledigen",
+      "wert": "$eingabe.nachweis"
+     },
+     {
+      "klick": "aufgabe-panel-bestaetigen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Aufgabe der Einsatzleitung zur Ankunft M16 (vom Teamleiter am 10.12)",
+    "grund": "der Titel, den 2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3 schreibt (die Aufgabe der Einsatzleitung vom 10.12)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
+   }
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|aufgabe-pruefen-refus|M16-onboarding#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T16:22",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "koordination",
+   "tor": "koordinationRepository.todoStatus",
+   "torOrt": "src/modules/koordination/repository.js:1744",
+   "eingabe": {
+    "aufgabe": "Nadia Schäfer einarbeiten: Unterweisung am 14.12 lesen, erste Schicht auf VT2609-B08 am 04.01.2027",
+    "status": "geprueft",
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:koordination"
+     },
+     "hinweis": "la porte écrit la clef « state:koordination » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur wer die Aufgabe gegeben hat, kann sie prüfen",
+    "werte": [
+     {
+      "was": "Status",
+      "wert": "bleibt erledigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "todos",
+     "anker": "aufgabe-panel-status",
+     "zustand": "erledigt, nicht geprüft"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "todosall",
+     "anker": "teamleiter-aufgabe-pruefung",
+     "zustand": "zu prüfen"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "deckt": [
+    "tor:koordinationRepository.todoStatus",
+    "kontrolle:koordinationRepository.todoStatus|WRONG ACTOR",
+    "ansicht:todos"
+   ],
+   "nach": [
+    "2026-12-15|einsatzleiter|aufgabe-erledigt|M16-onboarding#woche3"
+   ],
+   "liens": [
+    "koordination › koordination"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Einsatzleitung essaie de valider elle-même sa propre Aufgabe : seul celui qui l'a donnée la prüft, la porte refuse avec son motif",
+   "rezept": {
+    "familie": "aufgabe-pruefen-refus",
+    "anker": [
+     "aufgabe-panel-pruefen"
+    ],
+    "ankerQuelle": "src/modules/todo/aufgabe.js:396",
+    "schirm": "todosall"
+   },
+   "titelAngeglichen": {
+    "vorher": "Aufgabe der Einsatzleitung zur Ankunft M16",
+    "grund": "der Titel, den 2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3 schreibt (die Aufgabe der Einsatzleitung vom 10.12)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
+   }
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|aushang-gelesen|B08-M16#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T16:45",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m16"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "anschlaege",
+   "tor": "anschlaegeRepository.alsGelesen",
+   "torOrt": "src/modules/anschlaege/repository.js:328",
+   "eingabe": {
+    "tab": "chat",
+    "aushang": "VT2609-B08 Ludwigshafen: Hinweise zum Auftrag",
+    "knopf": "gelesen & verstanden"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Lesebestätigung",
+      "wert": "Nadia Schäfer, 2026-12-15"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-schwarzes-brett",
+     "zustand": "gelesen",
+     "konto": "p-vt2609-m16"
+    },
+    {
+     "profil": "projektmanager",
+     "schirm": "msgs",
+     "anker": "pm-aushang-suivi",
+     "wert": "1 gelesen"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE"
+   ],
+   "deckt": [
+    "tor:anschlaegeRepository.alsGelesen",
+    "funktion:BE|mitarbeiter|mitarbeiter-schwarzes-brett",
+    "ma-tab:chat",
+    "kette:T16"
+   ],
+   "nach": [
+    "2026-12-15|projektmanager|aushang|B08#woche3"
+   ],
+   "liens": [
+    "anschlaege › projekte"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M16 signe l'Aushang du Projektmanager sur B08 ; le Projektmanager voit une lecture",
+   "rezept": {
+    "familie": "aushang-gelesen",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schwarzes-brett"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schwarzes-brett de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|teamleiter|aufgabe-pruefen|M16-onboarding#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T16:50",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "koordination",
+   "tor": "koordinationRepository.todoStatus",
+   "torOrt": "src/modules/koordination/repository.js:1744",
+   "eingabe": {
+    "aufgabe": "Nadia Schäfer einarbeiten: Unterweisung am 14.12 lesen, erste Schicht auf VT2609-B08 am 04.01.2027",
+    "status": "geprueft",
+    "rolle": "teamleiter",
+    "wer": "Teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Status",
+      "wert": "geprüft (terminal)"
+     },
+     {
+      "was": "geprüft von",
+      "wert": "Teamleiter"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "todosall",
+     "anker": "teamleiter-aufgabe-pruefung",
+     "zustand": "geprüft"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "todos",
+     "anker": "aufgabe-panel-zeile",
+     "zustand": "geprüft",
+     "ankerQuelle": "src/modules/todo/components/AufgabePanel.jsx:91"
+    },
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "gf.aufgabe",
+     "zustand": "geprüft"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|teamleiter|teamleiter-aufgabe-pruefung",
+    "tor:koordinationRepository.todoStatus",
+    "ansicht:todosall",
+    "kette:T11"
+   ],
+   "nach": [
+    "2026-12-15|einsatzleiter|aufgabe-erledigt|M16-onboarding#woche3",
+    "2026-12-15|einsatzleiter|aufgabe-pruefen-refus|M16-onboarding#woche3"
+   ],
+   "liens": [
+    "koordination › einsatzsteuerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Teamleiter, qui avait donné l'Aufgabe, la valide : l'arrivée de M16 est close côté Einsatzleitung",
+   "rezept": {
+    "familie": "aufgabe-pruefen",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "geh": "todosall"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-pruefen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Aufgabe der Einsatzleitung zur Ankunft M16",
+    "grund": "der Titel, den 2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3 schreibt (die Aufgabe der Einsatzleitung vom 10.12)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
+   }
+  },
+  {
+   "id": "2026-12-15|master|auto-pruefungen|2026-12-15#woche3",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T17:00",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "diagnose",
+   "tor": null,
+   "eingabe": {
+    "schirm": "Diagnose › AUTOMATISCHE PRÜFUNGEN"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "rote Prüfung",
+      "wert": "keine neue am 15.12"
+     },
+     {
+      "was": "Konstate",
+      "wert": "Austritt U310 Person B und Ankunft M16 ohne tote Referenz"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "diagnose",
+     "anker": "dg.pruefungen",
+     "zustand": "grün"
+    },
+    {
+     "profil": "master",
+     "schirm": "diagnose",
+     "anker": "dg.pruefungen",
+     "zustand": "grün",
+     "ankerQuelle": "src/modules/diagnose/components/DiagnoseView.jsx:227"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|master|master-auto-pruefungen",
+    "ansicht:diagnose",
+    "kette:T14"
+   ],
+   "nach": [
+    "2026-12-15|master|warnungen|2026-12-15#woche3",
+    "2026-12-15|teamleiter|aufgabe-pruefen|M16-onboarding#woche3"
+   ],
+   "liens": [
+    "diagnose › master"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le soir, le Master relance les contrôles automatiques de la Diagnose : rien de rouge après la journée"
+  }
+ ]
+}

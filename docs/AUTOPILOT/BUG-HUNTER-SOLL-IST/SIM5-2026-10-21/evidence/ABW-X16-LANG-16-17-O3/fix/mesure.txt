@@ -1,0 +1,23 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3
+
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ① où vivent les quatre onglets > les quatre onglets sont DANS le corps du panneau (telefon=false) 15ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ① où vivent les quatre onglets > une poignée « ouvrir » est rendue dans les DEUX branches (telefon=false) 2ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ① où vivent les quatre onglets > les quatre onglets sont DANS le corps du panneau (telefon=true) 1ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ① où vivent les quatre onglets > une poignée « ouvrir » est rendue dans les DEUX branches (telefon=true) 1ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ② la cascade, résolue hors ligne aux deux largeurs > à 1440 px : le corps est montré, la poignée n'existe pas 126ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ② la cascade, résolue hors ligne aux deux largeurs > à 375 px : le corps est CACHÉ — c'est exactement ce que la mesure a vu 78ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ② la cascade, résolue hors ligne aux deux largeurs > à 375 px : le corps OUVERT se montre — l'action revient entière 105ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ② la cascade, résolue hors ligne aux deux largeurs > à 375 px : LA POIGNÉE EST VISIBLE — l'action reste donc atteignable 58ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ② la cascade, résolue hors ligne aux deux largeurs > à 375 px : rien ne cache l'en-tête qui porte la poignée 120ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ② la cascade, résolue hors ligne aux deux largeurs > la poignée garde la taille du doigt, et le corps ouvert sa sortie 103ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ②bis le banc sait rougir — sinon il ne garde rien > une poignée restée cachée à 375 px serait VUE par ce banc 1ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ③ le geste qui ouvre, lu dans la source > le corps gagne « pa2-auf » quand le tiroir est ouvert, et lui seul 0ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ③ le geste qui ouvre, lu dans la source > chaque poignée « ouvrir » rendue ouvre bien le tiroir 0ms
+ ✓ src/modules/einsatzsteuerung/__tests__/sim5-x16-planung-reiter-am-telefon.test.js > ABW-X16-LANG-16/17 ③ le geste qui ouvre, lu dans la source > et il existe une sortie : le bouton de fermeture et le voile referment 0ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  22:17:58
+   Duration  7.10s (transform 5.10s, setup 2.60s, import 3.67s, tests 615ms, environment 0ms)
+

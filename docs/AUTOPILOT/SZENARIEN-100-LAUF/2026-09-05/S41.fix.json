@@ -1,0 +1,51 @@
+{
+  "nr": "S41",
+  "rolle": "correcteur",
+  "datum": "2026-09-05",
+  "repariert": [
+    {
+      "was": "La serrure du bouton « ✓ Ausgabe verbindlich buchen » était MUETTE : six causes le désarment, une seule (ausgabeWarnung) portait son bandeau, et le title du bouton était vide. Le mesureur a rempli le formulaire, vu le bouton disabled sans un mot, et lu le Bestand inchangé à 8 sur trois lectures — le clic n'était jamais parti. Le motif est désormais calculé (ausgabeSperrgrund), montré en .warnrow et porté par le title : il NOMME le champ qui manque (Baustelle / Menge / Empfänger / Grund du non-planifié / photo du dépôt), avec les libellés déjà traduits dans les six langues.",
+      "wo": "src/modules/material/components/MaterialAktionSheet.jsx (const ausgabeSperrgrund + warnrow + title du bouton)",
+      "beweis": "src/__tests__/agenten-szenario-s41-die-stumme-sperre-der-ausgabe.test.js ①②③④⑤ — 14/14 verts. ① le title n'est plus vide ; ② le motif est VISIBLE, pas caché au survol ; ③ les six causes sont nommées ; ④ chaque motif nomme le champ du formulaire ; ⑤ les six clés existent dans les cinq langues d'i18n.auto.js (aucun mot neuf non traduit)."
+    },
+    {
+      "was": "Le motif et la serrure ne peuvent plus diverger : ils sont tenus terme pour terme, dans le même ordre. L'expression disabled du n°288 est laissée INTACTE (son banc la lit à la source, l. 160) — on ne la réécrit pas, on la dit.",
+      "wo": "src/modules/material/components/MaterialAktionSheet.jsx",
+      "beweis": "agenten-szenario-s41 ⑥⑦ — la serrure du n°288 est relue intacte, busy reste hors motif, et les six causes apparaissent dans le MÊME ordre des deux côtés (indices strictement croissants). n288-der-schirm-schwieg-bis-zum-letzten-klick.test.js reste vert."
+    },
+    {
+      "was": "« Prüfen & senden » repartait en silence après un échec. Cause exacte : sur une session morte ausstandSendenIntern (storage.js l. 906) NE JETTE PAS — il appelle sitzungTotMelden(), s'arrête, et rend un résultat ordinaire {gesendet:0, offen:1, zurueckgehalten:1}. Le catch du bandeau n'était donc jamais atteint et le chemin heureux se contentait de setOffen(r.offen). La valeur zurueckgehalten, qui dit précisément « retenu, ne repartira pas seul », n'était lue par personne. Les DEUX gestes (senden et bestaetigen) la lisent maintenant et le bandeau affiche le mot d'échec.",
+      "wo": "src/components/OfflineLeiste.jsx (setNichtGesendet dans senden et bestaetigen, ligne .off-wartend role=alert, remise à zéro dans zaehlen)",
+      "beweis": "agenten-szenario-s41 ⑧⑨⑩⑪ — ⑧ les deux gestes lisent r.zurueckgehalten ; ⑨ le mot est CELUI du voisin (VerwaltungBereich l. 465, n°410-suite), traduit 5/5 ; ⑩ un tunnel qui dure reste muet (gesendet:0 hors ligne n'est pas un échec) ; ⑪ le mot ne survit pas au fait (retombe dès la file vide). band-nennt-was-wartet-n404-suite et agenten-szenario-s85-band-im-tunnel restent verts."
+    },
+    {
+      "was": "Le rouge « Bestand resté à 8 » est un rouge de CONSÉQUENCE, pas un défaut de la porte. Prouvé au banc, sur le vrai magasin.",
+      "wo": "src/modules/material/repository.js (non modifié) — étage KETTE du banc",
+      "beweis": "agenten-szenario-s41 ⑫⑬⑭ — ⑫ Bestand 8 → 4 im Lager / 4 draußen / 4 sur P-S41-BAHNHOF-NORD (la ligne Material du tableau d'impact, mot pour mot) ; ⑬ un geste = UNE ligne, empfaenger P-MA-KOWALSKI, menge 4 (la signature « une ligne nomme un porteur et compte pour deux » ne se produit pas) ; ⑭ le plafond tient (99 sur 8 est refusé)."
+    }
+  ],
+  "offen": [
+    {
+      "was": "ROUGE ÉTRANGER, en cours chez un autre correcteur — la doctrine du « rücklauf strittig » a changé le chemin du refus dans materialRepository : le matériel refusé revient désormais sur la Baustelle SOURCE au lieu du Lager.",
+      "wo": "src/modules/material/repository.js",
+      "chiffres": "n291 ④ : notiz attendu « Annahme abgelehnt — <motif> », lu « … (strittig zurück auf P-N291-C, nicht ins Lager) ». n291 ⑪ : imLager attendu 6, lu 4. a8 : phrase visible neuve sans ses 5 traductions — « Der strittige Rücklauf auf der Quell-Baustelle wurde bereits verbucht — diese Annahme lässt sich nicht mehr korrigieren ».",
+      "warum_pas_touche": "Ces trois rouges ne viennent d'aucun de mes deux fichiers (je n'ai touché que deux écrans) et ils portent une DOCTRINE de fond — où revient un matériel refusé, au Lager ou au chantier source — qui n'est pas la mienne à trancher. Ne pas désarmer un banc voisin."
+    },
+    {
+      "was": "Fichier d'exploration étranger laissé dans le dépôt et rouge",
+      "wo": "src/modules/material/__tests__/zz-s42-explore.test.js",
+      "chiffres": "1 test rouge (« transfer 6 A->B puis teilweise 4 ») ; c'est un toBe(objet) d'exploration, pas un banc de règle.",
+      "warum_pas_touche": "Scratch d'un correcteur S42 en cours. À balayer par sa session."
+    }
+  ],
+  "fichiers": [
+    "src/modules/material/components/MaterialAktionSheet.jsx",
+    "src/components/OfflineLeiste.jsx",
+    "src/__tests__/agenten-szenario-s41-die-stumme-sperre-der-ausgabe.test.js"
+  ],
+  "tests_verts": true,
+  "tests_kommando": "npx vitest run src/__tests__/agenten-szenario-s41-die-stumme-sperre-der-ausgabe.test.js --no-file-parallelism  →  14/14 verts. npx vitest run src/components --no-file-parallelism → tout vert. npx eslint sur les trois fichiers → 0.",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "Le rendu du mesureur portait sa propre réserve (« possible artefact d'une longue session ») : elle est levée dans les deux sens. Il n'y avait PAS d'artefact — le bouton était bien disabled, et le Bestand ne pouvait donc pas bouger ; mais ce n'était PAS non plus un défaut de la porte : le magasin écrit 8 → 4 correctement (banc ⑫). Le défaut est entre les deux, et c'est le seul : l'écran ne disait pas ce qui manquait. Le mesureur a joué juste et a été trompé par un silence, exactement comme le serait Nadja Ritter un dimanche soir à 20:41. Les deux correctifs n'inventent AUCUN mot : le motif de la serrure est composé des libellés des champs eux-mêmes (déjà 5/5 dans i18n.auto.js) et le mot d'échec du bandeau est celui que le n°410-suite avait déjà tranché pour ce fait exact dans le module Verwaltung — un fait, un seul mot dans la maison. Aucune classe CSS neuve (.warnrow et .off-wartend existent). Non touché, et à jouer de nouveau à l'écran maintenant que la serrure parle : le côté employé (scan QR réel de P-RL-0041 à -0044), le double scan à 7 s, la bascule des 7 jours à minuit de Berlin, la photo réelle du dépôt (uebergabeArt depot — un input file ne se remplit pas par page.evaluate, c'est un ANNULE de sonde, pas un rouge d'app), et la traduction PL du motif du radar."
+}

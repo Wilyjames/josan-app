@@ -1,0 +1,54 @@
+{
+  "nr": "S24",
+  "verdikt": "ROUGE",
+  "motif": "Les trois lignes repariert[] de 24.fix.json exigent TOUTES une ligne salariale reelle dans Lohn-Monat 09/2026 pour un Mitarbeiter dont on peut sans risque rendre un document Pflicht perime. Reconnaissance DIRECTE refaite ce soir (independamment de toute mesure anterieure) : le mois entier ne porte QU'UNE SEULE ligne, celle d'un nom (« Ionuț Barbu ») qui n'appartient a AUCUN prefixe de temoin autorise par la doctrine de ce lot (P-R01-*, T4-MA-*, T14-MA-*, P-KETTE-*) — donc vraisemblablement l'un des 66 Mitarbeiter reels, sur lequel aucune ecriture n'est permise. Aucun des temoins de mesure autorises (P-R01-VOLLZEIT compris) ne porte de ligne ce mois : une ligne Lohn-Monat n'existe QUE pour un Mitarbeiter ayant un Einsatz reel en 09/2026 (resA.rows, LohnBereich.jsx), et construire une chaine Einsatz->Bestätigung->Durchführung neuve pour un temoin reviendrait a REJOUER le scenario — explicitement exclu par l'ordre de Wilfrid (19h50 : « je ne veux absolument pas que tu rejoues les tests »). Les trois lignes restent donc NON LUES a l'ecran, verifiees seulement au banc par le correcteur (13 tests verts, beweis du fix) ; ce constat est identique a celui du passage precedent (rien n'a change dans la base entre les deux).",
+  "akte": [
+    {
+      "akt": "Reconnaissance directe de Lohn-Monat 09/2026 (role Lohnbuchhaltung, mois cherche par LABEL via monatSuchenNachLabel — jamais suppose) : recherche d'une ligne salariale pour un Mitarbeiter dont le prefixe (P-R01-*, T4-MA-*, T14-MA-*, P-KETTE-*) autorise une ecriture sans risque sur les 66 reels.",
+      "bildschirm": "Verwaltung/Lohnbuchhaltung > VERWALTUNG > Lohn-Monat — mois « September 2026 »",
+      "knopf": "n/a (lecture, recherche du mois par label)",
+      "gelesen": "1 SEULE ligne au mois entier : « Ionuț Barbu » — 0 gesperrt. Aucun nom ne porte les prefixes P-R01/T4-MA/T14-MA/P-KETTE. La ligne repariert (la porte dokumentSperre refuse desormais Lohn freigeben) ne peut donc etre exercee sur aucune ligne sure : le seul candidat present n'est pas un temoin autorise.",
+      "verdikt": "ROUGE"
+    },
+    {
+      "akt": "idem — lecture du motif du cadenas (s'il y en avait un) sur la seule ligne presente du mois.",
+      "bildschirm": "Verwaltung/Lohnbuchhaltung > VERWALTUNG > Lohn-Monat — mois « September 2026 »",
+      "knopf": "n/a (lecture)",
+      "gelesen": "Aucun cadenas affiche sur la ligne « Ionuț Barbu » (gesperrt=false, gesperrt_titre=null). Aucune ligne candidate ne peut etre amenee a l'etat gesperrt : (a) ecrire un document perime sur cette ligne toucherait potentiellement un des 66 reels — interdit ; (b) semer un mois complet de travail (Schicht + Bestätigung + Durchführung) pour un temoin autorise reviendrait a rejouer le scenario, hors du perimetre demande ce soir.",
+      "verdikt": "ROUGE"
+    },
+    {
+      "akt": "idem — recherche du jeton 🔒 (dokSperre, .wchip.red) sur TOUTES les lignes du mois, lecture seule, sans rien ecrire.",
+      "bildschirm": "Verwaltung/Lohnbuchhaltung > VERWALTUNG > Lohn-Monat — mois « September 2026 »",
+      "knopf": "n/a (lecture)",
+      "gelesen": "0 ligne sur la (les) 1 ligne(s) du mois porte le jeton 🔒. Aucune confirmation independante de ce mecanisme n'est possible par ce biais non plus, ce soir (une seule ligne au mois, non verrouillee).",
+      "verdikt": "ROUGE"
+    }
+  ],
+  "rot": [
+    {
+      "was": "porte dokumentSperre qui refuse un clic « Lohn freigeben » sur une ligne verrouillee (repariert ligne 1)",
+      "wo": "Lohn-Monat 09/2026, ligne d'un Mitarbeiter au document Pflicht perime/manquant",
+      "erwartet": "clic « 💶 Lohn freigeben » refuse, 0 ligne DATEV/etat lohnfreigabe ecrite",
+      "gelesen": "Aucune ligne salariale n'existe pour un temoin autorise a l'ecriture ce mois — reconfirme en DIRECT ce soir (1 ligne au mois entier, « Ionuț Barbu », hors de tout prefixe temoin autorise) ; la seule ligne presente n'est pas modifiable sans risquer un des 66 reels, et en construire une neuve pour un temoin rejouerait le scenario (exclu).",
+      "ecran_manquant": true
+    },
+    {
+      "was": "motif du cadenas nommant le type ET la date (repariert ligne 3, 1ere moitie)",
+      "wo": "Lohn-Monat 09/2026, meme ligne, bandeau/toast de refus",
+      "erwartet": "« Lohn-Freigabe gesperrt: <nom> — <Type> (abgelaufen <date>) »",
+      "gelesen": "Aucune ligne candidate n'a ete amenee a cet etat — meme cause structurelle que ci-dessus.",
+      "ecran_manquant": true
+    },
+    {
+      "was": "jeton 🔒 <type> sur la ligne du Lohn-Monat, cellule d'action (repariert ligne 3, 2e moitie)",
+      "wo": "Lohn-Monat 09/2026, cellule d'action de la ligne d'un Mitarbeiter verrouille",
+      "erwartet": "jeton rouge « 🔒 <type> » visible sur la ligne",
+      "gelesen": "0 ligne du mois (sur 1 au total) porte ce jeton actuellement.",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s22-s24-konf2-voie3.schirm.mjs",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE3.json (sonde s22-s24-konf2-voie3)",
+  "joue_par": "voie3 (Sonnet, mesureur, confirmation), 2026-09-05"
+}

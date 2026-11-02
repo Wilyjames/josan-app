@@ -1,0 +1,116 @@
+# SIM5 · X05 MISSING REASON — lohn et dateien : ROUGE D ABORD
+#
+# DEMANDE : Wilfrid, 22.10 apres-midi — « etends la regle aux autres domaines
+# (lohn, dateien, abwesenheit) ». abwesenheit est a O3 : ROUTE, pas touche.
+#
+# ET LA REPONSE N EST PAS « etendre le hook partout ». La relecture montre que
+# la maison a DEJA appris cette lecon dans lohn, et mieux ecrite que chez moi :
+# BueroTab:102 lit darfSchreiben("buero", drole, schreibRechte) AVEC la
+# surcharge (n°392, R05/A1 et le bloc BE l ont corrige trois fois dans ce
+# fichier), LohnBereich:719 fait de meme par darfLohn, et
+# src/modules/lohn/rechte.js porte deja le refus EN TOUTES LETTRES
+# (rechtEntzogenText, decision S19). TROIS ECRANS SONT DEJA CONFORMES et ne
+# sont PAS touches : poser mon hook par-dessus aurait ajoute un SECOND verrou
+# sur la meme matiere — le defaut exact que ces trois decisions ont retire.
+#
+# CE QUI RESTE : trois trous, trois mecanismes DIFFERENTS.
+#  ① KonditionenGueltigAb:80 — le droit de VOIR tient lieu du droit d ECRIRE
+#    (darfLohnsaetze = ansichtenVon().includes("loehne")). « qm » voit et
+#    n ecrit pas : l ecran lui offre, torWache("lohn") refuse.
+#  ② BaustellenPostfach:682 — darfSchreiben("dateien", drole) SANS son
+#    troisieme argument : l ecran lit la matrice FIGEE, la porte lit la
+#    surcharge VIVANTE. Ils divergent des que la GF touche aux SCHREIBRECHTE.
+#  ③ KlaerungTab — aucun verrou sur ses propres ecritures (Fall anlegen,
+#    geklaert, freigeben, domaine lohn). Latent sous la matrice standard, reel
+#    a la premiere surcharge — et c est dit.
+#
+# LES SIX PREMIERES CLAUSES SONT VERTES, et ce sont elles qui rendent ces trois
+# trous MESURES et non supposes : les trois faits (⓪a, ⓪b, ⓪c) et les trois
+# portes qui refusent a voix haute. Les QUATRE rouges sont les refus que les
+# ecrans ne disent pas, plus l ancre de sonde a poser sur « Fall anlegen ».
+# Tete : 3c3ee5bd5  ·  Date : 2026-10-22T15:05:27+02:00
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/lohn/__tests__/sim5-x05-lohn-dateien-ein-verweigern-schweigt-nie.test.jsx (12 tests | 4 failed) 92ms
+     × ③ ①-KONDITIONEN · Konditionen gültig ab — le droit de VOIR tenant lieu du droit d'ECRIRE — quand la garde REFUSE : le refus a demeure, et AUCUN geste actionnable 19ms
+     × ③ ②-POSTFACH · Baustellen-Postfach — la surcharge que l'ecran ne lit pas — quand la garde REFUSE : le refus a demeure, et AUCUN geste actionnable 5ms
+     × ② ③-KLAERUNG · Klärungsfälle — aucun verrou sur ses propres ecritures — sous le profil qui ECRIT : aucun refus affiche, et le geste est la 10ms
+     × ③ ③-KLAERUNG · Klärungsfälle — aucun verrou sur ses propres ecritures — quand la garde REFUSE : le refus a demeure, et AUCUN geste actionnable 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-x05-lohn-dateien-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 lohn/dateien (B) — les trois ecrans > ③ ①-KONDITIONEN · Konditionen gültig ab — le droit de VOIR tenant lieu du droit d'ECRIRE — quand la garde REFUSE : le refus a demeure, et AUCUN geste actionnable
+AssertionError: le refus porte son ancre de sonde: expected '<section class="kge" aria-label="Kond…' to contain 'data-testid="lohn-konditionen-schreib…'
+
+Expected: "data-testid="lohn-konditionen-schreibwache-refus""
+Received: "<section class="kge" aria-label="Konditionen mit Gültig-ab" data-anker="kondition.schirm"><header class="kge-kopf" data-anker="kondition.kopf"><div class="kge-kopf-text"><h3>Konditionen mit Gültig-ab<span class="kauf-info kge-unter" tabindex="0" title="Hier wird festgehalten, ab welchem Tag ein Satz gelten soll." aria-label="Hier wird festgehalten, ab welchem Tag ein Satz gelten soll.">ⓘ</span></h3></div><label class="kge-stichtag" data-anker="kondition.stichtag"><span>Stand am</span><span class="datum-feld inp" title="Mo., 02.11.2026"><input type="date" data-testid="kge-stichtag" title="Zeigt, welcher Satz an diesem Tag gilt" value="2026-11-02"/><span class="datum-anzeige" aria-hidden="true">Mo., 02.11.2026</span><span class="datum-icon" aria-hidden="true">📅</span></span></label></header><p class="kge-leer" data-anker="kondition.unbekannt">Noch nicht gemessen — die Konditionen wurden nicht gelesen.</p><div class="kge-neu card" data-anker="kondition.neu"><div class="kge-gitter"><label class="kge-feld"><span>Mitarbeiter</span><div class="jw inp"><button type="button" class="jw-knopf" title="" data-anker="kondition.mitarbeiter" data-testid="kge-ma" aria-haspopup="listbox" aria-expanded="false"><span class="jw-wert" title="bitte wählen">bitte wählen</span><span class="jw-pfeil" aria-hidden="true">▾</span></button></div></label><label class="kge-feld"><span>Art</span><div class="jw inp"><button type="button" class="jw-knopf" title="" data-anker="kondition.art" data-testid="kge-art" aria-haspopup="listbox" aria-expanded="false"><span class="jw-wert" title="Grundlohn">Grundlohn</span><span class="jw-pfeil" aria-hidden="true">▾</span></button></div></label><label class="kge-feld"><span>Funktion</span><span class="gf"><input class="inp" disabled="" placeholder="entfällt" title="Der Grundlohn gehört dem Menschen, nicht einem Code." data-anker="kondition.funktion" data-testid="kge-funktion" value=""/></span></label><label class="kge-feld"><span>Betrag je Stunde</span><span class="gf"><input class="inp num" inputMode="decimal" placeholder="z. B. 16,50" title="Wird geprüft, wenn das Feld verlassen wird" data-anker="kondition.betrag" data-testid="kge-betrag" value=""/></span></label><label class="kge-feld"><span>Gültig ab</span><span class="datum-feld inp leer" title="Datum wählen"><input type="date" title="" data-anker="kondition.gueltig-ab" data-testid="kge-gueltig" value=""/><span class="datum-anzeige" aria-hidden="true">Datum wählen</span><span class="datum-icon" aria-hidden="true">📅</span></span></label><label class="kge-feld kge-feld-breit"><span>Notiz</span><span class="gf"><input class="inp" title="Wird geprüft, wenn das Feld verlassen wird" placeholder="warum sich der Satz ändert" data-anker="kondition.notiz" data-testid="kge-notiz" value=""/></span></label></div><div class="kge-aktionen" data-anker="kondition.aktionen"><button type="button" class="btn-prim" data-anker="kondition.speichern" data-testid="kge-speichern" disabled="" title="Mitarbeiter ist Pflicht">Speichern</button></div></div></section>"
+
+ ❯ src/modules/lohn/__tests__/sim5-x05-lohn-dateien-ein-verweigern-schweigt-nie.test.jsx:260:54
+    258|       // A DEMEURE : une ancre de sonde dans le corps de l'ecran, et la
+    259|       // graphie d'avertissement que la maison PEINT deja (styles.js:5…
+    260|       expect(m, "le refus porte son ancre de sonde").toContain(`data-t…
+       |                                                      ^
+    261|       expect(m, "…et la graphie d'avertissement de la maison").toMatch…
+    262|       // …ET AUCUNE PRETENTION D'AGIR, dans l'idiome de CET ecran : re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-x05-lohn-dateien-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 lohn/dateien (B) — les trois ecrans > ③ ②-POSTFACH · Baustellen-Postfach — la surcharge que l'ecran ne lit pas — quand la garde REFUSE : le refus a demeure, et AUCUN geste actionnable
+AssertionError: le refus porte son ancre de sonde: expected '<div class="empty">Keine Baustelle vo…' to contain 'data-testid="dateien-postfach-schreib…'
+
+Expected: "data-testid="dateien-postfach-schreibwache-refus""
+Received: "<div class="empty">Keine Baustelle vorhanden.</div>"
+
+ ❯ src/modules/lohn/__tests__/sim5-x05-lohn-dateien-ein-verweigern-schweigt-nie.test.jsx:260:54
+    258|       // A DEMEURE : une ancre de sonde dans le corps de l'ecran, et la
+    259|       // graphie d'avertissement que la maison PEINT deja (styles.js:5…
+    260|       expect(m, "le refus porte son ancre de sonde").toContain(`data-t…
+       |                                                      ^
+    261|       expect(m, "…et la graphie d'avertissement de la maison").toMatch…
+    262|       // …ET AUCUNE PRETENTION D'AGIR, dans l'idiome de CET ecran : re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-x05-lohn-dateien-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 lohn/dateien (B) — les trois ecrans > ② ③-KLAERUNG · Klärungsfälle — aucun verrou sur ses propres ecritures — sous le profil qui ECRIT : aucun refus affiche, et le geste est la
+AssertionError: le geste est rendu: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/lohn/__tests__/sim5-x05-lohn-dateien-ein-verweigern-schweigt-nie.test.jsx:249:89
+    247|       // Le geste existe bien dans ce montage, la ou l'ecran en rend u…
+    248|       // cela, la clause ③ passerait sur un ecran vide et ne prouverai…
+    249|       if (c.geste) expect(m.includes(`data-testid="${c.geste}"`), "le …
+       |                                                                                         ^
+    250|     });
+    251|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-x05-lohn-dateien-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 lohn/dateien (B) — les trois ecrans > ③ ③-KLAERUNG · Klärungsfälle — aucun verrou sur ses propres ecritures — quand la garde REFUSE : le refus a demeure, et AUCUN geste actionnable
+AssertionError: le refus porte son ancre de sonde: expected '<div class="kf-lt lohn-klr"><section …' to contain 'data-testid="lohn-klaerung-schreibwac…'
+
+Expected: "data-testid="lohn-klaerung-schreibwache-refus""
+Received: "<div class="kf-lt lohn-klr"><section class="sec"><div class="sec-h"><span class="sec-n">⚖</span><span class="sec-t">LOHN-KLÄRUNG — FÄLLE, DIE DER LOHN NICHT ALLEIN ENTSCHEIDET</span></div><div class="sec-b"><div class="hint no-print">Der Fall trägt sein Gespräch: Frage an die Einsatzleitung, Antwort, Entscheidung — dann für den Lohn freigeben.</div><div class="kf-lt-akt klr-leiste no-print"><div class="jw inp"><button type="button" class="jw-knopf" aria-haspopup="listbox" aria-expanded="false"><span class="jw-wert" title="Oktober 2026">Oktober 2026</span><span class="jw-pfeil" aria-hidden="true">▾</span></button></div><span class="grow"></span><label class="chk fns"><input type="checkbox"/> auch freigegebene und verworfene zeigen</label></div><div class="uk-karte klr-neu no-print"><div class="uk-kopf"><b class="uk-name">⚖ Fall anlegen</b></div><div class="fgrid klr-neu-g"><label>Mitarbeiter<div class="jw inp"><button type="button" class="jw-knopf" aria-haspopup="listbox" aria-expanded="false"><span class="jw-wert" title="— Mitarbeiter wählen —">— Mitarbeiter wählen —</span><span class="jw-pfeil" aria-hidden="true">▾</span></button></div></label><label>Schicht/Baustelle (optional)<input class="inp" value=""/></label><label>Frist<span class="datum-feld inp leer" title="Datum wählen"><input type="date" value=""/><span class="datum-anzeige" aria-hidden="true">Datum wählen</span><span class="datum-icon" aria-hidden="true">📅</span></span></label><label class="f2">Grund — warum ist der Fall unklar?<textarea class="inp ta" rows="3"></textarea></label><div class="fakt"><button class="btn-mini" disabled="">⚖ Fall anlegen</button></div></div></div><div class="hint lohn-leer klr-leer">Keine offenen Klärungen — die Freigabe ist nicht blockiert.</div></div></section></div>"
+
+ ❯ src/modules/lohn/__tests__/sim5-x05-lohn-dateien-ein-verweigern-schweigt-nie.test.jsx:260:54
+    258|       // A DEMEURE : une ancre de sonde dans le corps de l'ecran, et la
+    259|       // graphie d'avertissement que la maison PEINT deja (styles.js:5…
+    260|       expect(m, "le refus porte son ancre de sonde").toContain(`data-t…
+       |                                                      ^
+    261|       expect(m, "…et la graphie d'avertissement de la maison").toMatch…
+    262|       // …ET AUCUNE PRETENTION D'AGIR, dans l'idiome de CET ecran : re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 8 passed (12)
+   Start at  15:05:28
+   Duration  22.02s (transform 18.35s, setup 7.23s, import 14.45s, tests 92ms, environment 0ms)
+

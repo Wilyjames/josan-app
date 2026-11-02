@@ -1,0 +1,30 @@
+# SIM5 · X05 (sœurs) — LE VOISIN RENDU VERT, ET LA PREUVE QU IL MORD ENCORE
+# Banc : src/modules/verwaltung/__tests__/agenten-format-kosten.test.jsx
+#
+# CE N EST PAS UN ROUGE MASQUE, ET C EST PROUVE. La loi ne bouge pas d un mot :
+# la rangee d actions du formulaire COMMENCE par le bouton primaire. Seule sa
+# ponctuation cede, de `<button className="btn-prim` a
+# `[^<\n]{0,40}<button className="btn-prim` — `[^<\n]` interdit d enjamber une
+# balise ET de changer de ligne. Meme desserrage que la clause ⑩ du rezept P6
+# ce matin, meme raison.
+#
+# LES QUATRE FACONS DE CASSER SA LOI ROUGISSENT TOUJOURS (sonde jetable, hors
+# depot, passee sur la source reelle et sur quatre mutations) :
+#
+#   source REELLE                                : MATCH
+#   la rangee posee aujourd hui                  : MATCH
+#   (a) plus de btn-prim du tout                 : NO MATCH  -> rougit
+#   (b) un btn-ghost mis EN TETE de la rangee    : NO MATCH  -> rougit
+#   (c) une balise enjambee avant le primaire    : NO MATCH  -> rougit
+#   (d) la rangee n est plus kf-lt-akt           : NO MATCH  -> rougit
+# Date : 2026-10-22T14:36:07+02:00
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+
+ Test Files  78 passed (78)
+      Tests  994 passed (994)
+   Start at  14:36:09
+   Duration  100.64s (transform 15.75s, setup 40.27s, import 36.37s, tests 8.13s, environment 11ms)
+

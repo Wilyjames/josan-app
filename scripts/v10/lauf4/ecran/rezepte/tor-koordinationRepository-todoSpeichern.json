@@ -1,0 +1,15 @@
+{
+  "familie": "tor-koordinationRepository-todoSpeichern",
+  "schirm": "todosall",
+  "braucht": ["besitzerRolle", "prioritaet", "titel", "beschreibung"],
+  "toren": ["koordinationRepository.todoSpeichern"],
+  "schritte": [
+    { "klick": ".taa-kopf-akt button.btn-ghost:has-text(\"Aufgabe zuweisen\")", "nav": true },
+    { "waehle": ".taa-form .fp-form > label.lbl:nth-child(1) .jw-knopf", "wert": "$eingabe.besitzerRolle" },
+    { "waehle": ".taa-form .fp-form > label.lbl:nth-child(2) .jw-knopf", "wert": "$eingabe.prioritaet" },
+    { "fuelle": ".taa-form .fp-form > label.lbl.taa-breit:nth-child(4) input.inp", "wert": "$eingabe.titel" },
+    { "fuelle": ".taa-form .fp-form > label.lbl.taa-breit:nth-child(5) textarea.inp", "wert": "$eingabe.beschreibung" },
+    { "klick": ".taa-form-akt button.btn-prim:has-text(\"Zuweisen\")" }
+  ],
+  "anmerkung": "TeamleiterBereich.jsx:962-963 (bouton ＋ Aufgabe zuweisen, .taa-kopf-akt, ouvre {...LEER_TODO}) ; formulaire TodoForm (:525-570) : label 1 = An Abteilung (JosanWahl besitzerRolle, data-wert=rôle brut, :529-533), label 2 = Priorität (JosanWahl prioritaet, :535-538), label 3 = Deadline (DatumFeld, :542-543), label 4 = Titel (input, :544-545), label 5 = Beschreibung (textarea, :546-547), bouton Zuweisen (.taa-form-akt .btn-prim, :570) → save() → todoSpeichern. braucht=[besitzerRolle,prioritaet,titel,beschreibung], toutes présentes et réelles dans les variantes ok (clientRequestId, besitzerName, deadline, mitwirkende, dateien, quelle, zugewiesenVon aussi présentes mais pas lues par mes pas). DEADLINE NON REMPLIE À DESSEIN : eingabe.deadline est l'horodatage complet rangé (« 2026-12-01T00:00:00.000Z »), alors que DatumFeld (src/components/DatumFeld.jsx:38-43, ausIso) et l'<input type=date> natif dessous n'acceptent que AAAA-MM-JJ — le DSL ne sait tronquer une chaîne (pas de transform, seulement des chemins eingabe lus tels quels, schritte.mjs:216-225) et le label Deadline ne porte pas d'astérisque (:542, champ non obligatoire) : je laisse le champ vide plutôt que d'écrire une valeur qui ferait échouer le fill() natif. DOUTE : si l'assertion du geste exige l'égalité exacte de deadline, ce gabarit gagnera la porte au juge mais pourra manquer au jeu — à confirmer par CET (essai-pose.mjs ne rejoue pas de navigateur)."
+}

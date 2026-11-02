@@ -1,0 +1,43 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o7
+
+ ✓ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① Koordination — la tache ecrite, dans la liste deja ouverte du Teamleiter 2138ms
+ ✓ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② Todo — la tache ecrite, dans « MEINE AUFGABEN » deja ouvert 496ms
+stdout | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ Chat — le message envoye, dans le fil deja ouvert
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ Chat — le message envoye, dans le fil deja ouvert
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+ ✓ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ Chat — le message envoye, dans le fil deja ouvert 1052ms
+ ✓ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ④ Anschlaege — l avis publie, au Schwarzes Brett deja ouvert 738ms
+stdout | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑤ Woerterbuch — le mot accepte, dans la liste deja ouverte
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑤ Woerterbuch — le mot accepte, dans la liste deja ouverte
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+ ✓ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑤ Woerterbuch — le mot accepte, dans la liste deja ouverte 1910ms
+stdout | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑥ Glocke — la marque retiree, dans la liste de la cloche deja ouverte
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑥ Glocke — la marque retiree, dans la liste de la cloche deja ouverte
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+ ✓ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑥ Glocke — la marque retiree, dans la liste de la cloche deja ouverte 553ms
+stderr | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑦ une relecture qui echoue ne change pas une ecriture reussie en echec
+[koordination] Auffrischung Error: Netz weg
+    at QueryClient.queryClient.invalidateQueries (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o7/src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx:350:28)
+    at refresh (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o7/src/modules/koordination/hooks.js:59:39)
+    at Object.todoSpeichern (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o7/src/modules/koordination/hooks.js:62:42)
+    at C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o7/src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx:352:7
+    at file:///C:/Users/wilfr/josan-pose/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ✓ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑦ une relecture qui echoue ne change pas une ecriture reussie en echec 430ms
+ ✓ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑧ une ecriture REFUSEE se dit toujours refusee 224ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  11:28:21
+   Duration  13.32s (transform 6.73s, setup 4.98s, import 213ms, tests 7.55s, environment 0ms)
+

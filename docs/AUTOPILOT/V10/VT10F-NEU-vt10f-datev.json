@@ -1,0 +1,209 @@
+{
+  "joue_le": "2026-09-10T15:51:12.273Z",
+  "rapport": "VT10F-NEU-vt10f-datev.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre vt10f-datev",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "vt10f-datev-export",
+      "origine": "VT10F · orakel.json bruttoJeMitarbeiter (2026-09, 2026-10) · TEST 53 (porte DATEV du Lohn-Monat) — CONTRAT.md §3",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur September 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09 : la ligne Summe porte le Brutto total 14323,60 € (oracle) — lu Summe | 50 | 548:00 | 13528,00 € | 277,20 € | 14323,60 € | −25,00 € | 14298,60 € | "
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09 : le bouton DATEV du Lohn-Monat est offert et actif (lu {\"section\":true,\"knopf\":true,\"disabled\":false,\"title\":\"Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09 : la porte a demandé « Zeilen ohne Lohn-Freigabe bleiben draußen » avant d'exporter — lu \"🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei Popescu Abbrechen Datei jetzt erstellen\""
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09 : l'export DATEV se déclenche et le toast dit « DATEV-Export erstellt » sans erreur — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur Oktober 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10 : la ligne Summe porte le Brutto total 10943,60 € (oracle) — lu Summe | 42 | 397:42 | 9681,20 € | 513,60 € | 10943,60 € | −300,00 € | 10643,60 € | "
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10 : le bouton DATEV du Lohn-Monat est offert et actif (lu {\"section\":true,\"knopf\":true,\"disabled\":false,\"title\":\"Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10 : la porte a demandé « Zeilen ohne Lohn-Freigabe bleiben draußen » avant d'exporter — lu \"🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei Popescu Abbrechen Datei jetzt erstellen\""
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10 : l'export DATEV se déclenche et le toast dit « DATEV-Export erstellt » sans erreur — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "monat_2026-09": {
+          "trouve": true,
+          "mois": "September 2026",
+          "zeilen": 6,
+          "visites": [
+            "September 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 2
+        },
+        "summe_2026-09": [
+          "Summe",
+          "50",
+          "548:00",
+          "13528,00 €",
+          "277,20 €",
+          "14323,60 €",
+          "−25,00 €",
+          "14298,60 €",
+          ""
+        ],
+        "knopf_2026-09": {
+          "section": true,
+          "knopf": true,
+          "disabled": false,
+          "title": "Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater"
+        },
+        "frage_2026-09": {
+          "gestellt": true,
+          "texte": "🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei Popescu Abbrechen Datei jetzt erstellen"
+        },
+        "toast_2026-09": {
+          "texte": "DATEV-Export erstellt",
+          "type": "toast ok"
+        },
+        "monat_2026-10": {
+          "trouve": true,
+          "mois": "Oktober 2026",
+          "zeilen": 6,
+          "visites": [
+            "September 2026",
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 784
+        },
+        "summe_2026-10": [
+          "Summe",
+          "42",
+          "397:42",
+          "9681,20 €",
+          "513,60 €",
+          "10943,60 €",
+          "−300,00 €",
+          "10643,60 €",
+          ""
+        ],
+        "knopf_2026-10": {
+          "section": true,
+          "knopf": true,
+          "disabled": false,
+          "title": "Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater"
+        },
+        "frage_2026-10": {
+          "gestellt": true,
+          "texte": "🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 6 / 6 — T01 Adrian Kessler, T02 Camille Perrin, T03 Oliver Grant, T04 Emre Yıldız, T05 Kamil Nowak, T06 Andrei Popescu Abbrechen Datei jetzt erstellen"
+        },
+        "toast_2026-10": {
+          "texte": "DATEV-Export erstellt",
+          "type": "toast ok"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-staging",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T16:05:48.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-staging\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

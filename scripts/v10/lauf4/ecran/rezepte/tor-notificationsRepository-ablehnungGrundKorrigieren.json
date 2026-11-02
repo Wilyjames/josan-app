@@ -1,0 +1,30 @@
+{
+  "familie": "tor-notificationsRepository-ablehnungGrundKorrigieren",
+  "schirm": "ma",
+  "braucht": [
+    "id",
+    "neuerGrund"
+  ],
+  "toren": [
+    "notificationsRepository.ablehnungGrundKorrigieren"
+  ],
+  "schritte": [
+    {
+      "klick": "schale-glocke-knopf"
+    },
+    {
+      "warte": "schale-glocke-panel"
+    },
+    {
+      "klick": "[data-anker=\"glocke.entscheidung-aendern\"][data-id=\"${eingabe.id}\"]"
+    },
+    {
+      "fuelle": "[data-anker=\"glocke.korrektur-grund\"][data-id=\"${eingabe.id}\"]",
+      "wert": "$eingabe.neuerGrund"
+    },
+    {
+      "klick": "[data-anker=\"glocke.ablehnung-grund-korrigieren\"][data-id=\"${eingabe.id}\"]"
+    }
+  ],
+  "anmerkung": "La cloche de la coque, ouverte depuis l'écran du Mitarbeiter. Les cinq ancres sont RÉSOLUES par ankerPruefen (relevé de 2 558, tête l4c-k2 7d513d76e) : schale-glocke-knopf = NotificationBell.jsx:238, schale-glocke-panel = :279, glocke.entscheidung-aendern = NotificationCenter.jsx:80, glocke.korrektur-grund = :88, glocke.ablehnung-grund-korrigieren = :123. Aucune proposée. POURQUOI CETTE PORTE PASSE ALORS QU'ELLE VISE UNE LIGNE EXISTANTE — c'est la deuxième de mon lot, après funktionenBestaetigen, et pour la MÊME raison : LA LIGNE PORTE SON ID DANS UN ATTRIBUT. `Ruecknahme` (NotificationCenter.jsx:69-128) pose `data-id={n.id}` sur les TROIS contrôles — le bouton d'ouverture (:80), le champ de motif (:88) et le bouton de correction (:123). Et le geste porte un id RÉEL (« schicht-zuweisung:m03:30.11-06.12.26:2:0 »), pas une marque de remplacement. Les deux moitiés sont là, donc la porte s'ouvre. Partout ailleurs dans ce lot il en manque une. LE BLOC EST REPLIÉ AU DÉPART : `Ruecknahme` rend d'abord le seul bouton « ↩ Entscheidung ändern » (:78-84) et n'affiche le champ et les boutons de correction qu'après (`offen`). Le pas ③ n'est donc pas décoratif — sans lui, les ancres ④ et ⑤ n'existent pas dans la page. Même famille que le <details> fermé de lehren : une ancre qui résout n'est pas une ancre atteignable. POURQUOI `grund` N'EST PAS DANS `braucht`, alors que les gestes le portent : L'ÉCRAN NE L'ENVOIE PAS. Il passe une CONSTANTE — `ablehnungGrundKorrigieren(n.id, grund, tt(\"Grund der Ablehnung korrigieren\"))` (NotificationBell.jsx:208), où le deuxième argument est le texte du champ (donc `neuerGrund`) et le troisième est un libellé figé. Le « pourquoi ça change » du geste n'atteint jamais la porte par ce chemin. DOUTE NOMMÉ, et il est mesurable à l'écran : le Verlauf portera le libellé figé, pas la phrase du geste. Forme ③ de la loi du 15.10 (K2-LA-LOI-DE-LID-ENTIER.md). ⚠ UN CONTRÔLE DE CE LOT NE POURRA PAS ABOUTIR PAR L'ÉCRAN, ET CE N'EST PAS UNE FAUTE DU GABARIT : « …|mitarbeiter|ohne-grund|… » porte `neuerGrund: \"\"` et attend le refus « Ohne Begründung ist keine Korrektur möglich » (notifications/repository.js:699). Or L'ÉCRAN DÉSACTIVE LE BOUTON quand le champ est vide (`disabled={leer}`, :122) : la porte n'est jamais appelée, et le refus attendu ne peut pas venir d'elle. Le juge comptera ce geste jouable — la chaîne vide n'est pas une absence, et c'est VOULU (note de CET du 12.10, les contrôles MISSING REASON portent exprès une chaîne vide) — mais le jeu d'écran le rendra rouge avec « bouton désactivé », pas avec le motif attendu. JE L'ÉCRIS ICI PLUTÔT QUE DE REFUSER LA PORTE ENTIÈRE pour ce seul cas : cinq gestes sur six se jouent vraiment, et celui-ci sera rouge pour une raison NOMMÉE D'AVANCE au lieu d'être découverte devant Chrome. PRÉALABLE DU MONDE, non vérifiable ici : le bouton de correction n'est rendu que si `n.ablehnung_grund` existe (:121), et tout le bloc seulement si la notification est lue ou confirmée (:75) et si la vue n'est pas empruntée (`quittiert`, NotificationBell.jsx:202). Cela se mesure à l'écran, pas dans ce fichier."
+}

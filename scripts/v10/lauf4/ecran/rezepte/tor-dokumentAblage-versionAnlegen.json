@@ -1,0 +1,13 @@
+{
+  "familie": "tor-dokumentAblage-versionAnlegen",
+  "schirm": "datencenter",
+  "braucht": ["id", "grund"],
+  "toren": ["dokumentAblage.versionAnlegen"],
+  "schritte": [
+    { "klick": "[data-testid=\"dokument-${eingabe.id}\"]", "nav": true },
+    { "klick": "[data-anker=\"dokument.neue-version\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Même correction de testid que dokumentAblage.archivieren (\"dokument-\"+id, pas \"dokument-ausgangsdokument:\"). DokumentAnsicht.jsx:1009-1011/820-831 : bouton réel [data-anker=\"dokument.neue-version\"] (rendu seulement si eingefroren) → frage({gefahr:false, eingabe:{label:\"Grund\"}, sans pflicht}) → onNeueVersion(d.id,{grund,von:akteur}). eingabe.id réel (dok-vt2609-ln-b01-kw48), pas un placeholder. Catalogue vérifié sans doublon."
+}

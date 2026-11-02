@@ -1,0 +1,64 @@
+{
+  "schema": "sim5-remesure-kapitel-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "remesure": "REMESURE-24-10",
+  "chapitre": "1-2",
+  "chapitre_title": "Nous répartissons les métiers et ouvrons les accès / Nous préparons les personnes et les règles",
+  "ligne": "S1",
+  "comptes": ["p-rolle-master", "p-rolle-chefin", "p-rolle-teamleiter", "p-rolle-verwaltung"],
+  "build_servi": "index-Cj1OXjO1.js",
+  "note_rescope_24-10": "d2 (coordination) a retiré les cinq comptes p-sim5-m0x de ma ligne en cours de passe (message reçu ~17h51 UTC) : deux nouvelles lignes S1B (m01-m03) et S1C (m04-m05) les portent désormais. Toute instance S1 qui exigeait un compte p-sim5-m0x (S004-M0x notamment) est donc DELEGUE, pas mesurée par moi à partir de ce point ; je ne me suis plus connectée à aucun compte m0x après réception du message.",
+  "instances": [
+    {
+      "id": "S001",
+      "statut": "PASS (indirect, confirmé par les gestes qui suivent)",
+      "note": "Pas d'écran unique (voir PLAN-DE-JEU). Les 16 comptes existent et ouvrent chacun leur session : les 5 comptes bureau de ma ligne confirmés ouverts (essai de fumée 2026-10-24T17:35:39Z, evidence/fumee/)."
+    },
+    {
+      "id": "S002",
+      "statut": "PASS (indirect)",
+      "note": "Les 5 fiches MA (Alice/Benoit/Cem/Daria/Elena Muster/Beispiel) existent et sont stables : confirmées par le filtre Stammdaten→Mitarbeiter sous p-rolle-verwaltung cette passe (noms_filtre_muster/noms_filtre_beispiel, evidence/chap2-journal/RESULTATS-2026-10-24T18-04-01-032Z.json) et par la connexion réelle antérieure des 5 comptes p-sim5-m0x (désormais hors de mon périmètre). Pas de nouvelle capture de la modale Team & Rollen cette passe (le monde est déjà semé, aucune invitation à refaire — lecture seule)."
+    },
+    {
+      "id": "S003",
+      "statut": "PASS (partiel — une seule ligne vérifiée)",
+      "note": "Écran Schreibrechte (Stammdaten), ligne du domaine 'verwaltung' sous p-rolle-chefin : master=true, chefin=true, verwaltung=true, reste false — exactement le STANDARD de la maison (src/lib/roles.js), pas de surcharge (bouton 'Standard' absent). Vérifié deux fois cette passe (evidence/chap3-journal/chap3-reprise-droits-2026-10-24T17-5*.json, partie1_droits). Les autres lignes du tableau (les quinze domaines × seize profils) n'ont pas été relues intégralement cette passe — blanc nommé ci-dessous."
+    },
+    {
+      "id": "S004-M01..M05",
+      "statut": "DELEGUE_MA (S1B/S1C)",
+      "note": "Exige une connexion réelle p-sim5-m0x — retiré de mon périmètre par d2 (re-scope du 24.10, ~17h51 UTC) avant que je ne le rejoue cette passe. Non mesuré par moi."
+    },
+    {
+      "id": "S005-M01..M05",
+      "statut": "PASS (indirect, même écran que S002)",
+      "note": "Même écran Team & Rollen que S002 (modale Rollen). Les rôles affectés aux 5 fiches MA se lisent correctement via le filtre Stammdaten (même évidence que S002) ; pas de nouvelle capture dédiée de la modale cette passe."
+    },
+    {
+      "id": "S006-M01..M05",
+      "statut": "PASS",
+      "note": "Rejoué intégralement sous p-rolle-verwaltung (scripts/sim5/chap2-s006-s007-s009.mjs, inchangé) : les 5 fiches stables (noms_filtre_muster=[Alice,Benoit,Cem,Daria Muster], noms_filtre_beispiel=[Elena Beispiel], cinq_noms_attendus_tous_vus=true, aucun_nom_etranger_dans_les_filtres=true). Test de renommage (Benoit Muster → Benoit J. Muster) : pris à l'écran avant rechargement, PERSISTE après rechargement complet (rename_persiste_apres_reload=true), restauré proprement (restauration_ok=true, aucune seconde personne créée). Point technique à noter : le indicateur interne 'écriture retombée' (ecriture_rename_retombee.ok=false, 59 tentatives) ne confirme JAMAIS que l'écriture s'est posée bien que l'écran et le rechargement le confirment tous les deux — cohérent avec le même symptôme de file (ausstand/sSeriell) observé au chapitre 3-4, mais ICI SANS CONSÉQUENCE sur le résultat final : la donnée part et persiste malgré tout. Différence notable avec dokumentSpeichern (chapitre 3-4) où RIEN ne part jamais : deux chemins d'écriture distincts, pas le même défaut.",
+      "preuve": "evidence/chap2-journal/RESULTATS-2026-10-24T18-04-01-032Z.json"
+    },
+    {
+      "id": "S007",
+      "statut": "PASS",
+      "note": "Sous p-rolle-verwaltung : onglet Kombinationen ABSENT (kombinationen_visible_verwaltung=false) — conforme au Soll (DARF_RECHTE_AENDERN réservé master/chefin/teamleiter, PAS verwaltung). Sous p-rolle-master : onglet visible (kombinationen_visible_master=true), combinaison 302 active et affichée 'SAS/BAE' (sigle renommé du 21.10, conforme à PARAMETRES-GELES.json). Catalogue des fonctions bien présent à l'écran (100 SI, 150 SA, 250 BAE, 300 SAS, 400 ATWS BED tous lus dans le tableau des correspondances FWD), contrairement à ce que l'assertion étroite du script (fonctions_catalogue_premiere_colonne/contient_150_SA/contient_100_SI) rapporte à tort comme vide — sélecteur du script probablement périmé (vise une colonne qui n'est plus la première), PAS un écart produit : la donnée est bien à l'écran, juste pas au sélecteur attendu par ce vieux script.",
+      "blanc_technique": "sélecteur de script à corriger pour contient_150_SA/contient_100_SI, hors du rôle d'une ligne de mesure (ne pas confondre avec un écart Josan)",
+      "preuve": "evidence/chap2-journal/RESULTATS-2026-10-24T18-04-01-032Z.json"
+    },
+    {
+      "id": "S009",
+      "statut": "PASS",
+      "note": "Client KUNDE-MUSTER présent dans la liste Stammdaten→Kunden sous p-rolle-master (kunde_muster_present=true, fiche visible), type LNW = 'FWD — Tagesnachweis/-Protokoll Personal', périodicité = 'Standardregel des Hauses' — conforme à la décision du 21.10 (un seul client, un seul type LNW, modèle FWD, pas de fiche supplémentaire créée). Les correspondances de rôles pour FWD montrent 6/13 fonctions encore 'ZU ERGÄNZEN' (sans lettre associée) — état de donnée du monde de jeu documenté par l'écran lui-même (motif cité pour chacune), pas un écran cassé.",
+      "preuve": "evidence/chap2-journal/RESULTATS-2026-10-24T18-04-01-032Z.json"
+    }
+  ],
+  "blancs": [
+    {
+      "id": "BLANC-REMESURE-S1-S003-COMPLET",
+      "cause": "Seule la ligne 'verwaltung' de l'écran Schreibrechte a été relue cette passe (sous-produit de la contre-vérification du chapitre 3-4) ; les quinze autres domaines × seize profils n'ont pas été relus intégralement.",
+      "ferme_quand": "une relecture dédiée de la matrice complète des droits (hors du périmètre immédiat de cette passe, S3 porte normalement ce Soll)"
+    }
+  ]
+}

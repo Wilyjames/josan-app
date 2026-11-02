@@ -1,0 +1,258 @@
+{
+ "tor": "lehrenRepository.lehreSchliessen",
+ "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+ "gestenSansRecette": 15,
+ "eingabeKeysFrequence": {
+  "basis": 11,
+  "id": 7,
+  "grund": 7,
+  "von": 7,
+  "drole": 7,
+  "_zweitesOnglet": 1,
+  "jetzt": 1
+ },
+ "schirmHints": [
+  "fahrgemeinschaft: lage",
+  "projektmanager: lage",
+  "einsatzleiter: lage",
+  "unterkunft: lage",
+  "lnb: lage",
+  "teamleiter: ln",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "qm: ln",
+  "gf: ln",
+  "verwaltung: lage",
+  "statistiker: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+   "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
+   "von": "Marco Lenz",
+   "drole": "teamleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lehren"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : la clôture motivée d'une leçon : un événement geschlossen avec son rang, la leçon reste au magasin avec son texte et sa source (lehrenRepository.lehreSchliessen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|k10-fahrgemeinschaft-refus-erfahrung#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-11-30|k10-projektmanager-refus-erfahrung#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-03|k10-einsatzleiter-refus-erfahrung#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-04|k10-unterkunft-refus-erfahrung#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-08|k10-lnb-refus-erfahrung#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-schliessen"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-schliessen"
+   ]
+  },
+  {
+   "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchliessen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-schliessen"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchliessen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-schliessen"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-schliessen"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchliessen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "jetzt"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-schliessen"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|rueckweg|lehrenRepository.lehreSchreiben#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole"
+   ],
+   "rezeptAnker": [
+    "erfahrung.festhalten-speichern"
+   ]
+  },
+  {
+   "id": "2026-12-11|k10-verwaltung-refus-erfahrung#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-15|k10-statistiker-refus-erfahrung#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-15|k10-qm-refus-erfahrung#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

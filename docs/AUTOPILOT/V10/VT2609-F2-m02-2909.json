@@ -1,0 +1,55 @@
+{
+  "joue_le": "2026-09-11T16:26:48.495Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m02",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#krank-arbeit · Krank + Arbeit (M02, Klärung AH) : BLOCKED — aucune ligne Krankmeldung ne couvre ce jour dans les Anträge ; "
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-29|mitarbeiter|18#krank-arbeit": {
+          "statut": "BLOCKED",
+          "lu": {
+            "antrage": {
+              "lignes": [
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-05→2026-10-05 ONAYLANDI",
+                "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI",
+                "💬 Çalışan görüşmesi Gespräch — Wunsch nach einem Termin mit der Einsatzleitung (VT2609) GÖNDERİLDİ",
+                "🏖 İzin / devamsızlık Fortbildung · 2026-10-21→2026-10-21 GÖNDERİLDİ",
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-20→2026-10-20 GÖNDERİLDİ"
+              ]
+            },
+            "carte": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B05 Darmstadt",
+              "horaire_lu": "06:00-16:00",
+              "bst_pill": "✓ onaylandı",
+              "psa_acc_present": true,
+              "psa_ouvert": false,
+              "psa_checked": null,
+              "boutons_problem": [
+                "⚠ Bu şantiyede sorun bildir",
+                "✋ Gelemiyorum — operasyona haber ver"
+              ]
+            }
+          },
+          "grund": "aucune ligne Krankmeldung ne couvre ce jour dans les Anträge ; "
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

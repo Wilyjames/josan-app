@@ -1,0 +1,467 @@
+{
+  "joue_le": "2026-09-05T08:40:16.888Z",
+  "rapport": "SCHIRM-VOIE3.json",
+  "aufruf": "--serveur --url http://localhost:4196 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie3 --filtre s49-50-51-action",
+  "base": "http://localhost:4196",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s49-50-51-action-voie3",
+      "origine": "SZENARIEN-100-TERRAIN.md S49/S50/S51 (voie3) — actes reellement joues",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S49-51 : la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "S49-51 : le role Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s49 : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s49_plan_avant : ecran « PLANUNG > Wochenplan » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "s49 : role « Fahrgemeinschaft » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s49_fahrgemeinschaft : ecran « UNTERKUNFT & FAHRTEN > Fahrgemeinschaft » atteint sous Fahrgemeinschaft"
+        },
+        {
+          "ok": true,
+          "phrase": "s49 : role « Unterkunft » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s49_unterkunft : ecran « UNTERKUNFT & FAHRTEN > Unterkunft » atteint sous Unterkunft"
+        },
+        {
+          "ok": true,
+          "phrase": "s49 : role « Lohnbuchhaltung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s49_lohn_avant : ecran « VERWALTUNG > Lohn-Monat » atteint sous Lohnbuchhaltung"
+        },
+        {
+          "ok": true,
+          "phrase": "s50 : formulaire de connexion revient apres Abmelden"
+        },
+        {
+          "ok": true,
+          "phrase": "s50 : session p-rolle-mitarbeiter nee"
+        },
+        {
+          "ok": true,
+          "phrase": "s50 : volet « + Neue Anfrage » ouvert (« + Neue Anfrage »)"
+        },
+        {
+          "ok": true,
+          "phrase": "s50 : Stepper 5 etapes affiche, etape 1 active (lu : 5 pastilles, active 1)"
+        },
+        {
+          "ok": false,
+          "phrase": "s50 : « Lindenweg » sans Ort refuse — on reste a l'etape 2 (lu : etape 1, errbox presente)"
+        },
+        {
+          "ok": true,
+          "phrase": "s50 bord ① : le 2e clic ne part pas (1er clic sur bouton vif, 2e sur bouton inerte)"
+        },
+        {
+          "ok": false,
+          "phrase": "retour : session p-rolle-master (Administrator) nee, couloir rendu utilisable — {\"form\":true,\"corps\":\"Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 E-Mail oder Passwort falsch. Anmelden Passwort v\"}"
+        },
+        {
+          "ok": false,
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://uvtruhrykxkvjutbzkup.supabase.co/auth/v1/logout?scope=global"
+        }
+      ],
+      "mesures": {
+        "s49_plan_avant_corps": "JOSAN COCKPIT STEUERUNG Cockpit Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Material-QR Notation & Stellungnahme KOMMUNIKATION 5 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug VERWALTUNG Lohn (automatisch) TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Wochenplan ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 58 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Baustelle Woc",
+        "s49_plan_bahnhof_present": true,
+        "s49_kw38_atteinte": false,
+        "s49_kw38_bahnhof_present": false,
+        "s49_kw38_kowalski_present": false,
+        "s49_fahrgemeinschaft_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Fahrgemeinschaft 12 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🎯 Vorschläge 🚗 Fahrten 🧐 Nicht optimiert ⚠ Probleme 📊 Statistik TAG SA., 05.09.2026 📅 🎯 VORSCHLÄGE (0) BAUSTELLE — an diesem Tag niemand zu zweit — 🔄 Analyse aktualisieren Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund. 🎯 Keine offenen Vorschläge — Analys",
+        "s49_fg_bahnhof_present": false,
+        "s49_unterkunft_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Unterkunft 30 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📊 Übersicht 🏠 Unterkünfte 🏗 Baustellen 📄 Verträge & Zahlungen KAPAZITÄT GESAMT 5/30 25 FREI 16,7 % genutzt · 83,3 % leer (heute) MIETE GESAMT / MONAT 4600,00 € 19,57 € pro Mitarbeiter und Nacht LEERSTAND (BEZAHLT, UNBEWOHNT) 3316,66 € VERTRÄGE: FRIST IM BLICK 0 💡 OPTIMIERUNG (7) BIS ZU 1000,00 €/MONAT Vorschläge, keine Entscheidungen: zusammenlegen, kündigen oder so lassen — die Verwaltung entscheidet. ZUSAMMENLEGEN? P-TEST51-TEILBELEGT 1/4 · P-TEST49-Unterkun",
+        "s49_uk_linden_present": true,
+        "s49_lohn_avant_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION 1 Bestätigungen 1 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Lohn-Monat 32 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Alle Mitarbeiter Mitarbeiter-Verlauf Zuschläge & Feiertage ‹ September 2026 › nur Erfolgreich / Ausfall bezahlt CSV exportieren DATEV-Export Drucken € LOHN-GRUNDLAGE SEPTEMBER 2026 — ALLE MITARBEITER Kalendermonat · Grundlohn = Netto-Stunden × Stundenlohn je Funktion · Zuschläge nach den Regeln (Tab oben). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Z",
+        "abmelden_clic": true,
+        "login_p-rolle-mitarbeiter@josan-test.invalid_secret_lisible": {
+          "da": true,
+          "longueur": 29
+        },
+        "s50_nav_antraege": true,
+        "s50_antraege_corps": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 34 Plan Stunden Chat 1 Material 2 Anträge Profil ⛽ Kraftstoff ⭐ Leistungsnachweise 🏖 Urlaub 🤒 Krankmeldung 💬 Gespräch 📝 Sonstiger Antrag 🔄 Schicht-Tausch Eigener Bereich 💶 Vorschuss Eigener Bereich 📍 Check-in Ich bin vor Ort 🤒 Krankmeldung (AU) telefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis krank vollzeit · 2026-08-10→2026-08-11 GENEHMIGT",
+        "s50_clic_kraftstoff_entree": true,
+        "s50_entree_stepper_clic": {
+          "ok": true,
+          "texte": "+ Neue Anfrage"
+        },
+        "s50_stepper_present": {
+          "dots": 5,
+          "etiquettes": [
+            "1 SCHICHT",
+            "2 START",
+            "3 UMWEGE",
+            "4 FAHRZEUG",
+            "5 SENDEN"
+          ],
+          "etapeActive": 1,
+          "corps": true
+        },
+        "s50_etape1": {
+          "nr": 1,
+          "titre": "Wofür brauchst du Kraftstoff?"
+        },
+        "s50_stepper_ecran1_corps": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 34 Plan Stunden Chat 1 Material 2 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage 1 SCHICHT 2 START 3 UMWEGE 4 FAHRZEUG 5 SENDEN Wofür brauchst du Kraftstoff? 🛠 Schicht Fahrt zu einem geplanten Einsatz 📦 Material abholen Fahrt zum Lager / Material holen ⭐ Besonderheit Fahrt ohne Schicht — Grund ist Pflicht Schichten werden geladen … Weiter ›",
+        "s50_stepper_ecran1_boutons": [
+          "🔎",
+          "🌙",
+          "34",
+          "Plan",
+          "Stunden",
+          "Chat 1",
+          "Material 2",
+          "Anträge",
+          "Profil",
+          "‹ Zurück zu den Anträgen",
+          "⛽ Meine Anfragen",
+          "+ Neue Anfrage",
+          "1 SCHICHT",
+          "2 START",
+          "3 UMWEGE",
+          "4 FAHRZEUG",
+          "5 SENDEN",
+          "🛠 Schicht Fahrt zu einem geplanten Einsatz",
+          "📦 Material abholen Fahrt zum Lager / Material holen",
+          "⭐ Besonderheit Fahrt ohne Schicht — Grund ist Pflicht",
+          "Weiter ›"
+        ],
+        "s50_schicht_dispo": null,
+        "s50_besonderheit_grund_pose": true,
+        "s50_weiter_etape1": true,
+        "s50_etape2": {
+          "nr": 1,
+          "titre": "Von wo startest du?"
+        },
+        "s50_stepper_ecran2_corps": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 34 Plan Stunden Chat 1 Material 2 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT 2 START 3 UMWEGE 4 FAHRZEUG 5 SENDEN Von wo startest du? STARTADRESSE ZIEL-ADRESSE (STRASSE + ORT) Vorausgefüllt aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht (n°76), sonst kann die Anfrage nicht gesendet werden. ‹ Zurück Weiter ›",
+        "s50_etape2_inputs": [
+          "Straße Nr., PLZ Ort",
+          "z. B. Bahnhofstr. 5, 67346 Speyer"
+        ],
+        "s50_clic_weiter_sans_ort": true,
+        "s50_refus_sans_ort_texte": "RZEUG 5 SENDEN Von wo startest du? STARTADRESSE ZIEL-ADRESSE (STRASSE + ORT) Vorausgefüllt aus deinem Pro",
+        "s50_bloque_sans_ort": {
+          "errbox": "Startadresse muss genau sein: Straße + Ort (z. B. Bahnhofstr. 5, 67346 Speyer)",
+          "etape": 1
+        },
+        "s50_weiter_etape2": true,
+        "s50_etape3": {
+          "nr": 1,
+          "titre": "Gab es Umwege?"
+        },
+        "s50_weiter_etape3": true,
+        "s50_etape4": {
+          "nr": 1,
+          "titre": "Womit bist du gefahren?"
+        },
+        "s50_stepper_ecran4_corps": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 34 Plan Stunden Chat 1 Material 2 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE 4 FAHRZEUG 5 SENDEN Womit bist du gefahren? 🚗 Auto 🚐 Bus FAHRZEUG FREI WÄHLEN DA-AB 1070 · DA-AB 1070 8 l/100 km · ⭐ Dir zugeordnet ✓ DA-AB 1100 · Opel Astra 8 l/100 km DA-AB 1130 · Ford Focus 8 l/100 km DA-AB 1160 · Fiat/Suzuki 8 l/100 km DA-AB 1170 · Citroen 8 l/100 km DA-AB 1220 · Mercedes-Benz 8 l/100 km DA-AB 1221 · Peu",
+        "s50_etape4_flotte": [
+          {
+            "texte": "DA-AB 1070 · DA-AB 1070 8 l/100 km · ⭐ Dir zugeordnet ✓",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 1100 · Opel Astra 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 1130 · Ford Focus 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 1160 · Fiat/Suzuki 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 1170 · Citroen 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 1220 · Mercedes-Benz 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 1221 · Peugeot Cabrio 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 1230 · Fiat Grande Punto 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 1280 · Ford Mondeo 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 1350 · SEAT 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 1500 · Mercedes-Benz 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 1750 · SEAT 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 2070 · WV· ⛔ TÜV 8 l/100 km · TÜV abgelaufen — bitte melden",
+            "tuevMarque": true,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 3150 · SEAT 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 3200 · SEAT 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 3250 · DA-AB 3250 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 3350 · SEAT 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 3450 · SEAT 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 3500 · Toyota Corolla 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 3550 · SEAT 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 3600 · Toyota Corolla 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 3750 · DA-AB 3750 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 4001 · Mercedes-Benz 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 4002 · Mercedes-Benz 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 4150 · Cupra 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 5050 · Cupra Formentor 2 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 5500 · Citroen 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 5600 · Citroen 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB 7182 · Mercedes-Benz 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-AB3100 · DA-AB3100 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-ERB 440 · Mercedes-Benz 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "DA-ERB 550 · Honda· ⛔ TÜV 8 l/100 km · TÜV abgelaufen — bitte melden",
+            "tuevMarque": true,
+            "inerte": false
+          },
+          {
+            "texte": "FINALTEST-FZ-01 · FINALTEST Kombi 01 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "FINALTEST-FZ-02 · FINALTEST TÜV heute· ⛔ TÜV 8 l/100 km · TÜV abgelaufen — bitte melden",
+            "tuevMarque": true,
+            "inerte": false
+          },
+          {
+            "texte": "GG-SW 195 · GG-SW 195 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "P-FZ-HAN-JS-88 8 l/100 km",
+            "tuevMarque": false,
+            "inerte": false
+          },
+          {
+            "texte": "P-FZ-HAN-JS-207· ⛔ TÜV 8 l/100 km · TÜV abgelaufen — bitte melden",
+            "tuevMarque": true,
+            "inerte": false
+          }
+        ],
+        "s50_etape4_207": {
+          "present": true,
+          "marque_tuev": true,
+          "bouton_inerte": false,
+          "texte": "DA-AB 2070 · WV· ⛔ TÜV 8 l/100 km · TÜV abgelaufen — bitte melden"
+        },
+        "s50_weiter_etape4": true,
+        "s50_etape5": {
+          "nr": 1,
+          "titre": "Alles prüfen & senden"
+        },
+        "s50_stepper_ecran5_corps": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 34 Plan Stunden Chat 1 Material 2 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE ✓ FAHRZEUG 5 SENDEN Alles prüfen & senden ⭐ BESONDERHEIT P-KETTE-S50 — Testfahrt Kraftstoff (Stepper), voie3 ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 FAHRZEUG Auto · DA-AB 1070 · 8 l/100 km 📏 KM ≈ 50,8 km GESCHÄTZTER BETRAG 8,13 € 💡 Vorschlag — wird von der Disposition geprüft 📎 Dokument anhängen (optional) ⛽ Anfrage senden ‹ Zurück",
+        "s50_clic_senden_1": {
+          "trouve": true,
+          "inerte": false,
+          "texte": "⛽ Anfrage senden"
+        },
+        "s50_clic_senden_2_immediat": {
+          "trouve": true,
+          "inerte": true,
+          "texte": "Wird gesendet …"
+        },
+        "s50_corps_apres_senden": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 34 Plan Stunden Chat 1 Material 2 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE ✓ FAHRZEUG 5 SENDEN Alles prüfen & senden ⭐ BESONDERHEIT P-KETTE-S50 — Testfahrt Kraftstoff (Stepper), voie3 ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 FAHRZEUG Auto · DA-AB 1070 · 8 l/100 km 📏 KM ≈ 50,8 km GESCHÄTZTER BETRAG 8,13 € 💡 Vorschlag — wird von der Disposition geprüft 📎 D",
+        "s50_meine_anfragen_corps": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 34 Plan Stunden Chat 1 Material 2 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage MEIN KRAFTSTOFF-KONTO 0,00 € ⭐ Besonderheit EINGEREICHT 10:41 „P-KETTE-S50 — Testfahrt Kraftstoff (Stepper), voie3“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ≈ 50,8 km ⇄ Vorschlag: 8,13 € Der geschätzte Betrag ist ein Vorschlag — die Disposition prüft jede Anfrage und gibt den Betrag frei. Beide Beträge bleiben sichtbar. Anfrage gesendet — die Disposition prüft",
+        "s50_ka_ids_vus": [],
+        "s51_input_fichier_present": true,
+        "s51_corps_apres_upload1": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 34 Plan Stunden Chat 1 Material 2 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage MEIN KRAFTSTOFF-KONTO 0,00 € ⭐ Besonderheit EINGEREICHT 10:41 „P-KETTE-S50 — Testfahrt Kraftstoff (Stepper), voie3“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ≈ 50,8 km ⇄ Vorschlag: 8,13 € Der geschätzte Betrag ist ein Vorschlag — die Disposition prüft jede Anfrage und gibt den Betrag frei. Beide Beträge bleiben sichtbar. Import-",
+        "s51_corps_apres_upload2": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 34 Plan Stunden Chat 1 Material 2 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage MEIN KRAFTSTOFF-KONTO 0,00 € ⭐ Besonderheit EINGEREICHT 10:41 „P-KETTE-S50 — Testfahrt Kraftstoff (Stepper), voie3“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ≈ 50,8 km ⇄ Vorschlag: 8,13 € Der geschätzte Betrag ist ein Vorschlag — die Disposition prüft jede Anfrage und gibt den Betrag frei. Beide Beträge bleiben sichtbar. Import-",
+        "ma_deconnexion_clic": true,
+        "s51_deconnexion_ma": {
+          "mail": true,
+          "pw": true
+        },
+        "login_p-rolle-master@josan-test.invalid_secret_lisible": {
+          "da": true,
+          "longueur": 29
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://uvtruhrykxkvjutbzkup.supabase.co/auth/v1/logout?scope=global",
+        "Failed to load resource: the server responded with a status of 400 () @ https://uvtruhrykxkvjutbzkup.supabase.co/auth/v1/token?grant_type=password"
+      ],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie3",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.8,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T08:55:42.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie3 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T07:46:19.229Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

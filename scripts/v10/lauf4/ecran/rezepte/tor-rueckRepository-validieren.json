@@ -1,0 +1,24 @@
+{
+  "familie": "tor-rueckRepository-validieren",
+  "schirm": "unbest",
+  "braucht": [
+    "id",
+    "week"
+  ],
+  "toren": [
+    "rueckRepository.validieren"
+  ],
+  "schritte": [
+    {
+      "waehle": ".wp .jw-knopf",
+      "text": "${eingabe.week.tag}"
+    },
+    {
+      "klick": "[data-anker=\"bestaetigung.rueck-validieren\"][data-id=\"${eingabe.id}\"]"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "JE CORRIGE LA RECETTE DU PAQUET, qui s'arrêtait au clic : `validiere(r)` (l.332-340) ouvre une `frage()` « Rückmeldung übernehmen? » SANS champ — un booléen pur — et la porte n'est appelée qu'après. Sans `bestaetige`, le geste resterait sur la boîte ouverte et n'atteindrait JAMAIS `rueckRepository.validieren` : jouable au juge statique, faux vert à l'exécution. C'est le défaut exact que S2 avait trouvé dans les cinq recettes du 09.12 (famille rz-lohn-vorschuss-abziehen). Le pas de semaine est exigé par la règle 5 quater : la vue `unbest` porte un WeekPicker (App.jsx:5548) et le geste porte `week`. Ancres relues une par une sur la branche `lauf4-ancres-app` (`e8034985d`), fichier `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` : le fichier ne portait AUCUNE ancre avant le paquet « bestaetigung » de la fenêtre d'ancres — c'est un vrai (iv), sans faux-semblant — et il porte désormais `bestaetigung.rueck-validieren` (l.701), `bestaetigung.rueck-verwerfen` (l.702), `bestaetigung.rueck-zuruecknehmen` (l.673), `bestaetigung.fall-erledigt` (l.717), chacune avec son `data-id` pris sur la clef React de la rangée (`r.id`, `f.id`). L'`eingabe.id` de ces portes est un id RÉEL (« wr-vt2609-k4-erfassen-1 », « pf-vt2609-k4-01 »), pas une valeur de remplacement : il s'interpole donc directement, et c'est ce qui sépare ces quatre portes des trois du paquet « ln-postfach », dont le `sid` reste un remplacement. GABARIT PRÉPARÉ, PAS ENCORE POSÉ : ces ancres ne sont PAS au socle (`lauf4-ancres-app` est en avance de 8 commits sur `271759dd9`). Le poser aujourd'hui ferait compter JOUABLES des gestes dont l'ancre n'existe pas dans l'app du socle — un faux vert. Il entre au catalogue le jour où le paquet d'ancres est fondu, et pas avant."
+}

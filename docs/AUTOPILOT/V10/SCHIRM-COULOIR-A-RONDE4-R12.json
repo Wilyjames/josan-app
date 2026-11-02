@@ -1,0 +1,477 @@
+{
+  "joue_le": "2026-09-03T21:33:48.470Z",
+  "rapport": "SCHIRM-COULOIR-A-RONDE4-R12.json",
+  "aufruf": "--serveur --url http://localhost:4194 --profil C:/Users/wilfr/JosanV10/couloirs/profil-SCHIRMA --filtre a9-r12",
+  "base": "http://localhost:4194",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "a9-r12-fuhrpark-oeil",
+      "origine": "R12 · A9 points (2)(3)(7) — fzzuord en LECTURE pour kraftstoff et einsatzleiter, marque « TÜV abgelaufen » sur l'option du vehicule expire",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (le groupe FUHRPARK lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "« Kfz-Kosten » offre le choix d'un vehicule (options lues : 12)"
+        },
+        {
+          "ok": true,
+          "phrase": "« Versicherung » offre le choix d'un vehicule (options lues : 12)"
+        },
+        {
+          "ok": true,
+          "phrase": "« Ereignisse » offre le choix d'un vehicule (options lues : 61)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Auto ↔ Mitarbeiter » (fzzuord) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy390 — L2 : toute cible interactive fait >=44px (cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 0 fautif(s) juge(s) sur 15 brut(s) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy360 (360px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy360 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy360 — L2 : toute cible interactive fait >=44px (cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 0 fautif(s) juge(s) sur 15 brut(s) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy360 — aucun montant tronque dans sa boite (fautifs : [])"
+        }
+      ],
+      "mesures": {
+        "r12_tuev_Kfz-Kosten": {
+          "options_nb": 12,
+          "options": [
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română",
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română"
+          ],
+          "options_marquees": [],
+          "mot_dans_la_page": false
+        },
+        "r12_tuev_Versicherung": {
+          "options_nb": 12,
+          "options": [
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română",
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română"
+          ],
+          "options_marquees": [],
+          "mot_dans_la_page": false
+        },
+        "r12_tuev_Ereignisse": {
+          "options_nb": 61,
+          "options": [
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română",
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română",
+            "— alle Fahrzeuge —",
+            "DA-AB 1070 · DA-AB 1070",
+            "DA-AB 1100 · Opel Astra",
+            "DA-AB 1130 · Ford Focus",
+            "DA-AB 1160 · Fiat/Suzuki",
+            "DA-AB 1170 · Citroen",
+            "DA-AB 1220 · Mercedes-Benz",
+            "DA-AB 1221 · Peugeot Cabrio",
+            "DA-AB 1230 · Fiat Grande Punto",
+            "DA-AB 1280 · Ford Mondeo",
+            "DA-AB 1350 · SEAT",
+            "DA-AB 1500 · Mercedes-Benz",
+            "DA-AB 1750 · SEAT",
+            "DA-AB 2070 · WV — ⚠ TÜV abgelaufen",
+            "DA-AB 3150 · SEAT",
+            "DA-AB 3200 · SEAT",
+            "DA-AB 3250 · DA-AB 3250",
+            "DA-AB 3350 · SEAT"
+          ],
+          "options_marquees": [
+            "DA-AB 2070 · WV — ⚠ TÜV abgelaufen",
+            "DA-AB 4100 · Mercedes-Benz — ⚠ TÜV abgelaufen",
+            "DA-ERB 550 · Honda — ⚠ TÜV abgelaufen",
+            "FINALTEST-FZ-02 · FINALTEST TÜV heute — ⚠ TÜV abgelaufen",
+            "P-N344-FZ · P-N344 TUEV 5 Tage — ⚠ TÜV abgelaufen",
+            "P-R12-FLOTTE — ⚠ TÜV abgelaufen"
+          ],
+          "mot_dans_la_page": true
+        },
+        "r12_tuev_marque_vue": true,
+        "r12_navigation_fzzuord": {
+          "ok": true,
+          "aktiv": "Auto ↔ Mitarbeiter",
+          "gewollt": "Auto ↔ Mitarbeiter"
+        },
+        "r12-fzzuord_arbeitsplatz1280": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 2,
+          "montants_coupes": []
+        },
+        "r12-fzzuord_handy390": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [
+              {
+                "balise": "button",
+                "texte": "GESCHÄFTSFÜHRUNG",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "KOORDINATION",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "STEUERUNG",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "STATISTIK",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "PLANUNG\n5",
+                "px": 36,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "KOMMUNIKATION\n2",
+                "px": 36,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "MEINE AUFGABEN",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "UNTERKUNFT & FAHRTEN",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "FUHRPARK",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "PERSONAL & KOSTEN",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "VERWALTUNG",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "PROJEKTMANAGEMENT",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "PROTOKOLL",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "SYSTEM",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "TEAM",
+                "px": 35,
+                "classe": "side-grp-h"
+              }
+            ],
+            "fautifs_roh_nb": 15,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 2,
+          "montants_coupes": []
+        },
+        "r12-fzzuord_handy360": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [
+              {
+                "balise": "button",
+                "texte": "GESCHÄFTSFÜHRUNG",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "KOORDINATION",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "STEUERUNG",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "STATISTIK",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "PLANUNG\n5",
+                "px": 36,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "KOMMUNIKATION\n2",
+                "px": 36,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "MEINE AUFGABEN",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "UNTERKUNFT & FAHRTEN",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "FUHRPARK",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "PERSONAL & KOSTEN",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "VERWALTUNG",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "PROJEKTMANAGEMENT",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "PROTOKOLL",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "SYSTEM",
+                "px": 35,
+                "classe": "side-grp-h"
+              },
+              {
+                "balise": "button",
+                "texte": "TEAM",
+                "px": 35,
+                "classe": "side-grp-h"
+              }
+            ],
+            "fautifs_roh_nb": 15,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 2,
+          "montants_coupes": []
+        },
+        "r12_profils_offerts": {
+          "ok": true,
+          "offerts": [
+            "👑 Administrator",
+            "Abmelden"
+          ]
+        },
+        "r12_roles_sans_mesure": "points (2) et (3) NON MESURES : aucun des roles [\"Kraftstoff\",\"Einsatzleiter\",\"Einsatzleitung\"] n'est offert a ce compte — la porte propose [\"👑 Administrator\",\"Abmelden\"]. Il y faut un compte porteur de ces droles."
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-SCHIRMA",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-03T22:07:14.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « SCHIRMA » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-03T19:41:39.628Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

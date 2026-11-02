@@ -1,0 +1,24 @@
+# LA BASE — la MEME suite, en quatre morceaux, SANS la serrure.
+# (configuration de mesure : les deux setups d'origine + la sonde, serrure ABSENTE)
+
+--- src/__tests__ ---
+ Test Files  2 failed | 1092 passed | 1 skipped (1095)
+      Tests  7 failed | 14051 passed | 10 skipped (14068)
+--- src/lib/__tests__ ---
+ Test Files  265 passed (265)
+      Tests  3837 passed (3837)
+--- src/data/__tests__ ---
+ Test Files  10 passed (10)
+      Tests  96 passed (96)
+--- src/modules ---
+ Test Files  1 failed | 1243 passed (1244)
+      Tests  1 failed | 16000 passed (16001)
+MESURE TERMINEE
+
+# LECTURE. Les 7 rouges de src/__tests__ se decomposent exactement :
+#   5 = ma propre sentinelle netzsperre.test.js, jouee SANS son garde (c'est son role)
+#   2 = lauf4/liens.test.js ⑧ et ⑨, preexistants et portes ouverts depuis le lot A
+#   -> 5 + 2 = 7. Rien d'autre.
+# Le rouge de src/modules est praefixliste-faellt-nicht-hinter-dem-code-zurueck,
+# MESURE identique sur la base nue train-2 (53eac866b) : meme assertion, meme
+# valeur [ 'verlauf:offen  (lib/verlauf.js)' ]. Il n'est pas de la serrure.

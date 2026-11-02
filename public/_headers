@@ -1,0 +1,103 @@
+# =============================================================================
+#  EN-TETES DE SECURITE — audit du 12.09.2026
+# =============================================================================
+#  MESURE AVANT. `curl -sI https://josan-cockpit.de/` ne rendait AUCUN en-tete
+#  de securite : ni CSP, ni HSTS, ni X-Frame-Options, ni X-Content-Type-Options,
+#  ni Referrer-Policy, ni Permissions-Policy. L application etait donc encadrable
+#  dans une iframe etrangere (clickjacking), et le navigateur devinait seul le
+#  type des fichiers servis.
+#
+#  Cloudflare sert ce fichier depuis le dossier des assets (dist/_headers apres
+#  `npm run build`). Il ne demande aucun code et aucune fonction.
+#
+#  CE QUI A GUIDE LA CSP, mesure sur le bundle reel et non suppose :
+#   . aucun script externe : tout est empaquete par Vite. `script-src 'self'`.
+#   . UN script inline, celui qui traduit « wird geladen » avant que le
+#     dictionnaire soit charge. Il est autorise par son EMPREINTE, pas par
+#     'unsafe-inline'. S il change un jour sans que cette ligne suive, l ecran
+#     de demarrage garde l allemand : la panne est benigne et visible.
+#   . les feuilles de style sont injectees en ligne par l application
+#     (AuthGate pose un <style>), d ou 'unsafe-inline' sur style-src seulement.
+#     Une injection de STYLE est sans commune mesure avec une injection de
+#     SCRIPT : c est le compromis que tout le monde fait ici.
+#   . 'wasm-unsafe-eval' : l export PDF et la lecture OCR chargent du
+#     WebAssembly. Sans lui, ces deux fonctions meurent en silence.
+#   . connect-src nomme les seuls services que le bundle appelle vraiment :
+#     Supabase (base, fichiers, temps reel), Nominatim et Photon (adresse vers
+#     coordonnees), OSRM (trajets). Tout le reste est refuse.
+#   . frame-ancestors 'none' : personne n encadre cette application.
+#
+#  AUCUN CDN TIERS, ET C EST MESURE. `tesseract.js` allait chercher son worker
+#  et son coeur WebAssembly sur cdn.jsdelivr.net, et son dictionnaire sur
+#  tessdata.projectnaptha.com : du CODE EXECUTABLE entrait dans l application
+#  depuis des domaines que nous ne controlons pas, avec la session du salarie
+#  sous la main. Depuis le 12.09, `scripts/ocr-assets.mjs` copie le moteur dans
+#  `dist/ocr/` au build et `src/modules/kraftstoff/ocr.js` pointe sur ces
+#  chemins locaux. Les deux hotes sont donc RETIRES de cette politique.
+#
+#  LA PREUVE, ET ELLE EST DANS LE BON SENS : la sonde OCR a ete rejouee avec
+#  CETTE politique appliquee dans la page, donc jsdelivr et tessdata refuses.
+#  Elle a lu « 123,45 EUR » sur une image fabriquee. Une lecture qui reussit
+#  alors que les CDN sont interdits ne peut pas les avoir appeles.
+#
+#  CE QUE JE N AI PAS PU EPROUVER MOI-MEME : l interieur de l application,
+#  faute de pouvoir m y connecter. L ecran d accueil, les deux pages legales et
+#  le moteur OCR sont verifies. L export PDF et l ecran des trajets demandent
+#  un clic humain avant qu on declare la CSP reglee.
+# =============================================================================
+
+# 09.10.2026 : microphone=() fermait le micro A L APPLICATION ELLE-MEME. La dictee
+#  de l assistant (SpeechRecognition, Wortlaut 319) echouait sans meme demander
+#  l autorisation, dans le navigateur comme dans l APK (TWA). autoplay=() pouvait
+#  refuser le play() de l apercu camera du scan Material quand l accord de la
+#  personne prend plus de quelques secondes. Les deux passent a (self) : la page
+#  elle-meme, jamais un cadre tiers. L accord de la personne reste exige par le
+#  navigateur a chaque premiere demande.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-FoRoL3K5vuBvBGvc8btzz94EdWZk3+laeHjJw6kvfPE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; worker-src 'self' blob:; child-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://nominatim.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(self), camera=(self), display-capture=(), encrypted-media=(), gyroscope=(), magnetometer=(), microphone=(self), midi=(), payment=(), usb=(), geolocation=(self)
+  Cross-Origin-Opener-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+
+# =============================================================================
+#  13.09.2026 — UN FICHIER QUI PORTE SON EMPREINTE DANS SON NOM NE SE REVALIDE
+#  PAS A CHAQUE VISITE.
+#
+#  Wilfrid : « l'application en production fait longtemps dans wird geladen ».
+#  Mesure a l'ecran : ecran de connexion apres 3,7 s sur un chargement neuf,
+#  99 ressources demandees. Et chacune revenait avec l'en-tete par defaut de la
+#  plateforme :
+#
+#      cache-control: public, max-age=0, must-revalidate
+#
+#  Sur `/assets/index-2Z_L8094.js`. Or ce nom CONTIENT deja l'empreinte du
+#  contenu : un octet change dans le code, et le nom change avec lui. Le
+#  fichier ne peut donc jamais varier sous ce nom-la. Le revalider est un
+#  aller-retour reseau qui ne peut RIEN apprendre — et il y en avait
+#  quatre-vingt-dix-neuf a chaque ouverture de l'app, y compris pour quelqu'un
+#  qui l'avait ouverte cinq minutes plus tot.
+#
+#  On les declare donc immuables pour un an. Le premier chargement coute
+#  exactement ce qu'il coutait ; les suivants ne touchent plus le reseau.
+#
+#  CE QU'ON NE TOUCHE SURTOUT PAS, ET POURQUOI. `index.html`, `/` et `/sw.js`
+#  ne portent AUCUNE empreinte dans leur nom : ce sont eux qui annoncent les
+#  nouveaux fichiers. Les mettre en cache ferait servir l'ancienne application
+#  a quelqu'un dont le navigateur n'irait plus demander la nouvelle — un
+#  deploiement reussi qui n'atteint personne, exactement ce que cette maison a
+#  deja paye. Ils gardent donc le defaut de la plateforme, revalides a chaque
+#  visite. La regle ci-dessous ne vise QUE des chemins a nom empreinte.
+#
+#  Le bloc `/*` plus haut n'est pas modifie : les en-tetes de securite
+#  s'appliquent toujours a tout.
+# =============================================================================
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

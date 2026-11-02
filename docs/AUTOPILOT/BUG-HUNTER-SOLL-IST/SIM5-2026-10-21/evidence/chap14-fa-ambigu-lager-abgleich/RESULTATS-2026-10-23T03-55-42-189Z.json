@@ -1,0 +1,46 @@
+{
+  "quand": "2026-10-23T03:55:30.583Z",
+  "portee": "lecture seule, aucune écriture, aucun sujet nommé",
+  "navigation": {
+    "ok": true,
+    "grund": "déjà sur /material"
+  },
+  "charge_dans_les_15s": true,
+  "build_servi": "index-6_SYAMZ3.js",
+  "semaine_choisie": "KW 45 · 02.11-08.11.26",
+  "lignes_candidates": {
+    "FA Normal": {
+      "trouvee": true,
+      "lignes_baustellen": [
+        "Musterstadt A - déroulement nominal\t02.11.\tbleibt (Woche)\t6 Stück\t0 Stück\t6 Stück\t6 Stück",
+        "Musterstadt B - imprévus\t04.11.\tbleibt (Woche)\t2 Stück\t0 Stück\t2 Stück\t2 Stück"
+      ],
+      "contient_musterstadt_c": false
+    },
+    "FA Magnet": {
+      "trouvee": false
+    },
+    "FA Weiche": {
+      "trouvee": false
+    }
+  },
+  "sans_article": {
+    "total": 2,
+    "contenu": [
+      "VT2609 BE · Probe 20260917T060623\n2 SET\n🚧 VT2609-B04 Saarbrücken",
+      "ATWS Zollner Tandem\n1\n🚧 Musterstadt B - imprévus"
+    ]
+  },
+  "unification": {
+    "total": 1,
+    "contenu": [
+      "FA Normal → FA Normal\n1 ZEILEN · 1 WOCHEN\nVereinheitlichen"
+    ]
+  },
+  "verdict": {
+    "fa_non_rattachee_a_un_candidat_unique": true,
+    "fa_visible_quelque_part": false,
+    "note": "Règle 'un seul article ou rien' respectée si fa_non_rattachee_a_un_candidat_unique=true. fa_visible_quelque_part confirme positivement où la ligne est allée (sans-article OU suggestion d'unification) ; si fa_non_rattachee=true mais fa_visible_quelque_part=false, documenter comme SURPRISE (position invisible dans les trois sections de Lager-Abgleich) avant tout blanc — vérifier manuellement via capture vue-ensemble.png."
+  },
+  "ok": true
+}

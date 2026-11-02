@@ -1,0 +1,341 @@
+{
+  "chapitre": 22,
+  "cote": "QM",
+  "quand": "2026-10-25T08:36:07.651Z",
+  "lot": "T15-B",
+  "ecrans": {
+    "abweichungen": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/abweichungen",
+      "mots": {
+        "Abweichung": 5,
+        "Maßnahme": 12,
+        "Bewerten": 2,
+        "Sofortmaßnahme": 4,
+        "Ursachen": 4,
+        "Erklärung anfordern": 2,
+        "Erklärung": 2,
+        "Schweregrad": 0,
+        "wiedereröffn": 0,
+        "Audit": 1,
+        "Mappe": 1,
+        "QM-Freigabe": 0,
+        "verifiz": 0,
+        "geprüft": 4,
+        "Keine": 0
+      },
+      "ancres": [
+        "menue-eintrag-abwesenheiten",
+        "menue-eintrag-qmcockpit",
+        "menue-eintrag-abweichungen",
+        "menue-eintrag-auditmappe",
+        "abweichungen.tor",
+        "nk.fehlt.bewertung",
+        "nk.fehlt.sofortmassnahme",
+        "nk.fehlt.ursache",
+        "nk.fehlt.massnahmen",
+        "nk.geste.bewerten",
+        "nk.geste.ursache",
+        "nk.geste.erklaerung",
+        "nk.geste.massnahme",
+        "nk.massnahmen",
+        "nk.massnahme",
+        "nk.massnahme.stand",
+        "mobbar-abweichungen"
+      ],
+      "boutons": [
+        {
+          "a": "menue-eintrag-abweichungen",
+          "t": "Abweichungen & Maßnahmen",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-auditmappe",
+          "t": "Audit-Mappe",
+          "off": false
+        },
+        {
+          "a": null,
+          "t": "Lage öffnen",
+          "off": false
+        },
+        {
+          "a": "nk.geste.erfassen",
+          "t": "Abweichung erfassen",
+          "off": false
+        },
+        {
+          "a": "nk.geste.bewerten",
+          "t": "Bewerten",
+          "off": false
+        },
+        {
+          "a": "nk.geste.sofort",
+          "t": "Sofortmaßnahme",
+          "off": false
+        },
+        {
+          "a": "nk.geste.ursache",
+          "t": "Ursachen festhalten",
+          "off": false
+        },
+        {
+          "a": "nk.geste.erklaerung",
+          "t": "Erklärung anfordern",
+          "off": false
+        },
+        {
+          "a": "nk.geste.massnahme",
+          "t": "Maßnahme hinzufügen",
+          "off": false
+        },
+        {
+          "a": "nk.geste.bewerten",
+          "t": "Bewerten",
+          "off": false
+        },
+        {
+          "a": "nk.geste.sofort",
+          "t": "Sofortmaßnahme",
+          "off": false
+        },
+        {
+          "a": "nk.geste.ursache",
+          "t": "Ursachen festhalten",
+          "off": false
+        },
+        {
+          "a": "nk.geste.erklaerung",
+          "t": "Erklärung anfordern",
+          "off": false
+        },
+        {
+          "a": "nk.geste.massnahme",
+          "t": "Maßnahme hinzufügen",
+          "off": false
+        },
+        {
+          "a": "mobbar-abweichungen",
+          "t": "Abweichungen & Maßnahmen",
+          "off": false
+        }
+      ],
+      "extrait": "Abweichungen & Maßnahmen\nAudit-Mappe\nPROTOKOLL\n›\n▾\nDokumentation\nVerlauf\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nAbweichungen & Maßnahmen\n2\n🔎\n🌙\nDeutsch\n▾\n🔑\nQUALITÄT\n›\nAbweichungen & Maßnahmen\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n33\nLage öffnen\nAbweichungen & Maßnahmenⓘ\nOffen\n2\nWirksamkeit offen\n0\nNicht wirksam\n0\nGeschlossen\n0\nAlle\n2\nAbweichung erfassen\nSIM5 S108 (S1B remesure 25.10) — signalement reel autorise par d2\nErfasst\nMeldung einer Mitarbeiterin oder eines Mitarbeiters\nMusterstadt A - déroulement nominal\n2026-10-25\nAlice Muster\nVorfall am 2026-10-25\nSCHWERE\nzu ergänzen\nWESENTLICH\nzu ergänzen\nSOFORTMASSNAHME\nzu ergänzen\nWIRKSAMKEIT\nNicht geprüft\nBewertung fehlt\nSofortmaßnahme fehlt\nUrsachenanalyse fehlt\nMaßnahme fehlt\nWirksamkeit nicht geprüft\nNoch nicht geschlossen\nBewerten\nSofortmaßnahme\nUrsachen festhalten\nErklärung anfordern\nMaßnahme hinzufügen\nDossier schließen\nSONDE A5 24.10 migration 20261018110000\nMaßnahmen festgelegt\nBaustellenkontrolle\nVT2609-B05 Darmstadt\n2026-10-24\np-rolle-einsatzleiter@josan-test.invalid\nSCHWERE\nzu ergänzen\nWESENTLICH\nzu ergänzen\nSOFORTMASSNAHME\nzu ergänzen\nWIRKSAMKEIT\nNicht geprüft\nBewertung fehlt\nSofortmaßnahme fehlt\nUrsachenanalyse fehlt\nKorrektur noch nicht gemeldet\nWirksamkeit nicht geprüft\nNoch nicht geschlossen\nKORREKTUR\nSONDE A5 24.10 migration 20261018110000 — Massnahme\nVT2609 Sakra\n2026-11-30\nOffen\nErledigt melden\nZurückziehen\nBewerten\nSofortmaßnahme\nUrsachen festhalten\nErklärung anfordern\nMaßnahme hinzufügen\nDossier schließen\n⚠ STAGING · TEST"
+    },
+    "qm-uebersicht": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/qmcockpit",
+      "mots": {
+        "Abweichung": 4,
+        "Maßnahme": 3,
+        "Bewerten": 0,
+        "Sofortmaßnahme": 0,
+        "Ursachen": 0,
+        "Erklärung anfordern": 0,
+        "Erklärung": 0,
+        "Schweregrad": 0,
+        "wiedereröffn": 0,
+        "Audit": 3,
+        "Mappe": 2,
+        "QM-Freigabe": 0,
+        "verifiz": 0,
+        "geprüft": 0,
+        "Keine": 2
+      },
+      "ancres": [
+        "menue-eintrag-abwesenheiten",
+        "menue-eintrag-qmcockpit",
+        "menue-eintrag-abweichungen",
+        "menue-eintrag-auditmappe",
+        "qmcockpit.tor",
+        "qm.schirm",
+        "qm.kopf",
+        "qm.summe",
+        "qm.summe.offen",
+        "qm.summe.stumm",
+        "qm.phasen",
+        "qm.phase",
+        "qm.phase.offen",
+        "qm.fakt",
+        "qm.fakt.anzahl",
+        "qm.fakt.oeffnen",
+        "qm.phase.raeume",
+        "qm.raeume",
+        "qm.raum",
+        "qm.raum.offen",
+        "qm.raum.stumm",
+        "qm.raum.aufgaben",
+        "qm.raum.stumm-liste",
+        "qm.stumm.punkt",
+        "qm.raum.ungelesen",
+        "qm.raum.leer",
+        "qm.ausserhalb",
+        "qm.ungeordnet",
+        "qm.ungeordnet.punkt",
+        "qm.nachfassen",
+        "qm.nachfassen.grenze",
+        "qm.nachfassen.liste",
+        "qm.nachfassen.zeile",
+        "qm.nachfassen.alter",
+        "qm.nachfassen.ueberfaellig",
+        "qm.nachfassen.knopf",
+        "qm.nachfassen-urlaub",
+        "qm.nachfassen-urlaub.grenze",
+        "qm.nachfassen-urlaub.liste",
+        "qm.nachfassen-urlaub.zeile",
+        "qm.nachfassen-urlaub.alter",
+        "qm.nachfassen-urlaub.ueberfaellig",
+        "qm.nachfassen-urlaub.knopf",
+        "mobbar-qmcockpit"
+      ],
+      "boutons": [
+        {
+          "a": "menue-eintrag-abweichungen",
+          "t": "Abweichungen & Maßnahmen",
+          "off": false
+        },
+        {
+          "a": "menue-eintrag-auditmappe",
+          "t": "Audit-Mappe",
+          "off": false
+        },
+        {
+          "a": null,
+          "t": "Lage öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        },
+        {
+          "a": "qm.fakt.oeffnen",
+          "t": "Öffnen",
+          "off": false
+        }
+      ],
+      "extrait": "Abweichungen & Maßnahmen\nAudit-Mappe\nPROTOKOLL\n›\n▾\nDokumentation\nVerlauf\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nQM-Übersicht\n2\n🔎\n🌙\nDeutsch\n▾\n🔑\nQUALITÄT\n›\nQM-Übersicht\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n33\nLage öffnen\nQM-Übersichtⓘ\n31\noffen\n8\nnicht gemessen\n1\nVor der Baustelle\n1\nWas noch vermeidbar ist: Qualifikationen zum geplanten Tag, Unterweisung, Sicherungsplan, Material, freigegebene Vorlage.\n🕒\nSchicht nicht bestätigt\n14\nÖffnen\nEinsatzbereitschaft\n1\n2\nAuf der Baustelle\n19\nWas sich nur vor Ort feststellen lässt und sich nachher nicht rekonstruieren lässt: Kontrolle, Feststellung, Abweichung.\n📦\nMaterial nicht bereit\nVT2609-B04 Saarbrücken\nÖffnen\nEinsatzbereitschaft\n19\n3\nNach der Baustelle\n11\nWas vor einem Dritten bestehen muss: Leistungsnachweis, Unterschrift, Wirksamkeit, Nachweis-Paket, Bericht.\n📥\nLeistungsnachweis ohne Zuordnung\nÖffnen\nAudits und Wirksamkeit\n11\nEinsatzbereitschaft\n20\n2\nNächste Schichten und dokumentierte Voraussetzungen, die noch offen sind.\nAUFGABE\n2\n📦\nMaterial nicht bereit\nVT2609-B04 Saarbrücken\nÖffnen\n📦\nMaterial nicht bereit\nLudwigsburg\nÖffnen\n📦\nMaterial nicht bereit\n( FSG ) Mannheim Bf\nÖffnen\n📦\nMaterial nicht bereit\nLudwigsburg\nÖffnen\n📦\nMaterial nicht bereit\n( FSG ) Mannheim Bf\nÖffnen\n📦\nMaterial nicht bereit\nLudwigsburg\nÖffnen\n📦\nMaterial nicht bereit\nMusterstadt B - imprévus\nÖffnen\n📦\nMaterial nicht bereit\nBf Bad Friedrichshall\nÖffnen\n📦\nMaterial nicht bereit\nButzbach-Langgöns\nÖffnen\n📦\nMaterial nicht bereit\nFFM\nÖffnen\n📦\nMaterial nicht bereit\nMusterstadt C - évolution de commande\nÖffnen\n📦\nMaterial nicht bereit\nKarlsruhe West\nÖffnen\n📦\nMaterial nicht bereit\nMusterstadt A - déroulement nominal\nÖffnen\n📦\nMaterial nicht bereit\nMu"
+    }
+  },
+  "audit_mappe_entree": "menue-gruppe-QUALITÄT",
+  "audit_mappe": {
+    "url": "https://josan-app-staging.josan-cockpit.workers.dev/abweichungen",
+    "mots": {
+      "Abweichung": 5,
+      "Maßnahme": 12,
+      "Bewerten": 2,
+      "Sofortmaßnahme": 4,
+      "Ursachen": 4,
+      "Erklärung anfordern": 2,
+      "Erklärung": 2,
+      "Schweregrad": 0,
+      "wiedereröffn": 0,
+      "Audit": 1,
+      "Mappe": 1,
+      "QM-Freigabe": 0,
+      "verifiz": 0,
+      "geprüft": 4,
+      "Keine": 0
+    },
+    "extrait": "Audit-Mappe\nPROTOKOLL\n›\n▾\nDokumentation\nVerlauf\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nAbweichungen & Maßnahmen\n2\n🔎\n🌙\nDeutsch\n▾\n🔑\nQUALITÄT\n›\nAbweichungen & Maßnahmen\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n33\nLage öffnen\nAbweichungen & Maßnahmenⓘ\nOffen\n2\nWirksamkeit offen\n0\nNicht wirksam\n0\nGeschlossen\n0\nAlle\n2\nAbweichung erfassen\nSIM5 S108 (S1B remesure 25.10) — signalement reel autorise par d2\nErfasst\nMeldung einer Mitarbeiterin oder eines Mitarbeiters\nMusterstadt A - déroulement nominal\n2026-10-25\nAlice Muster\nVorfall am 2026-10-25\nSCHWERE\nzu ergänzen\nWESENTLICH\nzu ergänzen\nSOFORTMASSNAHME\nzu ergänzen\nWIRKSAMKEIT\nNicht geprüft\nBewertung fehlt\nSofortmaßnahme fehlt\nUrsachenanalyse fehlt\nMaßnahme fehlt\nWirksamkeit nicht geprüft\nNoch nicht geschlossen\nBewerten\nSofortmaßnahme\nUrsachen festhalten\nErklärung anfordern\nMaßnahme hinzufügen\nDossier schließen\nSONDE A5 24.10 migration 20261018110000\nMaßnahmen festgelegt\nBaustellenkontrolle\nVT2609-B05 Darmstadt\n2026-10-24\np-rolle-einsatzleiter@josan-test.invalid\nSCHWERE\nzu ergänzen\nWESENTLICH\nzu ergänzen\nSOFORTMASSNAHME\nzu ergänzen\nWIRKSAMKEIT\nNicht geprüft\nBewertung fehlt\nSofortmaßnahme fehlt\nUrsachenanalyse fehlt\nKorrektur noch nicht gemeldet\nWirksamkeit nicht geprüft\nNoch nicht geschlossen\nKORREKTUR\nSONDE A5 24.10 migration 20261018110000 — Massnahme\nVT2609 Sakra\n2026-11-30\nOffen\nErledigt melden\nZurückziehen\nBewerten\nSofortmaßnahme\nU"
+  }
+}

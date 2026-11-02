@@ -1,0 +1,115 @@
+{
+ "tor": "todoRepository.aufgabeErinnerungenSenden",
+ "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "drole": 5,
+  "akteur": 5,
+  "schreibRechte": 5,
+  "now": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+  "teamleiter: verlauf",
+  "lohn: glocke",
+  "mitarbeiter: Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+  "gf: Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+  "einsatzleiter: Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "drole": "teamleiter",
+   "akteur": "Marco Lenz",
+   "schreibRechte": null,
+   "now": "2026-12-08T07:30:00.000Z",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:aufgabenerinnerung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : les rappels d'Aufgaben échues : une cloche par tâche au seul porteur (id stable aufgabe:{id}:erinnerung), le registre state:aufgabenerinnerung et la ligne aufgabe_erinnert. Suppose une Aufgabe ouverte du Lohn (besitzerRolle lohn) dont la Frist du 07.12 est dépassée (todoRepository.aufgabeErinnerungenSenden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "drole",
+    "akteur",
+    "schreibRechte",
+    "now",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "drole",
+    "akteur",
+    "schreibRechte",
+    "now",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "drole",
+    "akteur",
+    "schreibRechte",
+    "now",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "drole",
+    "akteur",
+    "schreibRechte",
+    "now",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "drole",
+    "akteur",
+    "schreibRechte",
+    "now"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

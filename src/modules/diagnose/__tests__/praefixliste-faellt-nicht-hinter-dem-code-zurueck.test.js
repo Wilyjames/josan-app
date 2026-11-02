@@ -1,0 +1,289 @@
+// ============================================================
+//  LA LISTE DES PRÉFIXES NE DOIT PAS PRENDRE DU RETARD SUR LE CODE.
+//
+//  08.08 : « 🟠 74 Schlüssel außerhalb des Schemas » — le miroir local, le
+//  journal d'erreurs et le jeton de session. Corrigé, puis figé par un banc
+//  (praefixe.test.js) qui gèle les clés OBSERVÉES ce jour-là.
+//
+//  13.09, en production : « 🟠 1 Schlüssel außerhalb des Schemas —
+//  josan:anzeige ». Le banc du 08.08 ne pouvait pas le voir : une photo ne
+//  vieillit pas avec le code. La clé est née le 12.09 avec le réglage
+//  d'affichage par appareil ; personne n'est passé par la liste. Cinq
+//  semaines plus tard, c'est l'écran d'un utilisateur qui l'a dit.
+//
+//  Ce banc-ci ne gèle rien : il LIT le code source, relève chaque clé que
+//  l'app écrit ou lit elle-même dans le `localStorage`, et exige qu'elle
+//  tombe sous un préfixe admis. Le jour où un magasin nouveau apparaît sans
+//  passer par `ERLAUBTE_PREFIXE`, le rouge tombe ici, avant la production.
+//
+//  Ce qu'il ne sait pas lire, il le DIT au lieu de le passer sous silence :
+//  une clé calculée à l'exécution (`localStorage.getItem(key)`) reste
+//  illisible d'ici, et la liste `DYNAMISCHE_STELLEN` la nomme une fois pour
+//  toutes. Un endroit dynamique de plus, et le banc rouge aussi : c'est
+//  volontaire — il faut alors le regarder à la main, pas l'ignorer.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { ERLAUBTE_PREFIXE, LEGACY_PREFIXE, diagnoseDaten } from "../sammler.js";
+import { diagnose } from "../../../lib/diagnose.js";
+import { UI_LOKAL_KEY } from "../../../lib/ui-schrift.js";
+
+const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+
+/** Tout le code de l'app — les bancs eux-mêmes ne comptent pas. */
+function quellDateien(dir, aus = []) {
+  for (const name of readdirSync(dir)) {
+    const p = path.join(dir, name);
+    if (statSync(p).isDirectory()) {
+      if (name !== "__tests__" && name !== "__mocks__" && name !== "node_modules")
+        quellDateien(p, aus);
+    } else if (/\.(js|jsx|mjs|ts|tsx)$/.test(name) && !/\.test\.[jt]sx?$/.test(name)) {
+      aus.push(p);
+    }
+  }
+  return aus;
+}
+
+/** LE GESTE DE RANGER, PAS LE NOM DU MAGASIN (08.10.2026, clause 520).
+ *
+ *  Cette expression cherchait « localStorage.setItem( », c'est à dire un
+ *  NOM. Deux modules reçoivent leur magasin en PARAMÈTRE et écrivent
+ *  « speicher.setItem(MERK_KEY, …) » ; ils étaient invisibles, et leurs
+ *  clés sont ressorties sur l'écran de Wilfrid en « Schlüssel außerhalb
+ *  des Schemas ». Un garde qui surveille un nom se contourne sans le
+ *  vouloir, par une bonne pratique : injecter son magasin rend un module
+ *  testable, et le rendait muet ici.
+ *
+ *  Mesure du jour avant correction : 38 rangements échappaient au banc,
+ *  sous quatre noms injectés (speicher, s, lager, magazin), et QUINZE
+ *  clés vivaient hors schéma pendant que l'écran n'en montrait que deux
+ *  (il ne juge que les clés présentes sur CET appareil).
+ *
+ *  On accepte donc n'importe quel receveur. Le prix est des faux amis
+ *  possibles (un objet maison qui aurait une méthode `getItem`) : ils
+ *  tomberaient dans `DYNAMISCHE_STELLEN` ou dans les clés lues, et se
+ *  regardent à la main. Trop voir vaut mieux que ne pas voir. */
+const ZUGRIFF = /([A-Za-z_$][\w$]*)\s*\.\s*(?:setItem|getItem|removeItem)\s*\(\s*([^,)\n]+)/g;
+const LITERAL = /^\s*(?:"([^"]*)"|'([^']*)'|`([^`$]*))/;
+const BEZEICHNER = /^([A-Za-z_$][\w$]*)\s*(?:\(|\+|$)/;
+
+/** La valeur d'un `const NAME = …` du même fichier, telle qu'écrite. */
+function konstante(text, name) {
+  const m = text.match(new RegExp(`(?:const|let|var)\\s+${name}\\s*=\\s*([^;\\n]+)`));
+  return m ? m[1] : null;
+}
+
+/** ============================================================
+ *  UN SEUL SAUT D'IMPORT — et pourquoi il a fallu l'écrire.
+ *
+ *  13.09.2026 : les trois clés de l'appareil ont été rassemblées dans
+ *  `lib/geraete-schluessel.js`, pour qu'un seul fichier les nomme. Ce banc,
+ *  qui ne savait lire qu'un `const` du MÊME fichier, a aussitôt rendu trois
+ *  clés « illisibles » — c'est-à-dire qu'il a cessé de les contrôler, en
+ *  silence, au moment précis où elles bougeaient. Les inscrire parmi les
+ *  accès dynamiques aurait éteint la lampe au lieu de la réparer.
+ *  ============================================================ */
+function konstanteAusImport(text, name, datei) {
+  const re = /import\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const genannt = m[1].split(",").map((s) => s.trim().split(/\s+as\s+/)[0].trim());
+    if (!genannt.includes(name)) continue;
+    if (!m[2].startsWith(".")) continue;           // un paquet externe, pas notre code
+    const ziel = path.resolve(path.dirname(datei), m[2]);
+    let quelle;
+    try { quelle = readFileSync(ziel, "utf8"); } catch { continue; }
+    const wert = konstante(quelle, name);
+    if (wert) return wert;
+  }
+  return null;
+}
+
+/**
+ * Rend la clé — ou le début de clé — qu'un accès écrit vraiment.
+ * `null` quand elle ne se lit pas d'ici : c'est une réponse, pas un trou.
+ */
+function loeseAuf(ausdruck, text, datei) {
+  let a = String(ausdruck).trim();
+  for (let runde = 0; runde < 4; runde++) {
+    const lit = a.match(LITERAL);
+    if (lit) return lit[1] ?? lit[2] ?? lit[3];
+    const id = a.match(BEZEICHNER);
+    if (!id) return null;
+    const wert = konstante(text, id[1]) || konstanteAusImport(text, id[1], datei);
+    if (!wert) return null;
+    const pfeil = wert.match(/=>\s*(.+)$/);   // `const f = (x) => "praefix:" + x`
+    a = (pfeil ? pfeil[1] : wert).trim();
+  }
+  return null;
+}
+
+/** LA LIGNE DU MATCH EST-ELLE UNE LIGNE DE COMMENTAIRE ?
+ *
+ *  Ce banc a accusé le 08.10 une ligne qui n'existe pas,
+ *  « modules/diagnose/sammler.js  » par expression régulière », parce qu'un
+ *  commentaire y CITAIT un appel de rangement pour l'expliquer. Un garde
+ *  qui lit les commentaires punit celui qui documente.
+ *
+ *  PREMIÈRE TENTATIVE, ÉCARTÉE, ET C'EST LA LEÇON : découper les
+ *  commentaires du fichier entier avec deux expressions régulières. Mesuré
+ *  aussitôt, ça MANGEAIT DU VRAI CODE — la ligne 136 de DiagnoseView.jsx,
+ *  `localStorage.getItem(k)`, disparaissait, parce qu'un `/*` vivant dans
+ *  une chaîne ou une expression régulière plus haut ouvrait un faux bloc.
+ *  Un découpeur naïf est plus dangereux que le faux positif qu'il corrige.
+ *
+ *  On ne découpe donc rien : on regarde la LIGNE où le match tombe, et on
+ *  l'écarte si elle commence par « // » ou par « * » (le corps d'un bloc).
+ *  C'est moins savant et ça ne peut rien détruire. */
+const istKommentarZeile = (text, index) => {
+  const debut = text.lastIndexOf("\n", index) + 1;
+  const zeile = text.slice(debut, index).trimStart();
+  return zeile.startsWith("//") || zeile.startsWith("*");
+};
+
+/** Les clés que l'app écrit elle-même, relevées dans le code source. */
+function selbstGeschriebeneSchluessel() {
+  const gefunden = new Map();   // clé → où
+  const dynamisch = new Set();
+  for (const datei of quellDateien(SRC)) {
+    const text = readFileSync(datei, "utf8");
+    const wo = path.relative(SRC, datei).split(path.sep).join("/");
+    let m;
+    ZUGRIFF.lastIndex = 0;
+    while ((m = ZUGRIFF.exec(text))) {
+      // m[1] est le receveur (localStorage, speicher, s, lager…), m[2] la clé.
+      if (istKommentarZeile(text, m.index)) continue;
+      const schluessel = loeseAuf(m[2], text, datei);
+      if (schluessel == null) dynamisch.add(`${wo}  ${m[2].trim()}`);
+      else if (!gefunden.has(schluessel)) gefunden.set(schluessel, wo);
+    }
+  }
+  return { gefunden, dynamisch: [...dynamisch].sort() };
+}
+
+// Les accès dont la clé se décide à l'exécution. Lus un par un le 13.09 :
+// `k` parcourt des clés DÉJÀ présentes (vidage du cache, inventaire de
+// l'écran Diagnose), `key` est le paramètre des helpers génériques de
+// storage.js, qui ne servent que des clés du KV (state:, plan:, app:, …).
+// Aucun d'eux n'invente un magasin nouveau.
+const DYNAMISCHE_STELLEN = [
+  // 08.10.2026 — QUATRE DE PLUS, et ce ne sont pas des clés neuves : ce sont
+  // les endroits que le banc voyait enfin, le jour où il a cherché le GESTE
+  // de ranger au lieu du NOM « localStorage ». Chacun lu à la main :
+  //  · AuthGate `k` BALAIE des clés déjà présentes (`indexOf("josan_drole")`)
+  //    pour les retirer ; il n'en invente aucune.
+  //  · App.jsx `droleKey` vaut « josan_drole:<email> », préfixe « josan_ » de
+  //    l'ancien format, et vit dans sessionStorage, que la Diagnose ne lit
+  //    pas. Elle appartient au contrôle des migrations, pas à celui-ci.
+  //  · gedaechtnis.js `key` est le paramètre de deux aides génériques, et
+  //    ses SEULS appelants sont VERLAUF_KEY et FAVORITEN_KEY du même
+  //    fichier, tous deux sous « josan:assistent: », admis.
+  //  · sitzungsmagazin.js `k` balaie les clés de session déjà posées pour
+  //    les retirer en fin de session ; il n'en crée pas.
+  "AuthGate.jsx  k",
+  "legacy/App.jsx  droleKey",
+  "legacy/App.jsx  k",
+  "lib/assistent/gedaechtnis.js  key",
+  // 28.10.2026 — R3.4 Perf (planFolgenAufGeraet) : « josan:planfolger:geraet:<wer> »,
+  //  préfixe admis, une signature par personne sur CET appareil — lu, sain.
+  "lib/dokument/planFolger.js  schluessel",
+  // 28.10.2026 (R35, Zeitraum de la Checkliste) : `zeitraumMerken` /
+  //  `zeitraumGemerkt` reçoivent la clé de `zeitraumMerkKey`, toujours sous
+  //  « josan:checkliste:zeitraum| » (préfixe admis « josan:checkliste: ») — lu, sain.
+  "lib/dokument/zeitraumKette.js  key",
+  // 28.10.2026 (EXT-31, Audit P06, Schalter `v2:outbox_idb`) : `hooks.key` vaut
+  //  AUSSTAND_KEY (« ausstand:schreiben »), `ziel` sa sauvegarde
+  //  « ausstand:schreiben:migriert[:<ms>] » — préfixe admis « ausstand: » — lu, sain.
+  "lib/outboxIdb.js  hooks.key",
+  "lib/outboxIdb.js  ziel",
+  "lib/sitzungsmagazin.js  k",
+  // 08.10.2026, arrivé avec le socle du jour : `lib/storage.js` balaie les
+  // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif
+  // aurait pu recopier. Il parcourt des clés DÉJÀ posées pour les retirer,
+  // sur une copie de la liste, et n'en invente aucune.
+  // Chaîne 14, clause 480, la même entrée couvre un second endroit : `sGetPraefix`
+  // (storage.js) LIT `localStorage.getItem(k)` pour des clefs qu'il vient
+  // d'énumérer dans localStorage même, filtrées par le préfixe demandé. Il
+  // n'écrit rien et ne fabrique aucun nom : aucune clef neuve ne peut en
+  // sortir.
+  "lib/storage.js  k",
+  "lib/storage.js  key",
+  // 16.10.2026 (BUGS-947) : le magasin hors ligne du LN (platteLesen/
+  //  platteLoeschen) lit et retire par la clef de son appelant — lu, sain.
+  "lib/unterwegs-mappe.js  key",
+  // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
+  // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
+  // lib/geraete-schluessel.js, toutes sous le préfixe admis « unterwegs: ».
+  // 27.10.2026 (R34 · B5) : « Uhrzeit geändert » déjà vu, une marque par
+  //  changement (Schicht + nouvelle heure) sous « josan:bestaetigung: » — lu, sain.
+  //  28.10.2026 (EXT-02b · B5) : la MÊME clé, désormais lue et posée dans
+  //  bestaetigung/logic.js (uhrzeitMarkeGesehen / uhrzeitMarkeQuittieren, posée
+  //  au seul geste « Verstanden ») ; elle porte en plus le nom — relu, même préfixe.
+  "modules/bestaetigung/logic.js  marke.schluessel",
+  "modules/diagnose/components/DiagnoseView.jsx  k",
+  // 16.10.2026 (BUGS-947, L07) : la marque « lu » du fil d une transaction,
+  //  par personne et par transaction, dans le localStorage — lu, sain.
+  "modules/kraftstoff/components/TransaktionsChat.jsx  gelesenKey(von",
+  // 31.10.2026 (r363.6, FEHLER 128 · U4/MAT3) : `kontoSchluessel(basis)` vaut
+  //  « <basis>:<compte|ohne-konto> », et ses SEULS appelants (lsLesen /
+  //  lsSchreiben du même fichier) passent GESENDET_BASIS ou AUSSTAND_BASIS,
+  //  tous deux sous « material:rueckgaben: », admis (sammler.js) — lu, sain.
+  "modules/material/rueckgabeTuer.js  kontoSchluessel(basis",
+];
+
+describe("Le contrôle des clés suit le code, pas une photo", () => {
+  it("chaque clé que l'app écrit elle-même tombe sous un préfixe admis", () => {
+    const { gefunden } = selbstGeschriebeneSchluessel();
+    expect(gefunden.size, "le relevé n'a rien trouvé — le banc ne prouve alors rien")
+      .toBeGreaterThan(5);
+    // L ANCIEN FORMAT N EST PAS UN DEFAUT DE SCHEMA, c est une migration
+    // (08.10.2026). `josan_demo` et `josan_tutorial` portent le prefixe
+    // « josan_ » de LEGACY_PREFIXE : les benir dans ERLAUBTE_PREFIXE les
+    // sortirait du controle ⑩ qui les suit et qui demande, lui, de les
+    // migrer. Une cle a UN proprietaire, et le leur n est pas ici.
+    const hors = [...gefunden.entries()]
+      .filter(([k]) => !ERLAUBTE_PREFIXE.some((p) => k.startsWith(p)))
+      .filter(([k]) => !LEGACY_PREFIXE.some((p) => k.startsWith(p)))
+      .map(([k, wo]) => `${k}  (${wo})`);
+    expect(hors, "l'app écrit ces clés et son propre contrôle les dénonce ;"
+      + " ajoute-les à ERLAUBTE_PREFIXE — surtout pas l'inverse").toEqual([]);
+  });
+
+  it("aucun accès illisible de plus qu'on n'en a regardé à la main", () => {
+    const { dynamisch } = selbstGeschriebeneSchluessel();
+    expect(dynamisch, "une clé calculée de plus : lis-la, puis inscris-la ici")
+      .toEqual(DYNAMISCHE_STELLEN);
+  });
+
+  it("le réglage d'affichage de l'appareil est admis (13.09)", () => {
+    expect(ERLAUBTE_PREFIXE.some((p) => UI_LOKAL_KEY.startsWith(p)),
+      `${UI_LOKAL_KEY} manque à la liste`).toBe(true);
+  });
+
+  it("et le contrôle redevient vert là où il criait", () => {
+    const d = diagnoseDaten({ schluessel: ["spiegel:app:ui", "diag:errors", UI_LOKAL_KEY] });
+    const b = (diagnose(d).befunde || []).find((x) => x.pruefung === "schluessel");
+    expect(b.schwere, `il criait « ${b.text} : ${b.betroffen.join(", ")} »`).toBe("hinweis");
+  });
+
+  it("`josan:anzeige` n'est pas non plus de l'ancien format à migrer", () => {
+    // `josan_` (souligné) est l'ancien monde ; `josan:` (deux-points) est le
+    // nouveau. Les confondre enverrait migrer un réglage tout neuf.
+    expect(LEGACY_PREFIXE.some((p) => UI_LOKAL_KEY.startsWith(p))).toBe(false);
+    expect(diagnoseDaten({ schluessel: [UI_LOKAL_KEY] }).legacySchluessel).toEqual([]);
+  });
+
+  it("les clés calculées des retours de matériel tombent elles aussi sous un préfixe admis (31.10)", () => {
+    // r363.6, FEHLER 128 : `kontoSchluessel(basis)` (U4/MAT3) échappe au relevé
+    // statique ; ce sont ses deux bases, lues dans le code, qui disent la clé.
+    const src = readFileSync(path.join(SRC, "modules/material/rueckgabeTuer.js"), "utf8");
+    const basen = [...src.matchAll(/export const (?:GESENDET|AUSSTAND)_BASIS = "([^"]+)"/g)].map((m) => m[1]);
+    expect(basen.length, "les deux bases de rueckgabeTuer.js doivent rester lisibles par ce banc").toBe(2);
+    const schluessel = [...basen.flatMap((b) => [`${b}:konto-1`, `${b}:ohne-konto`]), "josan:d6:plan_index_basis"];
+    for (const k of schluessel) expect(ERLAUBTE_PREFIXE.some((p) => k.startsWith(p)), k).toBe(true);
+    const b = (diagnose(diagnoseDaten({ schluessel })).befunde || []).find((x) => x.pruefung === "schluessel");
+    expect(b.schwere, `il criait « ${b.text} : ${(b.betroffen || []).join(", ")} »`).toBe("hinweis");
+  });
+});

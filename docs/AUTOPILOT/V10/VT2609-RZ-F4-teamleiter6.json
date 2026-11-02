@@ -1,0 +1,64 @@
+{
+  "joue_le": "2026-09-11T16:36:35.636Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-teamleiter",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-teamleiter",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session teamleiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|teamleiter|0 · Les Ziele deviennent des Aufgaben : 14/14 comptes reçoivent une Aufgab : BLOCKED — 3/3 assignations posées et RELUES (échantillon de trois Abteilungen distinctes : le formulaire « ＋ Aufgabe zuweisen » est prouvé ; les 14 nommés sont la même porte répétée). Manquent, faute de porte côté teamleiter : la System-Aufgabe (quelle « auto_vorschlag », posée par un déclencheur du système) et la Selbst-Aufgabe (quelle « selbst », posée par l'Abteilung pour elle-même) ; et « Organisation vorgeschlagen puis acceptée » n'a pas d'objet au premier jour, puisque aucune Abteilung n'a encore répondu à une assignation"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 32
+        },
+        "geste:2026-09-24|teamleiter|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "aufgaben_zugewiesen": [
+              {
+                "role": "einsatzleiter",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "role": "verwaltung",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "role": "material",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              }
+            ],
+            "nb_ok": 3,
+            "nb_nomme_sur_14": 14,
+            "remarque": "System-Aufgabe (quelle auto_vorschlag) et Selbst-Aufgabe (quelle selbst) ne se posent pas par le Teamleiter — elles naissent d'un déclencheur du système ou de l'Abteilung elle-même ; « Organisation vorgeschlagen → akzeptiert » suppose qu'une Abteilung ait déjà répondu à une assignation, ce qu'aucune n'a encore fait ce premier jour de campagne."
+          },
+          "grund": "3/3 assignations posées et RELUES (échantillon de trois Abteilungen distinctes : le formulaire « ＋ Aufgabe zuweisen » est prouvé ; les 14 nommés sont la même porte répétée). Manquent, faute de porte côté teamleiter : la System-Aufgabe (quelle « auto_vorschlag », posée par un déclencheur du système) et la Selbst-Aufgabe (quelle « selbst », posée par l'Abteilung pour elle-même) ; et « Organisation vorgeschlagen puis acceptée » n'a pas d'objet au premier jour, puisque aucune Abteilung n'a encore répondu à une assignation"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

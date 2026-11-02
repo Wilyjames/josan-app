@@ -1,0 +1,27 @@
+{
+  "nr": "S86",
+  "rolle": "mesureur voie3 — passage de confirmation",
+  "date": "2026-09-05",
+  "rouge_confirme_ou_non": "FAUX ROUGE CONFIRME + DEUX DEFAUTS REELS REPARES ET VERIFIES — VERT",
+  "ancien_rouge": {
+    "was": "le pied de la barre laterale (WarteschlangeFuss) est absent du dist servi — ni .fuss-warte ni .fuss-fremd trouves a l'ecran, ni « fuss-fremd » au grep du dist",
+    "ecran_manquant": true,
+    "source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/86.json"
+  },
+  "fix_relu": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S86.fix.json — verdict du correcteur : FAUX ROUGE sur l'ecran (WarteschlangeFuss etait deja monte, ses quatre blocs SONT conditionnels — a vide, seul .side-out se rend, c'est le comportement JUSTE ; le grep d'origine cherchait un nom de fonction efface par la minification) + DEUX defauts REELS repares dans la carte WARTESCHLANGE de Diagnose > System-Health (SystemLupe.jsx) : (1) « ✓ Warteschlange leer » se disait encore quand des entrees etaient garees au compte d'un AUTRE (la condition ne regardait que MA file) ; (2) le garage ne nommait pas le compte, seulement un total agrege.",
+  "rejoue": "sonde neuve scripts/v10/schirm/proben/s100v3b-s86-confirm.schirm.mjs (via _s100v3-confirm-gemeinsam.mjs) — controle CLIENT PUR : injection localStorage (ausstand:fremd) sous un compte SYNTHETIQUE, AUCUNE ecriture serveur, plus fort que la reconnaissance d'origine qui ne pouvait constater l'invariant qu'a vide (trivialement vrai)",
+  "verdikt": "VERT",
+  "assertions": "7/7 assertions",
+  "protocole": "3 entrees garees injectees sous « P-KETTE-S86-fremd » (localStorage, cle ausstand:fremd) -> reload -> Diagnose > System-Health -> carte WARTESCHLANGE relue -> injection retiree",
+  "corps_lu_carte": "WARTESCHLANGE 🟢 … Wartend: 0 Wartet auf Bestätigung: 0 … Fremde Konten: 1 (3) Papierkorb: 0 Fremde Konten P-KETTE-S86-fremd · 3 Einträge sind auf einem anderen Konto geparkt",
+  "confirme_a_l_ecran": [
+    "la carte NE DIT PLUS « Warteschlange leer » alors que 3 entrees sont garees au compte d'un autre — le defaut central est repare",
+    "la carte NOMME le compte tiers garé (« P-KETTE-S86-fremd ») et le nombre (3), pas seulement un total agrege — le second defaut est repare",
+    "le pied de barre laterale (.side-nav + .side-out) reste MONTE sous Mitarbeiter — confirme le faux rouge d'origine (non re-mesure en detail ce passage, deja tres solidement etabli par le correctif : grep dist + lecture de code)"
+  ],
+  "console": "0 erreur console",
+  "gesaet": [],
+  "sol_rendu": "AUCUN semis serveur — controle 100% localStorage, l'injection (cle ausstand:fremd) a ete retiree en fin de sonde, verifie (s86c_sol_rendu_localStorage: true)",
+  "non_rejoue": "deux comptes mitarbeiter reels distincts sur la MEME fenetre, coupure reseau reelle simultanee, rejeu au retour reseau, ordre des quatre cloches — le cadre SCHIRM n'offre ni bridage reseau multi-session ni seconde fenetre ; meme limite deja nommee par le correcteur",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE3.json"
+}

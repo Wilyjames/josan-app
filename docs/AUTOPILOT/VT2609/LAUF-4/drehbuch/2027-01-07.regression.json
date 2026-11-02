@@ -1,0 +1,77 @@
+{
+  "tag": "2027-01-07",
+  "quelle": "regression",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
+  "gesten": [
+    {
+      "quelle": "regression",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "kontrollen": [
+        "CLOSED MONTH"
+      ],
+      "id": "2027-01-07|lohn|freigabe-nach-abschluss|2026-12#regression",
+      "tag": "2027-01-07",
+      "uhr": "2027-01-07T08:30",
+      "herkunft": "DEF:n239",
+      "tor": "lohnRepository.freigabeZuruecknehmen",
+      "nach": [
+        "2027-01-06|lohn|freigabe-dezember|M01#regression",
+        "2027-01-06|lohn|dezember-abschluss|2026-12#regression"
+      ],
+      "eingabe": {
+        "mitarbeiter": "M01",
+        "monat": "2026-12",
+        "grund": "correction après coup"
+      },
+      "rezept": {
+        "schirm": "lohnauto",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "warte": "lohn-monat-ouvrir"
+          },
+          {
+            "klick": "lohn-freigabe-zurueck"
+          },
+          {
+            "fuelle": "lohn-freigabe-zurueck-grund",
+            "wert": "$eingabe.grund"
+          },
+          {
+            "bestaetige": true
+          }
+        ]
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Der Monat 2026-12 ist geschlossen. Monat wieder öffnen"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-freigabe-zurueck",
+          "ankerArt": "data-anker",
+          "zustand": "refus affiché avec son motif ; la Freigabe de M01 reste en place"
+        }
+      ],
+      "deckt": [
+        "tor:lohnRepository.freigabeZuruecknehmen",
+        "funktion:BE|lohn|lohn-freigabe-zurueck"
+      ],
+      "text": "Le lendemain de la seconde clôture, la Lohn tente de retirer la Freigabe de décembre de M01 : refus, le motif nomme le mois et le chemin (le rouvrir). La phrase du refus est fabriquée par `monatZu` (src/modules/lohn/repository.js:437-443, le gabarit à :441) ; la DÉCISION « le mois est clos » n'y est pas, elle est déléguée à `abschlussRepository.istGeschlossen` (src/modules/abschluss/repository.js:395). 13.10.2026 : cette citation était COLLÉE DANS le motif attendu, qui ne pouvait donc jamais égaler ce que la porte dit, puisqu'une porte ne récite pas son propre fichier. Elle vit ici, en prose, et pas dans `quelle`, qui est une liste fermée (QUELLEN) où un fichier:ligne casserait le schéma."
+    }
+  ]
+}

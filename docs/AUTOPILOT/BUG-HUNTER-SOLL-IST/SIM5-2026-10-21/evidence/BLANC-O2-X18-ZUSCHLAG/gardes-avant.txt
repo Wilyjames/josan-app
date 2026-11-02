@@ -1,0 +1,7 @@
+sans date, 22:00-06:00 net 450 -> Nachtzuschlag 7.5000h 37.5000EUR | somme 37.5000
+sans date, nuit d octobre net 495 -> Nachtzuschlag 8.0000h 40.0000EUR | somme 40.0000
+S073-5/7 clamp : 22:00-02:00 net 600 -> Nachtzuschlag 4.0000h 20.0000EUR | Sonntagszuschlag 2.0000h 20.0000EUR | somme 40.0000
+S073-6 : 25:99-99:99 net 495 -> (vide) | somme 0.0000
+ordinaire ma 20.10 22:00-06:00 net 450 -> Nachtzuschlag 7.5000h 37.5000EUR | somme 37.5000
+ferie sa 03.10.2026 22:00-06:00 net 450 -> Nachtzuschlag 7.5000h 37.5000EUR | Sonntagszuschlag 5.6250h 56.2500EUR | Feiertagszuschlag 1.8750h 46.8750EUR | somme 140.6250
+jour 25.10 en plein jour 08:00-16:00 net 450 -> Sonntagszuschlag 7.5000h 75.0000EUR | somme 75.0000

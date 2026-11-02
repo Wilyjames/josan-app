@@ -1,0 +1,139 @@
+{
+ "tor": "fahrgemeinschaftRepository.fahrerAusgefallen",
+ "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:447)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "maId": 6,
+  "datum": 6,
+  "grund": 6,
+  "akteur": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: durchfuehrung",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "qm: durchfuehrung",
+  "gf: durchfuehrung",
+  "fahrgemeinschaft: durchfuehrung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "maId": "m01",
+   "datum": "2026-11-29",
+   "grund": "nicht durchgeführt : Jonas Weber n'est pas venu",
+   "akteur": "Marek Wolf"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : le conducteur constaté absent un jour, sur les Fahrten manuelles : la Fahrt porte fahrerFehlt (fahrerId nul, nom gardé), ses passagers restent (fahrgemeinschaftRepository.fahrerAusgefallen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|einsatzleiter|ohne-g0|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|passage|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "grund",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "grund",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-fg-fahrer-fehlt#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-4.mjs",
+    "anker": [
+     "einsatzleiter-fg-fahrer-fehlt"
+    ]
+   },
+   "eingabe": {
+    "maId": "m07",
+    "datum": "2026-11-29",
+    "grund": "VT2609 · Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Durchführung)",
+    "akteur": "p-rolle-einsatzleiter",
+    "rolle": "einsatzleiter"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Durchführung)",
+   "input": "fahrerAusgefallen(maId,datum,{grund,akteur}) — jumelle sur les deux registres du module (Vorschläge ET Fahrgemeinschaften confirmées, « le module tie…",
+   "anker": "einsatzleiter-fg-fahrer-fehlt",
+   "szenario": "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
+  }
+ ]
+}

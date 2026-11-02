@@ -1,0 +1,60 @@
+{
+  "quand": "2026-10-25T07:11:14.023Z",
+  "S018": {
+    "p-sim5-m01": {
+      "ma": "p-sim5-m01",
+      "nom": "Alice Muster",
+      "build_servi": "index-CYSAOpSH.js",
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /ma/profil"
+      },
+      "section_trouvee": true,
+      "texte": "🛡 MEINE UNTERWEISUNGEN & SCHULUNGEN Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12). Noch keine Unterweisung eingetragen."
+    },
+    "p-sim5-m02": {
+      "ma": "p-sim5-m02",
+      "nom": "Benoit Muster",
+      "build_servi": "index-C6paDQ0l.js",
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /ma/profil"
+      },
+      "section_trouvee": true,
+      "texte": "🛡 MEINE UNTERWEISUNGEN & SCHULUNGEN Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12). Noch keine Unterweisung eingetragen."
+    },
+    "p-sim5-m03": {
+      "ma": "p-sim5-m03",
+      "nom": "Cem Muster",
+      "build_servi": "index-C6paDQ0l.js",
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /ma/profil"
+      },
+      "section_trouvee": true,
+      "texte": "🛡 MEINE UNTERWEISUNGEN & SCHULUNGEN Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12). Noch keine Unterweisung eingetragen."
+    },
+    "p-sim5-m04": {
+      "ma": "p-sim5-m04",
+      "nom": "Daria Muster",
+      "build_servi": "index-C6paDQ0l.js",
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /ma/profil"
+      },
+      "section_trouvee": true,
+      "texte": "🛡 MEINE UNTERWEISUNGEN & SCHULUNGEN Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12). Noch keine Unterweisung eingetragen."
+    },
+    "p-sim5-m05": {
+      "ma": "p-sim5-m05",
+      "nom": "Elena Beispiel",
+      "build_servi": "index-C6paDQ0l.js",
+      "nav": {
+        "ok": true,
+        "grund": "déjà sur /ma/profil"
+      },
+      "section_trouvee": true,
+      "texte": "🛡 MEINE UNTERWEISUNGEN & SCHULUNGEN Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12). Noch keine Unterweisung eingetragen."
+    }
+  }
+}

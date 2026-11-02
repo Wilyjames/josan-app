@@ -1,0 +1,10 @@
+{
+  "familie": "tor-woerterbuchRepository-annehmen",
+  "schirm": "assistent",
+  "braucht": ["id"],
+  "toren": ["woerterbuchRepository.annehmen"],
+  "schritte": [
+    { "klick": "[data-anker=\"woerterbuch-vorschlag\"][data-id=\"${eingabe.id}\"] [data-anker=\"woerterbuch-annehmen\"]" }
+  ],
+  "anmerkung": "src/modules/smart/components/WoerterbuchSchirm.jsx:56-64 : écran assistent (App.jsx:5972, istAdmin seul), <li data-anker=\"woerterbuch-vorschlag\" data-id={e.id}> par proposition, bouton réel [data-anker=\"woerterbuch-annehmen\"] à l'intérieur → onAnnehmen(e.id) → App.jsx:5974 smartWb.annehmen({id, rolle, wer}) — rolle/wer viennent de la session, jamais saisis. Obstacle d'interpolation ${eingabe.id} à l'intérieur d'un sélecteur composé (data-id), vérifié résolu (schritte.mjs INTERPOL_ALLE, fix du 12.10 mesuré par CET) — repris de PORTES-SANS-GABARIT.md, vérifié ligne à ligne contre le fichier actuel avant écriture. Catalogue vérifié sans doublon."
+}

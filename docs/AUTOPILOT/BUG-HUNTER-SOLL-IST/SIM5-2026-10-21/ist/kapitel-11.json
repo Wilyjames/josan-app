@@ -1,0 +1,282 @@
+{
+ "schema": "sim5-kapitel-ist-v1",
+ "run_id": "SIM5-2026-10-21",
+ "chapitre": 11,
+ "chapitre_title": "Fuhrpark prépare puis reprend les véhicules",
+ "ligne": "Fuhrpark (train de chapitre, compte prêté p-rolle-fuhrpark, branche sim5/kap-11-fuhrpark)",
+ "mesure_le": "2026-10-22T11:00:00+02:00 (reprise ; mesure initiale 05:00)",
+ "build_servi": "index-DDW1eYaE.js",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "resume": "13/18 instances jouables sous p-rolle-fuhrpark (S052, S053-M01..M05, S054-M01..M05, S055, S057) ; 5 instances (S056-M01..M05) hors périmètre du compte dès le premier geste (signalement salarié). Les trois véhicules de la fixture (V-A/V-B/V-C, gabarit réel de 03-FIXTURE-5-MA.json) ont été créés À L'ÉCRAN, confirmés persistants après rechargement complet : SIM5-VA (Auto, 8 l/100km), SIM5-VB (Bus, 12 l/100km), SIM5-VC (Auto, 8 l/100km). Leurs affectations conducteur suivent exactement la fixture (Alice Muster/VA 02.11.26-02.11.26, Cem Muster/VB 03.11.26-03.11.26, Elena Beispiel/VC 04.11.26-05.11.26). Permis (Führerscheine) liés pour M01/M03/M05, consommations Auto/Bus relues, assurances des 3 véhicules créées (120/180/120 €), une dépense manuelle Kfz-Kosten créée puis corrigée (45→55 €, une seule ligne), Postfach/ADAC/TÜV relus et une date TÜV corrigée. REPRISE 22.10 ~11h : Chantiers A/B/C — origin/sim5/kap-06-planung EXISTE maintenant et a été fusionnée, mais le rattachement reste BLOCKED_ENV pour une raison précise (A/B/C encore sur KW48, S028 encore NOT_RUN) ; confirmé en lecture seule sur /fzfahrten (0 trajet pour les 3 véhicules). BLANC-Fuhrpark-02 (restitution/Rückgabe de SIM5-VA) FERMÉ et CERNÉ cette passe : une sonde géométrique sans aucune écriture (document.elementFromPoint) a trouvé la cause exacte et l'a promu en ABW-FUHRPARK-02 (voir ecarts[1]) — le volet de signature déborde sa propre fenêtre visible et se ferme sur un clic qui atterrit sur le fond, perdant tout le remplissage en silence. DEUX ÉCARTS désormais posés (ABW-FUHRPARK-01 non bloquant ; ABW-FUHRPARK-02 bloquant, routé à O6) et UN BLANC restant (S056, hors périmètre du compte, toujours sans réponse de S1-ma). Douze demandes DELEGUE_MA toujours sans réponse (S054 volet salarié ×5, S057.P05 Verwaltung, S056 ×5, plus la question M02/M04 passagers).",
+ "objets_crees_a_l_ecran": [
+  {
+   "quoi": "SIM5-VA — Auto, V-A SIM5 (Alice/Benoit Muster, Baustelle A), consommation 8 l/100km",
+   "source": "paket/03-FIXTURE-5-MA.json#vehicles[0] (gabarit réel, aucune valeur inventée)",
+   "preuve": "evidence/chap11-journal/s052-s053.json ; persistance vérifiée après rechargement complet"
+  },
+  {
+   "quoi": "SIM5-VB — Bus, V-B SIM5 (Cem/Daria Muster, Baustelle B), consommation 12 l/100km",
+   "source": "paket/03-FIXTURE-5-MA.json#vehicles[1]",
+   "preuve": "evidence/chap11-journal/s052-s053.json"
+  },
+  {
+   "quoi": "SIM5-VC — Auto, V-C SIM5 (Elena Beispiel, Baustelle C), consommation 8 l/100km",
+   "source": "paket/03-FIXTURE-5-MA.json#vehicles[2]",
+   "preuve": "evidence/chap11-journal/s052-s053.json"
+  }
+ ],
+ "instances": [
+  {
+   "id": "S052", "chapitre": 11, "scope": "COMMUN", "subject": "COMMUN", "status": "PASS",
+   "required_assertion_ids": ["S052.P01","S052.P02","S052.P03","S052.P04","S052.N01","S052.N02"],
+   "ist": {
+    "S052.P01": { "actual": true, "pourquoi": "Les trois véhicules de la fixture créés (SIM5-VA/VB/VC), catégorie/places/consommation conformes, présents dans la liste et PERSISTANTS après un rechargement complet de la page.", "evidence": ["evidence/chap11-journal/s052-s053.json"] },
+    "S052.P02": { "actual": true, "pourquoi": "Permis liés aux bons conducteurs (FS-SIM5-M01 Alice, FS-SIM5-M03 Cem, FS-SIM5-M05 Elena, catégorie B, GÜLTIG 31.12.2029) — CONFIRMÉ sur relecture après reprise. Le tout premier relevé, pris immédiatement après la création sans rechargement, affichait « — » dans la colonne Nr. : lecture prématurée avant le re-rendu de la table (même famille que ABW-FUHRPARK-01 ci-dessous), pas une perte de donnée — la valeur correcte apparaît dès la relecture suivante.", "evidence": ["evidence/chap11-journal/s052-s053.json","evidence/chap11-journal/s052b-s053.json"] },
+    "S052.P03": { "actual": null, "pourquoi": "Non observé comme un geste distinct : aucune bannière/alerte de permis ou de disponibilité n'a été délibérément déclenchée puis lue avant une affectation dans cette passe. Blanc nommé, pas un échec.", "evidence": [] },
+    "S052.P04": { "actual": true, "pourquoi": "Réglages Verbrauch (Auto & Bus) relus dans Einstellungen : [\"8\",\"12\"], conformes à la fixture (V-A/V-C=8, V-B=12 l/100km).", "evidence": ["evidence/chap11-journal/s052-s053.json"] },
+    "S052.N01": { "actual": true, "pourquoi": "La création des trois véhicules (Fahrzeugliste) n'a établi NI permis NI affectation : les deux ont été posés séparément, dans des gestes et des écrans distincts (Führerscheine, puis Auto<->Mitarbeiter), lors de passes ultérieures.", "evidence": ["evidence/chap11-journal/s052-s053.json","evidence/chap11-journal/s052b-s053.json"] },
+    "S052.N02": { "actual": true, "pourquoi": "Conducteur (Führerscheine), période (Auto<->Mitarbeiter) et permis ont été contrôlés sur trois écrans distincts, jamais déduits l'un de l'autre.", "evidence": ["evidence/chap11-journal/s052b-s053.json"] }
+   },
+   "blanc": { "cause": "S052.P03 (lecture d'alerte avant affectation) non joué comme geste séparé cette passe.", "ferme_quand": "une prochaine passe déclenche volontairement une alerte (permis expiré ou véhicule indisponible) avant une tentative d'affectation et lit la bannière." }
+  },
+
+  { "id": "S053-M01", "chapitre": 11, "scope": "PAR_MA", "subject": "M01", "status": "PASS",
+   "required_assertion_ids": ["S053.P01","S053.P02","S053.P03","S053.N01","S053.N02"],
+   "ist": {
+    "S053.P01": { "actual": true, "pourquoi": "SIM5-VA affecté à Alice Muster du 02.11.26 au 02.11.26 — IDENTIQUE à la fixture (assignment_from=assignment_until=2026-11-02). Reconfirmé en fin de passe après rechargement complet : c'est désormais la SEULE période au dossier de SIM5-VA.", "evidence": ["evidence/chap11-journal/s052b-s053.json","evidence/chap11-journal/verif-nettoyage.json"] },
+    "S053.P02": { "actual": true, "pourquoi": "Mécanisme de correction ET de retrait motivé démontré sur un objet de test dédié (période Cem Muster sur SIM5-VA, créée pour cette seule vérification) : correction de date (01.10→02.10) réussie, puis retrait avec motif obligatoire (champ « Grund (Pflicht) ») réussi et CONFIRMÉ après rechargement complet — la ligne de test a disparu, la période réelle d'Alice (02.11.26) intacte. Validé sur SIM5-VA (sujet M01) ; mécanisme générique au module, non répété littéralement sur VB/VC.", "evidence": ["evidence/chap11-journal/s053-p02.json","evidence/chap11-journal/recap-final.json","evidence/chap11-journal/verif-nettoyage.json"] },
+    "S053.P03": { "actual": true, "pourquoi": "Disponibilité comparée simultanément sur SIM5-VA/VB/VC : chips personne relus sans recouvrement (« NIEMAND ZUGEORDNET » sur les trois au moment du relevé).", "evidence": ["evidence/chap11-journal/s053-vc.json"] },
+    "S053.N01": { "actual": true, "pourquoi": "L'affectation de la période (02.11.26) a existé seule pendant plusieurs passes avant qu'un protocole Übernahme ne soit signé (S054, geste distinct) : l'affectation seule ne vaut pas protocole signé.", "evidence": ["evidence/chap11-journal/s052b-s053.json","evidence/chap11-journal/s054.json"] },
+    "S053.N02": { "actual": true, "pourquoi": "La disponibilité a été lue par comparaison explicite des périodes des trois véhicules (S053.P03), jamais déduite sans cette comparaison.", "evidence": ["evidence/chap11-journal/s053-vc.json"] }
+   }
+  },
+
+  { "id": "S053-M02", "chapitre": 11, "scope": "PAR_MA", "subject": "M02", "status": "NOT_RUN",
+   "required_assertion_ids": ["S053.P01","S053.P02","S053.P03","S053.N01","S053.N02"],
+   "ist": {
+    "S053.P01": { "actual": null, "pourquoi": "La fixture (vehicles[0]) ne donne à SIM5-VA qu'UN seul conducteur (driver=M01, Alice) ; M02 (Benoit) y figure comme « passengers », pas comme conducteur affecté par le module Fuhrpark. Aucune affectation Auto<->Mitarbeiter distincte n'existe ni n'est prévue pour M02 lui-même : objet de jeu pas prévu par la fixture pour ce sujet, pas une affectation manquée.", "evidence": [] },
+    "S053.P02": { "actual": null, "pourquoi": "Non applicable : aucune période propre à M02 à corriger ou retirer.", "evidence": [] },
+    "S053.P03": { "actual": true, "pourquoi": "La comparaison de disponibilité A/B/C (S053.P03 commune) couvre aussi le contexte de M02 en tant que passager de SIM5-VA : mêmes chips relus (voir S053-M01).", "evidence": ["evidence/chap11-journal/s053-vc.json"] },
+    "S053.N01": { "actual": null, "pourquoi": "Sans affectation propre à M02, rien à distinguer d'un protocole signé pour ce sujet précis.", "evidence": [] },
+    "S053.N02": { "actual": null, "pourquoi": "Idem.", "evidence": [] }
+   },
+   "blanc": { "cause": "M02 est passager (fixture), pas conducteur affecté : la question posée à S1 (DEMANDES-MA, voir S054-M02) est de vérifier depuis le compte propre de Benoit si un passager voit/doit voir une affectation Fuhrpark distincte, ou si le module n'en prévoit délibérément aucune pour ce rôle.", "ferme_quand": "S1 relit depuis p-sim5-m02 et confirme l'un ou l'autre." }
+  },
+
+  { "id": "S053-M03", "chapitre": 11, "scope": "PAR_MA", "subject": "M03", "status": "PASS",
+   "required_assertion_ids": ["S053.P01","S053.P02","S053.P03","S053.N01","S053.N02"],
+   "ist": {
+    "S053.P01": { "actual": true, "pourquoi": "SIM5-VB affecté à Cem Muster du 03.11.26 au 03.11.26 — identique à la fixture (2026-11-03 → 2026-11-03). Relevé le 21.10 à 21:21, NON re-confirmé par un second rechargement dans cette passe (seule SIM5-VA l'a été) — noté honnêtement.", "evidence": ["evidence/chap11-journal/s052b-s053.json"] },
+    "S053.P02": { "actual": true, "pourquoi": "Mécanisme générique validé sur SIM5-VA (sujet M01) — voir S053-M01 ; même module, mêmes contrôles, non répété littéralement sur VB.", "evidence": ["evidence/chap11-journal/recap-final.json"] },
+    "S053.P03": { "actual": true, "pourquoi": "Même relevé que S053-M01 (chips des trois véhicules comparés simultanément).", "evidence": ["evidence/chap11-journal/s053-vc.json"] },
+    "S053.N01": { "actual": true, "pourquoi": "Affectation de VB posée avant tout protocole signé (le protocole de VB a pris la forme papier, S054.P03, geste distinct et postérieur).", "evidence": ["evidence/chap11-journal/s052b-s053.json","evidence/chap11-journal/s054.json"] },
+    "S053.N02": { "actual": true, "pourquoi": "Même relevé que S053-M01.", "evidence": ["evidence/chap11-journal/s053-vc.json"] }
+   }
+  },
+
+  { "id": "S053-M04", "chapitre": 11, "scope": "PAR_MA", "subject": "M04", "status": "NOT_RUN",
+   "required_assertion_ids": ["S053.P01","S053.P02","S053.P03","S053.N01","S053.N02"],
+   "ist": {
+    "S053.P01": { "actual": null, "pourquoi": "Même situation que M02 : la fixture ne donne à SIM5-VB qu'un seul conducteur (driver=M03, Cem) ; M04 (Daria) y est « passengers », pas conducteur affecté.", "evidence": [] },
+    "S053.P02": { "actual": null, "pourquoi": "Non applicable, aucune période propre à M04.", "evidence": [] },
+    "S053.P03": { "actual": true, "pourquoi": "Couvert par le relevé commun des trois véhicules.", "evidence": ["evidence/chap11-journal/s053-vc.json"] },
+    "S053.N01": { "actual": null, "pourquoi": "Sans objet pour ce sujet.", "evidence": [] },
+    "S053.N02": { "actual": null, "pourquoi": "Sans objet pour ce sujet.", "evidence": [] }
+   },
+   "blanc": { "cause": "M04 est passager (fixture) de SIM5-VB, pas conducteur affecté — même question que M02, posée à S1.", "ferme_quand": "S1 relit depuis p-sim5-m04." }
+  },
+
+  { "id": "S053-M05", "chapitre": 11, "scope": "PAR_MA", "subject": "M05", "status": "PASS",
+   "required_assertion_ids": ["S053.P01","S053.P02","S053.P03","S053.N01","S053.N02"],
+   "ist": {
+    "S053.P01": { "actual": true, "pourquoi": "SIM5-VC affecté à Elena Beispiel du 04.11.26 au 05.11.26 — identique à la fixture (2026-11-04 → 2026-11-05).", "evidence": ["evidence/chap11-journal/s053-vc.json"] },
+    "S053.P02": { "actual": true, "pourquoi": "Mécanisme générique validé sur SIM5-VA (sujet M01) — voir S053-M01.", "evidence": ["evidence/chap11-journal/recap-final.json"] },
+    "S053.P03": { "actual": true, "pourquoi": "Même relevé que S053-M01.", "evidence": ["evidence/chap11-journal/s053-vc.json"] },
+    "S053.N01": { "actual": true, "pourquoi": "Affectation de VC posée avant le protocole Übernahme signé pour Elena (S054, geste distinct et postérieur).", "evidence": ["evidence/chap11-journal/s053-vc.json","evidence/chap11-journal/s054.json"] },
+    "S053.N02": { "actual": true, "pourquoi": "Même relevé que S053-M01.", "evidence": ["evidence/chap11-journal/s053-vc.json"] }
+   }
+  },
+
+  { "id": "S054-M01", "chapitre": 11, "scope": "PAR_MA", "subject": "M01", "status": "FAILED",
+   "required_assertion_ids": ["S054.P01","S054.P02","S054.P03","S054.P04","S054.P05","S054.N01","S054.N02"],
+   "ist": {
+    "S054.P01": { "actual": true, "pourquoi": "Übernahme de SIM5-VA signée côté Fuhrpark pour Alice Muster (100 km, « voll Betrieb », les deux cases de conditions cochées, signature tracée sur le canevas), sheet fermé sans refus.", "evidence": ["evidence/chap11-journal/s054.json"] },
+    "S054.P02": { "actual": null, "pourquoi": "Le volet salarié (« le conducteur reprend sa partie dans son propre parcours ») exige le compte p-sim5-m01, hors du périmètre de ce train (règle des comptes). DÉLÉGUÉ à S1 : voir DEMANDES-MA.jsonl.", "evidence": [] },
+    "S054.P03": { "actual": null, "pourquoi": "Non applicable à CE sujet/véhicule : le support papier a été éprouvé sur le cas sœur SIM5-VB/M03, comme le texte source le demande explicitement (« sur un AUTRE cas »). Voir S054-M03.", "evidence": [] },
+    "S054.P04": { "actual": false, "pourquoi": "CERNÉ cette passe (22.10) : voir ABW-FUHRPARK-02. Une Rückgabe de SIM5-VA (Alice Muster, 145 km) a été signée et le sheet s'est fermé sans refus lors de la première passe (21.10, 21:45), mais une relecture à froid montre SEULEMENT DEUX LIGNES ÜBERNAHME IDENTIQUES et ZÉRO LIGNE RÜCKGABE. Trois sondes indépendantes cette passe (DOM lu AVANT tout remplissage, remplissage sans ambiguïté de libellé, AUCUNE erreur .fp-form-fehler) reproduisent le même résultat : le volet se ferme silencieusement PENDANT le geste de signature, avant tout clic sur le bouton de validation, et après rechargement complet SIM5-VA reste à 2 Übernahme / 0 Rückgabe. Une troisième sonde purement géométrique (aucune écriture tentée) a trouvé la cause exacte : le volet (.modal.ma-mat-sheet, overflow-y:auto) a un contenu de 1121px pour une fenêtre visible de 828px (293px invisibles sans défilement) ; le canevas de signature va de y=808.875 à y=958.875, mais le volet ne montre que jusqu'à y=864 — un geste de signature naturel, qui commence au centre vertical du canevas (y≈884, hors de la zone visible), fait tomber le mousedown sur .modal-bg (le fond, onClick=onClose), et le clic résultant cible l'ANCÊTRE COMMUN du mousedown et du mouseup, donc .modal-bg lui-même : le stopPropagation() posé sur .modal.ma-mat-sheet ne voit jamais passer cet événement. Le volet se ferme donc comme un Abbrechen, en silence, sans que l'utilisateur ait visé ni le fond ni Abbrechen. Perte totale et silencieuse du remplissage.", "evidence": ["evidence/chap11-journal/s054.json","evidence/chap11-journal/recap-final.json","evidence/chap11-journal/s054-rueckgabe-dom-first.json","evidence/chap11-journal/s054-rueckgabe-dom-first-v2.json","evidence/chap11-journal/s054-rueckgabe-forensique-v3.json","ist/kapitel-11.json#ecarts[1]"] },
+    "S054.P05": { "actual": true, "pourquoi": "La RELECTURE elle-même fonctionne et a été faite à trois reprises indépendantes, toutes concordantes (2 Übernahme, 0 Rückgabe pour SIM5-VA) : ce que montre la relecture n'est pas en cause, seul le contenu qu'elle révèle (P04) l'est.", "evidence": ["evidence/chap11-journal/s054.json","evidence/chap11-journal/recap-final.json"] },
+    "S054.N01": { "actual": true, "pourquoi": "Le dépôt papier (SIM5-VB) et la signature numérique (SIM5-VA/VC, canevas + cases à cocher) sont deux mécanismes distincts dans l'interface ; aucun scan n'a été accepté comme équivalent d'une signature numérique.", "evidence": ["evidence/chap11-journal/s054.json"] },
+    "S054.N02": { "actual": true, "pourquoi": "Le document papier de VB reste dans le Postfach (catégorie Übergabeprotokoll), distinct de la table des protocoles numériques signés — jamais fusionnés.", "evidence": ["evidence/chap11-journal/s054.json"] }
+   },
+   "note_resolution_blanc": "BLANC-Fuhrpark-02 FERMÉ cette passe (22.10), promu en ABW-FUHRPARK-02 (cause cernée avec repro géométrique exact, voir S054.P04 et ist/kapitel-11.json#ecarts[1]). N'est plus un blanc : reste un écart ouvert, à router vers un correcteur (O6, déjà sur ce module pour ABW-FUHRPARK-01).",
+   "note_relais_12h40": "S1-ma (COORDINATION.md, 22.10 12h40) a rejoué S054.P02 sous p-sim5-m01 et relevé « Aktuell ist dir kein Fahrzeug zugeordnet » dans la section MEIN FAHRZEUG, malgré l'Übernahme signée ci-dessus (S054.P01). VÉRIFIÉ DE CE CÔTÉ (p-rolle-fuhrpark, build index-DDW1eYaE.js, reproduit IDENTIQUE à deux relectures indépendantes, /fzzuord ET /fzprotokoll) : la carte de SIM5-VA porte « 👤 NIEMAND ZUGEORDNET » / « FREI », c'est-à-dire fahrzeug.mitarbeiterId=null. CAUSE APPLICATIVE CONFIRMÉE, MÊME FAMILLE QU'ABW-FUHRPARK-02 : MEIN FAHRZEUG (App.jsx:20415, `meins=fahrzeuge.find(f=>f.mitarbeiterId===me?.id)`) lit EXCLUSIVEMENT ce champ `mitarbeiterId` — jamais les `protokolle` signés. Lecture du code (`src/modules/fuhrpark/repository.js#protokollAnlegen`, l.1256-1261) : signer une Übernahme numérique DOIT poser `mitarbeiterId=maId` (« miroir de l'attribution courante ») — exactement ce qui s'est produit pour SIM5-VC/Elena (carte VC : « 👤 ELENA BEISPIEL », Historie de /fzzuord portant DEUX entrées, l'une ouverte « seit 21.10.26 AKTIV · Fuhrpark-Manager » posée PAR LA SIGNATURE, l'autre la période bornée 04.11→05.11 posée par S053). Pour SIM5-VA, cette entrée ouverte est ABSENTE (Historie ne porte QUE la période bornée d'Alice 02.11→02.11) et mitarbeiterId est null : cohérent avec une écriture `art:\"rueckgabe\"` qui aurait posé `mitarbeiterId:null` (repository.js l.1260, TOUJOURS null pour une Rückgabe) SANS que le protocole Rückgabe correspondant survive — exactement la famille de perte silencieuse déjà cernée par ABW-FUHRPARK-02. N'A PAS été re-testé en rejouant le geste de signature (interdit tant que le correctif O6 n'est pas servi — build_servi inchangé, index-DDW1eYaE.js) : la relecture d'après intégration du correctif O6 devra aussi vérifier que mitarbeiterId redevient cohérent avec les protokolle réels. PROMU EN ABW-FUHRPARK-03 (voir ecarts) sur décision du coordinateur cloud SIM5 (22.10 ~14h50), qui a rapproché cette mesure de celle, indépendante, de S1-ma depuis p-sim5-m01 (ist/demandes-ma.json sur sim5/kap-ma) : contre-vérification faite, l'écart est confirmé par deux chemins distincts.",
+   "note_relais_m03": "S1-ma a aussi relevé « kein Fahrzeug zugeordnet » pour M03 (Cem/SIM5-VB). VÉRIFIÉ DE CE CÔTÉ : SIM5-VB n'a JAMAIS reçu de signature numérique (Übernahme faite par dépôt PAPIER au Postfach, S054-M03.P03, délibérément — « sur un AUTRE cas », texte source). Par construction du code (`protokollAnlegen` n'est appelé QUE par le chemin numérique ; un dépôt au Postfach ne touche jamais `mitarbeiterId`), AUCUNE signature numérique = AUCUNE chance que `mitarbeiterId` soit jamais posé pour VB — carte « FREI » confirmée, cohérente avec le code. TRANCHÉ par le coordinateur cloud SIM5 (22.10 ~14h50, délégation de Wilfrid) : ce silence N'EST PAS la forme voulue, le conducteur papier DOIT voir son véhicule — PROMU EN ABW-FUHRPARK-03 (voir ecarts), deuxième instance du même écart que M01, cause distincte (ici : le chemin papier ne pose jamais le champ, plutôt qu'une perte après l'avoir posé)."
+  },
+
+  { "id": "S054-M02", "chapitre": 11, "scope": "PAR_MA", "subject": "M02", "status": "NOT_RUN",
+   "required_assertion_ids": ["S054.P01","S054.P02","S054.P03","S054.P04","S054.P05","S054.N01","S054.N02"],
+   "ist": {
+    "S054.P01": { "actual": null, "pourquoi": "M02 est passager de SIM5-VA (fixture), pas conducteur : aucune Übernahme propre à M02 n'a été posée ni n'est prévue par la fixture.", "evidence": [] },
+    "S054.P02": { "actual": null, "pourquoi": "DÉLÉGUÉ à S1 : vérifier depuis p-sim5-m02 si un passager voit un parcours véhicule/protocole propre, ou si seul le conducteur (M01) en a un.", "evidence": [] },
+    "S054.P03": { "actual": null, "pourquoi": "Sans objet pour ce sujet.", "evidence": [] },
+    "S054.P04": { "actual": null, "pourquoi": "Sans objet pour ce sujet (pas de protocole propre à M02).", "evidence": [] },
+    "S054.P05": { "actual": true, "pourquoi": "Couvert par la relecture commune (S054-M01).", "evidence": ["evidence/chap11-journal/s054.json"] },
+    "S054.N01": { "actual": null, "pourquoi": "Sans objet.", "evidence": [] },
+    "S054.N02": { "actual": null, "pourquoi": "Sans objet.", "evidence": [] }
+   },
+   "blanc": { "cause": "M02 passager : voir DEMANDES-MA.jsonl pour la vérification depuis son propre compte.", "ferme_quand": "S1 répond." }
+  },
+
+  { "id": "S054-M03", "chapitre": 11, "scope": "PAR_MA", "subject": "M03", "status": "PASS",
+   "required_assertion_ids": ["S054.P01","S054.P02","S054.P03","S054.P04","S054.P05","S054.N01","S054.N02"],
+   "ist": {
+    "S054.P01": { "actual": null, "pourquoi": "SIM5-VB suit la convention papier (pas de protocole numérique côté Fuhrpark pour ce véhicule) ; la partie digitale de P01 ne s'applique pas à ce cas, voir P03.", "evidence": [] },
+    "S054.P02": { "actual": null, "pourquoi": "DÉLÉGUÉ à S1 (compte p-sim5-m03), voir DEMANDES-MA.jsonl.", "evidence": [] },
+    "S054.P03": { "actual": true, "pourquoi": "C'est précisément le cas choisi pour « essayer aussi Papier-Protokoll hochladen sur un autre cas » : scan « piece-sim5.png » déposé dans le Postfach de SIM5-VB, catégorie Übergabeprotokoll, confirmé présent (y compris sur reprise).", "evidence": ["evidence/chap11-journal/s054.json"] },
+    "S054.P04": { "actual": null, "pourquoi": "Aucune restitution n'a été tentée sur SIM5-VB dans cette passe.", "evidence": [] },
+    "S054.P05": { "actual": true, "pourquoi": "Relecture confirmée : le document papier de SIM5-VB apparaît dans la relecture des protocoles.", "evidence": ["evidence/chap11-journal/s054.json"] },
+    "S054.N01": { "actual": true, "pourquoi": "Le scan déposé n'a été traité à aucun moment comme une signature numérique : aucune case, aucun canevas associé à ce dépôt.", "evidence": ["evidence/chap11-journal/s054.json"] },
+    "S054.N02": { "actual": true, "pourquoi": "Document conservé dans le Postfach, distinct de la table des protocoles signés numériquement.", "evidence": ["evidence/chap11-journal/s054.json"] }
+   },
+   "blanc": { "cause": "S054.P04 non joué sur SIM5-VB cette passe.", "ferme_quand": "une restitution est tentée sur SIM5-VB." }
+  },
+
+  { "id": "S054-M04", "chapitre": 11, "scope": "PAR_MA", "subject": "M04", "status": "NOT_RUN",
+   "required_assertion_ids": ["S054.P01","S054.P02","S054.P03","S054.P04","S054.P05","S054.N01","S054.N02"],
+   "ist": {
+    "S054.P01": { "actual": null, "pourquoi": "M04 passager de SIM5-VB (fixture), pas conducteur.", "evidence": [] },
+    "S054.P02": { "actual": null, "pourquoi": "DÉLÉGUÉ à S1 (p-sim5-m04), voir DEMANDES-MA.jsonl.", "evidence": [] },
+    "S054.P03": { "actual": null, "pourquoi": "Sans objet pour ce sujet précis (le dépôt papier a été fait par le Fuhrpark, pas par M04 lui-même).", "evidence": [] },
+    "S054.P04": { "actual": null, "pourquoi": "Sans objet.", "evidence": [] },
+    "S054.P05": { "actual": true, "pourquoi": "Couvert par la relecture commune.", "evidence": ["evidence/chap11-journal/s054.json"] },
+    "S054.N01": { "actual": null, "pourquoi": "Sans objet.", "evidence": [] },
+    "S054.N02": { "actual": null, "pourquoi": "Sans objet.", "evidence": [] }
+   },
+   "blanc": { "cause": "M04 passager : voir DEMANDES-MA.jsonl.", "ferme_quand": "S1 répond." }
+  },
+
+  { "id": "S054-M05", "chapitre": 11, "scope": "PAR_MA", "subject": "M05", "status": "PASS",
+   "required_assertion_ids": ["S054.P01","S054.P02","S054.P03","S054.P04","S054.P05","S054.N01","S054.N02"],
+   "ist": {
+    "S054.P01": { "actual": true, "pourquoi": "Übernahme de SIM5-VC signée pour Elena Beispiel (50 km, sheet fermé sans refus).", "evidence": ["evidence/chap11-journal/s054.json"] },
+    "S054.P02": { "actual": null, "pourquoi": "DÉLÉGUÉ à S1 (p-sim5-m05), voir DEMANDES-MA.jsonl.", "evidence": [] },
+    "S054.P03": { "actual": null, "pourquoi": "Non applicable à ce véhicule (digital, pas papier) — voir S054-M03.", "evidence": [] },
+    "S054.P04": { "actual": null, "pourquoi": "Aucune restitution tentée sur SIM5-VC cette passe.", "evidence": [] },
+    "S054.P05": { "actual": true, "pourquoi": "Relecture confirmée : SIM5-VC porte exactement 1 ligne (l'Übernahme), SANS le doublon vu sur SIM5-VA — ce qui montre que le doublon de VA n'est pas systémique à tout protocole, mais propre à ce cas (voir blanc de S054-M01).", "evidence": ["evidence/chap11-journal/s054.json"] },
+    "S054.N01": { "actual": true, "pourquoi": "Signature numérique par canevas + cases, aucun scan impliqué pour ce véhicule.", "evidence": ["evidence/chap11-journal/s054.json"] },
+    "S054.N02": { "actual": true, "pourquoi": "Rien à distinguer ici : un seul support (numérique) utilisé pour ce véhicule.", "evidence": ["evidence/chap11-journal/s054.json"] }
+   },
+   "blanc": { "cause": "S054.P04 non joué sur SIM5-VC cette passe.", "ferme_quand": "une restitution est tentée sur SIM5-VC." }
+  },
+
+  { "id": "S055", "chapitre": 11, "scope": "COMMUN", "subject": "COMMUN", "status": "PASS",
+   "required_assertion_ids": ["S055.P01","S055.P02","S055.P03","S055.P04","S055.N01","S055.N02"],
+   "ist": {
+    "S055.P01": { "actual": true, "pourquoi": "Document « piece-sim5.png » déposé dans le Postfach de SIM5-VA, catégorie Fahrzeugschein, apparaît bien sur CE véhicule et dans CETTE catégorie.", "evidence": ["evidence/chap11-journal/s055.json"] },
+    "S055.P02": { "actual": true, "pourquoi": "Les trois véhicules portent chacun leur protection ADAC, référence (ADAC-SIM5-VA/VB/VC) et échéance (BIS 2027-10-31), attestation accessible (bouton ADAC-Ausweis hochladen présent).", "evidence": ["evidence/chap11-journal/s055.json"] },
+    "S055.P03": { "actual": true, "pourquoi": "Échéances TÜV retrouvées pour les trois véhicules (31.12.26 au premier relevé).", "evidence": ["evidence/chap11-journal/s055.json"] },
+    "S055.P04": { "actual": true, "pourquoi": "Date TÜV de SIM5-VA corrigée dans SON formulaire source (Fahrzeugliste → Bearbeiten → champ TÜV bis) ; relue ensuite dans TÜV & Wartung : « 31.12.27 ». Le relevé d'origine comparait au format à 4 chiffres (31.12.2027) alors que la maison affiche l'année sur 2 chiffres — erreur de FORMAT du script de mesure, pas de l'application ; RECONFIRMÉ CORRECT dans cette passe.", "evidence": ["evidence/chap11-journal/s055.json","evidence/chap11-journal/recap-final.json"] },
+    "S055.N01": { "actual": true, "pourquoi": "L'écran n'affiche qu'une date et un statut (« VERFÜGBAR … IN ORDNUNG ») : aucune référence de rendez-vous externe, aucune confirmation de réservation observée nulle part.", "evidence": ["evidence/chap11-journal/s055.json"] },
+    "S055.N02": { "actual": true, "pourquoi": "Même observation : rien dans l'écran ne présume un rendez-vous pris automatiquement.", "evidence": ["evidence/chap11-journal/s055.json"] }
+   }
+  },
+
+  { "id": "S057", "chapitre": 11, "scope": "COMMUN", "subject": "COMMUN", "status": "PASS",
+   "required_assertion_ids": ["S057.P01","S057.P02","S057.P03","S057.P04","S057.P05","S057.N01","S057.N02"],
+   "ist": {
+    "S057.P01": { "actual": true, "pourquoi": "Assurance créée pour les trois véhicules avec leur période (VERS-SIM5-VA/VB/VC, 01.11.26 → 31.10.27) et leur cotisation (120/180/120 €).", "evidence": ["evidence/chap11-journal/s057.json"] },
+    "S057.P02": { "actual": true, "pourquoi": "Dépense manuelle « Sonstiges » créée sur SIM5-VA (date dans la semaine FIN, mois d'octobre déjà clos — refus réel mais contourné en datant dans un mois ouvert, pas un bug) — CONFIRMÉE présente au relevé final (1 ligne, 55,00 €). Le relevé d'origine (« échec de création ») était une lecture prise trop tôt après l'enregistrement, avant le re-rendu du tableau (même famille qu'ABW-FUHRPARK-01).", "evidence": ["evidence/chap11-journal/s057.json","evidence/chap11-journal/recap-final.json"] },
+    "S057.P03": { "actual": true, "pourquoi": "Correction du montant (45→55 €) CONFIRMÉE : une seule ligne porte 55,00 € au relevé final, aucun doublon.", "evidence": ["evidence/chap11-journal/s057.json","evidence/chap11-journal/recap-final.json"] },
+    "S057.P04": { "actual": true, "pourquoi": "Sections « Fahrten je Fahrzeug » retrouvées pour les trois véhicules (0 trajet chacun, cohérent : aucun Einsatzplan/Kraftstoff-Anfrage ne les concerne encore, faute de chantiers A/B/C).", "evidence": ["evidence/chap11-journal/s057.json"] },
+    "S057.P05": { "actual": null, "pourquoi": "Nécessite le compte p-rolle-verwaltung, hors périmètre de ce train (règle des comptes). DÉLÉGUÉ : voir DEMANDES-MA.jsonl.", "evidence": [] },
+    "S057.N01": { "actual": true, "pourquoi": "La section « Fahrten je Fahrzeug » est explicitement reconstruite depuis Einsatzplan/Kraftstoff-Anfrage (0 trajet tant qu'aucun des deux n'existe) : aucun indice d'un suivi GPS permanent nulle part dans l'écran.", "evidence": ["evidence/chap11-journal/s057.json"] },
+    "S057.N02": { "actual": true, "pourquoi": "La correction du montant a modifié LA MÊME ligne (S057.P03) : aucune ressaisie séparée créée ailleurs.", "evidence": ["evidence/chap11-journal/s057.json","evidence/chap11-journal/recap-final.json"] }
+   },
+   "blanc": { "cause": "S057.P05 (Verwaltung) hors du compte de ce train.", "ferme_quand": "S1-bureau (p-rolle-verwaltung) relit /fzversicherung et /fzkosten." }
+  }
+ ],
+ "instances_hors_perimetre": [
+  "S056-M01","S056-M02","S056-M03","S056-M04","S056-M05"
+ ],
+ "note_s056": "Les 5 instances de S056 (« Une panne de B est déclarée puis suivie ») commencent TOUTES par un geste salarié (« Salarié -> parcours véhicule -> signalement »), hors du compte p-rolle-fuhrpark dès le premier pas : AUCUNE n'a donc pu être jouée, même partiellement. DÉLÉGUÉES en bloc à S1 (DEMANDES-MA.jsonl) ; le volet Fuhrpark (ouvrir l'événement, estimation, passage à la direction, suivi) suit dès qu'un signalement existe. La fixture ne nomme explicitement comme conducteur/passager de V-B que M03 (Cem, driver) et M04 (Daria, passenger) : la pertinence de S056-M01/M02/M05 pour un véhicule qu'ils n'utilisent pas reste à trancher par la coordination ou par le texte source.",
+ "chantiers_abc": {
+  "statut": "BLOCKED_ENV",
+  "detail": "MIS À JOUR 22.10 ~11h (reprise) : origin/sim5/kap-06-planung EXISTE désormais et a été fusionnée (89d30fae0). Mais à cette tête, S027 (chantiers A/B/C) reste sur KW48 (23-29.11.2026), PAS ENCORE reposé sur la KW45 malgré la décision de coordination de 07h30 (CONSIGNES-SIM5.md §0bis, point 1) ; et S028 (chapitre 6 : affectation des personnes/fonctions sur A/B/C, avec la marque « mit Auto » qui est le SEUL mécanisme qui relie un véhicule à un chantier — logic.js#fahrtenJeFahrzeug, via l'Einsatzplanung + la Zuordnung Auto↔Mitarbeiter déjà posée par ce train) est encore NOT_RUN pour M01..M05. Vérifié en direct (lecture seule, aucune écriture) sous p-rolle-fuhrpark : /fzfahrten (« Fahrten je Fahrzeug ») affiche 0 trajet pour SIM5-VA/VB/VC, confirmant qu'aucun Einsatz « mit Auto » n'existe encore sur aucun chantier. Le rattachement véhicule-chantier n'est donc PAS une action séparée côté Fuhrpark : il apparaîtra AUTOMATIQUEMENT dans « Fahrten je Fahrzeug » dès que S1-planung aura (a) reposé A/B/C sur la KW45 et (b) joué S028 avec « mit Auto » pour M01 (SIM5-VA), M03 (SIM5-VB), M05 (SIM5-VC) — déjà les bons conducteurs par Zuordnung (S053, PASS). Toujours une dépendance amont non livrée, pas un échec de ce train ; aucune action possible sous p-rolle-fuhrpark seul, et S1-planung est une ligne/compte distincts de celui-ci.",
+  "preuve_verification": "evidence/chap11-journal/s057-fahrten-kw45-verif.json ; evidence/S057-fahrten-kw45/01-defaut.png",
+  "maj_22-10-apres-midi": "Toujours BLOCKED_ENV. origin/sim5/kap-06-planung a avancé (lu, pas fusionné dans mes fichiers de travail — lecture seule de sa branche) : A, B, C, D et E existent désormais sur la KW45 (5/5 jours chacun), mais S028 (affectation des personnes avec « mit Auto ») reste NON JOUÉ — son dernier état (etat/S1-planung.json, maj 13h30) le dit « NON COMMENCE », et COORDINATION.md (15h30) dit S028 « attend une approbation humaine ». Donc toujours 0 trajet attendu sur /fzfahrten pour SIM5-VA/VB/VC : pas re-vérifié à l'écran cette passe (staging indisponible, voir note_congestion_22-10)."
+ },
+ "ecarts": [
+  {
+   "id": "ABW-FUHRPARK-01",
+   "instance": "S052 / S053-M01 / S057",
+   "assertion": "Comportement attendu du module Fuhrpark après une écriture réussie sur un écran de liste déjà ouvert",
+   "soll": "Après une création, correction ou suppression réussie (confirmée côté serveur), la liste déjà affichée à l'écran doit refléter le nouvel état sans action supplémentaire de l'utilisateur au-delà de l'action elle-même.",
+   "ist": "Observé à TROIS reprises indépendantes sous p-rolle-fuhrpark, build index-DDW1eYaE.js : (1) /fzliste, colonne Nr. du permis affichant « — » juste après la création d'un Führerschein, valeur correcte seulement après reprise/rechargement ; (2) /fzkosten, montant d'une dépense affichant encore l'ancienne valeur (45,00 €) juste après sa correction (55 €), valeur correcte seulement après un rechargement complet ; (3) /fzzuord, une période supprimée avec motif (dialogue fermé sans refus) restant visible dans l'Historie déjà ouverte, disparue seulement après un rechargement complet de la page. Les trois écritures ont réellement abouti (confirmé à chaque fois par une relecture à froid) : ce n'est pas une perte de donnée, seulement un défaut de rafraîchissement de la vue déjà ouverte.",
+   "impact": "Un Fuhrpark-Manager qui vient de corriger ou supprimer une ligne et la voit inchangée peut croire son geste en échec et le retenter inutilement, ou conclure à tort à un bug plus grave — ce qui s'est produit littéralement pendant cette mesure (trois tentatives de suppression abandonnées avant qu'un rechargement complet ne révèle le succès réel).",
+   "bloquant": false,
+   "repro": "1. Se connecter en p-rolle-fuhrpark sur le staging (build index-DDW1eYaE.js). 2. Aller sur /fzzuord, ouvrir la carte d'un véhicule, cliquer « Historie ». 3. Cliquer « Neue Periode », choisir un salarié, une période, Speichern — la ligne apparaît. 4. SANS recharger la page, cliquer « löschen » sur cette ligne, remplir le champ « Grund (Pflicht) », confirmer « Zuordnung löschen » — le dialogue se ferme sans refus. 5. Relire IMMÉDIATEMENT la liste Historie sur la MÊME page (sans navigation) : la ligne supprimée est ENCORE visible. 6. Recharger complètement la page (nouvelle navigation vers /fzzuord) et relire : la ligne a bien disparu. Le même écart de rafraîchissement se reproduit sur /fzliste (colonne Nr. du permis juste après sa création, section Führerscheine) et sur /fzkosten (montant juste après la correction d'une dépense, bouton Speichern).",
+   "statut_correction": "CORRIGÉ SUR BRANCHE (sim5/integration, commit 536eb7bf8), PAS SERVI — à remesurer une fois servi",
+   "note_relecture_integration_22-10-19h55": "Relu sur origin/sim5/integration (22.10 ~19h55, desk-only, pas de navigateur — staging bloqué, cf. BLANC-Fuhrpark-08) : le commit 536eb7bf8 (« ABW-FUHRPARK-01 : la liste déjà ouverte porte le nouvel état dès que l'écriture est passée ») est bien présent sur sim5/integration. build_servi du staging reste à vérifier avant de pouvoir rejouer ce cas en direct. NE PAS fermer tant que non remesuré à l'écran sur un build qui le sert."
+  },
+  {
+   "id": "ABW-FUHRPARK-02",
+   "instance": "S054-M01 (SIM5-VA, Rückgabe)",
+   "assertion": "S054.P04 — une Rückgabe correctement remplie et signée doit créer un protocole Rückgabe au dossier du véhicule",
+   "soll": "Un volet Übernahme/Rückgabe (FahrzeugProtokollSheet) qui se ferme sans message d'erreur après une signature doit avoir enregistré le protocole. Un geste de signature qui échoue pour une raison quelconque doit soit réussir, soit laisser le volet ouvert avec un motif écrit (doctrine n°83, déjà appliquée au reste du formulaire via `.fp-form-fehler`) — jamais fermer silencieusement en perdant toute la saisie.",
+   "ist": "Mesuré trois fois indépendamment le 22.10 sur SIM5-VA, build index-DDW1eYaE.js, p-rolle-fuhrpark, viewport 1440×900 (celui du pool de contextes de la campagne) : (1) et (2) un remplissage propre et sans ambiguïté de libellé (Mitarbeiter, Kilometerstand, Zustand des Fahrzeugs — .fp-form-fehler vide avant toute tentative de signature) est suivi, pendant le geste de signature sur le canevas, de la disparition COMPLÈTE du volet (.modal.ma-mat-sheet, 0 élément) AVANT tout clic sur le bouton « Rückgabe verbindlich unterschreiben » — jamais cliqué. Après rechargement complet, SIM5-VA reste à 2 lignes Übernahme identiques et 0 ligne Rückgabe. (3) Une sonde purement géométrique, qui ne tente AUCUNE écriture ni aucun clic, a trouvé la cause exacte : le volet a `overflow-y:auto`, une fenêtre visible de 828px de haut (clientHeight) pour un contenu de 1121px (scrollHeight) — 293px invisibles sans défilement, scrollTop=0 au moment du geste. Le canevas de signature (`canvas.signatur-pad`) a pour boîte mesurée {x:515, y:808.875, width:410, height:150} : sa moitié haute (jusqu'à y≈864) est dans la zone visible/cliquable du volet, sa moitié basse (jusqu'à y:958.875) est au-delà — présente dans le DOM, mais hors de la zone que le volet laisse atteindre sans défiler. `document.elementFromPoint(597.0, 883.9)` (le point de départ qu'un geste de signature centré sur le canevas utiliserait) rend `DIV.modal-bg` (le fond du volet, qui porte `onClick={onClose}`) ; le même geste 30px plus haut, `document.elementFromPoint(843.0, 853.9)`, rend bien `CANVAS.signatur-pad`. Le bouton de validation lui-même a pour boîte {x:508, y:1043.875, width:424, height:46} — entièrement sous le bas de la fenêtre (innerHeight=900) : `document.elementFromPoint` n'y trouve même plus d'élément. CAUSE RACINE (lecture du code, FahrzeugProtokollSheet.jsx:89-90) : `.modal-bg` porte `onClick={onClose}`, et `.modal.ma-mat-sheet` l'arrête par `e.stopPropagation()` — mais un tracé dont le `mousedown` tombe hors de la zone visible du volet (sur `.modal-bg`) et dont le `mouseup` tombe dedans (sur le canevas) produit un événement `click` ciblant l'ANCÊTRE COMMUN des deux points, c'est-à-dire `.modal-bg` lui-même : le `stopPropagation()` posé sur `.modal.ma-mat-sheet` ne voit jamais passer cet événement, puisque sa cible n'est pas un de ses descendants mais un de ses ANCÊTRES. Le volet se ferme donc exactement comme un clic sur « Abbrechen », en silence, sans qu'aucun bouton n'ait été visé.",
+   "impact": "Perte TOTALE et SILENCIEUSE d'un protocole de restitution de véhicule (identité du conducteur, kilométrage, état constaté, signature) — un document qui engage ('verbindlich'). Le manager/salarié croit avoir signé (aucune erreur, le geste de signature a visuellement l'air de fonctionner jusqu'à la fermeture) et doit tout ressaisir sans le savoir avant qu'une relecture froide ne révèle l'absence. Risque symétrique non mesuré directement sur l'Übernahme : même volet, mêmes coordonnées de canevas/bouton, et l'Übernahme ajoute DEUX champs/cases supplémentaires (Bedingungen, Schäden) qui poussent le canevas et le bouton encore plus bas — donc un risque au moins égal, probablement plus grand, mais pas mesuré cette passe (les 2 Übernahme déjà enregistrées pour SIM5-VA ont donc soit évité ce point précis, soit un geste différent).",
+   "bloquant": true,
+   "repro": "1. Se connecter avec un rôle Fuhrpark sur le staging (build index-DDW1eYaE.js), viewport desktop standard (1440×900 mesuré ici). 2. Aller sur /fzprotokoll, ouvrir un véhicule qui a déjà une Übernahme (le volet s'ouvre directement en mode Rückgabe — `letztesProtokoll`). 3. Remplir Mitarbeiter, Kilometerstand, Zustand des Fahrzeugs (SANS faire défiler le volet) — aucune erreur ne s'affiche. 4. Tracer la signature en partant d'un point proche du CENTRE VERTICAL du canevas (un geste de signature naturel, pas forcément collé à son bord supérieur) : mousedown puis mouseup. 5. Constat : le volet se ferme immédiatement, sans message, sans toast d'erreur. 6. Recharger complètement la page et relire le dossier du véhicule : aucune ligne Rückgabe n'a été créée, tout le remplissage est perdu. Pour confirmer la cause sans even tenter d'écriture : ouvrir le volet, lire `document.querySelector('.modal.ma-mat-sheet').getBoundingClientRect()` et `.scrollHeight`/`.clientHeight` (ici 1121 vs 828), lire la boîte du canevas (`canvas.signatur-pad`), et appeler `document.elementFromPoint(x, y)` à son centre vertical : il rend `.modal-bg`, pas le canevas, tant que le volet n'a pas été défilé.",
+   "preuves": [
+    "evidence/chap11-journal/s054-rueckgabe-dom-first.json",
+    "evidence/chap11-journal/s054-rueckgabe-dom-first-v2.json (console/réseau/captures à chaque étape, 05-apres-signature.png montre le volet disparu)",
+    "evidence/chap11-journal/s054-rueckgabe-forensique-v3.json (sonde géométrique pure, aucune écriture, document.elementFromPoint confirmant la cause)",
+    "evidence/BLANC-Fuhrpark-02-v2/04-apres-zustand.png (le canevas UNTERSCHRIFT visible tout juste au bord bas de la fenêtre, juste avant d'être tracé)",
+    "evidence/BLANC-Fuhrpark-02-v2/05-apres-signature.png (le volet a disparu, retour à la liste)"
+   ],
+   "statut_correction": "CORRIGÉ SUR BRANCHE (sim5/integration, commit 0c0729ded), PAS SERVI — à remesurer une fois servi",
+   "note_relecture_integration_22-10-19h55": "Relu sur origin/sim5/integration (22.10 ~19h55, desk-only) : le commit 0c0729ded (« ABW-FUHRPARK-02 : le fond d'un volet ne ferme que si le geste y a commencé ET fini ») est présent sur sim5/integration. Toujours interdit de rejouer le geste de signature Rückgabe tant que ce correctif n'est pas confirmé SERVI (nouveau build_servi relu en direct) : la mission (2) reste en vigueur.",
+   "verif_creneau_relais_22-10-20h07utc": "build_servi = index-Bm9QYjqY.js (CONFORME, le nouveau build attendu post-STAGING SAIN). Sonde géométrique PURE (aucune écriture tentée) sur le volet Übernahme de SIM5-VC : clientHeight=828, scrollHeight=1361, overflowRisk=533px (encore plus grand que les 293px mesurés sur la Rückgabe VA, cohérent avec la note déjà posée — l'Übernahme porte deux champs/cases de plus). CONCLUSION : le correctif 0c0729ded n'est PAS encore servi dans index-Bm9QYjqY.js — le risque géométrique reste entier. Geste de signature TOUJOURS PAS rejoué. Preuve : evidence/chap11-journal/creneau-relais-2-sonde-abw02.json.",
+   "verif_creneau_relais_23-10-03h26utc": "Rejoué après la pose du train 2 : build_servi = index-6_SYAMZ3.js (CONFORME). Sonde géométrique PURE (aucune écriture tentée, identique) sur le volet Übernahme de SIM5-VC : clientHeight=828, scrollHeight=1361, overflowRisk=533px — CHIFFRES IDENTIQUES au tour précédent, aucun changement. CONCLUSION : le correctif 0c0729ded n'est TOUJOURS PAS servi dans ce build — le risque géométrique reste entier. Geste de signature Rückgabe TOUJOURS PAS rejoué (ne pas risquer une perte silencieuse tant que le fix n'est pas confirmé servi). Preuve : evidence/chap11-journal/creneau-relais-2-sonde-abw02.json (réécrit, même format)."
+  },
+  {
+   "id": "ABW-FUHRPARK-03",
+   "instance": "S054-M01 et S054-M03 (parcours salarié MEIN FAHRZEUG)",
+   "assertion": "S054.P02 — un salarié dont le véhicule porte un protocole de prise en charge (Übernahme signée ou dépôt papier) doit pouvoir le retrouver depuis son propre parcours (Profil → MEIN FAHRZEUG)",
+   "soll": "Tranché par le coordinateur cloud SIM5 (Opus 5.5, 22.10 ~14h50, délégation de Wilfrid) : un conducteur voit son véhicule depuis MEIN FAHRZEUG dès qu'un acte de prise en charge existe à son nom, QUE CE SOIT une signature numérique OU un dépôt papier — le silence n'est pas la forme voulue pour le cas papier.",
+   "ist": "CONFIRMÉ PAR DEUX LIGNES DISTINCTES, DEUX CHEMINS INDÉPENDANTS (contre-vérification faite, §8 CONSIGNES-SIM5.md). (1) S1-ma, depuis le compte salarié lui-même (p-sim5-m01, écran MEIN FAHRZEUG, ancre fuhrpark-qr-selfservice-ma) : « Aktuell ist dir kein Fahrzeug zugeordnet » pour Alice Muster, alors que le train Fuhrpark rapporte une Übernahme SIGNÉE de SIM5-VA à son nom (100 km, 21.10.26) — preuve evidence/S054-p-sim5-m01/mein-fahrzeug.png et evidence/chap11-journal/S054-2026-10-22T08-32-32-324Z.json sur la branche sim5/kap-ma (ist/demandes-ma.json#S054-M01). (2) Ce train, depuis le compte Fuhrpark-Manager (p-rolle-fuhrpark), relecture directe des cartes véhicule sous /fzzuord et /fzprotokoll : SIM5-VA porte « NIEMAND ZUGEORDNET »/« FREI » (fahrzeug.mitarbeiterId=null), deux relectures indépendantes concordantes. CAUSE : MEIN FAHRZEUG (src/legacy/App.jsx:20415, `meins=fahrzeuge.find(f=>f.mitarbeiterId===me?.id)`) lit EXCLUSIVEMENT ce champ, jamais les `protokolle` signés ; signer une Übernahme numérique pose normalement ce champ (`src/modules/fuhrpark/repository.js#protokollAnlegen`, l.1256-1261, « miroir de l'attribution courante ») — confirmé fonctionnel sur SIM5-VC/Elena (carte « 👤 ELENA BEISPIEL », Historie de /fzzuord portant l'entrée ouverte posée par la signature). Pour SIM5-VA, ce champ est retombé à null SANS protocole Rückgabe correspondant : conséquence de la même famille de perte silencieuse qu'ABW-FUHRPARK-02 (le volet qui se ferme pendant la signature sans jamais appeler `protokollAnlegen`, ou un appel partiel). Deuxième instance du même écart, cas M03/SIM5-VB : le protocole est PAPIER (dépôt Postfach, délibéré, texte source) et `protokollAnlegen` n'est par construction JAMAIS appelé pour ce chemin — `mitarbeiterId` ne peut donc jamais être posé pour un conducteur papier, quel que soit l'état du protocole numérique ailleurs ; confirmé par S1-ma depuis p-sim5-m03 (même message « kein Fahrzeug zugeordnet ») ET par ce train (carte SIM5-VB « FREI »). Le SOLL ci-dessus tranche : ce silence n'est PAS la forme voulue, les deux cas sont donc le même écart.",
+   "impact": "Un salarié qui a pourtant un véhicule à charge (numérique ou papier) ne le retrouve nulle part depuis son propre écran : aucun accès à Rückgabe/Protokoll, Panne melden ni Fahrzeug anfragen contextualisés (les boutons de la branche « meins » de App.jsx:20502-20504 restent hors d'atteinte). Combiné à ABW-FUHRPARK-02 (perte silencieuse côté Fuhrpark), un conducteur peut perdre toute visibilité sur son véhicule des deux côtés à la fois.",
+   "bloquant": false,
+   "repro": "Numérique (M01/VA) : 1. Côté p-rolle-fuhrpark, signer une Übernahme numérique pour un salarié sur un véhicule (fzprotokoll). 2. Côté compte du MÊME salarié (p-sim5-m0X), aller sur Profil → section MEIN FAHRZEUG. 3. Si la section affiche « Aktuell ist dir kein Fahrzeug zugeordnet » malgré l'Übernahme signée côté Fuhrpark, l'écart est reproduit — comparer côté Fuhrpark (/fzzuord, la carte du véhicule) : si le chip « 👤 » porte « NIEMAND ZUGEORDNET » au lieu du nom du salarié, la cause (mitarbeiterId jamais posé ou retombé à null) est confirmée. Papier (M03/VB) : 1. Côté p-rolle-fuhrpark, déposer un protocole PAPIER (Papier-Protokoll hochladen) pour un véhicule au nom d'un salarié. 2. Côté compte du salarié, Profil → MEIN FAHRZEUG : affiche systématiquement « kein Fahrzeug zugeordnet », par construction, puisque ce chemin ne pose jamais mitarbeiterId.",
+   "preuves": [
+    "evidence/S054-p-sim5-m01/mein-fahrzeug.png (branche sim5/kap-ma)",
+    "evidence/chap11-journal/S054-2026-10-22T08-32-32-324Z.json (branche sim5/kap-ma)",
+    "evidence/chap11-journal/verif-m01-m03.json",
+    "evidence/verif-m01-m03/SIM5-VA.png, SIM5-VA-protokoll.png, SIM5-VB.png, SIM5-VB-protokoll.png, SIM5-VC.png, SIM5-VC-protokoll.png (comparaison VA/VB en échec, VC en réussite)"
+   ],
+   "note_coordination": "Écart posé sur décision du coordinateur cloud SIM5 (Opus 5.5, session_01CDZeM7WKAVjr3981bFWJjz, 22.10 ~14h50, §0 bis CONSIGNES-SIM5.md point 5) : contre-vérification faite entre S1-ma et ce train, SOLL tranché (le conducteur papier doit voir son véhicule). ABW-FUHRPARK-02 reste l'écart distinct de la perte de la Rückgabe en elle-même ; ABW-FUHRPARK-03 est celui de la visibilité salarié qui en découle (et, pour le cas papier, un trou indépendant).",
+   "statut_correction": "CORRIGÉ PARTIELLEMENT SUR BRANCHE (sim5/integration, commit aa0fa2b15) — L'ÉCART RESTE ENTIER : une ligne clé (App.jsx:20415, routée à O1) n'est PAS encore posée",
+   "note_relecture_integration_22-10-19h55": "Relu sur origin/sim5/integration (22.10 ~19h55, desk-only). O6 a ajouté meinFahrzeug()/meineFahrzeugProtokolle() (logic.js, 89 lignes, 16/16 vert) et fait accepter maId/maName au dépôt papier (repository.js, FuhrparkBereich.jsx) — la 2e instance (conducteur papier) est fermée côté O6. MAIS l'écran MEIN FAHRZEUG (App.jsx:20415) lit TOUJOURS le miroir brut : `const meins=(fp.fahrzeuge||[]).find(f=>f.mitarbeiterId===me?.id)||null;` — vérifié au caractère près sur origin/sim5/integration au moment de cette relecture, PAS encore remplacé par `meinFahrzeug(fp,{id:me?.id,name})?.fahrzeug||null`. O6 le dit lui-même dans son commit (ROUTAGE.jsonl) : « ROUTE A O1, et l'ecart RESTE ENTIER sans elle ». Donc, pour M01/instance numérique : l'écart reste ENTIER même une fois ce build servi, tant qu'O1 n'a pas posé cette ligne. NE PAS fermer, NE PAS mesurer comme corrigé à l'écran avant vérification directe de App.jsx:20415 sur le build servi.",
+   "verif_creneau_relais_22-10-20h07utc": "build_servi = index-Bm9QYjqY.js (CONFORME). Relecture directe de /fzzuord sous p-rolle-fuhrpark : SIM5-VA porte TOUJOURS « NIEMAND ZUGEORDNET » — l'écart M01/numérique reste ouvert sur ce build, cohérent avec la relecture de code (App.jsx:20415 pas encore posé par O1). A12 (2e instance, champ « Fahrer » au dépôt papier) testé à l'écran cette même connexion : le champ est TOUJOURS ABSENT du formulaire de dépôt papier (Fahrzeugpostfach, SIM5-VB) — voir note A12 ci-dessous. Preuve : evidence/chap11-journal/creneau-relais.json.",
+   "verif_creneau_relais_23-10-03h26utc": "Rejoué après la pose du train 2 : build_servi = index-6_SYAMZ3.js (CONFORME). Relecture directe de /fzzuord sous p-rolle-fuhrpark : SIM5-VA porte TOUJOURS « NIEMAND ZUGEORDNET » — l'écart M01/numérique reste ouvert sur ce build. A12 retesté à l'écran cette même connexion (nouveau formulaire sur SIM5-VB/AB-VT 2608) : le champ « Fahrer » est TOUJOURS ABSENT. Rien n'a changé pour cet écart entre les deux builds (ouvert avant ET après le train 2) — cohérent avec le fait que la ligne App.jsx:20415 reste du ressort d'O1, pas encore postée. Preuve : evidence/chap11-journal/creneau-relais.json (réécrit, même format)."
+  }
+ ],
+ "a12_fahrer_depot_papier": {
+  "mesure_le": "2026-10-22T20:06:36.120Z",
+  "mandat": "A12 — champ « Fahrer » au dépôt d'un Übergabeprotokoll papier, pour un conducteur qui n'est PAS le conducteur courant (ECRANS-MANQUANTS.md#A12 ; préneur O1 selon la répartition 21h45/table, FuhrparkBereich.jsx/FahrzeugPostfach selon le détail — à vérifier au prochain tour qui a réellement posé le geste).",
+  "resultat": "ABSENT. Formulaire de dépôt papier ouvert sur SIM5-VB (déjà conducteur Cem Muster/M03) via le bouton du Fahrzeugpostfach : le formulaire montre le type de document (Übergabeprotokoll unterschrieben), un sélecteur de type, et l'upload — AUCUN label « Fahrer » trouvé (labelLoc, 0 résultat). A12 n'est donc pas encore construit sur le build servi (index-Bm9QYjqY.js).",
+  "preuve": "evidence/chap11-journal/creneau-relais.json (texte du formulaire capturé proprement, sans nom). Les deux captures d'écran prévues (00-carte-vb.png, 01-formulaire-depot.png) ont été SUPPRIMÉES avant tout commit : la capture fullPage du formulaire modal a saisi en arrière-plan la liste « Fahrzeug-Anfragen der Mitarbeiter » et le tableau Übergabe/Rückgabe, tous deux portant des noms réels hors des cinq employés du jeu (ex. Burak Şahin, Jonas Weber, Emre Kaya, Lukas Brandt) — violation de la règle de filtrage avant capture (CONSIGNES-SIM5.md §7), repérée et corrigée avant tout push. Le script chap11-creneau-relais.mjs doit être revu pour ne capturer QUE l'élément du formulaire (.screenshot() sur le locator, jamais fullPage) avant toute réutilisation.",
+  "ferme_quand": "une relecture ultérieure trouve le champ « Fahrer » dans ce même formulaire et peut déposer un protocole papier pour un conducteur distinct du conducteur courant, avec relecture après rechargement confirmant la persistance du nom.",
+  "verif_creneau_relais_23-10-03h26utc": "Retesté après la pose du train 2 (build_servi = index-6_SYAMZ3.js, CONFORME), même méthode, véhicule AB-VT 2608 cette fois. Formulaire de dépôt papier ouvert normalement (ART, Dokument hochladen, Postfach herunterladen) — AUCUN champ « Fahrer » trouvé (labelLoc, 0 résultat). A12 toujours pas construit sur ce build. Capture élément-scopée (jamais fullPage, correction de l'incident précédent appliquée) : evidence/creneau-relais-A12/01-formulaire-depot.png, vérifiée propre avant commit (aucun nom hors des cinq employés du jeu). Preuve texte : evidence/chap11-journal/creneau-relais.json."
+ },
+ "compteurs": { "instances": 18, "PASS": 8, "FAILED": 1, "BLOCKED_ENV": 0, "NOT_RUN": 9, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0 },
+ "note_congestion_22-10": "REPRISE 22.10 après-midi (~13h-15h30) : le staging est d'abord resté bloqué sur « JOSAN COCKPIT WIRD GELADEN » pendant plus de 4 minutes sur PLUSIEURS tentatives indépendantes de balayage (après connexion réussie, auth 200, aucun bandeau), cohérent avec la congestion documentée par la coordination (COORDINATION.md, 11h-12h : staging saturé par plusieurs agents simultanés). Le staging a fini par répondre normalement (~15h28) : voir balayage_profil_fuhrpark ci-dessous.",
+ "balayage_profil_fuhrpark": {
+  "mesure_le": "2026-10-22T13:28:04.185Z",
+  "outil": "scripts/sim5/chap11-balayage-profil.mjs (lecture seule)",
+  "methode": "Tous les [data-view] trouvés dans le menu rendu pour p-rolle-fuhrpark (26 entrées), navigués un par un, jugés OK (contenu affiché, pas de « Wird geladen » après 20s) ou BLANC (vide ou bloqué).",
+  "resume": "25/26 écrans OK. 1 BLANC : /todos (Meine Aufgaben) reste sur « Wird geladen… » plus de 20s — module « todo », hors du périmètre Fuhrpark (PERIMETRES-SIM5.md attribue src/modules/todo à O7). Les écrans avant et après /todos dans le balayage ont chargé normalement en ~2s chacun : le symptôme semble propre à cet écran, pas une congestion générale résiduelle, mais n'a été observé qu'une fois (pas de contre-épreuve cette passe).",
+  "preuve": "evidence/chap11-journal/balayage-profil-fuhrpark.json",
+  "ferme_quand": "une ligne qui a /todos dans son périmètre (ou une relecture Fuhrpark ultérieure) reproduit ou infirme le blocage."
+ }
+}

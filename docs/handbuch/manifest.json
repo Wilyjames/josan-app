@@ -1,0 +1,56 @@
+[
+ {
+  "role": "ma",
+  "gruppe": "MITARBEITER",
+  "id": "plan",
+  "label": "plan",
+  "bild": "ma__plan__de.webp",
+  "voll": "ma__plan__voll__de.webp",
+  "hoehe": 2393
+ },
+ {
+  "role": "ma",
+  "gruppe": "MITARBEITER",
+  "id": "stunden",
+  "label": "stunden",
+  "bild": "ma__stunden__de.webp",
+  "voll": "ma__stunden__voll__de.webp",
+  "hoehe": 1194
+ },
+ {
+  "role": "ma",
+  "gruppe": "MITARBEITER",
+  "id": "chat",
+  "label": "chat",
+  "bild": "ma__chat__de.webp",
+  "voll": "ma__chat__voll__de.webp",
+  "hoehe": 1249
+ },
+ {
+  "role": "ma",
+  "gruppe": "MITARBEITER",
+  "id": "material",
+  "label": "material",
+  "bild": "ma__material__de.webp",
+  "voll": "ma__material__voll__de.webp",
+  "hoehe": 1446
+ },
+ {
+  "role": "ma",
+  "gruppe": "MITARBEITER",
+  "id": "antr",
+  "label": "antr",
+  "bild": "ma__antr__de.webp",
+  "voll": null,
+  "hoehe": 1053
+ },
+ {
+  "role": "ma",
+  "gruppe": "MITARBEITER",
+  "id": "profil",
+  "label": "profil",
+  "bild": "ma__profil__de.webp",
+  "voll": "ma__profil__voll__de.webp",
+  "hoehe": 3324
+ }
+]

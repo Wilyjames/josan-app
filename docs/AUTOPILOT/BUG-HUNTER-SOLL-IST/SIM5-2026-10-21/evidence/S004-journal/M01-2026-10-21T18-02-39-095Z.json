@@ -1,0 +1,42 @@
+{
+  "konto": "p-sim5-m01",
+  "email": "p-sim5-m01@josan-test.invalid",
+  "connexion": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "formular": false,
+    "versuche": 31
+  },
+  "texte_maison": "GUTEN ABEND Alice Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 AM Heute Plan Stunden Chat Material Anträge Profil DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen 🪞 Zwilling nicht gemessen 🔭 Vorschau 0 💬 Assistent 0 📚 Erfahrung nicht gemessen 🧭 Kompass 0 ⛓️ Ket",
+  "onglets": {
+    "heute": {
+      "pfad": "/ma/heute",
+      "vide": false
+    },
+    "plan": {
+      "pfad": "/ma/plan",
+      "vide": false
+    },
+    "stunden": {
+      "pfad": "/ma/stunden",
+      "vide": false
+    },
+    "chat": {
+      "pfad": "/ma/chat",
+      "vide": false
+    },
+    "material": {
+      "pfad": "/ma/material",
+      "vide": false
+    },
+    "antr": {
+      "pfad": "/ma/antr",
+      "vide": false
+    },
+    "profil": {
+      "pfad": "/ma/profil",
+      "vide": false
+    }
+  }
+}

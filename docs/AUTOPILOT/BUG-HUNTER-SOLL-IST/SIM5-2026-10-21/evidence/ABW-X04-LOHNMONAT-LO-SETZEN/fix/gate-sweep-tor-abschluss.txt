@@ -1,0 +1,21 @@
+=== abschlussRepository.istGeschlossen  src/modules/abschluss/repository.js:395  [abschluss]  nur Lesen
+  GOOD ACTOR          ohne         Nur Lesen: dieses Tor schreibt nichts in den Speicher
+  WRONG ACTOR         ohne         Nur Lesen: dieses Tor schreibt nichts in den Speicher
+  LIVE RIGHT REMOVED  ohne         Nur Lesen: dieses Tor schreibt nichts in den Speicher
+  CLOSED MONTH        ohne         Nur Lesen: dieses Tor schreibt nichts in den Speicher
+  MISSING REASON      ohne         Nur Lesen: dieses Tor schreibt nichts in den Speicher
+  STALE VERSION/CAS   ohne         Nur Lesen: dieses Tor schreibt nichts in den Speicher
+  DOUBLE CLICK        ohne         Nur Lesen: dieses Tor schreibt nichts in den Speicher
+  IDEMPOTENCE         ohne         Nur Lesen: dieses Tor schreibt nichts in den Speicher
+  AUDIT               ohne         Nur Lesen: dieses Tor schreibt nichts in den Speicher
+  NOTIFICATION        ohne         Nur Lesen: dieses Tor schreibt nichts in den Speicher
+  RÜCKWEG             ohne         Nur Lesen: dieses Tor schreibt nichts in den Speicher
+--- Korpus (was das Kehren sieht) ---
+  395 |   async istGeschlossen(monat) {
+  396 |     const a = await kv.fuerMonat(monat);
+  397 |     return !!(a && a.status === "geschlossen");
+  398 |   },
+  184 |   async fuerMonat(monat) {
+  185 |     const S = await sGet(ABSCHLUSS_KEY, {});
+  186 |     return (S || {})[monat] || null;
+  187 |   },

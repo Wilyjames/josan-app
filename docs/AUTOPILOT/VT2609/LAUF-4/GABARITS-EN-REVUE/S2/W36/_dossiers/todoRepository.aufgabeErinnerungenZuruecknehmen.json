@@ -1,0 +1,153 @@
+{
+ "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "aufgabeId": 7,
+  "grund": 7,
+  "akteur": 7,
+  "drole": 7,
+  "schreibRechte": 7,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+  "teamleiter: Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "mitarbeiter: Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+  "gf: Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+  "teamleiter: Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
+   "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
+   "akteur": "Marco Lenz",
+   "drole": "teamleiter",
+   "schreibRechte": null,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:aufgabenerinnerung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : le retrait motivé d'un rappel d'Aufgabe : l'entrée du registre state:aufgabenerinnerung est supprimée, la cloche aufgabe:{id}:erinnerung est retirée, la ligne aufgabe_erinnerung_zurueckgenommen est écrite (todoRepository.aufgabeErinnerungenZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "aufgabeId",
+    "grund",
+    "akteur",
+    "drole",
+    "schreibRechte",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "aufgabeId",
+    "grund",
+    "akteur",
+    "drole",
+    "schreibRechte",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-grund|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "aufgabeId",
+    "grund",
+    "akteur",
+    "drole",
+    "schreibRechte",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "aufgabeId",
+    "grund",
+    "akteur",
+    "drole",
+    "schreibRechte",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "aufgabeId",
+    "grund",
+    "akteur",
+    "drole",
+    "schreibRechte",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "aufgabeId",
+    "grund",
+    "akteur",
+    "drole",
+    "schreibRechte",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-r2|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "aufgabeId",
+    "grund",
+    "akteur",
+    "drole",
+    "schreibRechte"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

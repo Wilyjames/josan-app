@@ -1,0 +1,60 @@
+{
+  "nr": "S06",
+  "titre": "Der Leistungsnachweis, den der Kunde zurueckschickt — correction",
+  "korrektor": "Opus, 05.09.2026",
+  "repariert": [
+    {
+      "was": "L escalade d un LN refuse n existait pas : le refus ne produisait qu une cloche au deposant, plus — a partir du 2e refus SEULEMENT (LN_ESKALATION_SCHWELLE) — une cloche dispo:teamleiter. Rien pour einsatzleiter, rien pour projektmanager, aucune entree de Koordination. Nouvelle porte lnAblehnungEskalieren() : deux cloches ciblees (einsatzleiter, projektmanager) qui disent LE FAIT (chantier, date, motif du client) + UNE entree de Koordination ouverte chez l einsatzleiter, quelle=auto_vorschlag (une PROPOSITION, jamais une decision : l app n ouvre aucun Nachtrag et ne corrige aucune heure). Id deterministe ln-abgelehnt:<key> — re-refuser ou revenir apres F5 ne seme pas de deuxieme entree, et le statut n etant pas renvoye une entree deja close ne se rouvre pas. Tout best-effort : une Koordination en panne n empeche pas le refus d etre ecrit. Branchee dans les DEUX portes : lnManagementRepository.ablehnen et l ecran LNView (lnAblehnungZaehlen).",
+      "wo": "src/modules/ln/managementRepository.js (lnAblehnungEskalieren + LN_ABLEHNUNG_EMPFAENGER, appel dans ablehnen), src/modules/ln/index.js (export), src/legacy/App.jsx (lnAblehnungZaehlen)",
+      "beweis": "src/modules/ln/__tests__/agenten-szenario-S06-ln-zurueckgeschickt.test.js — 11 tests verts : deux cloches des le PREMIER refus ; contenu = chantier + date + motif du client ; une entree Koordination offen/einsatzleiter/auto_vorschlag/refId=cle LN ; re-refus = toujours UNE entree ; entree close non rouverte ; Koordination en panne -> refus quand meme ecrit et cloches parties ; ablehnen() escalade avec eskalation=false (seuil non atteint)."
+    },
+    {
+      "was": "SECOND CHEMIN MUET du meme ecran (meme famille que le n27 et que « sortir de geprueft ») : le <select> de statut de LNView passait un LN a « abgelehnt » SANS aucun dialogue et ecrivait un motif INVENTE en dur — rec.motiv=\"unleserlich / unvollstaendig\" — puis expediait cette accusation fabriquee dans la cloche du Sakra et dans le Verlauf. S06 exige l inverse exact : « Tobias met le LN en abgelehnt AVEC LE MOTIF DU CLIENT » et le Verlauf doit porter « le motif du client ». Le <select> route desormais vers ablehnen(), la porte qui EXIGE le motif (frage + eingabe pflicht) ; les trois branches abgelehnt de setStatus et le motif invente sont partis avec le chemin muet.",
+      "wo": "src/legacy/App.jsx — LNView.setStatus",
+      "beweis": "src/modules/ln/__tests__/n211-le-refus-ne-se-comptait-pas.test.js (banc voisin, RENFORCE et non desarme) : « le <select> ne decide plus un refus : il passe par la porte qui parle » — il route vers ablehnen(r) ET n ecrit plus ni rec.motiv= ni rec.anzahlAblehnungen=. L invariant du n211 (un refus se compte) tient sur la porte unique."
+    },
+    {
+      "was": "Le dialogue de refus ne disait pas QUEL Nachweis : frage() affichait `${r.baustelle}` et `${r.datum}`, deux champs qui n existent sur AUCUNE ligne de cet ecran (les rows portent title et dd). La question posee avant de refuser montrait donc « — », sans chantier ni date, a un homme qui a douze lignes sous les yeux : refuser le mauvais LN etait a un clic. Corrige en r.title / dateLabel(r.dd), plus le Sakra concerne en details. Durcissement au passage : if(!a||!a.ok) au lieu de if(!a.ok).",
+      "wo": "src/legacy/App.jsx — LNView.ablehnen (dialogue frage)",
+      "beweis": "Lecture directe : la construction des rows (rows.push({bi,d,title,dd,team,sak,D,rec})) ne pose ni `baustelle` ni `datum` ; les deux autres dialogues du meme ecran (akzeptanzZurueck) utilisaient deja `${r.title}` + dateLabel(r.dd). npx eslint propre, 1200 tests verts sur ln+koordination+projekte."
+    }
+  ],
+  "offen": [
+    "S04 EST LE VERROU STRUCTUREL DE S06, ET IL N EST PAS DANS MES ROUGES. Le mesureur de S04 a lu a l ecran que Durchfuehrung / Praesenz-Kontrolle n a AUCUN selecteur de semaine dans son DOM (dump integral, deux fois) : l ecran est cadre sur la semaine calendaire reelle. Les Kasten BS-KETTE-NORD vivent en KW37 (07-13.09), une semaine a venir — aucune Ist-Zeit ne peut donc etre saisie aujourd hui, et la cellule S06 « LN KW37|Gleis 4 : 4 etats, total 45,67 h » restera non lue tant que ce selecteur n existe pas. Je ne l ai pas construit : c est le rouge de S04, un autre correcteur peut y etre. A attribuer explicitement.",
+    "RE-EXPORT / DOUBLE PDF AU POSTFACH — NON MESURE, A REJOUER. Le mesureur n a pas joue l export (« export non joue »), je n ai donc rien repare : un verdict se rend sur ce que l ecran montre. Ce qu il faudra regarder precisement au prochain passage (BaustellenPostfach.jsx, addLn) : la porte ecrit UN rec par Zeitraum (cle `${weekTag}|${bi}|${tage[0]}`), donc un second depot ECRASE le premier — un seul LN, pas deux ; mais chaque depot alloue un fileId NEUF (uid + saveFile) et l ancien blob reste au magasin de fichiers. La signature d echec du scenario (« deux PDF identiques au Postfach ») se joue donc au niveau de la LISTE DES FICHIERS du Postfach, pas du rec LN. A mesurer a l ecran avant toute correction.",
+    "REGLE D ARGENT — JE NE TRANCHE PAS. S06 chiffre le Nachtrag a 0,67 h x 62,00 EUR/h de vente = 41,54 EUR sur AU-2026-0912 (le produit est juste : 0,67 x 62 = 41,54). Mais la base d exploitation a ete RESET le 04.09 : le catalogue de prix par Kunde (state:kundenkataloge, prix par code) ne porte aucun taux de vente de 62,00 EUR/h pour AU-2026-0912, et le Register des Baustellen n a pas cette A-Nummer (lu a l ecran par le mesureur : « PROJEKTE & NACHTRAEGE (0) », « A-Nummer absente du Register »). Le circuit Nachtrag lui-meme est COMPLET et n avait aucun defaut (nachtragErfassen -> erfasst -> pruefung -> eingereicht -> genehmigt/abgelehnt -> abgerechnet, garde istGf, cloches chefin+statistiker a l engagement, projektmanager+lnb au genehmigt). Ce qui manque est le SOL tarifaire, pas la porte. A Wilfrid : faut-il semer un prix de vente P-KETTE a 62,00 EUR/h pour rejouer S06, ou le scenario doit-il s aligner sur le catalogue reel ?"
+  ],
+  "faux_rouges": [
+    "Rouge #4 « 1 Nachtrag 0,67h/41,54EUR sur AU-2026-0912 — 0 Nachtrag, verifie vide » : ce n est PAS une porte manquante. Le circuit Nachtrag existe entier (src/modules/projekte/repository.js + nachtrag.js) avec ses statuts, sa garde GF, ses cloches. L ecran etait vide parce que l acte n a pas ete joue et parce que le projet AU-2026-0912 n existe pas dans la base resettee. Aucune correction faite dans projekte/ — s y toucher aurait ete corriger un ecran sur une lecture du code.",
+    "Rouge #7 « Lohn-Monat Marek 9,67h payees malgre LN abgelehnt » et rouge #8 « Abschluss LN vollstaendig 0->1->0 » : non lues, et la structure les sert deja. Observation de code (PAS un verdict, l ecran n a pas ete lu) : dans LohnBereich.jsx, lnState n alimente QUE abschlussPruefung (le point « LN vollstaendig » du Monatsabschluss) et jamais berechneLohnMonat. Le refus d un LN ne peut donc pas geler le salaire — c est exactement la doctrine de S06 (« on paie l homme, on discute avec le client ») et la signature d echec « le Lohn de Marek gele parce que le LN est refuse ». Rien a reparer ; a LIRE a l ecran au prochain passage."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/ln/managementRepository.js",
+    "C:/Users/wilfr/josan-app/src/modules/ln/index.js",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/ln/__tests__/agenten-szenario-S06-ln-zurueckgeschickt.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/ln/__tests__/n211-le-refus-ne-se-comptait-pas.test.js"
+  ],
+  "tests_verts": true,
+  "tests_kommando": "npx vitest run src/modules/ln src/modules/koordination src/modules/projekte src/__tests__/n158-kein-akt-ohne-spur.test.js --no-file-parallelism -> 76 fichiers, 1200 tests, 0 rouge ; npx eslint sur les 5 fichiers -> propre.",
+  "i18n_manquant": [
+    {
+      "de": "LN abgelehnt",
+      "fr": "LN refuse",
+      "en": "Performance record rejected",
+      "tr": "LN reddedildi",
+      "pl": "LN odrzucony",
+      "ro": "LN respins"
+    },
+    {
+      "de": "Ohne Grund",
+      "fr": "Sans motif",
+      "en": "No reason given",
+      "tr": "Gerekcesiz",
+      "pl": "Bez powodu",
+      "ro": "Fara motiv"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Les deux fragments i18n ci-dessus sont ecrits en allemand dans lnAblehnungEskalieren : c est la convention DEJA en place dans ce module — motivIntern et « LN Nx abgelehnt — Eskalation » partent en allemand parce que leurs lecteurs sont le bureau (einsatzleiter, projektmanager, Koordination), tandis que ttFor(L,...) sert le Sakra dans SA langue (doctrine S-083 citee dans le fichier : « traduire, c est traduire POUR QUELQU UN »). Je les declare quand meme pour que le proprietaire de l i18n tranche, sans y toucher moi-meme. Aucun style ajoute. Aucune migration, aucun git, aucun deploiement, .env jamais lu. App.jsx : trois Edit courts et cibles, chacun relu juste avant (le fichier a effectivement bouge sous moi pendant l edition — une passe a ete rejouee apres relecture) ; aucun nom redeclare. Le banc voisin n211 a ete RENFORCE, pas desarme : il exigeait que les DEUX chemins de refus comptent ; il n y a plus qu un chemin, ce qui est plus fort, et le banc le verifie maintenant dans les deux sens (ablehnen compte / le select ne decide plus rien et n invente plus de motif)."
+}

@@ -1,0 +1,30 @@
+{
+  "familie": "tor-lnManagementRepository-entkoppeln",
+  "schirm": "ln",
+  "braucht": [
+    "baustelle",
+    "rec",
+    "grund"
+  ],
+  "toren": [
+    "lnManagementRepository.entkoppeln"
+  ],
+  "schritte": [
+    {
+      "klick": "button:has-text(\"Nach Tag\")",
+      "nav": true
+    },
+    {
+      "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) button.linkbtn:has-text(\"entkoppeln\")",
+      "nav": true
+    },
+    {
+      "fuelle": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) .ln-panel input.inp",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) .ln-panel button.btn-mini:has-text(\"Entkoppeln\")"
+    }
+  ],
+  "anmerkung": "Même carte/scope. Bouton « ⛓ Baustelle entfallen — entkoppeln » (:610-612, visible seulement si lnStatus akzeptiert ET rec.st===\"geprueft\") ouvre .ln-panel (entkZiel, :638-653) : input.inp Grund (Pflicht, pas de textarea) → bouton « Entkoppeln » (:645-651, disabled tant que vide) → mgmt.entkoppeln({...}). Mêmes 3 gestes #kontrolle tous dans la semaine 23.11-29.11.26 (vérifié), même absence de champ-semaine lisible que neuZuordnen. Catalogue vérifié sans doublon. ———— SOURCE NOMMÉE LE 15.10.2026 (attente « 13 gabarits SANS-SOURCE » routée par la coordination ; relue à la source, pas recopiée) : src/modules/ln/components/LnManagementView.jsx — ET C'EST LE FICHIER QUI MANQUAIT : mon anmerkung portait des renvois NUS (« :610-612 », « :638-653 », « :645-651 »), or un numéro de ligne sans fichier n'appartient à aucun arbre — la faute même que j'ai écrite dans l'en-tête de _outils/demande-fausse.mjs. Relus sur cette tête : onglet « Nach Tag » (:1116) ; bouton « ⛓ Baustelle entfallen — entkoppeln » (:608-612, visible seulement si lnStatus akzeptiert ET rec.st===\"geprueft\") ; panneau <div className=\"ln-panel\"> titré de même (:639-640) avec son input.inp Grund (Pflicht) ; envoi → await mgmt.entkoppeln(e, entkGrund, drole || null, …) (:647)."
+}

@@ -1,0 +1,100 @@
+{
+  "joue_le": "2026-09-11T01:18:18.165Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m02",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|1 · M02 : Sicherheitsunterweisung (UP) du 29.09. : BLOCKED — l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#krank-arbeit-29 · Krank + Arbeit (M02) observation le 29.09 : BLOCKED — aucune ligne Krankmeldung ne couvre ce jour dans les Anträge ; "
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#krank-arbeit-30 · Krank + Arbeit (M02) observation le 30.09 (date reelle de la Krankmeld : BLOCKED — la carte de la Schicht de ce jour n'apparaît pas"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-29|mitarbeiter|1": {
+          "statut": "BLOCKED",
+          "lu": {
+            "boutons": [
+              "⛽ Yakıt",
+              "⭐ İş kayıtları",
+              "🏖 İzin",
+              "🤒 Hastalık bildirimi",
+              "💬 Görüşme",
+              "📝 Diğer talep",
+              "🔄 Vardiya değişimi Ayrı bölüm",
+              "💶 Avans Ayrı bölüm",
+              "📍 Giriş bildirimi Sahadayım"
+            ]
+          },
+          "grund": "l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        },
+        "geste:2026-09-29|mitarbeiter|18#krank-arbeit-29": {
+          "statut": "BLOCKED",
+          "lu": {
+            "antrage": {
+              "lignes": [
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-05→2026-10-05 ONAYLANDI",
+                "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI",
+                "💬 Çalışan görüşmesi Gespräch über Einsatzgebiet, gern Di/Mi (VT2609 geste libre) GÖNDERİLDİ",
+                "🏖 İzin / devamsızlık Fortbildung · 2026-11-23→2026-11-23 GÖNDERİLDİ",
+                "🏖 İzin / devamsızlık Urlaub · 2026-11-16→2026-11-16 GÖNDERİLDİ"
+              ]
+            },
+            "carte": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B05 Darmstadt",
+              "horaire_lu": "06:00-16:00",
+              "bst_pill": "✓ onaylandı",
+              "psa_acc_present": true,
+              "psa_ouvert": false,
+              "psa_checked": null,
+              "boutons_problem": [
+                "⚠ Bu şantiyede sorun bildir",
+                "✋ Gelemiyorum — operasyona haber ver"
+              ]
+            }
+          },
+          "grund": "aucune ligne Krankmeldung ne couvre ce jour dans les Anträge ; "
+        },
+        "geste:2026-09-29|mitarbeiter|18#krank-arbeit-30": {
+          "statut": "BLOCKED",
+          "lu": {
+            "antrage": {
+              "lignes": [
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-05→2026-10-05 ONAYLANDI",
+                "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI",
+                "💬 Çalışan görüşmesi Gespräch über Einsatzgebiet, gern Di/Mi (VT2609 geste libre) GÖNDERİLDİ",
+                "🏖 İzin / devamsızlık Fortbildung · 2026-11-23→2026-11-23 GÖNDERİLDİ",
+                "🏖 İzin / devamsızlık Urlaub · 2026-11-16→2026-11-16 GÖNDERİLDİ"
+              ]
+            },
+            "krankLigne": "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI",
+            "carte": {
+              "gefunden": false,
+              "cartes_vues": []
+            }
+          },
+          "grund": "la carte de la Schicht de ce jour n'apparaît pas"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

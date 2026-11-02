@@ -1,0 +1,58 @@
+{
+  "anschlaegeRepository.erstellen": {
+    "etat": "ecrit"
+  },
+  "anschlaegeRepository.aendern": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de l'Aushang rendu par erstellen> » — valeur de remplacement (règle 4). Confirmé indépendamment par le drehbuch lui-même : la scène v3 « pm-aushang-suivi » porte banc.spielbar=false ET ecran.spielbar=false avec le motif exact « reference a un objet existant (id) non disponible depuis le contexte seul »."
+  },
+  "anschlaegeRepository.loeschen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de l'Aushang rendu par erstellen> » — valeur de remplacement. Même obstacle qu'aendern."
+  },
+  "anschlaegeRepository.lesungZuruecknehmen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de l'Aushang rendu par erstellen> » — valeur de remplacement."
+  },
+  "anschlaegeRepository.alsGelesen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de l'Aushang rendu par erstellen> » — valeur de remplacement."
+  },
+  "anschlaegeRepository.migriereVomLegacy": {
+    "etat": "non",
+    "cause": "v",
+    "note": "schirmHints du dossier : « Démarrage de l'app (legacy/App.jsx:1573), sans écran ». Migration ponctuelle au chargement, jamais un geste UI — eingabe vide ({}) dans tous les exemples."
+  },
+  "unterkunftEntscheidungRepository.kandidatHinzufuegen": {
+    "etat": "ecrit"
+  },
+  "unterkunftEntscheidungRepository.kandidatEntfernen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id du candidat posé par kandidatHinzufuegen> » — valeur de remplacement. src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:408-416 (kandidatEntfernen(d)) appelle la porte avec d.manuell.id — un id réel résolu par l'écran via la fiche `d` (scopée par mitarbeiterName/baustelle), mais CETTE porte ne porte ni mitarbeiterName ni baustelle dans son eingabe, seulement l'id fusionné : rien pour retrouver la bonne fiche."
+  },
+  "unterkunftEntscheidungRepository.entscheidungFesthalten": {
+    "etat": "non",
+    "cause": "i",
+    "note": "CORRECTION (13.10, après signalement croisé vérifié indépendamment contre le drehbuch — voir scripts/v10/lauf4/kontrollen.mjs:1240) : un gabarit ÉCRIT pour cette porte avait été poussé puis RETIRÉ. Le danger n'est pas un simple mauvais réglage mais un FAUX VERT : la porte écrit von/bis DEPUIS LA FICHE (d.tageInFolge.von/bis, UnterkunftEntscheidung.jsx:368, calculé depuis `faelle` — l'état de l'app, AUCUN champ de formulaire ne le pose, contrairement à kandidatHinzufuegen qui a sa propre DatumFeld). La fiche se trouve UNIQUEMENT par mitarbeiterName+baustelle (aucune ancre par date). Le dossier de cette porte porte une variante « monat-zu » (scripts/v10/lauf4/kontrollen.mjs:1240, clef \"monat\") qui attend un REFUS (\"Monat {m} ist geschlossen\") avec les MÊMES mitarbeiterName/baustelle (\"Lukas Brandt\"/\"VT2609-B07 Kaiserslautern\") que la variante passage, mais un von/bis DIFFÉRENT (2026-11-30/2026-12-05 contre 2026-12-01/2026-12-09) — exprès choisi pour tomber dans un mois clos. Si la fiche réelle à l'écran porte encore les dates de la variante passage (décision déjà vivante pour ce même homme et cette même Baustelle), un gabarit qui clique la carte par nom+Baustelle SEULEMENT soumettrait les dates DE LA FICHE, pas celles du geste « monat-zu » — la porte répondrait alors « ok » au lieu du refus attendu. Un refus manqué ne se voit NULLE PART (ni rouge, ni compte) : c'est la catégorie de défaut la plus dangereuse. Sans moyen de régler von/bis par un pas d'écran (aucun champ ne les porte pour cette fiche), impossible d'écrire ce gabarit sans risquer ce faux vert — cause (i)."
+  },
+  "unterkunftEntscheidungRepository.entscheidungZuruecknehmen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de la décision tenue par entscheidungFesthalten> » — valeur de remplacement. UnterkunftEntscheidung.jsx:446 (entscheidungZuruecknehmen) appelle avec eintrag.id, résolu par l'écran via festgehaltenFuer(d) (mitarbeiterName/baustelle/von) — mêmes champs absents de cette porte."
+  },
+  "unterkunftEntscheidungRepository.rueckblickSetzen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de la Entscheidung wahl unterkunft au schritt beendet> » — valeur de remplacement. UnterkunftEntscheidung.jsx:434 (rueckblickSetzen) appelle avec eintrag.id, même obstacle."
+  },
+  "unterkunftEntscheidungRepository.schrittSetzen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de la Entscheidung wahl unterkunft au schritt gewaehlt> » — valeur de remplacement. UnterkunftEntscheidung.jsx:422 (schritt, appelé schrittSetzen) appelle avec eintrag.id, même obstacle."
+  }
+}

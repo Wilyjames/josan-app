@@ -1,0 +1,17 @@
+=== LE MODULE ENTIER ===
+ Test Files  93 passed (93)
+      Tests  1193 passed (1193)
+
+=== LES 37 BANCS HORS MODULE QUI NOMMENT LE VERTRAG ===
+ Test Files  37 passed (37)
+      Tests  705 passed (705)
+
+=== GATE SWEEP (--tor unterkunftVertragRepository.aendern) ===
+  GOOD ACTOR          gruen  1470  wache: torWache("unterkunft"),
+  CLOSED MONTH        gruen  1378  if (fehler) throw new Error(fehler); for (const m of vertragPatchMonate({ alt: v, neu: nv,
+  MISSING REASON      ohne         Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar
+  STALE VERSION/CAS   gruen  1379  await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
+  DOUBLE CLICK        gruen  1378  if (fehler) throw new Error(fehler); for (const m of vertragPatchMonate({ alt: v, neu: nv,
+  IDEMPOTENCE         gruen  1374  const v = alt.find((x) => x.id === id);
+  AUDIT               gruen  1380  await logEreignis({ domaene: "unterkunft", aktion: "vertrag_geaendert", akteur, ref: id,
+  -> CLOSED MONTH est NEUF a la l.1378 (la porte n'en avait aucun) ; l'acte cite reste en tete.

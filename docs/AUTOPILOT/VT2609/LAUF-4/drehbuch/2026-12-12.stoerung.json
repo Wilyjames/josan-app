@@ -1,0 +1,547 @@
+{
+ "tag": "2026-12-12",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S17 (fait imposé, horaire corrigé par le coordinateur) : la panne de KA-VT 2603 est déclarée à 11:30, après la Fahrgemeinschaft B08 de 10:00 ; elle est estimée à 180 € et remontée à la Leitung. Elle se clôt le 14.12 à 04:45 (fichier du 14.12). Argent : aucun le 12.12. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-12-12|mitarbeiter|panne-melden|KA-VT2603-M11#stoerung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:30",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m11"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "fuhrpark",
+   "tor": "fuhrparkRepository.panneMelden",
+   "torOrt": "src/modules/fuhrpark/repository.js:1497",
+   "eingabe": {
+    "fahrzeug": "KA-VT 2603 Pritsche Karlsruhe",
+    "beschreibung": "Bremspedal weich, Bremsen schleifen hinten"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Ereignis KA-VT 2603",
+      "wert": "panne · gemeldet · 12.12.2026 · Sarah Collins"
+     },
+     {
+      "was": "Cloches dispo:fuhrpark",
+      "wert": "Panne gemeldet"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzereignis",
+     "anker": "fuhrpark-ereignis-anlegen",
+     "wert": "KA-VT 2603 · gemeldet"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzereignis",
+     "anker": "fuhrpark-ereignis-anlegen",
+     "wert": "KA-VT 2603"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|fuhrpark|fuhrpark-panne-melden-ma",
+    "tor:fuhrparkRepository.panneMelden",
+    "ansicht:fzereignis"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3"
+   ],
+   "liens": [
+    "fuhrpark › notifications",
+    "fuhrpark › fahrgemeinschaft",
+    "fuhrpark › statistik"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "M11 signale la panne des freins de la Pritsche, au retour de la Pritsche rendue le 10.12",
+   "rezept": {
+    "familie": "panne-melden",
+    "schirm": "fzereignis",
+    "schritte": [
+     {
+      "klick": "fuhrpark-panne-melden-ma"
+     }
+    ],
+    "quelle": "fiche BE|fuhrpark|fuhrpark-panne-melden-ma de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme ; aucune fiche sous le profil mitarbeiter, celle du profil fuhrpark est prise",
+    "ankerVorschlag": [
+     "fuhrpark-panne-melden-ma"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fuhrpark|glocke-lesen|panne-KA-VT2603#stoerung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:35",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloches dispo:fuhrpark",
+      "wert": "Panne gemeldet · KA-VT 2603 · Bremspedal weich (une seule attendue ; le code en émet deux, panne:<id> et fz-panne:<id>)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzereignis",
+     "anker": "schale-glocke-panel",
+     "wert": "Panne gemeldet · KA-VT 2603",
+     "zustand": "wichtig"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationBell.jsx"
+   ],
+   "nach": [
+    "2026-12-12|mitarbeiter|panne-melden|KA-VT2603-M11#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "Le Fuhrpark lit l'avis ; un fait, une cloche"
+  },
+  {
+   "id": "2026-12-12|fuhrpark|panne-schaetzen-ohne-kosten|KA-VT2603#stoerung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:40",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "fuhrpark",
+   "tor": "fuhrparkRepository.panneStatusSetzen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1498",
+   "eingabe": {
+    "fahrzeug": "KA-VT 2603",
+    "panneStatus": "geschaetzt",
+    "kosten": ""
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Kostenschätzung ist Pflicht"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzereignis",
+     "anker": "fuhrpark-panne-schaetzen",
+     "wert": "gemeldet"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|fuhrpark|fuhrpark-panne-schaetzen",
+    "tor:fuhrparkRepository.panneStatusSetzen"
+   ],
+   "nach": [
+    "2026-12-12|fuhrpark|glocke-lesen|panne-KA-VT2603#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "Estimer sans chiffre est refusé",
+   "rezept": {
+    "familie": "panne-schaetzen-ohne-kosten",
+    "anker": [
+     "fuhrpark-panne-schaetzen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fuhrpark|panne-schaetzen|KA-VT2603#stoerung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:45",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "fuhrpark",
+   "tor": "fuhrparkRepository.panneStatusSetzen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1498",
+   "eingabe": {
+    "fahrzeug": "KA-VT 2603",
+    "panneStatus": "geschaetzt",
+    "kosten": "180,00 €",
+    "werkstatt": "Bremsenservice Karlsruhe, Termin Sonntag"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Panne KA-VT 2603",
+      "wert": "geschätzt · 180,00 €"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzereignis",
+     "anker": "fuhrpark-panne-schaetzen",
+     "wert": "180,00 €",
+     "zustand": "geschaetzt"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fuhrpark|fuhrpark-panne-schaetzen",
+    "tor:fuhrparkRepository.panneStatusSetzen"
+   ],
+   "nach": [
+    "2026-12-12|fuhrpark|panne-schaetzen-ohne-kosten|KA-VT2603#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "Le Fuhrpark estime la réparation à 180 €",
+   "rezept": {
+    "familie": "panne-schaetzen",
+    "schirm": "fzereignis",
+    "schritte": [
+     {
+      "klick": "fuhrpark-panne-schaetzen"
+     }
+    ],
+    "quelle": "fiche BE|fuhrpark|fuhrpark-panne-schaetzen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 3 fiches pour cette porte, choisie sur le titre « Ereignisse › 💶 Kosten schätzen (cycle Panne) »",
+    "ankerVorschlag": [
+     "fuhrpark-panne-schaetzen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:50",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "fuhrpark",
+   "tor": "fuhrparkRepository.panneStatusSetzen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1498",
+   "eingabe": {
+    "fahrzeug": "KA-VT 2603",
+    "panneStatus": "an_leitung"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Panne KA-VT 2603",
+      "wert": "an Leitung · 180,00 €"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "fzereignis",
+     "anker": "fuhrpark-panne-leitung",
+     "wert": "KA-VT 2603 · 180,00 €",
+     "zustand": "an_leitung"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|fuhrpark|fuhrpark-panne-leitung"
+   ],
+   "nach": [
+    "2026-12-12|fuhrpark|panne-schaetzen|KA-VT2603#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "La panne remonte à la Geschäftsführung avec son estimation",
+   "rezept": {
+    "familie": "panne-an-leitung",
+    "schirm": "fzereignis",
+    "schritte": [
+     {
+      "klick": "fuhrpark-panne-schaetzen"
+     }
+    ],
+    "quelle": "fiche BE|fuhrpark|fuhrpark-panne-schaetzen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 3 fiches pour cette porte, choisie sur le titre « Ereignisse › 💶 Kosten schätzen (cycle Panne) »",
+    "ankerVorschlag": [
+     "fuhrpark-panne-schaetzen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|gf|glocke-lesen|panne-leitung#stoerung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T12:00",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche de la Geschäftsführung",
+      "wert": "Panne KA-VT 2603 an die Leitung · 180,00 €"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "schale-glocke-panel",
+     "wert": "KA-VT 2603 · 180,00 €"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationCenter.jsx"
+   ],
+   "nach": [
+    "2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "La Geschäftsführung lit la décision qu'on lui remet"
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|fg-b08-lesen|B08#stoerung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T12:05",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrgemeinschaft B08 (créée à 10:00)",
+      "wert": "Bestätigt · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Sammelplatz VT2609 Mannheim 05:00, du 04.01 au 08.01.2027 ; la panne de la Pritsche n'y touche pas"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "B08 · Bestätigt"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "plan.fg-indikator",
+     "wert": "Fahrer Mehmet Yıldız",
+     "konto": "p-vt2609-m11"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:fahrgemeinschaft"
+   ],
+   "nach": [
+    "2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung",
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "La Fahrgemeinschaft de B08 reste valable malgré la panne"
+  },
+  {
+   "id": "2026-12-12|statistiker|fuhrpark-quelle-lesen|B08#stoerung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T12:10",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "statistik",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Statistik source fuhrpark, B08",
+      "wert": "0 € : une estimation n'est pas un coût"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-rentab-analysieren",
+     "wert": "B08 · Fuhrpark 0,00 €"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|statistiker|statistiker-rentab-analysieren"
+   ],
+   "nach": [
+    "2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "La Statistik ne compte pas l'estimation"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "quand": "2026-10-21T21:11:09.630Z",
+  "build_servi": "index-DDW1eYaE.js",
+  "navigation": {
+    "ok": true,
+    "grund": "déjà sur /material"
+  },
+  "erreur_fatale": "locator.fill: Error: strict mode violation: locator('.kf-item.blau .fp-form').locator('label:has-text(\"Einheit\") input') resolved to 2 elements:\n    1) <input class=\"inp\" value=\"Stück\" placeholder=\"Stück\"/> aka getByRole('textbox', { name: 'Einheit' })\n    2) <input min=\"0\" value=\"\" class=\"inp\" step=\"0.01\" type=\"number\"/> aka getByRole('spinbutton', { name: 'Wert € / Einheit' })\n\nCall log:\n\u001b[2m  - waiting for locator('.kf-item.blau .fp-form').locator('label:has-text(\"Einheit\") input')\u001b[22m\n",
+  "stack": "locator.fill: Error: strict mode violation: locator('.kf-item.blau .fp-form').locator('label:has-text(\"Einheit\") input') resolved to 2 elements:\n    1) <input class=\"inp\" value=\"Stück\" placeholder=\"Stück\"/> aka getByRole('textbox', { name: 'Einheit' })\n    2) <input min=\"0\" value=\"\" class=\"inp\" step=\"0.01\" type=\"number\"/> aka getByRole('spinbutton', { name: 'Wert € / Einheit' })\n\nCall log:\n\u001b[2m  - waiting for locator('.kf-item.blau .fp-form').locator('label:has-text(\"Einheit\") input')\u001b[22m\n\n    at creerArtikel (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k14\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap14-material.mjs:89:57)\n    at async main (C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k14\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\scripts\\sim5\\chap14-material.mjs:129:29)"
+}

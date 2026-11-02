@@ -1,0 +1,53 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o2
+
+ ❯ src/lib/__tests__/g2-arbzg-mesure-et-juge.test.js (41 tests | 2 failed) 95ms
+     × octobre : un repos réellement de 11:30 h ne prend AUCUN constat, par les trois portes 22ms
+     × mars : un repos réellement de 10 h PREND un constat, par les trois portes 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/g2-arbzg-mesure-et-juge.test.js > G2 ⑨ les TROIS lois du repos ne divergent pas, changement d'heure compris > octobre : un repos réellement de 11:30 h ne prend AUCUN constat, par les trois portes
+AssertionError: la mesure compte les instants, pas l'horloge: expected 630 to be 690 // Object.is equality
+
+- Expected
++ Received
+
+- 690
++ 630
+
+ ❯ src/lib/__tests__/g2-arbzg-mesure-et-juge.test.js:431:71
+    429|   it("octobre : un repos réellement de 11:30 h ne prend AUCUN constat,…
+    430|     const l = dreiLesungen(mkWocheAm(LUNDIS["nuit de 25 h (octobre)"],…
+    431|     expect(l.minuten, "la mesure compte les instants, pas l'horloge").…
+       |                                                                       ^
+    432|     expect(l, "aucun faux constat sur une nuit de 25 h").toMatchObject…
+    433|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/__tests__/g2-arbzg-mesure-et-juge.test.js > G2 ⑨ les TROIS lois du repos ne divergent pas, changement d'heure compris > mars : un repos réellement de 10 h PREND un constat, par les trois portes
+AssertionError: dix heures réelles, même si l'horloge en affiche onze: expected 660 to be 600 // Object.is equality
+
+- Expected
++ Received
+
+- 600
++ 660
+
+ ❯ src/lib/__tests__/g2-arbzg-mesure-et-juge.test.js:437:80
+    435|   it("mars : un repos réellement de 10 h PREND un constat, par les tro…
+    436|     const l = dreiLesungen(mkWocheAm(LUNDIS["nuit de 23 h (mars)"], { …
+    437|     expect(l.minuten, "dix heures réelles, même si l'horloge en affich…
+       |                                                                                ^
+    438|     expect(l, "le radar n'est pas muet pendant une violation réelle").…
+    439|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 passed (41)
+   Start at  21:08:10
+   Duration  10.99s (transform 8.77s, setup 7.31s, import 3.02s, tests 95ms, environment 0ms)
+

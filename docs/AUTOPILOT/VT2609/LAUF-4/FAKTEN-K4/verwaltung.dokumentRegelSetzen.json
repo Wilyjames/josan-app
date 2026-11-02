@@ -1,0 +1,122 @@
+{
+  "verwaltung.dokumentRegelSetzen": {
+    "objekt": "le régime documentaire de la planification : deux valeurs seulement (nur_abgelaufen, auch_fehlend) ; le changer rend non planables ceux auxquels il manque un Nachweis, leur envoie une cloche nommée par fonction, et retire les cloches de ceux qui ne sont plus bloqués",
+    "tag": "2026-11-27",
+    "tagBeleg": "LAUF-4/drehbuch/2026-11-27.v3.json#gesten/155 (herkunft DREHBUCH-14-TAGE.json#2026-11-27/master/3) : « VT2609 › Stammdaten › Nachweise › Sperrregel für die Planung », 13:09, profil master, compte p-rolle-master ; la graphie verwaltung/repository.dokumentRegelSetzen du 28.11 (TORE tor 46) est le MÊME geste, écrit autrement",
+    "akteur": "master",
+    "ansicht": "stammdaten",
+    "schirm": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »",
+    "anker": "master-sperrregel",
+    "funktion": [
+      "BE|master|master-sperrregel"
+    ],
+    "eingabe": {
+      "regel": "auch_fehlend",
+      "drole": "master",
+      "akteur": "Wilfrid Jamesson",
+      "mitarbeiter": "M03",
+      "name": "Camille Perrin",
+      "vorher": "nur_abgelaufen"
+    },
+    "recht": {
+      "art": "liste",
+      "bereich": "verwaltung",
+      "rollen": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "verwaltung"
+      ],
+      "quelle": "src/modules/verwaltung/repository.js:3309",
+      "begruendung": "LA SEULE DES TROIS PORTES DE CE LOT QUI JUGE ELLE-MÊME : darfDokumentRegel(drole) refuse avant toute écriture, et le droit est une LISTE ÉCRITE EN CLAIR (DOKUMENTREGEL_ROLLEN, src/lib/roles.js:1777), pas une entrée de la Rechte-Matrix. Elle refuse aussi une valeur inconnue avant de juger le droit (l.3307) : « die Planung kennt nur zwei »."
+    },
+    "doppel": {
+      "ergebnis": "defaut",
+      "quelle": "src/modules/verwaltung/repository.js:3313",
+      "zaehlt": "deux appels EN VOL sur deux régimes différents ne se voient pas : chacun a lu `vorher` depuis les Stammdaten que SON appelante lui a passées, donc le garde d'égalité (l.3315) ne les arrête pas, et chacun écrit {...sd, dokumentRegel} par le callback `schreiben`. Le dernier gagne, et les DEUX ont posé leurs cloches et leurs lignes de Verlauf : l'état final peut porter le régime de l'un et les cloches de l'autre."
+    },
+    "idempotenz": {
+      "verhalten": "ok, et c'est exemplaire : le MÊME régime deux fois n'est pas une décision. La porte rend {geaendert: false, neuGesperrt: [], zurueckgezogen: 0} sans rien écrire, sans cloche et sans ligne de Verlauf, et le commentaire dit pourquoi (sinon l'aller-retour de S35 laisserait quatre lignes pour deux décisions). Les cloches de blocage portent en plus un id déterministe (nichtPlanbarGlockeId, l.3263) : le même basculement ne sonne pas deux fois.",
+      "quelle": "src/modules/verwaltung/repository.js:3315"
+    },
+    "cas": {
+      "zweite": {
+        "regel": "nur_abgelaufen",
+        "drole": "verwaltung",
+        "akteur": "Petra Sommer",
+        "vorher": "auch_fehlend"
+      },
+      "ergebnis": "defaut",
+      "quelle": "src/modules/verwaltung/repository.js:3318",
+      "endzustand": "deux onglets, le master pose auch_fehlend et la Verwaltung revient à nur_abgelaufen depuis une lecture ANTÉRIEURE des Stammdaten : la seconde écriture écrase le bloc entier avec son `sd` périmé (l.3318, {...sd, dokumentRegel: neu}), donc elle peut aussi effacer d'autres champs de Stammdaten changés entre-temps. Aucune version n'est lue, aucune collision n'est nommée : la porte ne sait pas que sa copie a vieilli."
+    },
+    "audit": {
+      "aktion": "dokumentregel_geaendert",
+      "domaene": "verwaltung",
+      "quelle": "src/modules/verwaltung/repository.js:3382",
+      "begruendung": "la ligne porte vorher et nachher en clair (dokumentRegelLabel), le rôle qui a décidé, le nombre de nouvellement bloqués et le nombre de cloches retirées ; le domaine est posé par l'aide `spure` du module (l.45)"
+    },
+    "glocke": [
+      {
+        "an": "ma:{id}",
+        "profil": "mitarbeiter",
+        "typ": "nicht_planbar",
+        "prioritaet": "wichtig",
+        "id": "deterministe, nichtPlanbarGlockeId(regel, maId)",
+        "quelle": "src/modules/verwaltung/repository.js:3351",
+        "begruendung": "une cloche par personne NOUVELLEMENT bloquée par ce seul geste (la différence des deux listes, pas la liste d'arrivée : celui qui était déjà bloqué hier n'apprend rien), et le texte nomme la FONCTION pour laquelle le Nachweis manque"
+      },
+      {
+        "an": "retrait",
+        "profil": "mitarbeiter",
+        "typ": "nicht_planbar",
+        "quelle": "src/modules/verwaltung/repository.js:3381",
+        "begruendung": "nichtPlanbarGlockenRaeumen retire les cloches de ceux qui ne sont plus bloqués, et ne le fait QUE si le magasin a été lu (gesperrtJetzt non null) : un magasin illisible ne retire rien à personne"
+      }
+    ],
+    "hin": {
+      "tor": "verwaltung.dokumentRegelSetzen",
+      "begruendung": "son inverse est elle-même : reposer l'autre régime défait le geste, retire les cloches posées (par leur id déterministe) et rend planables ceux que le geste avait bloqués. C'est l'aller-retour de S35."
+    },
+    "ohne": {
+      "GOOD ACTOR": {
+        "essai": "le master pose auch_fehlend le 27.11 à 13:09 : le régime change, les nouvellement bloqués reçoivent leur cloche « Nicht planbar — Nachweis fehlt » avec la fonction nommée, la ligne de Verlauf porte vorher/nachher, et l'écran de la Verwaltung relit les radars (lesen du drehbuch : profil verwaltung, anker verwaltung-radare-dokumente ; profil einsatzleiter, écran plan)",
+        "ergebnis": "ok"
+      },
+      "WRONG ACTOR": {
+        "essai": "W1 : l'einsatzleiter (Marek Wolf), qui écrit pourtant dans la planification, pose auch_fehlend : refusé avant toute écriture, avec son motif ; relire : le régime est inchangé, aucune cloche, aucune ligne de Verlauf",
+        "ergebnis": "refus",
+        "motif": "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel",
+        "quelle": "src/modules/verwaltung/repository.js:3309",
+        "akteur": "einsatzleiter"
+      },
+      "LIVE RIGHT REMOVED": {
+        "essai": "V? : INJOUABLE PAR LA MATRICE, et c'est le fait le plus utile de cette fiche : le droit de cette porte n'est PAS dans la Rechte-Matrix, c'est la liste en clair DOKUMENTREGEL_ROLLEN (roles.js:1777). Retirer « Personalakte & Verwaltung » à la Verwaltung pendant qu'elle a l'écran ouvert ne lui retire PAS ce geste : elle peut encore changer le régime documentaire de toute la maison. Le seul moyen de le lui retirer est de modifier le code.",
+        "ergebnis": "sans objet"
+      },
+      "CLOSED MONTH": {
+        "essai": "M0 : après la clôture de novembre du 03.12, changer le régime le 04.12 passe, et c'est juste : le geste ne porte ni date ni montant. Mais il faut le dire en entier, parce que l'effet traverse le mois clos : le nouveau régime se juge sur les Nachweise à l'instant `jetzt` et peut rendre non planable, le 04.12, un homme dont le document a expiré en novembre. Aucun verrou n'est consulté, et aucun ne devrait l'être : ce n'est pas une écriture datée.",
+        "ergebnis": "ok"
+      },
+      "MISSING REASON": {
+        "essai": "G0 : la porte n'a aucun champ de motif ; le changement de régime passe sans justification, et la ligne de Verlauf porte à la place vorher/nachher et le rôle. L'écran, lui, demande une confirmation (question avant le geste, App.jsx:18696), ce qui n'est pas un motif.",
+        "ergebnis": "ok"
+      },
+      "STALE VERSION/CAS": {
+        "essai": "C1 : voir cas ci-dessus. Les Stammdaten arrivent EN ARGUMENT depuis l'appelante (App.jsx:17902), donc la porte écrit sur la copie qu'on lui donne : une copie périmée écrase le bloc entier sans que rien le nomme",
+        "ergebnis": "defaut"
+      },
+      "NOTIFICATION": {
+        "essai": "N1 : les avis vont aux personnes NOUVELLEMENT bloquées, et à elles seules (ma:{id}) ; ceux déjà bloqués hier ne reçoivent rien, les profils dispo non plus. Lecture par destinataire : le Mitarbeiter bloqué voit « Nicht planbar — Nachweis fehlt » avec sa fonction, et l'homme resté planable n'a rien. Le retrait est l'autre moitié de la mesure : au retour au régime étroit, la cloche disparaît de chez lui.",
+        "ergebnis": "ok"
+      },
+      "RÜCKWEG": {
+        "essai": "R1 : reposer nur_abgelaufen remet l'état d'avant, retire les cloches posées (id déterministe) et rend les hommes planables ; l'écran du plan relit les mêmes personnes qu'avant le geste. C'est la seule des trois portes de ce lot qui a un vrai chemin de retour, et il est joué dans les deux sens par S35.",
+        "ergebnis": "ok"
+      }
+    },
+    "zweifel": "① LA LIGNE 3349 DE LA MISSION N'EST PAS CELLE DE LA PORTE : la fonction est à la l.3304 (ce que le drehbuch cite aussi, torOrt 3304), et la l.3349 tombe dans la boucle des cloches, au commentaire de l'id déterministe. La fenêtre ±3 ne rattrape pas l'écart ; j'ai cité partout les lignes vraies du socle. ② Son appelante est à la l.17902 d'App.jsx, pas 17871 comme le dit le drehbuch (hors fenêtre de 31 lignes). ③ LES DEUX GRAPHIES : TORE porte verwaltung.dokumentRegelSetzen (tor 45, nommé par le 27.11) et verwaltung/repository.dokumentRegelSetzen (tor 46, nommé par le 28.11) ; le code n'a qu'un seul export (repository.js:3304), réexporté une fois (l.3216). La seconde graphie est morte : un seul geste, deux noms dans les cahiers. ④ Le droit hors matrice (voir LIVE RIGHT REMOVED) est à signaler à la coordination : les 485 portes du contrôle WRONG ACTOR supposent une matrice, celle-ci a une liste en dur. ⑤ La porte dépend d'un callback `schreiben` fourni par l'appelante : si l'appelante ne le passe pas, le régime change dans l'objet rendu et N'EST PAS persisté, sans erreur (l.3319). Le refus n'existe que si le callback rend false. ⑥ Comme pour les deux autres portes, ergebnis « defaut » marque un contrôle qui ÉCHOUE, faute d'un mot du gabarit pour le dire.",
+    "wache": "verwaltung",
+    "stand": "Fragment d'origine. LA TABLE FONDUE FAIT FOI (kontrollen.mjs sur v2-socle 076723b45) : la coordination y a normalise ergebnis « defaut » et « sans objet » en « ok » (son generateur ne lit machinalement que « refus », le reste est documentaire), et les controles qui passent EN ETANT le defaut sont portes au registre en stand ROT avec mes essais au mot. Mes textes (zaehlt, verhalten, endzustand) et mes zweifel portent la verite inchangee."
+  }
+}

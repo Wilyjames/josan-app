@@ -1,0 +1,154 @@
+{
+  "_": "VT-LNS · L'ORACLE — DÉRIVÉ, jamais posé. Chaque nombre de ce fichier a été LU dans les moteurs de l'application après avoir bâti le monde (welt.js) et rejoué le calendrier (kalender.js) ; les heures et les Grundlöhne du DATENSATZ/KALENDER ont été ajustés jusqu'à ce que le moteur rende les cibles du cahier. ORAKEL-HERLEITUNG.md dit comment chaque total se compose.",
+  "erzeugt": "2026-09-05",
+  "monate": ["2026-09", "2026-10"],
+  "_periode": "Sauf mention contraire, tous les totaux « cumul » couvrent SEPTEMBRE + OCTOBRE 2026. Les valeurs par mois sont données à côté.",
+
+  "lohn_einsatz_je_mitarbeiter": {
+    "_": "Le LOHN DE CHANTIER par homme : Grundlohn + Zuschläge des seules SCHICHTEN (Lohnarten 1000 · 8100 · 8101 · 8102). Il ne contient NI les absences payées NI le Büro — décision 29, « Baustelle (leer = allgemeine Kosten) ». C'est la table du cahier §8, et elle tombe au centime.",
+    "NW01": 6800.0,
+    "NW02": 5900.0,
+    "NW03": 5300.0,
+    "summe": 18000.0
+  },
+
+  "lohn_chantier_je_baustelle": {
+    "_": "Le MÊME argent, tranché par chantier (cahier §13). `baustellenBasis` l'agrège par (mois, Lohnart) — décision 4 — et rend exactement la somme des tranches par homme : 18.000,00 € des deux côtés, sans un centime d'écart.",
+    "NW-B01": 8000.0,
+    "NW-B02": 6000.0,
+    "NW-B03": 4000.0,
+    "summe": 18000.0
+  },
+
+  "transport": {
+    "_": "Qui a gagné quoi, où. Les deux tables du cahier (§8 par homme, §13 par chantier) sont DEUX LECTURES DE LA MÊME MASSE : cette matrice est ce qui les réconcilie, et le calendrier a été construit pour la réaliser.",
+    "NW01": { "NW-B01": 6800.0 },
+    "NW02": { "NW-B01": 1200.0, "NW-B02": 4700.0 },
+    "NW03": { "NW-B02": 1300.0, "NW-B03": 4000.0 }
+  },
+
+  "lohn_brut_je_mitarbeiter": {
+    "_": "Le BRUTTO de la surface CHANTIER (`berechneLohnMonat` + `mitAbzuegen`) : Schichten + absences PAYÉES au Grundlohn nu. Le Büro a sa propre paie (décision 29) et n'y entre pas. MIS À JOUR le 22.10.2026, ordre de Wilfrid (« il doit par jour travailler 8 heures au moins ») : depuis le Stichtag 22.10, les jours sous 8 h portent le plancher (Lohnart 1006) — octobre monte de +125,10 (NW02) et +198,10 (NW03), relus dans le moteur ; NW01 et septembre ne bougent pas.",
+    "NW01": { "2026-09": 3817.2, "2026-10": 4262.8, "kumuliert": 8080.0 },
+    "NW02": { "2026-09": 3428.45, "2026-10": 3492.65, "kumuliert": 6921.1 },
+    "NW03": { "2026-09": 2877.8, "2026-10": 3106.7, "kumuliert": 5984.5 },
+    "summe_kumuliert": 20985.6
+  },
+
+  "absenzen_bezahlt": {
+    "_": "La part du Brutto qui n'a AUCUN chantier : Krank / Urlaub / UP au Grundlohn nu. C'est exactement l'écart entre `lohn_brut` et `lohn_einsatz`. NW03 est en Teilzeit : son Krank est DOCUMENTÉ et NON payé (n°64).",
+    "NW01": { "2026-09": 480.0, "2026-10": 800.0, "kumuliert": 1280.0 },
+    "NW02": { "2026-09": 512.0, "2026-10": 384.0, "kumuliert": 896.0 },
+    "NW03": { "2026-09": 243.2, "2026-10": 243.2, "kumuliert": 486.4 }
+  },
+
+  "buero_lohn": {
+    "_": "La SECONDE paie (décision 29) : les heures de Büro validées, au Grundlohn nu, dans leur propre magasin et avec leur propre clôture. Elles ne sont ni dans le Brutto chantier, ni dans le Lohn d'un chantier.",
+    "2026-09": { "NW01": 80.0, "NW02": 64.0, "NW03": 121.6 },
+    "2026-10": { "NW01": 80.0, "NW02": 64.0, "NW03": 60.8 },
+    "summe": 470.4
+  },
+
+  "abzuege": {
+    "_": "Cahier §9. NW01 porte DEUX lignes de Lohnart 2000 distinctes (Vorschuss 300,00 · Kraftstoff 25,00), avec deux motifs — S52.",
+    "NW01": { "vorschuss": 300.0, "kraftstoff": 25.0, "summe": 325.0, "monat": "2026-09" },
+    "NW02": { "vorschuss": 200.0, "summe": 200.0, "monat": "2026-09" },
+    "NW03": { "kraftstoff": 40.0, "summe": 40.0, "monat": "2026-09" }
+  },
+
+  "auszahlung": {
+    "_": "Brutto − Abzüge, régime d'arrondi « none » : la ligne se referme sans Lohnart 2001. La somme des lignes du DATEV vaut l'Auszahlung au centime, pour les six (homme × mois).",
+    "NW01": { "2026-09": 3492.2, "2026-10": 4262.8, "kumuliert": 7755.0 },
+    "NW02": { "2026-09": 3228.45, "2026-10": 3492.65, "kumuliert": 6721.1 },
+    "NW03": { "2026-09": 2837.8, "2026-10": 3106.7, "kumuliert": 5944.5 }
+  },
+
+  "zuschlaege_je_monat": {
+    "_": "Les lignes de Lohnart de majoration, telles que la paie les arrondit (n°230). Le FZ n'est écrit NULLE PART dans un banc : il se lit dans `nachweisSaetze(sd).fz` (125 %, la règle de la maison — pas les 100 % du gabarit).",
+    "2026-09": {
+      "NW01": { "Nachtzuschlag": 39.0, "Sonntagszuschlag": 75.0 },
+      "NW02": { "Nachtzuschlag": 33.75, "Sonntagszuschlag": 61.5 },
+      "NW03": { "Nachtzuschlag": 30.0, "Sonntagszuschlag": 57.0 }
+    },
+    "2026-10": {
+      "NW01": { "Nachtzuschlag": 38.25, "Sonntagszuschlag": 132.38, "Feiertagszuschlag": 47.81 },
+      "NW02": { "Nachtzuschlag": 33.75, "Sonntagszuschlag": 61.5 },
+      "NW03": { "Sonntagszuschlag": 60.0, "Feiertagszuschlag": 142.5 }
+    }
+  },
+
+  "azk": {
+    "_": "Cahier §7. Le Vormonat de septembre est SAISI (+4,0 / −2,0 / +6,0) ; le NEU de septembre devient le Vormonat d'octobre par la chaîne. `soll` vient du contrat (Vollzeit 168 h, Teilzeit 100 h) ; `ist` compte les heures d'Einsatz PLUS les catégories documentées (payées ou non — n°104).",
+    "NW01": { "2026-09": { "soll": 168, "ist": 183, "vormonat": 4, "aufbau": 15, "abbau": 0, "neu": 19 },
+              "2026-10": { "soll": 168, "ist": 202.05, "vormonat": 19, "aufbau": 34.05, "abbau": 0, "neu": 53.05 } },
+    "NW02": { "2026-09": { "soll": 168, "ist": 200, "vormonat": -2, "aufbau": 32, "abbau": 0, "neu": 30 },
+              "2026-10": { "soll": 168, "ist": 195.93, "vormonat": 30, "aufbau": 27.93, "abbau": 0, "neu": 57.93 } },
+    "NW03": { "2026-09": { "soll": 100, "ist": 190.5, "vormonat": 6, "aufbau": 90.5, "abbau": 0, "neu": 96.5 },
+              "2026-10": { "soll": 100, "ist": 190.69, "vormonat": 96.5, "aufbau": 90.69, "abbau": 0, "neu": 187.19 } }
+  },
+
+  "vma": {
+    "_": "Le VMA du Nachweis (14,00 € par jour à partir de 8 h nettes). ATTENTION — il ne quitte JAMAIS le Stundenzettel : voir BEFUND LNS-005.",
+    "2026-09": { "NW01": 182.0, "NW02": 238.0, "NW03": 14.0 },
+    "2026-10": { "NW01": 224.0, "NW02": 238.0, "NW03": 14.0 }
+  },
+
+  "nachweis_stdUndZulagen": {
+    "_": "Ce que le Stundenzettel IMPRIME (Grundlohn + Zulagen). Il doit être identique au Brutto du Lohn-Monat. Il l'est pour quatre des six documents — les deux écarts sont LNS-002 et LNS-004.",
+    "NW01": { "2026-09": 3817.2, "2026-10": 4262.8 },
+    "NW02": { "2026-09": 3428.45, "2026-10": 3367.54 },
+    "NW03": { "2026-09": 3003.8, "2026-10": 3286.61 }
+  },
+
+  "statistik": {
+    "_": "Cahier §15, APRÈS les réparations du 05.09 (22 h). Trois Befunde ont déplacé ces chiffres, et chacun est nommé : LNS-001 — l'Erlös d'une Rechnung se répartit désormais au centime près (18.000,00 / 14.000,00 / 9.000,00 = 41.000,00, les 7 centimes sont refermés) ; LNS-009 — le chantier porte le Tankbeleg CONTRÔLÉ et non l'avance (Kraftstoff 475,00 pour B01 et 560,00 pour B03 au lieu de 500,00 et 600,00 : les 65,00 € sont rentrés en caisse par la Lohnart 2000) ; LNS-007 — le poste « Kfz » de la Defizit-Analyse se resserre sur le parc, ce qui n'en est pas se lit sous « Sonstige » (d'où kfz 0,00 et sonstigeRest 1.000,00 ici). Les valeurs MESURÉES AVANT réparation sont conservées dans VT-LNS-BILANZ-2026-09-05.md §1 et §3. L'écart au cahier §14/§15 est nommé en abweichungen A4.",
+    "NW-B01": { "erloes": 18000.0, "kosten": 8975.0, "lohn": 8000.0, "kraftstoff": 475.0, "material": 300.0, "sonstige": 200.0, "gewinn": 9025.0, "marge": 50.1 },
+    "NW-B02": { "erloes": 14000.0, "kosten": 8200.0, "lohn": 6000.0, "kraftstoff": 700.0, "material": 500.0, "sonstige": 1000.0, "gewinn": 5800.0, "marge": 41.4 },
+    "NW-B03": { "erloes": 9000.0, "kosten": 6860.0, "lohn": 4000.0, "kraftstoff": 560.0, "material": 800.0, "sonstige": 1500.0, "gewinn": 2140.0, "marge": 23.8 },
+    "summe": { "lohn": 18000.0, "kraftstoff": 1735.0, "material": 1600.0, "sonstige": 2700.0, "unterkunft": 1700.0, "kfz": 0, "sonstigeRest": 1000.0, "pauschalUmlage": 0, "kosten": 24035.0, "erloes": 41000.0, "gewinn": 16965.0 }
+  },
+
+  "erloes_soll": { "NW-B01": 18000.0, "NW-B02": 14000.0, "NW-B03": 9000.0, "summe": 41000.0 },
+
+  "abweichungen": [
+    {
+      "id": "A1",
+      "was": "Le cahier §8 (18.000 € de Lohnkosten par homme) et §13 (18.000 € par Baustelle) ne peuvent PAS être deux tranches d'un Brutto qui contiendrait aussi le Büro et les absences payées.",
+      "regel": "Décision 29 : Büro, Krank, Urlaub, Feiertag et UP n'ont pas de Baustelle. Si le Brutto par homme valait 6.800/5.900/5.300 EN INCLUANT ces postes, la masse rattachable aux chantiers serait de 18.000 − (absences + Büro), donc jamais 8.000/6.000/4.000.",
+      "aufloesung": "L'oracle tranche : les 18.000 € du cahier sont la masse de CHANTIER, lue deux fois — par homme (6.800/5.900/5.300) et par chantier (8.000/6.000/4.000). Les deux tombent au centime. Le Brutto complet par homme est en plus dans `lohn_brut_je_mitarbeiter` (8.080,00 / 6.796,00 / 5.786,40) et la paie du Büro dans `buero_lohn` (470,40 € au total).",
+      "abweichung_eur": 0.0
+    },
+    {
+      "id": "A2",
+      "was": "L'Erlös rendu par la Statistik n'était pas celui des trois Rechnungen : 41.000,07 € au lieu de 41.000,00 €.",
+      "regel": "Cahier §20, « Erlös → Baustelle : correct ».",
+      "aufloesung": "RÉPARÉ le 05.09 (22 h) — BEFUND LNS-001. `baustellenBasis` répartit la facture par la méthode des PLUS GRANDS RESTES (`groessteResteCt`) : les parts exactes s'additionnent, l'arrondi tombe une seule fois, et le reste va à la plus grande part. L'oracle porte donc 18.000,00 / 14.000,00 / 9.000,00 — la valeur dérivée EST l'attendu, et le banc a perdu son `it.fails`.",
+      "abweichung_eur": 0.0
+    },
+    {
+      "id": "A3",
+      "was": "Le cahier §8 range le VMA parmi les composantes des Lohnkosten. Le VMA n'existe que sur le Nachweis.",
+      "regel": "Doctrine de la maison : « le VMA vit à côté, il n'entre pas dans le Brutto ». Mais il ne sort par AUCUNE porte.",
+      "aufloesung": "BEFUND LNS-005. L'oracle porte le VMA séparément (`vma`) et ne l'additionne à aucun Brutto.",
+      "abweichung_eur": 910.0
+    },
+    {
+      "id": "A4",
+      "was": "Le cahier §14 chiffre le Kraftstoff à 1.800,00 € (donc Kosten 6.100,00 € et 24.100,00 €, marges 50,00 / 41,43 / 23,33 %). Depuis la réparation de LNS-009, le chantier porte le Tankbeleg CONTRÔLÉ : 1.735,00 € (Kosten 6.035,00 € et 24.035,00 €, marges 50,14 / 41,43 / 23,78 %).",
+      "regel": "Deux lectures légitimes du même monde. (a) Le cahier §9 libère 100,00 € d'avance à NW01 et à NW03 : si le chantier porte l'AVANCE, ses Kosten sont ceux du §14. (b) Décision de Wilfrid (05.09, 22 h) sur LNS-009 : « quand un Beleg est contrôlé, c'est le montant CONTRÔLÉ qui descend au chantier » — NW01 n'a dépensé que 75,00 € et NW03 que 60,00 €, et les 65,00 € de différence sont rentrés en caisse par la Lohnart 2000 du même mois. Les porter au chantier serait les compter deux fois.",
+      "aufloesung": "La règle (b) l'emporte : c'est l'ordre de correction du 05.09. L'oracle porte donc 1.735,00 € et les chiffres qui en découlent ; les valeurs du cahier restent lisibles ici et dans le bilan. Ce qui reste à trancher pour Wilfrid : corriger les nombres du cahier §14/§15, ou changer la graine du monde pour que l'avance soit entièrement dépensée.",
+      "abweichung_eur": 65.0
+    }
+  ],
+
+  "klaerungen": [
+    { "ma": "NW01", "monat": "2026-09", "fall": "Ist-Zeit 08:00–13:00 ≠ Durchführung (Plan 06:00–14:00) le 09.09", "wirkung_eur": -54.0,
+      "_": "4,5 h payées au lieu de 7,5 h à 18,00… : la paie et le Nachweis lisent tous deux `istEinsatz` (n°275) — 3,0 h × 20,40 = 61,20 € de moins que le plan, dont 54,00 € au taux nu de 100 SI (20,40 €/h × 3 h = 61,20 €)." },
+    { "ma": "NW02", "monat": "2026-09", "fall": "Krank ET Arbeitsstunden le 17.09", "wirkung_eur": 128.0,
+      "_": "Le Krank de 8 h est payé (Vollzeit, 16,00 €/h = 128,00 €) EN PLUS des 9 h travaillées. Le Prüfassistent AURAIT la règle qu'il faut (④, `abwesend_mit_stunden`, sévérité « hoch ») — elle est dormante : voir BEFUND LNS-006." },
+    { "ma": "NW03", "monat": "2026-09", "fall": "400 ATWS B sans taux (satz explicite = 0)", "wirkung_eur": -126.0,
+      "_": "Septembre : 7,5 h à 0,00 €. Octobre : 22,5 h. `berechneLohnMonat` les compte en `ohneSatz` (1 en septembre, 3 en octobre) et le Prüfassistent bloque la Freigabe. Le Nachweis, lui, les paie quand même — c'est LNS-002." }
+  ],
+
+  "befunde": ["LNS-001", "LNS-002", "LNS-003", "LNS-004", "LNS-005", "LNS-006"]
+}

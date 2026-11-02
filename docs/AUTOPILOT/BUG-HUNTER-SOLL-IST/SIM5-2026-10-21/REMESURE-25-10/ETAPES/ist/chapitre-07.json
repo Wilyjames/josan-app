@@ -1,0 +1,25 @@
+{
+  "chapitre": 7,
+  "sous_parties": ["S034", "S035", "S036"],
+  "source": "T15, 25.10.2026 — t15-chap7-s034-s036.mjs, trois comptes (p-rolle-einsatzleiter, p-rolle-verwaltung, p-sim5-m01).",
+  "build_servi": "index-C6paDQ0l.js",
+  "constat_transversal": {
+    "titre": "KW45 (la semaine que joue la campagne, CONSIGNES-SIM5.md §281) ne porte aucun Einsatz pour aucun des cinq comptes de jeu dans ce staging, à la date de cette mesure.",
+    "detail": "Les écrans « unbest » (Einsatzleitung) et « /ma/plan » (Mitarbeiter) ouvrent par défaut sur la semaine RÉELLE courante (KW43, 19-25.10.26) — navigation explicite faite vers KW45 (confirmée à l'écran : « KW 45 · 02.11-08.11.26 »), sans que cela change le résultat : « 0 Einsätze · 0:00 h » pour Alice Muster (M01) sur /ma/plan, et aucune des cinq personnes ne figure dans la liste « à confirmer » du board Einsatzleitung sur cette même semaine. Ce n'est pas un refus de l'app ni un défaut d'instrument (la navigation de semaine a été vérifiée à l'écran, pas supposée) : il n'y a simplement encore aucune Schicht posée pour KW45 dans ce staging partagé au moment de cette mesure — vraisemblablement parce que la pose du Wochenplan de cette semaine relève d'un autre lot/une autre session du même train, pas encore jouée.",
+    "consequence": "S034 (réponse téléphonique) n'a rien à confirmer, S036 (.ics) exporte un calendrier vide (en-tête/pied VCALENDAR seuls, 0 VEVENT — cohérent avec 0 Einsätze, pas un défaut constaté de l'export), et S035 (dossier Verwaltung) lit honnêtement « Keine erfasste Bestätigung » / « Keine erfasste Rückmeldung » pour les cinq — un résultat vrai, pas un bug de lecture (la sélection de MA a été vérifiée séparément : le nom choisi apparaît bien dans l'en-tête de l'écran).",
+    "a_refaire": "Rejouer les trois dès qu'un Wochenplan KW45 existe pour M01-M05 dans ce staging (à vérifier avant de rejouer, pas à supposer)."
+  },
+  "instances": [
+    { "id": "S034-M01", "statut": "BLOCKED_ENV", "note": "aucune vacation KW45 à confirmer pour Alice Muster — voir constat_transversal.", "preuve": null },
+    { "id": "S034-M02", "statut": "BLOCKED_ENV", "note": "idem, Benoit Muster.", "preuve": null },
+    { "id": "S034-M03", "statut": "BLOCKED_ENV", "note": "idem, Cem Muster.", "preuve": null },
+    { "id": "S034-M04", "statut": "BLOCKED_ENV", "note": "idem, Daria Muster.", "preuve": null },
+    { "id": "S034-M05", "statut": "BLOCKED_ENV", "note": "idem, Elena Beispiel.", "preuve": null },
+    { "id": "S035-M01", "statut": "BLOCKED_ENV", "note": "dossier lu, correctement vide (« Keine erfasste Bestätigung ») — rien à vérifier tant que S034 n'a rien écrit pour cette personne.", "preuve": null },
+    { "id": "S035-M02", "statut": "BLOCKED_ENV", "note": "idem.", "preuve": null },
+    { "id": "S035-M03", "statut": "BLOCKED_ENV", "note": "idem.", "preuve": null },
+    { "id": "S035-M04", "statut": "BLOCKED_ENV", "note": "idem.", "preuve": null },
+    { "id": "S035-M05", "statut": "BLOCKED_ENV", "note": "idem.", "preuve": null },
+    { "id": "S036", "statut": "BLOCKED_ENV", "note": "COMMUN, M01 représentatif — .ics valide (BEGIN/END VCALENDAR) mais 0 VEVENT, cohérent avec 0 Einsätze KW45 ; téléchargement et bouton Push lus (« 🔕 Push aufs Handy · antippen » — N03 respecté, aucune synchronisation n'est présumée).", "preuve": "evidence/S036/josan-plan.ics" }
+  ]
+}

@@ -1,0 +1,27 @@
+S2 · W21 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot.
+
+Chiffres (fenêtre complète, après fusion de claude/active-cet-environment-72cko6 846744696,
+_outils/regress.mjs, avant=_vide, après=W21) :
+jouables 3001 -> 3007 ; devenus jouables 6 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+ancres.mjs : toutes les ancres se retrouvent dans src/.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé », aucune faute restante pour les 3 portes écrites.
+
+3 gabarits écrits (12 portes au registre, _registre.txt) :
+- zeitbefundRepository.melden — carte Mitarbeiter "ma-sakra-zeit" (hors onglet, visible partout), filtre ze-filter-person, JosanWahl ze-praesenz-wahl ; seul montage sicht="sakra" du dépôt.
+- zeitbefundRepository.abwesenheitEintragen — écran abwesenheiten › volet Zeiterfassung › bouton ze-abwesenheit › boîte frage à champ unique, QUATRE valeurs interpolées en une chaîne séparée par ';' (${eingabe.person.name};${eingabe.art};${eingabe.von};${eingabe.bis}), débloqué par l'interpolation K9.
+- zeitbefundRepository.abrechnungNachtragen — écran lohnmonat › volet Zeiterfassung › filtre ze-filter-person › bouton ze-abr-nachtrag (visible seulement mois clos + droit) › formulaire minuten/kategorie/text/grund › ze-abr-speichern.
+
+9 portes non écrites, avec cause (détail dans _registre.txt) :
+- zeitbefundRepository.abrechnungZuruecknehmen, korrekturAlsGelesen — (ii) abrechnungId/korrekturId sont littéralement des valeurs de remplacement dans le dossier (« <id du décompte …> »), et l'id interne (« t:...|p:... ») ne correspond pas au nom affiché.
+- chatRepository.nachrichtZuruecknehmen, nachrichtBearbeiten — (iv) la bulle de message (key={m.id}) ne porte aucun attribut DOM, et eingabe ne donne jamais le texte ORIGINAL du message à retrouver (seulement le nouveau texte ou le motif de retrait).
+- chatRepository.bloeckeVerschieben — (iv) appelé automatiquement à la duplication d'un Kasten, mais eingabe.abBi est un index brut sans nom de Baustelle pour choisir lequel dupliquer.
+- chatRepository.archivieren, reaktivieren — (iv) konvId composite opaque (« a_lohn_jonas-weber »), aucun filtre par nom de Mitarbeiter sur l'écran Posteingang de la Disposition.
+- chatRepository.alsGelesen — (iv) effet automatique à l'ouverture d'un fil, mais aucun nom de Baustelle dans eingabe pour choisir LEQUEL des fils ouvrir.
+- chatRepository.senden — (iii) au moins deux chemins UI incompatibles pour les variantes ok (Mitarbeiter via ma/chat avec msg.baustelle lisible ; "lohn" avec {faden,text} sans objet msg, chemin non identifié avec certitude).
+
+Doutes principaux :
+- abwesenheitEintragen : la valeur d'art ("Urlaub"/"Krank" ou équivalent) doit survivre telle quelle au split(';').map(clean) côté app — non vérifiable statiquement.
+- abrechnungNachtragen : le champ Beleg (facultatif) n'est pas rempli — laissé sur "Ohne Beleg".
+- melden : je n'ai pas vu au navigateur que la carte "ma-sakra-zeit" rend bien la même barre de filtres (ze-filter-person) que l'écran Zeiterfassung complet ; aucun code lu ne masque cette barre selon `sicht`, mais ce n'est pas confirmé visuellement.

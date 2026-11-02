@@ -1,0 +1,62 @@
+SIM5 — TRAIN 3 — SUITE COMPLÈTE SOUS SERRURE RÉSEAU
+====================================================
+Écrit par : coordinateur cloud (session_01CDZeM7WKAVjr3981bFWJjz), seul intégrateur du train.
+Branche : origin/sim5/train-3-compo
+Tête de pose : d509bfd07
+Serrure : setup-netzsperre.mjs dans vite.config.js setupFiles (c018d8e19), présente sur la tête (grep = 1) ; netzsperre.test.js 5/5 avant chaque passe.
+Commande : npx vitest run --shard=N/4 --maxWorkers=1, dans un worktree propre de la tête jouée.
+Conteneur : cloud, proxy non sélectif — d'où la serrure (règle 9015f749d).
+
+1. PREMIÈRE PASSE SUR a751e1457 (23.10, 01:45:10 → 02:52:44 UTC) — 3 ROUGES, tous traités avant la tête finale
+   shard 1/4 : 1 rouge | 8801 verts | 2 sautés ; shard 2/4 : 1 rouge | 9417 verts ; shard 3/4 : 0 rouge | 9385 verts ;
+   shard 4/4 : 1 rouge | 9606 verts.
+   Les trois rouges, confrontés à BEFUNDE-M4*.jsonl (docs/AUTOPILOT/VT2609/LAUF-4/) : ABSENTS. Aucun masqué
+   (pas de skip, pas d'assertion affaiblie, pas de délai relevé, pas d'oracle régénéré) :
+   a) lauf4/m4-rejeu-des-presumes.test.js, chaîne du 2026-11-28 ketteVermerken : « expected 501 to be 504 ».
+      Verdict PASS et écart [] tenus ; seule la POSITION a bougé (+3 gestes avant lui : fiches FAKTEN neuves du
+      train, chatRepository.dispoSenden, aktenRepository.punktGeprueft). Correctif f96309778 :
+      BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl l.23-24 "chaine":501 → 504 + chaineNotiz, remplacement 1:1 ; banc 17/17.
+   b) wortlaut-507-ln-unterschrift-scroll.test.js ⑤ : le bloc A14 de lot C fermait la feuille à la place d'un
+      bloc WORTLAUT. Correctif de lot C fe7437aff, fusionné (ff) dans la tête.
+   c) agenten-11-09-rezepte-dokumentation.test.js ⑥ : la clause épinglait l'ORTHOGRAPHE de l'appel
+      (« 000_Inhaltsverzeichnis.pdf » littéral) alors que la cure d'O4 le produit par archivName(..., 0, ...).
+      Correctif d'O4 074fa7f79 (cueilli en d509bfd07) : la clause mesure le NOM PRODUIT, élargissement borné,
+      5 mutations restent rouges ; 11-09 + LOW-dokumentation 129 verts. Attribution confirmée indépendamment
+      par lot B (7ddd1eb27).
+   Après ces correctifs : chaîne LAUF-4 régénérée en UN passage sur la tête 66f5bacf7 (076dbd776).
+
+2. PASSE COMPLÈTE SUR d509bfd07 (23.10, 03:40:22 → 04:33:31 UTC)
+   (une première tentative partie à 03:24:01 a été coupée au shard 1 par un redémarrage du conteneur ;
+    relancée entière, rien n'en est repris)
+   build : rc=0 (03:40:58)
+   shard 1/4 : 710 fichiers passés | 1 sauté ; 8809 verts | 2 sautés ; EXIT=0 (03:55:59)
+   shard 2/4 : 711 fichiers ; 9422 verts | 2 sautés ; EXIT=0 (04:07:14)
+   shard 3/4 : 711 fichiers ; 9390 verts | 4 sautés ; EXIT=0 (04:21:28)
+   shard 4/4 : 710 fichiers ; 9607 verts | 2 sautés ; EXIT=0 (04:33:31)
+   Total : 37 228 verts, 0 rouge, 10 sautés.
+
+3. GATE SWEEP (src/diagnose/gate-sweep.json, inchangé par la suite : absent des effets de bord)
+   summe : portes 684, gruen 4267, rot 0, ohne 3257 — identique au fichier commité (076dbd776).
+
+4. EFFETS DE BORD DE LA SUITE, remis à la tête par git checkout (la tête jouée reste la tête posée) :
+   docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json
+   docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+   docs/AUTOPILOT/VT10F/WELT-DUMP.json
+   docs/AUTOPILOT/VT2609/ORAKEL-2026-11-30.json
+   src/diagnose/flex-zeilen.json
+   src/diagnose/seiten-abdeckung.json
+   Arbre propre après remise (git status : 0 ligne).
+
+5. BANC LAUF 4 : compris dans la suite (src/__tests__/lauf4/), 0 rouge ; chaîne 076dbd776 : kontrollen 3234 gestes /
+   1 passe / 0 faute, portes 0/0, banc 13 fichiers / 192 tests verts.
+
+6. MANIFESTE DES MIGRATIONS : TRAIN-3/MANIFESTE-MIGRATIONS.md (copie de ce répertoire).
+   Sept migrations ÉCRITES, aucune appliquée par ce train, staging d'abord :
+   20261022220000, 20261022221000, 20261022223000, 20261022224000 (O4), 20261022233000 (Istzeiten),
+   20261023000000 (O4), 20261023001500 (O6, mot de Wilfrid 23.10 03 h 58) ; + fonction Edge notify (O4 78d7f7bc8).
+
+7. BUILD (local, tête d509bfd07) : dist/assets/index-DdQdPjPP.js, 2 055 786 octets, md5 b2671048a4ed
+   — à comparer au build servi après la pose.
+
+VERDICT : SUITE VERTE sur d509bfd07 — 37 228 verts, 0 rouge, 10 sautés ; Gate Sweep rot 0 ; arbre propre ;
+tête poussée sur origin/sim5/train-3-compo.

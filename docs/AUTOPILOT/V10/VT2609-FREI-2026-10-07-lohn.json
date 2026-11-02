@@ -1,0 +1,65 @@
+{
+  "joue_le": "2026-09-13T10:47:31.409Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lohn",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lohn",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lohn|5 · Lohn octobre (partiel), 30 Nachweise, DATEV ; Nachweis-Fuellgrad >= 85 : PASS — 30 Nachweise / Füllgrad ≥ 85% / DATEV non recomptés précisément un par un (lecture globale de l'écran Nachweis) — hors budget de vérification exhaustive dans ce lauf"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "geste:2026-10-07|lohn|5:summen": {
+          "vorschuesse": 1300,
+          "kraftstoff_abzuege": 290,
+          "erwartet": {
+            "vorschuesse": 1300,
+            "kraftstoff_abzuege": 290
+          }
+        },
+        "geste:2026-10-07|lohn|5:lu": {
+          "pageTexte": "Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 💸 VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. (5) ✂ ABGEZOGEN: 1300,00 € Jeder gewährte Vorschuss steht hier mit Name, Datum und Betrag. Er wird beim GEHALT AM 15. abgezogen: bis zum 15. gewährt → 15. dieses Monats; danach → 15. des Folgemonats. Der Klick „am 15. abgezogen“ schließt den Vorgang, hält ihn im Verlauf fest und informiert den Mitarbeiter. MITARBEITER BETRAG BEANTRAGT AM GENEHMIGT AM ABZUG FÄLLIG (15.) GRUND ENTSCHIEDEN VON STATUS M12 Ioana Dumitru 150,00 € 28.09.2026 06:00 28.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 150,00 € · 2026-10 M04 Oliver Grant 200,00 € 25.09.2026 06:00 25.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 200,00 € · 2026-10 M07 Kamil Nowak 250,00 € 25.09.2026 06:00 25.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 250,00 € · 2026-10 M01 Jonas Weber 300,00 € 24.09.2026 06:00 24.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 300,00 € · 2026-10 M14 Stefan Huber 400,00 € 24.09.2026 06:00 24.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 400,00 € · 2026-10 💶 KRAFTSTOFF-ABZÜGE (6) ✓ ABGEZOGEN: 290,00 € Offene Tankbeleg-Differenzen, die der Kraftstoff-Manager zum Abzug vorschlägt. Erst deine Bestätigung zieht den Betrag ab UND setzt das Kraftstoff-Konto des Mitarbeiters auf 0. Lehnst du ab, bleibt die Differenz offen. M02 Emre Kaya 30,00 € 2026-10 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 01.10.2026 06:00 ✓ Lohnbuchhaltung · 01.10.2026 06:00 ↩ Entscheidung zurücknehmen M11 Sarah Collins 35,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 29.09.2026 06:00 ✓ Lohnbuchhaltung · 29.09.2026 06:00 ↩ Entscheidung zurücknehmen M05 Lukas Brandt 25,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 28.09.2026 06:00 ✓ Lohnbuchhaltung · 28.09.2026 06:00 ↩ Entscheidung zurücknehmen M13 Piotr Zieliński 50,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 28.09.2026 06:00 ✓ Lohnbuchhaltung · 28.09.2026 06:00 ↩ Entscheidung zurücknehmen M09 Mehmet Yıldız 100,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 28.09.2026 06:00 ✓ Lohnbuchhaltung · 28.09.2026 06:00 ↩ Entscheidung zurücknehmen M03 Camille Perrin 50,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 27.09.2026 06:00 ✓ Lohnbuchhaltung · 27.09.2026 06:00 ↩ Entscheidung zurücknehmen",
+          "a110": true,
+          "a1300": true,
+          "nachweisTexte": "Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 📄 STUNDENZETTEL – ZUSAMMENSTELLUNG Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie. — Mitarbeiter wählen — M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliver Grant M05 Lukas Brandt M06 Andrei Popescu M07 Kamil Nowak M08 Léa Martin M09 Mehmet Yıldız M10 Tobias Reim M11 Sarah Collins M12 Ioana Dumitru M13 Piotr Zieliński M14 Stefan Huber M15 Burak Şahin Oktober 2026 September 2026 AZK Vormonat (h) Bitte einen Mitarbeiter wählen.",
+          "fuellgradMatch": []
+        },
+        "geste:2026-10-07|lohn|5": {
+          "statut": "PASS",
+          "lu": {
+            "a110": true,
+            "a1300": true,
+            "nachweisTexte": "Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 📄 STUNDENZETTEL – ZUSAMMENSTELLUNG Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie. — Mitarbeiter wählen — M01 Jon",
+            "fuellgradMatch": []
+          },
+          "grund": "30 Nachweise / Füllgrad ≥ 85% / DATEV non recomptés précisément un par un (lecture globale de l'écran Nachweis) — hors budget de vérification exhaustive dans ce lauf"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

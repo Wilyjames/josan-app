@@ -1,0 +1,99 @@
+{
+  "nr": "S88",
+  "rolle": "correcteur",
+  "datum": "2026-09-05",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/88.json",
+  "repariert": [
+    {
+      "was": "ECRAN + BOUTON CONSTRUITS — le bandeau « Neue Version verfügbar » et son bouton « Jetzt aktualisieren ». Ils n'existaient nulle part : le seul endroit qui portait ces mots était FaulerBildschirm, c'est-à-dire APRÈS que l'écran soit tombé. S88 les exige à 16:03 (« le bandeau apparaît ») et à 16:05 (« il accepte la mise à jour »).",
+      "wo": "src/modules/pwa/components/NeueVersionBanner.jsx (neuf), monté dans src/legacy/App.jsx à côté de <FrageHost/>",
+      "beweis": "banc agenten-szenario-s88-neue-version-wartet.test.js, 5 it sur bannerZustand : « » sans version, « angeboten » pendant la saisie, « vorgemerkt » si accepté pendant la saisie, « uebernimmt » une fois la saisie finie, « » après Später"
+    },
+    {
+      "was": "DEFAUT REPARE — public/sw.js appelait self.skipWaiting() dans install, SANS condition : le nouveau build prenait la main sur tous les onglets ouverts à l'instant du déploiement. C'est la cause directe de l'erreur console relevée par le mesureur (« Failed to load module script … MIME type text/html » : le shell de l'ancien build redemande un chunk qui n'existe plus, le serveur SPA répond index.html). La bascule est désormais un ACTE : le seul skipWaiting du fichier est gardé par le mot « uebernehmen », envoyé par le bandeau, donc par la personne.",
+      "wo": "public/sw.js — listener install (skipWaiting retiré) et listener message (e.data === \"uebernehmen\" → self.skipWaiting())",
+      "beweis": "2 it qui LISENT public/sw.js : le bloc install ne contient plus skipWaiting ; un seul appel self.skipWaiting() dans tout le code (commentaires retirés) et il est gardé par le mot"
+    },
+    {
+      "was": "DEFAUT REPARE — signature d'échec n°1 de S88 (« la saisie d'Andrei effacée par le rechargement, 3 champs perdus »). installiereChunkNeuladung rechargeait la page au premier vite:preloadError, sans regarder si quelqu'un tapait. Le rechargement attend maintenant la fin de la saisie ; l'erreur reste empêchée de casser le rendu (preventDefault) dans les deux cas, et la fenêtre anti-boucle n'est PAS consommée par un refus — le rechargement reste possible dès la saisie terminée.",
+      "wo": "src/lib/neuladung.js — installiereChunkNeuladung({ laeuftEingabe })",
+      "beweis": "3 it : hors saisie il recharge (n°361 intact) ; pendant la saisie 0 rechargement + preventDefault appelé ; la fenêtre n'est pas consommée (le rechargement part au 2ᵉ événement, une fois la saisie finie)"
+    },
+    {
+      "was": "DEFAUT REPARE — même trou dans le filet des écrans paresseux : versucheNeuLaden rechargeait par-dessus une saisie. Elle rend false pendant une saisie ; l'écran cassé montre alors son message et son bouton (branche ② déjà écrite), la personne recharge quand elle a fini.",
+      "wo": "src/components/FaulerBildschirm.jsx — versucheNeuLaden",
+      "beweis": "garde saisieLaeuftIrgendwo() en tête de fonction ; les 3 it existants de FaulerBildschirm restent verts (src/components : 0 rouge)"
+    },
+    {
+      "was": "PORTE CONSTRUITE (côté client, pure et testable) — le registre des saisies en cours : eingabeBeginnt/eingabeEndet/beobachteEingaben pour les écrans qui savent qu'ils tiennent quelque chose de non enregistré, et eingabeImDom pour ceux qui ne le savent pas (un champ au focus qui porte du texte EST une saisie). Les « 3 champs sur 5 » d'Andrei sont protégés sans réécrire les cinquante formulaires de la maison.",
+      "wo": "src/modules/pwa/neue-version.js (neuf)",
+      "beweis": "8 it : deux écrans concurrents (le premier qui finit ne libère pas le second), abonné qui lève sans entraîner les autres, case à cocher/bouton/fichier qui ne bloquent PAS un déploiement, champ vide ou blanc qui ne bloque pas"
+    },
+    {
+      "was": "L'écran du LN de Sakra déclare sa saisie : tant qu'un Nachweis est ciblé ou en cours de dépôt, le sol ne bouge pas. C'est l'écran nommé par S88 (SakraLnBereich, 16:02).",
+      "wo": "src/modules/ln/components/SakraLnBereich.jsx — useEffect sur [ziel, busy, name] → eingabeBeginnt(\"ln:sakra:<name>\")",
+      "beweis": "src/modules/ln entier vert (40 fichiers, 595 it avec pwa)"
+    },
+    {
+      "was": "La bascule ne recharge la page QU'APRÈS que le worker a réellement pris la main (controllerchange), une seule fois même si l'événement tire deux fois. Recharger avant, c'était redemander les chunks du build mort — l'erreur MIME exacte que le mesureur a lue.",
+      "wo": "src/modules/pwa/neue-version.js — uebernahmeAusloesen",
+      "beweis": "1 it : postMessage(\"uebernehmen\") part, 0 rechargement tant que controllerchange n'a pas tiré, 1 seul rechargement après deux tirs"
+    },
+    {
+      "was": "La décision de bascule est posée à la personne avec frage() et un okLabel explicite, jamais un clic distrait : « Nach der Eingabe aktualisieren » quand une saisie court, « Jetzt aktualisieren » sinon, « Später » en annulation.",
+      "wo": "src/modules/pwa/components/NeueVersionBanner.jsx — annehmen()",
+      "beweis": "forme de la maison respectée (frage + okLabel + abbrechenLabel), toutes les chaînes passées par tt()"
+    }
+  ],
+  "offen": [
+    "S88 · acte central non rejouable en machine : « déployer un build neuf en direct pendant une saisie ». Le correcteur a réparé le mécanisme et l'a mis sous banc, mais la PREUVE À L'ÉCRAN demande deux builds successifs servis à la même fenêtre Chrome — c'est un acte de session (déploiement), pas d'agent. À rejouer par SCHIRM après le prochain déploiement : le bandeau doit apparaître SANS que la page bouge, et la saisie doit survivre.",
+    "S88 · l'impact « Notifications : cloche de rejet chez Andrei, cloche d'accept chez Nadine » et « Verlauf : 4 lignes dont le motif du rejet » n'a PAS été retouché : le mesureur ne l'a pas mesuré (acte central SANS_MESURE) et rien ne le dit rouge. Le cycle rejet/reprise du LN n'est donc ni confirmé ni infirmé par cette correction.",
+    "FOREIGN — src/__tests__/n158-kein-akt-ohne-spur.test.js ⑩ est ROUGE, et ce rouge n'est PAS le mien : « verwaltung.psaLieferungStornieren : dispense inutile — cette méthode trace, son nom doit sortir de BEKANNT ». Il vient de src/modules/verwaltung/repository.js, modifié en même temps par un autre correcteur (bancs agenten-szenario-s33 / s35 non suivis). Je n'y touche pas."
+  ],
+  "faux_rouges": [
+    {
+      "was": "« Groupe LOHN sous le rôle LN-Management » — la sonde a cherché une entrée qui n'a jamais porté ce nom.",
+      "warum": "Il n'existe AUCUN groupe « LOHN » dans le menu de l'app. L'entrée `ln` « Leistungsnachweise » vit dans le groupe PLANUNG (src/legacy/App.jsx, NAVG), et le rôle lnb la porte bien : DISPO_ALLOW.lnb = [...STATS_BASE, \"ln\", \"speicher\", \"msgs\", \"todos\", \"konto\", \"showroom\"] (src/lib/roles.js l.261). Les entrées de paie (lohnauto/lohn/lohnmonat/loehne) vivent dans le groupe VERWALTUNG et ne sont PAS ouvertes à lnb, ce qui est la doctrine : lnb « prüft & verwaltet Leistungsnachweise », il ne fait pas la paie. Rien à réparer dans l'app ; la sonde doit naviguer PLANUNG > Leistungsnachweise.",
+      "app_beruehrt": false
+    },
+    {
+      "was": "« PROTOKOLL > Verlauf : navigation rendue mais entrée active lue = Datencenter » sous le rôle LN-Management.",
+      "warum": "Le groupe PROTOKOLL est filtré par `allow` et n'apparaît PAS pour lnb : `verlauf` n'est pas dans DISPO_ALLOW.lnb. La doctrine est écrite au-dessus du groupe dans src/legacy/App.jsx (n°99) : « LE VERLAUF de toute l'app … accessible à l'Administrator, la Geschäftsführung et le chef d'équipe. Le groupe n'apparaît que pour ces trois profils (allow). » La sonde a donc cliqué dans le vide et lu l'entrée active précédente (datencenter, dernier élément de STATS_BASE). S88 lit le Verlauf avec le profil master, qui le porte. Rien à réparer ; la sonde doit lire le Verlauf sous master.",
+      "app_beruehrt": false
+    }
+  ],
+  "fichiers": [
+    "src/modules/pwa/neue-version.js",
+    "src/modules/pwa/components/NeueVersionBanner.jsx",
+    "src/modules/pwa/__tests__/agenten-szenario-s88-neue-version-wartet.test.js",
+    "public/sw.js",
+    "src/lib/neuladung.js",
+    "src/components/FaulerBildschirm.jsx",
+    "src/modules/ln/components/SakraLnBereich.jsx",
+    "src/legacy/App.jsx"
+  ],
+  "tests": {
+    "befehl": "npx vitest run src/modules/pwa src/modules/ln src/components src/__tests__/n158-kein-akt-ohne-spur.test.js --no-file-parallelism",
+    "eigene": "45 Dateien / 632 it VERT (dont 21 it neufs S88)",
+    "fremd_rot": "1 it — n158 ⑩ verwaltung.psaLieferungStornieren, appartient à un autre correcteur en vol",
+    "eslint": "propre sur les 8 fichiers"
+  },
+  "n158": "aucune écriture en base n'est introduite : la bascule d'un build est un acte de navigateur, pas un acte de la maison. Aucune porte de repository, donc aucune trace n158, aucune garde de rôle et aucun mois clos à poser — et le banc n158 le confirme (aucune dette nouvelle).",
+  "css_manquant": [
+    ".nv-banner — bandeau fixe bas d'écran (position:fixed;left:12px;right:12px;bottom:12px;z-index haut, fond navy #0E2436, texte blanc, radius 12px, ombre portée, flex + wrap). Posé en style en ligne dans NeueVersionBanner.jsx faute de pouvoir écrire dans src/styles.js.",
+    ".nv-banner .nv-spaeter — bouton secondaire sur fond sombre (fond transparent, bordure rgba(255,255,255,.35), radius 8px, padding 6px 10px). Même remarque.",
+    "sous 620 px (ronde RESPONSIVE) le bandeau doit passer en colonne : .nv-banner{flex-direction:column;align-items:stretch} — non posable en ligne, à ajouter dans styles.js."
+  ],
+  "i18n_manquant": [
+    { "de": "Neue Version verfügbar", "fr": "Nouvelle version disponible", "en": "New version available", "tr": "Yeni sürüm mevcut", "pl": "Dostępna nowa wersja", "ro": "Versiune nouă disponibilă" },
+    { "de": "Neue Version übernehmen?", "fr": "Passer à la nouvelle version ?", "en": "Switch to the new version?", "tr": "Yeni sürüme geçilsin mi?", "pl": "Przejść na nową wersję?", "ro": "Treci la versiunea nouă?" },
+    { "de": "Jetzt aktualisieren", "fr": "Mettre à jour maintenant", "en": "Update now", "tr": "Şimdi güncelle", "pl": "Zaktualizuj teraz", "ro": "Actualizează acum" },
+    { "de": "Nach der Eingabe aktualisieren", "fr": "Mettre à jour après la saisie", "en": "Update after this entry", "tr": "Giriş bittikten sonra güncelle", "pl": "Zaktualizuj po zakończeniu wpisu", "ro": "Actualizează după introducere" },
+    { "de": "Später", "fr": "Plus tard", "en": "Later", "tr": "Daha sonra", "pl": "Później", "ro": "Mai târziu" },
+    { "de": "Eine Eingabe läuft noch. Die Aktualisierung wartet, bis du fertig bist — nichts geht verloren.", "fr": "Une saisie est encore en cours. La mise à jour attend que tu aies fini — rien n'est perdu.", "en": "An entry is still open. The update waits until you are done — nothing is lost.", "tr": "Bir giriş hâlâ açık. Güncelleme sen bitirene kadar bekler — hiçbir şey kaybolmaz.", "pl": "Wpis jest jeszcze otwarty. Aktualizacja poczeka, aż skończysz — nic nie zginie.", "ro": "O introducere este încă în curs. Actualizarea așteaptă până termini — nu se pierde nimic." },
+    { "de": "Die App lädt einmal neu. Deine Sitzung bleibt bestehen.", "fr": "L'app se recharge une fois. Ta session reste ouverte.", "en": "The app reloads once. Your session stays open.", "tr": "Uygulama bir kez yeniden yüklenir. Oturumun açık kalır.", "pl": "Aplikacja przeładuje się raz. Twoja sesja pozostaje otwarta.", "ro": "Aplicația se reîncarcă o dată. Sesiunea ta rămâne deschisă." },
+    { "de": "Wird übernommen, sobald deine Eingabe fertig ist.", "fr": "Sera appliquée dès que ta saisie sera terminée.", "en": "Will be applied as soon as your entry is finished.", "tr": "Girişin biter bitmez uygulanacak.", "pl": "Zostanie zastosowana, gdy tylko skończysz wpis.", "ro": "Va fi aplicată de îndată ce termini introducerea." },
+    { "de": "Deine Eingabe bleibt erhalten — die App wechselt erst, wenn du es sagst.", "fr": "Ta saisie est conservée — l'app ne bascule que lorsque tu le dis.", "en": "Your entry is kept — the app switches only when you say so.", "tr": "Girişin korunur — uygulama ancak sen söyleyince geçiş yapar.", "pl": "Twój wpis zostaje zachowany — aplikacja przełączy się dopiero, gdy powiesz.", "ro": "Introducerea ta se păstrează — aplicația trece doar când spui tu." }
+  ],
+  "notes": "Le mesureur a rendu S88 ROUGE avec l'acte central SANS_MESURE et deux navigations non tranchées. Les deux navigations sont des FAUX ROUGES de sonde, doctrine citée ci-dessus (aucun groupe LOHN n'existe ; le groupe PROTOKOLL est réservé master/chefin/teamleiter par le commentaire n°99 d'App.jsx). L'erreur console, elle, était VRAIE et son mécanisme est le terrain même de S88 : skipWaiting() sans condition dans install faisait basculer le build sous les doigts, un chunk disparu recevait index.html en text/html, et le rechargement automatique emportait la saisie. Les trois maillons sont réparés et le bandeau qui manquait est construit. Ce qui reste ouvert est une PREUVE, pas un défaut : il faut deux déploiements successifs servis à la même fenêtre pour le voir à l'écran, ce qu'aucun agent ne peut déclencher. Aucun semis en base, aucun sol à rendre : cette correction ne touche que le navigateur."
+}

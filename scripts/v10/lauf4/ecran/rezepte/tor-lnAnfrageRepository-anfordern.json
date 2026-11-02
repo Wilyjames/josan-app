@@ -1,0 +1,12 @@
+{
+  "familie": "tor-lnAnfrageRepository-anfordern",
+  "schirm": "ln",
+  "braucht": ["tag", "titel"],
+  "toren": ["lnAnfrageRepository.anfordern"],
+  "schritte": [
+    { "klick": "button:has-text(\"Nach Tag\")", "nav": true },
+    { "waehle": ".wp .jw-knopf", "text": "${eingabe.tag}" },
+    { "klick": ".ln-card:has-text(\"${eingabe.titel}\") button:has-text(\"LN anfordern\")" }
+  ],
+  "anmerkung": "LnManagementView.jsx:870-871/887-888 : bouton « 📨 LN anfordern » (texte « Erneut erinnern » si une réclamation est déjà ouverte — non rencontré sur les gestes #kontrolle mesurés, tous en première demande) sur la carte .ln-card (onglet « Nach Tag », même carte que sakraAnschreiben/klaerungRepository.fragen) → hooks.js:622-664 lnAnfordern(box) → v=verantwortlicheDerBox(woche,box.bi,stamm) CALCULÉ par l'écran (le/les Sakra, ou toute l'équipe s'il n'y en a aucun) → lnAnfrageRepository.anfordern({key, tag:week.tag, bi:box.bi, titel:box.title, anr:box.anr, von, bis, wer, empfaenger:v.personen, ganzesTeam:v.ganzesTeam}). eingabe.empfaenger/ganzesTeam décrivent CE QUE ce calcul produit dans le monde mesuré une fois la bonne semaine+Baustelle affichées (même famille que wocheBestaetigen/alleDurchgefuehrt), pas une sélection — braucht=[tag,titel] seul. Contrairement à ln.sakraAnschreiben (même écran, même onglet), eingabe porte ICI un champ `tag` séparé (pas seulement une clé composite) : la semaine se règle directement, sans découpage de chaîne. Catalogue vérifié sans doublon."
+}

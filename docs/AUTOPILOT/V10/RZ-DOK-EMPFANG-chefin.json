@@ -1,0 +1,773 @@
+{
+  "joue_le": "2026-09-12T04:21:05.722Z",
+  "rapport": "RZ-DOK-EMPFANG-chefin.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --profilname dok-empfang-chefin --filtre rz-dok-empfang",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-dok-empfang",
+      "origine": "Wortlaut 197 bis (12.09.2026) · la réception : cloche, pièce, aperçu, PDF reçu — et la décision ③ chez le Teamleiter",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung"
+        },
+        {
+          "ok": true,
+          "phrase": "la cloche `button.nbell` est dans la barre du haut"
+        },
+        {
+          "ok": true,
+          "phrase": "la cloche s'ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "le panneau `.nbell-panel` est monté"
+        },
+        {
+          "ok": true,
+          "phrase": "la cloche porte au moins un avis « Dokumentation Lohnbuchhaltung — September 2026 » (titres lus : [\"Dokumentation Lohnbuchhaltung — September 2026\",\"Dokumentation Lohnbuchhaltung — 24.09.2026\",\"Dokumentation Lohnbuchhaltung — September 2026\",\"Dokumentation Lohnbuchhaltung — September 2026\",\"Dokumentation Lohnbuchhaltung — 24.09.2026\",\"Rechnung einer Baustelle zugeordnet\",\"Rechnung einer Baustelle zugeordnet\",\"Kraftstoff-Freigabe: 300,00 €\",\"Kraftstoff-Freigabe: 500,00 €\",\"Kraftstoff-Freigabe: 300,00 €\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "la cloche de « Geschäftsführung » porte l'avis « Dokumentation Lohnbuchhaltung — … » (titres lus : [\"Dokumentation Lohnbuchhaltung — September 2026\",\"Dokumentation Lohnbuchhaltung — 24.09.2026\",\"Dokumentation Lohnbuchhaltung — September 2026\",\"Dokumentation Lohnbuchhaltung — September 2026\",\"Dokumentation Lohnbuchhaltung — 24.09.2026\",\"Rechnung einer Baustelle zugeordnet\",\"Rechnung einer Baustelle zugeordnet\",\"Kraftstoff-Freigabe: 300,00 €\",\"Kraftstoff-Freigabe: 500,00 €\",\"Kraftstoff-Freigabe: 300,00 €\",\"Kraftstoff-Freigabe: 300,00 €\",\"Kraftstoff-Freigabe: 200,00 €\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune pièce « Anhang nicht mehr im Speicher » (lu : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'avis porte un bouton de pièce jointe (lu : [\"📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf\",\"Öffnen\",\"↩ Entscheidung ändern\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton porte le NOM du fichier (lu : « 📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de la pièce se clique (lui seul)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'aperçu de la maison (DateiVorschau) s'ouvre sur la pièce"
+        },
+        {
+          "ok": true,
+          "phrase": "l'aperçu porte le nom annoncé par la cloche : « Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf » (lu : « Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le PDF se monte dans l'aperçu (iframe)"
+        },
+        {
+          "ok": true,
+          "phrase": "la fenêtre de l'aperçu est VISIBLE dans l'écran, pas seulement montée dans le DOM (rect {\"top\":40,\"left\":120,\"w\":1040,\"h\":820} dans une fenêtre {\"w\":1280,\"h\":900}, scrollY 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'en-tête de l'aperçu (le nom du fichier, la croix) tient dans l'écran (en-tête {\"top\":40,\"h\":64}, fenêtre {\"w\":1280,\"h\":900})"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « ⬇ Herunterladen » de l'aperçu est ATTEIGNABLE à la main (bouton {\"top\":54,\"h\":37}, fenêtre {\"w\":1280,\"h\":900})"
+        },
+        {
+          "ok": true,
+          "phrase": "« ⬇ Herunterladen » de l'aperçu rend le fichier"
+        },
+        {
+          "ok": true,
+          "phrase": "le fichier est un PDF (en-tête « %PDF- »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le PDF se lit (ok)"
+        },
+        {
+          "ok": true,
+          "phrase": "le PDF est le livre de « Lohnbuchhaltung »"
+        },
+        {
+          "ok": true,
+          "phrase": "la pièce reçue porte son numéro DOK-<Jahr>-LO-nnnn (décision ⑮)"
+        },
+        {
+          "ok": true,
+          "phrase": "Geschäftsführung : la pièce entière porte les montants du mois (« € » lus : 177)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'aperçu se referme"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CGclL3Mh",
+          "seite": "CGclL3Mh",
+          "nachgeladen": 0
+        },
+        "anfang": {
+          "ok": true,
+          "gruppen": [
+            "GESCHÄFTSFÜHRUNG",
+            "KOORDINATION",
+            "STEUERUNG",
+            "STATISTIK",
+            "PLANUNG 26",
+            "KOMMUNIKATION 11",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "PERSONAL & KOSTEN",
+            "VERWALTUNG",
+            "PROJEKTMANAGEMENT",
+            "PROTOKOLL",
+            "TEAM",
+            "MITARBEITER-ANSICHT ›"
+          ],
+          "eintraege": [
+            "Zahlen-Cockpit",
+            "Berichte",
+            "Koordination",
+            "Alle Aufgaben",
+            "Ziele",
+            "Überwachung",
+            "Cockpit",
+            "Monat & Statistik",
+            "Kosten & Erlöse",
+            "Rentabilität je Baustelle",
+            "Kosten-Zuordnung",
+            "Kostenmodell",
+            "Defizit-Analyse",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Kraftstoff 2",
+            "Material",
+            "Material-QR",
+            "Leistungsnachweise 24",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen 2",
+            "Anträge 9",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse"
+          ]
+        },
+        "glocke": {
+          "da": true,
+          "badge": "85"
+        },
+        "glocke_panel": {
+          "leer": false,
+          "eintraege": [
+            {
+              "index": 0,
+              "titel": "Dokumentation Lohnbuchhaltung — September 2026",
+              "zeit": "Jetzt",
+              "text": "Lohnbuchhaltung hat die Dokumentation der Abteilung Lohnbuchhaltung für den Zeitraum September 2026 gesendet.",
+              "anhaenge": [
+                "📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+                "Öffnen",
+                "↩ Entscheidung ändern"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 1,
+              "titel": "Dokumentation Lohnbuchhaltung — 24.09.2026",
+              "zeit": "Jetzt",
+              "text": "Lohnbuchhaltung hat die Dokumentation der Abteilung Lohnbuchhaltung für den Zeitraum 24.09.2026 gesendet.",
+              "anhaenge": [
+                "📎 Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf",
+                "Öffnen",
+                "↩ Entscheidung ändern"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 2,
+              "titel": "Dokumentation Lohnbuchhaltung — September 2026",
+              "zeit": "Jetzt",
+              "text": "Lohnbuchhaltung hat die Dokumentation der Abteilung Lohnbuchhaltung für den Zeitraum September 2026 gesendet.",
+              "anhaenge": [
+                "📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 3,
+              "titel": "Dokumentation Lohnbuchhaltung — September 2026",
+              "zeit": "Jetzt",
+              "text": "Lohnbuchhaltung hat die Dokumentation der Abteilung Lohnbuchhaltung für den Zeitraum September 2026 gesendet.",
+              "anhaenge": [
+                "📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+                "Öffnen",
+                "↩ Entscheidung ändern"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 4,
+              "titel": "Dokumentation Lohnbuchhaltung — 24.09.2026",
+              "zeit": "Jetzt",
+              "text": "Lohnbuchhaltung hat die Dokumentation der Abteilung Lohnbuchhaltung für den Zeitraum 24.09.2026 gesendet.",
+              "anhaenge": [
+                "📎 Josan_Dokumentation_Lohnbuchhaltung_Tag_2026-09-24.pdf",
+                "Öffnen",
+                "↩ Entscheidung ändern"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 5,
+              "titel": "Rechnung einer Baustelle zugeordnet",
+              "zeit": "1 Tg.",
+              "text": "Rechnung RE-VT2609-9005 · 21000,00 € · VT2609-B05 Darmstadt — LN-Management",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 6,
+              "titel": "Rechnung einer Baustelle zugeordnet",
+              "zeit": "2 Tg.",
+              "text": "Rechnung RE-VT2609-9003-N1 · 2600,00 € · VT2609-B03 Karlsruhe — LN-Management",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 7,
+              "titel": "Kraftstoff-Freigabe: 300,00 €",
+              "zeit": "3 Tg.",
+              "text": "M07 Kamil Nowak — Vorschlag 97,22 € → freigegeben 300,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 8,
+              "titel": "Kraftstoff-Freigabe: 500,00 €",
+              "zeit": "6 Tg.",
+              "text": "M15 Burak Şahin — Vorschlag 0,00 € → freigegeben 500,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 9,
+              "titel": "Kraftstoff-Freigabe: 300,00 €",
+              "zeit": "6 Tg.",
+              "text": "M10 Tobias Reim — Vorschlag 0,00 € → freigegeben 300,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 10,
+              "titel": "Kraftstoff-Freigabe: 300,00 €",
+              "zeit": "6 Tg.",
+              "text": "M12 Ioana Dumitru — Vorschlag 0,00 € → freigegeben 300,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 11,
+              "titel": "Kraftstoff-Freigabe: 200,00 €",
+              "zeit": "01.10.",
+              "text": "M01 Jonas Weber — Vorschlag 0,00 € → freigegeben 200,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 12,
+              "titel": "Kraftstoff-Freigabe: 250,00 €",
+              "zeit": "01.10.",
+              "text": "M07 Kamil Nowak — Vorschlag 0,00 € → freigegeben 250,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 13,
+              "titel": "Kraftstoff-Freigabe: 300,00 €",
+              "zeit": "30.09.",
+              "text": "M12 Ioana Dumitru — Vorschlag 0,00 € → freigegeben 300,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 14,
+              "titel": "Kraftstoff-Freigabe: 300,00 €",
+              "zeit": "29.09.",
+              "text": "M04 Oliver Grant — Vorschlag 37,09 € → freigegeben 300,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 15,
+              "titel": "Kraftstoff-Freigabe: 350,00 €",
+              "zeit": "29.09.",
+              "text": "M06 Andrei Popescu — Vorschlag 0,00 € → freigegeben 350,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 16,
+              "titel": "Kraftstoff-Freigabe: 250,00 €",
+              "zeit": "29.09.",
+              "text": "M07 Kamil Nowak — Vorschlag — → freigegeben 250,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 17,
+              "titel": "Kraftstoff-Freigabe: 400,00 €",
+              "zeit": "29.09.",
+              "text": "M08 Léa Martin — Vorschlag 0,00 € → freigegeben 400,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 18,
+              "titel": "Kraftstoff-Freigabe: 230,00 €",
+              "zeit": "28.09.",
+              "text": "M02 Emre Kaya — Vorschlag 0,00 € → freigegeben 230,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 19,
+              "titel": "Kraftstoff-Freigabe: 250,00 €",
+              "zeit": "28.09.",
+              "text": "M05 Lukas Brandt — Vorschlag — → freigegeben 250,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 20,
+              "titel": "Kraftstoff-Freigabe: 335,00 €",
+              "zeit": "26.09.",
+              "text": "M11 Sarah Collins — Vorschlag 0,00 € → freigegeben 335,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 21,
+              "titel": "Kraftstoff-Freigabe: 300,00 €",
+              "zeit": "26.09.",
+              "text": "M03 Camille Perrin — Vorschlag 0,00 € → freigegeben 300,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 22,
+              "titel": "Kraftstoff-Freigabe: 400,00 €",
+              "zeit": "26.09.",
+              "text": "M14 Stefan Huber — Vorschlag 0,00 € → freigegeben 400,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 23,
+              "titel": "Kraftstoff-Freigabe: 350,00 €",
+              "zeit": "25.09.",
+              "text": "M13 Piotr Zieliński — Vorschlag 0,00 € → freigegeben 350,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 24,
+              "titel": "Kraftstoff-Freigabe: 225,00 €",
+              "zeit": "25.09.",
+              "text": "M05 Lukas Brandt — Vorschlag 31,99 € → freigegeben 225,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 25,
+              "titel": "Kraftstoff-Freigabe: 400,00 €",
+              "zeit": "25.09.",
+              "text": "M09 Mehmet Yıldız — Vorschlag 0,00 € → freigegeben 400,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 26,
+              "titel": "Kraftstoff-Freigabe: 350,00 €",
+              "zeit": "25.09.",
+              "text": "M13 Piotr Zieliński — Vorschlag 0,00 € → freigegeben 350,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 27,
+              "titel": "Kraftstoff-Freigabe: 500,00 €",
+              "zeit": "24.09.",
+              "text": "M14 Stefan Huber — Vorschlag 0,00 € → freigegeben 500,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            },
+            {
+              "index": 28,
+              "titel": "Kraftstoff-Freigabe: 200,00 €",
+              "zeit": "24.09.",
+              "text": "M01 Jonas Weber — Vorschlag 0,00 € → freigegeben 200,00 €.",
+              "anhaenge": [
+                "Öffnen",
+                "⏰ Erinnerung",
+                "⏰ 24 h"
+              ],
+              "fehlend": []
+            }
+          ]
+        },
+        "karten_mit_diesem_titel": [
+          {
+            "index": 0,
+            "zeit": "Jetzt",
+            "anhaenge": [
+              "📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+              "Öffnen",
+              "↩ Entscheidung ändern"
+            ]
+          },
+          {
+            "index": 2,
+            "zeit": "Jetzt",
+            "anhaenge": [
+              "📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+              "Öffnen",
+              "⏰ Erinnerung",
+              "⏰ 24 h"
+            ]
+          },
+          {
+            "index": 3,
+            "zeit": "Jetzt",
+            "anhaenge": [
+              "📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+              "Öffnen",
+              "↩ Entscheidung ändern"
+            ]
+          }
+        ],
+        "karten_fuer_dieses_profil": [
+          0,
+          2,
+          3
+        ],
+        "karte": {
+          "index": 3,
+          "titel": "Dokumentation Lohnbuchhaltung — September 2026",
+          "zeit": "Jetzt",
+          "text": "Lohnbuchhaltung hat die Dokumentation der Abteilung Lohnbuchhaltung für den Zeitraum September 2026 gesendet.",
+          "anhaenge": [
+            "📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+            "Öffnen",
+            "↩ Entscheidung ändern"
+          ],
+          "fehlend": []
+        },
+        "anhang": "📎 Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+        "beweis_glocke": "C:\\Users\\wilfr\\josan-app\\docs\\AUTOPILOT\\V10\\DOK-EMPFANG\\geschftsfhrung-glocke.jpeg",
+        "vorschau": {
+          "titel": "Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+          "iframe": true,
+          "knoepfe": [
+            "⬇ Herunterladen",
+            "×"
+          ],
+          "rect": {
+            "top": 40,
+            "left": 120,
+            "w": 1040,
+            "h": 820
+          },
+          "fenster": {
+            "w": 1280,
+            "h": 900
+          },
+          "scrollY": 0,
+          "position": "static",
+          "bgPosition": "fixed",
+          "sichtbar": true,
+          "kinder": [
+            {
+              "klasse": "datei-vorschau",
+              "h": 820
+            }
+          ],
+          "bgStil": {
+            "display": "flex",
+            "align": "center",
+            "justify": "center",
+            "overflow": "visible",
+            "padding": "18px"
+          },
+          "bgRect": {
+            "top": 0,
+            "left": 0,
+            "w": 1280,
+            "h": 900
+          },
+          "ahnen": [],
+          "elternKette": [
+            "BODY.",
+            "HTML."
+          ],
+          "boxMaxHoehe": "none",
+          "kopfRect": {
+            "top": 40,
+            "h": 64
+          },
+          "kopfImFenster": true,
+          "ladenRect": {
+            "top": 54,
+            "h": 37
+          },
+          "ladenImFenster": true
+        },
+        "vorschau_platz": {
+          "rect": {
+            "top": 40,
+            "left": 120,
+            "w": 1040,
+            "h": 820
+          },
+          "fenster": {
+            "w": 1280,
+            "h": 900
+          },
+          "scrollY": 0,
+          "position": "static",
+          "bgPosition": "fixed",
+          "sichtbar": true,
+          "kinder": [
+            {
+              "klasse": "datei-vorschau",
+              "h": 820
+            }
+          ],
+          "bgStil": {
+            "display": "flex",
+            "align": "center",
+            "justify": "center",
+            "overflow": "visible",
+            "padding": "18px"
+          },
+          "bgRect": {
+            "top": 0,
+            "left": 0,
+            "w": 1280,
+            "h": 900
+          },
+          "ahnen": [],
+          "elternKette": [
+            "BODY.",
+            "HTML."
+          ],
+          "boxMaxHoehe": "none",
+          "kopfRect": {
+            "top": 40,
+            "h": 64
+          },
+          "ladenRect": {
+            "top": 54,
+            "h": 37
+          }
+        },
+        "beweis_vorschau": "C:\\Users\\wilfr\\josan-app\\docs\\AUTOPILOT\\V10\\DOK-EMPFANG\\geschftsfhrung-vorschau.jpeg",
+        "download": {
+          "ok": true,
+          "dateien": [
+            {
+              "name": "Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+              "groesse": 490907
+            }
+          ],
+          "grund": "",
+          "dauer_s": 1.5
+        },
+        "pdf": {
+          "name": "Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+          "groesse": 490907,
+          "kopf": "%PDF-",
+          "seiten": 20,
+          "fehler": "",
+          "anfang": "MITARBEITER 15 STUNDEN (EINSÄTZE) 824:29 h BÜRO-STUNDEN 60.5 h BRUTTO 54192,54 € ABZÜGE 260,00 € FREIGABEN 3 von 15 KLÄRUNGSFÄLLE OFFEN 0 MONATE ABGESCHLOSSEN 1 von 1 Eröffnung und Schluss Posten Am Anfang Am Ende Klärungsfälle offen 0 0 Monate ohne Abschluss (bis dahin) 0 0 Auffälligkeiten Was eine Handlung verlangt — nach den Regeln und Schwellen der Geschäftsführung. Datum Regel Objekt Seit Hinweis 01.09.2026 Lohn-Freigabe fehlt M04 Oliver Grant · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M05 Lukas Brandt · September 2026 "
+        },
+        "nummer": "DOK-2026-LO-0001",
+        "euro_zeichen": 177
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T05:07:46.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "dok-empfang-chefin",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 3,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

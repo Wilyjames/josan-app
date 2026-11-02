@@ -1,0 +1,869 @@
+{
+  "joue_le": "2026-09-11T15:31:34.341Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-vw-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-verwaltung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-vw-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Verwaltung connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|verwaltung|0 · Dossiers des quinze relus ; radar J-60 / J-30 / J-7 ; Schulung planifi : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|verwaltung|3 · Dokument M06 a J-7 -> nicht planbar -> Dokument anfordern ; AU J+3 rel : BLOCKED — l'écran ne rend pas : la relance J+3 POUR M02 (sa Krankmeldung sans AU du 24.09 n'a jamais été posée : geste libre de la voie « mitarbeiter » du 24.09)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|verwaltung|6 · Dokument M06 EXPIRE (30.09) : nicht planbar, Lohnfreigabe bloquee ; PS : BLOCKED — l'écran du profil verwaltung ne rend pas : le blocage de M06 au jour même du 30.09 (le radar écrit « LÄUFT AB · 0 TAGE » : l'échéance compte comme encore valable ; le blocage tombe le 01.10, mesuré ce jour-là) ; la Lohnfreigabe (aucune entrée Lohn au menu du profil verwaltung : elle se lit sous le profil lohn)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-03|verwaltung|0 · AU J+7 relancee : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-05|verwaltung|0 · Austritt M15 : les cascades (Fuhrpark, Unterkunft, Material, FG) ; Per : BLOCKED — geste composite non jouable en entier — l'écran fuhrpark (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; l'écran material (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; l'écran fahrgemeinschaft (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; la purge définitive, qui est SANS RETOUR : elle n'est pas jouée sur le monde de la campagne"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|verwaltung|0 · Bestellung PSA livree : stock ET Kostenposition ; Lieferung zurucknehm : FAIL — la Bestellung ne se relit pas dans la liste"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|verwaltung|0 · AU J+14 mesuree par le temps pilote : FAIL — aucun dossier n'atteint le palier J+14 — palier le plus haut lu : J+7"
+        }
+      ],
+      "mesures": {
+        "uhr:2026-09-24|verwaltung|0": "2026-09-24T07:00:03.822Z",
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "navi_wahl_personal_kosten_schulungen": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "navi_wahl_personal_kosten_urlaub": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "geste:2026-09-24|verwaltung|0": {
+          "statut": "PASS",
+          "lu": {
+            "radar_vorher": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 2,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 6 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 10 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "dossiers": {
+              "m01": {
+                "n": 14,
+                "pieces": [
+                  "🧩 100 SI EINSATZBEREIT",
+                  "🧩 150 SA EINSATZBEREIT",
+                  "🧩 250 BE EINSATZBEREIT",
+                  "🧩 300 SAS EINSATZBEREIT",
+                  "🧩 325 BÜP EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 100 SI Sicherungsposten ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 250 BE Bahnerder ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 300 SAS Sakra Selbstsicherung ⚠ VORAUSSETZ",
+                  "📄 Prüfungsschein 325 BÜP Bahnübergangsposten ⚠ VORAUSSETZUN",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m02": {
+                "n": 14,
+                "pieces": [
+                  "🧩 100 SI EINSATZBEREIT",
+                  "🧩 175 SA W EINSATZBEREIT",
+                  "🧩 250 BE EINSATZBEREIT",
+                  "🧩 350 HBÜP EINSATZBEREIT",
+                  "🧩 375 HIB EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 100 SI Sicherungsposten ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 175 SA W Sakra Weiche ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 250 BE Bahnerder ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten ⚠ VORAU",
+                  "📄 Prüfungsschein 375 HIB Hilfsbediener ⚠ VORAUSSETZUNG ",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m03": {
+                "n": 14,
+                "pieces": [
+                  "🧩 150 SA EINSATZBEREIT",
+                  "🧩 200 ARB EINSATZBEREIT",
+                  "🧩 275 MO LF EINSATZBEREIT",
+                  "🧩 325 BÜP EINSATZBEREIT",
+                  "🧩 400 ATWS B EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 200 ARB Arbeiter ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 275 MO LF Monteur / Lokführer ⚠ VORAUSSETZ",
+                  "📄 Prüfungsschein 325 BÜP Bahnübergangsposten ⚠ VORAUSSETZUN",
+                  "📄 Prüfungsschein 400 ATWS B ATWS-Bediener ⚠ VORAUSSETZUNG ",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m04": {
+                "n": 14,
+                "pieces": [
+                  "🧩 175 SA W EINSATZBEREIT",
+                  "🧩 225 ARB W EINSATZBEREIT",
+                  "🧩 250 BE EINSATZBEREIT",
+                  "🧩 300 SAS EINSATZBEREIT",
+                  "🧩 425 WS HFE EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 175 SA W Sakra Weiche ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 225 ARB W Arbeiter Weiche ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 250 BE Bahnerder ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 300 SAS Sakra Selbstsicherung ⚠ VORAUSSETZ",
+                  "📄 Prüfungsschein 425 WS HFE Weichenschließer / HFE ⚠ VORAUS",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m05": {
+                "n": 14,
+                "pieces": [
+                  "🧩 100 SI EINSATZBEREIT",
+                  "🧩 150 SA EINSATZBEREIT",
+                  "🧩 275 MO LF EINSATZBEREIT",
+                  "🧩 350 HBÜP EINSATZBEREIT",
+                  "🧩 400 ATWS B EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 100 SI Sicherungsposten ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 275 MO LF Monteur / Lokführer ⚠ VORAUSSETZ",
+                  "📄 Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten ⚠ VORAU",
+                  "📄 Prüfungsschein 400 ATWS B ATWS-Bediener ⚠ VORAUSSETZUNG ",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m06": {
+                "n": 15,
+                "pieces": [
+                  "🧩 200 ARB EINSATZBEREIT",
+                  "🧩 225 ARB W EINSATZBEREIT",
+                  "🧩 250 BE EINSATZBEREIT",
+                  "🧩 325 BÜP EINSATZBEREIT",
+                  "🧩 375 HIB EINSATZBEREIT",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG LÄUFT AB ",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 200 ARB Arbeiter ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 225 ARB W Arbeiter Weiche ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 250 BE Bahnerder ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 325 BÜP Bahnübergangsposten ⚠ VORAUSSETZUN",
+                  "📄 Prüfungsschein 375 HIB Hilfsbediener ⚠ VORAUSSETZUNG ",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m07": {
+                "n": 14,
+                "pieces": [
+                  "🧩 100 SI EINSATZBEREIT",
+                  "🧩 175 SA W EINSATZBEREIT",
+                  "🧩 300 SAS EINSATZBEREIT",
+                  "🧩 350 HBÜP EINSATZBEREIT",
+                  "🧩 425 WS HFE EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 100 SI Sicherungsposten ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 175 SA W Sakra Weiche ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 300 SAS Sakra Selbstsicherung ⚠ VORAUSSETZ",
+                  "📄 Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten ⚠ VORAU",
+                  "📄 Prüfungsschein 425 WS HFE Weichenschließer / HFE ⚠ VORAUS",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m08": {
+                "n": 14,
+                "pieces": [
+                  "🧩 150 SA EINSATZBEREIT",
+                  "🧩 200 ARB EINSATZBEREIT",
+                  "🧩 275 MO LF EINSATZBEREIT",
+                  "🧩 325 BÜP EINSATZBEREIT",
+                  "🧩 400 ATWS B EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 200 ARB Arbeiter ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 275 MO LF Monteur / Lokführer ⚠ VORAUSSETZ",
+                  "📄 Prüfungsschein 325 BÜP Bahnübergangsposten ⚠ VORAUSSETZUN",
+                  "📄 Prüfungsschein 400 ATWS B ATWS-Bediener ⚠ VORAUSSETZUNG ",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m09": {
+                "n": 14,
+                "pieces": [
+                  "🧩 175 SA W EINSATZBEREIT",
+                  "🧩 225 ARB W EINSATZBEREIT",
+                  "🧩 250 BE EINSATZBEREIT",
+                  "🧩 375 HIB EINSATZBEREIT",
+                  "🧩 425 WS HFE EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 175 SA W Sakra Weiche ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 225 ARB W Arbeiter Weiche ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 250 BE Bahnerder ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 375 HIB Hilfsbediener ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 425 WS HFE Weichenschließer / HFE ⚠ VORAUS",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m10": {
+                "n": 14,
+                "pieces": [
+                  "🧩 100 SI EINSATZBEREIT",
+                  "🧩 150 SA EINSATZBEREIT",
+                  "🧩 200 ARB EINSATZBEREIT",
+                  "🧩 300 SAS EINSATZBEREIT",
+                  "🧩 325 BÜP EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 100 SI Sicherungsposten ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 200 ARB Arbeiter ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 300 SAS Sakra Selbstsicherung ⚠ VORAUSSETZ",
+                  "📄 Prüfungsschein 325 BÜP Bahnübergangsposten ⚠ VORAUSSETZUN",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m11": {
+                "n": 14,
+                "pieces": [
+                  "🧩 175 SA W EINSATZBEREIT",
+                  "🧩 250 BE EINSATZBEREIT",
+                  "🧩 275 MO LF EINSATZBEREIT",
+                  "🧩 350 HBÜP EINSATZBEREIT",
+                  "🧩 400 ATWS B EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 175 SA W Sakra Weiche ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 250 BE Bahnerder ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 275 MO LF Monteur / Lokführer ⚠ VORAUSSETZ",
+                  "📄 Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten ⚠ VORAU",
+                  "📄 Prüfungsschein 400 ATWS B ATWS-Bediener ⚠ VORAUSSETZUNG ",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m12": {
+                "n": 15,
+                "pieces": [
+                  "🧩 100 SI EINSATZBEREIT",
+                  "🧩 200 ARB EINSATZBEREIT",
+                  "🧩 225 ARB W EINSATZBEREIT",
+                  "🧩 300 SAS EINSATZBEREIT",
+                  "🧩 375 HIB EINSATZBEREIT",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG LÄUFT AB ",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 100 SI Sicherungsposten ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 200 ARB Arbeiter ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 225 ARB W Arbeiter Weiche ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 300 SAS Sakra Selbstsicherung ⚠ VORAUSSETZ",
+                  "📄 Prüfungsschein 375 HIB Hilfsbediener ⚠ VORAUSSETZUNG ",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m13": {
+                "n": 14,
+                "pieces": [
+                  "🧩 150 SA EINSATZBEREIT",
+                  "🧩 175 SA W EINSATZBEREIT",
+                  "🧩 250 BE EINSATZBEREIT",
+                  "🧩 325 BÜP EINSATZBEREIT",
+                  "🧩 425 WS HFE EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 175 SA W Sakra Weiche ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 250 BE Bahnerder ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 325 BÜP Bahnübergangsposten ⚠ VORAUSSETZUN",
+                  "📄 Prüfungsschein 425 WS HFE Weichenschließer / HFE ⚠ VORAUS",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m14": {
+                "n": 14,
+                "pieces": [
+                  "🧩 100 SI EINSATZBEREIT",
+                  "🧩 225 ARB W EINSATZBEREIT",
+                  "🧩 275 MO LF EINSATZBEREIT",
+                  "🧩 350 HBÜP EINSATZBEREIT",
+                  "🧩 400 ATWS B EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 100 SI Sicherungsposten ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 225 ARB W Arbeiter Weiche ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 275 MO LF Monteur / Lokführer ⚠ VORAUSSETZ",
+                  "📄 Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten ⚠ VORAU",
+                  "📄 Prüfungsschein 400 ATWS B ATWS-Bediener ⚠ VORAUSSETZUNG ",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m15": {
+                "n": 14,
+                "pieces": [
+                  "🧩 150 SA EINSATZBEREIT",
+                  "🧩 200 ARB EINSATZBEREIT",
+                  "🧩 250 BE EINSATZBEREIT",
+                  "🧩 375 HIB EINSATZBEREIT",
+                  "🧩 425 WS HFE EINSATZBEREIT",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis",
+                  "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 200 ARB Arbeiter ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 250 BE Bahnerder ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 375 HIB Hilfsbediener ⚠ VORAUSSETZUNG ",
+                  "📄 Prüfungsschein 425 WS HFE Weichenschließer / HFE ⚠ VORAUS",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              }
+            },
+            "dossiers_gelesen": 15,
+            "typen_vorher": [
+              "🔒 Psychologische Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑",
+              "🔒 Bahnarzt-Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis AUFENTHALT & ARBEITSERLAUBNIS J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Prüfungsschein PRÜFUNGSNACHWEIS J-30J-7 · ✎🗑",
+              "📄 Prüfungsschein 100 SI Sicherungsposten ⚙ Voraussetzung für 100 SI PRÜFUNGSNACHWEIS J-30J-7 · ✎🗑",
+              "📄 Prüfungsschein 150 SA Sakra ⚙ Voraussetzung für 150 SA PRÜFUNGSNACHWEIS J-30J-7 · ✎🗑",
+              "📄 Prüfungsschein 175 SA W Sakra Weiche ⚙ Voraussetzung für 175 SA W PRÜFUNGSNACHWEIS J-30J-7 · ✎🗑",
+              "📄 Prüfungsschein 200 ARB Arbeiter ⚙ Voraussetzung für 200 ARB PRÜFUNGSNACHWEIS J-30J-7 · ✎🗑"
+            ],
+            "j60": [
+              {
+                "typ": "Psychologische Untersuchung",
+                "ouvert": true,
+                "pose": {
+                  "ok": true
+                },
+                "boite": {
+                  "texte": "NAME * KATEGORIE Schein Prüfungsnachweis Medizinisch Vertrag Aufenthalt & Arbeitserlaubnis PSA-Quittung Sonstiges WARNUNG (TAGE VOR ABLAUF) Pflicht — fehlt/abgelaufen sperrt ALLE Funktionen Eine Stufe = eine Meldung, einmalig. Mehrere Tage mit Komma trennen — z. B. 60, 30, 7 warnt zwei Monate, einen Monat und eine Woch",
+                  "champ": "60, 30, 7",
+                  "knoepfe": [
+                    "Speichern",
+                    "Abbrechen"
+                  ]
+                },
+                "geklickt": {
+                  "ok": true
+                },
+                "toast": []
+              },
+              {
+                "typ": "Bahnarzt-Untersuchung",
+                "ouvert": true,
+                "pose": {
+                  "ok": true
+                },
+                "boite": {
+                  "texte": "NAME * KATEGORIE Schein Prüfungsnachweis Medizinisch Vertrag Aufenthalt & Arbeitserlaubnis PSA-Quittung Sonstiges WARNUNG (TAGE VOR ABLAUF) Pflicht — fehlt/abgelaufen sperrt ALLE Funktionen Eine Stufe = eine Meldung, einmalig. Mehrere Tage mit Komma trennen — z. B. 60, 30, 7 warnt zwei Monate, einen Monat und eine Woch",
+                  "champ": "60, 30, 7",
+                  "knoepfe": [
+                    "Speichern",
+                    "Abbrechen"
+                  ]
+                },
+                "geklickt": {
+                  "ok": true
+                },
+                "toast": []
+              }
+            ],
+            "typen_nachher": [
+              "🔒 Psychologische Untersuchung MEDIZINISCH J-60J-30J-7 ⚠ Pflicht ✎🗑",
+              "🔒 Bahnarzt-Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis AUFENTHALT & ARBEITSERLAUBNIS J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Prüfungsschein PRÜFUNGSNACHWEIS J-30J-7 · ✎🗑",
+              "📄 Prüfungsschein 100 SI Sicherungsposten ⚙ Voraussetzung für 100 SI PRÜFUNGSNACHWEIS J-30J-7 · ✎🗑",
+              "📄 Prüfungsschein 150 SA Sakra ⚙ Voraussetzung für 150 SA PRÜFUNGSNACHWEIS J-30J-7 · ✎🗑",
+              "📄 Prüfungsschein 175 SA W Sakra Weiche ⚙ Voraussetzung für 175 SA W PRÜFUNGSNACHWEIS J-30J-7 · ✎🗑",
+              "📄 Prüfungsschein 200 ARB Arbeiter ⚙ Voraussetzung für 200 ARB PRÜFUNGSNACHWEIS J-30J-7 · ✎🗑"
+            ],
+            "j60_gelesen": 1,
+            "schulungen": "🎓 AUSBILDUNG & SCHULUNGEN (8) 8 KOMMEND ＋ Schulung Kosten gesamt: 0,00 € · fließt in die Statistik (Statistiker, Gewinn je Baustelle)davon allgemein: 0,00 € · davon Baustellen: 0,00 € Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis. THEMA MITARBEITER ZEITRAUM (VON – BIS) STATUS KOSTEN BEZAHLT 🎓 Sicherheitsunterweisung (UP) · 8 h M04 Oliver Grant 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M05 Lukas Brandt 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M07 Kamil Nowak 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M08 Léa Martin 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M10 Tobias Reim 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M09 Mehmet Yıldız 01.10.26 – 01.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M0",
+            "urlaubskonto": "🏖 URLAUB-VERWALTUNG 📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert. Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliver Grant M05 Lukas Brandt M06 Andrei Popescu M07 Kamil Nowak M08 Léa Martin M09 Mehmet Yıldız M10 Tobias Reim M11 Sarah Collins M12 Ioana Dumitru M13 Piotr Zieliński M14 Stefan Huber M15 Burak Şahin Anspruch: 28 Genommen: 7 Übertrag: 1 Rest: 21 🏖 05.10.26 – 05.10.26 GENEHMIGT (kein Formular beigefügt) eingereicht: 05.10.2026, 06:00 ✅ entschieden am 05.10.2026, 06:00 — Details im Verlauf (antrag_genehmigt) MITARBEITER ANSPRUCH GENOMMEN ÜBERTRAG REST ÜBERTRAG VERFÄLLT 🏖 M01 Jonas Weber 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M02 Emre Kaya 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M03 Camille Perrin 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M04 Oliver Grant 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 M05 Lukas Brandt 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 M06 Andrei Popescu 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 M07 Kamil Nowak 28 6 1VERFALLEN 22 30.03.",
+            "urlaub_zeilen": 15
+          },
+          "grund": ""
+        },
+        "uhr:2026-09-29|verwaltung|3": "2026-09-29T07:00:04.073Z",
+        "navi_wahl_kommunikation_abwesenheiten": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 24
+        },
+        "geste:2026-09-29|verwaltung|3": {
+          "statut": "BLOCKED",
+          "lu": {
+            "uhr": "2026-09-29T07:00:09.326Z",
+            "radar": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 2,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 1 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 5 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "glocke": {
+              "cloche": true,
+              "panneau": true,
+              "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× Dokument ABGELAUFEN 18 Tage alt · wichtig deklariert ZU ERLEDIGEN 26 einzeln zeigen 6× Dokument ABGELAUFEN 18 Tage alt · wichtig deklariert ▸ Miete Überfällig: VT2609-U01 Mannheim wichtig deklariert ▸ 19× Neu: Urlaubsantrag wichtig deklariert ▸ INFOS Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789124352350: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme 1789119751139: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese"
+            },
+            "au": "📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (12) Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 0 Tage ohne AU 📎 AU nachreichen",
+            "au_erinnert_3": true,
+            "au_m02": "M02 Emre Kaya · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen ",
+            "au_ecran": true,
+            "au_j3_fuer_m02": false,
+            "nicht_planbar_am_j7": 0
+          },
+          "grund": "l'écran ne rend pas : la relance J+3 POUR M02 (sa Krankmeldung sans AU du 24.09 n'a jamais été posée : geste libre de la voie « mitarbeiter » du 24.09)"
+        },
+        "uhr:2026-09-30|verwaltung|6": "2026-09-30T07:00:03.729Z",
+        "navi_wahl_personal_kosten_kosten": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "geste:2026-09-30|verwaltung|6": {
+          "statut": "BLOCKED",
+          "lu": {
+            "uhr": "2026-09-30T07:00:08.949Z",
+            "radar_am_30_09": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 2,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 0 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 4 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "glocke": {
+              "cloche": true,
+              "panneau": true,
+              "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× Dokument ABGELAUFEN 19 Tage alt · wichtig deklariert ZU ERLEDIGEN 26 einzeln zeigen 6× Dokument ABGELAUFEN 19 Tage alt · wichtig deklariert ▸ Miete Überfällig: VT2609-U01 Mannheim wichtig deklariert ▸ 19× Neu: Urlaubsantrag wichtig deklariert ▸ INFOS Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789124352350: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme 1789119751139: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → off"
+            },
+            "kosten_psa": "PSA & KLEIDUNG 600,00 € 8,2 %",
+            "kosten_gesamt": "GESAMT 7290,00 €",
+            "kosten_psa_zeilen": [
+              "PSA & KLEIDUNG PSA & Kleidung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+              "PSA & KLEIDUNG PSA & Kleidung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+              "PSA & KLEIDUNG PSA & Kleidung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑"
+            ],
+            "menue": [
+              "Monat & Statistik",
+              "Wochenplan",
+              "Wochen-Übersicht",
+              "Wochenbilanz",
+              "Baustellen-Postfach",
+              "Datencenter",
+              "Mitteilungen",
+              "Anträge 4",
+              "Abwesenheiten",
+              "Meine Aufgaben",
+              "Unterkunft",
+              "Versicherung",
+              "Kfz-Kosten",
+              "Dokumente & Scheine",
+              "Schulungen",
+              "Urlaub",
+              "Bestätigungen",
+              "Kosten",
+              "PSA & Kleidung",
+              "Medizin. Unterlagen",
+              "Stammdaten",
+              "Dokumentation",
+              "Mein Konto",
+              "Showroom"
+            ],
+            "lohnfreigabe_im_menue": false
+          },
+          "grund": "l'écran du profil verwaltung ne rend pas : le blocage de M06 au jour même du 30.09 (le radar écrit « LÄUFT AB · 0 TAGE » : l'échéance compte comme encore valable ; le blocage tombe le 01.10, mesuré ce jour-là) ; la Lohnfreigabe (aucune entrée Lohn au menu du profil verwaltung : elle se lit sous le profil lohn)"
+        },
+        "uhr:2026-10-03|verwaltung|0": "2026-10-03T07:00:03.737Z",
+        "geste:2026-10-03|verwaltung|0": {
+          "statut": "PASS",
+          "lu": {
+            "uhr": "2026-10-03T07:00:03.742Z",
+            "au": "📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (12) Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 3 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 3 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 3 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 1 Tage ohne AU 📎 AU nachreichen 🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 1 Tage ohne AU 📎 AU nachreichen 🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 1 Tage ohne AU 📎 AU nachreichen 🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 0 Tage ohne AU 📎 AU nachreichen",
+            "stufen": [
+              7,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "hoechste_stufe": 7,
+            "zeilen": [
+              {
+                "ma": "M10 Tobias Reim",
+                "tage": 8,
+                "erinnert": 7
+              },
+              {
+                "ma": "M05 Lukas Brandt",
+                "tage": 4,
+                "erinnert": 3
+              },
+              {
+                "ma": "M07 Kamil Nowak",
+                "tage": 4,
+                "erinnert": 3
+              },
+              {
+                "ma": "M11 Sarah Collins",
+                "tage": 4,
+                "erinnert": 3
+              },
+              {
+                "ma": "M14 Stefan Huber",
+                "tage": 4,
+                "erinnert": 3
+              },
+              {
+                "ma": "M02 Emre Kaya",
+                "tage": 3,
+                "erinnert": 3
+              },
+              {
+                "ma": "M08 Léa Martin",
+                "tage": 3,
+                "erinnert": 3
+              },
+              {
+                "ma": "M09 Mehmet Yıldız",
+                "tage": 3,
+                "erinnert": 3
+              },
+              {
+                "ma": "M01 Jonas Weber",
+                "tage": 1,
+                "erinnert": null
+              },
+              {
+                "ma": "M03 Camille Perrin",
+                "tage": 1,
+                "erinnert": null
+              },
+              {
+                "ma": "M13 Piotr Zieliński",
+                "tage": 1,
+                "erinnert": null
+              },
+              {
+                "ma": "M04 Oliver Grant",
+                "tage": 0,
+                "erinnert": null
+              }
+            ]
+          },
+          "grund": ""
+        },
+        "uhr:2026-10-05|verwaltung|0": "2026-10-05T07:00:03.638Z",
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 24
+        },
+        "navi_wahl_personal_kosten_medizin_unterlagen": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 24
+        },
+        "geste:2026-10-05|verwaltung|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "uhr": "2026-10-05T07:00:03.640Z",
+            "vorher": {
+              "fuhrpark": {
+                "ecran": false,
+                "nennt_m15": null
+              },
+              "unterkunft": {
+                "ecran": true,
+                "nennt_m15": true
+              },
+              "material": {
+                "ecran": false,
+                "nennt_m15": null
+              },
+              "fahrgemeinschaft": {
+                "ecran": false,
+                "nennt_m15": null
+              }
+            },
+            "personalakte_vorher": [
+              "🧩 150 SA EINSATZBEREIT",
+              "🧩 200 ARB EINSATZBEREIT",
+              "🧩 250 BE EINSATZBEREIT",
+              "🧩 375 HIB EINSATZBEREIT",
+              "🧩 425 WS HFE EINSATZBEREIT",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizin",
+              "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG · SA GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "📄 Prüfungsschein 200 ARB Arbeiter ⚠ VORAUSSETZUNG · ARB GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "📄 Prüfungsschein 250 BE Bahnerder ⚠ VORAUSSETZUNG · BE GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "📄 Prüfungsschein 375 HIB Hilfsbediener ⚠ VORAUSSETZUNG · HIB GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "📄 Prüfungsschein 425 WS HFE Weichenschließer / HFE ⚠ VORAUSSETZUNG · WS HFE GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „M"
+            ],
+            "medizinisch_vorher": "MEDIZINISCHE UNTERLAGEN (32)",
+            "archiv_klick": {
+              "ok": true
+            },
+            "archiv_dialog": {
+              "da": true,
+              "titel": "🗑 Dokument wirklich entfernen? ×",
+              "corps": "🗑 Dokument wirklich entfernen? × Prüfungsschein · M15 Burak Şahin · bis 31.12.27 Abbrechen OK, löschen",
+              "geklickt": "ok"
+            },
+            "archiv_liste": "🗃 Archivierte Dokumente (1)",
+            "restore_klick": {
+              "ok": true
+            },
+            "restore_dialog": {
+              "da": true,
+              "titel": "? Dokument wiederherstellen — Grund ist Pflicht ×",
+              "corps": "? Dokument wiederherstellen — Grund ist Pflicht × Prüfungsschein · M15 Burak Şahin Das Dokument zählt wieder für die Planbarkeit des Mitarbeiters. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und die Verwaltung wird benachrichtigt. Grund (Pflicht) Abbrechen Wiederherstellen",
+              "geklickt": "ok"
+            },
+            "personalakte_nachher": [
+              "🧩 150 SA EINSATZBEREIT",
+              "🧩 200 ARB EINSATZBEREIT",
+              "🧩 250 BE EINSATZBEREIT",
+              "🧩 375 HIB EINSATZBEREIT",
+              "🧩 425 WS HFE EINSATZBEREIT",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizin",
+              "📄 Prüfungsschein GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "📄 Prüfungsschein 150 SA Sakra ⚠ VORAUSSETZUNG · SA GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "📄 Prüfungsschein 200 ARB Arbeiter ⚠ VORAUSSETZUNG · ARB GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "📄 Prüfungsschein 250 BE Bahnerder ⚠ VORAUSSETZUNG · BE GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "📄 Prüfungsschein 375 HIB Hilfsbediener ⚠ VORAUSSETZUNG · HIB GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "📄 Prüfungsschein 425 WS HFE Weichenschließer / HFE ⚠ VORAUSSETZUNG · WS HFE GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „M"
+            ],
+            "restore_gelesen": true,
+            "dsgvo_satz": "Art. 9 DSGVO — besondere Kategorie. Jeder Zugriff auf den Inhalt wird protokolliert. Der Inhalt erscheint nirgendwo sonst in der App. ",
+            "austritt_knopf": {
+              "ligne": true,
+              "boutons": [
+                "×"
+              ],
+              "texte": "Datum wählen 📅 DE FR EN TR PL RO ×"
+            },
+            "austritt_angeboten": true
+          },
+          "grund": "geste composite non jouable en entier — l'écran fuhrpark (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; l'écran material (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; l'écran fahrgemeinschaft (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; la purge définitive, qui est SANS RETOUR : elle n'est pas jouée sur le monde de la campagne"
+        },
+        "uhr:2026-10-06|verwaltung|0": "2026-10-06T07:00:03.739Z",
+        "navi_wahl_personal_kosten_psa_kleidung": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "geste:2026-10-06|verwaltung|0": {
+          "statut": "FAIL",
+          "lu": {
+            "uhr": "2026-10-06T07:00:09.324Z",
+            "kosten_vorher": {
+              "navi": true,
+              "psa_summe": "600,00",
+              "gesamt": "7290,00",
+              "zeilen_n": 3,
+              "zeilen": [
+                "PSA & KLEIDUNG PSA & Kleidung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑"
+              ]
+            },
+            "bestand_vorher": "🦺 VT2609 WarnwesteNACHBESTELLEN — 0 Stück 5 ✎ 🗑",
+            "art_name": {
+              "ok": true
+            },
+            "best_artikel": {
+              "ok": false,
+              "grund": "champ « Artikel » absent",
+              "labels": [
+                "bezeichnung *",
+                "grösse",
+                "einheit",
+                "bestand",
+                "mindestbestand"
+              ]
+            },
+            "best_menge": {
+              "ok": false,
+              "grund": "champ « Menge » absent",
+              "labels": [
+                "bezeichnung *",
+                "grösse",
+                "einheit",
+                "bestand",
+                "mindestbestand"
+              ]
+            },
+            "best_betrag": {
+              "ok": false,
+              "grund": "champ « Betrag » absent",
+              "labels": [
+                "bezeichnung *",
+                "grösse",
+                "einheit",
+                "bestand",
+                "mindestbestand"
+              ]
+            },
+            "best_datum": {
+              "ok": false,
+              "grund": "champ « Datum » absent",
+              "labels": [
+                "bezeichnung *",
+                "grösse",
+                "einheit",
+                "bestand",
+                "mindestbestand"
+              ]
+            },
+            "bestellung": null
+          },
+          "grund": "la Bestellung ne se relit pas dans la liste"
+        },
+        "uhr:2026-10-07|verwaltung|0": "2026-10-07T07:00:03.574Z",
+        "geste:2026-10-07|verwaltung|0": {
+          "statut": "FAIL",
+          "lu": {
+            "uhr": "2026-10-07T07:00:03.576Z",
+            "au": "📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (12) Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 12 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 5 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 5 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 5 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 2 Tage ohne AU 📎 AU nachreichen",
+            "stufen": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              3,
+              3,
+              3
+            ],
+            "hoechste_stufe": 7,
+            "zeilen": [
+              {
+                "ma": "M10 Tobias Reim",
+                "tage": 12,
+                "erinnert": 7
+              },
+              {
+                "ma": "M05 Lukas Brandt",
+                "tage": 8,
+                "erinnert": 7
+              },
+              {
+                "ma": "M07 Kamil Nowak",
+                "tage": 8,
+                "erinnert": 7
+              },
+              {
+                "ma": "M11 Sarah Collins",
+                "tage": 8,
+                "erinnert": 7
+              },
+              {
+                "ma": "M14 Stefan Huber",
+                "tage": 8,
+                "erinnert": 7
+              },
+              {
+                "ma": "M02 Emre Kaya",
+                "tage": 7,
+                "erinnert": 7
+              },
+              {
+                "ma": "M08 Léa Martin",
+                "tage": 7,
+                "erinnert": 7
+              },
+              {
+                "ma": "M09 Mehmet Yıldız",
+                "tage": 7,
+                "erinnert": 7
+              },
+              {
+                "ma": "M01 Jonas Weber",
+                "tage": 5,
+                "erinnert": 3
+              },
+              {
+                "ma": "M03 Camille Perrin",
+                "tage": 5,
+                "erinnert": 3
+              },
+              {
+                "ma": "M13 Piotr Zieliński",
+                "tage": 5,
+                "erinnert": 3
+              },
+              {
+                "ma": "M04 Oliver Grant",
+                "tage": 2,
+                "erinnert": null
+              }
+            ],
+            "glocke": {
+              "cloche": true,
+              "panneau": true,
+              "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× Dokument ABGELAUFEN 26 Tage alt · wichtig deklariert ZU ERLEDIGEN 26 einzeln zeigen 6× Dokument ABGELAUFEN 26 Tage alt · wichtig deklariert ▸ 19× Neu: Urlaubsantrag 13 Tage alt · wichtig deklariert ▸ Miete Überfällig: VT2609-U01 Mannheim wichtig deklariert ▸ INFOS Dokument wiederhergestellt VT2609 — retour du document archivé (essai du chemin Archiv/Restore) 1 Tg. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789124352350: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 30.09. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 30.09. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 30.09. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme 1789119751139: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 30.09. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 30.09. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 30.09. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 30.09. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 30.09. Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 30.09. Öffnen ⏰ Erinnerun"
+            }
+          },
+          "grund": "aucun dossier n'atteint le palier J+14 — palier le plus haut lu : J+7"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

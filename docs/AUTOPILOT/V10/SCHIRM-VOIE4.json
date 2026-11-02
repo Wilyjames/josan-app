@@ -1,0 +1,166 @@
+{
+  "joue_le": "2026-09-05T08:35:48.212Z",
+  "rapport": "SCHIRM-VOIE4.json",
+  "aufruf": "--serveur --url http://localhost:4197 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie4 --filtre s10-vorschuss-flux",
+  "base": "http://localhost:4197",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s10-vorschuss-flux",
+      "origine": "SZENARIEN-100-TERRAIN.md S10 — flux reel Vorschuss (depot/approbation/coupe)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session principale (Administrator) connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "administrator actif sur la session principale"
+        },
+        {
+          "ok": true,
+          "phrase": "session p-rolle-mitarbeiter connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "session mitarbeiter atteint l'ecran Anträge (onglet « Anträge »)"
+        },
+        {
+          "ok": false,
+          "phrase": "session p-rolle-lohn connectee — formulaire encore present apres soumission (err lue: aucune)"
+        },
+        {
+          "ok": true,
+          "phrase": "session p-rolle-einsatzleiter connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "session einsatzleiter atteint Anträge"
+        },
+        {
+          "ok": true,
+          "phrase": "flux S10 joue (voir mesures pour le detail des ecrans traverses)"
+        }
+      ],
+      "mesures": {
+        "s10_mitarbeiter_diag_avant_nav": {
+          "aSideNav": false,
+          "groupes": [],
+          "texte": "P\nGuten Morgen, P-R01-VOLLZEIT 👋\nP-R01-VOLLZEIT\nJosan-Bahnbetrieb\n🇩🇪 DE\n🇫🇷 FR\n🇬🇧 EN\n🇹🇷 TR\n🇵🇱 PL\n🇷🇴 RO\n🔎\n🌙\n34\nP\nPlan\nStunden\nChat\n1\nMaterial\nAnträge\nProfil\n‹\nKW 32 · 03.08-09.08.26\nKW 33 · 10.08-16.08.26\nKW 34 · 17.08-23.08.26\nKW 35 · 24.08-30.08.26\nKW 36 · 31.08-06.09.26\nKW 37 · 07.09-13.09.26\nKW 53 · 28.12-03.01.27\nKW 07 · 15.02-21.02.27\n›\n1 Einsätze · 7:30 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Browser-Erinnerung\nantippen\n🌿 Freie Tage:\nDi 01.09.26\nMi 02.09.26\nDo 03.09.26\nFr 04.09.26\nSa 05.09.26\nSo 06.09.26\n31\nMo\nMONTAG\nP-R01-A12-MITTERNACHT\n23:00-07:00\n100 SI\nP-M9-CONV-mtn9p36i\n✓ bestätigt\n✕ Ablehnen\n📄 LN:\nfehlt\nhochladen\ndigital erfasst ✓\n🕒 Ist:\n– · bestätigt\nZeiten erfassen\n⚠ Problem auf dieser Baustelle melden✋ Kann nicht — Einsatzleitung informieren\n🦺 PSA & Kleidung\n8\n▾\n🛡 Sicherheit\n▾\n✓ Plan bestätigt · danke\n🚨 Notfall\n112\n📍 Meinen Standort senden"
+        },
+        "s10_navMaClick_diag": {
+          "ok": true,
+          "texte": "Anträge",
+          "tousLesTextes": [
+            "Plan",
+            "Stunden",
+            "Chat\n1",
+            "Material\n2",
+            "Anträge",
+            "Profil"
+          ]
+        },
+        "s10_fermeture_modal_accueil": {
+          "trouve": false
+        },
+        "s10_avant_texte_mitarbeiter": "P-R01-VOLLZEIT\nJosan-Bahnbetrieb\n🇩🇪 DE\n🇫🇷 FR\n🇬🇧 EN\n🇹🇷 TR\n🇵🇱 PL\n🇷🇴 RO\n🔎\n🌙\n34\nP\nPlan\nStunden\nChat\n1\nMaterial\n2\nAnträge\nProfil\n⛽\nKraftstoff\n⭐\nLeistungsnachweise\n🏖\nUrlaub\n🤒\nKrankmeldung\n💬\nGespräch\n📝\nSonstiger Antrag\n🔄\nSchicht-Tausch\nEigener Bereich\n💶\nVorschuss\nEigener Bereich\n📍\nCheck-in\nIch bin vor Ort\n🤒\nKrankmeldung (AU)\ntelefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis krank vollzeit · 2026-08-10→2026-08-11\nGENEHMIGT",
+        "s10_clic_creation_vorschuss": {
+          "trouve": true,
+          "texte": "Vorschuss",
+          "tag": "BUTTON"
+        },
+        "s10_apres_clic_texte": "P-R01-VOLLZEIT\nJosan-Bahnbetrieb\n🇩🇪 DE\n🇫🇷 FR\n🇬🇧 EN\n🇹🇷 TR\n🇵🇱 PL\n🇷🇴 RO\n🔎\n🌙\n34\nP\nPlan\nStunden\nChat\n1\nMaterial\n2\nAnträge\nProfil\n💶\nVORSCHUSS BEANTRAGEN\n← Zurück\nNur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.\nBETRAG *\nGRUND / WUNSCH\nDOKUMENT (OPTIONAL)\nAntrag senden\nBetrag angeben\n≣\nMEINE VORSCHÜSSE (6)\n💶 Vorschuss\n50 €\nBEANTRAGT\nP-KETTE-S19-SOL-1788593575110\n💶 Vorschuss\n50 €\nBEANTRAGT\nP-KETTE-S19-SOL-1788593407553\n💶 Vorschuss\n50 €\nVOM LOHN ABGEZOGEN\nP-KETTE-S19-SOL-1788593230643\n💶 Vorschuss\n50 €\nGENEHMIGT\nP-KETTE-S19-SOL-1788593036744\n💶 Vorschuss\n300 €\nGENEHMIGT\nP-KETTE-S10 Miete\n💶 Vorschuss\n300 €\nGENEHMIGT\nP-KETTE-S10 Miete",
+        "s10_formulaire_rempli": {
+          "montantTrouve": true,
+          "motifTrouve": true,
+          "nInputs": 3
+        },
+        "s10_premier_clic_envoi": {
+          "trouve": true
+        },
+        "s10_second_clic_envoi_bord": {
+          "trouve": false
+        },
+        "s10_apres_envoi_texte": "P-R01-VOLLZEIT\nJosan-Bahnbetrieb\n🇩🇪 DE\n🇫🇷 FR\n🇬🇧 EN\n🇹🇷 TR\n🇵🇱 PL\n🇷🇴 RO\n🔎\n🌙\n34\nP\nPlan\nStunden\nChat\n1\nMaterial\n2\nAnträge\nProfil\n💶\nVORSCHUSS BEANTRAGEN\n← Zurück\nNur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.\nBETRAG *\nGRUND / WUNSCH\nDOKUMENT (OPTIONAL)\nWird gesendet …\n≣\nMEINE VORSCHÜSSE (7)\n💶 Vorschuss\n300 €\nBEANTRAGT\nP-KETTE-S10 Miete\n💶 Vorschuss\n50 €\nBEANTRAGT\nP-KETTE-S19-SOL-1788593575110\n💶 Vorschuss\n50 €\nBEANTRAGT\nP-KETTE-S19-SOL-1788593407553\n💶 Vorschuss\n50 €\nVOM LOHN ABGEZOGEN\nP-KETTE-S19-SOL-1788593230643\n💶 Vorschuss\n50 €\nGENEHMIGT\nP-KETTE-S19-SOL-1788593036744\n💶 Vorschuss\n300 €\nGENEHMIGT\nP-KETTE-S10 Miete\n💶 Vorschuss\n300 €\nGENEHMIGT\nP-KETTE-S10 Miete",
+        "s10_occurrences_300_apres_envoi": 3,
+        "s10_einsatzleiter_texte_antraege": "☰\nAnträge\n55\n🔎\n🌙\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\n🔑\nEinsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.\n☎\nTELEFONISCH GEMELDET — ABSENZ ERFASSEN\nJemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.\n☎ Abwesenheit erfassen\n!\nOFFEN (2)\n🤒\nT14-MA-B · Krankmeldung (AU)\ntelefonisch gemeldet — erfasst von Administrator\n17.8.2026 · 2026-08-25 → 2026-08-27\n→ in Prüfung\nBestätigen\nAblehnen\n🏖\nP-MA-DUMITRU (Ionuț Dumitru) · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · S25 confirm — antrag A (25-26.09)\n5.9.2026 · 2026-09-25 → 2026-09-26\n⏳ Entscheidung: Geschäftsführung / Teamleiter\n·\nIN PRÜFUNG (0)\nKeine Einträge.\n·\nGENEHMIGT (11)\n🤒\nT14-MA-C · Krankmeldung (AU)\ntelefonisch gemeldet — erfasst von Administrator · TEST 18 — Krankmeldung, telefonisch\n14.8.2026 · 2026-08-17 → 2026-08-21\n📎 AU-Bescheinigung herunterladen (P-TEST36-AU.png)\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen\n🏖\nT14-MA-B · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Administrator · TEST 19 — Urlaub genehmigt\n14.8.2026 · 2026-08-24 → 2026-08-28\nGENEHMIGT\n🤒\nP-R01-VOLLZEIT · Krankmeldung (AU)\ntelefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis krank vollzeit\n27.8.2026 · 2026-08-10 → 2026-08-11\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen\n🤒\nP-R01-TEILZEIT80 · Krankmeldung (AU)\ntelefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis krank teilzeit80\n27.8.2026 · 2026-08-12 → 2026-08-12\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen\n🏖\nP-R01-TEILZEIT80 · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis urlaub teilzeit80\n27.8.2026 · 2026-08-17 → 2026-08-18\nGENEHMIGT\n🏖\nP-R01-BUERO · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST50 semis urlaub buero (double appartenance)\n27.8.2026 · 2026-08-26 → 2026-08-26\nGENEHMIGT\n🏖\nIonuț Barbu · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · S25 — test terrain (dépôt mobile non rejoué)\n5.9.2026 · 2026-09-14 → 2026-09-18\nGENEHMIGT\n🏖\nIonuț Barbu · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Administrator · S25 bord (3) — chevauchement volontaire\n5.9.2026 · 2026-09-17 → 2026-09-19\nGENEHMIGT\n🏖\nP-A2-MA1 (Adem Kılıç) · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · S36 — test terrain voie2 (concurrence non littérale)\n5.9.2026 · 2026-10-05 → 2026-10-09\nGENEHMIGT\n🏖\nIonuț Barbu · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Administrator · S25 confirm — antrag A (25-26.09)\n5.9.2026 · 2026-09-25 → 2026-09-26\nGENEHMIGT\n🏖\nP-A2-MA1 (Adem Kılıç) · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Administrator · S36 confirm — 12–13.10, aucun chevauchement (attendu : accepté)\n5.9.2026 · 2026-10-12 → 2026-10-13\nGENEHMIGT\n·\nABGELEHNT (1)\n🏖\nT4-MA-STORNO · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Administrator\n17.8.2026 · 2026-08-30 → 2026-09-02\nABGELEHNT\n·\nSTORNIERT (2)\n🤒\nT4-MA-STORNO · Krankmeldung (AU)\ntelefonisch gemeldet — erfasst von Administrator\n17.8.2026 · 2026-08-20 → 2026-08-20\nSTORNIERT\n→ offen\n🏖\nT14-MA-B · Urlaub / Abwesenheit\nUrlaub – P-TEST37 Doppelzaehlung — ueberlappt genehmigten Urlaub 24-28.08\n17.",
+        "s10_einsatzleiter_boutons_antraege": [
+          "☰",
+          "55",
+          "🔎",
+          "🌙",
+          "🔑",
+          "☎ Abwesenheit erfassen",
+          "→ in Prüfung",
+          "Bestätigen",
+          "Ablehnen",
+          "📎 AU-Bescheinigung herunterladen (P-TEST36-AU.png)",
+          "→ ablehnen",
+          "→ stornieren",
+          "→ offen",
+          "↩ Check-in korrigieren"
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie4",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 6.6,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T09:20:07.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie4 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T08:17:24.409Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,621 @@
+{
+ "tag": "2026-12-10",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S15 (fait imposé) : 05:32 M10 est ajouté au Restabbau de B03, 05:50 il refuse (✕ avec motif), 05:55 la ligne est retirée avec son motif. Le Restabbau reste M08 (200 ARB) et M11 (250 BAE). M10 ne travaille pas le 10.12 : aucune heure, aucun argent pour lui ce jour. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-12-10|einsatzleiter|zeile-hinzufuegen|B03-1012-M10#stoerung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T05:32",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S15",
+   "modul": "planung",
+   "tor": "planungRepository.writeWeek",
+   "torOrt": "src/data/repositories/planung.js:122",
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "schicht": "10.12.2026 06:00-12:00",
+    "funktion": "200 ARB",
+    "woche": "07.12-13.12.26",
+    "geste": "Kasten B03 10.12 › Person hinzufügen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kasten B03 10.12",
+      "wert": "M10 200 ARB (offen) , la seule ligne du Kasten"
+     },
+     {
+      "was": "Cloche de M10",
+      "wert": "neue Schicht · VT2609-B03 Karlsruhe 10.12 06:00-12:00"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.zeile",
+     "wert": "M10 · 06:00-12:00",
+     "zustand": "offen"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.karte",
+     "wert": "B03 · 3 Personen"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "STALE VERSION/CAS"
+   ],
+   "deckt": [
+    "funktion:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
+    "tor:planungRepository.writeWeek",
+    "kette:T15"
+   ],
+   "nach": [],
+   "liens": [
+    "planung › bestaetigung",
+    "planung › notifications"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S15",
+    "art": "Une Schicht refusée, la ligne retirée",
+    "titel": "L'Einsatzleitung pose par erreur une Schicht sur B03 le 10.12 à 05:32, alors que le chantier est fini depuis le 09.12 ; M10 la refuse à 05:50 et la ligne est retirée avec son motif",
+    "module": [
+     "planung",
+     "bestaetigung",
+     "notifications",
+     "lohn"
+    ]
+   },
+   "text": "L'Einsatzleitung ajoute M10 sur B03 pour le 10.12, croyant qu'un reste de travail l'attend : le plan accepte, aucun garde ne retient la ligne",
+   "rezept": {
+    "familie": "zeile-hinzufuegen",
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-kasten-poser"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-kasten-poser de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; poser une nouvelle case de chantier »",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-kasten-poser"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-10|mitarbeiter|glocke-lesen|neue-schicht-B03-M10#stoerung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T05:35",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m10"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S15",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche de M10",
+      "wert": "neue Schicht · VT2609-B03 Karlsruhe · 10.12 06:00-12:00 · bitte bestätigen"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "schale-glocke-panel",
+     "wert": "VT2609-B03 Karlsruhe 06:00-12:00",
+     "zustand": "ungelesen",
+     "konto": "p-vt2609-m10"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-cloche"
+   ],
+   "nach": [
+    "2026-12-10|einsatzleiter|zeile-hinzufuegen|B03-1012-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S15",
+    "art": "Une Schicht refusée, la ligne retirée",
+    "titel": "L'Einsatzleitung pose par erreur une Schicht sur B03 le 10.12 à 05:32, alors que le chantier est fini depuis le 09.12 ; M10 la refuse à 05:50 et la ligne est retirée avec son motif",
+    "module": [
+     "planung",
+     "bestaetigung",
+     "notifications",
+     "lohn"
+    ]
+   },
+   "text": "M10 reçoit la Schicht vingt-cinq minutes avant l'heure qu'elle annonce"
+  },
+  {
+   "id": "2026-12-10|mitarbeiter|schicht-ablehnen|B03-1012-M10#stoerung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T05:50",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m10"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S15",
+   "modul": "bestaetigung",
+   "tor": "bestaetigungRepository.antwort",
+   "torOrt": "src/modules/bestaetigung/repository.js:303",
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "schicht": "10.12.2026 06:00-12:00",
+    "funktion": "200 ARB",
+    "woche": "07.12-13.12.26",
+    "antwort": "✕ abgelehnt",
+    "grund": "Die Baustelle ist seit dem 09.12 beendet; es gibt dort keinen Einsatz mehr"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Schicht M10 B03 10.12",
+      "wert": "abgelehnt avec son motif"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unbest",
+     "anker": "einsatzleiter-unbest-board-lecture",
+     "wert": "Tobias Reim · abgelehnt",
+     "zustand": "abgelehnt"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.zeile",
+     "wert": "M10 ✕"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
+    "tor:bestaetigungRepository.antwort"
+   ],
+   "nach": [
+    "2026-12-10|mitarbeiter|glocke-lesen|neue-schicht-B03-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S15",
+    "art": "Une Schicht refusée, la ligne retirée",
+    "titel": "L'Einsatzleitung pose par erreur une Schicht sur B03 le 10.12 à 05:32, alors que le chantier est fini depuis le 09.12 ; M10 la refuse à 05:50 et la ligne est retirée avec son motif",
+    "module": [
+     "planung",
+     "bestaetigung",
+     "notifications",
+     "lohn"
+    ]
+   },
+   "text": "M10 refuse la Schicht : le chantier est fini depuis le 09.12",
+   "rezept": {
+    "familie": "schicht-ablehnen",
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-10|einsatzleiter|glocke-ablehnung|M10-B03#stoerung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T05:52",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S15",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche de l'Einsatzleitung",
+      "wert": "Tobias Reim · abgelehnt · VT2609-B03 Karlsruhe · Baustelle seit dem 09.12 beendet"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage › lage",
+     "anker": "schale-glocke-panel",
+     "wert": "Tobias Reim · abgelehnt"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationBell.jsx"
+   ],
+   "nach": [
+    "2026-12-10|mitarbeiter|schicht-ablehnen|B03-1012-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S15",
+    "art": "Une Schicht refusée, la ligne retirée",
+    "titel": "L'Einsatzleitung pose par erreur une Schicht sur B03 le 10.12 à 05:32, alors que le chantier est fini depuis le 09.12 ; M10 la refuse à 05:50 et la ligne est retirée avec son motif",
+    "module": [
+     "planung",
+     "bestaetigung",
+     "notifications",
+     "lohn"
+    ]
+   },
+   "text": "L'Einsatzleitung lit le refus en priorité"
+  },
+  {
+   "id": "2026-12-10|einsatzleiter|zeile-entfernen-ohne-grund|B03-1012-M10#stoerung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T05:54",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S15",
+   "modul": "bestaetigung",
+   "tor": "bestaetigungRepository.zeileEntfernt",
+   "torOrt": "src/modules/bestaetigung/repository.js:436",
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "schicht": "10.12.2026 06:00-12:00",
+    "funktion": "200 ARB",
+    "woche": "07.12-13.12.26",
+    "geste": "Kasten B03 10.12 › Zeile löschen",
+    "grund": ""
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "ohne_grund",
+    "werte": [
+     {
+      "was": "Ligne M10",
+      "wert": "toujours là, réponse « abgelehnt » gardée"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "kasten.zeile-loeschen",
+     "wert": "M10"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "deckt": [
+    "tor:bestaetigungRepository.zeileEntfernt"
+   ],
+   "nach": [
+    "2026-12-10|einsatzleiter|glocke-ablehnung|M10-B03#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S15",
+    "art": "Une Schicht refusée, la ligne retirée",
+    "titel": "L'Einsatzleitung pose par erreur une Schicht sur B03 le 10.12 à 05:32, alors que le chantier est fini depuis le 09.12 ; M10 la refuse à 05:50 et la ligne est retirée avec son motif",
+    "module": [
+     "planung",
+     "bestaetigung",
+     "notifications",
+     "lohn"
+    ]
+   },
+   "text": "Retirer la ligne sans motif efface une réponse de Mitarbeiter : la porte la refuse (refus « ohne_grund »)",
+   "rezept": {
+    "familie": "zeile-entfernen-ohne-grund",
+    "anker": [
+     "kasten.zeile-loeschen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-10|einsatzleiter|zeile-entfernen|B03-1012-M10#stoerung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T05:55",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S15",
+   "modul": "bestaetigung",
+   "tor": "bestaetigungRepository.zeileEntfernt",
+   "torOrt": "src/modules/bestaetigung/repository.js:436",
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "schicht": "10.12.2026 06:00-12:00",
+    "funktion": "200 ARB",
+    "woche": "07.12-13.12.26",
+    "geste": "Kasten B03 10.12 › Zeile löschen (writeWeek + Bestätigungen)",
+    "grund": "M10 hat abgelehnt; die Baustelle ist seit dem 09.12 beendet, Zeile irrtümlich gesetzt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kasten B03 10.12",
+      "wert": "vide : la ligne posée par erreur est partie, et aucune autre n'existait après le 09.12"
+     },
+     {
+      "was": "Bestätigung M10",
+      "wert": "partie avec la ligne, motif au Verlauf"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.zeile",
+     "wert": "M08 · M11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "bestaetigung.zeile",
+     "wert": "B03 06:00-12:00",
+     "konto": "p-vt2609-m10"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "bestaetigung.zeile",
+     "wert": "B03 06:00-12:00",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "bestaetigung.zeile",
+     "wert": "B03 06:00-12:00",
+     "konto": "p-vt2609-m11"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "MISSING REASON",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:bestaetigungRepository.zeileEntfernt",
+    "funktion:BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer"
+   ],
+   "nach": [
+    "2026-12-10|einsatzleiter|zeile-entfernen-ohne-grund|B03-1012-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S15",
+    "art": "Une Schicht refusée, la ligne retirée",
+    "titel": "L'Einsatzleitung pose par erreur une Schicht sur B03 le 10.12 à 05:32, alors que le chantier est fini depuis le 09.12 ; M10 la refuse à 05:50 et la ligne est retirée avec son motif",
+    "module": [
+     "planung",
+     "bestaetigung",
+     "notifications",
+     "lohn"
+    ]
+   },
+   "text": "Rückweg : la ligne de M10 part avec son motif, et le Kasten de B03 redevient vide",
+   "rezept": {
+    "familie": "zeile-entfernen",
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-schicht-supprimer"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-schicht-supprimer"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-10|einsatzleiter|wochenplan-lesen|B03-1012#stoerung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T06:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S15",
+   "modul": "planung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kasten B03 10.12",
+      "wert": "vide : plus aucune Schicht sur B03 après le 09.12"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.zeile",
+     "wert": "M08 · M11 · bestätigt"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "aucune Schicht le 10.12",
+     "konto": "p-vt2609-m10"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "nach": [
+    "2026-12-10|einsatzleiter|zeile-entfernen|B03-1012-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S15",
+    "art": "Une Schicht refusée, la ligne retirée",
+    "titel": "L'Einsatzleitung pose par erreur une Schicht sur B03 le 10.12 à 05:32, alors que le chantier est fini depuis le 09.12 ; M10 la refuse à 05:50 et la ligne est retirée avec son motif",
+    "module": [
+     "planung",
+     "bestaetigung",
+     "notifications",
+     "lohn"
+    ]
+   },
+   "text": "Le Kasten de B03 est vide : plus personne n'y travaille après le 09.12"
+  },
+  {
+   "id": "2026-12-10|lohn|lohnmonat-lesen|M10-1012#stoerung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T12:40",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S15",
+   "modul": "lohn",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Lohn-Monat Dezember, M10, 10.12",
+      "wert": "aucune heure, aucune absence payée"
+     },
+     {
+      "was": "Lohn-Monat Dezember, M08, 10.12",
+      "wert": "aucune heure non plus : le chantier est fini"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lm-volet-zeit",
+     "wert": "M10 10.12 · 0 h"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "durchfuehrung › zeiterfassung",
+     "anker": "ze-zeile",
+     "wert": "B03 10.12 · M08 · M11"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:lohnmonat",
+    "schirm-p5:zeiterfassung"
+   ],
+   "nach": [
+    "2026-12-10|einsatzleiter|wochenplan-lesen|B03-1012#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S15",
+    "art": "Une Schicht refusée, la ligne retirée",
+    "titel": "L'Einsatzleitung pose par erreur une Schicht sur B03 le 10.12 à 05:32, alors que le chantier est fini depuis le 09.12 ; M10 la refuse à 05:50 et la ligne est retirée avec son motif",
+    "module": [
+     "planung",
+     "bestaetigung",
+     "notifications",
+     "lohn"
+    ]
+   },
+   "text": "Le Lohn de décembre ne paie aucune heure de chantier le 10.12, ni à M10 ni à personne"
+  }
+ ]
+}

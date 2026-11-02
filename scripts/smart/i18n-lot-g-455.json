@@ -1,0 +1,151 @@
+{
+  "Fahrgemeinschaft: nicht gelesen": {
+    "fr": "Covoiturage : pas encore lu", "en": "Carpool: not read yet", "tr": "Araç paylaşımı: henüz okunmadı",
+    "pl": "Wspólne dojazdy: jeszcze nie odczytano", "ro": "Transport comun: încă necitit"
+  },
+  "Fahrgemeinschaft: noch nicht analysiert": {
+    "fr": "Covoiturage : pas encore analysé", "en": "Carpool: not analysed yet", "tr": "Araç paylaşımı: henüz analiz edilmedi",
+    "pl": "Wspólne dojazdy: jeszcze nie przeanalizowano", "ro": "Transport comun: încă neanalizat"
+  },
+  "empfohlen": {
+    "fr": "recommandés", "en": "recommended", "tr": "önerilen", "pl": "zalecane", "ro": "recomandate"
+  },
+  "Information der Fahrgemeinschaft, kein Status der Schicht.": {
+    "fr": "Information du covoiturage, pas un statut de la Schicht.", "en": "Carpool information, not a status of the shift.",
+    "tr": "Araç paylaşımı bilgisi, vardiyanın durumu değildir.", "pl": "Informacja o wspólnych dojazdach, nie status zmiany.",
+    "ro": "Informație despre transportul comun, nu un statut al turei."
+  },
+  "über der Umweg-Regel": {
+    "fr": "au-dessus de la règle de détour", "en": "above the detour rule", "tr": "dolambaç kuralının üzerinde",
+    "pl": "powyżej reguły objazdu", "ro": "peste regula ocolului"
+  },
+  "Größerer Umweg als die Regel der Fahrgemeinschaft erlaubt.": {
+    "fr": "Détour plus grand que ne le permet la règle du covoiturage.", "en": "A bigger detour than the carpool rule allows.",
+    "tr": "Araç paylaşımı kuralının izin verdiğinden daha büyük bir dolambaç.", "pl": "Większy objazd, niż pozwala reguła wspólnych dojazdów.",
+    "ro": "Un ocol mai mare decât permite regula transportului comun."
+  },
+  "besetzt": {
+    "fr": "occupées", "en": "occupied", "tr": "dolu", "pl": "zajęte", "ro": "ocupate"
+  },
+  "Stabilität": {
+    "fr": "Stabilité", "en": "Stability", "tr": "Kararlılık", "pl": "Stabilność", "ro": "Stabilitate"
+  },
+  "neuer Fahrer": {
+    "fr": "nouveau conducteur", "en": "new driver", "tr": "yeni sürücü", "pl": "nowy kierowca", "ro": "șofer nou"
+  },
+  "kein Fahrerwechsel": {
+    "fr": "aucun changement de conducteur", "en": "no change of driver", "tr": "sürücü değişikliği yok",
+    "pl": "bez zmiany kierowcy", "ro": "fără schimbare de șofer"
+  },
+  "Noch keine Szenarien — niemand zu vergleichen.": {
+    "fr": "Pas encore de scénarios : personne à comparer.", "en": "No scenarios yet: nobody to compare.",
+    "tr": "Henüz senaryo yok: karşılaştırılacak kimse yok.", "pl": "Brak scenariuszy: nie ma kogo porównać.",
+    "ro": "Încă niciun scenariu: nu e nimeni de comparat."
+  },
+  "Keine Empfehlung: für mindestens eine Gruppe fehlt eine Distanz (Adressen prüfen).": {
+    "fr": "Pas de recommandation : il manque une distance pour au moins un groupe (vérifier les adresses).",
+    "en": "No recommendation: a distance is missing for at least one group (check the addresses).",
+    "tr": "Öneri yok: en az bir grup için mesafe eksik (adresleri kontrol edin).",
+    "pl": "Brak rekomendacji: dla co najmniej jednej grupy brakuje odległości (sprawdź adresy).",
+    "ro": "Nicio recomandare: lipsește o distanță pentru cel puțin un grup (verificați adresele)."
+  },
+  "Keine Gruppe gefunden — jeder fährt für sich.": {
+    "fr": "Aucun groupe trouvé : chacun roule pour soi.", "en": "No group found: everyone drives alone.",
+    "tr": "Grup bulunamadı: herkes tek başına gidiyor.", "pl": "Nie znaleziono grupy: każdy jedzie sam.",
+    "ro": "Niciun grup găsit: fiecare merge singur."
+  },
+  "Alle Einstellungen führen zur gleichen Aufteilung — es gibt nichts zu vergleichen.": {
+    "fr": "Tous les réglages mènent à la même répartition : il n'y a rien à comparer.",
+    "en": "All settings lead to the same split: there is nothing to compare.",
+    "tr": "Tüm ayarlar aynı dağılıma varıyor: karşılaştırılacak bir şey yok.",
+    "pl": "Wszystkie ustawienia prowadzą do tego samego podziału: nie ma czego porównywać.",
+    "ro": "Toate setările duc la aceeași împărțire: nu e nimic de comparat."
+  },
+  "Szenarien vergleichen": {
+    "fr": "Comparer les scénarios", "en": "Compare scenarios", "tr": "Senaryoları karşılaştır",
+    "pl": "Porównaj scenariusze", "ro": "Compară scenariile"
+  },
+  "Szenarien A–D": {
+    "fr": "Scénarios A à D", "en": "Scenarios A to D", "tr": "A–D senaryoları", "pl": "Scenariusze A–D", "ro": "Scenariile A–D"
+  },
+  "Dieselbe Analyse unter vier Umweg-Einstellungen: je mehr Gruppen, desto weniger Fahrzeuge und desto größer der Umweg. Ein Vergleich, keine Entscheidung.": {
+    "fr": "La même analyse sous quatre réglages de détour : plus on regroupe, moins il y a de véhicules et plus le détour grandit. Une comparaison, pas une décision.",
+    "en": "The same analysis under four detour settings: the more people are grouped, the fewer vehicles and the bigger the detour. A comparison, not a decision.",
+    "tr": "Aynı analiz dört dolambaç ayarıyla: ne kadar çok gruplanırsa o kadar az araç ve o kadar büyük dolambaç. Bir karşılaştırma, karar değil.",
+    "pl": "Ta sama analiza przy czterech ustawieniach objazdu: im więcej grupowania, tym mniej pojazdów i większy objazd. Porównanie, nie decyzja.",
+    "ro": "Aceeași analiză la patru setări de ocol: cu cât se grupează mai mult, cu atât sunt mai puține vehicule și ocolul crește. O comparație, nu o decizie."
+  },
+  "Hinfahrt": {
+    "fr": "Aller", "en": "Outbound trip", "tr": "Gidiş", "pl": "Dojazd", "ro": "Dus"
+  },
+  "Rückfahrt": {
+    "fr": "Retour", "en": "Return trip", "tr": "Dönüş", "pl": "Powrót", "ro": "Întors"
+  },
+  "Ohne Schichtende": {
+    "fr": "Sans fin de Schicht", "en": "Without shift end", "tr": "Vardiya bitişi olmadan",
+    "pl": "Bez końca zmiany", "ro": "Fără sfârșit de tură"
+  },
+  "Die Schichten enden zu verschiedenen Zeiten — die Rückfahrt wird getrennt gerechnet.": {
+    "fr": "Les Schichten se terminent à des heures différentes : le retour est calculé à part.",
+    "en": "The shifts end at different times: the return trip is calculated separately.",
+    "tr": "Vardiyalar farklı saatlerde bitiyor: dönüş ayrı hesaplanır.",
+    "pl": "Zmiany kończą się o różnych porach: powrót liczony jest osobno.",
+    "ro": "Turele se termină la ore diferite: întoarcerea se calculează separat."
+  },
+  "Rückfahrt nicht bewertet: kein Schichtende eingetragen.": {
+    "fr": "Retour non évalué : aucune fin de Schicht saisie.", "en": "Return trip not evaluated: no shift end entered.",
+    "tr": "Dönüş değerlendirilmedi: vardiya bitişi girilmemiş.", "pl": "Powrót nieoceniony: nie wpisano końca zmiany.",
+    "ro": "Întoarcere neevaluată: niciun sfârșit de tură introdus."
+  },
+  "Die Schichten enden gleichzeitig — die Rückfahrt folgt der Hinfahrt.": {
+    "fr": "Les Schichten se terminent en même temps : le retour suit l'aller.",
+    "en": "The shifts end at the same time: the return trip follows the outbound trip.",
+    "tr": "Vardiyalar aynı anda bitiyor: dönüş gidişi izler.",
+    "pl": "Zmiany kończą się jednocześnie: powrót wygląda jak dojazd.",
+    "ro": "Turele se termină în același timp: întoarcerea urmează dusul."
+  },
+  "Nicht bewertet (aus den Daten dieser Baustelle nicht ablesbar)": {
+    "fr": "Non évalué (illisible dans les données de ce chantier)", "en": "Not evaluated (cannot be read from this site's data)",
+    "tr": "Değerlendirilmedi (bu şantiyenin verilerinden okunamıyor)", "pl": "Nieocenione (nie wynika z danych tej budowy)",
+    "ro": "Neevaluat (nu se poate citi din datele acestui șantier)"
+  },
+  "andere Baustelle": {
+    "fr": "autre chantier", "en": "other site", "tr": "başka şantiye", "pl": "inna budowa", "ro": "alt șantier"
+  },
+  "Rückfahrt zum Lager": {
+    "fr": "retour au dépôt", "en": "return to the depot", "tr": "depoya dönüş", "pl": "powrót do magazynu", "ro": "întoarcere la depozit"
+  },
+  "anderer Passagier": {
+    "fr": "autre passager", "en": "different passenger", "tr": "başka yolcu", "pl": "inny pasażer", "ro": "alt pasager"
+  },
+  "Effizienz": {
+    "fr": "Efficacité", "en": "Efficiency", "tr": "Verimlilik", "pl": "Efektywność", "ro": "Eficiență"
+  },
+  "besetzte Plätze": {
+    "fr": "places occupées", "en": "occupied seats", "tr": "dolu koltuklar", "pl": "zajęte miejsca", "ro": "locuri ocupate"
+  },
+  "Stillstand": {
+    "fr": "immobilisation", "en": "downtime", "tr": "duruş süresi", "pl": "przestój", "ro": "imobilizare"
+  },
+  "Unterkunft-Bedarf offen": {
+    "fr": "Besoin de logement ouvert", "en": "Accommodation need open", "tr": "Açık konaklama ihtiyacı",
+    "pl": "Otwarta potrzeba zakwaterowania", "ro": "Nevoie de cazare deschisă"
+  },
+  "Personen mit Bedarf": {
+    "fr": "personnes avec besoin", "en": "people in need", "tr": "ihtiyacı olan kişi", "pl": "osób z potrzebą", "ro": "persoane cu nevoie"
+  },
+  "Plätze vorgesehen": {
+    "fr": "places prévues", "en": "places planned", "tr": "planlanan yer", "pl": "zaplanowane miejsca", "ro": "locuri prevăzute"
+  },
+  "ohne Unterkunft": {
+    "fr": "sans logement", "en": "without accommodation", "tr": "konaklamasız", "pl": "bez zakwaterowania", "ro": "fără cazare"
+  },
+  "Leerstand: Haus ohne Belegung": {
+    "fr": "Vacance : maison sans occupation", "en": "Vacancy: house with no occupancy", "tr": "Boşluk: dolu olmayan ev",
+    "pl": "Pustostan: dom bez lokatorów", "ro": "Vacanță: casă fără ocupanți"
+  },
+  "Leerstand: Haus kaum belegt": {
+    "fr": "Vacance : maison à peine occupée", "en": "Vacancy: house barely occupied", "tr": "Boşluk: neredeyse boş ev",
+    "pl": "Pustostan: dom ledwo zajęty", "ro": "Vacanță: casă abia ocupată"
+  }
+}

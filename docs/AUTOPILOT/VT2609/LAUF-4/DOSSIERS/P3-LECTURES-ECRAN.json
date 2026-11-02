@@ -1,0 +1,159 @@
+{
+ "arbre": "d3e1828ec",
+ "base": "http://localhost:5199",
+ "lignes": [
+  {
+   "ligne": 30,
+   "schirm": "nk-register",
+   "rezept": "nk-r1",
+   "gestes": 0,
+   "lu": {
+    "nk.schirm": 1,
+    "nk.ungelesen": null,
+    "nk.leer": 1,
+    "nk.filter": [
+     "Offen\n0\nWirksamkeit offen\n0\nNicht wirksam\n0\nGeschlossen\n0\nAlle\n0",
+     "Offen\n0",
+     "Offen",
+     "0",
+     "Wirksamkeit offen\n0",
+     "Wirksamkeit offen",
+     "0",
+     "Nicht wirksam\n0",
+     "Nicht wirksam",
+     "0",
+     "Geschlossen\n0",
+     "Geschlossen"
+    ]
+   },
+   "clauses": [
+    {
+     "quoi": "nk.ungelesen porte « nicht gemessen »",
+     "attendu": "nicht gemessen",
+     "lu": null,
+     "ok": false
+    },
+    {
+     "quoi": "nk.leer est ABSENT",
+     "attendu": "0 occurrence",
+     "lu": "1",
+     "ok": false
+    },
+    {
+     "quoi": "chaque compte de nk.filter porte « nicht gemessen » et non zero",
+     "attendu": "nicht gemessen",
+     "lu": "[\"Offen\\n0\\nWirksamkeit offen\\n0\\nNicht wirksam\\n0\\nGeschlossen\\n0\\nAlle\\n0\",\"Offen\\n0\",\"Offen\",\"0\",\"Wirksamkeit offen\\n0\",\"Wirksamkeit offen\",\"0\",\"Nicht wirksam\\n0\",\"Nicht wirksam\",\"0\",\"Geschlossen\\n0\",\"Geschlossen\"]",
+     "ok": false
+    }
+   ]
+  },
+  {
+   "ligne": 25,
+   "schirm": "datencenter-nachweis-paket",
+   "rezept": "dcnp-r2",
+   "gestes": 0,
+   "lu": {
+    "datencenter.nachweis-paket": 1,
+    "datencenter.nachweis-paket-tor": 1,
+    "boutons": [
+     {
+      "texte": "Bitte wählen\n▾",
+      "titre": null,
+      "desactive": false
+     },
+     {
+      "texte": "Nachweis-Paket vorbereiten",
+      "titre": "Zuerst einen Kasten wählen.",
+      "desactive": true
+     }
+    ]
+   },
+   "clauses": [
+    {
+     "quoi": "le bouton d export est grise a l arrivee",
+     "attendu": "disabled",
+     "lu": "[{\"texte\":\"Bitte wählen\\n▾\",\"titre\":null,\"desactive\":false},{\"texte\":\"Nachweis-Paket vorbereiten\",\"titre\":\"Zuerst einen Kasten wählen.\",\"desactive\":true}]",
+     "ok": true
+    },
+    {
+     "quoi": "son title dit « Zuerst einen Kasten wahlen. »",
+     "attendu": "Zuerst einen Kasten wählen.",
+     "lu": "[null,\"Zuerst einen Kasten wählen.\"]",
+     "ok": true
+    }
+   ],
+   "non_joue": "seconde clause de dcnp-r2 (« apres le choix du Kasten seul, \"Zuerst den Zeitraum wahlen.\" ») : non jouee dans cette premiere preuve"
+  },
+  {
+   "ligne": 29,
+   "schirm": "datencenter-fiche",
+   "rezept": "dcf-r1",
+   "gestes": 1,
+   "lu": {
+    "datencenter.fiche": 1,
+    "sous": {
+     "datencenter.fiche.herkunft": {
+      "n": 1,
+      "texte": "Herkunft\nIm Dokumentregister eingetragen\nGültig bis: keine Angabe in der Quelle",
+      "titre": null,
+      "desactive": false,
+      "stand": null
+     },
+     "datencenter.fiche.versionen": {
+      "n": 1,
+      "texte": "Versionen\nVersion 1 · zu ergänzen · gilt heute",
+      "titre": null,
+      "desactive": false,
+      "stand": null
+     },
+     "datencenter.fiche.zeiger": {
+      "n": 1,
+      "texte": "Wer nutzt es\n1\n→ Baustelle · Karlsruhe Gbf · deckt Schichten",
+      "titre": null,
+      "desactive": false,
+      "stand": null
+     },
+     "datencenter.fiche.geschlossen": {
+      "n": 1,
+      "texte": "Geschlossene Zuordnungen\nKeine.",
+      "titre": null,
+      "desactive": false,
+      "stand": null
+     },
+     "datencenter.fiche.anforderungen": {
+      "n": 1,
+      "texte": "Gedeckte Anforderungen\nGeprüft: die Pflichtdokumente der Personen, heute.\nKeine geprüfte Anforderung stützt sich auf dieses Dokument.",
+      "titre": null,
+      "desactive": false,
+      "stand": null
+     }
+    },
+    "adresse": "http://localhost:5199/datencenter/dc-dok-11okhv8?dev=dispo",
+    "apres_rechargement": {
+     "adresse": "http://localhost:5199/datencenter/dc-dok-11okhv8?dev=dispo",
+     "fiche": 1
+    }
+   },
+   "clauses": [
+    {
+     "quoi": "datencenter.fiche montre ses cinq sections",
+     "attendu": "datencenter.fiche.herkunft, datencenter.fiche.versionen, datencenter.fiche.zeiger, datencenter.fiche.geschlossen, datencenter.fiche.anforderungen",
+     "lu": "datencenter.fiche.herkunft, datencenter.fiche.versionen, datencenter.fiche.zeiger, datencenter.fiche.geschlossen, datencenter.fiche.anforderungen",
+     "ok": true
+    },
+    {
+     "quoi": "l adresse devient /datencenter/dc-dok-<empreinte>",
+     "attendu": "/datencenter/dc-dok-…",
+     "lu": "http://localhost:5199/datencenter/dc-dok-11okhv8?dev=dispo",
+     "ok": true
+    },
+    {
+     "quoi": "un rechargement rouvre la meme fiche",
+     "attendu": "meme adresse, fiche presente",
+     "lu": "http://localhost:5199/datencenter/dc-dok-11okhv8?dev=dispo fiche=1",
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

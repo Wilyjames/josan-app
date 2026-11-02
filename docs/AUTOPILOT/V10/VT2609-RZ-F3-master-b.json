@@ -1,0 +1,106 @@
+{
+  "joue_le": "2026-09-11T15:31:10.575Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-master",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T07:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-master",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session master connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif (groupe PROTOKOLL visible)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|master|0 · Diagnose D0 (baseline) rejouée après le semis ; contrôle des 29 compte : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-28|master|0 · Diagnose : fin de l'acte 1 (intégrité) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|master|0 · CAS : deux navigateurs, session A écrit, session B stale → aucun silen : BLOCKED — Projekt VT2609-B02 absent de l'écran Projekte : une sonde ne le fabrique pas (le monde ne porte pas de Projekte, et en créer un fausserait le « Soll des 7 Projekte » du projektmanager)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_system_system_health": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 62
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_team_mein_konto": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "geste:2026-09-24|master|0": {
+          "statut": "PASS",
+          "lu": {
+            "diagnose_d0": {
+              "ok": true,
+              "rejoue": true,
+              "gesamt": "System-Health / Diagnose ↻ neu prüfen Gesamtzustand der App — Fehler, Warnungen, Speicher und Synchronisation. Nur für den Administrator. 🟠 Einige Punkte beachten 0 Fehler · 45 Warnungen · Speicher 43% 🐛 FEHLER & BUGS window.onerror + unbehandelte Promise-Ab",
+              "onze_controles": "AUTOMATISCHE PRÜFUNGEN 🟢 NICHTS GEFUNDEN — ABER 6 PRÜFUNG(EN) KONNTEN NICHT LAUFEN Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Entscheidung, die jemand verantworten muss. 🟢 keine Doppelerfassung 🟢 keine Zeitkonflikte 🟢 keine Demo-Spuren in den Echtdaten 🟢 alle Schlüssel folgen dem Schema 🟢 kein Altformat mehr im Bestand ⓘ Nicht geprüft (keine Daten geladen): Referenzen, Kosten, Meldungen, Aktionen, Sync, Rollen 0 technisch reparierbar, 0 brauchen eine Entscheidung 🎛 MASTER-SCHALTER 🧪 Globale Demo Eingeschaltet arbeiten ALLE Benutzer in einer Online-Kopie (Momentaufnahme des echten Bestands) — nichts davon zählt. Ausgeschaltet ist der echte Betrieb unberührt zurück. Demo einschalten 🏭 Werksreset Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen)",
+              "sentinelle_konstate": "SENTINELLE — KONSTATE 🟠 Was die App an sich selbst gemessen hat. Sie korrigiert nichts — sie stellt fest. Konstate: 200 davon Lohn-Cent: 0 Schreiben schon beim Laden (vor der ersten Geste) · 200 Schreiben schon beim Laden (vor der ersten Geste) 12.10.2026 09:00 state:eventlog une écriture de base est partie avant le premier geste de l'utilisateur (famille i) Schreiben schon beim Laden (vor der ersten Geste) 12.10.2026 09:00 state:eventlog_archiv une écriture de base est partie avant le premier ",
+              "datei_integritaet": "DATEI-INTEGRITÄT 🟠 Der Datei-Index und die echten Dateien im Abgleich: keine Zeile ohne Datei, keine Datei ohne Zeile. Zeilen: 37 eindeutig: 37 Dateien vorhanden: 37 ✓ 37 Dateien, Index stimmt Verwaiste Dateien (kein Leser mehr) 7 verwaiste Datei(en) fd869421-f979-4194-875a-d6a04c187a1d d5aa0bd2-1a90-4394-89aa-c95ec5efccd5 42ff775c-7de7-4866-8d03-b5101e0f3a09 e6fa838a-1e9d-4274-9fa8-1e9819172ad9 364d7b2e-8150-423e-a5a5-9eb64be6ab04 70949e22-7a60-405d-8e7d-dff4e767387c 22a7d679-b070-4854-9d22-72",
+              "contient_fehler_bugs": true,
+              "contient_speicher": true,
+              "contient_synchro": true
+            },
+            "comptes_et_matrice": {
+              "ok": true,
+              "mitarbeiter_lus": 15,
+              "rechte_matrice_visible": true,
+              "equipe_dispo": {
+                "ok": true,
+                "team_rollen_visible": true,
+                "lignes_comptes": 25
+              }
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-28|master|0": {
+          "statut": "PASS",
+          "lu": {
+            "ok": true,
+            "rejoue": true,
+            "gesamt": "System-Health / Diagnose ↻ neu prüfen Gesamtzustand der App — Fehler, Warnungen, Speicher und Synchronisation. Nur für den Administrator. 🟠 Einige Punkte beachten 0 Fehler · 45 Warnungen · Speicher 43% 🐛 FEHLER & BUGS window.onerror + unbehandelte Promise-Ab",
+            "onze_controles": "AUTOMATISCHE PRÜFUNGEN 🟢 NICHTS GEFUNDEN — ABER 6 PRÜFUNG(EN) KONNTEN NICHT LAUFEN Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Entscheidung, die jemand verantworten muss. 🟢 keine Doppelerfassung 🟢 keine Zeitkonflikte 🟢 keine Demo-Spuren in den Echtdaten 🟢 alle Schlüssel folgen dem Schema 🟢 kein Altformat mehr im Bestand ⓘ Nicht geprüft (keine Daten geladen): Referenzen, Kosten, Meldungen, Aktionen, Sync, Rollen 0 technisch reparierbar, 0 brauchen eine Entscheidung 🎛 MASTER-SCHALTER 🧪 Globale Demo Eingeschaltet arbeiten ALLE Benutzer in einer Online-Kopie (Momentaufnahme des echten Bestands) — nichts davon zählt. Ausgeschaltet ist der echte Betrieb unberührt zurück. Demo einschalten 🏭 Werksreset Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen)",
+            "sentinelle_konstate": "SENTINELLE — KONSTATE 🟠 Was die App an sich selbst gemessen hat. Sie korrigiert nichts — sie stellt fest. Konstate: 200 davon Lohn-Cent: 0 Schreiben schon beim Laden (vor der ersten Geste) · 200 Schreiben schon beim Laden (vor der ersten Geste) 12.10.2026 09:00 state:eventlog une écriture de base est partie avant le premier geste de l'utilisateur (famille i) Schreiben schon beim Laden (vor der ersten Geste) 12.10.2026 09:00 state:eventlog_archiv une écriture de base est partie avant le premier ",
+            "datei_integritaet": "DATEI-INTEGRITÄT 🟠 Der Datei-Index und die echten Dateien im Abgleich: keine Zeile ohne Datei, keine Datei ohne Zeile. Zeilen: 37 eindeutig: 37 Dateien vorhanden: 37 ✓ 37 Dateien, Index stimmt Verwaiste Dateien (kein Leser mehr) 7 verwaiste Datei(en) fd869421-f979-4194-875a-d6a04c187a1d d5aa0bd2-1a90-4394-89aa-c95ec5efccd5 42ff775c-7de7-4866-8d03-b5101e0f3a09 e6fa838a-1e9d-4274-9fa8-1e9819172ad9 364d7b2e-8150-423e-a5a5-9eb64be6ab04 70949e22-7a60-405d-8e7d-dff4e767387c 22a7d679-b070-4854-9d22-72",
+            "contient_fehler_bugs": true,
+            "contient_speicher": true,
+            "contient_synchro": true
+          },
+          "grund": ""
+        },
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 62
+        },
+        "geste:2026-09-30|master|0": {
+          "statut": "BLOCKED",
+          "lu": "📁 PROJEKTE & NACHTRÄGE (0) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt a",
+          "grund": "Projekt VT2609-B02 absent de l'écran Projekte : une sonde ne le fabrique pas (le monde ne porte pas de Projekte, et en créer un fausserait le « Soll des 7 Projekte » du projektmanager)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

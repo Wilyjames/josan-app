@@ -1,0 +1,1042 @@
+{
+  "erzeugtAm": "2026-10-08T13:48:41.830Z",
+  "phase": "apres",
+  "base": "http://127.0.0.1:5275",
+  "klausel": 511,
+  "quelle": "scripts/handbuch/wortlaut-511-baustelle-wahl-sonde.mjs",
+  "schritte": [
+    {
+      "name": "tuiles",
+      "tiles": [
+        "👑Administrator",
+        "💼Geschäftsführungvoller Zugriff (wie Master)",
+        "🎯TeamleiterKoordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
+        "🧭EinsatzleitungCockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
+        "🏠UnterkunftUnterkünfte · Belegung & Kapazität · Verträge & Zahlungen · Leerstand · Wochenplan (Lesen) · Abwesenheiten",
+        "🚗FahrgemeinschaftFahrgemeinschaften vorschlagen & bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen)",
+        "💶LohnbuchhaltungLohnabrechnungen & Stundenlöhne",
+        "🪪VerwaltungMitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
+        "✅LN-ManagementLeistungsnachweise prüfen & verwalten",
+        "📊StatistikerRentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",
+        "📐ProjektmanagerProjekte je Kunde/Projekt-Nr · Budget & Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren",
+        "⛽KraftstoffKraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+        "🚐FuhrparkFahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
+        "📦Materialwirtschaftnur Material je Woche",
+        "🔍QualitätsmanagementBaustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"
+      ],
+      "idx": 8
+    },
+    {
+      "name": "menu ln",
+      "ok": true
+    },
+    {
+      "name": "onglet lnw",
+      "onglet": true
+    },
+    {
+      "name": "bureau avant",
+      "da": true,
+      "disabled": false,
+      "expanded": "false",
+      "wert": "— Baustelle wählen —",
+      "knopfRect": [
+        399,
+        1585,
+        719,
+        44
+      ],
+      "blattOffen": false,
+      "blattImBody": false,
+      "blattStyle": null,
+      "blattRect": null,
+      "ahnenMitClip": [
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": null,
+      "secRect": [
+        306,
+        1474,
+        948,
+        343,
+        "scrollTop=0"
+      ],
+      "leer": true,
+      "leitfadenFertig": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [],
+        "blatt": []
+      }
+    },
+    {
+      "name": "bureau feuille ouverte",
+      "da": true,
+      "disabled": false,
+      "expanded": "true",
+      "wert": "— Baustelle wählen —",
+      "knopfRect": [
+        399,
+        572,
+        719,
+        44
+      ],
+      "blattOffen": true,
+      "blattImBody": true,
+      "blattStyle": {
+        "position": "fixed",
+        "zIndex": "10100",
+        "overflow": "auto",
+        "pointerEvents": "auto",
+        "display": "block",
+        "visibility": "visible"
+      },
+      "blattRect": [
+        399,
+        620,
+        719,
+        276
+      ],
+      "ahnenMitClip": [
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": [
+        {
+          "text": "— Baustelle wählen —✓",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            625,
+            709,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Bf Bad Friedrichshall · Infrago · 12.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            669,
+            709,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Göppingen-Süßen · Infrago · 12.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            713,
+            709,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Main KORIDOR · Arge Stölting · 12.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            757,
+            709,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "( FSG ) Ludwigshafen · 13.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            801,
+            709,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Neustadt ( Hessen ) · Infrago · 13.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            845,
+            709,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Kirch Göns · Infrago · 14.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            889,
+            709,
+            44
+          ],
+          "trifft": null
+        },
+        {
+          "text": "Lohr Am Main · Infrago · 14.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            933,
+            709,
+            44
+          ],
+          "trifft": null
+        },
+        {
+          "text": "Kaiserslautern · Infrago · 15.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            977,
+            709,
+            44
+          ],
+          "trifft": null
+        },
+        {
+          "text": "Pforzheim Bf · Infrago · 15.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            1021,
+            709,
+            44
+          ],
+          "trifft": null
+        },
+        {
+          "text": "( FSG ) Karlsruhe · FWD · 17.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            1065,
+            709,
+            44
+          ],
+          "trifft": null
+        }
+      ],
+      "secRect": [
+        306,
+        461,
+        948,
+        343,
+        "scrollTop=0"
+      ],
+      "leer": true,
+      "leitfadenFertig": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [
+          {
+            "t": "scroll",
+            "ziel": "document",
+            "top": 1013,
+            "zeit": 14869
+          },
+          {
+            "t": "pointerdown",
+            "ziel": "knopf",
+            "zeit": 16153
+          },
+          {
+            "t": "mousedown",
+            "ziel": "knopf",
+            "zeit": 16154
+          },
+          {
+            "t": "focusin",
+            "ziel": "knopf",
+            "zeit": 16162
+          },
+          {
+            "t": "pointerup",
+            "ziel": "knopf",
+            "zeit": 16172
+          },
+          {
+            "t": "mouseup",
+            "ziel": "knopf",
+            "zeit": 16172
+          },
+          {
+            "t": "click",
+            "ziel": "knopf",
+            "zeit": 16173
+          }
+        ],
+        "blatt": [
+          {
+            "was": "angelegt",
+            "zeit": 16194
+          }
+        ]
+      }
+    },
+    {
+      "name": "bureau ligne visee",
+      "zi": 4,
+      "zeile": {
+        "text": "( FSG ) Ludwigshafen · 13.10.26",
+        "disabled": false,
+        "role": "option",
+        "rect": [
+          404,
+          801,
+          709,
+          44
+        ],
+        "trifft": "zeile"
+      },
+      "secRect": [
+        306,
+        461,
+        948,
+        343,
+        "scrollTop=0"
+      ]
+    },
+    {
+      "name": "bureau après clic souris ligne 4",
+      "da": true,
+      "disabled": false,
+      "expanded": "false",
+      "wert": "( FSG ) Ludwigshafen · 13.10.26",
+      "knopfRect": [
+        399,
+        572,
+        719,
+        44
+      ],
+      "blattOffen": false,
+      "blattImBody": false,
+      "blattStyle": null,
+      "blattRect": null,
+      "ahnenMitClip": [
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": null,
+      "secRect": [
+        306,
+        461,
+        948,
+        1095,
+        "scrollTop=0"
+      ],
+      "leer": false,
+      "leitfadenFertig": [
+        "fertig",
+        "",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [
+          {
+            "t": "scroll",
+            "ziel": "document",
+            "top": 1013,
+            "zeit": 14869
+          },
+          {
+            "t": "pointerdown",
+            "ziel": "knopf",
+            "zeit": 16153
+          },
+          {
+            "t": "mousedown",
+            "ziel": "knopf",
+            "zeit": 16154
+          },
+          {
+            "t": "focusin",
+            "ziel": "knopf",
+            "zeit": 16162
+          },
+          {
+            "t": "pointerup",
+            "ziel": "knopf",
+            "zeit": 16172
+          },
+          {
+            "t": "mouseup",
+            "ziel": "knopf",
+            "zeit": 16172
+          },
+          {
+            "t": "click",
+            "ziel": "knopf",
+            "zeit": 16173
+          },
+          {
+            "t": "pointerdown",
+            "ziel": "zeile:( FSG ) Ludwigshafen · 13.10.26",
+            "zeit": 17284
+          },
+          {
+            "t": "mousedown",
+            "ziel": "zeile:( FSG ) Ludwigshafen · 13.10.26",
+            "zeit": 17284
+          },
+          {
+            "t": "focusout",
+            "ziel": "knopf",
+            "zeit": 17287
+          },
+          {
+            "t": "focusin",
+            "ziel": "zeile:( FSG ) Ludwigshafen · 13.10.26",
+            "zeit": 17288
+          },
+          {
+            "t": "pointerup",
+            "ziel": "zeile:( FSG ) Ludwigshafen · 13.10.26",
+            "zeit": 17362
+          },
+          {
+            "t": "mouseup",
+            "ziel": "zeile:( FSG ) Ludwigshafen · 13.10.26",
+            "zeit": 17362
+          },
+          {
+            "t": "click",
+            "ziel": "zeile:( FSG ) Ludwigshafen · 13.10.26",
+            "zeit": 17362
+          },
+          {
+            "t": "focusout",
+            "ziel": "zeile:( FSG ) Ludwigshafen · 13.10.26",
+            "zeit": 17363
+          },
+          {
+            "t": "focusin",
+            "ziel": "knopf",
+            "zeit": 17364
+          }
+        ],
+        "blatt": [
+          {
+            "was": "angelegt",
+            "zeit": 16194
+          },
+          {
+            "was": "entfernt",
+            "zeit": 17428
+          }
+        ]
+      }
+    },
+    {
+      "name": "bureau clavier",
+      "da": true,
+      "disabled": false,
+      "expanded": "false",
+      "wert": "Kirch Göns · Infrago · 14.10.26",
+      "knopfRect": [
+        399,
+        572,
+        719,
+        44
+      ],
+      "blattOffen": false,
+      "blattImBody": false,
+      "blattStyle": null,
+      "blattRect": null,
+      "ahnenMitClip": [
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": null,
+      "secRect": [
+        306,
+        461,
+        948,
+        1358,
+        "scrollTop=0"
+      ],
+      "leer": false,
+      "leitfadenFertig": [
+        "fertig",
+        "",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [],
+        "blatt": [
+          {
+            "was": "angelegt",
+            "zeit": 18591
+          },
+          {
+            "was": "entfernt",
+            "zeit": 19266
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuiles",
+      "tiles": [
+        "👑Administrator",
+        "💼Geschäftsführungvoller Zugriff (wie Master)",
+        "🎯TeamleiterKoordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
+        "🧭EinsatzleitungCockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
+        "🏠UnterkunftUnterkünfte · Belegung & Kapazität · Verträge & Zahlungen · Leerstand · Wochenplan (Lesen) · Abwesenheiten",
+        "🚗FahrgemeinschaftFahrgemeinschaften vorschlagen & bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen)",
+        "💶LohnbuchhaltungLohnabrechnungen & Stundenlöhne",
+        "🪪VerwaltungMitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
+        "✅LN-ManagementLeistungsnachweise prüfen & verwalten",
+        "📊StatistikerRentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",
+        "📐ProjektmanagerProjekte je Kunde/Projekt-Nr · Budget & Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren",
+        "⛽KraftstoffKraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+        "🚐FuhrparkFahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
+        "📦Materialwirtschaftnur Material je Woche",
+        "🔍QualitätsmanagementBaustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"
+      ],
+      "idx": 8
+    },
+    {
+      "name": "menu ln",
+      "ok": true
+    },
+    {
+      "name": "onglet lnw",
+      "onglet": true
+    },
+    {
+      "name": "doigt avant",
+      "da": true,
+      "disabled": false,
+      "expanded": "false",
+      "wert": "— Baustelle wählen —",
+      "knopfRect": [
+        23,
+        2390,
+        344,
+        44
+      ],
+      "blattOffen": false,
+      "blattImBody": false,
+      "blattStyle": null,
+      "blattRect": null,
+      "ahnenMitClip": [
+        {
+          "el": "DIV.sec-b",
+          "overflow": "hidden auto",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        },
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        },
+        {
+          "el": "DIV.content",
+          "overflow": "hidden auto",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": null,
+      "secRect": [
+        10,
+        2127,
+        370,
+        618,
+        "scrollTop=0"
+      ],
+      "leer": true,
+      "leitfadenFertig": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [],
+        "blatt": []
+      }
+    },
+    {
+      "name": "doigt feuille ouverte",
+      "da": true,
+      "disabled": false,
+      "expanded": "true",
+      "wert": "— Baustelle wählen —",
+      "knopfRect": [
+        23,
+        400,
+        344,
+        44
+      ],
+      "blattOffen": true,
+      "blattImBody": true,
+      "blattStyle": {
+        "position": "fixed",
+        "zIndex": "10100",
+        "overflow": "auto",
+        "pointerEvents": "auto",
+        "display": "block",
+        "visibility": "visible"
+      },
+      "blattRect": [
+        0,
+        342,
+        390,
+        502
+      ],
+      "ahnenMitClip": [
+        {
+          "el": "DIV.sec-b",
+          "overflow": "hidden auto",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        },
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        },
+        {
+          "el": "DIV.content",
+          "overflow": "hidden auto",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": [
+        {
+          "text": "— Baustelle wählen —✓",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            9,
+            351,
+            372,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Bf Bad Friedrichshall · Infrago · 12.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            9,
+            395,
+            372,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Göppingen-Süßen · Infrago · 12.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            9,
+            439,
+            372,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Main KORIDOR · Arge Stölting · 12.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            9,
+            483,
+            372,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "( FSG ) Ludwigshafen · 13.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            9,
+            527,
+            372,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Neustadt ( Hessen ) · Infrago · 13.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            9,
+            571,
+            372,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Kirch Göns · Infrago · 14.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            9,
+            615,
+            372,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Lohr Am Main · Infrago · 14.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            9,
+            659,
+            372,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Kaiserslautern · Infrago · 15.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            9,
+            703,
+            372,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Pforzheim Bf · Infrago · 15.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            9,
+            747,
+            372,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "( FSG ) Karlsruhe · FWD · 17.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            9,
+            791,
+            372,
+            44
+          ],
+          "trifft": "zeile"
+        }
+      ],
+      "secRect": [
+        10,
+        137,
+        370,
+        618,
+        "scrollTop=0"
+      ],
+      "leer": true,
+      "leitfadenFertig": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [
+          {
+            "t": "scroll",
+            "ziel": "document",
+            "top": 1990,
+            "zeit": 10609
+          },
+          {
+            "t": "pointerdown",
+            "ziel": "knopf",
+            "zeit": 11557
+          },
+          {
+            "t": "touchstart",
+            "ziel": "knopf",
+            "zeit": 11559
+          },
+          {
+            "t": "pointerup",
+            "ziel": "knopf",
+            "zeit": 11577
+          },
+          {
+            "t": "touchend",
+            "ziel": "knopf",
+            "zeit": 11577
+          },
+          {
+            "t": "mousedown",
+            "ziel": "knopf",
+            "zeit": 11582
+          },
+          {
+            "t": "focusin",
+            "ziel": "knopf",
+            "zeit": 11582
+          },
+          {
+            "t": "mouseup",
+            "ziel": "knopf",
+            "zeit": 11583
+          },
+          {
+            "t": "click",
+            "ziel": "knopf",
+            "zeit": 11583
+          }
+        ],
+        "blatt": [
+          {
+            "was": "angelegt",
+            "zeit": 11587
+          }
+        ]
+      }
+    },
+    {
+      "name": "doigt après tap ligne 2",
+      "da": true,
+      "disabled": false,
+      "expanded": "false",
+      "wert": "Bf Bad Friedrichshall · Infrago · 12.10.26",
+      "knopfRect": [
+        23,
+        400,
+        344,
+        44
+      ],
+      "blattOffen": false,
+      "blattImBody": false,
+      "blattStyle": null,
+      "blattRect": null,
+      "ahnenMitClip": [
+        {
+          "el": "DIV.sec-b",
+          "overflow": "hidden auto",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        },
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        },
+        {
+          "el": "DIV.content",
+          "overflow": "hidden auto",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": null,
+      "secRect": [
+        10,
+        137,
+        370,
+        2355,
+        "scrollTop=0"
+      ],
+      "leer": false,
+      "leitfadenFertig": [
+        "fertig",
+        "",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [
+          {
+            "t": "scroll",
+            "ziel": "document",
+            "top": 1990,
+            "zeit": 10609
+          },
+          {
+            "t": "pointerdown",
+            "ziel": "knopf",
+            "zeit": 11557
+          },
+          {
+            "t": "touchstart",
+            "ziel": "knopf",
+            "zeit": 11559
+          },
+          {
+            "t": "pointerup",
+            "ziel": "knopf",
+            "zeit": 11577
+          },
+          {
+            "t": "touchend",
+            "ziel": "knopf",
+            "zeit": 11577
+          },
+          {
+            "t": "mousedown",
+            "ziel": "knopf",
+            "zeit": 11582
+          },
+          {
+            "t": "focusin",
+            "ziel": "knopf",
+            "zeit": 11582
+          },
+          {
+            "t": "mouseup",
+            "ziel": "knopf",
+            "zeit": 11583
+          },
+          {
+            "t": "click",
+            "ziel": "knopf",
+            "zeit": 11583
+          },
+          {
+            "t": "pointerdown",
+            "ziel": "zeile:Bf Bad Friedrichshall · Infrago · 12.10.",
+            "zeit": 12327
+          },
+          {
+            "t": "touchstart",
+            "ziel": "zeile:Bf Bad Friedrichshall · Infrago · 12.10.",
+            "zeit": 12328
+          },
+          {
+            "t": "pointerup",
+            "ziel": "zeile:Bf Bad Friedrichshall · Infrago · 12.10.",
+            "zeit": 12360
+          },
+          {
+            "t": "touchend",
+            "ziel": "zeile:Bf Bad Friedrichshall · Infrago · 12.10.",
+            "zeit": 12360
+          },
+          {
+            "t": "mousedown",
+            "ziel": "zeile:Bf Bad Friedrichshall · Infrago · 12.10.",
+            "zeit": 12362
+          },
+          {
+            "t": "focusout",
+            "ziel": "knopf",
+            "zeit": 12362
+          },
+          {
+            "t": "focusin",
+            "ziel": "zeile:Bf Bad Friedrichshall · Infrago · 12.10.",
+            "zeit": 12362
+          },
+          {
+            "t": "mouseup",
+            "ziel": "zeile:Bf Bad Friedrichshall · Infrago · 12.10.",
+            "zeit": 12362
+          },
+          {
+            "t": "click",
+            "ziel": "zeile:Bf Bad Friedrichshall · Infrago · 12.10.",
+            "zeit": 12362
+          },
+          {
+            "t": "focusout",
+            "ziel": "zeile:Bf Bad Friedrichshall · Infrago · 12.10.",
+            "zeit": 12362
+          },
+          {
+            "t": "focusin",
+            "ziel": "knopf",
+            "zeit": 12363
+          }
+        ],
+        "blatt": [
+          {
+            "was": "angelegt",
+            "zeit": 11587
+          },
+          {
+            "was": "entfernt",
+            "zeit": 12383
+          }
+        ]
+      }
+    }
+  ]
+}

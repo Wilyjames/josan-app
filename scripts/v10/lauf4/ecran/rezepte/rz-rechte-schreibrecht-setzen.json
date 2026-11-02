@@ -1,0 +1,27 @@
+{
+  "familie": "rz-rechte-schreibrecht-setzen",
+  "schirm": "stamm",
+  "braucht": [
+    "zelle",
+    "vorher"
+  ],
+  "toren": [
+    "rechte.schreibrechtSetzen"
+  ],
+  "schritte": [
+    {
+      "geh": "stamm"
+    },
+    {
+      "warte": "stammdaten.schreibrechte"
+    },
+    {
+      "lies": "[data-anker=\"${eingabe.zelle}\"]",
+      "zustand": "$eingabe.vorher"
+    },
+    {
+      "klick": "[data-anker=\"${eingabe.zelle}\"]"
+    }
+  ],
+  "anmerkung": "DURCISSEMENT POSÉ PAR CET : LE `lies`/`zustand` MANQUAIT, ET CE N'EST PAS UN DÉTAIL. La case est une BASCULE — un clic l'inverse — et la règle 4 du BRIEF exige alors que l'état de départ soit GARANTI par un `lies` avec `zustand` avant le clic. Sans lui, un clic sur une case DÉJÀ dans l'état visé écrit l'inverse de ce que le geste demande, en silence et dans le monde du test. Les gestes PORTENT la valeur qu'il faut : `eingabe.vorher` vaut « checked » ou « unchecked » sur les 6 gestes jouables, et les deux mots sont au vocabulaire du juge (`ZUSTAND_WOERTER`, ecran/seite.mjs:318-321). CE N'EST PAS UNE INVENTION DE MA PART : c'est l'usage POUR LEQUEL K9 a construit la résolution de `zustand` le 12.10, et son commentaire le dit mot pour mot — « le même gabarit sert alors au retrait (case cochée avant le clic) et à la rendue (décochée), avec { \"lies\": \"$eingabe.zelle\", \"zustand\": \"$eingabe.vorher\" } » (ecran/schritte.mjs:66-69). Le gabarit de K6A ne s'en servait simplement pas. ANCRES, REDATÉES SUR CETTE TÊTE (K6A citait App.jsx:18942 et :18960, toutes deux périmées) : la section est `<Sec anker=\"stammdaten.schreibrechte\">` à `src/legacy/App.jsx:19139`, rendue seulement si `darfRegelnAendern` — l'acteur des six gestes est `master`, qui l'a ; la case porte `data-anker={\"schreibrecht.\"+b+\".\"+r}` à `:19157`, et `eingabe.zelle` vaut exactement cette composition (« schreibrecht.abwesenheit.fahrgemeinschaft »). Le `Sec` rend sa prop en `data-anker` (`:882`), ce qu'un relevé qui ne lit que l'attribut littéral ne voit pas. L'ancre elle-même a été posée par l'app le 13.10 (`b4c3025db`, K14), ce qui a fait tomber d'un coup le prérequis le plus lourd du groupe IV — 82 fautes. ADOPTÉ PAR CET LE 14.10, SUR DÉCISION DE LA COORDINATION. Provenance : écrit par la fenêtre K6A, commit `435f7c13f` (branche `lauf4-k6a-tage`, 13.10 08:21 Berlin), fondu au socle par la coordination au train 56. Il a donc été posé au catalogue SANS passer par son seul écrivain, ce que la décision du 13.10 interdit. La coordination a tranché le 14.10 : la règle du seul écrivain TIENT — elle existe pour garantir une relecture ancre par ancre et une mesure au juge — mais comme cette relecture a été faite et que les gabarits tiennent, les retirer détruirait exactement ce que la règle protège. Ils sont donc ADOPTÉS, durcis et portés sous ma signature. Relu ancre par ancre par CET sur la tête `271759dd9` (train 62) ; les citations de K6A ont été REDATÉES ici, parce qu'un numéro de ligne appartient à un arbre et se périme à chaque train (PLAN_TAG, et vérifié : elles avaient toutes bougé en un jour)."
+}

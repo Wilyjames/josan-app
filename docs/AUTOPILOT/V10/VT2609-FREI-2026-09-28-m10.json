@@ -1,0 +1,41 @@
+{
+  "joue_le": "2026-09-11T01:14:15.844Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m10",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-28T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-28|mitarbeiter|17#tausch-accept · Premier anneau de Tausch accepte : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-28|mitarbeiter|17#tausch-accept": {
+          "statut": "PASS",
+          "lu": {
+            "avant": [
+              {
+                "texte": "🔄 M09 Mehmet Yıldız 24.09.26 · VT2609-B02 MANNHEIM · 06:00 VT2609 geste libre - tausch avec Tobias, raison familiale ✓ Ich tausche mit dir ✕ Geht bei mir nicht",
+                "aBstOk": true,
+                "aBstNein": true
+              }
+            ],
+            "apres": []
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

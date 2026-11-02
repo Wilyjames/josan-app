@@ -1,0 +1,11 @@
+{
+  "familie": "tor-bestaetigungRepository-wocheBestaetigen",
+  "schirm": "ma:plan",
+  "braucht": ["tag"],
+  "toren": ["bestaetigungRepository.wocheBestaetigen"],
+  "schritte": [
+    { "waehle": ".wp .jw-knopf", "text": "${eingabe.tag}" },
+    { "klick": "button:has-text(\"Wochenplan bestätigen\")" }
+  ],
+  "anmerkung": "DURCI (demande de CET, 13.10, après pose) : le gabarit ne réglait pas la semaine bien qu'eingabe porte tag, et tenait seulement parce que la coque saute déjà à la semaine du jour joué (App.jsx:1505, weekIndexForDate(today0)) ET que les gestes mesurés jouent tous dans la semaine de leur propre jour — une coïncidence, pas une garantie. Ajouté le même premier pas que zuruecknehmen (W32) : waehle .wp .jw-knopf par texte sur ${eingabe.tag}, même WeekPicker global. braucht += tag. src/legacy/App.jsx:20844 (<button className=\"cbtn\" onClick={wocheOk}>Wochenplan bestätigen (N)</button>, sans ancre propre, sur l'écran ma:plan — même écran que bestaetigungRepository.antwort, le Mitarbeiter voit SA PROPRE semaine). wocheOk() (:20404-20411) → best.wocheBestaetigen() (src/modules/bestaetigung/hooks.js:64-74) → `faellige` est CALCULÉ automatiquement par faelligeVon(week,name,statusMap) — tout ce qui reste dû pour CE Mitarbeiter CETTE semaine (une fois la bonne semaine affichée), jamais un champ d'écran. eingabe.faellige/.alleSchichten décrivent ce que ce clic produit dans le monde mesuré (par construction, le même calcul), pas une saisie."
+}

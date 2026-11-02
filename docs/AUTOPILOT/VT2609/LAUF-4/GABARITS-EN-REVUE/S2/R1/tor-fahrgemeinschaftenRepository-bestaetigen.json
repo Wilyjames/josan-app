@@ -1,0 +1,15 @@
+{
+  "familie": "tor-fahrgemeinschaftenRepository-bestaetigen",
+  "schirm": "fahrgemeinschaft",
+  "braucht": ["daten"],
+  "toren": ["fahrgemeinschaftenRepository.bestaetigen"],
+  "schritte": [
+    { "klick": "[data-anker=\"fg.reiter-vorschlaege\"]", "nav": true },
+    { "fuelle": ".fg-bereich > .kf-lt-akt input[type=date]", "wert": "$eingabe.daten.datum" },
+    { "klick": "[data-anker=\"fg.vorschlag\"]:has(.uk-name:has-text(\"${eingabe.daten.baustelle}\")):has(.uk-fakten b:has-text(\"${eingabe.daten.fahrer.name}\")) [data-anker=\"fg.vorschlag-bestaetigen\"]" },
+    { "fuelle": "[data-anker=\"fg.vorschlag\"]:has(.uk-name:has-text(\"${eingabe.daten.baustelle}\")):has(.uk-fakten b:has-text(\"${eingabe.daten.fahrer.name}\")) input.w-kurz", "wert": "$eingabe.daten.treffpunkt" },
+    { "fuelle": "[data-anker=\"fg.vorschlag\"]:has(.uk-name:has-text(\"${eingabe.daten.baustelle}\")):has(.uk-fakten b:has-text(\"${eingabe.daten.fahrer.name}\")) input.w-zeit", "wert": "$eingabe.daten.abfahrtZeit" },
+    { "klick": "[data-anker=\"fg.bestaetigen\"]" }
+  ],
+  "anmerkung": "Même carte que ablehnen (FgVorschlaege.jsx:242-244, has-text baustelle+fahrer.name). Bouton fg.vorschlag-bestaetigen (:343, disabled si v.simulation) ouvre le mini-formulaire INLINE DANS LA MÊME CARTE (:325-341, pas une nouvelle ancre — bestForm.vorschlagId===v.id) : input.w-kurz Treffpunkt (:334), input.w-zeit Abfahrt (:337), bouton fg.bestaetigen (:339) → bestaetigen(v) → fahrgemeinschaftBestaetigen → fahrgemeinschaftenRepository.bestaetigen. braucht=[daten] seul (comme le document le note, les 43 gestes fg-bestaetigen/fg-planen jouables portent leurs propres pas et ne sont pas touchés). Catalogue vérifié sans doublon."
+}

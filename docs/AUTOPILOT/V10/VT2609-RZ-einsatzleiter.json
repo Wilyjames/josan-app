@@ -1,0 +1,2218 @@
+{
+  "joue_le": "2026-09-11T09:01:37.015Z",
+  "rapport": "VT2609-RZ-einsatzleiter.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-el-durchfuehrung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-el-durchfuehrung",
+      "origine": "VT2609 · famille ma-tag pas 2 (DREHBUCH-14-TAGE.json, profil einsatzleiter) — le constat de Durchführung à l'heure de fin, relu après rechargement",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session de l'Einsatzleitung est vivante"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran « Durchführung » de la semaine du 2026-09-24 est ouvert"
+        },
+        {
+          "ok": true,
+          "phrase": "la liste « BEENDETE SCHICHTEN » porte des Schichten terminées à 19:05 (lu 15)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|0 · M01 confirme sa Schicht (B05 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|2 · M02 confirme sa Schicht (B05 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|3 · M03 confirme sa Schicht (B01 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|4 · M04 confirme sa Schicht (B01 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|5 · M05 confirme sa Schicht (B01 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|6 · M06 confirme sa Schicht (B02 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|7 · M07 confirme sa Schicht (B06 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|8 · M08 confirme sa Schicht (B03 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|9 · M09 confirme sa Schicht (B02 06:00-18:16), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|10 · M10 confirme sa Schicht (B02 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|11 · M11 confirme sa Schicht (B03 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|12 · M12 confirme sa Schicht (B04 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|13 · M13 confirme sa Schicht (B04 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|14 · M14 confirme sa Schicht (B06 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|16 · M15 confirme sa Schicht (B06 06:00-17:48), Check-in, Feierabend ; l'Ei : PASS"
+        }
+      ],
+      "mesures": {
+        "rz_gesten": [
+          {
+            "id": "2026-09-24|mitarbeiter|0",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m01",
+              "baustelle": "B05",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|2",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m02",
+              "baustelle": "B05",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|3",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m03",
+              "baustelle": "B01",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|4",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m04",
+              "baustelle": "B01",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|5",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m05",
+              "baustelle": "B01",
+              "von": "13:00",
+              "bis": "19:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|6",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m06",
+              "baustelle": "B02",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|7",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m07",
+              "baustelle": "B06",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|8",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m08",
+              "baustelle": "B03",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|9",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m09",
+              "baustelle": "B02",
+              "von": "06:00",
+              "bis": "18:16"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|10",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m10",
+              "baustelle": "B02",
+              "von": "13:00",
+              "bis": "19:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|11",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m11",
+              "baustelle": "B03",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|12",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m12",
+              "baustelle": "B04",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|13",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m13",
+              "baustelle": "B04",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|14",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m14",
+              "baustelle": "B06",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "2026-09-24|mitarbeiter|16",
+            "tag": "2026-09-24",
+            "params": {
+              "maId": "m15",
+              "baustelle": "B06",
+              "von": "06:00",
+              "bis": "17:48"
+            }
+          }
+        ],
+        "rz_anfang": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG",
+            "KOMMUNIKATION 1",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "VERWALTUNG",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Cockpit",
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Material-QR",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen 1",
+            "Durchführung",
+            "Mitteilungen",
+            "Anträge",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Lohn (automatisch)",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "rz_uhr_ziel": {
+          "enden": [
+            {
+              "id": "2026-09-24|mitarbeiter|0",
+              "ende": "2026-09-24T18:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|2",
+              "ende": "2026-09-24T18:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|3",
+              "ende": "2026-09-24T18:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|4",
+              "ende": "2026-09-24T18:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|5",
+              "ende": "2026-09-24T19:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|6",
+              "ende": "2026-09-24T18:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|7",
+              "ende": "2026-09-24T18:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|8",
+              "ende": "2026-09-24T18:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|9",
+              "ende": "2026-09-24T18:16:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|10",
+              "ende": "2026-09-24T19:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|11",
+              "ende": "2026-09-24T18:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|12",
+              "ende": "2026-09-24T18:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|13",
+              "ende": "2026-09-24T18:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|14",
+              "ende": "2026-09-24T18:00:00+02:00"
+            },
+            {
+              "id": "2026-09-24|mitarbeiter|16",
+              "ende": "2026-09-24T17:48:00+02:00"
+            }
+          ],
+          "ziel": "2026-09-24T19:05:00+02:00",
+          "vorher": "2026-09-24T04:00:03.508Z"
+        },
+        "rz_uhr_nach_reload": "2026-09-24T17:05:04.502Z",
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 30
+        },
+        "navi_wahl_kommunikation_durchf_hrung": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 30
+        },
+        "rz_ankunft": {
+          "ok": true,
+          "woche": {
+            "ok": true,
+            "wie": "déjà affichée",
+            "kopf": {
+              "da": true,
+              "kw": "KW 39",
+              "spanne": "Montag 21.09 – Sonntag 27.09.2026",
+              "tage": [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
+              ],
+              "wochen": [
+                "KW 37 · 07.09-13.09.26",
+                "KW 39 · 21.09-27.09.26"
+              ],
+              "gewaehlt": 1,
+              "leer": false
+            }
+          },
+          "filter": true
+        },
+        "rz_zeilen_vorher": [
+          {
+            "i": 0,
+            "name": "M01 Jonas Weber",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 1,
+            "name": "M02 Emre Kaya",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 2,
+            "name": "M03 Camille Perrin",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 3,
+            "name": "M04 Oliver Grant",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 4,
+            "name": "M05 Lukas Brandt",
+            "kopf": "Do 24.09.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 5,
+            "name": "M06 Andrei Popescu",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 6,
+            "name": "M07 Kamil Nowak",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 7,
+            "name": "M08 Léa Martin",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 8,
+            "name": "M09 Mehmet Yıldız",
+            "kopf": "Do 24.09.26 · 06:00-18:16 · 🛠 VT2609-B02 Mannheim",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 9,
+            "name": "M10 Tobias Reim",
+            "kopf": "Do 24.09.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 10,
+            "name": "M11 Sarah Collins",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 11,
+            "name": "M12 Ioana Dumitru",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 12,
+            "name": "M13 Piotr Zieliński",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 13,
+            "name": "M14 Stefan Huber",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          },
+          {
+            "i": 14,
+            "name": "M15 Burak Şahin",
+            "kopf": "Do 24.09.26 · 06:00-17:48 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "○ NOCH NICHT BESTÄTIGT",
+            "klasse": "kf-item ",
+            "knoepfe": [
+              "✓ Durchgeführt",
+              "✗ Nicht durchgeführt"
+            ],
+            "hat_durchgefuehrt": true
+          }
+        ],
+        "rz_praesenz_vorher": [
+          {
+            "ci": 0,
+            "baustelle": "VT2609-B05 Darmstadt",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M01 Jonas Weber",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "VORORT"
+              },
+              {
+                "ri": 1,
+                "name": "M02 Emre Kaya",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "VORORT"
+              }
+            ]
+          },
+          {
+            "ci": 1,
+            "baustelle": "VT2609-B01 Frankfurt",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M03 Camille Perrin",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "VORORT"
+              },
+              {
+                "ri": 1,
+                "name": "M04 Oliver Grant",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "FEIERABEND"
+              }
+            ]
+          },
+          {
+            "ci": 2,
+            "baustelle": "VT2609-B01 Frankfurt",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M05 Lukas Brandt",
+                "soll": "13:00–19:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "VORORT"
+              }
+            ]
+          },
+          {
+            "ci": 3,
+            "baustelle": "VT2609-B02 Mannheim",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M06 Andrei Popescu",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "FEIERABEND"
+              }
+            ]
+          },
+          {
+            "ci": 4,
+            "baustelle": "VT2609-B06 Nürnberg",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M07 Kamil Nowak",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "FEIERABEND"
+              },
+              {
+                "ri": 1,
+                "name": "M14 Stefan Huber",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "FEIERABEND"
+              }
+            ]
+          },
+          {
+            "ci": 5,
+            "baustelle": "VT2609-B03 Karlsruhe",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M08 Léa Martin",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "FEIERABEND"
+              },
+              {
+                "ri": 1,
+                "name": "M11 Sarah Collins",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "FEIERABEND"
+              }
+            ]
+          },
+          {
+            "ci": 6,
+            "baustelle": "VT2609-B02 Mannheim",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M09 Mehmet Yıldız",
+                "soll": "06:00–18:16",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "NOCH NICHT GEPRÜFT"
+              }
+            ]
+          },
+          {
+            "ci": 7,
+            "baustelle": "VT2609-B02 Mannheim",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M10 Tobias Reim",
+                "soll": "13:00–19:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "VORORT"
+              }
+            ]
+          },
+          {
+            "ci": 8,
+            "baustelle": "VT2609-B04 Saarbrücken",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M12 Ioana Dumitru",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "VORORT"
+              },
+              {
+                "ri": 1,
+                "name": "M13 Piotr Zieliński",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "FEIERABEND"
+              }
+            ]
+          },
+          {
+            "ci": 9,
+            "baustelle": "VT2609-B06 Nürnberg",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M15 Burak Şahin",
+                "soll": "06:00–17:48",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "",
+                  "bis": ""
+                },
+                "differenz": "—",
+                "status": "FEIERABEND"
+              }
+            ]
+          }
+        ],
+        "rz_taten": {
+          "2026-09-24|mitarbeiter|0": {
+            "ok": true,
+            "schritte": {
+              "ma": "M01 Jonas Weber",
+              "baustelle": "VT2609-B05 Darmstadt",
+              "zeit": "06:00-18:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 0,
+                "ri": 0,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M01 Jonas Weber",
+                "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": []
+            }
+          },
+          "2026-09-24|mitarbeiter|2": {
+            "ok": true,
+            "schritte": {
+              "ma": "M02 Emre Kaya",
+              "baustelle": "VT2609-B05 Darmstadt",
+              "zeit": "06:00-18:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 0,
+                "ri": 1,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M02 Emre Kaya",
+                "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|3": {
+            "ok": true,
+            "schritte": {
+              "ma": "M03 Camille Perrin",
+              "baustelle": "VT2609-B01 Frankfurt",
+              "zeit": "06:00-18:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 1,
+                "ri": 0,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M03 Camille Perrin",
+                "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|4": {
+            "ok": true,
+            "schritte": {
+              "ma": "M04 Oliver Grant",
+              "baustelle": "VT2609-B01 Frankfurt",
+              "zeit": "06:00-18:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 1,
+                "ri": 1,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M04 Oliver Grant",
+                "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|5": {
+            "ok": true,
+            "schritte": {
+              "ma": "M05 Lukas Brandt",
+              "baustelle": "VT2609-B01 Frankfurt",
+              "zeit": "13:00-19:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 2,
+                "ri": 0,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M05 Lukas Brandt",
+                "kopf": "Do 24.09.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|6": {
+            "ok": true,
+            "schritte": {
+              "ma": "M06 Andrei Popescu",
+              "baustelle": "VT2609-B02 Mannheim",
+              "zeit": "06:00-18:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 3,
+                "ri": 0,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M06 Andrei Popescu",
+                "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|7": {
+            "ok": true,
+            "schritte": {
+              "ma": "M07 Kamil Nowak",
+              "baustelle": "VT2609-B06 Nürnberg",
+              "zeit": "06:00-18:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 4,
+                "ri": 0,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M07 Kamil Nowak",
+                "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|8": {
+            "ok": true,
+            "schritte": {
+              "ma": "M08 Léa Martin",
+              "baustelle": "VT2609-B03 Karlsruhe",
+              "zeit": "06:00-18:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 5,
+                "ri": 0,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M08 Léa Martin",
+                "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|9": {
+            "ok": true,
+            "schritte": {
+              "ma": "M09 Mehmet Yıldız",
+              "baustelle": "VT2609-B02 Mannheim",
+              "zeit": "06:00-18:16",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 6,
+                "ri": 0,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M09 Mehmet Yıldız",
+                "kopf": "Do 24.09.26 · 06:00-18:16 · 🛠 VT2609-B02 Mannheim",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                },
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|10": {
+            "ok": true,
+            "schritte": {
+              "ma": "M10 Tobias Reim",
+              "baustelle": "VT2609-B02 Mannheim",
+              "zeit": "13:00-19:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 7,
+                "ri": 0,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M10 Tobias Reim",
+                "kopf": "Do 24.09.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|11": {
+            "ok": true,
+            "schritte": {
+              "ma": "M11 Sarah Collins",
+              "baustelle": "VT2609-B03 Karlsruhe",
+              "zeit": "06:00-18:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 5,
+                "ri": 1,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M11 Sarah Collins",
+                "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": []
+            }
+          },
+          "2026-09-24|mitarbeiter|12": {
+            "ok": true,
+            "schritte": {
+              "ma": "M12 Ioana Dumitru",
+              "baustelle": "VT2609-B04 Saarbrücken",
+              "zeit": "06:00-18:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 8,
+                "ri": 0,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M12 Ioana Dumitru",
+                "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|13": {
+            "ok": true,
+            "schritte": {
+              "ma": "M13 Piotr Zieliński",
+              "baustelle": "VT2609-B04 Saarbrücken",
+              "zeit": "06:00-18:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 8,
+                "ri": 1,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M13 Piotr Zieliński",
+                "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|14": {
+            "ok": true,
+            "schritte": {
+              "ma": "M14 Stefan Huber",
+              "baustelle": "VT2609-B06 Nürnberg",
+              "zeit": "06:00-18:00",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 4,
+                "ri": 1,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M14 Stefan Huber",
+                "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          },
+          "2026-09-24|mitarbeiter|16": {
+            "ok": true,
+            "schritte": {
+              "ma": "M15 Burak Şahin",
+              "baustelle": "VT2609-B06 Nürnberg",
+              "zeit": "06:00-17:48",
+              "praesenz": {
+                "gefunden": true,
+                "ci": 9,
+                "ri": 0,
+                "vorher": {
+                  "von": "",
+                  "bis": ""
+                },
+                "felder": 2
+              },
+              "ist_von": true,
+              "ist_bis": true,
+              "zeile": {
+                "i": 0,
+                "name": "M15 Burak Şahin",
+                "kopf": "Do 24.09.26 · 06:00-17:48 · 🛠 VT2609-B06 Nürnberg",
+                "chip": "○ NOCH NICHT BESTÄTIGT"
+              },
+              "klick": {
+                "ok": true,
+                "text": "✓ Durchgeführt"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Durchgeführt"
+                }
+              ]
+            }
+          }
+        },
+        "rz_ankunft_nach_reload": {
+          "ok": true,
+          "woche": {
+            "ok": true,
+            "wie": "déjà affichée",
+            "kopf": {
+              "da": true,
+              "kw": "KW 39",
+              "spanne": "Montag 21.09 – Sonntag 27.09.2026",
+              "tage": [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
+              ],
+              "wochen": [
+                "KW 37 · 07.09-13.09.26",
+                "KW 39 · 21.09-27.09.26",
+                "KW 40 · 28.09-04.10.26"
+              ],
+              "gewaehlt": 1,
+              "leer": false
+            }
+          },
+          "filter": true
+        },
+        "rz_zeilen_nachher": [
+          {
+            "i": 0,
+            "name": "M01 Jonas Weber",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 1,
+            "name": "M02 Emre Kaya",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 2,
+            "name": "M03 Camille Perrin",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 3,
+            "name": "M04 Oliver Grant",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 4,
+            "name": "M05 Lukas Brandt",
+            "kopf": "Do 24.09.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 5,
+            "name": "M06 Andrei Popescu",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 6,
+            "name": "M07 Kamil Nowak",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 7,
+            "name": "M08 Léa Martin",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 8,
+            "name": "M09 Mehmet Yıldız",
+            "kopf": "Do 24.09.26 · 06:00-18:16 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 9,
+            "name": "M10 Tobias Reim",
+            "kopf": "Do 24.09.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 10,
+            "name": "M11 Sarah Collins",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 11,
+            "name": "M12 Ioana Dumitru",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 12,
+            "name": "M13 Piotr Zieliński",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 13,
+            "name": "M14 Stefan Huber",
+            "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          },
+          {
+            "i": 14,
+            "name": "M15 Burak Şahin",
+            "kopf": "Do 24.09.26 · 06:00-17:48 · 🛠 VT2609-B06 Nürnberg",
+            "chip": "✓ DURCHGEFÜHRT",
+            "klasse": "kf-item gruen",
+            "knoepfe": [
+              "✗ Nicht durchgeführt",
+              "↩ Feststellung zurücknehmen"
+            ],
+            "hat_durchgefuehrt": false
+          }
+        ],
+        "rz_praesenz_nachher": [
+          {
+            "ci": 0,
+            "baustelle": "VT2609-B05 Darmstadt",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M01 Jonas Weber",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:00"
+                },
+                "differenz": "±0:00",
+                "status": "VORORT"
+              },
+              {
+                "ri": 1,
+                "name": "M02 Emre Kaya",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:00"
+                },
+                "differenz": "±0:00",
+                "status": "VORORT"
+              }
+            ]
+          },
+          {
+            "ci": 1,
+            "baustelle": "VT2609-B01 Frankfurt",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M03 Camille Perrin",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:00"
+                },
+                "differenz": "±0:00",
+                "status": "VORORT"
+              },
+              {
+                "ri": 1,
+                "name": "M04 Oliver Grant",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:00"
+                },
+                "differenz": "±0:00",
+                "status": "FEIERABEND"
+              }
+            ]
+          },
+          {
+            "ci": 2,
+            "baustelle": "VT2609-B01 Frankfurt",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M05 Lukas Brandt",
+                "soll": "13:00–19:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "13:00",
+                  "bis": "19:00"
+                },
+                "differenz": "±0:00",
+                "status": "VORORT"
+              }
+            ]
+          },
+          {
+            "ci": 3,
+            "baustelle": "VT2609-B02 Mannheim",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M06 Andrei Popescu",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:00"
+                },
+                "differenz": "±0:00",
+                "status": "FEIERABEND"
+              }
+            ]
+          },
+          {
+            "ci": 4,
+            "baustelle": "VT2609-B06 Nürnberg",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M07 Kamil Nowak",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:00"
+                },
+                "differenz": "±0:00",
+                "status": "FEIERABEND"
+              },
+              {
+                "ri": 1,
+                "name": "M14 Stefan Huber",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:00"
+                },
+                "differenz": "±0:00",
+                "status": "FEIERABEND"
+              }
+            ]
+          },
+          {
+            "ci": 5,
+            "baustelle": "VT2609-B03 Karlsruhe",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M08 Léa Martin",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:00"
+                },
+                "differenz": "±0:00",
+                "status": "FEIERABEND"
+              },
+              {
+                "ri": 1,
+                "name": "M11 Sarah Collins",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:00"
+                },
+                "differenz": "±0:00",
+                "status": "FEIERABEND"
+              }
+            ]
+          },
+          {
+            "ci": 6,
+            "baustelle": "VT2609-B02 Mannheim",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M09 Mehmet Yıldız",
+                "soll": "06:00–18:16",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:16"
+                },
+                "differenz": "±0:00",
+                "status": "NOCH NICHT GEPRÜFT"
+              }
+            ]
+          },
+          {
+            "ci": 7,
+            "baustelle": "VT2609-B02 Mannheim",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M10 Tobias Reim",
+                "soll": "13:00–19:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "13:00",
+                  "bis": "19:00"
+                },
+                "differenz": "±0:00",
+                "status": "VORORT"
+              }
+            ]
+          },
+          {
+            "ci": 8,
+            "baustelle": "VT2609-B04 Saarbrücken",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M12 Ioana Dumitru",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:00"
+                },
+                "differenz": "±0:00",
+                "status": "VORORT"
+              },
+              {
+                "ri": 1,
+                "name": "M13 Piotr Zieliński",
+                "soll": "06:00–18:00",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "18:00"
+                },
+                "differenz": "±0:00",
+                "status": "FEIERABEND"
+              }
+            ]
+          },
+          {
+            "ci": 9,
+            "baustelle": "VT2609-B06 Nürnberg",
+            "tag": "Do 24.09.26",
+            "zeilen": [
+              {
+                "ri": 0,
+                "name": "M15 Burak Şahin",
+                "soll": "06:00–17:48",
+                "ist_felder": 2,
+                "ist": {
+                  "von": "06:00",
+                  "bis": "17:48"
+                },
+                "differenz": "±0:00",
+                "status": "FEIERABEND"
+              }
+            ]
+          }
+        ],
+        "geste:2026-09-24|mitarbeiter|0": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M01 Jonas Weber",
+              "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "soll": "06:00–18:00",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:00"
+              },
+              "differenz": "±0:00",
+              "status": "VORORT"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|2": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M02 Emre Kaya",
+              "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "soll": "06:00–18:00",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:00"
+              },
+              "differenz": "±0:00",
+              "status": "VORORT"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|3": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M03 Camille Perrin",
+              "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B01 Frankfurt",
+              "soll": "06:00–18:00",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:00"
+              },
+              "differenz": "±0:00",
+              "status": "VORORT"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|4": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M04 Oliver Grant",
+              "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B01 Frankfurt",
+              "soll": "06:00–18:00",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:00"
+              },
+              "differenz": "±0:00",
+              "status": "FEIERABEND"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|5": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M05 Lukas Brandt",
+              "kopf": "Do 24.09.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B01 Frankfurt",
+              "soll": "13:00–19:00",
+              "ist": {
+                "von": "13:00",
+                "bis": "19:00"
+              },
+              "differenz": "±0:00",
+              "status": "VORORT"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|6": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M06 Andrei Popescu",
+              "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B02 Mannheim",
+              "soll": "06:00–18:00",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:00"
+              },
+              "differenz": "±0:00",
+              "status": "FEIERABEND"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|7": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M07 Kamil Nowak",
+              "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B06 Nürnberg",
+              "soll": "06:00–18:00",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:00"
+              },
+              "differenz": "±0:00",
+              "status": "FEIERABEND"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|8": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M08 Léa Martin",
+              "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B03 Karlsruhe",
+              "soll": "06:00–18:00",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:00"
+              },
+              "differenz": "±0:00",
+              "status": "FEIERABEND"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|9": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M09 Mehmet Yıldız",
+              "kopf": "Do 24.09.26 · 06:00-18:16 · 🛠 VT2609-B02 Mannheim",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B02 Mannheim",
+              "soll": "06:00–18:16",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:16"
+              },
+              "differenz": "±0:00",
+              "status": "NOCH NICHT GEPRÜFT"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|10": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M10 Tobias Reim",
+              "kopf": "Do 24.09.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B02 Mannheim",
+              "soll": "13:00–19:00",
+              "ist": {
+                "von": "13:00",
+                "bis": "19:00"
+              },
+              "differenz": "±0:00",
+              "status": "VORORT"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|11": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M11 Sarah Collins",
+              "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B03 Karlsruhe",
+              "soll": "06:00–18:00",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:00"
+              },
+              "differenz": "±0:00",
+              "status": "FEIERABEND"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|12": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M12 Ioana Dumitru",
+              "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B04 Saarbrücken",
+              "soll": "06:00–18:00",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:00"
+              },
+              "differenz": "±0:00",
+              "status": "VORORT"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|13": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M13 Piotr Zieliński",
+              "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B04 Saarbrücken",
+              "soll": "06:00–18:00",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:00"
+              },
+              "differenz": "±0:00",
+              "status": "FEIERABEND"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|14": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M14 Stefan Huber",
+              "kopf": "Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B06 Nürnberg",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B06 Nürnberg",
+              "soll": "06:00–18:00",
+              "ist": {
+                "von": "06:00",
+                "bis": "18:00"
+              },
+              "differenz": "±0:00",
+              "status": "FEIERABEND"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|16": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": {
+              "name": "M15 Burak Şahin",
+              "kopf": "Do 24.09.26 · 06:00-17:48 · 🛠 VT2609-B06 Nürnberg",
+              "chip": "✓ DURCHGEFÜHRT",
+              "klasse": "kf-item gruen"
+            },
+            "praesenz": {
+              "baustelle": "VT2609-B06 Nürnberg",
+              "soll": "06:00–17:48",
+              "ist": {
+                "von": "06:00",
+                "bis": "17:48"
+              },
+              "differenz": "±0:00",
+              "status": "FEIERABEND"
+            }
+          },
+          "grund": ""
+        },
+        "rz_verlauf_am_schirm": null,
+        "rz_seitentext": "✔ ABSCHLUSS — 100 % vollständig 10 VOLLSTÄNDIG ≠ WAS ANDERS WAR (0) ✓ 10 Schicht(en) genau wie geplant ✓ Alles lief wie geplant — nichts nachzutragen. ✓ DURCHFÜHRUNG DER SCHICHTEN Nur offeneAlle Nach der Schicht: hat der Mitarbeiter sie tatsächlich geleistet? Das ist NICHT die Bestätigung (Zusage vorher), sondern die Feststellung danach. Eine nicht durchgeführte Schicht wird nicht vergütet. 15 BEENDET 0 NOCH OFFEN 15 DURCHGEFÜHRT 0 NICHT DURCHGEFÜHRT 📋 BEENDETE SCHICHTEN (15) 👤 M01 Jonas Weber Do 24.09.26 · 06:00-18:00 · 🛠 VT2609-B05 Darmstadt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 24.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen 👤 M02 Emre Kaya Do 24.09.26 · 06:00-18:00 · "
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T09:25:55.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

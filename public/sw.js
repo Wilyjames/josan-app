@@ -1,10 +1,252 @@
-// Service Worker Josan Cockpit — stratégie "réseau d'abord, cache en secours".
-// En ligne : toujours la dernière version depuis Cloudflare.
-// Hors ligne : dernière page vue. Les appels externes (Supabase, etc.) ne sont pas interceptés.
-const CACHE = "josan-cockpit-v1";
+// Service Worker Josan Cockpit — fichiers hachés (/assets/*) : cache d'abord (immuables) ;
+// pages : réseau d'abord avec échéance (NETZ_FRIST_MS), cache en secours (O01, 26.10.2026).
+// En ligne : toujours la dernière version de la page depuis Cloudflare.
+// Hors ligne ou réseau lent : dernière page vue. Les appels externes (Supabase, etc.) ne sont pas interceptés.
+// + Web Push (PLAN-V2 §4.5/§5) : handlers `push` (affichage) et `notificationclick`
+//   (deep-link data.url) — payload JSON envoyé par l'Edge Function push-dispatch.
+const CACHE = "josan-cockpit-v2";
 
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+// ============================================================
+//  L'EMPREINTE DU BUILD — remplacée à la compilation par
+//  `scripts/sw-version.mjs` (l'empreinte du bundle d'entrée).
+//
+//  POURQUOI. Un navigateur ne réinstalle un Service Worker que si le
+//  FICHIER a changé. `sw.js` était identique d'un déploiement à l'autre :
+//  `activate` ne se rejouait donc jamais, et le ménage qu'il contient
+//  n'avait jamais lieu. Vu en production le 08.08 — 248 entrées en cache,
+//  l'accumulation de tous les builds depuis la mise en service.
+//
+//  L'empreinte vient du BUILD, pas de l'horloge : deux compilations
+//  identiques donnent le même fichier, et l'on n'impose pas une
+//  réinstallation pour rien.
+// ============================================================
+const BUILD = "__BUILD__";
+
+// ---------------------------------------------------------------------------
+//  BORNER LE CACHE.
+//
+//  Les fichiers de build portent leur empreinte dans leur nom : chaque
+//  déploiement en crée de NOUVEAUX, et les anciens ne seront plus jamais
+//  demandés. Sans borne, ils s'entassent — sur un téléphone, cela finit
+//  par compter.
+//
+//  On garde les plus RÉCENTS : `keys()` rend les entrées dans leur ordre
+//  d'insertion, donc les premières sont les plus anciennes. Un collègue
+//  dont l'onglet tourne encore sur le build précédent garde ainsi ses
+//  fichiers ; c'est le build d'il y a trois semaines qui part.
+// ---------------------------------------------------------------------------
+const MAX_ASSETS = 120;
+
+/** Décision pure — quelles URL retirer pour repasser sous la borne. */
+function zuVielAssets(urls, max) {
+  const assets = (urls || []).filter((u) => String(u).includes("/assets/"));
+  const ueber = assets.length - max;
+  return ueber > 0 ? assets.slice(0, ueber) : [];
+}
+
+async function beschneideCache() {
+  try {
+    const c = await caches.open(CACHE);
+    const eintraege = await c.keys();
+    const weg = new Set(zuVielAssets(eintraege.map((r) => r.url), MAX_ASSETS));
+    if (!weg.size) return 0;
+    await Promise.all(eintraege.filter((r) => weg.has(r.url)).map((r) => c.delete(r)));
+    return weg.size;
+  } catch { return 0; }
+}
+
+// Le ménage coûte un parcours du cache : on ne le refait pas à chaque
+// fichier téléchargé, seulement de loin en loin (et à chaque activation).
+let seitLetztemSchnitt = 0;
+// Coquille précachée à l'installation (P8 offline) : l'app démarre hors ligne
+// même si la page n'a jamais été revisitée ; les JS/CSS hachés entrent dans le
+// cache au premier chargement en ligne (handler fetch ci-dessous).
+// « La coquille precache un fichier que personne ne demande, et pas les deux
+// icones qu'index.html cite » (02.09.2026, agents). `index.html` l.9 demande
+// `/favicon.png` et l.10 `/icon-180.png` (l'apple-touch-icon de l'ecran
+// d'accueil iOS) A CHAQUE chargement : hors ligne, elles n'etaient pas la et
+// le repli leur rendait `index.html` — onglet sans icone, iOS sans icone
+// d'accueil. Elles entrent donc dans le noyau ; `/favicon.svg` y reste, il est
+// servi tel quel aux navigateurs qui le preferent.
+const KERN = ["/", "/index.html", "/manifest.webmanifest", "/logo.png", "/icon-192.png", "/icon-512.png", "/favicon.svg", "/favicon.png", "/icon-180.png"];
+
+// « Un seul fichier absent annule TOUT le precache de la coquille hors ligne,
+// sans un mot » (02.09.2026, agents). `Cache.addAll` est tout-ou-rien par
+// specification et lève sur une réponse non-`ok` : un 403 de CDN sur le seul
+// `/favicon.svg` laissait ZÉRO entrée en cache — ni `/`, ni `/index.html`, ni
+// le manifeste — et le `.catch(() => {})` rendait l'échec muet. On pose donc
+// les fichiers UN PAR UN : ce qui répond entre, ce qui manque est NOMMÉ.
+async function kernVorladen() {
+  const fehlt = [];
+  try {
+    const c = await caches.open(CACHE);
+    for (const u of KERN) {
+      try {
+        const res = await fetch(u);
+        if (res && res.ok) await c.put(u, res);
+        else fehlt.push(u + " (" + (res && res.status) + ")");
+      } catch { fehlt.push(u + " (Netz)"); }
+    }
+  } catch { return fehlt; }
+  // Une coquille incomplète est une promesse rompue (l.60-62) : elle le dit.
+  // Un Service Worker n'a pas de Verlauf — la console est sa seule trace.
+  if (fehlt.length) console.warn("[sw] Offline-Schale unvollstaendig:", fehlt.join(", "));
+  return fehlt;
+}
+
+// Décision du 06.09.2026 : une mise à jour ne demande plus de confirmation.
+// Le marqueur distingue une vraie mise à jour de la toute première
+// installation, afin de ne recharger automatiquement que les fenêtres qui
+// tournaient déjà sur une ancienne version.
+const UPDATE_CACHE = "josan-sw-update-state";
+const UPDATE_MARKER = "/__josan-sw-update__";
+self.addEventListener("install", (e) => {
+  const istUpdate = !!self.registration.active;
+  e.waitUntil((async () => {
+    await kernVorladen();
+    try {
+      const c = await caches.open(UPDATE_CACHE);
+      await c.put(UPDATE_MARKER, new Response(istUpdate ? "1" : "0"));
+    } catch { /* le marqueur ne doit jamais empêcher l'installation */ }
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener("activate", (e) => e.waitUntil((async () => {
+  let istUpdate = false;
+  try {
+    const c = await caches.open(UPDATE_CACHE);
+    const marker = await c.match(UPDATE_MARKER);
+    istUpdate = !!marker && (await marker.text()) === "1";
+    await caches.delete(UPDATE_CACHE);
+  } catch { /* sans marqueur, l'activation reste normale */ }
+
+  // purge des anciennes versions de cache (v1 …)
+  const alle = await caches.keys();
+  await Promise.all(alle.filter((k) => k.startsWith("josan-cockpit-") && k !== CACHE).map((k) => caches.delete(k)));
+  // …et, DANS le cache courant, les fichiers des builds révolus.
+  await beschneideCache();
+  seitLetztemSchnitt = 0;
+  await self.clients.claim();
+
+  // 14.10.2026, Wilfrid : « quand on fait un update pendant que quelqu'un
+  // travaille, ça le déconnecte ». `client.navigate` rechargeait CHAQUE fenêtre
+  // à l'instant même, saisie en cours ou pas, renouvellement de jeton en vol ou
+  // pas. Le worker ne recharge plus rien : il ANNONCE la nouvelle version, et
+  // la page se recharge elle-même dès que la saisie est finie (main.jsx,
+  // `nachDerEingabe`). Une fenêtre d'un ancien build qui ne connaît pas ce
+  // message se recharge au prochain chunk manquant (lib/neuladung.js).
+  if (istUpdate) {
+    const fenster = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of fenster) {
+      try { client.postMessage({ typ: "neue-version", build: BUILD }); } catch { /* fenêtre déjà fermée */ }
+    }
+  }
+})()));
+
+// Savoir de quel build vient le Service Worker actif — utile le jour où un
+// poste se comporte autrement que les autres. `postMessage("build?")`.
+self.addEventListener("message", (e) => {
+  if (e.data === "build?" && e.source) e.source.postMessage({ sw: BUILD, cache: CACHE });
+  // Compatibilité avec une ancienne fenêtre qui affiche encore le bandeau :
+  // son clic éventuel ne doit pas rester bloqué pendant la transition.
+  if (e.data === "uebernehmen") self.skipWaiting();
+});
+
+// ---------------------------------------------------------------------------
+// Web Push. Payload attendu (voir supabase/functions/push-dispatch et
+// src/modules/notifications/push.js — les trois doivent rester alignés) :
+//   { titel, text, url, id, prioritaet, tag }
+// Un payload illisible affiche quand même une notification générique :
+// ne jamais "avaler" un push (les navigateurs pénalisent les pushes muets).
+// ---------------------------------------------------------------------------
+self.addEventListener("push", (e) => {
+  // 03.09.2026, R24 batterie A7 — LE REPLI QUI AVALAIT LE PUSH QU'IL DEVAIT
+  // SAUVER. La règle écrite juste au-dessus (l.120-121) est « ne jamais avaler
+  // un push ». Or le repli était `d = { text: e.data.text() }` NU dans le
+  // `catch` : `PushMessageData.text()` lève à son tour sur un corps qui n'est
+  // pas de l'UTF-8 valide (une charge binaire, un octet tronqué par la
+  // passerelle). L'exception sortait alors du listener, `showNotification`
+  // n'était jamais appelé — le push était MUET, exactement ce que la règle
+  // interdit, et les navigateurs retirent la permission après quelques-uns.
+  // Deuxième trou du même repli : un corps JSON VALIDE mais qui n'est pas un
+  // objet (`"Schicht abgesagt"`, un nombre) rendait une chaîne ; `d.text`
+  // était alors `undefined` et le message partait à la poubelle en silence.
+  let d;
+  try { d = e.data ? e.data.json() : {}; }
+  catch { try { d = { text: e.data ? e.data.text() : "" }; } catch { d = {}; } }
+  // `null` / `undefined` n'ont rien à dire : ils ne deviennent pas le MOT
+  // « null » sous l'icône de l'app.
+  if (d == null) d = {};
+  else if (typeof d !== "object") d = { text: String(d) };
+  const titel = d.titel || "Josan Cockpit";
+  const opts = {
+    body: d.text || "",
+    icon: "/icon-192.png",
+    badge: "/icon-192.png",
+    tag: d.tag || (d.id ? "josan-" + d.id : undefined),
+    data: { url: d.url || "/" },
+    // kritisch (§5 : accusé obligatoire) reste affiché jusqu'à interaction.
+    requireInteraction: d.prioritaet === "kritisch",
+  };
+  e.waitUntil(self.registration.showNotification(titel, opts));
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || "/";
+  e.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((wins) => {
+      // Fenêtre de l'app déjà ouverte → focus + navigation vers la deep-link.
+      for (const w of wins) {
+        let sameOrigin = false;
+        try { sameOrigin = new URL(w.url).origin === self.location.origin; } catch { /* url opaque */ }
+        if (sameOrigin) {
+          // « Le lien profond d'une notification se perd en silence quand
+          // `navigate` echoue » (02.09.2026, agents). `WindowClient.navigate()`
+          // REJETTE quand la fenêtre n'est pas contrôlée par CE worker — le cas
+          // normal juste après un déploiement (onglet ouvert avant lui) et le
+          // cas iOS. Le `.catch(() => {})` avalait le rejet : la notification
+          // était fermée (l.110), l'app revenait au premier plan sur l'écran
+          // d'avant, et `?notif=8842` n'arrivait NULLE PART. On retombe donc
+          // sur `openWindow`, qui porte l'URL entière, et on le dit.
+          if ("navigate" in w) {
+            return w.navigate(url)
+              .then((k) => (k || w).focus())
+              .catch(() => {
+                console.warn("[sw] navigate refusé, ouverture d'une fenêtre :", url);
+                return self.clients.openWindow(url);
+              });
+          }
+          return w.focus();
+        }
+      }
+      return self.clients.openWindow(url);
+    })
+  );
+});
+
+// ---------------------------------------------------------------------------
+// 24.09.2026 (chaine push) — LE SERVICE PUSH CHANGE L ADRESSE. Sans ce
+// handler, le nouvel abonnement n etait jamais presente au serveur, l ancien
+// mourait en 410 et se purgeait, et la carte disait encore « aktiv ». Le
+// worker ne connait aucun compte : il se reabonne s il le faut (meme cle), puis
+// previent les fenetres ouvertes, qui presentent la nouvelle adresse a la
+// porte serveur (coquille de l app, `push-abo-erneuert`). Sans fenetre ouverte, le
+// prochain chargement de l app le fait (pushAbgleich).
+// ---------------------------------------------------------------------------
+self.addEventListener("pushsubscriptionchange", (e) => {
+  e.waitUntil((async () => {
+    try {
+      const alt = e.oldSubscription;
+      const cle = alt && alt.options && alt.options.applicationServerKey;
+      if (!e.newSubscription && cle) {
+        await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cle });
+      }
+    } catch (err) { console.warn("[sw] pushsubscriptionchange", err); }
+    const fenster = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const w of fenster) { try { w.postMessage({ typ: "push-abo-erneuert" }); } catch { /* fenetre fermee */ } }
+  })());
+});
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
@@ -12,13 +254,114 @@ self.addEventListener("fetch", (e) => {
   let url;
   try { url = new URL(req.url); } catch { return; }
   if (url.origin !== self.location.origin) return; // laisse passer Supabase & co.
-  e.respondWith(
-    fetch(req)
-      .then((res) => {
+  // AUDIT 08.08 — on mettait TOUTE réponse en cache, y compris le repli SPA.
+  // Après un déploiement, un ancien fichier `…-D5j_lkT-.js` n'existe plus et
+  // le serveur répond `index.html` (200, text/html). On enregistrait donc du
+  // HTML sous une URL de script : hors ligne, l'écran restait cassé pour
+  // toujours, bien après la correction. Une réponse dont le TYPE ne
+  // correspond pas à ce qui était demandé n'a rien à faire dans le cache.
+  const istSkript = /\.(js|mjs|css)$/i.test(url.pathname);
+  // 02.09.2026 — décision de Wilfrid, les 245 : la garde `fehlgeleitet`
+  // reçoit sa JUMELLE EN LECTURE. La règle écrite juste au-dessus ne valait
+  // que pour l'ÉCRITURE — « une réponse dont le TYPE ne correspond pas à ce
+  // qui était demandé n'a rien à faire dans le cache » — et le repli hors
+  // ligne, lui, rendait `index.html` pour N'IMPORTE QUELLE requête GET absente
+  // du cache : un `.js` recevait du text/html sous une URL de script (le
+  // navigateur refuse le module, écran mort, aucun message), et une image
+  // absente recevait une page HTML (balise <img> cassée, et une lecture de
+  // blob — export PDF, aperçu de photo de chantier — recevait du HTML là où
+  // elle attend des octets). Le repli SPA n'a de sens que pour une PAGE ; une
+  // URL de FICHIER se reconnaît à son extension, et `.html` reste une page.
+  const istDatei = istSkript || (/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !/\.html?$/i.test(url.pathname));
+  // ------------------------------------------------------------------
+  //  26.10.2026 · O01 — LE SECOURS N'ATTEND PLUS L'ÉCHEC DU RÉSEAU.
+  //  Avant : TOUT passait par `fetch(req)` d'abord, le cache n'était lu que
+  //  dans le `catch`. Sur un réseau dégradé (tunnel, edge), chaque fichier haché
+  //  attendait le délai du navigateur avant de retomber sur une copie qui, elle,
+  //  ne change JAMAIS : le nom porte l'empreinte. Maintenant :
+  //   · /assets/* (nom haché, immuable) : CACHE D'ABORD — une copie saine est
+  //     rendue sans toucher au réseau ; absente, on va chercher et on garde.
+  //   · pages (« / », « /loehne », *.html) : RÉSEAU D'ABORD avec une échéance
+  //     (NETZ_FRIST_MS). Passé ce délai, la copie en cache est servie (si elle
+  //     existe) et le réseau continue en arrière-plan pour la remettre à jour ;
+  //     sans copie, on attend le réseau comme avant.
+  //   · autres fichiers (/ocr, images, vidéo) : réseau d'abord, comme avant.
+  //  Les gardes d'écriture (type, refus, 206) et le 504 honnête restent ceux
+  //  de 02.09 : ils vivent dans `ablegen` et `ausCache` ci-dessous.
+  // ------------------------------------------------------------------
+  const NETZ_FRIST_MS = 1500; // R3.5.5 O01 : 3500 → 1500 (Koordinator #20 6483262740, Warmstart-Messung #35)
+  const istGehasht = istDatei && url.pathname.startsWith("/assets/");
+  // Un fragment (Range, vidéo de fond) ne se rend pas depuis le cache : la copie
+  // serait entière (200) là où le navigateur attend un 206.
+  const teilAnfrage = !!(req.headers && typeof req.headers.get === "function" && req.headers.get("range"));
+  const ablegen = (res) => {
+    const typ = res.headers.get("content-type") || "";
+    const fehlgeleitet = istSkript && /text\/html/i.test(typ);
+    // « Une réponse que le serveur a REFUSÉE (503/404/401) est écrite dans
+    // le cache et devient l'app hors ligne » (02.09.2026, agents). Le
+    // filtre `fehlgeleitet` ci-dessus ne regarde que le croisement
+    // type/extension : un 503 `text/html` sur « / » n'est pas un script,
+    // donc il entrait en cache — et le lendemain, dans un tunnel, le
+    // repli servait la page d'erreur d'hier comme si elle était l'app.
+    // Même trou pour un 404 `text/plain` sous une URL de chunk. On ne
+    // garde que ce que le serveur a VRAIMENT servi : `ok` (200-299), et
+    // jamais un 206 — un fragment n'est pas un fichier, et le vrai
+    // `Cache.put` le refuse de toute façon.
+    const abgelehnt = !res.ok || res.status === 206;
+    if (!fehlgeleitet) {
+      if (!abgelehnt) {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-        return res;
-      })
-      .catch(() => caches.match(req).then((r) => r || caches.match("/index.html")))
-  );
+        // Le cache reste borné même sans nouvelle activation (un onglet
+        // resté ouvert des semaines télécharge, lui aussi, sans fin).
+        if (++seitLetztemSchnitt >= 25) { seitLetztemSchnitt = 0; beschneideCache(); }
+      }
+    }
+    return res;
+  };
+  const vomNetz = () => fetch(req).then(ablegen);
+  const ausCache = () => caches.match(req).then((r) => {
+    if (r) return r;
+    // Jumelle en lecture (02.09.2026) : jamais de HTML sous une URL de
+    // fichier. Un 504 honnête laisse une <img> montrer son cadre et un
+    // import de module échouer avec un message lisible — plutôt qu'un
+    // écran mort dont rien ne dit la cause.
+    if (istDatei) return new Response("", { status: 504, statusText: "Offline", headers: { "content-type": "text/plain" } });
+    return caches.match("/index.html");
+  });
+
+  if (istGehasht && !teilAnfrage) {
+    e.respondWith(caches.match(req).then((r) => {
+      // Une copie du mauvais type (HTML sous une URL de script, écrite par un
+      // très ancien worker) ne vaut rien : on la contourne.
+      const typ = (r && r.headers && typeof r.headers.get === "function" && r.headers.get("content-type")) || "";
+      if (r && !(istSkript && /text\/html/i.test(typ))) return r;
+      return vomNetz().catch(ausCache);
+    }, () => vomNetz().catch(ausCache)));
+    return;
+  }
+
+  if (!istDatei) {
+    const netz = vomNetz();
+    e.waitUntil(netz.then(() => {}, () => {})); // le worker vit tant que le réseau travaille : la copie se rafraîchit
+    e.respondWith(new Promise((fertig) => {
+      let erledigt = false;
+      const timer = setTimeout(() => {
+        if (erledigt) return;
+        ausCache().then((r) => { if (r && !erledigt) { erledigt = true; fertig(r); } }, () => {});
+      }, NETZ_FRIST_MS);
+      netz.then((res) => {
+        clearTimeout(timer);
+        if (!erledigt) { erledigt = true; fertig(res); }
+      }, () => {
+        clearTimeout(timer);
+        if (erledigt) return;
+        erledigt = true;
+        ausCache().then(fertig, () => fertig(undefined));
+      });
+    }));
+    return;
+  }
+
+  e.respondWith(vomNetz().catch(ausCache));
 });

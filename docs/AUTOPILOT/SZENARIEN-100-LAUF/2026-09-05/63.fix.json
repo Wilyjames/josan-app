@@ -1,0 +1,68 @@
+{
+  "nr": "S63",
+  "korrektor": "Opus · correcteur, 05.09.2026",
+  "repariert": [
+    {
+      "was": "La cloche du constat négatif partait `wichtig` — S63 exige `kritisch` avec « action bestaetigen exigée ». Le rang n'est pas un habit : `aktionenFuer` (notifications/logic.js) n'arme l'accusé de lecture OBLIGATOIRE que sur `kritisch` (§5), et `zaehleUngelesen` ne garde au badge qu'une kritisch non accusée. En `wichtig`, l'homme à qui on retire une journée de paie faisait disparaître l'avis d'un simple clic de lecture, sans que personne sache s'il l'avait vu.",
+      "wo": "src/modules/durchfuehrung/repository.js — setzen(), melde() du statut nicht_durchgefuehrt",
+      "beweis": "agenten-szenario-s63-glocke-des-negativen-befunds.test.js ① — prioritaet === 'kritisch', aktionenFuer() rend une Handlung kind 'bestaetigen', zaehleUngelesen compte encore la cloche LUE mais non accusée."
+    },
+    {
+      "was": "Le texte de cette cloche était ASSEMBLÉ à l'écriture (date et Baustelle au milieu de la phrase) : `tt(n.text)` chez le lecteur ne pouvait rien en faire, et Ionuț (`ro`) lisait la langue de Nina (`de`) — la signature d'échec nommée par S63. Ajout de `textTeile` (les morceaux, avec le drapeau qui dit lesquels se traduisent chez le LECTEUR) selon la doctrine n°163 / `textAusTeilen`, déjà appliquée par `baustelleStorniertNotif`. Le texte PLAT allemand ne bouge pas d'un octet — il reste la retombée de tout ce qui ne connaît pas textTeile (push, exports, bancs n°183 et finition-i18n ② ③).",
+      "wo": "src/modules/durchfuehrung/repository.js — champ textTeile de la cloche schicht_nicht_durchgefuehrt",
+      "beweis": "banc ② — en ro/tr/pl/fr/en, chaque partie fixe est traduite (ttFor(lang,p.t) !== p.t) et présente dans le rendu, la Baustelle et la date restent verbatim ; banc ③ — le texte plat allemand figé au caractère."
+    },
+    {
+      "was": "La TROISIÈME cloche de S63 n'existait pas : celle de la personne qui ÉTAIT là (Ayşe, `info`, « sans action à confirmer »). Seul le constat NÉGATIF sonnait — un homme n'apprenait que ce qu'on lui reproche, jamais ce qu'on lui reconnaît, alors que ce constat commande sa paie. Cloche `schicht_erfasst` ajoutée : `info`, aucune Handlung (le type n'entre pas au registre AKTIONEN_REGISTRY, et aktionenFuer n'arme l'accusé que sur kritisch), id déterministe par Schicht, textTeile pour le lecteur, et retirée quand le constat est retiré ou retourné (n°184, dans les deux sens).",
+      "wo": "src/modules/durchfuehrung/repository.js — setzen(), branche status === 'durchgefuehrt' ; helpers okGlockenId / ziehOkGlockeZurueck",
+      "beweis": "banc ④ (info, sans bestaetigen, chez elle seulement), ⑤ (le geste de MASSE alleDurchgefuehrt ne sonne PAS : trente Schichten ne font pas trente cloches), ⑥ (le constat retiré emporte sa cloche)."
+    },
+    {
+      "was": "PORTE MANQUANTE — « l'équipage FG-4103-0915 tombe à kein Fahrer ». La Fahrgemeinschaft savait déjà nommer un conducteur qui n'est plus là (`fahrerFehlt`, sa date, son motif, une ligne de Verlauf par trajet, UNE cloche déterministe vers `dispo:fahrgemeinschaft`), mais un seul fait l'appelait : `mitarbeiterEntfernt` — l'homme QUITTE la maison. L'homme de S63 n'est pas supprimé : il n'est simplement pas venu. Conséquence identique pour ses deux passagers, une seule des deux portes existait. Deux portes neuves, `fahrerAusgefallen(maId, datum)` et son inverse `fahrerZurueck`, sur les DEUX registres du domaine (state:fahrgemeinschaft et state:fahrgemeinschaften), plus une porte unique exportée pour l'appelant du dehors. Le constat de la Durchführung l'appelle en best-effort (un transport muet ne fait pas échouer le constat), et le démenti du constat rend le conducteur.",
+      "wo": "src/modules/fahrgemeinschaft/repository.js — _roh.fahrerAusgefallen/_roh.fahrerZurueck, _fahrgemeinschaften.fahrerAusgefallen/fahrerZurueck, export fahrerAusgefallen/fahrerZurueck ; src/modules/durchfuehrung/repository.js — fahrerAusfall/fahrerWiederDa appelés depuis setzen() et alleDurchgefuehrt()",
+      "beweis": "bancs ⑦ (fahrerFehlt posé sur les deux registres, lien coupé, NOM du conducteur conservé, 2 passagers intacts), ⑧ (1 cloche wichtig chez dispo:fahrgemeinschaft, AUCUNE chez la Mitarbeiterin — la signature d'échec de S63), ⑨ (bord 3 : rejouer le fait ne sonne pas deux fois, id fg-fahrer-fehlt:<maId> partagé avec la cascade de suppression), ⑩ (le démenti rend le conducteur et retire les deux cloches)."
+    }
+  ],
+  "offen": [
+    {
+      "was": "Wochenplan — la cellule « statut du jour d'Ionuț : Ausfall (non payé), pas Storniert »",
+      "chiffres": "Le constat de Durchführung est PAR MITARBEITER (durchfuehrung/logic.js, en-tête : « À NE PAS CONFONDRE avec le statut de la Schicht (D.status : Erfolgreich / Ausfallschicht / Storniert), qui vaut pour le CHANTIER entier »). Sur P-4103, 2 personnes planifiées, 1 absente : le chantier a bien eu lieu. Faire écrire `Ausfall` au Kasten par le constat d'UN homme changerait le statut du CHANTIER pour tout le monde — et `wirkungVon` retirerait la paie des DEUX. La paie d'Ionuț est déjà à 0,00 h par la bonne voie (wirkungVon → lohn:false, mesuré, aucun défaut). QUESTION POUR WILFRID : la cellule du Wochenplan doit-elle porter une marque PAR PERSONNE (un troisième signe, à côté de Bestätigung et Durchführung), ou S63 nomme-t-il ici le statut du CHANTIER ? Je ne tranche pas : c'est une règle de fond sur le sens de D.status."
+    },
+    {
+      "was": "Verlauf — les noms d'action attendus par S63 (`kontrolle_nicht_durchgefuehrt`, `notif_bestaetigt`)",
+      "chiffres": "Le dépôt écrit `durchfuehrung_nicht_durchgefuehrt` (durchfuehrung/repository.js), `kontrolle_abgeschlossen` (durchfuehrung/kontrolle.js) et `notification_bestaetigt` (notifications/repository.js). Le CONTENU attendu est là (qui, quoi, avant→après). Renommer toucherait l'historique déjà écrit en production et une trentaine de bancs qui lisent ces noms. Je ne renomme pas sans un mot de Wilfrid ; si le nom du scénario fait foi, c'est une migration de lecture du Verlauf, pas une correction."
+    },
+    {
+      "was": "Trafic sortant NOUVEAU vers de vrais salariés : la cloche `info` schicht_erfasst",
+      "chiffres": "Elle ne part QUE sur le geste nommé ligne à ligne (Nina clôt sa Kontrolle), jamais sur `alleDurchgefuehrt` (le bouton de masse) — c'est la borne que j'ai posée pour éviter trente cloches d'un clic. Si Wilfrid veut zéro cloche positive en exploitation, la retirer coûte trois lignes ; S63 l'exige explicitement (« Ayşe reçoit une cloche info, sans action à confirmer »)."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/durchfuehrung/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/fahrgemeinschaft/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/durchfuehrung/__tests__/agenten-szenario-s63-glocke-des-negativen-befunds.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/durchfuehrung src/modules/fahrgemeinschaft src/modules/notifications --no-file-parallelism → 72 fichiers, 923 tests, 0 rouge. Puis src/modules/verwaltung src/modules/lohn + szenario.01/02/07/14/15 + sollist.familie02 → 167 fichiers, 1778 tests, 0 rouge. npx eslint sur les trois fichiers : muet.",
+  "rot_fremd": "src/__tests__/i18n.coverage.test.js — 6 rouges (LohnBereich.jsx « /h », VerwaltungBereich.jsx « J-30 »/« J-7 », clé « Wochen-Übersicht » absente en fr/en/tr/pl/ro). Le banc ne parcourt QUE les fichiers .jsx (fichiersJsx, l.88) ; je n'ai touché aucun .jsx, aucun i18n. Rouge ÉTRANGER, d'une autre voie de la nuit.",
+  "i18n_manquant": [
+    {
+      "de": "Schicht erfasst",
+      "fr": "Service enregistré",
+      "en": "Shift recorded",
+      "tr": "Vardiya kaydedildi",
+      "pl": "Zmiana zapisana",
+      "ro": "Tură înregistrată"
+    },
+    {
+      "de": "wurde als durchgeführt erfasst.",
+      "fr": "a été enregistré comme effectué.",
+      "en": "was recorded as completed.",
+      "tr": "gerçekleştirilmiş olarak kaydedildi.",
+      "pl": "została zapisana jako wykonana.",
+      "ro": "a fost înregistrată ca efectuată."
+    }
+  ],
+  "css_manquant": [],
+  "notes": "FAUX ROUGE, et il faut le dire net : le blocage du mesureur n'en est pas un. Ayşe Demir a été créée à l'écran SANS dossier, puis mise en équipe — la porte `darfEingeplantWerden` (einsatzsteuerung/logic.js l.409) l'a refusée en nommant ses six documents manquants. C'est la maison qui fonctionne, et sa doctrine est écrite dans la porte elle-même : « la règle vit dans verwaltung/logic.js et y reste, la porte l'APPELLE » et « REVUE E0 — DÉCISION DÉCLARÉE : la porte juge les documents à la date de LA SCHICHT, pas d'aujourd'hui ; un homme dont le Schein expire le 30.09 n'a pas le droit d'être sur la voie le 20.11. Effet à assumer : planifier loin devient plus sévère qu'avant. » Aucun contournement à construire : SEMER LE DOSSIER FAIT PARTIE DE LA MESURE. La sonde doit poser, pour chaque P-KETTE-* qu'elle veut planifier, les maDokumente Pflicht des fonctions visées (Bahnarztuntersuchung, Ausbildungs- & FIT-Zertifikat, Aufenthaltstitel, Arbeitserlaubnis, Prüfungsschein, Psychologische Untersuchung) avec une date de validité qui couvre le jour de la Schicht — sinon elle ne mesurera jamais rien au-delà de la mise en équipe. C'est la cause des SIX cellules « non lues » du rendu 63.json, pas un défaut de l'app.\n\nCE QUI ÉTAIT VRAIMENT CASSÉ, je l'ai mesuré au banc et non à l'écran, puisque l'écran n'a jamais pu atteindre l'acte : quatre défauts, quatre cellules du tableau d'impact, tous réparés (rang de la cloche, langue du lecteur, cloche de celle qui était là, équipage sans conducteur). Deux cellules étaient DÉJÀ justes et n'ont rien coûté : le Lohn (wirkungVon rend {zaehlt:false, lohn:false} sur nicht_durchgefuehrt — 0,00 h, Brutto inchangé, c'est exactement la preuve attendue) et la Bestätigung (le constat écrit dans son propre sidecar state:durchfuehrung, JAMAIS dans state:conf2 — « promesse et constat sont deux faits différents, et écrire dans conf2 ferait basculer des couleurs de Bestätigung sur un événement qui n'en est pas une » ; la Bestätigung d'Ionuț ne peut donc pas être effacée par le constat, la signature d'échec de S63 est structurellement impossible).\n\nLA DÉVIATION DE DATE du mesureur (créneau semé sur le Di de la semaine active faute d'avoir débloqué la navigation multi-semaines) n'est pas un défaut de l'app : le Wochenplan navigue par `setWi(weeks.findIndex(...))` et la semaine du 15.09.2026 s'atteint en la créant (« Woche kopieren » ou une semaine neuve). À corriger dans la sonde, pas dans src/."
+}

@@ -1,0 +1,25 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/lohn/__tests__/sim5-a17-paie-au-centime-m06-m12.test.js (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-a17-paie-au-centime-m06-m12.test.js [ src/modules/lohn/__tests__/sim5-a17-paie-au-centime-m06-m12.test.js ]
+Error: ENOENT: no such file or directory, open 'docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/SOLL-RECALCUL-M06-M12.json'
+ ❯ src/modules/lohn/__tests__/sim5-a17-paie-au-centime-m06-m12.test.js:47:29
+     45|
+     46| const BASIS = "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21";
+     47| const RECALCUL = JSON.parse(readFileSync(`${BASIS}/SOLL-RECALCUL-M06-M…
+       |                             ^
+     48|
+     49| /** L'oracle, en centimes entiers (ou en minutes/heures quand la ligne…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  21:52:14
+   Duration  4.02s (transform 3.40s, setup 3.08s, import 0ms, tests 0ms, environment 0ms)
+

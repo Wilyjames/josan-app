@@ -1,0 +1,39 @@
+
+ RUN  v4.1.10 C:/Users/wilfr/josan-app
+
+ ❯ src/__tests__/i18n.doublons.test.js (5 tests | 1 failed) 31ms
+     × les cinq langues portent le MÊME jeu de clés 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/i18n.doublons.test.js > i18n.auto — aucune clé ne peut être écrite deux fois > les cinq langues portent le MÊME jeu de clés
+AssertionError: expected { lg: 'en', manquantes: [], …(1) } to deeply equal { Object (lg, manquantes, ...) }
+
+- Expected
++ Received
+
+  {
+-   "enTrop": [],
++   "enTrop": [
++     "in Bearbeitung",
++   ],
+    "lg": "en",
+    "manquantes": [],
+  }
+
+ ❯ src/__tests__/i18n.doublons.test.js:91:10
+     89|       const enTrop = Object.keys(auto[lg]).filter((k) => !ref.has(k));
+     90|       expect({ lg, manquantes: manquantes.slice(0, 5), enTrop: enTrop.…
+     91|         .toEqual({ lg, manquantes: [], enTrop: [] });
+       |          ^
+     92|     }
+     93|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 591 passed (592)
+      Tests  1 failed | 9077 passed (9078)
+   Start at  10:40:18
+   Duration  97.78s (transform 34.07s, setup 0ms, import 206.63s, tests 41.99s, environment 82ms)
+

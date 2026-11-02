@@ -1,0 +1,24 @@
+== unterkunftRepository.belegen
+  GOOD ACTOR          gruen   867  wache: torWache("unterkunft", {
+  WRONG ACTOR         gruen   867  wache: torWache("unterkunft", {
+  LIVE RIGHT REMOVED  gruen   867  wache: torWache("unterkunft", {
+  CLOSED MONTH        gruen   334  for (const m of anlegenMonate({ von, bis })) await monatSperrePruefen(m, "Belegung anlegen
+  MISSING REASON      ohne         Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Pr�
+  STALE VERSION/CAS   gruen   353  await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
+  DOUBLE CLICK        gruen   328  if (schon) {
+  IDEMPOTENCE         gruen   296  const u = alt.find((x) => x.id === id);
+  AUDIT               gruen   354  await logEreignis({ domaene: "unterkunft", aktion: "belegt", akteur, ref: id,
+  NOTIFICATION        gruen   364  await melde({ id: `uk-bett-doppelt:${id}:${b.id}`, an: "dispo:unterkunft",
+  RÜCKWEG             ohne         Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre
+== unterkunftRepository.mitarbeiterEntfernt
+  GOOD ACTOR          gruen   828  async mitarbeiterEntfernt(maId, akteur = null, stichtag = null) {
+  WRONG ACTOR         ohne         Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht be
+  LIVE RIGHT REMOVED  ohne         Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)
+  CLOSED MONTH        gruen    56  async function monatSperrePruefen(monat, was) {
+  MISSING REASON      ohne         Kaskade oder Systemtor: der Grund ist das Ereignis, das sie auslöst (Austritt, Storno, Abgleich) — er steht in dessen eige
+  STALE VERSION/CAS   gruen   839  await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
+  DOUBLE CLICK        gruen   835  if (b && b.maId === maId && !b.bis) offen.push({ u, b });
+  IDEMPOTENCE         ohne         Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an
+  AUDIT               gruen   847  await logEreignis({ domaene: "unterkunft", aktion: "belegung_beendet", akteur,
+  NOTIFICATION        gruen   854  await melde({ id: `uk-austritt:${maId}`, an: "dispo:unterkunft",
+  RÜCKWEG             ohne         Dieses Tor IST ein Rückweg

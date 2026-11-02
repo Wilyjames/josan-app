@@ -1,0 +1,89 @@
+{
+ "am": "2026-08-28T19:57:13.591Z",
+ "fehler": null,
+ "vehiculeExistant": true,
+ "tuevChipAvantPose": "kf-chip gruen :: TÜV 25.11.26",
+ "tuevDatePosee": "2026-11-25",
+ "tuevChipAvant": "kf-chip gruen :: TÜV 25.11.26",
+ "zuordnungAvant": {
+  "chips": [
+   "👤 NIEMAND ZUGEORDNET"
+  ]
+ },
+ "_sperreAvantGeste": null,
+ "optionSofortChoisie": "P-R01-VOLLZEIT",
+ "zuordnungApresReconvergee": true,
+ "toastZuordnung": "✓ Zuordnung gespeichert",
+ "zuordnungApres": {
+  "chips": [
+   "👤 P-R01-VOLLZEIT",
+   "🪪 GÜLTIG"
+  ]
+ },
+ "artInitial": "➡ Übernahme",
+ "signatureTexteUebernahme": "✓ unterschrieben",
+ "boutonUebernahme": {
+  "trouve": true,
+  "disabled": false,
+  "texte": "✓ Übernahme verbindlich unterschreiben"
+ },
+ "toastUebernahme": "✓ Fahrzeug übernommen — Protokoll unterschrieben",
+ "protokolleApresUebernahme": [
+  {
+   "art": "uebernahme",
+   "km": 12345,
+   "maName": "P-R01-VOLLZEIT"
+  },
+  {
+   "art": "rueckgabe",
+   "km": 12399,
+   "maName": "P-R01-VOLLZEIT"
+  },
+  {
+   "art": "uebernahme",
+   "km": 12345,
+   "maName": "P-R01-VOLLZEIT"
+  },
+  {
+   "art": "rueckgabe",
+   "km": 12400,
+   "maName": "P-R01-VOLLZEIT"
+  },
+  {
+   "art": "uebernahme",
+   "km": 50000,
+   "maName": "P-R01-VOLLZEIT"
+  },
+  {
+   "art": "rueckgabe",
+   "km": 50050,
+   "maName": "P-R01-VOLLZEIT"
+  },
+  {
+   "art": "uebernahme",
+   "km": 50000,
+   "maName": "P-R01-VOLLZEIT"
+  }
+ ],
+ "ereignisFahrzeugChoisi": "P-R12-PROTOKOLL",
+ "ligneEreignisApresSave": {
+  "titre": "💥 Unfall · P-R12-PROTOKOLL",
+  "chips": [
+   "📅 28.08.26",
+   "180,00 €"
+  ]
+ },
+ "kostenFahrzeugChoisi": "P-R12-PROTOKOLL",
+ "ligneKostenApresSave": "Reparatur 🚗 P-R12-PROTOKOLL R12 A2 sonde — Ölwechsel 28.08.26 64,50 € ✎ 🗑",
+ "tuevChipApres": "kf-chip gruen :: TÜV 25.11.26",
+ "artApresUebernahmeReconverge": "confirmé assigné",
+ "signatureTexteRueckgabe": "✓ unterschrieben",
+ "toastRueckgabe": "✓ Fahrzeug zurückgegeben — Protokoll unterschrieben",
+ "zuordnungFinale": {
+  "chips": [
+   "👤 NIEMAND ZUGEORDNET"
+  ]
+ },
+ "erreursConsole": [],
+ "verdict": "VERT — A2 : P-R12-PROTOKOLL suivi de bout en bout SUR LE MÊME véhicule — Zuordnung SOFORT (P-R01-VOLLZEIT), Übernahme signée (km 50000), Ereignis (Unfall) et Kfz-Kosten (Reparatur) posés frais et relus, chip TÜV IDENTIQUE avant/après (isolation des dates confirmée, n329-n331 tiennent aussi sous charge de champs neuve), Rückgabe rendant le véhicule libre (sol rendu). P-R12-FLOTTE (TÜV abgelaufen, l.237/l.238) n'a pas été touché : n°289 refuse toute Zuordnung sur un véhicule au TÜV expiré, et réutiliser P-R12-FLOTTE aurait exigé de violer cette règle — constat, pas défaut."
+}

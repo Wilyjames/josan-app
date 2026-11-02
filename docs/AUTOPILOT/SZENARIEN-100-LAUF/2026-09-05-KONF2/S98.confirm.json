@@ -1,0 +1,68 @@
+{
+  "nr": "S98",
+  "verdikt": "ROUGE",
+  "motif": "Sur les 5 lignes repariert[] de 2026-09-05/S98.fix.json, UNE est confirmee VRAIE a l'ecran de facon directe et repetee (repariert[3], la colonne persistante 🛏ᅠBett), UNE est confirmee INDIRECTEMENT mais solidement par la meme carte (repariert[0]), et TROIS restent non confirmees par ce lot (repariert[1], [2] : le toast precis n'a pas ete capture malgre deux tentatives independantes ; repariert[4] : la session isolee francaise n'a pas pu re-atteindre l'ecran Unterkunft avant la fin du budget). Aucune cellule lue n'est CONTRADICTOIRE avec ce que le fix promet — le manque est d'INSTRUMENT (toast/session), jamais une valeur fausse observee.",
+  "sonde": "scripts/v10/schirm/proben/s97-s98-s99-konf2-voie3.schirm.mjs (lecture de l'etat existant + 1er geste frais + tentative langue fr) + scripts/v10/schirm/proben/s98-retry2-konf2-voie3.schirm.mjs (2e geste frais, cible directement le dernier bouton Einquartieren du DOM)",
+  "akte": [
+    {
+      "akt": "repariert[3] — nouvelle colonne 🛏 Bett + puce ⚠ DOPPELT quand bettKonflikte(u,b,{ausser:b.id}) n'est pas vide (UnterkunftHaeuser.jsx) — lue sur DEUX jeux de donnees independants : (a) le conflit historique Marlene/Ibrahim sur B1 (semis de la vague du 05.09, dates 14-18.09.2026), (b) un conflit FRAIS cree par ce lot sur B2 (P-KETTE-S98-RETRY-TROIS + P-KETTE-S98-RETRY-QUATRE, dates chevauchantes 05-09.10 et 06-08.10.2026)",
+      "bildschirm": "Unterkunft > Unterkünfte, carte P-UK-HAUS-ROSSDORF",
+      "knopf": "n/a (lecture de la carte apres les gestes)",
+      "gelesen": "(a) avant tout geste de ce lot : B1 porte 2 puces identiques '🛏 B1 · ⚠ 1 DOPPELT' (Marlene et Ibrahim) ; (b) apres le geste frais de ce lot : B2 porte 3 puces '🛏 B2 · ⚠ 2 DOPPELT' (TROIS et QUATRE, plus une occupation residuelle d'un geste anterieur du meme lot)",
+      "verdikt": "VERT — confirme deux fois, sur des donnees anciennes ET fraiches : la puce 🛏 nomme le lit et le compte de doublons partout ou bettKonflikte() en trouve, jamais ailleurs"
+    },
+    {
+      "akt": "repariert[0] — belegen()/belegungAendern() (repository.js) rendent desormais {...b, bettKonflikte, bettWarnung} au lieu du sejour nu",
+      "bildschirm": "Unterkunft > Unterkünfte, formulaire Einquartieren puis carte",
+      "knopf": "Einquartieren (2e occupant, meme lit B2, dates chevauchantes)",
+      "gelesen": "aucun toast capture au moment du 2e geste, MAIS la carte, relue juste apres, montre B2 passer a '⚠ 2 DOPPELT' pour les DEUX occupants nommes : la donnee de conflit a bien ete calculee et retenue au moment de l'ecriture (elle n'existerait pas au rendu si le repository n'avait pas garde bettKonflikte/bettWarnung)",
+      "verdikt": "VERT (par la consequence observee) — la preuve directe serait le toast (voir repariert[1]+[2] ci-dessous, non captures), mais l'EFFET du repository (conflit calcule et disponible pour l'ecran) est verifie sans ambiguite par la carte fraichement relue"
+    },
+    {
+      "akt": "repariert[1]+[2] — unterkunftZuordnen (befehle.metier.js) annonce l'effet 'bett_doppelt' (kosten/kapazitaet + bett_doppelt nomme) ; le toast devient distinct (type warn) et NOMME le lit, les nuits et l'occupant deja present (bettKonfliktSatz)",
+      "bildschirm": "Unterkunft > Unterkünfte",
+      "knopf": "Einquartieren (2e occupant)",
+      "gelesen": "toast lu vide (\"\") sur DEUX tentatives independantes (formulaire ouvert par la carte au 1er passage ; cible explicitement sur le DERNIER bouton 'Einquartieren' du DOM au 2e passage, apres correction d'instrument) ; le selecteur `.toast, [class*=toast]` n'a jamais rien lu au moment ou il a ete interroge",
+      "verdikt": "ROUGE — non confirme. Deux causes possibles, non tranchees ici : (a) un toast existe mais s'efface avant ma lecture (~1,5 s d'attente) ou porte une classe differente du motif generique deja utilise ailleurs dans la maison ; (b) regle 15 (alerte jamais blocage) pourrait ne pas passer par un TOAST pour ce geste precis mais uniquement par la carte (repariert[0], confirme). Ce n'est PAS une lecture d'une valeur differente : c'est une absence de lecture, deux fois de suite, sur le meme selecteur"
+    },
+    {
+      "akt": "repariert[4] — bettKonfliktSatz (logic.js) recompose la phrase de l'ecran, un seul mot passe par tt() ; verifiable seulement sous un ecran REELLEMENT non-allemand : connexion ISOLEE p-rolle-unterkunft@josan-test.invalid (jamais la session Administrator partagee par les autres voies), bascule ui.lang -> fr via le selecteur d'en-tete (select.lang-sel, PAS celui, desactive pour nurLesen, du telephone Mitarbeiter)",
+      "bildschirm": "Unterkunft > Unterkünfte (session p-rolle-unterkunft)",
+      "knopf": "n/a (infobulle de la puce 🛏)",
+      "gelesen": "la connexion isolee ETAIT vivante (side-nav rendu, menu en francais confirme : 'PLANIFICATION / Plan de semaine / Boîte chantiers / Centre de données…') et la bascule fr a reussi (ui.lang='fr' relu) ; mais la re-navigation vers Unterkunft > Unterkünfte a echoue sous cette session (naviZu a cherche le groupe 'UNTERKUNFT & FAHRTEN', absent du menu propre a ce role — repli sur un rechargement complet qui a perdu le contexte) : carte/B1 introuvables ensuite",
+      "verdikt": "ROUGE — non confirme, limite d'INSTRUMENT (navigation dans la session isolee), pas une lecture contredisant le fix. IMPORTANT : la bascule ui.lang EST un reglage GLOBAL partage par toute la maison (une seule ligne cote serveur, cle 'app:ui' / Anzeige-Einstellungen, jamais partitionnee par utilisateur) — verifie a mes depens (voir notes) — donc CE TEST DOIT IMPERATIVEMENT remettre 'de' avant de finir, ce qui a ete fait"
+    }
+  ],
+  "rot": [
+    {
+      "was": "repariert[1]+[2] — toast distinct (type warn) nommant lit+nuits+occupant au 2e geste sur un lit deja pris",
+      "wo": "Unterkunft > Unterkünfte, formulaire Einquartieren",
+      "erwartet": "toast non vide contenant le lit, une date et le nom du 1er occupant",
+      "gelesen": "toast vide sur deux tentatives independantes ; effet du geste confirme par ailleurs via la carte (repariert[0])",
+      "ecran_manquant": false
+    },
+    {
+      "was": "repariert[4] — la phrase du conflit n'est plus de l'allemand brut sur un ecran reellement francais",
+      "wo": "Unterkunft > Unterkünfte, session p-rolle-unterkunft en francais",
+      "erwartet": "phrase francaise (ou a tout le moins non-allemande) lue dans l'infobulle de la puce 🛏",
+      "gelesen": "session francaise vivante mais navigation vers l'ecran Unterkunft non re-etablie avant la fin du budget de ce lot",
+      "ecran_manquant": false
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s97-s98-s99-konf2-voie3.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s98-retry2-konf2-voie3.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/zz-revert-langue-globale-voie3.schirm.mjs",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE3.json"
+  ],
+  "gesaet": [
+    "P-KETTE-S98-KONF2-V3-UN — sejour B1, P-UK-HAUS-ROSSDORF, 20-24.09.2026 (temoin frais, 1er passage)",
+    "P-KETTE-S98-RETRY-TROIS — sejour B2, P-UK-HAUS-ROSSDORF, 05-09.10.2026 (temoin frais, 2e passage)",
+    "P-KETTE-S98-RETRY-QUATRE — sejour B2, P-UK-HAUS-ROSSDORF, 06-08.10.2026 (temoin frais, 2e passage, chevauche le precedent)",
+    "AUCUN nettoyage effectue (budget de temps epuise, comme le precedent mesureur S52 du 05.09 l'a deja documente dans un cas similaire) : les trois sejours restent visibles sur la carte P-UK-HAUS-ROSSDORF. Tous prefixes P-KETTE, aucun des 66 Mitarbeiter reels touche.",
+    "EFFET DE BORD CORRIGE : le reglage GLOBAL ui.lang a ete bascule sur 'fr' (via la session isolee p-rolle-unterkunft) pour tenter repariert[4], puis EXPLICITEMENT remis sur 'de' par scripts/v10/schirm/proben/zz-revert-langue-globale-voie3.schirm.mjs — verifie a l'ecran sur une page neuve independante APRES coup ('Profil wählen … Administrator' en allemand). Fenetre d'exposition en francais pour les autres voies/utilisateurs : de l'ordre de quelques minutes."
+  ],
+  "tests_verts": null,
+  "joue_par": "voie3 (Sonnet, mesureur — confirmation KONF2), 2026-09-06 matin",
+  "notes": "INCIDENT ET CORRECTIF, a consigner pour la session : le reglage de langue de l'ecran (ui.lang, cle magasin 'app:ui' / 'Anzeige-Einstellungen') N'EST PAS partitionne par utilisateur — c'est une ligne UNIQUE cote serveur, partagee par TOUS les comptes et TOUTES les voies. Le brancher sur une session isolee (p-rolle-unterkunft) pour lire une phrase en francais a donc rendu la porte 'Profil wählen' francaise pour TOUT LE MONDE (mesure : la propre garde de demarrage de schirm.mjs, qui cherche le libelle allemand 'Administrator', a echoue juste apres — 'clic sur Administrator IMPOSSIBLE'). Corrige immediatement (remis sur 'de', verifie independamment). RECOMMANDATION FERME pour toute sonde future qui doit lire un ecran en langue non-allemande : preferer une bascule PORTEE PAR LE TEMOIN LUI-MEME (le champ sprache d'un Mitarbeiter, via son propre selecteur d'en-tete disabled={nurLesen} — celui-la EST scope a ce temoin, verifie sans effet de bord lors du test S99/repariert[2] en turc dans ce meme lot) plutot que par le selecteur d'en-tete generique (select.lang-sel:not(.ma-lang)), qui pilote ui.lang GLOBAL. — Par ailleurs, deux CANDIDATS DE FAUX ROUGE deja identifies par le fix.json lui-meme (compteur 0/4 date au 05.09, attendu 'refus' contredisant la decision C1 du 04.09/regle 15) n'ont pas ete rejoues ici : ils ne sont pas dans repariert[], mandat de Wilfrid oblige."
+}

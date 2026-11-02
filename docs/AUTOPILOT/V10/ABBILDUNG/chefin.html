@@ -1,0 +1,596 @@
+<section class="profil" id="p-chefin">
+<h2>GESCHÄFTSFÜHRUNG — 💼 le tableau de bord qui voit toute la maison</h2>
+<p class="lead">La Geschäftsführung (<code>chefin</code>) est le seul profil, avec l'Administrator, à porter <code>istAdmin(drole)</code> vrai — sa fiche de choix de profil le dit en toutes lettres : « voller Zugriff (wie Master) » (<code>DROLE_DESC.chefin</code>, src/lib/roles.js:39). Elle ouvre l'app sur <b>Zahlen-Cockpit</b> (<code>DROLE_START.chefin="gfcockpit"</code>, src/lib/roles.js:316), et sa barre latérale porte quatorze groupes — la totalité des groupes de la maison sauf « Diagnose », réservé à l'Administrator (src/legacy/App.jsx:1737, DISPO_ALLOW.chefin src/lib/roles.js:145) : <b>GESCHÄFTSFÜHRUNG</b> (Zahlen-Cockpit, Berichte) · <b>KOORDINATION</b> (Koordination, Alle Aufgaben, Ziele, Überwachung) · <b>STEUERUNG</b> (Cockpit, Monat & Statistik, Kosten & Erlöse) · <b>STATISTIK</b> (Rentabilität je Baustelle, Kosten-Zuordnung, Kostenmodell, Defizit-Analyse) · <b>PLANUNG</b> (Wochenplan, Wochen-Übersicht, Wochenbilanz, Baustellen-Postfach, Datencenter, Kraftstoff, Material, Material-QR, Leistungsnachweise, Notation & Stellungnahme) · <b>KOMMUNIKATION</b> (WhatsApp, Bestätigungen, Durchführung, Mitteilungen, Anträge, Abwesenheiten) · <b>MEINE AUFGABEN</b> · <b>UNTERKUNFT & FAHRTEN</b> (Unterkunft, Fahrgemeinschaft) · <b>FUHRPARK</b> (les onze écrans <code>fz*</code>) · <b>PERSONAL & KOSTEN</b> (Dokumente & Scheine, Schulungen, Urlaub, Bestätigungen, Kosten, PSA & Kleidung, Medizin. Unterlagen) · <b>VERWALTUNG</b> (Lohn automatisch, Lohnabrechnungen, Lohn-Monat, Stundenlöhne, Speicher, Stammdaten) — plus, dans le menu, un groupe que personne d'autre ne voit : <b>Mitarbeiter-Ansicht</b>, la liste des salariés qu'elle peut regarder par leurs propres yeux (<code>istAdmin(drole)</code>, App.jsx:2495). Sa langue et son appareil sont ceux du navigateur de la Disposition (pas de <code>sprache</code> dédiée côté Dispo — c'est un champ du Mitarbeiter) ; elle travaille sur le même écran large que les autres profils Dispo, avec repli carte sous 620&nbsp;px (App.jsx / GfCockpit.jsx:414-419).</p>
+
+<h3>Une journée ordinaire</h3>
+<p>07&nbsp;h&nbsp;50 — elle ouvre l'app : <code>startAnsicht("chefin")</code> la dépose sur <b>Zahlen-Cockpit</b> (roles.js:330-344). En haut, <b>ZAHLEN-COCKPIT — GESAMTLAGE</b> : Erlöse, Kosten gesamt, Gewinn, la Marge en pastille verte ou rouge (GfCockpit.jsx:299-329). Juste dessous, le <b>MORGEN-DIGEST</b> la salue par son prénom (<code>dispoVorname</code>) — « Guten Morgen Meike · Freitag, 05. September » — et lui donne d'emblée le point le plus urgent : « 🕒 Heute zuerst: 4 Schicht(en) nicht bestätigt » (GfCockpit.jsx:332-364). 08&nbsp;h&nbsp;02 — elle clique <b>Öffnen</b> sur la ligne « 🧾 3 Tankbeleg(e) fehlen » : l'app l'emmène sur <b>Kraftstoff</b> (<code>oeffne(p.ziel)</code>, GfCockpit.jsx:360, ziel="fuel"). 08&nbsp;h&nbsp;15 — elle revient au Cockpit, parcourt les huit <b>Dashboards je Abteilung</b> (Einsatzleitung, Kraftstoff, Fuhrpark, Verwaltung, Lohn, LN, Material, Statistiker), clique la tuile Einsatzleitung « ⚠ nicht bestätigt: 4 » et atterrit sur <b>Bestätigungen</b> (<code>ABTEILUNG_VIEW.einsatzleiter="unbest"</code>, logic.js:740). 08&nbsp;h&nbsp;40 — sous <b>Anträge</b>, une demande de Vorschuss de Dimitri attend : elle l'accorde avec un motif. 09&nbsp;h&nbsp;10 — dans <b>Berichte</b>, elle lit d'un clic le rapport du Kraftstoff-Manager (« 📖 Lesen » ouvre le texte complet ET les Kennzahlen), l'<b>Archiviert</b>. 09&nbsp;h&nbsp;35 — sous <b>Notation & Stellungnahme</b>, elle tranche une Schuldfrage : « ⚖ Verschulden festgestellt », motif obligatoire — la note du salarié baisse de 5 points à l'instant. 10&nbsp;h&nbsp;00 — dans <b>Projekte</b>, elle <b>genehmigt</b> un Nachtrag de 1&nbsp;240&nbsp;€ soumis par le Projektmanager : le montant entre dans l'Erlös du chantier. 11&nbsp;h&nbsp;00 — elle ouvre <b>Mitarbeiter-Ansicht › Osman T.</b> pour vérifier ce qu'il voit de son plan : l'écran affiche « Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert » (roles.js:451), les boutons d'action sont neutralisés, un seul geste reste : « Zurück zur Disposition ». 14&nbsp;h&nbsp;30 — sous <b>Lohn (automatisch)</b>, mois d'août : les documents sont à jour, elle clique <b>Lohn freigeben</b> pour chaque salarié un à un. 16&nbsp;h&nbsp;50 — sous <b>Monat & Statistik</b>, mode « Monat », elle clique <b>Monat endgültig schließen</b> : la paie d'août est figée. Pendant ce temps, l'Einsatzleitung a vu sa demande de Bestätigung disparaître du tableau (bordée verte), Dimitri a reçu la cloche « Vorschuss genehmigt », le Kraftstoff-Manager a vu son rapport passer en 🗂 Archiv, et le Projektmanager a vu son Nachtrag passer « Genehmigt (Kunde) ».</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="chefin-digest">
+<h4>Zahlen-Cockpit › Morgen-Digest — « Heute zuerst »</h4>
+<dl>
+<dt>Quand</dt><dd>Chaque matin (et à chaque rafraîchissement) : la GF veut savoir en un coup d'œil ce qui presse avant de faire le tour des Abteilungen.</dd>
+<dt>Avant</dt><dd>Aucun droit spécial requis au-delà de la vue <code>gfcockpit</code> (déjà dans <code>DISPO_ALLOW.chefin</code>) ; les huit compteurs sont calculés en direct depuis les données de la semaine, des Dokumente, du Material et des LN — pas de préalable, pas de refus possible : c'est une lecture.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Le composant <code>GfCockpit</code> (App.jsx:2752-2756) agrège via <code>useGfZahlen</code> (GfCockpit.jsx:117-208) : Bestätigungen non répondues (<code>ub.badge</code>), Tankbelege manquants (<code>belegFehlt</code>), Dokumente qui expirent ou sont expirés (<code>laeuftAbListe</code>), Mitarbeiter non planifiables (<code>nichtPlanbar</code>), Baustellen sans LN (<code>lnBil.ohneLn</code>), Baustellen dans le rouge (<code>minus</code>), Baustellen sans recette saisie (<code>ohneErloes</code>), Material en retard de restitution (<code>matUeberfaellig</code>).</li>
+<li>Le point de plus haute valeur (<code>digestPunkte.sort((a,b)=>b.n-a.n)[0]</code>, GfCockpit.jsx:341) est mis en avant : « Heute zuerst: N … ».</li>
+<li>Chaque ligne porte un bouton <b>Öffnen</b> qui appelle <code>oeffne(p.ziel)</code> = <code>goto</code> = <code>go(v)</code> d'App.jsx : navigation directe vers la vue concernée (unbest, fuel, dokumente, ln, finanzen, matverfolgung).</li>
+<li>Rien n'est écrit ici — c'est une lecture pure ; aucune trace de Verlauf, aucune cloche.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Personne d'autre ne voit ce digest : c'est la vue privée de la GF (et du Master), reconstruite à chaque ouverture — aucune écriture, donc aucun effet visible ailleurs.</dd>
+<dt>Et ensuite</dt><dd>Chaque « Öffnen » ouvre une autre fonction du même profil ou d'un autre (Bestätigungen, Kraftstoff, Dokumente, LN, Finanzen, Material-QR) — le Digest est un aiguillage, pas une décision en soi.</dd>
+<dt>Bords</dt><dd>Données incomplètes (semaine absente, magasin illisible) → le calcul est protégé par un <code>try/catch</code> qui retombe sur des zéros robustes (GfCockpit.jsx:128-145) : jamais d'écran cassé, au pire « Alles im grünen Bereich » à tort le temps que les données reviennent.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/GfCockpit.jsx:117-208,278-364 ; src/modules/koordination/logic.js:750-875 (abteilungsKacheln, ABTEILUNG_VIEW) ; src/lib/roles.js:145,316</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-kacheln">
+<h4>Zahlen-Cockpit › Dashboards je Abteilung — la tuile cliquable</h4>
+<dl>
+<dt>Quand</dt><dd>La GF veut le chiffre principal d'UNE Abteilung (Kraftstoff dépensé, Kfz-Kosten, Lohn versé…) sans ouvrir tout son écran.</dd>
+<dt>Avant</dt><dd>Lecture seule ; aucun droit d'écriture requis. La carte n'est cliquable (classe <code>klickbar</code>) QUE si <code>c.view</code> existe — huit des cartes en ont une (Einsatzleitung→unbest, Kraftstoff→fuel, Fuhrpark→fzliste, Verwaltung→dokumente, Lohn→lohnauto, LN→ln, Material→material, Statistiker→rentab) ; sans <code>view</code>, la carte affiche <code>cursor:"default"</code> et ne mène nulle part.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Zahlen-Cockpit → clic (souris) ou Entrée/Espace (clavier) sur une tuile <code>.kf-item.klickbar</code>.</li>
+<li><code>klickbar(oeffnen)</code> (logic.js:661-670) pose <code>role="button"</code>, <code>tabIndex=0</code>, gère les deux entrées au clavier — une porte accessible, pas seulement cliquable.</li>
+<li><code>oeffne(c.view)</code> appelle <code>goto</code>, qui navigue vers l'écran de l'Abteilung.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Personne — c'est une navigation, aucune écriture.</dd>
+<dt>Et ensuite</dt><dd>Débouche sur l'écran métier réel de l'Abteilung, où la GF agit alors avec les droits de <code>chefin</code> (souvent = tous les droits de ce module).</dd>
+<dt>Bords</dt><dd>Une carte sans <code>view</code> reste inerte au clic et au clavier — c'est voulu, il n'y a rien à ouvrir derrière une métrique sans écran dédié.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/GfCockpit.jsx:368-401 ; src/modules/koordination/logic.js:661-670,737-748,754-875</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-mitarbeiter-dashboard">
+<h4>Zahlen-Cockpit › Mitarbeiter-Dashboard — la ligne qui ouvre le dossier</h4>
+<dl>
+<dt>Quand</dt><dd>La GF veut voir, d'un coup, les heures nettes et la note de chaque salarié — « nur für die Direktion sichtbar, nie für den Mitarbeiter » (GfCockpit.jsx:408).</dd>
+<dt>Avant</dt><dd>Lecture seule ; la note vient de <code>stammdaten.noten</code> (id→note), jamais du champ <code>m.note</code>, qui n'existe pas.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Le tableau liste chaque Mitarbeiter avec Netto-Stunden (issues du plan, via <code>zahlen.stundenJeName</code>) et sa Note (chip vert ≥4, orange ≥2,5, rouge en dessous).</li>
+<li>La ligne ENTIÈRE est ouvrable (clic ou clavier, <code>klickbar</code>) et appelle <code>oeffne("stamm")</code> : elle ouvre Stammdaten, sans (encore) se positionner sur cette personne précise — limite documentée dans le code même (GfCockpit.jsx:429-432).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Personne — navigation pure.</dd>
+<dt>Et ensuite</dt><dd>Ouvre <b>Stammdaten</b>, où la GF peut consulter/corriger le dossier du Mitarbeiter.</dd>
+<dt>Bords</dt><dd>Sans Einsatzdaten, l'écran affiche l'état vide « Noch keine Einsatzdaten » plutôt qu'un tableau cassé.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/GfCockpit.jsx:403-447 ; src/modules/koordination/logic.js:876-951 (mitarbeiterDashboard)</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-zuweisen">
+<h4>Zahlen-Cockpit › Aufgabe zuweisen</h4>
+<dl>
+<dt>Quand</dt><dd>La GF veut confier une tâche à une Abteilung entière — Wortlaut 18.07 : « elle peut aussi assigner des tâches à tout le monde ».</dd>
+<dt>Avant</dt><dd>Aucun domaine <code>SCHREIB_BEREICHE</code> dédié ; la vue <code>gfcockpit</code> suffit. Champs requis : Abteilung cible (<code>besitzerRolle</code>, une des <code>KOORD_ROLLEN</code>) et Titre.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ＋ Neue Aufgabe » ouvre le formulaire compact (Abteilung, Priorité info/wichtig/kritisch, Deadline, Titre, Description).</li>
+<li>« Zuweisen » appelle <code>ko.todoSpeichern({besitzerRolle, titel, beschreibung, prioritaet, deadline, quelle:"zugewiesen", zugewiesenVon:akteur})</code>.</li>
+<li>La tâche naît à l'état <code>offen</code>, avec sa source <code>zugewiesen</code> — c'est cette source qui la rend éligible, 24&nbsp;h plus tard, à l'escalade automatique si personne n'y touche (<code>eskalationsFaelligeAufgaben</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Abteilung visée voit la tâche apparaître dans <b>Meine Aufgaben</b> (todos) et dans <b>Alle Aufgaben</b> côté Teamleiter/GF ; une cloche part (famille <code>aufgabeZugewiesenNotif</code>).</dd>
+<dt>Et ensuite</dt><dd>Le porteur peut la déclarer <code>erledigt</code> (<code>darfAufgabeMelden</code>) ; seule la GF/le Teamleiter (poseur) peut la <b>prüfen</b> — voir la fonction « Aufgabe prüfen » ci-dessous.</dd>
+<dt>Bords</dt><dd>Sans réponse 24&nbsp;h après la pose (statut resté <code>offen</code>/<code>zugewiesen</code>, aucune Organisation proposée), <code>eskalationsFaelligeAufgaben</code> (logic.js:1104-1126) la fait remonter comme escalade — c'est une désignation, elle ne change aucun statut d'elle-même.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/GfCockpit.jsx:212-260 ; src/modules/koordination/logic.js:29-44,1104-1126</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-bericht-lesen">
+<h4>Berichte › Bericht lesen</h4>
+<dl>
+<dt>Quand</dt><dd>Une Abteilung a remonté sa Lage (« tous les profils lui envoient des rapports », Wortlaut 18.07) ; la GF veut le lire en entier, texte ET Kennzahlen.</dd>
+<dt>Avant</dt><dd>Vue <code>berichte</code> ; les rapports arrivent via <code>ko.berichte</code>, aucune restriction de lecture parmi ceux qui atteignent l'écran.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Berichte → carte entière cliquable (<code>klickbar</code>) ou bouton « 📖 Lesen ».</li>
+<li><code>frage({titel:b.titel, text:kopf(b), details:lesenText(b), okLabel:"Schließen"})</code> — <code>kopf(b)</code> nomme l'Abteilung, la PÉRIODE (Tag/Woche, via <code>berichtPeriode</code>) et le zeitraum couvert ; <code>lesenText(b)</code> restitue le texte ET chaque Kennzahl (montants en euros au-delà de 100).</li>
+<li>Pure lecture — aucune écriture, aucune trace.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de visible pour l'auteur du rapport — la lecture n'écrit ni accusé ni notification.</dd>
+<dt>Et ensuite</dt><dd>Débouche sur les deux gestes suivants — Archivieren ou Löschen.</dd>
+<dt>Bords</dt><dd>Un rapport sans texte affiche « Dieser Bericht hat keinen Text — nur Kennzahlen » plutôt qu'une boîte vide.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/GfCockpit.jsx:461-503 ; src/modules/koordination/logic.js:512-540 (berichtPeriode)</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-bericht-archivieren">
+<h4>Berichte › Bericht archivieren</h4>
+<dl>
+<dt>Quand</dt><dd>Un rapport a été lu et traité ; la GF veut le ranger sans le perdre.</dd>
+<dt>Avant</dt><dd><code>darfBerichtArchivieren(wer)</code> — réservé aux trois profils qui LISENT les rapports : <code>chefin</code>, <code>master</code>, <code>teamleiter</code> (logic.js:616-620). L'auteur d'une Abteilung n'archive jamais son propre rapport.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bouton « 🗂 Archivieren » sur une carte de la liste <b>ALLE BERICHTE</b> — aucune question de danger : le geste est réversible.</li>
+<li><code>ko.berichtArchivieren({id:b.id, rolle:akteur})</code> ; toast « ✓ Bericht archiviert ».</li>
+<li>Trace Verlauf : <code>bericht_archiviert</code> (« Bericht archiviert »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le rapport disparaît de la liste active et réapparaît, replié par défaut, dans la section <b>ARCHIV</b> — visible des trois mêmes profils, invisible de l'auteur qui ne le lit plus au fil actif.</dd>
+<dt>Et ensuite</dt><dd>Le rapport reste ouvrable (📖 Lesen) et peut être <b>Wiederhergestellt</b> (fonction suivante).</dd>
+<dt>Bords</dt><dd>Reversible sans motif — c'est la différence assumée avec le 🗑 Löschen, qui exige une confirmation « danger ».</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/GfCockpit.jsx:530-541,586-630 ; src/modules/koordination/logic.js:572-620 ; src/modules/verlauf/aktionen.js:71</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-bericht-wiederherstellen">
+<h4>Berichte › Archiv › Bericht wiederherstellen</h4>
+<dl>
+<dt>Quand</dt><dd>Un rapport rangé redevient pertinent (une question ressurgit, une comparaison est demandée).</dd>
+<dt>Avant</dt><dd>Même droit que l'archivage — <code>darfBerichtArchivieren</code> (chefin/master/teamleiter).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Section <b>ARCHIV</b> (repliée par défaut, « ▸ Aufklappen ») → bouton « ↩ Wiederherstellen ».</li>
+<li><code>frage({titel:"Bericht wiederherstellen?", text:b.titel, details:"Bitte den Grund angeben — er steht im Verlauf.", eingabe:{label:"Grund", pflicht:true, mehrzeilig:true}, okLabel:"Wiederherstellen"})</code> — motif OBLIGATOIRE, car « c'est une décision qu'on défait ».</li>
+<li><code>ko.berichtWiederherstellen({id:b.id, grund:a.text, rolle:akteur})</code>.</li>
+<li>Trace : <code>bericht_wiederhergestellt</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le rapport réapparaît dans <b>ALLE BERICHTE</b> pour les trois lecteurs.</dd>
+<dt>Et ensuite</dt><dd>Redevient un rapport actif : relisible, ré-archivable, effaçable.</dd>
+<dt>Bords</dt><dd>Sans motif saisi (ou motif vide après <code>trim()</code>), la commande est refusée en silence côté écran (le geste ne part pas) — <code>frage</code> avec <code>eingabe</code> répond <code>{ok, text}</code>, jamais une chaîne nue.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/GfCockpit.jsx:542-556,636-666 ; src/modules/verlauf/aktionen.js:72</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-bericht-loeschen">
+<h4>Berichte › Bericht löschen</h4>
+<dl>
+<dt>Quand</dt><dd>Un rapport doit disparaître pour de bon — le seul geste sans retour de l'écran Berichte.</dd>
+<dt>Avant</dt><dd>Vue <code>berichte</code> (chefin/master uniquement — le Teamleiter n'a pas cet écran, il lit ses rapports dans <code>koord</code> et ne les efface jamais).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bouton « 🗑 » → <code>frage({titel:"Bericht wirklich löschen?", text:b.titel, details:"Dieser Schritt ist unwiderruflich.", gefahr:true, okLabel:"Ja, löschen"})</code>.</li>
+<li>Sans <code>eingabe</code>, la réponse est un booléen — <code>if(!a)return;</code></li>
+<li><code>ko.berichtLoeschen(b.id)</code> ; toast « Bericht entfernt ».</li>
+<li>Trace : <code>bericht_geloescht</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le rapport disparaît sans laisser de trace visible ailleurs que le Verlauf — l'auteur ne reçoit aucune cloche de suppression.</dd>
+<dt>Et ensuite</dt><dd>Rien ne le ramène — contrairement à l'archivage, il n'y a pas de « Wiederherstellen » pour un rapport supprimé.</dd>
+<dt>Bords</dt><dd>Le double-clic est neutralisé par la boîte de confirmation elle-même (un second appel referait passer par la même question).</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/GfCockpit.jsx:505-527 ; src/modules/verlauf/aktionen.js:109 (bericht_geloescht)</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-organisation-zuruecknehmen">
+<h4>Koordination › Organisation d'une tâche — la retirer</h4>
+<dl>
+<dt>Quand</dt><dd>Une Abteilung a proposé une organisation pour une tâche déléguée et un poseur (Teamleiter, ou la GF elle-même) l'avait acceptée ; la situation change, il faut rouvrir la discussion.</dd>
+<dt>Avant</dt><dd><code>darfOrganisationZuruecknehmen(todo, wer)</code> : le demandeur d'origine (<code>zugewiesenVon</code>) OU « plus haut » — <code>KOORD_UEBER=["chefin","master"]</code>. Le porteur de la tâche ne peut jamais défaire l'acceptation d'un autre — doctrine Q34.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Koordination (vue <code>koord</code>) → tâche à Organisation acceptée → « Organisation zurücknehmen ».</li>
+<li>La garde <code>darfOrganisationZuruecknehmen</code> laisse passer la GF quel que soit le poseur d'origine (« plus haut »).</li>
+<li>Trace : <code>aufgabe_organisation_zurueckgezogen</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Abteilung porteuse voit son organisation retomber à « vorgeschlagen » ou disparaître — elle doit re-proposer.</dd>
+<dt>Et ensuite</dt><dd>Rouvre le cycle Organisation (<code>ORG_STATUS</code> vorgeschlagen→akzeptiert) pour cette tâche.</dd>
+<dt>Bords</dt><dd>Un rôle vide (session non identifiée) est toujours refusé, quel que soit le demandeur d'origine.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/logic.js:1016-1039 (KOORD_UEBER, darfOrganisationZuruecknehmen) ; src/modules/verlauf/aktionen.js:57</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-pruefung-aufheben">
+<h4>Koordination › Prüfung d'une tâche — l'annuler</h4>
+<dl>
+<dt>Quand</dt><dd>Une tâche a été validée <code>geprueft</code> par erreur, ou la GF veut la rouvrir après coup.</dd>
+<dt>Avant</dt><dd><code>darfPruefungAufheben(todo, wer)</code> : celui qui a posé l'Endabnahme (<code>geprueftVon</code>), OU « plus haut » (<code>chefin</code>/<code>master</code>), OU le Teamleiter — le profil dont c'est l'écran de Überwachung. Le porteur de la tâche, lui, ne peut jamais défaire la validation d'un autre.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Vue Überwachung ou Koordination → « Prüfung aufheben ».</li>
+<li><code>darfPruefungAufheben</code> laisse passer la GF systématiquement.</li>
+<li>Trace : <code>aufgabe_pruefung_aufgehoben</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La tâche redevient ouverte pour le porteur, avec l'historique intact.</dd>
+<dt>Et ensuite</dt><dd>Le porteur peut de nouveau la marquer <code>erledigt</code> ; le poseur (ou la GF) la re-prüft.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/koordination/logic.js:1041-1050,1147-1153 ; src/modules/verlauf/aktionen.js:58</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-aufgabe-pruefen">
+<h4>Alle Aufgaben › Aufgabe prüfen (abschließen ou renvoyer « unzureichend »)</h4>
+<dl>
+<dt>Quand</dt><dd>Le porteur d'une Aufgabe assignée l'a déclarée <code>erledigt</code> ; la GF (poseuse, ou « plus haut ») juge si c'est suffisant.</dd>
+<dt>Avant</dt><dd><code>darfAufgabePruefen(t, rolle)</code> : celui qui a donné la tâche (<code>aufgabePoseur</code>, via <code>gesetztVon</code> ou <code>zugewiesenVon</code>) OU « plus haut » (chefin/master). Le porteur ne signe jamais sa propre Endabnahme.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Vue Alle Aufgaben (todosall) → tâche <code>erledigt</code> → deux issues : <code>geprueft</code> (clôt, terminal, chip vert) ou <code>unzureichend</code> (renvoie au porteur, chip orange, avec ce qui manque).</li>
+<li>Trace : <code>aufgabe_status_geaendert</code> ou <code>aufgabe_unzureichend</code> (« Aufgabe zurückgegeben — nachzubessern »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Abteilung porteuse voit sa tâche passer « geprüft » (fermée) ou revenir « unzureichend » avec le complément demandé.</dd>
+<dt>Et ensuite</dt><dd>« unzureichend » compte comme OUVERTE (<code>istOffen</code>) — la boucle continue jusqu'à un geprüft.</dd>
+<dt>Bords</dt><dd>Une tâche confiée à une PERSONNE nommée sans Abteilung (<code>besitzerId</code> seul) reste jugeable par tous — la garde ne ferme jamais la porte au seul homme qu'elle devait servir.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/logic.js:1143-1153 ; src/modules/verlauf/aktionen.js:81,380</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-ziel-pruefen">
+<h4>Ziele › Ziel prüfen (jour/semaine)</h4>
+<dl>
+<dt>Quand</dt><dd>Un Ziel jour/semaine posé par le Teamleiter (poseur par défaut) a été signalé <code>erledigt</code> par l'Abteilung visée ; la GF veut trancher — atteint ou manqué.</dd>
+<dt>Avant</dt><dd><code>darfZielPruefen(z, rolle)</code> : le poseur (<code>zielPoseur</code>, repli <code>"teamleiter"</code>) ou « plus haut » — chefin/master. Le service visé ne juge jamais son propre objectif.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Vue Ziele → objectif signalé → « erreicht » ou « verfehlt » (<code>ZIEL_URTEIL</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Abteilung voit son objectif basculer, avec le taux d'atteinte recalculé (<code>zielFortschritt</code>) visible dans <b>Überwachung</b>.</dd>
+<dt>Et ensuite</dt><dd>Alimente le taux global de Überwachung et, indirectement, l'image que la GF se fait de chaque Abteilung.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/koordination/logic.js:341-403</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-ueberwachung">
+<h4>Überwachung › radar des escalades</h4>
+<dl>
+<dt>Quand</dt><dd>La GF veut voir, sans chercher, TOUT ce qui presse dans la maison — pas seulement son Digest personnel.</dd>
+<dt>Avant</dt><dd>Vue <code>ueberwachung</code>, lecture seule.</dd>
+<dt>Etapes</dt><dd><ol>
+<li><code>eskalationen({...})</code> (logic.js:971-1013) construit une liste triée par gravité (rot avant orange) : Schichten en Problem-Status, LN manquants par chantier, LN refusés deux fois, Bestätigungen ouvertes, Kraftstoff-Anfragen ouvertes, Tankbelege manquants, Mitarbeiter non planifiables, Aufgaben en retard.</li>
+<li>Chaque ligne nomme jusqu'à quatre objets concrets, puis « +N » (<code>eskalationsNamen</code>, ESK_NENN_MAX=4).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — lecture pure.</dd>
+<dt>Et ensuite</dt><dd>Chaque ligne pointe vers un écran (<code>ziel</code>) où la GF agit réellement.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/koordination/logic.js:952-1013</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-schuldfrage">
+<h4>Notation & Stellungnahme › Schuldfrage entscheiden</h4>
+<dl>
+<dt>Quand</dt><dd>Une Stellungnahme (incident sur un chantier) nomme un ou plusieurs Mitarbeiter comme « verursacher » ; personne n'est fautif tant que la question n'est pas tranchée à la main (décision 08.08.2026).</dd>
+<dt>Avant</dt><dd>Vue <code>notation</code> (chefin/master/teamleiter/einsatzleiter) ; la personne doit être nommée dans la Stellungnahme. « Verschuldet » exige un motif — « Ohne Begründung kann kein Verschulden festgestellt werden ». « Kein Verschulden » n'exige rien : on motive une sanction, jamais une innocence.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Notation & Stellungnahme → « ⚖ Schuldfrage entscheiden » sur une affaire ouverte.</li>
+<li>Choix : <code>offen</code> / <code>verschuldet</code> / <code>kein_verschulden</code> (<code>SCHULD_STATUS</code>).</li>
+<li><code>no.schuldEntscheiden({id, mitarbeiterId, entscheidung, begruendung, entschiedenVon:akteur})</code> vérifie que le Mitarbeiter est bien nommé, puis <code>schuldEntscheidungFehler</code>.</li>
+<li>Si « verschuldet » : un malus est posé une fois pour toutes (<code>verursacherEreignis</code>, delta réglé par le barème de l'entreprise, ≈ −5) — jamais en double, l'ancien malus de cette même décision est retiré avant de reposer le nouveau.</li>
+<li>Trace : <code>schuldfrage_entschieden</code>, ancien statut → nouveau, motif inclus.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La note interne du Mitarbeiter baisse (jamais visible du Mitarbeiter lui-même — Wortlaut §32 : « la note est interne ») ; côté Disposition, <code>maStellungnahmeHinweise</code> affiche le signalement partout où l'homme est planifié.</dd>
+<dt>Et ensuite</dt><dd>Nourrit la Note objective du salarié (composante « manuelle »), lue dans le Mitarbeiter-Dashboard du Zahlen-Cockpit.</dd>
+<dt>Bords</dt><dd>Une affaire close sans décision reste « offen » et sans malus, à dessein — pas de condamnation rétroactive.</dd>
+<dt>Sources</dt><dd>src/modules/notation/logic.js:309-371 ; src/modules/notation/repository.js:551-610 ; src/lib/roles.js:184 (notation dans einsatzleiter aussi)</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-note-korrektur">
+<h4>Notation & Stellungnahme › Note corriger (retirer un point manuellement)</h4>
+<dl>
+<dt>Quand</dt><dd>Un point de note doit être retiré à la main — erreur de saisie, décision revue.</dd>
+<dt>Avant</dt><dd><code>NOTATION_KORREKTUR_ROLLEN=["master","chefin","teamleiter","einsatzleiter"]</code> ; <code>darfNoteKorrigieren(drole)</code>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li><code>NotenPosten</code> liste les événements de notation d'un Mitarbeiter ; un bouton de suppression par ligne, visible seulement si <code>darfNoteKorrigieren</code>.</li>
+<li><code>no.bewertungLoeschen({bewertungId, grund, akteur, drole})</code> — motif requis.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La note recalculée du Mitarbeiter, jamais le motif de la correction.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/notation/logic.js:491-502 ; src/modules/notation/components/StellungnahmeBereich.jsx:379-383,570-576</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-vorschuss">
+<h4>Anträge › Vorschuss genehmigen / ablehnen</h4>
+<dl>
+<dt>Quand</dt><dd>Un Mitarbeiter a demandé une avance sur salaire (Vorschuss) ; le mot de Wilfrid (06.08) : « c'est la Geschäftsführerin ou le Teamleiter qui tranche ».</dd>
+<dt>Avant</dt><dd><code>kannBearbeiten(drole,typ)</code> — <code>chefin</code>/<code>master</code>/<code>teamleiter</code> peuvent traiter les DEUX types (Tausch et Vorschuss) ; les autres profils compétents par défaut (<code>zustaendigFuer("vorschuss")=["chefin","teamleiter"]</code>) n'incluent PAS <code>lohn</code>, qui ne fait que voir.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Anträge (<code>antr</code>) → onglet Vorschuss → décision « genehmigt » ou « abgelehnt » (<code>ANTRAG_STATUS</code>, avec les états intermédiaires pruefung/rueckfrage possibles avant).</li>
+<li>Si genehmigt : l'échéance de retenue au salaire se calcule automatiquement — <code>abzugFaelligkeit</code> : jusqu'au 15 inclus (heure de Berlin) → coupé le 15 de ce mois ; après → le 15 du mois suivant.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit sa demande passer « genehmigt » avec la date de coupe annoncée ; la Lohnbuchhaltung voit l'avance apparaître dans <b>Lohnabzüge</b>, prête à être « am 15. abgezogen ».</dd>
+<dt>Et ensuite</dt><dd>Le Vorschuss genehmigt attend le geste <code>vorschussAbziehen</code> de la Lohnbuchhaltung — sinon il reste « genehmigt », ouvert, pas terminé.</dd>
+<dt>Bords</dt><dd>La coupe peut être PARTIELLE (le mois ne porte pas tout) : le reste redevient dû au 15 du mois suivant (<code>naechsteFaelligkeit</code>), jamais perdu.</dd>
+<dt>Sources</dt><dd>src/modules/antraege/logic.js:20,84-166,210-235 ; src/lib/roles.js:145 (antr)</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-fuel-annehmen">
+<h4>Kraftstoff › Anfrage freigeben (« Annehmen »)</h4>
+<dl>
+<dt>Quand</dt><dd>Un Mitarbeiter a soumis une demande de carburant (Kraftstoff-Anfrage) — le cas concret que Wilfrid nomme dans l'ordre du 05.09. Depuis le 08.08, la GF entre elle-même dans le domaine <code>kraftstoff</code> (« elle ne pouvait pas répondre à une demande un jour où le Kraftstoff-Manager est absent »).</dd>
+<dt>Avant</dt><dd><code>darfSchreiben("kraftstoff", drole, schreibRechte)</code> — standard <code>["master","chefin","kraftstoff"]</code>, réglable au tableau des Schreibrechte. L'Anfrage doit être au statut <code>eingereicht</code> ; le mois de la Schicht ne doit pas être clos (<code>monatsTor</code>).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Kraftstoff (<code>fuel</code>) → carte de l'Anfrage → « ✓ Annehmen » (actif seulement après vérification du justificatif, <code>dateiGeprueft</code>).</li>
+<li><code>frage({titel:"Anfrage freigeben?", …})</code> — saisie du montant freigegeben et d'une notice de traitement, OBLIGATOIRE.</li>
+<li><code>lt.annehmen({anfrageId, betragFreigegeben, notiz, bearbeiter, rolle:drole, schreibRechte})</code> vérifie le droit, le mois, exige le montant (un montant absent n'est PAS zéro — refusé explicitement).</li>
+<li>Une transaction naît, un Tankbeleg « fehlt » est créé (Mahnungen à venir), une Aufrechnung défalque un solde négatif si le compte du Mitarbeiter le permet.</li>
+<li>Cloche au Mitarbeiter : <code>kraftstoff_anfrage_angenommen</code> — montant envoyé, et l'ÉCART au montant proposé EXPLICITEMENT motivé s'il y en a un (n°108 : « le refus partiel s'explique »).</li>
+<li>Trace : <code>anfrage_angenommen</code>, avec betragBeantragt/betragFreigegeben/auszahlung/aufrechnung/notiz.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit « Kraftstoff freigegeben: X € » et doit soumettre son Tankbeleg ; le Kraftstoff-Manager voit la demande passer « angenommen » dans son propre Leitstand.</dd>
+<dt>Et ensuite</dt><dd>Ouvre la chaîne des Tankbelege (rappels 3/7/14 jours si le justificatif n'arrive pas) puis, en fin de mois, le rapprochement Lohnabzüge si un écart doit être retenu.</dd>
+<dt>Bords</dt><dd>Session vivante avec le droit <code>kraftstoff</code> retiré entre-temps → refus immédiat (« Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen », S71 05.09) ; mois clos → <code>monatsTor</code> bloque même une Freigabe neuve.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:733-843,218-254 ; src/modules/kraftstoff/components/LeitstandAnfragen.jsx:108-138 ; src/lib/roles.js:777</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-fuel-ablehnen">
+<h4>Kraftstoff › Anfrage ablehnen</h4>
+<dl>
+<dt>Quand</dt><dd>La demande de carburant n'est pas fondée (pas de Schicht qui la justifie, doublon, montant aberrant).</dd>
+<dt>Avant</dt><dd>Même droit que pour l'acceptation (<code>darfSchreiben("kraftstoff",…)</code>) ; motif OBLIGATOIRE.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ✕ Ablehnen » → <code>frage({titel:"Anfrage ablehnen?", okLabel:"Ja, ablehnen"})</code> avec saisie du motif.</li>
+<li><code>lt.ablehnen({anfrageId, grund, bearbeiter, rolle:drole, schreibRechte})</code>.</li>
+<li>Cloche au Mitarbeiter avec le « Grund » ; trace <code>anfrage_abgelehnt</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit sa demande « abgelehnt » avec le motif complet.</dd>
+<dt>Et ensuite</dt><dd>La demande sort de la liste des Anfragen ouvertes ; aucun argent ne bouge.</dd>
+<dt>Bords</dt><dd>Mois clos → refusée par <code>monatsTor</code> comme l'acceptation.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1024-… ; src/modules/kraftstoff/components/LeitstandAnfragen.jsx:138-151</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-einsatzfreigabe-zurueck">
+<h4>Urlaub › Einsatz-Freigabe zurücknehmen</h4>
+<dl>
+<dt>Quand</dt><dd>Un congé approuvé avait été conditionné à une « Einsatzfreigabe » (l'influence sur le planning, vérifiée avant d'accorder) ; il faut la reprendre — un remplaçant se décommande, un chantier urgent surgit.</dd>
+<dt>Avant</dt><dd><code>EINSATZ_FREIGABE_ROLLEN=["einsatzleiter","master","chefin"]</code> — devenu <code>SCHREIB_BEREICHE.einsatz_freigabe</code>, réglable, avec <code>chefin</code> indécochable (<code>unentziehbar</code>, Q9).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Urlaub-Verwaltung (<code>urlaubverw</code>) ou Abwesenheiten → demande avec Freigabe accordée → « Einsatz-Freigabe zurücknehmen ».</li>
+<li>Trace : <code>einsatz_freigabe_zurueckgenommen</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit sa Freigabe retirée — le congé lui-même n'est pas nécessairement annulé, mais l'autorisation d'absence liée à la planification l'est.</dd>
+<dt>Et ensuite</dt><dd>Peut redonner une marge de manœuvre pour replanifier l'Einsatz autour de cette date.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/verwaltung/repository.js:158,186-201 ; src/lib/roles.js:741-753 (SCHREIB_BEREICHE.einsatz_freigabe)</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-nachtrag">
+<h4>Projekte › Nachtrag genehmigen / ablehnen</h4>
+<dl>
+<dt>Quand</dt><dd>Le Projektmanager (ou le Teamleiter) a soumis un Nachtrag (dépassement de Soll détecté) « à la Prüfung » puis « eingereicht » au client ; §9.3 : « nur die Geschäftsführung entscheidet über einen Nachtrag ».</dd>
+<dt>Avant</dt><dd><code>SCHREIB_BEREICHE.nachtrag_entscheiden</code> — standard EXACTEMENT <code>["master","chefin"]</code>, indécochable pour ces deux-là. Le Nachtrag doit être au statut <code>eingereicht</code> (<code>NACHTRAG_UEBERGANG</code> ne permet <code>genehmigt</code>/<code>abgelehnt</code> QUE depuis là) ; refuser un pas non prévu du circuit renvoie le message exact du chemin interdit.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Projekte (<code>projekte</code>) → onglet du chantier → Nachtrag « eingereicht » → boutons « genehmigt (Kunde) » / « abgelehnt (Kunde) » / « abgerechnet ».</li>
+<li><code>frage({titel:"Bist du sicher?", text:"nr · betreff — montant", details:wirkung + Grund de la décision, gefahr: status!=="genehmigt", okLabel})</code> — « genehmigt » fait entrer le montant dans l'Erlös du projet (§9.3), « abgelehnt » l'en exclut mais reste retravaillable, « abgerechnet » est TERMINAL.</li>
+<li><code>nachtragEinreichen({nachtrag, status, akteur, drole, notiz})</code> vérifie <code>nachtragUebergangFehler(von, nach, {istGf})</code>.</li>
+<li>Trace dynamique : <code>nachtrag_&lt;statut&gt;</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Projektmanager voit le Nachtrag passer « Genehmigt » ou « Abgelehnt » — le budget/rentabilité du projet se recalcule aussitôt (visible dans <b>Rentabilität je Baustelle</b>).</dd>
+<dt>Et ensuite</dt><dd>Un Nachtrag genehmigt entre dans <code>nachtragErloesCt</code>, donc dans le Gewinn du Zahlen-Cockpit ; un abgelehnt peut redevenir « pruefung » plus tard, un abgerechnet ferme la ligne pour toujours.</dd>
+<dt>Bords</dt><dd>Aucun autre profil ne peut faire passer un Nachtrag à « genehmigt »/« abgelehnt » — la porte le refuse avec le mot exact « nur die Geschäftsführung entscheidet über einen Nachtrag ».</dd>
+<dt>Sources</dt><dd>src/modules/projekte/nachtrag.js:126-159 ; src/modules/projekte/components/ProjekteBereich.jsx:41-42,143,340-383 ; src/lib/roles.js:714-716</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-durchfuehrung">
+<h4>Durchführung › corriger le constat d'une Schicht</h4>
+<dl>
+<dt>Quand</dt><dd>Une Schicht finie a été mal constatée (durchgeführt/nicht durchgeführt) ; c'est ce constat qui commande la paie (11.08 : « vue ET bearbeitet » pour la GF).</dd>
+<dt>Avant</dt><dd><code>SCHREIB_BEREICHE.durchfuehrung</code> = <code>["master","chefin","einsatzleiter","teamleiter","lohn"]</code>. Si le mois de la Schicht est clos, <code>korrekturKontext</code> exige une justification supplémentaire (rôle, motif, référence) — le doute (date illisible, magasin muet) ne bloque jamais.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Durchführung (<code>durchfuehrung</code>) → ligne de la Schicht → constat positif/négatif.</li>
+<li>Le constat s'applique immédiatement à <code>woche.js</code> (paie recalculée en direct, y compris en démo).</li>
+<li>Une cloche par constat (positive et négative ont chacune leur id déterministe, elles ne se remplacent jamais).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit sa Schicht basculer « durchgeführt »/« nicht durchgeführt » ; la note de fiabilité suit automatiquement (un constat négatif retiré retire aussi la pénalité posée — S-072).</dd>
+<dt>Et ensuite</dt><dd>Répercute sur le Zahlen-Cockpit (Lohn), sur la Fahrgemeinschaft si le Mitarbeiter était conducteur (un conducteur absent libère la porte « fahrerFehlt »), et sur la fiabilité (Notation).</dd>
+<dt>Bords</dt><dd>Mois clos → correction refusée sauf motif recevable via <code>korrekturKontext</code>.</dd>
+<dt>Sources</dt><dd>src/modules/durchfuehrung/repository.js:64-118,143-158 ; src/lib/roles.js:713</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-lohn-freigeben">
+<h4>Lohn (automatisch) › Lohn freigeben</h4>
+<dl>
+<dt>Quand</dt><dd>Fin de mois : chaque salaire, une fois les heures et suppléments vérifiés, doit être « libéré » pour partir en paie.</dd>
+<dt>Avant</dt><dd><code>SCHREIB_BEREICHE.lohn</code> = <code>["master","chefin","lohn"]</code>. Le mois ne doit pas déjà être verrouillé pour ce point (<code>monatZu</code>) ; le dossier du Mitarbeiter ne doit porter aucun <b>blocage Dokumente</b> (Nachweis manquant/expiré/non contrôlé — <code>dokumentSperre</code>) ; le salaire ne doit pas être déjà freigegeben.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Lohn (automatisch) (<code>lohnauto</code>) → ligne du Mitarbeiter → « 💶 Lohn freigeben ».</li>
+<li><code>frage({titel:"Lohn für X freigeben?", details:"Nach der Freigabe sind Stunden und Sätze dieses Monats für diesen Mitarbeiter gesperrt.", okLabel:"Lohn freigeben"})</code>.</li>
+<li><code>lohnRepository.freigeben({monat, mitarbeiterId, name, akteur, drole, schreibRechte, stammdaten})</code>.</li>
+<li>Trace : <code>lohn_freigegeben</code>.</li>
+<li>Cloche au Mitarbeiter : « Lohn freigegeben » (id déterministe par mois×personne — pas de doublon).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit la cloche « Lohn freigegeben » et voit ses heures/taux verrouillés pour le mois ; la Lohnbuchhaltung voit la ligne passer « freigegeben » dans son propre écran.</dd>
+<dt>Et ensuite</dt><dd>Débloque les exports (Lohn-Export) et alimente <b>Lohnabrechnungen</b>/<b>Lohn-Monat</b>.</dd>
+<dt>Bords</dt><dd>Dossier bloqué (document manquant/expiré) → refus explicite, la Freigabe ne laisse « aucune trace de Freigabe, aucune cloche, aucun euro parti » (§12) ; déjà freigegeben → « Der Lohn ist bereits freigegeben ».</dd>
+<dt>Sources</dt><dd>src/modules/lohn/repository.js:255-320 ; src/modules/lohn/components/LohnBereich.jsx:361-393 ; src/lib/roles.js:880</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-lohn-freigabe-zurueck">
+<h4>Lohn (automatisch) › Lohn-Freigabe zurücknehmen</h4>
+<dl>
+<dt>Quand</dt><dd>Une Freigabe posée doit être défaite — erreur détectée après coup.</dd>
+<dt>Avant</dt><dd>Même domaine <code>lohn</code> ; motif OBLIGATOIRE ; mois non clos (<code>monatZu</code>).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ↩ Freigabe zurücknehmen » → <code>frage({titel:"Lohn-Freigabe zurücknehmen", text:name, …})</code> avec motif.</li>
+<li><code>lohnRepository.freigabeZuruecknehmen({monat, mitarbeiterId, grund, akteur, drole, schreibRechte})</code>.</li>
+<li>Trace : <code>lohn_freigabe_zurueckgenommen</code>, avec qui avait freigegeben et quand.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit la cloche « Lohn-Freigabe zurückgenommen » avec le motif.</dd>
+<dt>Et ensuite</dt><dd>Rouvre les heures/taux de ce Mitarbeiter pour correction.</dd>
+<dt>Bords</dt><dd>Pas encore freigegeben → « Dieser Lohn ist nicht freigegeben ».</dd>
+<dt>Sources</dt><dd>src/modules/lohn/repository.js:321-345</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-lohn-export">
+<h4>Lohn-Monat › Export (CSV / DATEV / PDF / Excel)</h4>
+<dl>
+<dt>Quand</dt><dd>La paie du mois doit sortir de la maison vers le cabinet comptable.</dd>
+<dt>Avant</dt><dd><code>SCHREIB_BEREICHE.lohn_export</code> = <code>["master","chefin","lohn"]</code> — entré dans la matrice le 04.09 (décision C5) après avoir été un droit INEXPRIMABLE (aucun domaine, donc <code>darfSchreiben</code> rendait toujours faux, même pour le Master).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Lohn-Monat (<code>lohnmonat</code>) → quatre boutons d'export.</li>
+<li>Chaque export vérifie <code>darfLohn("lohn_export", drole, schreibRechte)</code> avant de générer le fichier.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien en interne — le fichier quitte l'app vers le poste de la GF.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Droit retiré → les quatre boutons refusent, avec le mot du domaine affiché.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:879-882 ; src/modules/lohn/components/LohnBereich.jsx:66,347</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-lohn-abzuege">
+<h4>Lohnabrechnungen › Lohnabzüge — inscrire une retenue</h4>
+<dl>
+<dt>Quand</dt><dd>Une retenue (Kraftstoff-Abzug, Vorschuss) doit être posée ou confirmée sur la fiche de paie d'un homme.</dd>
+<dt>Avant</dt><dd><code>SCHREIB_BEREICHE.lohn_abzuege</code> = <code>["master","chefin","lohn"]</code> — même histoire que l'export : entré dans la matrice le 04.09, EXACTEMENT les profils qui écrivaient déjà.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Lohnabrechnungen (<code>lohn</code>) → onglet Abzüge → <code>darfLohn("lohn_abzuege", drole, schreibRechte)</code> gouverne l'accès en écriture.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit la retenue apparaître sur son décompte.</dd>
+<dt>Et ensuite</dt><dd>Alimente le net versé, recalculé dans le Zahlen-Cockpit.</dd>
+<dt>Bords</dt><dd>Droit retiré → le champ affiche le motif du refus à la place du contrôle (<code>rechtEntzogenText</code>).</dd>
+<dt>Sources</dt><dd>src/modules/lohn/components/LohnabzuegeTab.jsx:33,198-212 ; src/lib/roles.js:881</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-monat-schliessen">
+<h4>Monat & Statistik › Monat endgültig schließen</h4>
+<dl>
+<dt>Quand</dt><dd>Fin de mois : la GF fige la photo de la paie, une fois les Freigaben posées.</dd>
+<dt>Avant</dt><dd><code>SCHREIB_BEREICHE.abschluss</code> = <code>["master","chefin","lohn"]</code>, ROLE OBLIGATOIRE depuis Q26/Q29 (un appelant anonyme ne ferme plus rien). Aucun mois futur ne se ferme (<code>zukunftFehler</code>) ; un mois déjà fermé refuse une seconde fermeture.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Monat & Statistik (<code>monat</code>), mode « Monat » → composant <code>MonatsAbschluss</code> → « Monat X endgültig schließen? ».</li>
+<li>Deux boutons : fermeture normale, ou « erzwungen » — fermer MALGRÉ des points ouverts (permis, mais toujours écrit).</li>
+<li><code>abschlussRepository.schliessen({monat, schnappschuss, akteur, erzwungen, notiz, rolle, schreibRechte})</code> — la photo héritée (<code>schnappschuss</code>) n'est écrasée QUE si l'appelant en apporte une nouvelle : « on n'écrase que si l'on apporte ».</li>
+<li>Trace : <code>lohn_monat_geschlossen</code>, avec l'historique interne du mois (<code>verlauf</code>) qui garde CHAQUE fermeture/ouverture passée.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Toutes les Abteilungen dont l'écriture est datée sur ce mois (Kraftstoff, Durchführung, Material, Notation, Unterkunft, Fuhrpark…) voient leurs portes se fermer via <code>monatsTor</code>.</dd>
+<dt>Et ensuite</dt><dd>Verrouille en cascade toutes les corrections datées sur ce mois, dans une dizaine de modules — Kraftstoff, Durchführung, Material, LN, Notation, Unterkunft, Fahrgemeinschaft, Fuhrpark, Statistik, Verwaltung.</dd>
+<dt>Bords</dt><dd>Rôle manquant → refus systématique ; mois futur → refus ; déjà fermé → « Monat ist bereits geschlossen ».</dd>
+<dt>Sources</dt><dd>src/modules/abschluss/repository.js:30-158 ; src/modules/abschluss/components/MonatsAbschluss.jsx:116-137 ; src/lib/roles.js:718</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-monat-oeffnen">
+<h4>Monat & Statistik › Monat wieder öffnen</h4>
+<dl>
+<dt>Quand</dt><dd>Un mois clos doit être corrigé — une erreur découverte après la clôture.</dd>
+<dt>Avant</dt><dd>Même domaine <code>abschluss</code> ; le mois doit être <code>geschlossen</code> ; un motif est OBLIGATOIRE (« Grund ist Pflicht »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« Monat wieder öffnen » → <code>frage({titel:"Monat wieder öffnen", …})</code> avec motif.</li>
+<li>AVANT d'écrire : un point de restauration est posé (<code>monatOeffnenSicherung</code>, lib/backup.js) — filet automatique, comme la remise à zéro ou le Werksreset. Un échec du filet ne bloque PAS la réouverture, mais s'écrit (« sicherungVom: null » + le motif de l'échec).</li>
+<li><code>abschlussRepository.oeffnen({monat, grund, akteur, rolle, schreibRechte})</code>.</li>
+<li>La PHOTO reste (elle prouve l'écart) ; les champs de fermeture (<code>geschlossenVon</code>, <code>geschlossenAm</code>, <code>erzwungen</code>) sont remis à zéro — un mois ouvert n'a pas de fermeur, mais l'historique (<code>verlauf</code>) garde qui avait fermé, et si c'était en force.</li>
+<li>Trace : <code>lohn_monat_wieder_geoeffnet</code>, avec la date du point de restauration ou son échec nommé.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Toutes les Abteilungen retrouvent leur porte de correction ouverte sur ce mois (<code>monatsTor</code> laisse passer).</dd>
+<dt>Et ensuite</dt><dd>La GF (ou la Lohnbuchhaltung) corrige, puis referme le mois — la fermeture SUIVANTE part de l'ancien enregistrement, elle n'écrase que ce qu'elle apporte réellement (correctif du 08.08, tenu depuis).</dd>
+<dt>Bords</dt><dd>Mois pas fermé → « Monat ist nicht geschlossen » ; motif vide → « Grund ist Pflicht ».</dd>
+<dt>Sources</dt><dd>src/modules/abschluss/repository.js:160-239 ; src/modules/abschluss/components/MonatsAbschluss.jsx:165-176</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-schreibrechte">
+<h4>Stammdaten › Schreibrechte — régler la matrice des droits</h4>
+<dl>
+<dt>Quand</dt><dd>La GF (ou le Teamleiter, ou l'Administrator) veut déplacer un droit d'écriture — retirer/ajouter un profil sur un des vingt-et-un domaines (plan, material, fuhrpark, bestaetigung, durchfuehrung, nachtrag, nachtrag_entscheiden, abschluss, ln, einsatz_freigabe, buero, kraftstoff, unterkunft, fahrgemeinschaft, dateien, anschlaege, kosten, entscheidung, lohn, lohn_abzuege, lohn_export).</dd>
+<dt>Avant</dt><dd><code>DARF_RECHTE_AENDERN=["master","chefin","teamleiter"]</code>. L'écran <b>SCHREIBRECHTE</b> n'apparaît que si <code>darfRegelnAendern</code>. L'Administrator n'est JAMAIS retirable d'un domaine où il est standard (<code>unentziehbar</code>, Q9) — même la GF elle-même est protégée là où elle est standard.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Stammdaten (<code>stamm</code>) → section SCHREIBRECHTE → case à cocher par profil × domaine.</li>
+<li><code>rechteSetzen(bereich, liste)</code> appelle <code>schreibRechteFehler(bereich, liste)</code> AVANT d'écrire — liste vide, rôle inconnu, ou retrait d'un profil <code>unentziehbar</code> sont refusés et DITS, jamais silencieusement retombés sur le standard.</li>
+<li><code>setStammdaten({...sd, schreibrechte:{...schreibrechte, [bereich]:liste}})</code>.</li>
+<li>Trace : <code>schreibrechte_geaendert</code>, avant/après.</li>
+<li>Deux vagues de cloches : <code>master</code> ET <code>chefin</code> reçoivent toujours « Schreibrecht geändert » ; en plus, CHAQUE profil directement TOUCHÉ (ajouté ou retiré, hors master/chefin) reçoit « Schreibrecht erhalten »/« Schreibrecht entzogen », priorité <code>kritisch</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le profil qui vient de perdre un droit garde sa session ouverte et son menu intact — il ne découvre le retrait qu'au geste refusé, SAUF que depuis S31 il reçoit désormais une cloche explicite avant même d'essayer.</dd>
+<dt>Et ensuite</dt><dd>Chaque porte du domaine concerné (ex. <code>kraftstoff.annehmen</code>) rejuge <code>darfSchreiben</code> à la prochaine tentative, y compris sur une session déjà ouverte (S71).</dd>
+<dt>Bords</dt><dd>Décocher le dernier profil d'un domaine → refusé (« Mindestens eine Rolle wählen »). Retirer un profil <code>unentziehbar</code> → refusé et NOMMÉ (« Diese Profile behalten ihr Schreibrecht: … »).</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:680-945 (SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, unentziehbar, schreibRechteFehler) ; src/legacy/App.jsx:11092-11223</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-material-admin">
+<h4>Material-QR › Administrator-Werkzeuge (Storno, Suppression, Audit)</h4>
+<dl>
+<dt>Quand</dt><dd>Une sortie de matériel doit être annulée (Storno), une ligne de journal supprimée, ou l'historique administratif consulté (Audit).</dd>
+<dt>Avant</dt><dd><code>istAdmin(drole)</code> — vrai pour <code>master</code> ET <code>chefin</code> depuis la correction du 21.08 (n°304) : la fiche du profil promettait « voller Zugriff (wie Master) », huit sites du code le tenaient déjà par <code>drole==="master"||drole==="chefin"</code>, deux le trahissaient encore par <code>drole==="master"</code> seul.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Material-QR (<code>matverfolgung</code>), onglet « 🕓 Journal » → panneau « Administrator-Werkzeuge » (visible si <code>istAdmin(drole)</code>) → « ↩ Storno » sur une ligne, ou « 🗑 » pour l'effacer.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Material-Manager voit la ligne annulée/supprimée dans son propre journal.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:452-498 (istAdmin, n°304) ; src/legacy/App.jsx:10661,10968,11334</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-bestaetigung-stellvertretend">
+<h4>Bestätigungen › répondre stellvertretend (à la place du Mitarbeiter)</h4>
+<dl>
+<dt>Quand</dt><dd>Un Mitarbeiter n'a pas confirmé sa Schicht et ne peut plus le faire lui-même (Schicht déjà terminée — §3.4), ou un retour WhatsApp doit être saisi pour lui.</dd>
+<dt>Avant</dt><dd><code>SCHREIB_BEREICHE.bestaetigung</code> = <code>["master","chefin","einsatzleiter"]</code>. Motif et source requis (chemin « stellvertretend »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Bestätigungen (<code>unbest</code>) → carte du Mitarbeiter → réponse tri-état à sa place.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit sa Schicht confirmée/refusée en son nom, avec la mention « stellvertretend ».</dd>
+<dt>Et ensuite</dt><dd>Alimente la Note (ponctualité) et le badge du Digest « Schicht(en) nicht bestätigt ».</dd>
+<dt>Bords</dt><dd>Après la fin de la Schicht, le Mitarbeiter lui-même ne peut plus répondre — seule cette porte reste ouverte.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:708 ; src/legacy/App.jsx:1822-1839</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-ma-ansicht">
+<h4>Mitarbeiter-Ansicht › regarder par les yeux d'un salarié</h4>
+<dl>
+<dt>Quand</dt><dd>La GF veut voir exactement ce qu'un Mitarbeiter voit — vérifier son plan, ses bulletins, son chat — sans agir à sa place.</dd>
+<dt>Avant</dt><dd><code>istAdmin(drole)</code> — le groupe « Mitarbeiter-Ansicht » n'apparaît dans la barre latérale que pour master/chefin, et seulement s'il existe des Mitarbeiter en Stammdaten.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Sidebar → « Mitarbeiter-Ansicht » → nom du salarié → <code>onViewAsMa(name)</code> → <code>setViewAsMa(name)</code>.</li>
+<li>L'écran <b>MA</b> se monte avec <code>viewAs=true</code> : bandeau <code>OfflineLeiste nurLesen</code>, mot d'écran <code>MA_ANSICHT_SPERRWORT</code> = « Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert. »</li>
+<li><code>maAnsichtSchreibrecht(true)</code> → <code>{darfSchreiben:false}</code> : ~60 contrôles armés (Bestätigung, Ist-Zeiten, GPS, Anträge dont Vorschuss et Kraftstoff, chat, photo, adresse, téléphone, langue, disponibilités, contact d'urgence) sont MASQUÉS ou INERTES.</li>
+<li><code>maAnsichtLesequittung(true)</code> → <code>{quittiert:false}</code> : ouvrir la vue n'écrit AUCUN accusé de lecture au nom du salarié — des yeux étrangers ne peuvent pas signer « il l'a lu ».</li>
+<li>Sortie : <code>maAnsichtAustritt(true)</code> → « Zurück zur Disposition » (pas une déconnexion — la session Dispo reste intacte).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter ne voit RIEN — aucune notification qu'on l'a regardé ; ses messages non lus restent non lus tant qu'il ne les ouvre pas lui-même.</dd>
+<dt>Et ensuite</dt><dd>Une seule procuration NOMMÉE reste active malgré la vue empruntée : l'Einsatzplanner confirme depuis SON propre écran, sous son nom — ce n'est pas cette vue-là.</dd>
+<dt>Bords</dt><dd>Toute tentative d'écrire au nom du salarié depuis cette vue est neutralisée avec un mot qui dit pourquoi ; la lecture, elle, fonctionne intégralement (Stunden, Plan, Chat en lecture, bulletins, téléchargements).</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:346-451 (maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT) ; src/legacy/App.jsx:1813-1821,2495-2496,1559-1560</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-kosten-zuordnung">
+<h4>Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition</h4>
+<dl>
+<dt>Quand</dt><dd>Une charge remontée (Lohn, Kraftstoff, Material, Kosten-Position libre) doit être rattachée à un chantier pour que la Rentabilität soit juste.</dd>
+<dt>Avant</dt><dd><code>SCHREIB_BEREICHE.kosten</code> = <code>["master","chefin","statistiker"]</code> — la GF a le même pouvoir d'écriture que le Statistiker sur ces écrans, bien qu'ils vivent dans son menu STATISTIK au même titre que celui du Statistiker.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Kosten-Zuordnung (<code>statzuord</code>) → chaque poste porte un <code>ZUORDNUNG_STATUS</code> (vorschlag/bestaetigt/manuell/abgelehnt) ; la GF confirme ou corrige.</li>
+<li>Écran Kostenmodell (<code>statkosten</code>) → « Kostenmodell ändern? » ou « Auf Standard zurücksetzen? », derrière <code>darfSchreiben("kosten", drole, schreibRechte)</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Statistiker voit la même liste, avec les mêmes décisions déjà prises.</dd>
+<dt>Et ensuite</dt><dd>Reconstitue <b>Rentabilität je Baustelle</b> et <b>Defizit-Analyse</b>, et in fine le Gewinn du Zahlen-Cockpit.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/statistik/logic.js:139-231 ; src/modules/statistik/components/KostenInventar.jsx:59-90,169-174 ; src/lib/roles.js:847</dd>
+</dl>
+</article>
+
+<article class="fn" id="chefin-rentab-defizit">
+<h4>Rentabilität je Baustelle / Defizit-Analyse — lecture</h4>
+<dl>
+<dt>Quand</dt><dd>La GF veut savoir quels chantiers gagnent, lesquels perdent, et pourquoi — avant une décision (renégocier, arrêter, réclamer un Nachtrag).</dd>
+<dt>Avant</dt><dd>Lecture seule ; vues <code>rentab</code>/<code>defizit</code> déjà dans DISPO_ALLOW.chefin.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Rentabilität je Baustelle → chaque chantier porte <code>erloesCt</code>, <code>kostenCt</code>, marge, et le drapeau <code>defizit</code> (recette existante ET gewinn négatif — pas simplement « pas encore de recette »).</li>
+<li>Un chantier « defizitaer » ouvre <code>defizitAnalyse(row, alle)</code> : la part de chaque poste de coût et son écart à la médiane du même client.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — lecture pure ; le Statistiker travaille sur les mêmes chiffres.</dd>
+<dt>Et ensuite</dt><dd>Motive souvent la décision « Nachtrag » (Projekte) ou une correction de Kosten-Zuordnung.</dd>
+<dt>Bords</dt><dd>Un chantier sans AUCUNE recette saisie n'est ni « + » ni « − » : il « attend sa facture » et se compte à part (n°46 — corrigé DEUX FOIS, dans <code>statistik/logic.js</code> ET dans ce même Zahlen-Cockpit qui recomptait sa propre règle).</dd>
+<dt>Sources</dt><dd>src/modules/statistik/logic.js:930-1000,1127-1190 ; src/modules/koordination/components/GfCockpit.jsx:151-169 (double calcul historique, n°46)</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Diagnose (Cockpit System-Health) — exclu explicitement.</b> Absent de <code>DISPO_ALLOW.chefin</code> alors que la GF a « voller Zugriff (wie Master) » partout ailleurs : le Wortlaut le dit noir sur blanc — « Accessible uniquement à l'Administrator » — et le montage de l'écran garde son propre <code>drole==="master"</code>, qui NE pose PAS la même question que <code>istAdmin</code>. Aucune tuile, aucun menu, aucun raccourci ne l'atteint. Src : src/lib/roles.js:141-145,482-491.</li>
+<li><b>Une organisation/Prüfung qu'elle n'a pas posée reste protégée du bon côté.</b> Elle peut TOUJOURS reprendre une Organisation ou une Endabnahme (« plus haut », KOORD_UEBER) — mais aucun PORTEUR de tâche ne peut jamais défaire ce qu'elle a décidé : la règle est à sens unique, gravée dans <code>darfOrganisationZuruecknehmen</code>/<code>darfPruefungAufheben</code>.</li>
+<li><b>Elle ne peut pas retirer l'Administrator d'un domaine où il est le standard.</b> <code>unentziehbar(bereich)</code> — même en tant que « chef d'équipe habilité à changer les Schreibrechte », elle ne peut pas verrouiller la maison en excluant master : « protéger n'est pas élargir ».</li>
+<li><b>« Kein Verschulden » n'exige rien, mais « verschuldet » exige toujours un motif écrit</b> — la GF ne peut jamais poser un malus sans le justifier ; le refus est exact : « Ohne Begründung kann kein Verschulden festgestellt werden ».</li>
+<li><b>Elle ne peut pas fermer un mois futur.</b> <code>zukunftFehler</code> refuse tout mois postérieur au mois courant, même pour master/chefin/lohn.</li>
+<li><b>Elle ne peut pas rouvrir un mois sans motif.</b> « Grund ist Pflicht » — aucune exception, même pour elle.</li>
+<li><b>Le Kraftstoff-Manager, l'Einsatzleitung, le Fuhrpark, la Verwaltung… gardent leurs métiers propres.</b> Le Wortlaut du 08.08 le dit explicitement au moment d'ouvrir <code>kraftstoff</code>/<code>unterkunft</code>/<code>fahrgemeinschaft</code> à la GF : « les anciens détenteurs restent » — elle PEUT écrire dans leurs domaines, mais ne les remplace pas au jour le jour.</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<table>
+<tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Toutes les Abteilungen (Einsatzleitung, Kraftstoff, Fuhrpark, Verwaltung, Lohn, Material, LN, Statistiker…)</td><td>Un rapport (Bericht) — Tag ou Woche, texte et/ou Kennzahlen</td><td>Une cloche « Neuer Bericht einer Abteilung », une tâche assignée (Aufgabe zuweisen), une décision qui la concerne (Schreibrechte modifiés)</td><td><code>bericht_gemeldet</code> (cloche <code>dispo:chefin</code>) ; <code>koordination.todoSpeichern</code> ; <code>recht_geaendert</code></td></tr>
+<tr><td>Teamleiter</td><td>Partage la coordination : Organisation, Aufgaben, Ziele — les deux profils sont « plus haut » (KOORD_UEBER pour chefin seule ; teamleiter co-décide via son propre écran koord)</td><td>Escalades d'Aufgaben en retard (24 h), rapports d'Abteilungen relayés</td><td>Vue <code>koord</code>/<code>todosall</code> partagée, cloches d'escalade</td></tr>
+<tr><td>Mitarbeiter (via Mitarbeiter-Ansicht)</td><td>Rien — elle regarde, elle n'écrit jamais en son nom (maAnsichtSchreibrecht)</td><td>Rien de spécifique — elle voit ce que le salarié voit, sans quittance de lecture</td><td>viewAsMa (session Dispo, pas une session MA)</td></tr>
+<tr><td>Kraftstoff-Manager</td><td>Décide les Anfragen à sa place quand il est absent (annehmen/ablehnen)</td><td>Ses rapports, son Leitstand partagé, l'état de ses Anfragen</td><td>Vue <code>fuel</code> partagée, domaine <code>kraftstoff</code> de la matrice</td></tr>
+<tr><td>Lohnbuchhaltung</td><td>Freigabe/reprise de salaire, clôture/réouverture du mois, retenues, exports</td><td>Les blocages Dokumente qui empêchent une Freigabe, l'état des Vorschuss à couper</td><td>Domaines <code>lohn</code>, <code>lohn_abzuege</code>, <code>lohn_export</code>, <code>abschluss</code> ; cloches « Lohn freigegeben »</td></tr>
+<tr><td>Projektmanager</td><td>Décide chaque Nachtrag (genehmigt/abgelehnt) — droit qu'elle seule (avec master) détient</td><td>Les Nachträge soumis « eingereicht », les Forecast Budget/Ist par projet</td><td>Vue <code>projekte</code> partagée, domaine <code>nachtrag_entscheiden</code></td></tr>
+<tr><td>Einsatzleitung</td><td>Répond stellvertretend aux Bestätigungen, retire une Einsatz-Freigabe, corrige la Durchführung</td><td>Le radar Überwachung, les Bestätigungen ouvertes, les Schichten en Problem-Status</td><td>Domaines <code>bestaetigung</code>, <code>einsatz_freigabe</code>, <code>durchfuehrung</code> ; vue <code>unbest</code> partagée</td></tr>
+<tr><td>Statistiker</td><td>Corrige Kosten-Zuordnung et Kostenmodell au même titre que lui</td><td>Rentabilität, Defizit-Analyse, propositions de Zuordnung</td><td>Domaine <code>kosten</code> ; vues <code>rentab</code>/<code>statzuord</code>/<code>statkosten</code>/<code>defizit</code> partagées</td></tr>
+<tr><td>Administrator (master)</td><td>Rien de hiérarchique — deux profils « plus haut » qui se recoupent presque partout (istAdmin)</td><td>Rien non plus — sauf Diagnose, réservé au seul Administrator</td><td>—</td></tr>
+</table>
+</section>

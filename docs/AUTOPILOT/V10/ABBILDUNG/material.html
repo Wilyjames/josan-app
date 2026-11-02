@@ -1,0 +1,719 @@
+<section class="profil" id="p-material">
+<h2>📦 Materialwirtschaft — le Lager</h2>
+<p class="lead">Dans <code>src/lib/roles.js</code>, le profil <code>material</code> (label <code>DROLE_LABEL.material="Materialwirtschaft"</code>, icône <code>📦</code>, roles.js:19,38) tient l'inventaire de chantier : ATWS, Absperrung, Signalmittel, Werkzeug, Verbrauch, plus le second Lager « Büro &amp; Firmen-Inventar ». Son menu (<code>DISPO_ALLOW.material</code>, roles.js:260, sur-ensemble de <code>STATS_BASE</code>=["plan","quartal","bilanz","monat","postfach","datencenter"], roles.js:135) rend exactement onze écrans, groupés par <code>NAVG</code> (App.jsx:1700) : STEUERUNG → <b>Monat &amp; Statistik</b> ; PLANUNG → <b>Wochenplan</b>, <b>Wochen-Übersicht</b>, <b>Wochenbilanz</b>, <b>Baustellen-Postfach</b>, <b>Datencenter</b>, <b>Material</b>, <b>Material-QR</b> ; KOMMUNIKATION → <b>Mitteilungen</b> ; MEINE AUFGABEN → <b>Meine Aufgaben</b> ; TEAM → <b>Mein Konto</b>, <b>Showroom</b>. Son écran d'accueil (<code>DROLE_START.material="material"</code>, roles.js:327 — commentaire : « Material je Woche ») est la vue <b>Material</b> elle-même : dès la connexion, l'app ouvre son Lager, pas le Wochenplan général. Il n'a <b>pas</b> « verlauf » (Protokoll — « qui a fait quoi ») dans son <code>allow</code> : master, chefin, teamleiter seuls le voient (roles.js:1740 dans App.jsx, groupe PROTOKOLL filtré par <code>allow</code>). Langue : les six langues de la maison (<code>tt()</code>, i18n.js) ; appareil : poste de travail au dépôt le plus souvent, mais l'écran est responsive (repli carte sous 620 px, <code>MaterialVerfolgung.jsx:724-727</code>).</p>
+
+<h3>Une journée ordinaire</h3>
+<p>08 h 02 — le Material-Manager ouvre l'app ; elle atterrit directement sur <b>Material</b> (<code>DROLE_START.material</code>), sous-onglet <b>Bestand &amp; Radar</b> par habitude (App.jsx:8960). Le bandeau « Materialprüfung vor Einsatz erforderlich » (App.jsx:8975) liste deux chantiers dont le plan demande plus que le disponible. 08 h 15 — une cloche « Material geplant » (<code>materialGeplantNotif</code>, ereignisse.js:541) est arrivée cette nuit : l'Einsatzleitung a nommé « ATWS Zollner » sur « BÜ Wiesloch » dans l'Einsatztabelle ; elle ouvre « Material » (<code>ziel:{view:"material"}</code>). 08 h 30 — bascule sur <b>QR-Verfolgung</b> : l'onglet <b>Vorschläge</b> (badge « 3 ») propose une sortie prévue par le plan et deux relances de retour. Elle scanne le premier article, remplit <b>Ausgeben</b> (Baustelle, Empfänger, Zustand), et le bouton « ✓ Ausgabe verbindlich buchen » écrit la Bewegung. 09 h 05 — sur le chantier, Daniel Hebinger scanne le même QR sur son téléphone (le lien <code>?mat=&lt;id&gt;</code> ouvre l'app native) et voit « ➡ Mitnehmen » déjà rempli avec sa Baustelle. 11 h 40 — une remise déposée la veille (<code>uebergabeArt:"depot"</code>) n'a toujours pas de réponse : le radar la classe « in Prüfung » ; le Material-Manager relit la photo du dépôt et attend. 14 h 10 — un retour arrive avec photo dans l'onglet <b>Prüfung</b> ; elle vérifie le zustand, clique « ✓ Freigeben » : le stock remonte, la cloche part au salarié. 15 h 30 — un homme déclare sur le chantier qu'un Leitkegel est tombé du camion et introuvable : elle ouvre le Journal, clique « ✖ Verlust », motif obligatoire, le stock est abaissé et l'écriture reste marquée. 16 h 20 — le Rückgabe-Radar signale une position « überfällig » depuis 8 jours (chantier toujours actif) ; elle ouvre une conversation WhatsApp directement depuis la carte (<code>ContactActions</code>).</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="material-woche-position-editer">
+<h4>Material › Woche (bearbeiten) — éditer une position matérielle</h4>
+<dl>
+<dt>Quand</dt><dd>L'Einsatzleitung a créé un chantier dans le Wochenplan et le Material-Manager doit dire précisément quel matériel y va, en quelle quantité, quel jour.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>material</code> (<code>MATERIAL_SCHREIBT</code>=["master","chefin","teamleiter","einsatzleiter","material"], roles.js:554) — lu par <code>kannMaterial=darfSchreiben("material",drole,schreibRechte)</code> (App.jsx:3560). Le champ est <code>readOnly</code>/<code>disabled</code> sans ce droit, dans les DEUX écrans où il vit : la colonne Material de l'Einsatztabelle générale (App.jsx:5672-5684, gate <code>kannMaterial</code>) et le sous-onglet « Woche (bearbeiten) » de la vue Material dédiée (App.jsx:8988-9006). Ce sont la MÊME donnée (<code>week.blocks[bi].mat[mi]</code>) éditée depuis deux endroits.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran « Material › Woche (bearbeiten) » → tableau par Baustelle, une ligne = un article : Tag·Datum, Material (datalist des Stammdaten), Menge, Status (repli « Automatisch » sur <code>materialPlanStatus</code>, logic.js:1425), Standort.</li>
+<li>Édition directe (pas de <code>frage()</code> pour l'ajout/modification — champ contrôlé) ; <code>mut()</code> écrit dans <code>week.blocks[bi].mat[mi]</code> et sauvegarde immédiatement (App.jsx, hint : « Änderungen werden sofort gespeichert »).</li>
+<li>Suppression d'une ligne (« × ») → <code>frage({titel:"Position löschen?", gefahr:true})</code> nommant l'article et la quantité (App.jsx:9001-9006).</li>
+<li>Aucune porte <code>repository.js</code> n'est appelée ici : c'est un champ du plan (sidecar des semaines), pas le sidecar <code>state:material</code> — donc <b>aucune trace</b> dans le Verlauf universel ni dans l'audit du module pour ce geste précis.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez l'Einsatzleitung : la même ligne, dans son propre écran Wochenplan (elle peut aussi la modifier — <code>DISPO_PLAN_SCHREIBT</code> inclut <code>einsatzleiter</code>). Chez le Mitarbeiter : rien directement — cette ligne n'alimente son app que via <code>geplanteAusgabe</code> (préremplissage du formulaire QR).</dd>
+<dt>Et ensuite</dt><dd>Nommer un article pour la première fois sur ce jour déclenche <code>meldeMaterial(bi,d)</code> (App.jsx:4425-4430, dédupliqué par clé <code>semaine:bloc:jour</code>) → <code>materialGeplantNotif(baustelle,{wi,tag,bi})</code>, cloche « Material geplant » à <code>dispo:material</code>, priorité « wichtig », <code>ziel:{view:"material"}</code>. C'est le déclencheur qui réveille le Material-Manager le matin.</dd>
+<dt>Bords</dt><dd>Hors ligne : le plan passe par la file générique de <code>storage.js</code>, comme toute écriture de semaine. Mois clos : aucune vérification ici (ce n'est pas une écriture d'argent). Sans droit <code>material</code> : champs verrouillés, aucun message de refus explicite affiché (juste <code>readOnly</code>) — contraste avec les portes du sidecar <code>state:material</code>, qui nomment toujours leur refus.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:554 (MATERIAL_SCHREIBT) ; src/legacy/App.jsx:3560,4425-4430,5672-5684,8978-9014 ; src/modules/material/logic.js:1425 (materialPlanStatus).</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-bedarf-historie">
+<h4>Material › Woche — « Bedarf aus der Historie » (prévision proposée)</h4>
+<dl>
+<dt>Quand</dt><dd>Un chantier vient d'être créé et le Material-Manager ne sait pas encore quoi y prévoir.</dd>
+<dt>Avant</dt><dd>Même droit <code>kannMaterial</code>. Aucun état requis particulier — la fonction est PURE (aucune écriture).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bouton « 📋 Bedarf aus der Historie » sous chaque bloc de la section « Woche (bearbeiten) » (App.jsx:9012-9013).</li>
+<li><code>bedarfVorschlag(b,titel)</code> (App.jsx:8891) parcourt toutes les AUTRES semaines à la recherche de blocs portant le même titre de chantier, calcule équipe et durée (<code>teamUndTage</code>) et propose une liste — jamais imposée.</li>
+<li>Chaque ligne affiche sa provenance (<code>quelle</code>) ; « + übernehmen » ajoute UNE ligne, « alle übernehmen » ajoute tout ce qui n'est pas déjà dans la liste.</li>
+<li>Aucune écriture au sidecar matériel — seulement une insertion dans <code>week.blocks[bi].mat</code>, comme l'édition manuelle.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de spécifique — les lignes ajoutées apparaissent comme n'importe quelle position planifiée, chez l'Einsatzleitung comme partout.</dd>
+<dt>Et ensuite</dt><dd>Chaque ligne ajoutée déclenche le même <code>meldeMaterial</code> que l'édition manuelle si c'est un nom neuf pour ce jour.</dd>
+<dt>Bords</dt><dd>Chantier jamais planifié avec du matériel avant : « Diese Baustelle wurde noch nie mit Material geplant — es gibt nichts, woraus sich etwas ableiten ließe. » Tout déjà repris : « Alles Vorgeschlagene steht schon in der Liste. »</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:8884-8913,9012-9037 ; c'est une brique du concept §6.1 (bedarfPrognose, src/modules/material/bestandslage.js:83) mais l'écran réel du Wochenplan utilise sa propre variante inline, pas cette fonction pure — <b>lacune</b> : la maison a écrit une fonction plus riche (règles par personne/fonction) que celle réellement câblée à l'écran.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-message-equipe-jour">
+<h4>Material › Woche — message au jour à l'équipe (MatTeamMsg)</h4>
+<dl>
+<dt>Quand</dt><dd>Une consigne matérielle concerne le jour précis d'un chantier (« apportez les gants renforcés demain »).</dd>
+<dt>Avant</dt><dd>Pas de porte de droit distincte ; visible dès qu'un bloc a des Einsätze qui « zählen » (<code>weekEinsaetze(week).filter(x=&gt;x.block===bi&amp;&amp;x.wirk.zaehlt)</code>).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Sélecteur de jour + champ texte sous chaque bloc (App.jsx:8791-8815, composant <code>MatTeamMsg</code>).</li>
+<li><code>send()</code> résout l'équipe planifiée CE jour-là (<code>team</code>), refuse si personne n'y travaille (« An diesem Tag war niemand auf der Baustelle »).</li>
+<li>Pour chaque membre, ajoute un message dans <code>msgs</code> avec <code>topic:"material"</code>, texte préfixé « 📦 MATERIAL · … », <code>from:"dispo"</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez le Mitarbeiter : le message apparaît dans son onglet Chat, sous le sujet « Material » (couleur <code>TOPIC_C.material="#5B3E7A"</code>, roles.js:623). Chez la Disposition : rien de plus (c'est une écriture, pas une cloche).</dd>
+<dt>Et ensuite</dt><dd>Le message rejoint le fil de discussion général — pas de suite automatique côté module Material.</dd>
+<dt>Bords</dt><dd>Aucune équipe ce jour-là → toast d'avertissement, rien n'est envoyé. Message vide → bouton silencieux (aucun envoi).</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:8791-8815 ; src/lib/roles.js:622-623,645 (ROLE_TOPICS.material=["material"]).</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-verlauf-filtrable">
+<h4>Material › Verlauf — consulter le journal du matériel (filtrable)</h4>
+<dl>
+<dt>Quand</dt><dd>Retrouver ce qui s'est passé sur un article ou une Baustelle un jour, une semaine, un mois donné.</dd>
+<dt>Avant</dt><dd>Vue seule — aucun droit d'écriture requis (le socle STATS_BASE suffit pour ouvrir « material »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran « Material › Verlauf » → filtre Tag/Woche/Monat/Jahr/alle (<code>PERIODEN</code>), champ de recherche, filtre de statut.</li>
+<li><code>materialDokumentVerlauf(weeks,{inventar,bewegungen,rueckgaben,audit})</code> (logic.js:260) FUSIONNE trois sources : la planification (<code>materialVerlauf</code>, préfixe id <code>plan:</code>), les mouvements QR (<code>bewegungen</code>) et l'audit privé du module — une vue plus riche que le Journal de QR-Verfolgung, mais toujours interne au module (pas le Verlauf universel de la maison).</li>
+<li><code>verlaufFiltern</code> (logic.js:369) applique période/recherche/statut.</li>
+<li>Clic sur « 📎 Foto öffnen » → <code>openMaterialDokument(v)</code> ouvre l'aperçu intégré.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — c'est une lecture privée à ce module.</dd>
+<dt>Et ensuite</dt><dd>Rien d'automatique ; c'est un point de départ pour aller corriger via QR-Verfolgung.</dd>
+<dt>Bords</dt><dd>Plus de 400 résultats : « Nur die ersten 400 Treffer angezeigt — Suche verfeinern. » Rien trouvé : « Nichts gefunden. »</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:9043-9065 ; src/modules/material/logic.js:209 (materialVerlauf), 260 (materialDokumentVerlauf), 369 (verlaufFiltern).</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-artikel-anlegen">
+<h4>Material › Bestand &amp; Radar — « + Artikel » (créer une fiche d'inventaire)</h4>
+<dl>
+<dt>Quand</dt><dd>Un nouveau type de matériel entre au dépôt (achat, don, prêt) et doit être compté.</dd>
+<dt>Avant</dt><dd>Droit <code>material</code> (bouton absent sinon — la matrice gate l'écran entier). Aucune contrainte de mois clos (ce n'est pas une correction de mouvement).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran « Bestand &amp; Radar » → « + Artikel » ouvre un formulaire inline (App.jsx:9100-9124) : Bezeichnung*, Kategorie (8 valeurs <code>MAT_KATEGORIEN</code>, logic.js:137), Gruppe, Einheit, Gesamtbestand, Mindestbestand, Wert €/Einheit, Standort, Lager (Baustellen-Lager/Büro), Anzahl Einzel-QR.</li>
+<li>« Speichern » → porte <code>materialRepository.inventarSpeichern(artikel)</code> (repository.js:143).</li>
+<li>La porte revalide avec <code>inventarArtikelFehler</code> (logic.js:579 — nom obligatoire, aucun nombre négatif/NaN sur bestand/mindest/preis/qrAnzahl) même si l'écran a déjà filtré.</li>
+<li>Écrit un nouvel article (<code>id:uid()</code>) dans <code>inventar</code>, appelle <code>meldeNiedrigenBestand</code> (si bestand initial &lt; mindest), trace <code>logEreignis({domaene:"material",aktion:"artikel_angelegt",…})</code> — code au <code>AKTION_LABEL</code> : « Artikel angelegt » (aktionen.js:75).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'article apparaît immédiatement dans QR-Verfolgung › Artikel (avec son QR), dans la datalist du Wochenplan (« material-stammdaten-… »), et est éligible aux Vorschläge du radar dès qu'il a un <code>mindest</code>.</dd>
+<dt>Et ensuite</dt><dd>Si <code>bestand &lt; mindest</code> dès la création : cloche <code>materialBestandNiedrigNotif</code> à <code>dispo:material</code>, priorité « kritisch » si bestand=0, sinon « wichtig » (ereignisse.js:650).</dd>
+<dt>Bords</dt><dd>Nom vide → « Name ist Pflicht ». Un nombre invalide (virgule allemande comprise par <code>mengeZahl</code>) → « X ist keine gültige Zahl » ou « X darf nicht negativ sein », le champ nommé précisément.</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:143-176 ; src/modules/material/logic.js:569-588 ; src/legacy/App.jsx:9094,9100-9128 ; src/modules/verlauf/aktionen.js:75.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-artikel-modifier">
+<h4>Material › Bestand &amp; Radar — modifier un article (formulaire ✎ / édition rapide)</h4>
+<dl>
+<dt>Quand</dt><dd>Corriger un prix, un mindest, un standort, ou une saisie de bestand faite à la main lors d'un inventaire physique.</dd>
+<dt>Avant</dt><dd>Droit <code>material</code>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ✎ » sur une ligne → rouvre le même formulaire que « + Artikel », prérempli → <code>inventarSpeichern</code> (même porte, <code>alt</code> trouvé par id → fusion des champs, repository.js:161-166).</li>
+<li>Trace « artikel_geaendert », <code>vorher</code>/<code>nachher</code> = « nom · bestand » (repository.js:170-174).</li>
+<li>Édition RAPIDE (une seule cellule Bestand/Mindest/Preis, hors de ce formulaire — porte séparée) : <code>materialRepository.inventarFeld(id,feld,wert)</code> (repository.js:179), limitée aux trois champs, même juge <code>inventarZahlFehler</code>, trace « artikel_geaendert » avec « feld: bestand » nommé explicitement (n°158 réparé : « la porte discrète de la table écrivait NaN »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Si <code>bestand</code> passe sous <code>mindest</code> : cloche immédiate (mêmes règles que la création).</dd>
+<dt>Et ensuite</dt><dd>Un changement de bestand recalcule en temps réel <code>artikelStand</code> partout où l'article est affiché (QR-Verfolgung, radar, Lage).</dd>
+<dt>Bords</dt><dd>Champ inconnu passé à <code>inventarFeld</code> → « Unbekanntes Feld ». Article introuvable → « Artikel nicht gefunden ». Une virgule décimale allemande (« 12,50 ») est lue correctement par <code>mengeZahl</code> — c'est justement le défaut n°158 que cette porte a corrigé.</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:143-204 ; src/modules/verlauf/aktionen.js:76.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-artikel-supprimer">
+<h4>Material › Bestand &amp; Radar — supprimer un article (🗑)</h4>
+<dl>
+<dt>Quand</dt><dd>Un article n'a plus lieu d'être suivi (erreur de saisie, matériel définitivement retiré du parc).</dd>
+<dt>Avant</dt><dd>Droit <code>material</code>. Aucun contrôle de mois clos — ce geste n'est pas nommé comme une écriture d'argent dans les trois règles du 04.09, contrairement aux quatre « portes de l'argent ».</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Confirmation nommant précisément l'article (n°391 : la corbeille disait autrefois « Artikel wirklich aus dem Inventar entfernen? » identique sur 25 lignes — corrigée pour nommer la cible).</li>
+<li>Porte <code>materialRepository.inventarLoeschen(id)</code> (repository.js:206) : retire l'article, TOUTES ses <code>bewegungen</code>, TOUTES ses <code>rueckgaben</code> — « pas d'orphelin dans le suivi ».</li>
+<li>Si l'article est un article Stammdaten (<code>stammdatum:true</code> ou id préfixé <code>std-</code>), il rejoint <code>geloeschteStammdaten</code> — un tombstone : il ne sera PAS re-semé à la prochaine ouverture (<code>mitStammdaten</code>, repository.js:120-128).</li>
+<li>Trace « artikel_geloescht », <code>details:{name,bewegungen:N}</code> — le nombre d'écritures emportées avec lui.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Toute personne (dont un Mitarbeiter) qui portait ce matériel « bei mir » le voit disparaître silencieusement de ses cartes — aucune cloche spécifique à cette suppression.</dd>
+<dt>Et ensuite</dt><dd>Rien d'automatique ; le radar et les Vorschläge cessent simplement de parler de cet article.</dd>
+<dt>Bords</dt><dd>Suppression irréversible dans les faits (aucune porte « annuler la suppression d'un article », contrairement aux Ausgaben stornées ou aux Fehlschläge). Un article Stammdaten supprimé puis « recréé » manuellement redevient un article ordinaire, pas ré-attaché au tombstone.</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:120-128,206-227 ; src/modules/verlauf/aktionen.js:77.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-nachbestell-radar">
+<h4>Material › Bestand &amp; Radar — NACHBESTELL-RADAR (lecture)</h4>
+<dl>
+<dt>Quand</dt><dd>Décider chaque matin s'il faut commander.</dd>
+<dt>Avant</dt><dd>Lecture seule.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Liste dérivée d'<code>inventarRadar(inventar)</code> (App.jsx:9165-9169) — les articles dont <code>verfuegbar &lt; mindest</code>, où <code>verfuegbar</code> vient d'<code>artikelStand().imLager</code> (bestand − draußen − defekt, logic.js:826-886), jamais d'un compteur figé.</li>
+<li>Chaque ligne dit combien il manque et combien est dehors.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le même article apparaît comme Vorschlag « nachbestellen » dans QR-Verfolgung (priorité « hoch » si <code>imLager&lt;=0</code>).</dd>
+<dt>Et ensuite</dt><dd>« Accepter » ce Vorschlag ne booke aucun mouvement de stock (pas de porte « commander ») — la décision seule est tracée (<code>vorschlagEntscheiden</code>). C'est un signal humain, pas un bon de commande.</dd>
+<dt>Bords</dt><dd>Tout au-dessus du seuil : « Alle Artikel über dem Mindestbestand. »</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:9165-9170 ; src/modules/material/logic.js:536-544 (inventarRadar).</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-rueckgabe-radar">
+<h4>Material › Bestand &amp; Radar — RÜCKGABE-RADAR (lecture + lien)</h4>
+<dl>
+<dt>Quand</dt><dd>Voir en un coup d'œil tout ce qui n'est jamais rentré, avec son motif exact.</dd>
+<dt>Avant</dt><dd>Lecture seule.</dd>
+<dt>Etapes</dt><dd><ol>
+<li><code>offeneRueckgaben(inventar,bewegungen,weeks,now,rueckgaben)</code> (logic.js:1669) filtrée sur <code>.ueberfaellig</code> — l'UNION des deux causes (Wortlaut 160) : le chantier est fini selon le plan (<code>baustelleEnde</code>, heure de Berlin, jamais UTC — logic.js:1534-1561), OU le dernier mouvement date de plus de 7 jours calendaires (<code>RADAR_TAGE</code>, jours de Berlin, jamais 86 400 000 ms fixes — logic.js:36,99-118).</li>
+<li>Chaque ligne nomme son motif exact via <code>ueberfaelligGrundLabel(v.grund)</code> : « letzter Stand älter als 7 Tage », « Einsatz laut Plan vorbei », ou les deux.</li>
+<li>« Was mit jeder Position passiert » → bascule sur l'onglet Bestand (rien de neuf, juste un lien).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>C'est LE SEUL écran de l'app à porter ce nom « Rückgabe-Radar » (n°309 / Wortlaut 164), dérivé de l'inventaire réel × mouvements QR — jamais du Verlauf de planification seul.</dd>
+<dt>Et ensuite</dt><dd>Alimente le Vorschlag « rueckgabe_faellig » et la cloche automatique <code>rueckgabeFaelligNotifikationen</code> (MaterialWaechter, sans que personne n'ouvre l'écran).</dd>
+<dt>Bords</dt><dd>Rien überfällig : « Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch. »</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:9175-9180 ; src/modules/material/logic.js:1534-1697.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-kaskade-storno">
+<h4>Material › Bestand &amp; Radar — kaskade « MATERIAL-AUSGANG ANNULLIERT »</h4>
+<dl>
+<dt>Quand</dt><dd>Une Schicht déjà planifiée avec du matériel devient Ausfall/storniert — savoir ce qu'il faut faire de chaque position, sans que rien ne s'efface.</dd>
+<dt>Avant</dt><dd>Lecture pour l'alerte ; les deux actions proposées demandent le droit <code>material</code>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bandeau rouge visible dès l'onglet « Woche » ET dans « Bestand &amp; Radar » (§6.5 : « la cascade se voit AUSSI là où l'on planifie »).</li>
+<li><code>stornoMaterial(planVerlauf)</code> filtre les lignes dont <code>keinMaterialAusgang(dayStatus)</code> est vrai (=<code>niemandVorOrt</code>, valable pour TOUT Ausfall, même Bezahlt — logic.js:2413-2425).</li>
+<li><code>stornoKaskade(positionen)</code> (bestandslage.js:252) donne à chaque position une SUITE selon son état réel parmi 9 (Bestandslage §6.3) : « Bedarf entfällt » (rien à faire), « Reservierung aufgehoben », « vorbereitet — zurück ins Lager räumen » (à traiter), « unterwegs — Transport informieren » (à traiter), « bereits vor Ort — zurückholen oder anderer Baustelle zuordnen » (à traiter). Rien n'est effacé (<code>verlaufBleibt:true</code>).</li>
+<li>Si la position n'est jamais sortie : « Position entfernen » → <code>frage()</code> puis <code>updateWeek</code> retire la ligne du plan (jamais de porte du sidecar matériel — c'est du plan pur).</li>
+<li>Si elle est dehors : « Rückgabe erfassen » → bascule vers QR-Verfolgung (aucune écriture automatique — c'est un aiguillage, pas un geste).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le coût d'un matériel affecté par l'annulation est CHIFFRÉ (<code>kostenHinweis</code>) mais « rien n'est automatiquement déduit » — un humain doit vérifier la Kostenposition côté Statistiker/Verwaltung.</dd>
+<dt>Et ensuite</dt><dd>Si le stock reste engagé sur un chantier annulé, il continue d'apparaître au Rückgabe-Radar et aux Vorschläge tant qu'il n'est pas physiquement rendu.</dd>
+<dt>Bords</dt><dd>Plus de 12 positions concernées : seules les 12 premières s'affichent, « … N weitere ».</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:8970-8977,9189-9214 ; src/modules/material/bestandslage.js:252-302 ; src/modules/material/logic.js:2413-2425.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-engpass-avant-einsatz">
+<h4>Material › Woche — alerte « Materialprüfung vor Einsatz erforderlich » (Engpass)</h4>
+<dl>
+<dt>Quand</dt><dd>Le plan prévoit plus de matériel qu'il n'y en a de disponible pour un chantier à venir.</dd>
+<dt>Avant</dt><dd>Lecture seule — aucune action directe attachée, c'est un avertissement en tête d'écran.</dd>
+<dt>Etapes</dt><dd><ol>
+<li><code>materialEngpass(inventar,bewegungen,weeks,{now})</code> (logic.js:2327) additionne le besoin planifié par article×Baustelle (en excluant les jours Ausfall/storniert, n°182), soustrait ce qui est déjà dehors sur cette Baustelle, réserve la file dans l'ordre chronologique du plan (un article ne peut pas servir deux chantiers à la fois dans le calcul) et compare au disponible réel.</li>
+<li>Une carte par manque : nom, Baustelle, « geplant N », « verfügbar M · fehlt K » ou « nicht im Lagerbestand angelegt » si l'article n'existe même pas dans l'inventaire.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien d'automatique côté Einsatzleitung — c'est un avertissement propre à la vue Material.</dd>
+<dt>Et ensuite</dt><dd>Pousse le Material-Manager vers « + Artikel » (créer l'article manquant) ou vers le Nachbestell-Radar.</dd>
+<dt>Bords</dt><dd>Un chantier déjà passé (<code>ende&lt;now</code>) n'alerte plus.</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:8975-8977 ; src/modules/material/logic.js:2327-2387.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-lage-bestandslage">
+<h4>Material › Lage &amp; Analyse — BESTANDSLAGE (les neuf états réels)</h4>
+<dl>
+<dt>Quand</dt><dd>Comprendre ce qui est VRAIMENT libre, par-delà les trente statuts textuels accumulés au fil des blocs de l'app.</dd>
+<dt>Avant</dt><dd>Lecture seule (§6.3 du concept Optimierung 08.08).</dd>
+<dt>Etapes</dt><dd><ol>
+<li><code>lageVon(status)</code> (bestandslage.js:33-53) fait correspondre chaque statut historique (« im Lager », « Ausgabe in Prüfung », « bei Mitarbeiter », « teilweise angenommen », « storniert »…) à l'un des neuf états <code>MAT_LAGE</code> : verfügbar, reserviert, vorbereitet, unterwegs, geliefert, benutzt, zurückgegeben, defekt, verloren.</li>
+<li><code>bestandsLage(positionen)</code> (bestandslage.js:57) agrège les quantités par état, calcule <code>gebunden</code> (les cinq états qui bloquent l'article pour quelqu'un d'autre) et <code>frei</code> (verfügbar + zurückgegeben).</li>
+<li>Neuf tuiles n'affichent que les états non nuls.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — lecture propre à cet écran.</dd>
+<dt>Et ensuite</dt><dd>Sert de base à l'analyse §6.6 juste en dessous, dans le même écran.</dd>
+<dt>Bords</dt><dd>Un statut inconnu du dictionnaire ne fait pas disparaître la quantité — il retombe sur « verfügbar » par défaut (jamais un trou dans le compte).</dd>
+<dt>Sources</dt><dd>src/modules/material/bestandslage.js:19-68 ; src/modules/material/components/MaterialLage.jsx:31-111.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-lage-reutilisation">
+<h4>Material › Lage &amp; Analyse — « Vor dem Neu-Ausgeben » (réutilisation)</h4>
+<dl>
+<dt>Quand</dt><dd>Avant de sortir du matériel neuf, savoir si quelque chose de disponible traîne déjà — chez l'équipe, libéré par une annulation, en retour, ou sur un chantier voisin.</dd>
+<dt>Avant</dt><dd>Lecture seule (§6.2).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Champ « Artikel suchen » → <code>wiederverwendung(bedarf,{vorhanden})</code> (bestandslage.js:145) classe les candidats par RANG : 0 déjà chez l'équipe, 1 libéré par annulation, 2 en retour, 3 sorti mais constaté inutilisé, 4 sur un autre chantier (trié par distance si connue).</li>
+<li>Le service consomme les candidats dans cet ordre jusqu'à couvrir le besoin, et nomme le motif de chaque source (« bereits beim Team », « durch Stornierung frei geworden »…).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — proposition de lecture, aucune écriture.</dd>
+<dt>Et ensuite</dt><dd>Le Material-Manager applique lui-même la suggestion en allant transférer/réaffecter depuis QR-Verfolgung — cet écran ne fait aucun geste à sa place.</dd>
+<dt>Bords</dt><dd>Aucun candidat : « nichts wiederverwendbar — neu ausgeben ». Note : cet écran n'est monté qu'avec deux props (<code>positionen</code>, <code>bestand</code>) et n'a AUCUN <code>goto</code> vers une écriture — un défaut du 04.09 documenté dans le code lui-même a remplacé les tuiles cliquables par une boîte de lecture qui NOMME l'écran où corriger, faute de pouvoir y aiguiller directement.</dd>
+<dt>Sources</dt><dd>src/modules/material/bestandslage.js:134-187 ; src/modules/material/components/MaterialLage.jsx:71-141.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-lage-cout-pour-rien">
+<h4>Material › Lage &amp; Analyse — « Was das Material umsonst kostet » (pertes, immobilisé, surstock)</h4>
+<dl>
+<dt>Quand</dt><dd>Voir, en euros, ce que le matériel coûte sans rapporter — pertes/casse, capital immobilisé dehors, articles sous le seuil, surstock qui dort.</dd>
+<dt>Avant</dt><dd>Lecture seule (§6.6).</dd>
+<dt>Etapes</dt><dd><ol>
+<li><code>materialAnalyse(positionen,bestand,{immobilAbTagen:30})</code> (bestandslage.js:315) regroupe pertes/casse par Baustelle (une carte cliquable → <code>frage()</code> détaille), les positions dehors ≥30 jours sans bouger (« immobil », cliquable elles aussi), les articles sous <code>minMenge</code>, et le surstock (&gt;6 mois de consommation au rythme des 30 derniers jours).</li>
+<li>Le clic sur une carte « Verluste » ou « Immobil » ouvre une boîte de lecture (<code>frage</code>) qui NOMME l'écran où corriger : « steht im Verlauf des Material-Journals — dort wird sie auch korrigiert » / « lässt sich in der Echtzeit-Übersicht … zurückholen oder umbuchen ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — analyse propre à cet écran.</dd>
+<dt>Et ensuite</dt><dd>Renvoie le Material-Manager vers QR-Verfolgung pour agir réellement.</dd>
+<dt>Bords</dt><dd>Rien à signaler : « Nichts Auffälliges — kein Verlust, nichts Liegengebliebenes. »</dd>
+<dt>Sources</dt><dd>src/modules/material/bestandslage.js:304-370 ; src/modules/material/components/MaterialLage.jsx:50-64,143-226.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-qr-scannen">
+<h4>Material-QR › Scannen — résoudre un code (caméra ou saisie manuelle)</h4>
+<dl>
+<dt>Quand</dt><dd>Point d'entrée de toute opération QR au comptoir : identifier l'article (et éventuellement l'unité numérotée) qu'on tient en main.</dd>
+<dt>Avant</dt><dd>Aucun droit particulier — la lecture d'un code n'écrit rien.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« 📷 Scannen » ouvre <code>MaterialScan</code> : caméra native de l'appareil (rappel affiché — un lien <code>?mat=&lt;id&gt;</code> ouvre directement l'app), scanner intégré si <code>BarcodeDetector</code> est disponible (Android/Chrome), ou saisie manuelle du code court (« M-XXXXXX »).</li>
+<li><code>scanTreffer</code>/<code>scanArtikel</code> (logic.js:721-761) résolvent : id complet, code court, ou code d'unité « M-XXXXXX-007 » (le suffixe imprimé sous le QR, n°287/n°299/n°300 — une seule autorité de lecture pour les trois surfaces : étiquette, sheet, recherche).</li>
+<li>Anti-double-scan : le même code dans les 5 secondes est ignoré (« Doppelter Scan ignoriert »).</li>
+<li>Plusieurs articles partagent le même code court : refus nommé listant tous les candidats (« Dieser Code gehört zu mehreren Artikeln — bitte in der Artikelliste öffnen »), jamais un choix arbitraire.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — geste local.</dd>
+<dt>Et ensuite</dt><dd>Ouvre <code>MaterialAktionSheet</code> sur l'article résolu.</dd>
+<dt>Bords</dt><dd>Code inconnu : « Kein Artikel zu diesem Code gefunden. » Caméra indisponible : repli sur la saisie manuelle, toast d'avertissement.</dd>
+<dt>Sources</dt><dd>src/modules/material/components/MaterialScan.jsx ; src/modules/material/logic.js:601-761.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-ausgeben-direkt">
+<h4>Material-QR › Artikel — Ausgeben (sortie directe vers un chantier)</h4>
+<dl>
+<dt>Quand</dt><dd>C'est LE geste central : le matériel quitte physiquement le Lager pour une Baustelle, en main propre.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>material</code> (via l'écran QR-Verfolgung, ouvert seulement aux profils <code>MATERIAL_SCHREIBT</code>). Six causes désarment le bouton, chacune NOMMÉE à l'écran (S41, ronde 05.09) : Baustelle manquante ou n'existant plus dans le plan, Menge manquante ou supérieure au disponible, Empfänger manquant, motif manquant pour un destinataire non planifié, photo manquante si « am Ausgabeort ablegen ». Une unité numérotée déjà dehors bloque directement (« Diese QR-Einheit ist bereits ausgegeben »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Sheet « 📦 [Article] » → « ➡ Materialausgabe starten » → formulaire : Baustelle (doit exister dans le plan actif), Menge, Übergabeart (direkt / am Ausgabeort ablegen), Empfänger (les planifiés sur cette Baustelle en premier groupe, « Andere » en second avec motif Pflicht), Zustand bei Ausgabe, « Geplant für (optional) » (date future de préparation), Notiz.</li>
+<li>Bouton « ✓ Ausgabe verbindlich buchen » → porte <code>materialRepository.bewegungBuchen({artikelId,typ:"ausgabe",baustelle,menge,wer,empfaenger,empfaengerId,einheitNr,uebergabeArt,zustand,notiz,gueltigeBaustellen,empfaengerGeplant,abweichungGrund,geplantFuer})</code> (repository.js:232).</li>
+<li>La porte revérifie TOUT : article existant, menge&gt;0, Baustelle non vide et EXISTANT dans <code>gueltigeBaustellen</code> (le plan a pu changer entre l'ouverture de l'écran et le clic), Empfänger Pflicht (« wer nimmt das Material entgegen? »), motif si non planifié, menge ≤ <code>artikelStand().imLager</code> (« Diese Menge ist nicht im Lager verfügbar »), unité (si numérotée) libre, date planifiée valide et non rétroactive, et un anti-double-scan (même écriture dans les 10 secondes → refus).</li>
+<li>Écrit la Bewegung, l'ajoute à l'<code>audit</code> privé du module (aktion:<code>ausgabe_gebucht</code>) — <b>mais n'écrit PAS au journal universel</b> : <code>ausgabe_gebucht</code> n'a AUCUNE entrée dans <code>AKTION_LABEL</code> (aktionen.js) et <code>bewegungBuchen</code> n'appelle jamais <code>logEreignis</code>. Ce geste, pourtant le plus fréquent du module, reste invisible à l'écran « Verlauf (wer hat was getan) » — visible seulement dans le Journal du module lui-même et dans le sheet du Mitarbeiter.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez le Mitarbeiter désigné : cloche <code>materialAusgegebenNotif</code> (ereignisse.js:600), titre « Material übernommen », priorité « wichtig », <code>ziel:{tab:"material"}</code> — ouvre directement « Mein Material ». Si l'Empfänger EST celui qui a scanné (auto-service, <code>wer===empfaenger</code>) : cloche supplémentaire <code>materialMitgenommenNotif</code> à <code>dispo:material</code>, « Material per QR mitgenommen ». Si le stock disponible passe sous le mindest après la sortie : cloche <code>materialBestandNiedrigNotif</code>.</dd>
+<dt>Et ensuite</dt><dd>Si la sortie exécutait un Vorschlag radar accepté : ferme automatiquement la décision (<code>vorschlagEntscheiden</code>, <code>bereitsGebucht:true</code>). Si la case avait pré-rempli une quantité issue du plan et que l'homme en a booké une autre : <code>onPlanMengeAendern</code> réécrit la Menge de la ligne planifiée pour rester cohérent avec ce qui est réellement parti.</dd>
+<dt>Bords</dt><dd>Double clic/double scan dans les 10 s → refus explicite. Session expirée en cours de saisie : le formulaire redemande simplement le geste, rien n'est perdu côté données. Hors ligne : la Bewegung passe par la file de <code>storage.js</code> comme tout le reste. Mois clos : <b>aucune vérification</b> — ce geste n'est PAS dans les quatre « portes de l'argent » soumises à <code>monatSperrePruefen</code> ; une Ausgabe peut donc théoriquement être bookée avec une date passée dans un mois déjà fermé sans que la porte s'y oppose (elle ne vérifie que le mois du <code>ts</code>… qui est toujours « maintenant » ici, donc le cas ne se présente pas en pratique).</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:232-350 ; src/modules/material/components/MaterialAktionSheet.jsx:142-322 ; src/modules/notifications/ereignisse.js:600-646.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-ausgeben-depot">
+<h4>Material-QR › Artikel — Ausgeben « am Ausgabeort ablegen » (remise différée, à confirmer)</h4>
+<dl>
+<dt>Quand</dt><dd>Le Material-Manager dépose le matériel à un endroit sans que le destinataire soit présent (chantier fermé le week-end, équipe déjà partie).</dd>
+<dt>Avant</dt><dd>Mêmes conditions que l'Ausgabe directe, PLUS une photo obligatoire du lieu de dépôt (« Foto des Ablageorts »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Même formulaire, <code>Übergabeart="depot"</code> → même porte <code>bewegungBuchen</code>, mais l'écriture est marquée <code>uebergabeArt:"depot"</code>, non « répondue » (<code>empfangBestaetigt:false</code>).</li>
+<li>Le matériel est réputé sorti (le stock du Lager en tient compte immédiatement) mais reste « Ausgabe in Prüfung » côté plan (<code>materialPlanStatus</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez le Mitarbeiter : section « Übergabe am Einsatzort bestätigen » dans « Mein Material », avec la photo, le zustand et la note du Lager — il doit répondre avant que l'écriture ne se referme (voir fonction dédiée plus bas).</dd>
+<dt>Et ensuite</dt><dd>Si aucune réponse en 14 jours : la veille automatique (<code>fehlgeschlageneKandidaten</code>) déclenche <code>fehlschlagVerbuchen</code> SEULE, signée « System (automatisch) ».</dd>
+<dt>Bords</dt><dd>Photo manquante : bouton bloqué, motif nommé (« Fehlt: Foto des Ablageorts »). C'est aussi le mode par défaut d'un <b>transfert</b> Baustelle → Baustelle depuis le n°142 (« le receveur est ailleurs, il ne peut pas être présent »).</dd>
+<dt>Sources</dt><dd>src/modules/material/components/MaterialAktionSheet.jsx:152-153,269-314 ; src/modules/material/logic.js:1425-1466 (materialPlanStatus, statut « Ausgabe in Prüfung »).</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-zuruecknehmen-direkt">
+<h4>Material-QR › Artikel — Zurücknehmen (retour direct au comptoir)</h4>
+<dl>
+<dt>Quand</dt><dd>Le matériel revient physiquement au dépôt, remis en main propre au Lager (par opposition à une Rückgabe soumise à photo par le Mitarbeiter).</dd>
+<dt>Avant</dt><dd>Droit <code>material</code>. Le plafond du retour est calculé et affiché AVANT le clic (n°394) : ce qui est dehors sur cette Baustelle, moins ce qu'une Rückgabe déjà en Prüfung réserve.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Sheet → « ↩ Zurücknehmen » → Baustelle (parmi celles où l'article est dehors), Menge (max = ce qui reste libre), Zustand bei Rückgabe, Notiz.</li>
+<li>Porte <code>bewegungBuchen({typ:"rueckgabe",…})</code> : revérifie le plafond via <code>rueckgabeFehler</code>, et pour une unité numérotée, qu'elle est bien dehors.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Si la dernière Ausgabe de ce couple article×Baustelle portait un destinataire connu : cloche <code>materialRueckgabeEntschiedenNotif(empfaengerId,{status:"akzeptiert"})</code> — « votre retour est confirmé ».</dd>
+<dt>Et ensuite</dt><dd>Recalcul immédiat de <code>artikelStand</code> : le disponible remonte, un Vorschlag « rueckgabe_faellig » qui portait sur cette position peut disparaître (le radar la re-décide sur la quantité restante si le retour est partiel).</dd>
+<dt>Bords</dt><dd>Menge trop grande : bandeau AVANT le clic (« gewählt X, möglich Y, zu viel Z »), bouton grisé. Une unité déjà au Lager : « Diese QR-Einheit ist bereits im Lager ».</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:258-265 ; src/modules/material/logic.js:1058-1079 ; src/modules/material/components/MaterialAktionSheet.jsx:324-350.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-storno-position">
+<h4>QR-Verfolgung › Übersicht — « Ganze Position stornieren » &amp; Journal › « ↩ Storno »</h4>
+<dl>
+<dt>Quand</dt><dd>Une sortie n'aurait jamais dû être bookée, ou le chantier qui la portait est annulé et le matériel n'a jamais quitté le Lager en réalité — le Material-Manager veut ANNULER, pas simplement constater un retour.</dd>
+<dt>Avant</dt><dd>Droit <code>darfStorno</code> (=<code>darfSchreiben("material",drole,…)</code>, App.jsx:8836 — depuis le 04.09 le Storno n'est plus réservé à <code>admin</code>, « c'est le Material-Manager qui voit revenir la caisse »). Le plafond (ce qui est encore dehors) est calculé et écrit dans la boîte AVANT le clic (n°314/n°317).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ✕ Ganze Position stornieren » (carte agrégée, § Übersicht) calcule d'abord <code>stornoReichweite(bewegungen,position)</code> (logic.js:1735) : la portée exacte — TOUTES les Ausgaben encore dehors de cette position (article×Baustelle), traitées de la plus récente à la plus ancienne (ce sont elles qui ont déposé ce qui est dehors maintenant).</li>
+<li><code>frage({titel:"Ganze Position stornieren?", details:liste des Ausgaben concernées, gefahr:true, wort:"STORNIEREN", eingabe:{Grund Pflicht}})</code> — mot de confirmation exigé car le geste ferme PLUSIEURS remises d'un coup.</li>
+<li>Pour chaque Ausgabe visée : porte <code>materialRepository.ausgabeStornieren(id,wer,grund)</code> (repository.js:824), jusqu'à couvrir le plafond.</li>
+<li>Variante « ↩ Storno » du Journal : même porte, mais sur UNE SEULE écriture ciblée (n°261 a distingué les deux portées, deux boutons de même nom historique).</li>
+<li>La porte plafonne au réel « draußen » à la seconde du clic, écrit une Rückgabe compensatoire (<code>quelle:"storno"</code>), marque l'Ausgabe d'origine <code>storniert:true</code> — jamais effacée.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez le Mitarbeiter porteur : la ligne quitte « Noch bei mir » ; « Mein Verlauf » affiche « ⊘ storniert · [motif] » sur l'Ausgabe.</dd>
+<dt>Et ensuite</dt><dd>Recalcule le stock, retire la position du Rückgabe-Radar si plus rien n'est dehors.</dd>
+<dt>Bords</dt><dd>Rien à storner (déjà tout en Prüfung) : refus AVANT la question du motif (« Alles bereits in Prüfung — zuerst dort entscheiden »). Idempotent : storner deux fois ne casse rien (repository.js:828, <code>if(alt.storniert)return alt</code>). Mois clos : <b>non vérifié</b> pour l'annulation elle-même (seule sa LEVÉE, <code>stornoAufheben</code>, l'est).</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:821-854 ; src/modules/material/logic.js:1711-1834 (stornoReichweite) ; src/modules/material/components/MaterialVerfolgung.jsx:353-419,1296-1355 ; src/modules/verlauf/aktionen.js:89.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-storno-aufheben">
+<h4>QR-Verfolgung › Journal — « ↺ Storno aufheben »</h4>
+<dl>
+<dt>Quand</dt><dd>Le Storno posé plus haut était une erreur — la marchandise, en fait, était bien partie.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>material</code> revérifié via <code>materialRechtFehler</code> (surcharge de la matrice comprise) ; MOIS CLOS vérifié (<code>monatSperrePruefen</code>) — corriger un Storno change la valeur du stock d'un mois potentiellement déjà payé. Motif obligatoire.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Journal → « ↺ Storno aufheben » (visible seulement sur une écriture <code>storniert</code>) → <code>frage({eingabe:{Grund Pflicht}})</code>.</li>
+<li>Porte <code>materialRepository.stornoAufheben(id,grund,wer,{rolle,schreibRechte})</code> (repository.js:1295) — frère jumeau de <code>fehlschlagAufheben</code>.</li>
+<li>Vérifie que la contre-écriture (la Rückgabe compensatoire du Storno) est ENCORE là ET intacte, et que la quantité tient au Lager (<code>artikelStand().imLager</code>) — sinon refuse plutôt que fabriquer du stock (« Die Gegenbuchung … ist nicht mehr da — bitte von Hand korrigieren » ou « Diese Menge ist nicht im Lager verfügbar »).</li>
+<li>Retire la contre-écriture, lève le <code>storniert</code> de l'Ausgabe d'origine, garde une trace du geste (<code>stornoAufgehobenVon/Grund/Ts</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le porteur reçoit à nouveau <code>materialAusgegebenNotif</code> (« Material übernommen ») — le matériel redevient officiellement sien.</dd>
+<dt>Et ensuite</dt><dd>Le stock disponible baisse à nouveau ; si cela repasse sous mindest, la cloche de réappro repart.</dd>
+<dt>Bords</dt><dd>Contre-écriture disparue (Journal purgé entretemps) : refus explicite, pas de correction silencieuse. Storno déjà levé : idempotent, aucune trace pour un non-geste.</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:1288-1344 ; src/modules/verlauf/aktionen.js:600.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-transferieren">
+<h4>QR-Verfolgung › Übersicht / Bericht — « ⇄ Transferieren » (Baustelle → Baustelle)</h4>
+<dl>
+<dt>Quand</dt><dd>Le matériel ne rentre pas au Lager : il part directement d'un chantier vers un autre.</dd>
+<dt>Avant</dt><dd>Droit <code>material</code>. Deux noms + un motif sont obligatoires (Bloc 20) : la Baustelle cible, l'Empfänger sur cette Baustelle (motif Pflicht si ce n'est pas quelqu'un de planifié là-bas).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ⇄ Transferieren » (dans « RÜCKGABEN OFFEN », dans le Bericht, ou en Sammel-Rückgabe) ouvre un formulaire sous la ligne : Ziel-Baustelle (doit exister dans le plan), Menge, Empfänger (planifiés d'abord), Zustand, Grund (Pflicht), photo optionnelle.</li>
+<li>Porte <code>materialRepository.transferBuchen({artikelId,vonBaustelle,nachBaustelle,menge,wer,grund,empfaenger,empfaengerId,zustand,fotoId,empfaengerGeplant,abweichungGrund,uebergabeArt,gueltigeBaustellen})</code> (repository.js:739).</li>
+<li>Écrit DEUX mouvements liés par <code>transferId</code> : une Rückgabe sur la Baustelle source (avec <code>absender</code> — qui portait la marchandise là-bas, capturé AVANT que le transfert ne le décharge) et une Ausgabe sur la Baustelle cible, par défaut <code>uebergabeArt:"depot"</code> — depuis le n°142 : « le receveur est sur l'autre chantier, il confirmera ». Une confirmation explicite « direkt » reste possible pour une remise réellement de main à main.</li>
+<li>Trace <code>logEreignis({domaene:"material",aktion:"transfer",…})</code>, code « Material umgelagert » (aktionen.js:329) — celui-ci EST tracé au journal universel, contrairement à l'Ausgabe/Rückgabe ordinaires.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le nouveau receveur reçoit <code>materialAusgegebenNotif</code> (« Material übernommen », le n°142 avait constaté que le transfert ne prévenait PERSONNE — corrigé). Il doit confirmer la réception via « Übergabe am Einsatzort bestätigen », comme une Ausgabe en dépôt.</dd>
+<dt>Et ensuite</dt><dd>Si la réception échoue en partie (S42, « Die Übergabe im Regen ») : le reliquat ne rentre PAS au Lager — la marchandise n'y était plus. Il repart EN LITIGE sur la Baustelle SOURCE, au nom de celui qui la portait là-bas (<code>quelle:"transfer_strittig"</code>), en remise NON RÉPONDUE : c'est lui, ou une nouvelle décision, qui peut encore la solder par Fehlschlag ou Rückgabe.</dd>
+<dt>Bords</dt><dd>Source = cible : « Quelle und Ziel sind identisch ». Plus dehors que demandé sur la source : « Auf der Quell-Baustelle liegt nicht so viel ». Cible n'existe plus dans le plan : « Ziel-Baustelle existiert nicht mehr in der Einsatzplanung ».</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:701-819 ; src/modules/verlauf/aktionen.js:329 ; src/modules/material/components/MaterialVerfolgung.jsx:163-239.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-sammel-rueckgabe">
+<h4>QR-Verfolgung › Übersicht — Sammel-Rückgabe (retour par exception)</h4>
+<dl>
+<dt>Quand</dt><dd>Un chantier se termine : au lieu de traiter position par position, on part du principe « tout est revenu » et on ne saisit QUE les exceptions.</dd>
+<dt>Avant</dt><dd>Droit <code>material</code>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Choisir la Baustelle → <code>rueckgabeAusnahme(positionen,ausnahmen)</code> (bestandslage.js:205) affiche chaque position avec « tout revient » par défaut ; on ne coche que ce qui pose problème : fehlt, defekt, verweigert, verloren, ou transfer (part ailleurs).</li>
+<li>« Zurückbuchen » exécute, position par position : le reliquat intact via <code>bewegungBuchen(rueckgabe)</code>, le défectueux via <code>bewegungBuchen(rueckgabe,zustand:"defekt")</code>, le transfert via <code>transferBuchen</code> (avec Ziel + Empfänger obligatoires), et ce qui n'est ni revenu ni transféré reste OUVERT (aucune écriture — « n'est pas revenu » n'invente rien).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Comme pour chaque Rückgabe/Transfert individuel — cloches par article et par personne.</dd>
+<dt>Et ensuite</dt><dd>Le stock du Lager remonte pour tout ce qui est vraiment rentré ; ce qui reste ouvert continue d'alimenter le Rückgabe-Radar.</dd>
+<dt>Bords</dt><dd>Un transfert incomplet (Ziel ou Empfänger manquant) bloque tout le lot : « Für einen Transfer fehlen Ziel-Baustelle und Empfänger — das Material geht nicht zurück, es geht weiter. »</dd>
+<dt>Sources</dt><dd>src/modules/material/bestandslage.js:189-241 ; src/modules/material/components/MaterialVerfolgung.jsx:462-538.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-rueckgabe-freigeben">
+<h4>QR-Verfolgung › Prüfung — « ✓ Freigeben » (une Rückgabe soumise par un Mitarbeiter)</h4>
+<dl>
+<dt>Quand</dt><dd>Un Mitarbeiter a rendu du matériel avec photo depuis « Mein Material » ; il faut valider avant que le stock ne bouge.</dd>
+<dt>Avant</dt><dd>Droit <code>material</code>. La photo doit être chargée (bouton bloqué tant que <code>gepruefteUploads</code> n'a pas confirmé l'affichage, sinon la décision serait prise à l'aveugle).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Onglet « ✅ Prüfung » liste chaque Rückgabe <code>status:"pruefung"</code> : photo, article, menge, Baustelle, Mitarbeiter, zustand déclaré, notiz.</li>
+<li>« ✓ Freigeben » → porte <code>materialRepository.rueckgabeEntscheiden({id,status:"akzeptiert",wer,notiz})</code> (repository.js:916).</li>
+<li>Un verrou anti-double-retour revérifie qu'il reste bien assez « draußen » (un retour direct entre-temps pourrait avoir tout ramené) et, pour une unité numérotée, qu'elle est toujours dehors.</li>
+<li>Écrit un mouvement <code>rueckgabe</code> réel (<code>quelle:"rueckgabe_pruefung"</code>) — c'est CE moment, et lui seul, qui touche le stock (« der Bestand bleibt bis zur Freigabe unverändert »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit <code>materialRueckgabeEntschiedenNotif(maId,{status:"akzeptiert"})</code> — priorité « info ».</dd>
+<dt>Et ensuite</dt><dd>Le stock disponible remonte immédiatement, la position peut quitter le Rückgabe-Radar.</dd>
+<dt>Bords</dt><dd>Décision déjà prise (idempotent, <code>if(alt.status!=="pruefung")return alt</code>) — pas de double traitement. Le matériel a déjà été repris par une autre voie entretemps : « Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen ».</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:876-991 ; src/modules/material/components/MaterialVerfolgung.jsx:972-1015 ; src/modules/notifications/ereignisse.js:843-851.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-rueckgabe-ablehnen">
+<h4>QR-Verfolgung › Prüfung — « Ablehnen » (une Rückgabe soumise, refusée)</h4>
+<dl>
+<dt>Quand</dt><dd>La photo ou le zustand ne convainquent pas — le matériel n'est en réalité pas bon à réintégrer tel quel, ou n'est pas revenu du tout.</dd>
+<dt>Avant</dt><dd>Droit <code>material</code>. Motif obligatoire (09.08 : « le refus vivait dans un window.prompt optionnel — corrigé »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« × Ablehnen » ouvre un champ motif inline ; « Ablehnung senden » (bouton bloqué sans motif) → <code>rueckgabeEntscheiden({id,status:"abgelehnt",wer,notiz})</code>.</li>
+<li>AUCUN mouvement de stock n'est écrit — le matériel reste comptablement « bei Mitarbeiter ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit <code>materialRueckgabeEntschiedenNotif(maId,{status:"abgelehnt",notiz})</code>, priorité « wichtig » — il sait POURQUOI et garde le matériel à sa charge.</dd>
+<dt>Et ensuite</dt><dd>La position reste dehors, toujours visible au Rückgabe-Radar si elle devient überfällig.</dd>
+<dt>Bords</dt><dd>Sans motif, le bouton d'envoi reste inactif — impossible de refuser sans se justifier.</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:916-991 ; src/modules/material/components/MaterialVerfolgung.jsx:993-1012.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-rueckgabe-decision-changer">
+<h4>QR-Verfolgung › Prüfung — « ↩ Entscheidung ändern » (démentir une Freigabe ou un refus)</h4>
+<dl>
+<dt>Quand</dt><dd>Une décision déjà prise (Freigabe ou refus d'une Rückgabe) était une erreur.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>material</code>, revérifié par l'écran via <code>darfSchreiben("material",drole)</code> (n°157 R7 : « le démenti d'une décision appartient au domaine material, pas à qui a le menu »). Motif obligatoire.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Section « Zuletzt entschieden — Entscheidung änderbar » (les 20 dernières décisions, avec leur auteur et motif) → « ↩ Entscheidung ändern ».</li>
+<li><code>frage()</code> nomme précisément ce qui va se passer : « Das Material wird jetzt ins Lager gebucht und der Mitarbeiter entlastet » (si on passe à accepté) ou « Die Rückbuchung wird entfernt — das Material bleibt dem Mitarbeiter zugeordnet » (si on passe à refusé).</li>
+<li>Porte <code>materialRepository.rueckgabeNeuEntscheiden({id,status,wer,grund})</code> (repository.js:1020) — LA SEULE PORTE qui décharge (ou laisse débiteur) un homme du matériel qu'il porte, réparée le 04.09 (ronde-6-offen n°7 : « un refus erroné laissait un homme débiteur, sans retour »).</li>
+<li>La PREMIÈRE décision reste lisible sur la pièce (<code>ersteEntscheidung</code>, <code>ersterPruefer</code>) — corriger n'efface pas l'histoire.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter dont la charge change en est informé (<code>materialRueckgabeEntschiedenNotif</code>) — c'est le sujet même du geste.</dd>
+<dt>Et ensuite</dt><dd>Le stock est recalculé : contre-écriture retirée si on repasse à « refusé », re-bookée (sous les mêmes verrous anti-double-retour) si on repasse à « accepté ».</dd>
+<dt>Bords</dt><dd>Rückgabe encore « en Prüfung » : « Ungültige Entscheidung » (il n'y a pas encore de décision à démentir — c'est <code>rueckgabeEntscheiden</code> qu'il faut). Contre-écriture disparue (Journal purgé) : aligne l'état sans fabriquer ni effacer un mouvement fantôme. Idempotent (même statut redemandé : rien ne se passe, aucune trace pour un non-geste).</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:993-1102 ; src/modules/material/components/MaterialVerfolgung.jsx:550-573,1016-1049 ; src/modules/verlauf/aktionen.js:583.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-vorschlaege-radar">
+<h4>QR-Verfolgung › Vorschläge — accepter / refuser un Vorschlag du radar</h4>
+<dl>
+<dt>Quand</dt><dd>Le radar (<code>materialVorschlaege</code>) propose de lui-même : une Rückgabe überfällig à réclamer, un réapprovisionnement sous le seuil, une sortie planifiée pas encore bookée en QR.</dd>
+<dt>Avant</dt><dd>Droit <code>material</code> (ou Einsatzplaner). Trois familles de Vorschläge (<code>MAT_VORSCHLAG_TYP</code>) : <b>rueckgabe_faellig</b> (priorité « hoch », détail nommant le motif exact via <code>vorschlagGrundText</code>), <b>nachbestellen</b> (« hoch » si le disponible est ≤0, sinon « mittel »), <b>ausgeben_geplant</b> (« mittel » — le plan prévoit plus que ce qui est réellement sorti).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Onglet « 🤖 Vorschläge » (badge = nombre ouvert) — chaque carte : titre, détail, priorité, porteurs actuels (pour rueckgabe_faellig), une action de contact directe par porteur.</li>
+<li>« Übernehmen »/« ✓ [type] » : pour rueckgabe_faellig ou ausgeben_geplant, ouvre directement le <code>MaterialAktionSheet</code> pré-rempli (Baustelle, Menge) — la Bewegung n'est bookée qu'au bout de la procédure QR complète, jamais en un clic aveugle. Pour nachbestellen, une simple confirmation trace la décision (aucun mouvement de stock — « la décision suffit »).</li>
+<li>« ✕ Ablehnen » exige un motif (« Warum? Was korrigierst du? ») → porte <code>materialRepository.vorschlagEntscheiden({vorschlag,status:"abgelehnt",wer,notiz})</code> (repository.js:356).</li>
+<li>La décision est tracée AU JOURNAL UNIVERSEL (03.09.2026, corrigée par Wilfrid) : <code>logEreignis({aktion:"vorschlag_entschieden",vorher:ancien statut,nachher:nouveau,grund})</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Einsatzleitung reçoit <code>materialVorschlagEntschiedenNotif</code> — « Material-Vorschlag übernommen/abgelehnt », priorité « info » — « les Vorschläge sont connectés à l'Einsatztabelle ».</dd>
+<dt>Et ensuite</dt><dd>Un Vorschlag refusé mémorise la clé de l'OCCURRENCE (jour de <code>seit</code>, n°346/Wortlaut 166) : un retour complet puis re-sortie fait renaître une nouvelle occurrence — un refus ne fait jamais taire une alerte future pour toujours.</dd>
+<dt>Bords</dt><dd>Aucun Vorschlag ouvert : « Keine offenen Vorschläge — alles im grünen Bereich. »</dd>
+<dt>Sources</dt><dd>src/modules/material/logic.js:1999-2128 ; src/modules/material/repository.js:352-395 ; src/modules/material/components/MaterialVorschlaege.jsx ; src/modules/notifications/ereignisse.js:817-829.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-nicht-angekommen">
+<h4>QR-Verfolgung › Journal — « ⚠ Nicht angekommen » (Fehlschlag) &amp; la veille automatique des 14 jours</h4>
+<dl>
+<dt>Quand</dt><dd>Une remise en dépôt (« am Ausgabeort ablegen ») n'a jamais eu lieu réellement, ou pas confirmée — le Material-Manager le sait avant même que 14 jours passent.</dd>
+<dt>Avant</dt><dd>Bouton visible seulement quand <code>uebergabeNochUnterwegs(b,bewegungen)</code> est vrai — c'est-à-dire quand il reste RÉELLEMENT de la marchandise dehors sur cette écriture précise (n°311/n°312 : plafonné à ce qui est encore dehors, jamais la quantité brute de l'écriture d'origine). Motif obligatoire.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Journal → « ⚠ Nicht angekommen » sur une Ausgabe en dépôt sans réponse → relit <code>uebergabeUnterwegsMenge</code> À LA SECONDE DU CLIC (pas au rendu) → <code>frage({eingabe:{Grund Pflicht}})</code>.</li>
+<li>Porte <code>materialRepository.fehlschlagVerbuchen(id,wer,grund)</code> (repository.js:593) : refuse si déjà répondue (« Diese Übergabe wurde bereits beantwortet — Storno statt Fehlschlag nutzen »), écrit une Rückgabe compensatoire au Lager pour exactement ce qui est encore dehors, marque l'écriture d'origine <code>fehlgeschlagen:true</code> — jamais effacée.</li>
+<li>LA MÊME PORTE est appelée AUTOMATIQUEMENT, SEULE, par <code>fehlgeschlageneKandidaten(bewegungen,now,14)</code> (logic.js:1192) via un <code>useEffect</code> de MaterialVerfolgung (App montée) : toute remise en dépôt sans réponse depuis plus de 14 jours calendaires de Berlin ET encore réellement dehors est verbuchée, signée « System (automatisch) ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Cloche à <code>dispo:material</code> — <code>materialUebergabeFehlgeschlagenNotif</code>, priorité « wichtig » : « Übergabe fehlgeschlagen … Bestand ist zurück im Lager. » <b>Aucun Mitarbeiter n'est jamais nommé ni accusé</b> par la veille automatique (Wortlaut 163 : « un automate n'accuse pas un homme sur une heuristique ») — un homme qui avait en fait bien reçu le matériel se retrouve écrit « fehlgeschlagen » sans que ce soit lui l'auteur du constat.</dd>
+<dt>Et ensuite</dt><dd>Ce Fehlschlag posé par l'automate peut être LEVÉ par un humain (fonction suivante) — c'est la seule décision de la maison qu'un automate pose seul et qu'un écran sait défaire.</dd>
+<dt>Bords</dt><dd>Rien de réellement dehors (déjà rentré par un autre canal) : refus, « nichts zurückzubuchen ». Remise déjà répondue : refus, orientation vers Storno.</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:590-640 ; src/modules/material/logic.js:1186-1199 ; src/modules/material/components/MaterialVerfolgung.jsx:118-126,1234-1265 ; src/modules/notifications/ereignisse.js:514-533.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-fehlschlag-aufheben">
+<h4>QR-Verfolgung › Journal — « ↺ Fehlschlag aufheben »</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme réellement reçu son matériel mais n'a simplement pas répondu à temps à l'écran — la veille des 14 jours l'a écrit « fehlgeschlagen » à sa place, à tort. « C'est la DIGNITÉ d'un homme » (04.09, constructeur R6).</dd>
+<dt>Avant</dt><dd>Droit <code>admin</code> OU <code>darfStorno</code> (même famille que le Storno). Motif obligatoire.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Journal → « ↺ Fehlschlag aufheben » (visible sur une écriture <code>fehlgeschlagen</code> non stornée) → <code>frage({eingabe:{Grund Pflicht}})</code>.</li>
+<li>Porte <code>materialRepository.fehlschlagAufheben(id,wer,grund)</code> (repository.js:658) : vérifie que la contre-écriture du Fehlschlag est ENCORE là et intacte (sinon « bitte von Hand korrigieren »), retire cette contre-écriture, redonne à l'Ausgabe son statut « unterwegs ».</li>
+<li>L'audit garde LES DEUX lignes — le Fehlschlag posé, puis sa levée — jamais un effacement.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La même équipe qui a reçu la cloche du Fehlschlag reçoit celle de la levée (best-effort).</dd>
+<dt>Et ensuite</dt><dd>L'écriture redevient une remise « en Prüfung » ordinaire — l'homme peut la confirmer normalement via « Übergabe am Einsatzort bestätigen ».</dd>
+<dt>Bords</dt><dd>Storno posé entretemps sur cette Ausgabe : refus (« lässt sich nicht mehr aufheben »). Idempotent (pas de Fehlschlag actif : rien ne se passe).</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:642-699 ; src/modules/verlauf/aktionen.js:396.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-menge-korrigieren">
+<h4>QR-Verfolgung › Journal — « ✎ Menge » (corriger la quantité d'une écriture)</h4>
+<dl>
+<dt>Quand</dt><dd>Une Menge a été mal tapée (« 4 cônes au lieu de 14 ») et une écriture déjà signée ne devrait pas être détruite pour corriger une frappe.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>material</code> (surcharge comprise), MOIS CLOS vérifié, motif obligatoire — les « trois règles du 04.09 » posées sur toute porte neuve « parce qu'elles protègent la même chose : une pièce qui porte de l'argent ne se corrige pas en silence ». Une unité numérotée refuse : « eine QR-Einheit ist immer genau 1 — hier gibt es keine Menge zu korrigieren ». Une écriture stornée/fehlgeschlagen refuse aussi (« erst aufheben, dann korrigieren »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Journal → « ✎ Menge » → boîte en DEUX temps (le NOMBRE, puis le MOTIF — jamais mélangés dans un même champ) : Menge, puis Grund der Korrektur (Pflicht).</li>
+<li>Porte <code>materialRepository.bewegungMengeKorrigieren(id,menge,grund,wer,{rolle,schreibRechte})</code> (repository.js:1115) : refuse si la nouvelle quantité dépasse le disponible (pour une Ausgabe augmentée) ou ce qui est encore dehors (pour une Ausgabe réduite ou une Rückgabe augmentée).</li>
+<li>La première Menge reste lisible sur la pièce (<code>mengeVorher</code>) — jamais effacée ; le Journal l'affiche « ✎ Menge korrigiert (14 → 4) ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Celui qui PORTE la charge apprend qu'elle a changé : <code>materialAusgegebenNotif</code> avec « (vorher 14) » dans le texte.</dd>
+<dt>Et ensuite</dt><dd>Recalcule <code>artikelStand</code> partout.</dd>
+<dt>Bords</dt><dd>Même montant redemandé : idempotent, aucune trace. Mois clos : « Monat JJJJ-MM ist geschlossen — Menge korrigieren nicht mehr möglich. Erst den Monatsabschluss öffnen. »</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:91-115,1104-1168 ; src/modules/verlauf/aktionen.js:606.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-annahme-korrigieren">
+<h4>QR-Verfolgung › Journal — « ✎ Doch voll erhalten / Doch abgelehnt / Teilannahme » (corriger une réponse d'Übergabe)</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme qui a répondu « refusé » ou « 2 sur 12 » à une remise s'était trompé — la réponse doit être corrigée sans détruire l'écriture d'origine.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>material</code>, mois clos vérifié (sur la date de la RÉPONSE d'origine, pas de l'Ausgabe), motif obligatoire. Une Übergabe jamais répondue refuse (« sie lässt sich nicht korrigieren » — c'est <code>uebergabeBestaetigen</code> qu'il faut, pas cette porte).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Journal → trois boutons contextuels sur une Ausgabe déjà répondue et non stornée : « Doch voll erhalten », « Doch abgelehnt », « Teilannahme » (avec quantité si teilweise).</li>
+<li>Porte <code>materialRepository.annahmeKorrigieren(bewegungId,{annahme,mengeErhalten,grund},wer,{rolle,schreibRechte})</code> (repository.js:1180).</li>
+<li>Retire l'ancienne contre-écriture (refusée/reliquat) si elle est encore là ET intacte ; pour un TRANSFERT (S42), retire aussi la seconde contre-écriture (le litige reposé sur la Baustelle source) — sauf si l'homme de cette Baustelle source a DÉJÀ répondu à ce litige (refus explicite : « der strittige Rücklauf … wurde bereits verbucht »).</li>
+<li>Repose le reliquat au bon endroit : au Lager pour une sortie de comptoir, EN LITIGE sur la Baustelle source pour un transfert (même règle que la remise d'origine, S42).</li>
+<li>La PREMIÈRE réponse du salarié reste lisible (<code>ersteAnnahme</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Cloche <code>materialUebergabeAnnahmeNotif</code> avec la nouvelle annahme, priorité « info » ou « wichtig » selon le cas.</dd>
+<dt>Et ensuite</dt><dd>Recalcule tout le stock lié à cette écriture.</dd>
+<dt>Bords</dt><dd>Teilannahme : la Menge doit être strictement entre 0 et le total. Mois clos : refus nommant le mois.</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:1104-1286 ; src/modules/verlauf/aktionen.js:599.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-verlust-melden">
+<h4>QR-Verfolgung › Journal — « ✖ Verlust » (l'objet perdu)</h4>
+<dl>
+<dt>Quand</dt><dd>Une pièce de matériel a réellement disparu sur un chantier (perdue, volée, jamais retrouvée) — l'homme qui la portait n'en est plus responsable, et l'entreprise a perdu de l'argent.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>material</code>. La quantité encore dehors sur cette écriture est relue AVANT la boîte (« Nichts mehr draußen — bereits zurückgebucht » si rien à déclarer). Motif obligatoire (« Grund des Verlusts »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Journal → « ✖ Verlust » → boîte en deux temps (Menge, puis Grund) — texte explicite : « Das Material verlässt die Baustelle UND den Lagerbestand — es kommt nicht zurück. Der Wert wird abgeschrieben. »</li>
+<li>Porte <code>materialRepository.verlustBuchen({artikelId,art:"verlust",baustelle,menge,grund,wer,fotoId,rolle,schreibRechte})</code> (repository.js:1376).</li>
+<li>Écrit un mouvement de type <code>verlust</code> (SOLDE la sortie comme une Rückgabe — l'homme n'en est plus comptable, <code>MAT_ABGANG</code>) ET fait BAISSER le <code>bestand</code> de l'article — le seul mouvement du module qui réduit le patrimoine compté, distinct du Schaden (05.09, S43 : « les deux types NE SONT PAS le même mouvement d'argent »).</li>
+<li>Trace <code>logEreignis({aktion:"material_verlust",vorher:bestand,nachher:bestand-menge,details:{wert:preis×menge}})</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le radar de réappro se déclenche sur le DISPONIBLE (jamais sur le patrimoine seul) — même une pièce cassée qui ne touche plus au bestand fait sonner le seuil si elle sortait du stock utilisable.</dd>
+<dt>Et ensuite</dt><dd>Le Lager compte un article de moins — définitivement — visible dans « Was das Material umsonst kostet » (Lage &amp; Analyse) sous « Verluste je Baustelle » et dans <code>AKTION_LABEL</code> : « Material als verloren gemeldet ».</dd>
+<dt>Bords</dt><dd>Menge dépassant ce qui est dehors : refus (« Auf dieser Baustelle liegt nicht so viel »). Mois clos : <b>non vérifié</b> ici (<code>verlustBuchen</code> n'appelle pas <code>monatSperrePruefen</code>, contrairement aux quatre portes de correction — une écriture NOMMÉE ici, pas une correction d'une écriture passée).</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:1346-1438 ; src/modules/material/logic.js:819-887 (artikelStand) ; src/modules/verlauf/aktionen.js:616 ; src/modules/material/components/MaterialVerfolgung.jsx:649-674.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-schaden-melden">
+<h4>QR-Verfolgung › Journal — « 💥 Schaden » (matériel détruit sur place)</h4>
+<dl>
+<dt>Quand</dt><dd>Une pièce est cassée sur le chantier (pas perdue — elle est physiquement là, mais inutilisable).</dd>
+<dt>Avant</dt><dd>Même famille que Verlust — droit, quantité relue, motif obligatoire (« Beschreibung des Schadens (Pflicht) »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Journal → « 💥 Schaden » — texte explicite, DIFFÉRENT du Verlust (S42/S43 : « les deux feuilles disaient la même phrase, corrigé ») : « Das Stück kommt als defekt ins Lager zurück: der Bestand bleibt, der verfügbare Bestand sinkt — es kann nicht wieder ausgegeben werden. »</li>
+<li>Même porte <code>verlustBuchen({art:"schaden",…})</code> : le <code>bestand</code> NE BOUGE PAS (contrairement au Verlust) ; la pièce déplace de <code>draußen</code> vers <code>defekt</code> — hors du disponible (<code>artikelStand().imLager</code> l'exclut), mais toujours comptée au patrimoine, physiquement au dépôt, en attente de réparation ou de mise au rebut.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Comme le Verlust, une cloche de réappro peut se déclencher.</dd>
+<dt>Et ensuite</dt><dd>Une pièce « defekt » n'est plus jamais ré-attribuable en Ausgabe tant qu'elle reste dans cet état — aucune porte de « réparation » ne la remet en circulation (lacune : la maison n'a pas de geste « réparé, redevient disponible »).</dd>
+<dt>Bords</dt><dd>Même contrôle de quantité que le Verlust.</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:1346-1438 ; src/modules/verlauf/aktionen.js:615.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-journal-supprimer-ligne">
+<h4>QR-Verfolgung › Journal — 🗑 supprimer une ligne / réinitialiser tout le tableau (Administrator)</h4>
+<dl>
+<dt>Quand</dt><dd>Une écriture est une erreur de saisie pure, ou (exceptionnellement) tout le tableau de bord matériel doit repartir de zéro.</dd>
+<dt>Avant</dt><dd>Suppression d'une ligne : droit <code>admin</code> OU <code>darfStorno</code>. Réinitialisation complète : réservée à <code>admin</code> (master/chefin), section « 🔐 Administrator-Werkzeuge », visible seulement pour eux (App.jsx:9103-9105).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« 🗑 » sur une ligne → <code>frage({gefahr:true,details:"Die Bewegung verschwindet aus dem Verlauf; der Bestand bleibt, wie er jetzt ist. Dieser Schritt ist unwiderruflich.",eingabe:{Grund Pflicht}})</code> → <code>materialRepository.bewegungLoeschen(id,wer,grund)</code> (repository.js:398) — retire l'écriture, garde une trace complète dans l'audit ET au journal universel.</li>
+<li>« Material-Dashboard zurücksetzen » → <code>frage({wort:"ZURÜCKSETZEN",gefahr:true,eingabe:{Grund Pflicht}})</code> → <code>materialRepository.bewegungenLeeren(wer,grund)</code> (repository.js:417) : vide TOUTES les bewegungen, TOUTES les rueckgaben, toutes les décisions de Vorschlag. L'inventaire et les réglages QR restent.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de spécifique — les cartes « Noch bei mir » des Mitarbeiter se videraient au prochain calcul si le reset était utilisé (geste extrêmement rare).</dd>
+<dt>Et ensuite</dt><dd>Rien d'automatique.</dd>
+<dt>Bords</dt><dd>La suppression d'une ligne est <b>irréversible</b> — pas de porte « restaurer une ligne supprimée ».</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:397-431 ; src/legacy/App.jsx:9103-9105,1103-1105.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-etiketten-qr-einzel">
+<h4>QR-Verfolgung › Artikel — Étiquettes QR &amp; « Individuelle QR-Codes je Kategorie » (Administrator)</h4>
+<dl>
+<dt>Quand</dt><dd>Imprimer les étiquettes des articles, et décider si une catégorie entière (ex. GMSR) est suivie PIÈCE PAR PIÈCE (une QR par unité numérotée) ou EN VRAC (une seule QR pour tout l'article).</dd>
+<dt>Avant</dt><dd>Impression : droit <code>material</code>. Interrupteur par catégorie : réservé à <code>admin</code>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Toolbar « Etiketten drucken » (par article seul, par catégorie, ou par groupe) — <code>etikettenAnzahl</code> (logic.js:792) calcule d'AVANCE combien d'étiquettes seront réellement produites (jamais une planche vide, n°289).</li>
+<li>Interrupteur « ◈ Individuelle QR-Codes je Kategorie » → porte <code>materialRepository.qrEinzelKategorieSetzen(kategorie,aktiv,wer)</code> (repository.js:856) — décide combien d'unités seront numérotées Nr.1…N pour toute cette catégorie.</li>
+<li>Trace <code>logEreignis({aktion:"qr_einzel_kategorie_gesetzt",vorher:"aktiv/inaktiv",nachher})</code> — décision muette réparée le 03.09.2026 (elle « change la façon dont tout un pan du Lager est compté »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de direct — l'effet se voit à la prochaine Ausgabe (« combien d'unités numérotées possibles ») et sur l'étiquette elle-même.</dd>
+<dt>Et ensuite</dt><dd>Chaque unité numérotée devient un objet suivi séparément — <code>einheitFehler/einheitHalter</code> (logic.js) tranchent chaque décision de sortie/retour au niveau de LA pièce, jamais de l'article global.</dd>
+<dt>Bords</dt><dd>Sélection produisant 0 étiquette (article à Bestand 0 en Einzel-QR) : « Keine Etiketten für diese Auswahl — nichts zu drucken. »</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:856-874 ; src/modules/material/logic.js:763-796 ; src/legacy/App.jsx:9417-9427.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-ma-mitnehmen">
+<h4>Mitarbeiter › Material — « ➡ Mitnehmen » (scan QR pour prendre)</h4>
+<dl>
+<dt>Quand</dt><dd>Le salarié prend lui-même du matériel au dépôt, ou confirme qu'il l'emporte sur son chantier.</dd>
+<dt>Avant</dt><dd>Écriture réservée à la personne elle-même (n°303, Wortlaut 162 : « pas de scan matériel » en mode <code>nurLesen</code> — vue empruntée par un Dispo, boutons grisés avec le mot exact <code>MA_ANSICHT_SPERRWORT</code>=« Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert. »). Une unité déjà dehors (chez lui ou un autre) bloque : « sie ist bei jemand anderem ».</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Onglet « Material » (icône badge s'il porte des Übergaben en attente, App.jsx:11879) → « 📷 QR-Code scannen » (deep-link natif ou <code>MaterialScan</code>).</li>
+<li>Sheet « ➡ Mitnehmen (auf die Baustelle) » : Baustelle (préremplie sur la sienne planifiée), Menge, Zustand, Notiz.</li>
+<li>Même porte que côté Lager : <code>mat.bewegungBuchen({typ:"ausgabe",empfaenger:maName,empfaengerId:maId,wer:maName,gueltigeBaustellen})</code> — la Baustelle doit exister dans SA planification (pas de chantier fantôme par faute de frappe).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez la Materialwirtschaft : cloche <code>materialMitgenommenNotif</code> — « Material per QR mitgenommen », priorité « wichtig » (l'homme, pas le Lager, a fait le geste).</dd>
+<dt>Et ensuite</dt><dd>La position rejoint « Noch bei mir » (voir fonction suivante).</dd>
+<dt>Bords</dt><dd>Mode Nur-Ansicht (un Dispo consulte SON écran) : bouton grisé, mot exact affiché.</dd>
+<dt>Sources</dt><dd>src/modules/material/components/MaterialMaBereich.jsx:365-427,460-487 ; src/lib/roles.js:451 (MA_ANSICHT_SPERRWORT) ; src/modules/notifications/ereignisse.js:636-646.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-ma-rueckgabe-einreichen">
+<h4>Mitarbeiter › Material — « Noch bei mir » › « ↩ Ins Lager zurückbringen » (Rückgabe einreichen)</h4>
+<dl>
+<dt>Quand</dt><dd>Le salarié rend du matériel — mais PAS directement au comptoir : il soumet une preuve (photo) que la Materialwirtschaft doit valider avant que le stock ne bouge.</dd>
+<dt>Avant</dt><dd>Photo OBLIGATOIRE (« Foto der Rückgabe ist Pflicht »). Menge ne peut pas dépasser ce qui lui est réellement attribué (<code>meinMaterial</code>) moins ce qui est déjà en Prüfung pour lui.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Carte « Noch bei mir » → « ↩ Zurückbringen (ins Lager) » (grisé « Rückgabe wird geprüft » si tout est déjà soumis).</li>
+<li>Sheet « zurueck » : Baustelle (parmi celles où il porte du matériel), Menge, photo (obligatoire), Zustand, Notiz.</li>
+<li>Porte <code>materialRepository.rueckgabeEinreichen({artikelId,baustelle,menge,maId,maName,fotoId,notiz,zustand,einheitNr})</code> (repository.js:876) : vérifie qu'il porte réellement au moins cette quantité (via <code>meinMaterial</code>), déduit ce qui est déjà « en Prüfung » ailleurs pour lui.</li>
+<li><b>Cette soumission n'écrit AUCUN mouvement de stock</b> — elle crée une ENTRÉE en attente (<code>status:"pruefung"</code>) et n'apparaît PAS non plus au journal universel (aucun <code>logEreignis</code> dans <code>rueckgabeEinreichen</code> — seul l'audit privé du module la trace ; c'est la porte <code>rueckgabeEntscheiden</code>, quand le Lager décide, qui écrit à <code>logEreignis</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Lager reçoit <code>materialRueckgabePruefungNotif</code> — « Material-Rückgabe prüfen », priorité « wichtig », <code>ziel:{view:"material"}</code>.</dd>
+<dt>Et ensuite</dt><dd>Le matériel reste « Noch bei mir » avec un badge « ⏳ N zur Prüfung eingereicht — Bestand noch unverändert » jusqu'à la décision du Lager (Freigeben/Ablehnen, fonctions plus haut).</dd>
+<dt>Bords</dt><dd>Photo manquante : « Noch ein Foto des Materials — ohne Foto kann die Rückgabe nicht geprüft werden. » Rien de plus à rendre (tout déjà en Prüfung) : « Diese Rückgabe wird bereits vollständig geprüft. »</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:876-912 ; src/modules/material/components/MaterialMaBereich.jsx:489-520 ; src/modules/notifications/ereignisse.js:831-838.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-ma-uebergabe-bestaetigen">
+<h4>Mitarbeiter › Material — « Übergabe am Einsatzort bestätigen » (Alles annehmen / Teilannahme / Ablehnen)</h4>
+<dl>
+<dt>Quand</dt><dd>Le Lager a déposé du matériel à son intention (« am Ausgabeort ablegen ») ou l'a transféré depuis un autre chantier — le salarié doit se prononcer sur ce qu'il a réellement trouvé/reçu.</dd>
+<dt>Avant</dt><dd>Aucune décision requise pour VOIR la carte ; le bouton « ✓ Alles annehmen » reste bloqué tant que la photo du dépôt n'est pas confirmée chargée (<code>fotoGeprueft</code>). Un refus ou une Teilannahme exige un motif (« Grund oben in „Zustand / Besonderheiten“ — Pflicht »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Section « 📍 ÜBERGABE AM EINSATZORT BESTÄTIGEN » (au-dessus de « Noch bei mir » dans « Mein Material ») : photo du Lager, zustand à l'ausgabe, message du Lager, quantité RÉELLEMENT encore dehors (<code>uebergabeUnterwegsMenge</code>, jamais la quantité brute de l'écriture, n°312).</li>
+<li>Trois issues (Bloc 21) — « ✓ Alles annehmen » (<code>frage("Material geprüft und ALLES erhalten?")</code>) ; « ◐ Nur teilweise… » (saisir la quantité reçue, le reste part au refus) ; « ✗ Ablehnen » (<code>frage("Material wirklich KOMPLETT ablehnen?")</code>, refus si <code>defekt/beschaedigt</code> sans description des « Mängel »).</li>
+<li>Porte <code>materialRepository.uebergabeBestaetigen(id,maName,{zustand,notiz,annahme,mengeErhalten,maengel,fotoId})</code> (repository.js:437).</li>
+<li>Le reliquat rentre au Lager pour une sortie de comptoir (dans SON état, <code>defekt</code> si annoncé ainsi) ; pour un TRANSFERT (S42), il repart EN LITIGE sur la Baustelle source, au nom de celui qui l'y portait — pas au Lager, la marchandise n'y était plus.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Lager reçoit <code>materialUebergabeAnnahmeNotif</code> — titre selon l'issue (« bestätigt »/« nur teilweise angenommen »/« abgelehnt »), priorité « info » sur acceptation totale, « wichtig » sinon.</dd>
+<dt>Et ensuite</dt><dd>La ligne quitte la section « Übergabe zu bestätigen » et rejoint « Noch bei mir » (acceptation) ou disparaît (refus complet — rien à sa charge). Trace <code>logEreignis</code> — codes « Vollständig angenommen »/« Teilweise angenommen »/« Annahme abgelehnt » (aktionen.js:42-44).</dd>
+<dt>Bords</dt><dd>Marchandise déjà rentrée entretemps (n°311/n°312) : la carte ne se propose même plus (<code>uebergabeNochUnterwegs</code> filtre les cartes affichées). Double confirmation : la porte refuse tout second passage (« Diese Übergabe wurde bereits beantwortet »).</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:433-588 ; src/modules/material/components/MaterialMaBereich.jsx:168-269 ; src/modules/notifications/ereignisse.js:865-885 ; src/modules/verlauf/aktionen.js:42-44.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-ma-mein-verlauf">
+<h4>Mitarbeiter › Material — « Mein Verlauf » (lecture personnelle)</h4>
+<dl>
+<dt>Quand</dt><dd>Le salarié veut retrouver ce qu'il a pris, rendu, ou ce qui l'a déchargé — même quand ce n'est pas lui qui a tapé l'écriture.</dd>
+<dt>Avant</dt><dd>Lecture seule.</dd>
+<dt>Etapes</dt><dd><ol>
+<li><code>meinVerlauf(bewegungen,rueckgaben,{maId,maName,grenze:60})</code> (logic.js:2270) fusionne trois sources : ses propres scans (empfaenger ou wer = lui), ce qui le DÉCHARGE même écrit par quelqu'un d'autre (un Storno ou Fehlschlag posé par la Disposition, une reprise ordinaire au comptoir d'une unité numérotée), et ses soumissions de Rückgabe (statut de Prüfung inclus).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — lecture privée.</dd>
+<dt>Et ensuite</dt><dd>Rien d'automatique.</dd>
+<dt>Bords</dt><dd>C'est la réparation du n°157 (« UN REGISTRE À SENS UNIQUE ») : avant, une Ausgabe annulée par la Disposition n'apparaissait JAMAIS dans le registre du salarié — il voyait « ✓ Alles zurückgegeben » et neuf lignes « mitgenommen » sans une seule décharge.</dd>
+<dt>Sources</dt><dd>src/modules/material/logic.js:2255-2321 ; src/modules/material/components/MaterialMaBereich.jsx:319-347.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-aushang-publier">
+<h4>Mitteilungen › Schwarzes Brett — publier / modifier / supprimer un Aushang</h4>
+<dl>
+<dt>Quand</dt><dd>Une consigne matérielle concerne toute la maison, pas seulement l'équipe d'un jour (ex. « nouvelle procédure de retour QR »).</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>anschlaege</code> (roles.js:845-846) — le Material-Manager en fait partie depuis le 05.09 (scénario terrain S72 : « Silke publie, modifie puis supprime son Aushang »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran « Mitteilungen » → section Schwarzes Brett → Titel + texte → « Veröffentlichen ».</li>
+<li>L'id de la notification de publication est déterministe par (annonce × destinataire) — republier remplace, jamais n'empile (<code>anschlagNotif</code>, ereignisse.js).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez le Mitarbeiter : onglet Chat. Chez la Disposition : écran Mitteilungen — cloche « Neuer Aushang am Schwarzen Brett », priorité « wichtig ».</dd>
+<dt>Et ensuite</dt><dd>Rien d'automatique côté module Material.</dd>
+<dt>Bords</dt><dd>Avant le 05.09, ce droit n'existait PAS pour Material — il était déduit à tort du nombre de fils de messagerie lus (défaut S72 documenté dans roles.js lui-même), corrigé en une liste explicite.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:813-846 ; src/modules/notifications/ereignisse.js:471-479.</dd>
+</dl>
+</article>
+
+<article class="fn" id="material-mitarbeiter-entfernt">
+<h4>Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte du matériel</h4>
+<dl>
+<dt>Quand</dt><dd>La Verwaltung/GF supprime un salarié du Datencenter (Austritt) alors que des Ausgaben sont encore ouvertes à son nom.</dd>
+<dt>Avant</dt><dd>Déclenchée automatiquement par la cascade de retrait — le Material-Manager ne l'initie pas.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Porte <code>materialRepository.mitarbeiterEntfernt(mitarbeiterId,akteur)</code> (repository.js:1462) : trouve toutes les Ausgaben ouvertes de cet homme (non stornées, non fehlgeschlagen, non déjà marquées).</li>
+<li>Marque CHAQUE position <code>austrittOffen:true</code> avec date et motif « Mitarbeiter entfernt — Material noch nicht zurück » — <b>NE REND RIEN</b> (doctrine explicite du S33 : « rien ne se rend tout seul » — un homme qui part ne repose pas deux lampes sur l'étagère en partant ; rembourser automatiquement serait le mensonge comptable interdit).</li>
+<li>Une ligne de Verlauf universel par position, et UNE cloche à id déterministe pour <code>dispo:material</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Dans « RÜCKGABEN OFFEN » : badge rouge « 🚪 Empfänger entfernt » sur chaque position concernée.</dd>
+<dt>Et ensuite</dt><dd>Le Material-Manager doit décider LUI-MÊME : Rückgabe, Fehlschlag, ou Verlust — la porte ne le fait jamais à sa place.</dd>
+<dt>Bords</dt><dd>Aucune Ausgabe ouverte pour cet homme : rien ne se passe (retour <code>{positionen:0,artikel:0}</code>).</dd>
+<dt>Sources</dt><dd>src/modules/material/repository.js:1440-1501 ; src/modules/material/components/MaterialVerfolgung.jsx:892-900.</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Il ne voit pas « Verlauf (wer hat was getan) »</b> — l'écran universel « qui a fait quoi » (groupe PROTOKOLL) n'est PAS dans <code>DISPO_ALLOW.material</code> (roles.js:260) : seuls master, chefin, teamleiter l'ont. Pourtant plusieurs de ses gestes (transfert, Verlust/Schaden, Fehlschlag, corrections d'argent, décisions de Vorschlag/Rückgabe) écrivent bien à <code>logEreignis</code>. Le Material-Manager les relit dans SON propre Journal (QR-Verfolgung) et l'écran « Material › Verlauf », jamais dans l'écran maison qui les agrège tous domaines confondus.</li>
+<li><b>Il n'écrit pas la sortie/le retour ordinaires au journal universel.</b> <code>bewegungBuchen</code> (Ausgeben/Zurücknehmen — le geste le plus fréquent) et <code>rueckgabeEinreichen</code> (soumission MA) n'appellent jamais <code>logEreignis</code> ; les codes « ausgabe_gebucht »/« rueckgabe_gebucht »/« rueckgabe_eingereicht » n'ont même pas d'entrée dans <code>AKTION_LABEL</code>. Aujourd'hui l'app ne trace ces gestes que dans l'audit privé du module — c'est une lacune assumée par construction, pas un oubli d'écran.</li>
+<li><b>Il ne peut pas éditer le Wochenplan général au-delà de la colonne Material</b> — <code>DISPO_PLAN_SCHREIBT</code> (plan, tab « Wochenplan ») exclut <code>material</code> ; seule sa propre colonne matérielle est ouverte (<code>MATERIAL_SCHREIBT</code>). Il lit le reste du plan sans pouvoir le modifier.</li>
+<li><b>Il ne peut pas envoyer un fichier au Baustellen-Postfach ou au Datencenter</b> — le domaine <code>dateien</code> (roles.js:811-812) ne l'inclut pas ; il voit le Postfach mais n'y écrit rien (le commentaire de la maison le nomme explicitement dans les cinq profils qui « voient sans écrire »).</li>
+<li><b>Il ne peut pas décider une Krankmeldung, un Antrag Urlaub, une Bestätigung, une Durchführung</b> — ces domaines n'appartiennent ni à sa matrice ni à son menu.</li>
+<li><b>Il ne peut pas storner/effacer/réinitialiser en Administrator</b ; les gestes « admin » (supprimer une ligne de Journal, Audit, réinitialiser le Dashboard, ouvrir/fermer les Einzel-QR par catégorie) restent réservés à <code>master</code>/<code>chefin</code> (<code>istAdmin</code>) — le Material-Manager, lui, a le droit du STORNO ordinaire (<code>darfStorno</code>) depuis le 04.09, mais pas ces quatre gestes-là.</li>
+<li><b>Il ne peut pas corriger une écriture d'un mois clos</b> — les quatre « portes de l'argent » (Menge, Annahme, Storno aufheben, et implicitement toute nouvelle porte de correction) vérifient <code>abschlussRepository.istGeschlossen(mois)</code> et refusent nommément : « Erst den Monatsabschluss öffnen » — seuls master/chefin/lohn rouvrent un mois (domaine <code>abschluss</code>).</li>
+<li><b>Il ne peut pas remettre en circulation une pièce « defekt »</b> — l'app n'a aucune porte de « réparation » : une pièce cassée reste hors du disponible jusqu'à ce qu'un humain la retire physiquement du compte par un autre chemin (aujourd'hui, aucun écran ne le fait — lacune constatée, pas inventée).</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<table><tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Einsatzleitung</td><td><code>materialVorschlagEntschiedenNotif</code> quand un Vorschlag radar est tranché ; le stock disponible qu'elle lit avant de planifier</td><td><code>materialGeplantNotif</code> dès qu'un article est nommé dans une position de plan (déclencheur de sa journée)</td><td>notifications, <code>ziel:{view:"material"}</code> ; colonne Material partagée du Wochenplan</td></tr>
+<tr><td>Mitarbeiter</td><td><code>materialAusgegebenNotif</code>, <code>materialRueckgabeFaelligNotif</code>, <code>materialRueckgabeEntschiedenNotif</code>, <code>materialUebergabeAnnahmeNotif</code> (issue de la remise)</td><td><code>materialMitgenommenNotif</code>, <code>materialRueckgabePruefungNotif</code>, la réponse à une Übergabe (Alles annehmen/Teilweise/Ablehnen)</td><td>cloches, onglet « Material » du Mitarbeiter, scan QR partagé</td></tr>
+<tr><td>Teamleiter</td><td>rien de spécifique — voit son Journal via ses propres droits (matrice élargie)</td><td>peut lui-même écrire dans le domaine <code>material</code> (co-titulaire de la matrice)</td><td>même sidecar <code>state:material</code>, matrice partagée</td></tr>
+<tr><td>Statistiker</td><td>le coût du matériel perdu/défectueux/immobilisé (Lage &amp; Analyse), lu ailleurs pour les Kosten-Zuordnung</td><td>rien directement</td><td>lecture croisée, pas de cloche</td></tr>
+<tr><td>Geschäftsführung / Administrator</td><td>les traces universelles qu'il produit (transfert, pertes, décisions de Vorschlag, corrections) ; son bloc « 06 · MATERIAL IM EINSATZ » de la Wochenbilanz</td><td>peut rouvrir un mois clos, peut agir en Administrator (reset, audit, suppression de ligne) là où lui ne peut pas</td><td>écran Verlauf universel (qu'il ne voit pas), Bilanz</td></tr>
+<tr><td>Verwaltung</td><td>rien de direct</td><td>la cascade de retrait d'un Mitarbeiter (<code>mitarbeiterEntfernt</code>) marque ses positions ouvertes</td><td>appel de module à module au moment de l'Austritt</td></tr>
+</table>
+</section>

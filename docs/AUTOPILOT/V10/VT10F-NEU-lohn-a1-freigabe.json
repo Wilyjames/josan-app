@@ -1,0 +1,303 @@
+{
+  "joue_le": "2026-09-10T17:41:16.302Z",
+  "rapport": "VT10F-NEU-lohn-a1-freigabe.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre lohn-a1-freigabe",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "lohn-a1-freigabe-gesperrt",
+      "origine": "R01 · A1 (Les droits du lieu) — la Lohn-Freigabe verrouillée par les documents (bandeau ET refus d'écriture), jamais mesurée",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-WERKSTUDENT et son document Prüfungsschein existent (lu maId=p-r01-werkstudent, dokId=0afa3nky3apn)"
+        },
+        {
+          "ok": true,
+          "phrase": "le document part CONTRÔLÉ (geprüft) — lu: geprueft"
+        },
+        {
+          "ok": true,
+          "phrase": "le document porte une échéance d'origine restaurable (lu ablaufAm: \"2028-12-31\")"
+        },
+        {
+          "ok": true,
+          "phrase": "l'échéance bloquante est LUE À L'HORLOGE et tombe entre l'ausgestelltAm et aujourd'hui (2026-01-15 ≤ 2026-08-11 < 2026-09-10)"
+        },
+        {
+          "ok": true,
+          "phrase": "LOHN-MONAT — AUTOMATISCH (Lohn automatisch) se rend, AVANT tout blocage"
+        },
+        {
+          "ok": true,
+          "phrase": "le bandeau « Lohn-Freigabe gesperrt » ne cite PAS encore P-R01-WERKSTUDENT (lu: {\"vorhanden\":false,\"text\":null})"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran « Dokumente & Scheine » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-WERKSTUDENT est choisi dans le sélecteur UNTERLAGENKASTEN (lu: {\"ok\":true,\"libelle\":\"P-R01-WERKSTUDENT\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "WER IST NICHT PLANBAR est LU, et P-R01-WERKSTUDENT n'y est PAS avant le geste (lu: {\"section_trouvee\":true,\"candidat_liste\":false,\"candidat_motif\":null})"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire (crayon ✎ sur Prüfungsschein, champ Ablaufdatum, Speichern) a été utilisé"
+        },
+        {
+          "ok": true,
+          "phrase": "l'Ablaufdatum porte la date bloquée (lu: 2026-08-11, attendu: 2026-08-11)"
+        },
+        {
+          "ok": true,
+          "phrase": "la pruefung (geprüft) reste INTACTE — seul l'Ablaufdatum a changé (lu: geprueft)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-WERKSTUDENT apparaît maintenant dans WER IST NICHT PLANBAR, motif « abgelaufen » (lu: 👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Prüfungsschein (abgelaufen 11.08.2026))"
+        },
+        {
+          "ok": true,
+          "phrase": "LOHN-MONAT — AUTOMATISCH se rend, APRÈS blocage"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran legacy LOHN-GRUNDLAGE (Lohn-Monat) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le champ « Mitarbeiter suchen » existe et la recherche est posée"
+        },
+        {
+          "ok": true,
+          "phrase": "retour sur « Dokumente & Scheine » pour restaurer"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-WERKSTUDENT est de nouveau choisi pour la restauration (lu: {\"ok\":true,\"libelle\":\"P-R01-WERKSTUDENT\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire a restauré l'Ablaufdatum d'origine"
+        },
+        {
+          "ok": true,
+          "phrase": "L'ÉTAT D'ORIGINE EST RESTAURÉ AU CENTIME PRÈS — SOL RENDU (lu: {\"maId\":\"p-r01-werkstudent\",\"dokId\":\"0afa3nky3apn\",\"typName\":\"Prüfungsschein\",\"typRang\":0,\"homonyme\":1,\"ablaufAm\":\"2028-12-31\",\"ausgestelltAm\":\"2026-01-15\",\"pruefStatus\":\"geprueft\"}, attendu ablaufAm: 2028-12-31)"
+        },
+        {
+          "ok": true,
+          "phrase": "WER IST NICHT PLANBAR est LU, et P-R01-WERKSTUDENT l'a QUITTÉ (lu: {\"section_trouvee\":true,\"candidat_liste\":false,\"candidat_motif\":null})"
+        },
+        {
+          "ok": true,
+          "phrase": "LE BANDEAU NE CITE PLUS P-R01-WERKSTUDENT APRÈS DÉBLOCAGE (lu: {\"vorhanden\":false,\"text\":null})"
+        },
+        {
+          "ok": true,
+          "phrase": "le champ « Mitarbeiter suchen » répond encore après le déblocage"
+        }
+      ],
+      "mesures": {
+        "schirm_sprache": "de-DE",
+        "dok_avant": {
+          "maId": "p-r01-werkstudent",
+          "dokId": "0afa3nky3apn",
+          "typName": "Prüfungsschein",
+          "typRang": 0,
+          "homonyme": 1,
+          "ablaufAm": "2028-12-31",
+          "ausgestelltAm": "2026-01-15",
+          "pruefStatus": "geprueft"
+        },
+        "echeance_bloquante_calculee": {
+          "aujourd_hui": "2026-09-10",
+          "ablauf_bloque": "2026-08-11",
+          "ausgestellt_am": "2026-01-15",
+          "ablauf_origine": "2028-12-31"
+        },
+        "bandeau_avant": {
+          "vorhanden": false,
+          "text": null
+        },
+        "choix_ma_unterlagenkasten": {
+          "ok": true,
+          "libelle": "P-R01-WERKSTUDENT"
+        },
+        "gesperrt_panel_avant": {
+          "section_trouvee": true,
+          "candidat_liste": false,
+          "candidat_motif": null
+        },
+        "crayon_2026-08-11": {
+          "ok": true,
+          "cartes": 1,
+          "rang": 0,
+          "parDatum": true,
+          "aktuellTag": "31.12.2028",
+          "texte": "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.28 ✓ GEPRÜFT · STAGING-SOL (SOL DE MESURE) · 10.09.2026, 13:57 ? unklar✕ ung"
+        },
+        "edition_blocage": {
+          "ok": true,
+          "valeur": "2026-08-11"
+        },
+        "dok_apres_blocage": {
+          "maId": "p-r01-werkstudent",
+          "dokId": "0afa3nky3apn",
+          "typName": "Prüfungsschein",
+          "typRang": 0,
+          "homonyme": 1,
+          "ablaufAm": "2026-08-11",
+          "ausgestelltAm": "2026-01-15",
+          "pruefStatus": "geprueft"
+        },
+        "gesperrt_panel_apres_blocage": {
+          "section_trouvee": true,
+          "candidat_liste": true,
+          "candidat_motif": "👤 P-R01-WERKSTUDENT · GESPERRT · 🔒 Prüfungsschein (abgelaufen 11.08.2026)"
+        },
+        "bandeau_apres_blocage": {
+          "vorhanden": false,
+          "text": null
+        },
+        "bandeau_zeile_im_monat": false,
+        "bandeau_sans_mesure": "P-R01-WERKSTUDENT n'a aucune ligne dans le mois affiché du Lohn-Monat : le bandeau ne peut pas le citer — sans mesure (sol sans Einsatz du témoin)",
+        "mois_porteur_avant": {
+          "trouve": false,
+          "mois": "Oktober 2026",
+          "zeilen": 0,
+          "visites": [
+            "September 2026",
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 734
+        },
+        "lohn_partie_sans_mesure": "P-R01-WERKSTUDENT n'a de ligne dans aucun mois de la barre (visités : September 2026 → Oktober 2026) — aucun Einsatz du témoin sur ce sol : la mesure (b) du refus d'écriture est sans mesure",
+        "case_abgerechnet_avant_clic": null,
+        "case_abgerechnet_etat_depart": null,
+        "plan_freigabe": {
+          "lisible": false,
+          "normaliserAvantBlocage": false,
+          "mesurerRefus": false,
+          "motif": "la case « abgerechnet » n'est pas lisible — instrument, pas application"
+        },
+        "crayon_2028-12-31": {
+          "ok": true,
+          "cartes": 1,
+          "rang": 0,
+          "parDatum": true,
+          "aktuellTag": "11.08.2026",
+          "texte": "📄 Prüfungsschein ⚠ VORAUSSETZUNG ABGELAUFEN · 30 TAGE ÜBERFÄLLIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 11.08.26 ✓ GEPRÜFT · STAGING-SOL (SOL DE MESURE) · 10.09."
+        },
+        "edition_restauration": {
+          "ok": true,
+          "valeur": "2028-12-31"
+        },
+        "dok_apres_restauration": {
+          "maId": "p-r01-werkstudent",
+          "dokId": "0afa3nky3apn",
+          "typName": "Prüfungsschein",
+          "typRang": 0,
+          "homonyme": 1,
+          "ablaufAm": "2028-12-31",
+          "ausgestelltAm": "2026-01-15",
+          "pruefStatus": "geprueft"
+        },
+        "gesperrt_panel_apres_deblocage": {
+          "section_trouvee": true,
+          "candidat_liste": false,
+          "candidat_motif": null
+        },
+        "bandeau_final": {
+          "vorhanden": false,
+          "text": null
+        },
+        "mois_porteur_apres": {
+          "trouve": false,
+          "mois": "Oktober 2026",
+          "zeilen": 0,
+          "visites": [
+            "September 2026",
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 736
+        },
+        "lohn_partie_sans_mesure_apres": "aucun Einsatz du témoin sur ce sol — la réouverture du mois porteur est sans mesure"
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-staging",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T18:02:06.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-staging\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

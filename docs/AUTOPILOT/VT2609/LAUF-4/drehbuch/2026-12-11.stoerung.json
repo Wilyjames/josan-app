@@ -1,0 +1,516 @@
+{
+ "tag": "2026-12-11",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S16 (fait imposé) : à 11:20 l'Unterkunft réserve par erreur le lit « M16 » de VT2609-U01 pour M10 (14.12 au 18.12). La porte écrit et avertit (règle 15 : melden, nicht sperren). Aucune porte n'efface une réservation future : la seule sortie est l'Auszug au jour d'arrivée (14.12 → 14.12) ; une fin au 11.12 est refusée. La réservation de M16 reste la seule à porter des nuits. Défaut rapporté. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-12-11|unterkunft|bett-doppelt|U01-M16-fuer-M10#stoerung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:20",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S16",
+   "modul": "unterkunft",
+   "tor": "unterkunftRepository.belegen",
+   "torOrt": "src/modules/unterkunft/repository.js:253",
+   "eingabe": {
+    "unterkunft": "VT2609-U01 Mannheim",
+    "bett": "M16",
+    "mitarbeiter": "M10 Tobias Reim",
+    "von": "2026-12-14",
+    "bis": "2026-12-18"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Belegung",
+      "wert": "M10 · Bett M16 · 14.12 bis 18.12, écrite"
+     },
+     {
+      "was": "Warnung",
+      "wert": "Bett doppelt belegt : M16 (Nadia Schäfer) a déjà ce lit du 14.12 au 18.12"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "bett_doppelt_belegt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.haeuser.karte",
+     "wert": "VT2609-U01 Mannheim · Bett M16 · 2 Belegungen",
+     "zustand": "doppelt"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.uebersicht.alarm",
+     "wert": "Bett doppelt belegt"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|unterkunft|unterkunft-einquartieren",
+    "tor:unterkunftRepository.belegen",
+    "schirm-p5:unterkunft-haeuser"
+   ],
+   "nach": [],
+   "liens": [
+    "unterkunft › notifications",
+    "unterkunft › statistik"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S16",
+    "art": "Un lit réservé deux fois",
+    "titel": "À 11:20 le lit « M16 » de VT2609-U01 est réservé une seconde fois par erreur (pour M10) ; l'app avertit, la Belegung est annulée",
+    "module": [
+     "unterkunft",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "L'Unterkunft réserve par erreur le lit de la nouvelle personne pour M10",
+   "rezept": {
+    "familie": "bett-doppelt",
+    "schirm": "unterkunft › unterkunft-haeuser",
+    "schritte": [
+     {
+      "klick": "unterkunft.seg-haeuser",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft-einquartieren"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-einquartieren de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme",
+    "ankerVorschlag": [
+     "unterkunft-einquartieren"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-11|unterkunft|glocke-lesen|bett-doppelt#stoerung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:22",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S16",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche dispo:unterkunft",
+      "wert": "Bett doppelt belegt: VT2609-U01 Mannheim · Tobias Reim ist trotzdem eingetragen (Regel 15: melden, nicht sperren)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "schale-glocke-panel",
+     "wert": "Bett doppelt belegt: VT2609-U01 Mannheim",
+     "zustand": "wichtig"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationBell.jsx"
+   ],
+   "nach": [
+    "2026-12-11|unterkunft|bett-doppelt|U01-M16-fuer-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S16",
+    "art": "Un lit réservé deux fois",
+    "titel": "À 11:20 le lit « M16 » de VT2609-U01 est réservé une seconde fois par erreur (pour M10) ; l'app avertit, la Belegung est annulée",
+    "module": [
+     "unterkunft",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "La cloche de l'Unterkunft nomme le double lit"
+  },
+  {
+   "id": "2026-12-11|einsatzleiter|uebersicht-lesen|U01#stoerung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S16",
+   "modul": "unterkunft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Unterkunft-Übersicht",
+      "wert": "VT2609-U01 : alerte double lit M16 du 14.12 au 18.12"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.uebersicht.alarm",
+     "wert": "VT2609-U01 Mannheim"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.uebersicht.kennzahl.kapazitaet",
+     "wert": "U01"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "schirm-p5:unterkunft-uebersicht"
+   ],
+   "nach": [
+    "2026-12-11|unterkunft|bett-doppelt|U01-M16-fuer-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S16",
+    "art": "Un lit réservé deux fois",
+    "titel": "À 11:20 le lit « M16 » de VT2609-U01 est réservé une seconde fois par erreur (pour M10) ; l'app avertit, la Belegung est annulée",
+    "module": [
+     "unterkunft",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "L'Einsatzleitung voit l'alerte : M10 habite Mannheim et n'a pas besoin de lit"
+  },
+  {
+   "id": "2026-12-11|unterkunft|auszug-vor-beginn|U01-M10#stoerung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:26",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S16",
+   "modul": "unterkunft",
+   "tor": "unterkunftRepository.freigeben",
+   "torOrt": "src/modules/unterkunft/repository.js:529",
+   "eingabe": {
+    "unterkunft": "VT2609-U01 Mannheim",
+    "bett": "M16",
+    "mitarbeiter": "M10 Tobias Reim",
+    "von": "2026-12-14",
+    "bis": "2026-12-11",
+    "geste": "Auszug heute"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Ende liegt vor dem Beginn.",
+    "werte": [
+     {
+      "was": "Belegung M10",
+      "wert": "14.12 bis 18.12 (inchangée)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.haeuser.karte",
+     "wert": "M10 · 14.12 bis 18.12"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR"
+   ],
+   "deckt": [
+    "funktion:BE|unterkunft|unterkunft-auszieht-heute",
+    "tor:unterkunftRepository.freigeben"
+   ],
+   "nach": [
+    "2026-12-11|einsatzleiter|uebersicht-lesen|U01#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S16",
+    "art": "Un lit réservé deux fois",
+    "titel": "À 11:20 le lit « M16 » de VT2609-U01 est réservé une seconde fois par erreur (pour M10) ; l'app avertit, la Belegung est annulée",
+    "module": [
+     "unterkunft",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "L'Unterkunft veut annuler en posant l'Auszug à aujourd'hui : refus, la fin serait avant le début",
+   "rezept": {
+    "familie": "auszug-vor-beginn",
+    "anker": [
+     "unterkunft.haeuser.karte"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-11|unterkunft|auszug-anreisetag|U01-M10#stoerung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:28",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S16",
+   "modul": "unterkunft",
+   "tor": "unterkunftRepository.freigeben",
+   "torOrt": "src/modules/unterkunft/repository.js:529",
+   "eingabe": {
+    "unterkunft": "VT2609-U01 Mannheim",
+    "bett": "M16",
+    "mitarbeiter": "M10 Tobias Reim",
+    "von": "2026-12-14",
+    "bis": "2026-12-14",
+    "motif": "irrtümlich belegt, M10 wohnt in Mannheim"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Belegung M10",
+      "wert": "14.12 → 14.12 (Auszug am Anreisetag), aucune nuit"
+     },
+     {
+      "was": "Bett M16 du 15.12 au 18.12",
+      "wert": "Nadia Schäfer seule"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.haeuser.karte.status",
+     "wert": "Bett M16 · Nadia Schäfer"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.uebersicht.leer",
+     "wert": "U01"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:unterkunftRepository.freigeben",
+    "funktion:BE|unterkunft|unterkunft-belegung-datum"
+   ],
+   "nach": [
+    "2026-12-11|unterkunft|auszug-vor-beginn|U01-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S16",
+    "art": "Un lit réservé deux fois",
+    "titel": "À 11:20 le lit « M16 » de VT2609-U01 est réservé une seconde fois par erreur (pour M10) ; l'app avertit, la Belegung est annulée",
+    "module": [
+     "unterkunft",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "Faute de porte d'annulation, l'Unterkunft pose l'Auszug au jour d'arrivée",
+   "rezept": {
+    "familie": "auszug-anreisetag",
+    "schirm": "unterkunft › unterkunft-haeuser",
+    "schritte": [
+     {
+      "klick": "unterkunft.seg-haeuser",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft-belegung-datum"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-belegung-datum de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Unterkünfte › champs von/bis d'une Belegung (déplacer un séjour) »",
+    "ankerVorschlag": [
+     "unterkunft-belegung-datum"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-11|unterkunft|haeuser-lesen|U01#stoerung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:30",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S16",
+   "modul": "unterkunft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "VT2609-U01, Bett M16",
+      "wert": "Nadia Schäfer du 14.12 au 18.12 ; la ligne de M10 lisible, sans nuit"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.haeuser",
+     "wert": "VT2609-U01 Mannheim"
+    },
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.haeuser.karte",
+     "wert": "U01"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "schirm-p5:unterkunft-haeuser"
+   ],
+   "nach": [
+    "2026-12-11|unterkunft|auszug-anreisetag|U01-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S16",
+    "art": "Un lit réservé deux fois",
+    "titel": "À 11:20 le lit « M16 » de VT2609-U01 est réservé une seconde fois par erreur (pour M10) ; l'app avertit, la Belegung est annulée",
+    "module": [
+     "unterkunft",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "La carte du logement relue : la réservation de M16 reste seule à porter des nuits"
+  },
+  {
+   "id": "2026-12-11|statistiker|unterkunft-quelle-lesen|U01-B08#stoerung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:40",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S16",
+   "modul": "statistik",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Statistik source unterkunft, décembre",
+      "wert": "VT2609-U01 sur B08 du 14.12 au 18.12 : une tête (M16) ; M10 ne compte aucune nuit"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-rentab-analysieren",
+     "wert": "B08 Unterkunft"
+    },
+    {
+     "profil": "gf",
+     "schirm": "finanzen",
+     "anker": "statistik.wirtschaft",
+     "wert": "U01"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|statistiker|statistiker-rentab-analysieren"
+   ],
+   "nach": [
+    "2026-12-11|unterkunft|haeuser-lesen|U01#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S16",
+    "art": "Un lit réservé deux fois",
+    "titel": "À 11:20 le lit « M16 » de VT2609-U01 est réservé une seconde fois par erreur (pour M10) ; l'app avertit, la Belegung est annulée",
+    "module": [
+     "unterkunft",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "La Statistik ne compte que la nouvelle personne sur U01 pour B08"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+  "joue_le": "2026-09-05T03:15:00.950Z",
+  "rapport": "SCHIRM-VOIE4-VERIF.json",
+  "aufruf": "--serveur --url http://localhost:4197 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie4 --filtre s66-67-70-sol-check-voie4",
+  "base": "http://localhost:4197",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s66-67-70-sol-check-voie4",
+      "origine": "SZENARIEN-100-TERRAIN.md S66/S67/S70 — verification du sol avant jeu",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master/Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "verification du sol terminee, rien seme, rien detruit"
+        },
+        {
+          "ok": false,
+          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts"
+        }
+      ],
+      "mesures": {
+        "sol_nav_stammdaten": {
+          "ok": true,
+          "aktiv": "Stammdaten",
+          "gewollt": "Stammdaten"
+        },
+        "sol_stammdaten_corps": "Stammdaten 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🎭 DEMO-MODUS Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung. 🎭 Demo-Modus starten ⇄ EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren 🗑 Einsatzplanung entfernen 📲 App-Datei mit Daten (für Mitarbeiter) Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt. € PARAMETER VERBRAUCH L/100 KM VERBRAUCH BUS L/100 KM KRAFTSTOFFPREIS €/L TELEFON CHEFIN (WHATSAPP-BERICHTE) ZIEL-STUNDEN/WOCHE (AUSLASTUNG) 📱 JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. FACEBOOK INSTAGRAM TIKTOK ⏸ PAUSENREGEL — FREI WÄHLBAR Eigene Stufen: „ab X Std Arbeit → Y Min Pause\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60. ab Std → Min Pause × ab Std → Min Pause × ab Std → Min Pause × ＋ Stufe hinzufügen Standard Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort. 📋 NACHWEISE — SPERRREGEL FÜR DIE PLANUNG Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt. NUR ABGELAUFENE NACHWEISE SPERREN STANDARD: EINE UNVOLLSTÄNDIGE AKTE HÄLT DEN BETRIEB NICHT AN; NUR EIN ABGELAUFENER NACHWEIS SPERRT. FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN STRENG: OHNE HINTERLEGTEN NACHWEIS KEINE PLANUNG. SPERRT SOFORT ALLE MITARBEITER MIT UNVOLLSTÄNDIGER AKTE. Ein erneuerter Nachweis hebt die Sperre sofort auf — der alte, abgelaufene bleibt im Verlauf, bestraft aber nicht mehr. 🔑 SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN Standard = Regel des Wortlauts. Ein Haken ersetzt die Standard-Liste dieses Bereichs; der Administrator bleibt immer dabei. Die letzte Rolle lässt sich nicht abwählen — eine leere Liste würde nichts ändern, der Standard bliebe stehen. BEREICH ROLLEN Einsatztabelle ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Material ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Standard Fuhrpark ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Bestätigungen (stellvertretend) ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Durchführung ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Nachträge einreichen ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Nachträge entscheiden ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Monatsabschluss ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Leistungsnachweise ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Einsatz-Freigabe zurücknehmen ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Büro-Stunden ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Kraftstoff ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Unterkunft ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Fahrgemeinschaften ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Dateien & Postfach ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Schwarzes Brett (Aushänge) ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Kosten-Zuordnung ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Standard Entscheidungen umsetzen AD",
+        "sol_stammdaten_pkette_present": false,
+        "sol_stammdaten_p4_present": false,
+        "sol_nav_wochenplan": {
+          "ok": true,
+          "aktiv": "Wochenplan",
+          "gewollt": "Wochenplan"
+        },
+        "sol_wochenplan_semaines": [],
+        "sol_wochenplan_corps": "Wochenplan ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Baustelle Woche kopieren → +7 Tage Drucken 📄 Plan als PDF 📊 Excel (Baukasten) ✓ 1/1 bestätigt · 7:30 h Datum wählen 📅 + Woche 🔍 ⚙ Filter 0 🕒 7:30 h geplant · Lohn ≈ 137,11 € · noch keine Rechnung zu den A-Nummern dieser Woche Planungsqualität 1 × Prüfungsschein 1 × Keine Startadresse hinterlegt Entfernungs-Matrix 2 / 78 ≈ 1:24 85× OHNE STARTADRESSE Adressen erfassen Matrix füllen ▸ ✎ Entfernung korrigieren Barème Günstig · seit 2026-09-04 · master ZULETZT GEÄNDERT Ausgewogen Günstig Wenigste Änderungen Benutzerdefiniert Optimierbar 0 / 1 1× FAHRZEUGANTEIL 1× UNTERKUNFT 1× KRAFTSTOFF Unterkunft-Fälle 0 1× NICHT BEURTEILBAR Plan / Ist 0 / 1 gemessen KEINE IST-ZEITEN ERFASST 0 / 5 ACHSEN Simulation aus — Änderungen wirken sofort Simulation starten KW 36 Montag 31.08 – Sonntag 06.09.2026 31 MO P-R01-A12-MITTERNACHT × 23:00-07:00 P-M9-CONV-mtn9p36i P- P-R01-VOLLZEIT 100 SI LN RE LO ✓ 1/1 P-R07-A12-KASTEN × 07:00-15:00 LN RE LO 0/0 P-R08-A6 × 07:00-15:00 LN RE LO 0/0 P-R08-A6 × 07:00-15:00 LN RE LO 0/0 P-4101 Hanau-Nord × LN RE LO 0/0 + Schicht 01 DI — × 07:00-15:00 LN RE LO 0/0 P-4103 Frankfurt Ost Gleis 7 × 22:00-06:00 LN RE LO 0/0 ＋ BAUSTELLE 02 MI ＋ BAUSTELLE ＋ BAUSTELLE ＋ BAUSTELLE 03 DO ＋ BAUSTELLE ＋ BAUSTELLE ＋ BAUSTELLE 04 FR ＋ BAUSTELLE ＋ BAUSTELLE ＋ BAUSTELLE 05 SA HEUTE ＋ BAUSTELLE ＋ BAUSTELLE ＋ BAUSTELLE 06 SO ＋ BAUSTELLE ＋ BAUSTELLE ＋ BAUSTELLE",
+        "sol_wochenplan_p4_present": true,
+        "sol_wochenplan_pkette_s66_present": false,
+        "sol_nav_finanzen": {
+          "ok": true,
+          "aktiv": "Kosten & Erlöse",
+          "gewollt": "Kosten & Erlöse"
+        },
+        "sol_finanzen_boutons": [
+          "☰",
+          "99+",
+          "🔎",
+          "🌙",
+          "🔑",
+          "Baustellen",
+          "Überblick",
+          "Zeit & Trend",
+          "Rentabilität",
+          "Bericht",
+          "Stammdaten",
+          "Woche",
+          "Monat",
+          "Betrag für Einsatzzeitraum eintragen …"
+        ],
+        "sol_finanzen_corps": "Kosten & Erlöse 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Baustellen Überblick Zeit & Trend Rentabilität Bericht Stammdaten Woche Monat August 2026 Dezember 2026 Januar 2027 Februar 2027 Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen. 🏗 ERLÖS JE BAUSTELLE · FEBRUAR 2027 Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten inkl. Zuschläge · Kraftstoff der Baustelle · Pauschalen · reale Ausgaben) parallel; Tag für Tag entsteht daraus Gewinn oder Verlust. Erlös zuordnen: AUTOMATISCH — Rechnungs-Nr. am Kasten (aus der Excel gelesen oder hier eingetragen) holt die Beträge aus der stillen Rechnungsausgang-Datenbank. Oder MANUELL — Nr. + Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag; was eine Baustelle verbraucht, wird für die anderen abgezogen. 1 BAUSTELLEN IN DER PERIODE 0 MIT ERLÖS 1 NOCH OHNE ERLÖS 0,00 € ERLÖS DER PERIODE T12-B 15.02-21.02.27 · 16.02.27–16.02.27 · — · ohne A-Nr. · 7.5 h NOCH OHNE ERLÖS ⬆ 165,00 € VERLUST -165,00 € TAG ⬇ EINNAHMEN LOHN KRAFTSTOFF AUSG./PAUSCH. +/− Di., 16.02. – 165,00 € – – -165,00 € 1 · Automatisch: Rechnungs-Nr. (Kasten) 2 · Manuell: Betrag für Einsatzzeitraum eintragen …",
+        "sol_pw_clic": true,
+        "sol_role_ln_clic": true,
+        "sol_nav_ln": {
+          "ok": true,
+          "aktiv": "Leistungsnachweise 6",
+          "gewollt": "Leistungsnachweise"
+        },
+        "sol_ln_boutons": [
+          "☰",
+          "‹",
+          "›",
+          "11",
+          "🔎",
+          "🌙",
+          "🔑",
+          "→ Ohne LN (Zeitraum)",
+          "Ohne LN (Zeitraum)6",
+          "Nach Tag",
+          "Präsenz",
+          "Rechnungen",
+          "Tankbelege",
+          "Sakra-Kanal",
+          "Sakra-Qualität",
+          "Dateien",
+          "Verlauf",
+          "Klassisch",
+          "⏰ Fehlende anmahnen",
+          "📨 Team anschreiben",
+          "🗂 LN selbst hochladen",
+          "📨 Team anschreiben",
+          "🗂 LN selbst hochladen",
+          "📨 Team anschreiben",
+          "🗂 LN selbst hochladen",
+          "📨 Team anschreiben",
+          "🗂 LN selbst hochladen",
+          "📨 Team anschreiben",
+          "🗂 LN selbst hochladen",
+          "📨 Team anschreiben",
+          "🗂 LN selbst hochladen"
+        ],
+        "sol_ln_clic_rechnungen": true,
+        "sol_ln_rechnungen_corps": "Leistungsnachweise ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 11 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🚨 6 Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP). → Ohne LN (Zeitraum) 🚨 17 Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist. 03.08-09.08.26 · 10.08-16.08.26 · 17.08-23.08.26 · 24.08-30.08.26 🎯 WOMIT ANFANGEN Nicht alles gleich dringend: was am meisten Geld blockiert, am längsten liegt oder schon abgelehnt wurde, steht oben. Die Reihenfolge nennt ihre Gründe. GEARBEITET, ABER VON KEINEM LN GEDECKT Eine Schätzung aus den geleisteten Stunden — nie ein gesicherter Erlös. Sie sagt, wo nachzuhaken sich lohnt. 🚧 P-R01-A12-MITTERNACHT 0 H P-R01-A12-MITTERNACHT: 1 erfolgreiche Schicht(en), 0 h ohne LN 🚧 P-R07-A12-KASTEN 0 H P-R07-A12-KASTEN: 1 erfolgreiche Schicht(en), 0 h ohne LN 🚧 P-R08-A6 0 H P-R08-A6: 2 erfolgreiche Schicht(en), 0 h ohne LN 🚧 Baustelle 5 0 H Baustelle 5: 1 erfolgreiche Schicht(en), 0 h ohne LN 🚧 P-4103 Frankfurt Ost Gleis 7 0 H P-4103 Frankfurt Ost Gleis 7: 1 erfolgreiche Schicht(en), 0 h ohne LN 6 OHNE LN 6 OHNE RE 0 ZU PRÜFEN 0/6 KOMPLETT (LN & RE) Ohne LN (Zeitraum)6 Nach Tag Präsenz Rechnungen Tankbelege Sakra-Kanal Sakra-Qualität Dateien Verlauf Klassisch Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Ohne Register kann keine Rechnung automatisch erkannt werden."
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts"
+      ],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie4",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Wieder online · 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. · 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingeg"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T04:00:10.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie4 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T02:54:37.941Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "sim5-remesure-24-10-s4-v1",
+  "ligne": "S4",
+  "quand": "2026-10-24T17:41:00Z/2026-10-24T17:55:00Z (Berlin 19:41-19:55)",
+  "comptes": ["p-rolle-fuhrpark", "p-rolle-material"],
+  "build_servi": "index-Cj1OXjO1.js",
+  "methode": "BROWSER_STAGING, Playwright headless, https://josan-app-staging.josan-cockpit.workers.dev, garde réseau posée (aucune requête production). Aucun objet de jeu semé par cette ligne. Une seule écriture volontaire (test X04, refusée).",
+  "note_vie_privee": "Trois lectures d'écran de cette passe (Auto↔Mitarbeiter/Führerschein-Datenbank, Fahrten je Fahrzeug, Übergabe-Protokolle, Fahrzeugliste) montrent des fiches réelles du staging partagé (125 personnes). Les relevés bruts de ces écrans NE SONT PAS poussés sur cette branche (ni JSON texte intégral, ni capture) : seuls les faits concernant les cinq salariés du jeu (Alice/Benoit/Cem/Daria Muster, Elena Beispiel) sont extraits ci-dessous. Les captures conservées (evidence/REMESURE-24-10-S4/) ne montrent aucune autre personne.",
+
+  "oracles_materiel": {
+    "perimetre": "Les 3 des 56 oracles numériques que mes 2 comptes peuvent lire (CARTE-ECRANS-S4.md) : MATERIAL-STOCK-ISSUED, MATERIAL-STOCK-PARTIAL, MATERIAL-STOCK-RETURNED. Les 53 autres (paie S2, rentabilité/carburant S3, PSA S1) sont hors de mes comptes.",
+    "objet": "Article durable MAT-DUR-01 (Bestand & Radar, p-rolle-material).",
+    "soll": {
+      "MATERIAL-STOCK-ISSUED": { "checkpoint": "VARIANTS", "soll": 3, "unite": "pièces (Verfügbar après les 5 sorties)" },
+      "MATERIAL-STOCK-PARTIAL": { "checkpoint": "VARIANTS", "soll": 5, "unite": "pièces (Verfügbar après le retour partiel de M01)" },
+      "MATERIAL-STOCK-RETURNED": { "checkpoint": "VARIANTS", "soll": 10, "unite": "pièces (Verfügbar après tous les retours)" }
+    },
+    "ist_releve_24_10": { "Gesamt": 10, "Draussen": 10, "Defekt": 0, "Verfuegbar": 0, "Mindest": 2, "badge": "NACHBESTELLEN", "standort": "Lager (SIM5 ch.14)" },
+    "verdict": "BLANC — aucun des 3 checkpoints n'est ré-observable indépendamment à l'écran : MAT-DUR-01 est un objet UNIQUE et PARTAGÉ, ré-exercé par plusieurs lignes de mesure sur plusieurs jours (21-23.10, trains S4 et Material/ch.14, essais FA-ambigu). L'IST du jour (Verfügbar=0, Draußen=10) ne correspond à AUCUN des trois états SOLL (3, 5, 10) : les sorties cumulées dépassent les 7 pièces de la fixture d'origine. La conservation globale tient (Gesamt=Draußen+Defekt+Verfügbar=10=10+0+0, aucune fuite de stock), donc ce n'est pas un défaut de conservation — c'est une dérive de méthode de mesure, pas imputable aux correctifs Weg-Toleranz/Kraftstoff (aucun des deux ne touche ce chemin).",
+    "ferme_quand": "une ligne de correction ou la coordination rejoue la séquence complète sur un article NEUF et isolé (jamais touché par une autre ligne) pour revalider les 3 checkpoints indépendamment ; cette ligne ne sème pas elle-même (consigne du brief)."
+  },
+
+  "x04_closed_month": {
+    "fuhrpark": {
+      "action_testee": "Kfz-Kosten erfassen (écran /fzkosten, p-rolle-fuhrpark) — seule action de mon périmètre gardée par monatsWache (src/modules/fuhrpark/repository.js:142,700).",
+      "geste": "Formulaire ouvert, Betrag=12.00€, Datum=15.09.2026 (mois historical_closure_variant_month de la fixture, clos), Speichern cliqué.",
+      "ist": "Toast rouge affiché : « Monat 2026-09 ist geschlossen — Kfz-Kosten erfassen nicht mehr moeglich. Erst den Monatsabschluss oeffnen. » Le formulaire est resté ouvert, la ligne n'a PAS été ajoutée au tableau (toujours 25 lignes).",
+      "verdict": "PASS — conforme au comportement attendu (refus nommé, rien écrit).",
+      "preuve": "evidence/REMESURE-24-10-S4/fzkosten-x04-v2-rempli.png, fzkosten-x04-v2-apres.png"
+    },
+    "material": {
+      "verdict": "BLANC — aucune action du domaine Material n'est gardée par un verrou de mois : ni src/modules/material/logic.js ni l'ancien chemin verwaltung/repository.js#materialAusgabe (grep monatsWache/istGeschlossen : aucune occurrence côté Material). Rien à tester à l'écran dans mon périmètre ; signalé pour vérification par la ligne qui tranche les règles d'argent/mois (pas à moi de corriger)."
+    }
+  },
+
+  "x17_export": {
+    "verdict": "BLANC — aucune commande d'export identifiée, exhaustif sur texte+titre+aria-label+data-anker de TOUS les boutons/liens de 7 écrans sous mes 2 comptes (fzliste, fzkosten, fzfahrten 75 commandes, datencenter 184, material/Bestand 124, material/Lager-Abgleich 79, material/Verbrauch 79 — aucun candidat export/download/csv/xlsx/pdf/print/📊/📄/⬇/🖨/📤).",
+    "reconfirme": "même constat que la mesure du 21.10 (RETRAIT-S4-REPRISE.md point 6), renforcé ici par un inventaire bouton par bouton plutôt qu'un filtre texte étroit.",
+    "build_servi": "index-Cj1OXjO1.js"
+  },
+
+  "x19_origine_economique": {
+    "verdict": "BLANC — hors de mes 2 comptes. L'acteur du contrat pour X19 (PSA) est Verwaltung, compte exclusif de S1. Rien de nouveau mesurable à l'écran depuis fuhrpark/material ce jour."
+  },
+
+  "clause_555_lager_abgleich": {
+    "verdict": "PAS UN ÉCART — correctif confirmé opérationnel à l'écran, 7e onglet « ⚖️ Lager-Abgleich » présent (mat-volet-abgleich).",
+    "constats": [
+      "Règle Vorhaltung « le plus gros jour, pas la somme » : FA Normal planifié Mo=4+Di=6 sur Baustelle A → FEHLT 8 STÜCK agrégé avec les 2 de B (6+2), pas 10+2.",
+      "« ATWS Zollner Tandem » (nom plus long que l'article réel) reste NON rattaché, apparaît seul dans NICHT IM LAGERBESTAND — comportement voulu (correctif 8a20bc4e8).",
+      "« FA » (nom ambigu) apparaît seul avec « Welcher Artikel? FA Normal / FA Magnet / FA Weiche » — règle « un seul article ou rien » confirmée."
+    ],
+    "preuve": "evidence/REMESURE-24-10-S4/material-lager-abgleich.png"
+  },
+
+  "dep_fuhrpark": {
+    "perimetre": "5 des 10 contrôles DEP de ma ligne — profils fuhrpark, écrans Fahrzeugliste + Auto↔Mitarbeiter + Übergabe-Protokolle + Datencenter, p-rolle-fuhrpark.",
+    "controles": [
+      {
+        "id": "DEP-fuhrpark-M01", "ma": "Alice Muster",
+        "permis": "FS-SIM5-M01, classe B, gültig 31.12.2029, GÜLTIG",
+        "vehicule": "SIM5-VA (V-A SIM5, Alice/Benoit Muster, Baustelle A) — Fahrzeugliste : « niemand zugeordnet »",
+        "protocole": "DEUX Übernahme SIM5-VA signées par Alice Muster, 21.10.26 (Datencenter → Übergabe-Protokolle, 100 km, Schäden/Strafen übernommen)",
+        "verdict": "ÉCART — reconfirme ABW-FUHRPARK-03 (connu depuis le 22.10, COORDINATION.md point 5) : une Übernahme signée n'affiche AUCUN véhicule assigné à l'écran Fahrzeugliste, le 24.10 après les correctifs posés. TOUJOURS OUVERT."
+      },
+      {
+        "id": "DEP-fuhrpark-M02", "ma": "Benoit Muster",
+        "permis": "FÜHRERSCHEIN FEHLT (aucune fiche)",
+        "vehicule": "SIM5-VA — « niemand zugeordnet »",
+        "protocole": "Aucune Übernahme à son nom (seule Alice a signé pour VA)",
+        "verdict": "BLANC — permis non saisi, aucun geste d'Übernahme tenté pour lui ; pas un écart constaté, juste un prérequis non joué."
+      },
+      {
+        "id": "DEP-fuhrpark-M03", "ma": "Cem Muster",
+        "permis": "FS-SIM5-M03, classe B, gültig 31.12.2029, GÜLTIG",
+        "vehicule": "SIM5-VB (V-B SIM5, Cem/Daria Muster, Baustelle B) — « niemand zugeordnet »",
+        "protocole": "AUCUNE Übernahme pour SIM5-VB (Datencenter : seule une entrée FAHRZEUG-DOKUMENTE « piece-sim5.png », pas d'Übergabe-Protokolle)",
+        "verdict": "BLANC — contrairement à M01/VA, aucun geste d'Übernahme n'a jamais été tenté sur VB : le « niemand zugeordnet » est donc l'état attendu, pas un écart. Candidat à surveiller UNE FOIS qu'une Übernahme VB sera tentée."
+      },
+      {
+        "id": "DEP-fuhrpark-M04", "ma": "Daria Muster",
+        "permis": "FÜHRERSCHEIN FEHLT",
+        "vehicule": "SIM5-VB — « niemand zugeordnet »",
+        "protocole": "idem M03, aucune Übernahme tentée",
+        "verdict": "BLANC — même raison que M03."
+      },
+      {
+        "id": "DEP-fuhrpark-M05", "ma": "Elena Beispiel",
+        "permis": "FS-SIM5-M05, classe B, gültig 31.12.2029, GÜLTIG",
+        "vehicule": "SIM5-VC (V-C SIM5, Elena Beispiel, Baustelle C) — Fahrzeugliste : « Elena Beispiel · seit 21.10.26 »",
+        "protocole": "UNE Übernahme SIM5-VC signée par Elena Beispiel, 21.10.26 (50 km)",
+        "verdict": "PASS — assignation cohérente avec le protocole signé.",
+        "observation_secondaire": "La colonne « AUTO » de la base Führerschein-Datenbank (Auto↔Mitarbeiter) affiche « — » pour Elena ALORS QUE la Fahrzeugliste montre bien l'assignation : incohérence entre deux écrans du même module. Candidat NON TRANCHÉ, pas confondu avec l'écart ABW-FUHRPARK-03 (qui porte sur VA, pas sur cette colonne)."
+      }
+    ]
+  },
+
+  "chapitre_11_fuhrpark": {
+    "quand": "2026-10-24T18:01:00Z (Berlin 20:01), suite à la précision de d2 (18:00 UTC) : fuhrpark reste à mesurer en entier",
+    "comptes": ["p-rolle-fuhrpark"],
+    "etapes": {
+      "S052": { "statut": "PASS", "constat": "Fahrzeugliste (12) : statut/TÜV/l100km/conducteur par fiche ; en-tête EINSTELLUNGEN — VERBRAUCH (AUTO & BUS) = 8/12 l-100km ; Führerschein-Datenbank lie permis↔conducteur ; TÜV-Ampel présente, aucune alerte active sur les 3 SIM5 (TÜV 2026-2027)." },
+      "S053": { "statut": "voir dep_fuhrpark", "constat": "aucun des 5 M0x n'a de véhicule dans la colonne AUTO de Auto↔Mitarbeiter — incohérence avec Fahrzeugliste (voir observation_secondaire)." },
+      "S054": { "statut": "PARTIEL", "constat": "Übergabe-Protokolle (Datencenter) : SIM5-VA 2 Übernahme (Alice, 21.10.26), SIM5-VC 1 Übernahme (Elena, 21.10.26), SIM5-VB 0 Übernahme. Aucune restitution (Rückgabe) après mission trouvée pour aucun des 3 véhicules SIM5." },
+      "S055": { "statut": "PASS", "constat": "Fahrzeugpostfach (12) : section par véhicule pour les 3 SIM5. ADAC-Übersicht (4/12) : ADAC-SIM5-VA/VB/VC, BIS 2027-10-31. TÜV & Wartung : les 3 montrent TÜV + ✓ IN ORDNUNG." },
+      "S056": { "statut": "BLANC", "constat": "Ereignisse (13 au total, filtre SIM5 exhaustif) : 0 événement lié à SIM5-VA/VB/VC — voir BLANC-S4-CH11-01 (contredit la décision du 22.10 qui disait jouer la panne de M05 sur SIM5-VC)." },
+      "S057": { "statut": "PASS (P05 hors compte)", "constat": "Versicherung (3) : VERS-SIM5-VA/VB/VC actives 01.11.26→31.10.27, montants distincts (120/180/120€). Kfz-Kosten : X04 PASS, ligne SIM5-VA 55€ conservée (catégorie/date/montant). Fahrten je Fahrzeug : 0 trajet pour les 3 SIM5 (cohérent, « kaum genutzt »). P05 (Verwaltung consulte) hors de mon compte." }
+    },
+    "note": "Captures PAS prises sur Fahrzeugpostfach/ADAC/TÜV & Wartung/Ereignisse/Versicherung (ces écrans exposent des demandes/signalements de personnes réelles du staging partagé) : seules les lignes contenant « SIM5 » et les compteurs globaux ont été extraits par le DOM, jamais le texte intégral de la page."
+  },
+
+  "dep_material": {
+    "verdict": "BLANC — non mesuré ce jour. Bestand & Radar ne donne que des totaux agrégés par article (Gesamt/Draußen/Verfügbar), pas de ventilation par Mitarbeiter. Les onglets Verlauf / QR-Verfolgung / Lage & Analyse existent au menu (visibles dans Lager-Abgleich) mais leurs ancres data-anker exactes n'ont pas été résolues dans le budget de cette passe (mes tentatives mat-volet-verlauf/qr/analyse n'ont rien ouvert).",
+    "reste_a_faire": "résoudre les ancres réelles de ces 3 onglets, puis relire la détention de matériel par Mitarbeiter pour les 5 DEP-material-M0x."
+  }
+}

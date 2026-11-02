@@ -1,0 +1,25 @@
+{
+  "nr": "S61",
+  "rolle": "mesureur voie3 — passage de confirmation",
+  "date": "2026-09-05",
+  "rouge_confirme_ou_non": "FAUX ROUGE CONFIRME REPARE — VERT SUR L'ECRAN, GESTE HORS BUDGET",
+  "ancien_rouge": {
+    "was": "KOMMUNIKATION > Mitteilungen, cote Dispo (Einsatzleitung), ne montre que le Schwarzes Brett et les fils individuels Mitarbeiter<->Dispo — aucun fil PAR SCHICHT accessible en ecriture (dist perime, App.jsx portait deja le correctif en source)",
+    "ecran_manquant": true,
+    "source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/61.json"
+  },
+  "fix_relu": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/61.fix.json — verdict du correcteur : FAUX ROUGE sur l'ecran manquant (DispoChatFaeden.jsx vivait deja en source depuis la ronde ABC, seul le dist servi etait perime — reconstruit depuis) + DEUX defauts reels repares : (1) le bureau signait « einsatzleiter » (le slug du role) et non le nom de la personne, dans la bulle ET la cloche ; (2) la pastille de non-lu du bureau ne pouvait jamais redescendre (chatBilanz sans lecteur comptait meme ses propres messages) ; + la cloche du chantier qui ne se soldait jamais (dispoKanal + effet de lecture).",
+  "rejoue": "sonde neuve scripts/v10/schirm/proben/s100v3c-s61-confirm.schirm.mjs (via _s100v3-confirm-gemeinsam.mjs)",
+  "verdikt": "VERT",
+  "assertions": "5/5 assertions — session connectee, role Administrator actif au depart, role Einsatzleitung actif, ecran KOMMUNIKATION > Mitteilungen atteint, section « BAUSTELLEN-CHAT » (DispoChatFaeden) MONTEE",
+  "confirme_a_l_ecran": "la section BAUSTELLEN-CHAT existe desormais reellement sous Einsatzleitung dans KOMMUNIKATION > Mitteilungen sur ce build — l'ecran precedemment mesure absent (a cause d'un dist perime) EXISTE MAINTENANT. Etat vide correct affiche : « Diese Woche ist niemand eingeplant — es gibt noch keinen Faden » (base d'exploitation videe de tout Kasten/Schicht par le reset du 04.09 — pas un defaut, l'etat vide attendu du composant).",
+  "non_reproduit_au_geste": {
+    "quoi": "les DEUX reparations reelles (vonName signe par la personne, badge de non-lu qui redescend) et la cloche qui se solde",
+    "pourquoi": "exigent un fil de Schicht actif (au moins un Kasten/Schicht confirmee cette semaine) pour etre exercees — la creation complete d'un Kasten via l'assistant de planification est une chaine lourde, hors du budget de ce passage de confirmation (5 scenarios, un seul mesureur). Meme constat que le correcteur lui-meme : « S61 — la MESURE A L'ECRAN reste due ».",
+    "verifie_ailleurs": "au banc par le correcteur : 13 fichiers, 199 tests dont le banc S61 neuf a 15 it, tous verts (npx vitest run src/modules/chat)"
+  },
+  "console": "0 erreur console",
+  "gesaet": [],
+  "sol_rendu": "aucune ecriture — reconnaissance d'ecran pure, aucun fil n'existait pour tenter le geste",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE3.json"
+}

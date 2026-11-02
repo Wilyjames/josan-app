@@ -1,0 +1,12 @@
+{
+  "familie": "tor-notificationsRepository-markAlleGelesen",
+  "schirm": "plan",
+  "braucht": [],
+  "toren": ["notificationsRepository.markAlleGelesen"],
+  "schritte": [
+    { "klick": "schale-glocke-knopf", "nav": true },
+    { "warte": "schale-glocke-panel" },
+    { "klick": ".nc-alle:not(.nc-alle-zurueck)" }
+  ],
+  "anmerkung": "src/modules/notifications/components/NotificationBell.jsx:227 (data-anker=\"schale-glocke\"), :238 (data-anker=\"schale-glocke-knopf\", le bouton cloche), :279 (data-anker=\"schale-glocke-panel\") ; src/modules/notifications/components/NotificationCenter.jsx:356 (<button className=\"nc-alle\" onClick={onAlleGelesen}>Alle als gelesen markieren</button>, visible seulement si ungelesen && onAlleGelesen) — un second bouton (ligne 366) porte aussi la classe nc-alle (nc-alle-zurueck), d'où le :not(). src/modules/notifications/hooks.js:89-90 : markAlleGelesen() appelle notificationsRepository.markAlleGelesen(who) ; who vient du contexte de l'app (glockeWer, src/legacy/App.jsx:5544, ou {art:\"ma\",id:me.id} à la ligne 19512 pour le Mitarbeiter), jamais de eingabe — d'où braucht vide. Le composant NotificationBell est le MÊME aux deux points de montage (bureau et Mitarbeiter) : les ancres valent pour tous les profils. schirm \"plan\" est résolu en \"ma/plan\" pour profil mitarbeiter par schirmForm (scripts/v10/lauf4/ecran/seite.mjs:84), \"plan\" est une vue valide pour les profils de bureau."
+}

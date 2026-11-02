@@ -1,0 +1,701 @@
+// ============================================================
+//  PROJEKTE & NACHTRÄGE — le repository (n°108).
+//  Trois magasins : state:projekte (les Maßnahmen et leur Soll),
+//  state:kundenkataloge (prix de vente par Kunde — le défaut de chaque
+//  nouveau projet), state:nachtraege (le circuit erfasst → eingereicht →
+//  genehmigt/abgelehnt → abgerechnet). Chaque acte entre au Verlauf ;
+//  eingereicht/entschieden sonnent la cloche.
+// ============================================================
+import { sGet, sSet, sSeriell } from "../../lib/storage.js";
+import { torWache, mitWache } from "../../lib/torwache.js";
+import { uid, clean, euro } from "../../lib/format.js";
+// 01.10.2026 · LE RÔLE N'EST PAS UNE PERSONNE, MÊME DANS UN CHAMP STOCKÉ.
+//  Le n°159 avait fermé la porte du Verlauf (`logEreignis` passe son acteur par
+//  `akteurPerson`, et un libellé de profil tombe dans la colonne `rolle`). Les
+//  champs que CE module stocke lui-même étaient restés dehors : `von_wem` d'un
+//  projet, `erfasstVon` d'un Nachtrag, et l'`akteur` de chaque mouvement de son
+//  verlauf propre. L'écran des Nachträge rendait donc « Genehmigt ·
+//  Geschäftsführung » là où le Wortlaut 260 demande QUI a décidé, sur une
+//  décision d'argent. Les trois passent désormais par la même garde : une
+//  personne, ou `null` — jamais un rôle déguisé en nom.
+import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
+import { queryClient } from "../../data/queryClient.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
+import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
+import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
+import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
+import { nachtragUebergangFehler } from "./nachtrag.js";
+import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
+
+export const PROJEKTE_QK = ["projekte"];
+
+// ---------------------------------------------------------------------------
+//  29.09.2026 · F1 — LA PORTE DU REGISTRE DES AKTE. `state:akten` ne porte que
+//  des entrées (le compteur vit au carnet des documentations, lib/akte.js) ;
+//  l'Akte et le panneau de la phase C le LISENT par useQuery (["akten", …]).
+//  Ce qui l'écrira passe par ici et par ici seulement : une écriture qui
+//  n'invaliderait pas sa racine laisserait l'écran attendre le balayage des
+//  15 s (garde interaktion.invalidation-clefs, n°39 : « immédiatement »).
+//
+//  LE COMPTEUR PASSE PAR LA PORTE (29.09.2026). Elle écrivait le registre
+//  ENTIER dans `state:akten`, compteur compris ; or les deux écrans ne lisent
+//  le compteur qu'au carnet des documentations (`aktenRegisterAus`). Un numéro
+//  tiré puis rangé là n'aurait jamais été relu, et le dossier suivant aurait
+//  repris AKTE-<année>-0001. La porte coud désormais les deux magasins
+//  elle-même, par `aktenRegisterZurueck` :
+//    · le COMPTEUR d'abord, au carnet, relu frais dans la file de SA clé (la
+//      Dokumentation y écrit aussi) ; il ne recule jamais, le plus haut
+//      l'emporte ;
+//    · les ENTRÉES ensuite, dans `state:akten`, sans compteur.
+//  L'ordre est voulu : une panne entre les deux laisse un numéro SAUTÉ, jamais
+//  un numéro donné DEUX FOIS (clause 209 : « le prochain numéro qu'elle
+//  émettra sera le suivant, jamais un déjà sorti »).
+// ---------------------------------------------------------------------------
+export const AKTEN_QK = ["akten"];
+
+const aktenRechtFehlt = (drole) => new Error(
+  "Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (" + String(drole || "ohne Rolle") + ")");
+const akteAnlegenRechtFehlt = (drole) => new Error(
+  "Keine Berechtigung: das Anlegen einer Akte ist für dieses Profil nicht freigegeben (" + String(drole || "ohne Rolle") + ")");
+
+// ---------------------------------------------------------------------------
+//  A14 · 22.10.2026 — LES TROIS REFUS DE LA PORTE QUI ABZEICHNET UN PUNKT.
+//
+//  Ce sont des phrases CONSTANTES, et c'est voulu. L'écran passe le refus par
+//  `geste()` / `schreibFehlerText(e)`, qui livrent `e.message` à `tt()` : un
+//  message interpolé n'est la clé d'aucun dictionnaire et sortirait en
+//  allemand nu devant celui qui ne le lit pas. Les deux refus plus haut
+//  portent leur `drole` dans le texte — ils ont le défaut que ces trois-ci
+//  n'ont pas ; ce n'est pas le sujet d'A14, mais c'est mesuré et dit.
+//  Les clés des cinq langues sont du périmètre i18n (O1) : la liste part dans
+//  le document de correction.
+// ---------------------------------------------------------------------------
+const punktRechtFehlt = () => new Error(
+  "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer die Checkliste abzeichnen darf (Projekte oder Qualitätsmanagement).");
+const punktOhneAkte = () => new Error(
+  "Für diese Baustelle gibt es keine Akte: ein Punkt wird erst nach dem Anlegen der Akte abgezeichnet.");
+const punktOhneSchluessel = () => new Error(
+  "Dieser Punkt hat keinen Schlüssel: ohne ihn wüsste niemand, was abgezeichnet wurde.");
+const zaehlEintraege = (r) => normAktenRegister(r).eintraege.length;
+
+/** Le compteur des AKTE, AU CARNET. Relit le carnet dans la file de sa clé,
+ *  y monte les compteurs « akte|… » sans toucher ni aux documentations ni aux
+ *  compteurs des services, et n'écrit que si l'un d'eux monte. Rend les
+ *  compteurs « akte|… » tels qu'ils sont désormais au carnet.
+ *
+ *  LES DEUX ÉCRIVAINS DU CARNET PARTAGENT CETTE FILE (29.09.2026). La porte
+ *  de la Dokumentation (`archivieren`) y écrit aussi, sur une relecture
+ *  fraîche (`archivEintragEinfuegen`, dokumentation/archiv.js). Dans un même
+ *  onglet, aucune des deux écritures ne tombe plus entre la lecture et
+ *  l'écriture de l'autre ; entre deux appareils, le CAS refuse la seconde et
+ *  la file rejoue la lecture. Restent hors de la file la sortie d'usine et
+ *  la restauration, gestes du Master qui réécrivent le carnet en entier : le
+ *  plancher des entrées (`naechsteAkteNummer`) rattrape un compteur qu'elles
+ *  auraient fait reculer. */
+function akteZaehlerSchreiben(zaehler) {
+  return sSeriell(DOKUMENTATIONEN_KEY, async () => {
+    const dok = await sGet(DOKUMENTATIONEN_KEY, null);
+    const da = aktenRegisterAus(null, dok).zaehler;
+    const neu = { ...da };
+    for (const [k, v] of Object.entries(aktenRegisterAus(null, { zaehler }).zaehler)) {
+      if ((Number(v) || 0) > (Number(neu[k]) || 0)) neu[k] = Number(v);
+    }
+    if (Object.keys(neu).some((k) => neu[k] !== da[k])) {
+      await sSet(DOKUMENTATIONEN_KEY, aktenRegisterZurueck({ eintraege: [], zaehler: neu }, dok).dok);
+    }
+    return neu;
+  });
+}
+
+/** Les deux magasins, dans l'ordre qui ne donne jamais un numéro deux fois.
+ *  Appelé DANS la file de `state:akten`, après une lecture faite dans la même
+ *  file : une collision rejoue la lecture avec l'écriture (n°428). */
+async function aktenRegisterSchreiben(register, teil) {
+  const R = normAktenRegister(register);
+  const zaehler = await akteZaehlerSchreiben(R.zaehler);
+  await sSet(AKTEN_KEY, { eintraege: R.eintraege }, teil);   // 3.5.4 : `teil.entfernen` — les dossiers retirés, annoncés
+  return { eintraege: R.eintraege, zaehler };
+}
+
+/** Le rôle que les deux gardes AKTE jugent : celui de la SESSION quand elle
+ *  porte un profil de la matrice, l'argument sinon (hors session, ou sous
+ *  « mitarbeiter », qui n'est pas un profil — torwache.js:70-77). */
+const aktenRolle = (drole) => {
+  const a = verlaufAkteur();
+  const s = a && a.drole ? String(a.drole).trim() : "";
+  return istProfil(s) ? s : drole;
+};
+
+export const aktenRepository = {
+  async list() { return sGet(AKTEN_KEY, null); },
+  /** Le registre recousu `{ eintraege, zaehler }`, tel que les écrans le
+   *  lisent : les entrées de `state:akten`, les compteurs du carnet. */
+  async lesen() {
+    return aktenRegisterAus(await sGet(AKTEN_KEY, null), await sGet(DOKUMENTATIONEN_KEY, null));
+  },
+  /** Écrit le registre entier et laisse sa trace au Verlauf (n°158 : aucune
+   *  écriture muette) : qui, combien d'entrées avant et après, pourquoi.
+   *  Le droit se juge ICI, avant d'écrire (Gate Sweep, WRONG ACTOR) : le
+   *  registre des AKTE appartient au domaine `projekte`, et la surcharge de
+   *  la Geschäftsführung (Schreibrechte) s'applique comme partout. Le
+   *  compteur part au carnet, les entrées dans `state:akten` (voir plus haut) ;
+   *  la porte rend le registre tel qu'il est désormais écrit. */
+  // 18.10.2026 · train 4, colonne PRÜFSTAND — DEUX TROUS MESURÉS sur cette
+  // garde et sa sœur `konsolidieren`. ① `schreibRechte = null` par défaut :
+  // l'appelant qui ne passait rien faisait juger la matrice d'usine, et la
+  // surcharge vivante des Stammdaten (le droit RETIRÉ par la direction) était
+  // ignorée — alors que le commentaire de la porte promet « la surcharge de
+  // la Geschäftsführung s'applique comme partout ». L'idiome existe déjà dans
+  // ce fichier (varianteAnnehmen, l.392) : absent = l'ambiant, nommé = ce qui
+  // est nommé. ② L'acteur se déclarait lui-même : la garde jugeait le `drole`
+  // de l'appelant, pas celui de la SESSION — une session « qm » passait en
+  // portant l'eingabe d'un projektmanager. La session d'abord (même source
+  // que torwache.js), l'argument en repli hors session.
+  async setzen(register, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
+    const wer = aktenRolle(drole);
+    if (!darfSchreiben("projekte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw aktenRechtFehlt(wer);
+    const { alt, neu } = await sSeriell(AKTEN_KEY, async () => {
+      const vorher = await sGet(AKTEN_KEY, null); const bleibt = new Set(normAktenRegister(register).eintraege.map((e) => e.nummer)), weg = normAktenRegister(vorher).eintraege.map((e) => e.nummer).filter((n) => n && !bleibt.has(n));   // EXT-19 · 3.5.4 (Listen-Wache) : les dossiers que le registre ENTIER retire s'annoncent (geste) ; aucune autre perte ne passe
+      return { alt: vorher, neu: await aktenRegisterSchreiben(register, weg.length ? { entfernen: weg, grund: clean(grund) || null } : undefined) };
+    });
+    await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,
+      grund: clean(grund), vorher: String(zaehlEintraege(alt)), nachher: String(neu.eintraege.length) });
+    try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
+    return neu;
+  },
+  /** A14 · 22.10.2026 — UN PUNKT DE LA BAUSTELLEN-CHECKLISTE, ABGEZEICHNET
+   *  PAR LA PERSONNE QUI A CONTRÔLÉ. Note 29 du Wortlaut, amendée sur la
+   *  parole de Wilfrid : « oui, la personne qui a contrôlé peut cocher
+   *  elle-même dans l'app avec son nom et l'heure ».
+   *
+   *  L'HEURE EST PRISE ICI, ET NULLE PART AILLEURS. L'écran s'interdit
+   *  `new Date(` — son banc le lui refuse, parce qu'une vue qui s'horodate
+   *  fabrique une attestation. Si cette porte ne pose pas l'heure, l'heure
+   *  n'existe nulle part et la note 29 n'est pas tenue. Le nom et le rôle
+   *  viennent de la SESSION pour la même raison : un nom passé par la vue
+   *  serait un nom qu'un appelant peut choisir.
+   *
+   *  `punkt` EST LA CLÉ STABLE, jamais le numéro affiché. Le `nr` d'une ligne
+   *  de matériel est une POSITION dans le plan (`lib/checkliste.js`, où la clé
+   *  est calculée) : rangée sous « A.4.3 », une coche migrerait sur un autre
+   *  article au premier changement de plan.
+   *
+   *  UNE REPRISE N'EFFACE PAS L'ALLER : `geprueftVon` et `geprueftAm` restent,
+   *  `zurueckVon` et `zurueckAm` s'ajoutent. Décocher dit ce qui s'est passé,
+   *  il ne nettoie pas.
+   *
+   *  IDEMPOTENTE : rappelée avec l'état qu'elle a déjà, elle n'écrit rien et
+   *  ne journalise rien — deux clics qui se croisent ne font pas deux heures
+   *  ni deux lignes de journal.
+   *
+   *  La signature tient sur UNE ligne : le Gate Sweep découpe la porte à
+   *  partir d'elle (voir `konsolidieren`, juste en dessous).
+   *
+   *  ELLE NE SONNE PAS, ET C'EST LE LECTEUR QUI LE JUSTIFIE. Le balayeur la
+   *  lit « décidante » (son nom porte `pruef`) et réclamait un avis : N1,
+   *  « das Tor entscheidet und benachrichtigt niemanden ». Or personne
+   *  n'attend d'être prévenu qu'un point a été coché — celui qui coche est
+   *  celui qui vient de contrôler, et une cloche par case (vingt-neuf et plus
+   *  par feuille) serait exactement ce que N7 nomme : « Lärm ohne benannten
+   *  Empfänger ». Le résultat se LIT, là où il sert : l'hôte de la phase C
+   *  relit le registre par le lecteur de la maison et le passe à l'écran.
+   *  @leser aktenRegisterAus src/modules/phasec/PhaseCSchirme.jsx */
+  async punktGeprueft(akteNr, punkt, geprueft, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
+    const wer = aktenRolle(drole);
+    if (!darfSchreiben("checkliste_abzeichnen", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw punktRechtFehlt();   // 27.10.2026 A14 : projekte + QM (Note 29)
+    const schluessel = clean(punkt);
+    if (!schluessel) throw punktOhneSchluessel();
+    const nummer = clean(akteNr);
+    if (!nummer) throw punktOhneAkte();
+    const jetzt = new Date().toISOString();
+    const sitzung = verlaufAkteur();
+    const person = akteurPerson(sitzung) || akteurPerson(akteur);
+    const rolle = (sitzung && (sitzung.rolle || sitzung.drole)) || null;
+    const { alt, neu, schon, gespeichert } = await sSeriell(AKTEN_KEY, async () => {
+      const register = normAktenRegister(await sGet(AKTEN_KEY, null));
+      const i = register.eintraege.findIndex((e) => e && clean(e.nummer) === nummer);
+      if (i < 0) throw punktOhneAkte();
+      const vorher = (register.eintraege[i].pruefungen || {})[schluessel] || null;
+      // IDEMPOTENCE : l'appelant passe l'état VOULU, pas un ordre de bascule.
+      if (!!(vorher && vorher.geprueft) === !!geprueft) return { schon: true, alt: vorher, neu: vorher };
+      const nachher = geprueft
+        ? { geprueft: true, geprueftVon: person, geprueftAm: jetzt, rolle }
+        : { geprueft: false,
+          geprueftVon: (vorher && vorher.geprueftVon) || null,
+          geprueftAm: (vorher && vorher.geprueftAm) || null,
+          rolle: (vorher && vorher.rolle) || null,
+          zurueckVon: person, zurueckAm: jetzt };
+      const eintraege = register.eintraege.slice();
+      eintraege[i] = { ...eintraege[i], pruefungen: { ...(eintraege[i].pruefungen || {}), [schluessel]: nachher } };
+      await sSet(AKTEN_KEY, { eintraege });
+      return { schon: false, alt: vorher, neu: nachher, gespeichert: { eintraege } };
+    });
+    if (schon) return neu;
+    await logEreignis({ domaene: "projekte", aktion: "checkliste_punkt_geprueft", akteur: person || akteur,
+      rolle, ref: nummer, details: { punkt: schluessel, geprueft: !!geprueft },
+      vorher: alt ? JSON.stringify(alt) : null, nachher: JSON.stringify(neu), grund: clean(grund) });
+    try { const q = queryClient.getQueryCache().find({ queryKey: ["akten", "raw"], exact: true }); if (q) { const laeuft = q.state.fetchStatus === "fetching"; queryClient.setQueryData(["akten", "raw"], (da) => (da && Array.isArray(da.eintraege) ? { ...da, eintraege: da.eintraege.map((e) => (e && clean(e.nummer) === nummer ? { ...e, pruefungen: { ...(e.pruefungen || {}), [schluessel]: neu } } : e)) } : gespeichert)); if (laeuft) queryClient.invalidateQueries({ queryKey: ["akten", "raw"], exact: true }); } } catch { /* hors app */ }   // 14-M2 (Audit 30.10) : la coche ÉCRITE va au cache — plus d'invalidation de ["akten"], qui relisait state:akten ET state:dokumentationen en entier à chaque coche ; FEHLER 5 (K4-PRÜFER-CM) : on PATCHE l'entrée dans le cache ACTUEL au lieu de le remplacer par le registre d'avant logEreignis (sinon la coche d'un autre appareil, relue par son écho, disparaît) ; une lecture EN COURS n'est plus annulée mais relancée (elle lit le registre avec la coche, K3-PRÜFER-H) ; sans cache lisible (première lecture), le registre écrit prend sa place (K3-PRÜFER-G) — sans écran ouvert, rien n'est créé
+    return neu;
+  },
+  /** LA CONSOLIDATION, PAR LA PORTE (décision 3 : « la maison, par son
+   *  compteur, à la première consolidation »). Relit les deux magasins dans
+   *  la file de `state:akten`, tire le numéro au compteur de la maison
+   *  (`akteKonsolidieren`), puis écrit le compteur et l'entrée. Rend
+   *  `{ neu, mehrdeutig, eintrag }`. N'écrit RIEN quand le dossier existe
+   *  déjà tel quel, ni quand deux dossiers sont touchés : là, l'écran pose la
+   *  question (`mehrdeutig` porte les numéros), aucun humain n'a tranché.
+   *  La signature tient sur UNE ligne : le Gate Sweep découpe la porte à
+   *  partir d'elle, et sur deux lignes il ne lisait que la première (il
+   *  classait alors la porte « nur Lesen », sans un contrôle).
+   *  Le droit est le domaine `akte`, ouvert aux quatorze profils sur décision
+   *  de Wilfrid du 29.09 (roles.js) ; `setzen`, plus haut, reste `projekte`. */
+  async konsolidieren({ gruppe, kunde = "", jahr = null, jetzt = new Date() } = {}, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
+    const wer = aktenRolle(drole);
+    if (!darfSchreiben("akte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw akteAnlegenRechtFehlt(wer);
+    const erg = await sSeriell(AKTEN_KEY, async () => {
+      const vorher = aktenRegisterAus(await sGet(AKTEN_KEY, null), await sGet(DOKUMENTATIONEN_KEY, null));
+      const k = akteKonsolidieren(vorher, { gruppe, kunde, jahr, jetzt });
+      const aendert = k.neu || (!!k.eintrag && !vorher.eintraege.includes(k.eintrag));
+      if (aendert) await aktenRegisterSchreiben(k.register);
+      return { ...k, aendert, vorher: vorher.eintraege.length };
+    });
+    if (erg.aendert) {
+      await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,
+        ref: erg.eintrag.nummer, grund: clean(grund),
+        vorher: String(erg.vorher), nachher: String(erg.register.eintraege.length) });
+      try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
+    }
+    return { neu: erg.neu, mehrdeutig: erg.mehrdeutig, eintrag: erg.eintrag };
+  },
+};
+
+// n°56 — les destinataires sont EXPORTES pour qu'un test puisse les lire.
+// Un Nachtrag eingereicht est une recette EN ATTENTE : elle change la
+// prevision du Statistiker (§9.4), qui ne l'apprenait pas. Et un Nachtrag
+// devenu abrechenbar concerne d'abord le Projektmanager, qui suit le cycle de
+// SON Nachtrag — il n'allait qu'au LN-Management.
+export const NACHTRAG_EINGEREICHT_EMPFAENGER = ["chefin", "statistiker"];
+export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
+
+// La racine s'écrit EN CLAIR : la garde `interaktion.invalidation-clefs` lit la
+// première entrée littérale du queryKey, et l'Akte (phase C) lit ["projekte"]
+// par useQuery — une constante ici la rendait invisible à la garde (29.09).
+const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: ["projekte"] }); } catch { /* hors app */ } };
+const melde = (n) => notificationsRepository.sende(n).catch(() => {});
+
+/* ============================================================
+ *  BUGS-947 · S185-7 / S186-6 / S186-7 — LE DOUBLE CLIC ÉTAIT DEVENU UN
+ *  INTERDIT PERMANENT.
+ *
+ *  Les trois dédoublonnages du 23.09 (Gate Sweep ⑦) visaient UN SEUL cas :
+ *  le formulaire resté ouvert le temps de l'écriture, et le second clic qui
+ *  passe derrière le premier dans la file. Ils comparaient pourtant les
+ *  champs SANS BORNE DE TEMPS. Conséquence, mesurée en relisant le code :
+ *
+ *   · un second projet au même titre, avec une Projekt-Nr vide (et une
+ *     Projekt-Nr vide est « égale » à une autre), chez le même Kunde — deux
+ *     tronçons d'une même rue, deux semaines plus tard — ne se créait PAS.
+ *     `anlegen` rendait l'ancien, sans message, sans ligne de Verlauf :
+ *     l'écran ouvrait un projet de novembre en croyant ouvrir celui de
+ *     décembre ;
+ *   · un second Nachtrag voulu (même objet, même montant, le mois suivant)
+ *     rendait le premier tant qu'il n'avait pas quitté « erfasst ». Une
+ *     seule créance enregistrée pour deux.
+ *
+ *  LA BORNE : le double clic d'un homme vit en secondes, pas en semaines.
+ *  Au-delà, une saisie identique est une saisie VOULUE, et elle a droit à sa
+ *  propre ligne. `schonVorhanden: true` voyage avec l'objet rendu pour que
+ *  l'écran puisse enfin le DIRE, au lieu de faire comme si de rien n'était.
+ *
+ *  Une fiche sans `angelegt`/`ts` lisible (donnée d'avant) n'est jamais un
+ *  double clic : `NaN < DOPPELKLICK_MS` est faux, et c'est la bonne réponse.
+ * ========================================================== */
+const DOPPELKLICK_MS = 10000;
+const frischGeschrieben = (iso) => Date.now() - Date.parse(iso || "") < DOPPELKLICK_MS;
+
+const _projekteRepositoryRoh = {
+  // ---------- Projekte ----------
+  async liste() { return await sGet(PROJEKTE_KEY, []); },
+
+  async anlegen(felder, akteur) {
+    if (!clean(felder && felder.titel) && !clean(felder && felder.pnr))
+      throw new Error("Titel oder Projekt-Nr angeben");
+    let neu = null;
+    let schon = null;
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      // 23.09.2026 (Gate Sweep ⑦) — LE MÊME PROJET CRÉÉ DEUX FOIS. Le
+      // formulaire (ou la proposition tirée du plan) reste ouvert le temps de
+      // l'écriture : un second clic posait un second projet identique, avec
+      // son propre id — les Nachträge et les Einsätze se rattachaient à l'un
+      // ou à l'autre, et le budget se lisait en double. La file (`sSeriell`) fait passer le
+      // second clic APRÈS le premier : il relit le magasin et y trouve le
+      // projet qu'il allait créer — même titre, même Projekt-Nr, même Kunde.
+      // C'est celui-là ; on le rend, sans seconde ligne au Verlauf.
+      // S185-7 / S186-6 : le même triplet ET une écriture de l'instant.
+      schon = alle.find((p) => p && (p.titel || "") === clean(felder.titel)
+        && (p.pnr || "") === clean(felder.pnr) && (p.kunde || "") === clean(felder.kunde)
+        && frischGeschrieben(p.angelegt)) || null;
+      if (schon) return;
+      neu = { id: uid(), titel: clean(felder.titel), kunde: clean(felder.kunde),
+        pnr: clean(felder.pnr), shareId: clean(felder.shareId), sap: clean(felder.sap),
+        anrs: (felder.anrs || []).map(clean).filter(Boolean),
+        zeitraum: { von: felder.von || "", bis: felder.bis || "" },
+        budget: { gesamt: +felder.budget || 0 },
+        // Le SOLL en détail — tout einstellbar (n°108) : heures par code,
+        // prix par code (défaut = catalogue du Kunde), matériel, personnel.
+        preise: felder.preise || {}, sollStunden: felder.sollStunden || {},
+        sollMaterial: felder.sollMaterial || [], sollPersonal: felder.sollPersonal || "",
+        anforderungen: clean(felder.anforderungen), angelegt: new Date().toISOString(), von_wem: akteurPerson(akteur) };
+      await sSet(PROJEKTE_KEY, [...alle, neu]);
+    });
+    // S185-7 : l'écran apprend que rien n'a été créé. Sans ce drapeau, il
+    // annonçait « Projekt angelegt ✓» sur un projet d'il y a quinze jours.
+    if (schon) return { ...schon, schonVorhanden: true };
+    await logEreignis({ domaene: "projekte", aktion: "projekt_angelegt", akteur,
+      ref: { projektId: neu.id, kunde: neu.kunde, pnr: neu.pnr }, nachher: neu.titel || neu.pnr });
+    invalidiere();
+    return neu;
+  },
+
+  // 08.10.2026, lot 522 (LAUF 3, jour zéro) : « Zeitraum von » puis « bis »,
+  // deux blurs rapprochés, et la seconde date effaçait la première. L'écran
+  // composait `{ ...projekt.zeitraum, bis }` sur le projet de SON DERNIER
+  // RENDU : quand le second blur part avant que la première écriture soit
+  // relue, ce rendu ne porte pas encore `von`, et la file sérielle écrivait
+  // fidèlement un objet périmé. La file ne sauve rien si ce qu'on lui confie
+  // est déjà faux.
+  //
+  // `patch` peut donc être une FONCTION de l'état courant : elle est appelée
+  // DANS la file, sur le projet relu au magasin juste avant l'écriture. Tout
+  // champ composé (objet ou liste qu'on complète) passe par cette forme ; un
+  // objet simple reste admis pour un champ entier qui ne dépend de rien.
+  async aendern(id, patch, akteur) {
+    let teil = null;
+    let unveraendert = false;
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      const i = alle.findIndex((p) => p.id === id);
+      if (i < 0) throw new Error("Projekt nicht gefunden");
+      teil = typeof patch === "function" ? (patch(alle[i]) || {}) : (patch || {});
+      // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME PATCH REPOSE NE CHANGE
+      // RIEN : chaque champ envoye porte deja sa valeur au magasin. Le second
+      // clic ne repousse pas `geaendert` et n'ecrit pas une seconde ligne qui
+      // raconterait un changement qui n'a pas eu lieu (K1690).
+      unveraendert = Object.keys(teil).length > 0
+        && Object.keys(teil).every((f) => JSON.stringify(alle[i][f]) === JSON.stringify(teil[f]));
+      if (unveraendert) return;
+      alle[i] = { ...alle[i], ...teil, geaendert: new Date().toISOString() };
+      await sSet(PROJEKTE_KEY, alle);
+    });
+    if (unveraendert) return;
+    invalidiere(); await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,   // W3 · 27.10 : l'écran relit le projet DÈS qu'il est écrit — il attendait la file du Verlauf (« Verbraucht » restait à 0,00 €)
+      ref: { projektId: id, felder: Object.keys(teil || {}) } });
+    invalidiere();
+  },
+
+  /** ============================================================
+   *  13.08 · DÉFAUT n°126 — LE PROJET PARTAIT SANS SES AVENANTS.
+   *
+   *  Mesuré une heure après avoir créé ce bouton (n°123) : les projets
+   *  supprimés, `state:nachtraege` gardait N-001, N-002 et N-003, tous
+   *  rattachés à un `projektId` qui n'existe plus. **Trois orphelins.**
+   *
+   *  Et le dialogue les annonçait — « 3 Nachtrag/Nachträge ». Deuxième fois
+   *  dans la même journée qu'un dialogue de MA main promet une destruction
+   *  qui n'a pas lieu (n°125 pour les Unterkünfte).
+   *
+   *  POURQUOI ILS PARTENT, alors que les contrats de logement restent : un
+   *  Nachtrag n'existe QUE par son projet — c'est un avenant à CE contrat-là,
+   *  il ne veut plus rien dire sans lui. Un contrat de location, lui, lie
+   *  l'entreprise à un bailleur extérieur et documente des loyers versés : il
+   *  survit à l'objet loué. La frontière n'est pas « est-ce un montant ? »
+   *  mais « cet objet a-t-il encore un sens seul ? ».
+   *
+   *  Le montant, lui, ne se perd pas : le Verlauf garde la trace de chaque
+   *  avenant accordé, avec sa somme et sa date.
+   *
+   *  FORME DU MAGASIN : `state:nachtraege` est un TABLEAU NU — vérifié en
+   *  production avant d'écrire, précisément parce que le n°125 (b) m'a appris
+   *  à ne plus le supposer.
+   *  ============================================================ */
+  async loeschen(id, akteur, grund) {
+    if (!clean(grund)) throw new Error("Grund angeben — die Löschung wird protokolliert");
+    let titel = "";
+    let schonWeg = false;
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      const p = alle.find((x) => x.id === id);
+      // 23.09.2026 (Gate Sweep ⑦) — LE SECOND CLIC TROUVE LE PROJET DÉJÀ PARTI.
+      // Il réécrivait le magasin à l'identique et posait une seconde ligne
+      // « projekt_geloescht » dont l'avant n'était plus un titre mais un id
+      // brut (`vorher: id`) : le Verlauf racontait deux suppressions, dont une
+      // d'un projet que personne ne pouvait plus nommer. Le premier clic a
+      // tout fait — projet ET avenants ; le second n'a rien à ajouter.
+      if (!p) { schonWeg = true; return; }
+      titel = p.titel || p.pnr || id;
+      await sSet(PROJEKTE_KEY, alle.filter((x) => x.id !== id));
+    });
+    if (schonWeg) return;
+    let weg = 0;
+    await sSeriell(NACHTRAG_KEY, async () => {
+      const alle = await sGet(NACHTRAG_KEY, []);
+      const bleiben = alle.filter((n) => !n || n.projektId !== id);
+      weg = alle.length - bleiben.length;
+      if (weg) await sSet(NACHTRAG_KEY, bleiben);
+    });
+    await logEreignis({ domaene: "projekte", aktion: "projekt_geloescht", akteur,
+      grund: clean(grund), ref: { projektId: id }, vorher: titel,
+      details: { nachtraege: weg } });
+    invalidiere();
+  },
+
+  // ============================================================
+  //  01.10.2026 · S7 — « MACHBARKEIT PRÜFEN » : LA VARIANTE TRACÉE.
+  //  (Wortlaut 268, Wortlaut 274 ; concept concret v1 §1 « enregistrer une
+  //  variante … accepter l'Auftrag sous des conditions explicites. Le plan
+  //  réel change seulement après la décision autorisée » ; entreprise
+  //  vivante v1 §8 « Une simulation ne modifie pas le réel ».)
+  //
+  //  Trois portes, et AUCUNE ne touche `state:weeks` : la variante vit au
+  //  projet (`varianten`), le plan ne change qu'ensuite, par la porte
+  //  `planung.writeWeek`, geste séparé d'un humain. Chacune entre au Verlauf
+  //  avec QUI (`akteurPerson`, jamais un libellé de profil), QUAND et POURQUOI.
+  //
+  //  Ce qui les lance : les boutons « Variante speichern », « Unter
+  //  Bedingungen annehmen » et « Verwerfen » du panneau Machbarkeit, dans la
+  //  fiche du projet. Qui reçoit : le projet (sa liste de variantes), le
+  //  Verlauf, et pour l'acceptation la Koordination (cloche au Teamleiter,
+  //  qui tient le plan) — l'acceptation n'est pas un plan écrit, la cloche
+  //  le dit.
+  // ============================================================
+  async varianteSpeichern(projektId, { option, grund, ergebnis, anfrage = null } = {}, akteur) {
+    const von = akteurPerson(akteur);
+    let v = null;
+    let schon = null;
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      const i = alle.findIndex((p) => p && p.id === projektId);
+      if (i < 0) throw new Error("Projekt nicht gefunden");
+      const r = varianteBauen({ id: uid(), option, grund, ergebnis, anfrage, von, am: new Date().toISOString() });
+      if (r.fehler) throw new Error(r.fehler);
+      const liste = Array.isArray(alle[i].varianten) ? alle[i].varianten : [];
+      // Le second clic sur le même choix, pendant l'écriture : même option,
+      // même motif, même simulation (même heure de lecture). C'est celle-là.
+      schon = liste.find((x) => x && x.status === "erfasst" && x.option === r.variante.option
+        && x.grund === r.variante.grund && x.schnappschuss
+        && x.schnappschuss.gelesenAm === r.variante.schnappschuss.gelesenAm) || null;
+      if (schon) return;
+      v = r.variante;
+      alle[i] = { ...alle[i], varianten: [...liste, v] };
+      await sSet(PROJEKTE_KEY, alle);
+    });
+    if (schon) return schon;
+    await logEreignis({ domaene: "projekte", aktion: "machbarkeit_variante_gespeichert", akteur,
+      grund: v.grund, ref: { projektId, varianteId: v.id, option: v.option }, nachher: varianteText(v) });
+    invalidiere();
+    return v;
+  },
+
+  /** L'acceptation de l'Auftrag sous conditions EXPLICITES. Le droit se juge
+   *  ICI : celui de trancher une décision d'argent sur l'Auftrag, emprunté à
+   *  la matrice (`nachtrag_entscheiden`, Geschäftsführung et Administrator)
+   *  tant que Wilfrid n'a pas nommé le sien (offen du rapport S7). Sans
+   *  profil, la porte refuse : un garde-fou qui s'ouvre quand l'appelant
+   *  oublie de se nommer ne garde rien. */
+  async varianteAnnehmen(projektId, varianteId, { bedingungen, grund } = {}, akteur, { drole = null, schreibRechte = undefined } = {}) {
+    const rechte = schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte;
+    if (!darfSchreiben("nachtrag_entscheiden", drole, rechte))
+      throw new Error("Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen ("
+        + String(drole || "ohne Rolle") + ")");
+    const von = akteurPerson(akteur);
+    let v = null;
+    let titel = "";
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      const i = alle.findIndex((p) => p && p.id === projektId);
+      if (i < 0) throw new Error("Projekt nicht gefunden");
+      const liste = Array.isArray(alle[i].varianten) ? alle[i].varianten : [];
+      const j = liste.findIndex((x) => x && x.id === varianteId);
+      const r = varianteAnnehmenAnwenden(j >= 0 ? liste[j] : null, { bedingungen, grund, von, am: new Date().toISOString() });
+      if (r.fehler) throw new Error(r.fehler);
+      v = r.variante;
+      titel = alle[i].titel || alle[i].pnr || projektId;
+      const neu = [...liste]; neu[j] = v;
+      alle[i] = { ...alle[i], varianten: neu };
+      await sSet(PROJEKTE_KEY, alle);
+    });
+    await logEreignis({ domaene: "projekte", aktion: "machbarkeit_variante_angenommen", akteur,
+      grund: v.annahmeGrund, ref: { projektId, varianteId: v.id, option: v.option },
+      vorher: varianteText(v), nachher: v.bedingungen.join(" · "), details: { bedingungen: v.bedingungen } });
+    melde({ an: "dispo:teamleiter", typ: "machbarkeit_angenommen", prioritaet: "wichtig",
+      id: "mb-ann:" + v.id, titel: "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert",
+      text: [titel, ...v.bedingungen].join(" · "),
+      ziel: { view: "projekte" } });
+    invalidiere();
+    return v;
+  },
+
+  /** Le retour de `varianteSpeichern` : la variante n'est pas effacée, elle
+   *  passe « verworfen » avec son motif (la trace de ce qui a été montré au
+   *  moment du choix reste lisible). Une variante ACCEPTÉE ne se retire que
+   *  par qui peut accepter, et sa cloche est retirée avec l'id posé. */
+  async varianteVerwerfen(projektId, varianteId, grund, akteur, { drole = null, schreibRechte = undefined } = {}) {
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const rechte = schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte;
+    let v = null;
+    let vorher = null;
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      const i = alle.findIndex((p) => p && p.id === projektId);
+      if (i < 0) throw new Error("Projekt nicht gefunden");
+      const liste = Array.isArray(alle[i].varianten) ? alle[i].varianten : [];
+      const j = liste.findIndex((x) => x && x.id === varianteId);
+      if (j < 0) throw new Error("Variante nicht gefunden");
+      if (liste[j].status === "verworfen") { v = liste[j]; return; }
+      if (liste[j].status === "angenommen" && !darfSchreiben("nachtrag_entscheiden", drole, rechte))
+        throw new Error("Keine Berechtigung: eine angenommene Variante verwirft nur die Geschäftsführung ("
+          + String(drole || "ohne Rolle") + ")");
+      vorher = liste[j].status;
+      v = { ...liste[j], status: "verworfen", verworfenVon: akteurPerson(akteur),
+        verworfenAm: new Date().toISOString(), verwerfGrund: clean(grund) };
+      const neu = [...liste]; neu[j] = v;
+      alle[i] = { ...alle[i], varianten: neu };
+      await sSet(PROJEKTE_KEY, alle);
+    });
+    if (!vorher) return v;
+    await logEreignis({ domaene: "projekte", aktion: "machbarkeit_variante_verworfen", akteur,
+      grund: clean(grund), ref: { projektId, varianteId, option: v.option },
+      vorher: varianteText(v), nachher: "verworfen" });
+    if (vorher === "angenommen") {
+      try { await notificationsRepository.zurueckziehen("mb-ann:" + varianteId); } catch { /* la cloche était déjà partie */ }
+    }
+    invalidiere();
+    return v;
+  },
+
+  // ---------- Le catalogue de prix PAR KUNDE ----------
+  async kataloge() { return await sGet(KATALOG_KEY, {}); },
+  async katalogSetzen(kunde, code, preis, akteur) {
+    const k = clean(kunde); if (!k) throw new Error("Kunde angeben");
+    await sSeriell(KATALOG_KEY, async () => {
+      const alle = await sGet(KATALOG_KEY, {});
+      const eintrag = { ...(alle[k] || {}) };
+      if (preis === "" || preis == null) delete eintrag[code]; else eintrag[code] = +preis;
+      await sSet(KATALOG_KEY, { ...alle, [k]: eintrag });
+    });
+    await logEreignis({ domaene: "projekte", aktion: "katalog_preis", akteur,
+      ref: { kunde: k, funktion: code }, nachher: String(preis) });
+    invalidiere();
+  },
+
+  // ---------- Nachträge : le circuit ----------
+  async nachtraege() { return await sGet(NACHTRAG_KEY, []); },
+
+  /** Erfassen — depuis un candidat de la machine OU librement. */
+  /** @rueckweg nachtragStatus — un Nachtrag saisi se retire par son statut (storniert). */
+  async nachtragErfassen({ projektId, ref = null, typ = "frei", betreff, menge = 0, einheit = "",
+    betrag = 0, begruendung = "", dateien = [] }, akteur) {
+    if (!projektId) throw new Error("Projekt fehlt");
+    if (!clean(betreff)) throw new Error("Betreff angeben");
+    let neu = null;
+    let schon = null;
+    await sSeriell(NACHTRAG_KEY, async () => {
+      const alle = await sGet(NACHTRAG_KEY, []);
+      // 23.09.2026 (Gate Sweep ⑦) — LE MÊME AVENANT SAISI DEUX FOIS. Un second
+      // clic sur « Erfassen » (le candidat de la machine ou le formulaire
+      // libre, tous deux ouverts pendant l'écriture) posait N-002 à côté de
+      // N-001 : même objet, même montant, et une créance qui partait deux
+      // fois vers le circuit — puis vers la facture. La file fait passer le
+      // second clic après le premier : il relit et trouve, encore « erfasst »,
+      // l'avenant qu'il allait poser. C'est celui-là. Dès qu'il a avancé dans
+      // le circuit (Prüfung et au-delà), une nouvelle saisie est un acte neuf.
+      schon = alle.find((x) => x && x.projektId === projektId && x.status === "erfasst"
+        && (x.ref || null) === (ref || null) && x.typ === typ && x.betreff === clean(betreff)
+        && x.betrag === Math.round((+betrag || 0) * 100) / 100 && x.menge === (+menge || 0)
+        // S186-7 : et saisi à l'instant. Au-delà, c'est une seconde créance
+        // VOULUE — le même objet se réclame deux fois dans deux mois.
+        && frischGeschrieben(x.ts)) || null;
+      if (schon) return;
+      neu = { id: uid(), projektId, nr: naechsteNachtragNr(alle, projektId),
+        ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff),
+        menge: +menge || 0, einheit, betrag: Math.round((+betrag || 0) * 100) / 100,
+        begruendung: clean(begruendung), dateien: dateien || [],
+        status: "erfasst", erfasstVon: akteurPerson(akteur), ts: new Date().toISOString(), verlauf: [] };
+      await sSet(NACHTRAG_KEY, [...alle, neu]);
+    });
+    if (schon) return { ...schon, schonVorhanden: true };
+    await logEreignis({ domaene: "projekte", aktion: "nachtrag_erfasst", akteur,
+      ref: { projektId, nachtragId: neu.id, nr: neu.nr, typ }, nachher: neu.betreff });
+    invalidiere();
+    return neu;
+  },
+
+  /** §9.3 — le circuit : erfasst → pruefung → eingereicht → genehmigt/
+   *  abgelehnt → abgerechnet, et SEULE la Geschäftsführung tranche.
+   *
+   *  Le repository tenait sa PROPRE table de transitions, écrite en dur ici,
+   *  pendant que l'écran lisait celle de nachtrag.js. Les deux avaient déjà
+   *  divergé : celle-ci ignorait l'étape « Prüfung » — elle laissait donc
+   *  soumettre au client un Nachtrag que personne n'avait relu, et tout
+   *  Nachtrag arrivé en Prüfung y restait bloqué pour toujours (aucune
+   *  sortie n'était prévue). Une seule table, celle du concept. */
+  //  `istGf` par DEFAUT a false : un garde-fou qui s'ouvre quand l'appelant
+  //  oublie de se nommer ne garde rien.
+  async nachtragStatus(id, status, akteur, notiz = "", { istGf = false } = {}) {
+    if (!NACHTRAG_STATUS.includes(status)) throw new Error("Unbekannter Status");
+    let n = null;
+    await sSeriell(NACHTRAG_KEY, async () => {
+      const alle = await sGet(NACHTRAG_KEY, []);
+      const i = alle.findIndex((x) => x.id === id);
+      if (i < 0) throw new Error("Nachtrag nicht gefunden");
+      const alt = alle[i].status;
+      const fehler = nachtragUebergangFehler(alt, status, { istGf });
+      if (fehler) throw new Error(fehler);
+      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(),
+        verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString() }] };
+      alle[i] = n;
+      await sSet(NACHTRAG_KEY, alle);
+    });
+    await logEreignis({ domaene: "projekte", aktion: "nachtrag_" + status, akteur,
+      vorher: undefined, nachher: status, grund: clean(notiz) || undefined,
+      ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag } });
+    // La cloche : eingereicht → la GF sait ; la décision → le Projektmanager sait.
+    // n°56 — LA RECETTE EN ATTENTE N'ATTEIGNAIT PAS CELUI QUI LA PROJETTE.
+    // Un Nachtrag eingereicht est un « erloesOffen » : il change la prevision
+    // du Statistiker (§9.4). Il n'allait qu'a la GF. Et `nachtrag_abrechenbar`
+    // n'allait qu'au LN-Management, alors que c'est le Projektmanager qui suit
+    // le cycle de SON Nachtrag jusqu'au bout.
+    if (status === "eingereicht")
+      for (const drole of NACHTRAG_EINGEREICHT_EMPFAENGER)
+        melde({ an: "dispo:" + drole, typ: "nachtrag_eingereicht", prioritaet: "wichtig",
+          id: "nt-ein:" + drole + ":" + id, titel: "Nachtrag eingereicht: " + n.nr,
+          text: `${n.betreff} · ${euro(n.betrag)}`, ziel: { view: "projekte" } });
+    if (status === "genehmigt" || status === "abgelehnt")
+      melde({ an: "dispo:projektmanager", typ: "nachtrag_entschieden",
+        prioritaet: status === "genehmigt" ? "wichtig" : "info",
+        id: "nt-ent:" + id, titel: `Nachtrag ${n.nr} ${status}`,
+        text: `${n.betreff} · ${euro(n.betrag)}`, ziel: { view: "projekte" } });
+    // Test final 10.08 · S-099 — ET LE CÔTÉ FACTURATION DOIT L'APPRENDRE.
+    // Le `genehmigt` ne prévenait que le Projektmanager, celui qui l'a demandé.
+    // Or c'est le LN-Management qui rapproche les Rechnungen des Baustellen :
+    // sans ce mot, une somme que le client a ACCEPTÉE n'avait aucun chemin
+    // vers la facture. Une créance acquise et jamais réclamée.
+    if (status === "genehmigt")
+      for (const drole of NACHTRAG_ABRECHENBAR_EMPFAENGER)
+        melde({ an: "dispo:" + drole, typ: "nachtrag_abrechenbar", prioritaet: "wichtig",
+          id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
+          text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
+          ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
+    invalidiere();
+    return n;
+  },
+};
+// 17.09.2026 — domaine `projekte` (vue du meme nom : master, chefin,
+// teamleiter, statistiker, projektmanager). Les trois lectures restent
+// libres : la Dokumentation et la statistique les consultent.
+export const projekteRepository = mitWache(_projekteRepositoryRoh, torWache("projekte"), { nurLesen: ["liste", "kataloge", "nachtraege"] });
+
+// K1-UMZUG-U2 (31.10.2026, fin de fichier) — la porte de la ligne de state:akten au KERN (schreib_zeile.akten, AUS par défaut).
+import "./zeilenTuer.js";

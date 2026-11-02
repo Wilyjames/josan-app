@@ -1,0 +1,84 @@
+{
+ "joue_le": "2026-08-29T10:02:02.151Z",
+ "journal": [
+  {
+   "k": "avant",
+   "v": {
+    "A": "18",
+    "B": "17"
+   }
+  },
+  {
+   "k": "manche1_A",
+   "v": {
+    "toasts": [],
+    "sets": [
+     {
+      "ms": 121,
+      "key": "state:lohnsaetze",
+      "erwartung": "{\"da\":true,\"v\":136}"
+     },
+     {
+      "ms": 410,
+      "key": "app:stammdaten",
+      "erwartung": "{\"da\":true,\"v\":796}"
+     }
+    ]
+   }
+  },
+  {
+   "k": "manche1_B",
+   "v": {
+    "toasts": [
+     {
+      "ms": 451,
+      "texte": "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.",
+      "cls": "toast err"
+     },
+     {
+      "ms": 515,
+      "texte": "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.",
+      "cls": "toast err"
+     }
+    ],
+    "sets": [
+     {
+      "ms": 91,
+      "key": "state:lohnsaetze",
+      "erwartung": "{\"da\":true,\"v\":136}"
+     }
+    ]
+   }
+  },
+  {
+   "k": "avant_manche2",
+   "v": {
+    "onglet": "B",
+    "ecran_net": true,
+    "champ_de_l_autre": "18",
+    "son_champ": "17",
+    "cible2": "19"
+   }
+  },
+  {
+   "k": "manche2",
+   "v": {
+    "frappe": "19",
+    "toasts": [
+     {
+      "ms": 296,
+      "texte": "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.",
+      "cls": "toast err"
+     },
+     {
+      "ms": 360,
+      "texte": "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.",
+      "cls": "toast err"
+     }
+    ],
+    "sets": [],
+    "champ_maintenant": "17"
+   }
+  }
+ ]
+}

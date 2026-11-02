@@ -1,0 +1,16 @@
+{
+  "familie": "tor-auditMappeRepository-umfangSetzen",
+  "schirm": "auditmappe",
+  "braucht": ["id", "auswahl"],
+  "toren": ["auditMappeRepository.umfangSetzen"],
+  "schritte": [
+    { "waehle": "auditmappe.wahl", "wert": "$eingabe.id" },
+    { "fuelle": "section[data-anker=\"auditmappe.umfang\"] label:has-text(\"Von\") input", "wert": "${eingabe.auswahl.zeitraum.von}" },
+    { "fuelle": "section[data-anker=\"auditmappe.umfang\"] label:has-text(\"Bis\") input", "wert": "${eingabe.auswahl.zeitraum.bis}" },
+    { "waehle": "section[data-anker=\"auditmappe.umfang\"] label:has-text(\"Kunde\") .jw-knopf", "wert": "$eingabe.auswahl.kunde" },
+    { "fuelle": "section[data-anker=\"auditmappe.umfang\"] label:has-text(\"Stichprobe\") input", "wert": "${eingabe.auswahl.stichprobe}" },
+    { "fuelle": "section[data-anker=\"auditmappe.umfang\"] label:has-text(\"Startwert\") input", "wert": "${eingabe.auswahl.graine}" },
+    { "klick": "auditmappe.ziehen" }
+  ],
+  "anmerkung": "src/modules/audit/components/AuditMappe.jsx:290-293 (auditmappe.wahl, wert=$eingabe.id) → section data-anker=\"auditmappe.umfang\" (:346) : Von/Bis (DatumFeld, :361-365), Kunde (JosanWahl, :367-372, value=\"\" par défaut \"Alle\"), Stichprobe (input number, :373-376), Startwert (input texte, :377-383 — rempli directement avec ${eingabe.auswahl.graine} plutôt que de cliquer le bouton \"Neu\" qui tirerait une AUTRE graine aléatoire que celle du geste) → bouton data-anker=\"auditmappe.ziehen\" (:384-388) → umfangZiehen() (:254-260) → MAGASIN.umfangSetzen({id:mappe.id, basis:mappe.version, baustellen:baustellen||[], auswahl:{zeitraum,kunde,stichprobe,graine}}). `baustellen` envoyé N'EST PAS un choix de l'écran : c'est la prop entière (tous les projets lus), pas un sous-ensemble filtrable par un pas — accepté tel quel, comme pour d'autres portes où une valeur dérive entièrement de l'état déjà chargé (eingabe.baustellen décrit ce que CE monde contient, pas une saisie). DOUTE (mesuré, pas supposé) : la variante \"ohne-r2\" du dossier porte auswahl.zeitraum=null (eingabe ok attendu) — ${eingabe.auswahl.zeitraum.von}/.bis y lèvent \"valeur introuvable\" avant le clic, donc cette variante précise RESTE non jouable avec ce gabarit (elle l'était déjà sans lui, aucune régression : regress.mjs confirme DEVENUS FAUTIFS 0, seule sa raison de non-jeu change). Un pas conditionnel qui saute Von/Bis quand zeitraum est null manque au DSL."
+}

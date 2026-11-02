@@ -1,0 +1,23 @@
+{
+  "familie": "tor-notificationsRepository-erinnern",
+  "schirm": "ma",
+  "braucht": [
+    "id",
+    "stunden"
+  ],
+  "toren": [
+    "notificationsRepository.erinnern"
+  ],
+  "schritte": [
+    {
+      "klick": "schale-glocke-knopf"
+    },
+    {
+      "warte": "schale-glocke-panel"
+    },
+    {
+      "klick": "button.nc-akt[data-id=\"${eingabe.id}\"][data-wert=\"${eingabe.stunden}\"]"
+    }
+  ],
+  "anmerkung": "La cloche de la coque. Ancres résolues : schale-glocke-knopf = NotificationBell.jsx:238, schale-glocke-panel = :279. Tête de relevé l4c-k2 6808d8bf2. LE PAS ③ VISE PAR `data-wert`, ET C'EST CE QUI REND CE GABARIT SÛR PLUTÔT QUE PRATIQUE. `NotificationCenter.jsx` rend DEUX boutons de report pour la même notification : le générique (`data-anker={\"glocke.aktion-\" + a.kind}`, :256) et celui de 24 h (`data-anker=\"glocke.aktion-snooze-24\"`, :268). Les deux portent `data-id={n.id}` ; le second porte en plus `data-wert={24}`. Le geste porte `stunden`, donc le sélecteur `[data-id][data-wert]` désigne le bon bouton **sans que le langage des pas ait besoin d'une branche**. ⚠ ET IL N'EN DÉSIGNE QU'UN DES DEUX, PAR UNE ASYMÉTRIE DE L'APP QUE JE NOMME ICI : le bouton générique rend `data-wert={a.stunden}` (:256) alors que son action est déclarée **sans `stunden`** — `{ key: \"snooze\", label: \"Erinnerung\", kind: \"snooze\" }` (notifications/logic.js:377). L'attribut vaut donc `undefined` et React ne l'écrit pas. Le 3 h du geste ne trouve rien, et son geste ÉCHOUE EN LE DISANT. C'est VOULU, et c'est le même arbitrage que pour `aktion: null` de lehreSchreiben et `codes.5` de funktionenBestaetigen : **le sélecteur ne peut pas cliquer le MAUVAIS bouton** — `[data-wert=\"3\"]` ne désigne rien, jamais celui de 24 h. Un échec nommé vaut mieux qu'un report de 24 h compté comme un report de 3 h. REMÈDE D'UN MOT, ET IL ÉVITE TOUT CHANGEMENT DE MÉCANISME : que `logic.js:377` pousse `{ key: \"snooze\", label: \"Erinnerung\", kind: \"snooze\", stunden: 3 }`. L'attribut `data-wert=\"3\"` s'écrit alors tout seul — la ligne qui le rend existe déjà — et CE MÊME GABARIT sert les deux gestes sans une ligne de plus. C'est exactement la leçon du tableau du jour (K2-DE-QUEL-COTE-EST-LE-TROU.md) sous une autre forme : **la valeur qui distingue deux actions est déjà connue du code ; il suffit qu'elle soit dans le DOM.** Et c'est pourquoi je ne compte PAS cette porte comme un second cas pour le `wenn` que j'ai proposé à CET sur `kontrolleRepository.setzen` : là-bas les trois boutons ne portent AUCUNE valeur distinctive et seul un `wenn` résoudrait ; ici un mot dans `logic.js` suffit. **Deux portes, deux remèdes différents, et je ne gonfle pas le besoin de mécanisme avec un cas qui n'en a pas besoin.** `who` hors de `braucht` : l'écran ne le passe pas depuis le geste — `erinnern(n.id, aktion.stunden || 3)` (NotificationBell.jsx:166) ne porte que deux arguments, et le destinataire vient de la session. Forme ③ de la loi du 15.10."
+}

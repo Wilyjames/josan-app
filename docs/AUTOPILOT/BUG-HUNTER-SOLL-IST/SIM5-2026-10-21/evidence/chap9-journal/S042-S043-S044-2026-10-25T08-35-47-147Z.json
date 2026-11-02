@@ -1,0 +1,115 @@
+{
+  "quand": "2026-10-25T08:31:25.539Z",
+  "S042": {
+    "M01": {
+      "id": "M01",
+      "build_servi": "index-C6paDQ0l.js",
+      "au_nom_affiche": "au-exercice.pdf",
+      "modal_fermee_apres_envoi": true,
+      "eingereicht_visible": true
+    },
+    "M03": {
+      "id": "M03",
+      "build_servi": "index-C6paDQ0l.js",
+      "modal_fermee_apres_envoi": true,
+      "eingereicht_visible": true
+    },
+    "M04": {
+      "id": "M04",
+      "build_servi": "index-C6paDQ0l.js",
+      "modal_fermee_apres_envoi": true,
+      "eingereicht_visible": true
+    },
+    "M05": {
+      "id": "M05",
+      "build_servi": "index-C6paDQ0l.js",
+      "modal_fermee_apres_envoi": true,
+      "eingereicht_visible": true
+    }
+  },
+  "S042_decision_chefin": {
+    "ligne_trouvee": true,
+    "verrou_avant_ouverture": true,
+    "mention_zuerst_oeffnen_avant": true,
+    "panneau_auswirkungen_visible": false,
+    "verrou_apres_ouverture": false,
+    "erreur": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"teamleiter-antrag-urlaub\"][data-typ=\"krank\"]').filter({ hasText: 'Alice Muster' }).filter({ hasText: '2026-12-01' }).first().getByRole('button', { name: /^Bestätigen$/ })\u001b[22m\n\u001b[2m    - locator resolved to <button title=\"\" class=\"ok\">Bestätigen</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"dialog\" aria-modal=\"true\" class=\"datei-vorschau-bg\" aria-label=\"au-exercice.pdf\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"dialog\" aria-modal=\"true\" class=\"datei-vorschau-bg\" aria-label=\"au-exercice.pdf\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div role=\"dialog\" aria-modal=\"true\" class=\"datei-vorschau-bg\" aria-label=\"au-exercice.pdf\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+  },
+  "S043": {
+    "krank_benoit": {
+      "choix_nom": {
+        "ok": true
+      },
+      "choix_art": {
+        "ok": true
+      },
+      "toast": "Erfasst — wartet auf Entscheidung (GF / Teamleiter)",
+      "ligne_trouvee": true,
+      "statut_immediat": "🤒\nBenoit Muster · Krankmeldung (AU)\ntelefonisch gemeldet — erfasst von Verwaltung · T15 SIM5 S043 — contre-épreuve : Verwaltung ne décide jamais, même Krankmeldung\n25.10.2026 · 2026-12-06 → 2026-12-06\n⏳ Entscheidung: Geschäftsführung / Teamleiter"
+    },
+    "urlaub_cem": {
+      "choix_nom": {
+        "ok": true
+      },
+      "choix_art": {
+        "ok": true
+      },
+      "toast": "Erfasst — wartet auf Entscheidung (GF / Teamleiter)",
+      "ligne_trouvee": true,
+      "statut_immediat": "🏖\nCem Muster · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · T15 SIM5 S043\n25.10.2026 · 2026-12-07 → 2026-12-07\n⏳ Entscheidung: Geschäftsführung / Teamleiter"
+    }
+  },
+  "S043_reprise_chefin": {
+    "ligne_trouvee": true,
+    "nb_lignes_benoit_krank_12_06": 1,
+    "toast": "Antrag genehmigt",
+    "statut_apres_reload": "🤒\nBenoit Muster · Krankmeldung (AU)\ntelefonisch gemeldet — erfasst von Verwaltung · T15 SIM5 S043 — contre-épreuve : Verwaltung ne décide jamais, même Krankmeldung\n25.10.2026 · 2026-12-06 → 2026-12-06\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen",
+    "nb_lignes_apres_reload": 1
+  },
+  "S044": {
+    "einsatzleiter_krank_daria": {
+      "choix_nom": {
+        "ok": true
+      },
+      "choix_art": {
+        "ok": true
+      },
+      "toast": "Erfasst — gilt sofort und fließt in die Planung ein",
+      "ligne_trouvee": true,
+      "statut_immediat": "🤒\nDaria Muster · Krankmeldung (AU)\ntelefonisch gemeldet — erfasst von Einsatzleitung · T15 SIM5 S044 — Einsatzleitung, krank = sofort attendu\n25.10.2026 · 2026-12-08 → 2026-12-08\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen"
+    },
+    "einsatzleiter_urlaub_elena": {
+      "choix_nom": {
+        "ok": true
+      },
+      "choix_art": {
+        "ok": true
+      },
+      "toast": "Erfasst — wartet auf Entscheidung (GF / Teamleiter)",
+      "ligne_trouvee": true,
+      "statut_immediat": "🏖\nElena Beispiel · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Einsatzleitung · T15 SIM5 S044 — Einsatzleitung, urlaub = en attente attendu\n25.10.2026 · 2026-12-09 → 2026-12-09\n⏳ Entscheidung: Geschäftsführung / Teamleiter"
+    },
+    "teamleiter_krank_alice": {
+      "choix_nom": {
+        "ok": true
+      },
+      "choix_art": {
+        "ok": true
+      },
+      "toast": null,
+      "ligne_trouvee": false,
+      "statut_immediat": null
+    },
+    "teamleiter_urlaub_alice": {
+      "choix_nom": {
+        "ok": true
+      },
+      "choix_art": {
+        "ok": true
+      },
+      "toast": null,
+      "ligne_trouvee": false,
+      "statut_immediat": null
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+ "tor": "bestaetigungRepository.bloeckeVerschieben",
+ "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:394)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "tag": 6,
+  "abBi": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: plan",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: plan",
+  "gf: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|einsatzleiter|passage|bestaetigungRepository.bloeckeVerschieben#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "abBi": 3,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:conf2"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : décale d'un cran les clés b<n> de conf2 des blocs à partir de abBi quand un Kasten est inséré (dupliquer un Kasten) (bestaetigungRepository.bloeckeVerschieben), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|einsatzleiter|passage|bestaetigungRepository.bloeckeVerschieben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "abBi",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|bestaetigungRepository.bloeckeVerschieben#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "abBi",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "abBi",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-r2|bestaetigungRepository.bloeckeVerschieben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "abBi",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.bloeckeVerschieben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "abBi",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|bestaetigungRepository.bloeckeVerschieben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "abBi"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

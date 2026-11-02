@@ -1,0 +1,50 @@
+[
+  {
+    "etape": "sheet-ouvert",
+    "ok": true,
+    "detail": "ok",
+    "t": "2026-10-22T08:36:48.593Z"
+  },
+  {
+    "etape": "geometrie-modal",
+    "ok": true,
+    "detail": "{\"clientHeight\":828,\"scrollHeight\":1121,\"scrollTop\":0,\"rect\":{\"x\":490,\"y\":36,\"width\":460,\"height\":828,\"top\":36,\"right\":950,\"bottom\":864,\"left\":490},\"overflowY\":\"auto\",\"maxHeight\":\"828px\"}",
+    "t": "2026-10-22T08:36:49.456Z"
+  },
+  {
+    "etape": "geometrie-viewport",
+    "ok": true,
+    "detail": "{\"innerWidth\":1440,\"innerHeight\":900}",
+    "t": "2026-10-22T08:36:49.463Z"
+  },
+  {
+    "etape": "canvas-boundingbox",
+    "ok": true,
+    "detail": "{\"x\":515,\"y\":808.875,\"width\":410,\"height\":150}",
+    "t": "2026-10-22T08:36:49.519Z"
+  },
+  {
+    "etape": "element-au-point-y0",
+    "ok": false,
+    "detail": "point=(597.0,883.9) :: {\"trouve\":true,\"tag\":\"DIV\",\"classe\":\"modal-bg\",\"estLeCanevas\":false,\"chemin\":[\"DIV.modal-bg\",\"DIV.jt-tor\",\"DIV.content\",\"MAIN.main\",\"DIV.shell\",\"DIV.app-bg\"]}",
+    "t": "2026-10-22T08:36:49.536Z"
+  },
+  {
+    "etape": "element-au-point-y1",
+    "ok": true,
+    "detail": "point=(843.0,853.9) :: {\"trouve\":true,\"tag\":\"CANVAS\",\"classe\":\"signatur-pad\",\"estLeCanevas\":true,\"chemin\":[\"CANVAS.signatur-pad\",\"DIV.signatur-wrap\",\"DIV\",\"DIV.fp-form\",\"DIV.modal-b\",\"DIV.modal.ma-mat-sheet\"]}",
+    "t": "2026-10-22T08:36:49.565Z"
+  },
+  {
+    "etape": "bouton-signature-boundingbox",
+    "ok": true,
+    "detail": "{\"x\":508,\"y\":1043.875,\"width\":424,\"height\":46}",
+    "t": "2026-10-22T08:36:49.584Z"
+  },
+  {
+    "etape": "element-au-point-bouton",
+    "ok": false,
+    "detail": "{\"trouve\":false}",
+    "t": "2026-10-22T08:36:49.589Z"
+  }
+]

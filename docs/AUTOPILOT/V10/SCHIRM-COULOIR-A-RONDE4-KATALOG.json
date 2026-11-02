@@ -1,0 +1,582 @@
+{
+  "joue_le": "2026-09-03T21:30:50.844Z",
+  "rapport": "SCHIRM-COULOIR-A-RONDE4-KATALOG.json",
+  "aufruf": "--serveur --url http://localhost:4194 --profil C:/Users/wilfr/JosanV10/couloirs/profil-SCHIRMA --filtre lohn-funktionen-katalog",
+  "base": "http://localhost:4194",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "lohn-funktionen-katalog",
+      "origine": "R01 · TEST 44 (CODES DES FONCTIONS)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "le rôle Administrator est actif (les Stundenlöhne lui sont offerts)"
+        },
+        {
+          "ok": true,
+          "phrase": "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "FUNKTIONSZUSATZ : les 13 codes+kuerzel, dans l'ordre, correspondent au catalogue source (lu: [{\"code\":\"100\",\"kuerzel\":\"SI\",\"title\":\"100 SI\"},{\"code\":\"150\",\"kuerzel\":\"SA\",\"title\":\"150 SA\"},{\"code\":\"175\",\"kuerzel\":\"SA W\",\"title\":\"175 SA W\"},{\"code\":\"200\",\"kuerzel\":\"ARB\",\"title\":\"200 ARB\"},{\"code\":\"225\",\"kuerzel\":\"ARB W\",\"title\":\"225 ARB W\"},{\"code\":\"250\",\"kuerzel\":\"BE\",\"title\":\"250 BE\"},{\"code\":\"275\",\"kuerzel\":\"MO LF\",\"title\":\"275 MO LF\"},{\"code\":\"300\",\"kuerzel\":\"SAS\",\"title\":\"300 SAS\"},{\"code\":\"325\",\"kuerzel\":\"BÜP\",\"title\":\"325 BÜP\"},{\"code\":\"350\",\"kuerzel\":\"HBÜP\",\"title\":\"350 HBÜP\"},{\"code\":\"375\",\"kuerzel\":\"HIB\",\"title\":\"375 HIB\"},{\"code\":\"400\",\"kuerzel\":\"ATWS B\",\"title\":\"400 ATWS B\"},{\"code\":\"425\",\"kuerzel\":\"WS HFE\",\"title\":\"425 WS HFE\"}])"
+        },
+        {
+          "ok": true,
+          "phrase": "STUNDENLÖHNE JE MITARBEITER : les 13 codes+kuerzel, dans l'ordre, correspondent au catalogue source (lu: [{\"code\":\"100\",\"kuerzel\":\"SI\",\"title\":\"100 SI\"},{\"code\":\"150\",\"kuerzel\":\"SA\",\"title\":\"150 SA\"},{\"code\":\"175\",\"kuerzel\":\"SA W\",\"title\":\"175 SA W\"},{\"code\":\"200\",\"kuerzel\":\"ARB\",\"title\":\"200 ARB\"},{\"code\":\"225\",\"kuerzel\":\"ARB W\",\"title\":\"225 ARB W\"},{\"code\":\"250\",\"kuerzel\":\"BE\",\"title\":\"250 BE\"},{\"code\":\"275\",\"kuerzel\":\"MO LF\",\"title\":\"275 MO LF\"},{\"code\":\"300\",\"kuerzel\":\"SAS\",\"title\":\"300 SAS\"},{\"code\":\"325\",\"kuerzel\":\"BÜP\",\"title\":\"325 BÜP\"},{\"code\":\"350\",\"kuerzel\":\"HBÜP\",\"title\":\"350 HBÜP\"},{\"code\":\"375\",\"kuerzel\":\"HIB\",\"title\":\"375 HIB\"},{\"code\":\"400\",\"kuerzel\":\"ATWS B\",\"title\":\"400 ATWS B\"},{\"code\":\"425\",\"kuerzel\":\"WS HFE\",\"title\":\"425 WS HFE\"}])"
+        },
+        {
+          "ok": true,
+          "phrase": "SON TARIF : les 13 cellules AUSGANGSWERT se lisent, chacune vide ou numérique (lu: {\"cellules\":[{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"},{\"valeur\":\"\",\"placeholder\":\"0\"}]})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 : les 13 cellules de fonction existent (lu: 0 manquante(s))"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 : le Grundlohn (colonne Std.) est posé et lisible — sans lui l'app n'affiche aucun héritage, et la décomposition n'est pas jugeable (lu: \"18\")"
+        },
+        {
+          "ok": false,
+          "phrase": "P-R01-GERING36 : aucun taux explicite sur aucun des 13 codes (témoin d'héritage pur, lu: [\"\",\"1\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"])"
+        },
+        {
+          "ok": false,
+          "phrase": "SON EFFET SUR LA PAIE, pour les 13 codes : Grundlohn ± Zusatz = placeholder, cohérent partout (échecs: [{\"code\":\"150\",\"ok\":false,\"motif\":\"title illisible: \\\"150 SA\\\"\"}])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Nachweis (Lohn automatisch) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT se choisit dans le Nachweis (lu: {\"pose\":\"P-R01-VOLLZEIT\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "SON LIBELLÉ : le damier du Nachweis (P-R01-VOLLZEIT) porte le NOM COMPLET des 13 fonctions, dans l'ordre (lu: {\"colonnes\":[{\"code\":\"100\",\"kuerzel\":\"SI\",\"name\":\"Sicherungsposten\"},{\"code\":\"150\",\"kuerzel\":\"SA\",\"name\":\"Sakra\"},{\"code\":\"175\",\"kuerzel\":\"SA W\",\"name\":\"Sakra Weiche\"},{\"code\":\"200\",\"kuerzel\":\"ARB\",\"name\":\"Arbeiter\"},{\"code\":\"225\",\"kuerzel\":\"ARB W\",\"name\":\"Arbeiter Weiche\"},{\"code\":\"250\",\"kuerzel\":\"BE\",\"name\":\"Bahnerder\"},{\"code\":\"275\",\"kuerzel\":\"MO LF\",\"name\":\"Monteur / Lokführer\"},{\"code\":\"300\",\"kuerzel\":\"SAS\",\"name\":\"Sakra Selbstsicherung\"},{\"code\":\"325\",\"kuerzel\":\"BÜP\",\"name\":\"Bahnübergangsposten\"},{\"code\":\"350\",\"kuerzel\":\"HBÜP\",\"name\":\"Hilfs-Bahnübergangsposten\"},{\"code\":\"375\",\"kuerzel\":\"HIB\",\"name\":\"Hilfsbediener\"},{\"code\":\"400\",\"kuerzel\":\"ATWS B\",\"name\":\"ATWS-Bediener\"},{\"code\":\"425\",\"kuerzel\":\"WS HFE\",\"name\":\"Weichenschließer / HFE\"}]})"
+        }
+      ],
+      "mesures": {
+        "navigation_stundenloehne": {
+          "ok": true,
+          "aktiv": "Stundenlöhne",
+          "gewollt": "Stundenlöhne"
+        },
+        "header_funktionszusatz": [
+          {
+            "code": "100",
+            "kuerzel": "SI",
+            "title": "100 SI"
+          },
+          {
+            "code": "150",
+            "kuerzel": "SA",
+            "title": "150 SA"
+          },
+          {
+            "code": "175",
+            "kuerzel": "SA W",
+            "title": "175 SA W"
+          },
+          {
+            "code": "200",
+            "kuerzel": "ARB",
+            "title": "200 ARB"
+          },
+          {
+            "code": "225",
+            "kuerzel": "ARB W",
+            "title": "225 ARB W"
+          },
+          {
+            "code": "250",
+            "kuerzel": "BE",
+            "title": "250 BE"
+          },
+          {
+            "code": "275",
+            "kuerzel": "MO LF",
+            "title": "275 MO LF"
+          },
+          {
+            "code": "300",
+            "kuerzel": "SAS",
+            "title": "300 SAS"
+          },
+          {
+            "code": "325",
+            "kuerzel": "BÜP",
+            "title": "325 BÜP"
+          },
+          {
+            "code": "350",
+            "kuerzel": "HBÜP",
+            "title": "350 HBÜP"
+          },
+          {
+            "code": "375",
+            "kuerzel": "HIB",
+            "title": "375 HIB"
+          },
+          {
+            "code": "400",
+            "kuerzel": "ATWS B",
+            "title": "400 ATWS B"
+          },
+          {
+            "code": "425",
+            "kuerzel": "WS HFE",
+            "title": "425 WS HFE"
+          }
+        ],
+        "header_stundenloehne": [
+          {
+            "code": "100",
+            "kuerzel": "SI",
+            "title": "100 SI"
+          },
+          {
+            "code": "150",
+            "kuerzel": "SA",
+            "title": "150 SA"
+          },
+          {
+            "code": "175",
+            "kuerzel": "SA W",
+            "title": "175 SA W"
+          },
+          {
+            "code": "200",
+            "kuerzel": "ARB",
+            "title": "200 ARB"
+          },
+          {
+            "code": "225",
+            "kuerzel": "ARB W",
+            "title": "225 ARB W"
+          },
+          {
+            "code": "250",
+            "kuerzel": "BE",
+            "title": "250 BE"
+          },
+          {
+            "code": "275",
+            "kuerzel": "MO LF",
+            "title": "275 MO LF"
+          },
+          {
+            "code": "300",
+            "kuerzel": "SAS",
+            "title": "300 SAS"
+          },
+          {
+            "code": "325",
+            "kuerzel": "BÜP",
+            "title": "325 BÜP"
+          },
+          {
+            "code": "350",
+            "kuerzel": "HBÜP",
+            "title": "350 HBÜP"
+          },
+          {
+            "code": "375",
+            "kuerzel": "HIB",
+            "title": "375 HIB"
+          },
+          {
+            "code": "400",
+            "kuerzel": "ATWS B",
+            "title": "400 ATWS B"
+          },
+          {
+            "code": "425",
+            "kuerzel": "WS HFE",
+            "title": "425 WS HFE"
+          }
+        ],
+        "ausgangswerte_13_codes": {
+          "cellules": [
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            },
+            {
+              "valeur": "",
+              "placeholder": "0"
+            }
+          ]
+        },
+        "effet_paie_13_codes_temoin": {
+          "std": "18",
+          "codes": [
+            {
+              "code": "100",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            },
+            {
+              "code": "150",
+              "valeur": "1",
+              "placeholder": "·",
+              "title": "150 SA"
+            },
+            {
+              "code": "175",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            },
+            {
+              "code": "200",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            },
+            {
+              "code": "225",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            },
+            {
+              "code": "250",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            },
+            {
+              "code": "275",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            },
+            {
+              "code": "300",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            },
+            {
+              "code": "325",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            },
+            {
+              "code": "350",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            },
+            {
+              "code": "375",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            },
+            {
+              "code": "400",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            },
+            {
+              "code": "425",
+              "valeur": "",
+              "placeholder": "18",
+              "title": "18 € + 0 € = 18 €/h"
+            }
+          ]
+        },
+        "coherence_calcul_13_codes": [
+          {
+            "code": "100",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "150",
+            "ok": false,
+            "motif": "title illisible: \"150 SA\""
+          },
+          {
+            "code": "175",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "200",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "225",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "250",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "275",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "300",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "325",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "350",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "375",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "400",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          },
+          {
+            "code": "425",
+            "ok": true,
+            "base": 18,
+            "zu": 0,
+            "total": 18,
+            "placeholder": "18"
+          }
+        ],
+        "choix_temoin_nachweis": {
+          "pose": "P-R01-VOLLZEIT"
+        },
+        "damier_nachweis_13_codes": {
+          "colonnes": [
+            {
+              "code": "100",
+              "kuerzel": "SI",
+              "name": "Sicherungsposten"
+            },
+            {
+              "code": "150",
+              "kuerzel": "SA",
+              "name": "Sakra"
+            },
+            {
+              "code": "175",
+              "kuerzel": "SA W",
+              "name": "Sakra Weiche"
+            },
+            {
+              "code": "200",
+              "kuerzel": "ARB",
+              "name": "Arbeiter"
+            },
+            {
+              "code": "225",
+              "kuerzel": "ARB W",
+              "name": "Arbeiter Weiche"
+            },
+            {
+              "code": "250",
+              "kuerzel": "BE",
+              "name": "Bahnerder"
+            },
+            {
+              "code": "275",
+              "kuerzel": "MO LF",
+              "name": "Monteur / Lokführer"
+            },
+            {
+              "code": "300",
+              "kuerzel": "SAS",
+              "name": "Sakra Selbstsicherung"
+            },
+            {
+              "code": "325",
+              "kuerzel": "BÜP",
+              "name": "Bahnübergangsposten"
+            },
+            {
+              "code": "350",
+              "kuerzel": "HBÜP",
+              "name": "Hilfs-Bahnübergangsposten"
+            },
+            {
+              "code": "375",
+              "kuerzel": "HIB",
+              "name": "Hilfsbediener"
+            },
+            {
+              "code": "400",
+              "kuerzel": "ATWS B",
+              "name": "ATWS-Bediener"
+            },
+            {
+              "code": "425",
+              "kuerzel": "WS HFE",
+              "name": "Weichenschließer / HFE"
+            }
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-SCHIRMA",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-03T22:07:14.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « SCHIRMA » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-03T19:41:39.628Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

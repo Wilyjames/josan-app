@@ -1,0 +1,50 @@
+{
+  "btn_count": 1,
+  "blau_forms": 1,
+  "fp_forms": 1,
+  "name_label_count": 1,
+  "name_value_after_fill": "SIM5 — Pièce de jeu (exercice S010)",
+  "save_buttons": 1,
+  "save_disabled": false,
+  "save_box": {
+    "x": 343,
+    "y": 1048.390625,
+    "width": 103.109375,
+    "height": 36
+  },
+  "btn_text": "Speichern",
+  "btn_onclick_present": true,
+  "toasts_vus_pendant_30s": [],
+  "console_after_click": [],
+  "pageerrors_after_click": [],
+  "reqs_dokument_typen": [
+    {
+      "m": "PATCH",
+      "p": "/rest/v1/app_state?key=eq.state%3Anotifv2&version=eq.4075&select=version",
+      "s": 200
+    },
+    {
+      "m": "PATCH",
+      "p": "/rest/v1/app_state?key=eq.state%3Aeventlog&version=eq.18858&select=version",
+      "s": 200
+    },
+    {
+      "m": "PATCH",
+      "p": "/rest/v1/app_state?key=eq.state%3Aeventlog_stand&version=eq.1300&select=version",
+      "s": 200
+    },
+    {
+      "m": "PATCH",
+      "p": "/rest/v1/app_state?key=eq.state%3Anotifv2&version=eq.4076&select=version",
+      "s": 200
+    }
+  ],
+  "toast_after_save": null,
+  "form_still_open": 1,
+  "row_by_name": 0,
+  "all_rows_sample": [
+    "🔒 Psychologische Untersuchung\tMEDIZINISCH\tJ-60J-30J-7\t⚠ Pflicht\t✎🗑",
+    "🔒 Bahnarzt-Untersuchung\tMEDIZINISCH\tJ-30J-7\t⚠ Pflicht\t✎🗑",
+    "📄 Aufenthaltstitel und Arbeitserlaubnis\tAUFENTHALT & ARBEITSERLAUBNIS\tJ-30J-7\t⚠ Pflicht\t✎🗑"
+  ]
+}

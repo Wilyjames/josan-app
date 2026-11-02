@@ -1,0 +1,45 @@
+{
+  "nr": "S51",
+  "titre": "Ein Beleg, zweimal eingereicht",
+  "rolle": "correcteur (Opus), 05.09.2026",
+  "lecture_du_rouge": "Le rendu du mesureur est un ROUGE D'INSTRUMENT, pas une mesure : S50 n'a jamais ouvert le Stepper, donc aucune Anfrage n'existait, et le selecteur `input[type=file]` a attrape l'import Excel des Wochenblaetter au lieu du widget Beleg. La sonde doit scoper le champ de fichier a `.kf-beleg input[type=file]` (BelegUpload) ou `.kf-beleg` du bloc `Beleg nachreichen` (BelegNachreichen, MeineAnfragen.jsx l.196-278) ; les deux existent et sont caches (display:none), il faut cliquer le bouton `📷 Beleg oder PDF hinzufügen` ou pousser le fichier directement sur l'input. Le geste central du scenario (deux depots, un Beleg) n'a donc PAS ete joue. MAIS la relecture du code aux endroits que le rouge nomme a trouve DEUX defauts reels qui auraient rendu deux cellules du tableau d'impact ROUGES a la mesure : ils sont repares ici.",
+  "repariert": [
+    {
+      "was": "Postfach de la Baustelle : un Beleg a plusieurs fichiers, le dossier n'en montrait qu'UN. `postfachKraftstoff` ne rendait que `dateiId` (la premiere piece) et l'ecran n'affichait qu'un seul bouton `📎 öffnen` : la seconde piece du meme Beleg (le ticket scanne apres la photo, `belegErgaenzen`/n°249) n'avait AUCUN chemin depuis le dossier — ni ouverture, ni preuve. Cellule S51 « Dateien/Postfach : 2 fichiers, 1 Beleg reference ».",
+      "wo": "src/modules/dateien/logic.js#postfachKraftstoff (l.244-256) · src/modules/dateien/components/BaustellenPostfach.jsx (section KRAFTSTOFF & TANKBELEGE, l.1005-1020)",
+      "beweis": "src/modules/dateien/__tests__/agenten-szenario-s51-ein-beleg-zwei-dateien.test.js ② — depot reel par `belegEinreichen` puis `belegErgaenzen`, le volet rend `dateien: [f-foto-aral, f-scan-aral]`, 1 Beleg, 87,43 € (jamais 174,86)."
+    },
+    {
+      "was": "Datencenter/index : le second fichier d'un Beleg n'etait dans AUCUN index. `sammleDokumente` § (3) n'emettait qu'une ligne par Beleg, sur `dateiId`. Deux consequences : (a) un fichier sans ligne — impossible a ouvrir, a juger (§12.1) ou a retrouver depuis le centre ; (b) le rapprochement K-1726 (niveau ③ : meme partie + meme montant + meme jour) n'avait qu'UNE piece a comparer, donc la dublette economique du meme ticket photographie puis scanne etait invisible PAR CONSTRUCTION. Cellule S51 « Datencenter/index : 1 doublon signale, 0 second Beleg cree ».",
+      "wo": "src/modules/datencenter/logic.js#sammleDokumente § (2)+(3) Tankbelege (l.254-305)",
+      "beweis": "meme banc ③ — 2 documents indexes (`tb:<id>` garde son id historique, le suivant `tb:<id>#2`), meme lieferant « Aral Hildesheim-Ost », betragCt [8743, 8743], et `dubletten(projection de DokumentPruefung)` rend 1 groupe « sehr wahrscheinlich » de 2 pieces. Banc ④ : un Beleg a une seule piece ne change ni d'id, ni de nom, et ne se rapproche de rien (aucun faux positif introduit)."
+    },
+    {
+      "was": "Garde d'invariant confirmee au banc (aucun code change) : la porte `belegEinreichen` refuse un SECOND Beleg sur la meme transaction avec son motif (« Tankbeleg bereits eingereicht ») — « 0 second Beleg cree » tient ; `belegErgaenzen` avec 0 € rattache la piece sans toucher au montant.",
+      "wo": "src/modules/kraftstoff/repository.js#belegEinreichen (l.407) / #belegErgaenzen (l.814-900)",
+      "beweis": "banc ① — `rejects.toThrow(/bereits eingereicht/)`, `belege` de longueur 1, `belegBetrag` 87,43."
+    }
+  ],
+  "offen": [
+    {
+      "was": "REGLE D'ARGENT — la difference de 12,57 € : le scenario la veut en ligne de Rückzahlung (`LeitstandRueckzahlungen`, statut offen). Aujourd'hui l'app la porte sur l'AUTRE canal : `belegPruefen` ecrit une `bewegung` « korrektur » de -12,57 € au Kraftstoff-Konto du Mitarbeiter (ligne datee, montant, visible chez lui dans MeineAnfragen et chez le gestionnaire dans les Salden) — l'argent n'est donc PAS encaisse en silence, mais il n'apparait pas dans l'ecran Rückzahlungen. `rueckzahlungsFaelle` (kraftstoff/logic.js l.1282) ne detecte QUE les cas du plan (Schicht storniert / Ausfall / homme non planifie) et reclame alors la TOTALITE versee (100,00 €), pas l'ecart.",
+      "chiffres": "verse 100,00 € · justifie 87,43 € · ecart 12,57 € · aujourd'hui : bewegung korrektur -12,57 € au konto, 0 ligne dans LeitstandRueckzahlungen · demain (si on cable belegPruefen -> rueckzahlungAnfordern) : la meme dette existerait DEUX fois, car `lohnabzugVorschlagen` lit deja `schuldVon(bewegungen)` (repository.js l.1199) et `rueckzahlungErledigen(art: mit Lohn aufgerechnet)` est un second chemin vers la paie — risque de retenue en double sur le salaire.",
+      "frage_a_wilfrid": "Un ecart de Beleg doit-il ouvrir une ligne de Rückzahlung EN PLUS de la bewegung du konto (et alors quelle porte solde l'autre ?), ou l'ecran Rückzahlungen reste-t-il reserve aux versements a rendre en entier (Schicht annulee) ? Le correcteur ne tranche pas une regle d'argent."
+    },
+    {
+      "was": "Cellules du tableau d'impact S51 qui n'ont ETE NI MESUREES A L'ECRAN NI touchees par cette correction — elles restent a jouer par la prochaine sonde (le code les porte, mais un verdict se rend sur ce que l'ecran montre) : Kraftstoff (OCR) « OCR unsicher » cote Leitstand vs « Beleg eingegangen » cote MA ; Statistik/Kosten +87,43 € sur `statkosten` ; Chat 2 messages horodates ; Notifications 0 relance + 1 notification de solde ; Verlauf 4 lignes (tankbeleg_eingereicht, beleg_ergaenzt, tankbeleg_geprueft, rueckzahlung_angefordert) ; Lohn inchange.",
+      "chiffres": "6 cellules sur 10 non lues a l'ecran dans le lauf du 05.09."
+    }
+  ],
+  "fichiers": [
+    "src/modules/datencenter/logic.js",
+    "src/modules/dateien/logic.js",
+    "src/modules/dateien/components/BaustellenPostfach.jsx",
+    "src/modules/dateien/__tests__/agenten-szenario-s51-ein-beleg-zwei-dateien.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/dateien src/modules/datencenter src/modules/kraftstoff --no-file-parallelism -> 85 fichiers, 1013 tests, tous verts. + les 17 bancs d'integration de src/__tests__ qui lisent `sammleDokumente`/`postfachKraftstoff` -> 450 tests verts. npx eslint sur les 4 fichiers : aucune remarque.",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "Aucune modification dans src/legacy/App.jsx, aucun i18n, aucun style, aucune migration. Le suffixe « (2/2) » n'apparait QUE quand un Beleg porte plusieurs pieces ; le premier document garde son id `tb:<belegId>`, donc aucun lien ni banc existant ne se casse (bancs k1726 et nachspiel-sain-dateien verifies verts). Le doublon signale reste un RAPPROCHEMENT : `dubletten` ne supprime rien et ne cree aucun second Beleg. Pour la sonde : le widget de depot est `.kf-beleg input[type=file]` dans MeineAnfragen (BelegUpload quand `belegFehlt`, BelegNachreichen ensuite via le bouton « ➕ Beleg nachreichen ») — jamais l'`input[type=file]` d'import Excel de l'apercu."
+}

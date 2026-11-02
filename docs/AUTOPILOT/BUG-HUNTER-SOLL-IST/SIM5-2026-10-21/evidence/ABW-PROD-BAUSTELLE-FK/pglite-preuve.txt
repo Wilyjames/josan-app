@@ -1,0 +1,10 @@
+--- 1. l ordre actuel : on supprime, PUIS on journalise ---
+    REFUS : insert or update on table "baustellen_loeschungen" violates foreign key constraint "baustellen_loeschungen_baustelle_id_fkey"
+    lignes de journal ecrites : 0   (la suppression n a laisse AUCUNE trace)
+--- 2. le meme geste quand la Baustelle n existe pas (v_id NULL) ---
+    lignes de journal : 1   -> NULL passe la contrainte : seul le cas REEL echoue
+--- 3. correctif : la contrainte retiree, l id reste une MEMOIRE ---
+    journal apres correctif :
+       P-FK-BAU-2 | 977799b2-8001-4015-ab02-70d20a8027f1
+       P-FK-INTROUVABLE | NULL
+    -> la suppression REELLE laisse sa trace, AVEC son id, et sans violer quoi que ce soit.

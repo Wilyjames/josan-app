@@ -1,0 +1,141 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+stderr | src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx > SIM5 · ABW-FUHRPARK-02 · le fond d'un volet qui porte une signature > ① le geste de signature qui PART du fond et FINIT sur le canevas laisse le volet OUVERT
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx > SIM5 · ABW-FUHRPARK-02 · le fond d'un volet qui porte une signature > ③ le geste inverse (parti du canevas, fini sur le fond) laisse aussi le volet ouvert
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx > SIM5 · ABW-FUHRPARK-02 · le fond d'un volet qui porte une signature > ⑤ doctrine n°83 — le fond ne jette pas une saisie en silence : le volet reste ouvert AVEC son motif
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx > SIM5 · ABW-FUHRPARK-02 · le fond d'un volet qui porte une signature > ⑨ GARDE-FOU — l'idiome `target === currentTarget` seul NE suffit pas, et personne ne doit y revenir
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+ ❯ src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx (9 tests | 4 failed) 102ms
+     × ① le geste de signature qui PART du fond et FINIT sur le canevas laisse le volet OUVERT 20ms
+     × ③ le geste inverse (parti du canevas, fini sur le fond) laisse aussi le volet ouvert 6ms
+     × ⑤ doctrine n°83 — le fond ne jette pas une saisie en silence : le volet reste ouvert AVEC son motif 8ms
+     × ⑨ GARDE-FOU — l'idiome `target === currentTarget` seul NE suffit pas, et personne ne doit y revenir 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx > SIM5 · ABW-FUHRPARK-02 · le fond d'un volet qui porte une signature > ① le geste de signature qui PART du fond et FINIT sur le canevas laisse le volet OUVERT
+AssertionError: le volet s'est fermé pendant la signature: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx:188:70
+    186|     const pad = finden(k, "signatur-pad", "canvas");
+    187|     geste(fond, pad);
+    188|     expect(geschlossen, "le volet s'est fermé pendant la signature").t…
+       |                                                                      ^
+    189|   });
+    190|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx > SIM5 · ABW-FUHRPARK-02 · le fond d'un volet qui porte une signature > ③ le geste inverse (parti du canevas, fini sur le fond) laisse aussi le volet ouvert
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx:206:25
+    204|     const pad = finden(k, "signatur-pad", "canvas");
+    205|     geste(pad, fond);
+    206|     expect(geschlossen).toBe(0);
+       |                         ^
+    207|   });
+    208|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx > SIM5 · ABW-FUHRPARK-02 · le fond d'un volet qui porte une signature > ⑤ doctrine n°83 — le fond ne jette pas une saisie en silence : le volet reste ouvert AVEC son motif
+AssertionError: une saisie remplie a été jetée par le fond: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx:224:71
+    222|     const fond = finden(k, "modal-bg");
+    223|     geste(fond, fond);
+    224|     expect(geschlossen, "une saisie remplie a été jetée par le fond").…
+       |                                                                       ^
+    225|     k = rendern();
+    226|     const motif = finden(k, "fp-form-fehler");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx > SIM5 · ABW-FUHRPARK-02 · le fond d'un volet qui porte une signature > ⑨ GARDE-FOU — l'idiome `target === currentTarget` seul NE suffit pas, et personne ne doit y revenir
+AssertionError: le fond lit le DÉBUT du geste: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-02-der-hintergrund-der-das-protokoll-schloss.test.jsx:277:105
+    275|     // qui sépare les deux cas est celle des DEUX bouts du geste.
+    276|     const source = String(FahrzeugProtokollSheet);
+    277|     expect(/onMouseDown/.test(source) || /onPointerDown/.test(source),…
+       |                                                                                                         ^
+    278|   });
+    279| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 5 passed (9)
+   Start at  14:14:12
+   Duration  6.05s (transform 4.95s, setup 3.90s, import 1.82s, tests 102ms, environment 0ms)
+

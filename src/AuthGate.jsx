@@ -1,10 +1,184 @@
 // Écran d'accueil premium (verrou d'app). Demande UNE fois email + mot de passe par appareil.
 // Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
-import React, { useState, useEffect } from "react";
-import { supabase } from "./supabase.js";
-import App from "./App.jsx";
+import ZugVideo from "./components/ZugVideo.jsx";
+import { useState, useEffect, useRef } from "react";
+import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
+import { faul } from "./components/FaulerBildschirm.jsx";
+import { LOGO_GOLD } from "./lib/logo.js";
+// S85 — le bandeau « Kein Netz » de la COQUILLE (avant que `App` existe).
+import NetzBand from "./components/NetzBand.jsx";
+import { tt } from "./i18n.js"; import { cacheIdentitaet } from "./data/queryClient.js"; import { sitzungsLeser, sitzungWartefrist } from "./lib/sitzung-erstlesung.js";   // 26.10.2026 W2 A04 — le cache suit l'identité
 
-const LOGO_GOLD = "data:image/png;base64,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";
+// ============================================================
+//  16.10.2026 · URGENCE (Wilfrid) — LE LIEN D'INVITATION CONNECTE, ET L'ECRAN
+//  DU MOT DE PASSE NE VENAIT QUE PARFOIS. Le hash « type=invite » etait lu au
+//  MONTAGE de React, pendant que la librairie d'auth le consomme et l'efface :
+//  selon qui gagnait la course, la personne entrait dans l'app SANS poser de
+//  mot de passe — et au prochain login, « E-Mail und Passwort falsch », car il
+//  n'existe pas. On lit donc le hash AU CHARGEMENT DU MODULE, avant toute
+//  course, et on s'en souvient pour la session entiere de cette page.
+// ============================================================
+const ANKUNFT_MIT_EINLADUNG = typeof window !== "undefined"
+  && ((window.location.hash || "").includes("type=invite")
+    || (window.location.hash || "").includes("type=recovery"));
+// n°57 — la règle « échec ≠ absence de rôle » vit dans son module, sans import,
+// pour qu'un test la lise sans monter Supabase ni un DOM.
+// S57 (05.09.2026) — les deux règles du démarrage hors ligne vivent au même
+// endroit que leurs sœurs, pour la même raison : un test doit les lire sans DOM.
+import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzeige,
+  merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang, kontoAusProfil,
+  weltGueltig, weltZugang, sitzungsWelt, merkbareWelt, gemerkteWelt } from "./lib/profil-laden.js";
+import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js"; import LadeWache from "./components/LadeWache.jsx"; import { ladeGrund, ladeWacheText, profilWacheAusgang } from "./lib/ladeWache.js";   // K4-MA-SPINNER (Hotfix 15) : kein Spinner ohne Ende
+import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
+// L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
+// Mappe du jour gardée pour unterwegs.
+import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
+// BUGS-947 · L16 X9 — les deux clefs du monde d'exercice, LUES de leur
+// module et jamais recopiees : un nom en dur divergerait au premier
+// renommage, et la demonstration survivrait de nouveau en silence.
+import { DEMO_KEY, AUFTRAG_KEY } from "./lib/tutorial/welt.js";
+// 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
+// `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
+import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
+// 14.10.2026 — LA MÉMOIRE DES REFUS DE DROIT SUIT LE COMPTE (voir plus bas,
+// « L'APPAREIL PARTAGÉ »). Module sans aucun import, comme ses sœurs : cet
+// écran l'emporte pour rien au démarrage.
+import { kontoMelden } from "./lib/recht-gedaechtnis.js";
+// S70 (05.09.2026) — la regle du veilleur de la PORTE D ENTREE vit dans son
+// module, sans import, pour la meme raison que ses soeurs : un banc doit la
+// lire sans DOM, sans React et sans Supabase.
+import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
+import { imLeerlauf } from "./lib/imLeerlauf.js";
+import { maStartVorladen } from "./lib/maStartVorladen.js"; import { maStartCodeVorladen as maStartCodeVorladenBeimToken } from "./lib/maStartVorladen.js"; import { letzteRolleLesen } from "./lib/letzteRolle.js"; import { rechteWecken } from "./lib/rechteSpeicher.js";
+import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js";
+
+/** 24.09.2026 (chaine push) : le push n est en jeu que dans un build qui porte
+ *  une cle VAPID, dans un navigateur qui a un service worker. */
+const pushImSpiel = () => typeof navigator !== "undefined" && !!navigator.serviceWorker
+  && !!(import.meta.env && import.meta.env.VITE_VAPID_PUBLIC_KEY);
+
+// ============================================================
+//  14.09.2026 — LA PAGE DE CONNEXION CHARGEAIT TOUTE L'ENTREPRISE.
+//
+//  MESURE AU NAVIGATEUR, production, build D7oI3j0T : la page declare
+//  QUATRE-VINGT-QUATORZE balises `<link rel="modulepreload">` et le navigateur
+//  reclame 95 morceaux de JavaScript AVANT le premier ecran, soit 5 405 ko a
+//  analyser. Pour afficher un champ de mot de passe, il chargeait la
+//  facturation, la gestion, les rapports, une vingtaine de magasins de modules
+//  que personne n'avait ouverts.
+//
+//  POURQUOI LE CHARGEMENT PARESSEUX NE SUFFISAIT PAS. App.jsx charge deja ses
+//  ECRANS a la demande (React.lazy, App.jsx l.271) — mais il importe
+//  STATIQUEMENT 56 fichiers de modules : les `repository.js`, `logic.js` et
+//  `hooks.js` d'une vingtaine de metiers. Ces imports-la entrent dans le graphe
+//  de demarrage, et Vite emet un `modulepreload` pour chacun. La paresse des
+//  ecrans etait mise en echec par la gourmandise des couches de donnees.
+//
+//  CE QU'ON CHANGE, ET RIEN DE PLUS : `App` n'est plus importe statiquement, il
+//  se charge A LA DEMANDE. Personne n'en a besoin avant d'etre connecte —
+//  AuthGate ne le rend qu'a la l.687, une fois le profil obtenu. La page de
+//  connexion n'emporte donc plus que ce dont elle se sert.
+//
+//  ON PASSE PAR `faul()` ET NON PAR `React.lazy` NU : l'aide de la maison pose
+//  deja la barriere d'erreur et le repli. Sans barriere, un morceau perime
+//  (build remplace pendant qu'un onglet dort) fait remonter l'echec jusqu'a la
+//  racine et l'ecran devient blanc, sans un mot.
+// ============================================================
+const App = faul(() => import("./legacy/App.jsx"));
+// R3.4 · 28.10.2026 (perf boot) — LE MORCEAU `App` PART DÈS QU'UNE SESSION EST
+// CONNUE, en même temps que la lecture du profil. Avant : seulement quand le
+// profil était là (boot-bank RTT 250 : ~200 ms de plus avant le menu, réseau
+// muet pendant le téléchargement). Même module, même import : `faul()` le
+// retrouve chargé. Un échec ici se tait — le rendu le refera, sous sa barrière.
+let appVorgeladen = false;
+// R3.5.5 · EXT-27 — Schalter `ma_schlank` (lib/maSchlank.js) : bei AN entscheidet der Merker der letzten Rolle, was
+// vor dem Profil vorlädt (App, der MA-Einstieg, ohne Merker nichts). Schalter AUS : genau wie bisher.
+const appVorladen = () => { if (appVorgeladen) return; appVorgeladen = true; if (MA_SCHLANK_AN && vorladenZiel() !== "app") { appVorgeladen = false; if (vorladenZiel() === "ma") maVorladen(); return; } import("./legacy/App.jsx").catch(() => {}); };
+const MaSchlank = faul(() => import("./ma/MaSchlank.jsx"));
+let maVorgeladen = false;
+// K3-BOOT 29.10. (Befund Staging #35 6485009356 : warm AN langsamer als AUS) : bei AN startete die volle App erst,
+// wenn die Schale gemountet war (MaSchlank.jsx → ladeApp), und löste sie dann über einen zweiten Suspense ab —
+// seriell hinter Profil und Schale. Jetzt lädt sie mit der Schale (`App.vorladen()`, ohne Suspense) ; ist sie
+// beim Profil schon da (warm : HTTP-Cache), nimmt die Weiche gleich App. Kalt bleibt es bei der Schale.
+let appBereit = false;
+const maVorladen = () => { if (maVorgeladen) return; maVorgeladen = true; import("./ma/MaSchlank.jsx").catch(() => {}); App.vorladen().then(() => { appBereit = true; }, () => {}); };
+/** Nach dem Profil : die Rolle merken ; bei AN den richtigen Einstieg vorladen. */
+const maSchlankNachProfil = (role) => { letzteRolleMerken(role); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); };
+
+// 26.10.2026 — la maison ne parle plus qu'allemand : plus de choix de langue ici
+// (ni `langueInitiale`, ni sélecteur). La clé d'appareil `LOGIN_SPRACHE_KEY` reste
+// déclarée (filet du vidage de cache), mais plus rien ne la lit ni ne l'écrit.
+
+// ============================================================
+//  05.09.2026 · S57 — LA MÉMOIRE DE L'APPAREIL, POUR LE TUNNEL.
+//
+//  Le rangement seul vit ici, à côté de la langue et pour la même raison :
+//  c'est de la plomberie de navigateur. LES RÈGLES, elles, sont dans
+//  `lib/profil-laden.js` — un test les lit sans localStorage ni DOM.
+//  Ce qui est gardé : un rôle DÉJÀ lu, et le `user.id` qui l'a lu. Rien
+//  d'autre — aucun jeton n'a jamais transité par ici.
+// ============================================================
+const CLE_PROFIL = PROFIL_OFFLINE_KEY;
+function profilMerken(benutzerId, profil) {
+  try {
+    const w = merkbaresProfil(benutzerId, profil);
+    if (w) localStorage.setItem(CLE_PROFIL, JSON.stringify(w));
+  } catch { /* stockage refusé : on démarrera en ligne, comme avant */ }
+}
+function profilErinnert(benutzerId) {
+  try { return gemerktesProfil(JSON.parse(localStorage.getItem(CLE_PROFIL) || "null"), benutzerId); }
+  catch { return null; }
+}
+function profilVergessen() {
+  try { localStorage.removeItem(CLE_PROFIL); } catch { /* rien à oublier */ }
+}
+// 14.10.2026 · URGENCE — LE MONDE CHOISI À LA PORTE (Mitarbeiter / Disposition).
+// Même plomberie que le profil ci-dessus ; la règle est dans lib/profil-laden.js
+// (`merkbareWelt`, `gemerkteWelt`). Un verrou, effacé à chaque départ.
+const CLE_WELT = ANMELDE_WELT_KEY;
+function weltMerken(email, welt) {
+  try {
+    const w = merkbareWelt(email, welt);
+    if (w) localStorage.setItem(CLE_WELT, JSON.stringify(w)); else localStorage.removeItem(CLE_WELT);
+  } catch { /* stockage refusé : la page garde le choix en mémoire (weltRef) */ }
+}
+function weltErinnert(email) {
+  try { return gemerkteWelt(JSON.parse(localStorage.getItem(CLE_WELT) || "null"), email); }
+  catch { return null; }
+}
+function weltVergessen() {
+  try { localStorage.removeItem(CLE_WELT); } catch { /* rien à oublier */ }
+}
+function netzDa() {
+  try { return navigator.onLine; } catch { return undefined; }
+}
+
+// ============================================================
+//  14.10.2026 — L'APPAREIL PARTAGÉ : DEUX COMPTES, UN SEUL ONGLET.
+//
+//  Le client RETIENT les refus de droit du serveur (« Keine Berechtigung »,
+//  42501) pour ne pas les redemander à chaque geste : c'est la règle posée en
+//  urgence le 13.10, après huit refus en quelques minutes sur le compte d'un
+//  salarié. Ce souvenir vivait dans le module de la paie — donc aussi
+//  longtemps que la PAGE, et non aussi longtemps que la session.
+//
+//  CE QUE ÇA COÛTAIT. Un salarié se déconnecte, une Verwaltung se connecte
+//  dans le même onglet, sans rechargement : le drapeau du premier était
+//  encore levé, et la Verwaltung — qui a pourtant `mitarbeiter.write` — ne
+//  mettait plus à jour une seule ligne `mitarbeiter`. Rien n'était perdu (le
+//  bloc `app:stammdaten` part toujours, et c'est lui que les écrans lisent),
+//  mais les lignes vieillissaient en silence jusqu'au prochain rechargement.
+//
+//  LE COMPTE EST ANNONCÉ LÀ OÙ LA SESSION ARRIVE, et nulle part ailleurs : au
+//  premier `getSession()` et à chaque événement de la bibliothèque, dans le
+//  MÊME tour synchrone — donc toujours avant que `App` soit monté et qu'une
+//  première lecture des Stammdaten parte. La porte (`lib/recht-gedaechtnis.js`)
+//  ne vide la mémoire que sur une identité DIFFÉRENTE : le rafraîchissement du
+//  jeton, toutes les heures pour le même homme, ne lui fait rien, et un départ
+//  (compte nul) non plus.
+// ============================================================
+const kontoVonSitzung = (s) => (s && s.user && s.user.id) || null;
+
 
 const CSS = `
 @keyframes josanGlow { 0%{transform:translate(-8%,-6%) scale(1)} 50%{transform:translate(8%,6%) scale(1.15)} 100%{transform:translate(-8%,-6%) scale(1)} }
@@ -19,22 +193,119 @@ const CSS = `
 /* 100svh = plus petite hauteur visible (barre d'URL affichée) : plein écran mobile
    SANS débordement/scroll. 100vh en repli pour les vieux navigateurs. */
 .jg-root{min-height:100vh;min-height:100svh}
-.jg-wrap{min-height:100vh;min-height:100svh}
+/* 13.09.2026 — LE REMBOURRAGE S AJOUTAIT A LA HAUTEUR AU LIEU D Y TENIR.
+   "min-height:100svh" sans "box-sizing:border-box" : la hauteur minimale vaut
+   100svh POUR LE CONTENU, et le rembourrage vertical s ajoute par-dessus. La
+   page debordait donc TOUJOURS d exactement ce rembourrage — et augmenter la
+   marge du bas pour degager la mention legale aggravait le debordement au lieu
+   de le reduire (mesure : 72 px a 800 px de fenetre). La regle mobile portait
+   deja le remede, plus bas ; la regle de base l ignorait. */
+.jg-wrap{box-sizing:border-box;min-height:100vh;min-height:100svh}
 /* Vidéo de fond : couvre tout l'écran (desktop + mobile), sans son, en boucle. */
 .jg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 /* Onglets Disposition / Mitarbeiter (choix cosmetique — les droits viennent du compte) */
 .jg-tabs{display:flex;gap:6px;margin-bottom:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:4px}
-.jg-tab{flex:1;padding:10px 8px;border:none;border-radius:9px;background:transparent;color:#B9C4D2;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;transition:all .15s}
+.jg-tab{flex:1;min-height:44px;padding:10px 8px;border:none;border-radius:9px;background:transparent;color:#B9C4D2;font-weight:800;font-size:var(--fs-md);cursor:pointer;font-family:inherit;transition:all .15s}
 .jg-tab.on{background:linear-gradient(135deg,#D4BC85,#B99A56);color:#12253D;box-shadow:0 6px 16px rgba(185,154,86,.3)}
-.jg-link{display:block;width:100%;background:none;border:none;color:#AEB9C6;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:12px}
+.jg-link{display:block;width:100%;min-height:44px;padding:8px 0;background:none;border:none;color:#AEB9C6;font-size:var(--fs-sm);font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:4px}
 .jg-link:hover{color:#fff}
+/* 12.09.2026 — mention legale obligatoire (par. 5 DDG). Le lien doit rester
+   atteignable AVANT toute connexion : c est une page statique servie par
+   Cloudflare (public/impressum.html), donc une vraie navigation, pas une
+   route React. Cible tapable 44 px comme tout ce qui se touche ici. */
+.jg-recht{display:inline-block;min-height:44px;line-height:44px;padding:0 10px;color:rgba(255,255,255,.62);font-size:var(--fs-xs);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* 13.09.2026 — 44 px est une cible TACTILE, pas une hauteur de ligne.
+   Sur un ecran a souris, ces deux liens coutaient 44 px de hauteur pour rien,
+   et poussaient la mention legale sous le bord de la fenetre (mesure : bas de
+   ligne a -9 px sur une fenetre de 800 px). Le doigt garde ses 44 px ; la
+   souris, qui vise au pixel, n'en a pas besoin. */
+@media (pointer:fine){.jg-recht{min-height:30px;line-height:30px}}
+.jg-recht:hover{color:#fff}
+/* 24.09.2026 — la page d installation (public/download/index.html) : un lien de
+   plus au pied, comme les deux pages legales. Il reste visible AUSSI dans l app
+   deja installee (Wilfrid, 24.09 : « sur la version mobile je ne vois pas App
+   installieren ») : on y partage le lien et le QR code, on y prend le programme
+   pour le PC. La page reconnait l app installee et le dit. Sur un telephone,
+   la mention et les liens vivent SOUS la carte comme sur un ecran d ordinateur
+   (voir le bloc 560 px) ; le double du pied de carte est parti le 24.09. */
+/* 05.09.2026, coquille premium — LES SIX ETATS SUR LA PORTE D'ENTREE (langue §7).
+   L'anneau de focus manquait sur TOUT cet ecran — onglets, champs, bouton
+   d'envoi, lien, langue, oeil du mot de passe : on y tabulait a l'aveugle, et
+   c'est le premier ecran de l'app. 2 px, offset 2 px, dore de la maison.
+   L'ecrasement et l'etat eteint suivent : opacite, jamais pointer-events nu. */
+.jg-tab:focus-visible,.jg-btn:focus-visible,.jg-link:focus-visible,
+.jg-inp:focus-visible,.jg-eye:focus-visible{outline:2px solid #D4BC85;outline-offset:2px}
+.jg-btn{transition:filter .17s cubic-bezier(.2,.7,.3,1),transform .17s cubic-bezier(.2,.7,.3,1)}
+.jg-btn:active:not(:disabled){transform:scale(.98)}
+.jg-btn:disabled{cursor:not-allowed}
+.jg-link:disabled{opacity:.45;cursor:not-allowed}
+.jg-tab:active{transform:scale(.98)}
+.jg-eye{border-radius:10px;transition:opacity .17s cubic-bezier(.2,.7,.3,1)}
+.jg-eye:hover{opacity:1}
+@media(max-width:560px){
+  .jg-root{overflow-x:hidden!important;overflow-y:auto!important}
+  /* 24.09.2026 — Wilfrid : « le cadre du panel login est surdimensionne en
+     version mobile ». Une seule echelle sur un telephone : marges de 20 px,
+     carte de 340 px au plus et 16 px de rembourrage, logo et titre mesures,
+     et la mention avec ses trois liens SOUS la carte, petits, comme sur un
+     ecran d ordinateur (la carte les portait, d ou sa hauteur). La ligne
+     d explication sous le bouton (jg-hinweis) se tait ici : les deux champs se
+     nomment deja. Ne pas citer son texte dans ce commentaire : le banc K-1828
+     cherche sa PREMIERE occurrence dans le fichier pour lire sa couleur. Le
+     selecteur de langue prend la forme de pastille de la page /download. */
+  .jg-wrap{box-sizing:border-box;width:100%;min-height:100svh!important;padding:max(20px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom))!important}
+  .jg-wrap>img{width:min(150px,40vw)!important;margin-bottom:10px!important}
+  .jg-wrap>h1{max-width:100%;font-size:clamp(34px,9.6vw,42px)!important;line-height:.98!important;letter-spacing:-1.2px!important}
+  .jg-wrap>p:first-of-type{margin:10px 0 2px!important;font-size:var(--fs-lg)!important}
+  .jg-wrap>p:nth-of-type(2){margin:0 0 18px!important;font-size:var(--fs-sm)!important}
+  .jg-wrap>form{box-sizing:border-box;width:100%!important;max-width:340px!important;padding:16px!important;border-radius:22px!important;box-shadow:0 24px 60px -24px rgba(0,0,0,.7)!important}
+  .jg-tabs{margin-bottom:12px}
+  .jg-inp{box-sizing:border-box;width:100%}
+  .jg-hinweis{display:none}
+  .jg-desktop-credit{margin-top:14px!important}
+  /* 04.09.2026 · ronde RESPONSIVE (coquille) — loi du pouce L2 : sur un
+     telephone, TOUT ce qu on touche sur cet ecran fait au moins 44 px.
+     Les onglets, le lien « Passwort vergessen » et le selecteur de langue
+     l avaient deja ; le champ et le bouton d envoi, non. */
+  .jg-inp,.jg-btn{min-height:44px}
+}
+@media(max-width:350px){
+  .jg-wrap{padding-left:9px!important;padding-right:9px!important}
+  .jg-wrap>form{padding:15px!important;border-radius:16px!important}
+  .jg-tab{padding-left:5px;padding-right:5px;font-size:var(--fs-sm)}
+}
 `;
 
 export default function AuthGate() {
-  const [session, setSession] = useState(undefined);
-  const [profile, setProfile] = useState(undefined);   // undefined = en cours, null = aucun, objet = trouvé
-  const [mode, setMode] = useState("mitarbeiter");       // onglet choisi Disposition / Mitarbeiter (purement cosmétique — les droits viennent du COMPTE)
-  const [recovery, setRecovery] = useState(false);       // arrivé via un lien « mot de passe oublié »
+  const [session, setSession] = useState(undefined); const [sitzungStill, setSitzungStill] = useState(false); const sitzungNeu = useRef(null);   // W2 O02
+  const [profile, setProfile] = useState(undefined);   // le profil LU, quand il y en a un
+  // ============================================================
+  //  n°165 — TROIS FAITS, TROIS ÉTATS. Le module du n°57 les distingue déjà
+  //  (« fehler » ≠ « kein_profil ») ; cet écran n'en gardait que le profil et
+  //  redevinait le reste à partir de deux valeurs nulles. Deux états à tenir
+  //  d'accord, c'est un état de trop : on ne garde QUE le fait établi.
+  //    "laedt"       on ne sait pas encore — on demande
+  //    "fehler"      la lecture a échoué — on ne sait RIEN du compte
+  //    "kein_profil" le serveur a répondu : ce compte n'a pas de rôle
+  //    "ok"          profil lu
+  // ============================================================
+  const [zustand, setZustand] = useState("laedt"); const [ladeGrundS, setLadeGrundS] = useState(null);   // K4-MA-SPINNER : der GRUND eines Lade-/Anmeldefehlers (lib/ladeWache.js#ladeGrund), sichtbar im Fehlerschirm
+  const [versuch, setVersuch] = useState(0);           // « Erneut versuchen » relance l'effet
+  // 14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — l'onglet n'est plus cosmétique :
+  // celui qui est allumé, laissé ou choisi, LIE la session à son monde
+  // (lib/profil-laden.js, « DEUX PORTES, DEUX MONDES »). La bannière jaune
+  // (l'onglet en or) SUIT le choix : « Mitarbeiter » allumé d'avance — « n'enlève
+  // pas ma bannière jaune » —, « Disposition » allumé dès qu'on le choisit
+  // (« quand on choisit Dispo on doit aussi voir que le choix est sur
+  // Disposition », Wilfrid, le même jour).
+  const [mode, setMode] = useState("mitarbeiter");       // "mitarbeiter" | "disposition"
+  const weltRef = useRef(null);                          // le choix de CETTE page, si le stockage le refuse
+  const [welt, setWelt] = useState(null);                // le monde de la session en cours, posé AVEC le profil
+  const [recovery, setRecovery] = useState(() => {
+    const hash = window.location.hash || "";
+    return ANKUNFT_MIT_EINLADUNG
+      || hash.includes("type=invite") || hash.includes("type=recovery");
+  });                                                     // arrivé via un lien « mot de passe oublié »
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [np, setNp] = useState("");                      // nouveau mot de passe (mode recovery)
@@ -42,111 +313,804 @@ export default function AuthGate() {
   const [err, setErr] = useState("");
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
+  // ============================================================
+  //  n°338 — LE DÉPART VOULU ET LE DÉPART SUBI NE SE RESSEMBLENT PAS.
+  //
+  //  Le jeton d'accès vit UNE HEURE (mesuré en production : iat → exp
+  //  = 3600 s). Quand son renouvellement ne passe pas, la bibliothèque
+  //  émet `SIGNED_OUT` toute seule : la session tombe SANS QUE PERSONNE
+  //  N'AIT RIEN CLIQUÉ. L'écran repassait alors par sa branche d'accueil,
+  //  « Willkommen zurück. », rigoureusement identique à une première
+  //  visite — donc la personne, en plein travail, se retrouvait devant un
+  //  formulaire de connexion sans un mot d'explication.
+  //
+  //  L'événement portait pourtant le fait : `event` arrivait dans cette
+  //  fonction et n'était lu que pour `PASSWORD_RECOVERY`. Famille (ii),
+  //  une valeur que personne ne lit.
+  //
+  //  Deux drapeaux suffisent, et ils sont des `ref` : ils traversent le
+  //  rendu sans le déclencher, et surtout ils sont lus dans le même tour
+  //  synchrone que l'événement — un état React arriverait trop tard.
+  //    · `abmeldungGewollt` : quelqu'un a cliqué « Abmelden ». On se tait.
+  //    · `sitzungWarDa`     : une session a vraiment vécu dans cette page.
+  //                           Sans lui, un visiteur qui arrive pour la
+  //                           PREMIÈRE fois s'entendrait dire que sa
+  //                           session a expiré — l'inverse du service rendu.
+  // ============================================================
+  const abmeldungGewollt = useRef(false);
+  const sitzungWarDa = useRef(false);
+  // BUGS-947 · L16 #37 — POUR QUI LE PROFIL EN PLACE A-T-IL ETE LU.
+  // Le `user.id` de la derniere session pour laquelle l'effet de chargement
+  // est parti. Il distingue les deux evenements qui arrivent par la MEME
+  // porte : le renouvellement de jeton (meme personne, toutes les heures) et
+  // le changement de compte (une autre personne).
+  const profilFuer = useRef(null);
+  // S70 — l echeance du veilleur de la porte d entree (voir `login`). Un
+  // `ref` : elle traverse le rendu sans le declencher, et l ecran doit
+  // pouvoir l eteindre depuis la meme passe synchrone que la reponse.
+  const anmeldeUhr = useRef(null);
+  useEffect(() => () => clearTimeout(anmeldeUhr.current), []);
+  // R3.5.5 · EXT-27 · H2 — die Maske steht, niemand ist angemeldet : der App-Chunk
+  // (390 KB gz) lädt im Leerlauf, statt erst mit dem Token (boot-zeit 390 : ≈ 0,7 s).
+  // Dasselbe import() wie appVorladen beim Token ; ein Fehler schweigt, der Rendu holt nach.
+  useEffect(() => { if (session !== null) return undefined; return imLeerlauf(appVorladen, 1500); }, [session]);
+
+  // 03.09.2026, agents (rejeu « nicht-app-lib ») — CES DEUX BLOCS SE LISAIENT
+  // À L INTÉRIEUR de `signOut`. Ils en sont sortis : le banc n°338 ⑧
+  // (src/lib/__tests__/n338-die-abgelaufene-sitzung-schwieg.test.js l.89) exige
+  // que l armement du drapeau et l appel de la porte restent VOISINS (700
+  // caractères) — une explication longue posée entre les deux éloignait
+  // justement ce que ce banc surveille. Le code, lui, n a pas bougé.
+  // ============================================================
+  //  03.09.2026 — R23 REJOUÉ PAR LA PORTE : LÂCHER UNE INTENTION N'EST PAS
+  //  LA CONSOMMER. Les deux consommateurs du drapeau (la sortie annoncée par
+  //  la bibliothèque, et la mort de session du balayage de famille) le LISENT
+  //  puis le désarment sur place : c'est la consommation, et le banc voisin
+  //  `agenten-r23-sitzung-passwort-und-profil.test.js` (①/①bis) exige qu'elle
+  //  garde exactement un texte par consommateur — « pas un catch de plus dans
+  //  chaque appelant, ce serait une deuxième règle ».
+  //  Ce qui manquait est un geste AUTRE, et il n'a qu'un seul lieu : quand la
+  //  porte de déconnexion n'a PAS honoré l'intention (elle rejette, ou elle
+  //  rend une erreur sans annoncer la sortie), l'intention tombe d'elle-même.
+  //  Sans cela le drapeau restait levé pour la vie de la page, et l'expiration
+  //  subie d'une heure plus tard revenait au formulaire sans un mot.
+  //  Preuve : src/__tests__/agenten-widerlegt-r23-anmeldung.test.js ②.
+  // ============================================================
+  const absichtFallenLassen = (fahne) => { if (fahne.current) fahne.current = false; };
 
   useEffect(() => {
     // Lien d'invitation ou de réinitialisation → écran "définir mon mot de passe"
-    const hash = window.location.hash || "";
-    if (hash.includes("type=invite") || hash.includes("type=recovery")) setRecovery(true);
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    // 11.08 — l'oubli de l'erreur de LECTURE a MIGRÉ ici, depuis le corps de
+    // l'effet de chargement (où il posait un state de façon synchrone). Une
+    // session nouvelle oublie l'erreur de l'ancienne, sinon l'écran
+    // « Verbindung fehlt » survivrait à une reconnexion réussie.
+    //
+    // n°165 — et aucun fait NÉGATIF ne traverse l'événement : le jeton se
+    // rafraîchit tout seul, donc ceci arrive AUSSI en pleine session. Oublier
+    // l'erreur sans redire « je ne sais pas encore » faisait tomber l'écran
+    // sur sa dernière branche — l'accusation. Un profil DÉJÀ lu, lui, reste :
+    // on ne démonte pas l'app toutes les heures.
+    const leser = sitzungsLeser({ still: setSitzungStill, frist: () => sitzungWartefrist({ online: netzDa() }), lesen: () => supabase.auth.getSession().then(({ data }) => {
+      setZustand(zustandBeiNeuerSitzung); setSession(data.session);
+      kontoMelden(kontoVonSitzung(data.session));        // 14.10 — l'appareil partagé
+      if (data.session) sitzungWarDa.current = true; cacheIdentitaet(data.session && data.session.user && data.session.user.id);     // n°338 · W2 A04
+    }) }); sitzungNeu.current = leser.lauf; leser.lauf();   // W2 O02 — échéance + « Erneut versuchen »
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
-      setSession(s);
+      setZustand(zustandBeiNeuerSitzung);
+      setSession(s); setLadeGrundS(null);
+      // 14.10 — l'appareil partagé. Dans le MÊME tour synchrone que
+      // l'événement : les deux lignes au-dessus ne font que programmer un
+      // rendu (React 18 diffère), donc rien n'a encore pu lire la mémoire des
+      // refus quand on l'ajuste ici. Et la règle de transition garde sa place
+      // de première instruction, que le banc n°165 ⑫ exige voisine de l'appel.
+      kontoMelden(kontoVonSitzung(s)); cacheIdentitaet(s && s.user && s.user.id);   // W2 A04 — autre compte/départ : cache vidé ; jeton renouvelé : rien
+      if (s) sitzungWarDa.current = true;                // n°338
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
+      // n°338 — le seul endroit où l'on sait DIRE pourquoi le formulaire
+      // est revenu. On consomme les deux drapeaux (une expiration ne se
+      // raconte qu'une fois) avant de décider de parler.
+      if (event === "SIGNED_OUT") {
+        // S57 — la mémoire hors ligne appartient à la SESSION qui l'a écrite.
+        // Un départ, voulu ou subi, l'emporte : l'appareil suivant repart nu.
+        profilVergessen();
+        weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — le monde part avec la session
+        const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
+        abmeldungGewollt.current = false;
+        sitzungWarDa.current = false;
+        if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));
+      }
     });
-    return () => sub.subscription.unsubscribe();
+    // ============================================================
+    //  n°339 — LE MÊME DÉPART SUBI, QUAND LA BIBLIOTHÈQUE NE LE DIT PAS.
+    //
+    //  `SIGNED_OUT` ci-dessus est le canal NORMAL. Mesuré le 22.08 : il
+    //  arrive 70,5 s après que la session est devenue inutilisable, et
+    //  pendant ces 70 s l'application reste affichée en refusant chaque
+    //  lecture (232 × 401). C'est le premier lecteur du 401 — `storage.js`
+    //  — qui déclenche ceci, dès le PREMIER refus.
+    //
+    //  La RÈGLE ne change pas d'un mot : c'est la même du n°338, consultée
+    //  au même endroit, avec les mêmes deux drapeaux. Seul le déclencheur
+    //  est neuf. On ne la factorise pas avec la branche `SIGNED_OUT` : sa
+    //  garde compte les appels, et la contourner coûterait plus cher que
+    //  de l'appeler deux fois.
+    // ============================================================
+    const beiSitzungTot = () => {
+      const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
+      abmeldungGewollt.current = false;
+      sitzungWarDa.current = false;
+      profilVergessen();   // S57 — même règle qu'au `SIGNED_OUT` : la session part, la mémoire aussi
+      weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — et le monde choisi à la porte
+      setSession(null); setProfile(null); setZustand("laedt"); cacheIdentitaet(null);   // W2 A04
+      if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));
+    };
+    window.addEventListener("josan:sitzung-tot", beiSitzungTot);
+    return () => {
+      sub.subscription.unsubscribe(); leser.ende();
+      window.removeEventListener("josan:sitzung-tot", beiSitzungTot);
+    };
   }, []);
 
+  // ============================================================
+  //  14.10.2026 · URGENCE (Wilfrid) — ② LA PORTE TIENT SON ONGLET.
+  //
+  //  Le rôle du compte ne se lit qu'APRÈS l'Anmeldung : on ne peut pas
+  //  refuser avant. On refuse donc au premier instant où l'on sait — le
+  //  profil lu (ou repris de l'appareil, S57) —, AVANT de le poser : le
+  //  profil d'un compte refusé n'atteint jamais l'état, et `App` ne se
+  //  monte pas (la branche de rendu redemande `weltZugang` par sûreté). Le refus est
+  //  un départ VOULU, et il passe par la SEULE porte de départ du bouton
+  //  « Abmelden » (`signOut`, n°338 : pas de troisième sortie dans cet
+  //  écran) : la session tombe sur CET appareil seulement, le formulaire
+  //  revient avec le motif, l'onglet refusé encore allumé (on passe à
+  //  l'autre de la main), l'adresse et le mot de passe saisis. Une seule différence avec le bouton : pas de
+  //  `pushAbmelden` — refuser un onglet ne désabonne pas le téléphone de
+  //  son propriétaire.
+  //  L'application appelle la même porte (`onWeltVerweigert`) quand un compte
+  //  Disposition entré par « Mitarbeiter » n'a pas de fiche — elle seule
+  //  connaît les fiches.
+  // ============================================================
+  const weltVerweigertText = (grund) => (grund === "keine_akte"
+    ? tt("Dieses Konto ist mit keiner Mitarbeiter-Akte verknüpft. Bitte „Disposition“ wählen und erneut anmelden.")
+    : tt("Dieses Konto hat keinen Zugang zur Disposition. Bitte „Mitarbeiter“ wählen und erneut anmelden."));
+  const weltGrundRef = useRef(null);   // le motif d'un refus EN COURS — lu par `signOut`
+  const weltVerweigern = async (grund) => {
+    if (weltGrundRef.current) return;  // un refus est déjà en route : un seul départ
+    weltGrundRef.current = grund || "kein_dispo";
+    try { await signOut(); } finally { weltGrundRef.current = null; }
+  };
+  // Le monde de CETTE session, lu dans les gestes et les réponses — jamais au
+  // rendu (le rendu lit l'état `welt`, posé avec le profil).
+  const weltDerSitzung = (s, role) => {
+    const em = s && s.user && s.user.email;
+    return sitzungsWelt({ welt: gemerkteWelt(weltRef.current, em) || weltErinnert(em), role });
+  };
   // Charge le profil (rôle) du compte connecté — SEULE source de vérité des droits
   useEffect(() => {
-    if (!session) { setProfile(undefined); return; }
+    if (!session) return;
+    // ============================================================
+    //  BUGS-947 · L16 #37 — L'APP TOURNAIT UN INSTANT AVEC LE PROFIL DE
+    //  L'HOMME D'AVANT.
+    //
+    //  Cet effet commence par `if (!session) return;` et ne posait AUCUN
+    //  `setProfile(undefined)` avant la lecture (il n'y en avait que sur les
+    //  chemins d'erreur). `zustandBeiNeuerSitzung` conserve `ok` a dessein.
+    //  Entre deux sessions — un autre compte se connecte dans le meme onglet,
+    //  un appareil partage change de main — l'app tournait donc avec le role,
+    //  les droits et le monde du PRECEDENT le temps d'un aller-retour serveur.
+    //  Sur une application qui porte des salaires, c'est une fuite de droits.
+    //
+    //  ET POURQUOI ON NE REMET PAS SIMPLEMENT `undefined`. Le renouvellement
+    //  de jeton passe par le MEME evenement, toutes les heures, en pleine
+    //  session. Remettre `undefined` a chaque fois demonterait l'app sous les
+    //  doigts de quelqu'un qui saisit — c'est le choix documente plus haut
+    //  (« Un profil DEJA lu, lui, reste : on ne demonte pas l'app toutes les
+    //  heures »), et il reste juste. On distingue donc les deux cas par le
+    //  `user.id` : la MEME personne garde son profil, une AUTRE ne le voit
+    //  jamais.
+    // ============================================================
+    //  ET ON NE TOUCHE PAS AU MONDE ICI — relecture de ma propre correction.
+    //  Un premier jet ajoutait `setWelt(null); weltRef.current = null;`, par
+    //  symetrie apparente avec les trois autres endroits qui oublient le
+    //  monde. C'etait faux deux fois.
+    //
+    //  ① C'etait inutile : `gemerkteWelt(roh, email)` (lib/profil-laden.js)
+    //     REFUSE deja un choix range sous un autre courriel. Le monde du
+    //     compte precedent ne pouvait donc pas atteindre le suivant.
+    //  ② Et c'etait NUISIBLE. Sur le chemin ordinaire d'un appareil partage —
+    //     A se deconnecte, B se connecte — `profilFuer.current` porte encore
+    //     l'identifiant de A, donc ce bloc part pour la session de B. Or la
+    //     porte vient d'y ranger le choix d'onglet de B (`weltRef.current =
+    //     merkbareWelt(email, mode)`, plus bas, AVANT l'appel d'auth). Le
+    //     mettre a `null` detruisait ce choix-la. Quand le stockage est
+    //     refuse — le cas meme pour lequel `weltRef` existe, c'est ecrit
+    //     l.124 — `weltErinnert` ne peut pas le rattraper : `sitzungsWelt`
+    //     retombait sur le monde du ROLE, et un compte qui avait choisi
+    //     « Disposition » sans en avoir le droit passait de REFUSE
+    //     (`kein_dispo`, decision du 14.10) a admis en « Mitarbeiter ».
+    //     Mesure a l'appui dans le banc : une digue qui tombe.
+    //
+    //  Le profil et l'etat suffisent : c'est eux, et eux seuls, que l'app lit
+    //  pour decider des droits.
+    appVorladen(); if (letzteRolleLesen() === "mitarbeiter") maStartCodeVorladenBeimToken();   // r3638 TEMPO Folge 3) : der Code der MA-Startansicht schon beim Token (nur Chunks, keine Daten)
+    const werJetzt = (session.user && session.user.id) || null;
+    if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {
+      setProfile(undefined); setZustand("laedt");
+    }
+    //  ET ON NE RETIENT QU'UNE IDENTITE CONNUE — la forme que le lot L08
+    //  a fait circuler : « une garde de changement d'identite dont la
+    //  valeur VIDE du discriminant passe pour une nouvelle identite ».
+    //  Ici c'est l'autre bout du meme piege. `werJetzt` vaut `null` des que
+    //  `session.user.id` manque — ce code s'en defend deja, donc il tient le
+    //  cas pour possible. L'ecriture etait INCONDITIONNELLE : elle effacait
+    //  alors le souvenir de A, et la personne suivante (B) n'obtenait plus
+    //  son `setProfile(undefined)`, puisque la garde exige un `current`
+    //  connu. Le trou est LATENT, pas vivant : `if (!session) return;` passe
+    //  avant, donc une deconnexion ordinaire ne vient jamais ici. Mais la
+    //  regle est posee dans CET ecran pour ne pas dependre de ce que ses
+    //  appelants garantissent, et une session sans `user` la traversait.
+    //  Ce qui est mesure plus haut ne bouge pas d'un caractere : la remise a
+    //  `undefined` reste reservee a un AUTRE `user.id`.
+    if (werJetzt) profilFuer.current = werJetzt;
     let cancel = false;
-    supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle()
-      .then(({ data, error }) => { if (!cancel) setProfile(error ? null : (data || null)); });
-    return () => { cancel = true; };
-  }, [session]);
+    let erledigt = false;            // un fait est tombé — le veilleur peut dormir
+    let durchDenNotausgang = false; let sitzungTotGesehen = false;  // on est entré par la mémoire de l'appareil · K4-MA-SPINNER : 401/JWT gesehen, Ende der Sitzung noch nicht eingetreten
+    // ============================================================
+    //  05.09.2026 · S57 — LE VEILLEUR.
+    //
+    //  MESURÉ (S57, réseau coupé puis rechargement) : la lecture ci-dessous ne
+    //  rend NI réponse NI rejet. Le `.catch` du n°339 attend un rejet qui ne
+    //  vient pas ; l'écran tenait « Profil wird geladen … » sans fin. Un
+    //  silence n'est pas un fait, mais un silence QUI DURE en est un — et
+    //  c'est le seul que cette porte ne savait pas lire.
+    //
+    //  L'échéance ne ment sur rien : elle ne dit pas que le serveur a répondu,
+    //  elle constate qu'il n'a rien dit. Alors, ou bien l'appareil se souvient
+    //  du rôle de CE compte et on entre avec lui (le tunnel de Yılmaz), ou
+    //  bien l'écran réseau — qui a un bouton et une porte de sortie.
+    // ============================================================
+    const uhr = setTimeout(() => {
+      if (cancel || erledigt) return;
+      erledigt = true;
+      const gemerkt = profilErinnert(session.user.id); const ausgang = profilWacheAusgang({ sitzungTot: sitzungTotGesehen, gemerkt: profilNotausgang({ gemerkt }) === "offline_weiter" ? gemerkt : null });
+      if (ausgang === "offline_weiter") {
+        // 14.10 — le monde choisi à la porte vaut aussi dans le tunnel.
+        const w = weltDerSitzung(session, gemerkt.role);
+        const zugang = weltZugang({ welt: w, role: gemerkt.role });
+        if (!zugang.ok) { weltVerweigern(zugang.grund); return; }
+        durchDenNotausgang = true;
+        setWelt(w); setProfile(gemerkt); setZustand("ok");
+      } else { setLadeGrundS(ausgang === "sitzung" ? "sitzung" : "server"); setProfile(null); setZustand("fehler"); }
+    }, profilWartefrist({ online: netzDa() }));
+    const fertig = () => { erledigt = true; clearTimeout(uhr); };
+    // R3.3 perf P1 (27.10.2026) : la lecture des multi-profils part AVEC celle
+    // du profil (avant : après elle, un aller-retour de plus avant le menu, banc
+    // scripts/r33/boot-bank). Même requête, même usage : best-effort, attendue
+    // plus bas à sa place d'avant ; un rejet n'est jamais orphelin.
+    const breit = supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv,droles").eq("id", session.user.id).maybeSingle().then((r) => r); const altBasis = (r) => !!(r && r.error && (/^(42703|PGRST204)$/.test(String(r.error.code || "")) || /droles/.test(String(r.error.message || "")))); const drolesLesung = breit.then((r) => (altBasis(r) ? supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle().then((x) => x, () => null) : r), () => null);   // K4-WELLE 30.10 (Audit 34 Nr. 6) : EINE Lesung (`.then((r) => r)` : le builder postgrest relance la requête à CHAQUE then — une promesse, une requête) für Profil UND droles (vorher zwei in derselben Welle) ; Basis ohne Spalte → die zwei Lesungen von vorher
+    breit.then((r) => (altBasis(r) ? supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle() : (r && r.data && typeof r.data === "object" ? { ...r, data: Object.fromEntries(Object.entries(r.data).filter(([k]) => k !== "droles")) } : r)))
+      .then(async ({ data, error, status }) => {
+        if (cancel) return;
+        // n°339 — BALAYAGE DE FAMILLE, mesuré à l'écran le 22.08 : un 401 sur
+        // `profiles` arrivait ici en simple « error » et l'écran affirmait
+        // « Keine Verbindung zum Server — Dein Konto ist in Ordnung, nur die
+        // Verbindung fehlt », alors que la connexion était intacte et que
+        // c'est la SESSION qui était morte. Même faute que les n°57 et n°165 :
+        // un message affirmatif et faux. Eux ont appris à ne plus accuser le
+        // compte ; personne ne lui avait appris à ne plus accuser le câble.
+        // On ne pose aucun état : `SIGNED_OUT` va suivre et l'écran de
+        // connexion dira l'expiration, comme au n°338.
+        if (istSitzungTot(error, status)) { sitzungTotGesehen = true; sitzungTotMelden(); return; }   // K4-MA-SPINNER : KEIN fertig() — endet die Sitzung nicht (schon gemeldet, Refresh « gelungen » und wieder 401, Refresh hängt), spricht der Veilleur
+        const erg = profilLadeErgebnis({ error, data });
+        if (erg.zustand === "ok") maStartVorladen(data && data.role); if (erg.zustand === "ok") rechteWecken();   // r3638 TEMPO Folge 3) : die schlafende MA-Rechte-Lesung (20-M7) startet mit den Daten, nicht nach ihnen   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
+        if (erg.zustand === "ok") maSchlankNachProfil(data && data.role);   // R3.5.5 EXT-27 : Schalter ma_schlank   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
+        if (erg.zustand !== "ok") {
+          fertig();
+          // S57 — SIX HEURES SOUS TERRE NE DOIVENT PAS TE METTRE DEHORS. Si
+          // l'on est déjà entré par la mémoire de l'appareil, un échec de
+          // lecture qui arrive en retard ne démonte pas l'app : il ne dit
+          // rien du compte (n°57), et l'homme est au milieu d'une saisie.
+          // Un « kein_profil », lui, est une RÉPONSE du serveur : elle passe.
+          if (erg.zustand === "fehler" && durchDenNotausgang) return; setLadeGrundS(erg.zustand === "fehler" ? ladeGrund(error, status) : null);
+          // n°165 : le fait établi est REPORTÉ tel quel — jamais réduit à un
+          // profil nul, dont l'écran ne peut plus dire s'il vient d'un refus
+          // du serveur ou d'un câble arraché.
+          setZustand(erg.zustand);
+          setProfile(null);
+          return;
+        }
+        // Multi-profils (18.07) : la colonne `droles` peut ne pas exister sur une
+        // base plus ancienne → lecture SÉPARÉE best-effort, ignorée en cas d'erreur.
+        let droles = null;
+        try {
+          const r = await drolesLesung;
+          if (r && !r.error && r.data && Array.isArray(r.data.droles) && r.data.droles.length) droles = r.data.droles;
+        } catch { /* colonne absente : profil mono-rôle */ }
+        fertig();
+        if (!cancel) {
+          const voll = kontoAusProfil(session.user.id, droles ? { ...data, droles } : data); // n°487 — le compte porte son id ; le pourquoi est chez `kontoAusProfil`
+          // 14.10.2026 · URGENCE — ② l'onglet choisi à la porte est tenu ICI,
+          // avant que le profil n'entre dans l'état : un compte refusé dans ce
+          // monde ne voit jamais l'application.
+          const w = weltDerSitzung(session, voll.role);
+          const zugang = weltZugang({ welt: w, role: voll.role });
+          if (!zugang.ok) { weltVerweigern(zugang.grund); return; }
+          // S57 : c'est ICI, et seulement ici, que l'appareil apprend le rôle —
+          // sur une lecture RÉUSSIE, sous le `user.id` qui l'a obtenue.
+          profilMerken(session.user.id, voll);
+          setWelt(w); setProfile(voll); setZustand("ok");
+        }
+      })
+      // Un rejet (fetch coupé) ne renvoie PAS `{error}` : il jette. Sans ce
+      // catch l'écran restait bloqué sur « Profil wird geladen … » pour toujours.
+      // S57 : et quand il ne jette NI ne répond, c'est le veilleur ci-dessus.
+      .catch(() => {
+        fertig();
+        if (cancel || durchDenNotausgang) return;
+        setLadeGrundS("server"); setZustand("fehler");
+        setProfile(null);
+      });
+    return () => { cancel = true; clearTimeout(uhr); };
+  }, [session, versuch]); // eslint-disable-line react-hooks/exhaustive-deps -- 14.10 : `weltVerweigern` n'écrit que des setters et des refs ; le rejouer sur son identité relirait le profil à chaque rendu
 
+  // ============================================================
+  //  24.09.2026 — L APPAREIL DEJA ABONNE SE FAIT RECONNAITRE (chaine push,
+  //  decision de Wilfrid). Un appareil abonne pendant la periode « kv »
+  //  n etait inscrit nulle part, et rien ne le rappelait : seul un clic sur
+  //  la carte du profil l aurait fait, et la carte, disant deja « aktiv »,
+  //  n offrait plus ce clic. Trois secondes apres l entree (pour ne rien
+  //  disputer au demarrage), le navigateur qui porte DEJA un abonnement le
+  //  presente a la porte serveur ; rien n est demande a la personne. Le
+  //  service worker previent aussi quand le service push a change l adresse
+  //  (« push-abo-erneuert ») : la nouvelle est presentee aussitot.
+  // ============================================================
+  const pushAbgeglichen = useRef(null);
+  useEffect(() => {
+    const uid = session && session.user && session.user.id;
+    if (zustand !== "ok" || !profile || !uid || !pushImSpiel()) return undefined;
+    const abgleichen = () => import("./modules/notifications/push.js")
+      .then((m) => m.pushAbgleich({ profilId: uid }), () => null);
+    const uhr = pushAbgeglichen.current === uid ? null
+      : setTimeout(() => { pushAbgeglichen.current = uid; abgleichen(); }, 3000);
+    const hoere = (e) => { if (e && e.data && e.data.typ === "push-abo-erneuert") abgleichen(); };
+    navigator.serviceWorker.addEventListener("message", hoere);
+    return () => { if (uhr) clearTimeout(uhr); navigator.serviceWorker.removeEventListener("message", hoere); };
+  }, [session, profile, zustand]);
+
+  // ============================================================
+  //  05.09.2026 · S70 — LA PORTE D ENTREE N AVAIT PAS DE FILET.
+  //
+  //  MESURE a l ecran (S70, voie 4) : temoin saisi, formulaire soumis et
+  //  confirme, et l ecran RESTE sur le formulaire cinquante secondes — sans
+  //  session ET SANS UNE PHRASE. Les trois hommes du recit ne sont jamais
+  //  entres. Deux sorties de `signInWithPassword()` que ce `await` ne
+  //  savait pas franchir (banc `agenten-szenario-s70-anmeldung-ohne-
+  //  antwort`, client auth-js reel) :
+  //    · elle REJETTE (magasin refuse pendant `_saveSession`, verrou d un
+  //      autre onglet) — `setBusy(false)` n est jamais atteint : bouton
+  //      « … » desactive, et `if (busy) return` interdit le second essai ;
+  //    · elle NE REND JAMAIS RIEN (tunnel ouvert mais muet) — la
+  //      bibliotheque n arme aucune echeance sur son `fetch`.
+  //  Meme famille que les n°57, n°165, n°339 et S57, meme remede que le
+  //  veilleur du S57 : on ne coupe rien (une connexion lente de chantier a
+  //  le droit d aboutir — si la session arrive plus tard, l ecran change
+  //  quand meme), on rend le formulaire et on nomme le silence. Aucun mot
+  //  neuf : la phrase est celle que la maison dit deja dans les six langues
+  //  pour « le serveur n a rien dit », et elle n accuse pas le mot de passe.
+  // ============================================================
   const login = async (e) => {
     e.preventDefault();
+    if (busy) return;   // no-reentry : un geste qui vole ne repart pas
+    // 14.10.2026 · URGENCE — ① pas d'Anmeldung sans un onglet valable (garde : il
+    // y en a toujours un d'allumé). Le choix est rangé AVANT la porte : la
+    // session qui naît le trouve déjà.
+    if (!weltGueltig(mode)) { setInfo(""); setErr(tt("Bitte zuerst „Mitarbeiter“ oder „Disposition“ wählen.")); return; }
+    weltRef.current = merkbareWelt(email, mode); weltMerken(email, mode);
     setErr(""); setInfo(""); setBusy(true);
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: pw });
+    let antwortDa = false;
+    clearTimeout(anmeldeUhr.current);
+    anmeldeUhr.current = setTimeout(() => {
+      if (anmeldeStilleAusgang({ antwortDa }) !== "freigeben") return;
+      setBusy(false);
+      setErr(anmeldeFehlerText(anmeldeStilleFehler()));
+    }, anmeldeWartefrist({ online: netzDa() }));
+    let anmeldeFehler;
+    try { const r = await supabase.auth.signInWithPassword({ email: email.trim(), password: pw }); anmeldeFehler = (r && r.error) || null; }
+    catch (ex) { anmeldeFehler = ex || new Error("Anmeldung fehlgeschlagen"); }
+    antwortDa = true;
+    clearTimeout(anmeldeUhr.current); anmeldeUhr.current = null;
     setBusy(false);
-    if (error) setErr("E-Mail oder Passwort falsch.");
+    if (anmeldeFehler) setErr(anmeldeFehlerText({ status: anmeldeFehler.status, name: anmeldeFehler.name, code: anmeldeFehler.code, message: anmeldeFehler.message }));
   };
-  const signOut = async () => { setProfile(undefined); setRecovery(false); await supabase.auth.signOut(); };
+  // ============================================================
+  //  03.09.2026 — R23 REJOUÉ PAR LA PORTE : « un "Abmelden" qui échoue
+  //  désarme le n°338 pour le reste de la journée ».
+  //
+  //  Le 02.09 avait réfuté ce défaut à la LECTURE de la bibliothèque :
+  //  quand la requête HTTP de déconnexion échoue, @supabase/auth-js retire
+  //  quand même la session locale et émet `SIGNED_OUT` (GoTrueClient
+  //  `_signOut` → `removeCurrentSession` → `_removeSession`, qui AWAIT
+  //  `_notifyAllSubscribers('SIGNED_OUT')` avant de rendre son `{ error }`).
+  //  C'est vrai — et ce n'est pas le cas dangereux.
+  //
+  //  Le cas dangereux est celui où `signOut()` REJETTE : verrou de
+  //  navigateur non obtenu (`NavigatorLockAcquireTimeoutError` — un autre
+  //  onglet le tient), `initializePromise` rejetée, stockage refusé. Le
+  //  `await` jetait alors ici : la fonction s'arrêtait, AUCUN `SIGNED_OUT`
+  //  n'était émis, et `abmeldungGewollt` restait armé POUR LA VIE DE LA
+  //  PAGE. Cinquante minutes plus tard, le jeton d'une heure ne se
+  //  renouvelait pas, `SIGNED_OUT` arrivait pour de bon, et
+  //  `abmeldungAnzeige({ gewollt: true })` répondait « nichts » : le
+  //  formulaire revenait sans un mot — le n°338, mot pour mot, ressuscité
+  //  par un drapeau qu'un échec avait laissé levé.
+  //
+  //  Le drapeau dit une INTENTION, pas un fait : si la porte n'a pas
+  //  répondu, l'intention ne survit pas au geste. On le rabaisse — et
+  //  seulement s'il est encore levé, car un `SIGNED_OUT` déjà passé l'a
+  //  consommé lui-même (voir le gestionnaire du n°338) et sa consommation
+  //  fait foi.
+  //  Preuve : src/__tests__/agenten-widerlegt-r23-anmeldung.test.js ②.
+  // ============================================================
+  //  03.09.2026, agents (rejeu « nicht-app-lib ») — LE RESTE DU MÊME TROU :
+  //  `signOut()` NE JETTE PAS TOUJOURS QUAND IL ÉCHOUE.
+  //
+  //  Mesuré sur le VRAI client `@supabase/auth-js` de ce dépôt, `fetch`
+  //  coupé (banc `src/lib/__tests__/agenten-nachspiel-abmeldung-die-nicht-
+  //  stattfand.test.js`) :
+  //    · session VIVANTE + tunnel coupé → `{ error: AuthRetryableFetch }`,
+  //      MAIS `removeCurrentSession()` passe et `SIGNED_OUT` part : le
+  //      drapeau est consommé par son gestionnaire. Rien à faire.
+  //    · jeton PÉRIMÉ + tunnel coupé (le cas du matin, jeton d'une heure) →
+  //      `__loadSession` échoue au renouvellement, `_signOut` rend
+  //      `{ error }` SANS retirer la session et SANS émettre `SIGNED_OUT`.
+  //      Aucune exception : le `catch` de la fonction ne voit rien, et le
+  //      drapeau reste armé — le n°338 redevient muet, exactement comme
+  //      pour le rejet. Mesure : 25,3 s de reprises, session GARDÉE,
+  //      événements émis : aucun.
+  //  Même règle donc, pour le même fait dit d'une autre manière : une
+  //  intention que la porte n'a pas honorée ne survit pas au geste.
+  // ============================================================
+  //  24.09.2026, DÉCISION DE WILFRID : « Abmelden » FERME L'APPAREIL
+  //  COURANT, PAS LE COMPTE.
+  //
+  //  L'appel partait sans argument. `@supabase/auth-js` 2.110.2 prend alors
+  //  la portée `global` (GoTrueClient `signOut(options = { scope: 'global' })`,
+  //  sa propre documentation le signale en avertissement) : le serveur
+  //  révoque TOUTES les sessions du compte, sur tous les appareils. Un clic
+  //  sur un téléphone de chantier mettait dehors le même compte au bureau ;
+  //  c'est ce qui a fait tomber la session master de la campagne du bloc BE
+  //  en plein tour.
+  //
+  //  `{ scope: "local" }` ne change rien d'autre, lu dans `_signOut` : la
+  //  requête part toujours (`POST /logout?scope=local`, le serveur révoque
+  //  CETTE session), puis `_removeSession()` retire les mêmes clés
+  //  (`sb-…-auth-token`, `-code-verifier`, `-user`) et émet le même
+  //  `SIGNED_OUT`, que le gestionnaire du n°338 consomme comme avant. Seule
+  //  la portée `others` saute ce retrait ; elle n'est employée nulle part.
+  //  Les échecs (401, 403 et 404 ignorés, rejet, `{ error }` rendu) suivent
+  //  le même chemin qu'en global : les filets ci-dessous restent justes.
+  //
+  //  Ce que « appareil courant » veut dire au juste : la SESSION de ce
+  //  navigateur (le `session_id` de son jeton). Deux onglets du même
+  //  navigateur la partagent et partent ensemble ; selon le système, l'app
+  //  installée et le navigateur d'un même téléphone la partagent ou en
+  //  tiennent deux. Et une session révoquée ne se voit pas tout de suite
+  //  dans la base : son jeton d'accès y reste accepté jusqu'à son échéance
+  //  (docstring de `signOut` dans auth-js ; une heure avec le réglage par
+  //  défaut du projet). Seul `GET /auth/v1/user` le dit sur-le-champ : 200
+  //  si la session vit, 403 `session_not_found` si elle a été révoquée.
+  //
+  //  Toutes les portes qui appellent cette fonction sont des départs de la
+  //  personne elle-même : « Abmelden » dans l'app (et `onHome` des écrans
+  //  sans retour), l'écran réseau, l'écran « Konto noch nicht
+  //  freigeschaltet » (compte sans rôle ou désactivé) et « Abbrechen » du
+  //  formulaire de mot de passe. La seule sortie globale de cet écran est
+  //  celle du nouveau mot de passe (`setNewPassword`), voulue telle. Aucune
+  //  « Auf allen Geräten abmelden » n'existe dans l'app.
+  //  Preuve : src/__tests__/abmelden-nur-dieses-geraet.test.js.
+  // ============================================================
+  // 03.09.2026 — la valeur initiale n'est jamais lue (les deux branches
+  // assignent) : on la déclare sans elle (no-useless-assignment).
+  const signOut = async () => {
+    // 14.10.2026 · URGENCE — un refus d'onglet (`weltVerweigern`) passe par ici : il dit son motif.
+    const weltGrund = weltGrundRef.current;
+    if (weltGrund) { setInfo(""); setErr(weltVerweigertText(weltGrund)); }   // l'onglet refusé reste allumé : on passe à l'autre de la main
+    // ----------------------------------------------------------
+    //  24.09.2026 — LE PUSH PART AVEC LA PERSONNE (chaine push, decision
+    //  de Wilfrid). Rien ne liberait l appareil au depart : les avis du
+    //  compte d avant, sa paie comprise, continuaient d arriver sur le
+    //  telephone que le suivant tenait en main. La ligne serveur part PENDANT
+    //  que la session vit encore (donc AVANT tout le reste), puis
+    //  l abonnement du navigateur. Borne a 2,5 s : un depart ne s attarde
+    //  jamais sur le push. Sans cle VAPID dans le build ni service worker,
+    //  rien n est tente, et rien n attend.
+    // ----------------------------------------------------------
+    if (pushImSpiel() && !weltGrund) {
+      await Promise.race([
+        import("./modules/notifications/push.js").then((m) => m.pushAbmelden(), () => null),
+        new Promise((fertig) => setTimeout(fertig, 2500)),
+      ]);
+    }
+    profilVergessen();                 // S57 — un départ voulu efface aussi la mémoire hors ligne
+    weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — et le monde choisi à la porte
+    // L6 · 01.10.2026 (concept LN digital §8) — la Mappe du jour gardée pour
+    // unterwegs part avec la personne. La FILE des gestes, elle, reste : une
+    // signature que le serveur n'a pas vue ne se jette pas à la déconnexion
+    // (doctrine B) ; elle porte son compte et ne repart que sous lui.
+    mappeVerwerfen();
+    // ----------------------------------------------------------
+    //  BUGS-947 · L16 X9 — LA DEMONSTRATION SURVIVAIT A LA DECONNEXION.
+    //  Ce depart nettoyait la memoire hors ligne, le monde, la Mappe et tous
+    //  les `josan_drole*` — mais jamais `josan_demo`, que seul `setDemoMode`
+    //  (legacy/App.jsx) ecrit et efface. Le Mitarbeiter suivant, dans le MEME
+    //  onglet, arrivait donc en mode demonstration : il voyait des donnees
+    //  d'exercice en croyant voir les siennes, et ses gestes ne partaient
+    //  nulle part. Sur un appareil de chantier qui passe de main en main,
+    //  c'est la journee de quelqu'un qui disparait.
+    //
+    //  L'ORDRE DE MISSION PART AVEC ELLE. `auftragSetzen` ecrit les DEUX
+    //  clefs ensemble ; n'en effacer qu'une laisserait un ordre orphelin, relu
+    //  au prochain demarrage dans le vrai monde. `ANGEBOTEN_KEY`, lui, reste :
+    //  « le Tutorial a deja ete propose » est une memoire de l'APPAREIL, pas
+    //  de la session.
+    //
+    //  ET POURQUOI CES DEUX LIGNES SONT *ICI*, AVANT L'ARMEMENT DU DRAPEAU,
+    //  et non dans le `try` des `josan_drole*` plus bas — mesure du 16.10 :
+    //  le cas ⑧ de `n338-die-abgelaufene-sitzung-schwieg.test.js` (lot L01)
+    //  exige que l'armement du drapeau (la ligne qui le met a vrai — non
+    //  recopiee ici : les bancs R23 COMPTENT ce litteral dans le fichier,
+    //  et une explication qui le recopie devient un troisieme depart) tombe dans les **700
+    //  caracteres** qui precedent chaque sortie d'authentification. Sur la base
+    //  cet ecart valait **683** — 17 caracteres de marge. Mon premier jet
+    //  posait ces deux lignes et leur explication APRES l'armement : l'ecart
+    //  montait a 1865 et le banc d'un autre lot rougissait, alors que la
+    //  propriete qu'il garde — « tout depart voulu arme le drapeau » — etait
+    //  intacte. Les deux lignes sont donc passees AVANT l'armement : rien ne
+    //  change a l'execution (tout est synchrone, aucun `await` entre les
+    //  deux), et la fenetre du banc reste celle de la base.
+    //  LE BANC EST FRAGILE PAR SA FORME, et c'est route a son proprietaire :
+    //  une fenetre en CARACTERES casse au prochain commentaire ajoute la, par
+    //  n'importe quel lot. Ce qu'il veut dire est un ORDRE, pas une distance.
+    //  ET IL BALAIE LE TEXTE BRUT, commentaires compris : ce bloc-ci, en
+    //  citant d'abord l'appel mot pour mot, a fabrique un TROISIEME site
+    //  d'appel imaginaire et fait tomber son compte (« il doit y en avoir
+    //  deux »). D'ou la periphrase ci-dessus. Le garde `b3-qualis`, lui,
+    //  blanchit les commentaires avant de compter — c'est la bonne facon.
+    // ----------------------------------------------------------
+    try {
+      sessionStorage.removeItem(DEMO_KEY);
+      sessionStorage.removeItem(AUFTRAG_KEY);
+    } catch { /* sessionStorage indisponible : rien à nettoyer */ }
+    abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
+    setProfile(undefined); setZustand("laedt"); setRecovery(false);
+    // Multi-profils : oublier le profil choisi pour que la PAGE DE CHOIX
+    // réapparaisse à la prochaine connexion (même onglet). Sans ça, sessionStorage
+    // conserverait le rôle (josan_drole:<email>) et sauterait le sélecteur au re-login.
+    try {
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const k = sessionStorage.key(i);
+        if (k && k.indexOf("josan_drole") === 0) sessionStorage.removeItem(k);
+      }
+    } catch { /* sessionStorage indisponible : rien à nettoyer */ }
+    let abmeldeFehler;
+    try { const r = await supabase.auth.signOut({ scope: "local" }); abmeldeFehler = (r && r.error) || null; }
+    catch (e) { abmeldeFehler = e || new Error("Abmelden fehlgeschlagen"); }
+    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
+    // ----------------------------------------------------------
+    //  05.09.2026 · S70 — ET LE DÉPART A VRAIMENT LIEU.
+    //
+    //  Rabaisser le drapeau (ligne ci-dessus) rendait la parole à la
+    //  PROCHAINE expiration ; ça ne faisait pas sortir celui qui vient de
+    //  cliquer. Quand `signOut()` échoue, il laisse la session EN MAGASIN
+    //  (deux formes mesurées au banc `agenten-nachspiel-abmeldung-die-
+    //  nicht-stattfand`) : aucun `SIGNED_OUT` n'arrive, `session` reste
+    //  telle quelle — et comme les lignes du haut ont déjà posé
+    //  `profile = undefined` / `zustand = "laedt"`, `authAnzeige` rend
+    //  « laedt » : « Profil wird geladen … » POUR TOUJOURS, sans veilleur
+    //  (celui du S57 vit dans l'effet `[session, versuch]`, qui n'a pas
+    //  bougé). Pire : la session de l'homme d'AVANT est toujours sur
+    //  l'appareil, et un rechargement le ramène.
+    //  On fait donc ce que la porte a refusé de faire — retirer la session
+    //  du magasin — puis on pose la session à terre nous-mêmes : l'écran
+    //  de connexion revient, muet, comme il sied à un départ voulu.
+    // ----------------------------------------------------------
+    if (abmeldeFehler) { sitzungOertlichSchliessen(); setSession(null); }
+  };
   const forgot = async () => {
-    if (!email.trim()) { setErr("Bitte zuerst deine E-Mail eingeben."); return; }
-    setErr(""); setBusy(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim());
+    // 02.09.2026, agents — « "Passwort vergessen?" n'est gardé par rien, et
+    // son échec parle anglais ». Le lien n'avait ni garde ni spinner : deux
+    // clics = deux `resetPasswordForEmail`, le second tombant sur le
+    // rate-limit d'auth, dont le message BRUT (« For security purposes, you
+    // can only request this after 51 seconds. ») s'affichait en anglais sur
+    // un écran doté d'un sélecteur de six langues. Rejeu non idempotent (A6)
+    // + message non traduit (A8). La garde vit ici ET sur le bouton : la
+    // fonction ne peut pas repartir, et le doigt ne peut pas la rappeler.
+    if (busy) return;
+    if (!email.trim()) { setErr(tt("Bitte zuerst deine E-Mail eingeben.")); return; }
+    // BUGS-947 · S007-1 — LA PHRASE DE SUCCES SURVIVAIT A L ECHEC SUIVANT.
+    // `setErr("")` nettoyait l erreur, jamais `info`. Apres un premier envoi
+    // reussi (`setInfo(...)` plus bas), un second clic tombe sur le
+    // rate-limit d auth : l ecran montrait alors les DEUX phrases cote a cote
+    // — « une E-Mail a ete envoyee » et « trop de tentatives ». La personne
+    // qui attend son lien lit la premiere et ne sait plus laquelle est vraie.
+    // Les deux lignes se vident donc ENSEMBLE, avant la requete.
+    setErr(""); setInfo(""); setBusy(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
     setBusy(false);
-    if (error) setErr(error.message);
-    else setInfo("Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet.");
+    if (error) setErr(anmeldeFehlerText(error));
+    else setInfo(tt("Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet."));
   };
   const setNewPassword = async (e) => {
     e.preventDefault();
-    if (np.length < 6) { setErr("Passwort: mindestens 6 Zeichen."); return; }
+    // 12.09.2026, audit de securite — le plancher etait a 6 caracteres, sur une
+    // application qui porte des salaires, des titres de sejour et des arrets
+    // maladie, et qui n a pas de second facteur. Six caracteres se cassent hors
+    // ligne en quelques minutes. Dix est le plancher retenu.
+    // ATTENTION : ce controle est celui de l ECRAN. Le vrai plancher est celui
+    // du serveur (Supabase, Auth > Password minimum length). Tant qu il reste a
+    // 6, un client forge contourne cette ligne. Les deux doivent bouger.
+    if (np.length < 10) { setErr(tt("Passwort: mindestens 10 Zeichen.")); return; }
     setErr(""); setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: np });
-    if (error) { setBusy(false); setErr(error.message); return; }
+    if (error) { setBusy(false); setErr(anmeldeFehlerText(error)); return; }
     // Sortie propre de la session "recovery" : on nettoie l'URL, on déconnecte,
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
     setRecovery(false); setNp("");
-    try { window.history.replaceState(null, "", window.location.pathname); } catch (_) {}
-    await supabase.auth.signOut();
+    try { window.history.replaceState(null, "", window.location.pathname); } catch {}
+    // 24.09.2026, DÉCISION DE WILFRID (« Abmelden » : appareil courant) : CETTE
+    // SORTIE-CI RESTE GLOBALE, ET LE DIT. Ce n'est pas le bouton « Abmelden »,
+    // c'est la fin d'un changement de mot de passe (lien d'invitation ou de
+    // réinitialisation). Qui réinitialise son mot de passe l'a perdu, ou craint
+    // qu'un autre le connaisse : toute session ouverte avec l'ANCIEN mot de
+    // passe, sur n'importe quel appareil, doit tomber avec lui. La portée était
+    // déjà `global` (défaut de la bibliothèque) : rien ne change à l'effet, le
+    // choix est seulement écrit ici au lieu d'être hérité d'un défaut. Le
+    // rendre local serait une décision de droit, donc celle de Wilfrid.
+    // n°338 — BALAYAGE DE FAMILLE : ce second départ est voulu lui aussi.
+    // Sans ce drapeau, la personne qui vient de choisir son mot de passe
+    // s'entendrait dire que sa session a expiré — alors qu'elle vient de
+    // réussir quelque chose.
+    abmeldungGewollt.current = true;
+    // 03.09.2026 — R23 REJOUÉ : MÊME TROU QUE LE BOUTON « ABMELDEN ». Ce
+    // départ voulu-ci arme le même drapeau et appelait la porte SANS filet :
+    // un rejet (verrou de navigateur tenu par un autre onglet) sortait de la
+    // fonction — `busy` restait vrai, la phrase de succès ne s'affichait
+    // jamais, et le drapeau restait levé pour la vie de la page. Même règle,
+    // même lieu unique : une intention que la porte n'a pas honorée tombe.
+    let sortFehler;
+    try { const r = await supabase.auth.signOut({ scope: "global" }); sortFehler = (r && r.error) || null; }
+    catch (e) { sortFehler = e || new Error("Abmelden fehlgeschlagen"); }
+    if (sortFehler) absichtFallenLassen(abmeldungGewollt);
+    // S70 — BALAYAGE DE FAMILLE, suite : ce départ-ci non plus n'a pas lieu
+    // quand la porte échoue. Sans ceci, la phrase « connecte-toi maintenant »
+    // s'affiche par-dessus une session TOUJOURS ouverte, et l'écran repart
+    // dans l'application au lieu du formulaire.
+    if (sortFehler) { sitzungOertlichSchliessen(); setSession(null); }
     setBusy(false);
-    setInfo("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an.");
+    // BUGS-947 · S007-2 — LA PHRASE DE SUCCES MENTAIT QUAND LA PORTE GLOBALE
+    // AVAIT ECHOUE. La sortie est GLOBALE a dessein (decision de Wilfrid du
+    // 24.09, ecrite plus haut) : qui reinitialise son mot de passe l a perdu,
+    // ou craint qu un autre le connaisse, donc TOUTE session ouverte avec
+    // l ancien mot de passe doit tomber avec lui. Quand `signOut({ scope:
+    // "global" })` est rejete — verrou de navigateur tenu par un autre
+    // onglet, reseau coupe, serveur muet — seules les lignes ci-dessus
+    // tombent, et elles ne ferment QUE CET APPAREIL. Les sessions des autres
+    // appareils restent ouvertes avec l ancien mot de passe, et l ecran
+    // disait quand meme « Passwort gesetzt » tout court : la personne repart
+    // en croyant avoir referme toutes les portes. Elle est desormais
+    // prevenue, et ce qui lui reste a faire est nomme.
+    setInfo(sortFehler
+      ? tt("Passwort gesetzt. Die Abmeldung auf anderen Geräten ließ sich nicht bestätigen: dort kann noch eine Sitzung mit dem alten Passwort offen sein.")
+      : tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));
   };
 
-  const loadingScreen = (txt) => (
-    <div style={{ minHeight: "100vh", background: "#0C1826", display: "flex", alignItems: "center", justifyContent: "center", color: "#8894A2", fontFamily: "Inter, sans-serif" }}>{txt}</div>
+  // ============================================================
+  //  05.09.2026 · S85 — LA COQUILLE SE TAISAIT SUR LE RÉSEAU.
+  //
+  //  MESURÉ à l'écran (S85, `page.setOfflineMode(true)` puis rechargement,
+  //  session locale valide) : ni formulaire de connexion ni écran blanc — la
+  //  promesse du S57 tient — mais le corps de la page ne dit QUE « Profil
+  //  wird geladen … ». `OfflineLeiste` dit bien la coupure, seulement elle
+  //  vit DANS `App`, qui n'est pas encore monté à cet instant : entre le
+  //  démarrage et le profil, la coquille est seule, et elle était muette.
+  //  Le bandeau et sa règle vivent dans `components/NetzBand.jsx`, montable
+  //  et donc mesurable sans Supabase ni `App`.
+  // ============================================================
+  //  05.09.2026, coquille premium — LA MEME ATTENTE QUE DANS L'APP. Cet ecran
+  //  est le tout premier que voit un homme qui rouvre l'app le matin, et c'etait
+  //  un mot gris sur un aplat. Il prend le CIEL de l'ecran de demarrage (.boot,
+  //  styles.js) : la coquille se reconnait d'un ecran a l'autre. Le mot ne
+  //  change pas, la hauteur passe a 100svh (barre d'URL affichee : 100vh deborde
+  //  sur un telephone), et le bandeau « Kein Netz » garde sa place au-dessus.
+  const loadingScreen = (txt) => (<LadeWache key={txt} grund={ladeGrundS} onAbmelden={session ? signOut : null}>
+    <div style={{ minHeight: "100svh", background: "radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", textAlign: "center", color: "#8894A2", fontFamily: "var(--jf)", fontSize: "var(--fs-lg)", fontWeight: 600 }}>
+      <NetzBand />
+      <span>{txt}</span>
+    </div></LadeWache>
   );
-
+  const sitzungStilleScreen = () => (<div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}><NetzBand schonGesagt /><div style={{ fontSize: 44 }}>📡</div><div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div><div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Die Sitzung ließ sich noch nicht laden. Bitte Internet prüfen und erneut versuchen.")}</div><button onClick={() => { if (sitzungNeu.current) sitzungNeu.current(); }} style={{ marginTop: 8, padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button></div>);   // W2 O02 — la première lecture de session a dit son silence
   // 1) Session en cours de chargement
-  if (session === undefined) return loadingScreen("Lädt …");
+  if (session === undefined && sitzungStill) return sitzungStilleScreen(); if (session === undefined) return loadingScreen(tt("Lädt …"));   // W2 O02
 
   // 2) Retour d'un lien « mot de passe oublié » → définir un nouveau mot de passe
   if (recovery && session) return (
-    <div className="jg-root" style={{ position: "relative", overflow: "hidden", background: "#0A1523", fontFamily: "Inter, system-ui, sans-serif" }}>
+    <div className="jg-root" style={{ position: "relative", overflowX: "hidden", overflowY: "auto", background: "#0A1523", fontFamily: "var(--jf)" }}>
       <style>{CSS}</style>
-      <video className="jg-video" autoPlay muted loop playsInline poster="/rail-bg.jpg" aria-hidden="true"><source src="/rail-bg.mp4" type="video/mp4" /></video>
+      <ZugVideo aus={busy} className="jg-video" />
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.8) 0%, rgba(8,16,28,.72) 50%, rgba(8,16,28,.9) 100%)" }} />
-      <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(20px,4vh,40px) 20px", textAlign: "center" }}>
+      <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(16px,3vh,32px) 20px clamp(32px,6vh,56px)", textAlign: "center" }}>
         <form onSubmit={setNewPassword} className="jg-in3" style={formStyle}>
-          <div style={{ color: "#fff", fontWeight: 900, fontSize: 19, marginBottom: 10 }}>Neues Passwort</div>
+          <div style={{ color: "#fff", fontWeight: 900, fontSize: "var(--fs-2xl)", marginBottom: 10 }}>{tt("Neues Passwort")}</div>
           <div style={{ position: "relative" }}>
-            <input className="jg-inp" type={showPw ? "text" : "password"} placeholder="Neues Passwort" value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
-            <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? "Passwort verbergen" : "Passwort anzeigen"} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
+            {/* 04.09.2026, règle (3) : accessibilité seule — le champ est déjà à la
+                bonne mesure, mais son placeholder disparaît dès la première touche. */}
+            <input className="jg-inp" aria-label={tt("Neues Passwort")} type={showPw ? "text" : "password"} placeholder={tt("Neues Passwort")} value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
+            <button type="button" className="jg-eye" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
           {err && <div style={errStyle}>{err}</div>}
-          <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>{busy ? "…" : "Speichern"}</button>
-          <button type="button" className="jg-link" onClick={signOut}>Abbrechen</button>
+          <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>{busy ? "…" : tt("Speichern")}</button>
+          <button type="button" className="jg-link" onClick={signOut}>{tt("Abbrechen")}</button>
         </form>
       </div>
     </div>
   );
 
-  // 3) Connecté → router selon le RÔLE DU COMPTE (profiles), jamais selon le bouton choisi
+  // 3) Connecté → router selon le RÔLE DU COMPTE (profiles), DANS le monde choisi à la porte (14.10)
   if (session) {
-    if (profile === undefined) return loadingScreen("Profil wird geladen …");
-    if (!profile || profile.aktiv === false) return (
-      <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "Inter, sans-serif" }}>
-        <div style={{ fontSize: 44 }}>🔒</div>
-        <div style={{ fontWeight: 800, fontSize: 18 }}>Konto noch nicht freigeschaltet</div>
-        <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: 14, lineHeight: 1.5 }}>Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.</div>
-        <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>Abmelden</button>
+    // n°165 : la règle d'affichage vit dans son module, lisible par un test
+    // sans DOM ni Supabase. Elle n'accuse que sur un fait ÉTABLI.
+    const zeigen = authAnzeige({ session, zustand, profil: profile });
+    if (zeigen === "laedt") return loadingScreen(tt("Profil wird geladen …"));
+    // La LECTURE a échoué : on ne sait rien du compte. Ne jamais accuser le
+    // compte ni envoyer la personne appeler la Disposition pour rien.
+    // 05.09.2026 (verificateur) — 100svh sur les deux ecrans-portes ci-dessous,
+    // comme les deux ecrans d'attente voisins (l.569 et legacy/App.jsx l.1450) :
+    // avec la barre d'URL deployee, 100vh depasse l'ecran visible et fait
+    // defiler un ecran-porte qui tient pourtant en entier.
+    if (zeigen === "netz") return (
+      <div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
+        <div style={{ fontSize: 44 }}>📡</div>
+        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{ladeGrundS && ladeGrundS !== "server" ? tt(ladeWacheText(ladeGrundS)) : tt("Keine Verbindung zum Server")}</div>
+        <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{ladeGrundS && ladeGrundS !== "server" ? tt("Bitte erneut versuchen. Hilft das nicht: abmelden und neu anmelden.") : tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.")}</div>
+        <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap", justifyContent: "center" }}>
+          <button onClick={() => { setProfile(undefined); setLadeGrundS(null); setZustand("laedt"); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
+          <button onClick={signOut} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
+        </div>
       </div>
     );
-    // Le rôle vient UNIQUEMENT du compte (profiles.role). L'onglet Disposition/Mitarbeiter
-    // est purement cosmétique : aucun blocage selon l'onglet choisi à la connexion.
-    return <App account={profile} onSignOut={signOut} />;
+    // n°165 : l'ACCUSATION exige un fait ÉTABLI — le serveur a répondu, et il
+    // n'a pas de rôle pour ce compte (ou il le dit inactif). Elle n'est plus
+    // jamais la branche par défaut : un profil absent SANS réponse du serveur
+    // repasse par « laedt », jamais par « adresse-toi à la Disposition ».
+    if (zeigen === "kein_zugang") return (
+      <div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
+        <div style={{ fontSize: 44 }}>🔒</div>
+        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Konto noch nicht freigeschaltet")}</div>
+        <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.")}</div>
+        {/* 05.09.2026 (verificateur) — loi du pouce : ce bouton etait le seul
+            des trois ecrans-portes a n'avoir pas recu son plancher de 44 px. */}
+        <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", minHeight: 44, border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
+      </div>
+    );
+    // Les DROITS viennent UNIQUEMENT du compte (profiles.role). 14.10.2026 ·
+    // URGENCE : l'onglet choisi à la porte n'en donne aucun, il RESTREINT —
+    // un compte refusé dans ce monde ne voit jamais l'application (l'effet
+    // `weltZugang` ci-dessus le renvoie au formulaire).
+    const sitzungWelt = sitzungsWelt({ welt, role: profile.role });
+    if (!weltZugang({ welt: sitzungWelt, role: profile.role }).ok) return loadingScreen(tt("Lädt …"));
+    const Einstieg = schaleNehmen({ role: profile.role, konto: profile.id, appBereit }) ? MaSchlank : App;   // K4 29.10. : einmal Schale, bleibt Schale (kein Remount, lib/maSchlank.js)   // K3-BOOT 29.10. : App schon geladen (warm) → keine Schale   // R3.5.5 : Schalter ma_schlank (AUS : App, wie bisher)
+    return <Einstieg account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
   }
 
   return (
-    <div className="jg-root" style={{ position: "relative", overflow: "hidden", background: "#0A1523", fontFamily: "Inter, system-ui, sans-serif" }}>
+    <div className="jg-root" style={{ position: "relative", overflowX: "hidden", overflowY: "auto", background: "#0A1523", fontFamily: "var(--jf)" }}>
       <style>{CSS}</style>
+      {/* S85 — la porte aussi : sans réseau, aucun mot de passe ne passera.
+          Le dire évite trois essais et l'accusation d'un compte innocent. */}
+      <NetzBand />
 
       {/* Vidéo de fond (train sur voie ferrée) — muette, en boucle, autoplay ; poster affiché le temps du chargement */}
-      <video className="jg-video" autoPlay muted loop playsInline poster="/rail-bg.jpg" aria-hidden="true">
-        <source src="/rail-bg.mp4" type="video/mp4" />
-      </video>
+      <ZugVideo aus={busy} className="jg-video" />   {/* R3.5 : affiche d'abord, vidéo après 1,5 s, retirée dès la connexion (components/ZugVideo.jsx) */}
 
       {/* Fond animé navy/or (par-dessus la vidéo) */}
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 30% 30%, rgba(185,154,86,.20), transparent 45%), radial-gradient(circle at 75% 70%, rgba(49,89,138,.28), transparent 50%)", animation: "josanGlow 16s ease-in-out infinite" }} />
@@ -154,38 +1118,53 @@ export default function AuthGate() {
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.68) 0%, rgba(8,16,28,.5) 42%, rgba(8,16,28,.86) 100%)" }} />
 
       {/* Contenu */}
-      <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(20px, 4vh, 40px) 20px", textAlign: "center" }}>
+      <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(16px,3vh,32px) 20px clamp(32px,6vh,56px)", textAlign: "center" }}>
         <img className="jg-in" src={LOGO_GOLD} alt="Josan-Bahnbetrieb" style={{ width: "min(250px, 62vw)", height: "auto", display: "block", margin: "0 auto 14px", filter: "drop-shadow(0 14px 24px rgba(0,0,0,.62)) drop-shadow(0 3px 6px rgba(0,0,0,.5))" }} />
         <h1 className="jg-in" style={{ margin: 0, lineHeight: .92, fontWeight: 900, letterSpacing: -2, color: "#fff", fontSize: "clamp(40px, 10.5vw, 84px)" }}>
           <span style={{ color: "#B99A56" }}>Josan</span> Cockpit
         </h1>
         <p className="jg-in2" style={{ color: "#C7D0DB", fontSize: "clamp(15px, 3.5vw, 19px)", fontWeight: 500, margin: "14px 0 3px", maxWidth: 480 }}>
-          Willkommen zurück.
+          {tt("Willkommen zurück.")}
         </p>
-        <p className="jg-in2" style={{ color: "#8A97A6", fontSize: "clamp(12.5px, 3vw, 14.5px)", fontWeight: 600, letterSpacing: .3, margin: "0 0 20px" }}>
-          Planung · Sicherheit · Team — alles im Blick.
+        {/* 03.09.2026 — K-1828 : cette ligne etait #8A97A6. Mesuree au pixel sur ce qui
+            est VRAIMENT peint (video + trois voiles semi-transparents, fond compose
+            rgb(43,48,51)), elle rendait 4.49 pour un seuil de 4.5 a 12,5 px : sous le
+            seuil, d'un cheveu, sur les trois largeurs. Le 5.30/6.17 qu'annoncait l'Œil
+            etait calcule contre rgb(10,21,35), un fond jamais peint sous ce texte
+            (defaut d'instrument K-1827). #AEBAC8 rend 6.77 contre le fond compose. */}
+        <p className="jg-in2" style={{ color: "#AEBAC8", fontSize: "clamp(12.5px, 3vw, 14.5px)", fontWeight: 600, letterSpacing: .3, margin: "0 0 20px" }}>
+          {tt("Planung · Sicherheit · Team — alles im Blick.")}
         </p>
 
         <form onSubmit={login} className="jg-in3" style={formStyle}>
           <div className="jg-tabs">
-            <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>Mitarbeiter</button>
-            <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} onClick={() => { setMode("disposition"); setErr(""); }}>Disposition</button>
+            <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} data-welt="mitarbeiter" aria-pressed={mode === "mitarbeiter"} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>{tt("Mitarbeiter")}</button>
+            <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} data-welt="disposition" aria-pressed={mode === "disposition"} onClick={() => { setMode("disposition"); setErr(""); }}>{tt("Disposition")}</button>
           </div>
-          <input className="jg-inp" type="email" placeholder="E-Mail" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={inp} />
+          {/* 04.09.2026, règle (3) : les deux champs de l'écran d'accueil n'avaient
+              QUE leur placeholder pour se nommer. Aucune reprise visuelle. */}
+          <input className="jg-inp" aria-label={tt("E-Mail")} type="email" placeholder={tt("E-Mail")} value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={inp} />
           <div style={{ position: "relative" }}>
-            <input className="jg-inp" type={showPw ? "text" : "password"} placeholder="Passwort" value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={{ ...inp, paddingRight: 46 }} />
-            <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? "Passwort verbergen" : "Passwort anzeigen"} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
+            <input className="jg-inp" aria-label={tt("Passwort")} type={showPw ? "text" : "password"} placeholder={tt("Passwort")} value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={{ ...inp, paddingRight: 46 }} />
+            <button type="button" className="jg-eye" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
           {err && <div style={errStyle}>{err}</div>}
           {info && <div style={infoStyle}>{info}</div>}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>
-            {busy ? "…" : "Anmelden"}
+            {busy ? "…" : tt("Anmelden")}
           </button>
-          <button type="button" className="jg-link" onClick={forgot}>Passwort vergessen?</button>
-          <div style={{ color: "#7E8B9C", fontSize: 12, marginTop: 12, lineHeight: 1.5 }}>
-            Anmeldung mit E-Mail und Passwort.
+          <button type="button" className="jg-link" disabled={busy} onClick={forgot}>{tt("Passwort vergessen?")}</button>
+          {/* 03.09.2026 — K-1828 : cette ligne etait #7E8B9C, soit 3.27 contre le fond
+              REELLEMENT compose sous elle (rgb(51,59,70)) pour un seuil de 4.5 a 12 px —
+              il manquait 1.23. #C7D0DB rend 7.26 contre ce meme fond. */}
+          <div style={{ color: "#C7D0DB", fontSize: "var(--fs-sm)", marginTop: 12, lineHeight: 1.5 }} className="jg-hinweis">
+            {tt("Anmeldung mit E-Mail und Passwort.")}
           </div>
         </form>
+        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: "var(--fs-xs)", marginTop: 6, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
+          © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>
+          <div><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a><a className="jg-recht jg-app" href="/download/">{tt("App installieren")}</a></div>
+        </div>
       </div>
     </div>
   );
@@ -193,17 +1172,23 @@ export default function AuthGate() {
 
 const inp = {
   width: "100%", boxSizing: "border-box", padding: "13px 15px", margin: "6px 0",
-  border: "1.5px solid rgba(255,255,255,.18)", borderRadius: 12, fontSize: 15,
+  border: "1.5px solid rgba(255,255,255,.18)", borderRadius: 12, fontSize: "var(--fs-lg)",
   fontFamily: "inherit", background: "rgba(255,255,255,.09)", color: "#fff",
 };
 
-const eyeBtn = { position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", fontSize: 17, opacity: .75, padding: 4, lineHeight: 1 };
+// n°362 (file v6 l.8 ①, loi du pouce) — l'œil du mot de passe mesurait 25 px :
+// injouable avec des gants de chantier, sur le PREMIER écran que voient les 69.
+// La cible passe à 44×44 (le glyphe ne grossit pas, la surface tape-able si).
+const eyeBtn = { position: "absolute", right: 2, top: "50%", transform: "translateY(-50%)",
+  background: "none", border: "none", cursor: "pointer", fontSize: "var(--fs-xl)", opacity: .75,
+  minWidth: 44, minHeight: 44, padding: 0, lineHeight: 1,
+  display: "flex", alignItems: "center", justifyContent: "center" };
 const formStyle = {
-  width: "100%", maxWidth: 380, background: "rgba(255,255,255,.07)",
+  width: "100%", maxWidth: 380, boxSizing: "border-box", background: "rgba(255,255,255,.07)",
   backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",
   border: "1px solid rgba(255,255,255,.16)", borderRadius: 20, padding: 24,
   boxShadow: "0 30px 80px rgba(0,0,0,.5)",
 };
-const errStyle = { color: "#F1B0AB", background: "rgba(139,30,30,.35)", fontSize: 12.5, fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
-const infoStyle = { color: "#B9E6C8", background: "rgba(30,110,60,.30)", fontSize: 12.5, fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
-const btnStyle = (busy) => ({ width: "100%", padding: 14, marginTop: 8, border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontSize: 15.5, fontWeight: 900, cursor: "pointer", opacity: busy ? .6 : 1, boxShadow: "0 8px 24px rgba(185,154,86,.35)" });
+const errStyle = { color: "#F1B0AB", background: "rgba(139,30,30,.35)", fontSize: "var(--fs-sm)", fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
+const infoStyle = { color: "#B9E6C8", background: "rgba(30,110,60,.30)", fontSize: "var(--fs-sm)", fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
+const btnStyle = (busy) => ({ width: "100%", padding: 14, marginTop: 8, border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontSize: "var(--fs-lg)", fontWeight: 900, cursor: "pointer", opacity: busy ? .6 : 1, boxShadow: "0 8px 24px rgba(185,154,86,.35)" });

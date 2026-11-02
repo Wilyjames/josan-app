@@ -1,0 +1,124 @@
+{
+ "tor": "lnRepository.entfernen",
+ "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:288)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "key": 7,
+  "grund": 7,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:plan",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "statistiker: ma:plan",
+  "lnb: ma:plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|mitarbeiter|passage|lnRepository.entfernen#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m01"
+  },
+  "eingabe": {
+   "key": "23.11-29.11.26|0|4",
+   "grund": "LAUF 4, essai : mauvais fichier déposé"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : le rec state:ln d'un LN déposé et encore modifiable (la clé disparaît de state:ln) (lnRepository.entfernen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|mitarbeiter|ohne-grund|lnRepository.entfernen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|passage|lnRepository.entfernen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|lnRepository.entfernen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|veraltet|lnRepository.entfernen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|ohne-r0|lnRepository.entfernen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-30|lnb|recht-entzogen|lnRepository.entfernen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|lnRepository.entfernen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-14|k10-mitarbeiter-refus-antr-lnrepository-entfernen#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-ln"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

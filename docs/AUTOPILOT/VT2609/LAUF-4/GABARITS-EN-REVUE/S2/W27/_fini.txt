@@ -1,0 +1,66 @@
+S2 · W27 · fini (REPRIS après relecture de CET, paquet 12)
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse rencontrée dans ce lot — pas de sous-dossier destructeur/.
+
+dokumentationRepository.erstellen : DÉJÀ AU CATALOGUE (scripts/v10/lauf4/ecran/rezepte/rz-dok-lohn-senden.json
+la déclare dans ses toren) — vérifié par grep avant toute investigation, non réinvestiguée, notée au registre.
+
+REPRISE (règle 5 quater, CET 13.10) : dokumentationRepository.regelnSpeichern, postfachArchiv et
+lohnRepository.nachweisErzeugt sont posés par CET au paquet 12, inchangés. senden était renvoyé car la
+PÉRIODE/Abteilung de l'écran n'étaient pas réglées sur le geste : ajouté Abteilung/Zeitraum/Datum en
+${eingabe.…} avant de cliquer Anzeigen — réécrit ci-dessous. archivMitBelegen était renvoyé pour le même
+motif (semaine demandée, écran par défaut sur "tag") mais AUCUNE clef d'eingabe ne nomme l'art "woche" :
+reclassé non écrit, cause (ii), sur instruction explicite de CET. monatArchivieren est ÉCARTÉ : son seul
+appelant (« Monat schließen ») clôturerait un mois, une écriture que le geste ne demande pas — non jouable
+par dessein (règle 5 ter), gabarit retiré, rien à reprendre.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W27, mesuré sur le socle fusionné
+train 33 / 1fe5e7ab) :
+jouables 3183 -> 3201 ; devenus jouables 18 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+ancres.mjs : toutes les ancres se retrouvent dans src/.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+4 gabarits écrits (8 portes investiguées + 1 déjà-au-catalogue + 1 écartée par dessein + 2 non écrites
+restantes = 12 au registre, _registre.txt) :
+- dokumentationRepository.senden — REPRIS : Abteilung (${eingabe.abteilungId}), Zeitraum
+  (${eingabe.spanne.art}) et Datum (${eingabe.spanne.von}) réglés d'abord, puis même clic que erstellen
+  (bouton Senden, .dok-ausgabe) ; JosanWahl "Senden an" scopée par label.
+- dokumentationRepository.postfachArchiv — écran plan, Baustelle trouvée par son NOM (titel), tiroir
+  BaustellenPostfach, bouton "Postfach herunterladen". (posé par CET, inchangé)
+- dokumentationRepository.regelnSpeichern — <details> dok-regeln (clic nav pour l'ouvrir), seuil
+  "Leistungsnachweis fehlt nach" scopé par label exact (dix seuils possibles, un seul mesuré). (posé par
+  CET, inchangé — citation déjà en ${eingabe.schwellen.lnTage} depuis ma correction du 13.10)
+- lohnRepository.nachweisErzeugt — onglet Nachweis de l'écran loehne : CONTRAIREMENT à lohnRepository.freigeben
+  (non écrite, cf. ci-dessous), ce sous-onglet a sa propre JosanWahl de mois à saut direct, sans le blocage
+  du stepper ‹/› de LohnBereich. (posé par CET, inchangé)
+
+8 portes non écrites, avec cause (détail et citations ligne-à-ligne dans _registre.txt) :
+- dokumentationRepository.archivieren — (iii) RÜCKWEG mesuré sur 3 des 9 variantes de son propre dossier :
+  appelée en cascade par erstellen, senden ET monatArchivieren, trois clics UI incompatibles (eingabeKeys
+  et chemin différents) qui partagent tor=archivieren.
+- dokumentationRepository.archivMitBelegen — (ii, REPRIS) la semaine demandée (dok.titel "… Woche KW49
+  2026") n'a aucune clef d'eingabe propre (ni "art" ni "woche" nulle part), seulement le texte narratif du
+  titre — pas une valeur exploitable par un pas.
+- dokumentationRepository.monatArchivieren — (v, ÉCARTÉ, "dessein") le seul clic qui l'atteint clôture un
+  mois, une écriture hors du geste — non jouable par dessein (règle 5 ter), aucun gabarit.
+- lohnRepository.konditionenZuruecknehmen — (i) le bouton cible est adressable sans deviner
+  (data-testid exact par ${eingabe.id}), mais cet id est caché derrière une "Serie" repliée qu'il faut
+  ouvrir avec sa clef = l'id MOINS son dernier segment de date — une sous-chaîne que le DSL ne sait pas
+  extraire (aucune primitive de split/slice).
+- lohnRepository.freigeben — (i) le mois à l'écran (mk) part dans la porte, et l'écran LohnBereich n'offre
+  que deux flèches pas-à-pas (aucun saut direct) : atteindre le mois voulu exigerait un compte de clics
+  dérivé d'une soustraction de dates, que le DSL ne calcule pas.
+- rueckRepository.verwerfen — (iv) id réel (pas une valeur de remplacement) mais sans ancre DOM ni champ
+  d'eingabe donnant le nom affiché à l'écran pour viser la bonne ligne.
+- rueckRepository.erfassen — (i) chemin trouvé et praticable (ligne visée par le nom, panneau "Rückmeldung
+  erfassen", bouton "Ganze Woche bestätigt"), mais le motif se lit depuis l'état de l'écran et non depuis
+  le clic : deux variantes ok veulent le champ VIDE, une veut un texte précis — remplir toujours écrirait
+  "null" en toutes lettres pour les deux premières, ne jamais remplir effacerait le motif de la troisième.
+  Le DSL n'a pas de pas conditionnel.
+- rueckRepository.verwerfen et rueckRepository.erfassen partagent le même écran "unbest" (UnbestaetigtBoard.jsx).
+
+Doute signalé (dans le gabarit même) :
+- dokumentationRepository.regelnSpeichern : un seul des dix seuils de regeln.js est mesuré par les
+  variantes du dossier (lnTage) ; le gabarit ne boucle pas sur les neuf autres clefs possibles de
+  eingabe.schwellen.

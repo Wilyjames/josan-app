@@ -1,0 +1,79 @@
+{
+  "joue_le": "2026-09-11T01:47:26.658Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-unterkunft",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-unterkunft",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|unterkunft|0 · Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeite : BLOCKED — aucune Belegung ouverte (bis vide) trouvée sur l'écran Unterkünfte au 30.09 — Auszug non démontrable"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 13
+        },
+        "geste:2026-09-30|unterkunft|0:konflikt_vu": [
+          "800,00 € MIETE OFFEN",
+          "OFFEN",
+          "750,00 € MIETE OFFEN",
+          "OFFEN",
+          "700,00 € MIETE OFFEN",
+          "OFFEN",
+          "1000,00 € MIETE OFFEN",
+          "OFFEN"
+        ],
+        "geste:2026-09-30|unterkunft|0:cible_belegung": null,
+        "geste:2026-09-30|unterkunft|0:auszug": null,
+        "geste:2026-09-30|unterkunft|0:cloche": {
+          "cloche": {
+            "present": true
+          },
+          "panel": null
+        },
+        "geste:2026-09-30|unterkunft|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "konflikt_vu": [
+              "800,00 € MIETE OFFEN",
+              "OFFEN",
+              "750,00 € MIETE OFFEN",
+              "OFFEN",
+              "700,00 € MIETE OFFEN",
+              "OFFEN",
+              "1000,00 € MIETE OFFEN",
+              "OFFEN"
+            ],
+            "cible_belegung": null,
+            "auszug": null,
+            "cloche_panel": null,
+            "problem_vu": false
+          },
+          "grund": "aucune Belegung ouverte (bis vide) trouvée sur l'écran Unterkünfte au 30.09 — Auszug non démontrable"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

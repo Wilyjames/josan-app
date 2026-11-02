@@ -1,0 +1,42 @@
+{
+  "nr": "S24",
+  "titre": "Der abgelaufene Schein sperrt die Lohn-Freigabe",
+  "korrektor": "voie CORRECTEUR (Opus), 2026-09-05, MAISON",
+  "gelesen": {
+    "mesure": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/24.json — verdikt ROUGE, rot[] VIDE (aucun rouge nomme). Le mesureur a lu VERT le premier maillon (document perime -> GESPERRT, motif nommant le type) sur l'ecran Dokumente & Scheine, et n'a PAS pu lire la chaine Lohn faute de ligne salariale pour Daniel Frei (aucun Einsatz reel en 09/2026 apres le reset du 04.09).",
+    "scenario": "docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md l.995-1020"
+  },
+  "repariert": [
+    {
+      "was": "S24, signature d'echec n°1 du scenario — « une Freigabe accordee avec le cadenas affiche ». La porte `lohnRepository.freigeben` (nee la VEILLE, 04.09, expressement pour S24/S40) ne lisait AUCUN document : elle gardait le role, le mois clos et la double Freigabe, rien d'autre. Le bandeau du Lohn-Monat promettait pourtant, juste au-dessus du bouton, « 🔒 Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert) … erst wenn die Verwaltung das Dossier schliesst, wird der Lohn freigegeben ». Un texte rouge n'est pas un verrou : le bouton « 💶 Lohn freigeben » libérait quand même la paie d'un homme au Schein perime. Le Cahier §12 (Bloc 4.5) dit mot pour mot « document manquant, expire, invalide ou non verifie -> ni planification, NI LIBERATION DU SALAIRE », et le Lohn-Monat HERITE (src/legacy/App.jsx l.9407-9422, audit 06.08 · JOSAN-P1-047) tenait deja cette garde sur sa case « abgerechnet ». La porte neuve ne l'avait pas recue — troisieme famille du depot : un correctif qui n'a pas franchi la porte du fichier voisin.",
+      "wo": "src/modules/lohn/repository.js — nouvelle porte `dokumentSperre({mitarbeiterId, stammdaten, jetzt})` (l.246-277) + garde posee dans `freigeben` apres le mois clos et AVANT toute ecriture (l.293-296) ; helpers `lohnSperrGrundText` / `lohnDokumentSperrText` (l.145-190). La regle documentaire n'est PAS recopiee : `maPlanbar` + `funktionenVon` + `PRUEF_LABEL` sont appeles depuis verwaltung/logic.js (meme refus de duplication que `darfEingeplantWerden`).",
+      "beweis": "src/modules/lohn/__tests__/agenten-szenario-s24-abgelaufener-schein-sperrt-die-lohn-freigabe.test.js — 13 tests VERTS. Le banc joue le terrain de S24 : exemplaire T2 « BÜP-Schein » ablaufAm 14.09.2026 controle, juge au 15.09.2026. « la porte REFUSE » (l'ancienne porte le laissait passer) ; « le refus ne laisse RIEN » (0 ligne state:lohnfreigabe, 0 cloche, 0 Verlauf) ; BORD (1) repetition — cliquee deux fois, refusee deux fois, toujours rien d'ecrit ; BORD (2) panne 401 — le renouvellement ablaufAm 14.09.2029 depose mais `ungeprueft` PUIS `unklar` ne leve pas le cadenas ; 11h52 le renouvellement `geprueft` le leve et la Freigabe passe, l'ancien exemplaire restant au dossier ; BORD (3) `einsatzleiter` refuse avant tout."
+    },
+    {
+      "was": "S24, signature d'echec n°3 — « le motif du cadenas qui ne nomme pas le type T2 ». La phrase du refus nomme desormais L'HOMME et LE TYPE, et la DATE quand l'exemplaire est perime (doctrine S35 : « le motif dit le type ET depuis quand ») : « Lohn-Freigabe gesperrt: <nom> — BÜP-Schein (abgelaufen 14.09.2026) ». C'est exactement la forme que la sonde `jugeRefusFreigabe` (scripts/v10/schirm/proben/_lohn-urteil.mjs l.71-86, banc agenten-fix-r01-instrument-trois-sondes) exige depuis le 03.09 : classe `toast err`, le nom du candidat, le nom du document, le mot « gesperrt ». L'application ne produisait cette phrase nulle part — le contrat de sonde attendait une reparation qui n'avait jamais ete faite. Le code technique `ungueltig` ne sort plus tel quel : `PRUEF_LABEL` le rend en « ungültig », comme VerwaltungBereich.jsx l.130.",
+      "wo": "src/modules/lohn/repository.js l.145-190 (`lohnSperrGrundText`, `lohnDokumentSperrText`) ; src/modules/lohn/components/LohnBereich.jsx l.370-381 (l'ecran affiche la phrase de la PORTE, mot pour mot, au lieu de poser une question dont le « oui » ne peut que se cogner).",
+      "beweis": "Meme banc, describe « la phrase du refus, mot pour mot » : les quatre motifs distincts (fehlt / ungültig / noch nicht kontrolliert / abgelaufen), les DEUX noms exiges par la sonde, et deux documents bloquants qui se nomment tous les deux."
+    },
+    {
+      "was": "Le cadenas se lit sur LA LIGNE de l'homme, pas seulement dans le bandeau du haut. Le scenario lit l'impact « Lohn 09/2026, ligne Frei : 🔒 » — sur un mois a 66 lignes, le bandeau obligeait a relire une liste de noms pour savoir si CETTE ligne est payable. Jeton discret `🔒 <type>` (+n s'il y en a plusieurs), motif complet dans le `title`. Aucun euro ne bouge : la ligne se lit, s'exporte et garde son Brutto.",
+      "wo": "src/modules/lohn/components/LohnBereich.jsx — prop `dokSperre` passee a `FragmentRow` (l.629), jeton rendu dans la cellule d'action (l.712-720). Source unique : le meme `lohnSperren` (nichtPlanbar) qui alimente deja le bandeau — aucun second calcul.",
+      "beweis": "npx vitest run src/modules/lohn --no-file-parallelism : 107 fichiers, 1092 tests VERTS (dont agenten-bauB-lohn-freigabe et n236-die-freigabe-gab-nichts-frei, les deux bancs voisins de la Freigabe) ; npx eslint sur les trois fichiers : 0 probleme."
+    }
+  ],
+  "offen": [
+    "REGLE D'ARGENT, NON TRANCHEE PAR MOI (Wilfrid decide) — LE FICHIER DATEV NE CONNAIT PAS LA FREIGABE. Le scenario attend, cellule « Lohn (DATEV/CSV) » : « aucune ligne produite tant que le cadenas tient — 0 ligne a 09 h 06, 1 ligne a 11 h 52 ». MESURE DANS LE CODE : `csvDatev(resA, sd, abschlussSatz)` (LohnBereich.jsx l.433, appele par le bouton DATEV l.414) exporte TOUTES les lignes de `resA.rows` — il ne lit ni `state:lohnfreigabe`, ni `lohnSperren`, ni les Klärungen ouvertes. Un homme au Schein perime, dont la Freigabe vient d'etre refusee, sort quand meme dans le fichier du Steuerberater. Filtrer l'export sur la Freigabe est une DECISION D'EXPLOITATION a chiffres : elle changerait ce que recoit le Steuerberater pour les 66 Mitarbeiter reels (aujourd'hui aucun d'eux n'a de ligne `state:lohnfreigabe` — la porte est nee hier — donc un filtre strict sortirait un fichier DATEV VIDE des demain matin). Trois regimes possibles : (a) le fichier ne porte que les lignes freigegeben ; (b) il les porte toutes mais marque une colonne « Freigabe » ; (c) il refuse de partir tant qu'une ligne du mois est gesperrt. Je n'ai pas tranche.",
+    "S24 attend une ligne de Verlauf `lohnklaerung_freigegeben` a 11h52 (cellule Verlauf : `dokument_hinzugefuegt` · `dokument_geprueft` · `lohnklaerung_freigegeben`). La porte du 5e statut de la Klärung (« für Lohn freigegeben », klaerung.js) et la porte `lohn_freigegeben` (repository.js) tracent chacune SON aktion ; aucune ne porte le nom `lohnklaerung_freigegeben`. Renommer une aktion de Verlauf casse la lecture des lignes deja ecrites en production — je ne l'ai pas fait. A trancher : soit le scenario est corrige sur le nom reel, soit la Klärung gagne un alias documente."
+  ],
+  "fichiers": [
+    "src/modules/lohn/repository.js",
+    "src/modules/lohn/components/LohnBereich.jsx",
+    "src/modules/lohn/__tests__/agenten-szenario-s24-abgelaufener-schein-sperrt-die-lohn-freigabe.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/lohn --no-file-parallelism -> 107 fichiers / 1092 tests VERTS. npx eslint (3 fichiers) -> 0 probleme.",
+  "i18n_manquant": [
+    { "de": "Lohn-Freigabe gesperrt", "fr": "Libération du salaire bloquée", "en": "Wage release blocked", "tr": "Ücretin serbest bırakılması engellendi", "pl": "Zwolnienie wynagrodzenia zablokowane", "ro": "Eliberarea salariului blocată" }
+  ],
+  "css_manquant": [],
+  "notes": "ROUGE ETRANGER CONSTATE, PAS TOUCHE : src/modules/verwaltung/__tests__/agenten-szenario-s23-die-gruppenschulung-laeutet.test.js > « VERLAUF — le paiement du 25.09 se NOMME » est tombe pendant mon lot (schulung_bezahlt absent du Verlauf). Les deux fichiers (le banc et verwaltung/repository.js) ont ete ecrits a 04:43 et 04:44, EN PLEIN milieu de ma commande lancee a 04:42:27 : c'est le travail en cours d'un autre correcteur sur S23, pas une regression de S24. Mes modules (src/modules/lohn) sont verts en entier apres coup. Rappel : le rouge connu n158-kein-akt-ohne-spur ⑩ n'est pas dans mon perimetre."
+}

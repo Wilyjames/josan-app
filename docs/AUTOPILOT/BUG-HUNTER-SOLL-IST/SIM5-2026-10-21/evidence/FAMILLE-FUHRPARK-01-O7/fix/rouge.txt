@@ -1,0 +1,161 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o7
+
+ × src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① Koordination — la tache ecrite, dans la liste deja ouverte du Teamleiter 8665ms
+   → la liste deja ouverte montre la tache: expected false to be true // Object.is equality
+ × src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② Todo — la tache ecrite, dans « MEINE AUFGABEN » deja ouvert 671ms
+   → la liste deja ouverte montre la tache: expected false to be true // Object.is equality
+stdout | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ Chat — le message envoye, dans le fil deja ouvert
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ Chat — le message envoye, dans le fil deja ouvert
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+ ✓ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ Chat — le message envoye, dans le fil deja ouvert 1836ms
+ × src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ④ Anschlaege — l avis publie, au Schwarzes Brett deja ouvert 1296ms
+   → le Brett deja ouvert montre l avis: expected false to be true // Object.is equality
+stdout | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑤ Woerterbuch — le mot accepte, dans la liste deja ouverte
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑤ Woerterbuch — le mot accepte, dans la liste deja ouverte
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+ × src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑤ Woerterbuch — le mot accepte, dans la liste deja ouverte 1335ms
+   → la liste deja ouverte montre la decision: expected 'vorgeschlagen' to be 'angenommen' // Object.is equality
+stdout | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑥ Glocke — la marque retiree, dans la liste de la cloche deja ouverte
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑥ Glocke — la marque retiree, dans la liste de la cloche deja ouverte
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+ × src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑥ Glocke — la marque retiree, dans la liste de la cloche deja ouverte 555ms
+   → la cloche deja ouverte ne montre plus la marque: expected '2026-10-22T09:23:42.176Z' to be falsy
+ ✓ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑦ une relecture qui echoue ne change pas une ecriture reussie en echec 325ms
+ ✓ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑧ une ecriture REFUSEE se dit toujours refusee 187ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① Koordination — la tache ecrite, dans la liste deja ouverte du Teamleiter
+AssertionError: la liste deja ouverte montre la tache: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx:156:50
+    154|
+    155|       expect(schirm.todos.some((t) => t.titel === "SIM5-O7 Nachtschich…
+    156|         "la liste deja ouverte montre la tache").toBe(true);
+       |                                                  ^
+    157|     } finally { abmelden(); }
+    158|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② Todo — la tache ecrite, dans « MEINE AUFGABEN » deja ouvert
+AssertionError: la liste deja ouverte montre la tache: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx:187:50
+    185|
+    186|       expect(schirm.todos.some((t) => t.titel === "SIM5-O7 Werkzeug ho…
+    187|         "la liste deja ouverte montre la tache").toBe(true);
+       |                                                  ^
+    188|     } finally { abmelden(); }
+    189|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ④ Anschlaege — l avis publie, au Schwarzes Brett deja ouvert
+AssertionError: le Brett deja ouvert montre l avis: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx:255:47
+    253|
+    254|       expect(schirm.items.some((a) => a && a.titel === "SIM5-O7 Sicher…
+    255|         "le Brett deja ouvert montre l avis").toBe(true);
+       |                                               ^
+    256|     } finally { abmelden(); }
+    257|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑤ Woerterbuch — le mot accepte, dans la liste deja ouverte
+AssertionError: la liste deja ouverte montre la decision: expected 'vorgeschlagen' to be 'angenommen' // Object.is equality
+
+Expected: "angenommen"
+Received: "vorgeschlagen"
+
+ ❯ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx:289:53
+    287|
+    288|       expect(schirm.find((e) => e.id === id).stand,
+    289|         "la liste deja ouverte montre la decision").toBe("angenommen");
+       |                                                     ^
+    290|     } finally { abmelden(); }
+    291|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx > FAMILLE-FUHRPARK-01 · O7 — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ⑥ Glocke — la marque retiree, dans la liste de la cloche deja ouverte
+AssertionError: la cloche deja ouverte ne montre plus la marque: expected '2026-10-22T09:23:42.176Z' to be falsy
+
+- Expected:
+false
+
++ Received:
+"2026-10-22T09:23:42.176Z"
+
+ ❯ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx:328:60
+    326|
+    327|       expect(schirm.find((n) => n && n.id === "sim5-o7-avis").gelesen_…
+    328|         "la cloche deja ouverte ne montre plus la marque").toBeFalsy();
+       |                                                            ^
+    329|     } finally { abmelden(); }
+    330|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Netz weg
+ ❯ QueryClient.queryClient.invalidateQueries src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx:350:28
+    348|       queryClient.invalidateQueries = (filtre) =>
+    349|         (filtre && filtre.queryKey && filtre.queryKey[0] === "koordina…
+    350|           ? Promise.reject(new Error("Netz weg"))
+       |                            ^
+    351|           : echte(filtre);
+    352|       await expect(ko.todoSpeichern({ titel: "SIM5-O7 trotz Netzausfal…
+ ❯ refresh src/modules/koordination/hooks.js:59:39
+ ❯ Object.todoSpeichern src/modules/koordination/hooks.js:62:7
+ ❯ src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx:352:7
+ ❯ ../../../../josan-pose/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "src/__tests__/sim5-familie-fuhrpark-01-die-offene-liste-nach-der-schreibung-o7.test.jsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "⑦ une relecture qui echoue ne change pas une ecriture reussie en echec". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+     Errors  1 error
+   Start at  11:23:13
+   Duration  29.73s (transform 20.04s, setup 13.07s, import 720ms, tests 14.88s, environment 0ms)
+

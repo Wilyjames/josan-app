@@ -1,0 +1,3438 @@
+[
+ {
+  "deckt": "funktion:BE|master|master-demo-globale-on",
+  "herkunft": "2026-11-26/master/4",
+  "art": "schreiben",
+  "tor": "global.globalDemoAktivieren",
+  "torImSweep": false,
+  "torOrt": "src/modules/demo/global.js:62",
+  "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:932",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-demo-globale-off"
+   },
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-auto-pruefungen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick demoSchalten l.1013 puis frage() → globalDemoAktivieren(wer,\"master\") l.932 ; photographie le réel vers l'espace demo: sans passer par une porte de repository."
+ },
+ {
+  "deckt": "funktion:BE|master|master-demo-globale-off",
+  "herkunft": "2026-11-26/master/4",
+  "art": "schreiben",
+  "tor": "global.globalDemoDeaktivieren",
+  "torImSweep": false,
+  "torOrt": "src/modules/demo/global.js:213",
+  "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:927",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-demo-globale-on"
+   },
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-auto-pruefungen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "même bouton demoSchalten l.1013, branche demoAn sans confirmation → globalDemoDeaktivieren l.927 ; abaisse le drapeau durable, aucune porte de repository."
+ },
+ {
+  "deckt": "funktion:BE|master|master-auto-pruefungen",
+  "herkunft": "2026-11-26/master/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:525",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-auto-pruefungen"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-monat-ouvrir"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture pure : diagnose(diagnoseDaten(...)) l.496-525 sur les données déjà chargées, aucun bouton d'écriture ni porte de lecture dédiée."
+ },
+ {
+  "deckt": "funktion:BE|master|master-journal-leeren",
+  "herkunft": "2026-11-26/master/4",
+  "art": "schreiben",
+  "tor": "errorLog.clearFehler",
+  "torImSweep": false,
+  "torOrt": "src/modules/diagnose/errorLog.js:78",
+  "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:545",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-auto-pruefungen"
+   },
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-warnungen-bereiche"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick l.1082 → journalLeeren l.533 → frage() puis clearFehler() l.545 ; vide le journal local (localStorage) sans porte de repository."
+ },
+ {
+  "deckt": "funktion:BE|master|master-warnungen-bereiche",
+  "herkunft": "2026-11-26/master/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:1104",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-warnungen-bereiche"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "koord",
+    "anker": "teamleiter-koord-cockpit"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : compteurs belegeFehlen, dokAblauf, lnOffen... assemblés l.438-446 et affichés dans la section l.1104 ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:BE|master|master-lese-umschalter",
+  "herkunft": "2026-11-26/master/4",
+  "art": "schreiben",
+  "tor": "backendFlag.setzeReadFrom",
+  "torImSweep": false,
+  "torOrt": "src/data/backendFlag.js:195",
+  "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:640",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-lese-umschalter"
+   },
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-warnungen-bereiche"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick rfSetzen l.1214/1217 → frage(mot UMSTELLEN) → setzeReadFrom l.640 ; Edge Function konfig (app_config read_from), pas une porte de repository."
+ },
+ {
+  "deckt": "funktion:BE|master|master-v2-rollen",
+  "herkunft": "2026-11-26/master/4",
+  "art": "schreiben",
+  "tor": "backendFlag.setzeRollenV2",
+  "torImSweep": false,
+  "torOrt": "src/data/backendFlag.js:182",
+  "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:617",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-v2-rollen"
+   },
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-lese-umschalter"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick rollenV2(true) l.1174 → frage() → setzeRollenV2({trocken:false}) l.617 ; la simulation (trocken:true) ne fait que lire ; écriture côté Edge Function konfig."
+ },
+ {
+  "deckt": "funktion:BE|master|master-lupe-sentinelle",
+  "herkunft": "2026-11-26/master/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/diagnose/components/SystemLupe.jsx:86",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-lupe-sentinelle"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-monat-ouvrir"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : liesKonstate() dans SystemLupe l.86, écran sans bouton d'écriture ; un lohn_cent renvoie vers le Lohn-Monat."
+ },
+ {
+  "deckt": "funktion:BE|master|master-mois-reouvrir · H2|master|master-mois-reouvrir",
+  "herkunft": "2026-11-26/master/5",
+  "art": "schreiben",
+  "tor": "abschlussRepository.oeffnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/abschluss/repository.js:302",
+  "aufruf": "src/modules/abschluss/components/MonatsAbschluss.jsx:229",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-abschluss-oeffnen"
+   },
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-backup-mois-reouvert"
+   }
+  ],
+  "sicher": true,
+  "notiz": "MonatsAbschluss.oeffnen l.213 : frage() (titre « Monat wieder öffnen ») puis abschlussRepository.oeffnen l.229 ; monté dans LohnBereich l.1113 ; la porte photographie le mois avant d'ouvrir."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+  "herkunft": "2026-11-26/teamleiter/3",
+  "art": "schreiben",
+  "tor": "abwesenheitTor.entscheiden",
+  "torImSweep": true,
+  "torOrt": "src/modules/abwesenheit/repository.js:132",
+  "aufruf": "src/legacy/App.jsx:12914",
+  "weitereTore": [
+   "sonstigeAntraegeRepository.antragBearbeiten"
+  ],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "lohn",
+    "schirm": "lohn",
+    "anker": "lohn-abzuege-vorschuss"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "antr",
+    "anker": "einsatzleiter-antr-urlaub-voir"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-urlaub"
+   }
+  ],
+  "sicher": false,
+  "notiz": "vue antr : les lignes .antrag-row (Urlaub, Krank) décident par setStatus l.12875 → abwesenheitTor.entscheiden l.12914 (classée R dans tore.tsv, elle écrit par le rappel schreibe) ; Vorschuss, Tausch et Sonstiges passent par SonstigeAntraegeBereich.jsx:80 → antragBearbeiten ; deux portes selon le type, donc incertain."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-praesenz-kontrolle · H2|teamleiter|teamleiter-praesenz-kontrolle",
+  "herkunft": "2026-11-26/teamleiter/4",
+  "art": "schreiben",
+  "tor": "kontrolleRepository.setzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/durchfuehrung/kontrolle.js:172",
+  "aufruf": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:229",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-monat-ouvrir"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-liste-travail"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "durchfuehrung",
+    "anker": "einsatzleiter-praesenz-kontrolle"
+   }
+  ],
+  "sicher": true,
+  "notiz": "PraesenzKontrolle.jsx l.229 : kontrolleRepository.setzen({tag,bi,d,status}) pour « Kontrolle abschließen » ; les Ist-Zeiten par personne écrivent à part (state:ist) derrière korrekturFreigabe."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-durchfuehrung-abschluss",
+  "herkunft": "2026-11-26/teamleiter/4",
+  "art": "schreiben",
+  "tor": "durchfuehrungRepository.setzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/durchfuehrung/repository.js:232",
+  "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "durchfuehrung",
+    "anker": "einsatzleiter-durch-nicht-durchgefuehrt"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-monat-ouvrir"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "stunden",
+    "anker": "mitarbeiter-stunden"
+   }
+  ],
+  "sicher": true,
+  "notiz": "DurchfuehrungBoard.setze l.210 → commande durchfuehrungAbschliessen (befehle.metier.js:82) → durchfuehrungRepository.setzen ; « nicht durchgeführt » demande d'abord le motif (ausfallSpeichern l.230)."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-nachtrag-einreichen",
+  "herkunft": "2026-11-26/teamleiter/5",
+  "art": "schreiben",
+  "tor": "projekteRepository.nachtragErfassen",
+  "torImSweep": true,
+  "torOrt": "src/modules/projekte/repository.js:440",
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:346",
+  "weitereTore": [
+   "projekteRepository.nachtragStatus"
+  ],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "projekte",
+    "anker": "chefin-nachtrag"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-nachtrag-circuit"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ProjekteBereich.erfassen l.344 → nachtragErfassen ; le pas « einreichen » passe ensuite par nachtragEinreichen → nachtragStatus (l.404) ; la décision reste à la GF."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-plan-kasten",
+  "herkunft": "2026-11-26/teamleiter/6",
+  "art": "schreiben",
+  "tor": "planungRepository.writeWeekZusammengefuehrt",
+  "torImSweep": true,
+  "torOrt": "src/data/repositories/planung.js:812",
+  "aufruf": "src/legacy/App.jsx:8014",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-kasten-poser"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "plan",
+    "anker": "mitarbeiter-schicht-bestaetigen"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "unbest",
+    "anker": "teamleiter-unbest-board"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton Baustelle l.10830 → addB l.8010 → mut(w.blocks.push) → updateWeek l.2372 → saveWeekDebounced → file d'écriture l.2329 → writeWeekZusammengefuehrt (écriture différée)."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-nachtrag-candidat",
+  "herkunft": "2026-11-26/projektmanager/0",
+  "art": "schreiben",
+  "tor": "projekteRepository.nachtragErfassen",
+  "torImSweep": true,
+  "torOrt": "src/modules/projekte/repository.js:440",
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:346",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-nachtrag-circuit"
+   },
+   {
+    "profil": "gf",
+    "schirm": "projekte",
+    "anker": "chefin-nachtrag"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton « Als Nachtrag erfassen » (data-anker projekte.nachtrag-erfassen l.982) → erfassen(k) l.344 → nachtragErfassen l.346 ; rien n'est créé sans ce clic."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-nachtrag-circuit",
+  "herkunft": "2026-11-26/projektmanager/0",
+  "art": "schreiben",
+  "tor": "projekteRepository.nachtragStatus",
+  "torImSweep": true,
+  "torOrt": "src/modules/projekte/repository.js:485",
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:404",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "projekte",
+    "anker": "chefin-nachtrag"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-nachtrag-decision"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton de transition (projekte.nachtrag-status l.1081) → statusSetzen l.352 → commande nachtragEinreichen (befehle.metier.js:214) → projekteRepository.nachtragStatus ; Prüfung puis Eingereicht."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-nachtrag-decision",
+  "herkunft": "2026-11-26/projektmanager/0",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:161",
+  "weitereTore": [],
+  "lesePorte": "projekteRepository.nachtraege",
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-nachtrag-decision"
+   },
+   {
+    "profil": "gf",
+    "schirm": "projekte",
+    "anker": "chefin-nachtrag"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "projekte",
+    "anker": "statistiker-projekte-lecture"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : le Projektmanager voit les statuts genehmigt/abgelehnt via projekteRepository.nachtraege (l.161) ; les boutons de décision sont filtrés hors de son droit, la GF tranche depuis son écran."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-nachtrag-abrechnen",
+  "herkunft": "2026-11-26/projektmanager/0",
+  "art": "schreiben",
+  "tor": "projekteRepository.nachtragStatus",
+  "torImSweep": true,
+  "torOrt": "src/modules/projekte/repository.js:485",
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:404",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "projekte",
+    "anker": "chefin-nachtrag"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-pdf-export"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton « abgerechnet » → statusSetzen l.352 (frage « Bist du sicher? » l.385) → nachtragEinreichen l.404 → nachtragStatus ; seul statut terminal du circuit."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-aushang-veroeffentlichen",
+  "herkunft": "2026-11-26/projektmanager/1",
+  "art": "schreiben",
+  "tor": "anschlaegeRepository.erstellen",
+  "torImSweep": true,
+  "torOrt": "src/modules/anschlaege/repository.js:72",
+  "aufruf": "src/modules/anschlaege/hooks.js:119",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "chat",
+    "anker": "mitarbeiter-schwarzes-brett"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "msgs",
+    "anker": "teamleiter-schwarzes-brett"
+   }
+  ],
+  "sicher": true,
+  "notiz": "SchwarzesBrett.jsx:122 an.erstellen → hooks.js:119 anschlaegeRepository.erstellen ; l'Aushang s'affiche ensuite sur le Schwarzes Brett des Mitarbeiter."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-aushang-suivi",
+  "herkunft": "2026-11-26/projektmanager/1",
+  "art": "schreiben",
+  "tor": "anschlaegeRepository.aendern",
+  "torImSweep": true,
+  "torOrt": "src/modules/anschlaege/repository.js:144",
+  "aufruf": "src/modules/anschlaege/hooks.js:170",
+  "weitereTore": [
+   "anschlaegeRepository.loeschen",
+   "anschlaegeRepository.lesungZuruecknehmen",
+   "notificationsRepository.sendeAlle"
+  ],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "chat",
+    "anker": "mitarbeiter-schwarzes-brett"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "msgs",
+    "anker": "pm-aushang-veroeffentlichen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "quatre boutons du Schwarzes Brett : aendern (SchwarzesBrett.jsx:219 → hooks.js:170), loeschen l.171, lesungZuruecknehmen l.91, erinnern l.233 → notificationsRepository.sendeAlle (hooks.js:216) ; une seule porte par bouton."
+ },
+ {
+  "deckt": "funktion:BE|master|master-lupe-datei",
+  "herkunft": "2026-11-27/master/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/diagnose/components/SystemLupe.jsx:142",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-lupe-datei"
+   },
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-backup-restaurer"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : fileindexZeilenPruefen() dans SystemLupe l.142 ; croise state:fileindex et les binaires, aucun bouton d'écriture."
+ },
+ {
+  "deckt": "funktion:BE|master|master-lupe-warteschlange",
+  "herkunft": "2026-11-27/master/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/diagnose/components/SystemLupe.jsx:197",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-lupe-warteschlange"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : ausstehendeSchreibungen / warteschlangeUebersicht dans SystemLupe l.194-197 (storage.js local), aucune écriture."
+ },
+ {
+  "deckt": "funktion:BE|master|master-backup-herunterladen",
+  "herkunft": "2026-11-27/master/2",
+  "art": "schreiben",
+  "tor": "notificationsRepository.sende",
+  "torImSweep": true,
+  "torOrt": "src/modules/notifications/repository.js:1477",
+  "aufruf": "src/lib/backup.js:618",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-backup-herunterladen"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "verlauf",
+    "anker": "teamleiter-verlauf-lire"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick backupSpeichern l.1281 → backupHerunterladen l.663 : le fichier est local, mais sammleBackup({spur:true}) écrit logEreignis puis la Glocke chefin via notificationsRepository.sende (backup.js:618)."
+ },
+ {
+  "deckt": "funktion:BE|master|master-backup-mois-reouvert · H2|master|master-backup-mois-reouvert",
+  "herkunft": "2026-11-27/master/2",
+  "art": "schreiben",
+  "tor": "backup.backupWiederherstellen",
+  "torImSweep": false,
+  "torOrt": "src/lib/backup.js:1531",
+  "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:830",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-backup-mois-reouvert"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-abschluss-oeffnen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick monatBackupLaden l.1294 → frage(mot WIEDERHERSTELLEN) → backupWiederherstellen(vorMonat) l.830 ; réécrit l'état entier depuis la photo, sans porte de repository, puis recharge l'app."
+ },
+ {
+  "deckt": "funktion:BE|master|master-dashboards-zuruecksetzen",
+  "herkunft": "2026-11-27/master/2",
+  "art": "schreiben",
+  "tor": "backup.dashboardsZuruecksetzen",
+  "torImSweep": false,
+  "torOrt": "src/lib/backup.js:990",
+  "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:751",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-dashboards-zuruecksetzen"
+   },
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-backup-rueckgaengig"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick alleDashboardsLeeren l.1401 → frage(motif + mot ZURÜCKSETZEN) → dashboardsZuruecksetzen l.751 ; vide les magasins après photo, hors portes de repository, puis recharge."
+ },
+ {
+  "deckt": "funktion:BE|master|master-baustellen-waisen",
+  "herkunft": "2026-11-27/master/2",
+  "art": "schreiben",
+  "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
+  "torImSweep": false,
+  "torOrt": "src/lib/baustelleCascade.js:1796",
+  "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:902",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-baustellen-waisen"
+   },
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-backup-rueckgaengig"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick baustellenWaisenLeeren l.1402 → verwaisteBaustellenFinden l.880 puis frage() puis verwaisteBaustellendatenBereinigen l.902 ; cascade directe sur les stores, hors portes."
+ },
+ {
+  "deckt": "funktion:BE|master|master-protokolle-leeren",
+  "herkunft": "2026-11-27/master/2",
+  "art": "schreiben",
+  "tor": "backup.adminProtokolleLoeschen",
+  "torImSweep": false,
+  "torOrt": "src/lib/backup.js:1240",
+  "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:859",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-protokolle-leeren"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "verlauf",
+    "anker": "teamleiter-verlauf-lire"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick protokolleLeeren l.1403 → frage(motif + mot LÖSCHEN) → adminProtokolleLoeschen l.859 puis clearFehler l.869 ; hors portes de repository."
+ },
+ {
+  "deckt": "funktion:BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case",
+  "herkunft": "2026-11-27/master/3",
+  "art": "schreiben",
+  "tor": "App.setStammdaten",
+  "torImSweep": false,
+  "torOrt": "src/legacy/App.jsx:2396",
+  "aufruf": "src/legacy/App.jsx:17971",
+  "weitereTore": [
+   "notificationsRepository.sende"
+  ],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "stamm",
+    "anker": "teamleiter-schreibrechte"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-abschluss-schliessen"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-annehmen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "case → rechtUmschalten l.17973 → rechteSetzen l.17964 → setStammdaten (schreibrechte, file stammdatenFolge, sans porte de repository) puis rechteSpur : logEreignis + cloches notificationsRepository.sende l.17928."
+ },
+ {
+  "deckt": "funktion:BE|master|master-schreibrecht-standard · H2|master|master-schreibrecht-standard",
+  "herkunft": "2026-11-27/master/3",
+  "art": "schreiben",
+  "tor": "App.setStammdaten",
+  "torImSweep": false,
+  "torOrt": "src/legacy/App.jsx:2396",
+  "aufruf": "src/legacy/App.jsx:17980",
+  "weitereTore": [
+   "notificationsRepository.sende"
+  ],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "stamm",
+    "anker": "teamleiter-schreibrechte"
+   },
+   {
+    "profil": "gf",
+    "schirm": "stamm",
+    "anker": "chefin-schreibrechte"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton « Standard » l.18766 → rechteStandard l.17976 : delete de la clé puis setStammdaten l.17980 puis rechteSpur (cloche notificationsRepository.sende) ; écriture hors porte."
+ },
+ {
+  "deckt": "funktion:BE|master|master-sperrregel · H2|master|master-sperrregel",
+  "herkunft": "2026-11-27/master/3",
+  "art": "schreiben",
+  "tor": "verwaltung.dokumentRegelSetzen",
+  "torImSweep": false,
+  "torOrt": "src/modules/verwaltung/repository.js:3304",
+  "aufruf": "src/legacy/App.jsx:17871",
+  "weitereTore": [
+   "notificationsRepository.sende"
+  ],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "verwaltung",
+    "schirm": "dokumente",
+    "anker": "verwaltung-radare-dokumente"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-equipe-affecter"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-nachweise"
+   }
+  ],
+  "sicher": true,
+  "notiz": "radio dokregel l.18698 → dokRegelWechseln l.17854 : frage() puis dokumentRegelSetzen (fonction exportée, hors objet repository) qui écrit via setStammdaten puis envoie la cloche nicht_planbar (notificationsRepository.sende)."
+ },
+ {
+  "deckt": "funktion:BE|master|master-mitarbeiter-crud · H2|master|master-mitarbeiter-crud",
+  "herkunft": "2026-11-27/master/3",
+  "art": "schreiben",
+  "tor": "App.mutiereStammdaten",
+  "torImSweep": false,
+  "torOrt": "src/legacy/App.jsx:2404",
+  "aufruf": "src/legacy/App.jsx:18051",
+  "weitereTore": [
+   "verwaltungRepository.mitarbeiterEntfernt"
+  ],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "verwaltung",
+    "schirm": "stamm",
+    "anker": "verwaltung-stamm-nouveau-mitarbeiter"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "dokumente",
+    "anker": "verwaltung-dokumenttyp-loeschen-retour"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-equipe-affecter"
+   }
+  ],
+  "sicher": true,
+  "notiz": "« + Mitarbeiter » add l.18051 → mitarbeiterSchreiben → mutiereStammdaten (sSeriell state:stammdaten, sans porte) ; le retrait del l.18066 écrit pareil puis appelle verwaltungRepository.mitarbeiterEntfernt l.18204."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-eskalation-aufgabe-fallige",
+  "herkunft": "2026-11-27/teamleiter/0",
+  "art": "schreiben",
+  "tor": "notificationsRepository.sendeAlle",
+  "torImSweep": true,
+  "torOrt": "src/modules/notifications/repository.js:1508",
+  "aufruf": "src/modules/koordination/components/KoordinationWaechter.jsx:61",
+  "weitereTore": [],
+  "lesePorte": "koordinationRepository.uebersicht",
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-ueberwachung-zugewiesen"
+   },
+   {
+    "profil": "gf",
+    "schirm": "ueberwachung",
+    "anker": "chefin-ueberwachung"
+   }
+  ],
+  "sicher": true,
+  "notiz": "aucun bouton : KoordinationWaechter (monté en permanence) calcule eskalationsFaelligeAufgaben l.51 et envoie les cloches par sendeAlle l.61 ; la règle elle-même ne change aucun statut."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-entscheidung-umsetzen",
+  "herkunft": "2026-11-27/teamleiter/1",
+  "art": "schreiben",
+  "tor": "entscheidungRepository.statusSetzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/statistik/entscheidungen.js:110",
+  "aufruf": "src/modules/statistik/components/WirtschaftCockpit.jsx:559",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "statistiker",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "statzuord",
+    "anker": "statistiker-entscheidung-vorschlagen"
+   },
+   {
+    "profil": "gf",
+    "schirm": "statzuord",
+    "anker": "chefin-kosten-zuordnung"
+   }
+  ],
+  "sicher": true,
+  "notiz": "commande entscheidungUmsetzen (befehle.metier.js:320) → entscheidungRepository.statusSetzen, appelée par WirtschaftCockpit.jsx:559 ; ce cockpit n'est routé que pour master, chefin et statistiker, le Teamleiter a le droit mais pas d'écran."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-schwarzes-brett",
+  "herkunft": "2026-11-27/teamleiter/2",
+  "art": "schreiben",
+  "tor": "anschlaegeRepository.erstellen",
+  "torImSweep": true,
+  "torOrt": "src/modules/anschlaege/repository.js:72",
+  "aufruf": "src/modules/anschlaege/hooks.js:119",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "chat",
+    "anker": "mitarbeiter-schwarzes-brett"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "msgs",
+    "anker": "pm-aushang-suivi"
+   }
+  ],
+  "sicher": true,
+  "notiz": "vue msgs, SchwarzesBrett.jsx:122 an.erstellen → hooks.js:119 anschlaegeRepository.erstellen (Teamleiter inclus dans le domaine anschlaege)."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-ziel-anlegen",
+  "herkunft": "2026-11-27/teamleiter/3",
+  "art": "schreiben",
+  "tor": "koordinationRepository.zielSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1752",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1242",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "ziele",
+    "anker": "chefin-ziel-pruefen"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-ziele-bericht"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ZieleTab.save l.1236 : ko.zielSpeichern(form) après « ＋ Ziel anlegen » ; la cloche part à l'Abteilung visée."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-ziel-pruefung",
+  "herkunft": "2026-11-27/teamleiter/3",
+  "art": "schreiben",
+  "tor": "koordinationRepository.zielStatus",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1755",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1261",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "ziele",
+    "anker": "chefin-ziel-pruefen"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-ziele-bericht"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-ueberwachung-abteilungen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "« ✓ Abschließen » ou « Unzureichend » → abschliessen/zurueckgeben → ZieleTab.setStatus l.1255 → ko.zielStatus l.1261 (pas zielRueckmelden, qui est le geste de l'Abteilung)."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-ziel-verdict-manuel",
+  "herkunft": "2026-11-27/teamleiter/3",
+  "art": "schreiben",
+  "tor": "koordinationRepository.zielStatus",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1755",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1261",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "ziele",
+    "anker": "chefin-ziel-pruefen"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-ueberwachung-abteilungen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "boutons directs erreicht/verfehlt/offen → ZieleTab.setStatus l.1255 → ko.zielStatus l.1261 sans Rückmeldung préalable."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-ziel-loeschen",
+  "herkunft": "2026-11-27/teamleiter/3",
+  "art": "schreiben",
+  "tor": "koordinationRepository.zielLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1756",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1216",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "ziele",
+    "anker": "chefin-ziel-pruefen"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-ueberwachung-abteilungen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton 🗑 → frage de danger puis loeschen(z.id, a.text) l.1216 (= ko.zielLoeschen, props l.1317) ; définitif, sans corbeille."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-projekt-anlegen",
+  "herkunft": "2026-11-27/projektmanager/1",
+  "art": "schreiben",
+  "tor": "projekteRepository.anlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/projekte/repository.js:176",
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:269",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-baustellen-uebernehmen"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "projekte",
+    "anker": "statistiker-projekte-lecture"
+   }
+  ],
+  "sicher": true,
+  "notiz": "« ➕ Neues Projekt » (visible si darfSchreiben) → anlegen l.265 → projekteRepository.anlegen(f, akteur) l.269."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-baustellen-uebernehmen",
+  "herkunft": "2026-11-27/projektmanager/1",
+  "art": "schreiben",
+  "tor": "projekteRepository.aendern",
+  "torImSweep": true,
+  "torOrt": "src/modules/projekte/repository.js:225",
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:257",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "rentab",
+    "anker": "pm-rentabilitaet"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton de suggestion l.779 → uebernehmen l.255 → projekteRepository.aendern avec une fonction patch (anrs et baustellen) ; le Ist du projet compte ensuite ces Einsätze."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-projekt-bearbeiten",
+  "herkunft": "2026-11-27/projektmanager/1",
+  "art": "schreiben",
+  "tor": "projekteRepository.aendern",
+  "torImSweep": true,
+  "torOrt": "src/modules/projekte/repository.js:225",
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:280",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-nachtrag-candidat"
+   },
+   {
+    "profil": "gf",
+    "schirm": "projekte",
+    "anker": "chefin-nachtrag"
+   }
+  ],
+  "sicher": true,
+  "notiz": "champs Soll/Budget/Preise (data-anker projekte.soll l.803) → sollSetzen l.279 → projekteRepository.aendern(projekt.id, patch, akteur) l.280."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-katalog-preis",
+  "herkunft": "2026-11-27/projektmanager/1",
+  "art": "schreiben",
+  "tor": "projekteRepository.katalogSetzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/projekte/repository.js:422",
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:629",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-projekt-bearbeiten"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onBlur du prix par code, panneau Katalog l.629 → projekteRepository.katalogSetzen(kunde, code, preis, akteur)."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-projekt-loeschen",
+  "herkunft": "2026-11-27/projektmanager/1",
+  "art": "schreiben",
+  "tor": "projekteRepository.loeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/projekte/repository.js:265",
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:339",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "projekte",
+    "anker": "statistiker-projekte-lecture"
+   },
+   {
+    "profil": "gf",
+    "schirm": "projekte",
+    "anker": "chefin-nachtrag"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton de suppression → frage (motif obligatoire) → projekteRepository.loeschen(projekt.id, akteur, a.text) l.339 ; pas de corbeille."
+ },
+ {
+  "deckt": "funktion:U|assistent-befehl|befehl-r1",
+  "herkunft": "2026-11-28/master/1",
+  "art": "schreiben",
+  "tor": "planungRepository.writeWeekZusammengefuehrt",
+  "torImSweep": true,
+  "torOrt": "src/data/repositories/planung.js:812",
+  "aufruf": "src/modules/assistent/components/AssistentFrage.jsx:438",
+  "weitereTore": [
+   "notificationsRepository.sende"
+  ],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-equipe-affecter"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "plan",
+    "anker": "mitarbeiter-schicht-bestaetigen"
+   },
+   {
+    "profil": "master",
+    "schirm": "assistent-befehl",
+    "anker": "befehl-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "AuftragKarte « Ja, ausführen » (l.68) → befehlJa → auftragAusfuehren l.438 → porte planSchreiben (App.jsx:5919) : updateWeek (écriture différée vers writeWeekZusammengefuehrt) puis cloche sende ; le retour passe par planZuruecknehmen l.449."
+ },
+ {
+  "deckt": "funktion:U|josan-tiroir|tiroir-r1",
+  "herkunft": "2026-11-28/master/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/smart/components/JosanKnopf.jsx:37",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "josan-tiroir",
+    "anker": "tiroir-r1"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-semaine-naviguer"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : bouton josan-knopf (JosanKnopf.jsx:37) et pastille josan-knopf-zahl l.41 ouvrent JosanTiroir, qui montre le contexte de l'écran ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|josan-tiroir|tiroir-r2",
+  "herkunft": "2026-11-28/master/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/smart/components/JosanTiroir.jsx:51",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "josan-tiroir",
+    "anker": "tiroir-r2"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-semaine-naviguer"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : onKeyDown Escape → onZu l.51 ferme le tiroir (état local), la vue et l'adresse ne bougent pas ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:BE|master|master-personalakte-trennen",
+  "herkunft": "2026-11-28/master/3",
+  "art": "schreiben",
+  "tor": "verwaltungRepository.personalakteTrennen",
+  "torImSweep": true,
+  "torOrt": "src/modules/verwaltung/repository.js:3052",
+  "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:148",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "verwaltung",
+    "schirm": "medizinisch",
+    "anker": "verwaltung-medizinisch-oeffnen"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "stamm",
+    "anker": "verwaltung-dokument-hinzufuegen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "useEffect au montage de VerwaltungBereich l.148 → vw.personalakteTrennen (hooks.js:105) ; migration idempotente, aucun bouton du Master."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-bericht-lesen",
+  "herkunft": "2026-11-28/gf/0",
+  "art": "schreiben",
+  "tor": "koordinationRepository.berichtAlsGelesen",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1768",
+  "aufruf": "src/modules/koordination/components/GfCockpit.jsx:759",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "koord",
+    "anker": "teamleiter-berichte-lesen"
+   },
+   {
+    "profil": "gf",
+    "schirm": "berichte",
+    "anker": "chefin-bericht-archivieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "GfCockpit.lesen l.754 : ouvrir un rapport appelle ko.berichtAlsGelesen (idempotent par personne) l.759 ; rouvrir n'écrit rien."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-bericht-archivieren",
+  "herkunft": "2026-11-28/gf/0",
+  "art": "schreiben",
+  "tor": "koordinationRepository.berichtArchivieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1759",
+  "aufruf": "src/modules/koordination/components/GfCockpit.jsx:808",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "koord",
+    "anker": "teamleiter-berichte-archiv"
+   },
+   {
+    "profil": "gf",
+    "schirm": "berichte",
+    "anker": "chefin-bericht-wiederherstellen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "GfCockpit l.808 : ko.berichtArchivieren({id, rolle}) ; le rapport sort de la tuile « dernier rapport par Abteilung »."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-bericht-wiederherstellen",
+  "herkunft": "2026-11-28/gf/0",
+  "art": "schreiben",
+  "tor": "koordinationRepository.berichtWiederherstellen",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1760",
+  "aufruf": "src/modules/koordination/components/GfCockpit.jsx:823",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "koord",
+    "anker": "teamleiter-berichte-lesen"
+   },
+   {
+    "profil": "gf",
+    "schirm": "berichte",
+    "anker": "chefin-bericht-lesen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "GfCockpit l.823 : ko.berichtWiederherstellen({id, grund, rolle}) après une question avec motif, depuis l'onglet Archiv."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-bericht-loeschen",
+  "herkunft": "2026-11-28/gf/0",
+  "art": "schreiben",
+  "tor": "koordinationRepository.berichtLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1786",
+  "aufruf": "src/modules/koordination/components/GfCockpit.jsx:795",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "koord",
+    "anker": "teamleiter-berichte-lesen"
+   },
+   {
+    "profil": "gf",
+    "schirm": "berichte",
+    "anker": "chefin-bericht-lesen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "GfCockpit l.795 : ko.berichtLoeschen(b.id, motif) après frage de danger."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-organisation-zuruecknehmen",
+  "herkunft": "2026-11-28/gf/1",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1748",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1452",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-aufgabe-organisation-zurueck"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "OrganisationRuecknahme (TeamleiterBereich.jsx) l.1452 : ko.todoOrganisationZurueckziehen({id, wer, grund}) ; la GF utilise ce même composant dans la vue ueberwachung."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-pruefung-aufheben",
+  "herkunft": "2026-11-28/gf/1",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoPruefungAufheben",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1749",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:645",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "todosall",
+    "anker": "teamleiter-aufgabe-pruefung-aufheben"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "AufgabeZeile.pruefungAufheben l.636 : frage de danger puis ko.todoPruefungAufheben({id, wer, grund}) l.645 ; même composant que le Teamleiter."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-lohn-freigeben",
+  "herkunft": "2026-11-28/gf/2",
+  "art": "schreiben",
+  "tor": "lohnRepository.freigeben",
+  "torImSweep": true,
+  "torOrt": "src/modules/lohn/repository.js:542",
+  "aufruf": "src/modules/lohn/components/LohnBereich.jsx:683",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-export-datev"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-freigeben"
+   },
+   {
+    "profil": "gf",
+    "schirm": "lohnauto",
+    "anker": "chefin-lohn-freigabe-zurueck"
+   }
+  ],
+  "sicher": true,
+  "notiz": "« 💶 Lohn freigeben » → frage → lohnRepository.freigeben({monat, mitarbeiterId, name}) LohnBereich.jsx:683 ; débloque les exports."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-lohn-freigabe-zurueck",
+  "herkunft": "2026-11-28/gf/2",
+  "art": "schreiben",
+  "tor": "lohnRepository.freigabeZuruecknehmen",
+  "torImSweep": true,
+  "torOrt": "src/modules/lohn/repository.js:599",
+  "aufruf": "src/modules/lohn/components/LohnBereich.jsx:695",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-freigeben"
+   },
+   {
+    "profil": "gf",
+    "schirm": "lohnauto",
+    "anker": "chefin-lohn-freigeben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "« ↩ Freigabe zurücknehmen » → frage avec motif → lohnRepository.freigabeZuruecknehmen LohnBereich.jsx:695 ; rouvre heures et taux de la personne."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-material-admin",
+  "herkunft": "2026-11-28/gf/3",
+  "art": "schreiben",
+  "tor": "materialRepository.ausgabeStornieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2291",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:1471",
+  "weitereTore": [
+   "materialRepository.bewegungLoeschen",
+   "materialRepository.bewegungenLeeren"
+  ],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-storno-aufheben"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-verlauf-filtrable"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onglet Journal, panneau Administrator-Werkzeuge (admin l.1201) : « ↩ Storno » l.1471 → mat.ausgabeStornieren ; les autres boutons du panneau appellent bewegungLoeschen l.478 et bewegungenLeeren l.495."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-schuldfrage",
+  "herkunft": "2026-11-28/gf/4",
+  "art": "schreiben",
+  "tor": "notationRepository.schuldEntscheiden",
+  "torImSweep": true,
+  "torOrt": "src/modules/notation/repository.js:1019",
+  "aufruf": "src/modules/notation/components/StellungnahmeBereich.jsx:665",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "gfcockpit",
+    "anker": "chefin-mitarbeiter-dashboard"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "notation",
+    "anker": "einsatzleiter-plan-stellungnahme-banner"
+   }
+  ],
+  "sicher": true,
+  "notiz": "StellungnahmeBereich.jsx l.665 : no.schuldEntscheiden({id, mitarbeiterId, entscheidung, begruendung}) sur une affaire ouverte ; nourrit la Note du Mitarbeiter-Dashboard."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-note-korrektur",
+  "herkunft": "2026-11-28/gf/4",
+  "art": "schreiben",
+  "tor": "notationRepository.bewertungLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/notation/repository.js:1020",
+  "aufruf": "src/modules/notation/components/StellungnahmeBereich.jsx:703",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "gfcockpit",
+    "anker": "chefin-mitarbeiter-dashboard"
+   },
+   {
+    "profil": "gf",
+    "schirm": "notation",
+    "anker": "chefin-note-korrektur"
+   }
+  ],
+  "sicher": true,
+  "notiz": "NotenPosten, bouton de suppression d'une ligne (darfNoteKorrigieren) → no.bewertungLoeschen({bewertungId, grund, akteur, drole}) l.703."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-schreibrechte",
+  "herkunft": "2026-11-28/gf/5",
+  "art": "schreiben",
+  "tor": "App.setStammdaten",
+  "torImSweep": false,
+  "torOrt": "src/legacy/App.jsx:2396",
+  "aufruf": "src/legacy/App.jsx:17971",
+  "weitereTore": [
+   "notificationsRepository.sende"
+  ],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "stamm",
+    "anker": "master-schreibrecht-case"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "stamm",
+    "anker": "teamleiter-schreibrechte"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-abschluss-schliessen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "même matrice que le Master : rechteSetzen l.17964 → setStammdaten l.17971 (sans porte) puis cloches recht_geaendert via notificationsRepository.sende ; la GF fait partie de DARF_RECHTE_AENDERN."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-digest",
+  "herkunft": "2026-11-28/gf/6",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/koordination/components/GfCockpit.jsx:494",
+  "weitereTore": [],
+  "lesePorte": "verwaltungRepository.uebersicht",
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "gfcockpit",
+    "anker": "chefin-digest"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-annehmen"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "bestaetigungen",
+    "anker": "verwaltung-bestaetigungen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : section digest l.494 alimentée par useGfZahlen (l.117-208) qui assemble les hooks Verwaltung, Fuhrpark, Material, Leitstand et Unbestätigt ; aucun bouton d'écriture, « Öffnen » navigue seulement."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-kacheln",
+  "herkunft": "2026-11-28/gf/6",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/koordination/components/GfCockpit.jsx:577",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "gfcockpit",
+    "anker": "chefin-kacheln"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-lage-bestandslage"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-monat-ouvrir"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : tuiles .kf-item.klickbar de la section l.577 ; le clic ou Entrée ouvre l'écran métier de l'Abteilung, aucune écriture."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-mitarbeiter-dashboard",
+  "herkunft": "2026-11-28/gf/6",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/koordination/components/GfCockpit.jsx:634",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "gfcockpit",
+    "anker": "chefin-mitarbeiter-dashboard"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "stamm",
+    "anker": "verwaltung-stamm-nouveau-mitarbeiter"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : tableau gf.ma-dashboard l.634 (Netto-Stunden et Note), la ligne ouvre Stammdaten ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-zuweisen",
+  "herkunft": "2026-11-28/gf/6",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1743",
+  "aufruf": "src/modules/koordination/components/GfCockpit.jsx:341",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "todosall",
+    "anker": "teamleiter-aufgabe-statut"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "formulaire gf.aufgabe l.353 « Zuweisen » (l.380) → save l.339 → ko.todoSpeichern l.341 ; la cloche part à l'Abteilung."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-postfach",
+  "herkunft": "2026-11-28/teamleiter/0",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:5865",
+  "weitereTore": [],
+  "lesePorte": "klaerungRepository.liste",
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "postfach",
+    "anker": "teamleiter-postfach"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-sakra-kanal"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : BaustellenPostfach monté en vue postfach (App.jsx:5865), il agrège LN, Kraftstoff, Klärungen (BaustellenPostfach.jsx:595) sans écrire pour ce profil."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-berichte-lesen",
+  "herkunft": "2026-11-28/teamleiter/1",
+  "art": "schreiben",
+  "tor": "koordinationRepository.berichtAlsGelesen",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1768",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:227",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "koord",
+    "anker": "teamleiter-berichte-lesen"
+   },
+   {
+    "profil": "gf",
+    "schirm": "berichte",
+    "anker": "chefin-bericht-lesen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "TeamleiterBereich.lesen l.225 : ouvrir un rapport appelle ko.berichtAlsGelesen (accusé idempotent) l.227 ; seule écriture du geste de lecture."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-berichte-archiv",
+  "herkunft": "2026-11-28/teamleiter/1",
+  "art": "schreiben",
+  "tor": "koordinationRepository.berichtArchivieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1759",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:239",
+  "weitereTore": [
+   "koordinationRepository.berichtWiederherstellen"
+  ],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "berichte",
+    "anker": "chefin-bericht-archivieren"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "koord",
+    "anker": "teamleiter-berichte-lesen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "« 🗂 Archivieren » → ko.berichtArchivieren l.239 ; « wiederherstellen » (avec motif) appelle ko.berichtWiederherstellen l.253, deux boutons distincts."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-schreibrechte",
+  "herkunft": "2026-11-28/teamleiter/2",
+  "art": "schreiben",
+  "tor": "App.setStammdaten",
+  "torImSweep": false,
+  "torOrt": "src/legacy/App.jsx:2396",
+  "aufruf": "src/legacy/App.jsx:17971",
+  "weitereTore": [
+   "notificationsRepository.sende"
+  ],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "stamm",
+    "anker": "master-schreibrecht-case"
+   },
+   {
+    "profil": "gf",
+    "schirm": "stamm",
+    "anker": "chefin-schreibrechte"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-abschluss-schliessen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "même section Schreibrechte (App.jsx:18745, darfRegelnAendern inclut teamleiter) : rechteSetzen l.17964 → setStammdaten l.17971 sans porte, puis cloches via notificationsRepository.sende."
+ },
+ {
+  "deckt": "funktion:U|machbarkeit|mb-r1",
+  "herkunft": "2026-11-28/projektmanager/1",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/projekte/components/MachbarkeitPanel.jsx:169",
+  "weitereTore": [],
+  "lesePorte": "unterkunftEntscheidungRepository.liste",
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "machbarkeit",
+    "anker": "mb-r1"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-projekt-bearbeiten"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : bouton machbarkeit.pruefen l.169 → pruefen calcule le tableau sans rien écrire ; les sources (Unterkunft l.190) se lisent seulement."
+ },
+ {
+  "deckt": "funktion:U|machbarkeit|mb-r2",
+  "herkunft": "2026-11-28/projektmanager/1",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/projekte/components/MachbarkeitPanel.jsx:169",
+  "weitereTore": [],
+  "lesePorte": "unterkunftEntscheidungRepository.liste",
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "machbarkeit",
+    "anker": "mb-r2"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-projekt-bearbeiten"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : pruefen l.169 avant que les sources (qE l.190, qP l.191) aient répondu ; l'écran dit « Nicht gelesen », aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|machbarkeit|mb-r3",
+  "herkunft": "2026-11-28/projektmanager/1",
+  "art": "schreiben",
+  "tor": "projekteRepository.varianteSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/projekte/repository.js:315",
+  "aufruf": "src/modules/projekte/components/MachbarkeitPanel.jsx:222",
+  "weitereTore": [
+   "projekteRepository.varianteAnnehmen"
+  ],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "machbarkeit",
+    "anker": "mb-r3"
+   },
+   {
+    "profil": "gf",
+    "schirm": "projekte",
+    "anker": "chefin-nachtrag"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "verlauf",
+    "anker": "teamleiter-verlauf-lire"
+   }
+  ],
+  "sicher": true,
+  "notiz": "« Variante speichern » l.275 → speichern l.222 → projekteRepository.varianteSpeichern ; l'acceptation « Unter Bedingungen annehmen » est un second geste (varianteAnnehmen l.393) de la GF, le plan ne bouge pas."
+ },
+ {
+  "deckt": "funktion:U|assistent-heute|heute-r1",
+  "herkunft": "2026-11-29/master/3",
+  "art": "schreiben",
+  "tor": "dauerauftraege.dauerauftragMerken",
+  "torImSweep": false,
+  "torOrt": "src/lib/assistent/dauerauftraege.js:163",
+  "aufruf": "src/modules/assistent/components/AssistentFrage.jsx:456",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "assistent-heute",
+    "anker": "heute-r1"
+   },
+   {
+    "profil": "master",
+    "schirm": "assistent-befehl",
+    "anker": "befehl-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "HeuteReiter « Anlegen » l.135 → dauerNeu l.453 → dauerauftragMerken dans le magasin local smart (pas de repository) ; l'ordre dû se prépare via onVorbereiten, rien d'autre n'est écrit avant le oui."
+ },
+ {
+  "deckt": "funktion:U|lage|lage-r1",
+  "herkunft": "2026-11-29/master/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:5627",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "lage",
+    "anker": "lage-r1"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-semaine-naviguer"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : LageSchirm (App.jsx:5627) construit la Lage depuis la file ; une source qui n'a pas répondu va dans kompass-stumm, aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|lage|lage-r2",
+  "herkunft": "2026-11-29/master/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:5627",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "lage",
+    "anker": "lage-r2"
+   },
+   {
+    "profil": "gf",
+    "schirm": "gfcockpit",
+    "anker": "chefin-digest"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : les sept dimensions de la Lage (lageFuer, App.jsx:5627) avec leur compte ou leur manque ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|lage|lage-r3",
+  "herkunft": "2026-11-29/master/4",
+  "art": "schreiben",
+  "tor": "aufschub.spaeter",
+  "torImSweep": false,
+  "torOrt": "src/lib/smart/aufschub.js:88",
+  "aufruf": "src/legacy/App.jsx:5635",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "lage",
+    "anker": "lage-r3"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-semaine-naviguer"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton josan-spaeter (JosanBand.jsx:78) → onSpaeter App.jsx:5635 → spaeter(smartSpeicher(), {aufgabe, wer}) : écrit josan:smart:aufschuebe en local, sans porte de repository."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-aufgabe-pruefen",
+  "herkunft": "2026-11-29/gf/0",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoStatus",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1744",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:667",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "todosall",
+    "anker": "teamleiter-aufgabe-pruefung"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "AufgabeZeile.setStatus l.664 : geprueft ou unzureichend (après aufgabeUnzureichendFrage) → ko.todoStatus l.667 ; la GF utilise le composant du Teamleiter."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-bestaetigung-stellvertretend",
+  "herkunft": "2026-11-29/gf/1",
+  "art": "schreiben",
+  "tor": "rueckRepository.erfassen",
+  "torImSweep": true,
+  "torOrt": "src/modules/bestaetigung/repository.js:487",
+  "aufruf": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:269",
+  "weitereTore": [
+   "rueckRepository.validieren"
+  ],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "unbest",
+    "anker": "einsatzleiter-unbest-valider"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "plan",
+    "anker": "mitarbeiter-schicht-bestaetigen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "UnbestaetigtBoard.erfasse l.263 → commande rueckmeldungErfassen → rueckRepository.erfassen (file de validation, rien appliqué) ; la validation suivante (rueckmeldungValidieren) appelle validieren puis bestaetigungRepository.antwort."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-kosten-zuordnung · H2|gf|chefin-kosten-zuordnung",
+  "herkunft": "2026-11-29/gf/2",
+  "art": "schreiben",
+  "tor": "statistikRepository.zuordnungSetzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/statistik/repository.js:794",
+  "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:404",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "gf",
+    "schirm": "rentab",
+    "anker": "chefin-rentab-defizit"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ZuordnungItem → commande kostenZuordnen (befehle.metier.js:306) → statistikRepository.zuordnungSetzen, appelée à StatistikBereich.jsx:404 ; les gestes de masse passent par zuordnungenEntscheiden l.513."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-lohn-export",
+  "herkunft": "2026-11-29/gf/3",
+  "art": "schreiben",
+  "tor": "lohnExportRepository.hinterlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/dateien/lohnexport.js:344",
+  "aufruf": "src/modules/lohn/components/LohnBereich.jsx:243",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "lohnmonat",
+    "anker": "chefin-lohn-export"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-export-datev"
+   }
+  ],
+  "sicher": true,
+  "notiz": "boutons d'export CSV, DATEV, PDF, Excel (LohnBereich.jsx l.722, 770, 853, 880) → exportSpur l.238 → lohnExportAblegen → lohnExportRepository.hinterlegen ; le fichier part en local, le dépôt est la trace écrite."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-ma-ansicht",
+  "herkunft": "2026-11-29/gf/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:5328",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "gfcockpit",
+    "anker": "chefin-ma-ansicht"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "plan",
+    "anker": "mitarbeiter-schicht-bestaetigen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : MaViewSwitch (App.jsx:5328) → onViewAsMa → setViewAsMa(name), simple état local qui monte l'écran Mitarbeiter en lecture ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-nachtrag",
+  "herkunft": "2026-11-29/gf/5",
+  "art": "schreiben",
+  "tor": "projekteRepository.nachtragStatus",
+  "torImSweep": true,
+  "torOrt": "src/modules/projekte/repository.js:485",
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:404",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-nachtrag-decision"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "genehmigt ou abgelehnt (frage « Bist du sicher? » l.385) → statusSetzen l.352 → nachtragEinreichen l.404 → projekteRepository.nachtragStatus ; seule la GF a ce droit, le motif est exigé pour un refus."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-ueberwachung",
+  "herkunft": "2026-11-29/gf/6",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1377",
+  "weitereTore": [],
+  "lesePorte": "koordinationRepository.uebersicht",
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "ueberwachung",
+    "anker": "chefin-ueberwachung"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-ueberwachung-zugewiesen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : UeberwachungTab l.1375 (ueberwachung(ko.todos)) et radar eskalationen de logic.js:1714 ; chaque ligne mène à un écran où la GF agit, aucune écriture."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-ziel-pruefen",
+  "herkunft": "2026-11-29/gf/7",
+  "art": "schreiben",
+  "tor": "koordinationRepository.zielStatus",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1755",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1261",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "ziele",
+    "anker": "teamleiter-ziel-pruefung"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-ueberwachung-abteilungen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "vue ziele (ZieleTab de TeamleiterBereich) : erreicht ou verfehlt → setStatus l.1255 → ko.zielStatus l.1261 ; même composant que le Teamleiter."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-aufgabe-zuweisen",
+  "herkunft": "2026-11-29/teamleiter/1",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1743",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:939",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   },
+   {
+    "profil": "gf",
+    "schirm": "ueberwachung",
+    "anker": "chefin-ueberwachung"
+   }
+  ],
+  "sicher": true,
+  "notiz": "« ＋ Aufgabe zuweisen » → AufgabeFormular.save l.937 → ko.todoSpeichern avec clientRequestId (l.939) ; la cloche part à l'Abteilung."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-aufgabe-statut",
+  "herkunft": "2026-11-29/teamleiter/1",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoStatus",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1744",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:667",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-ueberwachung-zugewiesen"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ligne de tâche : boutons de statut (dont blockieren) → AufgabeZeile.setStatus l.664 → ko.todoStatus l.667."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-aufgabe-pruefung",
+  "herkunft": "2026-11-29/teamleiter/1",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoStatus",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1744",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:667",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   },
+   {
+    "profil": "gf",
+    "schirm": "todosall",
+    "anker": "chefin-aufgabe-pruefen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "« Abschließen » (geprueft) ou « Unzureichend » (zurueckgeben avec texte) → AufgabeZeile.setStatus l.664 → ko.todoStatus l.667 avec rolle."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-aufgabe-pruefung-aufheben",
+  "herkunft": "2026-11-29/teamleiter/1",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoPruefungAufheben",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1749",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:645",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   },
+   {
+    "profil": "gf",
+    "schirm": "todosall",
+    "anker": "chefin-pruefung-aufheben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "AufgabeZeile.pruefungAufheben l.636 : frage de danger puis ko.todoPruefungAufheben({id, wer, grund}) l.645."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-aufgabe-loeschen",
+  "herkunft": "2026-11-29/teamleiter/1",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1751",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:852",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   },
+   {
+    "profil": "gf",
+    "schirm": "ueberwachung",
+    "anker": "chefin-ueberwachung"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton 🗑 : aufgabeLoeschenMitFrage(t, grund => ko.todoLoeschen(t.id, grund)) l.852."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-aufgabe-kommentare",
+  "herkunft": "2026-11-29/teamleiter/1",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoNachricht",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1750",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:867",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "todosall",
+    "anker": "teamleiter-aufgabe-kommentare"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton 💬 Kommentare : ko.todoNachricht({id, von, text}) l.867 ; le fil de la tâche est relu par le porteur."
+ },
+ {
+  "deckt": "funktion:U|bericht-leser|bl-r1",
+  "herkunft": "2026-11-29/teamleiter/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/koordination/components/BerichtLeser.jsx:328",
+  "weitereTore": [],
+  "lesePorte": "koordinationRepository.uebersicht",
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "bericht-leser",
+    "anker": "bl-r1"
+   },
+   {
+    "profil": "gf",
+    "schirm": "berichte",
+    "anker": "chefin-bericht-lesen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : bouton bericht-leser-schliessen (BerichtLeser.jsx:328) → onSchliessen rend la page à la liste avec ses filtres ; navigation seule."
+ },
+ {
+  "deckt": "funktion:U|bericht-leser|bl-r2",
+  "herkunft": "2026-11-29/teamleiter/2",
+  "art": "schreiben",
+  "tor": "koordinationRepository.berichtAnlageNachreichen",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1769",
+  "aufruf": "src/modules/koordination/components/BerichtLeser.jsx:251",
+  "weitereTore": [
+   "koordinationRepository.berichtAnlageEntfernen"
+  ],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "bericht-leser",
+    "anker": "bl-r2"
+   },
+   {
+    "profil": "gf",
+    "schirm": "berichte",
+    "anker": "chefin-bericht-lesen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "envoi bericht-leser-anlage-senden (BerichtLeser.jsx:251) → onAnlageNachreichen → ko.berichtAnlageNachreichen (TeamleiterBereich.jsx:270) ; le retrait est le second bouton, berichtAnlageEntfernen l.273."
+ },
+ {
+  "deckt": "funktion:U|bericht-leser|bl-r3",
+  "herkunft": "2026-11-29/teamleiter/2",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1743",
+  "aufruf": "src/modules/koordination/components/BerichtLeser.jsx:280",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "bericht-leser",
+    "anker": "bl-r3"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bericht-leser-aufgabe-neu (l.479) → onAufgabeNeu l.280 → ko.todoSpeichern (TeamleiterBereich.jsx:275) ; le verweis (l.290) passe par la même porte."
+ },
+ {
+  "deckt": "funktion:U|bericht-leser|bl-r4",
+  "herkunft": "2026-11-29/teamleiter/2",
+  "art": "schreiben",
+  "tor": "koordinationRepository.berichtAlsGelesen",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1768",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:227",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "bericht-leser",
+    "anker": "bl-r4"
+   },
+   {
+    "profil": "gf",
+    "schirm": "berichte",
+    "anker": "chefin-bericht-lesen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ouverture du rapport : lesen l.225 appelle ko.berichtAlsGelesen l.227 ; la pastille bericht-leser-gelesen (BerichtLeser.jsx:317) ne fait que montrer l'accusé."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-koord-cockpit",
+  "herkunft": "2026-11-29/teamleiter/3",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:364",
+  "weitereTore": [],
+  "lesePorte": "koordinationRepository.uebersicht",
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "koord",
+    "anker": "teamleiter-koord-cockpit"
+   },
+   {
+    "profil": "gf",
+    "schirm": "gfcockpit",
+    "anker": "chefin-digest"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : KoordCockpit l.364 (quatre chiffres Ziele/Aufgaben via useKennzahlen) ; tuiles et escalades ne font que naviguer."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-aufgabe-organisation",
+  "herkunft": "2026-11-29/teamleiter/4",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoOrganisationAkzeptieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1746",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1445",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-ueberwachung-zugewiesen"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "UeberwachungTab : bouton « akzeptieren » → ko.todoOrganisationAkzeptieren({id}) l.1445 ; la deadline devient opposable."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-aufgabe-organisation-zurueck",
+  "herkunft": "2026-11-29/teamleiter/4",
+  "art": "schreiben",
+  "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+  "torImSweep": true,
+  "torOrt": "src/modules/koordination/repository.js:1748",
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1452",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-ueberwachung-zugewiesen"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "todos",
+    "anker": "einsatzleiter-todos-meine-aufgaben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "OrganisationRuecknahme : « ↺ Organisation » + Begründung → ko.todoOrganisationZurueckziehen({id, wer, grund}) l.1452."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-ueberwachung-abteilungen",
+  "herkunft": "2026-11-29/teamleiter/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1485",
+  "weitereTore": [],
+  "lesePorte": "koordinationRepository.uebersicht",
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-ueberwachung-abteilungen"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "todosall",
+    "anker": "teamleiter-aufgabe-statut"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : section D4_ANKER.abteilungen l.1485, tableau par Abteilung dont le clic ouvre « Alle Aufgaben » filtrée ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-ueberwachung-zugewiesen",
+  "herkunft": "2026-11-29/teamleiter/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1377",
+  "weitereTore": [],
+  "lesePorte": "koordinationRepository.uebersicht",
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "ueberwachung",
+    "anker": "teamleiter-ueberwachung-zugewiesen"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "koord",
+    "anker": "teamleiter-eskalation-aufgabe-fallige"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : UeberwachungTab l.1375, liste ueberwachung(ko.todos) des tâches zugewiesen avec leur organisationStatus ; les boutons d'écriture sont les fonctions voisines."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-pdf-export",
+  "herkunft": "2026-11-29/projektmanager/0",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:410",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-pdf-export"
+   },
+   {
+    "profil": "gf",
+    "schirm": "projekte",
+    "anker": "chefin-nachtrag"
+   }
+  ],
+  "sicher": true,
+  "notiz": "export local : pdf(n) l.410 et projektPdf l.417 génèrent le PDF par erzeugePremiumPdf, aucune porte de repository."
+ },
+ {
+  "deckt": "funktion:U|bilanz|bilanz-r1",
+  "herkunft": "2026-11-30/master/2",
+  "art": "schreiben",
+  "tor": "bilanzRepository.wochenbildVormerken",
+  "torImSweep": true,
+  "torOrt": "src/modules/smart/bilanzRepository.js:50",
+  "aufruf": "src/modules/smart/hooks.js:52",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "bilanz",
+    "anker": "bilanz-r1"
+   },
+   {
+    "profil": "gf",
+    "schirm": "bilanz",
+    "anker": "bilanz-listen-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ouverture de la Lage : le hook smart (hooks.js:45-52) lit bilanzRepository.wochen puis vormerkt la photo de la semaine une seule fois ; BilanzWoche s'affiche sous lage.bilanz-tor (App.jsx:5631)."
+ },
+ {
+  "deckt": "funktion:U|bilanz|bilanz-r2",
+  "herkunft": "2026-11-30/master/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/smart/hooks.js:45",
+  "weitereTore": [],
+  "lesePorte": "bilanzRepository.wochen",
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "bilanz",
+    "anker": "bilanz-r2"
+   },
+   {
+    "profil": "gf",
+    "schirm": "bilanz",
+    "anker": "bilanz-listen-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : bilanzRepository.wochen (hooks.js:45) ; sans photo ni file lue, BilanzWoche dit « nicht gemessen » et n'invente rien."
+ },
+ {
+  "deckt": "funktion:U|bilanz-listen|bilanz-listen-r1",
+  "herkunft": "2026-11-30/master/3",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/smart/hooks.js:45",
+  "weitereTore": [],
+  "lesePorte": "bilanzRepository.wochen",
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "bilanz-listen",
+    "anker": "bilanz-listen-r1"
+   },
+   {
+    "profil": "gf",
+    "schirm": "bilanz",
+    "anker": "bilanz-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : BilanzSchirm (smart/components/BilanzSchirm.jsx) range cinq listes depuis la photo (wochen, hooks.js:45) et le Verlauf ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-vorschuss",
+  "herkunft": "2026-11-30/gf/4",
+  "art": "schreiben",
+  "tor": "sonstigeAntraegeRepository.antragBearbeiten",
+  "torImSweep": true,
+  "torOrt": "src/modules/antraege/repository.js:1601",
+  "aufruf": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:80",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "lohn",
+    "schirm": "lohn",
+    "anker": "lohn-abzuege-vorschuss"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-vorschuss"
+   }
+  ],
+  "sicher": true,
+  "notiz": "AntragKarte (SonstigeAntraegeBereich) : genehmigen ou ablehnen après frage → sa.antragBearbeiten l.80 ; un Vorschuss genehmigt attend ensuite vorschussAbziehen chez le Lohn."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-durchfuehrung",
+  "herkunft": "2026-11-30/gf/5",
+  "art": "schreiben",
+  "tor": "durchfuehrungRepository.setzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/durchfuehrung/repository.js:232",
+  "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-monat-ouvrir"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "fahrgemeinschaft",
+    "anker": "einsatzleiter-fg-fahrer-fehlt"
+   }
+  ],
+  "sicher": true,
+  "notiz": "DurchfuehrungBoard.setze l.210 → commande durchfuehrungAbschliessen → durchfuehrungRepository.setzen ; la correction d'un mois clos exige un motif."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-fuel-annehmen",
+  "herkunft": "2026-11-30/gf/6",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.annehmen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2480",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:140",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-annehmen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   }
+  ],
+  "sicher": true,
+  "notiz": "carte d'Anfrage « ✓ Annehmen » (actif après vérification du justificatif) → annehmen({anfrageId, betragFreigegeben}) LeitstandAnfragen.jsx:140."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-fuel-ablehnen",
+  "herkunft": "2026-11-30/gf/6",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.ablehnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2497",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:169",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-ablehnen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-anfrage"
+   }
+  ],
+  "sicher": true,
+  "notiz": "carte d'Anfrage « ✕ Ablehnen » avec motif → ablehnen({anfrageId, grund}) LeitstandAnfragen.jsx:169."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-lohn-abzuege",
+  "herkunft": "2026-11-30/gf/7",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.lohnabzugBestaetigen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2542",
+  "aufruf": "src/modules/lohn/components/LohnabzuegeTab.jsx:92",
+  "weitereTore": [
+   "sonstigeAntraegeRepository.vorschussAbziehen"
+  ],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "lohn",
+    "schirm": "lohn",
+    "anker": "lohn-abzuege-kraftstoff-decide"
+   },
+   {
+    "profil": "gf",
+    "schirm": "gfcockpit",
+    "anker": "chefin-mitarbeiter-dashboard"
+   }
+  ],
+  "sicher": false,
+  "notiz": "onglet Abzüge de LohnabzuegeTab : bestätigen une retenue carburant (l.92, hook kraftstoff/hooks.js:365) ; le bouton voisin du Vorschuss appelle vorschussAbziehen l.359 ; deux portes selon la ligne, donc incertain."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-monat-schliessen",
+  "herkunft": "2026-11-30/gf/8",
+  "art": "schreiben",
+  "tor": "abschlussRepository.schliessen",
+  "torImSweep": true,
+  "torOrt": "src/modules/abschluss/repository.js:197",
+  "aufruf": "src/modules/abschluss/components/MonatsAbschluss.jsx:190",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-abschluss-schliessen"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "durchfuehrung",
+    "anker": "einsatzleiter-durch-zuruecknehmen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "MonatsAbschluss « endgültig schließen » (frage) → abschlussRepository.schliessen l.190 ; verrouille les corrections datées de ce mois dans les autres modules."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-monat-oeffnen",
+  "herkunft": "2026-11-30/gf/8",
+  "art": "schreiben",
+  "tor": "abschlussRepository.oeffnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/abschluss/repository.js:302",
+  "aufruf": "src/modules/abschluss/components/MonatsAbschluss.jsx:229",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-abschluss-oeffnen"
+   },
+   {
+    "profil": "master",
+    "schirm": "diagnose",
+    "anker": "master-backup-mois-reouvert"
+   }
+  ],
+  "sicher": true,
+  "notiz": "MonatsAbschluss.oeffnen l.213 : frage avec motif puis abschlussRepository.oeffnen l.229 ; la porte pose d'abord le point de restauration."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-rentab-defizit",
+  "herkunft": "2026-11-30/gf/9",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:905",
+  "weitereTore": [],
+  "lesePorte": "statistikRepository.uebersicht",
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "rentab",
+    "anker": "chefin-rentab-defizit"
+   },
+   {
+    "profil": "gf",
+    "schirm": "projekte",
+    "anker": "chefin-nachtrag"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : RentabilitaetTab l.905 et DefizitTab l.1653 (StatistikBereich) calculent erloesCt, kostenCt et marge depuis statistikRepository.uebersicht ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:BE|gf|chefin-einsatzfreigabe-zurueck",
+  "herkunft": "2026-11-30/gf/10",
+  "art": "schreiben",
+  "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
+  "torImSweep": true,
+  "torOrt": "src/modules/verwaltung/repository.js:3097",
+  "aufruf": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:169",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "gf",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "abwesenheiten",
+    "anker": "einsatzleiter-freigabe-zuruecknehmen"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "abwesenheiten",
+    "anker": "einsatzleiter-freigabe-decider"
+   }
+  ],
+  "sicher": true,
+  "notiz": "AbwesenheitenView l.169 : « Einsatz-Freigabe zurücknehmen » → verwaltungRepository.einsatzFreigabeZurueckziehen ; la Freigabe d'origine vient de einsatzFreigabeEntscheiden l.140."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-unbest-board",
+  "herkunft": "2026-11-30/teamleiter/0",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:78",
+  "weitereTore": [],
+  "lesePorte": "bestaetigungRepository.list",
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "unbest",
+    "anker": "teamleiter-unbest-board"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "unbest",
+    "anker": "einsatzleiter-unbest-board-lecture"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : UnbestaetigtBoard lit useUnbestaetigt (l.78, bestaetigungRepository.list dans hooks.js:31) ; sans droit bestaetigung le Teamleiter ne voit que le tableau."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-sakra-kanal",
+  "herkunft": "2026-11-30/teamleiter/1",
+  "art": "schreiben",
+  "tor": "kanalRepository.senden",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/kanalRepository.js:34",
+  "aufruf": "src/modules/ln/hooks.js:1192",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-sakra-kanal"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "chat",
+    "anker": "mitarbeiter-chat-schicht"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onglet Sakra-Kanal (SakraKanal.jsx) : envoi d'un message de groupe → hook ln/hooks.js:1192 kanalRepository.senden ; les épingles (pinnen l.1197) sont un autre bouton."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-ln-anfordern",
+  "herkunft": "2026-11-30/teamleiter/1",
+  "art": "schreiben",
+  "tor": "lnAnfrageRepository.anfordern",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/anfrageRepository.js:57",
+  "aufruf": "src/modules/ln/hooks.js:650",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-ln-anfordern"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "plan",
+    "anker": "mitarbeiter-ln"
+   }
+  ],
+  "sicher": true,
+  "notiz": "carte de Baustellenbox « 📨 LN anfordern » → hook ln/hooks.js:650 lnAnfrageRepository.anfordern ; un refus de la porte est dit en toast, le dépôt du LN referme la demande via erledigen l.733."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-verlauf-lire",
+  "herkunft": "2026-11-30/teamleiter/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/verlauf/components/VerlaufView.jsx:234",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "verlauf",
+    "anker": "teamleiter-verlauf-lire"
+   },
+   {
+    "profil": "qm",
+    "schirm": "verlauf",
+    "anker": "teamleiter-verlauf-lire"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : VerlaufView l.234 (compteurs, filtres, export CSV local) ; seule la Richtigstellung de la fonction voisine écrit."
+ },
+ {
+  "deckt": "funktion:BE|teamleiter|teamleiter-verlauf-richtigstellen",
+  "herkunft": "2026-11-30/teamleiter/2",
+  "art": "schreiben",
+  "tor": "verlaufRepository.richtigstellen",
+  "torImSweep": true,
+  "torOrt": "src/modules/verlauf/repository.js:140",
+  "aufruf": "src/modules/verlauf/components/VerlaufView.jsx:322",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "teamleiter",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "verlauf",
+    "anker": "teamleiter-verlauf-lire"
+   }
+  ],
+  "sicher": true,
+  "notiz": "« Richtigstellen » avec motif obligatoire → verlaufRepository.richtigstellen({original, grund, ...}) VerlaufView.jsx:322 ; la ligne d'origine reste, une ligne nouvelle la corrige."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-postfach-lecture",
+  "herkunft": "2026-11-30/projektmanager/0",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:5865",
+  "weitereTore": [],
+  "lesePorte": "klaerungRepository.liste",
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "postfach",
+    "anker": "pm-postfach-lecture"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-postfach-dokument"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : BaustellenPostfach (App.jsx:5865) sans droit d'écriture pour ce profil ; l'écran lit LN, Rechnung, Klärungen (BaustellenPostfach.jsx:595)."
+ },
+ {
+  "deckt": "funktion:BE|projektmanager|pm-rentabilitaet",
+  "herkunft": "2026-11-30/projektmanager/1",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:905",
+  "weitereTore": [],
+  "lesePorte": "statistikRepository.uebersicht",
+  "akteur": "projektmanager",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "rentab",
+    "anker": "pm-rentabilitaet"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : RentabilitaetTab l.905, écran partagé avec le Statistiker, données de statistikRepository.uebersicht ; aucune écriture pour ce profil."
+ },
+ {
+  "deckt": "funktion:U|nk-register|nk-r1",
+  "herkunft": "2026-12-01/master/0",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/audit/components/NkRegister.jsx:130",
+  "weitereTore": [],
+  "lesePorte": "nichtkonformitaetenRepository.liste",
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "nk-register",
+    "anker": "nk-r1"
+   },
+   {
+    "profil": "qm",
+    "schirm": "qmcockpit",
+    "anker": "qm-ue-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : useQuery NK_QK → REGISTER.liste() l.130, tant que frage.data est undefined l'écran dit « nicht gemessen » (l.137) ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|nk-register|nk-r2",
+  "herkunft": "2026-12-01/master/0",
+  "art": "schreiben",
+  "tor": "nichtkonformitaetenRepository.erfassen",
+  "torImSweep": true,
+  "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
+  "aufruf": "src/modules/audit/components/NkRegister.jsx:239",
+  "weitereTore": [
+   "nichtkonformitaetenRepository.bewerten",
+   "nichtkonformitaetenRepository.sofortmassnahme",
+   "nichtkonformitaetenRepository.ursacheFesthalten",
+   "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+   "nichtkonformitaetenRepository.korrekturMelden",
+   "nichtkonformitaetenRepository.wirksamkeitPruefen",
+   "nichtkonformitaetenRepository.schliessen"
+  ],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "nk-register",
+    "anker": "nk-r2"
+   },
+   {
+    "profil": "qm",
+    "schirm": "qmcockpit",
+    "anker": "qm-ue-r2"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "ma-abweichung",
+    "anker": "ma-abw-r4"
+   }
+  ],
+  "sicher": true,
+  "notiz": "« Abweichung erfassen » → porte('erfassen') l.239, entonnoir unique porte() l.164-168 pour les six étapes R13 (bewerten, Sofortmaßnahme, Ursache, Maßnahme, Korrektur, Wirksamkeit, schließen)."
+ },
+ {
+  "deckt": "funktion:U|nk-register|nk-r3",
+  "herkunft": "2026-12-01/master/0",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/audit/components/NkRegister.jsx:130",
+  "weitereTore": [],
+  "lesePorte": "nichtkonformitaetenRepository.liste",
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "nk-register",
+    "anker": "nk-r3"
+   },
+   {
+    "profil": "qm",
+    "schirm": "qmcockpit",
+    "anker": "qm-ue-r4"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : état des gestes (bewerten actif, schliessen grisé avec le nom du domaine) rendu depuis la matrice des droits dans NkRegister ; aucun appel d'écriture."
+ },
+ {
+  "deckt": "funktion:U|nk-register|nk-r4",
+  "herkunft": "2026-12-01/master/0",
+  "art": "schreiben",
+  "tor": "nichtkonformitaetenRepository.erfassen",
+  "torImSweep": true,
+  "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
+  "aufruf": "src/modules/audit/components/NkRegister.jsx:239",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "nk-register",
+    "anker": "nk-r4"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "ma-abweichung",
+    "anker": "ma-abw-r4"
+   }
+  ],
+  "sicher": true,
+  "notiz": "signaler est ouvert à tous : porte('erfassen') l.239 ; le profil qui ne peut que signaler ne voit ensuite que ses propres dossiers (nkSichtbarFuer), lecture l.130."
+ },
+ {
+  "deckt": "funktion:U|nk-register|nk-r5",
+  "herkunft": "2026-12-01/master/0",
+  "art": "schreiben",
+  "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
+  "torImSweep": true,
+  "torOrt": "src/lib/audit/nichtkonformitaeten.js:673",
+  "aufruf": "src/modules/audit/components/NkRegister.jsx:168",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "master",
+    "schirm": "nk-register",
+    "anker": "nk-r5"
+   },
+   {
+    "profil": "qm",
+    "schirm": "qmcockpit",
+    "anker": "qm-ue-r2"
+   }
+  ],
+  "sicher": true,
+  "notiz": "nk.geste.wirksamkeit avec « Nein, nicht wirksam » → porte('wirksamkeitPruefen') l.168 ; la clôture suivante est refusée par la porte schliessen et nk.refus le dit."
+ },
+ {
+  "deckt": "funktion:U|qm-uebersicht|qm-ue-r1",
+  "herkunft": "2026-12-01/qm/1",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/audit/components/QmUebersicht.jsx:62",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "qm",
+  "lesen": [
+   {
+    "profil": "qm",
+    "schirm": "qm-uebersicht",
+    "anker": "qm-ue-r1"
+   },
+   {
+    "profil": "qm",
+    "schirm": "qmcockpit",
+    "anker": "qm-ue-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : QmUebersicht l.62 rend les six espaces depuis la file (welt) ; une source non lue est dite « nicht gemessen », aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|qm-uebersicht|qm-ue-r2",
+  "herkunft": "2026-12-01/qm/1",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/audit/components/QmUebersicht.jsx:62",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "qm",
+  "lesen": [
+   {
+    "profil": "qm",
+    "schirm": "qm-uebersicht",
+    "anker": "qm-ue-r2"
+   },
+   {
+    "profil": "master",
+    "schirm": "abweichungen",
+    "anker": "nk-r2"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : les six espaces du §8 dans l'ordre du concept avec leurs Aufgaben (QmUebersicht.jsx:62-190) ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|qm-uebersicht|qm-ue-r3",
+  "herkunft": "2026-12-01/qm/1",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/audit/components/QmUebersicht.jsx:62",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "qm",
+  "lesen": [
+   {
+    "profil": "qm",
+    "schirm": "qm-uebersicht",
+    "anker": "qm-ue-r3"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : zéro et inconnu se disent avec deux phrases différentes dans QmUebersicht ; rien n'est écrit."
+ },
+ {
+  "deckt": "funktion:U|qm-uebersicht|qm-ue-r4",
+  "herkunft": "2026-12-01/qm/1",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/audit/components/QmUebersicht.jsx:224",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "qm",
+  "lesen": [
+   {
+    "profil": "qm",
+    "schirm": "qm-uebersicht",
+    "anker": "qm-ue-r4"
+   },
+   {
+    "profil": "gf",
+    "schirm": "qmcockpit",
+    "anker": "qm-ue-r4"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : un espace hors de portée du profil est nommé (bloc ausserhalb l.224) pour QM, GF et Administrator ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|qm-uebersicht|qm-ue-r5",
+  "herkunft": "2026-12-01/qm/1",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/audit/components/QmUebersicht.jsx:151",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "qm",
+  "lesen": [
+   {
+    "profil": "qm",
+    "schirm": "qm-uebersicht",
+    "anker": "qm-ue-r5"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : faits hors des six espaces (ohnePhase l.151, ausserhalb l.224) rendus par Fakt ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|qm-uebersicht|qm-ue-r6",
+  "herkunft": "2026-12-01/qm/1",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/audit/components/QmUebersicht.jsx:55",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "qm",
+  "lesen": [
+   {
+    "profil": "qm",
+    "schirm": "qm-uebersicht",
+    "anker": "qm-ue-r6"
+   },
+   {
+    "profil": "master",
+    "schirm": "abweichungen",
+    "anker": "nk-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lecture : qm.fakt.oeffnen (QmUebersicht.jsx:55) appelle onGehZu(e.ziel, e), navigation vers l'écran où le fait se traite ; aucune écriture."
+ }
+]

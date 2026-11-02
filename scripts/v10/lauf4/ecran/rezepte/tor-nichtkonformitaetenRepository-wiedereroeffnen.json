@@ -1,0 +1,13 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-wiedereroeffnen",
+  "schirm": "abweichungen",
+  "braucht": ["id", "grund"],
+  "toren": ["nichtkonformitaetenRepository.wiedereroeffnen"],
+  "schritte": [
+    { "klick": "[data-anker=\"nk.filter.geschlossen\"]", "nav": true },
+    { "klick": "[data-anker=\"nk.dossier\"][data-nk=\"${eingabe.id}\"] [data-anker=\"nk.geste.wiedereroeffnen\"]", "nav": true },
+    { "fuelle": "[data-anker=\"nk.panel.oeffnungsgrund\"] textarea", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"nk.panel.senden\"]" }
+  ],
+  "anmerkung": "NkRegister.jsx:198-213 : nav de filtres data-anker=nk.filter.<code> → filtre « geschlossen » affiche les dossiers clos, chacun li data-anker=nk.dossier/data-nk={n.id} (:280-281) avec bouton nk.geste.wiedereroeffnen (:437-440, seul affiché quand geschlossen) → GestenPanel geste=\"wiedereroeffnen\" (:712-723) : textarea nk.panel.oeffnungsgrund, kannSenden exige un grund non vide → onSenden={() => onPorte(\"wiedereroeffnen\", {id, grund: eins})} (:717). Catalogue vérifié sans doublon."
+}

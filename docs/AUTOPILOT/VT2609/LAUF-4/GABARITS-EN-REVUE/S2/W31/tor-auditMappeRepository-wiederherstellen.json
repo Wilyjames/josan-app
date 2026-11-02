@@ -1,0 +1,11 @@
+{
+  "familie": "tor-auditMappeRepository-wiederherstellen",
+  "schirm": "auditmappe",
+  "braucht": ["id"],
+  "toren": ["auditMappeRepository.wiederherstellen"],
+  "schritte": [
+    { "waehle": "auditmappe.wahl", "wert": "$eingabe.id" },
+    { "klick": "auditmappe.wiederherstellen" }
+  ],
+  "anmerkung": "src/modules/audit/components/AuditMappe.jsx:290-293 (JosanWahl auditmappe.wahl, wert=$eingabe.id sur un VRAI id, pas une valeur de remplacement) → bouton data-anker=\"auditmappe.wiederherstellen\" (:319-322, rendu seulement si mappe.zurueckgezogen — la Mappe doit déjà être retirée, état du monde mesuré) → MAGASIN.wiederherstellen({id:mappe.id, basis:mappe.version}) (:320). basis vient de la Mappe sélectionnée."
+}

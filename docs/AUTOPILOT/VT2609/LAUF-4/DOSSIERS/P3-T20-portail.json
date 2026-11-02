@@ -1,0 +1,266 @@
+{
+ "porte_3": {
+  "hash_joue": "40737d8e7",
+  "profil": "p-vt2609-m01 (harnais ?dev=ma)",
+  "route": "harnais ?dev=ma&mid=dorian-hellmann — PAS une vraie session de salarie ; l ecart est ECRIT, non comble",
+  "paquet_servi": {
+   "serveur_lance_comment": "Vite par URL dans mon arbre : node node_modules/vite/bin/vite.js --port 5199 --strictPort ; jamais preview_start par nom",
+   "hash_joue": "40737d8e7",
+   "marqueurs_releves_avant_la_mesure": {
+    "vus": [
+     "josan:wochenplan:dichte",
+     "josan:tutorial:integriert",
+     "josan:navigation",
+     "josan:smart:aufschuebe"
+    ],
+    "sur": 7,
+    "manquants": [
+     "josan:assistent:dauerauftraege",
+     "josan:notify-abgewiesen",
+     "josan:plan-satz"
+    ],
+    "utilisables": true
+   },
+   "identite_ok": null,
+   "entree_servie": "main.jsx",
+   "zero_fiable": true,
+   "serveur": "vite-dev",
+   "barre_qui_s_applique": "① source ou Vite non minifie : les quatre marqueurs de NOMS avec leur compte (kastenFortsetzen, WOCHENPLAN_DICHTE_KEY, uebersetzungenLaden, zeilenOrdnen)"
+  }
+ },
+ "schirme": [
+  {
+   "id": "kraftstoff-meine-woche",
+   "ouverture": {
+    "hote": "ma",
+    "route": "harnais ?dev=ma&mid=dorian-hellmann — PAS une vraie session de salarie ; l ecart est ECRIT, non comble",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "kraftstoff.meine-anfragen",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ]
+     }
+    ],
+    "etat_avant": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "kraftstoff.meine-woche": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "kraftstoff.meine-woche": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable sur le portail"
+   }
+  },
+  {
+   "id": "kraftstoff-anfrage-motiv",
+   "ouverture": {
+    "hote": "ma",
+    "route": "harnais ?dev=ma&mid=dorian-hellmann — PAS une vraie session de salarie ; l ecart est ECRIT, non comble",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "kraftstoff.neue-anfrage",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ]
+     }
+    ],
+    "etat_avant": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "kraftstoff.schicht-heute": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "kraftstoff.schicht-heute": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable sur le portail"
+   }
+  },
+  {
+   "id": "sakra-mappe",
+   "ouverture": {
+    "hote": "ma",
+    "route": "harnais ?dev=ma&mid=dorian-hellmann — PAS une vraie session de salarie ; l ecart est ECRIT, non comble",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": []
+     }
+    ],
+    "etat_avant": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "sakra-mappe": 1,
+     "sakra-mappe-kopf": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "sakra-mappe": 1,
+     "sakra-mappe-kopf": 1
+    },
+    "nouvelles": []
+   }
+  },
+  {
+   "id": "ln-unterwegs",
+   "ouverture": {
+    "hote": "ma",
+    "route": "harnais ?dev=ma&mid=dorian-hellmann — PAS une vraie session de salarie ; l ecart est ECRIT, non comble",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": []
+     }
+    ],
+    "etat_avant": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "ln-unterwegs": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "ln-unterwegs": 1
+    },
+    "nouvelles": []
+   }
+  },
+  {
+   "id": "ma-dokument",
+   "ouverture": {
+    "hote": "ma",
+    "route": "harnais ?dev=ma&mid=dorian-hellmann — PAS une vraie session de salarie ; l ecart est ECRIT, non comble",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "ma-dokument-tor",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ]
+     }
+    ],
+    "etat_avant": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "ma-dokument": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "ma-dokument": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable sur le portail"
+   }
+  },
+  {
+   "id": "ma-abweichung",
+   "ouverture": {
+    "hote": "heute",
+    "route": "harnais ?dev=ma&mid=dorian-hellmann — PAS une vraie session de salarie ; l ecart est ECRIT, non comble",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": []
+     }
+    ],
+    "etat_avant": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "ma.abweichung": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/ma/heute?dev=ma&mid=dorian-hellmann",
+     "voiles": 0,
+     "ancres": 117,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "ma.abweichung": 1
+    },
+    "nouvelles": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+PORTE V10 — DEPLOY — 2026-08-28T03:25:13.950Z
+  P1 eslint (code livré) ... vert (149s)
+  P2 vitest (suite complète) ... vert (160s)
+  P3 build ... vert (9s)
+  P4 l'Œil (matrice vs référentiel) ... vert (22s)
+  P5 SCHIRM (ticket local) ... vert (38s)
+     ↳ 4 sonde(s) jouee(s), 20 SAUTEE(S) — cette marche ne mesure PAS :
+        · chrome-handy-daumen — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-absenzen-kategorien — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-ausfallschicht — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-bord-mois-un-jour — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-bord-mois-vide-taux-null — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-bord-taux-virgule — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-buerolohn-doppelzugehoerigkeit — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-ecran-oeil — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-etalon-sechs-flaechen — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-export-bleibt-deutsch — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-funktionen-katalog — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-funktionszusatz-je-mann — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-grundlohn-berechnung — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-klaerung — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-monatsabschluss-datev — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-panne — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-repetition — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-verlauf-temoin — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-vertragsart-steuerklasse — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+        · lohn-zuschlaege-kumul — sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)
+  P6a deploy-guard ... vert (1s)
+  P6b wrangler deploy ... vert (46s)
+  P7 SCHIRM (production, ecrans authentifies compris — voir le detail) ... vert (506s)
+     ↳ 24 sonde(s) jouee(s), aucune sautee.
+
+PORTE: VERTE
+Rapport: docs/AUTOPILOT/V10/PORTE-LETZTER-LAUF.json
+(node:2124) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+EXIT=0
+archives copiees a 03:40:44Z

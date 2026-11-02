@@ -1,0 +1,135 @@
+{
+ "tor": "dokumentationRepository.senden",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1185)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "abteilungId": 5,
+  "spanne": 5,
+  "an": 5,
+  "datei": 5,
+  "akteur": 5,
+  "drole": 5,
+  "clientRequestId": 5
+ },
+ "schirmHints": [
+  "kraftstoff: dokumentation",
+  "master: verlauf",
+  "gf: glocke",
+  "unterkunft: dokumentation",
+  "einsatzleiter: dokumentation"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle",
+  "akteur": {
+   "profil": "kraftstoff",
+   "konto": "p-rolle-kraftstoff"
+  },
+  "eingabe": {
+   "abteilungId": "kraftstoff",
+   "spanne": {
+    "art": "monat",
+    "schluessel": "2026-11",
+    "label": "November 2026",
+    "von": "2026-11-01",
+    "bis": "2026-11-30"
+   },
+   "an": "chefin",
+   "datei": {
+    "name": "Josan_Dokumentation_Kraftstoff_Monat_2026-11.pdf",
+    "type": "application/pdf",
+    "data": "data:application/pdf;base64,JVBERi0x..."
+   },
+   "akteur": "Hakan Öz",
+   "drole": "kraftstoff",
+   "clientRequestId": "doku-send-2026-11-kraftstoff-01"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Hakan Öz : l'envoi d'une pièce déjà produite à un destinataire (Geschäftsführung, Teamleiter ou Administrator), avec son dépôt de fichier, sa cloche et sa trace (dokumentationRepository.senden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle",
+   "profil": "kraftstoff",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "an",
+    "datei",
+    "akteur",
+    "drole",
+    "clientRequestId"
+   ]
+  },
+  {
+   "id": "2026-12-06|unterkunft|falscher-akteur|dokumentationRepository.senden#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "an",
+    "datei",
+    "akteur",
+    "drole",
+    "clientRequestId"
+   ]
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.senden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "an",
+    "datei",
+    "akteur",
+    "drole",
+    "clientRequestId"
+   ]
+  },
+  {
+   "id": "2026-12-06|kraftstoff|ohne-m2|dokumentationRepository.senden#kontrolle",
+   "profil": "kraftstoff",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "an",
+    "datei",
+    "akteur",
+    "drole",
+    "clientRequestId"
+   ]
+  },
+  {
+   "id": "2026-12-06|kraftstoff|ohne-r2|dokumentationRepository.senden#kontrolle",
+   "profil": "kraftstoff",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "an",
+    "datei",
+    "akteur",
+    "drole",
+    "clientRequestId"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

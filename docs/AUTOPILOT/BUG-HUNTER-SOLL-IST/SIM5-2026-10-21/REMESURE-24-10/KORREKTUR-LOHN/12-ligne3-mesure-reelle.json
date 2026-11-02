@@ -1,0 +1,39 @@
+{
+ "schema": "sim5-korrektur-lohn-ligne3-reelle-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T07:51:33.454Z",
+ "build_servi": "index-C6paDQ0l.js",
+ "decision_source_primaire": "origin/d2-decision-ligne3 @ 1ae75edb8 — DECISIONS/LIGNE-3-SCHICHT-CONFIRMEE-NON-REALISEE.md (verbatim de Wilfrid, 25.10 ~08h05 UTC)",
+ "ce_que_je_ne_mesure_pas_et_pourquoi": "la section « Conséquences » de ce document demande de mesurer « statusWirkung paie PLEIN une Schicht confirmée non réalisée ». Cette phrase n'est pas de Wilfrid et elle est bâtie sur une affirmation de MON RENDU que j'ai RÉTRACTÉE : la règle existe, en amont, dans la Durchführung (woche.js:835-847 + NICHT_DURCHGEFUEHRT, woche.js:59, Wortlaut 24.07). Mesurer cela serait mesurer un fantôme.",
+ "ecart_reformule": "une Schicht confirmée, passée, SANS constat (durchfuehrungStatus rend « offen », woche.js:53) et SANS statut est payée PLEIN, Zuschläge compris — alors que la décision dit « se résout TOUJOURS en l'un des trois ». La règle n'est pas absente : la RÉSOLUTION n'est pas forcée. Famille déjà connue de la maison : woche.js:837-845 raconte un garde-fou du Prüfassistent dormant depuis sa naissance, qui laissait « un mois plein d'heures jamais constatées se clôturer sans un mot ».",
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "pruefassistent_octobre": {
+  "present": true,
+  "titre": "PRÜFASSISTENT · 2026-10",
+  "nb_lignes": 0,
+  "motifs_sans_nom": {},
+  "parle_de_constat": false,
+  "phrases_de_regle": [
+   "Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist."
+  ]
+ },
+ "lohn_monat_octobre_deplie": {
+  "nb_lignes_de_detail": 0,
+  "lignes_sans_libelle_de_wirkung": 0,
+  "par_libelle": {}
+ },
+ "verdict_zuschlaege_ausfall_bezahlt": "NON MESURABLE — aucune ligne « Ausfall · bezahlt » dans les 16 lignes d'octobre : la branche n'a pas d'instance ici. Reste un blanc, à fermer par un semis (hors de mon compte).",
+ "masquage": "aucun nom, aucune Baustelle, aucun euro individuel : seuls des libellés de Wirkung, des comptes, et pour les Zuschläge un booléen vide/non-vide. Les motifs du Prüfassistent sont coupés au premier « : » pour ne pas emporter les noms qu'il cite.",
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

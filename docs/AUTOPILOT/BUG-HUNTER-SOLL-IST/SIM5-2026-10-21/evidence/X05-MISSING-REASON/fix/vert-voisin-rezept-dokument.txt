@@ -1,0 +1,29 @@
+# SIM5 · X05 — LE VOISIN RENDU VERT, ET LA PREUVE QU IL MORD ENCORE
+# Banc : src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js
+#
+# CE N EST PAS UN ROUGE MASQUE, ET C EST PROUVE. La loi de la clause ⑩ ne bouge
+# pas d un mot : « l ecran RETIRE le bouton, il ne le desactive pas ». Seule sa
+# ponctuation cede, de `\{!form && <button` a `\{!form &&[^<]{0,40}<button` —
+# juste assez pour une garde de plus, et pas plus : `[^<]` interdit d enjamber
+# une balise. C est mot pour mot le desserrage deja applique au « + Typ » le
+# 22.10 au matin (S010-DROIT-01), avec la meme justification.
+#
+# LES TROIS FACONS DE CASSER SA LOI ROUGISSENT TOUJOURS (sonde jetable, hors
+# depot, passee sur la source reelle et sur trois mutations) :
+#
+#   source REELLE                                   : MATCH
+#   la ligne posee aujourd hui                      : MATCH
+#   (a) !form retire                                : NO MATCH  -> rougit
+#   (b) bouton DESACTIVE au lieu d etre RETIRE      : NO MATCH  -> rougit
+#   (c) une balise enjambee entre garde et bouton   : NO MATCH  -> rougit
+# Date : 2026-10-22T13:57:56+02:00
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+
+ Test Files  1 passed (1)
+      Tests  94 passed (94)
+   Start at  13:57:57
+   Duration  7.42s (transform 6.14s, setup 3.80s, import 3.40s, tests 54ms, environment 0ms)
+

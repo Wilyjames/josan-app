@@ -1,0 +1,243 @@
+{
+  "konto": "p-rolle-lohn",
+  "quand": "2026-10-22T12:54:23.886Z",
+  "instance": "ABSENCES -> PAIE (complement regle Lohnfortzahlung)",
+  "build_servi": "index-DDW1eYaE.js",
+  "vertrag": {
+    "cem": {
+      "nameTxt": "Cem Muster± Zusätze",
+      "vertragTexte": "— kein Vertrag —\n▾"
+    },
+    "daria": {
+      "nameTxt": "Daria Muster± Zusätze",
+      "vertragTexte": "— kein Vertrag —\n▾"
+    }
+  },
+  "absenzen_lohn": {
+    "attente_ecran": {
+      "ok": true,
+      "longueur": 2299,
+      "chargement": false,
+      "versuche": 1
+    },
+    "onglet_trouve": 1,
+    "bloc_pose": true,
+    "hint_regle_texte": "Standard = die vereinbarte Regel: Krank wird NUR bei Vollzeit bezahlt; Urlaub, Feiertag, UP und Büro immer. Jede Zelle bleibt flexibel einstellbar — Nachweis und Lohn folgen sofort. Unbezahlt bleibt trotzdem dokumentiert (Zeilen, Damier, AZK-Ist).",
+    "matrice": {
+      "headers": [
+        "VERTRAGSART",
+        "Unproduktiv (Schulung)",
+        "Krank",
+        "Urlaub",
+        "Feiertag",
+        "Büro",
+        ""
+      ],
+      "rows": [
+        {
+          "vertrag": "Geringfügig 36 h (SAKRA)",
+          "cases": [
+            true,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "vertrag": "Geringfügig 40 h",
+          "cases": [
+            true,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "vertrag": "Teilzeit 80 h",
+          "cases": [
+            true,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "vertrag": "Teilzeit 80 h · ohne Zuschläge",
+          "cases": [
+            true,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "vertrag": "Teilzeit 100 h",
+          "cases": [
+            true,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "vertrag": "Teilzeit 100 h · ohne Zuschläge",
+          "cases": [
+            true,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "vertrag": "Werkstudent 80 h",
+          "cases": [
+            true,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "vertrag": "Vollzeit 168 h",
+          "cases": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    "refus_lu": null
+  },
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T12:55:27.733Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:27.735Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:28.890Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:28.902Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:28.904Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:29.003Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:29.009Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:29.291Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:30.369Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:31.849Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:32.349Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:52.990Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:53.207Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:53.296Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:53.297Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:53.299Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:53.300Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:54.751Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:55.292Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:55:55.671Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    }
+  ]
+}

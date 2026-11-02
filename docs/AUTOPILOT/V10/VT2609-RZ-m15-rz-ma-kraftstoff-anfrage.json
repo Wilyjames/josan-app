@@ -1,0 +1,147 @@
+{
+  "joue_le": "2026-09-12T18:37:38.833Z",
+  "rapport": "VT2609-RZ-m15-rz-ma-kraftstoff-anfrage.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m15 --filtre rz-ma-kraftstoff-anfrage",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "origine": "VT2609 · famille ks-anfrage (Drehbuch, profil mNN) — KraftstoffAnfrage.jsx, stepper 5 étapes",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-02|einsatzleiter|8 · Kraftstoff-Anfrage nr 24 pour M15, VT2609-B06 Nürnberg, 500 € · OCR co : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-10-02|einsatzleiter|8:etape1_liste": {
+          "kfs_schicht_da": true
+        },
+        "geste:2026-10-02|einsatzleiter|8:schicht_etat": {
+          "trouve": true,
+          "duJour": true,
+          "bestaetigt": true,
+          "texte": "02.10.26 CUMA VT2609-B06 Nürnberg 08:00-15:41 · 150 SA"
+        },
+        "geste:2026-10-02|einsatzleiter|8:adresses": {
+          "avant": [
+            "Marienstr. 4, 90443 Nürnberg",
+            "Bahnhofsplatz 9, 90443 Nürnberg"
+          ],
+          "start_pose": "Bahnhofstraße 1, 90443 Nürnberg",
+          "ziel_pose": "Bahnhofstraße 1, 90443 Nürnberg"
+        },
+        "geste:2026-10-02|einsatzleiter|8:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km ✓"
+        },
+        "geste:2026-10-02|einsatzleiter|8:fahrzeug_repli": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km",
+        "geste:2026-10-02|einsatzleiter|8:recap": "M15 Burak Şahin Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 14 MB Planı Saatler Sohbet 2 Malzeme 1 Talepler Profil ‹ Taleplere geri dön ⛽ Taleplerim + Yeni talep ✓ VARDİYA ✓ BAŞLAT ✓ SAPMALAR ✓ ARAÇ 5 GÖNDER Hepsini kontrol et & gönder 🛠 VARDİYA VT2609-B06 Nürnberg · Cuma 02.10.26 · 08:00-15:41 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ↩ … ve geri 🚗 ARAÇ Araba · AB-VT 2608 · 8 l/100 km 📏KM ≈ 0 km TAHMİNİ TUTAR 0,00 € 💡 Öneri — sevkiyat tarafından kontrol edilecek 📎 Belge ekle (isteğe bağlı) ⛽ Talebi gönder ‹ Geri ⚠ STAGING · TEST",
+        "geste:2026-10-02|einsatzleiter|8:meine_anfragen_da": {
+          "carte_du_chantier": true
+        },
+        "geste:2026-10-02|einsatzleiter|8:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B06 Nürnberg GÖNDERİLDİ 06:00 Cuma 02.10.26 · 08:00-15:41 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ≈ 0 km ⇄ Öneri: 0,00 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 0,00 €"
+          ]
+        },
+        "geste:2026-10-02|einsatzleiter|8": {
+          "statut": "PASS",
+          "lu": {
+            "identifiant_ecran": "Mitarbeiter=M15 Burak Şahin · Baustelle=VT2609-B06 Nürnberg · jour=2026-10-02 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 0,00 €"
+            ],
+            "betrag_monde": 500,
+            "nr_monde": 24,
+            "fall": "OCR correct",
+            "carte": "🛠 VT2609-B06 Nürnberg GÖNDERİLDİ 06:00 Cuma 02.10.26 · 08:00-15:41 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ≈ 0 km ⇄ Öneri: 0,00 €"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m15",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Günaydın, M15 👋 · M15 Burak Şahin"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T19:11:20.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m15\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "konto": "p-sim5-m04",
+  "quand": "2026-10-25T00:35:10.521Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "ecrans": {
+    "profil": {
+      "pfad": "/profil",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /profil par l'onglet ma-tab-profil"
+      },
+      "url": "/ma/profil",
+      "refus": null,
+      "texte_releve": "SCHÖNE NACHT Daria Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 1 DM Heute Plan Stunden Chat 2 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen ☺ PROFILFOTO DM Foto ändern Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition. ≡ MEINE LOHNABRECHNUNGEN Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit. ☰ MEINE DATEN Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung). Name Daria Muster SAP-Nr. — Share-ID — Meine Angaben — 1 unvollständig KEINE STARTADRESSE HINTERLEGT→ Adresse in den Stammdaten hinterlegen 🎓 Prüfungsschein 100 SI Sicherungsposten · gültig bis 2027-11-02 🏖 Krank · 2026-11-11 ⏱ 0 Stunden gesamt STARTPUNKT / ADRESSE TELEFON 🎓 MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …) Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt. Prüfungsschein 100 SI Sicherungsposten 2027-11-02 × Datum wählen 📅 Datei (optional) Speichern 🛡 MEINE UNTERWEISUNGEN & SCHULUNGEN Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12). Noch keine Unterweisung eingetragen. 🎨 ANZEIGE Nur auf DIESEM Gerät — dein Thema, deine Schriftgröße und deine Schriftart. Niemand sonst sieht davon etwas. HELL ODER DUNKEL🌙 Auf dunkel umschalten SCHRIFTGRÖSSE 100 % SCHRIFTART Standard ▾ Diese drei Einstellungen bleiben auf diesem Gerät. Deine Sprache dagegen gehört zu deinem Dossier — sie folgt dir auf jedes Gerät, und du stellst sie gleich hier darunter ein. 🌐 SPRACHE, GEBURTSTAG & NOTFALLKONTAKT SPRACHE DER APP (MITARBEITER-ANSICHT) Deutsch ▾ GEBURTSTAG 🎂 Datum wählen 📅 NOTFALLKONTAKT — NAME NOTFALLKONTAKT — TELEFON Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall. 📅 MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung. SO 25.10. ✓ MO 26.10. ✓ DI 27.10. ✓ MI 28.10. ✓ DO 29.10. ✓ FR 30.10. ✓ SA 31.10. ✓ SO 1.11. ✓ MO 2.11. ✓ DI 3.11. ✓ MI 4.11. ✓ DO 5.11. ✓ FR 6.11. ✓ SA 7.11. ✓ SO 8.11. ✓ MO 9.11. ✓ DI 10.11. ✓ MI 11.11. ✓ DO 12.11. ✓ FR 13.11. ✓ SA 14.11. ✓ ✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag! 🔔 BENACHRICHTIGUNGEN Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App. Erhalte eine Nachricht auf dein Handy, sobald sich dein Plan ändert — auch wenn die App geschlossen ist. 🔔 Benachrichtigungen aktivieren ✱ PASSWORT ÄNDERN NEUES PASSWORT WIEDERHOLEN 👁 Passwort anzeigenPasswort speichern Mindestens 6 Zeichen. Ändert dein Login-Passwort. 🚗 MEIN FAHRZEUG Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen. Aktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen. 🙋 Fahrzeug anfragen 🏠 MEINE UNTERKUNFT Wo du untergebracht bist — Zeitraum und Kontakt. Fragen zur Unterkunft: an die Verwaltung. Aktuell ist dir keine Unterkunft zugeordnet. ⚠ Problem melden 🚗 MEINE FAHRGEMEINSCHAFT Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt. Aktuell bist du in keiner bestätigten Fahrgemeinschaft.",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/remesure-24-10-S1C-p-sim5-m04-profil/profil.png",
+      "onglets": [
+        {
+          "anker": "ma-tab-heute",
+          "actif": false,
+          "texte": "Heute"
+        },
+        {
+          "anker": "ma-tab-plan",
+          "actif": false,
+          "texte": "Plan"
+        },
+        {
+          "anker": "ma-tab-stunden",
+          "actif": false,
+          "texte": "Stunden"
+        },
+        {
+          "anker": "ma-tab-chat",
+          "actif": false,
+          "texte": "Chat\n2"
+        },
+        {
+          "anker": "ma-tab-material",
+          "actif": false,
+          "texte": "Material\n1"
+        },
+        {
+          "anker": "ma-tab-antr",
+          "actif": false,
+          "texte": "Anträge"
+        },
+        {
+          "anker": "ma-tab-profil",
+          "actif": true,
+          "texte": "Profil"
+        }
+      ]
+    },
+    "plan": {
+      "pfad": "/ma/plan",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /ma/plan par l'onglet ma-tab-plan"
+      },
+      "url": "/ma/plan",
+      "refus": null,
+      "texte_releve": "SCHÖNE NACHT Daria Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 1 DM Heute Plan Stunden Chat 2 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen ‹ KW 43 · 19.10-25.10.26 ▾ › 0 Einsätze · 0:00 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Push aufs Handy antippen 🌿 Freie Tage: Mo 19.10.26 Di 20.10.26 Mi 21.10.26 Do 22.10.26 Fr 23.10.26 Sa 24.10.26 So 25.10.26 Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿 Diese Woche keine Einsätze 🚨 Notfall 112 📍 Meinen Standort senden",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/remesure-24-10-S1C-p-sim5-m04-plan/plan.png",
+      "onglets": [
+        {
+          "anker": "ma-tab-heute",
+          "actif": false,
+          "texte": "Heute"
+        },
+        {
+          "anker": "ma-tab-plan",
+          "actif": true,
+          "texte": "Plan"
+        },
+        {
+          "anker": "ma-tab-stunden",
+          "actif": false,
+          "texte": "Stunden"
+        },
+        {
+          "anker": "ma-tab-chat",
+          "actif": false,
+          "texte": "Chat\n2"
+        },
+        {
+          "anker": "ma-tab-material",
+          "actif": false,
+          "texte": "Material\n1"
+        },
+        {
+          "anker": "ma-tab-antr",
+          "actif": false,
+          "texte": "Anträge"
+        },
+        {
+          "anker": "ma-tab-profil",
+          "actif": false,
+          "texte": "Profil"
+        }
+      ]
+    },
+    "antr": {
+      "pfad": "/antr",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /antr par l'onglet ma-tab-antr"
+      },
+      "url": "/ma/antr",
+      "refus": null,
+      "texte_releve": "SCHÖNE NACHT Daria Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 1 DM Heute Plan Stunden Chat 2 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen ⛽ Kraftstoff 🏖 Urlaub 🤒 Krankmeldung 💬 Gespräch 📝 Sonstiger Antrag 🔄 Schicht-Tausch Eigener Bereich 💶 Vorschuss Eigener Bereich 📍 Check-in Ich bin vor Ort 🤒 Krankmeldung (AU) telefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 9 (semis Lohn) — Krankmeldung selon fixture INC-B-SICK · 2026-11-11→2026-11-11 GENEHMIGT",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/remesure-24-10-S1C-p-sim5-m04-antr/antr.png",
+      "onglets": [
+        {
+          "anker": "ma-tab-heute",
+          "actif": false,
+          "texte": "Heute"
+        },
+        {
+          "anker": "ma-tab-plan",
+          "actif": false,
+          "texte": "Plan"
+        },
+        {
+          "anker": "ma-tab-stunden",
+          "actif": false,
+          "texte": "Stunden"
+        },
+        {
+          "anker": "ma-tab-chat",
+          "actif": false,
+          "texte": "Chat\n2"
+        },
+        {
+          "anker": "ma-tab-material",
+          "actif": false,
+          "texte": "Material\n1"
+        },
+        {
+          "anker": "ma-tab-antr",
+          "actif": true,
+          "texte": "Anträge"
+        },
+        {
+          "anker": "ma-tab-profil",
+          "actif": false,
+          "texte": "Profil"
+        }
+      ]
+    },
+    "heute": {
+      "pfad": "/heute",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /heute par l'onglet ma-tab-heute"
+      },
+      "url": "/ma/heute",
+      "refus": null,
+      "texte_releve": "SCHÖNE NACHT Daria Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 1 DM Heute Plan Stunden Chat 2 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen 🔭 Vorschau 0 💬 Assistent 0 🧭 Kompass 0 Heute 25.10.2026 Daria Muster UNTERWEGS MIT NETZ Vom Server gelesen. Für unterwegs auf diesem Gerät gespeichert · 25.10.2026, 02:35 Jetzt übertragen Aushänge zu bestätigen 3 VT2609-BE-EL4 Anschlag · noch nicht bestätigt Sonde VT2609 — consigne de sécurité (test campagne) · noch nicht bestätigt VT2609 Sicherheitsanweisung (Kampagne, 25.09) · noch nicht bestätigt Lesen und bestätigen 🛌 Für heute steht keine Schicht in deinem Plan. FRAGE AN JOSAN 🎤 Fragen Die Antwort entsteht aus den Daten der App, ohne externes Sprachmodell. Abweichung melden 0 Etwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle bewertet, du musst nichts entscheiden. Abweichung melden Du hast noch nichts gemeldet.",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/remesure-24-10-S1C-p-sim5-m04-heute/heute.png",
+      "onglets": [
+        {
+          "anker": "ma-tab-heute",
+          "actif": true,
+          "texte": "Heute"
+        },
+        {
+          "anker": "ma-tab-plan",
+          "actif": false,
+          "texte": "Plan"
+        },
+        {
+          "anker": "ma-tab-stunden",
+          "actif": false,
+          "texte": "Stunden"
+        },
+        {
+          "anker": "ma-tab-chat",
+          "actif": false,
+          "texte": "Chat\n2"
+        },
+        {
+          "anker": "ma-tab-material",
+          "actif": false,
+          "texte": "Material\n1"
+        },
+        {
+          "anker": "ma-tab-antr",
+          "actif": false,
+          "texte": "Anträge"
+        },
+        {
+          "anker": "ma-tab-profil",
+          "actif": false,
+          "texte": "Profil"
+        }
+      ]
+    },
+    "material": {
+      "pfad": "/material",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /material par l'onglet ma-tab-material"
+      },
+      "url": "/ma/material",
+      "refus": null,
+      "texte_releve": "SCHÖNE NACHT Daria Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 1 DM Heute Plan Stunden Chat 2 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen 📦 MEIN MATERIAL Alles im Blick. Alles sauber zurück. Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist. 📷 QR-Code scannen Mitnehmen oder zurückbringen 1 offene Positionen 1 Teile bei dir 1 Baustellen 0 in Prüfung 📦 NOCH BEI MIR (1) Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst. 📦 MAT-DUR-01 Sonstiges 1 🚧 Musterstadt B - imprévus 🕒 seit 22.10.2026, 23:51 📦M-EB63BB Material-QR-Code Antippen zum Öffnen oder Zurückbringen ↩ Ins Lager zurückbringen 🕓 MEIN VERLAUF (3) ➡ MAT-DUR-01 mitgenommen · Musterstadt B - imprévus Zustand: einsatzbereit 1 22.10.2026, 23:51 ↩ MAT-DUR-01 zurückgebracht · VT2609-B05 Darmstadt Zustand: einsatzbereit 1 22.10.2026, 12:20 ➡ MAT-DUR-01 mitgenommen · VT2609-B05 Darmstadt Zustand: einsatzbereit 1 21.10.2026, 23:15",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/remesure-24-10-S1C-p-sim5-m04-material/material.png",
+      "onglets": [
+        {
+          "anker": "ma-tab-heute",
+          "actif": false,
+          "texte": "Heute"
+        },
+        {
+          "anker": "ma-tab-plan",
+          "actif": false,
+          "texte": "Plan"
+        },
+        {
+          "anker": "ma-tab-stunden",
+          "actif": false,
+          "texte": "Stunden"
+        },
+        {
+          "anker": "ma-tab-chat",
+          "actif": false,
+          "texte": "Chat\n2"
+        },
+        {
+          "anker": "ma-tab-material",
+          "actif": true,
+          "texte": "Material\n1"
+        },
+        {
+          "anker": "ma-tab-antr",
+          "actif": false,
+          "texte": "Anträge"
+        },
+        {
+          "anker": "ma-tab-profil",
+          "actif": false,
+          "texte": "Profil"
+        }
+      ]
+    },
+    "chat": {
+      "pfad": "/chat",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /chat par l'onglet ma-tab-chat"
+      },
+      "url": "/ma/chat",
+      "refus": null,
+      "texte_releve": "SCHÖNE NACHT Daria Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 1 DM Heute Plan Stunden Chat 2 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen 👥 Schichten Disposition 📌 Schwarzes Brett 3 NEU VT2609-BE-EL4 Anschlag VT2609-BE-EL4 Der Unterkunftsplan hat sich geändert, bitte am Schwarzen Brett bestätigen. p-rolle-einsatzleiter@josan-test.invalid gelesen & verstanden ✓ Sonde VT2609 — consigne de sécurité (test campagne) Merci de confirmer lecture de cette consigne avant vendredi. (sonde VT2609) p-rolle-chefin@josan-test.invalid gelesen & verstanden ✓ VT2609 Sicherheitsanweisung (Kampagne, 25.09) Bitte bis Freitag lesen und bestaetigen. Anschlag der Kampagne VT2609. 📎 vt2609-anschlag.txt p-rolle-chefin@josan-test.invalid gelesen & verstanden ✓ An eine Abteilung schreiben Deine Frage geht direkt an die zuständigen Kolleg:innen im Büro. Schreib einfach los — du musst nichts eröffnen. Du bist derzeit auf keinem Schicht eingeplant — sobald du im Plan stehst, öffnet sich hier automatisch der Chat deines Schichts.",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/remesure-24-10-S1C-p-sim5-m04-chat/chat.png",
+      "onglets": [
+        {
+          "anker": "ma-tab-heute",
+          "actif": false,
+          "texte": "Heute"
+        },
+        {
+          "anker": "ma-tab-plan",
+          "actif": false,
+          "texte": "Plan"
+        },
+        {
+          "anker": "ma-tab-stunden",
+          "actif": false,
+          "texte": "Stunden"
+        },
+        {
+          "anker": "ma-tab-chat",
+          "actif": true,
+          "texte": "Chat\n2"
+        },
+        {
+          "anker": "ma-tab-material",
+          "actif": false,
+          "texte": "Material\n1"
+        },
+        {
+          "anker": "ma-tab-antr",
+          "actif": false,
+          "texte": "Anträge"
+        },
+        {
+          "anker": "ma-tab-profil",
+          "actif": false,
+          "texte": "Profil"
+        }
+      ]
+    }
+  },
+  "build_servi": "index-BmqQyz9R.js",
+  "maison_posee": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/ma/heute",
+    "versuche": 9
+  },
+  "ecritures_total": 3
+}

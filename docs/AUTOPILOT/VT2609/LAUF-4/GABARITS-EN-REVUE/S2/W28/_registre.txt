@@ -1,0 +1,58 @@
+{
+  "rueckRepository.fallErledigt": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "eingabe={id:\"pf-vt2609-k4-01\",entschiedenVon,basis} — id réel (pas une valeur de remplacement) mais sans ancre DOM. src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:714-719 (.ub-fall, key=f.id — key React, jamais un attribut DOM) : f.name et f.beschreibung sont affichés (:715-716) mais n'existent dans AUCUN champ de l'eingabe de cette porte pour viser la bonne carte par texte."
+  },
+  "rueckRepository.abwesenheitAbgleichen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "src/legacy/App.jsx:7552-7566 : useEffect (dépendances week.tag/best.statusMap/abs/verf/nurLesen), déclenché à la LECTURE du planning (ouverture/rafraîchissement de l'écran plan), jamais par un clic. Aucun bouton n'existe. schreibt() (schritte.mjs:118-122) exige un pas klick-sans-nav/fuelle/waehle/lade/zeichne/taste/bestaetige pour qu'un geste soit jouable : « arriver sur l'écran » n'en est pas un, et il n'y en a pas d'autre à poser."
+  },
+  "rueckRepository.erinnern": {
+    "etat": "ecrit"
+  },
+  "rueckRepository.validieren": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "eingabe={id:\"wr-vt2609-k4-erfassen-1\",week,entschiedenVon} — même rangée .ub-rk que rueckRepository.verwerfen (W27, déjà en cause iv pour le même motif) : UnbestaetigtBoard.jsx:690-701, r.name affiché mais absent de l'eingabe de validieren, et key=r.id n'est pas un attribut DOM."
+  },
+  "rueckRepository.zuruecknehmen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "eingabe={id:\"wr-vt2609-k4-erfassen-1\",week,entschiedenVon,hinweis} — bouton ↩ Rückgängig de la section « Entschieden » (UnbestaetigtBoard.jsx:662-674, .ub-hist-i, key=r.id). r.name affiché (:666) mais absent de l'eingabe de zuruecknehmen ; même obstacle que validieren/verwerfen. RELU sous l'angle « dessein » (demande de CET, 13.10) : nimmZurueck(r) (:393-413) n'appelle QUE rueckmeldungZuruecknehmen avec exactement ce que le geste demande (id, entschiedenVon) — aucune écriture supplémentaire, aucune cascade ; la précondition « entrée déjà validiert » (hinweis du dossier) est un état de monde préparé par le banc, pas une écriture que CE clic ajouterait. Pas de dessein ici, cause (iv) confirmée."
+  },
+  "kettenRepository.vorbereiten": {
+    "etat": "ecrit"
+  },
+  "kettenRepository.starten": {
+    "etat": "non",
+    "cause": "i",
+    "note": "eingabe={ketteId:\"abwesenheit:2026-W49_0_2_0:jonas weber\",von,drole,basis} — contrairement à vorbereiten (eingabe.kontext donne baustelle/abwesender en clair), starten ne porte QUE le ketteId composite. Le bouton unique « Start » (data-anker=\"kette.start\", ErsatzVorbereiten.jsx:302-310) exige d'abord de rouvrir le MÊME dossier via la cellule du plan (kette.oeffnen, App.jsx:10600) — cellule qui se trouve par Baustelle+personne (cf. vorbereiten), jamais par ketteId. Décomposer \"abwesenheit:2026-W49_0_2_0:jonas weber\" en ses parties (ketteId(), src/lib/ketten/repository.js — code+weekTag+block+tag+pi+nom) demanderait un découpage de chaîne que le DSL ne sait pas faire (aucune primitive de split)."
+  },
+  "kettenRepository.freigeben": {
+    "etat": "non",
+    "cause": "i",
+    "note": "eingabe={ketteId:\"abwesenheit:2026-W49_0_2_0:jonas weber\",schritte:[\"bestaetigung_anfordern\"],von,drole,basis}. Bouton « Ja geben » trouvé et praticable UNE FOIS le dossier ouvert (data-anker=\"kette.schritt-\"+code, ErsatzVorbereiten.jsx:191-193,244-248 ; .kf-lt-akt ne porte qu'un seul bouton actif à la fois selon l'état du pas — pas de texte à distinguer) : [data-anker=\"kette.schritt-${eingabe.schritte.0}\"] .kf-lt-akt button aurait suffi. Mais l'OUVERTURE du dossier (même obstacle que starten) exige Baustelle+personne, que cette porte ne porte pas — seulement le ketteId fusionné, indécomposable par le DSL."
+  },
+  "kettenRepository.schrittAusfuehren": {
+    "etat": "non",
+    "cause": "i",
+    "note": "eingabe={ketteId:\"abwesenheit:2026-W49_0_2_0:jonas weber\",schritt:\"bestaetigung_anfordern\",von,drole,woche,darfEingeplant,...,basis}. Même obstacle que starten/freigeben : le bouton « Ausführen »/« Wiederholen » (ErsatzVorbereiten.jsx:249-253) se trouve et se clique une fois le dossier ouvert, mais l'ouverture exige Baustelle+personne qu'aucun champ de cette porte ne donne (ketteId composite indécomposable)."
+  },
+  "kettenRepository.schrittWiederholen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "VÉRIFIÉ dans la source (pas seulement rapporté par le dossier) : ErsatzVorbereiten.jsx:249-253, le bouton affiché « Wiederholen » (quand stand===\"fehlgeschlagen\"||\"blockiert\") appelle onSchrittAusfuehren(s.code), PAS kettenRepository.schrittWiederholen — c'est juste le mot affiché par kettenRepository.schrittAusfuehren rejoué. Aucun appelant de schrittWiederholen dans tout src/ (grep)."
+  },
+  "kettenRepository.schrittZurueckziehen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "Même obstacle d'ouverture que starten/freigeben/schrittAusfuehren (ketteId composite indécomposable), PLUS un second obstacle indépendant et suffisant à lui seul : ErsatzKetteHost.jsx:111-112, onSchrittZurueckziehen={(code)=>kettenRepository.schrittZurueckziehen({ketteId:id, schritt:code, grund: tt(\"Zurückgezogen\"), von, drole, woche})} — le motif est un LITTÉRAL FIXE côté hôte (jamais lu d'un champ d'écran), alors que le dossier porte une variante refus exprès pour grund=\"\" (« ohne-grund », motif « Ohne Grund wird nichts zurückgenommen », src/lib/ketten/repository.js:211) et des variantes ok avec un texte métier précis (« LAUF 4, essai : retrait du oui et de l'effet déjà exécuté ») — le clic UI ne peut écrire NI l'un NI l'autre, seulement \"Zurückgezogen\". RELU sous l'angle « dessein » (demande de CET) : le clic retire exactement l'étape que le geste demande (même acte), rien d'autre n'est écrit en plus ; l'obstacle reste la valeur du motif et l'ouverture du dossier, pas une écriture non demandée — cause (i), pas de dessein."
+  },
+  "kettenRepository.abbrechen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Recherche exhaustive dans src/ (grep kettenRepository.abbrechen) : aucun appelant hors de src/lib/ketten/repository.js elle-même et de src/diagnose/gate-sweep.json (le squelette du balayage). Confirmé par le dossier généré (schirmHints le dit explicitement) et par la recherche indépendante. RELU sous l'angle « dessein » (demande de CET) : trois autres fonctions du même fichier (vorbereiten:619, freigeben:706, starten:765) portent chacune un commentaire JSDoc « @rueckweg abbrechen » — une annotation documentaire (« le retour de CETTE fonction se nomme abbrechen »), jamais un appel. Pas de clic qui y mène, donc pas de dessein à lire : cause (v) confirmée, rien à reclasser."
+  }
+}

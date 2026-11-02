@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wochenplan – Maquette</title>
+<style>
+:root{
+  --navy:#0A1523; --navy-2:#13233A; --gold:#B8893A; --gold-hell:#F4EAD6;
+  --paper:#F6F4EF; --card:#FFFFFF; --linie:#E3DED3; --linie-2:#EFEBE3;
+  --tx:#1C2433; --tx-2:#5B6474; --tx-3:#8A92A0;
+  --rot:#A33A3A; --rot-fl:#FBEFEE; --gruen:#2F7D5B; --gruen-fl:#EAF5EF;
+  --frueh:#D9A33A; --spaet:#3E7CB1; --nacht:#3B3F73; --tag:#5E8C61;
+  --r:10px; --gap:8px; --karte-h:118px;
+  --schrift:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--schrift);color:var(--tx);background:var(--paper);font-size:13px}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.nav{background:var(--navy);color:#C9D1DD;padding:16px 12px}
+.nav b{display:block;color:#fff;font-size:15px;margin-bottom:18px}
+.nav a{display:block;padding:7px 10px;border-radius:8px;color:#C9D1DD;text-decoration:none;margin-bottom:2px}
+.nav a.an{background:rgba(184,137,58,.18);color:#fff}
+main{padding:14px 18px 40px;min-width:0}
+.kopf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.kopf h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.2px}
+.kw{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--linie);border-radius:999px;padding:4px 6px}
+.kw button{border:0;background:none;width:26px;height:26px;border-radius:999px;cursor:pointer;color:var(--tx-2)}
+.kw span{font-weight:600;padding:0 6px}
+.kopf .rechts{margin-left:auto;display:flex;gap:8px}
+.btn{border:1px solid var(--linie);background:var(--card);border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer;color:var(--tx)}
+.btn.prim{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg{display:inline-flex;border:1px solid var(--linie);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 10px;font:inherit;cursor:pointer;color:var(--tx-2)}
+.seg button.an{background:var(--gold-hell);color:var(--tx);font-weight:600}
+
+/* Le plan : à gauche la recherche et le sommaire, à droite la grille */
+.plan{display:grid;grid-template-columns:236px 1fr;gap:16px;align-items:start}
+.rail{position:sticky;top:12px;display:flex;flex-direction:column;gap:10px}
+.such{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--linie);border-radius:10px;padding:8px 10px}
+.such input{border:0;outline:0;font:inherit;width:100%;background:none}
+.filter{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--linie);background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:var(--tx-2)}
+.chip.an{border-color:var(--navy);color:var(--navy);font-weight:600}
+.chip.rot{border-color:#E8C4C2;color:var(--rot)}
+.inhalt{background:var(--card);border:1px solid var(--linie);border-radius:10px;padding:6px;max-height:60vh;overflow:auto}
+.inhalt h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);margin:6px 8px}
+.inhalt a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;color:var(--tx);text-decoration:none}
+.inhalt a:hover{background:var(--linie-2)}
+.inhalt a i{width:6px;height:6px;border-radius:999px;background:var(--gruen);flex:0 0 auto}
+.inhalt a i.rot{background:var(--rot)} .inhalt a i.grau{background:var(--tx-3)}
+.inhalt a small{margin-left:auto;color:var(--tx-3)}
+.sprung{display:flex;gap:6px}
+.sommaire{display:none;position:relative}
+.sommaire summary{list-style:none;cursor:pointer}
+.sommaire[open] .liste{display:block}
+.sommaire .liste{display:none;position:absolute;z-index:5;top:110%;right:0;min-width:260px;background:var(--card);border:1px solid var(--linie);border-radius:10px;padding:6px;box-shadow:0 10px 30px rgba(10,21,35,.14)}
+.sommaire .liste a{display:flex;gap:8px;padding:6px 8px;border-radius:7px;color:var(--tx);text-decoration:none}
+.sommaire .liste a:hover{background:var(--linie-2)}
+.sommaire .liste a i{width:6px;height:6px;border-radius:999px;background:var(--gruen);align-self:center}
+.sommaire .liste a i.rot{background:var(--rot)} .sommaire .liste a i.grau{background:var(--tx-3)}
+.sommaire .liste a small{margin-left:auto;color:var(--tx-3)}
+.sprung .btn{flex:1;font-weight:500;white-space:nowrap;text-decoration:none;text-align:center}
+
+.raster{min-width:0}
+.tage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--gap);position:sticky;top:0;z-index:2;background:var(--paper);padding:4px 0 8px}
+.tage div{background:var(--card);border:1px solid var(--linie);border-radius:8px;padding:6px 8px;display:flex;align-items:baseline;gap:6px}
+.tage b{font-size:12px;letter-spacing:.04em} .tage span{color:var(--tx-3);font-size:12px}
+.tage .heute{border-color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+.tage .we{background:#FBFAF7}
+
+/* Une ligne = une Baustelle : sa bande, puis ses sept jours */
+.zeile{background:var(--card);border:1px solid var(--linie);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.zeile.offen{box-shadow:inset 3px 0 0 var(--rot)}
+.band{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--linie-2)}
+.band .name{font-size:14px;font-weight:700;letter-spacing:-.1px}
+.band .meta{color:var(--tx-2)}
+.band .meta b{color:var(--tx);font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--linie);border-radius:999px;padding:2px 8px;font-size:11.5px;color:var(--tx-2);background:#FCFBF8}
+.tag.uhr{border-color:#CFC7E8;color:var(--nacht);background:#F4F3FB}
+.tag.soll{border-color:#E9DDC3;color:#7A5B21;background:var(--gold-hell)}
+.tag.offen{border-color:#E8C4C2;color:var(--rot);background:var(--rot-fl)}
+.band .tun{margin-left:auto;display:flex;gap:6px;align-items:center}
+.schicht-tuer{display:inline-flex;border:1px solid var(--linie);border-radius:8px;overflow:hidden}
+.schicht-tuer span{padding:5px 8px;color:var(--tx-3);font-size:12px;border-right:1px solid var(--linie)}
+.schicht-tuer button{border:0;background:var(--card);padding:5px 9px;font:inherit;font-size:12px;cursor:pointer;color:var(--tx-2);border-right:1px solid var(--linie-2)}
+.schicht-tuer button:last-child{border-right:0}
+.schicht-tuer button{white-space:nowrap}
+.schicht-tuer .kurz{display:none;font-weight:600}
+.schicht-tuer button:hover{background:var(--gold-hell);color:var(--tx)}
+
+.woche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--gap);padding:var(--gap)}
+.fach{display:flex;flex-direction:column;gap:var(--gap)}
+.karte{position:relative;height:var(--karte-h);border:1px solid var(--linie);border-radius:var(--r);background:var(--card);
+  display:flex;flex-direction:column;overflow:hidden;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.karte:hover{border-color:#CBBF9F;box-shadow:0 4px 14px rgba(10,21,35,.08)}
+.karte .k1{display:flex;align-items:center;gap:6px;padding:6px 8px 4px}
+.spur{flex:0 0 auto;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#fff;border-radius:5px}
+.s-F{background:var(--frueh)} .s-S{background:var(--spaet)} .s-N{background:var(--nacht)} .s-T{background:var(--tag)}
+.zeit{font-weight:700;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.2px}
+.marke{margin-left:auto;font-size:11px;color:var(--rot);font-weight:700;display:inline-flex;align-items:center;gap:3px}
+.marke::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--rot)}
+.karte.offen{border-color:#E3C3C1;box-shadow:inset 3px 0 0 var(--rot)}
+.leute{flex:1;overflow-y:auto;padding:0 8px;scrollbar-width:thin}
+.leute div{display:grid;grid-template-columns:30px 1fr;gap:5px;align-items:baseline;line-height:1.55;white-space:nowrap;font-size:12px}
+.leute em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--tx-3);letter-spacing:.03em}
+.leute span{overflow:hidden;text-overflow:ellipsis}
+.leute .leer span{color:var(--rot);font-style:italic}
+.leute .ok span::after{content:" ✓";color:var(--gruen);font-weight:700}
+.fuss{display:flex;align-items:center;gap:6px;padding:4px 8px 6px;border-top:1px solid var(--linie-2);font-size:10.5px;color:var(--tx-3)}
+.fuss i{font-style:normal;border:1px solid var(--linie);border-radius:4px;padding:0 4px}
+.fuss i.on{border-color:#BFDCCB;color:var(--gruen);background:var(--gruen-fl)}
+.fuss b{margin-left:auto;color:var(--tx-2);font-weight:600}
+.karte.storno{background:repeating-linear-gradient(135deg,#FAF9F6 0 6px,#F3F1EC 6px 12px);color:var(--tx-3)}
+.karte.storno .zeit{text-decoration:line-through;color:var(--tx-3)}
+.karte.storno .marke{color:var(--tx-3)} .karte.storno .marke::before{background:var(--tx-3)}
+.frei{height:var(--karte-h);border:1px dashed var(--linie);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:transparent;cursor:pointer}
+.frei:hover{color:var(--tx-3);border-color:#CBBF9F;background:#FCFBF8}
+
+.oben-unten{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:6px}
+.oben-unten button{width:40px;height:40px;border-radius:999px;border:1px solid var(--linie);background:var(--card);box-shadow:0 4px 12px rgba(10,21,35,.12);cursor:pointer;font-size:16px}
+
+/* 21:9 : la grille respire, les miniatures gardent leur taille */
+@media (min-width:2200px){ :root{--karte-h:124px} .plan{grid-template-columns:260px 1fr} }
+/* Sous 1600 px : la recherche, les filtres et le sommaire passent dans une
+   barre au-dessus de la grille, qui reprend toute la largeur */
+@media (max-width:1600px){
+  .plan{grid-template-columns:1fr} .rail{position:static;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .such{flex:1 1 320px} .inhalt{display:none} .sommaire{display:inline-block}
+}
+@media (max-width:1180px){ .app{grid-template-columns:1fr} .nav{display:none} }
+/* Téléphone : un jour à la fois, la ligne garde sa bande */
+@media (max-width:640px){
+  main{padding:10px 12px 80px}
+  .tage{grid-template-columns:repeat(7,1fr);gap:4px;overflow:hidden}
+  .tage div{flex-direction:column;align-items:center;padding:4px 0;gap:0}
+  .tage div:not(.heute){opacity:.7}
+  .woche{grid-template-columns:1fr} .woche .fach:not(.zeigen){display:none}
+  .band .tun{margin-left:0;width:100%} .schicht-tuer{flex:1} .schicht-tuer button{flex:1;padding:7px 4px}
+  .schicht-tuer > span{display:none} .schicht-tuer .kurz{display:inline} .schicht-tuer .lang{display:none}
+  :root{--karte-h:132px}
+  .kopf .rechts .btn:not(.prim){display:none}
+}
+.hinweis{max-width:1100px;margin:28px auto 0;color:var(--tx-2);line-height:1.55;font-size:12.5px;border-top:1px solid var(--linie);padding-top:14px}
+.hinweis b{color:var(--tx)}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="nav"><b>JOSAN Cockpit</b><a>Lage</a><a class="an">Wochenplan</a><a>Wochen-Übersicht</a><a>Wochenbilanz</a><a>Baustellen-Postfach</a><a>Leistungsnachweise</a></nav>
+  <main id="top">
+    <div class="kopf">
+      <h1>Wochenplan</h1>
+      <div class="kw"><button>‹</button><span>KW 41 · 05.10. – 11.10.2026</span><button>›</button></div>
+      <div class="seg"><button>Übersicht</button><button class="an">Normal</button><button>Detail</button></div>
+      <div class="rechts"><button class="btn">Woche kopieren</button><button class="btn">Drucken</button><button class="btn prim">＋ Neue Baustelle</button></div>
+    </div>
+    <div class="plan">
+      <aside class="rail">
+        <label class="such">🔎<input placeholder="Suchen: Baustelle, A-Nr., Mitarbeiter, Material, Treffpunkt…"></label>
+        <div class="filter"><span class="chip an">Alle 12</span><span class="chip rot">Unvollständig 3</span><span class="chip">Storniert 1</span></div>
+        <div class="inhalt" id="inhalt"><h3>Baustellen dieser Woche</h3></div>
+        <details class="sommaire"><summary class="btn">Baustellen ▾</summary><div class="liste" id="liste2"></div></details>
+        <div class="sprung"><a class="btn" href="#top">↑ Anfang</a><a class="btn" href="#ende">↓ Ende</a></div>
+      </aside>
+      <section class="raster">
+        <div class="tage" id="tage"></div>
+        <div id="zeilen"></div>
+        <div id="ende"></div>
+      </section>
+    </div>
+    <div class="hinweis">
+      <b>Was sich ändert (Maquette, noch nicht gebaut).</b>
+      Keine Baustellen-Spalte mehr: Name, Kunde, A-Nr., Soll, „rund um die Uhr“ und die Tür zu Früh/Spät/Nacht stehen im Band der Baustelle, einmal pro Woche.
+      Früh, Spät und Nacht stehen in derselben Zeile, jede in ihrer Höhe, über alle Tage ausgerichtet.
+      Alle Miniaturen haben dieselbe Größe und denselben Abstand; mehr Mitarbeiter scrollen innerhalb der Miniatur.
+      „Unvollständig“ ist ein feiner roter Rand mit einer Marke; was fehlt, steht im Tooltip und im Schicht-Detail.
+      Ein Klick öffnet nur den angeklickten Tag. Leere Tage bleiben leise und zeigen „＋“ erst beim Überfahren.
+      Suche, Filter und das Inhaltsverzeichnis stehen neben dem Plan; ↑ ↓ springen an Anfang und Ende.
+    </div>
+  </main>
+</div>
+<div class="oben-unten"><button title="Zum Anfang" onclick="scrollTo({top:0})">↑</button><button title="Zum Ende" onclick="document.getElementById('ende').scrollIntoView()">↓</button></div>
+<script>
+const TAGE=[["MO","05"],["DI","06"],["MI","07"],["DO","08"],["FR","09"],["SA","10"],["SO","11"]];
+const HEUTE=2;
+// Données réelles de la KW 41 (classeur de la Dispo et sauvegarde de la production), allégées.
+const B=[
+ {name:"Lohr am Main",kunde:"Infrago",anr:"A639419",soll:"2 SA · 6 SIPO",spuren:["N"],tage:{
+   0:{N:{zeit:"21:00–07:45",leute:[["SA","Antoine Kamdem",1],["SA","Reza Ansari",1],["SA","Emmanuele Waffo"],["SI","Mustafa Al Baroodi",1],["SI","Mohammed Saad"],["SI","Lili Diffo"],["SI","Aziz Daoudi",1],["SI","Fahad Ahmad"],["SI","Saron Afewerki"]],ln:1}},
+   1:{N:{zeit:"21:00–07:45",leute:[["SA","Antoine Kamdem",1],["SA","Reza Ansari"],["SA","Emmanuele Waffo"],["SI","Franck Manga Ndi"],["SI","Kamal Soulimani"],["SI","Lili Diffo"],["SI","Aziz Daoudi"],["SI","Fahad Ahmad"]]}},
+   2:{N:{zeit:"21:00–07:45",leute:[["SA","Antoine Kamdem"],["SA","Reza Ansari"],["SI","Franck Manga Ndi"],["SI","Kamal Soulimani"],["SI","Noute Michel"],["SI","Aziz Daoudi"],["SI","Brice Tchouami"],["SI","Saron Afewerki"]]}},
+   3:{N:{zeit:"21:00–07:45",leute:[["SA","Antoine Kamdem"],["SA","Reza Ansari"],["SI","Franck Manga Ndi"],["SI","Kamal Soulimani"],["SI","Lili Diffo"],["SI","Aziz Daoudi"],["SI","Fahad Ahmad"],["SI","Saron Afewerki"]]}}}},
+ {name:"Main Koridor",kunde:"Arge Stölting",anr:"",soll:"1 HIBA",spuren:["T","N"],uhr:true,tage:Object.fromEntries([0,1,2,3,4,5,6].map(d=>[d,{
+   T:{zeit:"06:00–18:00",leute:[["HIB",d<2?"Teddy Noumsi":d<4?"Bashar Alsaleh":"Reza Ansari",d<3?1:0]]},
+   N:{zeit:"18:00–06:00",leute:[["HIB",d<4?"Keitchoum Lutrin":"Bashar Alsaleh"]]}}]))},
+ {name:"Rastatt",kunde:"Infrago",anr:"A650864",soll:"2 BAE",spuren:["N"],offen:4,tage:Object.fromEntries([1,2,3,4].map(d=>[d,{
+   N:{zeit:"22:00–06:00",leute:[["BAE","Mustafa Al Baroodi"],["BAE","Mohammed Saad"]],offen:["Treffpunkt","Fahrzeug"]}}]))},
+ {name:"FSG (NW)",kunde:"FWD",anr:"A831495",soll:"",spuren:["N"],tage:Object.fromEntries([0,1,2,3,4,5].map(d=>[d,{
+   N:{zeit:"21:00–06:00",leute:[["SA","Behzad Khairi"],["?","Blend Lushaku"]],storno:true}}]))},
+ {name:"Niederbrechen / Bad Camberg",kunde:"Infrago",anr:"A837457",soll:"1 SA · 4 SIPO · 2 BÜP · 2 HIBA",spuren:["N"],offen:1,tage:{
+   2:{N:{zeit:"22:00–06:00",leute:[["SA","Alain Nguemnang",1],["SI","Annie Begue",1],["SI","Thierry Yaffo",1],["SI","Lili Diffo",1],["SI","Marc Wandji",1],["BÜP","Teddy Noumsi",1],["BÜP","Dylan Rühl"],["HIB","Yannick Fongang",1],["HIB",""],["BED","Yves Mendoza",1],["HFE","Fahad Ahmad"],["HFE","Evrey Vaneck Nya"],["Fahrer","Foko Yannick"]],offen:["HIBA offen"]}}}},
+ {name:"Bf Bad Friedrichshall",kunde:"Infrago",anr:"A649170",soll:"1 SA",spuren:["T"],tage:Object.fromEntries([0,1,2,3,4,5,6].map(d=>[d,{
+   T:{zeit:"08:00–17:00",leute:[["SA","Juri Karavasileiadis",d<3?1:0]],ln:d<2}}]))}];
+document.getElementById("tage").innerHTML=TAGE.map(([t,n],d)=>`<div class="${d===HEUTE?"heute":""} ${d>4?"we":""}"><b>${t}</b><span>${n}.10.</span></div>`).join("");
+const esc=(s)=>String(s).replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const zeilen=document.getElementById("zeilen"), inhalt=document.getElementById("inhalt");
+B.forEach((b,i)=>{
+  const tageMit=Object.keys(b.tage).map(Number);
+  const von=TAGE[Math.min(...tageMit)][0], bis=TAGE[Math.max(...tageMit)][0];
+  const durch=tageMit.length>1&&Math.max(...tageMit)-Math.min(...tageMit)+1===tageMit.length;
+  const offen=b.offen||0, storno=Object.values(b.tage).some(t=>Object.values(t).some(s=>s.storno));
+  const band=`<div class="band"><span class="name">${esc(b.name)}</span>
+    <span class="meta">${esc(b.kunde)}${b.anr?` · <b>${b.anr}</b>`:""}</span>
+    ${b.uhr?`<span class="tag uhr">◷ rund um die Uhr · Tag + Nacht</span>`:""}
+    <span class="tag">${von}–${bis}${durch?" · durchgehend":""}</span>
+    ${b.soll?`<span class="tag soll">Soll ${esc(b.soll)}</span>`:""}
+    ${offen?`<span class="tag offen" title="Was fehlt, steht in jeder markierten Schicht">${offen} unvollständig</span>`:""}
+    ${storno?`<span class="tag">Storniert</span>`:""}
+    <span class="tun"><span class="schicht-tuer"><span>＋ Schicht</span><button title="Frühschicht anlegen"><b class="kurz">＋ </b>Früh</button><button title="Spätschicht anlegen"><b class="kurz">＋ </b>Spät</button><button title="Nachtschicht anlegen"><b class="kurz">＋ </b>Nacht</button><button title="Rund um die Uhr: zwei oder drei Schichten"><span class="lang">Rund um die Uhr</span><span class="kurz">◷ 24 h</span></button></span>
+    <button class="btn">Soll</button></span></div>`;
+  const fach=(d)=>{const t=b.tage[d];
+    return `<div class="fach ${d===HEUTE?"zeigen":""}">${b.spuren.map(sp=>{const s=t&&t[sp];
+      if(!s)return `<div class="frei" title="Schicht an diesem Tag anlegen">＋</div>`;
+      const leer=s.leute.filter(([,n])=>!n).length;
+      const fehlt=(s.offen||[]).length+leer;
+      const conf=s.leute.filter(x=>x[2]).length, mit=s.leute.filter(([,n])=>n).length;
+      return `<div class="karte ${fehlt&&!s.storno?"offen":""} ${s.storno?"storno":""}" title="${fehlt?"Unvollständig: "+esc((s.offen||[]).join(", ")):"Nur diesen Tag öffnen"}">
+        <div class="k1"><span class="spur s-${sp}" title="${{F:"Frühschicht",S:"Spätschicht",N:"Nachtschicht",T:"Tagschicht"}[sp]}">${{F:"F",S:"S",N:"N",T:"T"}[sp]}</span><span class="zeit">${s.zeit}</span>
+        ${s.storno?`<span class="marke">storniert</span>`:fehlt?`<span class="marke">${fehlt}</span>`:""}</div>
+        <div class="leute">${s.leute.map(([f,n,c])=>`<div class="${!n?"leer":c?"ok":""}"><em>${esc(f)}</em><span>${n?esc(n):"offen"}</span></div>`).join("")}</div>
+        <div class="fuss"><i class="${s.ln?"on":""}">LN</i><i>RE</i><i>LO</i><b>${conf}/${mit} ✓</b></div></div>`;}).join("")}</div>`;};
+  zeilen.insertAdjacentHTML("beforeend",`<article class="zeile ${offen?"offen":""}" id="z${i}">${band}<div class="woche">${TAGE.map((_,d)=>fach(d)).join("")}</div></article>`);
+  const eintrag=`<a href="#z${i}"><i class="${offen?"rot":storno?"grau":""}"></i>${esc(b.name)}<small>${tageMit.length}</small></a>`;
+  inhalt.insertAdjacentHTML("beforeend",eintrag); document.getElementById("liste2").insertAdjacentHTML("beforeend",eintrag);
+});
+</script>
+</body>
+</html>

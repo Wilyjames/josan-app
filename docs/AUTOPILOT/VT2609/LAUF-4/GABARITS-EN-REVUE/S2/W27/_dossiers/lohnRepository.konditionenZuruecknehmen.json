@@ -1,0 +1,149 @@
+{
+ "tor": "lohnRepository.konditionenZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:843)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "grund": 6,
+  "akteur": 6,
+  "drole": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: loehne",
+  "master: verlauf",
+  "gf: glocke",
+  "lohn: glocke",
+  "qm: loehne",
+  "gf: loehne"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "id": "m03|grundlohn||2026-12-01",
+   "grund": "LAUF 4, essai : taux posé par erreur",
+   "akteur": "Sabine Krug",
+   "drole": "lohn",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lohnkonditionen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : une version datée du taux horaire reprise : marquée zurückgenommen avec motif, elle cesse de payer (lohnRepository.konditionenZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kondition.ruecknahme-los"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|lohnRepository.konditionenZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole"
+   ],
+   "rezeptAnker": [
+    "kondition.ruecknahme-los"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|ohne-grund|lohnRepository.konditionenZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kondition.ruecknahme-los"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kondition.ruecknahme-los"
+   ]
+  },
+  {
+   "id": "2026-12-03|qm|falscher-akteur|lohnRepository.konditionenZuruecknehmen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kondition.ruecknahme-los"
+   ]
+  },
+  {
+   "id": "2026-12-03|gf|veraltet|lohnRepository.konditionenZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "kondition.ruecknahme-los"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

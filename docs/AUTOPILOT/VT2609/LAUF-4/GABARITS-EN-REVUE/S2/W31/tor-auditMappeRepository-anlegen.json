@@ -1,0 +1,11 @@
+{
+  "familie": "tor-auditMappeRepository-anlegen",
+  "schirm": "auditmappe",
+  "braucht": ["titel"],
+  "toren": ["auditMappeRepository.anlegen"],
+  "schritte": [
+    { "fuelle": "[data-anker=\"auditmappe.anlegen\"] input", "wert": "$eingabe.titel" },
+    { "klick": "[data-anker=\"auditmappe.anlegen\"] button" }
+  ],
+  "anmerkung": "src/modules/audit/components/AuditMappe.jsx:306-312 (.amp-anlegen, sans ancre par champ) : input Titel (seul input du bloc) puis bouton \"Neue Audit-Mappe\" (seul bouton du bloc) → anlegen() (:250-253) → MAGASIN.anlegen({titel}) (alias local de auditMappeRepository, src/data/repositories/auditMappe.js:333). Aucun id requis (création). Écran auditmappe (data-anker=\"auditmappe.schirm\", :264,273,280)."
+}

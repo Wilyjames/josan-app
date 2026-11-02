@@ -1,0 +1,1342 @@
+{
+ "_": "LAUF 4 · lot K8 · les pièges que l’instrument de test a déjà payés (LECONS-ET-OUTILS, FLAKY, KAMPAGNE §9 à §12, REZEPTE, et les six constats du jour 1 du LAUF 3), chacun devenu un contrôle que le joueur d’écran du lot K9 fait tout seul. Clause 546 : seules comptent les leçons qui valent pour l’outil d’aujourd’hui, Playwright ; chacune dit si elle vaut encore et pourquoi.",
+ "erzeugt": "2026-10-11",
+ "basis": "origin/v2-socle 5612b21d2",
+ "lot": "K8",
+ "pour": "K9 (scripts/v10/lauf4/ecran/)",
+ "quelle": {
+  "dateien": [
+   "docs/TEST-ULTIME/LECONS-ET-OUTILS.md",
+   "docs/TEST-ULTIME/FLAKY.md",
+   "docs/AUTOPILOT/VT2609/KAMPAGNE.md §9 à §12",
+   "docs/AUTOPILOT/VT2609/REZEPTE.md",
+   "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl (lignes 89 à 94)"
+  ],
+  "elemente": 92,
+  "releve": "relevé par un sous-agent Sonnet, arrêté avant sa vérification finale ; ses 92 entrées reprises telles quelles, une leçon répétée dans plusieurs sources n’y figure qu’une fois"
+ },
+ "summe": {
+  "oui": 78,
+  "en partie": 12,
+  "non": 2
+ },
+ "par_couche": {
+  "session": 10,
+  "navigation": 10,
+  "horloge": 9,
+  "monde": 1,
+  "recette": 13,
+  "lecture": 30,
+  "attente": 8,
+  "donnees": 6,
+  "reseau": 4,
+  "machine": 1
+ },
+ "lecons": [
+  {
+   "id": "LEC-001",
+   "titre": "Page de connexion lue comme écran vide",
+   "couche": "session",
+   "piege": "Une session perdue rend l'écran de connexion à la place de l'écran attendu, et la recette conclut « conteneur absent » ou « 0 carte » comme si l'écran métier était vide.",
+   "incident": "LAUF 3 jour 1 (courses du 08.10 au soir, jour 26.11) : la voie 1 a rendu sept fois da:false avec « le conteneur .wp est absent de la page », et le geste de M01 a lu « Willkommen zurück … Anmelden Passwort vergessen? » ; les deux navigateurs étaient sur la page de connexion.",
+   "controle": "Avant de conclure qu'un conteneur, une liste ou une carte est absent, tester si la page est l'écran de connexion (formulaire e-mail et mot de passe, bouton « Anmelden », texte « Willkommen zurück ») ; si oui, verdict SESSION PERDUE (classe instrument), jamais FAIL de l'écran métier.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Playwright ne sait pas qu'une session applicative est morte : un localisateur absent finit en délai dépassé générique, donc le diagnostic « session perdue » reste à poser par le joueur avant tout verdict d'absence.",
+   "quellen": [
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+1",
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+5"
+   ]
+  },
+  {
+   "id": "LEC-002",
+   "titre": "Session morte en plein geste, cause non tranchée",
+   "couche": "session",
+   "piege": "Une session qui meurt pendant un geste alors que le jeton est encore valide n'est ni une expiration ni un sélecteur mort, et sa cause (déconnexion déclenchée par l'app ou navigation de la recette) ne s'attribue pas au hasard.",
+   "incident": "LAUF 3 jour 1, seconde course du 26.11 : chez M01, M02 et M03 l'app était connectée au début du geste (jeton valide jusqu'à 23:43 pour un geste de 22:43 à 22:50) et rendait l'écran de connexion à la fin, alors que le geste suivant du même profil passait en 46 s ; classe BLOCKED_JOUR, cause à trancher entre src et la recette.",
+   "controle": "Quand une session meurt pendant un geste, relever pendant ce geste les réponses réseau en 401, les navigations de la page et les appels à signOut, puis trancher app ou instrument avant d'écrire un constat ; tant que ce n'est pas tranché, le geste est BLOCKED nommé et rien n'est consigné comme défaut de l'app ni écrit dans src.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Les écouteurs page.on('response'), page.on('framenavigated'), page.on('console') et la trace Playwright donnent exactement ces relevés ; le contrôle est à câbler, il ne devient pas caduc.",
+   "quellen": [
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+5",
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+1"
+   ],
+   "note": "La source laisse deux lectures ouvertes (app : une écriture rend 401 et le client se déconnecte ; instrument : la recette perd le jeton en route par un rechargement dur ou un clic sur une sortie) ; aucune n'est établie."
+  },
+  {
+   "id": "LEC-003",
+   "titre": "Deux navigateurs sur le même compte",
+   "couche": "session",
+   "piege": "Deux navigateurs ou deux lanceurs sur le même compte ou le même profil se prennent la session, et le geste lit ensuite l'écran de connexion.",
+   "incident": "LAUF 3 jour 1 (08.10 au soir) : la chaîne 19 de la coordination est partie sur la même machine pendant la course du jour, mémoire libre tombée à 50 Mo, et « les deux navigateurs se sont pris la session ». Règle écrite au LAUF 2 : jamais deux lanceurs sur le même profil Chrome, l'écluse les met en file.",
+   "controle": "Un compte n'est ouvert que dans un seul contexte à la fois ; avant d'ouvrir un contexte pour un rôle, vérifier qu'aucun autre contexte vivant ne porte ce compte ; un geste à deux acteurs utilise deux comptes distincts (le droit retiré en session vivante se joue sous deux comptes, sans rechargement, seul sur la machine).",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Un contexte Playwright par rôle isole les cookies, mais deux contextes ou deux workers sur le même compte partagent la session côté serveur : l'exclusion par compte (un seul worker par rôle) reste à tenir.",
+   "quellen": [
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+1",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.78",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.129",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.160"
+   ],
+   "note": "La source affirme le fait observé (la session prise) sans donner le mécanisme exact côté serveur. Le cas légitime à deux navigateurs est celui du droit kraftstoff retiré en session vivante (2026-09-29|gf|5), joué seul sur le pool."
+  },
+  {
+   "id": "LEC-004",
+   "titre": "Abmelden et changement de mot de passe ferment les autres sessions",
+   "couche": "session",
+   "piege": "signOut() sans portée est global et un changement de mot de passe ferme les autres sessions du compte : un clic de sortie ou de changement tue les sessions des autres contextes du même compte.",
+   "incident": "Règle posée le 24.09.2026 pour l'exception « Passwort ändern » (jamais « Abmelden » dans un contexte neuf, le contexte se ferme, c'est tout) ; TEST 2 avait déjà écrit « logout en dernier geste de campagne ».",
+   "controle": "Ne jamais cliquer « Abmelden » dans un contexte de preuve ni dans un contexte de rôle en cours de passe : fermer le contexte à la place ; la déconnexion n'est jouée qu'en dernier geste de la campagne, ou sous un compte dédié ; après un changement de mot de passe, rouvrir une session fraîche pour les autres contextes du compte.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "context.close() ferme sans appeler signOut, ce qui est le bon réflexe, mais la portée globale de la déconnexion et du changement de mot de passe est côté serveur et ne dépend pas de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.19",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.213"
+   ]
+  },
+  {
+   "id": "LEC-005",
+   "titre": "Reconnexion automatique impossible sans carte de couloir ni secret",
+   "couche": "session",
+   "piege": "Une session perdue en cours de journée arrête la voie du profil, parce que la campagne ne détient aucun moyen de se reconnecter toute seule.",
+   "incident": "LAUF 3 jour 1 : aucun des 30 profils ne portait de carte de couloir (JOSAN-COULOIR.json absent), anmeldung_im_fenster rendait { ja:false, code:'kein_couloir' } et la connexion restait le geste de Wilfrid. Précédent du 16.08 : le coffre DPAPI n'avait jamais été créé (« Credential file missing »).",
+   "controle": "Avant la passe, vérifier pour chaque rôle qu'un état de session valide existe ET qu'un moyen de se reconnecter est disponible (secret au coffre, jamais en clair) ; si l'un des deux manque, la voie s'arrête en le nommant (BLOCKED « reconnexion impossible ») au lieu de jouer sur une page de connexion.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "storageState fige une session mais ne la renouvelle pas : si le jeton meurt, Playwright ne sait pas se reconnecter sans un assistant de connexion que le joueur doit fournir.",
+   "quellen": [
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+5",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.160-173"
+   ]
+  },
+  {
+   "id": "LEC-006",
+   "titre": "Session de plus de 24 h : reauthentication_needed",
+   "couche": "session",
+   "piege": "Supabase refuse un changement sensible (réglage « Secure password change ») quand la session a plus de 24 h ; un geste sensible joué sur une vieille session est refusé pour une raison étrangère à l'app.",
+   "incident": "Lu désactivé au staging le 24.09.2026 ; la recette rend alors BLOCKED avec ce motif sans rien changer.",
+   "controle": "Avant un geste sensible (mot de passe, e-mail), relever l'âge de la session du contexte ; au-delà de 24 h, rouvrir une session fraîche ou rendre BLOCKED « reauthentication_needed » en l'écrivant ; ne jamais classer FAIL.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Des états de session sauvegardés une fois et réutilisés pendant trois semaines vieillissent bien au-delà de 24 h ; Playwright ne le signale pas.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.20"
+   ],
+   "note": "Le réglage était désactivé au staging à cette date ; le contrôle ne sert que si le réglage change."
+  },
+  {
+   "id": "LEC-007",
+   "titre": "Onglet actif au chargement dépendant du profil navigateur",
+   "couche": "session",
+   "piege": "L'onglet actif de la page de connexion (Mitarbeiter ou Disposition) dépend d'une préférence persistée du profil navigateur ; supposer Disposition fait chercher le formulaire au mauvais endroit.",
+   "incident": "15.08 : un profil déjà utilisé ouvrait sur Disposition ; 16.08 : un profil neuf ouvre sur Mitarbeiter. Ce n'est pas un défaut mais une préférence mémorisée. L'écran actif d'un menu se lit sur la classe .on.",
+   "controle": "Avant de remplir le formulaire de connexion, cliquer explicitement l'onglet voulu, attendre qu'il porte la classe jg-tab on, puis vérifier un seul form, un seul input[type=email] (autocomplete=username) et un seul input[type=password] (autocomplete=current-password) ; plus généralement lire l'écran actif sur .on, ne jamais le supposer.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Un contexte neuf sans préférence ouvre sur Mitarbeiter et un état sauvegardé qui porte la préférence ouvre ailleurs : les deux cas se rencontrent, l'attente automatique n'y change rien.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.72-90",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.55"
+   ]
+  },
+  {
+   "id": "LEC-008",
+   "titre": "Geste joué sous le mauvais profil ou le mauvais compte",
+   "couche": "session",
+   "piege": "Une règle se déclenche sous un profil précis ; la jouer sous master ou sous un compte voisin prouve autre chose que la règle.",
+   "incident": "Leçon 13 (« QUI peut déclencher la règle ? ») ; règle de la campagne : chaque geste est posé sous le compte de celui qui le pose dans la maison (14 rôles, 15 Mitarbeiter) ; le changement de mot de passe n'est joué que par le compte du joueur lui-même, et seulement si la session de la page est la sienne.",
+   "controle": "Chaque geste est lié à son rôle ; avant le geste, lire l'identité de la session ouverte (profil affiché, e-mail du compte) et la comparer au rôle du geste ; un écart rend BLOCKED « mauvais compte » sans rien poser.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Un contexte avec état de session par rôle est exactement ce modèle, mais Playwright n'empêche pas d'utiliser le mauvais contexte ; la vérification d'identité à l'arrivée reste au joueur.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.244",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.9",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.15"
+   ]
+  },
+  {
+   "id": "LEC-009",
+   "titre": "Séparation des profils prouvée côté client seulement",
+   "couche": "session",
+   "piege": "Tant qu'un seul compte porte tous les profils, la séparation des profils vue à l'écran n'est qu'une séparation côté client ; le verrou serveur existe par compte.",
+   "incident": "TEST 3 : « séparation des profils = CLIENT tant qu'un seul compte les porte tous (verrou serveur établi par COMPTE, TEST 2) ».",
+   "controle": "Un test de droit ne vaut pour le serveur que s'il est joué sous un compte distinct qui n'a pas le droit ; la bascule « Profil wechseln » dans un même compte est notée « preuve côté client » au registre.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Un état de session par rôle donne un compte par rôle, donc des droits serveur réels ; la bascule de profil sous un compte unique reste un test côté client, quel que soit l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.215-217"
+   ]
+  },
+  {
+   "id": "LEC-010",
+   "titre": "Changement de mot de passe : ne jamais perdre le compte",
+   "couche": "session",
+   "piege": "Changer un mot de passe par l'écran peut laisser le compte inaccessible si la remise de l'ancien échoue, ou si la preuve est prise pendant qu'une requête de changement est encore en vol.",
+   "incident": "Exception du 24.09.2026, sous la variable JOSAN_BE_PASSWORT_AUSNAHME=1 : ordre imposé (preuve de l'ancien dans un contexte neuf, nouveau au coffre AVANT l'écran puis relu, changement, preuve du nouveau en contexte neuf, remise de l'ancien dans la même session, preuve de l'ancien, effacement de l'entrée temporaire). La preuve ne se prend que fenêtre au repos : tant que « Passwort speichern » est occupé, une requête peut encore poser son secret.",
+   "controle": "Jouer le changement dans l'ordre : prouver l'ancien par une connexion en contexte neuf, écrire le nouveau au coffre avant de le taper, changer, prouver le nouveau en contexte neuf, remettre l'ancien dans la même session, prouver l'ancien, effacer l'entrée temporaire ; attendre que le bouton ne soit plus occupé avant toute preuve (deux minutes au plus) ; si la remise n'est pas prouvée, FAIL, entrée conservée, commande de reprise nommée ; tant qu'une entrée existe, refuser de rejouer.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "browser.newContext() donne le contexte neuf des preuves ; l'ordre et l'attente du repos sont des règles du joueur que l'outil ne porte pas.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.17-18",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.21",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.13"
+   ]
+  },
+  {
+   "id": "LEC-011",
+   "titre": "Vue Mitarbeiter du master sans sortie",
+   "couche": "navigation",
+   "piege": "La MITARBEITER-ANSICHT du master n'offre aucune sortie : on n'en ressort qu'en rechargeant, ce qui coupe le geste en cours.",
+   "incident": "Outil du 15.08 (sidebar master, groupe MITARBEITER-ANSICHT, clic sur le nom) et constat à traiter de TEST 4.",
+   "controle": "Ne pas utiliser la vue Mitarbeiter du master pour jouer un geste de rôle ; si elle est elle-même testée, la jouer dans un contexte jetable, en sortir par rechargement après avoir vidé la file d'écriture, puis attendre le retour du shell de l'app.",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "Avec un contexte par rôle le joueur n'a plus besoin de passer par la vue du master, mais l'absence de sortie reste un fait à tenir si cette vue est jouée.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.40-45",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.221-222"
+   ]
+  },
+  {
+   "id": "LEC-012",
+   "titre": "Saut d'horloge pris pour une inactivité par le garde de session",
+   "couche": "horloge",
+   "piege": "Un saut d'horloge de plusieurs heures dans une même session (06:00 puis 18:00) peut être lu par le garde de session comme une longue inactivité et fermer la session, sans que le jeton ait expiré.",
+   "incident": "Le lanceur pose la page à 06:00 et uhrSetzen avance à 18:00 dans la même session ; au LAUF 3 jour 1 la session du Mitarbeiter est morte en plein geste avec un jeton encore valide ; le Drehbuch v3 prévoit de jouer une fois au temps réel la session de 25 minutes.",
+   "controle": "Après chaque saut d'horloge de plus de 20 minutes, émettre un geste d'activité (mouvement de souris, frappe, clic neutre) avant toute navigation ou tout geste métier, puis relire que la session est vivante (identité affichée) avant de continuer.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "L'horloge de la maison est injectée par addInitScript : l'app voit le saut, le serveur non, et Playwright n'émet aucune activité de lui-même ; la règle reste entière.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.54",
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+5",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.202"
+   ],
+   "note": "La source ne nomme pas le garde d'inactivité comme cause du constat du 26.11 (cause laissée ouverte entre app et instrument). Le contrôle est la précaution demandée par la consigne de ce lot, appuyée sur trois faits écrits : le saut d'horloge de 12 heures, la session de 25 minutes et la session morte à jeton valide."
+  },
+  {
+   "id": "LEC-013",
+   "titre": "Expiration de session non jouable en temps compressé",
+   "couche": "horloge",
+   "piege": "Avec une horloge décalée côté page et un serveur au temps réel, l'expiration d'une session ne se joue pas en temps compressé.",
+   "incident": "TEST 2 : « expiration non jouable » ; Drehbuch v3 (08.10) : la session de 25 minutes est jouée une fois au temps réel.",
+   "controle": "Le geste d'expiration de session se joue une fois, au temps réel, dans un contexte dédié sans horloge injectée, noté « temps réel » au registre ; en temps compressé il rend BLOCKED nommé.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "L'horloge injectée par addInitScript décale la page seule ; l'expiration réelle exige d'attendre le vrai temps ou de désactiver l'injection pour ce contexte.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.213",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.202"
+   ]
+  },
+  {
+   "id": "LEC-014",
+   "titre": "Horloge client décalée, serveur au temps réel",
+   "couche": "horloge",
+   "piege": "La page vit au jour du geste et le serveur au temps réel : tout horodatage ou toute échéance calculée par le serveur appartient à un autre jour que celui que la page affiche.",
+   "incident": "Décision de Wilfrid du 10.09 au soir : temps compressé, horloge de la page décalée au jour du geste par JOSAN_V10_UHR, serveur au temps réel.",
+   "controle": "Ne jamais comparer une date écrite par le serveur (création, jeton, échéance) à l'horloge injectée ; lire les attendus dans le monde du jour et non dans la date réelle ; marquer au registre les mesures dont une part dépend du temps serveur.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "addInitScript décale la page comme le faisait le lanceur de l'époque et laisse le serveur au temps réel ; l'asymétrie est identique.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.7"
+   ]
+  },
+  {
+   "id": "LEC-015",
+   "titre": "Heure de Berlin écrite en dur, dates prises en UTC",
+   "couche": "horloge",
+   "piege": "Un décalage horaire écrit en dur (+02:00) ou un jour pris par toISOString().slice(0,10) donne le mauvais instant ou le mauvais jour dès que la saison ou l'heure locale change.",
+   "incident": "L'exemple de lancement de la campagne écrit JOSAN_V10_UHR=2026-09-24T06:00:00+02:00 (heure d'été) alors que le LAUF 4 joue fin novembre et en décembre (heure d'hiver) ; le helper berlin(jour, heure) existe pour cela. Le correctif n°251 (18.08) a remplacé toISOString().slice(0,10) par isoDay dans trois fichiers, et l'examen général laissait « dates hors lib/dates.js ».",
+   "controle": "Calculer chaque instant de l'horloge de la maison avec une fonction qui connaît Europe/Berlin (berlin(jour, heure)), jamais avec un décalage littéral ; formater les jours en date locale (isoDay), jamais en UTC ; au démarrage du contexte, relire que la page lit bien le jour et l'heure attendus à Berlin.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "L'injection par addInitScript reçoit un instant que le joueur calcule : le décalage littéral et le formatage UTC restent des pièges de l'appelant, quel que soit l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.54",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.65",
+    "docs/TEST-ULTIME/FLAKY.md l.211",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.160"
+   ],
+   "note": "La source ne dit pas que le correctif n°251 est un défaut de fuseau (elle dit « un formatage de date »). L'entrée rapproche le décalage +02:00 de l'exemple, le helper berlin() et ce correctif sans l'affirmer."
+  },
+  {
+   "id": "LEC-016",
+   "titre": "La cible d'horloge doit survivre au rechargement et ne jamais remonter",
+   "couche": "horloge",
+   "piege": "Un rechargement remet la page au temps réel si la cible d'horloge n'est pas conservée, et une recette qui remonte le temps casse l'ordre des constats.",
+   "incident": "Contrat de recette : la page est posée au jour du geste à 06:00 ; pour « plus tard dans la journée », uhrSetzen avance la cible, qui survit au rechargement ; « une recette ne remonte jamais le temps ».",
+   "controle": "Conserver la cible d'horloge hors de la page (variable du contexte relue par le script d'initialisation à chaque chargement) ; après chaque navigation ou rechargement, relire l'heure de la page et la comparer à la cible ; refuser tout geste dont l'heure précède l'heure courante de la page.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "addInitScript est rejoué à chaque navigation : la cible doit venir d'un état conservé, et le garde de monotonie n'existe pas dans l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.54"
+   ]
+  },
+  {
+   "id": "LEC-017",
+   "titre": "La nuit qui franchit minuit : le constat est du lendemain",
+   "couche": "horloge",
+   "piege": "Le constat d'une Schicht de nuit tombe le lendemain matin ; l'enchaîner avec les Schichten de jour du même jour fait perdre à chaque constat sa propre heure de fin.",
+   "incident": "M09 le 29.09, 22:00 à 06:00 : décision du 11.09, geste joué dans un lauf séparé après les Schichten de jour du même jour, avec --nur.",
+   "controle": "Le constat d'une Schicht de nuit se joue dans son propre passage, à l'heure de fin de la Schicht (jour suivant), après les gestes de jour ; ne jamais le grouper avec les gestes du jour de début.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Le saut d'horloge au lendemain est une consigne du joueur, indépendante de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.132"
+   ]
+  },
+  {
+   "id": "LEC-018",
+   "titre": "Le mois d'un geste ne se déduit pas du mois de son jour",
+   "couche": "horloge",
+   "piege": "La fenêtre ne tombe pas au même endroit des mois d'un lauf à l'autre : déduire le mois clos du mois du jour du geste donne un mois faux.",
+   "incident": "Le septième jour était le 30.09, dernier jour de son mois ; il est le 02.12, déjà dans le second mois de la fenêtre. Règle : le mois clos est le premier de periode.monate.",
+   "controle": "Lire les mois de la campagne dans la période du monde (liste des mois), jamais dans la date du geste ; le mois clos est le premier de la liste.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Règle de données du monde, sans lien avec l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.190"
+   ]
+  },
+  {
+   "id": "LEC-019",
+   "titre": "Dates de l'ancienne fenêtre écrites en dur dans les recettes",
+   "couche": "horloge",
+   "piege": "Une recette qui porte des dates, des semaines ou un mois de l'ancienne fenêtre en dur refuse sans rien dire de l'app, ou pire pose des données fausses dans le monde du nouveau lauf.",
+   "incident": "Soixante-sept gestes du Drehbuch v3 rendaient « jour X non couvert » ; quatre corps écrivaient dans l'application un Wochenbericht « KW 39 », une Notiz « bestanden am 05.10.2026 », une Schulung au 10.11 et un mois « September 2026 » cherché à l'écran. tag.mjs lit désormais période et jours dans le Drehbuch et refuse tout jour absent plutôt que de deviner.",
+   "controle": "Aucune date, semaine ou mois littéral dans un scénario : tout vient de la période du monde et du jour du geste ; un test statique du dépôt de scénarios refuse tout littéral de date de l'ancienne fenêtre ; un scénario hors de sa fenêtre refuse AVANT la première écriture.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Les spécifications Playwright ont la même tentation d'écrire des dates en dur ; le garde statique et le refus avant écriture restent à poser.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.183",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.192",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.194",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.180"
+   ]
+  },
+  {
+   "id": "LEC-020",
+   "titre": "Horloge feinte avortée : la valeur rendue est celle de l'horloge réelle",
+   "couche": "horloge",
+   "piege": "Un test d'échéances qui pose une horloge feinte et qui est avorté en plein vol n'a pas rendu son horloge : le test suivant lit la vraie date du jour et on y lit une règle métier fausse.",
+   "incident": "n170 ⑥⑦ (19.08) : echeanceAm(2026-08-15) rendait 2026-09-15, exactement la date réelle du jour ; la cause était le test ⑥ tué en vol pendant ses await import(), non une règle métier fausse.",
+   "controle": "Avant de conclure sur une échéance ou une date relative, relire l'horloge de la page et la comparer à la cible posée ; un test d'horloge ne rend jamais la main sans la rétablir ; un contexte neuf par geste daté.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Avec un contexte par geste et un script d'initialisation rejoué à chaque chargement l'état ne fuit pas entre tests, mais l'horloge de la page doit être relue avant de lire une échéance.",
+   "quellen": [
+    "docs/TEST-ULTIME/FLAKY.md l.342",
+    "docs/TEST-ULTIME/FLAKY.md l.401-406",
+    "docs/TEST-ULTIME/FLAKY.md l.433-435"
+   ],
+   "note": "Le test en cause est un banc vitest avec horloge feinte de vitest ; la transposition à l'horloge injectée est prudente."
+  },
+  {
+   "id": "LEC-021",
+   "titre": "Règle absente de la fenêtre : prouvée au banc, pas à l'écran",
+   "couche": "monde",
+   "piege": "Une règle dont le cas n'arrive pas dans la fenêtre jouée (jour férié, majoration FZ de 125 %) ne peut pas être déclarée verte par un geste d'écran.",
+   "incident": "Drehbuch v3 : aucun Feiertag du 26.11 au 09.12 ; la majoration FZ de 125 % est prouvée au banc wortlaut-479-fz-125-die-nacht-auf-dem-feiertag ; le samedi 05.12 prend la place du Feiertag du 03.10 comme jour de pointe.",
+   "controle": "Pour chaque règle dont l'événement déclencheur n'a pas lieu dans la fenêtre, inscrire « non jouée à l'écran, prouvée au banc » avec le nom du banc, et non PASS ; le LAUF 4 refait ce relevé pour sa propre fenêtre.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Décision de couverture indépendante de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.198"
+   ]
+  },
+  {
+   "id": "LEC-022",
+   "titre": "Écriture en vol abandonnée par la navigation, état local lu comme un fait",
+   "couche": "navigation",
+   "piege": "Recharger, naviguer ou fermer l'onglet pendant qu'une écriture attend dans la file de l'app l'abandonne ou la retarde jusqu'au prochain chargement du profil, alors que l'écran relit déjà « ✓ DURCHGEFÜHRT » (état local, doctrine B).",
+   "incident": "28.09 et 30.09 (LAUF 2) : les constats de l'Einsatzleiter se relisaient « ✓ DURCHGEFÜHRT » pendant que leur écriture attendait ; l'onglet se refermait et les huit constats du 29.09 ne sont partis qu'à la phase A du 30.09, ou jamais. Les jours 5, 7 et 8 du LAUF 2 sont rouges pour cela : la page gelait après le clic et la recette rechargeait par-dessus l'écriture en vol.",
+   "controle": "Avant tout rechargement, toute navigation ou toute fermeture de page, attendre window.__josanInFlight = 0 (120 s au plus) et mesurer l'attente (schreibungen_vor_schliessen) ; un geste d'écriture n'est PASS qu'après file vidée puis relecture à l'écran après rechargement ; si le compteur ne retombe pas, BLOCKED nommé.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "page.close(), context.close() et page.reload() de Playwright n'attendent pas la file d'écriture de l'app, et les assertions qui réessaient voient l'état optimiste dès qu'il apparaît : l'attente explicite sur __josanInFlight doit précéder chaque sortie.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.150",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.146",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.119"
+   ]
+  },
+  {
+   "id": "LEC-023",
+   "titre": "La liste d'onglets de l'outil peut mentir",
+   "couche": "navigation",
+   "piege": "Deux outils du même pilote peuvent tenir deux pages différentes (poignée périmée après le redémarrage du navigateur), et la mesure se fait alors sur about:blank.",
+   "incident": "16.08 : browser_tabs annonçait un seul onglet about:blank pendant que browser_navigate rendait un vrai snapshot de josan-cockpit.de ; browser_evaluate mesurait location.href = about:blank ; seul un onglet neuf a réaligné les trois outils.",
+   "controle": "Avant toute mesure, faire dire à la page elle-même son URL et son hôte (location.href) et les comparer à ceux attendus ; en cas d'écart, rouvrir une page neuve ; ne jamais écrire « écran vide » sans cette vérification.",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "Playwright n'a qu'un objet Page cohérent, la divergence entre deux outils disparaît ; le contrôle d'URL reste utile pour détecter about:blank, une redirection ou une page d'erreur.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.94-108"
+   ]
+  },
+  {
+   "id": "LEC-024",
+   "titre": "Le segment Büro a sa propre barre des mois",
+   "couche": "navigation",
+   "piege": "Le segment Büro du Monatsabschluss a sa propre barre des mois (un champ type month), pas celle du Lohn-Monat ; lire ou poser le mois dans la mauvaise barre ne change rien à l'écran visé.",
+   "incident": "Monatsabschluss de septembre joué le 11.09 : la recette l'a appris en le jouant.",
+   "controle": "Avant de poser ou de lire un mois, identifier le segment actif (Lohn-Monat ou Büro) et utiliser SA barre ; pour le champ de type month, écrire la valeur au format AAAA-MM puis relire ce que l'écran affiche.",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "locator.fill() accepte le format AAAA-MM d'un champ month, mais l'identification du bon segment reste au joueur.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.156"
+   ]
+  },
+  {
+   "id": "LEC-025",
+   "titre": "Cible choisie par son rang dans une liste",
+   "couche": "navigation",
+   "piege": "Choisir un élément par sa position (x[0], dernière carte, tuile n°i, première Rechnung qui répond) agit sur une place que personne n'a choisie.",
+   "incident": "Le Verlauf affiche le plus récent en haut, donc la dernière carte du DOM est la plus ancienne (leçon 24) ; la bascule de profil se fait par .pw-tile[i] dans un ordre positionnel de 14 tuiles ; une Baustelle avec un Nachtrag porte deux Rechnungen et « la première qui répond » agirait sur la mauvaise pièce ; deux motifs qui répondent rendent choix_ambigu.",
+   "controle": "Cibler par identité (id, nom, numéro, code), jamais par rang ; avant de cliquer, relire l'id de la cible ; si deux candidats répondent, rendre « choix ambigu » en nommant les deux et n'agir sur aucun.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "locator.first() et nth() de Playwright rendent le piège facile ; le contrôle reste, et le rôle avec un nom précis est la forme à imposer.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.247-248",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.259-261",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.51-56",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.191",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.188"
+   ],
+   "note": "La liste des 14 tuiles du sélecteur de profil (0 master … 13 verwaltung) date du 15.08 ; le LAUF 3 compte 16 profils. Chaque geste de bascule coûtait environ 1 s d'attente."
+  },
+  {
+   "id": "LEC-026",
+   "titre": "Clic sur l'emballage et non sur la feuille",
+   "couche": "navigation",
+   "piege": "Un clic qui tombe sur un div parent de même texte que son bouton ne déclenche rien, sans toast ni écriture, et fait chercher le défaut dans le magasin.",
+   "incident": "LAUF 1 : sept rattachements de Rechnung morts ; le helper klick() ne garde plus que les candidats qui n'en contiennent aucun autre et écarte les boutons désactivés ; on mesure où tombe le clic (window.__diagKlick) avant d'accuser une porte.",
+   "controle": "Cliquer par rôle et nom accessible sur l'élément feuille, jamais sur un conteneur de même texte ; ignorer les boutons désactivés ; quand un geste « ne fait rien » en silence, relever où le clic est tombé avant d'accuser l'app.",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "Les localisateurs par rôle de Playwright et ses contrôles d'actionnabilité (activé, visible, non recouvert) couvrent l'essentiel ; le relevé de l'endroit du clic reste utile et la trace le fournit.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.142"
+   ]
+  },
+  {
+   "id": "LEC-027",
+   "titre": "Feuille laissée ouverte qui couvre la cible",
+   "couche": "navigation",
+   "piege": "Une feuille JosanWahl restée ouverte, posée en fixe au-dessus de la barre du plan, recouvre la cible ; une boucle d'essais qui ouvre la feuille et ne la referme que sur échec arrive à l'essai suivant feuille ouverte.",
+   "incident": "LAUF 3 jour 1 : onze gestes sur seize ont rendu « la colonne du 2026-11-26 n'est plus affichée » ; le correctif ferme la feuille (wahlZu) avant l'essai de création et détecte le couvreur par elementFromPoint.",
+   "controle": "Avant chaque essai, refermer toute feuille ou fenêtre ouverte par l'essai précédent et vérifier qu'aucun élément recouvrant n'est ouvert (aria-expanded) ; si la cible est recouverte, nommer le couvreur dans le motif.",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "L'actionnabilité de Playwright attend que la cible reçoive les événements et nomme l'élément qui intercepte dans son journal ; refermer ce que la boucle a ouvert reste au joueur.",
+   "quellen": [
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+2"
+   ]
+  },
+  {
+   "id": "LEC-028",
+   "titre": "Écran en lecture seule pris pour un défaut de l'écran",
+   "couche": "navigation",
+   "piege": "Un plan en lecture seule (mois clos ou droit manquant) ne rend pas les boutons d'écriture ; la recette accuse l'écran alors que c'est un défaut de MONDE.",
+   "incident": "LAUF 3 jour 1 : .addweek n'est rendu que si le plan n'est pas en nurLesen (App.jsx l.10791) ; Monatsabschluss de septembre : la carte et les boutons de ligne du Büro disparaissent sur mois clos, ce qui est la règle.",
+   "controle": "Avant un geste d'écriture, vérifier que l'écran est inscriptible (la porte d'écriture est rendue) ; sinon relever la cause (mois clos, droit manquant) et rendre BLOCKED « monde » avec le mois ou le droit, jamais FAIL de l'écran.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Playwright attend qu'un bouton apparaisse puis tombe en délai dépassé sans dire pourquoi : la cause (lecture seule) est à diagnostiquer par le joueur.",
+   "quellen": [
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+2",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.154"
+   ]
+  },
+  {
+   "id": "LEC-029",
+   "titre": "Un seul motif d'échec pour plusieurs causes",
+   "couche": "navigation",
+   "piege": "Une même phrase de refus (« la colonne n'est plus affichée », « jour X non couvert ») cache plusieurs causes distinctes et fait accuser l'app d'un défaut qui est dans le monde ou dans l'instrument.",
+   "incident": "LAUF 3 jour 1 : quatre causes sous un motif (session perdue, écran du plan quitté, feuille ouverte, plan en lecture seule) ; soixante-sept gestes rendaient « jour X non couvert », un refus qui ne dit rien de l'application.",
+   "controle": "Sur un échec de localisation, relever dans l'ordre : session (écran de connexion), écran quitté (conteneur du plan absent), recouvrement, lecture seule ; écrire une phrase de refus par cause, la session d'abord, et joindre les quantièmes lus contre les attendus.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Les messages d'erreur de Playwright sont des délais dépassés génériques : la chaîne de diagnostic doit être posée par le joueur autour des attentes.",
+   "quellen": [
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+2",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.183"
+   ]
+  },
+  {
+   "id": "LEC-030",
+   "titre": "Sélecteur mort : classes absentes de la source",
+   "couche": "recette",
+   "piege": "Un motif ou un localisateur qui nomme des classes CSS absentes de la source cherche sans trouver, et le niveau visé peut être le mauvais (jour au lieu de semaine).",
+   "incident": "rz-ma-schicht nommait .mwk-h, .mplan-h et .mday-h ; les deux premières n'existent nulle part dans la source et la troisième est l'en-tête d'une colonne de jour ; l'en-tête de semaine de la vue Mitarbeiter est le bandeau .bst-woche de GanzeWocheLeiste.jsx. Trouvé par balayage le 08.10.",
+   "controle": "Balayer les localisateurs du joueur contre la source de l'app (chaque classe ou attribut cité doit exister) ; préférer rôle, nom ou attribut de test ; nommer dans le refus ce qui a été lu et à quel niveau (jour ou semaine).",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Un sélecteur CSS mort donne un délai dépassé silencieux sous Playwright comme avant ; le balayage contre la source reste la garde.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.329"
+   ]
+  },
+  {
+   "id": "LEC-031",
+   "titre": "Correctif juste mais invisible : mesurer sur l'écran exact",
+   "couche": "lecture",
+   "piege": "Un correctif posé dans un élément qui n'est rendu que Kasten déplié n'existe pas à l'écran tant que le Kasten reste fermé ; le re-mesurer sur un écran voisin ne prouve rien.",
+   "incident": "Leçon 25 : posé dans k2-dayh, il n'existait pas tant que le Kasten restait fermé ; k2-day* désigne le Kasten DÉPLIÉ, wm-card la mosaïque.",
+   "controle": "Re-mesurer toujours sur l'écran exact du défaut : déplier le Kasten, vérifier que l'élément mesuré est visible et que la variante d'affichage (déplié ou mosaïque) est celle du défaut.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Une attente de visibilité Playwright attendrait un élément caché sans dire que l'état d'affichage est faux ; le choix de la variante reste au joueur.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.261-264"
+   ]
+  },
+  {
+   "id": "LEC-032",
+   "titre": "Boîtes de dialogue natives (window.prompt)",
+   "couche": "navigation",
+   "piege": "Deux écrans de l'app appellent encore window.prompt (UnterkunftVertraege.beenden et FgVorschlaege.ablehnen) ; une boîte native non prévue bloque le pilote ou reçoit une réponse au hasard.",
+   "incident": "Piège de l'instrument consigné (« window.prompt survit … stubber ») ; le dépôt porte par ailleurs un banc n124-keine-systemfenster.",
+   "controle": "Enregistrer un gestionnaire de dialogue avant ces deux gestes, y répondre avec le texte prévu et consigner tout dialogue natif imprévu comme constat ; aucun dialogue ne reste sans réponse.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Playwright ferme automatiquement les dialogues quand aucun écouteur n'existe : prompt rend alors null et l'app lit un refus ; le gestionnaire explicite est indispensable.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.66-68"
+   ],
+   "note": "La source dit seulement « stubber » ; l'effet exact d'une boîte non gérée sur l'ancien pilote n'est pas décrit."
+  },
+  {
+   "id": "LEC-033",
+   "titre": "Mesure trop tôt : l'écriture asynchrone n'est pas revenue",
+   "couche": "attente",
+   "piege": "Une mesure prise avant la fin d'une écriture asynchrone accuse l'application à la place de l'horloge.",
+   "incident": "17.08, n°234 : select.st-sel ramené à vide, relu à l'appel suivant, affichait encore « Ausfallschicht unbezahlt » ; deux appels plus loin, sans aucun geste, la valeur était vide et la carte repassée « ✓ 1/1 ». Décision 7.7 : un rouge d'écriture lente n'est pas un défaut ; décision 7.14 : une décision Kraftstoff écrit sa clé, puis state:eventlog, puis l'archive (1,2 Mo au staging) avant que la carte se referme ; six Schulungen lues trop tôt au LAUF 2 jour 7.",
+   "controle": "Relire en boucle jusqu'au budget avant de conclure (huit secondes par défaut, jusqu'à 45 s pour une décision Kraftstoff qui journalise) en mesurant la durée (dauer_s) ; si la lecture contredit l'effet attendu, re-mesurer une fois puis rejouer à la main une fois, et seulement ensuite nommer un défaut ; à défaut, recharger, relire, et noter le rafraîchissement manqué comme mesure, jamais comme vert fabriqué.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Les assertions qui réessaient de Playwright donnent la boucle, mais leur plafond par défaut (5 s) est plus court que ces budgets : le joueur doit poser les plafonds et la règle « re-mesurer une fois ».",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.304-315",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.136",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.146",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.119"
+   ]
+  },
+  {
+   "id": "LEC-034",
+   "titre": "Écran vide ou en chargement lu comme un sol vide",
+   "couche": "attente",
+   "piege": "Une liste lue avant la fin du chargement applicatif, ou sur une page vidée par la contention, est lue comme vide et le geste suivant conclut à l'absence.",
+   "incident": "LAUF 3 jour 1 : « fonction lue vide » et « heures lues vides » sur trois gestes, mesurés sur une page que la contention de la machine avait vidée ; rz-el-schicht passe 11/11 PASS en 113 s au rejeu contre 11/11 FAIL en 275 s. LAUF 2 : le Statistiker, joué dans le même paquet que le Fuhrpark, lisait un écran vide (huit BLOCKED le 30.09).",
+   "controle": "Avant de lire une liste, attendre que le marqueur de chargement applicatif (par exemple « Wird geladen ») ait disparu et que l'ancre de l'écran soit rendue ; une liste vide n'est lue vide qu'après, et sur deux lectures successives identiques ; sinon BLOCKED « chargement non terminé ».",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Playwright attend la visibilité d'un élément, pas la fin d'un chargement applicatif : un conteneur déjà rendu mais vide passe l'attente automatique, le contrôle reste.",
+   "quellen": [
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+6",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.154",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.119"
+   ],
+   "note": "Le marqueur « Wird geladen » n'est cité dans aucune des sources de ce lot ; la règle suit la consigne de l'appelant, appuyée sur les incidents de page vidée ci-dessus."
+  },
+  {
+   "id": "LEC-035",
+   "titre": "Toast éphémère manqué (2600 ms)",
+   "couche": "attente",
+   "piege": "Un toast dure 2600 ms et un effet de montage ne s'observe plus après coup.",
+   "incident": "Piège de l'instrument : capturer dans la MÊME évaluation ; TEST 3 : le refus du deep-link QR n'a pas été établi comme parlant (toast de 2600 ms, effet au montage).",
+   "controle": "Armer l'observation du toast AVANT le geste ou la navigation qui le produit (attente lancée avant le clic, ou observateur de mutations installé à l'avance) et lire son texte et sa classe dans la même évaluation ; à défaut, noter « non établi ».",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Les assertions de Playwright sondent à intervalles : un toast très court peut passer entre deux sondes ou pendant une navigation ; l'attente doit être armée avant l'action.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.64-65",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.215-217"
+   ]
+  },
+  {
+   "id": "LEC-036",
+   "titre": "Évaluations longues : budget de 30 s",
+   "couche": "attente",
+   "piege": "Une évaluation trop longue dépasse le budget de l'outil (30 s) et ressemble à une panne.",
+   "incident": "Pièges de l'instrument : « évaluations JS COURTES (30 s) » ; 17.08 : cinq appels MCP en TimeoutError 30000 ms sur trois outils.",
+   "controle": "Découper les lectures en évaluations courtes ; fixer un budget par geste et par attente, plus court que celui du test ; un dépassement est un diagnostic d'instrument à nommer, jamais un FAIL de l'app.",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "Le plafond de 30 s était celui du pont MCP ; Playwright a ses propres plafonds (30 s par test, 5 s par assertion par défaut) à régler explicitement.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.66",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.114-120"
+   ]
+  },
+  {
+   "id": "LEC-037",
+   "titre": "Délais par défaut de l'outil non réglés : une victime tirée au sort",
+   "couche": "attente",
+   "piege": "Un délai global laissé à sa valeur par défaut fait tomber une victime différente à chaque course, et relever l'échéance ne règle rien tant que le coût croît.",
+   "incident": "19.08 n°271 : vite.config.js n'avait aucune section test ; 11 rouges dont dix « Test timed out in 5000ms » mesurés entre 5,3 s et 6,3 s, et vi.waitFor attendait 1000 ms par défaut. Portée à 20 s, la marge est restée insuffisante (n°276 : 32 929 ms et 28 359 ms sous 20 s ; dépassements relatifs de 1,65 et 1,42 contre 2,56 pour un cas déjà attribué à la famine).",
+   "controle": "Poser explicitement tous les délais du joueur (test, assertion, action, navigation) dans la configuration ; ne jamais relever un délai pour faire disparaître un rouge ; lire d'abord la durée mesurée de chaque expiration et la rapporter à l'échéance : un blocage réel resterait bloqué, un worker affamé finit une fois seul.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Playwright a des défauts (5 s par assertion, 30 s par test) qui produisent la même loterie ; le contrôle vaut tel quel.",
+   "quellen": [
+    "docs/TEST-ULTIME/FLAKY.md l.414-453",
+    "docs/TEST-ULTIME/FLAKY.md l.457-493",
+    "docs/TEST-ULTIME/FLAKY.md l.314"
+   ]
+  },
+  {
+   "id": "LEC-038",
+   "titre": "Une attente expirée se lit comme une assertion de comptage",
+   "couche": "attente",
+   "piege": "Une attente qui expire rend « expected [] to have a length of 1 » : un délai dépassé déguisé en assertion de comptage, qui se lit comme une régression.",
+   "incident": "T48-n230 (17.08) puis planung.test.js à de nombreuses occurrences : la journalisation attendue sur SYNC_LOG_KEY n'arrive pas dans le délai de vi.waitFor ; rejoué seul 18/18.",
+   "controle": "Avant d'accuser un compte faux, lire la durée écoulée : si elle atteint le délai de l'attente, c'est une attente épuisée et non un compte faux ; rejouer le geste seul avant de classer.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "toHaveCount et expect.poll de Playwright échouent avec un « attendu 1, reçu 0 » après le délai, déguisement identique ; il faut lire la durée.",
+   "quellen": [
+    "docs/TEST-ULTIME/FLAKY.md l.61-64",
+    "docs/TEST-ULTIME/FLAKY.md l.149",
+    "docs/TEST-ULTIME/FLAKY.md l.298",
+    "docs/TEST-ULTIME/FLAKY.md l.341"
+   ]
+  },
+  {
+   "id": "LEC-039",
+   "titre": "Une course n'est pas une instabilité : le geste tombe dans la fenêtre d'une lecture en vol",
+   "couche": "attente",
+   "piege": "Le même geste sur le même état donne deux résultats parce que l'instant du geste par rapport à une lecture déjà en vol n'est pas commandé.",
+   "incident": "n°283 (20.08) : la 2e saisie manuelle disparaissait ou non selon l'essai ; sonde sur le pont réel : 131 ms entre un GET du cycle et un SET de saisie, cycle de 15 s, aller-retour d'environ 150 ms, soit environ 1 % des saisies, davantage sur un téléphone de chantier.",
+   "controle": "Avant d'écrire « divergence inexpliquée », chercher l'horloge : instrumenter le pont, puis commander la latence (unique, réversible) pour placer le geste dans la fenêtre puis hors de la fenêtre ; la reproduction devient déterministe des deux côtés du correctif.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "page.route de Playwright permet de retarder une réponse de façon commandée : l'outil simplifie la reproduction, le contrôle reste.",
+   "quellen": [
+    "docs/TEST-ULTIME/FLAKY.md l.609-634"
+   ]
+  },
+  {
+   "id": "LEC-040",
+   "titre": "Collision d'écriture : refus après dix reprises, pas un défaut",
+   "couche": "donnees",
+   "piege": "« Daten wurden zwischenzeitlich geändert » n'apparaît qu'après dix reprises automatiques et signifie qu'un autre écrivain tenait la même clef sans relâche ; ce n'est pas une erreur technique de l'app.",
+   "incident": "10.09 au soir : dix refus d'affilée sur la pose des Schichten parce que huit agents écrivaient la même semaine (plan:<lundi>) ; la campagne séquence donc les voies. Le banc interaktion.kollision-cas (« huit navigateurs : le budget de reprises tient encore ») a expiré à 5055 ms sous 486 fichiers.",
+   "controle": "Séquencer les rôles qui écrivent la même clef (Schichten du jour d'abord, Mitarbeiter ensuite, puis les autres profils en parallèle dans leur domaine) ; sur ce message, recharger, relire l'état réel, rejouer UNE fois ; si le second essai échoue aussi, BLOCKED avec ce motif, jamais FAIL.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Les workers parallèles de Playwright recréent exactement la collision de huit agents sur une même semaine ; l'ordre des projets et leurs dépendances doivent le tenir.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.119-124",
+    "docs/TEST-ULTIME/FLAKY.md l.34-38"
+   ]
+  },
+  {
+   "id": "LEC-041",
+   "titre": "Premier chargement après un build neuf : lent, contexte détruit",
+   "couche": "attente",
+   "piege": "Le premier chargement après un déploiement est très long (renouvellement du service worker, cache froid) et reste indécis ; le mesurer comme un régime établi accuse l'app.",
+   "incident": "11.09, 22 h 20 : premier chargement resté indécis 310 s sur la page de garde (contexte détruit à répétition) ; le second a rendu la Diagnose en 0 s. Côté banc, premier passage à froid : import cumulé 1 401,53 s, second passage cache chaud vert.",
+   "controle": "Après un déploiement, faire un chargement d'échauffement avant la passe, avec un budget long et un seul essai de nouveau contexte ; ne jamais conclure sur le premier chargement ; vérifier ensuite que le build servi est celui attendu.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Un contexte Playwright neuf n'a pas de service worker, mais le premier chargement d'un build neuf reste lent et le Chrome réel du push garde le sien.",
+   "quellen": [
+    "docs/TEST-ULTIME/FLAKY.md l.161",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.170"
+   ]
+  },
+  {
+   "id": "LEC-042",
+   "titre": "Couper le réseau par le vrai chemin d'erreur",
+   "couche": "reseau",
+   "piege": "Une coupure simulée à demi (seulement navigator.onLine) ou par une réponse inventée ne fait pas prendre à l'app son vrai chemin d'erreur.",
+   "incident": "Outil du TEST 8 : window.fetch remplacé (rejet TypeError: Failed to fetch sur /supabase/i), navigator.onLine redéfini, événement offline émis, puis l'inverse au retour.",
+   "controle": "Couper le réseau de façon que les requêtes vers Supabase échouent réellement (échec de requête, pas réponse inventée) ET que l'état en ligne de la page et l'événement offline soient cohérents ; rétablir par l'inverse et attendre la reprise.",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "context.setOffline et page.route avec abandon remplacent la technique (fetch remplacé à la main), donc la procédure est caduque ; la règle « chemin d'erreur réel » reste.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.29-31"
+   ]
+  },
+  {
+   "id": "LEC-043",
+   "titre": "La mise en file hors ligne arrive 4 à 20 s après le clic",
+   "couche": "reseau",
+   "piege": "Mesurer la file hors ligne trop tôt fait croire à une perte.",
+   "incident": "TEST 8 : la mise en file arrive 4 à 20 s APRÈS le clic ; « ça m'est arrivé ».",
+   "controle": "Après un geste hors ligne, attendre au moins 20 s (budget explicite) la mise en file avant de conclure à une perte, puis relire la file et, au retour en ligne, la reprise.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "L'attente automatique par défaut est de 5 s : le plafond doit être relevé pour cette attente précise.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.31-33",
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+5"
+   ]
+  },
+  {
+   "id": "LEC-044",
+   "titre": "Un événement n'est pas un état : démarrage en ligne avec une file non vide",
+   "couche": "reseau",
+   "piege": "L'événement online n'a lieu qu'à la transition : une app qui démarre en ligne ne le voit jamais et ne reprend pas un travail en attente.",
+   "incident": "Leçon 37 ; au LAUF 3 jour 1, M01 et M02 portaient « 2 warten auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) », une file d'écritures héritée d'une session morte que l'app veut faire confirmer.",
+   "controle": "Pour tout travail en attente (file hors ligne, écritures d'une session morte), jouer aussi le cas du démarrage : fermer le contexte avec une file non vide, rouvrir en ligne, attendre la reprise ou la demande de confirmation, et traiter explicitement « warten auf dein OK » avant le geste suivant.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Un contexte neuf avec le même état de session rejoue ce cas à volonté ; l'outil ne reprend pas lui-même la file, le joueur doit la lire.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.293-296",
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+5"
+   ]
+  },
+  {
+   "id": "LEC-045",
+   "titre": "Permission du navigateur non accordée",
+   "couche": "reseau",
+   "piege": "Une fonction qui demande une permission du navigateur (rappel du navigateur) ne peut pas être jouée tant que la permission n'est pas accordée.",
+   "incident": "TEST 4 : « Browser-Erinnerung » non accordée (permission navigateur).",
+   "controle": "Avant un geste qui demande une permission (notifications, caméra), accorder ou refuser la permission explicitement dans le contexte et relire son état dans la page ; sinon BLOCKED nommé « permission ».",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "context.grantPermissions règle le cas pour les contextes Playwright ; le push réel se joue sur un vrai Chrome dont la permission doit être accordée une fois à la main.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.218-220"
+   ]
+  },
+  {
+   "id": "LEC-046",
+   "titre": "Valeur de champ lue par son texte",
+   "couche": "lecture",
+   "piege": "innerText n'est pas la valeur d'un champ : on lit du texte à la place de la valeur saisie.",
+   "incident": "Piège de l'instrument (« innerText ≠ valeur de champ ») et leçon 14.",
+   "controle": "Lire un champ de saisie par sa valeur (inputValue), jamais par son texte ; lire un select par l'option choisie.",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "locator.inputValue() et toHaveValue existent et sont la voie naturelle, mais textContent reste disponible : le piège subsiste pour qui lit mal.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.66",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.244"
+   ]
+  },
+  {
+   "id": "LEC-047",
+   "titre": "Le stock est juste et l'acte est faux",
+   "couche": "lecture",
+   "piege": "Un total ou un stock correct peut couvrir un acte faux (mauvaise ligne, mauvais motif, mauvais mouvement).",
+   "incident": "Leçon 1, sans cas détaillé.",
+   "controle": "Après un geste, relire l'acte lui-même à l'écran (la ligne posée, son statut, son motif, son mouvement dans le Verlauf) et pas seulement le total ou le stock.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.238"
+   ]
+  },
+  {
+   "id": "LEC-048",
+   "titre": "Un bouton cliqué sans erreur n'est pas un PASS",
+   "couche": "lecture",
+   "piege": "Un clic sans erreur ne prouve pas que le fait a été posé.",
+   "incident": "Doctrine « un banc n'est pas un navigateur » : PASS seulement quand l'écran RELIT le fait posé (la ligne dans la liste, le statut, le montant, le Verlauf), FAIL quand l'écran contredit, BLOCKED quand l'écran n'offre pas le geste.",
+   "controle": "Chaque geste se termine par une relecture du fait posé à l'écran avant tout PASS ; trois issues seulement : PASS (relu), FAIL (contredit), BLOCKED (porte absente, droit refusé, écran inconnu) avec le motif exact.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Les assertions de Playwright sont des assertions d'état d'écran : elles servent la relecture, mais le joueur doit les écrire sur le fait posé et non sur le clic.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.53"
+   ]
+  },
+  {
+   "id": "LEC-049",
+   "titre": "Un port ouvert ou un 200 ne prouve ni un service ni une page",
+   "couche": "machine",
+   "piege": "Un port ouvert, un processus vivant ou un HTTP 200 ne prouvent pas que le service ou la page fait son travail ; une sonde de vitalité mesure la réponse, pas l'écoute.",
+   "incident": "17.08 : cinq appels MCP d'affilée en TimeoutError 30000 ms sur trois outils, port 8931 ouvert ; la santé était jugée par Test-Port seul, le superviseur ne relançait rien et chaque worker brûlait un tick d'API. Correctif : au moins 3 timeouts consécutifs sur au moins 2 outils différents posent docs/AUTOPILOT/local/BROWSER-WEDGED, le superviseur relance et n'efface le drapeau qu'une fois le serveur à l'écoute. Le 18.08 le serveur navigateur partagé est mort dans la même fenêtre qu'une suite affamée (drapeau posé).",
+   "controle": "Juger la santé du navigateur par une réponse à un aller-retour réel (évaluer une valeur triviale sous un délai court), jamais par l'écoute d'un port ni par un 200 de navigation ; à 3 timeouts consécutifs ou plus sur 2 gestes différents ou plus, déposer un drapeau et relancer le navigateur au lieu d'user un tick ; ne jamais déduire d'un 200 que l'app est rendue : attendre une ancre applicative.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Playwright lance et possède son navigateur, donc la panne « port ouvert, backend mort » disparaît, mais un navigateur gelé ou un chargement à 200 sans rendu existent : la sonde de réponse reste.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.112-142",
+    "docs/TEST-ULTIME/FLAKY.md l.315"
+   ]
+  },
+  {
+   "id": "LEC-050",
+   "titre": "Ancre écrite à la main, ancre seulement proposée",
+   "couche": "lecture",
+   "piege": "Une ancre attendue à l'écran écrite à la main est une promesse : si elle n'existe pas dans l'app, la recette cherche sans trouver et le rouge accuse l'app d'un défaut du Drehbuch.",
+   "incident": "Drehbuch v3 (08.10) : 685 ancres de geste confirmées, 138 seulement proposées (ankerVorschlag, jamais anker) ; le premier garde-fou avalait toutes les valeurs du registre P5 et déclarait connus les identifiants d'écran. Leçon 3 : une clé mal nommée donne une valeur morte.",
+   "controle": "Ne lire que des ancres confirmées par trois sources indépendantes (registre de couverture, ancres du registre P5, littéraux du code) ; une ancre proposée n'achemine rien et le geste rend BLOCKED en nommant la proposition à résoudre ; une valeur qui reste vide malgré le geste fait d'abord vérifier le nom de la clé.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Les localisateurs Playwright par texte ou rôle sont des ancres du même genre : une ancre inexistante donne un délai dépassé sans en dire la cause.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.221",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.292",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.239"
+   ],
+   "note": "La leçon 3 est rattachée ici (même contrôle : clé confirmée avant lecture) ; elle porte à l'origine sur une clé mal nommée dans le code de l'app."
+  },
+  {
+   "id": "LEC-051",
+   "titre": "Balayage de source : commentaires et bancs lus comme du code",
+   "couche": "lecture",
+   "piege": "Un balayage de source qui lit les commentaires ou le dossier des bancs confirme ses propres inventions.",
+   "incident": "Générateur d'ancres (08.10) : le second garde-fou balayait src en entier, donc src/__tests__, et lisait les littéraux du Drehbuch lui-même ; six ancres formées par l'auteur sortaient « confirmées » à tort. Leçon 16 : mesurer par structure, commentaires retirés d'abord.",
+   "controle": "Tout balayage de source retire d'abord les commentaires et exclut les dossiers de bancs et de scénarios ; il mesure la structure, pas le texte ; les ancres du joueur ne sont jamais confirmées par un fichier que le joueur ou son Drehbuch a écrit.",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "Playwright ne balaie pas la source ; le contrôle vaut pour le générateur d'ancres et le balayage de sélecteurs qui nourrissent le joueur.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.223",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.245-246"
+   ]
+  },
+  {
+   "id": "LEC-052",
+   "titre": "Source absente ou échec de lecture écrit comme un zéro ou un nom inconnu",
+   "couche": "donnees",
+   "piege": "Une source absente ou une lecture en échec s'écrit « 0 » ou « inconnu » et accuse la mauvaise chose ; un zéro vérifié n'est pas un zéro mort.",
+   "incident": "LAUF 3 jour 1 : le worktree n'a pas de .env, refs.staging valait undefined et la mesure du volume mourait sur « monde 'staging' inconnu, attendu production ou staging » : le nom était bon, c'est la source qui manquait. Volume : une lecture qui échoue s'écrit comme une erreur, jamais comme un zéro. Leçon 33 : le n°57 avait séparé « échec » de « absence » sans suivre la valeur jusqu'à l'écran.",
+   "controle": "Trois états distincts pour toute lecture : valeur (y compris un 0 vérifié), absence, échec de lecture ; jamais de repli silencieux sur 0 ; une source manquante est nommée par son fichier, sa racine et les clés attendues ; un zéro n'est tenu pour vrai que s'il a été lu sur la bonne source.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "origin/l3-tag2-2026-11-26:docs/AUTOPILOT/VT2609/BEFUNDE.jsonl ligne 88+3",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.186",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.245",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.281-284"
+   ]
+  },
+  {
+   "id": "LEC-053",
+   "titre": "Zéro légitime avalé par une valeur par défaut",
+   "couche": "lecture",
+   "piege": "L'opérateur || remplace un 0 légitime par un défaut : un montant ou un compteur à zéro disparaît à l'écran.",
+   "incident": "Leçon 2, sans cas détaillé.",
+   "controle": "Quand le monde attend 0, l'écran doit afficher 0 (« 0,00 € », « 0 ») et non un tiret ou la valeur par défaut ; le joueur compare l'affichage au zéro attendu.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Défaut d'écriture du code de l'app que le joueur voit à l'écran si l'attendu est un 0 explicite.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.238"
+   ],
+   "note": "Leçon de code, transposée à la lecture d'écran."
+  },
+  {
+   "id": "LEC-054",
+   "titre": "Sonde qui sérialise mal : « [object Object] »",
+   "couche": "lecture",
+   "piege": "String() appliqué à un objet invente une valeur « [object Object] » que la donnée ne contenait pas.",
+   "incident": "Leçon 22 : « ma sonde ment aussi ».",
+   "controle": "Avant d'accuser une valeur affichée ou lue, vérifier le TYPE de la donnée dans la sonde et la sérialiser en JSON ; consigner le type lu.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "page.evaluate de Playwright sérialise les objets ; une conversion en chaîne par le joueur recrée le piège.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.255-257"
+   ]
+  },
+  {
+   "id": "LEC-055",
+   "titre": "Journal : poser N actes connus, vérifier N entrées, aucune entrée de trop",
+   "couche": "donnees",
+   "piege": "Un journal se juge par ce qui n'y est pas, et un refus de modification ne doit laisser aucune entrée qui prétende un changement.",
+   "incident": "Leçon 20 : 10 actes donnaient +5 entrées. Monatsabschluss de septembre : un instantané après la clôture, un autre après sept corrections tentées, et la différence doit être vide de tout verbe qui prétende un changement (0 changement, 0 faux Verlauf, 0 notification). Deux entrées de Verlauf du TEST 6 sont indélébiles par construction.",
+   "controle": "Poser N actes connus et vérifier N entrées exactement ; pour un refus attendu, prendre un instantané (journal, cloches, positions) avant et après et exiger une différence vide ; les entrées indélébiles sont déclarées au registre.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Le comptage et la différence d'instantanés sont des lectures de données que le joueur fait lui-même ; l'outil ne les fournit pas.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.251-252",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.164",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.154",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.196-198"
+   ]
+  },
+  {
+   "id": "LEC-056",
+   "titre": "Une consultation qui écrit",
+   "couche": "donnees",
+   "piege": "Un écran déclaré en lecture seule (nurLesen) qui écrit pourtant produit des entrées de journal ou des changements à la simple ouverture.",
+   "incident": "TEST 2 : uebersicht() est déclarée nurLesen mais ÉCRIT (repository.js, environ l.696).",
+   "controle": "Ouvrir un écran de consultation ne doit produire aucune écriture : relever le compteur d'écritures en vol et le journal avant et après l'ouverture, différence vide.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Playwright n'observe pas les écritures de l'app ; le joueur doit lire le compteur ou le réseau.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.214-215"
+   ],
+   "note": "Constat de l'app inscrit comme réserve, repris ici pour son contrôle."
+  },
+  {
+   "id": "LEC-057",
+   "titre": "Compteur et lignes se contredisent : demander ce que chaque moitié lit",
+   "couche": "lecture",
+   "piege": "Un compteur juste peut couvrir un registre faux, et un en-tête qui compte avance aussi quand la ligne du geste précédent arrive en retard.",
+   "incident": "Leçon 19 ; 30.09 : sept Kfz-Kosten jugés par le compteur « KFZ-KOSTEN (n) » rendent sept FAIL sur sept lignes posées.",
+   "controle": "Prouver un geste par la ligne qui porte tout ce que le monde nomme (catégorie, véhicule, désignation, montant, date), compter ce qui a déjà été posé pour la même position dans ce lancement et ne jamais reposer ce qui est là ; le compteur est une mesure, il ne tranche pas.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.249-250",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.152"
+   ]
+  },
+  {
+   "id": "LEC-058",
+   "titre": "L'écran qui décide ne lit pas la trace ni la valeur corrigée",
+   "couche": "lecture",
+   "piege": "Un journal parfait ou un correctif juste ne protège personne si l'écran qui décide ne lit pas ce journal ou continue de trancher seul.",
+   "incident": "Leçons 23 et 33 : le n°57 avait séparé « échec » de « absence » mais l'écran décidait encore seul.",
+   "controle": "Suivre chaque valeur ou trace jusqu'à l'écran qui décide et vérifier que cet écran la lit : après le geste, relire à l'écran la décision qui en dépend.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.257-259",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.281-284"
+   ]
+  },
+  {
+   "id": "LEC-059",
+   "titre": "Dernière branche d'un écran : le message d'un état imprévu",
+   "couche": "lecture",
+   "piege": "La dernière branche d'un écran attrape tous les états auxquels personne n'a pensé et affiche parfois la chose la plus grave (« tu n'as pas le droit »).",
+   "incident": "Leçon 34, sans cas détaillé.",
+   "controle": "Un refus de droit affiché est d'abord relu comme un possible état imprévu : vérifier que la session est vivante, que les droits sont chargés et que le droit est bien absent de la matrice avant de classer « droit refusé ».",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.285-288"
+   ]
+  },
+  {
+   "id": "LEC-060",
+   "titre": "Une promesse écrite à l'écran est une exigence",
+   "couche": "lecture",
+   "piege": "Un bandeau, une fiche ou un libellé qui promet quelque chose se vérifie comme une règle métier, dans les deux sens (promet trop, tait un droit réel).",
+   "incident": "Leçon 35 ; la fiche de plusieurs profils tait un domaine qu'ils peuvent écrire : Fuhrpark ne dit pas Fahrgemeinschaft, Verwaltung ne dit pas Unterkunft, Lohnbuchhaltung ne dit pas Durchführung, Teamleiter ne dit ni Einsatztabelle ni Material ; le banc du n°107 ne garde que le sens « promet trop ».",
+   "controle": "Transformer chaque promesse écrite à l'écran en assertion ; comparer la fiche d'un profil à la matrice des droits réels dans les deux sens : ce que la fiche promet et ce que le profil peut écrire sans que la fiche le dise.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.288-289",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.224-228"
+   ]
+  },
+  {
+   "id": "LEC-061",
+   "titre": "Un filtre n'est pas un état",
+   "couche": "lecture",
+   "piege": "Une ligne absente à l'écran peut n'être que masquée par un filtre actif (mois, statut, recherche) : le filtre n'est pas l'état du magasin.",
+   "incident": "Leçon 11, sans cas détaillé.",
+   "controle": "Avant de conclure qu'une ligne manque, relever les filtres actifs (mois, statut, recherche), les remettre à vide, puis relire.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.243"
+   ],
+   "note": "Formulation lapidaire de la source ; le contrôle est déduit."
+  },
+  {
+   "id": "LEC-062",
+   "titre": "Nature d'un toast : l'information n'est pas une erreur",
+   "couche": "lecture",
+   "piege": "Un message informatif lu comme une erreur, ou un refus peint dans un toast neutre de la couleur d'un succès, fausse le verdict.",
+   "incident": "L'oracle lisait le toast DATEV « Ersetzt die Datei vom 02.10.26 » comme une erreur alors que c'est un fichier produit ; le Kostenmodell peignait le refus de la clôture dans un toast neutre : cinq catch de StatistikBereich.jsx passent maintenant « err », avec le banc n437.",
+   "controle": "Lire d'un toast sa classe (succès, information, erreur) ET son texte ; ne classer FAIL qu'une erreur ; un refus affiché en couleur de succès est un constat de forme.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.156",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.162"
+   ]
+  },
+  {
+   "id": "LEC-063",
+   "titre": "Un PASS de lecture n'est pas un PASS d'acte",
+   "couche": "lecture",
+   "piege": "La lecture par ancre ouvre l'écran et relit les ancres ; elle ne prouve pas l'acte métier.",
+   "incident": "LAUF 3 : 350 gestes routés par lecture d'ancre ; un PASS d'ici est un PASS de lecture et son champ lu le dit.",
+   "controle": "Étiqueter chaque PASS par sa nature (lecture ou acte) et ne jamais compter un PASS de lecture comme couverture d'un acte.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.290"
+   ]
+  },
+  {
+   "id": "LEC-064",
+   "titre": "« Couvert » n'est pas « touché »",
+   "couche": "recette",
+   "piege": "Le champ deckt est une déclaration du Drehbuch : une fonction nommée par un geste dont la recette ne la touche pas sort des trous en se déclarant couverte.",
+   "incident": "08.10 : le plan de couverture mesure maintenant le lien geste et fonction par identité ; 635 liens prouvés par l'ancre, 52 fonctions couvertes que le registre ne connaît pas, donc sans ancre à confronter.",
+   "controle": "Compter une fonction couverte seulement si l'ancre du geste est lue dans la recette qui le joue (lien prouvé par identité) ; les autres sont déclarées « couvertes non prouvées ».",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.296"
+   ]
+  },
+  {
+   "id": "LEC-065",
+   "titre": "Lire l'identité dans une phrase composite",
+   "couche": "lecture",
+   "piege": "Les phrases du cahier nomment plusieurs hommes qui appartiennent à plusieurs faits ; lire les codes dans la phrase entière rend un choix ambigu ou un mauvais homme.",
+   "incident": "« Dokument M06 à J-7 … ; l'AU de M10 (Krankmeldung du 27.11.) … » nomme deux hommes pour deux faits. Le code se lit dans la part de phrase mordue par le motif, le nom vient du sol (maVonCode) car depuis la décision 456 le staging ne porte plus le code dans le nom.",
+   "controle": "Lire le code de l'homme dans la part de phrase du sous-fait, et son nom dans le sol du monde ; aucun nom d'homme écrit en dur dans une recette.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.198"
+   ]
+  },
+  {
+   "id": "LEC-066",
+   "titre": "Montants et dates lus avec la locale",
+   "couche": "lecture",
+   "piege": "Un séparateur n'est pas une constante : la locale place point, virgule, espace insécable ; assembler soi-même deux moitiés déjà formatées donne « 16.082026 ».",
+   "incident": "Leçon 32 ; les montants s'écrivent « 300,00 € » avec un espace insécable possible, que hatBetrag(texte, 300) sait lire.",
+   "controle": "Lire un montant ou une date en normalisant les espaces (dont l'insécable) et le séparateur décimal de la langue posée, jamais par comparaison de chaînes brutes ; ne jamais assembler un format à la main.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.277-280",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.56"
+   ]
+  },
+  {
+   "id": "LEC-067",
+   "titre": "Libellé traduit : relire à l'écran, dans son métier",
+   "couche": "lecture",
+   "piege": "Une traduction correcte en soi peut être fausse dans son métier : « Cancel issue » est de l'anglais correct, c'est le bouton qui le rend faux.",
+   "incident": "Leçon 26 ; « Ausgabe stornieren » mal traduit fr/tr/pl ; « Rückgabe akzeptiert » sans traduction (0/5) alors que ses voisines du même gabarit en ont cinq.",
+   "controle": "Relire chaque libellé traduit à l'écran, sur le bouton ou le champ qui le porte, dans sa langue ; le comparer avec les écrans voisins du même gabarit.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "La lecture du rendu est celle de Playwright.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.265-266",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.221-223",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.213"
+   ]
+  },
+  {
+   "id": "LEC-068",
+   "titre": "Une langue n'est pas toutes les langues",
+   "couche": "lecture",
+   "piege": "Avoir vu le français ne dit rien des autres langues : quatre étaient muettes.",
+   "incident": "Leçon 27 : « tout passe » écrit après n'avoir vu que le français. Le sélecteur de langue est dans le bandeau (Dispo) ; la vue Mitarbeiter a le sien, select.ma-lang.",
+   "controle": "Poser chaque langue de l'app avec le sélecteur de la vue en cours (bandeau, ou select.ma-lang) et relire les libellés du geste dans chacune ; ne jamais écrire « tout passe » sur une seule langue.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.267-268",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.35-38"
+   ]
+  },
+  {
+   "id": "LEC-069",
+   "titre": "Allemand résiduel : le tréma n'est pas une preuve",
+   "couche": "lecture",
+   "piege": "« Tüm görevler » est turc : un tréma ne prouve pas l'allemand.",
+   "incident": "Leçon 29, à côté de la leçon 28 (mesurer avec le résolveur de l'écran, setActiveLang puis tt, et non la recherche brute ttFor).",
+   "controle": "Détecter l'allemand résiduel dans une autre langue en cherchant « ß » (et des mots allemands connus), jamais les trémas.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.269-272"
+   ]
+  },
+  {
+   "id": "LEC-070",
+   "titre": "Résolveur de traduction de l'écran contre recherche brute",
+   "couche": "lecture",
+   "piege": "La recherche brute dans le dictionnaire (ttFor) et le résolveur de l'écran (tt, qui replie « TITRE (…) » et rend des demi-traductions) donnent deux réponses que ni l'une ni l'autre ne voit seule.",
+   "incident": "Leçon 28 : le banc doit mesurer avec le résolveur de l'écran (setActiveLang puis tt).",
+   "controle": "Mesurer une traduction sur le texte rendu par l'écran dans la langue posée, jamais sur une recherche directe dans le dictionnaire.",
+   "vaut_pour_playwright": "non",
+   "motif_playwright": "Le joueur d'écran lit le rendu de l'app, donc passe par le résolveur de l'écran par construction ; le piège est celui d'un banc qui interroge le dictionnaire.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.269-271"
+   ]
+  },
+  {
+   "id": "LEC-071",
+   "titre": "Titres de cloche assemblés et titres muets",
+   "couche": "lecture",
+   "piege": "Une phrase déjà composée est intraduisible par le dictionnaire (tt rend son argument sans le dire) : 46 titres assemblés échappent à tout dictionnaire.",
+   "incident": "Dette i18n écrite (banc n163 ⑫) : 65 titres littéraux muets et 46 titres assemblés (« Nachtrag ${n.nr} genehmigt » …) ; leçon 30 : traduire les morceaux là où on les assemble ; le banc refuse tout nouveau titre muet. i18n.auto.js est généré et i18n.js applique ensuite un bloc curé : toute correction va dans le curé.",
+   "controle": "Lire les titres de cloche à l'écran dans chaque langue ; un titre assemblé resté en allemand est un constat nommé, pas un PASS ; le joueur ne corrige jamais le dictionnaire généré.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.177-181",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.273-274",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.35-38"
+   ]
+  },
+  {
+   "id": "LEC-072",
+   "titre": "Libellé comparé par l'app : changer la langue casse le clic",
+   "couche": "lecture",
+   "piege": "Le clic « prochaine action » appariait deux libellés : changer la langue ou le texte d'un libellé casse l'appariement.",
+   "incident": "Leçon 31 : avant de traduire une valeur, chercher qui la compare ; corrigé en id.",
+   "controle": "Cibler par id ou par rôle, jamais par libellé traduit ; après un changement de langue, rejouer un geste qui clique par libellé pour vérifier que la cible reste la même.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "getByText et getByRole avec un nom dépendent de la langue ; le piège est le même.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.275-276"
+   ]
+  },
+  {
+   "id": "LEC-073",
+   "titre": "Banc statique aveugle à ce que l'écran rend",
+   "couche": "lecture",
+   "piege": "Un banc statique ne voit pas un défaut de rendu : un overflow-x hidden sur body neutralise le sticky du menu, et une pastille tient sur trois lignes.",
+   "incident": "11.09 : deux défauts trouvés PAR les preuves d'écran et corrigés le soir même ; le banc statique du matin n'avait rien vu.",
+   "controle": "Pour toute promesse de mise en page (menu fixe, pastille sur une ligne), mesurer le rendu : position du menu après un défilement de 1 184 px, hauteur de ligne de la pastille ; un banc de CSS ne vaut pas preuve.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Playwright mesure le rendu réel (boîtes, défilement, captures) ; le contrôle est celui que l'outil permet naturellement, il reste à l'écrire.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.127",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.53"
+   ]
+  },
+  {
+   "id": "LEC-074",
+   "titre": "Bouton désactivé sans motif lisible",
+   "couche": "lecture",
+   "piege": "Un bouton désactivé sans motif ne dit pas pourquoi : le joueur ne peut pas classer BLOCKED avec certitude.",
+   "incident": "73 boutons désactivés sans motif (décision du 11.09), puis motifs des cinquante boutons désactivés entrés dans le build ; passe module par module avec un banc qui exige le motif.",
+   "controle": "Sur un bouton désactivé, relever le motif affiché (info-bulle, texte voisin) et l'inscrire dans le BLOCKED ; sans motif lisible, noter « motif absent » comme constat de forme.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Playwright n'agit pas sur un bouton désactivé (il attend qu'il s'active) ; le motif doit être lu avant de laisser l'attente expirer.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.160",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.125"
+   ]
+  },
+  {
+   "id": "LEC-075",
+   "titre": "Deux axes indépendants : gefahr et okLabel",
+   "couche": "lecture",
+   "piege": "Une boîte de confirmation porte deux axes indépendants (le niveau de danger gefahr et le libellé okLabel) qui se lisent chacun.",
+   "incident": "Leçon 4, sans cas détaillé.",
+   "controle": "Pour une boîte de confirmation, lire à la fois le niveau de danger (style) et le libellé du bouton de confirmation.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.239"
+   ],
+   "note": "Sens exact non précisé par la source (deux axes nommés, aucun exemple) ; le contrôle est déduit."
+  },
+  {
+   "id": "LEC-076",
+   "titre": "Le frère d'à côté fait déjà bien",
+   "couche": "lecture",
+   "piege": "Un écran, un libellé ou une fonction manquants se repèrent par comparaison avec le frère de même gabarit qui, lui, fait bien.",
+   "incident": "Leçon 5 ; « Rückgabe akzeptiert » sans traduction (0/5) alors que ses voisines du même gabarit en ont cinq.",
+   "controle": "Quand un écran paraît incomplet, le comparer à l'écran frère de même gabarit avant de décider ce qui manque.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.240",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.221-222"
+   ],
+   "note": "Heuristique de relevé plus que contrôle de verdict."
+  },
+  {
+   "id": "LEC-077",
+   "titre": "Défaut visible deux fois : antérieur au lot mesuré",
+   "couche": "lecture",
+   "piege": "Un défaut visible deux fois, ou avant le changement mesuré, est antérieur : l'imputer au lot en cours est faux.",
+   "incident": "Leçon 8, sans cas détaillé.",
+   "controle": "Avant d'imputer un défaut à un lot, le rejouer sur l'état d'avant ; s'il y est, il est antérieur.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.241-242"
+   ],
+   "note": "Formulation lapidaire de la source ; le contrôle est déduit."
+  },
+  {
+   "id": "LEC-078",
+   "titre": "Garde à la porte, pas aux passants",
+   "couche": "lecture",
+   "piege": "Quand douze appelants font la même faute, la faute n'est pas chez eux : la garde se pose à la porte où tous passent.",
+   "incident": "Leçons 21 et 38 : trois appelants sur cinq passaient un numéro brut à waLink, deux le normalisaient.",
+   "controle": "Un défaut constaté chez un appelant se rejoue chez les autres appelants de la même porte avant de dire « corrigé » ; le constat est consigné une fois, à la porte, avec la liste des écrans touchés.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.253-254",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.297-299"
+   ],
+   "note": "Leçon de conception ; transposition prudente, la source ne parle pas du joueur."
+  },
+  {
+   "id": "LEC-079",
+   "titre": "Ombrage du nom",
+   "couche": "lecture",
+   "piege": "Un nom de variable masqué par un nom plus proche fait lire une autre valeur que celle qu'on croit.",
+   "incident": "Leçon 9, sans cas détaillé.",
+   "controle": "Aucun contrôle propre au joueur d'écran ; le piège se tient par le banc de code.",
+   "vaut_pour_playwright": "non",
+   "motif_playwright": "Défaut d'écriture du code de l'app, hors du périmètre d'un joueur d'écran.",
+   "quellen": [
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.242"
+   ],
+   "note": "Leçon de code ; sens « variable masquée » inféré du seul intitulé."
+  },
+  {
+   "id": "LEC-080",
+   "titre": "Silence : un geste sans verdict est pire qu'un refus",
+   "couche": "recette",
+   "piege": "Une recette qui ne reconnaît pas son geste et rend la main (return silencieux) sort le geste du lauf sans aucun verdict, et passe pour un geste inexistant.",
+   "incident": "LAUF 2 et 3 : « la recette n'a pas rendu de verdict » ; 86 gestes « frei » sans pas chez mitarbeiter (52), statistiker (22) et qm (12) ; les 25 sondes u-* ne rendent que des verdicts de recette d'écran alors que le joueur ne lit que la mesure geste:<id> ; les trois recettes du Statistiker faisaient find(...) puis if (!g) return ; des appels de la vague documentaire ne jouent rien sur un Drehbuch qui n'a pas ces gestes.",
+   "controle": "Chaque geste du Drehbuch sort avec un verdict : PASS, FAIL ou BLOCKED nommé ; une porte unique va chercher le geste et rend TOUJOURS quelque chose (aucun geste reçu, geste sans sous-fait, autre sous-fait, deux gestes au même) ; un jeu à sec avant la passe montre pour chaque geste sa recette ; zéro geste joué n'est pas un vert.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Playwright rapporte un test qui a tourné, pas un geste du Drehbuch qui n'a pas de test : un contrôle de complétude geste par geste en fin de passe est indispensable.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.193",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.196",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.269",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.271",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.260",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.184"
+   ]
+  },
+  {
+   "id": "LEC-081",
+   "titre": "Identifiant de geste écrit en dur",
+   "couche": "recette",
+   "piege": "Un recours qui cherche son geste par un identifiant exact (clé qui porte le jour ET le rang) meurt dans une autre fenêtre : le joueur trouve la recette, la recette ne trouve pas le geste.",
+   "incident": "Treize recours écrits pour septembre (parId['2026-09-25|kraftstoff|3'], g.tag === '2026-09-24') ; LAUF 3 : 441 gestes sur 1 153 (38 %) n'étaient reconnus par aucun motif de FAMILIEN et rendaient « la recette n'a pas rendu de verdict ».",
+   "controle": "Router les gestes par leur sous-fait (ce que la phrase DIT, table de motifs sans date) ou par les champs structurés (kette, maillon, anker, deckt), jamais par un identifiant ou une date écrits ; deux motifs qui répondent rendent « choix ambigu », aucun motif rend « sous-fait inconnu ».",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Les spécifications Playwright ont la même tentation d'indexer par identifiant écrit ; le routage par champs structurés reste à imposer.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.183",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.269"
+   ]
+  },
+  {
+   "id": "LEC-082",
+   "titre": "Noms et objets du plan écrits en dur",
+   "couche": "recette",
+   "piege": "Un chat d'équipe écrit en dur nommait la Baustelle et les deux hommes du plus grand Kasten de chaque jour de septembre ; le plan a bougé depuis.",
+   "incident": "Drehbuch v3 : huit lignes de chat dérivées désormais du sol. Les objets d'un corps (jours d'un Leistungsabschnitt, numéros et montants de Rechnungen, Schicht d'un homme) viennent du sol ou du geste, jamais d'un corps de recette.",
+   "controle": "Dériver tout nom, numéro, montant et jour du sol du monde au moment du geste ; un test refuse un nom d'homme, un numéro ou une date écrits dans un scénario.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.204",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.190"
+   ]
+  },
+  {
+   "id": "LEC-083",
+   "titre": "Verdict composite : tout ou rien",
+   "couche": "recette",
+   "piege": "Un geste qui décrit plusieurs faits ne doit pas rendre PASS si une partie seulement a été posée et relue.",
+   "incident": "Monatsabschluss de septembre : six lancements, une seule ligne de registre ; le verdict d'un écran est l'agrégat strict des recettes que le registre P5 lui donne.",
+   "controle": "PASS seulement si chaque partie a été posée et relue ; sinon le statut de la partie manquante et son motif ; l'agrégat d'un écran est PASS seulement si chaque recette rattachée est PASS.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.179",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.164",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.321"
+   ]
+  },
+  {
+   "id": "LEC-084",
+   "titre": "Valeur à deux écrivains : l'inventaire dérive en silence",
+   "couche": "donnees",
+   "piege": "Une liste de référence ou une prose réécrite par deux producteurs dérive en silence : deux lecteurs, deux listes.",
+   "incident": "08.10 : l'inventaire de référence portait 688 fonctions, le registre de couverture local 600, la tête de la branche du lot H 765 ; écrire 441 motifs de prose aurait fabriqué 441 valeurs à deux écrivains (sept des quatorze chaînes avaient changé de rang le matin même) ; quatre gestes couvrent des clauses nées après la photo de l'inventaire.",
+   "controle": "Figer l'inventaire à couvrir en photo datée (commit) et ne mesurer la couverture que contre cette photo ; nommer les éléments ajoutés après la photo ; router par champs structurés plutôt que par prose.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.258",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.286",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.201"
+   ]
+  },
+  {
+   "id": "LEC-085",
+   "titre": "Maille de couverture trop large, liste lue comme un scalaire",
+   "couche": "recette",
+   "piege": "Mesurer la couverture à la maille du profil rend zéro quoi qu'il arrive, et lire un tableau de huit identifiants comme un seul élément le fait en silence.",
+   "incident": "deckung-plan.mjs passe de la maille du profil à la maille de la fonction et lit deckt comme une liste de art:id ; joué sur septembre, 1 299 éléments sur 1 300 sortaient sans geste ni motif, ce qui était attendu.",
+   "controle": "Mesurer la couverture fonction par fonction ; tout champ pouvant porter une liste est lu comme liste.",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "Concerne le plan de couverture qui alimente le joueur, pas Playwright.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.259",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.188"
+   ]
+  },
+  {
+   "id": "LEC-086",
+   "titre": "Plan de couverture sondé avec de faux gestes",
+   "couche": "recette",
+   "piege": "Sonder le classeur avec de faux gestes rend invisibles les recettes nommées par un gabarit d'exécution.",
+   "incident": "Le câblage du 08.10 au soir en a créé vingt-huit ; le plan classe maintenant les 1 153 gestes réels et nomme exactement les recettes que le lauf va lancer.",
+   "controle": "Classer les gestes réels du Drehbuch pour nommer les recettes qui seront lancées ; garder la sonde à faux match et la relecture des littéraux pour les familles qu'aucun geste du jour ne réveille.",
+   "vaut_pour_playwright": "en partie",
+   "motif_playwright": "Concerne le plan de couverture qui alimente le joueur, pas Playwright.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.325"
+   ]
+  },
+  {
+   "id": "LEC-087",
+   "titre": "Garde de l'instrument sans témoin négatif",
+   "couche": "recette",
+   "piege": "Une garde de l'instrument qui n'a qu'un témoin positif peut laisser passer ses propres erreurs, et l'auteur doit lui aussi se relire.",
+   "incident": "Banc d'orchestre : chaque fait a un témoin positif et un témoin négatif ; deux faux rouges du banc du Drehbuch v3 (précédence du test Werksreset, exemption d'une seule branche) dont l'un n'était pas faux et a fait trouver le défaut du balayage ; leçon 10 : I7 vaut pour mon propre code.",
+   "controle": "Chaque garde du joueur (hôte, session, ancre, fenêtre, secrets) est livrée avec un banc qui contient un cas qui doit passer et un cas qui doit être refusé ; les scénarios du joueur sont relus avec la liste de ces pièges avant chaque passe.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.190",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.254",
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.202",
+    "docs/TEST-ULTIME/LECONS-ET-OUTILS.md l.242"
+   ]
+  },
+  {
+   "id": "LEC-088",
+   "titre": "Registre d'un ancien lauf relu sous un jour qui n'est pas le sien",
+   "couche": "donnees",
+   "piege": "Relire un registre de preuves d'un lauf antérieur sous un jour qui n'est pas le sien donne des verdicts d'un autre monde.",
+   "incident": "08.10 : tag.mjs lit période et jours dans le Drehbuch et refuse tout jour absent plutôt que de deviner ; les quatorze registres BEWEIS et les journaux du lauf 2 sont archivés par git mv, aucun appelant ne les lisait ailleurs (vérifié par grep).",
+   "controle": "Le registre porte l'identité du lauf ; refuser tout jour absent de la période du Drehbuch ; archiver les registres d'un lauf clos avant d'ouvrir le suivant.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.180",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.182"
+   ]
+  },
+  {
+   "id": "LEC-089",
+   "titre": "PASS d'un acte unique : un rejeu ne l'efface pas",
+   "couche": "recette",
+   "piege": "Un acte posé une seule fois (« Je viens » à une Fahrgemeinschaft) reste vrai ; un rejeu qui rend BLOCKED parce que l'état a changé ne doit pas effacer le PASS.",
+   "incident": "Décision 7.15 : l'équipage est passé « Problem » entre temps (refus d'un autre) ; le joueur garde le PASS pour rz-ma-fahrgemeinschaft (verdikte()).",
+   "controle": "Le registre conserve le premier PASS d'un acte unique ; un rejeu ultérieur est inscrit comme mesure séparée sans remplacer le verdict.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.148"
+   ]
+  },
+  {
+   "id": "LEC-090",
+   "titre": "« Déjà traitée » se prouve en comptant",
+   "couche": "recette",
+   "piege": "Un homme peut avoir deux Anfragen sur le même chantier au même montant : dire « déjà traitée » sur la première carte vue donne un faux vert.",
+   "incident": "Faux verts du LAUF 1 ; décision 7.13.",
+   "controle": "« Déjà traitée » n'est dit que si l'écran porte au moins autant de cartes que le monde en attend pour cet homme, ce chantier et ce jour ; sinon BLOCKED, l'Anfrage du geste n'est pas là.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.144"
+   ]
+  },
+  {
+   "id": "LEC-091",
+   "titre": "La seule carte ouverte de l'homme est l'Anfrage du geste",
+   "couche": "recette",
+   "piege": "Quand aucune carte ne porte la date du monde, choisir au hasard ou conclure à l'absence est faux.",
+   "incident": "M07, Krankmeldung le 29.09, Anfrage nr 22 posée sur sa Schicht du 24.09 ; décision 7.19.",
+   "controle": "Si aucune carte ne porte la date du monde et qu'une seule carte ouverte de cet homme sur ce chantier existe, la prendre et mesurer l'écart de jour (anderer_tag) ; deux cartes ouvertes sans la date restent BLOCKED.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Indépendant de l'outil.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/REZEPTE.md l.156",
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.119"
+   ]
+  },
+  {
+   "id": "LEC-092",
+   "titre": "Cloche jugée sur sa route, pas chez l'émetteur",
+   "couche": "recette",
+   "piege": "Une cloche qui revient au profil qui l'a émise ne prouve rien de sa route de notification.",
+   "incident": "Drehbuch v3 (08.10) : le maillon de la Prüfung de l'Unterkunft portait une cloche vers le profil Unterkunft, le sien ; les cloches de la clause 477 se jugent sur leur ROUTE.",
+   "controle": "Une cloche attendue se prouve chez un AUTRE profil que l'émetteur : ouvrir le contexte du destinataire, attendre la pastille ou l'entrée de la cloche, lire son texte ; si émetteur et destinataire sont le même profil, le maillon ne revendique pas la route.",
+   "vaut_pour_playwright": "oui",
+   "motif_playwright": "Deux contextes Playwright (émetteur et destinataire) rendent la preuve facile à poser ; le contrôle de la route reste une règle du joueur.",
+   "quellen": [
+    "docs/AUTOPILOT/VT2609/KAMPAGNE.md l.253"
+   ],
+   "note": "La clause 477 est citée par son numéro, son texte n'est pas dans ce lot."
+  }
+ ]
+}

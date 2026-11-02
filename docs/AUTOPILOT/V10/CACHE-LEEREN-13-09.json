@@ -1,0 +1,157 @@
+{
+  "joue_le": "2026-09-13T13:48:22.574Z",
+  "rapport": "CACHE-LEEREN-13-09.json",
+  "aufruf": "--produktion --filtre cache-leeren --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "cache-leeren-behaelt-die-einstellungen",
+      "origine": "13.09.2026 — « App-Cache leeren » balayait `josan:anzeige` : un cache efface des copies, pas des décisions",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Speicher ouvert"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « fr » est sur le poste avant le vidage"
+        },
+        {
+          "ok": true,
+          "phrase": "le témoin de cache est en place avant le vidage"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « App-Cache leeren » a été trouvé et cliqué"
+        },
+        {
+          "ok": true,
+          "phrase": "la boîte de confirmation s'est ouverte et a été confirmée"
+        },
+        {
+          "ok": true,
+          "phrase": "le cache a bien été balayé — le témoin « app: » est parti"
+        },
+        {
+          "ok": true,
+          "phrase": "le réglage d'affichage a survécu au vidage : {\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":100,\"schrift\":\"standard\",\"lang\":\"fr\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "et la langue est restée « fr » — l'app lit « fr », la page dit « fr-FR »"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_wahl_verwaltung_speicher": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "sprache_gesetzt": true,
+        "vorher": {
+          "anzeigeRoh": "{\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":100,\"schrift\":\"standard\",\"lang\":\"fr\"}",
+          "lang": "fr",
+          "zeuge": "1",
+          "htmlLang": "fr-FR",
+          "sprachWahl": "fr"
+        },
+        "nachher": {
+          "anzeigeRoh": "{\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":100,\"schrift\":\"standard\",\"lang\":\"fr\"}",
+          "lang": "fr",
+          "zeuge": null,
+          "htmlLang": "fr-FR",
+          "sprachWahl": "fr"
+        },
+        "aufgeraeumt": {
+          "anzeigeRoh": "{\"theme\":\"hell\",\"fs\":\"normal\",\"fsProzent\":100,\"schrift\":\"standard\",\"lang\":\"de\"}",
+          "lang": "de",
+          "zeuge": null,
+          "htmlLang": "de-DE",
+          "sprachWahl": "de"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.9,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "✕ · GESCHÄFTSFÜHRUNG · Zahlen-Cockpit"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-13T14:47:55.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T03:02:06.600Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

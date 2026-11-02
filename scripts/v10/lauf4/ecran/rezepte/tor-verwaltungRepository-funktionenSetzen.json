@@ -1,0 +1,13 @@
+{
+  "familie": "tor-verwaltungRepository-funktionenSetzen",
+  "schirm": "dokumente",
+  "braucht": ["maId", "funktionen"],
+  "toren": ["verwaltungRepository.funktionenSetzen"],
+  "schritte": [
+    { "waehle": "verwaltung.ma-wahl", "wert": "$eingabe.maId" },
+    { "klick": "[data-anker=\"verwaltung.unterlagenkasten\"] .kf-item-z:has-text(\"Funktionen\") > button.linkbtn:has-text(\"bearbeiten\")", "nav": true },
+    { "fuelle": "[data-anker=\"verwaltung.unterlagenkasten\"] .kf-lt-form:has(label.lbl:has-text(\"Komma-getrennt\")) > input.inp", "wert": "$eingabe.funktionen" },
+    { "klick": "[data-anker=\"verwaltung.unterlagenkasten\"] .kf-lt-form:has(label.lbl:has-text(\"Komma-getrennt\")) .kf-lt-akt > button.btn-prim:has-text(\"Speichern\")" }
+  ],
+  "anmerkung": "Vue dokumente (VerwaltungBereich.jsx:2881, DokumenteTab ; profils gf, master, qm, verwaltung selon APP-STRUKTUR-LAUF-4.json). Chemin : Dokumente & Scheine › Unterlagenkasten › Funktionen bearbeiten. L'homme se choisit par la JosanWahl data-anker=\"verwaltung.ma-wahl\" (src/modules/verwaltung/components/VerwaltungBereich.jsx:467-470, option value = m.id, rendue data-wert par src/modules/gemeinsam/JosanWahl.jsx:216-217) : waehle par wert = eingabe.maId, égalité stricte, aucun homonyme possible ; sans ce choix MaDokumente n'est pas rendu (l.479-481). Section hôte data-anker=\"verwaltung.unterlagenkasten\" l.457. « ✎ bearbeiten » = button.linkbtn l.1113 dans la ligne .kf-item-z « 🧩 Funktionen: … » l.1111-1114 (n'ouvre que le champ : nav). Champ texte : .kf-lt-form l.1116, label « Funktionen (Komma-getrennt, z. B. 100 SI, 325 BÜP) » l.1117, input.inp l.1118. « Speichern » button.btn-prim.fp-einst-btn l.1120 → speichernFn l.1003-1017 → vw.funktionenSetzen(maId, gueltig) l.1013 (hooks.js:131 → repository.js:3236). La valeur : eingabe.funktionen est une LISTE ; le joueur la remplit par String(wert) (scripts/v10/lauf4/ecran/seite.mjs:388), soit les codes joints par des virgules, que speichernFn redécoupe sur « , » (l.1004) ; un code hors catalogue est refusé par l'écran (toast, l.1007-1011), pas raccourci. Recette de la maison : scripts/v10/schirm/proben/be/verwaltung-1.mjs:3003-3062 (kastenOeffnen par verwaltung.ma-wahl l.1596-1621, puis .kf-item-z button.linkbtn, .kf-lt-form input.inp, .kf-lt-form .kf-lt-akt .btn-prim)."
+}

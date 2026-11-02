@@ -1,0 +1,7019 @@
+{
+ "erzeugtAm": "2026-10-08T04:22:03.270Z",
+ "quelle": "scripts/v10/demo-484-inventar.mjs",
+ "klausel": 484,
+ "base": "http://localhost:5259",
+ "fenster": "1280x900",
+ "profile": [
+  {
+   "profil": "Administrator",
+   "eintraege": 68,
+   "glocke": "73",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "5"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "3"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "24"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Geschäftsführung",
+   "eintraege": 67,
+   "glocke": "8",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "5"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "3"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "24"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Teamleiter",
+   "eintraege": 36,
+   "glocke": "5",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "1"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "3"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "20"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Einsatzleitung",
+   "eintraege": 35,
+   "glocke": "6",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "5"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "13"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Unterkunft",
+   "eintraege": 17,
+   "glocke": "8",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "0"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "5"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "eintraege": 19,
+   "glocke": "1",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "0"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "5"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "eintraege": 23,
+   "glocke": "5",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "0"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "5"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Verwaltung",
+   "eintraege": 27,
+   "glocke": "8",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "0"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "5"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "LN-Management",
+   "eintraege": 16,
+   "glocke": "2",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "0"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "10"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Statistiker",
+   "eintraege": 20,
+   "glocke": "1",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "0"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "1"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Projektmanager",
+   "eintraege": 16,
+   "glocke": "1",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "0"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "1"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Kraftstoff",
+   "eintraege": 26,
+   "glocke": "2",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "4"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "7"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Fuhrpark",
+   "eintraege": 26,
+   "glocke": "3",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "4"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "5"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "eintraege": 16,
+   "glocke": "6",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "1"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "4"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "eintraege": 33,
+   "glocke": "1",
+   "dims": [
+    {
+     "wort": "Zwilling",
+     "zahl": "0"
+    },
+    {
+     "wort": "Vorschau",
+     "zahl": "0"
+    },
+    {
+     "wort": "Assistent",
+     "zahl": "0"
+    },
+    {
+     "wort": "Erfahrung",
+     "zahl": "0"
+    },
+    {
+     "wort": "Kompass",
+     "zahl": "18"
+    },
+    {
+     "wort": "Kette",
+     "zahl": "0"
+    },
+    {
+     "wort": "Radar",
+     "zahl": "0"
+    }
+   ],
+   "dossiers": [
+    {
+     "stapel": "offen",
+     "zahl": "0"
+    },
+    {
+     "stapel": "aufgeschoben",
+     "zahl": "0"
+    },
+    {
+     "stapel": "erledigt",
+     "zahl": "0"
+    }
+   ]
+  }
+ ],
+ "zeilen": [
+  {
+   "profil": "Administrator",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 7753,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 13965,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen",
+    "Noch kein Wort angenommen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Entscheidungen",
+   "vue": "entscheidungen",
+   "clic": true,
+   "adresse": "/entscheidungen?dev=dispo",
+   "texteHorsTitre": 11367,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Zahlen-Cockpit",
+   "vue": "gfcockpit",
+   "clic": true,
+   "adresse": "/gfcockpit?dev=dispo",
+   "texteHorsTitre": 14834,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Berichte",
+   "vue": "berichte",
+   "clic": true,
+   "adresse": "/berichte?dev=dispo",
+   "texteHorsTitre": 1626,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Koordination",
+   "vue": "koord",
+   "clic": true,
+   "adresse": "/koord?dev=dispo",
+   "texteHorsTitre": 6117,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Alle Aufgaben",
+   "vue": "todosall",
+   "clic": true,
+   "adresse": "/todosall?dev=dispo",
+   "texteHorsTitre": 2270,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Ziele",
+   "vue": "ziele",
+   "clic": true,
+   "adresse": "/ziele?dev=dispo",
+   "texteHorsTitre": 516,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Überwachung",
+   "vue": "ueberwachung",
+   "clic": true,
+   "adresse": "/ueberwachung?dev=dispo",
+   "texteHorsTitre": 2453,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Cockpit",
+   "vue": "cockpit",
+   "clic": true,
+   "adresse": "/cockpit?dev=dispo",
+   "texteHorsTitre": 2465,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1413,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Kosten & Erlöse",
+   "vue": "finanzen",
+   "clic": true,
+   "adresse": "/finanzen?dev=dispo",
+   "texteHorsTitre": 4857,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Rentabilität je Baustelle",
+   "vue": "rentab",
+   "clic": true,
+   "adresse": "/rentab?dev=dispo",
+   "texteHorsTitre": 4491,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Kosten-Zuordnung",
+   "vue": "statzuord",
+   "clic": true,
+   "adresse": "/statzuord?dev=dispo",
+   "texteHorsTitre": 11218,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Kostenmodell",
+   "vue": "statkosten",
+   "clic": true,
+   "adresse": "/statkosten?dev=dispo",
+   "texteHorsTitre": 2102,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Wirtschaft",
+   "vue": "defizit",
+   "clic": true,
+   "adresse": "/defizit?dev=dispo",
+   "texteHorsTitre": 3203,
+   "sole": [
+    "Noch kein Befund auf dieser Baustelle"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 5520,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Feinjustie"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 601,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4537,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 5253,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 4520,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Kraftstoff",
+   "vue": "fuel",
+   "clic": true,
+   "adresse": "/fuel/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3950,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Material",
+   "vue": "material",
+   "clic": true,
+   "adresse": "/material/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3689,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Material-QR",
+   "vue": "matverfolgung",
+   "clic": true,
+   "adresse": "/matverfolgung?dev=dispo",
+   "texteHorsTitre": 3942,
+   "sole": [
+    "Keine Kontaktdaten hinterlegt"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Leistungsnachweise",
+   "vue": "ln",
+   "clic": true,
+   "adresse": "/ln/kw41-2026?dev=dispo",
+   "texteHorsTitre": 8060,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Notation & Stellungnahme",
+   "vue": "notation",
+   "clic": true,
+   "adresse": "/notation?dev=dispo",
+   "texteHorsTitre": 1715,
+   "sole": [
+    "Noch keine Bewertungen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "WhatsApp",
+   "vue": "wa",
+   "clic": true,
+   "adresse": "/wa/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1817,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Bestätigungen",
+   "vue": "unbest",
+   "clic": true,
+   "adresse": "/unbest/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1544,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Durchführung",
+   "vue": "durchfuehrung",
+   "clic": true,
+   "adresse": "/durchfuehrung/kw41-2026?dev=dispo",
+   "texteHorsTitre": 7923,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2646,
+   "sole": [
+    "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung",
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Anträge",
+   "vue": "antr",
+   "clic": true,
+   "adresse": "/antr?dev=dispo",
+   "texteHorsTitre": 1965,
+   "sole": [
+    "Keine Einträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Abwesenheiten",
+   "vue": "abwesenheiten",
+   "clic": true,
+   "adresse": "/abwesenheiten?dev=dispo",
+   "texteHorsTitre": 690,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 5922,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Unterkunft",
+   "vue": "unterkunft",
+   "clic": true,
+   "adresse": "/unterkunft?dev=dispo",
+   "texteHorsTitre": 39635,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Fahrgemeinschaft",
+   "vue": "fahrgemeinschaft",
+   "clic": true,
+   "adresse": "/fahrgemeinschaft?dev=dispo",
+   "texteHorsTitre": 734,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Fahrzeugliste",
+   "vue": "fzliste",
+   "clic": true,
+   "adresse": "/fzliste?dev=dispo",
+   "texteHorsTitre": 1758,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Auto ↔ Mitarbeiter",
+   "vue": "fzzuord",
+   "clic": true,
+   "adresse": "/fzzuord?dev=dispo",
+   "texteHorsTitre": 2198,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Übergabe-Protokolle",
+   "vue": "fzprotokoll",
+   "clic": true,
+   "adresse": "/fzprotokoll?dev=dispo",
+   "texteHorsTitre": 860,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Fahrzeugpostfach",
+   "vue": "fzpostfach",
+   "clic": true,
+   "adresse": "/fzpostfach?dev=dispo",
+   "texteHorsTitre": 498,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Führerscheine",
+   "vue": "fzfuehrerschein",
+   "clic": true,
+   "adresse": "/fzfuehrerschein?dev=dispo",
+   "texteHorsTitre": 711,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "ADAC",
+   "vue": "fzadac",
+   "clic": true,
+   "adresse": "/fzadac?dev=dispo",
+   "texteHorsTitre": 549,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "TÜV & Wartung",
+   "vue": "fzwartung",
+   "clic": true,
+   "adresse": "/fzwartung?dev=dispo",
+   "texteHorsTitre": 775,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Ereignisse",
+   "vue": "fzereignis",
+   "clic": true,
+   "adresse": "/fzereignis?dev=dispo",
+   "texteHorsTitre": 747,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Fahrten je Fahrzeug",
+   "vue": "fzfahrten",
+   "clic": true,
+   "adresse": "/fzfahrten?dev=dispo",
+   "texteHorsTitre": 1788,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Versicherung",
+   "vue": "fzversicherung",
+   "clic": true,
+   "adresse": "/fzversicherung?dev=dispo",
+   "texteHorsTitre": 377,
+   "sole": [
+    "Noch keine Versicherungsverträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Kfz-Kosten",
+   "vue": "fzkosten",
+   "clic": true,
+   "adresse": "/fzkosten?dev=dispo",
+   "texteHorsTitre": 977,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Dokumente & Scheine",
+   "vue": "dokumente",
+   "clic": true,
+   "adresse": "/dokumente?dev=dispo",
+   "texteHorsTitre": 4474,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [
+    "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information. \n\nCheck the render method of `div`.  It was passed a child from DokumenteTab."
+   ],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Schulungen",
+   "vue": "schulungen",
+   "clic": true,
+   "adresse": "/schulungen?dev=dispo",
+   "texteHorsTitre": 980,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Urlaub",
+   "vue": "urlaubverw",
+   "clic": true,
+   "adresse": "/urlaubverw?dev=dispo",
+   "texteHorsTitre": 1041,
+   "sole": [
+    "Noch kein Urlaubsantrag dieses Mitarbeiters"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Bestätigungen",
+   "vue": "bestaetigungen",
+   "clic": true,
+   "adresse": "/bestaetigungen?dev=dispo",
+   "texteHorsTitre": 421,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Kosten",
+   "vue": "kosten",
+   "clic": true,
+   "adresse": "/kosten?dev=dispo",
+   "texteHorsTitre": 1820,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "PSA & Kleidung",
+   "vue": "psakleidung",
+   "clic": true,
+   "adresse": "/psakleidung?dev=dispo",
+   "texteHorsTitre": 951,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Medizin. Unterlagen",
+   "vue": "medizinisch",
+   "clic": true,
+   "adresse": "/medizinisch?dev=dispo",
+   "texteHorsTitre": 541,
+   "sole": [
+    "Noch kein protokollierter Zugriff"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Lohn",
+   "vue": "lohnauto",
+   "clic": true,
+   "adresse": "/lohnauto?dev=dispo",
+   "texteHorsTitre": 3622,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Lohnabrechnungen",
+   "vue": "lohn",
+   "clic": true,
+   "adresse": "/lohn?dev=dispo",
+   "texteHorsTitre": 389,
+   "sole": [
+    "Noch keine Lohnabrechnungen hochgeladen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Lohn-Monat",
+   "vue": "lohnmonat",
+   "clic": true,
+   "adresse": "/lohnmonat?dev=dispo",
+   "texteHorsTitre": 2520,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Stundenlöhne",
+   "vue": "loehne",
+   "clic": true,
+   "adresse": "/loehne?dev=dispo",
+   "texteHorsTitre": 2069,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Speicher",
+   "vue": "speicher",
+   "clic": true,
+   "adresse": "/speicher?dev=dispo",
+   "texteHorsTitre": 945,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Stammdaten",
+   "vue": "stamm",
+   "clic": true,
+   "adresse": "/stamm?dev=dispo",
+   "texteHorsTitre": 19905,
+   "sole": [
+    "Noch keine Nachweise für diese Person"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Projekte & Nachträge",
+   "vue": "projekte",
+   "clic": true,
+   "adresse": "/projekte?dev=dispo",
+   "texteHorsTitre": 1398,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "QM-Übersicht",
+   "vue": "qmcockpit",
+   "clic": true,
+   "adresse": "/qmcockpit?dev=dispo",
+   "texteHorsTitre": 4462,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 2272,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Audit-Mappe",
+   "vue": "auditmappe",
+   "clic": true,
+   "adresse": "/auditmappe?dev=dispo",
+   "texteHorsTitre": 148,
+   "sole": [
+    "Noch keine Audit-Mappe angelegt"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "VIDE"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 1574,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Verlauf",
+   "vue": "verlauf",
+   "clic": true,
+   "adresse": "/verlauf?dev=dispo",
+   "texteHorsTitre": 14341,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "System-Health",
+   "vue": "diagnose",
+   "clic": true,
+   "adresse": "/diagnose?dev=dispo",
+   "texteHorsTitre": 39764,
+   "sole": [
+    "Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunte"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 1740,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Administrator",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 868,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 7763,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 14067,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen",
+    "Noch kein Wort angenommen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Entscheidungen",
+   "vue": "entscheidungen",
+   "clic": true,
+   "adresse": "/entscheidungen?dev=dispo",
+   "texteHorsTitre": 11367,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Zahlen-Cockpit",
+   "vue": "gfcockpit",
+   "clic": true,
+   "adresse": "/gfcockpit?dev=dispo",
+   "texteHorsTitre": 14834,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Berichte",
+   "vue": "berichte",
+   "clic": true,
+   "adresse": "/berichte?dev=dispo",
+   "texteHorsTitre": 1626,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Koordination",
+   "vue": "koord",
+   "clic": true,
+   "adresse": "/koord?dev=dispo",
+   "texteHorsTitre": 6117,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Alle Aufgaben",
+   "vue": "todosall",
+   "clic": true,
+   "adresse": "/todosall?dev=dispo",
+   "texteHorsTitre": 2270,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Ziele",
+   "vue": "ziele",
+   "clic": true,
+   "adresse": "/ziele?dev=dispo",
+   "texteHorsTitre": 516,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Überwachung",
+   "vue": "ueberwachung",
+   "clic": true,
+   "adresse": "/ueberwachung?dev=dispo",
+   "texteHorsTitre": 2453,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Cockpit",
+   "vue": "cockpit",
+   "clic": true,
+   "adresse": "/cockpit?dev=dispo",
+   "texteHorsTitre": 2465,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1413,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Kosten & Erlöse",
+   "vue": "finanzen",
+   "clic": true,
+   "adresse": "/finanzen?dev=dispo",
+   "texteHorsTitre": 4857,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Rentabilität je Baustelle",
+   "vue": "rentab",
+   "clic": true,
+   "adresse": "/rentab?dev=dispo",
+   "texteHorsTitre": 4491,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Kosten-Zuordnung",
+   "vue": "statzuord",
+   "clic": true,
+   "adresse": "/statzuord?dev=dispo",
+   "texteHorsTitre": 11218,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Kostenmodell",
+   "vue": "statkosten",
+   "clic": true,
+   "adresse": "/statkosten?dev=dispo",
+   "texteHorsTitre": 2102,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Wirtschaft",
+   "vue": "defizit",
+   "clic": true,
+   "adresse": "/defizit?dev=dispo",
+   "texteHorsTitre": 3203,
+   "sole": [
+    "Noch kein Befund auf dieser Baustelle"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 5520,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Feinjustie"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 601,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4537,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 5253,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 4520,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Kraftstoff",
+   "vue": "fuel",
+   "clic": true,
+   "adresse": "/fuel/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3950,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Material",
+   "vue": "material",
+   "clic": true,
+   "adresse": "/material/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3689,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Material-QR",
+   "vue": "matverfolgung",
+   "clic": true,
+   "adresse": "/matverfolgung?dev=dispo",
+   "texteHorsTitre": 3942,
+   "sole": [
+    "Keine Kontaktdaten hinterlegt"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Leistungsnachweise",
+   "vue": "ln",
+   "clic": true,
+   "adresse": "/ln/kw41-2026?dev=dispo",
+   "texteHorsTitre": 8060,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Notation & Stellungnahme",
+   "vue": "notation",
+   "clic": true,
+   "adresse": "/notation?dev=dispo",
+   "texteHorsTitre": 1715,
+   "sole": [
+    "Noch keine Bewertungen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "WhatsApp",
+   "vue": "wa",
+   "clic": true,
+   "adresse": "/wa/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1817,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Bestätigungen",
+   "vue": "unbest",
+   "clic": true,
+   "adresse": "/unbest/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1544,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Durchführung",
+   "vue": "durchfuehrung",
+   "clic": true,
+   "adresse": "/durchfuehrung/kw41-2026?dev=dispo",
+   "texteHorsTitre": 7923,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2646,
+   "sole": [
+    "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung",
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Anträge",
+   "vue": "antr",
+   "clic": true,
+   "adresse": "/antr?dev=dispo",
+   "texteHorsTitre": 1965,
+   "sole": [
+    "Keine Einträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Abwesenheiten",
+   "vue": "abwesenheiten",
+   "clic": true,
+   "adresse": "/abwesenheiten?dev=dispo",
+   "texteHorsTitre": 690,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 5925,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Unterkunft",
+   "vue": "unterkunft",
+   "clic": true,
+   "adresse": "/unterkunft?dev=dispo",
+   "texteHorsTitre": 39635,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Fahrgemeinschaft",
+   "vue": "fahrgemeinschaft",
+   "clic": true,
+   "adresse": "/fahrgemeinschaft?dev=dispo",
+   "texteHorsTitre": 734,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Fahrzeugliste",
+   "vue": "fzliste",
+   "clic": true,
+   "adresse": "/fzliste?dev=dispo",
+   "texteHorsTitre": 1758,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Auto ↔ Mitarbeiter",
+   "vue": "fzzuord",
+   "clic": true,
+   "adresse": "/fzzuord?dev=dispo",
+   "texteHorsTitre": 2198,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Übergabe-Protokolle",
+   "vue": "fzprotokoll",
+   "clic": true,
+   "adresse": "/fzprotokoll?dev=dispo",
+   "texteHorsTitre": 860,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Fahrzeugpostfach",
+   "vue": "fzpostfach",
+   "clic": true,
+   "adresse": "/fzpostfach?dev=dispo",
+   "texteHorsTitre": 498,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Führerscheine",
+   "vue": "fzfuehrerschein",
+   "clic": true,
+   "adresse": "/fzfuehrerschein?dev=dispo",
+   "texteHorsTitre": 711,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "ADAC",
+   "vue": "fzadac",
+   "clic": true,
+   "adresse": "/fzadac?dev=dispo",
+   "texteHorsTitre": 549,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "TÜV & Wartung",
+   "vue": "fzwartung",
+   "clic": true,
+   "adresse": "/fzwartung?dev=dispo",
+   "texteHorsTitre": 775,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Ereignisse",
+   "vue": "fzereignis",
+   "clic": true,
+   "adresse": "/fzereignis?dev=dispo",
+   "texteHorsTitre": 747,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Fahrten je Fahrzeug",
+   "vue": "fzfahrten",
+   "clic": true,
+   "adresse": "/fzfahrten?dev=dispo",
+   "texteHorsTitre": 1788,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Versicherung",
+   "vue": "fzversicherung",
+   "clic": true,
+   "adresse": "/fzversicherung?dev=dispo",
+   "texteHorsTitre": 377,
+   "sole": [
+    "Noch keine Versicherungsverträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Kfz-Kosten",
+   "vue": "fzkosten",
+   "clic": true,
+   "adresse": "/fzkosten?dev=dispo",
+   "texteHorsTitre": 977,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Dokumente & Scheine",
+   "vue": "dokumente",
+   "clic": true,
+   "adresse": "/dokumente?dev=dispo",
+   "texteHorsTitre": 4474,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [
+    "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information. \n\nCheck the render method of `div`.  It was passed a child from DokumenteTab."
+   ],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Schulungen",
+   "vue": "schulungen",
+   "clic": true,
+   "adresse": "/schulungen?dev=dispo",
+   "texteHorsTitre": 980,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Urlaub",
+   "vue": "urlaubverw",
+   "clic": true,
+   "adresse": "/urlaubverw?dev=dispo",
+   "texteHorsTitre": 1041,
+   "sole": [
+    "Noch kein Urlaubsantrag dieses Mitarbeiters"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Bestätigungen",
+   "vue": "bestaetigungen",
+   "clic": true,
+   "adresse": "/bestaetigungen?dev=dispo",
+   "texteHorsTitre": 421,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Kosten",
+   "vue": "kosten",
+   "clic": true,
+   "adresse": "/kosten?dev=dispo",
+   "texteHorsTitre": 1820,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "PSA & Kleidung",
+   "vue": "psakleidung",
+   "clic": true,
+   "adresse": "/psakleidung?dev=dispo",
+   "texteHorsTitre": 951,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Medizin. Unterlagen",
+   "vue": "medizinisch",
+   "clic": true,
+   "adresse": "/medizinisch?dev=dispo",
+   "texteHorsTitre": 541,
+   "sole": [
+    "Noch kein protokollierter Zugriff"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Lohn",
+   "vue": "lohnauto",
+   "clic": true,
+   "adresse": "/lohnauto?dev=dispo",
+   "texteHorsTitre": 3622,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Lohnabrechnungen",
+   "vue": "lohn",
+   "clic": true,
+   "adresse": "/lohn?dev=dispo",
+   "texteHorsTitre": 389,
+   "sole": [
+    "Noch keine Lohnabrechnungen hochgeladen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Lohn-Monat",
+   "vue": "lohnmonat",
+   "clic": true,
+   "adresse": "/lohnmonat?dev=dispo",
+   "texteHorsTitre": 2520,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Stundenlöhne",
+   "vue": "loehne",
+   "clic": true,
+   "adresse": "/loehne?dev=dispo",
+   "texteHorsTitre": 2069,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Speicher",
+   "vue": "speicher",
+   "clic": true,
+   "adresse": "/speicher?dev=dispo",
+   "texteHorsTitre": 945,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Stammdaten",
+   "vue": "stamm",
+   "clic": true,
+   "adresse": "/stamm?dev=dispo",
+   "texteHorsTitre": 21287,
+   "sole": [
+    "Noch keine Nachweise für diese Person"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Projekte & Nachträge",
+   "vue": "projekte",
+   "clic": true,
+   "adresse": "/projekte?dev=dispo",
+   "texteHorsTitre": 1398,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "QM-Übersicht",
+   "vue": "qmcockpit",
+   "clic": true,
+   "adresse": "/qmcockpit?dev=dispo",
+   "texteHorsTitre": 4462,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 2272,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Audit-Mappe",
+   "vue": "auditmappe",
+   "clic": true,
+   "adresse": "/auditmappe?dev=dispo",
+   "texteHorsTitre": 148,
+   "sole": [
+    "Noch keine Audit-Mappe angelegt"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "VIDE"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 1577,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Verlauf",
+   "vue": "verlauf",
+   "clic": true,
+   "adresse": "/verlauf?dev=dispo",
+   "texteHorsTitre": 14537,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 1268,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Geschäftsführung",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 868,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 6511,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 17359,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Koordination",
+   "vue": "koord",
+   "clic": true,
+   "adresse": "/koord?dev=dispo",
+   "texteHorsTitre": 5571,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Alle Aufgaben",
+   "vue": "todosall",
+   "clic": true,
+   "adresse": "/todosall?dev=dispo",
+   "texteHorsTitre": 2270,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Ziele",
+   "vue": "ziele",
+   "clic": true,
+   "adresse": "/ziele?dev=dispo",
+   "texteHorsTitre": 516,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Überwachung",
+   "vue": "ueberwachung",
+   "clic": true,
+   "adresse": "/ueberwachung?dev=dispo",
+   "texteHorsTitre": 2453,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Cockpit",
+   "vue": "cockpit",
+   "clic": true,
+   "adresse": "/cockpit?dev=dispo",
+   "texteHorsTitre": 1909,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1372,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Kosten & Erlöse",
+   "vue": "finanzen",
+   "clic": true,
+   "adresse": "/finanzen?dev=dispo",
+   "texteHorsTitre": 4857,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Rentabilität je Baustelle",
+   "vue": "rentab",
+   "clic": true,
+   "adresse": "/rentab?dev=dispo",
+   "texteHorsTitre": 4518,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 5423,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Feinjustie"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 601,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3755,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 5253,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 4520,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Kraftstoff",
+   "vue": "fuel",
+   "clic": true,
+   "adresse": "/fuel/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1768,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Material",
+   "vue": "material",
+   "clic": true,
+   "adresse": "/material/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3689,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Material-QR",
+   "vue": "matverfolgung",
+   "clic": true,
+   "adresse": "/matverfolgung?dev=dispo",
+   "texteHorsTitre": 3942,
+   "sole": [
+    "Keine Kontaktdaten hinterlegt"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Leistungsnachweise",
+   "vue": "ln",
+   "clic": true,
+   "adresse": "/ln/kw41-2026?dev=dispo",
+   "texteHorsTitre": 8060,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Notation & Stellungnahme",
+   "vue": "notation",
+   "clic": true,
+   "adresse": "/notation?dev=dispo",
+   "texteHorsTitre": 1715,
+   "sole": [
+    "Noch keine Bewertungen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "WhatsApp",
+   "vue": "wa",
+   "clic": true,
+   "adresse": "/wa/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1622,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Bestätigungen",
+   "vue": "unbest",
+   "clic": true,
+   "adresse": "/unbest/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1641,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Durchführung",
+   "vue": "durchfuehrung",
+   "clic": true,
+   "adresse": "/durchfuehrung/kw41-2026?dev=dispo",
+   "texteHorsTitre": 7923,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2407,
+   "sole": [
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Anträge",
+   "vue": "antr",
+   "clic": true,
+   "adresse": "/antr?dev=dispo",
+   "texteHorsTitre": 1965,
+   "sole": [
+    "Keine Einträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Abwesenheiten",
+   "vue": "abwesenheiten",
+   "clic": true,
+   "adresse": "/abwesenheiten?dev=dispo",
+   "texteHorsTitre": 690,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 5919,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Unterkunft",
+   "vue": "unterkunft",
+   "clic": true,
+   "adresse": "/unterkunft?dev=dispo",
+   "texteHorsTitre": 39395,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Fahrgemeinschaft",
+   "vue": "fahrgemeinschaft",
+   "clic": true,
+   "adresse": "/fahrgemeinschaft?dev=dispo",
+   "texteHorsTitre": 734,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Stammdaten",
+   "vue": "stamm",
+   "clic": true,
+   "adresse": "/stamm?dev=dispo",
+   "texteHorsTitre": 18793,
+   "sole": [
+    "Noch keine Nachweise für diese Person"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Projekte & Nachträge",
+   "vue": "projekte",
+   "clic": true,
+   "adresse": "/projekte?dev=dispo",
+   "texteHorsTitre": 1398,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 2272,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 935,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Verlauf",
+   "vue": "verlauf",
+   "clic": true,
+   "adresse": "/verlauf?dev=dispo",
+   "texteHorsTitre": 14231,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 645,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Teamleiter",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 815,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 4572,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 19112,
+   "sole": [
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": true,
+   "erreurs": [],
+   "verdict": "BLOQUE"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Cockpit",
+   "vue": "cockpit",
+   "clic": true,
+   "adresse": "/cockpit?dev=dispo",
+   "texteHorsTitre": 2311,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1372,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4458,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Feinjustie"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 601,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3755,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 5148,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 1191,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Material",
+   "vue": "material",
+   "clic": true,
+   "adresse": "/material/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3554,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Material-QR",
+   "vue": "matverfolgung",
+   "clic": true,
+   "adresse": "/matverfolgung?dev=dispo",
+   "texteHorsTitre": 3942,
+   "sole": [
+    "Keine Kontaktdaten hinterlegt"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Notation & Stellungnahme",
+   "vue": "notation",
+   "clic": true,
+   "adresse": "/notation?dev=dispo",
+   "texteHorsTitre": 1715,
+   "sole": [
+    "Noch keine Bewertungen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "WhatsApp",
+   "vue": "wa",
+   "clic": true,
+   "adresse": "/wa/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1817,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Bestätigungen",
+   "vue": "unbest",
+   "clic": true,
+   "adresse": "/unbest/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1544,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Durchführung",
+   "vue": "durchfuehrung",
+   "clic": true,
+   "adresse": "/durchfuehrung/kw41-2026?dev=dispo",
+   "texteHorsTitre": 7923,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2467,
+   "sole": [
+    "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung",
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Anträge",
+   "vue": "antr",
+   "clic": true,
+   "adresse": "/antr?dev=dispo",
+   "texteHorsTitre": 2068,
+   "sole": [
+    "Keine Einträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Abwesenheiten",
+   "vue": "abwesenheiten",
+   "clic": true,
+   "adresse": "/abwesenheiten?dev=dispo",
+   "texteHorsTitre": 690,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 1992,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Unterkunft",
+   "vue": "unterkunft",
+   "clic": true,
+   "adresse": "/unterkunft?dev=dispo",
+   "texteHorsTitre": 32985,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Fahrgemeinschaft",
+   "vue": "fahrgemeinschaft",
+   "clic": true,
+   "adresse": "/fahrgemeinschaft?dev=dispo",
+   "texteHorsTitre": 734,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Fahrzeugliste",
+   "vue": "fzliste",
+   "clic": true,
+   "adresse": "/fzliste?dev=dispo",
+   "texteHorsTitre": 1840,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Auto ↔ Mitarbeiter",
+   "vue": "fzzuord",
+   "clic": true,
+   "adresse": "/fzzuord?dev=dispo",
+   "texteHorsTitre": 2280,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Übergabe-Protokolle",
+   "vue": "fzprotokoll",
+   "clic": true,
+   "adresse": "/fzprotokoll?dev=dispo",
+   "texteHorsTitre": 942,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Fahrzeugpostfach",
+   "vue": "fzpostfach",
+   "clic": true,
+   "adresse": "/fzpostfach?dev=dispo",
+   "texteHorsTitre": 580,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Führerscheine",
+   "vue": "fzfuehrerschein",
+   "clic": true,
+   "adresse": "/fzfuehrerschein?dev=dispo",
+   "texteHorsTitre": 793,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "ADAC",
+   "vue": "fzadac",
+   "clic": true,
+   "adresse": "/fzadac?dev=dispo",
+   "texteHorsTitre": 631,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "TÜV & Wartung",
+   "vue": "fzwartung",
+   "clic": true,
+   "adresse": "/fzwartung?dev=dispo",
+   "texteHorsTitre": 857,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Ereignisse",
+   "vue": "fzereignis",
+   "clic": true,
+   "adresse": "/fzereignis?dev=dispo",
+   "texteHorsTitre": 829,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Fahrten je Fahrzeug",
+   "vue": "fzfahrten",
+   "clic": true,
+   "adresse": "/fzfahrten?dev=dispo",
+   "texteHorsTitre": 1870,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Lohn",
+   "vue": "lohnauto",
+   "clic": true,
+   "adresse": "/lohnauto?dev=dispo",
+   "texteHorsTitre": 1113,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 2402,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 1071,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 649,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Einsatzleitung",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 815,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 2253,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 22773,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1371,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4166,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Die üblich"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 600,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2297,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 4775,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 3258,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2535,
+   "sole": [
+    "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung",
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Abwesenheiten",
+   "vue": "abwesenheiten",
+   "clic": true,
+   "adresse": "/abwesenheiten?dev=dispo",
+   "texteHorsTitre": 690,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 1589,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Unterkunft",
+   "vue": "unterkunft",
+   "clic": true,
+   "adresse": "/unterkunft?dev=dispo",
+   "texteHorsTitre": 32181,
+   "sole": [],
+   "ueber": false,
+   "laedt": true,
+   "erreurs": [],
+   "verdict": "BLOQUE"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Fahrgemeinschaft",
+   "vue": "fahrgemeinschaft",
+   "clic": true,
+   "adresse": "/fahrgemeinschaft?dev=dispo",
+   "texteHorsTitre": 733,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 250,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 929,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 644,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Unterkunft",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 814,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 2250,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 22479,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1371,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3311,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Die üblich"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 600,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2297,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 4775,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 3258,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2178,
+   "sole": [
+    "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung",
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Abwesenheiten",
+   "vue": "abwesenheiten",
+   "clic": true,
+   "adresse": "/abwesenheiten?dev=dispo",
+   "texteHorsTitre": 690,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 1595,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Unterkunft",
+   "vue": "unterkunft",
+   "clic": true,
+   "adresse": "/unterkunft?dev=dispo",
+   "texteHorsTitre": 31719,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Fahrgemeinschaft",
+   "vue": "fahrgemeinschaft",
+   "clic": true,
+   "adresse": "/fahrgemeinschaft?dev=dispo",
+   "texteHorsTitre": 733,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Fahrzeugliste",
+   "vue": "fzliste",
+   "clic": true,
+   "adresse": "/fzliste?dev=dispo",
+   "texteHorsTitre": 1839,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Auto ↔ Mitarbeiter",
+   "vue": "fzzuord",
+   "clic": true,
+   "adresse": "/fzzuord?dev=dispo",
+   "texteHorsTitre": 2279,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 250,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 947,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 650,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fahrgemeinschaft",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 814,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 2193,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "steht nichts an",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 22853,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1412,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4166,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Die üblich"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 600,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2297,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 4775,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 740,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Kraftstoff",
+   "vue": "fuel",
+   "clic": true,
+   "adresse": "/fuel/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1713,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Bestätigungen",
+   "vue": "unbest",
+   "clic": true,
+   "adresse": "/unbest/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1641,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Durchführung",
+   "vue": "durchfuehrung",
+   "clic": true,
+   "adresse": "/durchfuehrung/kw41-2026?dev=dispo",
+   "texteHorsTitre": 7922,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2123,
+   "sole": [
+    "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung",
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Anträge",
+   "vue": "antr",
+   "clic": true,
+   "adresse": "/antr?dev=dispo",
+   "texteHorsTitre": 1898,
+   "sole": [
+    "Keine Einträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Abwesenheiten",
+   "vue": "abwesenheiten",
+   "clic": true,
+   "adresse": "/abwesenheiten?dev=dispo",
+   "texteHorsTitre": 690,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 1818,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Lohn",
+   "vue": "lohnauto",
+   "clic": true,
+   "adresse": "/lohnauto?dev=dispo",
+   "texteHorsTitre": 3621,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Lohnabrechnungen",
+   "vue": "lohn",
+   "clic": true,
+   "adresse": "/lohn?dev=dispo",
+   "texteHorsTitre": 388,
+   "sole": [
+    "Noch keine Lohnabrechnungen hochgeladen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Lohn-Monat",
+   "vue": "lohnmonat",
+   "clic": true,
+   "adresse": "/lohnmonat?dev=dispo",
+   "texteHorsTitre": 2519,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Stundenlöhne",
+   "vue": "loehne",
+   "clic": true,
+   "adresse": "/loehne?dev=dispo",
+   "texteHorsTitre": 2068,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 250,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 938,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 649,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Lohnbuchhaltung",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 814,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 2508,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 22392,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1371,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4166,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Die üblich"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 600,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2297,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 4775,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 2009,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2535,
+   "sole": [
+    "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung",
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Anträge",
+   "vue": "antr",
+   "clic": true,
+   "adresse": "/antr?dev=dispo",
+   "texteHorsTitre": 1854,
+   "sole": [
+    "Keine Einträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Abwesenheiten",
+   "vue": "abwesenheiten",
+   "clic": true,
+   "adresse": "/abwesenheiten?dev=dispo",
+   "texteHorsTitre": 690,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 2471,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Unterkunft",
+   "vue": "unterkunft",
+   "clic": true,
+   "adresse": "/unterkunft?dev=dispo",
+   "texteHorsTitre": 32777,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Versicherung",
+   "vue": "fzversicherung",
+   "clic": true,
+   "adresse": "/fzversicherung?dev=dispo",
+   "texteHorsTitre": 458,
+   "sole": [
+    "Noch keine Versicherungsverträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Kfz-Kosten",
+   "vue": "fzkosten",
+   "clic": true,
+   "adresse": "/fzkosten?dev=dispo",
+   "texteHorsTitre": 1058,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Dokumente & Scheine",
+   "vue": "dokumente",
+   "clic": true,
+   "adresse": "/dokumente?dev=dispo",
+   "texteHorsTitre": 4473,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [
+    "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information. \n\nCheck the render method of `div`.  It was passed a child from DokumenteTab."
+   ],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Schulungen",
+   "vue": "schulungen",
+   "clic": true,
+   "adresse": "/schulungen?dev=dispo",
+   "texteHorsTitre": 979,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Urlaub",
+   "vue": "urlaubverw",
+   "clic": true,
+   "adresse": "/urlaubverw?dev=dispo",
+   "texteHorsTitre": 1040,
+   "sole": [
+    "Noch kein Urlaubsantrag dieses Mitarbeiters"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Bestätigungen",
+   "vue": "bestaetigungen",
+   "clic": true,
+   "adresse": "/bestaetigungen?dev=dispo",
+   "texteHorsTitre": 420,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Kosten",
+   "vue": "kosten",
+   "clic": true,
+   "adresse": "/kosten?dev=dispo",
+   "texteHorsTitre": 1819,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "PSA & Kleidung",
+   "vue": "psakleidung",
+   "clic": true,
+   "adresse": "/psakleidung?dev=dispo",
+   "texteHorsTitre": 950,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Medizin. Unterlagen",
+   "vue": "medizinisch",
+   "clic": true,
+   "adresse": "/medizinisch?dev=dispo",
+   "texteHorsTitre": 540,
+   "sole": [
+    "Noch kein protokollierter Zugriff"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Stammdaten",
+   "vue": "stamm",
+   "clic": true,
+   "adresse": "/stamm?dev=dispo",
+   "texteHorsTitre": 7635,
+   "sole": [
+    "Noch keine Nachweise für diese Person"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 250,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 929,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 644,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Verwaltung",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 814,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 3313,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "steht nichts an",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 24584,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1372,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4166,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Die üblich"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 601,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3414,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 5246,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 2464,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Leistungsnachweise",
+   "vue": "ln",
+   "clic": true,
+   "adresse": "/ln/kw41-2026?dev=dispo",
+   "texteHorsTitre": 8074,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2102,
+   "sole": [
+    "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung",
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 4976,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Speicher",
+   "vue": "speicher",
+   "clic": true,
+   "adresse": "/speicher?dev=dispo",
+   "texteHorsTitre": 856,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 251,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 939,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 646,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "LN-Management",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 815,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 1339,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "steht nichts an",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 23815,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1371,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Kosten & Erlöse",
+   "vue": "finanzen",
+   "clic": true,
+   "adresse": "/finanzen?dev=dispo",
+   "texteHorsTitre": 4856,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Rentabilität je Baustelle",
+   "vue": "rentab",
+   "clic": true,
+   "adresse": "/rentab?dev=dispo",
+   "texteHorsTitre": 4410,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Kosten-Zuordnung",
+   "vue": "statzuord",
+   "clic": true,
+   "adresse": "/statzuord?dev=dispo",
+   "texteHorsTitre": 10716,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Kostenmodell",
+   "vue": "statkosten",
+   "clic": true,
+   "adresse": "/statkosten?dev=dispo",
+   "texteHorsTitre": 2101,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Wirtschaft",
+   "vue": "defizit",
+   "clic": true,
+   "adresse": "/defizit?dev=dispo",
+   "texteHorsTitre": 3011,
+   "sole": [
+    "Noch kein Befund auf dieser Baustelle"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4166,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Die üblich"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 600,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4536,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 4775,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 3258,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1849,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 1965,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Projekte & Nachträge",
+   "vue": "projekte",
+   "clic": true,
+   "adresse": "/projekte?dev=dispo",
+   "texteHorsTitre": 912,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 250,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 928,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 645,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Statistiker",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 814,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 1337,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "steht nichts an",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 24029,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1371,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Rentabilität je Baustelle",
+   "vue": "rentab",
+   "clic": true,
+   "adresse": "/rentab?dev=dispo",
+   "texteHorsTitre": 4437,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4166,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Die üblich"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 600,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2297,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 4775,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 3258,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2459,
+   "sole": [
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 1593,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Projekte & Nachträge",
+   "vue": "projekte",
+   "clic": true,
+   "adresse": "/projekte?dev=dispo",
+   "texteHorsTitre": 1198,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 250,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 947,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 648,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Projektmanager",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 814,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 2588,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "steht nichts an",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 23468,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1371,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4171,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Die üblich"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 600,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3134,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 5072,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 1537,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Kraftstoff",
+   "vue": "fuel",
+   "clic": true,
+   "adresse": "/fuel/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3839,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2135,
+   "sole": [
+    "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung",
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 2543,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Fahrzeugliste",
+   "vue": "fzliste",
+   "clic": true,
+   "adresse": "/fzliste?dev=dispo",
+   "texteHorsTitre": 1839,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Auto ↔ Mitarbeiter",
+   "vue": "fzzuord",
+   "clic": true,
+   "adresse": "/fzzuord?dev=dispo",
+   "texteHorsTitre": 2279,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Übergabe-Protokolle",
+   "vue": "fzprotokoll",
+   "clic": true,
+   "adresse": "/fzprotokoll?dev=dispo",
+   "texteHorsTitre": 941,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Fahrzeugpostfach",
+   "vue": "fzpostfach",
+   "clic": true,
+   "adresse": "/fzpostfach?dev=dispo",
+   "texteHorsTitre": 579,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Führerscheine",
+   "vue": "fzfuehrerschein",
+   "clic": true,
+   "adresse": "/fzfuehrerschein?dev=dispo",
+   "texteHorsTitre": 793,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "ADAC",
+   "vue": "fzadac",
+   "clic": true,
+   "adresse": "/fzadac?dev=dispo",
+   "texteHorsTitre": 630,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "TÜV & Wartung",
+   "vue": "fzwartung",
+   "clic": true,
+   "adresse": "/fzwartung?dev=dispo",
+   "texteHorsTitre": 857,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Ereignisse",
+   "vue": "fzereignis",
+   "clic": true,
+   "adresse": "/fzereignis?dev=dispo",
+   "texteHorsTitre": 828,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Fahrten je Fahrzeug",
+   "vue": "fzfahrten",
+   "clic": true,
+   "adresse": "/fzfahrten?dev=dispo",
+   "texteHorsTitre": 1869,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Versicherung",
+   "vue": "fzversicherung",
+   "clic": true,
+   "adresse": "/fzversicherung?dev=dispo",
+   "texteHorsTitre": 458,
+   "sole": [
+    "Noch keine Versicherungsverträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Kfz-Kosten",
+   "vue": "fzkosten",
+   "clic": true,
+   "adresse": "/fzkosten?dev=dispo",
+   "texteHorsTitre": 1058,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 250,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 928,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 642,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Kraftstoff",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 814,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 2287,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "steht nichts an",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 23353,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1371,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4166,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Die üblich"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 600,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3134,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 4775,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 740,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2178,
+   "sole": [
+    "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung",
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 1956,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Fahrgemeinschaft",
+   "vue": "fahrgemeinschaft",
+   "clic": true,
+   "adresse": "/fahrgemeinschaft?dev=dispo",
+   "texteHorsTitre": 733,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Fahrzeugliste",
+   "vue": "fzliste",
+   "clic": true,
+   "adresse": "/fzliste?dev=dispo",
+   "texteHorsTitre": 1757,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Auto ↔ Mitarbeiter",
+   "vue": "fzzuord",
+   "clic": true,
+   "adresse": "/fzzuord?dev=dispo",
+   "texteHorsTitre": 2197,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Übergabe-Protokolle",
+   "vue": "fzprotokoll",
+   "clic": true,
+   "adresse": "/fzprotokoll?dev=dispo",
+   "texteHorsTitre": 859,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Fahrzeugpostfach",
+   "vue": "fzpostfach",
+   "clic": true,
+   "adresse": "/fzpostfach?dev=dispo",
+   "texteHorsTitre": 497,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Führerscheine",
+   "vue": "fzfuehrerschein",
+   "clic": true,
+   "adresse": "/fzfuehrerschein?dev=dispo",
+   "texteHorsTitre": 711,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "ADAC",
+   "vue": "fzadac",
+   "clic": true,
+   "adresse": "/fzadac?dev=dispo",
+   "texteHorsTitre": 548,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "TÜV & Wartung",
+   "vue": "fzwartung",
+   "clic": true,
+   "adresse": "/fzwartung?dev=dispo",
+   "texteHorsTitre": 775,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Ereignisse",
+   "vue": "fzereignis",
+   "clic": true,
+   "adresse": "/fzereignis?dev=dispo",
+   "texteHorsTitre": 746,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Fahrten je Fahrzeug",
+   "vue": "fzfahrten",
+   "clic": true,
+   "adresse": "/fzfahrten?dev=dispo",
+   "texteHorsTitre": 1787,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Versicherung",
+   "vue": "fzversicherung",
+   "clic": true,
+   "adresse": "/fzversicherung?dev=dispo",
+   "texteHorsTitre": 376,
+   "sole": [
+    "Noch keine Versicherungsverträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Kfz-Kosten",
+   "vue": "fzkosten",
+   "clic": true,
+   "adresse": "/fzkosten?dev=dispo",
+   "texteHorsTitre": 976,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 250,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 923,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 642,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Fuhrpark",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 814,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 2326,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 24347,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1371,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4166,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Die üblich"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 600,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2638,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 4775,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 3258,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Material",
+   "vue": "material",
+   "clic": true,
+   "adresse": "/material/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3554,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Material-QR",
+   "vue": "matverfolgung",
+   "clic": true,
+   "adresse": "/matverfolgung?dev=dispo",
+   "texteHorsTitre": 3942,
+   "sole": [
+    "Keine Kontaktdaten hinterlegt"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2401,
+   "sole": [
+    "Noch keine Nachricht von einem Mitarbeiter an deine Abteilung",
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 1738,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 250,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 953,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 652,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Materialwirtschaft",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 814,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Lage",
+   "vue": "lage",
+   "clic": true,
+   "adresse": "/lage?dev=dispo",
+   "texteHorsTitre": 6262,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Noch nichts aufgetragen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Josan-Assistent",
+   "vue": "assistent",
+   "clic": true,
+   "adresse": "/assistent?dev=dispo",
+   "texteHorsTitre": 17790,
+   "sole": [
+    "Noch nichts beurteilt",
+    "nicht gelesen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Entscheidungen",
+   "vue": "entscheidungen",
+   "clic": true,
+   "adresse": "/entscheidungen?dev=dispo",
+   "texteHorsTitre": 413,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Berichte",
+   "vue": "berichte",
+   "clic": true,
+   "adresse": "/berichte?dev=dispo",
+   "texteHorsTitre": 1626,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Monat & Statistik",
+   "vue": "monat",
+   "clic": true,
+   "adresse": "/monat?dev=dispo",
+   "texteHorsTitre": 1372,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Wochenplan",
+   "vue": "plan",
+   "clic": true,
+   "adresse": "/plan/kw41-2026?dev=dispo",
+   "texteHorsTitre": 4100,
+   "sole": [
+    "Noch nichts gewählt: es gilt die übliche AbwägungAusgewogen▾Die üblich"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Wochen-Übersicht",
+   "vue": "quartal",
+   "clic": true,
+   "adresse": "/quartal?dev=dispo",
+   "texteHorsTitre": 601,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Wochenbilanz",
+   "vue": "bilanz",
+   "clic": true,
+   "adresse": "/bilanz/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3755,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Baustellen-Postfach",
+   "vue": "postfach",
+   "clic": true,
+   "adresse": "/postfach?dev=dispo",
+   "texteHorsTitre": 4687,
+   "sole": [
+    "Keine Frist bekannt",
+    "nicht gemessen",
+    "Keine Person benanntPriorität niedrigKeine Frist bekannt",
+    "Keine Tankbelege diesem Kasten zugeordnet",
+    "Noch keine Fotos"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Datencenter",
+   "vue": "datencenter",
+   "clic": true,
+   "adresse": "/datencenter?dev=dispo",
+   "texteHorsTitre": 3259,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Kraftstoff",
+   "vue": "fuel",
+   "clic": true,
+   "adresse": "/fuel/kw41-2026?dev=dispo",
+   "texteHorsTitre": 1768,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Material",
+   "vue": "material",
+   "clic": true,
+   "adresse": "/material/kw41-2026?dev=dispo",
+   "texteHorsTitre": 3426,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Leistungsnachweise",
+   "vue": "ln",
+   "clic": true,
+   "adresse": "/ln/kw41-2026?dev=dispo",
+   "texteHorsTitre": 8060,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Durchführung",
+   "vue": "durchfuehrung",
+   "clic": true,
+   "adresse": "/durchfuehrung/kw41-2026?dev=dispo",
+   "texteHorsTitre": 5576,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Mitteilungen",
+   "vue": "msgs",
+   "clic": true,
+   "adresse": "/msgs/kw41-2026?dev=dispo",
+   "texteHorsTitre": 2103,
+   "sole": [
+    "Noch keine Nachrichten — schreib die erste"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Meine Aufgaben",
+   "vue": "todos",
+   "clic": true,
+   "adresse": "/todos?dev=dispo",
+   "texteHorsTitre": 1599,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Unterkunft",
+   "vue": "unterkunft",
+   "clic": true,
+   "adresse": "/unterkunft?dev=dispo",
+   "texteHorsTitre": 31359,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Fahrgemeinschaft",
+   "vue": "fahrgemeinschaft",
+   "clic": true,
+   "adresse": "/fahrgemeinschaft?dev=dispo",
+   "texteHorsTitre": 734,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Fahrzeugliste",
+   "vue": "fzliste",
+   "clic": true,
+   "adresse": "/fzliste?dev=dispo",
+   "texteHorsTitre": 1840,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Dokumente & Scheine",
+   "vue": "dokumente",
+   "clic": true,
+   "adresse": "/dokumente?dev=dispo",
+   "texteHorsTitre": 4474,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [
+    "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information. \n\nCheck the render method of `div`.  It was passed a child from DokumenteTab."
+   ],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Schulungen",
+   "vue": "schulungen",
+   "clic": true,
+   "adresse": "/schulungen?dev=dispo",
+   "texteHorsTitre": 980,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Bestätigungen",
+   "vue": "bestaetigungen",
+   "clic": true,
+   "adresse": "/bestaetigungen?dev=dispo",
+   "texteHorsTitre": 421,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "PSA & Kleidung",
+   "vue": "psakleidung",
+   "clic": true,
+   "adresse": "/psakleidung?dev=dispo",
+   "texteHorsTitre": 927,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Lohn",
+   "vue": "lohnauto",
+   "clic": true,
+   "adresse": "/lohnauto?dev=dispo",
+   "texteHorsTitre": 972,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Stundenlöhne",
+   "vue": "loehne",
+   "clic": true,
+   "adresse": "/loehne?dev=dispo",
+   "texteHorsTitre": 2069,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Projekte & Nachträge",
+   "vue": "projekte",
+   "clic": true,
+   "adresse": "/projekte?dev=dispo",
+   "texteHorsTitre": 747,
+   "sole": [
+    "Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plan"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "QM-Übersicht",
+   "vue": "qmcockpit",
+   "clic": true,
+   "adresse": "/qmcockpit?dev=dispo",
+   "texteHorsTitre": 4030,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Abweichungen & Maßnahmen",
+   "vue": "abweichungen",
+   "clic": true,
+   "adresse": "/abweichungen?dev=dispo",
+   "texteHorsTitre": 2739,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Audit-Mappe",
+   "vue": "auditmappe",
+   "clic": true,
+   "adresse": "/auditmappe?dev=dispo",
+   "texteHorsTitre": 148,
+   "sole": [
+    "Noch keine Audit-Mappe angelegt"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "VIDE"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Dokumentation",
+   "vue": "dokumentation",
+   "clic": true,
+   "adresse": "/dokumentation?dev=dispo",
+   "texteHorsTitre": 957,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Verlauf",
+   "vue": "verlauf",
+   "clic": true,
+   "adresse": "/verlauf?dev=dispo",
+   "texteHorsTitre": 10267,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Mein Konto",
+   "vue": "konto",
+   "clic": true,
+   "adresse": "/konto?dev=dispo",
+   "texteHorsTitre": 654,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "profil": "Qualitätsmanagement",
+   "entree": "Showroom",
+   "vue": "showroom",
+   "clic": true,
+   "adresse": "/showroom?dev=dispo",
+   "texteHorsTitre": 815,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  }
+ ],
+ "mitarbeiter": [
+  {
+   "onglet": "Heute",
+   "ancre": "ma-tab-heute",
+   "texteHorsTitre": 2217,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "onglet": "Plan",
+   "ancre": "ma-tab-plan",
+   "texteHorsTitre": 3446,
+   "sole": [
+    "nicht gemessen"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "onglet": "Stunden",
+   "ancre": "ma-tab-stunden",
+   "texteHorsTitre": 760,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "onglet": "Chat2",
+   "ancre": "ma-tab-chat",
+   "texteHorsTitre": 1590,
+   "sole": [
+    "Noch keine Nachricht💶LohnbuchhaltungNoch keine Nachricht⛽KraftstoffN",
+    "Noch keine Nachricht🚐FuhrparkNoch keine Nachricht🗂VerwaltungNoch ke",
+    "Noch keine Nachricht🏠UnterkunftNoch keine Nachricht🚗Fahrgemeinschaf",
+    "Noch keine Nachricht👔GeschäftsführungNoch keine NachrichtSchreib ein"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "onglet": "Material1",
+   "ancre": "ma-tab-material",
+   "texteHorsTitre": 857,
+   "sole": [],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "REMPLI"
+  },
+  {
+   "onglet": "Anträge",
+   "ancre": "ma-tab-antr",
+   "texteHorsTitre": 181,
+   "sole": [
+    "Noch keine Anträge"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [],
+   "verdict": "PARTIEL"
+  },
+  {
+   "onglet": "Profil",
+   "ancre": "ma-tab-profil",
+   "texteHorsTitre": 3049,
+   "sole": [
+    "Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hie"
+   ],
+   "ueber": false,
+   "laedt": false,
+   "erreurs": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+   ],
+   "verdict": "PARTIEL"
+  }
+ ],
+ "mitarbeiterGlocke": "12",
+ "summe": {
+  "ecrans": 445,
+  "onglets": 7,
+  "debordements": 0,
+  "PARTIEL": 131,
+  "REMPLI": 316,
+  "VIDE": 3,
+  "BLOQUE": 2
+ }
+}

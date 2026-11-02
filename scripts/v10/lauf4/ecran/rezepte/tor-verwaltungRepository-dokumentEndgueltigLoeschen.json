@@ -1,0 +1,14 @@
+{
+  "familie": "tor-verwaltungRepository-dokumentEndgueltigLoeschen",
+  "schirm": "dokumente",
+  "braucht": ["mitarbeiterName", "typName", "grund"],
+  "toren": ["verwaltungRepository.dokumentEndgueltigLoeschen"],
+  "schritte": [
+    { "waehle": "verwaltung.ma-wahl", "text": "$eingabe.mitarbeiterName" },
+    { "klick": "details.vw-archiv > summary", "nav": true },
+    { "klick": ".kf-item.grau:has(.kf-item-t:has-text(\"${eingabe.typName}\")) [data-testid^=\"dok-endgueltig-\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "src/modules/verwaltung/components/VerwaltungBereich.jsx:467-469 (JosanWahl data-anker=\"verwaltung.ma-wahl\", <option value={m.id}>{m.name}</option> : le texte visible est le nom, pas l'id) ; :1305-1307 (<details className=\"vw-archiv\"> repliée par défaut, <summary>🗃 Archivierte Dokumente</summary>, rendue dans MaDokumente une fois maId choisi) ; :1310-1313 (chaque pièce archivée <div className=\"kf-item grau\" data-archiv={d.id}><b className=\"kf-item-t\">🗃 {d.typName}</b> — le typName est le texte visible, l'id ne l'est pas) ; :1334-1341 (RueckwegKnopf testId={\"dok-endgueltig-\"+d.id}, label \"🗑 Endgültig löschen\", gefahr) ; src/modules/verwaltung/components/RueckwegKnopf.jsx:48-56 (frage({eingabe:{pflicht:true,mehrzeilig:true}}) → .frage-box .frage-voll, puis bestaetige). eingabe.id reste une valeur de remplacement (« {dokument:m15/…, archivé le …} ») mais mitarbeiterName et typName, posés par K4 (paquet 2, e6dcf7217), sont réels et rendus tels quels à l'écran sur les six gestes kontrolle mesurés (passage, ohne-grund, falscher-akteur, veraltet, monat-zu, recht-entzogen) : la carte se vise donc par le texte visible, jamais par l'id. Catalogue vérifié sans doublon (grep -l sur scripts/v10/lauf4/ecran/rezepte/*.json, aucun résultat)."
+}

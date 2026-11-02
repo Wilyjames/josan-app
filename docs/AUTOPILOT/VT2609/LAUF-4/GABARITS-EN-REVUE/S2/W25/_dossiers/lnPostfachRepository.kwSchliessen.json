@@ -1,0 +1,141 @@
+{
+ "tor": "lnPostfachRepository.kwSchliessen",
+ "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.kwSchliessen (src/modules/ln/postfachRepository.js:177)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "kw": 6,
+  "offen": 6,
+  "ausnahmen": 6,
+  "von": 6,
+  "grund": 6,
+  "_zweitesOnglet": 1,
+  "basis": 1
+ },
+ "schirmHints": [
+  "lnb: Leistungsnachweise › Postfach › Deckung › Woche abschließen",
+  "master: verlauf",
+  "master: glocke",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "lnb: glocke",
+  "qm: glocke",
+  "qm: Leistungsnachweise › Postfach › Deckung › Woche abschließen",
+  "gf: Leistungsnachweise › Postfach › Deckung › Woche abschließen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "kw": "2026-KW48",
+   "offen": 0,
+   "ausnahmen": [],
+   "von": "Carla Ihde",
+   "grund": "Dokumentarischer Wochenabschluss"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : la clôture documentaire d'une Kalenderwoche (2026-KW48) dans state:ln_postfach, liste kwAbschluesse (lnPostfachRepository.kwSchliessen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.kwSchliessen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kw",
+    "offen",
+    "ausnahmen",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kw",
+    "offen",
+    "ausnahmen",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.kwSchliessen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kw",
+    "offen",
+    "ausnahmen",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|lnPostfachRepository.kwSchliessen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kw",
+    "offen",
+    "ausnahmen",
+    "von",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.kwSchliessen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kw",
+    "offen",
+    "ausnahmen",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.kwSchliessen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kw",
+    "offen",
+    "ausnahmen",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-06|k10-material-refus-postfach-lnpostfachrepository-kwschliessen#deckung",
+   "profil": "material",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ln-postfach.kw-schliessen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

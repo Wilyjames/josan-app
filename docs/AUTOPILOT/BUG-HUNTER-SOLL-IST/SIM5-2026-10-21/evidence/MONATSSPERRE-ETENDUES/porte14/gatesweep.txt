@@ -1,0 +1,12 @@
+== unterkunftRepository.aendern
+  GOOD ACTOR          gruen   867  wache: torWache("unterkunft", {
+  WRONG ACTOR         gruen   867  wache: torWache("unterkunft", {
+  LIVE RIGHT REMOVED  gruen   867  wache: torWache("unterkunft", {
+  CLOSED MONTH        gruen   134  const fehler = unterkunftFehler(neu); if (!fehler) { let bekannt = {}; try { bekannt = (aw
+  MISSING REASON      ohne         Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Pr�
+  STALE VERSION/CAS   gruen   136  await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
+  DOUBLE CLICK        gruen   135  if (fehler) throw new Error(fehler);
+  IDEMPOTENCE         gruen   131  const u = alt.find((x) => x.id === id);
+  AUDIT               gruen   137  await logEreignis({ domaene: "unterkunft", aktion: "geaendert", akteur, ref: id,
+  NOTIFICATION        ohne         Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul
+  RÜCKWEG             ohne         Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre

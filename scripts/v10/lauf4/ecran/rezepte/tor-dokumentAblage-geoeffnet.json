@@ -1,0 +1,11 @@
+{
+  "familie": "tor-dokumentAblage-geoeffnet",
+  "schirm": "ma/heute",
+  "braucht": ["id"],
+  "toren": ["dokumentAblage.geoeffnet"],
+  "schritte": [
+    { "klick": "[data-anker=\"sakra-mappe-dokument-oeffnen\"][data-dokument=\"${eingabe.id}\"]", "nav": true },
+    { "warte": "[data-anker=\"ma-dokument\"][data-dokument=\"${eingabe.id}\"]" }
+  ],
+  "anmerkung": "src/components/MaDokument.jsx:166-169 : useEffect de montage, se déclenche dès que l'écran du document s'ouvre (dokumentAblage.geoeffnet(dokId,{von,maId}) — von/maId viennent de la personne de la session, jamais saisis). Même famille que kanalRepository.alsGelesen (W35) : la navigation suffit, le `warte` confirme juste l'arrivée sur l'écran attendu avant de considérer le geste joué. Catalogue vérifié sans doublon."
+}

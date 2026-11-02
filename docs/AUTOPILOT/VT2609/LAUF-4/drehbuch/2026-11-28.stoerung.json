@@ -1,0 +1,778 @@
+{
+  "tag": "2026-11-28",
+  "quelle": "stoerung",
+  "_note": "K7 stoerung S03 : le Sakra signale à 06:15 que M01 n'est pas au Treffpunkt ; l'Einsatzleitung constate « nicht durchgeführt », la Fahrgemeinschaft B05 perd son conducteur, la note de M01 prend -5 et la cloche kritisch part. À 06:50 M01 est trouvé sur le chantier depuis 05:58 : le constat est retiré (Rückweg), tout revient. La Durchführung du soir (Drehbuch v3) part d'un constat vide. Aucun argent au soir. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+  "gesten": [
+    {
+      "id": "2026-11-28|einsatzleiter|nicht-durchgefuehrt-ohne-grund|B05-M01#stoerung",
+      "tag": "2026-11-28",
+      "uhr": "2026-11-28T06:20",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S03",
+      "modul": "durchfuehrung",
+      "tor": "durchfuehrungRepository.setzen",
+      "torOrt": "src/modules/durchfuehrung/repository.js:232",
+      "eingabe": {
+        "mitarbeiter": "M01 Jonas Weber",
+        "baustelle": "VT2609-B05 Darmstadt",
+        "schicht": "28.11.2026 06:00-17:38",
+        "funktion": "250 BAE",
+        "fahrgemeinschaft": "VT2609-B05 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02",
+        "status": "nicht_durchgefuehrt",
+        "grundId": ""
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Grund ist Pflicht - die Schicht wird nicht vergütet und der Mitarbeiter wird informiert"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "durchfuehrung",
+          "anker": "df.nicht-durchgefuehrt",
+          "wert": "M01",
+          "zustand": "offen"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt",
+        "tor:durchfuehrungRepository.setzen",
+        "ansicht:durchfuehrung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S03",
+        "art": "Le conducteur manque, puis revient",
+        "titel": "La Schicht de M01 est constatée non faite par erreur : la Fahrgemeinschaft de B05 perd son conducteur, puis il revient",
+        "module": [
+          "durchfuehrung",
+          "fahrgemeinschaft",
+          "notation",
+          "lohn",
+          "notifications"
+        ]
+      },
+      "text": "L'Einsatzleitung veut constater l'absence de M01 sans choisir de motif : refus",
+      "rezept": {
+        "familie": "nicht-durchgefuehrt-ohne-grund",
+        "anker": [
+          "df.nicht-durchgefuehrt"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|nicht-durchgefuehrt|B05-M01#stoerung",
+      "tag": "2026-11-28",
+      "uhr": "2026-11-28T06:21",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S03",
+      "modul": "durchfuehrung",
+      "tor": "durchfuehrungRepository.setzen",
+      "torOrt": "src/modules/durchfuehrung/repository.js:232",
+      "eingabe": {
+        "mitarbeiter": "M01 Jonas Weber",
+        "baustelle": "VT2609-B05 Darmstadt",
+        "schicht": "28.11.2026 06:00-17:38",
+        "funktion": "250 BAE",
+        "fahrgemeinschaft": "VT2609-B05 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02",
+        "status": "nicht_durchgefuehrt",
+        "grundId": "nicht_erschienen",
+        "notiz": "Sakra meldet um 06:15: M01 nicht am Treffpunkt"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Schicht M01 B05 28.11",
+            "wert": "Nicht durchgeführt · Nicht erschienen (ohne Abmeldung)"
+          },
+          {
+            "was": "Note M01",
+            "wert": "-5 (Schicht nicht durchgeführt)"
+          },
+          {
+            "was": "Fahrgemeinschaft B05 06:00",
+            "wert": "Fahrer fehlt, Mitfahrer M02 bleibt eingetragen"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "durchfuehrung",
+          "anker": "df.zeile",
+          "wert": "M01 ✗",
+          "zustand": "nicht_durchgefuehrt"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "durchfuehrung",
+          "anker": "df.schichten",
+          "wert": "M01 28.11 nicht vergütet"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt",
+        "tor:durchfuehrungRepository.setzen"
+      ],
+      "nach": [
+        "2026-11-28|einsatzleiter|nicht-durchgefuehrt-ohne-grund|B05-M01#stoerung"
+      ],
+      "liens": [
+        "durchfuehrung › fahrgemeinschaft",
+        "durchfuehrung › notation",
+        "durchfuehrung › lohn"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S03",
+        "art": "Le conducteur manque, puis revient",
+        "titel": "La Schicht de M01 est constatée non faite par erreur : la Fahrgemeinschaft de B05 perd son conducteur, puis il revient",
+        "module": [
+          "durchfuehrung",
+          "fahrgemeinschaft",
+          "notation",
+          "lohn",
+          "notifications"
+        ]
+      },
+      "text": "L'Einsatzleitung constate « Nicht erschienen » sur la Schicht de M01, sur la foi du Sakra",
+      "rezept": {
+        "familie": "nicht-durchgefuehrt",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-durch-nicht-durchgefuehrt"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Durchführung ; « Nicht durchgeführt » (Schicht non payée, motif obligatoire) »",
+        "ankerVorschlag": [
+          "einsatzleiter-durch-nicht-durchgefuehrt"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-28|fahrgemeinschaft|fahrer-fehlt-lesen|B05#stoerung",
+      "tag": "2026-11-28",
+      "uhr": "2026-11-28T06:25",
+      "akteur": {
+        "profil": "fahrgemeinschaft",
+        "konto": "p-rolle-fahrgemeinschaft"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S03",
+      "modul": "fahrgemeinschaft",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fahrgemeinschaft B05 28.11 06:00",
+            "wert": "Fahrer fehlt - Schicht nicht durchgeführt ; Mitfahrer M02 bleibt"
+          },
+          {
+            "was": "Cloche dispo:fahrgemeinschaft",
+            "wert": "Fahrer fehlt - Schicht nicht durchgeführt"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "fahrgemeinschaft",
+          "schirm": "fahrgemeinschaft",
+          "anker": "fg.reiter-fahrten",
+          "wert": "VT2609-B05 Darmstadt · Fahrer fehlt",
+          "zustand": "fahrerFehlt"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "fahrgemeinschaft",
+          "anker": "einsatzleiter-fg-fahrer-fehlt",
+          "wert": "B05 am 2026-11-28"
+        },
+        {
+          "profil": "fahrgemeinschaft",
+          "schirm": "lage",
+          "anker": "schale-glocke-panel",
+          "wert": "Fahrer fehlt - Schicht nicht durchgeführt"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt",
+        "ansicht:fahrgemeinschaft"
+      ],
+      "nach": [
+        "2026-11-28|einsatzleiter|nicht-durchgefuehrt|B05-M01#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S03",
+        "art": "Le conducteur manque, puis revient",
+        "titel": "La Schicht de M01 est constatée non faite par erreur : la Fahrgemeinschaft de B05 perd son conducteur, puis il revient",
+        "module": [
+          "durchfuehrung",
+          "fahrgemeinschaft",
+          "notation",
+          "lohn",
+          "notifications"
+        ]
+      },
+      "text": "Le profil Fahrgemeinschaft lit le trajet B05 sans conducteur et sa cloche, passager gardé"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|glocke-lesen|nicht-durchgefuehrt-M01#stoerung",
+      "tag": "2026-11-28",
+      "uhr": "2026-11-28T06:28",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m01"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S03",
+      "modul": "notifications",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Cloche kritisch de M01",
+            "wert": "Schicht als NICHT durchgeführt erfasst · Grund: Nicht erschienen (ohne Abmeldung) · Sie wird nicht vergütet"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:plan",
+          "anker": "schale-glocke-panel",
+          "wert": "Schicht als NICHT durchgeführt erfasst",
+          "zustand": "kritisch"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|mitarbeiter|mitarbeiter-cloche"
+      ],
+      "nach": [
+        "2026-11-28|einsatzleiter|nicht-durchgefuehrt|B05-M01#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S03",
+        "art": "Le conducteur manque, puis revient",
+        "titel": "La Schicht de M01 est constatée non faite par erreur : la Fahrgemeinschaft de B05 perd son conducteur, puis il revient",
+        "module": [
+          "durchfuehrung",
+          "fahrgemeinschaft",
+          "notation",
+          "lohn",
+          "notifications"
+        ]
+      },
+      "text": "M01, qui travaille déjà au fond du chantier, reçoit la cloche kritisch qui lui retire sa journée"
+    },
+    {
+      "id": "2026-11-28|gf|notation-lesen|M01#stoerung",
+      "tag": "2026-11-28",
+      "uhr": "2026-11-28T06:30",
+      "akteur": {
+        "profil": "gf",
+        "konto": "p-rolle-chefin"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S03",
+      "modul": "notation",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Note de M01",
+            "wert": "-5 · Schicht nicht durchgeführt · VT2609-B05 Darmstadt - Nicht erschienen (ohne Abmeldung)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "gf",
+          "schirm": "notation",
+          "anker": "hoch474-notation",
+          "wert": "Jonas Weber -5"
+        },
+        {
+          "profil": "teamleiter",
+          "schirm": "notation",
+          "anker": "hoch474-notation",
+          "wert": "Jonas Weber -5"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:notation"
+      ],
+      "nach": [
+        "2026-11-28|einsatzleiter|nicht-durchgefuehrt|B05-M01#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S03",
+        "art": "Le conducteur manque, puis revient",
+        "titel": "La Schicht de M01 est constatée non faite par erreur : la Fahrgemeinschaft de B05 perd son conducteur, puis il revient",
+        "module": [
+          "durchfuehrung",
+          "fahrgemeinschaft",
+          "notation",
+          "lohn",
+          "notifications"
+        ]
+      },
+      "text": "La Geschäftsführung voit la pénalité de fiabilité posée sur M01"
+    },
+    {
+      "id": "2026-11-28|lohn|lohnmonat-lesen|M01-2811#stoerung",
+      "tag": "2026-11-28",
+      "uhr": "2026-11-28T06:35",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S03",
+      "modul": "lohn",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Lohn-Monat November, M01 28.11",
+            "wert": "nicht durchgeführt - nicht vergütet"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit",
+          "wert": "M01 28.11 · 0 h"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "durchfuehrung › zeiterfassung",
+          "anker": "ze-chip-durchfuehrung",
+          "wert": "nicht durchgeführt"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:lohnmonat",
+        "schirm-p5:zeiterfassung"
+      ],
+      "nach": [
+        "2026-11-28|einsatzleiter|nicht-durchgefuehrt|B05-M01#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S03",
+        "art": "Le conducteur manque, puis revient",
+        "titel": "La Schicht de M01 est constatée non faite par erreur : la Fahrgemeinschaft de B05 perd son conducteur, puis il revient",
+        "module": [
+          "durchfuehrung",
+          "fahrgemeinschaft",
+          "notation",
+          "lohn",
+          "notifications"
+        ]
+      },
+      "text": "Le Lohn-Monat de novembre retire la journée de M01 pendant que le constat tient"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|feststellung-zuruecknehmen|B05-M01#stoerung",
+      "tag": "2026-11-28",
+      "uhr": "2026-11-28T06:50",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S03",
+      "modul": "durchfuehrung",
+      "tor": "durchfuehrungRepository.setzen",
+      "torOrt": "src/modules/durchfuehrung/repository.js:232",
+      "eingabe": {
+        "mitarbeiter": "M01 Jonas Weber",
+        "baustelle": "VT2609-B05 Darmstadt",
+        "schicht": "28.11.2026 06:00-17:38",
+        "funktion": "250 BAE",
+        "fahrgemeinschaft": "VT2609-B05 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02",
+        "status": "offen",
+        "geste": "Feststellung zurücknehmen",
+        "notiz": "M01 seit 05:58 auf der Baustelle, Absperrung am Südende"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Schicht M01 B05 28.11",
+            "wert": "offen (aucun constat)"
+          },
+          {
+            "was": "Note M01",
+            "wert": "le -5 est repris"
+          },
+          {
+            "was": "Fahrgemeinschaft B05",
+            "wert": "Fahrer M01 zurück"
+          },
+          {
+            "was": "Cloche kritisch de M01",
+            "wert": "retirée"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "durchfuehrung",
+          "anker": "df.zuruecknehmen",
+          "wert": "M01",
+          "zustand": "offen"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "AUDIT",
+        "IDEMPOTENCE"
+      ],
+      "deckt": [
+        "funktion:BE|einsatzleiter|einsatzleiter-durch-zuruecknehmen",
+        "tor:durchfuehrungRepository.setzen"
+      ],
+      "nach": [
+        "2026-11-28|lohn|lohnmonat-lesen|M01-2811#stoerung",
+        "2026-11-28|gf|notation-lesen|M01#stoerung",
+        "2026-11-28|mitarbeiter|glocke-lesen|nicht-durchgefuehrt-M01#stoerung",
+        "2026-11-28|fahrgemeinschaft|fahrer-fehlt-lesen|B05#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S03",
+        "art": "Le conducteur manque, puis revient",
+        "titel": "La Schicht de M01 est constatée non faite par erreur : la Fahrgemeinschaft de B05 perd son conducteur, puis il revient",
+        "module": [
+          "durchfuehrung",
+          "fahrgemeinschaft",
+          "notation",
+          "lohn",
+          "notifications"
+        ]
+      },
+      "text": "Rückweg : M01 était sur place depuis 05:58 ; l'Einsatzleitung retire le constat, la note, la cloche et le conducteur reviennent",
+      "rezept": {
+        "familie": "feststellung-zuruecknehmen",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-durch-zuruecknehmen"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-zuruecknehmen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Durchführung ; « Feststellung zurücknehmen » »",
+        "ankerVorschlag": [
+          "einsatzleiter-durch-zuruecknehmen"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-28|fahrgemeinschaft|fahrer-zurueck-lesen|B05#stoerung",
+      "tag": "2026-11-28",
+      "uhr": "2026-11-28T06:55",
+      "akteur": {
+        "profil": "fahrgemeinschaft",
+        "konto": "p-rolle-fahrgemeinschaft"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S03",
+      "modul": "fahrgemeinschaft",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fahrgemeinschaft B05 28.11 06:00",
+            "wert": "Fahrer M01 (DA-VT 2605) · Mitfahrer M02 ; la cloche « Fahrer fehlt » est retirée"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "fahrgemeinschaft",
+          "schirm": "fahrgemeinschaft",
+          "anker": "fg.reiter-fahrten",
+          "wert": "Fahrer Jonas Weber"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:plan",
+          "anker": "plan.fg-indikator",
+          "wert": "Fahrer Jonas Weber",
+          "konto": "p-vt2609-m02"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:fahrgemeinschaft"
+      ],
+      "nach": [
+        "2026-11-28|einsatzleiter|feststellung-zuruecknehmen|B05-M01#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S03",
+        "art": "Le conducteur manque, puis revient",
+        "titel": "La Schicht de M01 est constatée non faite par erreur : la Fahrgemeinschaft de B05 perd son conducteur, puis il revient",
+        "module": [
+          "durchfuehrung",
+          "fahrgemeinschaft",
+          "notation",
+          "lohn",
+          "notifications"
+        ]
+      },
+      "text": "Le trajet B05 retrouve son conducteur, M02 le lit sur son plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|glocke-weg|nicht-durchgefuehrt-M01#stoerung",
+      "tag": "2026-11-28",
+      "uhr": "2026-11-28T07:00",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m01"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S03",
+      "modul": "notifications",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Cloche de M01",
+            "wert": "la cloche « nicht durchgeführt » n'existe plus"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:plan",
+          "anker": "schale-glocke-panel",
+          "zustand": "keine Meldung zur Schicht 28.11"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|mitarbeiter|mitarbeiter-cloche"
+      ],
+      "nach": [
+        "2026-11-28|einsatzleiter|feststellung-zuruecknehmen|B05-M01#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S03",
+        "art": "Le conducteur manque, puis revient",
+        "titel": "La Schicht de M01 est constatée non faite par erreur : la Fahrgemeinschaft de B05 perd son conducteur, puis il revient",
+        "module": [
+          "durchfuehrung",
+          "fahrgemeinschaft",
+          "notation",
+          "lohn",
+          "notifications"
+        ]
+      },
+      "text": "La cloche qui retirait la journée a disparu chez M01"
+    },
+    {
+      "id": "2026-11-28|gf|notation-zurueck-lesen|M01#stoerung",
+      "tag": "2026-11-28",
+      "uhr": "2026-11-28T07:05",
+      "akteur": {
+        "profil": "gf",
+        "konto": "p-rolle-chefin"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S03",
+      "modul": "notation",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Note de M01",
+            "wert": "sans le -5 du 28.11"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "gf",
+          "schirm": "notation",
+          "anker": "hoch474-notation",
+          "wert": "Jonas Weber, aucune pénalité du 28.11"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:notation"
+      ],
+      "nach": [
+        "2026-11-28|einsatzleiter|feststellung-zuruecknehmen|B05-M01#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S03",
+        "art": "Le conducteur manque, puis revient",
+        "titel": "La Schicht de M01 est constatée non faite par erreur : la Fahrgemeinschaft de B05 perd son conducteur, puis il revient",
+        "module": [
+          "durchfuehrung",
+          "fahrgemeinschaft",
+          "notation",
+          "lohn",
+          "notifications"
+        ]
+      },
+      "text": "La note de M01 ne garde rien de l'erreur"
+    },
+    {
+      "id": "2026-11-28|lohn|lohnmonat-zurueck-lesen|M01-2811#stoerung",
+      "tag": "2026-11-28",
+      "uhr": "2026-11-28T07:10",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S03",
+      "modul": "lohn",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Lohn-Monat November, M01 28.11",
+            "wert": "Schicht 06:00-17:38 à nouveau comptée (constat attendu le soir)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit",
+          "wert": "M01 28.11"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:lohnmonat"
+      ],
+      "nach": [
+        "2026-11-28|einsatzleiter|feststellung-zuruecknehmen|B05-M01#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S03",
+        "art": "Le conducteur manque, puis revient",
+        "titel": "La Schicht de M01 est constatée non faite par erreur : la Fahrgemeinschaft de B05 perd son conducteur, puis il revient",
+        "module": [
+          "durchfuehrung",
+          "fahrgemeinschaft",
+          "notation",
+          "lohn",
+          "notifications"
+        ]
+      },
+      "text": "Le Lohn-Monat de novembre rend à M01 sa journée du 28.11"
+    }
+  ]
+}

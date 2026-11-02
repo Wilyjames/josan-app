@@ -1,0 +1,24 @@
+{
+  "am": "2026-08-29T00:38:00.421Z",
+  "a_du_se_connecter": false,
+  "longueur_texte": 6172,
+  "a9_sections": {
+    "bestand_radar": true,
+    "verfolgung": true,
+    "vorschlaege": false
+  },
+  "a4_textes_radar": {
+    "promesse_7_jours": true,
+    "promesse_einsatz_vorbei": false,
+    "jamais_les_deux_a_tort": true
+  },
+  "a11_argent": {
+    "kpi_wert_present": true,
+    "kpi_ueberfaellig_present": true
+  },
+  "a12_dates_relevees": [],
+  "a8_selecteur_langue_trouve": true,
+  "a8_texte_change_en_francais": true,
+  "erreurs_console": [],
+  "verdikt": "LECTURE FAITE — voir constat"
+}

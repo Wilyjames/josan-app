@@ -1,0 +1,13 @@
+{
+  "familie": "tor-wirtschaftRegelnRepository-setzen",
+  "schirm": "rentab",
+  "braucht": ["patch"],
+  "toren": ["wirtschaftRegelnRepository.setzen"],
+  "schritte": [
+    { "klick": "button:has-text(\"Regeln ändern\")" },
+    { "fuelle": "label:has-text(\"Grün ab Marge\") input", "wert": "$eingabe.patch.margeGruen" },
+    { "fuelle": "label:has-text(\"Orange ab Marge\") input", "wert": "$eingabe.patch.margeOrange" },
+    { "klick": "button:has-text(\"Speichern\")" }
+  ],
+  "anmerkung": "src/modules/statistik/components/WirtschaftCockpit.jsx:420-460 : écran rentab (vue directe, STATISTIK › Rentabilität je Baustelle). Bouton « ✏ Regeln ändern » (:432) ouvre regelForm PRÉ-REMPLI avec les regeln ACTUELLES ({...regeln}) ; seuls margeGruen/margeOrange sont réglés explicitement (eingabe.patch n'en cite que deux) — qualitaetMin/verwaltungMethode/verwaltungWert restent à leur valeur courante pré-remplie, non touchés. regelnSpeichern() → wirtschaftRegelnRepository.setzen(regelForm, akteur) → entscheidungen.js:248-258 fusionne {...alt, ...p} ; le champ eingabe.patch (2 clés) reflète ce qui a RÉELLEMENT changé par rapport à l'avant, pas forcément ce que l'écran transmet techniquement (il envoie l'objet entier) — rejouer en ne touchant QUE ces deux champs reproduit le même résultat fusionné puisque les autres restent inchangés. Catalogue vérifié sans doublon."
+}

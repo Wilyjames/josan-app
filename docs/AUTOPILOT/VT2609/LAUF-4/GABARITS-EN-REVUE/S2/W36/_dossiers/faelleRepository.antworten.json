@@ -1,0 +1,135 @@
+{
+ "tor": "faelleRepository.antworten",
+ "herkunft": "src/diagnose/gate-sweep.json#faelleRepository.antworten (src/modules/einsatzsteuerung/repository.js:149)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "fall": 5,
+  "bereich": 5,
+  "wer": 5,
+  "text": 5,
+  "am": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: plan",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: plan",
+  "gf: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|faelleRepository.antworten#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "fall": {
+    "schluessel": "fall:unterkunft:vt2609-b04:2026-11-26",
+    "baustelle": "VT2609-B04 Saarbrücken",
+    "datum": "2026-11-26",
+    "zielBereich": "unterkunft",
+    "status": "offen",
+    "antwort": []
+   },
+   "bereich": "unterkunft",
+   "wer": "einsatzleiter",
+   "text": "LAUF 4, essai : Unterkunft Saarbrücken demandée, en attente de Rita Falk",
+   "am": "2026-11-26",
+   "akteur": "einsatzleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:steuerfaelle"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : une réponse humaine au fil d'un Planungs-Fall (state:steuerfaelle : bereich, wer, text, am) ; répondre ne ferme rien, le statut du cas est intact (faelleRepository.antworten), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|faelleRepository.antworten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fall",
+    "bereich",
+    "wer",
+    "text",
+    "am",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|faelleRepository.antworten#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "fall",
+    "bereich",
+    "wer",
+    "text",
+    "am",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|faelleRepository.antworten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fall",
+    "bereich",
+    "wer",
+    "text",
+    "am",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antworten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "fall",
+    "bereich",
+    "wer",
+    "text",
+    "am",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|faelleRepository.antworten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fall",
+    "bereich",
+    "wer",
+    "text",
+    "am",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

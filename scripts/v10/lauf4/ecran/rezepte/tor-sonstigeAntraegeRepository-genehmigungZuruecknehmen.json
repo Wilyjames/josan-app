@@ -1,0 +1,11 @@
+{
+  "familie": "tor-sonstigeAntraegeRepository-genehmigungZuruecknehmen",
+  "schirm": "antr",
+  "braucht": ["id", "grund"],
+  "toren": ["sonstigeAntraegeRepository.genehmigungZuruecknehmen"],
+  "schritte": [
+    { "fuelle": "[data-anker=\"antrag.${eingabe.id}\"] label:has-text(\"Grund (Pflicht)\") textarea", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"antrag.${eingabe.id}\"] button:has-text(\"Entscheidung zurücknehmen\")" }
+  ],
+  "anmerkung": "CORRECTION contre PORTES-SANS-GABARIT.md : le document dit « ni id ni ancre », mais SonstigeAntraegeBereich.jsx:164 porte bel et bien data-anker={\"antrag.\"+a.id} sur AntragKarte (échappe à ancres.mjs, concaténation JS, même classe que les faux positifs déjà documentés ailleurs) — l'id réel, pas un remplacement. Bouton « Entscheidung zurücknehmen » (:236-244, zurueckziehbar sur statut abgelehnt OU genehmigt, label Grund partagé) → zuruecknehmen() (:112-121) : le choix entre antragBearbeiten (si abgelehnt) et sa.genehmigungZuruecknehmen (si genehmigt, :117-118) dépend du statut RÉEL de CET antrag au moment du geste, posé par le monde mesuré avant le jeu, pas par ce gabarit — pas un risque de faux vert (un seul bouton, pas un choix ambigu posé par l'écran). Catalogue vérifié sans doublon."
+}

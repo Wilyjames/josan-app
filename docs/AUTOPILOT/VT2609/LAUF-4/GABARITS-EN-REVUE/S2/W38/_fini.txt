@@ -1,0 +1,35 @@
+S2 · W38 · fini — DERNIER LOT DE LA SÉQUENCE W33-W38, puis R1/R2/FAM
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse rencontrée — pas de sous-dossier destructeur/.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W38) :
+jouables 3183 -> 3204 ; devenus jouables 21 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà
+fautifs 2 (reclassement attendu et analysé, même famille que W35/W36 — patch à un champ différent
+sur d'autres variantes, correctement exclues par braucht, pas un faux vert).
+trockensplit.mjs : nurTrocken 288 -> 284, 4 quittent, dont 3 DEVENUS JOUABLES (vrai progrès) et 1
+RECLASSÉ (le même cas que ci-dessus, cohérent).
+ancres.mjs : 1 faux positif supplémentaire documenté — l'outil ne résout pas un data-anker construit
+par concaténation ("unterkunft-parameter-editor.feld." + feld) ; vérifié à la main que le champ et
+l'ancre existent réellement (même famille que la limite déjà connue sur ${eingabe.x}).
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+5 gabarits écrits (5 portes), tous de la famille « Regeln »/formulaire pré-rempli ou « porte qui
+s'écrit seule » déjà établies dans les lots précédents :
+- unterkunftRegelnRepository.setzen, fgRegelnRepository.setzen,
+  unterkunftEntscheidungRegelnRepository.parameterSetzen — formulaires pré-remplis, seuls les champs
+  cités dans le patch sont réglés.
+- lohnkostenRepository.hinterlegen — s'écrit seule à l'arrivée sur l'écran rentab (idempotent).
+- verlaufRepository.richtigstellen — l'id de remplacement de l'entrée visée n'empêche rien : le clic
+  passe l'objet entier, ciblé par akteur+nachher en clair sur la carte du journal.
+
+2 portes non écrites, cause (iv) — appelants réels trouvés mais aucun champ lisible dans eingabe
+pour choisir le contexte de départ (quel Kasten, quel Zeitraum) :
+- distanzRepository.adresseGeaendert : aucun identifiant de Baustelle/semaine dans eingabe.
+- dokumentkatalogRepository.katalogBeobachten : exige un Kasten + un Zeitraum choisis au préalable,
+  ni l'un ni l'autre dans eingabe.
+
+1 porte hors mesure : logEreignis (src/lib/verlauf.js) — recherche directe dans le drehbuch, 0 geste
+ne la cite comme porte dans la fenêtre mesurée ; rien à couvrir.
+
+Ceci clôt la séquence W33-W38 confiée à S2. Reste R1, R2, FAM (dans cet ordre, même décision).

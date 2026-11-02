@@ -1,0 +1,16 @@
+{
+  "familie": "tor-dokumentationRepository-senden",
+  "schirm": "dokumentation",
+  "braucht": ["an"],
+  "toren": ["dokumentationRepository.senden"],
+  "schritte": [
+    { "waehle": ".dok-wahl label:has-text(\"Abteilung\") .jw-knopf", "wert": "${eingabe.abteilungId}" },
+    { "waehle": ".dok-wahl label:has-text(\"Zeitraum\") .jw-knopf", "wert": "${eingabe.spanne.art}" },
+    { "fuelle": ".dok-wahl label:has-text(\"Datum\") input", "wert": "${eingabe.spanne.von}" },
+    { "klick": "dokumentation.anzeigen" },
+    { "warte": "dokumentation.vorschau" },
+    { "waehle": ".dok-ausgabe label:has-text(\"Senden an\") .jw-knopf", "wert": "$eingabe.an" },
+    { "klick": ".dok-ausgabe button:last-of-type" }
+  ],
+  "anmerkung": "REPRIS après renvoi de CET (relecture W27, paquet 12, règle 5 quater) : la PÉRIODE de l'écran n'était pas réglée. DokumentationBereich.jsx:65-67 ouvre sur abteilungId=meine[0].id, art=\"tag\", datum=aujourd'hui ; spanne=periodeSpanne({art,datum}) (:82). Les gestes de ce dossier demandent eingabe.spanne={art:\"monat\",von:\"2026-11-01\",...} et sont joués le 06.12 — sans réglage, le PDF envoyé aurait été celui du jour, pas du mois demandé. Ajouté EN PREMIER (avant dokumentation.anzeigen) : Abteilung (.dok-wahl label:has-text(\"Abteilung\") .jw-knopf, :262-265, wert=${eingabe.abteilungId} — ne compte plus sur le défaut meine[0]) ; Zeitraum (.dok-wahl label:has-text(\"Zeitraum\") .jw-knopf, :266-269, PERIODEN, wert=${eingabe.spanne.art}) ; Datum (.dok-wahl label:has-text(\"Datum\") input, :270-271, DatumFeld, wert=${eingabe.spanne.von} — un jour DANS le mois visé suffit à periodeSpanne pour calculer le bon mois). Même chemin que l'exemple du catalogue tor-dok-lohn-senden/rz-dok-lohn-senden.json (dokumentationRepository.erstellen) pour le reste : le bouton 📨 \"Senden\" (.dok-ausgabe, dernier <button>, :394-396) appelle senden() (:174-199) qui appelle D'ABORD dokumentationRepository.erstellen(gemeinsam()) (déjà au catalogue) PUIS dokumentationRepository.senden({abteilungId,spanne,an,datei,...}) (:188-193) — la MÊME action UI déclenche les deux portes, chacune avec son propre gabarit. JosanWahl \"Senden an\" (:390-393, sans ancre, option value={e.id}, wert=$eingabe.an) scopée à .dok-ausgabe label:has-text. `datei` (le PDF) est généré côté client, jamais un upload."
+}

@@ -1,0 +1,35 @@
+<!--
+  Supabase Auth · Template « Reauthentication » (Confirm reauthentication)
+  À coller dans : Supabase → Authentication → Emails → « Reauthentication ».
+  Sujet suggéré : Dein Bestätigungscode — Josan Cockpit
+  ⚠️ Ce template envoie un CODE à 6 chiffres ({{ .Token }}), PAS un lien. Pas de bouton.
+  Variables Supabase : {{ .Token }}  {{ .SiteURL }}
+-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A1523;margin:0;padding:0;">
+  <tr><td align="center" style="padding:32px 16px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#0F1E30;border-radius:16px;overflow:hidden;border:1px solid rgba(185,154,86,.25);">
+      <tr><td style="height:4px;background:linear-gradient(90deg,#B99A56,#E7CE92,#B99A56);font-size:0;line-height:0;">&nbsp;</td></tr>
+      <tr><td align="center" style="padding:34px 32px 6px;">
+        <div style="font-family:Arial,sans-serif;font-size:30px;font-weight:800;letter-spacing:-1px;color:#ffffff;"><span style="color:#B99A56;">Josan</span> Cockpit</div>
+        <div style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7C8A9C;margin-top:6px;">Einsatzplanung</div>
+      </td></tr>
+      <tr><td align="center" style="padding:20px 36px 4px;font-family:Arial,sans-serif;color:#D8DFE9;font-size:16px;line-height:1.6;text-align:center;">
+        <p style="margin:0 0 14px;font-size:19px;font-weight:700;color:#ffffff;">Bestätigungscode 🔐</p>
+        <p style="margin:0 0 14px;">Zur Sicherheit müssen wir bestätigen, dass du es wirklich bist. Gib den folgenden Code im <strong>Josan Cockpit</strong> ein, um fortzufahren.</p>
+      </td></tr>
+      <tr><td align="center" style="padding:8px 36px 6px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" style="background:#0A1523;border:1px solid rgba(185,154,86,.35);border-radius:14px;padding:22px 12px;text-align:center;">
+          <div style="font-family:'Courier New',Courier,monospace;font-size:38px;font-weight:800;letter-spacing:10px;color:#E7CE92;">{{ .Token }}</div>
+        </td></tr></table>
+      </td></tr>
+      <tr><td align="center" style="padding:14px 36px 4px;font-family:Arial,sans-serif;color:#8894A2;font-size:12px;line-height:1.6;text-align:center;">
+        <p style="margin:0;">Der Code ist nur wenige Minuten gültig. Gib ihn niemals an andere weiter — auch nicht an Josan-Mitarbeitende.</p>
+      </td></tr>
+      <tr><td style="padding:24px 36px 0;"><div style="height:1px;background:rgba(255,255,255,.08);"></div></td></tr>
+      <tr><td align="center" style="padding:16px 36px 30px;font-family:Arial,sans-serif;color:#6B7787;font-size:11px;line-height:1.6;text-align:center;">
+        Falls du diese Bestätigung nicht angefragt hast, ignoriere diese E-Mail und ändere zur Sicherheit dein Passwort.<br><br>
+        © Josan-Bahnbetrieb · <a href="https://josan-cockpit.de" style="color:#7C8A9C;text-decoration:none;">josan-cockpit.de</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>

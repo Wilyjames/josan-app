@@ -1,0 +1,10 @@
+{
+  "quand": "2026-10-22T14:48:56.615Z",
+  "navigation": {
+    "ok": true,
+    "grund": "déjà sur /material"
+  },
+  "charge_dans_les_temps": false,
+  "erreur_fatale": "écran bloqué sur « wird geladen » après 180s — ARRET, environnement trop chargé.",
+  "stack": "Error: écran bloqué sur « wird geladen » après 180s — ARRET, environnement trop chargé.\n    at main (file:///home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/chap14-balayage-7-onglets.mjs:89:41)"
+}

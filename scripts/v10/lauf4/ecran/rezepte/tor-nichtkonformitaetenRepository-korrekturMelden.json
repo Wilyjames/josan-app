@@ -1,0 +1,12 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-korrekturMelden",
+  "schirm": "abweichungen",
+  "braucht": ["massnahmeId", "text"],
+  "toren": ["nichtkonformitaetenRepository.korrekturMelden"],
+  "schritte": [
+    { "klick": "[data-anker=\"nk.massnahme\"][data-massnahme=\"${eingabe.massnahmeId}\"] [data-anker=\"nk.geste.korrektur\"]", "nav": true },
+    { "fuelle": "[data-anker=\"nk.panel.korrektur-text\"] textarea", "wert": "$eingabe.text" },
+    { "klick": "[data-anker=\"nk.panel.senden\"]" }
+  ],
+  "anmerkung": "NkRegister.jsx:344-358 : li data-anker=nk.massnahme/data-massnahme={m.id} → bouton nk.geste.korrektur visible tant que !m.gemeldetAm && !geschlossen → ouvre GestenPanel geste=\"korrektur\" (:643-656), sans garde kannSenden (bouton nk.panel.senden toujours actif, le texte est libre) → onSenden={() => onPorte(\"korrekturMelden\", {id, massnahmeId, text: eins})} (:647) avec exactement les clefs mesurées. Catalogue vérifié sans doublon."
+}

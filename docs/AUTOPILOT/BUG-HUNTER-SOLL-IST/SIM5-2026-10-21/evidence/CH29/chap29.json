@@ -1,0 +1,224 @@
+{
+  "chapitre": 29,
+  "quand": "2026-10-25T08:58:08.121Z",
+  "lot": "T15-B",
+  "fixture_langues": {
+    "p-sim5-m01": "de",
+    "p-sim5-m02": "fr",
+    "p-sim5-m03": "tr",
+    "p-sim5-m04": "pl",
+    "p-sim5-m05": "ro"
+  },
+  "comptes": {
+    "p-sim5-m01": {
+      "langue_attendue_fixture": "de",
+      "langue": {
+        "drapeau": "🇩🇪",
+        "code_affiche": "DE",
+        "html_lang": "de-DE",
+        "options_select": null
+      },
+      "libelles_temoins": {
+        "Heute": 2,
+        "Plan": 2,
+        "Stunden": 1,
+        "Antraege": 1,
+        "Profil": 1,
+        "Material": 1,
+        "Guten": 0,
+        "fr_Aujourdhui": 0,
+        "tr_Bugun": 0,
+        "pl_Dzisiaj": 0,
+        "ro_Astazi": 0
+      },
+      "navigation": {
+        "url_plan": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "url_apres_rechargement": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "session_survit_au_rechargement": true,
+        "url_stunden": "https://josan-app-staging.josan-cockpit.workers.dev/ma/stunden",
+        "url_apres_retour": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "retour_ramene_au_plan": true
+      },
+      "telephone": {
+        "onglets_visibles": 7,
+        "longueur_texte": 644,
+        "debordement_horizontal": false
+      },
+      "cloche": {
+        "presente": true,
+        "contenu": {
+          "extrait": "Benachrichtigungen\nAlle als gelesen markieren\n↩ Alle-gelesen zurücknehmen\n🧹 Erledigte aufräumen\n✕\nHeute\nWoche\nMonat\nAlle\n➜ ALS NÄCHSTES\nDokument angefordert\nwichtig deklariert\nZU ERLEDIGEN\n3\nDokument angefordert\nSIM5 chapitre 3 (S011) — Prüfungsschein attendu pour la fonction 150 SA, demandé par la Verwaltung.\n5 Std.\nÖffnen\n⏰ Erinnerung\n⏰ 24 h\nNeue Schicht zugewiesen\nMusterstadt A - déroulement nominal — bitte bestätigen.\n2 Tg.\n✓ Bestätigen\n✕ Ablehnen\n⏰ Erinnerung\n⏰ 24 h\nFahrzeug zugeordnet\nSIM",
+          "mentionne_vide": false
+        }
+      }
+    },
+    "p-sim5-m02": {
+      "langue_attendue_fixture": "fr",
+      "langue": {
+        "drapeau": "🇩🇪",
+        "code_affiche": "DE",
+        "html_lang": "de-DE",
+        "options_select": null
+      },
+      "libelles_temoins": {
+        "Heute": 2,
+        "Plan": 2,
+        "Stunden": 1,
+        "Antraege": 1,
+        "Profil": 1,
+        "Material": 1,
+        "Guten": 0,
+        "fr_Aujourdhui": 0,
+        "tr_Bugun": 0,
+        "pl_Dzisiaj": 0,
+        "ro_Astazi": 0
+      },
+      "navigation": {
+        "url_plan": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "url_apres_rechargement": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "session_survit_au_rechargement": true,
+        "url_stunden": "https://josan-app-staging.josan-cockpit.workers.dev/ma/stunden",
+        "url_apres_retour": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "retour_ramene_au_plan": true
+      },
+      "telephone": {
+        "onglets_visibles": 7,
+        "longueur_texte": 729,
+        "debordement_horizontal": false
+      },
+      "cloche": {
+        "presente": true,
+        "contenu": {
+          "extrait": "Benachrichtigungen\nAlle als gelesen markieren\n↩ Alle-gelesen zurücknehmen\n🧹 Erledigte aufräumen\n✕\nHeute\nWoche\nMonat\nAlle\n➜ ALS NÄCHSTES\nMaterial übernommen\nwichtig deklariert\nZU ERLEDIGEN\n2\nMaterial übernommen\nMAT-DUR-01 · 1 Stück · Musterstadt A - déroulement nominal — bitte Rückgabe im Blick behalten.\n2 Tg.\nÖffnen\n⏰ Erinnerung\n⏰ 24 h\nNeue Schicht zugewiesen\nMusterstadt A - déroulement nominal — bitte bestätigen.\n2 Tg.\n✓ Bestätigen\n✕ Ablehnen\n⏰ Erinnerung\n⏰ 24 h\nINFOS\n1\nMaterial-Rückgabe akzep",
+          "mentionne_vide": false
+        }
+      }
+    },
+    "p-sim5-m03": {
+      "langue_attendue_fixture": "tr",
+      "langue": {
+        "drapeau": "🇩🇪",
+        "code_affiche": "DE",
+        "html_lang": "de-DE",
+        "options_select": null
+      },
+      "libelles_temoins": {
+        "Heute": 2,
+        "Plan": 2,
+        "Stunden": 1,
+        "Antraege": 1,
+        "Profil": 1,
+        "Material": 1,
+        "Guten": 0,
+        "fr_Aujourdhui": 0,
+        "tr_Bugun": 0,
+        "pl_Dzisiaj": 0,
+        "ro_Astazi": 0
+      },
+      "navigation": {
+        "url_plan": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "url_apres_rechargement": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "session_survit_au_rechargement": true,
+        "url_stunden": "https://josan-app-staging.josan-cockpit.workers.dev/ma/stunden",
+        "url_apres_retour": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "retour_ramene_au_plan": true
+      },
+      "telephone": {
+        "onglets_visibles": 7,
+        "longueur_texte": 730,
+        "debordement_horizontal": false
+      },
+      "cloche": {
+        "presente": true,
+        "contenu": {
+          "extrait": "Benachrichtigungen\nAlle als gelesen markieren\n↩ Alle-gelesen zurücknehmen\n🧹 Erledigte aufräumen\n✕\nHeute\nWoche\nMonat\nAlle\n➜ ALS NÄCHSTES\nMaterial übernommen\nwichtig deklariert\nZU ERLEDIGEN\n3\nMaterial übernommen\nMAT-DUR-01 · 1 Stück · Musterstadt B - imprévus — bitte Rückgabe im Blick behalten.\n2 Tg.\nÖffnen\n⏰ Erinnerung\n⏰ 24 h\nFahrzeug zugeordnet\nSIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) (2026-10-01 – 2026-10-01) — bitte Zustand prüfen und das Übergabe-Protokoll ausfüllen. (p-rolle-fu",
+          "mentionne_vide": false
+        }
+      }
+    },
+    "p-sim5-m04": {
+      "langue_attendue_fixture": "pl",
+      "langue": {
+        "drapeau": "🇩🇪",
+        "code_affiche": "DE",
+        "html_lang": "de-DE",
+        "options_select": null
+      },
+      "libelles_temoins": {
+        "Heute": 2,
+        "Plan": 2,
+        "Stunden": 1,
+        "Antraege": 1,
+        "Profil": 1,
+        "Material": 1,
+        "Guten": 0,
+        "fr_Aujourdhui": 0,
+        "tr_Bugun": 0,
+        "pl_Dzisiaj": 0,
+        "ro_Astazi": 0
+      },
+      "navigation": {
+        "url_plan": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "url_apres_rechargement": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "session_survit_au_rechargement": true,
+        "url_stunden": "https://josan-app-staging.josan-cockpit.workers.dev/ma/stunden",
+        "url_apres_retour": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "retour_ramene_au_plan": true
+      },
+      "telephone": {
+        "onglets_visibles": 7,
+        "longueur_texte": 727,
+        "debordement_horizontal": false
+      },
+      "cloche": {
+        "presente": true,
+        "contenu": {
+          "extrait": "Benachrichtigungen\nAlle als gelesen markieren\n↩ Alle-gelesen zurücknehmen\n🧹 Erledigte aufräumen\n✕\nHeute\nWoche\nMonat\nAlle\n➜ ALS NÄCHSTES\nMaterial übernommen\nwichtig deklariert\nZU ERLEDIGEN\n1\nMaterial übernommen\nMAT-DUR-01 · 1 Stück · Musterstadt B - imprévus — bitte Rückgabe im Blick behalten.\n2 Tg.\nÖffnen\n⏰ Erinnerung\n⏰ 24 h\nDM\nHeute\nPlan\nStunden\nChat\n5\nMaterial\n1\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nkrank\nWarum?\nErledigen\n💬\nASSISTENT\nEin",
+          "mentionne_vide": false
+        }
+      }
+    },
+    "p-sim5-m05": {
+      "langue_attendue_fixture": "ro",
+      "langue": {
+        "drapeau": "🇩🇪",
+        "code_affiche": "DE",
+        "html_lang": "de-DE",
+        "options_select": null
+      },
+      "libelles_temoins": {
+        "Heute": 2,
+        "Plan": 2,
+        "Stunden": 1,
+        "Antraege": 1,
+        "Profil": 1,
+        "Material": 1,
+        "Guten": 0,
+        "fr_Aujourdhui": 0,
+        "tr_Bugun": 0,
+        "pl_Dzisiaj": 0,
+        "ro_Astazi": 0
+      },
+      "navigation": {
+        "url_plan": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "url_apres_rechargement": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "session_survit_au_rechargement": true,
+        "url_stunden": "https://josan-app-staging.josan-cockpit.workers.dev/ma/stunden",
+        "url_apres_retour": "https://josan-app-staging.josan-cockpit.workers.dev/ma/plan",
+        "retour_ramene_au_plan": true
+      },
+      "telephone": {
+        "onglets_visibles": 7,
+        "longueur_texte": 730,
+        "debordement_horizontal": false
+      },
+      "cloche": {
+        "presente": true,
+        "contenu": {
+          "extrait": "Benachrichtigungen\nAlle als gelesen markieren\n↩ Alle-gelesen zurücknehmen\n🧹 Erledigte aufräumen\n✕\nHeute\nWoche\nMonat\nAlle\n➜ ALS NÄCHSTES\n2× Material übernommen\nwichtig deklariert\nZU ERLEDIGEN\n3\nMaterial übernommen\nMAT-DUR-01 · 1 Stück · Musterstadt C - évolution de commande — bitte Rückgabe im Blick behalten.\n2 Tg.\nÖffnen\n⏰ Erinnerung\n⏰ 24 h\nFahrzeug zugeordnet\nSIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C) (2026-11-04 – 2026-11-05) — bitte Zustand prüfen und das Übergabe-Protokoll ausfüllen. ",
+          "mentionne_vide": false
+        }
+      }
+    }
+  }
+}

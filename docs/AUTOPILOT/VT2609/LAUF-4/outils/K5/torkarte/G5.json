@@ -1,0 +1,3110 @@
+[
+ {
+  "deckt": "funktion:BE|material|material-rueckgabe-radar",
+  "herkunft": "2026-11-26/material/8",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:14999",
+  "weitereTore": [],
+  "lesePorte": "materialRepository.uebersicht",
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-vorschlaege-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "radar = offeneRueckgaben(...).filter(ueberfaellig) l.14999, rendu Sec mat.rueckgabe-radar l.15407 ; lecture pure du magasin material via useMaterial."
+ },
+ {
+  "deckt": "funktion:BE|material|material-kaskade-storno",
+  "herkunft": "2026-11-26/material/8",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:15011",
+  "weitereTore": [],
+  "lesePorte": "materialRepository.uebersicht",
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-kaskade-storno"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-vorschlaege-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "stornoMat = stornoMaterial(planVerlauf) l.15011, bandeau l.15130 ; les deux boutons proposés sont Position entfernen (updateWeek, l.15438-15441, plan) et Rückgabe erfassen (setSeg, l.15443), aucune porte material."
+ },
+ {
+  "deckt": "funktion:BE|material|material-engpass-avant-einsatz",
+  "herkunft": "2026-11-26/material/8",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:15006",
+  "weitereTore": [],
+  "lesePorte": "materialRepository.uebersicht",
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-engpass-avant-einsatz"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-artikel-anlegen"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "engpass = materialEngpass(inventar,bewegungen,weeks) l.15006, section mat-engpass l.15135 ; avertissement sans bouton d'écriture."
+ },
+ {
+  "deckt": "funktion:BE|material|material-lage-bestandslage",
+  "herkunft": "2026-11-26/material/8",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:15260",
+  "weitereTore": [],
+  "lesePorte": "materialRepository.uebersicht",
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-lage-bestandslage"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-lage-cout-pour-rien"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onglet Lage & Analyse : MaterialLage reçoit positionen et bestand calculés depuis mat.inventar (l.15260) ; lageVon est pur, aucune écriture."
+ },
+ {
+  "deckt": "funktion:BE|material|material-lage-reutilisation",
+  "herkunft": "2026-11-26/material/8",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:15260",
+  "weitereTore": [],
+  "lesePorte": "materialRepository.uebersicht",
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-lage-reutilisation"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-transferieren"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-ausgeben-direkt"
+   }
+  ],
+  "sicher": true,
+  "notiz": "wiederverwendung() classe les candidats dans MaterialLage ; l'écran n'écrit rien, le geste réel se fait ensuite en QR-Verfolgung (transferBuchen / bewegungBuchen)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-lage-cout-pour-rien",
+  "herkunft": "2026-11-26/material/8",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:15260",
+  "weitereTore": [],
+  "lesePorte": "materialRepository.uebersicht",
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-lage-cout-pour-rien"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-verlust-melden"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-sammel-rueckgabe"
+   }
+  ],
+  "sicher": true,
+  "notiz": "materialAnalyse() dans MaterialLage, cartes cliquables = frage() d'information seulement ; aucune porte d'écriture."
+ },
+ {
+  "deckt": "funktion:BE|material|material-nicht-angekommen",
+  "herkunft": "2026-11-26/material/9",
+  "art": "schreiben",
+  "tor": "materialRepository.fehlschlagVerbuchen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2292",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:1375",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-nicht-angekommen"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-fehlschlag-aufheben"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-mein-verlauf"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick Nicht angekommen l.1375 → mat.fehlschlagVerbuchen (hooks.js:82) ; la veille des 14 jours appelle la même porte en automatique (l.162, signée System)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-fehlschlag-aufheben",
+  "herkunft": "2026-11-26/material/9",
+  "art": "schreiben",
+  "tor": "materialRepository.fehlschlagAufheben",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2294",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:1411",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-fehlschlag-aufheben"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-uebergabe-bestaetigen"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton visible si admin ou darfStorno sur une Ausgabe fehlgeschlagen non stornée ; frage() motif Pflicht puis mat.fehlschlagAufheben l.1411."
+ },
+ {
+  "deckt": "funktion:BE|material|material-menge-korrigieren",
+  "herkunft": "2026-11-26/material/9",
+  "art": "schreiben",
+  "tor": "materialRepository.bewegungMengeKorrigieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2316",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:654",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-menge-korrigieren"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-mein-verlauf"
+   }
+  ],
+  "sicher": true,
+  "notiz": "✎ Menge l.1485 → mengeKorrigieren (zahlUndGrund en deux temps) → mat.bewegungMengeKorrigieren l.654 avec rolle:drole."
+ },
+ {
+  "deckt": "funktion:BE|material|material-annahme-korrigieren",
+  "herkunft": "2026-11-26/material/9",
+  "art": "schreiben",
+  "tor": "materialRepository.annahmeKorrigieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2317",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:683",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-annahme-korrigieren"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-uebergabe-bestaetigen"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "trois boutons l.1492-1498 → annahmeKorrigieren ; voll/abgelehnt appellent la porte l.683, Teilannahme l.669 ; tore.tsv classe cette porte R alors qu'elle écrit (annahme_korrigiert au repository l.1806)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-verlust-melden",
+  "herkunft": "2026-11-26/material/9",
+  "art": "schreiben",
+  "tor": "materialRepository.verlustBuchen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2320",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:735",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-verlust-melden"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-lage-cout-pour-rien"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-mein-verlauf"
+   }
+  ],
+  "sicher": true,
+  "notiz": "✖ Verlust l.1502 → verlustMelden(b,'verlust') → mat.verlustBuchen({art:'verlust'}) l.735 après deux boîtes (Menge+Grund, puis Empfänger)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-schaden-melden",
+  "herkunft": "2026-11-26/material/9",
+  "art": "schreiben",
+  "tor": "materialRepository.verlustBuchen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2320",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:735",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-schaden-melden"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-lage-cout-pour-rien"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-lage-bestandslage"
+   }
+  ],
+  "sicher": true,
+  "notiz": "💥 Schaden l.1504 → même verlustMelden avec art:'schaden', donc la même porte verlustBuchen l.735 (la pièce reste au Lager, marquée defekt)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-journal-supprimer-ligne",
+  "herkunft": "2026-11-26/material/9",
+  "art": "schreiben",
+  "tor": "materialRepository.bewegungLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2285",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:478",
+  "weitereTore": [
+   "materialRepository.bewegungenLeeren"
+  ],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-journal-supprimer-ligne"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-verlauf-filtrable"
+   },
+   {
+    "profil": "gf",
+    "schirm": "matverfolgung",
+    "anker": "chefin-material-admin"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🗑 l.1506 (admin ou darfStorno) → journalLoeschen → bewegungLoeschen l.478 ; la remise à zéro du tableau (journalLeeren l.495 → bewegungenLeeren) est réservée admin, geste alternatif."
+ },
+ {
+  "deckt": "funktion:BE|material|material-etiketten-qr-einzel",
+  "herkunft": "2026-11-26/material/9",
+  "art": "schreiben",
+  "tor": "materialRepository.qrEinzelKategorieSetzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2295",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:1551",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "master",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-etiketten-qr-einzel"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-ausgeben-direkt"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-mitnehmen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "case Individuelle QR-Codes je Kategorie l.1551 visible seulement si admin (master/gf) ; l'impression d'étiquettes (etikettenDrucken l.382) est locale, sans porte."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-annehmen",
+  "herkunft": "2026-11-26/kraftstoff/8",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.annehmen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2480",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:140",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-tankbeleg-pruefen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "✓ Annehmen → tuAnnehmen (boîte frage) → annehmen({anfrageId,betragFreigegeben,notiz}) l.140 via useLeitstand (hooks.js:195, entscheidung) ; le gf joue le même geste (chefin-fuel-annehmen)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-ablehnen",
+  "herkunft": "2026-11-26/kraftstoff/8",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.ablehnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2497",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:169",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-anfrage"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-wieder-oeffnen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "✕ Ablehnen → tuAblehnen (motif Pflicht, dateiGeprueft) → ablehnen({anfrageId,grund}) l.169 via useLeitstand (hooks.js:196)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-wieder-oeffnen",
+  "herkunft": "2026-11-26/kraftstoff/8",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.anfrageWiederOeffnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2551",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:183",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-annehmen"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-ablehnen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-anfrage"
+   }
+  ],
+  "sicher": true,
+  "notiz": "RevisionKnopf sur carte abgelehnt (l.371) → wiederOeffnen={lt.anfrageWiederOeffnen} (l.624) → appel l.183 avec revGrund ; porte de révision munie du rôle (hooks.js:201)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-freigabe-korrigieren",
+  "herkunft": "2026-11-26/kraftstoff/8",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.freigabeKorrigieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2552",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:196",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-tankbeleg-pruefen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-abweichungen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "RevisionKnopf sur carte angenommen (l.374) → korrigieren={lt.freigabeKorrigieren} (l.624) → appel l.196 avec betragNeu et grund."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen",
+  "herkunft": "2026-11-26/kraftstoff/8",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.belegPruefen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2510",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:69",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-zuordnung-auto"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnauto",
+    "anker": "lohn-abzuege-kraftstoff-decide"
+   }
+  ],
+  "sicher": true,
+  "notiz": "BelegPruefung (l.57) : pruefe(args) l.69 → lt.belegPruefen (hooks.js:203) pour Eingabe behalten, OCR übernehmen et Korrigieren, trois boutons une seule porte."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
+  "herkunft": "2026-11-26/kraftstoff/8",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.pruefungWiederOeffnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2556",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:356",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-tankbeleg-pruefen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   }
+  ],
+  "sicher": true,
+  "notiz": "RevisionKnopf l.351 sur carte geprueft, tun={(grund)=>lt.pruefungWiederOeffnen({belegId,grund})} l.356 (revision, hooks.js:208)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-erinnern",
+  "herkunft": "2026-11-26/kraftstoff/8",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.erinnern",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2537",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:225",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-belegverlust"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🔔 Erinnern → erinnere() l.222 → lt.erinnern({belegId}) l.225 (hooks.js:213) ; le KraftstoffWaechter relance en automatique J+3/J+7/J+14 sans clic."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-belegverlust",
+  "herkunft": "2026-11-26/kraftstoff/8",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.belegverlustErfassen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2385",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:215",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-belegverlust-zuruecknehmen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-erinnern"
+   }
+  ],
+  "sicher": true,
+  "notiz": "verlustErfassen l.212 (darfVerlust = drole kraftstoff ou master, l.211) → lt.belegverlustErfassen({transaktionId,grund,akteur,rolle}) l.215 (hooks.js:228)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-qr-scannen",
+  "herkunft": "2026-11-27/material/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:1609",
+  "weitereTore": [],
+  "lesePorte": "materialRepository.uebersicht",
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-qr-scannen"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-ausgeben-direkt"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-mitnehmen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "MaterialScan (treffer l.34, scanArtikel sur le catalogue) → onErkannt ouvre MaterialAktionSheet l.1609-1612 ; résolution pure, la seule écriture vient ensuite du sheet."
+ },
+ {
+  "deckt": "funktion:BE|material|material-ausgeben-direkt",
+  "herkunft": "2026-11-27/material/4",
+  "art": "schreiben",
+  "tor": "materialRepository.bewegungBuchen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2266",
+  "aufruf": "src/modules/material/components/MaterialAktionSheet.jsx:176",
+  "weitereTore": [
+   "materialRepository.vorschlagEntscheiden"
+  ],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-mein-verlauf"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-material-auto"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Sheet buchen('ausgabe') l.162 → mat.bewegungBuchen({typ:'ausgabe',uebergabeArt:'direkt'}) l.176 ; si la sortie vient d'un Vorschlag accepté, onGebucht appelle ensuite vorschlagEntscheiden (MaterialVerfolgung.jsx:1605)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-ausgeben-depot",
+  "herkunft": "2026-11-27/material/4",
+  "art": "schreiben",
+  "tor": "materialRepository.bewegungBuchen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2266",
+  "aufruf": "src/modules/material/components/MaterialAktionSheet.jsx:176",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-uebergabe-bestaetigen"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-nicht-angekommen"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "même buchen('ausgabe') avec uebergabeArt:'depot' : saveFile de la photo (l.174) puis la même porte bewegungBuchen l.176, écriture non répondue."
+ },
+ {
+  "deckt": "funktion:BE|material|material-zuruecknehmen-direkt",
+  "herkunft": "2026-11-27/material/4",
+  "art": "schreiben",
+  "tor": "materialRepository.bewegungBuchen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2266",
+  "aufruf": "src/modules/material/components/MaterialAktionSheet.jsx:176",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-vorschlaege-radar"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-mein-verlauf"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Sheet ↩ Zurücknehmen = buchen('rueckgabe') → mat.bewegungBuchen({typ:'rueckgabe'}) l.176, même porte que la sortie, seul typ change."
+ },
+ {
+  "deckt": "funktion:BE|material|material-ma-mitnehmen",
+  "herkunft": "2026-11-28/material/6",
+  "art": "schreiben",
+  "tor": "materialRepository.bewegungBuchen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2266",
+  "aufruf": "src/modules/material/components/MaterialMaBereich.jsx:514",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "mitarbeiter",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-rueckgabe-einreichen"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-material-auto"
+   }
+  ],
+  "sicher": true,
+  "notiz": "MaterialMaBereich.buchen('nehmen') l.514 → mat.bewegungBuchen({typ:'ausgabe',empfaenger:maName,wer:maName}) ; bloqué en nurLesen (l.508), joué par le Mitarbeiter lui-même."
+ },
+ {
+  "deckt": "funktion:BE|material|material-ma-rueckgabe-einreichen",
+  "herkunft": "2026-11-28/material/6",
+  "art": "schreiben",
+  "tor": "materialRepository.rueckgabeEinreichen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2298",
+  "aufruf": "src/modules/material/components/MaterialMaBereich.jsx:524",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "mitarbeiter",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-rueckgabe-freigeben"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-rueckgabe-ablehnen"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "buchen('zurueck') : photo Pflicht, saveFile l.523, puis mat.rueckgabeEinreichen({artikelId,baustelle,menge,maId,maName,fotoId}) l.524 ; le stock ne bouge qu'à la décision du Lager."
+ },
+ {
+  "deckt": "funktion:BE|material|material-ma-uebergabe-bestaetigen",
+  "herkunft": "2026-11-28/material/6",
+  "art": "schreiben",
+  "tor": "materialRepository.uebergabeBestaetigen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2288",
+  "aufruf": "src/modules/material/components/MaterialMaBereich.jsx:296",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "mitarbeiter",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-nicht-angekommen"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-annahme-korrigieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "trois boutons : Alles annehmen l.296, Teilannahme l.326, komplett ablehnen l.362, tous mat.uebergabeBestaetigen(b.id,maName,details) ; frage de confirmation avant chaque appel."
+ },
+ {
+  "deckt": "funktion:BE|material|material-ma-mein-verlauf",
+  "herkunft": "2026-11-28/material/6",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/material/components/MaterialMaBereich.jsx:123",
+  "weitereTore": [],
+  "lesePorte": "materialRepository.uebersicht",
+  "akteur": "mitarbeiter",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-mein-verlauf"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-verlauf-filtrable"
+   }
+  ],
+  "sicher": true,
+  "notiz": "meinVerlauf(bewegungen,rueckgaben,{maId,maName}) l.123 sur useMaterial() ; liste en lecture seule, aucune porte d'écriture."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-ereignis-anlegen",
+  "herkunft": "2026-11-28/fuhrpark/0",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.ereignisSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1480",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1555",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzliste",
+    "anker": "fuhrpark-unnoetige-kosten"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "statkosten",
+    "anker": "statistiker-remontees"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzwartung",
+    "anker": "fuhrpark-tuev-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "EreignisseTab formulaire ＋ Ereignis, Speichern → fp.ereignisSpeichern({...form,kosten}) l.1555 (hooks.js:60)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-ereignis-loeschen",
+  "herkunft": "2026-11-28/fuhrpark/0",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.ereignisLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1481",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1577",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzliste",
+    "anker": "fuhrpark-unnoetige-kosten"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "statkosten",
+    "anker": "statistiker-remontees"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🗑 → boîte frage avec motif (antwortEr) → fp.ereignisLoeschen({id,grund}) l.1577 (hooks.js:61)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-panne-schaetzen",
+  "herkunft": "2026-11-28/fuhrpark/0",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.panneStatusSetzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1498",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1614",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzereignis",
+    "anker": "fuhrpark-panne-leitung"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrzeug"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick 💶 Kosten schätzen l.1719 → panneAktion(id,{panneStatus:'geschaetzt',kosten}) → fp.panneStatusSetzen l.1614 (hooks.js:96)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-panne-leitung",
+  "herkunft": "2026-11-28/fuhrpark/0",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.panneStatusSetzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1498",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1614",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "gf",
+    "schirm": "fzereignis",
+    "anker": "fuhrpark-panne-leitung"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzereignis",
+    "anker": "fuhrpark-panne-erledigt"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrzeug"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick ➡ Rechnung an die Leitung senden l.1725 → panneAktion(id,{panneStatus:'an_leitung'}) l.1614 ; l'upload de la facture passe par la même porte l.1628 (rechnungAnhaengen)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-panne-erledigt",
+  "herkunft": "2026-11-28/fuhrpark/0",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.panneStatusSetzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1498",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1614",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzzuord",
+    "anker": "fuhrpark-zuordnen-sofort"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrzeug"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzzuord",
+    "anker": "fuhrpark-welches-fahrzeug"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick ✓ Erledigt l.1730 → panneAktion(id,{panneStatus:'erledigt'}) l.1614 ; le repository sonne le Mitarbeiter et les dispatchers (fpMelden, fuhrpark/repository.js l.1373-1383)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-postfach-hochladen",
+  "herkunft": "2026-11-28/fuhrpark/1",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1489",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1018",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzpostfach",
+    "anker": "fuhrpark-postfach-oeffnen"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fzpostfach",
+    "anker": "kraftstoff-fuhrpark-lecture"
+   }
+  ],
+  "sicher": true,
+  "notiz": "FahrzeugPostfach.upload (l.1009) : prepFile + saveFile puis fp.fahrzeugDokumentAnlegen({fahrzeugId,art,titel,dateiId}) l.1018 (hooks.js:73)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-postfach-oeffnen",
+  "herkunft": "2026-11-28/fuhrpark/1",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1024",
+  "weitereTore": [],
+  "lesePorte": "fuhrparkRepository.uebersicht",
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzpostfach",
+    "anker": "fuhrpark-postfach-oeffnen"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fzpostfach",
+    "anker": "kraftstoff-fuhrpark-lecture"
+   }
+  ],
+  "sicher": true,
+  "notiz": "oeffnen(d) l.1023 → getFile(d.dateiId) (lib/files, hors porte repository) puis aperçu DateiVorschau ; la liste vient de fp.dokumente (fuhrparkRepository.uebersicht)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-postfach-loeschen",
+  "herkunft": "2026-11-28/fuhrpark/1",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1492",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1042",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzpostfach",
+    "anker": "fuhrpark-postfach-oeffnen"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzprotokoll",
+    "anker": "fuhrpark-protokoll-papier-hochladen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "loeschen(d) l.1028 : frage avec motif Pflicht puis fp.fahrzeugDokumentLoeschen({id,grund}) l.1042 (hooks.js:74)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-anfrage-beantworten",
+  "herkunft": "2026-11-28/fuhrpark/2",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1491",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1178",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrzeug"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzzuord",
+    "anker": "fuhrpark-zuordnen-sofort"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ProtokollTab ✓ Beantworten → boîte de réponse → fp.fahrzeugAnfrageErledigen({id,antwort}) l.1178 (hooks.js:72)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-protokoll-widerrufen",
+  "herkunft": "2026-11-28/fuhrpark/2",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.protokollWiderrufen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1495",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1118",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzzuord",
+    "anker": "fuhrpark-zuordnen-sofort"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzfahrten",
+    "anker": "fuhrpark-fahrten"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrzeug"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ProtokollListe ↩ Widerrufen → frage avec motif → fp.protokollWiderrufen(p.id,a.text,akteur,{rolle,schreibRechte}) l.1118 (hooks.js:90)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-protokoll-unterschreiben",
+  "herkunft": "2026-11-28/fuhrpark/3",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.protokollAnlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1493",
+  "aufruf": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:73",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzfahrten",
+    "anker": "fuhrpark-fahrten"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzprotokoll",
+    "anker": "fuhrpark-protokoll-widerrufen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrzeug"
+   }
+  ],
+  "sicher": true,
+  "notiz": "FuhrparkBereich ouvre FahrzeugProtokollSheet (l.1255/1392) ; speichern() saveFile de la signature l.72 puis fp.protokollAnlegen({fahrzeugId,maId,art,km,...}) l.73 (hooks.js:76)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-protokoll-papier-hochladen",
+  "herkunft": "2026-11-28/fuhrpark/3",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1489",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1018",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzpostfach",
+    "anker": "fuhrpark-postfach-oeffnen"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzprotokoll",
+    "anker": "fuhrpark-protokoll-unterschreiben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bouton 📥 Papier-Protokoll hochladen l.1238 ouvre FahrzeugPostfach artStart:'uebergabeprotokoll' ; l'écriture est l'upload du postfach, fp.fahrzeugDokumentAnlegen l.1018."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-qr-drucken",
+  "herkunft": "2026-11-28/fuhrpark/3",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1241",
+  "weitereTore": [],
+  "lesePorte": "fuhrparkRepository.uebersicht",
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzprotokoll",
+    "anker": "fuhrpark-qr-drucken"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "fuhrpark-qr-selfservice-ma"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick 🖨 Fahrzeug-QR l.1241 → druckeQrEtiketten([{value:fzDeepLink(f.id)}]) : impression locale, aucune écriture (même bouton l.1379 dans Zuordnung)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-fuhrpark-lecture",
+  "herkunft": "2026-11-28/kraftstoff/13",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2026",
+  "weitereTore": [],
+  "lesePorte": "fuhrparkRepository.uebersicht",
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fzliste",
+    "anker": "kraftstoff-fuhrpark-lecture"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-anfrage"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzliste",
+    "anker": "fuhrpark-fahrzeug-anlegen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "FuhrparkBereich (useFuhrpark l.2026) enveloppé dans <fieldset disabled> quand darfFuhrparkSchreiben est faux (l.2104-2139) ; kraftstoffRepository.fahrzeuge() relit fuhrparkRepository.liste()."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen",
+  "herkunft": "2026-11-28/kraftstoff/14",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2558",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:292",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-belegverlust"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-erinnern"
+   }
+  ],
+  "sicher": true,
+  "notiz": "RevisionKnopf l.286 sous Belegverlust erfasst, tun={(grund)=>lt.belegverlustZuruecknehmen({verlustId,grund})} l.292 (revision, hooks.js:210)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-buchung-zuruecknehmen",
+  "herkunft": "2026-11-28/kraftstoff/14",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.bewegungStornieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2557",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:309",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-nicht-zurueckgezahlt"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   }
+  ],
+  "sicher": true,
+  "notiz": "RevisionKnopf l.303 sous Fehlendes Geld gebucht, tun={(grund)=>lt.bewegungStornieren({bewegungId,grund})} l.309 (revision, hooks.js:209)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-aufrechnung",
+  "herkunft": "2026-11-28/kraftstoff/14",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.aufrechnungFreischalten",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2523",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:509",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-annehmen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-anfrage"
+   }
+  ],
+  "sicher": true,
+  "notiz": "case Aufrechnung dans MITARBEITER-KONTEN, onChange → lt.aufrechnungFreischalten({maId,an}) l.509 (hooks.js:212) ; réglage de compte pris en compte au prochain Annehmen."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen",
+  "herkunft": "2026-11-28/kraftstoff/14",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.lohnabzugVorschlagen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2541",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:527",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "lohn",
+    "schirm": "lohnauto",
+    "anker": "lohn-abzuege-kraftstoff-decide"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   }
+  ],
+  "sicher": true,
+  "notiz": "💶 Vom Lohn abziehen → lt.lohnabzugVorschlagen({maId,maName,bearbeiter}) l.527 (hooks.js:231) ; la décision revient au Lohn par lohnabzugBestaetigen/Ablehnen."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-tankbeleg-papierkorb",
+  "herkunft": "2026-11-28/kraftstoff/14",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.tankbelegWiederherstellen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2398",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:441",
+  "weitereTore": [],
+  "lesePorte": "kraftstoffRepository.tankbelegPapierkorb",
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "postfach",
+    "anker": "kraftstoff-postfach-hochladen"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-tankbeleg"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Papierkorb (tankbelegPapierkorb, R, lu via leitstand) : RevisionKnopf l.435, tun={(grund)=>lt.tankbelegWiederherstellen({belegId,grund})} l.441 (hooks.js:238)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-anfordern",
+  "herkunft": "2026-11-28/kraftstoff/14",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.rueckzahlungAnfordern",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2412",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:85",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-rueckzahlung-erledigen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-anfrage"
+   }
+  ],
+  "sicher": true,
+  "notiz": "anfordern(f) sur carte ERKANNTE FÄLLE → lt.rueckzahlungAnfordern({anfrageId,maId,maName,betrag,grund}) l.85 (hooks.js:216)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-erledigen",
+  "herkunft": "2026-11-28/kraftstoff/14",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.rueckzahlungErledigen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2441",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:91",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-rueckzahlung-wieder-oeffnen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   }
+  ],
+  "sicher": true,
+  "notiz": "erledigen(r,art) l.90 : boutons Zurückgezahlt et Mit Lohn aufgerechnet → lt.rueckzahlungErledigen({id,art}) l.91 (hooks.js:217)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt",
+  "herkunft": "2026-11-28/kraftstoff/14",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.vorschussFehlend",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2388",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:64",
+  "weitereTore": [
+   "kraftstoffRepository.rueckzahlungErledigen"
+  ],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-lohnabzug-vorschlagen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-beleg"
+   }
+  ],
+  "sicher": true,
+  "notiz": "alsFehlend(r) : frage avec motif, lt.vorschussFehlend({transaktionId,grund,akteur,rolle}) l.64 puis lt.rueckzahlungErledigen l.68 (cascade de deux portes, hooks.js:220)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt",
+  "herkunft": "2026-11-29/material/2",
+  "art": "schreiben",
+  "tor": "verwaltungRepository.mitarbeiterEntfernt",
+  "torImSweep": true,
+  "torOrt": "src/modules/verwaltung/repository.js:3048",
+  "aufruf": "src/legacy/App.jsx:18204",
+  "weitereTore": [
+   "materialRepository.mitarbeiterEntfernt",
+   "fuhrparkRepository.mitarbeiterEntfernt",
+   "unterkunftRepository.mitarbeiterEntfernt",
+   "fahrgemeinschaftRepository.mitarbeiterEntfernt",
+   "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+   "sonstigeAntraegeRepository.mitarbeiterEntfernt"
+  ],
+  "lesePorte": null,
+  "akteur": "verwaltung",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-mitarbeiter-entfernt"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-verlust-melden"
+   }
+  ],
+  "sicher": true,
+  "notiz": "× de la fiche (Stammdaten del l.18874) → verwaltungRepository.mitarbeiterEntfernt l.18204 qui appelle en cascade materialRepository.mitarbeiterEntfernt (verwaltung/repository.js:1122) ; le Material-Manager ne peut pas la lancer."
+ },
+ {
+  "deckt": "funktion:BE|material|material-aushang-publier",
+  "herkunft": "2026-11-29/material/3",
+  "art": "schreiben",
+  "tor": "anschlaegeRepository.erstellen",
+  "torImSweep": true,
+  "torOrt": "src/modules/anschlaege/repository.js:72",
+  "aufruf": "src/modules/anschlaege/components/SchwarzesBrett.jsx:122",
+  "weitereTore": [
+   "notificationsRepository.sendeAlle",
+   "anschlaegeRepository.aendern",
+   "anschlaegeRepository.loeschen"
+  ],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "chat",
+    "anker": "mitarbeiter-schwarzes-brett"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "msgs",
+    "anker": "teamleiter-schwarzes-brett"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Veröffentlichen l.266 → erstellen() l.118 → an.erstellen l.122 → anschlaegeRepository.erstellen (anschlaege/hooks.js:119) puis cloches sendeAlle ; Ändern (SchwarzesBrett.jsx:219) et Löschen (hooks.js:149) sont les deux autres gestes de la fonction."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-adac-bearbeiten",
+  "herkunft": "2026-11-29/fuhrpark/0",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.speichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1434",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1305",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzadac",
+    "anker": "fuhrpark-adac-postfach"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fzadac",
+    "anker": "kraftstoff-fuhrpark-lecture"
+   }
+  ],
+  "sicher": true,
+  "notiz": "AdacTab Speichern → fp.speichern({...f,...edit}) l.1305 (fiche véhicule, hooks.js:43), pas de porte ADAC dédiée."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-adac-postfach",
+  "herkunft": "2026-11-29/fuhrpark/0",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1489",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1018",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzpostfach",
+    "anker": "fuhrpark-postfach-oeffnen"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzadac",
+    "anker": "fuhrpark-adac-bearbeiten"
+   }
+  ],
+  "sicher": true,
+  "notiz": "📮 ADAC-Ausweis hochladen ouvre FahrzeugPostfach artStart:'adac' ; même upload que le Fahrzeugpostfach, fp.fahrzeugDokumentAnlegen l.1018."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-fahrten",
+  "herkunft": "2026-11-29/fuhrpark/1",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1763",
+  "weitereTore": [],
+  "lesePorte": "fuhrparkRepository.uebersicht",
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzfahrten",
+    "anker": "fuhrpark-fahrten"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzliste",
+    "anker": "fuhrpark-unnoetige-kosten"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-annehmen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "FahrtenTab : fahrtenJeFahrzeug({fahrzeuge,einsaetze,anfragen,zuordnungen}) l.1763 sur fp (uebersicht) et useLeitstand (kraftstoffRepository.leitstand, R) ; lecture pure."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-kfzkosten-erfassen",
+  "herkunft": "2026-11-29/fuhrpark/2",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.kfzKostenSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1482",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1914",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzliste",
+    "anker": "fuhrpark-unnoetige-kosten"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "statkosten",
+    "anker": "statistiker-remontees"
+   }
+  ],
+  "sicher": true,
+  "notiz": "KfzKostenTab Speichern → fp.kfzKostenSpeichern({...form,betrag}) l.1914 (hooks.js:62)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-kfzkosten-loeschen",
+  "herkunft": "2026-11-29/fuhrpark/2",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.kfzKostenLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1483",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1934",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzliste",
+    "anker": "fuhrpark-unnoetige-kosten"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "statkosten",
+    "anker": "statistiker-remontees"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🗑 → frage avec motif → fp.kfzKostenLoeschen({id,grund}) l.1934 (hooks.js:63)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-versicherung-anlegen",
+  "herkunft": "2026-11-29/fuhrpark/3",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.versicherungSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1484",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1858",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "statkosten",
+    "anker": "statistiker-remontees"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "fzversicherung",
+    "anker": "fuhrpark-versicherung-anlegen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "VersicherungTab speichern() l.1858 → fp.versicherungSpeichern({...form,beitrag,beitragBisJanuar}) (hooks.js:64) ; la Verwaltung voit le même écran."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-versicherung-loeschen",
+  "herkunft": "2026-11-29/fuhrpark/3",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.versicherungLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1485",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1875",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "statkosten",
+    "anker": "statistiker-remontees"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "fzversicherung",
+    "anker": "fuhrpark-versicherung-anlegen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🗑 → frage avec motif → fp.versicherungLoeschen({id,grund}) l.1875 (hooks.js:65)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-auswertung-berechnen",
+  "herkunft": "2026-11-29/kraftstoff/5",
+  "art": "schreiben",
+  "tor": "App.setFuelwk",
+  "torImSweep": false,
+  "torOrt": "src/legacy/App.jsx:1938",
+  "aufruf": "src/legacy/App.jsx:14639",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-auswertung-berechnen"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-whatsapp-bericht"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "bilanz",
+    "anker": "statistiker-bilanz"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick berechnen l.14794 → calc(wt) l.14638 → calcFuelWeek (lib/geld.js:462) → setFuelwk l.1937 qui écrit state:fuelwk par spiegelSchreiben/sSet sans porte repository."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-whatsapp-bericht",
+  "herkunft": "2026-11-29/kraftstoff/5",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:14751",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-whatsapp-bericht"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-auswertung-berechnen"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-parametres"
+   }
+  ],
+  "sicher": true,
+  "notiz": "📲 Bericht l.14795 et WhatsApp Monats-Bericht l.14803 → sendWA(msg) l.14750 → window.open(waLink(chefTel,msg)) : sortie locale construite depuis fuelwk, rien n'est écrit."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-parametres",
+  "herkunft": "2026-11-29/kraftstoff/5",
+  "art": "schreiben",
+  "tor": "App.setStammdaten",
+  "torImSweep": false,
+  "torOrt": "src/legacy/App.jsx:2396",
+  "aufruf": "src/legacy/App.jsx:14828",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-whatsapp-bericht"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-auswertung-berechnen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-anfrage"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Adressen : onBlur l.14828 → setAdr l.14636 et Budget onChange l.14818 → setStammdaten l.2396 → stammdatenFolge.plane → stammdatenSchreiben (app:stammdaten) sans porte de repository ; canParam = master, chefin, kraftstoff."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen",
+  "herkunft": "2026-11-29/kraftstoff/6",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2559",
+  "aufruf": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:232",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-rueckzahlung-erledigen"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-nicht-zurueckgezahlt"
+   }
+  ],
+  "sicher": true,
+  "notiz": "RevisionKnopf l.227 sous ERLEDIGTE RÜCKZAHLUNGEN, tun={(grund)=>lt.rueckzahlungWiederOeffnen({id,grund})} l.232 (revision, hooks.js:211)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-zuordnung-manuell",
+  "herkunft": "2026-11-29/kraftstoff/6",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.tankbelegZuordnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:1000",
+  "aufruf": "src/legacy/App.jsx:14523",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-tankbeleg"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-zuordnung-aufheben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "LeitstandZuordnung.zuordnen l.65 → onZuordnen=tbZuordnen (App.jsx:14522) → lnManagementRepository.tankbelegZuordnen l.14523 ; sidecar partagé state:tankbelegzuordnung avec le LN-Management."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-zuordnung-auto · H2|kraftstoff|kraftstoff-zuordnung-auto",
+  "herkunft": "2026-11-29/kraftstoff/6",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.tankbelegZuordnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:1000",
+  "aufruf": "src/legacy/App.jsx:14523",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-tankbeleg"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-zuordnung-manuell"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Vorschlag übernehmen (autoUebernehmen l.74) et Alle übernehmen (l.84, boucle) appellent onZuordnen=tbZuordnen → même tankbelegZuordnen que la Zuordnung manuelle."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-zuordnung-aufheben",
+  "herkunft": "2026-11-29/kraftstoff/6",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.tankbelegAufheben",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:1077",
+  "aufruf": "src/legacy/App.jsx:14537",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-zuordnung-manuell"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "postfach",
+    "anker": "teamleiter-postfach"
+   }
+  ],
+  "sicher": true,
+  "notiz": "LeitstandZuordnung.aufheben l.92 → onAufheben=tbAufheben (App.jsx:14532) : frage avec motif Pflicht puis lnManagementRepository.tankbelegAufheben l.14537."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-bericht",
+  "herkunft": "2026-11-29/kraftstoff/6",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/kraftstoff/components/LeitstandBericht.jsx:74",
+  "weitereTore": [],
+  "lesePorte": "kraftstoffRepository.leitstand",
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-bericht"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-abweichungen"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-whatsapp-bericht"
+   }
+  ],
+  "sicher": true,
+  "notiz": "berichtAggregat(lt.anfragen,periode) l.74 sur useLeitstand (hooks.js:152) ; PeriodSwitch et FahrtenDetail sont de la lecture pure."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-abweichungen",
+  "herkunft": "2026-11-29/kraftstoff/6",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx:19",
+  "weitereTore": [],
+  "lesePorte": "kraftstoffRepository.leitstand",
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-abweichungen"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "freigabeAbweichungen(lt.anfragen) l.19 sur useLeitstand propre au composant (l.18), monté sous le Bericht l.154 ; liste en lecture seule."
+ },
+ {
+  "deckt": "funktion:BE|material|material-woche-position-editer",
+  "herkunft": "2026-11-30/material/4",
+  "art": "schreiben",
+  "tor": "planungRepository.writeWeekZusammengefuehrt",
+  "torImSweep": true,
+  "torOrt": "src/data/repositories/planung.js:812",
+  "aufruf": "src/legacy/App.jsx:15083",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-material-auto"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-vorschlaege-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-engpass-avant-einsatz"
+   }
+  ],
+  "sicher": true,
+  "notiz": "champs du tableau l.15157+ → setPlanMaterial l.15083 → mut=updateWeek l.2372 → saveWeekDebounced → planungRepository.writeWeekZusammengefuehrt (App.jsx:2326) ; MaterialView n'appelle pas meldeMaterial, seul le Wochenplan le fait (l.9601)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-bedarf-historie",
+  "herkunft": "2026-11-30/material/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:15199",
+  "weitereTore": [],
+  "lesePorte": "planungRepository.readWeek",
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-bedarf-historie"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-woche-position-editer"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-material-auto"
+   }
+  ],
+  "sicher": false,
+  "notiz": "bouton 📋 l.15196 = bascule setBedarfBi, bedarfVorschlag(b,title) l.15199 est pur ; seuls les boutons übernehmen (l.15211, l.15222) écrivent au plan via mut/updateWeek (writeWeekZusammengefuehrt), classé lecture faute de geste d'écriture propre."
+ },
+ {
+  "deckt": "funktion:BE|material|material-message-equipe-jour",
+  "herkunft": "2026-11-30/material/4",
+  "art": "schreiben",
+  "tor": "App.setMsgs",
+  "torImSweep": false,
+  "torOrt": "src/legacy/App.jsx:1928",
+  "aufruf": "src/legacy/App.jsx:14871",
+  "weitereTore": [
+   "notificationsRepository.sendeAlle"
+  ],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-message-equipe-jour"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "chat",
+    "anker": "mitarbeiter-chat-dispo"
+   }
+  ],
+  "sicher": true,
+  "notiz": "MatTeamMsg.send l.14864 → setMsgs([...msgs,...add]) l.14871 → spiegelSchreiben('state:msgs') sans porte, puis notificationsRepository.sendeAlle(glocken) l.14880."
+ },
+ {
+  "deckt": "funktion:BE|material|material-verlauf-filtrable",
+  "herkunft": "2026-11-30/material/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:14987",
+  "weitereTore": [],
+  "lesePorte": "materialRepository.uebersicht",
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-verlauf-filtrable"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-menge-korrigieren"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-storno-position"
+   }
+  ],
+  "sicher": true,
+  "notiz": "verlauf = materialDokumentVerlauf(weeks,{inventar,bewegungen,rueckgaben,audit}) l.14987 puis verlaufFiltern (periode, recherche, statut) l.14990 ; filtres purs côté écran."
+ },
+ {
+  "deckt": "funktion:BE|material|material-artikel-anlegen",
+  "herkunft": "2026-11-30/material/4",
+  "art": "schreiben",
+  "tor": "materialRepository.inventarSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2263",
+  "aufruf": "src/legacy/App.jsx:15043",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-engpass-avant-einsatz"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-qr-scannen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "formulaire + Artikel (setInvForm l.15326), Speichern l.15358 → invSpeichern l.15043 → mat.inventarSpeichern(invForm) (hooks.js:56), cloche de stock bas à la création."
+ },
+ {
+  "deckt": "funktion:BE|material|material-artikel-modifier",
+  "herkunft": "2026-11-30/material/4",
+  "art": "schreiben",
+  "tor": "materialRepository.inventarSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2263",
+  "aufruf": "src/legacy/App.jsx:15043",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-ausgeben-direkt"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-lage-bestandslage"
+   }
+  ],
+  "sicher": true,
+  "notiz": "✎ l.15393 rouvre le même formulaire (setInvForm({...a})) puis la même invSpeichern l.15043 ; aucune autre porte, l'id existant fusionne les champs."
+ },
+ {
+  "deckt": "funktion:BE|material|material-artikel-supprimer",
+  "herkunft": "2026-11-30/material/4",
+  "art": "schreiben",
+  "tor": "materialRepository.inventarLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2265",
+  "aufruf": "src/legacy/App.jsx:15074",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-vorschlaege-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🗑 l.15393 → invLoeschen(a) l.15049 : portée calculée avant (artikelLoeschreichweite), frage avec motif, mat.inventarLoeschen(r.id,rep.text,akteur) l.15074."
+ },
+ {
+  "deckt": "funktion:BE|material|material-nachbestell-radar",
+  "herkunft": "2026-11-30/material/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/legacy/App.jsx:15009",
+  "weitereTore": [],
+  "lesePorte": "materialRepository.uebersicht",
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-vorschlaege-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "invNach = inventarRadar(inventar) l.15009, Sec mat.nachbestellen l.15397 ; lecture pure, aucune porte de commande n'existe."
+ },
+ {
+  "deckt": "funktion:BE|material|material-storno-position",
+  "herkunft": "2026-11-30/material/5",
+  "art": "schreiben",
+  "tor": "materialRepository.ausgabeStornieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2291",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:459",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-kaskade-storno"
+   }
+  ],
+  "sicher": true,
+  "notiz": "✕ Ganze Position stornieren l.1011 → ausgabeStornieren(o) l.398 : stornoReichweite l.406, frage, puis boucle mat.ausgabeStornieren(b.id,wer,grund) l.459 ; le Journal ↩ Storno appelle la même porte l.1471 (droit admin ou darfStorno)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-storno-aufheben",
+  "herkunft": "2026-11-30/material/5",
+  "art": "schreiben",
+  "tor": "materialRepository.stornoAufheben",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2318",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:693",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "↺ Storno aufheben l.1488 → stornoAufheben(b) l.687 : frage avec motif, mat.stornoAufheben(b.id,g.text,wer,{rolle}) l.693."
+ },
+ {
+  "deckt": "funktion:BE|material|material-transferieren",
+  "herkunft": "2026-11-30/material/5",
+  "art": "schreiben",
+  "tor": "materialRepository.transferBuchen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2290",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:272",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-uebergabe-bestaetigen"
+   },
+   {
+    "profil": "material",
+    "schirm": "matverfolgung",
+    "anker": "material-nicht-angekommen"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "⇄ Transferieren (setTransfer l.1018/1174) → formulaire sous la ligne → mat.transferBuchen({artikelId,vonBaustelle,nachBaustelle,empfaenger}) l.272."
+ },
+ {
+  "deckt": "funktion:BE|material|material-sammel-rueckgabe",
+  "herkunft": "2026-11-30/material/5",
+  "art": "schreiben",
+  "tor": "materialRepository.bewegungBuchen",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2266",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:560",
+  "weitereTore": [
+   "materialRepository.transferBuchen"
+  ],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "sammelBuchen l.528 : par position, transferBuchen l.548 pour une exception transfer, puis bewegungBuchen(typ:'rueckgabe') l.560 pour l'intact et l.568 pour le defekt."
+ },
+ {
+  "deckt": "funktion:BE|material|material-rueckgabe-freigeben",
+  "herkunft": "2026-11-30/material/5",
+  "art": "schreiben",
+  "tor": "materialRepository.rueckgabeEntscheiden",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2325",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:589",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-mein-verlauf"
+   }
+  ],
+  "sicher": true,
+  "notiz": "✓ Freigeben l.1090 → pruefen(r,'akzeptiert') l.585 → mat.rueckgabeEntscheiden({id,status,wer,notiz}) l.589 (hooks.js:88)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-rueckgabe-ablehnen",
+  "herkunft": "2026-11-30/material/5",
+  "art": "schreiben",
+  "tor": "materialRepository.rueckgabeEntscheiden",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2325",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:589",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-rueckgabe-einreichen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "× Ablehnen l.1093 ouvre le champ motif ; Ablehnung senden → pruefen(r,'abgelehnt',grund) → même rueckgabeEntscheiden l.589."
+ },
+ {
+  "deckt": "funktion:BE|material|material-rueckgabe-decision-changer",
+  "herkunft": "2026-11-30/material/5",
+  "art": "schreiben",
+  "tor": "materialRepository.rueckgabeNeuEntscheiden",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2307",
+  "aufruf": "src/modules/material/components/MaterialVerfolgung.jsx:612",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "material",
+    "anker": "material-ma-mein-verlauf"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "↩ Entscheidung ändern → neuEntscheiden(r,status) l.598 : frage avec motif, mat.rueckgabeNeuEntscheiden({id,status,wer,grund}) l.612 (hooks.js:92)."
+ },
+ {
+  "deckt": "funktion:BE|material|material-vorschlaege-radar",
+  "herkunft": "2026-11-30/material/5",
+  "art": "schreiben",
+  "tor": "materialRepository.vorschlagEntscheiden",
+  "torImSweep": true,
+  "torOrt": "src/modules/material/repository.js:2296",
+  "aufruf": "src/modules/material/components/MaterialVorschlaege.jsx:75",
+  "weitereTore": [
+   "materialRepository.bewegungBuchen"
+  ],
+  "lesePorte": null,
+  "akteur": "material",
+  "lesen": [
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-rueckgabe-radar"
+   },
+   {
+    "profil": "material",
+    "schirm": "material",
+    "anker": "material-nachbestell-radar"
+   }
+  ],
+  "sicher": true,
+  "notiz": "entscheiden(v,status) l.47 : refus et accord simple → mat.vorschlagEntscheiden l.75 ; un accord de type ausgabe/rueckgabe passe par onAktion et le sheet (bewegungBuchen puis vorschlagEntscheiden bereitsGebucht, MaterialVerfolgung.jsx:1605)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-panne-melden-ma",
+  "herkunft": "2026-11-30/fuhrpark/9",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.panneMelden",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1497",
+  "aufruf": "src/legacy/App.jsx:19806",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "mitarbeiter",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzereignis",
+    "anker": "fuhrpark-panne-schaetzen"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrzeug"
+   }
+  ],
+  "sicher": true,
+  "notiz": "MaProfil (fp=useFuhrpark l.19776) : panneMelden(fz) l.19790 → frage multi-lignes → fp.panneMelden({fahrzeugId,maId,maName,beschreibung}) l.19806 (hooks.js:95), bloqué en nurLesen."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-anfrage-ma",
+  "herkunft": "2026-11-30/fuhrpark/9",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1490",
+  "aufruf": "src/legacy/App.jsx:19831",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "mitarbeiter",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzprotokoll",
+    "anker": "fuhrpark-anfrage-beantworten"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrzeug"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🙋 Fahrzeug anfragen → fahrzeugAnfragen l.19822 ouvre la boîte, anfrageSenden l.19826 → fp.fahrzeugAnfrageStellen({maId,maName,grund,fahrzeugId}) l.19831 (hooks.js:71)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-qr-selfservice-ma",
+  "herkunft": "2026-11-30/fuhrpark/9",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.protokollAnlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1493",
+  "aufruf": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:73",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "mitarbeiter",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzprotokoll",
+    "anker": "fuhrpark-protokoll-widerrufen"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzfahrten",
+    "anker": "fuhrpark-fahrten"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzprotokoll",
+    "anker": "fuhrpark-protokoll-unterschreiben"
+   }
+  ],
+  "sicher": true,
+  "notiz": "scan ?fz=<id> : MaProfil ouvre FahrzeugProtokollSheet (App.jsx:19895, mode selbst) puis speichern() l.73 → fp.protokollAnlegen avec maVorgabe = le scanneur ; même porte que le Manager."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
+  "herkunft": "2026-11-30/fuhrpark/10",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.speichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1434",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:277",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzwartung",
+    "anker": "fuhrpark-tuev-waechter"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzzuord",
+    "anker": "fuhrpark-zuordnen-sofort"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-anfrage"
+   }
+  ],
+  "sicher": true,
+  "notiz": "＋ Fahrzeug hinzufügen / ✎ → FahrzeugFormular (l.218) → speichern({...}) l.277 = fp.speichern injecté avec rolle/schreibRechte (l.488/492, hooks.js:43)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-fahrzeug-loeschen",
+  "herkunft": "2026-11-30/fuhrpark/10",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.loeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1448",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:422",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "statkosten",
+    "anker": "statistiker-remontees"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzfahrten",
+    "anker": "fuhrpark-fahrten"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzliste",
+    "anker": "fuhrpark-unnoetige-kosten"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🗑 Löschen → fahrzeugKaskadeUmfang puis frage avec motif → fp.loeschen({id,akteur,grund}) l.422 (hooks.js:52) ; pas de corbeille, la cascade emporte périodes, événements, coûts, documents."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-verbrauch-einstellungen",
+  "herkunft": "2026-11-30/fuhrpark/10",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.einstellungenSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1468",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:109",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "kraftstoff-verbrauch-woche",
+    "anker": "kfv-r1"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-anfrage"
+   }
+  ],
+  "sicher": true,
+  "notiz": "VerbrauchEinstellungen.speichern l.109 → await speichern({verbrauchAuto,verbrauchBus}) = fp.einstellungenSpeichern (FuhrparkBereich.jsx:464, hooks.js:59)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-unnoetige-kosten",
+  "herkunft": "2026-11-30/fuhrpark/10",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:443",
+  "weitereTore": [],
+  "lesePorte": "fuhrparkRepository.uebersicht",
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzliste",
+    "anker": "fuhrpark-unnoetige-kosten"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzzuord",
+    "anker": "fuhrpark-zuordnen-sofort"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzliste",
+    "anker": "fuhrpark-fahrzeug-loeschen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "unnoetigeFahrzeuge(fp.fahrzeuge,effizienzDaten,...) l.443, section fp.unnoetig l.450 ; lecture calculée sur fp (uebersicht), aucune action déclenchée."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-tuev-radar",
+  "herkunft": "2026-11-30/fuhrpark/11",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1407",
+  "weitereTore": [],
+  "lesePorte": "fuhrparkRepository.uebersicht",
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzwartung",
+    "anker": "fuhrpark-tuev-radar"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzliste",
+    "anker": "fuhrpark-fahrzeug-anlegen"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzereignis",
+    "anker": "fuhrpark-ereignis-anlegen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "WartungTab : wartungFaellig(fp.fahrzeuge, now) l.1407 ; la correction passe par Fahrzeugliste ✎ (TÜV bis) ou Ereignisse, pas par cet écran."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-tuev-waechter",
+  "herkunft": "2026-11-30/fuhrpark/11",
+  "art": "schreiben",
+  "tor": "notificationsRepository.sendeAlle",
+  "torImSweep": true,
+  "torOrt": "src/modules/notifications/repository.js:1508",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx:59",
+  "weitereTore": [
+   "notificationsRepository.raeumeAuf"
+  ],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzwartung",
+    "anker": "fuhrpark-tuev-waechter"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzprotokoll",
+    "anker": "fuhrpark-protokoll-unterschreiben"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "fuhrpark-qr-selfservice-ma"
+   }
+  ],
+  "sicher": false,
+  "notiz": "aucun bouton : sentinelle montée globalement (App.jsx:5499), useEffect sur fp.fahrzeuge → sendeAlle(lot) l.59 puis raeumeAuf l.60 ; porte attribuée à notifications faute de porte fuhrpark, geste automatique."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-fuehrerschein-datenbank",
+  "herkunft": "2026-11-30/fuhrpark/12",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1488",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:888",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzzuord",
+    "anker": "fuhrpark-zuordnen-sofort"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-fuhrpark-lecture"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "fuhrpark-qr-selfservice-ma"
+   }
+  ],
+  "sicher": true,
+  "notiz": "FuehrerscheinPanel (rendu dans Zuordnung l.1354 et dans fzfuehrerschein l.2117), ✎ puis Speichern → fp.fuehrerscheinSetzen(edit) l.888 (hooks.js:75)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-welches-fahrzeug",
+  "herkunft": "2026-11-30/fuhrpark/12",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:602",
+  "weitereTore": [],
+  "lesePorte": "fuhrparkRepository.uebersicht",
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzzuord",
+    "anker": "fuhrpark-welches-fahrzeug"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzzuord",
+    "anker": "fuhrpark-zuordnen-sofort"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzzuord",
+    "anker": "fuhrpark-zuordnen-periode"
+   }
+  ],
+  "sicher": true,
+  "notiz": "FahrzeugVorschlag (l.576, monté l.1359) : fahrzeugEmpfehlung(fahrzeuge,{personen,distanzKm}) l.602, calcul pur sans écriture."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-zuordnen-sofort",
+  "herkunft": "2026-11-30/fuhrpark/12",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.zuordnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1454",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:729",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-fuhrpark-lecture"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-kraftstoff-anfrage"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrzeug"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ZuordnungKarte menu Aktueller Fahrer : await zuordnen({fahrzeugId,mitarbeiterId,akteur,erwartetMaId}) l.729 = fp.zuordnen (l.1369, hooks.js:55)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-zuordnen-periode",
+  "herkunft": "2026-11-30/fuhrpark/12",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1464",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:748",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzfahrten",
+    "anker": "fuhrpark-fahrten"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "kraftstoff-verbrauch-woche",
+    "anker": "kfv-r1"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "einsatzleiter-plan-fuhrpark-lecture"
+   }
+  ],
+  "sicher": true,
+  "notiz": "➕ Neue Periode → await zuordnenPeriode({fahrzeugId,mitarbeiterId,von,bis,akteur}) l.748 = fp.zuordnenPeriode (hooks.js:56)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-periode-bearbeiten",
+  "herkunft": "2026-11-30/fuhrpark/12",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1465",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:759",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzfahrten",
+    "anker": "fuhrpark-fahrten"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "kraftstoff-verbrauch-woche",
+    "anker": "kfv-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "✎ Historie → await periodeBearbeiten({id,von,bis}) l.759 = fp.periodeBearbeiten (hooks.js:57)."
+ },
+ {
+  "deckt": "funktion:BE|fuhrpark|fuhrpark-periode-loeschen",
+  "herkunft": "2026-11-30/fuhrpark/12",
+  "art": "schreiben",
+  "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fuhrpark/repository.js:1466",
+  "aufruf": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:795",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fuhrpark",
+  "lesen": [
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzfahrten",
+    "anker": "fuhrpark-fahrten"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "kraftstoff-verbrauch-woche",
+    "anker": "kfv-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🗑 löschen → frage avec motif → await periodeLoeschen({id,grund}) l.795 = fp.periodeLoeschen (hooks.js:58)."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-postfach-hochladen",
+  "herkunft": "2026-11-30/kraftstoff/10",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2392",
+  "aufruf": "src/modules/dateien/components/BaustellenPostfach.jsx:345",
+  "weitereTore": [
+   "lnManagementRepository.tankbelegMehrfachZuordnen"
+  ],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-tankbeleg"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "postfach",
+    "anker": "teamleiter-postfach"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Postfach ⛽ Tankbeleg hochladen : saveFile l.340, kraftstoffRepository.tankbelegDirektAnlegen l.345 puis lnManagementRepository.tankbelegMehrfachZuordnen (l.349) vers les Kästen ; DARF_TANK dont kraftstoff."
+ },
+ {
+  "deckt": "funktion:BE|kraftstoff|kraftstoff-postfach-entfernen",
+  "herkunft": "2026-11-30/kraftstoff/10",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2393",
+  "aufruf": "src/modules/dateien/components/BaustellenPostfach.jsx:1014",
+  "weitereTore": [
+   "lnManagementRepository.tankbelegDateiLoeschen",
+   "lnManagementRepository.tankbelegAufheben"
+  ],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-tankbeleg-papierkorb"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-tankbeleg"
+   }
+  ],
+  "sicher": true,
+  "notiz": "delTankbeleg l.988 : un Beleg direkt → tankbelegDirektLoeschen l.1014 (Papierkorb) puis tankbelegDateiLoeschen l.1018 et tankbelegAufheben l.1023 ; un Beleg d'Anfrage ne passe que par tankbelegAufheben."
+ },
+ {
+  "deckt": "funktion:U|kraftstoff-verbrauch-woche|kfv-r1",
+  "herkunft": "2026-11-30/kraftstoff/11",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:121",
+  "weitereTore": [],
+  "lesePorte": "kraftstoffRepository.verbrauchRegeln",
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "kraftstoff-verbrauch-woche",
+    "anker": "kfv-r1"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "kraftstoff-meine-woche",
+    "anker": "kfv-mein-zahlen"
+   },
+   {
+    "profil": "fuhrpark",
+    "schirm": "fzzuord",
+    "anker": "fuhrpark-zuordnen-sofort"
+   }
+  ],
+  "sicher": true,
+  "notiz": "VerbrauchWoche : useVerbrauchsWochen({weeks,mitarbeiter,preisEurL,anfragen}) l.121 (hooks.js:122-124 lit verbrauchRegeln et leitstand), Quelle l.42 dit le Kennzeichen ou la flotte ; lecture pure."
+ },
+ {
+  "deckt": "funktion:U|kraftstoff-verbrauch-woche|kfv-r2",
+  "herkunft": "2026-11-30/kraftstoff/11",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:121",
+  "weitereTore": [],
+  "lesePorte": "kraftstoffRepository.leitstand",
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "kraftstoff-verbrauch-woche",
+    "anker": "kfv-r2"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "kraftstoff-meine-woche",
+    "anker": "kfv-mein-z"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-annehmen"
+   }
+  ],
+  "sicher": false,
+  "notiz": "colonnes Ausgezahlt/Rest/hors planning calculées l.121 depuis lt.anfragen ; la recette libère d'abord deux demandes (Annehmen, LeitstandAnfragen.jsx:140), l'écran lui-même ne fait que lire."
+ },
+ {
+  "deckt": "funktion:U|kraftstoff-verbrauch-woche|kfv-r3",
+  "herkunft": "2026-11-30/kraftstoff/11",
+  "art": "schreiben",
+  "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/kraftstoff/repository.js:2565",
+  "aufruf": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:80",
+  "weitereTore": [
+   "notificationsRepository.sendeAlle"
+  ],
+  "lesePorte": null,
+  "akteur": "kraftstoff",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "kraftstoff-verbrauch-woche",
+    "anker": "kfv-r3"
+   },
+   {
+    "profil": "lohn",
+    "schirm": "lohnmonat",
+    "anker": "lohn-pruefassistent"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "kraftstoff-meine-woche",
+    "anker": "kfv-mein-zahlen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Schwelle.speichern l.76 → kraftstoffRepository.verbrauchRegelnSpeichern({schwelleProzent,akteur,rolle,schreibRechte}) l.80 ; la cloche d'alerte part ensuite de VerbrauchAlarm (sendeAlle l.217, effet sur wochen)."
+ }
+]

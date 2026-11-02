@@ -1,0 +1,436 @@
+// ============================================================
+//  Hooks Kraftstoff — TanStack Query autour du repository (P3).
+//    useKraftstoff(me)        : anfragen + saldo + actions du MA.
+//    useFahrzeuge()           : Fuhrpark (étape ④ du Stepper).
+//    useMeineSchichten(name)  : Schichten du MA via le repository
+//                               planung (étape ① du Stepper).
+// ============================================================
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
+import { planungRepository } from "../../data/repositories/planung.js";
+import { weekEinsaetze } from "../../lib/woche.js";
+import { dayDate, today0 } from "../../lib/dates.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
+import { kraftstoffRepository } from "./repository.js";
+import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
+// Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
+// CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
+import { sGet } from "../../lib/storage.js";
+import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
+import { wochenStatus } from "../bestaetigung/logic.js";
+// Clauses 416 et 419 : l estimation de la semaine lit la matrice des
+// distances, le lit du soir et le seuil ; chacun par la porte de son module.
+import { distanzRepository, DISTANZ_QK } from "../einsatzsteuerung/repository.js";
+import { unterkunftRepository, UNTERKUNFT_QK } from "../unterkunft/repository.js";
+import { wochenVerbrauch } from "./verbrauchSchaetzung.js";
+// Ordre du 24.10 : la Weg-Toleranz s'applique aussi à l'estimation — même
+// règle lue (verbrauchRegeln), jamais un second chiffre.
+import { wegToleranzWert } from "./wegToleranz.js";
+
+export const VERBRAUCH_REGELN_QK = ["kraftstoff", "verbrauch-regeln"];
+
+export function useKraftstoff(me) {
+  const maId = (me && me.id) || null;
+  const maName = (me && me.name) || "";
+  const q = useQuery({
+    queryKey: ["kraftstoff", "uebersicht", maId || "?"],
+    queryFn: () => kraftstoffRepository.uebersicht(maId),
+    enabled: !!maId,
+  });
+  const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] };
+
+  return useMemo(() => {
+    const refresh = () =>
+      queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId || "?"] });
+    return {
+      laedt: q.isLoading,
+      anfragen: daten.anfragen,
+      bewegungen: daten.bewegungen,
+      saldo: daten.saldo,
+      // Wortlaut 25.07 (25) : le fil du Tankbeleg doit être lisible ET répondable
+      // ici. (24) : la coupure sur salaire proposée/confirmée le concernant.
+      chats: daten.chats || [],
+      lohnabzuege: daten.lohnabzuege || [],
+      refresh,
+      chatSenden: async (args) => {
+        const r = await kraftstoffRepository.chatSenden({ ...args, von: "ma" });
+        refresh();
+        return r;
+      },
+      einreichen: async (anfrage, opt) => {   // R3.4 : `opt.geschrieben` — l'écran confirme dès l'écriture
+        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh));
+        refresh();
+        return r;
+      },
+      belegEinreichen: async (args, opt) => {   // R3.4 : même contrat que `einreichen`
+        const r = await kraftstoffRepository.belegEinreichen({ ...args, maId, geschrieben: mitRelesen(opt, refresh).geschrieben });
+        refresh();
+        return r;
+      },
+      // 06.09.2026 · K029 — DÉCISION n°11, ② LA CLOCHE AU FUHRPARK. L'écran
+      // refuse le véhicule sans TÜV AVANT la porte du magasin (il ne le rend
+      // même plus choisissable) : sans cette main, le refus ne laissait NI
+      // trace NI cloche — mesuré au Verlauf de la production, zéro ligne.
+      // Le magasin re-juge la Sperre lui-même : l'écran ne peut pas faire
+      // sonner le Fuhrpark sur un véhicule qui n'est pas bloqué.
+      tuevAbweisen: async (args) => {
+        const r = await kraftstoffRepository.tuevAbweisen({ ...args, maId });
+        // La cloche est POUR LE FUHRPARK : c'est SA liste qu'il faut relire.
+        queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        return r;
+      },
+      // DEFAUT n249 — cahier §7 : « un deuxieme ticket retrouve se NACHREICHT,
+      // il n ecrase jamais le premier ». La commande existait au magasin,
+      // documentee et testee ; aucun hook ne l exposait, donc aucun ecran ne
+      // pouvait l appeler. Le ticket retrouve APRES coup n avait pas de porte :
+      // `belegFehlt` devient faux des le premier depot, l upload disparait, et
+      // `belegEinreichen` refuse un second envoi (« Tankbeleg bereits
+      // eingereicht »). Famille (iii), 2e occurrence apres le n248.
+      belegErgaenzen: async (args) => {
+        const r = await kraftstoffRepository.belegErgaenzen(args, maName || "Mitarbeiter");
+        refresh();
+        // La piece nouvelle change la file du gestionnaire et sa cloche.
+        queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        return r;
+      },
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [maId, maName, q.data, q.isLoading]);
+}
+
+function mitRelesen(opt, refresh) { const g = opt && opt.geschrieben; return { ...opt, geschrieben: (w) => { refresh(); if (typeof g === "function") g(w); } }; } export function useFahrzeuge() {   // R3.4 (mitRelesen) : la relecture part dès l'écriture, en fond
+  const q = useQuery({
+    queryKey: ["kraftstoff", "fahrzeuge"],
+    queryFn: () => kraftstoffRepository.fahrzeuge(),
+  });
+  // BUGS-947 S150-5 : `fehler` manquait. `bereit` exige `gelesen`
+  // (`isSuccess`) ; une lecture du parc qui ECHOUE ne rend donc jamais
+  // `gelesen`, et le seul etat que l ecran savait dire etait « laedt ». La
+  // roue tournait pour toujours sur un echec, sans un mot a l homme.
+  return { fahrzeuge: q.data || [], laedt: q.isLoading, gelesen: q.isSuccess, fehler: q.isError };
+}
+
+// ============================================================
+//  CLAUSES 416 ET 419 . LA SEMAINE ESTIMEE, POUR TROIS ECRANS.
+//  Le Leitstand (table par semaine), le profil du Mitarbeiter (sa ligne)
+//  et le Pruefassistent du Lohn (les depassements du mois) lisent la MEME
+//  chose : `wochenVerbrauch`, une fois, ici. Tant qu une source n est pas
+//  lue, `wochen` vaut `null` : l ecran dit « wird geladen », jamais 0.
+//  `anfragen` : la liste deja jointe par l appelant, ou `null` pour que le
+//  hook lise celle du Leitstand (meme clef de cache que `useLeitstand`).
+// ============================================================
+export function useVerbrauchsWochen({ weeks = [], mitarbeiter = [], preisEurL = null,
+  anfragen = null, enabled = true } = {}) {
+  const fz = useFahrzeuge();
+  const distQ = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen(), enabled: !!enabled });
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: !!enabled });
+  const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK,
+    queryFn: () => kraftstoffRepository.verbrauchRegeln(), enabled: !!enabled });
+  const ltQ = useQuery({ queryKey: ["kraftstoff", "leitstand"],
+    queryFn: () => kraftstoffRepository.leitstand(), enabled: !!enabled && anfragen == null });
+  const liste = anfragen != null ? anfragen : (ltQ.data && ltQ.data.anfragen) || null;
+  // Le lit du soir : une lecture echouee ne bloque pas l estimation, elle
+  // part alors du domicile (`unterkuenfte: null`, la regle de `planFahrten`).
+  const ukFertig = ukQ.isSuccess || ukQ.isError;
+  const bereit = !!enabled && distQ.isSuccess && regelnQ.isSuccess && fz.gelesen && ukFertig && liste != null;
+  const schwelleProzent = regelnQ.data ? regelnQ.data.schwelleProzent : null;
+  // Weg-Toleranz (ordre du 24.10) : `bereit` exige regelnQ.isSuccess, donc la
+  // règle est LUE quand on calcule — jamais un défaut d'écran à sa place.
+  const wegToleranzProzent = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
+  const wochen = useMemo(() => {
+    if (!bereit) return null;
+    const unterkuenfte = ukQ.isSuccess && Array.isArray(ukQ.data) ? ukQ.data : null;
+    return (weeks || []).filter(Boolean).map((week) => wochenVerbrauch({
+      week, mitarbeiter, unterkuenfte, matrix: distQ.data || {}, fahrzeuge: fz.fahrzeuge,
+      preisEurL, anfragen: liste, schwelleProzent, wegToleranzProzent,
+    }));
+  }, [bereit, weeks, mitarbeiter, ukQ.isSuccess, ukQ.data, distQ.data, fz.fahrzeuge, preisEurL, liste, schwelleProzent, wegToleranzProzent]);
+  return {
+    // BUGS-947 S150-5 : l echec de la lecture du PARC compte comme les autres.
+    // Sans lui, `laedt` restait vrai sans fin et l ecran n avait rien a dire.
+    wochen, laedt: !bereit,
+    fehler: distQ.isError || regelnQ.isError || ltQ.isError || fz.fehler,
+    regeln: regelnQ.data || null,
+  };
+}
+
+/** Vue GESTIONNAIRE (Leitstand P3) : toutes les anfragen + konten + chats
+ *  + les actions miroir des RPCs. Chaque action invalide kraftstoff ET
+ *  notifications (les cloches MA/Dispo reflètent l'action tout de suite). */
+export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreibRechte = null } = {}) {
+  const q = useQuery({
+    queryKey: ["kraftstoff", "leitstand"],
+    queryFn: () => kraftstoffRepository.leitstand(),
+    enabled: !!enabled,
+  });
+  const daten = q.data || { anfragen: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [],
+    lohnabzuege: [], belegverluste: [] };
+
+  return useMemo(() => {
+    const refresh = () => {
+      queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    };
+    const aktion = (fn) => async (args) => {
+      const r = await fn({ bearbeiter, ...args });
+      refresh();
+      return r;
+    };
+    // 04.09.2026 — les portes de RÉVISION portent le RÔLE jusqu'au magasin.
+    // `bearbeiter` est une personne (n°158) ; le droit, lui, se décide sur le
+    // profil. Un écran qui cacherait le bouton ne suffit pas : le magasin doit
+    // refuser (leçon de S050), et il ne peut refuser que ce qu'il reçoit.
+    const revision = (fn) => async (args) => {
+      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args });
+      refresh();
+      return r;
+    };
+    // 05.09.2026 · S71 — LES DEUX DÉCISIONS D'ARGENT PORTENT LE DROIT, ELLES
+    // AUSSI. `revision` le faisait déjà pour les portes de retour ; `aktion`,
+    // qui sert `annehmen` et `ablehnen`, ne passait NI rôle NI surcharge de la
+    // maison — le magasin ne pouvait donc rien refuser, faute de recevoir de
+    // quoi décider. Le tableau SCHREIBRECHTE des Stammdaten voyage désormais
+    // jusqu'à la porte : le retrait mord sur la session vivante, sans reload.
+    const entscheidung = (fn) => async (args) => {
+      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args });
+      refresh();
+      return r;
+    };
+    return {
+      laedt: q.isLoading,
+      anfragen: daten.anfragen,
+      bewegungen: daten.bewegungen,
+      konten: daten.konten,
+      chats: daten.chats,
+      refresh,
+      annehmen: entscheidung((a) => kraftstoffRepository.annehmen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),   // R3.4 : `geschrieben` voyage dans les arguments ; la relecture part à l'écriture
+      ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),
+      schreibRechte,
+      // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Wilfrid,
+      // 04.09) — la porte de retour que le module n'avait pas.
+      rolle,
+      anfrageWiederOeffnen: revision((a) => kraftstoffRepository.anfrageWiederOeffnen(a)),
+      freigabeKorrigieren: revision((a) => kraftstoffRepository.freigabeKorrigieren(a)),
+      // BUGS-947 S147-1 / S152-2 / S152-5 (16.10.2026) — UNE SERRURE QUE
+      // PERSONNE NE NOURRIT NE FERME RIEN. Ces trois portes d argent
+      // demandent le droit en parametre depuis les paquets `34ab96261` et
+      // `24043c70c`, et le dépôt refuse bien ce qu il recoit : les clauses le
+      // prouvent. Mais elles etaient servies par `aktion`, qui ne passe NI
+      // role NI surcharge — exactement la lecon pour laquelle `entscheidung`
+      // existe, ecrite vingt lignes plus haut (« un ecran qui cacherait le
+      // bouton ne suffit pas : le magasin doit refuser, et il ne peut refuser
+      // que ce qu il RECOIT »). Depuis l ecran, la serrure etait donc
+      // decorative. `entscheidung` porte le droit ; `...args` reste pose en
+      // DERNIER, donc un composant qui passe deja son propre `rolle`
+      // (`BelegPruefung`, depuis S147-1) garde la main.
+      //  · belegPruefen fixe LE montant qui compte pour la paie ;
+      //  · rueckzahlungAnfordern pose une creance sur un homme ;
+      //  · rueckzahlungErledigen en donne quittance.
+      // Trois decisions d argent : trois portes qui doivent pouvoir refuser.
+      belegPruefen: entscheidung((a) => kraftstoffRepository.belegPruefen(a)),
+      // 04.09.2026 (ronde 7) — les portes de RETOUR du contrôle, de la dette
+      // posée à la main, de la perte reconnue et de la quittance. Elles
+      // portent le RÔLE jusqu'au magasin, comme les révisions d'Anfrage :
+      // l'écran qui cache un bouton ne remplace pas un magasin qui refuse.
+      pruefungWiederOeffnen: revision((a) => kraftstoffRepository.pruefungWiederOeffnen(a)),
+      bewegungStornieren: revision((a) => kraftstoffRepository.bewegungStornieren(a)),
+      belegverlustZuruecknehmen: revision((a) => kraftstoffRepository.belegverlustZuruecknehmen(a)),
+      rueckzahlungWiederOeffnen: revision((a) => kraftstoffRepository.rueckzahlungWiederOeffnen(a)),
+      // Zug r363.4s — DIE TÜR VERLANGT DAS RECHT, DAS RELAIS LIEFERTE ES NICHT.
+      // `fix/cockpit-k4-k13-aufrechnung-tor` (`d32c6633e`, Cockpit K13.14b) hat
+      // an der Tür `entscheidungsRechtFehler(rolle, schreibRechte)` gesät
+      // (repository.js:2253) ; das Relais hier blieb `aktion`, das NUR
+      // `bearbeiter` weitergibt. Die Tür konnte also nichts ablehnen, weil sie
+      // nichts zu entscheiden bekam — genau die Lücke, die diese Bank sucht.
+      // Sie rührt den LOHN an (sie meldet dem MA die Verrechnung), also trägt
+      // sie `entscheidung` wie die drei anderen Geldentscheide. `...args` steht
+      // im Relais zuletzt : der Aufrufer, der sein `rolle` schon selbst mitgibt
+      // (LeitstandBelege.jsx:584), behält die Hand. Kein neues Recht, kein
+      // Recht gelockert — nur das bestehende kommt jetzt immer an.
+      aufrechnungFreischalten: entscheidung((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
+      erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
+      chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
+      rueckzahlungen: daten.rueckzahlungen || [],
+      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
+      rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
+      // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
+      // dette part au KONTO carburant du MA (jamais mélangée au salaire).
+      vorschussFehlend: aktion(({ akteur, rolle, ...a }) => kraftstoffRepository.vorschussFehlend(a, akteur, rolle)),
+      // DEFAUT n248 — §4.3 Belegverlust. La regle, la limite mensuelle, le
+      // motif de refus et l'ecriture existaient depuis longtemps ; AUCUN ecran
+      // ne pouvait les appeler, faute d'etre exposees ici. Trois lecteurs
+      // attendaient pourtant le fait : `belegFehlt` (arret du badge et des
+      // Mahnungen), `stornoKandidaten` (« perte reconnue : autre regime ») et
+      // le Verlauf de §4.3.
+      belegverluste: daten.belegverluste || [],
+      belegverlustErfassen: aktion(({ akteur, rolle, ...a }) => kraftstoffRepository.belegverlustErfassen(a, akteur, rolle)),
+      // Coupure sur salaire (Wortlaut 25.07, 24) : le gestionnaire PROPOSE.
+      lohnabzuege: daten.lohnabzuege || [],
+      lohnabzugVorschlagen: aktion((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),
+      // 04.09.2026 — LA CORBEILLE DU TANKBELEG. Une pièce comptable retirée
+      // depuis le Baustellen-Postfach n'est plus détruite : elle attend ici, et
+      // elle revient avec un motif. La liste voyage dans le modèle de lecture
+      // du Leitstand — une corbeille qu'il faut aller chercher ailleurs n'est
+      // pas une corbeille.
+      tankbelegPapierkorb: daten.tankbelegPapierkorb || [],
+      tankbelegWiederherstellen: revision((a) => kraftstoffRepository.tankbelegWiederherstellen(a)),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.data, q.isLoading, bearbeiter, rolle, schreibRechte]);
+}
+
+/** Badge de la sidebar Dispo : anfragen eingereicht + Belege zu prüfen. */
+export function useLeitstandBadge(enabled) {
+  const q = useQuery({
+    queryKey: ["kraftstoff", "leitstand"],
+    queryFn: () => kraftstoffRepository.leitstand(),
+    enabled: !!enabled,
+  });
+  const A = (q.data && q.data.anfragen) || [];
+  return A.filter((a) => a.status === "eingereicht"
+    || (a.beleg && a.beleg.status === "eingereicht")).length;
+}
+
+/** Adresse cible d'un Einsatz — même priorité que calcFuelWeek (v1) :
+ *  adresse du Kasten > adresse Baustelle des Stammdaten > nom de la Baustelle. */
+export function zielAdresseVon(week, e, sd) {
+  return clean(week && week.blocks[e.block] && week.blocks[e.block].addr)
+    || baustellenAdresse(sd && sd.baustellenAdr, e.baustelle)   // K1 30.10 : die Lesefunktion (Name ohne Rücksicht auf NFC/NFD, Groß/klein, Leerzeichen)
+    || e.baustelle;
+}
+
+/** Schichten à venir du MA (J-1 inclus), chargées via le repository planung —
+ *  le Stepper ① ne dépend pas de l'état legacy. `sd` sert au repli d'adresse. */
+// ============================================================
+//  n°345 (Wortlaut 169, décision de Wilfrid du 26.08) — LE GEL Q15 EST
+//  LEVÉ : « Hans Müller » et « hans müller » sont le MÊME homme, PARTOUT.
+//  La définition locale qui anticipait la bonne réponse disparaît ; ce
+//  module lit l'autorité unique `lib/format.js#gleicherName`, désormais
+//  insensible à la casse. Le filet que ce fichier gardait (le salarié
+//  qui perdrait ses Schichten au Stepper) est devenu la loi commune.
+// ============================================================
+
+export function useMeineSchichten(name, sd) {
+  const q = useQuery({
+    queryKey: ["kraftstoff", "schichten", name || "?"],
+    enabled: !!name,
+    queryFn: async () => {
+      const tags = (await planungRepository.listWeeks()) || [];
+      // Correctif 24.07 (« le schicht du mitarbeiter n'est pas automatiquement
+      // reconnue dans le anfrage du tank ») : la fenêtre ne remontait que de
+      // 36 h. Or une demande de carburant se fait APRÈS avoir roulé — un MA qui
+      // réclame ses frais 3 jours plus tard ne voyait plus AUCUNE Schicht et
+      // croyait à une panne. On remonte à 21 jours (les Schichten à venir
+      // restent proposées, elles servent à anticiper le plein).
+      const RUECKBLICK_TAGE = 21;
+      const ab = new Date(Date.now() - RUECKBLICK_TAGE * 24 * 3600000);
+      const out = [];
+      // Bloc 17 : la porte de confirmation — lue UNE fois pour toutes les semaines.
+      const conf = await sGet(CONF_KEY, {});
+      const conf2 = await sGet(CONF2_KEY, {});
+      // Correctif 24.07 (« l'Anfrage carburant ne détecte pas les Schichten ») :
+      // on parcourait `tags.slice(-8)`. Dès que plan:index dépasse 8 semaines —
+      // ou qu'il n'est pas rangé chronologiquement — des semaines VALIDES
+      // étaient purement ignorées et le MA ne voyait aucune Schicht. Le coût
+      // est négligeable (quelques semaines) : on les parcourt TOUTES.
+      // 14.10.2026 · URGENCE (logic.js, `schichtWochenImFenster`) : seules les
+      // semaines de la fenêtre, lues EN PARALLÈLE ; une semaine illisible est
+      // ignorée sans emporter les autres.
+      const wochen = await Promise.all(schichtWochenImFenster(tags, ab)
+        .map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null)));
+      for (const week of wochen) {
+        if (!week) continue;
+        const bstMap = wochenStatus(week, conf, conf2);
+        for (const e of weekEinsaetze(week)) {
+          // 508/509 : pas de Kraftstoff-Anfrage pour un jour Storniert NI Ausfallschicht
+          // (payé ou non). statusWirkung.fuel est faux pour toutes ces variantes,
+          // vrai pour une Schicht normale/Erfolgreich (contrairement à .zaehlt qui
+          // reste vrai pour « Ausfall bezahlt »).
+          // Comparaison INSENSIBLE à la casse et aux espaces : « Fabian Nack »
+          // et « fabian  nami » sont la même personne. Une différence de frappe
+          // dans le plan ne doit pas priver le MA de sa demande.
+          //
+          // n°243 — `wirk.fuel` répond à DEUX questions à la fois, et le Bloc 17
+          // n'en pose qu'une. Une Schicht NON CONFIRMÉE reçoit elle aussi
+          // NICHT_BESTAETIGT (fuel:false, woche.js l. 306) : filtrée ici, elle
+          // n'atteignait JAMAIS la liste, et toute la machinerie du Bloc 17 en
+          // aval — la puce « ⛔ nicht bestätigt », le blocage au clic, celui de
+          // `senden`, le bouton « Zur Bestätigung » — était du code mort. Le MA
+          // lisait « Keine anstehende Schicht gefunden … außer Storniert und
+          // Ausfallschicht » : un motif FAUX, qui l'envoyait déclarer une
+          // Besonderheit, c'est-à-dire contourner la confirmation manquante.
+          //   « ne déclenche jamais de frais » (Storniert/Ausfall) → exclue ;
+          //   « pas ENCORE confirmée »                             → MONTRÉE, bloquée.
+          // La règle vit désormais sous un nom, dans `logic.js` — un seul point
+          // de passage, lisible par un banc sans monter React.
+          if (!gleicherName(e.name, name) || !schichtWaehlbar(e)) continue;
+          const datum = dayDate(week.monday, e.tag);
+          if (!datum || datum < ab) continue;
+          const bst = (bstMap.get(e.id) || { st: "offen" }).st;
+          out.push({
+            schichtId: e.id, datum, baustelle: e.baustelle, uhrzeit: e.uhrzeit,
+            funktion: e.funktion, tag: e.tag,
+            // n°243 : « ramène à l'étape manquante » a besoin de l'ADRESSE de
+            // l'étape — la semaine et le bloc du plan, pas seulement un id.
+            weekTag: week.tag, block: e.block,
+            zielAdresse: zielAdresseVon(week, e, sd),
+            // Ordre de Wilfrid, 23.10 (A3) : le Treffpunkt de la cellule de
+            // plan, lu ici (deja porte par weekEinsaetze), pour que
+            // KraftstoffAnfrage.jsx puisse le PROPOSER (treffpunktVorschlag).
+            tp: e.tp || "",
+            // Bloc 17 : seule une Schicht CONFIRMÉE ouvre la Tank-Anfrage.
+            bestaetigt: bst === "bestaetigt", bestaetigungSt: bst,
+          });
+        }
+      }
+      // 14.10.2026 · URGENCE : la Schicht du jour et les suivantes ne sont plus
+      // coupées par les passées (logic.js, `schichtAuswahl`).
+      return schichtAuswahl(out, today0());
+    },
+  });
+  return { schichten: q.data || [], laedt: q.isLoading };
+}
+
+/** Vue LOHNBUCHHALTUNG (Wortlaut 25.07, 24) : les coupures proposées par le
+ *  Kraftstoff, à confirmer ou à refuser. C'est le SEUL endroit d'où une dette
+ *  carburant peut être soldée par la paie — le compte revient alors à zéro. */
+export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) {
+  const q = useQuery({
+    queryKey: ["kraftstoff", "lohnabzuege", monat || "alle"],
+    queryFn: () => kraftstoffRepository.lohnabzuege(monat),
+  });
+  return useMemo(() => {
+    const refresh = () => {
+      queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    };
+    const liste = q.data || [];
+    return {
+      laedt: q.isLoading,
+      liste,
+      offen: liste.filter((l) => l.status === "vorgeschlagen"),
+      bestaetigen: async (args) => {
+        const r = await kraftstoffRepository.lohnabzugBestaetigen({ bearbeiter, ...args });
+        refresh();
+        return r;
+      },
+      ablehnen: async (args) => {
+        const r = await kraftstoffRepository.lohnabzugAblehnen({ bearbeiter, ...args });
+        refresh();
+        return r;
+      },
+      // 04.09.2026 — LA PORTE DE RETOUR DE L'ARGENT RETENU (rang 1 de l'audit).
+      // Le bouton vit dans l'écran de la Lohnbuchhaltung (module `lohn`) ; la
+      // porte, le droit, le motif, le verrou du mois et la contre-écriture
+      // vivent ici, prêts à être appelés en une ligne.
+      bestaetigt: liste.filter((l) => l.status === "bestaetigt"),
+      stornieren: async (args) => {
+        const r = await kraftstoffRepository.lohnabzugStornieren({ bearbeiter, rolle, ...args });
+        refresh();
+        return r;
+      },
+      refresh,
+    };
+  }, [q.data, q.isLoading, bearbeiter, rolle]);
+}

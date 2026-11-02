@@ -1,0 +1,25 @@
+{
+  "familie": "tor-bestaetigungRepository-zeileEntfernt",
+  "schirm": "plan",
+  "braucht": [
+    "bi",
+    "pi",
+    "grund"
+  ],
+  "toren": [
+    "bestaetigungRepository.zeileEntfernt"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"kasten.person-loeschen\"][data-kasten=\"${eingabe.bi}\"][data-zeile=\"${eingabe.pi}\"]"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Vue « plan ». Tête de relevé l4c-k2 b9e3de2c5. QUATRIÈME PORTE DE MON LOT À VISER UNE LIGNE EXISTANTE ET À PASSER, ET LE CHEMIN EST LE PLUS PROPRE DES QUATRE : `kasten.person-loeschen` est une VRAIE ancre (résolue par ankerPruefen, src/legacy/App.jsx:10728) **et elle porte les coordonnées de la ligne dans ses attributs** — `data-kasten={bi}` et `data-zeile={pi}`, exactement les deux champs que le geste porte. Pas de titre à interpoler, pas de `:has` croisé : les deux attributs DÉSIGNENT la ligne. C'est la même famille que le `data-testid` composé de `FunktionsListe` et que le `data-id` de la cloche, et c'est la troisième fois que la même pratique de l'app ouvre une porte que la loi du 15.10 aurait dite bloquée. LE MOTIF : le clic appelle `delPersonenZeile(bi, pi)` (App.jsx:9372+), qui ouvre une `frage` avec `eingabe: { label: \"Grund (Pflicht)\", pflicht: true }` — **sans `mehrzeilig`**, donc un `input.inp.frage-voll` (Bestaetigen.jsx:115) — et **sans `wort`**, donc un seul `.frage-voll` dans la boîte. La porte n'est appelée qu'après, `bestaetigungRepository.zeileEntfernt(tagW, bi, pi, zeileGrund)` (:9397). PRÉALABLE DE MONDE, NOMMÉ PARCE QU'IL CHANGE LE CHEMIN ET NON SEULEMENT LE RÉSULTAT : la boîte n'apparaît QUE si la rangée porte des noms (`if (namen.length)`, :9376). Sur une rangée VIDE, l'app supprime sans rien demander et pose `zeileGrund = \"leere Zeile\"` (:9375) — les pas ② et ③ ne trouveraient alors aucune boîte. Les gestes de ce lot portent tous un motif, donc ils visent une rangée habitée ; mais si l'un d'eux tombait sur une rangée vide, il échouerait sur l'absence de boîte et non sur la porte. Cela se mesure à l'écran. `tag` HORS DE `braucht` : l'écran le prend de la semaine affichée (`const tagW = week.tag`, :9396), pas du geste — et l'adresse de l'écran porte déjà la semaine. Forme ③ de la loi du 15.10. ET CE QUE LE JOUEUR DOIT SAVOIR : la porte est appelée **après** la suppression de la rangée, dans un bloc asynchrone détaché (`(async()=>{…})()`, :9396-9400), et son refus éventuel est relancé là-dedans. L'écran a donc déjà écrit la rangée quand la porte répond : un refus de la porte ne défait pas le clic. C'est une observation sur l'APP, pas sur le gabarit, et je la nomme sans la corriger — ce n'est pas mon lot."
+}

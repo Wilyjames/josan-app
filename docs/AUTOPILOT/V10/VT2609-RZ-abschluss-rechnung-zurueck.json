@@ -1,0 +1,159 @@
+{
+  "joue_le": "2026-09-11T19:51:36.142Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-abschluss-sperre",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T11:15:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-abschluss-sperre",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-04|lohn|0#rechnung-zurueck · Monatsabschluss septembre : fermer ; corrections tentées sur Ist, Büro : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "zuruecksetzen:zeile_vorher": {
+          "tds": [
+            "RE-VT2609-9007",
+            "DB InfraGO · RB Südwest",
+            "A-VT2609-9007",
+            "18700,00 €",
+            "Do., 24.09.2026 📅 – Mi., 07.10.2026 📅",
+            "✓ ÜBERNOMMEN",
+            "✎ Änderung übernehmen↩ zurücksetzen"
+          ],
+          "daten": [
+            "2026-09-24",
+            "2026-10-07"
+          ],
+          "knoepfe": [
+            "✎ Änderung übernehmen",
+            "↩ zurücksetzen"
+          ]
+        },
+        "zuruecksetzen:frage": {
+          "da": true,
+          "texte": "🗑 Leistungszeitraum zurücksetzen? × Rechnung RE-VT2609-9007 — Der automatische Vorschlag gilt wieder — der Erlös verteilt sich neu. Der von Hand gesetzte Zeitraum wird endgültig aus dieser Rechnung entfernt — er bleibt nur im Verlauf und muss sonst neu eingegeben werden. Grund (Pflicht) Abbrechen Leistungszeitraum zurücksetzen",
+          "wort": null,
+          "eingabe": true,
+          "boutons": [
+            {
+              "text": "×",
+              "disabled": false
+            },
+            {
+              "text": "Abbrechen",
+              "disabled": false
+            },
+            {
+              "text": "Leistungszeitraum zurücksetzen",
+              "disabled": true
+            }
+          ]
+        },
+        "zuruecksetzen:antwort": {
+          "ok": true,
+          "text": "Leistungszeitraum zurücksetzen",
+          "avant": {
+            "da": true,
+            "texte": "🗑 Leistungszeitraum zurücksetzen? × Rechnung RE-VT2609-9007 — Der automatische Vorschlag gilt wieder — der Erlös verteilt sich neu. Der von Hand gesetzte Zeitraum wird endgültig aus dieser Rechnung entfernt — er bleibt nur im Verlauf und muss sonst neu eingegeben werden. Grund (Pflicht) Abbrechen Leistungszeitraum zurücksetzen",
+            "wort": null,
+            "eingabe": true,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Leistungszeitraum zurücksetzen",
+                "disabled": true
+              }
+            ]
+          },
+          "zwischen": {
+            "da": true,
+            "texte": "🗑 Leistungszeitraum zurücksetzen? × Rechnung RE-VT2609-9007 — Der automatische Vorschlag gilt wieder — der Erlös verteilt sich neu. Der von Hand gesetzte Zeitraum wird endgültig aus dieser Rechnung entfernt — er bleibt nur im Verlauf und muss sonst neu eingegeben werden. Grund (Pflicht) Abbrechen Leistungszeitraum zurücksetzen",
+            "wort": null,
+            "eingabe": true,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Leistungszeitraum zurücksetzen",
+                "disabled": false
+              }
+            ]
+          }
+        },
+        "zuruecksetzen:toast": {
+          "alle": [
+            {
+              "texte": "Leistungszeitraum zurückgesetzt",
+              "typ": "ok"
+            }
+          ],
+          "treffer": {
+            "texte": "Leistungszeitraum zurückgesetzt",
+            "typ": "ok"
+          }
+        },
+        "zuruecksetzen:zeile_nachher": {
+          "tds": [
+            "RE-VT2609-9007",
+            "DB InfraGO · RB Südwest",
+            "A-VT2609-9007",
+            "18700,00 €",
+            "Do., 24.09.2026 📅 – Mi., 07.10.2026 📅",
+            "VORSCHLAG (AUTO)",
+            "✓ Übernehmen"
+          ],
+          "daten": [
+            "2026-09-24",
+            "2026-10-07"
+          ],
+          "knoepfe": [
+            "✓ Übernehmen"
+          ]
+        },
+        "geste:2026-10-04|lohn|0#rechnung-zurueck": {
+          "statut": "PASS",
+          "lu": {
+            "rechnung": "RE-VT2609-9007",
+            "status_vorher": "✓ ÜBERNOMMEN",
+            "status_nachher": "VORSCHLAG (AUTO)",
+            "toast": "Leistungszeitraum zurückgesetzt"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

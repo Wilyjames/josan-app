@@ -1,0 +1,10 @@
+{
+  "familie": "tor-chatRepository-archivieren",
+  "schirm": "msgs",
+  "braucht": ["konvId"],
+  "toren": ["chatRepository.archivieren"],
+  "schritte": [
+    { "klick": "[data-anker=\"postfach.fil-archivieren.${eingabe.konvId}\"]" }
+  ],
+  "anmerkung": "DispoPosteingang.jsx:155-156 : bouton data-anker={\"postfach.fil-archivieren.\"+f.konvId} (vue non-archivée, par défaut à l'ouverture), onClick=()=>archiviere(f) → chatRepository.archivieren(f.konvId,{akteur,drole}) directement, SANS boîte de confirmation ni motif (grund d'eingabe n'est lu par aucun pas de ce chemin). Clef konvId réelle sur les gestes en faute (vérifié kontrollen.mjs). Catalogue vérifié sans doublon."
+}

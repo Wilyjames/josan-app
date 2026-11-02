@@ -1,0 +1,56 @@
+{
+ "_": "VT2609 · LAUF 3 — les COMPLEMENTS DE STOCK, et rien d'autre. Forme de semis-staging.mjs --welt. Ce fichier n'a jamais ete applique : il se lit en plan seul, puis avec --anwenden, par la coordination.",
+ "erzeugt": "2026-10-08T06:48:02.368Z",
+ "name": "VT2609-LAUF3-ERGAENZUNG",
+ "runId": "VT2609-V10-360-14T",
+ "bis": "2026-12-09",
+ "fenster": {
+  "von": "2026-11-26",
+  "bis": "2026-12-09",
+  "monate": [
+   "2026-11",
+   "2026-12"
+  ]
+ },
+ "quelle": "Lecture seule du staging le 08.10.2026 (app:stammdaten, state:projekte, state:lohnsaetze, state:lohnkonditionen, state:unterkunft, state:unterkunft_vertraege, state:unterkunft_zuordnungen, state:fuhrpark)",
+ "schonDa": [
+  "state:projekte porte les SEPT Projekte VT2609-B01 a B07 (treize entrees en tout avec celles du bloc BE) : rien a ajouter.",
+  "app:stammdaten porte les quinze Mitarbeiter M01 a M15 avec leurs cinq fonctions et leur Vertragsart.",
+  "state:lohnsaetze porte le Grundlohn de chacun des quinze (M03 45,60 €, M08 45,60 €) : la version datee s'y ajoute, elle ne l'ecrase pas.",
+  "state:unterkunft porte les quatre logements VT2609-U01 a U04 avec leur loyer mensuel.",
+  "state:unterkunft_vertraege porte un bail pour U01 (du 01.07, sans fin) : les trois autres logements n'en avaient aucun.",
+  "state:kundenkataloge ne porte que quatre catalogues du bloc BE : aucun des Kunden du cahier n'y est, et aucun n'y est ajoute (le catalogue de prix n'est pas la Vorlage)."
+ ],
+ "nichtDurchFusion": [
+  {
+   "was": "state:fuhrpark · les deux TÜV dans la fenetre",
+   "ist": "vt2609-fz-04 expire le 2026-10-01 et vt2609-fz-07 le 2026-10-05, tous deux AVANT la fenetre",
+   "soll": "vt2609-fz-04 le 2026-12-03 et vt2609-fz-07 le 2026-12-07, comme le sol les porte maintenant",
+   "weg": "une mise a jour nommee sur le staging, ou le geste Fuhrpark « Fahrzeug bearbeiten » au J0 (le Drehbuch le porte deja)"
+  },
+  {
+   "was": "state:fuhrpark · vt2609-fz-03",
+   "ist": "TÜV au 2026-12-31",
+   "soll": "2027-01-31, comme le sol le porte maintenant",
+   "weg": "idem. Motif : au 31.12 le radar J-30 de la Verwaltung l'attrape des le 01.12 et ajoute une echeance que ni le cahier ni l'oracle ne nomment"
+  },
+  {
+   "was": "state:projekte · le Zeitraum et les Preise des sept Projekte",
+   "ist": "zeitraum { von: \"\", bis: \"\" } et preise {} — des chaines vides, que la fusion ne remplace pas",
+   "soll": "le Leistungszeitraum de chaque Baustelle sur la fenetre du LAUF 3",
+   "weg": "le geste du Projektmanager, que le Drehbuch joue au premier jour. Un ecran, pas un semis."
+  },
+  {
+   "was": "state:lohnsaetze · zuschlaege.feiertage",
+   "ist": "[\"2026-10-03\"], le Feiertag de la fenetre de septembre",
+   "soll": "rien a faire : le 03.10 est hors de la fenetre du LAUF 3 et ne majore donc rien. La liste reste telle quelle.",
+   "weg": "aucune action. La regle z-fei reste active a 125 %, et c'est le calendrier qui est vide."
+  }
+ ],
+ "dump": {
+  "app:stammdaten": "{\"kundenStammdaten\":[{\"name\":\"DB InfraGO · RB Mitte\",\"lnwTyp\":\"InfraGO\",\"vorlageVersion\":\"2.1\",\"gueltigAb\":\"2026-11-01\",\"periodizitaet\":\"standard\",\"ausfallRegel\":\"nach_status\",\"ausfallHinweis\":\"Ausfallschicht nur wenn der Status sie als bezahlt fuehrt\",\"rollenCodes\":{},\"bemerkung\":\"VT2609-B01 Frankfurt · Nachweis je Tag, Unterschrift des Auftraggebers\"},{\"name\":\"DB InfraGO · RB Südwest\",\"lnwTyp\":\"InfraGO\",\"vorlageVersion\":\"2.1\",\"gueltigAb\":\"2026-11-01\",\"periodizitaet\":\"iso_woche\",\"ausfallRegel\":\"nach_status\",\"ausfallHinweis\":\"\",\"rollenCodes\":{},\"bemerkung\":\"VT2609-B02 Mannheim und VT2609-B07 Kaiserslautern · ein Kunde, zwei Baustellen\"},{\"name\":\"DB InfraGO · RB Süd\",\"lnwTyp\":\"InfraGO\",\"vorlageVersion\":\"2.1\",\"gueltigAb\":\"2026-11-01\",\"periodizitaet\":\"standard\",\"ausfallRegel\":\"immer_aufnehmen\",\"ausfallHinweis\":\"Ausfall wird mitgefuehrt\",\"rollenCodes\":{},\"bemerkung\":\"VT2609-B06 Nürnberg\"},{\"name\":\"AVG Karlsruhe\",\"lnwTyp\":\"InfraGO\",\"vorlageVersion\":\"2.1\",\"gueltigAb\":\"2026-11-01\",\"periodizitaet\":\"halbmonat\",\"ausfallRegel\":\"nach_status\",\"ausfallHinweis\":\"\",\"rollenCodes\":{},\"bemerkung\":\"VT2609-B03 Karlsruhe · der Name nennt keine Vorlage, der Planer hat InfraGO gewaehlt\"},{\"name\":\"Saarbahn GmbH\",\"lnwTyp\":\"FWD\",\"vorlageVersion\":\"1.4\",\"gueltigAb\":\"2026-11-01\",\"periodizitaet\":\"monat\",\"ausfallRegel\":\"nie_aufnehmen\",\"ausfallHinweis\":\"Ausfall erscheint nicht auf dem Nachweis\",\"rollenCodes\":{},\"bemerkung\":\"VT2609-B04 Saarbrücken · Tagesnachweis FWD, vom Planer gewaehlt\"},{\"name\":\"HEAG mobilo\",\"lnwTyp\":\"andere\",\"vorlageVersion\":\"\",\"gueltigAb\":\"2026-11-01\",\"periodizitaet\":\"standard\",\"ausfallRegel\":\"nach_status\",\"ausfallHinweis\":\"\",\"rollenCodes\":{},\"bemerkung\":\"VT2609-B05 Darmstadt · keine der drei Vorlagen, der Nachweis wird manuell gefuehrt\"},{\"name\":\"VT2609 FSG GmbH Südwest\",\"lnwTyp\":\"FSG\",\"vorlageVersion\":\"1.0\",\"gueltigAb\":\"2026-11-01\",\"periodizitaet\":\"iso_woche\",\"ausfallRegel\":\"nach_status\",\"ausfallHinweis\":\"\",\"rollenCodes\":{},\"bemerkung\":\"Der Name nennt die Vorlage FSG, die den FWD-Vordruck leiht (Klausel 230)\"}]}",
+  "state:lohnkonditionen": "[{\"id\":\"vt2609-l3-!/^vt2609-/-m03-2026-11-26\",\"mitarbeiterId\":\"m03\",\"art\":\"grundlohn\",\"schluessel\":\"\",\"wert\":45.6,\"gueltigAb\":\"2026-11-26\",\"notiz\":\"VT2609 LAUF 3 · der Satz, der am ersten Tag gilt (wie state:lohnsaetze)\",\"gesetztVon\":\"VT2609 Lohn · Sabine Krug\",\"gesetztAm\":\"2026-11-25\",\"zurueckgenommen\":null},{\"id\":\"vt2609-l3-!/^vt2609-/-m03-2026-12-01\",\"mitarbeiterId\":\"m03\",\"art\":\"grundlohn\",\"schluessel\":\"\",\"wert\":48,\"gueltigAb\":\"2026-12-01\",\"notiz\":\"VT2609 LAUF 3 · Erhoehung zum Monatswechsel, Tag 6 der Fenster\",\"gesetztVon\":\"VT2609 Lohn · Sabine Krug\",\"gesetztAm\":\"2026-11-25\",\"zurueckgenommen\":null},{\"id\":\"vt2609-l3-!/^vt2609-/-m08-2026-11-26\",\"mitarbeiterId\":\"m08\",\"art\":\"grundlohn\",\"schluessel\":\"\",\"wert\":45.6,\"gueltigAb\":\"2026-11-26\",\"notiz\":\"VT2609 LAUF 3 · der Satz, der am ersten Tag gilt (wie state:lohnsaetze)\",\"gesetztVon\":\"VT2609 Lohn · Sabine Krug\",\"gesetztAm\":\"2026-11-25\",\"zurueckgenommen\":null},{\"id\":\"vt2609-l3-!/^vt2609-/-m08-2026-12-01\",\"mitarbeiterId\":\"m08\",\"art\":\"grundlohn\",\"schluessel\":\"\",\"wert\":44.4,\"gueltigAb\":\"2026-12-01\",\"notiz\":\"VT2609 LAUF 3 · Senkung zum Monatswechsel, in die andere Richtung als M03\",\"gesetztVon\":\"VT2609 Lohn · Sabine Krug\",\"gesetztAm\":\"2026-11-25\",\"zurueckgenommen\":null}]",
+  "state:unterkunft_vertraege": "{\"vertraege\":[{\"id\":\"vt2609-l3-vertrag-01\",\"unterkunftId\":\"1b683a73-70be-436a-9f38-dd36e6e97852\",\"partner\":\"VT2609 LAUF 3 · Vermieter VT2609-U01 Mannheim\",\"von\":\"2026-11-01\",\"bis\":\"2026-12-31\",\"betrag\":800,\"nebenkosten\":0,\"kaution\":0,\"zyklus\":\"monatlich\",\"kuendigungsfristTage\":30,\"status\":\"Aktiv\",\"notiz\":\"Deckt die Fenster des LAUF 3 (26.11. bis 09.12.2026) und die beiden Lohnmonate November und Dezember\",\"dateien\":[],\"ts\":\"2026-11-25T06:00:00.000Z\"},{\"id\":\"vt2609-l3-vertrag-02\",\"unterkunftId\":\"da333f4c-1526-40e5-82e1-49af6176d715\",\"partner\":\"VT2609 LAUF 3 · Vermieter VT2609-U02 Karlsruhe\",\"von\":\"2026-11-01\",\"bis\":\"2026-12-31\",\"betrag\":750,\"nebenkosten\":0,\"kaution\":0,\"zyklus\":\"monatlich\",\"kuendigungsfristTage\":30,\"status\":\"Aktiv\",\"notiz\":\"Deckt die Fenster des LAUF 3 (26.11. bis 09.12.2026) und die beiden Lohnmonate November und Dezember\",\"dateien\":[],\"ts\":\"2026-11-25T06:00:00.000Z\"},{\"id\":\"vt2609-l3-vertrag-03\",\"unterkunftId\":\"f24d3976-36bb-4d6e-a136-05f28537aec4\",\"partner\":\"VT2609 LAUF 3 · Vermieter VT2609-U03 Saarbrücken\",\"von\":\"2026-11-01\",\"bis\":\"2026-12-31\",\"betrag\":700,\"nebenkosten\":0,\"kaution\":0,\"zyklus\":\"monatlich\",\"kuendigungsfristTage\":30,\"status\":\"Aktiv\",\"notiz\":\"Deckt die Fenster des LAUF 3 (26.11. bis 09.12.2026) und die beiden Lohnmonate November und Dezember\",\"dateien\":[],\"ts\":\"2026-11-25T06:00:00.000Z\"},{\"id\":\"vt2609-l3-vertrag-04\",\"unterkunftId\":\"b197c53b-0ad6-4fc4-96bb-5568d9bdc44d\",\"partner\":\"VT2609 LAUF 3 · Vermieter VT2609-U04 Nürnberg\",\"von\":\"2026-11-01\",\"bis\":\"2026-12-31\",\"betrag\":1000,\"nebenkosten\":0,\"kaution\":0,\"zyklus\":\"monatlich\",\"kuendigungsfristTage\":30,\"status\":\"Aktiv\",\"notiz\":\"Deckt die Fenster des LAUF 3 (26.11. bis 09.12.2026) und die beiden Lohnmonate November und Dezember\",\"dateien\":[],\"ts\":\"2026-11-25T06:00:00.000Z\"}]}",
+  "state:unterkunft_zuordnungen": "{\"zuordnungen\":[{\"id\":\"vt2609-l3-zo-01\",\"unterkunftId\":\"1b683a73-70be-436a-9f38-dd36e6e97852\",\"baustelle\":\"VT2609-B02 Mannheim\",\"von\":\"2026-11-01\",\"bis\":\"2026-12-31\",\"geplant\":11},{\"id\":\"vt2609-l3-zo-02\",\"unterkunftId\":\"1b683a73-70be-436a-9f38-dd36e6e97852\",\"baustelle\":\"VT2609-B07 Kaiserslautern\",\"von\":\"2026-11-01\",\"bis\":\"2026-12-31\",\"geplant\":5},{\"id\":\"vt2609-l3-zo-03\",\"unterkunftId\":\"da333f4c-1526-40e5-82e1-49af6176d715\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"von\":\"2026-11-01\",\"bis\":\"2026-12-31\",\"geplant\":8},{\"id\":\"vt2609-l3-zo-04\",\"unterkunftId\":\"da333f4c-1526-40e5-82e1-49af6176d715\",\"baustelle\":\"VT2609-B07 Kaiserslautern\",\"von\":\"2026-11-01\",\"bis\":\"2026-12-31\",\"geplant\":2},{\"id\":\"vt2609-l3-zo-05\",\"unterkunftId\":\"f24d3976-36bb-4d6e-a136-05f28537aec4\",\"baustelle\":\"VT2609-B04 Saarbrücken\",\"von\":\"2026-11-01\",\"bis\":\"2026-12-31\",\"geplant\":6},{\"id\":\"vt2609-l3-zo-06\",\"unterkunftId\":\"b197c53b-0ad6-4fc4-96bb-5568d9bdc44d\",\"baustelle\":\"VT2609-B06 Nürnberg\",\"von\":\"2026-11-01\",\"bis\":\"2026-12-31\",\"geplant\":19},{\"id\":\"vt2609-l3-zo-07\",\"unterkunftId\":\"b197c53b-0ad6-4fc4-96bb-5568d9bdc44d\",\"baustelle\":\"VT2609-B04 Saarbrücken\",\"von\":\"2026-11-01\",\"bis\":\"2026-12-31\",\"geplant\":1}]}"
+ }
+}

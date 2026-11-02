@@ -1,0 +1,24 @@
+{
+  "nr": "S56",
+  "titre": "Das Baustellen-Postfach im September",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les sept ecrans du tableau d'impact existent et repondent (verifie a l'ecran) : PLANUNG > Baustellen-Postfach sous Teamleiter (substitution Administrator — tuile absente des onze comptes) puis sous Materialwirtschaft (substitution), PLANUNG > Leistungsnachweise sous LN-Management (substitution), PLANUNG > Kraftstoff sous Kraftstoff (compte reel), FUHRPARK > Fahrzeugpostfach sous Fuhrpark (compte reel), STATISTIK > Kosten-Zuordnung sous Statistiker (substitution), PROTOKOLL > Verlauf sous Administrator. Aucune Baustelle P-* n'a ete semee a ce passage (narration sur plusieurs jours, 50 min de mesureur pour cinq scenarios) : le Baustellen-Postfach affiche donc « Keine Baustelle vorhanden » et l'ecran Leistungsnachweise affiche 0/0 partout — etat vide attendu, PAS un defaut. Les boutons « hochladen », « löschen » et « annehmen » n'ont pas ete trouves par la sonde SUR CET ETAT VIDE (aucune Baustelle/aucun LN a agir dessus) : ce n'est pas une preuve d'absence, la sonde le dit explicitement plutot que de fabriquer un rouge. Le double-upload F5 (empreinte reconnue), le deplacement effectif d'une piece entre deux Postfacher (compteur -1/+1), l'acceptation reelle du LN et le rattachement des deux Tankbelege n'ont pas ete rejoues au geste. Verdict rendu SANS_MESURE plutot que fabrique.",
+  "akte": [
+    { "akt": "Teamleiter (substitue Administrator) navigue PLANUNG > Baustellen-Postfach", "bildschirm": "Baustellen-Postfach", "knopf": "hochladen/löschen — NON TROUVES (etat vide « Keine Baustelle vorhanden »)", "gelesen": "ecran atteint, aucune Baustelle P-* seme a ce passage", "verdikt": "ecran atteint ; boutons non mesurables sans Baustelle" },
+    { "akt": "LN-Management (substitue Administrator) navigue PLANUNG > Leistungsnachweise", "bildschirm": "Leistungsnachweise", "knopf": "annehmen — NON TROUVE (0 OHNE LN, 0 OHNE RE, 0/0 KOMPLETT)", "gelesen": "ecran atteint, liste vide", "verdikt": "ecran atteint ; LN a accepter non rejoue (rien seme)" },
+    { "akt": "Materialwirtschaft (substitue Administrator) navigue PLANUNG > Baustellen-Postfach", "bildschirm": "Baustellen-Postfach", "knopf": "n/a (lecture)", "gelesen": "navigation reussie, meme etat vide", "verdikt": "ecran atteint ; deplacement de piece non rejoue" },
+    { "akt": "Kraftstoff navigue PLANUNG > Kraftstoff", "bildschirm": "Kraftstoff", "knopf": "n/a (lecture)", "gelesen": "navigation reussie, texte « Baustelle »/« zuordn » present dans le corps de l'ecran", "verdikt": "ecran atteint ; rattachement des deux Belege non rejoue" },
+    { "akt": "Fuhrpark navigue FUHRPARK > Fahrzeugpostfach", "bildschirm": "Fahrzeugpostfach", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; separation Postfach chantier/vehicule non mesuree au geste" },
+    { "akt": "Statistiker (substitue Administrator) navigue STATISTIK > Kosten-Zuordnung", "bildschirm": "Kosten-Zuordnung", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; justificatifs cliquables non mesures (rien seme)" },
+    { "akt": "Administrator navigue PROTOKOLL > Verlauf", "bildschirm": "Verlauf", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" }
+  ],
+  "rot": [
+    { "was": "8 pieces au Postfach du Bahnhof apres dedoublonnage (F5 sur le meme upload)", "wo": "postfach → P-S56-BAHNHOF, Fotos", "erwartet": "6 photos (dont 1 dedoublee) + 1 Stundenzettel + 1 PV", "gelesen": "non mesure (aucune Baustelle P-* seme)", "ecran_manquant": false },
+    { "was": "Le compteur des deux Postfacher bouge de -1/+1 apres deplacement d'une piece", "wo": "En-tete de chaque Postfach", "erwartet": "Bahnhof 8 → 7, Brücke 0 → 1", "gelesen": "non rejoue", "ecran_manquant": false },
+    { "was": "Le LN passe en akzeptiert avec sa piece attachee", "wo": "ln → P-S56-BAHNHOF", "erwartet": "statut akzeptiert, 1 piece attachee", "gelesen": "non rejoue (liste vide, 0/0)", "ecran_manquant": false },
+    { "was": "Les deux Tankbelege rattaches a la Baustelle, 151,63 EUR au total", "wo": "LeitstandZuordnung, colonne Baustelle", "erwartet": "2 lignes, 151,63 EUR", "gelesen": "non rejoue", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule, aucun objet P-KETTE-S56/P-S56-* seme). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s56-postfach-mv2.schirm.mjs (+ _s56-60-logistik-gemeinsam.mjs)",
+  "joue_par": "voie2 (Sonnet, mesureur), 2026-09-04/05 nuit"
+}

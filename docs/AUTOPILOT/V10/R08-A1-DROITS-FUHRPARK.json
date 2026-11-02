@@ -1,0 +1,19 @@
+{
+  "role": "fuhrpark",
+  "erreurs_console": [],
+  "planung_visible": true,
+  "wochenplan_visible": true,
+  "modules_hors_perimetre_visibles": [],
+  "groupe_planung_ouvert": true,
+  "clic_wochenplan": true,
+  "ecran_wochenplan_rendu": true,
+  "bandeau_verrou_visible": true,
+  "controles_ecriture": {
+    "ajouter_baustelle": false,
+    "copier_semaine": false,
+    "export_excel": false,
+    "total_boutons": 49
+  },
+  "aucun_controle_ecriture_present": true,
+  "verdict": "VERT"
+}

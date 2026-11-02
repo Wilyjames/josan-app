@@ -1,0 +1,17 @@
+{
+  "quand": "2026-10-24T18:41:11.236Z",
+  "etapes": [
+    {
+      "nom": "favoris_presents_avant",
+      "favoriAvant": true
+    },
+    {
+      "nom": "favoris_apres_clic",
+      "favoriApres": "FAVORITEN\n★\nFahrgemeinschaft"
+    },
+    {
+      "nom": "favoris_apres_reload",
+      "favoriApresReload": "FAVORITEN\n★\nFahrgemeinschaft"
+    }
+  ]
+}

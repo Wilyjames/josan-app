@@ -1,0 +1,509 @@
+// ============================================================
+//  Bestätigung tri-état versionnée — logique pure (PLAN-V2 §2.2,
+//  cahier §3). Fonctions testables sans React.
+//
+//  Modèle (superset RÉTROCOMPATIBLE de state:conf v1) :
+//    state:conf  (v1, INCHANGÉ) : { "TAG_Name": "iso" | "iso|whatsapp" }
+//        → une entrée = « Woche bestätigt » (projection semaine, la
+//          source que lisent Cockpit / WhatsAppExport / Wochen-Abschluss).
+//    state:conf2 (extension, clé À PART — aucun lecteur v1 ne la voit) :
+//        { "TAG_Name": { ts, schichten: { "b0:t2:p1": {
+//            st: 'bestaetigt'|'abgelehnt'|'pendeln',
+//            ts: iso, quelle: 'app'|'whatsapp',
+//            grund?: string,                  // motif optionnel du refus
+//            v?: fingerprint, snap?: {d,u,b,t,f} // version confirmée (règle verte)
+//        } } } }
+//
+//  Règle verte (P1) : « bestätigt » ne vaut qu'à la VERSION COURANTE du
+//  Schicht. En KV la « version » est un fingerprint (datum|uhrzeit|ort|
+//  treffpunkt|funktion) ; côté tables c'est schichten.version (comparée par
+//  le backend). Divergence → statut dérivé 'geaendert' (orange, neu
+//  bestätigen). §3.4 : la divergence se juge par `gleicherFingerprint`, qui
+//  normalise avant de comparer — une virgule corrigée n'est pas un
+//  changement de Schicht, un changement de fonction en est un.
+// ============================================================
+import { dayDate } from "../../lib/dates.js";
+import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
+import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
+import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
+
+// ============================================================
+//  21.08 · DÉFAUT n°323 — LA CLÉ DE SEMAINE PORTAIT LE NOM BRUT.
+//
+//  Mesuré en production sur `T14-MA-B` (id 3r9br6e), vue MITARBEITER,
+//  vendredi 21.08, Baustelle `P-RETEST192-SAKRA` : avec une espace finale au
+//  nom des Stammdaten, le bandeau « ⚠ Diese Schicht kam NACH deiner
+//  Bestätigung dazu : Fr 07:00-15:00 · P-RETEST192-SAKRA (bestätigt am
+//  16.08.) » DISPARAISSAIT — l'homme voyait une Schicht rouge sans la
+//  moindre explication, et le §3.4 exige précisément qu'elle se voie « des
+//  deux côtés ».
+//
+//  `state:conf2` (version 43) porte pourtant la couverture, proprement rangée
+//  sous `17.08-23.08.26_T14-MA-B` avec `gedeckt.am = 2026-08-16T12:40:21.874Z`.
+//  Famille (ii) — une valeur que personne ne relit : elle est là, écrite
+//  juste, et la clé demandée ne l'atteint plus.
+//
+//  Le n°320 avait déjà élargi `zaehlende` par `gleicherName` — CINQ LIGNES
+//  PLUS HAUT dans la même fonction. Ce que `gleicherName` ne peut pas faire,
+//  le n°321 l'avait nommé : « une moitié de l'application ne COMPARE pas les
+//  noms, elle s'en sert comme CLÉ ». `wKey` était de cette moitié-là.
+//
+//  Sémantique inchangée : `namensSchluessel` est `clean`. Pour tout nom sans
+//  espace surnuméraire — c'est-à-dire les cinq clés de la production — la
+//  clé produite est OCTET POUR OCTET la même. Aucune donnée à migrer ; seul
+//  s'élargit ce que la clé sait retrouver.
+// ============================================================
+export const wKey = (tag, name) => `${tag}_${namensSchluessel(name)}`;
+/** Clé stable d'un Einsatz dans conf2 (block/tag/pers — même identité que e.id). */
+export const sKey = (e) => `b${e.block}:t${e.tag}:p${e.pi}`;
+
+// ------------------------------------------------------------
+//  Version KV : snapshot + fingerprint (date / heure / lieu)
+//  Le couple vit désormais dans lib/woche.js — le Bestätigungs-Tor (la porte
+//  « sans confirmation, rien ne remonte ») doit vérifier la règle verte au
+//  même endroit que le flatten, sans cycle d'import. Ré-exporté ici : l'API
+//  de ce module ne bouge pas.
+// ------------------------------------------------------------
+export { schnappschuss, fingerprint } from "../../lib/woche.js";
+export const fingerprintVon = (e, monday) => fingerprint(schnappschuss(e, monday));
+
+// ------------------------------------------------------------
+//  Fin de Schicht : après elle, le MA ne se confirme plus lui-même
+//  (cahier §2 : « Seul l'Einsatzleiter peut effectuer une confirmation
+//  rétroactive manuelle »).
+// ------------------------------------------------------------
+export function schichtEnde(e, monday) {
+  const d = monday ? dayDate(monday, e.tag) : null;
+  const a = parseHM(e.von || ""), b = parseHM(e.bis || "");
+  if (!d || b == null) return null;
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 S096-8 — UNE FIN DE SCHICHT EST UNE HEURE DE
+  //  PENDULE, PAS UNE DURÉE EN MILLISECONDES.
+  //
+  //  `d.getTime() + b * 60000` ajoute du temps RÉEL au début du jour. Les deux
+  //  jours de l'année où l'heure change, ce jour-là ne dure pas 24 h : une
+  //  Schicht qui finit à 06:00 tombait à 07:00 en mars et à 05:00 en octobre.
+  //  C'est `selbstAntwortErlaubt` qui lit cette heure — donc, ces deux jours,
+  //  une heure pendant laquelle un Mitarbeiter pouvait encore répondre alors
+  //  qu'il ne devait plus, ou l'inverse. Le même décalage frappait le
+  //  franchissement de minuit (+86 400 000 ms).
+  //
+  //  On avance donc sur le CALENDRIER local : `setMinutes` et `setDate`
+  //  normalisent l'heure d'été d'eux-mêmes. Le point de départ reste
+  //  exactement celui d'avant (l'heure du jour que `dayDate` rend), pour que
+  //  rien ne bouge les 363 autres jours.
+  // ------------------------------------------------------------
+  const en = new Date(d);
+  en.setMinutes(en.getMinutes() + b);
+  if (a != null && b <= a) en.setDate(en.getDate() + 1); // franchit minuit
+  return en;
+}
+/** Le MA peut-il encore répondre LUI-MÊME ? (la saisie Dispo/Einsatzleiter
+ *  — retours WhatsApp, board Unbestätigt — n'est jamais limitée ici). */
+export function selbstAntwortErlaubt(e, monday, now = new Date()) {
+  const en = schichtEnde(e, monday);
+  return !en || now <= en;
+}
+
+// ------------------------------------------------------------
+//  02.09.2026 — décision de Wilfrid, les 245 : LE MÊME JUGE À LA PORTE DE LA
+//  SEMAINE.
+//
+//  Ce que cela remplace : « la règle rétroactive du §3.4 vit UNIQUEMENT dans
+//  le hook React (`faelligeVon`, hooks.js:68) » — la porte de la semaine
+//  (`wocheBestaetigen.pruefen`, befehle.js) ne vérifiait que « la liste est
+//  elle vide ». Une règle qui ne vit que dans un écran n'est pas une règle :
+//  c'est une habitude de cet écran, et la fenêtre mordait même par lui (une
+//  liste `faellige` calculée à 14:59 et postée à 15:01 passait sans un mot).
+//  La porte ne voit pas les Einsätze — elle voit les `{ schichtKey, snap }`
+//  qu'elle s'apprête à signer : la fin de Schicht se relit du SNAPSHOT, avec
+//  la même arithmétique, pour qu'il n'y ait pas un second juge.
+// ------------------------------------------------------------
+/** Fin de Schicht relue depuis le snapshot écrit (`d` = jour absolu ISO,
+ *  `u` = « 07:00-15:00 »). Même arithmétique que `schichtEnde`, y compris le
+ *  passage de minuit ; sans jour ou sans heure lisible : null (aucun verdict). */
+export function schichtEndeAusSnap(snap) {
+  if (!snap || !snap.d) return null;
+  const [von, bis] = splitUhrzeit(snap.u || "");
+  return schichtEnde({ tag: 0, von, bis }, `${snap.d}T00:00:00`);
+}
+/** `selbstAntwortErlaubt` pour un snapshot : la porte « Ganze Woche » ne
+ *  reçoit pas les Einsätze, elle reçoit `{ schichtKey, snap }`. */
+export function selbstAntwortErlaubtAusSnap(snap, now = new Date()) {
+  const en = schichtEndeAusSnap(snap);
+  return !en || now <= en;
+}
+/** Les entrées d'une confirmation de semaine que le Mitarbeiter n'a plus le
+ *  droit de signer lui-même (Schicht terminée). Vide = rien de rétroactif. */
+export const rueckwirkendeFaellige = (faellige, now = new Date()) =>
+  (faellige || []).filter((f) => !selbstAntwortErlaubtAusSnap(f && f.snap, now));
+/** Le texte du §3.4, un seul exemplaire pour les deux portes (unitaire et
+ *  semaine) : allemand, sans tt() — comme la porte unitaire depuis toujours. */
+export const RUECKWIRKEND_TEXT =
+  "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.";
+
+/** Liste ce qui a changé entre la version confirmée et l'actuelle —
+ *  alimente le bandeau « Geändert — bitte neu bestätigen ».
+ *  §3.4 : la liste vient de `bestaetigungErneutNoetig`, seul juge de ce qui
+ *  compte. Deux calculs pour une même question donneraient un bandeau qui
+ *  liste un changement là où la porte n'en voit aucun. */
+export function vergleicheSchnappschuss(alt, neu) {
+  if (!alt || !neu) return [];
+  const gruende = bestaetigungErneutNoetig({ alt, neu }).gruende;
+  // Quand la Baustelle change, le Treffpunkt change avec elle : le dire deux
+  // fois noie l'information qui compte.
+  const ortNeu = gruende.some((g) => g.feld === "b");
+  return gruende.filter((g) => !(ortNeu && g.feld === "t"))
+    .map((g) => ({ feld: g.wort, alt: g.alt, neu: g.neu }));
+}
+
+// ------------------------------------------------------------
+//  Rétrocompat : l'ANCIEN format state:conf reste lisible tel quel
+// ------------------------------------------------------------
+/** "iso" | "iso|whatsapp" → { st:'bestaetigt', ts, v:null } (sans version :
+ *  comportement v1 exact, pas de détection de changement). */
+export function leseLegacyConf(val) {
+  if (!val || typeof val !== "string") return null;
+  const [ts, quelle] = val.split("|");
+  return { st: "bestaetigt", ts: ts || "", v: null, snap: null, quelle: quelle || "app" };
+}
+
+// ------------------------------------------------------------
+//  Résolution du statut d'UN Einsatz
+// ------------------------------------------------------------
+/** Fusionne l'entrée v1 (semaine entière) et l'entrée tri-état (par Schicht).
+ *  L'horodatage le plus récent fait foi ; un marquage v1 (dispo/WhatsApp)
+ *  postérieur à un refus le supplante — et inversement. */
+export function statusFuer(e, monday, legacyVal, eintrag, hatConf2Woche = false) {
+  const legacy = leseLegacyConf(legacyVal);
+  // Cahier §2 : « Une ancienne confirmation ne doit jamais confirmer
+  // automatiquement les futures planifications. » Si la semaine possède une
+  // entrée tri-état et que CETTE Schicht n'y figure pas, elle a été ajoutée
+  // APRÈS — l'entrée v1 « semaine entière » ne la couvre pas : elle repart
+  // à « offen », à confirmer séparément.
+  if (!eintrag && legacy && hatConf2Woche) return { st: "offen", ts: null, neuNachBestaetigung: true };
+  let E = eintrag || null;
+  if (!E) E = legacy;
+  // Last-write-wins SYMÉTRIQUE (Wortlaut 18.07 : la dernière décision gagne,
+  // quelle que soit la source) : l'entrée à l'horodatage le plus récent fait foi.
+  else if (legacy && String(legacy.ts || "") > String(E.ts || "")) E = legacy;
+  if (!E) return { st: "offen", ts: null };
+  // Test final 09.08 · S-005 — LA CONFIRMATION VERSIONNÉE ÉTAIT DÉSARMÉE PAR
+  // LA PROJECTION DE SA PROPRE DÉCISION.
+  //
+  // Un marquage v1 (`state:conf`) est une marque de SEMAINE : il ne porte
+  // aucune empreinte (`leseLegacyConf` rend v:null, snap:null). Or chaque
+  // confirmation écrit d'abord l'entrée tri-état, PUIS sa projection v1 — une
+  // demi-seconde plus tard, donc avec un horodatage plus récent. Le
+  // last-write-wins choisissait donc systématiquement l'entrée sans empreinte,
+  // et le contrôle « la Schicht a-t-elle bougé depuis ? » ne s'exécutait
+  // jamais : on pouvait déplacer une Schicht de 20:00 à 22:00, tout le monde
+  // restait vert et les heures continuaient de compter.
+  //
+  // Le LWW garde tout son sens quand les deux sources disent des choses
+  // DIFFÉRENTES. Quand elles disent la même — bestätigt et bestätigt — il n'y
+  // a pas de conflit de décision : seule l'une des deux sait à quelle version
+  // elle se rapporte. On lui emprunte donc son empreinte.
+  if (E !== eintrag && eintrag && E.st === "bestaetigt" && eintrag.st === "bestaetigt"
+    && E.v == null && eintrag.v != null)
+    E = { ...E, v: eintrag.v, snap: eintrag.snap, aktuelleVersion: eintrag.aktuelleVersion };
+
+  if (E.st === "bestaetigt") {
+    // Règle verte : bestätigt vaut à la version confirmée.
+    if (E.aktuelleVersion != null && E.v != null && !gleicherFingerprint(E.v, E.aktuelleVersion))
+      return { ...E, st: "geaendert", aenderungen: E.aenderungen || [] };
+    if (E.v != null && E.snap) {
+      const neu = schnappschuss(e, monday);
+      if (!gleicherFingerprint(fingerprint(neu), E.v))
+        return { ...E, st: "geaendert", aenderungen: vergleicheSchnappschuss(E.snap, neu) };
+    }
+    // R34 · B5 (réponse du propriétaire, 27.10) — l'ordre du 22.10 tient : une
+    // heure changée ne périme pas la confirmation. Mais elle se VOIT : le
+    // statut reste « bestätigt » et porte l'heure confirmée, que l'écran du
+    // Mitarbeiter et le Wochenboard marquent « Uhrzeit geändert ».
+    const uAlt = E.snap && E.snap.u;
+    if (uAlt && normZeit(uAlt) !== normZeit(e && e.uhrzeit))
+      return { ...E, st: "bestaetigt", uhrzeitAlt: uAlt, uhrzeitNeu: (e && e.uhrzeit) || "" };
+    return { ...E, st: "bestaetigt" };
+  }
+  return E; // pendeln / abgelehnt (avec grund éventuel)
+}
+
+/** Statuts de TOUTE la semaine : Map e.id → statut résolu.
+ *  Les Einsätze non zählenden (storniert / Ausfall) sont exclus — pas de
+ *  Bestätigung possible (aligné sur la RPC qui refuse un Schicht storniert). */
+export function wochenStatus(week, conf, conf2) {
+  const map = new Map();
+  if (!week) return map;
+  for (const e of weekEinsaetze(week)) {
+    // `unbestaetigt` (porte de confirmation) : la Schicht ne compte pas ENCORE,
+    // mais elle doit rester dans la liste — c'est ici qu'on la confirme.
+    if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
+    const wk = conf2 && conf2[wKey(week.tag, e.name)];
+    const proSchicht = (wk && wk.schichten) || {};
+    // clé exacte (kv, avec pers) puis clé sans pers (backend tables, P3)
+    const eintrag = proSchicht[sKey(e)] || proSchicht[`b${e.block}:t${e.tag}`] || null;
+    map.set(e.id, statusFuer(e, week.monday, conf && conf[wKey(week.tag, e.name)], eintrag,
+      Object.keys(proSchicht).length > 0));
+  }
+  return map;
+}
+
+// ------------------------------------------------------------
+//  Agrégats / projections
+// ------------------------------------------------------------
+export const FARBE = { bestaetigt: "gruen", pendeln: "orange", geaendert: "orange", abgelehnt: "rot", offen: "rot" };
+export const farbeFuer = (st) => FARBE[st] || "rot";
+
+// n°320 : ce que le salarié doit confirmer. Une espace surnuméraire et sa
+// semaine paraissait vide — donc « tout confirmé » sans qu'il ait rien vu.
+const zaehlende = (week, name) =>
+  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && (!name || gleicherName(e.name, name)));
+
+/** Projection v1 : state:conf[TAG_Name] n'existe que si TOUS les Einsätze
+ *  zählenden du MA sont verts (bestätigt à la version courante). */
+export function legacyProjektion(week, name, statusMap) {
+  const eigene = zaehlende(week, name);
+  return eigene.length > 0 && eigene.every((e) => (statusMap.get(e.id) || {}).st === "bestaetigt");
+}
+
+/** Einsätze du MA encore à répondre (offen/pendeln) — « Ganze Woche
+ *  bestätigen » ne prend QUE ceux-là (aligné sur la RPC woche_bestaetigen :
+ *  un Schicht geändert se re-confirme individuellement, en connaissance). */
+export const offeneVon = (week, name, statusMap) =>
+  zaehlende(week, name).filter((e) => ["offen", "pendeln"].includes((statusMap.get(e.id) || { st: "offen" }).st));
+
+export const geaenderteVon = (week, name, statusMap) =>
+  zaehlende(week, name).filter((e) => (statusMap.get(e.id) || {}).st === "geaendert");
+
+export const abgelehnteVon = (week, name, statusMap) =>
+  zaehlende(week, name).filter((e) => (statusMap.get(e.id) || {}).st === "abgelehnt");
+
+// ------------------------------------------------------------
+//  TEST 27 (Wortlaut) — « les jours inconfirmables sont NOMMÉS »
+// ------------------------------------------------------------
+/** Ce que « Wochenplan bestätigen » va RÉELLEMENT confirmer.
+ *  `offeneVon` liste ce qui attend une réponse ; il ne dit pas si le
+ *  Mitarbeiter a encore le DROIT de la donner. La barre comptait `offeneVon`,
+ *  la commande n'agissait que sur ce filtre-ci : le bouton annonçait (2) et le
+ *  clic ne faisait rien. Un seul juge désormais, pour le compteur et pour
+ *  l'acte (invariant SINGLE_SOURCE). */
+export const faelligeVon = (week, name, statusMap, now = new Date()) =>
+  offeneVon(week, name, statusMap).filter((e) => selbstAntwortErlaubt(e, week.monday, now));
+
+/** Les jours de la semaine que ce Mitarbeiter NE PEUT PAS confirmer, nommés.
+ *  Deux causes distinctes, et aucune des deux n'était dite :
+ *    · `vorbei`       — la Schicht est terminée : `selbstAntwortErlaubt` dit
+ *                       non, `wocheBestaetigen` l'écarte, et rien ne le
+ *                       signalait. Seule l'Einsatzleitung confirme encore.
+ *    · `zaehlt_nicht` — storniert / Ausfall / nicht durchgeführt : la journée
+ *                       est affichée avec son motif, mais la barre concluait
+ *                       « Diese Woche keine Einsätze » alors qu'il y en avait.
+ *  Fonction PURE : ni React ni i18n. `tagName` vient de l'appelant, comme pour
+ *  `gedeckteTage` (lib/verlauf.js), sa sœur du n°192 — un humain lit
+ *  « Mittwoch », pas `b2:t3:p0`.
+ *  Un même jour peut porter deux Schichten : il n'est nommé qu'une fois. */
+export function nichtBestaetigbareTage(
+  week, name, statusMap, { now = new Date(), tagName = (i) => String(i) } = {}
+) {
+  if (!week || !name) return [];
+  const map = statusMap || new Map();
+  const gesehen = new Set();
+  const raus = [];
+  for (const e of weekEinsaetze(week)) {
+    if (!gleicherName(e.name, name)) continue;   // n°320
+    const grund = !(e.wirk.zaehlt || e.unbestaetigt)
+      ? "zaehlt_nicht"
+      : (["offen", "pendeln"].includes((map.get(e.id) || { st: "offen" }).st)
+         && !selbstAntwortErlaubt(e, week.monday, now)) ? "vorbei" : null;
+    if (!grund) continue;
+    const schluessel = `${e.tag}|${grund}`;
+    if (gesehen.has(schluessel)) continue;
+    gesehen.add(schluessel);
+    raus.push({ tag: e.tag, name: String(tagName(e.tag)), grund });
+  }
+  return raus.sort((a, b) => a.tag - b.tag);
+}
+
+// ------------------------------------------------------------
+//  §3.4 — « Ganze Woche bestätigen » ne signe pas de blanc-seing
+// ------------------------------------------------------------
+/** « La confirmation groupée ne couvre que les Schichten présentes au moment
+ *  du clic. » Ce qui est ajouté après ne l'est pas — et doit SE VOIR des deux
+ *  côtés : sans ça, le Mitarbeiter ne comprend pas pourquoi sa semaine
+ *  redevient rouge après qu'il a tout confirmé, et la Disposition croit
+ *  qu'il traîne alors qu'elle vient elle-même d'ajouter la Schicht.
+ *  Rend { am, neue: [Einsatz] } — `neue` se limite à ce qui attend ENCORE une
+ *  réponse : une fois répondu, il n'y a plus rien à signaler. */
+export function neueSeitBestaetigung(week, name, conf2, statusMap) {
+  const wk = week && conf2 && conf2[wKey(week.tag, name)];
+  const g = wk && wk.gedeckt;
+  if (!g || !g.am) return { am: null, neue: [] };
+  const wartet = new Set(["offen", "pendeln"]);
+  const kandidaten = zaehlende(week, name)
+    .filter((e) => wartet.has((statusMap.get(e.id) || { st: "offen" }).st));
+  const nichtGedeckt = new Set(bestaetigungDeckt(
+    { am: g.am, schluessel: g.schluessel },
+    kandidaten.map((e) => ({ sKey: sKey(e) }))).offen);
+  return { am: g.am, neue: kandidaten.filter((e) => nichtGedeckt.has(sKey(e))) };
+}
+
+/** Tous les Einsätze zählenden du MA, prêts pour le repository
+ *  (matérialisation d'une confirmation v1 / « Ganze Woche »). */
+export const alleSchichtenVon = (week, name) =>
+  zaehlende(week, name).map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+
+/** Bilan Dispo de la semaine : MA tout-verts / MA planifiés + minutes
+ *  bestätigt (règle verte : SEUL le vert compte dans les heures bestätigt —
+ *  les totaux existants computeWeek/Lohn ne lisent PAS conf et restent
+ *  strictement inchangés). */
+export function wochenBilanz(week, statusMap) {
+  const proName = new Map();
+  let minuten = 0;
+  if (!week) return { gruen: 0, gesamt: 0, minuten: 0 };
+  for (const e of weekEinsaetze(week)) {
+    if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
+    const st = (statusMap.get(e.id) || { st: "offen" }).st;
+    // « wochenBilanz compte un homme deux fois — "1 von 2 bestätigt" quand
+    // aucun salarié n'est vert » (02.09.2026, agents). Quinze lignes plus
+    // haut, `zaehlende` et `legacyProjektion` demandent « est-ce le même
+    // homme ? » à `gleicherName` (n°320) ; ici le nom BRUT de la cellule
+    // servait de CLÉ — la définition même du n°321, et depuis le n°345 /
+    // Wortlaut 169 (26.08) la casse ne distingue plus deux hommes. Un seul
+    // salarié écrit « Hans Müller » puis « hans müller » se lisait
+    // « 2 von 2 Mitarbeitern bestätigt », et à moitié confirmé
+    // « 1 von 2 bestätigt » alors que `legacyProjektion` rendait false sur
+    // la MÊME statusMap : le même écran disait « il en reste un » et « il
+    // n'y en a aucun ». Même clé que `wKey`, donc.
+    const nk = namensSchluessel(e.name);
+    if (!proName.has(nk)) proName.set(nk, []);
+    proName.get(nk).push(st);
+    if (st === "bestaetigt") minuten += e.net;
+  }
+  let gruen = 0;
+  for (const stati of proName.values()) if (stati.every((s) => s === "bestaetigt")) gruen++;
+  return { gruen, gesamt: proName.size, minuten };
+}
+
+// ============================================================
+//  A16 · 22.10.2026 — LE COMPTE DES CONFIRMATIONS, ET SES MOTS.
+//
+//  TROIS ÉCRANS DEMANDAIENT LE MÊME NOMBRE ET AUCUN NE POUVAIT LE LIRE ICI :
+//   · la carte du Mitarbeiter (App.jsx, `MaBestZaehler`) le calculait chez
+//     elle — une fonction locale à `App.jsx` n'est importable par personne ;
+//   · le board de la Dispo (`UnbestaetigtBoard`, `stand`) réécrivait la règle
+//     de `zaehlende` dans un `for` à lui : la TROISIÈME écriture de « cette
+//     Schicht compte-t-elle ? » ;
+//   · la Personalakte lisait le magasin brut, donc sans la version.
+//  Le compte vit donc où vit déjà `zaehlende` — un seul juge, et les écrans
+//  le LISENT (n°97 : un deuxième calcul de la même règle est la faute que ce
+//  journal traque, et il divergerait au premier motif ajouté).
+//
+//  `m` EST LE DÛ, PAS L'AFFICHÉ. `zaehlende` écarte les Einsätze non
+//  zählenden (storniert, Ausfall payé) : la carte grisée d'une Schicht
+//  annulée reste à l'écran et n'entre pas au compte — personne n'a jamais eu
+//  à la confirmer.
+//
+//  `wochenBilanz` au-dessus garde son compte : il répond à une AUTRE question
+//  (combien d'hommes sont tout verts, et les minutes confirmées).
+// ============================================================
+export const bestaetigteVon = (week, name, statusMap) =>
+  zaehlende(week, name).filter((e) => (statusMap.get(e.id) || {}).st === "bestaetigt");
+
+/** Ce qui n'est pas bestätigt et qui est DÛ — refus compris. « unbestätigt »
+ *  n'est pas « offen » : un refus motivé EST une réponse, mais il n'est pas
+ *  une confirmation. Les deux écrans qui pointent ce qui traîne lisent ceci,
+ *  et portent le mot exact de ce qu'ils montrent. */
+export const unbestaetigteVon = (week, name, statusMap) =>
+  zaehlende(week, name).filter((e) => (statusMap.get(e.id) || { st: "offen" }).st !== "bestaetigt");
+
+/** `{n,m}` pour UN homme : n confirmées sur m dues. */
+export function zaehlungVon(week, name, statusMap) {
+  return { n: bestaetigteVon(week, name, statusMap).length, m: zaehlende(week, name).length };
+}
+
+/** Le stand de TOUTE la semaine, un enregistrement par homme : son nom tel
+ *  qu'il s'écrit, sa clé de nom (n°321 et n°345 : deux orthographes d'un même
+ *  homme, casse comprise, sont un seul homme), son `{n,m}` et ses états.
+ *  Part de `zaehlende(week)` — sans nom, elle rend tout ce qui compte — donc
+ *  la règle n'est pas réécrite une fois de plus. */
+export function standProPerson(week, statusMap) {
+  const pro = new Map();
+  for (const e of zaehlende(week)) {
+    if (!e.name || istKeinName(e.name)) continue; // W3 : une remarque de la Dispo n'a pas de « Stand »
+    const k = namensSchluessel(e.name);
+    if (!pro.has(k)) pro.set(k, { name: e.name, schluessel: k, stati: [], n: 0, m: 0 });
+    const p = pro.get(k);
+    const st = ((statusMap && statusMap.get(e.id)) || { st: "offen" }).st;
+    p.stati.push(st); p.m += 1; if (st === "bestaetigt") p.n += 1;
+  }
+  return [...pro.values()];
+}
+
+/** LES MOTS des cinq états, là où vivent déjà leurs couleurs (`FARBE`).
+ *  La Personalakte en tenait quatre à elle (`geaendert` manquait, et `offen`
+ *  y était GRIS là où la maison le peint rouge) : un seul vocabulaire pour un
+ *  seul fait. Chaque mot passe par `tt()` chez l'écran — ici, aucune i18n. */
+export const STAND_WORT = {
+  bestaetigt: "bestätigt",
+  pendeln: "unsicher",
+  geaendert: "neu zu bestätigen",
+  abgelehnt: "abgelehnt",
+  offen: "offen",
+};
+
+// ------------------------------------------------------------
+//  R34 · B4 (test d'écran 03.11) — LE CLIC SE VOIT TOUT DE SUITE.
+//  Après « ✓ Bestätigen », la vue MA restait sur « 0/1 · nicht bestätigt »
+//  jusqu'au rechargement : l'écran attendait le magasin. Cette projection
+//  PURE écrit dans les données en cache ce que `kv.antwort` va écrire —
+//  même entrée, même dépliage de la confirmation v1 à la première écriture.
+//  Le hook la pose avant l'appel et remet l'ancien cache si la porte refuse.
+// ------------------------------------------------------------
+export function optimistischeAntwort(daten, week, e, status, grund = null, jetzt = new Date()) {
+  if (!daten || !week || !e) return daten;
+  const conf = daten.conf || {}, conf2 = daten.conf2 || {};
+  const k = wKey(week.tag, e.name);
+  const alt = conf2[k] || { schichten: {} };
+  const schichten = { ...(alt.schichten || {}) };
+  const legacy = leseLegacyConf(conf[k]);
+  if (legacy && !(k in conf2))
+    for (const s of alleSchichtenVon(week, e.name))
+      if (!schichten[s.schichtKey])
+        schichten[s.schichtKey] = { st: "bestaetigt", ts: legacy.ts, quelle: legacy.quelle,
+          v: fingerprint(s.snap), snap: s.snap };
+  const ts = jetzt.toISOString();
+  const eintrag = { st: status, ts, quelle: "app", optimistisch: true };
+  if (status === "bestaetigt") { const snap = schnappschuss(e, week.monday); eintrag.v = fingerprint(snap); eintrag.snap = snap; }
+  if (status === "abgelehnt" && grund) eintrag.grund = grund;
+  schichten[sKey(e)] = eintrag;
+  return { ...daten, conf2: { ...conf2, [k]: { ...alt, ts, schichten } } };
+}
+
+/** R34 · B5 — la marque « Uhrzeit geändert » d'une Schicht confirmée dont
+ *  seule l'heure a bougé depuis : `{ alt, neu, text, schluessel }` ou `null`.
+ *  `schluessel` nomme CE changement (Schicht + nouvelle heure) : la mémoire
+ *  « déjà vu » du Mitarbeiter s'y accroche, un changement suivant se remontre. */
+export function uhrzeitMarke(status, e) {
+  if (!status || status.st !== "bestaetigt" || !status.uhrzeitAlt) return null;
+  const alt = String(status.uhrzeitAlt), neu = String(status.uhrzeitNeu || "");
+  return { alt, neu, text: `Uhrzeit geändert: ${alt} → ${neu || "—"}`, // EXT-02b : la mémoire dit QUI a vu (appareil partagé, vue empruntée)
+    schluessel: `josan:bestaetigung:uz-gesehen:${namensSchluessel((e && e.name) || "")}:${(e && e.id) || ""}:${normZeit(neu)}` };
+}
+
+// ============================================================
+//  EXT-02b · B5 · 28.10.2026 — « DÉJÀ VU » NE S'ÉCRIT QU'AU GESTE.
+//  La carte posait la mémoire au MONTAGE : `MaPlan` monte toute la semaine à
+//  la connexion, la marque se consommait avant d'être lue. Lire ne pose rien ;
+//  « Verstanden » pose. `speicher` s'injecte (banc) ; fermé ou absent, la
+//  marque revient — sans dommage.
+// ============================================================
+const lokalerSpeicher = () => (typeof localStorage !== "undefined" ? localStorage : null);
+export function uhrzeitMarkeGesehen(marke, speicher = lokalerSpeicher()) {
+  if (!marke || !speicher) return false;
+  try { return speicher.getItem(marke.schluessel) === "1"; } catch { return false; }
+}
+export function uhrzeitMarkeQuittieren(marke, speicher = lokalerSpeicher()) {
+  if (!marke || !speicher) return false;
+  try { speicher.setItem(marke.schluessel, "1"); return true; } catch { return false; }
+}

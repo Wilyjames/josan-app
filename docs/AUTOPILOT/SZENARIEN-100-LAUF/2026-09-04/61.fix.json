@@ -1,0 +1,46 @@
+{
+  "nr": "S61",
+  "rolle": "correcteur",
+  "datum": "2026-09-05",
+  "verdikt_du_correcteur": "FAUX ROUGE sur l ecran manquant + DEUX DEFAUTS REELS de cet ecran, repares",
+  "repariert": [
+    {
+      "was": "Le bureau ecrivait SANS NOM sur le fil de chantier. L ecran Dispo etait monte avec me={null} : DispoFaden#senden envoie vonName: michName || drole, donc c est LE SLUG DU ROLE qui signait. La bulle de Nina disait « einsatzleiter » alors que l ecran promet en bas « dein Name steht an der Nachricht », et la cloche du chantier disait « einsatzleiter: Treffpunkt 05:30 » (chatNachrichtNotifs : autor = vonName des qu il n est pas « — »). L homme apprenait qu une CHAISE lui avait parle, pas qui. Construit : dispoIch(email, dispoProfiles) -> { id: dpAvatarId(email), name: nom du profil } — le repli est l E-MAIL, jamais un libelle de role (Wortlaut 19.07, roles.js l.72-75).",
+      "wo": "src/modules/chat/logic.js (dispoIch), src/modules/chat/index.js, src/legacy/App.jsx l.2433-2447 (me={dispoIch(props.account?.email,props.dispoProfiles)})",
+      "beweis": "banc agenten-szenario-s61-das-buero-schrieb-ohne-namen.test.js — « LE TORT : signe du role, la bulle ET la cloche nomment une CHAISE » (m.vonName === 'einsatzleiter', cloche de Kadir = 'einsatzleiter: Treffpunkt 05:30 …') puis « LE REMEDE : ... nomment la personne » (m.vonName === 'Nina Brandt', cloche = 'Nina Brandt: …') ; « L ECRAN NE SE MONTE PLUS SANS IDENTITE (App.jsx) » : le bloc <DispoChatFaeden ne contient plus me={null} et contient me={dispoIch("
+    },
+    {
+      "was": "La pastille rouge « N neu » du bureau etait PERPETUELLE. Sans lecteur, chatBilanz(store, null) compte TOUT comme non lu (logic.js : if (!michId || !gel.includes(michId)) ungelesen++) — y compris les messages que le bureau venait d ecrire lui-meme. useSchichtUnread(konvIds, null) rendait donc un badge qui ne pouvait jamais descendre. Repare par la meme identite.",
+      "wo": "src/legacy/App.jsx (me), lu par DispoChatFaeden#michId -> useSchichtUnread / DispoFaden#mine",
+      "beweis": "banc S61 ③ — « LE TORT : sans lecteur, TOUT compte comme non lu — meme ses propres mots » (ungelesen 2) / « LE REMEDE : avec l identite, ses propres messages ne lui sonnent pas » (ungelesen 1) / « la lecture solde la pastille pour de bon » (1 -> 0)"
+    },
+    {
+      "was": "La cloche « Neue Nachricht: <Baustelle> » du bureau ne se soldait JAMAIS. chatRepository.alsGelesen accepte un kanal depuis le 04.09 (20 h 05) — le commentaire de la porte dit mot pour mot « pour qu un autre lecteur que le Mitarbeiter (un profil Dispo, dispo:<rolle>) solde le sien » — et AUCUN ecran ne le lui passait. L einsatzleiter lisait le fil, repondait dedans, et l avis restait ouvert : il affirmait un travail deja fait (contraire de §11.1). Construit : dispoKanal(drole) (une seule autorite pour les deux bouts) + l effet de lecture dans DispoFaden, jamais en vue empruntee (nurLesen), redeclenche quand un message arrive fil ouvert.",
+      "wo": "src/modules/chat/logic.js (dispoKanal), src/modules/chat/components/DispoChatFaeden.jsx (useEffect alsGelesen(faden.id, michId, { kanal }))",
+      "beweis": "banc S61 ④ — « le chantier ecrit -> la cloche du bureau sonne -> il ouvre -> elle se tait » (list({art:'dispo',drole:'einsatzleiter'}) 1 puis 0) ; « elle ne solde QUE la sienne — la Teamleitung garde la sienne » (teamleiter reste a 1) ; « L ECRAN POUSSE VRAIMENT CETTE PORTE, avec un canal »"
+    }
+  ],
+  "faux_rouge": {
+    "was": "ROUGE ecran_manquant=true : « Nina n a AUCUN ecran pour ecrire sur le fil de la Schicht ». L ECRAN EXISTE EN SOURCE depuis la ronde ABC du meme jour : DispoChatFaeden.jsx (liste des fils de la semaine + fenetre de conversation + zone de saisie gardee par darfDispoChatSchreiben), monte dans KOMMUNIKATION > Mitteilungen AU-DESSUS de MsgsView (App.jsx, view==='msgs'), avec la porte chatRepository.dispoSenden (droit matrice, fil archive, cloche, trace n158). Le mesureur le dit lui-meme dans son motif : il l a trouve en source et son rebuild a echoue (App.jsx portait au meme instant une erreur de syntaxe transitoire d un autre correcteur). Le dist joue etait donc plus vieux que src : la mesure est juste, la conclusion « ecran manquant » ne l est pas. RIEN N A ETE CONSTRUIT DE CE COTE — le banc voisin agenten-bauB-dispo-faden.test.jsx le prouve deja et n a pas ete reecrit.",
+    "wo": "src/modules/chat/components/DispoChatFaeden.jsx + src/legacy/App.jsx (view==='msgs')",
+    "action": "aucune — a REJOUER apres build ; les deux defauts reels ci-dessus ont ete trouves en relisant l ecran que le mesureur n a pas pu voir"
+  },
+  "nicht_geprueft_am_schirm": "Le correcteur n a pas joue de sonde SCHIRM (ecluse CHROME + build : hors de son mandat ce soir). Les trois reparations sont prouvees au banc, sur le magasin en memoire, la cloche relue par notificationsRepository.list et le journal par verlaufListe.",
+  "offen": [
+    "PAS DE MOI — n158-kein-akt-ohne-spur.test.js ⑩ ROUGE, mais HORS DE CE SCENARIO : « dispense inutile — ces methodes tracent, leur nom doit sortir de BEKANNT : verwaltung.psaLieferungStornieren ». Un correcteur voisin a branche la trace de psaLieferungStornieren sans retirer le nom de la liste BEKANNT. Aucun fichier de verwaltung n a ete touche ici (collision avec un correcteur en vol). Les 7 autres it du banc sont verts.",
+    "S61 — la MESURE A L ECRAN reste due : elle demande un build (dist plus vieux que src au moment du lauf) et l ecluse CHROME. Les cellules encore non lues a l ecran : Bestaetigung (un message de chat ne coche pas la Bestaetigung), Material (reservation 2 x MAT-SIG-118), Datencenter et Anschlaege (les deux « inchange, et c est la preuve »).",
+    "S61 bord (3) — « retrait d un membre pendant que le fil est ouvert chez Marek (F5 -> le fil disparait de sa liste, pas d ecran blanc) » : maBaustellen recalcule la liste depuis data, donc le fil sort de la sienne au rechargement ; non mesure a l ecran."
+  ],
+  "fichiers": [
+    "src/modules/chat/logic.js",
+    "src/modules/chat/index.js",
+    "src/modules/chat/components/DispoChatFaeden.jsx",
+    "src/legacy/App.jsx",
+    "src/modules/chat/__tests__/agenten-szenario-s61-das-buero-schrieb-ohne-namen.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/chat --no-file-parallelism -> 13 fichiers, 199 it, tous verts (dont le banc S61 neuf, 15 it). npx eslint sur les 5 fichiers -> propre. n158 ⑩ rouge PRE-EXISTANT et etranger (verwaltung, voir offen).",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "Aucun ecran n a ete construit : celui que le rouge nommait existait deja. Deux verifications ont ete faites AVANT d ecrire, et l une a corrige mon propre diagnostic : (a) LA CLE DE FIL — wochenFaeden rend baustelleKonvId(weekTag, block) et MaChatSchichten ouvre exactement cette clef via chatRepository.schichtKonvId(s), donc la Disposition ne parle pas dans un fil parallele (banc voisin vert, non rejoue) ; (b) LE VERLAUF — j avais d abord ecrit que la colonne « qui » recevait le role : c est FAUX, akteurPerson (n158/n159, verlauf.js) reconnait les mots de role et rend la main a l acteur de session. Le banc le dit maintenant en clair et cite ce voisin au lieu de le reecrire. Le scenario S61 attend « un fil par Schicht » (schichtKonvId(KW, P-4102, date)) alors que la maison groupe PAR BAUSTELLE depuis le Wortlaut 19.07 (« un chat par Baustelle », toutes les journees ensemble) : l attendu du document contredit une doctrine ecrite, ce n est pas un defaut de l app et rien n a ete change de ce cote. Aucun objet seme, aucune ecriture en production."
+}

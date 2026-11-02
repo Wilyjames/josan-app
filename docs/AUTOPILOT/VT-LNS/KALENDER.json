@@ -1,0 +1,139 @@
+{
+  "_": "VT-LNS · le CALENDRIER des deux mois (cahier §4, §5, §6, §7, §9, §10). Rejoué par les portes par src/__tests__/vt-lns/welt/kalender.js — plan → Bestätigung → Durchführung/Ist → Anträge décidés, avec vi.setSystemTime jour par jour.",
+  "monate": ["2026-09", "2026-10"],
+  "_serie": "`serie` remplit TOUS les jours ouvrés (Mo–Fr) du mois qui ne sont pris ni par un `sonder`, ni par une absence, ni par un jour de Büro. C'est le fond de plan ; les `sonder` sont les cas nommés du cahier.",
+  "_ausgleich": "`ausgleich` est le LEVIER DÉRIVÉ de l'oracle : une Schicht courte (moins de 5 h, donc sans pause — `pauseMinFor`) dont la DURÉE EN MINUTES a été calculée en rejouant le moteur, pour que le Lohn de chantier tombe au centime sur les cibles du cahier (§8 par homme, §13 par Baustelle). Sa durée n'est pas un chiffre choisi : c'est le reste de la dérivation, et ORAKEL-HERLEITUNG.md dit comment il se compose.",
+  "_klaerung": "Les trois anomalies du cahier §10 sont POSÉES dans le calendrier, pas simulées : NW01 `ist` ≠ plan le 09.09 · NW02 Krank ET Arbeitsstunden le 17.09 · NW03 la fonction 400 ATWS B dont le taux explicite vaut 0 en septembre (rate = 0 → `ohneSatz`, « kein Satz » à l'écran, bloqueur du Prüfassistent).",
+  "mitarbeiter": {
+    "nw01": {
+      "2026-09": {
+        "serie": { "funktion": "100 SI", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01" },
+        "sonder": [
+          { "datum": "2026-09-01", "funktion": "100 SI", "von": "06:00", "bis": "14:00", "baustelle": "NW-B01", "fall": "normal" },
+          { "datum": "2026-09-02", "funktion": "150 SA", "von": "14:00", "bis": "22:00", "baustelle": "NW-B01", "fall": "normal" },
+          { "datum": "2026-09-03", "funktion": "250 BE", "von": "22:00", "bis": "06:00", "baustelle": "NW-B01", "fall": "NZ" },
+          { "datum": "2026-09-04", "funktion": "300 SAS", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01", "fall": "UEZ" },
+          { "datum": "2026-09-07", "funktion": "325 BÜP", "von": "12:00", "bis": "20:00", "baustelle": "NW-B01", "fall": "andere Funktion" },
+          { "datum": "2026-09-08", "funktion": "250 BE", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01", "fall": "VMA langer Weg" },
+          { "datum": "2026-09-09", "funktion": "100 SI", "von": "06:00", "bis": "14:00", "baustelle": "NW-B01", "fall": "KLAERUNG Ist ≠ Durchführung", "ist": { "von": "08:00", "bis": "13:00" } },
+          { "datum": "2026-09-13", "funktion": "100 SI", "von": "06:00", "bis": "14:00", "baustelle": "NW-B01", "fall": "SZ Sonntag" }
+        ],
+        "abwesenheit": [
+          { "typ": "krank", "von": "2026-09-10", "bis": "2026-09-10" },
+          { "typ": "urlaub", "von": "2026-09-11", "bis": "2026-09-11" },
+          { "typ": "up", "von": "2026-09-15", "bis": "2026-09-15" }
+        ],
+        "buero": [{ "datum": "2026-09-16", "von": "08:00", "bis": "12:00" }],
+        "ausgleich": []
+      },
+      "2026-10": {
+        "serie": { "funktion": "100 SI", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01" },
+        "sonder": [
+          { "datum": "2026-10-03", "funktion": "325 BÜP", "von": "22:00", "bis": "06:00", "baustelle": "NW-B01", "fall": "FZ + NZ (Feiertag 03.10, Samstag)" },
+          { "datum": "2026-10-11", "funktion": "100 SI", "von": "06:00", "bis": "14:00", "baustelle": "NW-B01", "fall": "SZ Sonntag" }
+        ],
+        "abwesenheit": [{ "typ": "urlaub", "von": "2026-10-19", "bis": "2026-10-23" }],
+        "buero": [{ "datum": "2026-10-27", "von": "08:00", "bis": "12:00" }],
+        "ausgleich": [
+          { "datum": "2026-10-10", "funktion": "325 BÜP", "von": "08:00", "minuten": 54, "baustelle": "NW-B01" },
+          { "datum": "2026-10-17", "funktion": "100 SI", "von": "08:00", "minuten": 129, "baustelle": "NW-B01" }
+        ]
+      }
+    },
+    "nw02": {
+      "2026-09": {
+        "serie": { "funktion": "225 ARB W", "von": "06:00", "bis": "16:00", "baustelle": "NW-B02" },
+        "sonder": [
+          { "datum": "2026-09-01", "funktion": "175 SA W", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01" },
+          { "datum": "2026-09-02", "funktion": "200 ARB", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01" },
+          { "datum": "2026-09-03", "funktion": "175 SA W", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01" },
+          { "datum": "2026-09-04", "funktion": "200 ARB", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01" },
+          { "datum": "2026-09-10", "funktion": "275 MO LF", "von": "22:00", "bis": "06:00", "baustelle": "NW-B02", "fall": "NZ Nacht" },
+          { "datum": "2026-09-17", "funktion": "225 ARB W", "von": "06:00", "bis": "16:00", "baustelle": "NW-B02", "fall": "KLAERUNG Krank + Arbeitsstunden am selben Tag" },
+          { "datum": "2026-09-20", "funktion": "350 HBÜP", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02", "fall": "SZ Sonntag" }
+        ],
+        "abwesenheit": [
+          { "typ": "krank", "von": "2026-09-17", "bis": "2026-09-17", "ohneSchichtSperre": true },
+          { "typ": "urlaub", "von": "2026-09-21", "bis": "2026-09-22" },
+          { "typ": "up", "von": "2026-09-24", "bis": "2026-09-24" }
+        ],
+        "buero": [{ "datum": "2026-09-25", "von": "08:00", "bis": "12:00" }],
+        "ausgleich": []
+      },
+      "2026-10": {
+        "serie": { "funktion": "225 ARB W", "von": "06:00", "bis": "16:00", "baustelle": "NW-B02" },
+        "sonder": [
+          { "datum": "2026-10-05", "funktion": "175 SA W", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01" },
+          { "datum": "2026-10-06", "funktion": "200 ARB", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01" },
+          { "datum": "2026-10-07", "funktion": "175 SA W", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01" },
+          { "datum": "2026-10-08", "funktion": "200 ARB", "von": "06:00", "bis": "16:00", "baustelle": "NW-B01" },
+          { "datum": "2026-10-15", "funktion": "275 MO LF", "von": "22:00", "bis": "06:00", "baustelle": "NW-B02", "fall": "NZ Nacht" },
+          { "datum": "2026-10-18", "funktion": "350 HBÜP", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02", "fall": "SZ Sonntag" }
+        ],
+        "abwesenheit": [
+          { "typ": "urlaub", "von": "2026-10-26", "bis": "2026-10-27" },
+          { "typ": "up", "von": "2026-10-28", "bis": "2026-10-28" }
+        ],
+        "buero": [{ "datum": "2026-10-29", "von": "08:00", "bis": "12:00" }],
+        "ausgleich": [
+          { "datum": "2026-10-10", "funktion": "200 ARB", "von": "08:00", "minuten": 18, "baustelle": "NW-B01" },
+          { "datum": "2026-10-17", "funktion": "225 ARB W", "von": "08:00", "minuten": 155, "baustelle": "NW-B02" },
+          { "datum": "2026-10-24", "funktion": "275 MO LF", "von": "08:00", "minuten": 63, "baustelle": "NW-B02" }
+        ]
+      }
+    },
+    "nw03": {
+      "2026-09": {
+        "serie": { "funktion": "425 WS HFE", "von": "06:00", "bis": "14:00", "baustelle": "NW-B03" },
+        "sonder": [
+          { "datum": "2026-09-01", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02" },
+          { "datum": "2026-09-02", "funktion": "400 ATWS B", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02", "fall": "KLAERUNG Funktion ohne korrekten Satz (Satz 400 = 0 im September)" },
+          { "datum": "2026-09-03", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02" },
+          { "datum": "2026-09-08", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02" },
+          { "datum": "2026-09-10", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02" },
+          { "datum": "2026-09-05", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02", "fall": "Samstag (kein Samstagszuschlag — Regel inaktiv)" },
+          { "datum": "2026-09-12", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02", "fall": "Samstag" },
+          { "datum": "2026-09-19", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02", "fall": "Samstag" },
+          { "datum": "2026-09-26", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02", "fall": "Samstag" },
+          { "datum": "2026-09-09", "funktion": "250 BE", "von": "22:00", "bis": "06:00", "baustelle": "NW-B03", "fall": "NZ Nacht" },
+          { "datum": "2026-09-14", "funktion": "425 WS HFE", "von": "06:00", "bis": "16:00", "baustelle": "NW-B03", "fall": "VMA (9 h)" },
+          { "datum": "2026-09-27", "funktion": "100 SI", "von": "06:00", "bis": "14:00", "baustelle": "NW-B03", "fall": "SZ Sonntag" }
+        ],
+        "abwesenheit": [
+          { "typ": "krank", "von": "2026-09-16", "bis": "2026-09-16" },
+          { "typ": "urlaub", "von": "2026-09-22", "bis": "2026-09-22" },
+          { "typ": "up", "von": "2026-09-23", "bis": "2026-09-23" }
+        ],
+        "buero": [
+          { "datum": "2026-09-11", "von": "08:00", "bis": "12:00" },
+          { "datum": "2026-09-24", "von": "08:00", "bis": "12:00" }
+        ],
+        "ausgleich": []
+      },
+      "2026-10": {
+        "serie": { "funktion": "425 WS HFE", "von": "06:00", "bis": "14:00", "baustelle": "NW-B03" },
+        "sonder": [
+          { "datum": "2026-10-03", "funktion": "100 SI", "von": "06:00", "bis": "14:00", "baustelle": "NW-B03", "fall": "FZ Feiertag 03.10 (ganze Schicht im Feiertag)" },
+          { "datum": "2026-10-05", "funktion": "400 ATWS B", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02" },
+          { "datum": "2026-10-06", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02" },
+          { "datum": "2026-10-07", "funktion": "400 ATWS B", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02" },
+          { "datum": "2026-10-08", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02" },
+          { "datum": "2026-10-09", "funktion": "400 ATWS B", "von": "06:00", "bis": "14:00", "baustelle": "NW-B02" },
+          { "datum": "2026-10-13", "funktion": "425 WS HFE", "von": "06:00", "bis": "16:00", "baustelle": "NW-B03", "fall": "VMA (9 h)" },
+          { "datum": "2026-10-25", "funktion": "250 BE", "von": "06:00", "bis": "14:00", "baustelle": "NW-B03", "fall": "SZ Sonntag" }
+        ],
+        "abwesenheit": [
+          { "typ": "urlaub", "von": "2026-10-20", "bis": "2026-10-20" },
+          { "typ": "up", "von": "2026-10-21", "bis": "2026-10-21" }
+        ],
+        "buero": [{ "datum": "2026-10-22", "von": "08:00", "bis": "12:00" }],
+        "ausgleich": [
+          { "datum": "2026-10-10", "funktion": "375 HIB", "von": "08:00", "minuten": 250, "baustelle": "NW-B02" },
+          { "datum": "2026-10-17", "funktion": "375 HIB", "von": "08:00", "minuten": 250, "baustelle": "NW-B02" },
+          { "datum": "2026-10-24", "funktion": "425 WS HFE", "von": "08:00", "minuten": 105, "baustelle": "NW-B03" },
+          { "datum": "2026-10-31", "funktion": "250 BE", "von": "08:00", "minuten": 336, "baustelle": "NW-B03" }
+        ]
+      }
+    }
+  }
+}

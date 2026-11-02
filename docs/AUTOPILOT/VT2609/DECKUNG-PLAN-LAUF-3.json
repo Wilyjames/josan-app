@@ -1,0 +1,1836 @@
+{
+ "erzeugtAm": "2026-10-08T19:22:40.228Z",
+ "drehbuchLu": {
+  "tage": 14,
+  "version": 3
+ },
+ "fonctionsSansGeste": [],
+ "fonctionsExclues": [
+  {
+   "id": "BE|master|master-werksreset",
+   "anker": "master-werksreset",
+   "profil": "master",
+   "funktion": "Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine)",
+   "motif": "ausgeschlossen",
+   "decision": "217"
+  },
+  {
+   "id": "BE|master|master-backfill-tables",
+   "anker": "master-backfill-tables",
+   "profil": "master",
+   "funktion": "Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill)",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-backup-restaurer",
+   "anker": "master-backup-restaurer",
+   "profil": "master",
+   "funktion": "Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-backup-rueckgaengig",
+   "anker": "master-backup-rueckgaengig",
+   "profil": "master",
+   "funktion": "Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-einladen",
+   "anker": "master-einladen",
+   "profil": "master",
+   "funktion": "Mein Konto › Team & Rollen › Einladen",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-rollen-editer",
+   "anker": "master-rollen-editer",
+   "profil": "master",
+   "funktion": "Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte)",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-passwort-reset",
+   "anker": "master-passwort-reset",
+   "profil": "master",
+   "funktion": "Mein Konto › Team & Rollen › Passwort zurücksetzen",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-aktivieren-deaktivieren",
+   "anker": "master-aktivieren-deaktivieren",
+   "profil": "master",
+   "funktion": "Mein Konto › Team & Rollen › Aktivieren / Deaktivieren",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-compte-supprimer",
+   "anker": "master-compte-supprimer",
+   "profil": "master",
+   "funktion": "Mein Konto › Team & Rollen › Löschen (supprimer un accès)",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-ma-konto-einladen",
+   "anker": "master-ma-konto-einladen",
+   "profil": "master",
+   "funktion": "Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter)",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-speicher-freigeben",
+   "anker": "master-speicher-freigeben",
+   "profil": "master",
+   "funktion": "Speicher › libérer les fichiers (LN, AU, Lohn)",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  }
+ ],
+ "profilsSansVoie": [],
+ "gestesSansFamille": [],
+ "famillesSansRecette": [],
+ "liens": {
+  "prouve_par_anker": 754,
+  "prouve_par_schirm": 0,
+  "dans_une_recette_d_acte": 0,
+  "faux_couverts_possibles": 0,
+  "sans_anker_au_registre": 0,
+  "total": 754
+ },
+ "fauxCouvertsPossibles": [],
+ "fonctionsCouvertesSansAnkerAuRegistre": [],
+ "elements1300": {
+  "total": 1415,
+  "couvertsParGeste": 1079,
+  "parMotif": {
+   "prozess": 121,
+   "banc": 7,
+   "ausgeschlossen": 16,
+   "teil-von": 192
+  },
+  "detailParMotif": {
+   "prozess": [
+    {
+     "id": "klausel:198",
+     "art": "klausel",
+     "titel": "TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de navigateurs de la vérification (`JOSAN_V10_POOL_MAX`) à 3 pour les deux fenêtres ensemble : il remplace le « un seul » demandé par la fenêtre de campagne, et res"
+    },
+    {
+     "id": "klausel:209",
+     "art": "klausel",
+     "titel": "LA CAMPAGNE SE TERMINE : CE QUI N'A PAS ÉTÉ JOUÉ SE JOUE, CE QUI A ÉCHOUÉ SE CORRIGE. Inventaire tiré des registres BEWEIS eux-mêmes, dernier verdict retenu : 769 gestes distincts, 698 PASS, 71 restants — 6 FAIL, 4 sans "
+    },
+    {
+     "id": "klausel:210",
+     "art": "klausel",
+     "titel": "LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. C'est le « mot » que le n°209 exigeait. Comme son accord porte sur une RECOMMANDATION, celle-ci est écrite ici, sans quoi la clause ne dirait pas ce à quoi il a d"
+    },
+    {
+     "id": "klausel:210bis",
+     "art": "klausel",
+     "titel": "L'ACTE A PRÉCÉDÉ LE MOT, ET CELA SE CONSIGNE. Le semis du staging a été LANCÉ avant que l'accord de Wilfrid (n°210) ne parvienne à la fenêtre qui réalise. Elle l'avait déduit d'une phrase de lui, « crée le contexte pour "
+    },
+    {
+     "id": "klausel:211",
+     "art": "klausel",
+     "titel": "CHAQUE PROCESSUS SA TABLE, ET PLUS AUCUNE COLLISION. Trois phrases qui n'en font qu'une : la troisième donne la RAISON des deux premières, et c'est elle qui doit guider la réalisation. CE QUI PRODUIT LES COLLISIONS AUJOU"
+    },
+    {
+     "id": "klausel:212",
+     "art": "klausel",
+     "titel": "LE CHEMIN : SEMER, MIGRER LE STAGING, ÉPROUVER DES DEUX CÔTÉS, PUIS PORTER EN PRODUCTION. La question « est-ce possible ? » se répond oui, et c'est déjà la manière dont la maison est bâtie : deux mondes séparés qui ne se"
+    },
+    {
+     "id": "klausel:213",
+     "art": "klausel",
+     "titel": "SEMER TOUT CE QUI EST VIDE, PUIS TOUT RENDRE. Deux exigences en une phrase, et la seconde est celle qu'on oublie. L'ÉTAT MESURÉ le 12.09 sur le staging : quatre-vingt-dix clefs `state:` sont attendues par le code, SEIZE "
+    },
+    {
+     "id": "klausel:213bis",
+     "art": "klausel",
+     "titel": "LE SEMIS DOIT SE VOIR DANS L'APP, ET LA MIGRATION SE PROUVE DEPUIS LE NAVIGATEUR. Complète le n°213. ① SEMÉ DANS LE MAGASIN VEUT DIRE SEMÉ DANS L'APP, à une condition : que la forme écrite soit celle que le module attend"
+    },
+    {
+     "id": "klausel:214",
+     "art": "klausel",
+     "titel": "LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA MAIN. La question de Wilfrid corrige une vue trop étroite : j'avais compté les quatre-vingt-dix clefs « state: » et rien d'autre. Mesuré le même jour, le"
+    },
+    {
+     "id": "klausel:215",
+     "art": "klausel",
+     "titel": "CHAQUE PROCESSUS A SA MIGRATION, ET AUCUN COULOIR N'EST OUBLIÉ. Complète le n°217 sur la table par processus. Un COULOIR est un chemin par lequel une donnée métier entre ou sort du magasin : une clef fixe en est un, une "
+    },
+    {
+     "id": "klausel:216",
+     "art": "klausel",
+     "titel": "UNE ATTRIBUTION SE PROUVE PAR UNE SOURCE INDÉPENDANTE, PAS PAR SA PROPRE RELECTURE. Relire sa liste avec la méthode qui l'a produite reproduit ses angles morts ; il faut une source née ailleurs. CE QUI A SERVI DE PREUVE,"
+    },
+    {
+     "id": "klausel:215bis",
+     "art": "klausel",
+     "titel": "LES TROIS FAMILLES QUE TOUS LES INVENTAIRES OUBLIAIENT. Précision du n°215, née de son application le 12.09.2026. LE FAIT. Les quatre-vingt-dix clefs « state: » ont toutes reçu leur table. Mais le recoupement par FAMILLE"
+    },
+    {
+     "id": "klausel:216bis",
+     "art": "klausel",
+     "titel": "LE NOM D'UNE LIGNE EST UNE DONNÉE, ET IL SE LIT SANS DROIT. Défaut n°443, trouvé et corrigé le 12.09.2026, à la suite du n°215 bis. CE QUI ÉTAIT OUVERT. Le cache de géocodage nommait ses lignes d'après l'adresse : quaran"
+    },
+    {
+     "id": "klausel:219",
+     "art": "klausel",
+     "titel": "LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE RECOMMANDATION DEVIENT UNE DÉCISION. Le texte de la clause est le fichier docs/KONZEPT-PROFESSIONALISIERUNG-2026-09-28.md, version finale du 28.09.2026, "
+    },
+    {
+     "id": "klausel:221",
+     "art": "klausel",
+     "titel": "LES DEUX MONDES AU MÊME NIVEAU, TOUJOURS, ET À TOUS LES ÉTAGES. Réaffirmation de l'ordre du 24.09 (« ça ne doit plus diverger »), étendue ici au-dessous de l'application. Ce que la chaîne fait déjà : un seul build, déplo"
+    },
+    {
+     "id": "klausel:225",
+     "art": "klausel",
+     "titel": "LES STAMMDATEN DE PRODUCTION : LE BLOC FAIT FOI, LES DIX DE LA TABLE SONT SORTIS. La clause 224 ③ disait « 64 c'est bon » ; la mesure a montré que les deux listes ne se recouvrent qu'à 54, et que les 32 fiches seulement "
+    },
+    {
+     "id": "klausel:261",
+     "art": "klausel",
+     "titel": "L'ABONNEMENT SUPABASE CONTINUE ; LA SAUVEGARDE COMPLÈTE EST EN PAUSE, PAS ANNULÉE ; LE TRAVAIL EST MIS EN PAUSE ET TOUT EST COMMITÉ. Trois décisions. ① L'annulation Supabase prévue au 01.10 n'a plus lieu : l'abonnement c"
+    },
+    {
+     "id": "klausel:265",
+     "art": "klausel",
+     "titel": "TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION, MAINTENANT. La tête de v2-socle, chaîne verte (bancs, build, Gate Sweep), part dans les deux mondes ; l'attente de la clause 228 (revue des captures pr"
+    },
+    {
+     "id": "klausel:274",
+     "art": "klausel",
+     "titel": "LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. Un concept écrit dans une fenêtre n'est pas réécrit par une autre : la version 1 de chaque document de concept est celle qui s'exécute. Les deux versions 2 sont reti"
+    },
+    {
+     "id": "klausel:275",
+     "art": "klausel",
+     "titel": "TOUT EST COMMITÉ ET POUSSÉ POUR LA REPRISE DEPUIS L'AUTRE COMPTE. La tête v2-socle, les branches des agents en vol et celles des fenêtres voisines sont poussées sur origin ; les missions, les scripts de fusion et la chaî"
+    },
+    {
+     "id": "klausel:276",
+     "art": "klausel",
+     "titel": "TOUS LES CONCEPTS DONNÉS LE 30.09 S'EXÉCUTENT, ET LE DOSSIER DE REPRISE EN PORTE LE PLAN. Chacun des sept concepts (et les deux passés par la fenêtre 1 : Unterkunft et Tankgeld, Qualitätsmanager une fois le profil décidé"
+    },
+    {
+     "id": "klausel:277",
+     "art": "klausel",
+     "titel": "LES CONCEPTS CONTINUENT, LE TAGESBERICHT EST RETIRÉ. Le concept du profil Qualitätsmanager se continue comme les autres (fenêtre 5 : le concept est mené à son terme et sa mission d'exécution est écrite ; la création du p"
+    },
+    {
+     "id": "klausel:278",
+     "art": "klausel",
+     "titel": "UNE SEULE FENÊTRE EXÉCUTE LES PREMIERS MESSAGES, ET C'EST CELLE DE L'INTÉGRATEUR. La fenêtre ouverte le 01.10 à 05h15 dans le dépôt principal sur v2-socle prend le rôle de la fenêtre 1 (« JOSAN prompt updates ») et exécu"
+    },
+    {
+     "id": "klausel:279",
+     "art": "klausel",
+     "titel": "LES FENÊTRES VOISINES SE ROUVRENT. Les quatre fenêtres 2, 3, 4 et 5 reprennent leur rôle, chacune dans sa session, avec son message des PREMIERS-MESSAGES et l'état réel du matin : les WIP des fenêtres 2 et 4 sont déjà vé"
+    },
+    {
+     "id": "klausel:280",
+     "art": "klausel",
+     "titel": "LE TRAVAIL REPREND, LES DEUX REGISTRES SE RÉGÉNÈRENT, LES AGENTS SONT PERMIS. Toute tête qui part se fait précéder de la régénération de src/diagnose/gate-sweep.json et de src/diagnose/seiten-abdeckung.json (plus schirme"
+    },
+    {
+     "id": "klausel:281",
+     "art": "klausel",
+     "titel": "LES AGENTS COUPÉS REPARTENT, ET LE PLAN REPREND LÀ OÙ IL S'EST ARRÊTÉ. Les trois agents que le plafond de dépense a coupés le 01.10 vers 00h05 repartent de leur branche et de leur WIP : L3 (Leistungsnachweis- Postfach, 5"
+    },
+    {
+     "id": "klausel:285",
+     "art": "klausel",
+     "titel": "LES AGENTS REPARTENT SANS ATTENDRE QUE LES PRÉCÉDENTS AIENT RENDU. La vague suivante ne se garde plus pour après la livraison de la vague en cours : dès qu'un créneau de mémoire existe, l'agent suivant part. Ce qui ne ch"
+    },
+    {
+     "id": "klausel:288",
+     "art": "klausel",
+     "titel": "IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y EN A JAMAIS EU. La demande de Wilfrid était, et reste, une seule chose : QUELLES RÉFORMES FAIRE DANS L'APP pour tenir les dix-neuf points. Rien d'autre."
+    },
+    {
+     "id": "klausel:289",
+     "art": "klausel",
+     "titel": "LES TRENTE-SEPT DÉCISIONS SONT PRISES, ÉCRITES, ET CHACUNE DIT SON PRIX DE RETOUR. Elles vivent dans `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`, une par une, avec la raison qui l'a emportée. Les principes qui ont tra"
+    },
+    {
+     "id": "klausel:290",
+     "art": "klausel",
+     "titel": "LE CONCEPT SMART REVIENT À SES SEPT DIMENSIONS, ET C'EST LA VERSION 1 QUI FAIT FOI. La fenêtre 1 avait tranché l'inverse une heure plus tôt, en croyant que la version 1 portait les dix-sept : elle n'en porte que sept. Le"
+    },
+    {
+     "id": "klausel:291",
+     "art": "klausel",
+     "titel": "LA FENÊTRE 1 GÈRE TOUT ET EXÉCUTE TOUT, ET ELLE LANCE LES AGENTS QU'ELLE JUGE NÉCESSAIRES. La délégation est entière sur l'exécution : les lignes d'hôte, les fusions, les vagues d'agents (Sonnet 5.5 ou Opus 5, au jugemen"
+    },
+    {
+     "id": "klausel:292",
+     "art": "klausel",
+     "titel": "LES TROIS POINTS SE CORRIGENT, ET LA FENÊTRE 1 FAIT CE QU'IL FAUT POUR CHACUN. L'ordre couvre nommément les trois actes qui attendaient : ① une écriture sur le PLAN du staging pour que le monde de campagne porte une Schi"
+    },
+    {
+     "id": "klausel:295",
+     "art": "klausel",
+     "titel": "LA CARTE DES RÉFORMES R1 À R17 N'EST PAS URGENTE ET SE LAISSE. Le « oui » donné quelques minutes plus tôt est retiré par le même, et la fenêtre 3 lâche la carte sans qu'un fichier ait été écrit. Elle reste dans la liste "
+    },
+    {
+     "id": "klausel:296",
+     "art": "klausel",
+     "titel": "LES NEUF MISSIONS ÉCRITES ET JAMAIS LANCÉES SE LANCENT, ET LA CARTE R1 À R17 VIENT APRÈS, À LA FIN. S7 (Machbarkeit prüfen), S8 (Faktenraum et assistant), L5 (le mode client dans la Mappe), L3b (le Postfach §7 à §13), L6"
+    },
+    {
+     "id": "klausel:297",
+     "art": "klausel",
+     "titel": "TOUT SE FAIT EN PARALLÈLE, PAR DES AGENTS SONNET 5.5 OU OPUS 5. Les neuf missions de la clause 296 ne s'enchaînent pas, elles se lancent ensemble. Ce que cela rencontre, et que la fenêtre 1 dit au lieu de le taire : la m"
+    },
+    {
+     "id": "klausel:298",
+     "art": "klausel",
+     "titel": "TOUT CE QUI N'A PAS ÉTÉ TOUCHÉ SE FAIT, EN PARALLÈLE, ET LE TRAVAIL SE PARTAGE ENTRE LES FENÊTRES, QUI PEUVENT LANCER DES AGENTS. Les vingt-deux décisions déléguées encore à poser (clause 289) et les deux branches de cor"
+    },
+    {
+     "id": "klausel:299",
+     "art": "klausel",
+     "titel": "UN DEUXIÈME ORDINATEUR PARTAGE LE TRAVAIL, AVEC LE MÊME COMPTE, EN MÊME TEMPS. Ce qui s'y fait : la chaîne complète que la première machine ne peut plus porter, les agents locaux Sonnet 5.5 ou Opus 5 selon sa mémoire, et"
+    },
+    {
+     "id": "klausel:300",
+     "art": "klausel",
+     "titel": "LE PUSH VIT DANS LES DEUX MONDES, ET LES DEUX MONDES SONT STRICTEMENT IDENTIQUES, CODE ET SCHÉMA. Trois choses en découlent. ① La chaîne push et son horloge se posent dans les deux mondes, dans cet ordre et par la main d"
+    },
+    {
+     "id": "klausel:301",
+     "art": "klausel",
+     "titel": "TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON LA PROPOSITION DE LA FENÊTRE 1 ; LE TRAVAIL NE S'ARRÊTE PLUS POUR ATTENDRE WILFRID ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1. Trois "
+    },
+    {
+     "id": "klausel:302",
+     "art": "klausel",
+     "titel": "LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa forme, le compte des agents suit la mémoire libre mesurée avant chaque lancement, et seule la valeur change : rien ne se lance sous 200 Mo, et au-dessu"
+    },
+    {
+     "id": "klausel:303",
+     "art": "klausel",
+     "titel": "LA FENÊTRE 1 COORDONNE TOUTES LES FENÊTRES, ET AUCUNE NE RESTE SANS TRAVAIL. À chaque tour : elle lit qui est occupé et qui est libre (ListAgents), elle s'assure que chaque fenêtre finit la tâche qu'elle tient, et dès qu"
+    },
+    {
+     "id": "klausel:304",
+     "art": "klausel",
+     "titel": "ON DÉPLOIE DÈS QU'ON PEUT, STAGING ET PRODUCTION, SANS ATTENDRE. La clause 265 (tout ce qui est vert se déploie) et la 300 (les deux mondes identiques, par `deploy:beide`) reçoivent leur cadence : chaque tête verte part,"
+    },
+    {
+     "id": "klausel:310",
+     "art": "klausel",
+     "titel": "LA SEITEN-ABDECKUNG REND 100 %, LES ÉCRANS NÉS APRÈS L'ABBILDUNG COMPRIS. Mesuré le 01.10 à 15h10 : 600 fonctions au registre, 427 PASS, 42 FAIL, 131 « nicht gespielt », quote 71,2 %. Les 469 fonctions du document des 19"
+    },
+    {
+     "id": "klausel:311",
+     "art": "klausel",
+     "titel": "TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À L'ORDINATEUR ET AU TÉLÉPHONE. Le jugement est de Wilfrid et il porte sur tout : les écrans programmés depuis lundi sont laids aux deux largeurs. Ce ne son"
+    },
+    {
+     "id": "klausel:315",
+     "art": "klausel",
+     "titel": "LA FENÊTRE 1 FAIT TOUT CE QUI RESTE, COMMENCÉ OU NON, EN LE PARTAGEANT ET EN SURVEILLANT TOUTES LES FENÊTRES. Le point de 17h15 a listé ce qui reste ; aucun de ces points n'attend plus un ordre : la fenêtre 1 les réparti"
+    },
+    {
+     "id": "klausel:316",
+     "art": "klausel",
+     "titel": "LA LISTE DU RESTE EST L'ORDRE DE TRAVAIL, ENTIÈRE, PARTAGÉE À TOUT LE MONDE, APRÈS LA BASCULE COMME AVANT. Rien de cette liste n'est facultatif, pas même ce que la fenêtre 1 avait rangé sous « non commencé » : le mode ho"
+    },
+    {
+     "id": "klausel:317",
+     "art": "klausel",
+     "titel": "LA FENÊTRE 1 TRANCHE TOUTES LES QUESTIONS DE TOUTES LES FENÊTRES. La clause 301 le disait pour les questions ouvertes ; celle-ci retire la réserve que la fenêtre 1 gardait pour le droit et la conception : elle tranche au"
+    },
+    {
+     "id": "klausel:318",
+     "art": "klausel",
+     "titel": "LES DEUX CHOSES QUE LA FENÊTRE 1 AVAIT DÉCIDÉ DE LAISSER SE CORRIGENT. Ce dont il s'agit : ① une capture d'écran du redesign (tableau « Team des Tages », commit du Nachweis-Panel de 15h) montrait deux noms de salariés ré"
+    },
+    {
+     "id": "klausel:325",
+     "art": "klausel",
+     "titel": "LE CONCEPT VERSION 4 DU JOSAN-ASSISTENT S'IMPLÉMENTE."
+    },
+    {
+     "id": "klausel:326",
+     "art": "klausel",
+     "titel": "LA FENÊTRE 1 SÈME ELLE-MÊME LES RECETTES SUR LE STAGING."
+    },
+    {
+     "id": "klausel:328",
+     "art": "klausel",
+     "titel": "LA MISE À JOUR DU PLANUNGSASSISTENT, DEMANDÉE À UNE FENÊTRE, N'EST PAS FAITE."
+    },
+    {
+     "id": "klausel:329",
+     "art": "klausel",
+     "titel": "OUVRIR LE SITE ET TOUT VOIR À L'ÉCRAN."
+    },
+    {
+     "id": "klausel:330",
+     "art": "klausel",
+     "titel": "TOUT CORRIGER, SANS OUBLIER LA SEITENABDECKUNG NI CE QUI RESTE À IMPLÉMENTER."
+    },
+    {
+     "id": "klausel:331",
+     "art": "klausel",
+     "titel": "CE QUI N'A PAS ÉTÉ FAIT SE FAIT."
+    },
+    {
+     "id": "klausel:335",
+     "art": "klausel",
+     "titel": "LE SERVEUR SMTP DE LA PRODUCTION SE CORRIGE, POUR QUE LES COURRIELS PARTENT."
+    },
+    {
+     "id": "klausel:340",
+     "art": "klausel",
+     "titel": "EN ATTENDANT LA BASCULE, QUATRE CHANTIERS S'OUVRENT."
+    },
+    {
+     "id": "klausel:342",
+     "art": "klausel",
+     "titel": "LES DEUX DÉCISIONS OUVERTES SE TRANCHENT SELON LA PROPOSITION DE LA FENÊTRE 1."
+    },
+    {
+     "id": "klausel:349",
+     "art": "klausel",
+     "titel": "LA VERSION DE BUREAU AUSSI."
+    },
+    {
+     "id": "klausel:352",
+     "art": "klausel",
+     "titel": "TOUT CE QUI EST À DÉPLOYER PART EN PRODUCTION, SI TOUT EST VERT."
+    },
+    {
+     "id": "klausel:353",
+     "art": "klausel",
+     "titel": "LE MODULE JOSAN-ASSISTENT SE REFAIT : HARMONIEUX, RAFFINÉ, LES TAILLES CORRIGÉES, AU NAVIGATEUR. Donné le 02.10.2026 vers 03h10 directement à la fenêtre 4, qui me l'a rapporté mot pour mot ; elle le porte, et il passe de"
+    },
+    {
+     "id": "klausel:354",
+     "art": "klausel",
+     "titel": "TOUT SE CORRIGE, ET CE QUI EST VERT BASCULE. Donné le 02.10.2026 vers 03h35 à la fenêtre 4, qui me l'a rapporté mot pour mot, après ses mesures du Josan-Assistent et de l'Unterkunft au téléphone. La bascule reste à la fe"
+    },
+    {
+     "id": "klausel:355",
+     "art": "klausel",
+     "titel": "LA CHAÎNE 13 BASCULE EN PRODUCTION MAINTENANT ; ON CORRIGE PLUS TARD."
+    },
+    {
+     "id": "klausel:356",
+     "art": "klausel",
+     "titel": "JOSAN-COCKPIT.DE NE FONCTIONNE PLUS : À CORRIGER TOUT DE SUITE. Reçu le 02.10.2026 vers 05h00, après la bascule de 04h46 faite sans verdict de suite (clause 355)."
+    },
+    {
+     "id": "klausel:358",
+     "art": "klausel",
+     "titel": "L'ÉTAT SE CONSIGNE DANS LE FICHIER DE REPRISE."
+    },
+    {
+     "id": "klausel:359",
+     "art": "klausel",
+     "titel": "TOUT SE CORRIGE, PUIS ON DÉPLOIE."
+    },
+    {
+     "id": "klausel:362",
+     "art": "klausel",
+     "titel": "LA FEUILLE EST BELLE ; ON CONTINUE, ON COMMITE, ON DÉPLOIE SUR LES DEUX MONDES, ON TESTERA APRÈS."
+    },
+    {
+     "id": "klausel:365",
+     "art": "klausel",
+     "titel": "LA CLÉ PUSH DE PRODUCTION D'ABORD, PUIS SELON LA PROPOSITION."
+    },
+    {
+     "id": "klausel:366",
+     "art": "klausel",
+     "titel": "LES ROUGES DE LA SUITE SE CORRIGENT EN PARALLÈLE."
+    },
+    {
+     "id": "klausel:367",
+     "art": "klausel",
+     "titel": "LE PROBLÈME SUPABASE (pg_net) PART À L'AUTRE FENÊTRE."
+    },
+    {
+     "id": "klausel:368",
+     "art": "klausel",
+     "titel": "LE CONCEPT SMART, SEPT DIMENSIONS, ENTIÈREMENT PROGRAMMÉ, AVEC LES ÉCRANS QUI LE PORTENT, TOUS LES BANCS JOUÉS, PUIS DÉPLOYÉ SUR LES DEUX MONDES."
+    },
+    {
+     "id": "klausel:369",
+     "art": "klausel",
+     "titel": "UNE CORRECTION VÉRIFIÉE PART EN PRODUCTION SANS ATTENDRE QU'ON LE DEMANDE."
+    },
+    {
+     "id": "klausel:370",
+     "art": "klausel",
+     "titel": "LES DEUX FENÊTRES SE SYNCHRONISENT : TOUTES LES CORRECTIONS PARTENT DANS LA MÊME CHAÎNE."
+    },
+    {
+     "id": "klausel:372",
+     "art": "klausel",
+     "titel": "LES TROIS POINTS SE CORRIGENT : LE SECRET DU STAGING, LE POINT « TUTORIAL » DU MENU, LE REGISTRE."
+    },
+    {
+     "id": "klausel:386",
+     "art": "klausel",
+     "titel": "QUAND TOUT EST FINI : COMMIT, PUIS DÉPLOIEMENT SUR LES DEUX MONDES, EN COLLABORATION AVEC LES AUTRES FENÊTRES."
+    },
+    {
+     "id": "klausel:387",
+     "art": "klausel",
+     "titel": "CETTE FENÊTRE COORDONNE AUSSI LE TRAVAIL DE TOUTES LES AUTRES : TOUT SE FAIT JUSQU'À LA FIN, RIEN N'ÉCRASE LE TRAVAIL D'UNE AUTRE, ET UNE FENÊTRE ACTIVE SANS TRAVAIL REÇOIT UNE PART DE CE QUI RESTE."
+    },
+    {
+     "id": "klausel:388",
+     "art": "klausel",
+     "titel": "WILFRID DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI."
+    },
+    {
+     "id": "klausel:392",
+     "art": "klausel",
+     "titel": "LES MIGRATIONS SE FONT PAR CETTE FENÊTRE (LE MAGASIN DU WÖRTERBUCH ET SA PORTE SQL, STAGING PUIS PRODUCTION) ; LES CINQ BRANCHES HOTFIX DÉPASSÉES SE JUGENT ET SE SUPPRIMENT PAR CETTE FENÊTRE ; LA BASCULE SUIT LA PROPOSIT"
+    },
+    {
+     "id": "klausel:394",
+     "art": "klausel",
+     "titel": "AUCUNE COMMANDE N'EST LAISSÉE À WILFRID : CETTE FENÊTRE CORRIGE TOUT ELLE-MÊME ET DÉPLOIE. WILFRID EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT L'ÊTRE."
+    },
+    {
+     "id": "klausel:398",
+     "art": "klausel",
+     "titel": "TOUS LES ROUGES SE CORRIGENT EN AMONT DE LA CHAÎNE, PAS APRÈS. Un rouge que la suite nomme se corrige AVANT que la chaîne parte, quelle que soit la fenêtre qui l'a causé, et la correction entre dans la tête déployée : on"
+    },
+    {
+     "id": "klausel:409",
+     "art": "klausel",
+     "titel": "LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE."
+    },
+    {
+     "id": "klausel:415",
+     "art": "klausel",
+     "titel": "LA MAQUETTE DU WOCHENPLAN SE CONSTRUIT. Lu comme un feu vert pour construire la maquette dans l'application (clauses 399 à 402, 404, 406, 411, 412), et non comme un verdict de détail : les clichés de la grille construite"
+    },
+    {
+     "id": "klausel:428",
+     "art": "klausel",
+     "titel": "LE STAGING ET LA PRODUCTION PORTENT LA MÊME VERSION."
+    },
+    {
+     "id": "klausel:429",
+     "art": "klausel",
+     "titel": "LE STAGING ET LA PRODUCTION SONT IDENTIQUES À 100 %."
+    },
+    {
+     "id": "klausel:431",
+     "art": "klausel",
+     "titel": "CE QUI A ÉTÉ DEMANDÉ N'EST PAS FAIT : LA FENÊTRE S'ARRÊTE ET DEMANDE LEQUEL DES ORDRES EST EN CAUSE AVANT DE CONTINUER."
+    },
+    {
+     "id": "klausel:432",
+     "art": "klausel",
+     "titel": "LE NOM EN KW 42 S'ÉCRIT MAINTENANT EN PRODUCTION : « Demeuni Prado Dimitri » devient « Dimitri Deumeni » (fiche 0pufre4) dans la seule cellule qui le porte, Kasten 0, mercredi, Kirch Göns, 250 BAE, semaine 12.10-18.10.26"
+    },
+    {
+     "id": "klausel:438",
+     "art": "klausel",
+     "titel": "TOUT CE QUI RESTE SE FAIT EN UNE FOIS, PAR DES AGENTS LANCÉS EN PARALLÈLE, SONNET 5.5 OU OPUS 5 SELON LE BESOIN, AUTANT QU'IL EN FAUT, ET AUSSI DANS L'AUTRE FENÊTRE."
+    },
+    {
+     "id": "klausel:439",
+     "art": "klausel",
+     "titel": "CE QUE LA COORDINATION FAIT MAINTENANT ET TOUT CE QUI RESTE EST CONFIÉ AUX AGENTS."
+    },
+    {
+     "id": "klausel:455",
+     "art": "klausel",
+     "titel": "TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP SE LISENT POUR TROUVER TOUT ÉCRAN NON PROGRAMMÉ, ON TESTE EN TEMPS RÉEL, ET DES AGENTS SONT LANCÉS POUR CELA."
+    },
+    {
+     "id": "klausel:455bis",
+     "art": "klausel",
+     "titel": "LES CONCEPTS AUSSI : CHAQUE CONCEPT DE docs/ (KONZEPT-*.md, les concepts de navigation, SMART et Assistant V5, Wochenplan en lignes, Datencenter, Kraftstoff, professionnalisation, optimisation) SE RELIT POUR Y TROUVER TO"
+    },
+    {
+     "id": "klausel:456",
+     "art": "klausel",
+     "titel": "AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE SELON SES RECOMMANDATIONS."
+    },
+    {
+     "id": "klausel:461",
+     "art": "klausel",
+     "titel": "LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS."
+    },
+    {
+     "id": "klausel:470",
+     "art": "klausel",
+     "titel": "LA CHAÎNE 7 PART DÈS QUE LA CHAÎNE 6 EST FINIE."
+    },
+    {
+     "id": "klausel:471",
+     "art": "klausel",
+     "titel": "LES ROUGES DE LA CHAÎNE 6 SE CORRIGENT ET LA CHAÎNE DÉPLOIE."
+    },
+    {
+     "id": "klausel:472",
+     "art": "klausel",
+     "titel": "LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE L'ATTEND PAS ; SON TRAVAIL PART DANS LA DERNIÈRE CHAÎNE, QUAND TOUT EST FINI."
+    },
+    {
+     "id": "klausel:473",
+     "art": "klausel",
+     "titel": "LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS MANQUANTS SE CRÉENT."
+    },
+    {
+     "id": "klausel:478",
+     "art": "klausel",
+     "titel": "LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR SA PROPRE CHAÎNE, QUAND ELLE EST À 100 % (473)."
+    },
+    {
+     "id": "klausel:479",
+     "art": "klausel",
+     "titel": "LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP D'AUJOURD'HUI."
+    },
+    {
+     "id": "klausel:480",
+     "art": "klausel",
+     "titel": "AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI SONT LÀ ET NE RESÈME QUE LES MISES À JOUR."
+    },
+    {
+     "id": "klausel:481",
+     "art": "klausel",
+     "titel": "LE TEST SE PRÉPARE ET SE JOUE PAR DES AGENTS SONNET 5 ET OPUS 5, AUTANT QU'IL EN FAUT."
+    },
+    {
+     "id": "klausel:482",
+     "art": "klausel",
+     "titel": "LES DÉCISIONS DU TEST SE PRENNENT SELON MA PROPOSITION."
+    },
+    {
+     "id": "klausel:483",
+     "art": "klausel",
+     "titel": "CHAQUE CHAÎNE DÉPLOIE AUSSI EN PRODUCTION, ET LA COORDINATION CONTINUE SANS S'ARRÊTER."
+    },
+    {
+     "id": "klausel:485",
+     "art": "klausel",
+     "titel": "L'ORDRE DES CHAÎNES : LA CHAÎNE 7 (EN COURS) PORTE LE SOCLE DE LA NUIT SANS LA SEITENABDECKUNG ; LA CHAÎNE 8 PORTE LES DONNÉES DE DÉMO (484) ; LA CHAÎNE 9 PORTE LA SEITENABDECKUNG À 100 % (473, 478)."
+    },
+    {
+     "id": "klausel:486",
+     "art": "klausel",
+     "titel": "LE FILM VIDÉO DU MITARBEITER NE FAIT PAS PARTIE DE LA CHAÎNE 7 NI DE LA CHAÎNE 7 BIS : IL VIENT EN AVANT-DERNIÈRE POSITION, JUSTE AVANT LA SEITENABDECKUNG."
+    },
+    {
+     "id": "klausel:487",
+     "art": "klausel",
+     "titel": "DÈS QUE LA CHAÎNE EST VERTE, ELLE PART EN PRODUCTION."
+    },
+    {
+     "id": "klausel:488",
+     "art": "klausel",
+     "titel": "LA CHAÎNE 7 BIS SE DÉPLOIE VITE."
+    },
+    {
+     "id": "klausel:491",
+     "art": "klausel",
+     "titel": "LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES PROFILS, ET LES VIDÉOS SONT REMISES À WILFRID ICI, EN TÉLÉCHARGEMENT."
+    },
+    {
+     "id": "klausel:492",
+     "art": "klausel",
+     "titel": "LE FILM DU MITARBEITER EST À REFAIRE : LES CAPTURES D'ÉCRAN SONT LAIDES ET NON PROFESSIONNELLES, ELLES SE REPRENNENT ; L'APPLICATION EST MODERNE ET BELLE, LES CAPTURES DOIVENT L'ÊTRE AUSSI, MODERNES ET PREMIUM ; LE FILM "
+    },
+    {
+     "id": "klausel:493",
+     "art": "klausel",
+     "titel": "TOUS LES FILMS VIDÉO SE FONT AVEC FABLE 5.1 ; LES CAPTURES SONT PREMIUM ET RAFFINÉES ; LE TÉLÉPHONE MONTRÉ EST MODERNE ; LA DISPOSITION DE L'APP À L'ÉCRAN EST RAFFINÉE ET MODERNE, PREMIUM, CHIC."
+    },
+    {
+     "id": "klausel:496",
+     "art": "klausel",
+     "titel": "LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE JUSQU'À LA FIN : TOUTES LES FONCTIONS DU MITARBEITER Y COMPRIS L'ONGLET LEISTUNGSNACHWEIS ET LA CHECKLISTE, AUTANT DE VIDÉOS QU'IL FAUT, MÊME QUINZE, CHACUN"
+    },
+    {
+     "id": "klausel:497",
+     "art": "klausel",
+     "titel": "LA SEITENABDECKUNG VA À 100 % DE CE QUI PEUT SE JOUER, SELON LA RECOMMANDATION DE LA COORDINATION ; CE QUI NE PEUT PAS SE FAIRE EST LAISSÉ, NOMMÉ."
+    },
+    {
+     "id": "klausel:499",
+     "art": "klausel",
+     "titel": "LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP."
+    },
+    {
+     "id": "klausel:500",
+     "art": "klausel",
+     "titel": "LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGING ; DONC ON NE LA FORCE PAS."
+    },
+    {
+     "id": "klausel:501",
+     "art": "klausel",
+     "titel": "LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM."
+    },
+    {
+     "id": "klausel:503",
+     "art": "klausel",
+     "titel": "LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES, ULTRA PREMIUM, AU MAXIMUM DE CAPTURES PAR VIDÉO ET PAR THÈME ; LE RÉSULTAT DOIT ÊTRE HYPER PREMIUM."
+    },
+    {
+     "id": "klausel:504",
+     "art": "klausel",
+     "titel": "LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE POSSIBLE ; EN URGENCE LES DEUX VIDÉOS (ALLEMAND, TURC) DU PREMIER THÈME ; PUIS LE DEUXIÈME THÈME ; PUIS TOUT"
+    },
+    {
+     "id": "klausel:505",
+     "art": "klausel",
+     "titel": "LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME (FABLE 5.1)."
+    },
+    {
+     "id": "klausel:506",
+     "art": "klausel",
+     "titel": "LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRID ; 505 EST LEVÉE."
+    },
+    {
+     "id": "klausel:508",
+     "art": "klausel",
+     "titel": "À PARTIR DE MAINTENANT, LE FILM NE SE FAIT QU EN ALLEMAND."
+    },
+    {
+     "id": "klausel:509",
+     "art": "klausel",
+     "titel": "LE FILM CONTINUE AVEC UN AGENT OPUS 5, DANS LE MÊME SENS."
+    },
+    {
+     "id": "klausel:515",
+     "art": "klausel",
+     "titel": "SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN PRODUCTION : TOUTES LES BAUSTELLEN ET TOUT CE QUI S'Y RÉFÈRE."
+    },
+    {
+     "id": "klausel:517",
+     "art": "klausel",
+     "titel": "LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN."
+    }
+   ],
+   "banc": [
+    {
+     "id": "komponente:src/modules/gemeinsam/JosanWahl.jsx",
+     "art": "komponente",
+     "titel": "JosanWahl",
+     "banc": "src/__tests__/gate-sweep.test.js (les portes partagées du socle)"
+    },
+    {
+     "id": "komponente:src/modules/schale/components/Mobbar.jsx",
+     "art": "komponente",
+     "titel": "Mobbar",
+     "banc": "src/__tests__/gate-sweep.test.js (la coque : menu, droits, session)"
+    },
+    {
+     "id": "komponente:src/modules/schale/components/SchirmKopf.jsx",
+     "art": "komponente",
+     "titel": "SchirmKopf",
+     "banc": "src/__tests__/gate-sweep.test.js (la coque : menu, droits, session)"
+    },
+    {
+     "id": "komponente:src/modules/schale/components/SeitenGruppe.jsx",
+     "art": "komponente",
+     "titel": "SeitenGruppe",
+     "banc": "src/__tests__/gate-sweep.test.js (la coque : menu, droits, session)"
+    },
+    {
+     "id": "klausel:204",
+     "art": "klausel",
+     "titel": "LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été vus par aucun banc : ce sont des erreurs de console relevées à l'écran, en production, par la recette rz-fixed-im-rahmen. ① LA POLICE INTER N'AVAIT JAM",
+     "banc": "src/__tests__/design.schrift-einheitlich.test.js"
+    },
+    {
+     "id": "klausel:308",
+     "art": "klausel",
+     "titel": "CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA TROUVERA PARTOUT. La capture montre une phrase du Baustellen-Postfach écrasée en une colonne d'un caractère, coupée au milieu des mots, pendant que les d",
+     "banc": "src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js et src/__tests__/flex-zeilen.sweep.test.js (le balayage du conteneur)"
+    },
+    {
+     "id": "klausel:512",
+     "art": "klausel",
+     "titel": "LES LISTES DE L'APP RENDENT LEURS LIGNES ÉCRASÉES EN UNE COLONNE ILLISIBLE ; IL Y A BEAUCOUP D'ERREURS DE CE GENRE DANS L'APPLICATION, À CORRIGER.",
+     "banc": "src/__tests__/flex-zeilen.sweep.test.js (le balayage du conteneur) et src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js"
+    }
+   ],
+   "ausgeschlossen": [
+    {
+     "id": "funktion:BE|master|master-werksreset",
+     "art": "funktion",
+     "titel": "Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine)",
+     "decision": "217"
+    },
+    {
+     "id": "funktion:BE|master|master-backfill-tables",
+     "art": "funktion",
+     "titel": "Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill)",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-backup-restaurer",
+     "art": "funktion",
+     "titel": "Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-backup-rueckgaengig",
+     "art": "funktion",
+     "titel": "Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-einladen",
+     "art": "funktion",
+     "titel": "Mein Konto › Team & Rollen › Einladen",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-rollen-editer",
+     "art": "funktion",
+     "titel": "Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte)",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-passwort-reset",
+     "art": "funktion",
+     "titel": "Mein Konto › Team & Rollen › Passwort zurücksetzen",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-aktivieren-deaktivieren",
+     "art": "funktion",
+     "titel": "Mein Konto › Team & Rollen › Aktivieren / Deaktivieren",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-compte-supprimer",
+     "art": "funktion",
+     "titel": "Mein Konto › Team & Rollen › Löschen (supprimer un accès)",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-ma-konto-einladen",
+     "art": "funktion",
+     "titel": "Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter)",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-speicher-freigeben",
+     "art": "funktion",
+     "titel": "Speicher › libérer les fichiers (LN, AU, Lohn)",
+     "decision": "497"
+    },
+    {
+     "id": "klausel:196",
+     "art": "klausel",
+     "titel": "LE VERLAUF EST REMIS À ZÉRO. Wilfrid, le 12.09.2026 : « VERLAUF — WER HAT WAS GETAN - zurucksetzen ce verlauf ». L'écran Verlauf lit deux clés, `state:eventlog` (fenêtre vive) et `state:eventlog_archiv` (archives) ; la r",
+     "decision": "concept §11 point 5"
+    },
+    {
+     "id": "klausel:217",
+     "art": "klausel",
+     "titel": "LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX DÉCISIONS DE WILFRID DU 12.09.2026. AVERTISSEMENT SUR LA FORME. Ces deux décisions ne sont pas une dictée. La question a été posée par écrit, avec deux ré",
+     "decision": "217"
+    },
+    {
+     "id": "klausel:445",
+     "art": "klausel",
+     "titel": "L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE WILFRID : ELLE PORTE LA VIE DIVINE ; CEUX QUI SONT EN CONTACT AVEC ELLE DOIVENT GUÉRIR ET ÊTRE TOUCHÉS PAR LA LUMIÈRE DU CHRIST ; LE SAINT-ESPRIT DE JÉSUS-",
+     "decision": "446 ②"
+    },
+    {
+     "id": "klausel:446",
+     "art": "klausel",
+     "titel": "LA CONSÉCRATION (445) VIT DANS LES QUATRE FORMES, MAIS RIEN N'EST VISIBLE À L'ÉCRAN : C'EST L'APPLICATION DE L'ENTREPRISE ; LA VOIX DE L'APP ET SA DROITURE SONT CE QUI RESSORT.",
+     "decision": "446 ②"
+    },
+    {
+     "id": "klausel:468",
+     "art": "klausel",
+     "titel": "LE LOT A DE LA COUVERTURE EST ANNULÉ : LA DÉCLARATION DB DU 13.10 (ZUSTÄNDIGKEITSMATRIX, MATRICE DES EXIGENCES) ET LA PORTE ArbZG À L'ÉCRITURE DU PLAN NE SE PROGRAMMENT PAS.",
+     "decision": "468"
+    }
+   ],
+   "teil-von": [
+    {
+     "id": "komponente:src/modules/abschluss/components/MonatsAbschluss.jsx",
+     "art": "komponente",
+     "titel": "MonatsAbschluss"
+    },
+    {
+     "id": "komponente:src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+     "art": "komponente",
+     "titel": "AbwesenheitenView"
+    },
+    {
+     "id": "komponente:src/modules/abwesenheit/components/AbwesenheitWaechter.jsx",
+     "art": "komponente",
+     "titel": "AbwesenheitWaechter"
+    },
+    {
+     "id": "komponente:src/modules/anschlaege/components/AushangWarnung.jsx",
+     "art": "komponente",
+     "titel": "AushangWarnung"
+    },
+    {
+     "id": "komponente:src/modules/anschlaege/components/MaAnschlaege.jsx",
+     "art": "komponente",
+     "titel": "MaAnschlaege"
+    },
+    {
+     "id": "komponente:src/modules/anschlaege/components/MappeAushaenge.jsx",
+     "art": "komponente",
+     "titel": "MappeAushaenge"
+    },
+    {
+     "id": "komponente:src/modules/anschlaege/components/SchwarzesBrett.jsx",
+     "art": "komponente",
+     "titel": "SchwarzesBrett"
+    },
+    {
+     "id": "komponente:src/modules/antraege/components/MaSonstigeAntraege.jsx",
+     "art": "komponente",
+     "titel": "MaSonstigeAntraege"
+    },
+    {
+     "id": "komponente:src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+     "art": "komponente",
+     "titel": "SonstigeAntraegeBereich"
+    },
+    {
+     "id": "komponente:src/modules/assistent/components/AssistentFrage.jsx",
+     "art": "komponente",
+     "titel": "AssistentFrage"
+    },
+    {
+     "id": "komponente:src/modules/assistent/components/AuftraegeListe.jsx",
+     "art": "komponente",
+     "titel": "AuftraegeListe"
+    },
+    {
+     "id": "komponente:src/modules/assistent/components/AuftragKarte.jsx",
+     "art": "komponente",
+     "titel": "AuftragKarte"
+    },
+    {
+     "id": "komponente:src/modules/assistent/components/HeuteReiter.jsx",
+     "art": "komponente",
+     "titel": "HeuteReiter"
+    },
+    {
+     "id": "komponente:src/modules/assistent/components/RueckmeldungLeiste.jsx",
+     "art": "komponente",
+     "titel": "RueckmeldungLeiste"
+    },
+    {
+     "id": "komponente:src/modules/audit/components/AuditMappe.jsx",
+     "art": "komponente",
+     "titel": "AuditMappe"
+    },
+    {
+     "id": "komponente:src/modules/audit/components/MaAbweichungMelden.jsx",
+     "art": "komponente",
+     "titel": "MaAbweichungMelden"
+    },
+    {
+     "id": "komponente:src/modules/audit/components/MaNkErklaerungen.jsx",
+     "art": "komponente",
+     "titel": "MaNkErklaerungen"
+    },
+    {
+     "id": "komponente:src/modules/audit/components/NkRegister.jsx",
+     "art": "komponente",
+     "titel": "NkRegister"
+    },
+    {
+     "id": "komponente:src/modules/audit/components/QmUebersicht.jsx",
+     "art": "komponente",
+     "titel": "QmUebersicht"
+    },
+    {
+     "id": "komponente:src/modules/bestaetigung/components/GanzeWocheLeiste.jsx",
+     "art": "komponente",
+     "titel": "GanzeWocheLeiste"
+    },
+    {
+     "id": "komponente:src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
+     "art": "komponente",
+     "titel": "SchichtBestaetigung"
+    },
+    {
+     "id": "komponente:src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+     "art": "komponente",
+     "titel": "UnbestaetigtBoard"
+    },
+    {
+     "id": "komponente:src/modules/chat/components/DispoChatFaeden.jsx",
+     "art": "komponente",
+     "titel": "DispoChatFaeden"
+    },
+    {
+     "id": "komponente:src/modules/chat/components/DispoPosteingang.jsx",
+     "art": "komponente",
+     "titel": "DispoPosteingang"
+    },
+    {
+     "id": "komponente:src/modules/chat/components/MaChatSchichten.jsx",
+     "art": "komponente",
+     "titel": "MaChatSchichten"
+    },
+    {
+     "id": "komponente:src/modules/dateien/components/BaustellenPostfach.jsx",
+     "art": "komponente",
+     "titel": "BaustellenPostfach"
+    },
+    {
+     "id": "komponente:src/modules/dateien/components/DokumentAnsicht.jsx",
+     "art": "komponente",
+     "titel": "DokumentAnsicht"
+    },
+    {
+     "id": "komponente:src/modules/datencenter/components/DatencenterDossiers.jsx",
+     "art": "komponente",
+     "titel": "DatencenterDossiers"
+    },
+    {
+     "id": "komponente:src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
+     "art": "komponente",
+     "titel": "DatencenterNachweisPaket"
+    },
+    {
+     "id": "komponente:src/modules/datencenter/components/DatencenterSituationen.jsx",
+     "art": "komponente",
+     "titel": "DatencenterSituationen"
+    },
+    {
+     "id": "komponente:src/modules/datencenter/components/DatencenterView.jsx",
+     "art": "komponente",
+     "titel": "DatencenterView"
+    },
+    {
+     "id": "komponente:src/modules/datencenter/components/DokumentFiche.jsx",
+     "art": "komponente",
+     "titel": "DokumentFiche"
+    },
+    {
+     "id": "komponente:src/modules/datencenter/components/DokumentPruefDialog.jsx",
+     "art": "komponente",
+     "titel": "DokumentPruefDialog"
+    },
+    {
+     "id": "komponente:src/modules/datencenter/components/DokumentPruefung.jsx",
+     "art": "komponente",
+     "titel": "DokumentPruefung"
+    },
+    {
+     "id": "komponente:src/modules/datencenter/components/DokumentWaehler.jsx",
+     "art": "komponente",
+     "titel": "DokumentWaehler"
+    },
+    {
+     "id": "komponente:src/modules/diagnose/components/DiagnoseView.jsx",
+     "art": "komponente",
+     "titel": "DiagnoseView"
+    },
+    {
+     "id": "komponente:src/modules/diagnose/components/GateSweepTafel.jsx",
+     "art": "komponente",
+     "titel": "GateSweepTafel"
+    },
+    {
+     "id": "komponente:src/modules/diagnose/components/SystemLupe.jsx",
+     "art": "komponente",
+     "titel": "SystemLupe"
+    },
+    {
+     "id": "komponente:src/modules/dokumentation/components/DokumentationBereich.jsx",
+     "art": "komponente",
+     "titel": "DokumentationBereich"
+    },
+    {
+     "id": "komponente:src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "art": "komponente",
+     "titel": "DurchfuehrungBoard"
+    },
+    {
+     "id": "komponente:src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "art": "komponente",
+     "titel": "PraesenzKontrolle"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/AdressenErfassen.jsx",
+     "art": "komponente",
+     "titel": "AdressenErfassen"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
+     "art": "komponente",
+     "titel": "AssistentPanel"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/BaremEditor.jsx",
+     "art": "komponente",
+     "titel": "BaremEditor"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx",
+     "art": "komponente",
+     "titel": "BaustelleEigentum"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+     "art": "komponente",
+     "titel": "DispoFalten"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx",
+     "art": "komponente",
+     "titel": "DistanzKorrektur"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/GeoLauf.jsx",
+     "art": "komponente",
+     "titel": "GeoLauf"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/ImportVorschau.jsx",
+     "art": "komponente",
+     "titel": "ImportVorschau"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/KastenAuftrag.jsx",
+     "art": "komponente",
+     "titel": "KastenAuftrag"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+     "art": "komponente",
+     "titel": "NachweisPanel"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/NamensWahl.jsx",
+     "art": "komponente",
+     "titel": "NamensWahl"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/PlanKonflikte.jsx",
+     "art": "komponente",
+     "titel": "PlanKonflikte"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/PlanPraesenz.jsx",
+     "art": "komponente",
+     "titel": "PlanPraesenz"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/PlanungsPanel.jsx",
+     "art": "komponente",
+     "titel": "PlanungsPanel"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/PlanungsVergleich.jsx",
+     "art": "komponente",
+     "titel": "PlanungsVergleich"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/SaatPanel.jsx",
+     "art": "komponente",
+     "titel": "SaatPanel"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+     "art": "komponente",
+     "titel": "SchichtDetail"
+    },
+    {
+     "id": "komponente:src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+     "art": "komponente",
+     "titel": "ErfahrungAbschnitt"
+    },
+    {
+     "id": "komponente:src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+     "art": "komponente",
+     "titel": "FahrgemeinschaftBereich"
+    },
+    {
+     "id": "komponente:src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
+     "art": "komponente",
+     "titel": "FgNichtOptimiert"
+    },
+    {
+     "id": "komponente:src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
+     "art": "komponente",
+     "titel": "FgProbleme"
+    },
+    {
+     "id": "komponente:src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx",
+     "art": "komponente",
+     "titel": "FgSchichtIndikator"
+    },
+    {
+     "id": "komponente:src/modules/fahrgemeinschaft/components/FgStatistik.jsx",
+     "art": "komponente",
+     "titel": "FgStatistik"
+    },
+    {
+     "id": "komponente:src/modules/fahrgemeinschaft/components/FgSzenarien.jsx",
+     "art": "komponente",
+     "titel": "FgSzenarien"
+    },
+    {
+     "id": "komponente:src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+     "art": "komponente",
+     "titel": "FgVorschlaege"
+    },
+    {
+     "id": "komponente:src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+     "art": "komponente",
+     "titel": "FahrzeugProtokollSheet"
+    },
+    {
+     "id": "komponente:src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "art": "komponente",
+     "titel": "FuhrparkBereich"
+    },
+    {
+     "id": "komponente:src/modules/fuhrpark/components/FuhrparkWaechter.jsx",
+     "art": "komponente",
+     "titel": "FuhrparkWaechter"
+    },
+    {
+     "id": "komponente:src/modules/ketten/components/AufgabenKetteBlock.jsx",
+     "art": "komponente",
+     "titel": "AufgabenKetteBlock"
+    },
+    {
+     "id": "komponente:src/modules/ketten/components/ErsatzKetteHost.jsx",
+     "art": "komponente",
+     "titel": "ErsatzKetteHost"
+    },
+    {
+     "id": "komponente:src/modules/ketten/components/ErsatzVorbereiten.jsx",
+     "art": "komponente",
+     "titel": "ErsatzVorbereiten"
+    },
+    {
+     "id": "komponente:src/modules/koordination/components/BerichtChips.jsx",
+     "art": "komponente",
+     "titel": "BerichtChips"
+    },
+    {
+     "id": "komponente:src/modules/koordination/components/BerichtEingang.jsx",
+     "art": "komponente",
+     "titel": "BerichtEingang"
+    },
+    {
+     "id": "komponente:src/modules/koordination/components/BerichtLeser.jsx",
+     "art": "komponente",
+     "titel": "BerichtLeser"
+    },
+    {
+     "id": "komponente:src/modules/koordination/components/Entscheidungsfeld.jsx",
+     "art": "komponente",
+     "titel": "Entscheidungsfeld"
+    },
+    {
+     "id": "komponente:src/modules/koordination/components/EntscheidungsSicht.jsx",
+     "art": "komponente",
+     "titel": "EntscheidungsSicht"
+    },
+    {
+     "id": "komponente:src/modules/koordination/components/GfCockpit.jsx",
+     "art": "komponente",
+     "titel": "GfCockpit"
+    },
+    {
+     "id": "komponente:src/modules/koordination/components/KoordinationWaechter.jsx",
+     "art": "komponente",
+     "titel": "KoordinationWaechter"
+    },
+    {
+     "id": "komponente:src/modules/koordination/components/MeineZiele.jsx",
+     "art": "komponente",
+     "titel": "MeineZiele"
+    },
+    {
+     "id": "komponente:src/modules/koordination/components/TeamleiterBereich.jsx",
+     "art": "komponente",
+     "titel": "TeamleiterBereich"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/DateiLink.jsx",
+     "art": "komponente",
+     "titel": "DateiLink"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
+     "art": "komponente",
+     "titel": "KraftstoffAbweichungen"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+     "art": "komponente",
+     "titel": "KraftstoffAnfrage"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+     "art": "komponente",
+     "titel": "KraftstoffBereich"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+     "art": "komponente",
+     "titel": "KraftstoffLeitstand"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/KraftstoffWaechter.jsx",
+     "art": "komponente",
+     "titel": "KraftstoffWaechter"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+     "art": "komponente",
+     "titel": "LeitstandAnfragen"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/LeitstandBelege.jsx",
+     "art": "komponente",
+     "titel": "LeitstandBelege"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/LeitstandBericht.jsx",
+     "art": "komponente",
+     "titel": "LeitstandBericht"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+     "art": "komponente",
+     "titel": "LeitstandRueckzahlungen"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+     "art": "komponente",
+     "titel": "LeitstandZuordnung"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/MeineAnfragen.jsx",
+     "art": "komponente",
+     "titel": "MeineAnfragen"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/MitAutoRecap.jsx",
+     "art": "komponente",
+     "titel": "MitAutoRecap"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/RevisionKnopf.jsx",
+     "art": "komponente",
+     "titel": "RevisionKnopf"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/TransaktionsChat.jsx",
+     "art": "komponente",
+     "titel": "TransaktionsChat"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
+     "art": "komponente",
+     "titel": "VerbrauchMeineWoche"
+    },
+    {
+     "id": "komponente:src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+     "art": "komponente",
+     "titel": "VerbrauchWoche"
+    },
+    {
+     "id": "komponente:src/modules/ln/components/LnDossier.jsx",
+     "art": "komponente",
+     "titel": "LnDossier"
+    },
+    {
+     "id": "komponente:src/modules/ln/components/LnManagementView.jsx",
+     "art": "komponente",
+     "titel": "LnManagementView"
+    },
+    {
+     "id": "komponente:src/modules/ln/components/LnPostfach.jsx",
+     "art": "komponente",
+     "titel": "LnPostfach"
+    },
+    {
+     "id": "komponente:src/modules/ln/components/LnPruefPanel.jsx",
+     "art": "komponente",
+     "titel": "LnPruefPanel"
+    },
+    {
+     "id": "komponente:src/modules/ln/components/LnwBearbeiten.jsx",
+     "art": "komponente",
+     "titel": "LnwBearbeiten"
+    },
+    {
+     "id": "komponente:src/modules/ln/components/LnwTab.jsx",
+     "art": "komponente",
+     "titel": "LnwTab"
+    },
+    {
+     "id": "komponente:src/modules/ln/components/LnwVorbereitung.jsx",
+     "art": "komponente",
+     "titel": "LnwVorbereitung"
+    },
+    {
+     "id": "komponente:src/modules/ln/components/RechnungAbgleich.jsx",
+     "art": "komponente",
+     "titel": "RechnungAbgleich"
+    },
+    {
+     "id": "komponente:src/modules/ln/components/SakraKanal.jsx",
+     "art": "komponente",
+     "titel": "SakraKanal"
+    },
+    {
+     "id": "komponente:src/modules/ln/components/SakraLnBereich.jsx",
+     "art": "komponente",
+     "titel": "SakraLnBereich"
+    },
+    {
+     "id": "komponente:src/modules/lohn/components/BueroKalender.jsx",
+     "art": "komponente",
+     "titel": "BueroKalender"
+    },
+    {
+     "id": "komponente:src/modules/lohn/components/BueroTab.jsx",
+     "art": "komponente",
+     "titel": "BueroTab"
+    },
+    {
+     "id": "komponente:src/modules/lohn/components/KlaerungTab.jsx",
+     "art": "komponente",
+     "titel": "KlaerungTab"
+    },
+    {
+     "id": "komponente:src/modules/lohn/components/KonditionenGueltigAb.jsx",
+     "art": "komponente",
+     "titel": "KonditionenGueltigAb"
+    },
+    {
+     "id": "komponente:src/modules/lohn/components/LohnabzuegeTab.jsx",
+     "art": "komponente",
+     "titel": "LohnabzuegeTab"
+    },
+    {
+     "id": "komponente:src/modules/lohn/components/LohnBereich.jsx",
+     "art": "komponente",
+     "titel": "LohnBereich"
+    },
+    {
+     "id": "komponente:src/modules/lohn/components/NachweisTab.jsx",
+     "art": "komponente",
+     "titel": "NachweisTab"
+    },
+    {
+     "id": "komponente:src/modules/lohn/components/PruefassistentPanel.jsx",
+     "art": "komponente",
+     "titel": "PruefassistentPanel"
+    },
+    {
+     "id": "komponente:src/modules/material/components/MaterialAktionSheet.jsx",
+     "art": "komponente",
+     "titel": "MaterialAktionSheet"
+    },
+    {
+     "id": "komponente:src/modules/material/components/MaterialLage.jsx",
+     "art": "komponente",
+     "titel": "MaterialLage"
+    },
+    {
+     "id": "komponente:src/modules/material/components/MaterialLageVerbrauch.jsx",
+     "art": "komponente",
+     "titel": "MaterialLageVerbrauch"
+    },
+    {
+     "id": "komponente:src/modules/material/components/MaterialMaBereich.jsx",
+     "art": "komponente",
+     "titel": "MaterialMaBereich"
+    },
+    {
+     "id": "komponente:src/modules/material/components/MaterialScan.jsx",
+     "art": "komponente",
+     "titel": "MaterialScan"
+    },
+    {
+     "id": "komponente:src/modules/material/components/MaterialVerbrauchsart.jsx",
+     "art": "komponente",
+     "titel": "MaterialVerbrauchsart"
+    },
+    {
+     "id": "komponente:src/modules/material/components/MaterialVerfolgung.jsx",
+     "art": "komponente",
+     "titel": "MaterialVerfolgung"
+    },
+    {
+     "id": "komponente:src/modules/material/components/MaterialVorschlaege.jsx",
+     "art": "komponente",
+     "titel": "MaterialVorschlaege"
+    },
+    {
+     "id": "komponente:src/modules/material/components/MaterialWaechter.jsx",
+     "art": "komponente",
+     "titel": "MaterialWaechter"
+    },
+    {
+     "id": "komponente:src/modules/navigation/NavFaden.jsx",
+     "art": "komponente",
+     "titel": "NavFaden"
+    },
+    {
+     "id": "komponente:src/modules/navigation/Tastenblatt.jsx",
+     "art": "komponente",
+     "titel": "Tastenblatt"
+    },
+    {
+     "id": "komponente:src/modules/notation/components/MaStellungnahme.jsx",
+     "art": "komponente",
+     "titel": "MaStellungnahme"
+    },
+    {
+     "id": "komponente:src/modules/notation/components/StellungnahmeBanner.jsx",
+     "art": "komponente",
+     "titel": "StellungnahmeBanner"
+    },
+    {
+     "id": "komponente:src/modules/notation/components/StellungnahmeBereich.jsx",
+     "art": "komponente",
+     "titel": "StellungnahmeBereich"
+    },
+    {
+     "id": "komponente:src/modules/notifications/components/NotificationBell.jsx",
+     "art": "komponente",
+     "titel": "NotificationBell"
+    },
+    {
+     "id": "komponente:src/modules/notifications/components/NotificationCenter.jsx",
+     "art": "komponente",
+     "titel": "NotificationCenter"
+    },
+    {
+     "id": "komponente:src/modules/notifications/components/PushOptIn.jsx",
+     "art": "komponente",
+     "titel": "PushOptIn"
+    },
+    {
+     "id": "komponente:src/modules/pflichten/components/PflichtenDeckung.jsx",
+     "art": "komponente",
+     "titel": "PflichtenDeckung"
+    },
+    {
+     "id": "komponente:src/modules/phasec/PhaseCSchirme.jsx",
+     "art": "komponente",
+     "titel": "PhaseCSchirme"
+    },
+    {
+     "id": "komponente:src/modules/phasec/PhaseCTor.jsx",
+     "art": "komponente",
+     "titel": "PhaseCTor"
+    },
+    {
+     "id": "komponente:src/modules/projekte/components/AkteAnsicht.jsx",
+     "art": "komponente",
+     "titel": "AkteAnsicht"
+    },
+    {
+     "id": "komponente:src/modules/projekte/components/Checkliste.jsx",
+     "art": "komponente",
+     "titel": "Checkliste"
+    },
+    {
+     "id": "komponente:src/modules/projekte/components/KontrolleVorbereiten.jsx",
+     "art": "komponente",
+     "titel": "KontrolleVorbereiten"
+    },
+    {
+     "id": "komponente:src/modules/projekte/components/MachbarkeitPanel.jsx",
+     "art": "komponente",
+     "titel": "MachbarkeitPanel"
+    },
+    {
+     "id": "komponente:src/modules/projekte/components/ProjekteBereich.jsx",
+     "art": "komponente",
+     "titel": "ProjekteBereich"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/BilanzSchirm.jsx",
+     "art": "komponente",
+     "titel": "BilanzSchirm"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/BilanzWoche.jsx",
+     "art": "komponente",
+     "titel": "BilanzWoche"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/DossierListe.jsx",
+     "art": "komponente",
+     "titel": "DossierListe"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/DossierSchirm.jsx",
+     "art": "komponente",
+     "titel": "DossierSchirm"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/Herkunft.jsx",
+     "art": "komponente",
+     "titel": "Herkunft"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/JosanBand.jsx",
+     "art": "komponente",
+     "titel": "JosanBand"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/JosanKnopf.jsx",
+     "art": "komponente",
+     "titel": "JosanKnopf"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/JosanTiroir.jsx",
+     "art": "komponente",
+     "titel": "JosanTiroir"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/KatalogSchirm.jsx",
+     "art": "komponente",
+     "titel": "KatalogSchirm"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/Lage.jsx",
+     "art": "komponente",
+     "titel": "Lage"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/LageMitarbeiter.jsx",
+     "art": "komponente",
+     "titel": "LageMitarbeiter"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/VerbundenPanel.jsx",
+     "art": "komponente",
+     "titel": "VerbundenPanel"
+    },
+    {
+     "id": "komponente:src/modules/smart/components/WoerterbuchSchirm.jsx",
+     "art": "komponente",
+     "titel": "WoerterbuchSchirm"
+    },
+    {
+     "id": "komponente:src/modules/statistik/components/KostenInventar.jsx",
+     "art": "komponente",
+     "titel": "KostenInventar"
+    },
+    {
+     "id": "komponente:src/modules/statistik/components/StatistikBereich.jsx",
+     "art": "komponente",
+     "titel": "StatistikBereich"
+    },
+    {
+     "id": "komponente:src/modules/statistik/components/Wirtschaft.jsx",
+     "art": "komponente",
+     "titel": "Wirtschaft"
+    },
+    {
+     "id": "komponente:src/modules/statistik/components/WirtschaftCockpit.jsx",
+     "art": "komponente",
+     "titel": "WirtschaftCockpit"
+    },
+    {
+     "id": "komponente:src/modules/todo/components/AufgabePanel.jsx",
+     "art": "komponente",
+     "titel": "AufgabePanel"
+    },
+    {
+     "id": "komponente:src/modules/todo/components/AufgabeSchirm.jsx",
+     "art": "komponente",
+     "titel": "AufgabeSchirm"
+    },
+    {
+     "id": "komponente:src/modules/todo/components/Kalender.jsx",
+     "art": "komponente",
+     "titel": "Kalender"
+    },
+    {
+     "id": "komponente:src/modules/todo/components/TodoEcke.jsx",
+     "art": "komponente",
+     "titel": "TodoEcke"
+    },
+    {
+     "id": "komponente:src/modules/tutorial/TutorialHost.jsx",
+     "art": "komponente",
+     "titel": "TutorialHost"
+    },
+    {
+     "id": "komponente:src/modules/tutorial/TutorialSpieler.jsx",
+     "art": "komponente",
+     "titel": "TutorialSpieler"
+    },
+    {
+     "id": "komponente:src/modules/tutorial/TutorialStart.jsx",
+     "art": "komponente",
+     "titel": "TutorialStart"
+    },
+    {
+     "id": "komponente:src/modules/unterkunft/components/UnterkunftBereich.jsx",
+     "art": "komponente",
+     "titel": "UnterkunftBereich"
+    },
+    {
+     "id": "komponente:src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+     "art": "komponente",
+     "titel": "UnterkunftEntscheidung"
+    },
+    {
+     "id": "komponente:src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+     "art": "komponente",
+     "titel": "UnterkunftHaeuser"
+    },
+    {
+     "id": "komponente:src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+     "art": "komponente",
+     "titel": "UnterkunftParameterEditor"
+    },
+    {
+     "id": "komponente:src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+     "art": "komponente",
+     "titel": "UnterkunftUebersicht"
+    },
+    {
+     "id": "komponente:src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+     "art": "komponente",
+     "titel": "UnterkunftVertraege"
+    },
+    {
+     "id": "komponente:src/modules/unterkunft/components/UnterkunftWaechter.jsx",
+     "art": "komponente",
+     "titel": "UnterkunftWaechter"
+    },
+    {
+     "id": "komponente:src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+     "art": "komponente",
+     "titel": "UnterkunftZuordnungen"
+    },
+    {
+     "id": "komponente:src/modules/verlauf/components/VerlaufView.jsx",
+     "art": "komponente",
+     "titel": "VerlaufView"
+    },
+    {
+     "id": "komponente:src/modules/verwaltung/components/BestaetigungenTab.jsx",
+     "art": "komponente",
+     "titel": "BestaetigungenTab"
+    },
+    {
+     "id": "komponente:src/modules/verwaltung/components/FunktionsListe.jsx",
+     "art": "komponente",
+     "titel": "FunktionsListe"
+    },
+    {
+     "id": "komponente:src/modules/verwaltung/components/KundenStammdaten.jsx",
+     "art": "komponente",
+     "titel": "KundenStammdaten"
+    },
+    {
+     "id": "komponente:src/modules/verwaltung/components/RueckwegKnopf.jsx",
+     "art": "komponente",
+     "titel": "RueckwegKnopf"
+    },
+    {
+     "id": "komponente:src/modules/verwaltung/components/VerwaltungBereich.jsx",
+     "art": "komponente",
+     "titel": "VerwaltungBereich"
+    },
+    {
+     "id": "komponente:src/modules/zeitbefund/components/Zeiterfassung.jsx",
+     "art": "komponente",
+     "titel": "Zeiterfassung"
+    },
+    {
+     "id": "klausel:197bis",
+     "art": "klausel",
+     "titel": "LA RÉCEPTION SE VÉRIFIE, CHEZ LES TROIS DESTINATAIRES. Complète le n°197 et reprend le ③ du n°189 bis : une documentation envoyée n'est livrée que si la Geschäftsführung, le Teamleiter ou l'Administrator la REÇOIT, c'est"
+    },
+    {
+     "id": "klausel:207bis",
+     "art": "klausel",
+     "titel": "LE STANDARD D'AFFICHAGE N'EST POSÉ QUE PAR LE MASTER. Précise le n°207. La section « Anzeige, Standard für alle » de Mein Konto n'est pas offerte à `isAdmin` — ce drapeau couvre aussi la Geschäftsführung — mais au SEUL p"
+    },
+    {
+     "id": "klausel:222bis",
+     "art": "klausel",
+     "titel": "LE POURQUOI, ET LA RÈGLE STRICTE. Le terrain porte des faits que le système n'a pas saisis, pour quelque raison que ce soit ; le Lohn-Manager peut donc AJOUTER ou RETIRER des heures à un Mitarbeiter. Ce pouvoir est encad"
+    },
+    {
+     "id": "klausel:223bis",
+     "art": "klausel",
+     "titel": "LES RÉPONSES SE VÉRIFIENT AVANT DE DEVENIR DES RÈGLES, ET LE SEUIL DU LOGEMENT EST CORRIGÉ. Vérification faite contre le dépôt et les pièces, réponse par réponse. 23 : `betragVorschlag` existe (kraftstoff/logic.js l. 305"
+    },
+    {
+     "id": "klausel:240",
+     "art": "klausel",
+     "titel": "LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS SONT CORRIGÉS ET LE SYSTÈME PROGRAMMÉ EN CONSÉQUENCE. Le point 12 des explications FWD/FSG (« Nummer — bleibt leer, das Büro vergibt sie ») et son repère"
+    },
+    {
+     "id": "klausel:321",
+     "art": "klausel",
+     "titel": "LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN PROFONDEUR, POUR TOUS LES PROFILS. Ici la version 2 est demandée par Wilfrid lui-même, donc la clause 274 ne la refuse pas : c'est elle qui fait foi. Elle ne re"
+    },
+    {
+     "id": "klausel:323",
+     "art": "klausel",
+     "titel": "LE CONCEPT DU JOSAN-ASSISTENT S'ÉTEND : PLUS DE QUESTIONS, UN CHAMP D'ACTION PLUS LARGE, UNE AUTRE DIMENSION. La version 3 (docs/KONZEPT-JOSAN-ASSISTENT-V3.md) fait foi. Elle garde la version 2 et l'étend sur trois axes."
+    },
+    {
+     "id": "klausel:380",
+     "art": "klausel",
+     "titel": "LE JOSAN-ASSISTENT ET LE CONCEPT SMART PASSENT DANS UNE NOUVELLE DIMENSION, AVEC LE PLANUNGSASSISTENT ET SES OPTIONS (MATRICE DES DISTANCES, SIMULATION, LES CINQ BANDEAUX) ET LE PRÜFASSISTENT DU LOHN : L'ASSISTANT NE SE "
+    },
+    {
+     "id": "klausel:426",
+     "art": "klausel",
+     "titel": "LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR WILFRID. La finition des clauses 421 à 425 (bandeau par ligne, contrôles discrets, un seul liseré rouge, jours vides sans cadre, émojis gardés, outils dans le Kasten) est le niveau d"
+    },
+    {
+     "id": "klausel:498",
+     "art": "klausel",
+     "titel": "L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top »."
+    },
+    {
+     "id": "klausel:502",
+     "art": "klausel",
+     "titel": "AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT, AU-DESSUS DU PLAN, PAS EN BAS. PERSONNE NE L'A DEMANDÉ AUTREMENT."
+    },
+    {
+     "id": "klausel:516",
+     "art": "klausel",
+     "titel": "EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS D'ÉCRAN POUR SIGNER : CE QUI MARCHE NE MARCHE QU'EN DÉMO."
+    }
+   ]
+  },
+  "elementsSansGesteNiMotif": []
+ },
+ "ok": true
+}

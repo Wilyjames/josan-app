@@ -1,0 +1,240 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "bloc": 10,
+  "titel": "relire le champ après l'avoir posé",
+  "erzeugtAm": "2026-10-25T12:08:06.807Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "bereich": "lohn",
+  "jahr": "2026",
+  "wette": "(b) — mes fill n'ont pas pris ; pari écrit AVANT la mesure",
+  "morceau": {
+    "rand_anfang": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T12:08:07.232Z"
+    },
+    "rand_ende": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T12:11:41.610Z"
+    },
+    "fenster_anfang": "index-D4ndsxHK",
+    "fenster_ende": "index-D4ndsxHK",
+    "relevés": 4,
+    "gemischt": false,
+    "verdict": "bloc homogène sur index-D4ndsxHK"
+  },
+  "gesten": [
+    {
+      "was": "déplier l'archive",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "choisir le domaine « lohn »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "période « woche »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W35",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W36",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W37",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W38",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W39",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W40",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W41",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W42",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W43",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W44",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "semaine 2026-W45",
+      "ok": true,
+      "grund": null
+    }
+  ],
+  "kontroll_monat": {
+    "gewuenscht": "2026-10",
+    "annonce": 134,
+    "roh": "134 Einträge",
+    "feld_vorhanden": true,
+    "feld_wert": "2026-10",
+    "feld_gueltig": true,
+    "gerendert": 134,
+    "feld_hat_genommen": true
+  },
+  "wochen": [
+    {
+      "gewuenscht": "2026-W35",
+      "annonce": 0,
+      "roh": "0 Einträge",
+      "feld_vorhanden": true,
+      "feld_wert": "2026-W35",
+      "feld_gueltig": true,
+      "gerendert": 0,
+      "feld_hat_genommen": true
+    },
+    {
+      "gewuenscht": "2026-W36",
+      "annonce": 0,
+      "roh": "0 Einträge",
+      "feld_vorhanden": true,
+      "feld_wert": "2026-W36",
+      "feld_gueltig": true,
+      "gerendert": 0,
+      "feld_hat_genommen": true
+    },
+    {
+      "gewuenscht": "2026-W37",
+      "annonce": 6,
+      "roh": "6 Einträge",
+      "feld_vorhanden": true,
+      "feld_wert": "2026-W37",
+      "feld_gueltig": true,
+      "gerendert": 6,
+      "feld_hat_genommen": true
+    },
+    {
+      "gewuenscht": "2026-W38",
+      "annonce": 0,
+      "roh": "0 Einträge",
+      "feld_vorhanden": true,
+      "feld_wert": "2026-W38",
+      "feld_gueltig": true,
+      "gerendert": 0,
+      "feld_hat_genommen": true
+    },
+    {
+      "gewuenscht": "2026-W39",
+      "annonce": 26,
+      "roh": "26 Einträge",
+      "feld_vorhanden": true,
+      "feld_wert": "2026-W39",
+      "feld_gueltig": true,
+      "gerendert": 26,
+      "feld_hat_genommen": true
+    },
+    {
+      "gewuenscht": "2026-W40",
+      "annonce": 31,
+      "roh": "31 Einträge",
+      "feld_vorhanden": true,
+      "feld_wert": "2026-W40",
+      "feld_gueltig": true,
+      "gerendert": 31,
+      "feld_hat_genommen": true
+    },
+    {
+      "gewuenscht": "2026-W41",
+      "annonce": 77,
+      "roh": "77 Einträge",
+      "feld_vorhanden": true,
+      "feld_wert": "2026-W41",
+      "feld_gueltig": true,
+      "gerendert": 77,
+      "feld_hat_genommen": true
+    },
+    {
+      "gewuenscht": "2026-W42",
+      "annonce": 0,
+      "roh": "0 Einträge",
+      "feld_vorhanden": true,
+      "feld_wert": "2026-W42",
+      "feld_gueltig": true,
+      "gerendert": 0,
+      "feld_hat_genommen": true
+    },
+    {
+      "gewuenscht": "2026-W43",
+      "annonce": 0,
+      "roh": "0 Einträge",
+      "feld_vorhanden": true,
+      "feld_wert": "2026-W43",
+      "feld_gueltig": true,
+      "gerendert": 0,
+      "feld_hat_genommen": true
+    },
+    {
+      "gewuenscht": "2026-W44",
+      "annonce": 0,
+      "roh": "0 Einträge",
+      "feld_vorhanden": true,
+      "feld_wert": "2026-W44",
+      "feld_gueltig": true,
+      "gerendert": 0,
+      "feld_hat_genommen": true
+    },
+    {
+      "gewuenscht": "2026-W45",
+      "annonce": 0,
+      "roh": "0 Einträge",
+      "feld_vorhanden": true,
+      "feld_wert": "2026-W45",
+      "feld_gueltig": true,
+      "gerendert": 0,
+      "feld_hat_genommen": true
+    }
+  ],
+  "bilanz": {
+    "fenster_gesamt": 11,
+    "feld_genommen": 11,
+    "feld_nicht_genommen": [],
+    "summe_der_genommenen": 140,
+    "kontroll_monat_ok": true,
+    "urteil": "(a) — toutes les fenêtres ont pris leur valeur, et la somme des semaines fait 140. Si elle diffère du total par mois, le découpage hebdomadaire perd vraiment des entrées : CANDIDAT À REPRODUIRE par un agent distinct."
+  },
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 17 s)",
+    "sekunden": 16.9
+  },
+  "fehler": [],
+  "schreibversuche_arretees": 271,
+  "gesten_gescheitert": 0
+}

@@ -1,0 +1,31 @@
+{
+ "am": "2026-08-29T05:50:53.518Z",
+ "fehler": null,
+ "fahrzeugId": "e1e7446e-f736-4027-8795-9ec090c25a11",
+ "disabledAvantClic1": false,
+ "disabledAvantClic2": false,
+ "toastsVus": [
+  "✓ Fahrzeug übernommen — Protokoll unterschrieben\n✓ Fahrzeug übernommen — Protokoll unterschrieben",
+  "✓ Fahrzeug übernommen — Protokoll unterschrieben",
+  "✓ Fahrzeug übernommen — Protokoll unterschrieben"
+ ],
+ "nEcrituresApresDoubleClic": 2,
+ "nProtokollesCrees": 2,
+ "protokolles": [
+  {
+   "id": "876e058e-a6c1-421a-8d86-1cb334ae8933",
+   "art": "uebernahme",
+   "km": 8000,
+   "maId": "w3a8s42"
+  },
+  {
+   "id": "62ade7df-4590-40d1-80a5-4753ab829303",
+   "art": "uebernahme",
+   "km": 8000,
+   "maId": "w3a8s42"
+  }
+ ],
+ "erreursConsole": [],
+ "verdict": "ROUGE — A6 (double protocole) : 2 protokolles crees pour le MEME geste — le garde `busy` (setBusy async, DOM non re-rendu entre les deux clics) laisse passer une double ecriture.",
+ "vehiculeSupprime": true
+}

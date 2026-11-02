@@ -1,0 +1,22 @@
+[
+ {
+  "tag": "2026-09-24",
+  "profil": "mitarbeiter",
+  "index": 18,
+  "id": "2026-09-24|mitarbeiter|18",
+  "rezept": "rz-ma-chat-team",
+  "spieler": "m01",
+  "statut": "FAIL",
+  "grund": "groupe envoyé=true relu=true ; prive ouvert=true envoyé=true relu=true ; piece_jointe envoyee=true relue=true visible=true ; editi"
+ },
+ {
+  "tag": "2026-09-29",
+  "profil": "verwaltung",
+  "index": 3,
+  "id": "2026-09-29|verwaltung|3",
+  "rezept": "rz-vw-dokument-anfordern",
+  "spieler": "verwaltung",
+  "statut": "BLOCKED",
+  "grund": "Dokument M06 à J-7 et Dokument anfordern posés et relus ; « AU J+3 relancée (M02) » sans objet à ce jour (voir l'acte, motif détai"
+ }
+]

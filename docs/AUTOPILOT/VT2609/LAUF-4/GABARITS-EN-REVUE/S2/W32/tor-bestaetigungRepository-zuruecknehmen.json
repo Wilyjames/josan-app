@@ -1,0 +1,14 @@
+{
+  "familie": "tor-bestaetigungRepository-zuruecknehmen",
+  "schirm": "wa",
+  "braucht": ["name", "grund"],
+  "toren": ["bestaetigungRepository.zuruecknehmen"],
+  "schritte": [
+    { "waehle": ".wp .jw-knopf", "text": "${eingabe.tag}" },
+    { "klick": ".wax-row:has-text(\"${eingabe.name}\")", "nav": true },
+    { "klick": "button:has-text(\"zurücknehmen\")" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "src/legacy/App.jsx:12771-12776 (.wax-list, un bouton .wax-row par nom affiché en clair, onClick={()=>setSelName(n)} — sélectionne la personne, nav) → panneau .wax-detail, bouton \"↩ zurücknehmen\" (:12794, rendu seulement si curOk, le Mitarbeiter déjà confirmé) → rueckName(cur) (:12488-12497) → frage({titel:\"Bestätigung zurücknehmen?\", eingabe:{label:\"Grund (Pflicht)\", pflicht:true}}) — pas mehrzeilig, donc .frage-box .frage-voll est un <input>, pas un <textarea> — puis bestaetigungRepository.zuruecknehmen(week.tag, name, a.text.trim()). src/legacy/App.jsx:5509 : l'écran wa partage le MÊME WeekPicker global (.wp, JosanWahl value=index, libellé weekLabel) que plan/bilanz/unbest/... — réglé en premier par ${eingabe.tag} (même correction que rueckRepository.erinnern, W28, après renvoi de CET pour ce motif précis sur ce même composant)."
+}

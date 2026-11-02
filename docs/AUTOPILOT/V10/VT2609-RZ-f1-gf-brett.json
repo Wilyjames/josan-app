@@ -1,0 +1,92 @@
+{
+  "joue_le": "2026-09-11T16:03:01.646Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-gf-f1",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-chefin",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-gf-f1",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-25|gf|3 · Schwarzes Brett publie (cible, piece jointe) ; gelesen und verstanden  : FAIL — l'écran ne relit pas : la pièce jointe sur la carte publiée"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_kommunikation_mitteilungen": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "geste:2026-09-25|gf|3": {
+          "statut": "FAIL",
+          "lu": {
+            "sektionen": [
+              "BAUSTELLEN-CHAT",
+              "SCHWARZES BRETT"
+            ],
+            "karte_vorher": null,
+            "pose": {
+              "ok": true
+            },
+            "ziel": {
+              "ok": true,
+              "gewaehlt": "Alle",
+              "offert": [
+                "Alle",
+                "Alle Mitarbeiter",
+                "Sakras",
+                "Disposition (alle Profile)"
+              ]
+            },
+            "datei_gewaehlt": "📎 Datei anhängen",
+            "klick": {
+              "ok": true
+            },
+            "sekunden_publikation": 3,
+            "toast": [],
+            "karte": {
+              "texte": "📌 VT2609 Sicherheitsanweisung (Kampagne, 25.09) ALLE ✎ × Bitte bis Freitag lesen und bestaetigen. Anschlag der Kampagne VT2609. p-rolle-chefin@josan-test.invalid · 25.09. 0/15 gelesen · 0/14 Disposition gelesen & verstanden ✓ ▸ 29 ohne Lesebestätigung 🔔 Erinnern",
+              "knoepfe": [
+                "✎",
+                "×",
+                "gelesen & verstanden ✓",
+                "▸ 29 ohne Lesebestätigung",
+                "🔔 Erinnern"
+              ],
+              "hatDatei": false,
+              "gelesen": false
+            },
+            "accuse_klick": {
+              "ok": true
+            },
+            "sekunden_accuse": 1.1,
+            "karte_nach_accuse": {
+              "texte": "📌 VT2609 Sicherheitsanweisung (Kampagne, 25.09) ALLE ✎ × Bitte bis Freitag lesen und bestaetigen. Anschlag der Kampagne VT2609. p-rolle-chefin@josan-test.invalid · 25.09. 0/15 gelesen · 1/14 Disposition GELESEN ✓ ↩ ▸ 28 ohne Lesebestätigung 🔔 Erinnern",
+              "knoepfe": [
+                "✎",
+                "×",
+                "↩",
+                "▸ 28 ohne Lesebestätigung",
+                "🔔 Erinnern"
+              ],
+              "hatDatei": false,
+              "gelesen": true
+            }
+          },
+          "grund": "l'écran ne relit pas : la pièce jointe sur la carte publiée"
+        }
+      },
+      "console_erreurs": [
+        "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege"
+      ]
+    }
+  ]
+}

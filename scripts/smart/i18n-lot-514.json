@@ -1,0 +1,58 @@
+{
+  "Zeile trägt noch Planzeiten.": {
+    "fr": "ligne porte encore des heures du plan.",
+    "en": "line still carries planned times.",
+    "tr": "satır hâlâ plan saatleri taşıyor.",
+    "pl": "wiersz nadal zawiera godziny z planu.",
+    "ro": "rând poartă încă ore din plan."
+  },
+  "Zeilen tragen noch Planzeiten.": {
+    "fr": "lignes portent encore des heures du plan.",
+    "en": "lines still carry planned times.",
+    "tr": "satır hâlâ plan saatleri taşıyor.",
+    "pl": "wierszy nadal zawiera godziny z planu.",
+    "ro": "rânduri poartă încă ore din plan."
+  },
+  "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.": {
+    "fr": "Dès que la Sakra a confirmé les heures réelles, elles figurent dans le justificatif.",
+    "en": "As soon as the Sakra has confirmed the actual times, they appear in the record.",
+    "tr": "Sakra gerçek saatleri onaylar onaylamaz belgede yer alır.",
+    "pl": "Gdy tylko Sakra potwierdzi godziny rzeczywiste, znajdą się w dowodzie.",
+    "ro": "De îndată ce Sakra a confirmat orele reale, ele apar în dovadă."
+  },
+  "Du kannst ihn trotzdem senden.": {
+    "fr": "Tu peux quand même l'envoyer.",
+    "en": "You can still send it.",
+    "tr": "Yine de gönderebilirsin.",
+    "pl": "Mimo to możesz go wysłać.",
+    "ro": "Îl poți trimite totuși."
+  },
+  "Trotzdem senden?": {
+    "fr": "Envoyer quand même ?",
+    "en": "Send anyway?",
+    "tr": "Yine de gönderilsin mi?",
+    "pl": "Wysłać mimo to?",
+    "ro": "Trimiteți totuși?"
+  },
+  "Zeile mit Planzeiten": {
+    "fr": "ligne avec heures du plan",
+    "en": "line with planned times",
+    "tr": "satır plan saatli",
+    "pl": "wiersz z godzinami z planu",
+    "ro": "rând cu ore din plan"
+  },
+  "Zeilen mit Planzeiten": {
+    "fr": "lignes avec heures du plan",
+    "en": "lines with planned times",
+    "tr": "satır plan saatli",
+    "pl": "wierszy z godzinami z planu",
+    "ro": "rânduri cu ore din plan"
+  },
+  "Änderungsdatum der Schichten unbekannt.": {
+    "fr": "Date de modification des Schichten inconnue.",
+    "en": "Change date of the shifts unknown.",
+    "tr": "Vardiyaların değişiklik tarihi bilinmiyor.",
+    "pl": "Data zmiany zmian roboczych nieznana.",
+    "ro": "Data modificării schimburilor necunoscută."
+  }
+}

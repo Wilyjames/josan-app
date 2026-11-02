@@ -1,0 +1,53 @@
+{
+  "auditMappeRepository.anlegen": {
+    "etat": "ecrit"
+  },
+  "auditMappeRepository.befundSetzen": {
+    "etat": "ecrit",
+    "note": "hinweis n'est jamais écrit par le seul chemin UI (AuditMappe.jsx:423-425) : omission acceptée, aucune variante du dossier n'affirme sur son contenu."
+  },
+  "auditMappeRepository.gleisSetzen": {
+    "etat": "ecrit",
+    "note": "DOUTE mesuré : la variante ohne-r2 (posten=[], eingabe ok) reste non jouable avec ce gabarit (lève 'valeur introuvable' sur posten.0 avant le clic) — elle l'était déjà sans gabarit, aucune régression (regress.mjs : DEVENUS FAUTIFS 0)."
+  },
+  "auditMappeRepository.umfangSetzen": {
+    "etat": "ecrit",
+    "note": "DOUTE mesuré : la variante ohne-r2 (auswahl.zeitraum=null, eingabe ok) reste non jouable avec ce gabarit (lève 'valeur introuvable' sur zeitraum.von/.bis) — elle l'était déjà sans gabarit, aucune régression (regress.mjs : DEVENUS FAUTIFS 0)."
+  },
+  "auditMappeRepository.wiederherstellen": {
+    "etat": "ecrit"
+  },
+  "auditMappeRepository.zurueckziehen": {
+    "etat": "ecrit"
+  },
+  "dokumentregisterZeigerRepository.zeigerSetzen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "eingabe.eingabe={wurzel,ziel:{art,id},rolle,herkunft} — valeurs réelles, pas de placeholder. Mais le SEUL chemin UI qui mène à cette porte (bouton \"✦ Vorschläge suchen\", src/modules/datencenter/components/DatencenterSituationen.jsx:102-105 → vorschlaegeErzeugen(), src/modules/datencenter/vorschlagLauf.js:65-74) appelle registerRepository.zeigerSetzen(...) avec des wurzel/ziel/rolle CALCULÉS automatiquement par l'analyse du registre — jamais ceux d'un formulaire. Aucun moyen de forcer ce clic à produire EXACTEMENT le triplet que l'eingabe demande. (zeigerSetzen est aussi appelé par planAusfuehrung.js et registerSaat.js, tous deux des moteurs internes sans aucun bouton propre.)"
+  },
+  "dokumentregisterZeigerRepository.zeigerSchliessen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "src/modules/datencenter/registerRepository.js:474-477 (vorschlagVerwerfen) délègue à _registerZeigerRoh.zeigerSchliessen EN INTERNE : aucun écran n'appelle zeigerSchliessen séparément (recherche exhaustive : seul vorschlagVerwerfen et planAusfuehrung.js la citent, ni l'un ni l'autre n'est un clic direct sur cette porte précise)."
+  },
+  "dokumentregisterZeigerRepository.zeigerSetzenViele": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Seul appelant : src/modules/datencenter/registerSaat.js:195 (semis automatique du registre, relancé par registerNachfuehrung quand une source est écrite) — aucun bouton."
+  },
+  "dokumentregisterZeigerRepository.zeigerWiederOeffnen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Recherche exhaustive (grep .zeigerWiederOeffnen() dans tout src/) : aucun appelant, même interne — ni écran, ni moteur. Porte de retour jamais câblée."
+  },
+  "dokumentregisterZeigerRepository.vorschlagBestaetigen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "eingabe.id = « dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach » — un id composite RÉEL (pas de remplacement), mais fusionné en une seule chaîne (wurzel>ziel>rolle) sans primitive de split côté DSL. src/modules/datencenter/components/DatencenterSituationen.jsx:51-56,112-125 (bouton \"Bestätigen\", data-anker=\"datencenter.vorschlag.bestaetigen\", répété par ligne .dc-zeile, key=v.zeiger.id — jamais un attribut DOM) : la ligne affiche v.eintrag.name OU, à défaut, v.zeiger.wurzel SEUL (sans le ziel ni la rolle) — pas assez pour reconstruire ou viser l'id complet sans le découper."
+  },
+  "dokumentregisterZeigerRepository.vorschlagVerwerfen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "Même obstacle que vorschlagBestaetigen : DatencenterSituationen.jsx:57-70,126-127 (bouton \"Verwerfen\", data-anker=\"datencenter.vorschlag.verwerfen\"), même ligne .dc-zeile scopée par le même id composite indécomposable."
+  }
+}

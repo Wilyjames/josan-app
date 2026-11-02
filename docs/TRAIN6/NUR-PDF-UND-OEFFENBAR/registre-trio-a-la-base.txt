@@ -1,0 +1,83 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/josan-app/.claude/worktrees/pensive-austin-52b19f
+
+ ❯ src/__tests__/lauf4/kontrollen.test.js (9 tests | 1 failed) 4329ms
+     × ① les fichiers de jour sont exactement ce que le générateur rend 138ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/lauf4/kontrollen.test.js > LAUF 4 · les essais du Gate Sweep (Wortlaut 541) > ① les fichiers de jour sont exactement ce que le générateur rend
+AssertionError: 2026-12-01: expected '{\n "tag": "2026-12-01",\n "quelle": …' to be '{\n "tag": "2026-12-01",\n "quelle": …' // Object.is equality
+
+- Expected
++ Received
+
+@@ -200,11 +200,11 @@
+       "tabelle": "app_state",
+       "methode": "PATCH",
+       "filter": {
+        "key": "eq.state:nachfassen"
+       },
+-      "quelle": "src/modules/audit/nachfassenRepository.js:116"
++      "quelle": "src/modules/audit/nachfassenRepository.js:115"
+      }
+     },
+     "erwartet": {
+      "ergebnis": "refus",
+      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+@@ -286,11 +286,11 @@
+      "werte": [
+       {
+        "was": "collision du magasin",
+        "wert": "Kollision: state:nachfassen",
+        "quelle": "src/supabase.js:314",
+-       "clefQuelle": "src/modules/audit/nachfassenRepository.js:116"
++       "clefQuelle": "src/modules/audit/nachfassenRepository.js:115"
+       },
+       {
+        "was": "état final"
+       }
+      ]
+@@ -322,11 +322,11 @@
+       "ergebnis": "ok",
+       "kollision": {
+        "quelle": "src/supabase.js:314",
+        "reprise": "src/lib/storage.js:1538",
+        "motif": "Kollision: state:nachfassen",
+-       "clefQuelle": "src/modules/audit/nachfassenRepository.js:116"
++       "clefQuelle": "src/modules/audit/nachfassenRepository.js:115"
+       }
+      }
+     ],
+     "deckt": [
+      "kontrolle:nachfassenRepository.nachfassen|STALE VERSION/CAS",
+@@ -1923,11 +1923,11 @@
+       "tabelle": "app_state",
+       "methode": "PATCH",
+       "filter": {
+        "key": "eq.state:nachfassen"
+       },
+-      "quelle": "src/modules/audit/nachfassenRepository.js:116"
++      "quelle": "src/modules/audit/nachfassenRepository.js:115"
+      }
+     },
+     "erwartet": {
+      "ergebnis": "refus",
+      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+
+ ❯ src/__tests__/lauf4/kontrollen.test.js:73:86
+     71|     expect(DATEIEN).toEqual(soll);
+     72|     for (const [tag, gesten] of Object.entries(ERZ.tage))
+     73|       expect(readFileSync(join(DREHBUCH_DIR, `${tag}.${QUELLE}.json`),…
+       |                                                                                      ^
+     74|   });
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 58 passed (59)
+   Start at  18:33:03
+   Duration  34.83s (transform 6.52s, setup 4.62s, import 16.10s, tests 13.32s, environment 0ms)
+

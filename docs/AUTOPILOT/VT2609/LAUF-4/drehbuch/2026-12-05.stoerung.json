@@ -1,0 +1,620 @@
+{
+ "tag": "2026-12-05",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S10 : de 06:32 à 06:45, le domaine « Kraftstoff » n'a que master et chefin. La session ouverte du Kraftstoff est refusée sans rechargement, puis le droit revient (Standard) et la même action passe. Fenêtre choisie avant le travail du Leitstand du Drehbuch v3 (aucune de ses écritures du 05.12 ne doit tomber entre 06:32 et 06:45). Aucun argent. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-12-05|kraftstoff|leitstand-oeffnen|belege#stoerung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T06:30",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S10",
+   "modul": "kraftstoff",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Leitstand",
+      "wert": "ouvert, onglet Belege"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.reiter-belege",
+     "wert": "Belege"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:fuel",
+    "komponente:src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S10",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Kraftstoff le droit d'écriture « Kraftstoff », la session ouverte est refusée, le droit revient",
+    "module": [
+     "rechte",
+     "kraftstoff",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Le Kraftstoff ouvre son Leitstand pour la journée"
+  },
+  {
+   "id": "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T06:32",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S10",
+   "modul": "rechte",
+   "tor": "stammdaten.rechtUmschalten",
+   "torOrt": "src/legacy/App.jsx:18377",
+   "eingabe": {
+    "bereich": "Kraftstoff",
+    "rolle": "Kraftstoff",
+    "haken": "aus"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Schreibrechte « Kraftstoff »",
+      "wert": "Administrator, Geschäftsführung"
+     },
+     {
+      "was": "Cloche dispo:kraftstoff",
+      "wert": "Schreibrecht entzogen"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "schreibrechte_geaendert"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "stamm",
+     "anker": "stammdaten.schreibrechte",
+     "wert": "Kraftstoff : Administrator, Geschäftsführung"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "stamm",
+     "anker": "stammdaten.schreibrechte",
+     "wert": "Kraftstoff",
+     "ankerQuelle": "src/legacy/App.jsx:19139"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case",
+    "ansicht:stamm"
+   ],
+   "nach": [
+    "2026-12-05|kraftstoff|leitstand-oeffnen|belege#stoerung"
+   ],
+   "liens": [
+    "rechte › kraftstoff",
+    "rechte › notifications"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S10",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Kraftstoff le droit d'écriture « Kraftstoff », la session ouverte est refusée, le droit revient",
+    "module": [
+     "rechte",
+     "kraftstoff",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Le Master décoche le Kraftstoff dans le domaine « Kraftstoff » pendant que sa session est ouverte",
+   "rezept": {
+    "familie": "schreibrecht-entziehen",
+    "schirm": "stamm",
+    "schritte": [
+     {
+      "klick": "master-schreibrecht-case"
+     }
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|kraftstoff|glocke-entzogen|kraftstoff#stoerung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T06:34",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S10",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche kritisch dispo:kraftstoff",
+      "wert": "Schreibrecht entzogen · Du darfst hier nicht mehr schreiben."
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "schale-glocke-panel",
+     "wert": "Schreibrecht entzogen",
+     "zustand": "kritisch"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationBell.jsx"
+   ],
+   "nach": [
+    "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S10",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Kraftstoff le droit d'écriture « Kraftstoff », la session ouverte est refusée, le droit revient",
+    "module": [
+     "rechte",
+     "kraftstoff",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "La cloche du Kraftstoff dit le retrait, sans fermer sa session"
+  },
+  {
+   "id": "2026-12-05|kraftstoff|chat-refus|nr15-M12#stoerung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T06:36",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S10",
+   "modul": "kraftstoff",
+   "tor": "kraftstoffRepository.chatSenden",
+   "torOrt": "src/modules/kraftstoff/repository.js:2562",
+   "eingabe": {
+    "transaktion": "Anfrage nr 15 (M12, 300 €, freigegeben 04.12)",
+    "text": "Bitte den Tankbeleg von gestern hochladen."
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
+    "werte": [
+     {
+      "was": "Fil de la transaction nr 15",
+      "wert": "aucun message nouveau"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.beleg",
+     "wert": "nr 15"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "deckt": [
+    "tor:kraftstoffRepository.chatSenden",
+    "komponente:src/modules/kraftstoff/components/TransaktionsChat.jsx"
+   ],
+   "nach": [
+    "2026-12-05|kraftstoff|glocke-entzogen|kraftstoff#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S10",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Kraftstoff le droit d'écriture « Kraftstoff », la session ouverte est refusée, le droit revient",
+    "module": [
+     "rechte",
+     "kraftstoff",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Sans recharger, le Kraftstoff écrit à M12 sur sa transaction : refus de la porte",
+   "rezept": {
+    "familie": "chat-refus",
+    "anker": [
+     "kraftstoff.beleg"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|master|verlauf-lesen|recht-kraftstoff#stoerung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T06:40",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S10",
+   "modul": "verlauf",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Verlauf",
+      "wert": "schreibrechte_geaendert (Kraftstoff) puis le refus tracé de la porte chatSenden pour le rôle Kraftstoff"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.filter-bereich",
+     "wert": "kraftstoff"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf.koerper",
+     "wert": "schreibrechte_geaendert",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:verlauf"
+   ],
+   "nach": [
+    "2026-12-05|kraftstoff|chat-refus|nr15-M12#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S10",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Kraftstoff le droit d'écriture « Kraftstoff », la session ouverte est refusée, le droit revient",
+    "module": [
+     "rechte",
+     "kraftstoff",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Le Verlauf garde le retrait et le refus, avec leur auteur"
+  },
+  {
+   "id": "2026-12-05|master|schreibrecht-standard|kraftstoff#stoerung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T06:45",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S10",
+   "modul": "rechte",
+   "tor": "stammdaten.rechteStandard",
+   "torOrt": "src/legacy/App.jsx:18380",
+   "eingabe": {
+    "bereich": "Kraftstoff",
+    "geste": "Standard"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Schreibrechte « Kraftstoff »",
+      "wert": "Standard : Administrator, Geschäftsführung, Kraftstoff"
+     },
+     {
+      "was": "Cloche dispo:kraftstoff",
+      "wert": "Schreibrecht erhalten"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "stamm",
+     "anker": "stammdaten.schreibrechte",
+     "wert": "Kraftstoff : Standard"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-standard · H2|master|master-schreibrecht-standard"
+   ],
+   "nach": [
+    "2026-12-05|master|verlauf-lesen|recht-kraftstoff#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S10",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Kraftstoff le droit d'écriture « Kraftstoff », la session ouverte est refusée, le droit revient",
+    "module": [
+     "rechte",
+     "kraftstoff",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Rückweg : le Master remet le domaine au standard",
+   "rezept": {
+    "familie": "schreibrecht-standard",
+    "schirm": "stamm",
+    "schritte": [
+     {
+      "klick": "master-schreibrecht-standard"
+     }
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-standard · H2|master|master-schreibrecht-standard de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "master-schreibrecht-standard"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|kraftstoff|glocke-erhalten|kraftstoff#stoerung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T06:47",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S10",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche dispo:kraftstoff",
+      "wert": "Schreibrecht erhalten · Du darfst hier jetzt schreiben. (remplace la cloche du retrait, même id)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "schale-glocke-panel",
+     "wert": "Schreibrecht erhalten"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationCenter.jsx"
+   ],
+   "nach": [
+    "2026-12-05|master|schreibrecht-standard|kraftstoff#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S10",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Kraftstoff le droit d'écriture « Kraftstoff », la session ouverte est refusée, le droit revient",
+    "module": [
+     "rechte",
+     "kraftstoff",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Le Kraftstoff lit le retour de son droit"
+  },
+  {
+   "id": "2026-12-05|kraftstoff|chat-senden|nr15-M12#stoerung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T06:50",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S10",
+   "modul": "kraftstoff",
+   "tor": "kraftstoffRepository.chatSenden",
+   "torOrt": "src/modules/kraftstoff/repository.js:2562",
+   "eingabe": {
+    "transaktion": "Anfrage nr 15 (M12, 300 €, freigegeben 04.12)",
+    "text": "Bitte den Tankbeleg von gestern hochladen."
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fil de la transaction nr 15",
+      "wert": "un message du Kraftstoff"
+     },
+     {
+      "was": "Cloche de M12",
+      "wert": "message du Kraftstoff-Manager"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "mitarbeiter-kraftstoff-beleg",
+     "wert": "Bitte den Tankbeleg von gestern hochladen.",
+     "konto": "p-vt2609-m12"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.beleg",
+     "wert": "nr 15 · 1 Nachricht"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:kraftstoffRepository.chatSenden"
+   ],
+   "nach": [
+    "2026-12-05|kraftstoff|glocke-erhalten|kraftstoff#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucune ancre dans src/modules/kraftstoff/components/TransaktionsChat.jsx, et l inventaire ne nomme aucune commande de chat sous le profil kraftstoff"
+   },
+   "stoerung": {
+    "id": "S10",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Kraftstoff le droit d'écriture « Kraftstoff », la session ouverte est refusée, le droit revient",
+    "module": [
+     "rechte",
+     "kraftstoff",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "La même action passe, sans rechargement"
+  },
+  {
+   "id": "2026-12-05|teamleiter|verlauf-lesen|recht-kraftstoff#stoerung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T06:55",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S10",
+   "modul": "verlauf",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Verlauf",
+      "wert": "schreibrechte_geaendert (retour au standard) et le message du Kraftstoff"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf.koerper",
+     "wert": "schreibrechte_geaendert · Standard",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|teamleiter|teamleiter-verlauf-lire"
+   ],
+   "nach": [
+    "2026-12-05|kraftstoff|chat-senden|nr15-M12#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S10",
+    "art": "Un droit retiré pendant la session",
+    "titel": "Le Master retire au Kraftstoff le droit d'écriture « Kraftstoff », la session ouverte est refusée, le droit revient",
+    "module": [
+     "rechte",
+     "kraftstoff",
+     "notifications",
+     "verlauf"
+    ]
+   },
+   "text": "Le Teamleiter relit l'aller et le retour du droit"
+  }
+ ]
+}

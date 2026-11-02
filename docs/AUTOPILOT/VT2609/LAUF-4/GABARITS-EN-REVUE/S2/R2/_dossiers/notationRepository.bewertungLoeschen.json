@@ -1,0 +1,157 @@
+{
+ "tor": "notationRepository.bewertungLoeschen",
+ "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungLoeschen (src/modules/notation/repository.js:1020)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "bewertungId": 6,
+  "grund": 6,
+  "akteur": 6,
+  "drole": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: notation",
+  "gf: notation",
+  "gf: verlauf",
+  "gf: glocke",
+  "statistiker: notation",
+  "teamleiter: notation"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|gf|passage|notationRepository.bewertungLoeschen#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "bewertungId": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
+   "grund": "Verspätung nachträglich entschuldigt, Punkt zurückgenommen",
+   "akteur": "chefin",
+   "drole": "chefin",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:notation"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : un point de note posé à la main, repris par son id (R6) avec motif (notationRepository.bewertungLoeschen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.bewertungLoeschen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "bewertungId",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|ohne-grund|notationRepository.bewertungLoeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "bewertungId",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|passage|notationRepository.bewertungLoeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "bewertungId",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.bewertungLoeschen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "bewertungId",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|teamleiter|veraltet|notationRepository.bewertungLoeschen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "bewertungId",
+    "grund",
+    "akteur",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-03|gf|monat-zu|notationRepository.bewertungLoeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "bewertungId",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|gf|funktion|chefin-note-korrektur#v3",
+   "rezept": {
+    "familie": "be/gf-2.mjs",
+    "anker": [
+     "chefin-note-korrektur"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Notation & Stellungnahme › Note corriger (retirer un point manuellement)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Notation & Stellungnahme › Note corriger (retirer un point manuellement)",
+   "input": "NotenPosten liste les événements de notation d'un Mitarbeiter ; un bouton de suppression par ligne, visible seulement si darfNoteKorrigieren . no.bew…",
+   "anker": "chefin-note-korrektur",
+   "szenario": "BE|gf|chefin-note-korrektur"
+  }
+ ]
+}

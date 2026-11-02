@@ -1,0 +1,118 @@
+{
+ "tor": "rueckRepository.abwesenheitAbgleichen",
+ "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:736)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "week": 5,
+  "istAbwesend": 5,
+  "maId": 5,
+  "jetzt": 5,
+  "hinweis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: aucun bouton : effet automatique à l'ouverture du Wochenplan (Einsatzleitung)",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: aucun bouton : effet automatique à l'ouverture du Wochenplan (Einsatzleitung)",
+  "gf: aucun bouton : effet automatique à l'ouverture du Wochenplan (Einsatzleitung)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|rueckRepository.abwesenheitAbgleichen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "week": {
+    "tag": "23.11-29.11.26",
+    "monday": "2026-11-23"
+   },
+   "istAbwesend": {
+    "Emre Kaya|2026-11-27": "Krank (genehmigt)"
+   },
+   "maId": {
+    "Emre Kaya": "m02"
+   },
+   "jetzt": "2026-11-26T08:00:00.000Z",
+   "hinweis": "istAbwesend et maId sont des fonctions dans la porte, rendues ici par leur table ; la Schicht de Emre Kaya du 27.11 (B05 13:00-19:00) doit être bestätigt"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : les Zuweisungen bestätigt en conflit avec une absence passent à « pendeln » (state:conf2) et un planungs_fall est ouvert (state:planungsfaelle) (rueckRepository.abwesenheitAbgleichen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|rueckRepository.abwesenheitAbgleichen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "week",
+    "istAbwesend",
+    "maId",
+    "jetzt",
+    "hinweis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|rueckRepository.abwesenheitAbgleichen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "week",
+    "istAbwesend",
+    "maId",
+    "jetzt",
+    "hinweis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|rueckRepository.abwesenheitAbgleichen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "week",
+    "istAbwesend",
+    "maId",
+    "jetzt",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.abwesenheitAbgleichen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "week",
+    "istAbwesend",
+    "maId",
+    "jetzt",
+    "hinweis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.abwesenheitAbgleichen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "week",
+    "istAbwesend",
+    "maId",
+    "jetzt"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

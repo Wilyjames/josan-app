@@ -1,0 +1,167 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js (17 tests | 9 failed) 28ms
+       × la coque porte une seule lecture du mois d'une référence 7ms
+       × et elle ne se fie à aucun dateIso venu de l'appelant 4ms
+       × les trois sites l'appellent avec les semaines du plan 1ms
+       × elle lit l'autorité unique de la maison 3ms
+       × et elle rend LE MOT du Wochenplan, par sa maison unique 2ms
+       × les trois sites la passent, en ERREUR 3ms
+       × et les deux rappels de quantité sont devenus asynchrones pour cela 1ms
+       × « Position entfernen » refuse avant de DEMANDER 1ms
+       × et les deux rappels de quantité refusent avant updateWeek 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js > SIM5 · X04 — une autre semaine est aussi un mois > ② le mois se lit dans LE PLAN, jamais dans l'objet transmis > la coque porte une seule lecture du mois d'une référence
+AssertionError: expected '' to match /\.mat\[|mat\s*\[/
+
+- Expected:
+/\.mat\[|mat\s*\[/
+
++ Received:
+""
+
+ ❯ src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js:127:39
+    125|   describe("② le mois se lit dans LE PLAN, jamais dans l'objet transmi…
+    126|     it("la coque porte une seule lecture du mois d'une référence", () …
+    127|       expect(corps("matMonatVonRef")).toMatch(/\.mat\[|mat\s*\[/);
+       |                                       ^
+    128|       expect(corps("matMonatVonRef")).toContain("dayDate(");
+    129|       expect(corps("matMonatVonRef")).toContain("monthKey(");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js > SIM5 · X04 — une autre semaine est aussi un mois > ② le mois se lit dans LE PLAN, jamais dans l'objet transmis > et elle ne se fie à aucun dateIso venu de l'appelant
+AssertionError: expected '' not to be '' // Object.is equality
+ ❯ src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js:132:43
+    130|     });
+    131|     it("et elle ne se fie à aucun dateIso venu de l'appelant", () => {
+    132|       expect(corps("matMonatVonRef")).not.toBe("");
+       |                                           ^
+    133|       expect(corps("matMonatVonRef")).not.toContain("dateIso");
+    134|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js > SIM5 · X04 — une autre semaine est aussi un mois > ② le mois se lit dans LE PLAN, jamais dans l'objet transmis > les trois sites l'appellent avec les semaines du plan
+AssertionError: expected '                 onClick={async()=>{i…' to match /matMonatVonRef\(data\.weeks,\s*v\.wi,…/
+
+- Expected:
+/matMonatVonRef\(data\.weeks,\s*v\.wi,\s*v\.bi,\s*v\.mi\)/
+
++ Received:
+"                 onClick={async()=>{if(!await frage({titel:tt(\"Position entfernen?\"),text:`${v.name} · ${v.baustelle}`}))return;"
+
+ ❯ src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js:137:19
+    135|     it("les trois sites l'appellent avec les semaines du plan", () => {
+    136|       for (const l of [ENTFERNEN, MENGE_VIEW, MENGE_SOLO]) {
+    137|         expect(l).toMatch(/matMonatVonRef\(data\.weeks,\s*v\.wi,\s*v\.…
+       |                   ^
+    138|       }
+    139|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js > SIM5 · X04 — une autre semaine est aussi un mois > ③ la porte asynchrone, et le mot qu'elle rend > elle lit l'autorité unique de la maison
+AssertionError: expected '' to contain 'ersterGesperrterMonat'
+
+- Expected
++ Received
+
+- ersterGesperrterMonat
+
+ ❯ src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js:145:45
+    143|   describe("③ la porte asynchrone, et le mot qu'elle rend", () => {
+    144|     it("elle lit l'autorité unique de la maison", () => {
+    145|       expect(corps("zentralerMonatsStopp")).toContain("ersterGesperrte…
+       |                                             ^
+    146|       expect(corps("zentralerMonatsStopp")).toContain("abschlussReposi…
+    147|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js > SIM5 · X04 — une autre semaine est aussi un mois > ③ la porte asynchrone, et le mot qu'elle rend > et elle rend LE MOT du Wochenplan, par sa maison unique
+AssertionError: expected '' to contain 'monatsSperrSatz('
+
+- Expected
++ Received
+
+- monatsSperrSatz(
+
+ ❯ src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js:149:45
+    147|     });
+    148|     it("et elle rend LE MOT du Wochenplan, par sa maison unique", () =…
+    149|       expect(corps("zentralerMonatsStopp")).toContain("monatsSperrSatz…
+       |                                             ^
+    150|       expect(corps("monatsSperrSatz")).toContain(`tt("${WOCHENPLAN_SAT…
+    151|       expect(MATVIEW).not.toContain(WOCHENPLAN_SATZ);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js > SIM5 · X04 — une autre semaine est aussi un mois > ③ la porte asynchrone, et le mot qu'elle rend > les trois sites la passent, en ERREUR
+AssertionError: expected '                 onClick={async()=>{i…' to contain 'await zentralerMonatsStopp('
+
+Expected: "await zentralerMonatsStopp("
+Received: "                 onClick={async()=>{if(!await frage({titel:tt("Position entfernen?"),text:`${v.name} · ${v.baustelle}`}))return;"
+
+ ❯ src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js:156:19
+    154|     it("les trois sites la passent, en ERREUR", () => {
+    155|       for (const l of [ENTFERNEN, MENGE_VIEW, MENGE_SOLO]) {
+    156|         expect(l).toContain("await zentralerMonatsStopp(");
+       |                   ^
+    157|         expect(l).toMatch(/toast\([A-Za-z]+,"err"\)/);
+    158|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js > SIM5 · X04 — une autre semaine est aussi un mois > ③ la porte asynchrone, et le mot qu'elle rend > et les deux rappels de quantité sont devenus asynchrones pour cela
+AssertionError: expected '      onPlanMengeAendern={(v,menge)=>…' to match /onPlanMengeAendern=\{async\s*\(v,meng…/
+
+- Expected:
+/onPlanMengeAendern=\{async\s*\(v,menge\)/
+
++ Received:
+"      onPlanMengeAendern={(v,menge)=>{if(v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}"
+
+ ❯ src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js:161:26
+    159|     });
+    160|     it("et les deux rappels de quantité sont devenus asynchrones pour …
+    161|       expect(MENGE_VIEW).toMatch(/onPlanMengeAendern=\{async\s*\(v,men…
+       |                          ^
+    162|       expect(MENGE_SOLO).toMatch(/onPlanMengeAendern=\{async\s*\(v,men…
+    163|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js > SIM5 · X04 — une autre semaine est aussi un mois > ④ le refus vient AVANT l'écriture — et avant la question > « Position entfernen » refuse avant de DEMANDER
+AssertionError: expected -1 to be greater than -1
+ ❯ src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js:171:21
+    169|       const refus = ENTFERNEN.indexOf("zentralerMonatsStopp(");
+    170|       const question = ENTFERNEN.indexOf("await frage(");
+    171|       expect(refus).toBeGreaterThan(-1);
+       |                     ^
+    172|       expect(question).toBeGreaterThan(refus);
+    173|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js > SIM5 · X04 — une autre semaine est aussi un mois > ④ le refus vient AVANT l'écriture — et avant la question > et les deux rappels de quantité refusent avant updateWeek
+AssertionError: expected -1 to be greater than -1
+ ❯ src/__tests__/sim5-x04-eine-andere-woche-ist-auch-ein-monat.test.js:178:23
+    176|         const refus = l.indexOf("zentralerMonatsStopp(");
+    177|         const ecriture = l.indexOf("updateWeek(v.wi");
+    178|         expect(refus).toBeGreaterThan(-1);
+       |                       ^
+    179|         expect(ecriture).toBeGreaterThan(refus);
+    180|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 8 passed (17)
+   Start at  14:57:52
+   Duration  7.69s (transform 6.07s, setup 7.41s, import 84ms, tests 28ms, environment 0ms)
+

@@ -1,0 +1,6916 @@
+{
+  "_": "VT2609 · L'ORACLE du cahier V10 complet sur 14 jours — DÉRIVÉ, jamais posé. Chaque nombre a été LU dans les moteurs après weltBauen() + kalenderSpielen() par les lecteurs de messung.js ; le sol (datensatz.json, généré) a été ajusté jusqu'à ce que les MOTEURS rendent les cibles du cahier. `ziel` porte les cibles littérales ; `ziel` et les sections dérivées doivent dire le même euro.",
+  "erzeugt": "2026-10-31",
+  "lauf": "VT2609",
+  "runId": "VT2609-V10-360-14T",
+  "periode": {
+    "von": "2026-11-26",
+    "bis": "2026-12-16",
+    "monate": [
+      "2026-11",
+      "2026-12"
+    ],
+    "tage": 21,
+    "sonntage": [
+      "2026-11-29",
+      "2026-12-06",
+      "2026-12-13"
+    ],
+    "samstage": [
+      "2026-11-28",
+      "2026-12-05",
+      "2026-12-12"
+    ]
+  },
+  "ziel": {
+    "_": "Les cibles du cahier CAHIER-V10-14-TAGE.md, recopiées ici POUR ÊTRE COMPARÉES — jamais pour être crues.",
+    "lohnBaustelle": {
+      "B01": 14800,
+      "B02": 13600,
+      "B03": 14900,
+      "B04": 12400,
+      "B05": 10200,
+      "B06": 16700,
+      "B07": 8900
+    },
+    "lohnJeMitarbeiter": {
+      "m01": 6500,
+      "m02": 6200,
+      "m03": 6100,
+      "m04": 6400,
+      "m05": 6000,
+      "m06": 5900,
+      "m07": 6800,
+      "m08": 6100,
+      "m09": 5800,
+      "m10": 6000,
+      "m11": 6700,
+      "m12": 5900,
+      "m13": 5600,
+      "m14": 7200,
+      "m15": 4300
+    },
+    "lohnTotal": 91500,
+    "kostenQuellen": {
+      "lohn": 91500,
+      "kraftstoff": 8400,
+      "material": 5950,
+      "unterkunft": 6500,
+      "fuhrpark": 4910,
+      "verwaltung": 7290,
+      "statistiker": 6280
+    },
+    "kostenTotal": 130830,
+    "kostenJeBaustelle": {
+      "B01": 18332.41,
+      "B02": 18339.9,
+      "B03": 21832.84,
+      "B04": 20443.72,
+      "B05": 12385.13,
+      "B06": 26956.27,
+      "B07": 12539.73
+    },
+    "erloes": {
+      "B01": 34400,
+      "B02": 27500,
+      "B03": 30600,
+      "B04": 18500,
+      "B05": 21000,
+      "B06": 38600,
+      "B07": 18700
+    },
+    "erloesTotal": 189300,
+    "ergebnis": {
+      "B01": 16067.59,
+      "B02": 9160.1,
+      "B03": 8767.16,
+      "B04": -1943.72,
+      "B05": 8614.87,
+      "B06": 11643.73,
+      "B07": 6160.27
+    },
+    "ergebnisTotal": 58470,
+    "marge": 30.89,
+    "margeJeBaustelle": {
+      "B01": 46.71,
+      "B02": 33.31,
+      "B03": 28.65,
+      "B04": -10.51,
+      "B05": 41.02,
+      "B06": 30.17,
+      "B07": 32.94
+    },
+    "quellenJeBaustelle": {
+      "B01": {
+        "fuel": 1100,
+        "material": 650,
+        "unterkunft": 0,
+        "fuhrpark": 350,
+        "verwaltung": 700,
+        "statistik": 732.41
+      },
+      "B02": {
+        "fuel": 1300,
+        "material": 900,
+        "unterkunft": 1100,
+        "fuhrpark": 400,
+        "verwaltung": 700,
+        "statistik": 339.9
+      },
+      "B03": {
+        "fuel": 1500,
+        "material": 1200,
+        "unterkunft": 1200,
+        "fuhrpark": 500,
+        "verwaltung": 1200,
+        "statistik": 1332.84
+      },
+      "B04": {
+        "fuel": 1200,
+        "material": 800,
+        "unterkunft": 1500,
+        "fuhrpark": 350,
+        "verwaltung": 1600,
+        "statistik": 2593.72
+      },
+      "B05": {
+        "fuel": 600,
+        "material": 400,
+        "unterkunft": 0,
+        "fuhrpark": 450,
+        "verwaltung": 400,
+        "statistik": 335.13
+      },
+      "B06": {
+        "fuel": 1900,
+        "material": 1300,
+        "unterkunft": 1900,
+        "fuhrpark": 2200,
+        "verwaltung": 2190,
+        "statistik": 766.27
+      },
+      "B07": {
+        "fuel": 800,
+        "material": 700,
+        "unterkunft": 800,
+        "fuhrpark": 660,
+        "verwaltung": 500,
+        "statistik": 179.73
+      }
+    },
+    "nachweisDelta": 0
+  },
+  "lohnBaustelle": {
+    "B01": 14800,
+    "B02": 13600,
+    "B03": 14900,
+    "B04": 12400,
+    "B05": 10200,
+    "B06": 16700,
+    "B07": 8900
+  },
+  "lohnTotal": 91500,
+  "lohnJeMonat": {
+    "_": "Le Lohn du moteur par mois (Grundlohn + Zuschläge) — dérivé. Sa somme est le même 91 500 € que le Lohn par chantier et que le Lohn par homme, lu une troisième fois.",
+    "2026-11": 43605.48,
+    "2026-12": 47894.52,
+    "summe": 91500
+  },
+  "zuschlaegeJeMonat": {
+    "_": "Les majorations du moteur par mois — dérivées ; leur somme est o.zuschlaege.summe.",
+    "2026-11": 4653,
+    "2026-12": 4748.78,
+    "summe": 9401.78
+  },
+  "lohnEinsatzJeMitarbeiter": {
+    "_": "Le même argent, tranché par homme : les Lohnkosten cible du cahier (§2 B).",
+    "m01": 6500,
+    "m02": 6200,
+    "m03": 6100,
+    "m04": 6400,
+    "m05": 6000,
+    "m06": 5900,
+    "m07": 6800,
+    "m08": 6100,
+    "m09": 5800,
+    "m10": 6000,
+    "m11": 6700,
+    "m12": 5900,
+    "m13": 5600,
+    "m14": 7200,
+    "m15": 4300,
+    "summe": 91500
+  },
+  "transport": {
+    "_": "La matrice homme × chantier ; ses lignes font §2 B, ses colonnes §5 I.",
+    "m01": {
+      "B01": 2500,
+      "B05": 4000
+    },
+    "m02": {
+      "B05": 6200
+    },
+    "m03": {
+      "B01": 6100
+    },
+    "m04": {
+      "B01": 3000,
+      "B07": 3400
+    },
+    "m05": {
+      "B01": 3200,
+      "B07": 2800
+    },
+    "m06": {
+      "B02": 5900
+    },
+    "m07": {
+      "B06": 5200,
+      "B07": 1600
+    },
+    "m08": {
+      "B03": 6100
+    },
+    "m09": {
+      "B02": 4900,
+      "B04": 900
+    },
+    "m10": {
+      "B02": 2800,
+      "B03": 3200
+    },
+    "m11": {
+      "B03": 5600,
+      "B07": 1100
+    },
+    "m12": {
+      "B04": 5900
+    },
+    "m13": {
+      "B04": 5600
+    },
+    "m14": {
+      "B06": 7200
+    },
+    "m15": {
+      "B06": 4300
+    }
+  },
+  "bruttoJeMitarbeiter": {
+    "_": "Le Brutto de la surface chantier (berechneLohnMonat) : Schichten + absences payées au Grundlohn.",
+    "m01": {
+      "2026-11": 3422.2,
+      "2026-12": 6559.8,
+      "kumuliert": 9982
+    },
+    "m02": {
+      "2026-11": 2991,
+      "2026-12": 5649.6,
+      "kumuliert": 8640.6
+    },
+    "m03": {
+      "2026-11": 3056.08,
+      "2026-12": 5882.4,
+      "kumuliert": 8938.48
+    },
+    "m04": {
+      "2026-11": 3576.48,
+      "2026-12": 5519.68,
+      "kumuliert": 9096.16
+    },
+    "m05": {
+      "2026-11": 3022.68,
+      "2026-12": 5719.56,
+      "kumuliert": 8742.24
+    },
+    "m06": {
+      "2026-11": 2732.56,
+      "2026-12": 5012.8,
+      "kumuliert": 7745.36
+    },
+    "m07": {
+      "2026-11": 3582.68,
+      "2026-12": 6838.2,
+      "kumuliert": 10420.88
+    },
+    "m08": {
+      "2026-11": 2926.8,
+      "2026-12": 5952,
+      "kumuliert": 8878.8
+    },
+    "m09": {
+      "2026-11": 3055.6,
+      "2026-12": 4887.4,
+      "kumuliert": 7943
+    },
+    "m10": {
+      "2026-11": 2663.4,
+      "2026-12": 5972.6,
+      "kumuliert": 8636
+    },
+    "m11": {
+      "2026-11": 3424.2,
+      "2026-12": 5089.4,
+      "kumuliert": 8513.6
+    },
+    "m12": {
+      "2026-11": 2886.4,
+      "2026-12": 3677.8,
+      "kumuliert": 6564.2
+    },
+    "m13": {
+      "2026-11": 2773.2,
+      "2026-12": 5403.6,
+      "kumuliert": 8176.8
+    },
+    "m14": {
+      "2026-11": 4063.88,
+      "2026-12": 5327.1,
+      "kumuliert": 9390.98
+    },
+    "m15": {
+      "2026-11": 2778.12,
+      "2026-12": 3031.2,
+      "kumuliert": 5809.32
+    },
+    "summeKumuliert": 127478.42
+  },
+  "absenzenBezahlt": {
+    "_": "Krank / Urlaub / UP au Grundlohn nu (katBetrag) — Krank NON payé pour un Teilzeit (n°64, M12).",
+    "m01": {
+      "2026-11": 0,
+      "2026-12": 2822.4
+    },
+    "m02": {
+      "2026-11": 0,
+      "2026-12": 2112
+    },
+    "m03": {
+      "2026-11": 0,
+      "2026-12": 2476.8
+    },
+    "m04": {
+      "2026-11": 0,
+      "2026-12": 1920
+    },
+    "m05": {
+      "2026-11": 0,
+      "2026-12": 2419.2
+    },
+    "m06": {
+      "2026-11": 393.6,
+      "2026-12": 1180.8
+    },
+    "m07": {
+      "2026-11": 0,
+      "2026-12": 2937.6
+    },
+    "m08": {
+      "2026-11": 0,
+      "2026-12": 2476.8
+    },
+    "m09": {
+      "2026-11": 0,
+      "2026-12": 1651.2
+    },
+    "m10": {
+      "2026-11": 480,
+      "2026-12": 1440
+    },
+    "m11": {
+      "2026-11": 0,
+      "2026-12": 1382.4
+    },
+    "m12": {
+      "2026-11": 0,
+      "2026-12": 393.6
+    },
+    "m13": {
+      "2026-11": 0,
+      "2026-12": 2246.4
+    },
+    "m14": {
+      "2026-11": 0,
+      "2026-12": 1641.6
+    },
+    "m15": {
+      "2026-11": 403.2,
+      "2026-12": 806.4
+    },
+    "summe": 29184
+  },
+  "zuschlaege": {
+    "_": "Les majorations par homme et par mois : les dimanches 2026-11-29, 2026-12-06, 2026-12-13, trois nuits (M03 03.12, M09 01.12, M14 03.12), et AUCUN Feiertag dans la fenêtre.",
+    "2026-11": {
+      "m01": {
+        "Sonntagszuschlag": 336.6
+      },
+      "m02": {
+        "Sonntagszuschlag": 303.6
+      },
+      "m03": {
+        "Sonntagszuschlag": 290.4
+      },
+      "m04": {
+        "Sonntagszuschlag": 336.6
+      },
+      "m05": {
+        "Sonntagszuschlag": 290.4
+      },
+      "m06": {
+        "Sonntagszuschlag": 277.2
+      },
+      "m07": {
+        "Sonntagszuschlag": 349.8
+      },
+      "m08": {
+        "Sonntagszuschlag": 290.4
+      },
+      "m09": {
+        "Sonntagszuschlag": 290.4
+      },
+      "m10": {
+        "Sonntagszuschlag": 336.6
+      },
+      "m11": {
+        "Sonntagszuschlag": 330
+      },
+      "m12": {
+        "Sonntagszuschlag": 283.8
+      },
+      "m13": {
+        "Sonntagszuschlag": 264
+      },
+      "m14": {
+        "Sonntagszuschlag": 389.4
+      },
+      "m15": {
+        "Sonntagszuschlag": 283.8
+      }
+    },
+    "2026-12": {
+      "m01": {
+        "Sonntagszuschlag": 336.6
+      },
+      "m02": {
+        "Sonntagszuschlag": 303.6
+      },
+      "m03": {
+        "Nachtzuschlag": 99,
+        "Sonntagszuschlag": 297
+      },
+      "m04": {
+        "Sonntagszuschlag": 106.08
+      },
+      "m05": {
+        "Sonntagszuschlag": 290.4
+      },
+      "m06": {
+        "Sonntagszuschlag": 277.2
+      },
+      "m07": {
+        "Sonntagszuschlag": 349.8
+      },
+      "m08": {
+        "Sonntagszuschlag": 290.4
+      },
+      "m09": {
+        "Nachtzuschlag": 99,
+        "Sonntagszuschlag": 290.4
+      },
+      "m10": {
+        "Sonntagszuschlag": 343.2
+      },
+      "m11": {
+        "Sonntagszuschlag": 330
+      },
+      "m12": {
+        "Sonntagszuschlag": 283.8
+      },
+      "m13": {
+        "Sonntagszuschlag": 264
+      },
+      "m14": {
+        "Nachtzuschlag": 130.5,
+        "Sonntagszuschlag": 380.6
+      },
+      "m15": {
+        "Sonntagszuschlag": 277.2
+      }
+    },
+    "summe": 9401.78
+  },
+  "auszahlung": {
+    "_": "Brutto − Abzüge (Vorschüsse retenus au dernier jour, Kraftstoff-Abzüge au mois du jour où le Kraftstoff les propose : Beleg + 3 jours).",
+    "m01": {
+      "2026-11": 3422.2,
+      "2026-12": 6259.8
+    },
+    "m02": {
+      "2026-11": 2991,
+      "2026-12": 5619.6
+    },
+    "m03": {
+      "2026-11": 3006.08,
+      "2026-12": 5882.4
+    },
+    "m04": {
+      "2026-11": 3576.48,
+      "2026-12": 5319.68
+    },
+    "m05": {
+      "2026-11": 2997.68,
+      "2026-12": 5719.56
+    },
+    "m06": {
+      "2026-11": 2732.56,
+      "2026-12": 5012.8
+    },
+    "m07": {
+      "2026-11": 3582.68,
+      "2026-12": 6588.2
+    },
+    "m08": {
+      "2026-11": 2926.8,
+      "2026-12": 5952
+    },
+    "m09": {
+      "2026-11": 2955.6,
+      "2026-12": 4887.4
+    },
+    "m10": {
+      "2026-11": 2663.4,
+      "2026-12": 5972.6
+    },
+    "m11": {
+      "2026-11": 3424.2,
+      "2026-12": 5054.4
+    },
+    "m12": {
+      "2026-11": 2886.4,
+      "2026-12": 3527.8
+    },
+    "m13": {
+      "2026-11": 2723.2,
+      "2026-12": 5403.6
+    },
+    "m14": {
+      "2026-11": 4063.88,
+      "2026-12": 4927.1
+    },
+    "m15": {
+      "2026-11": 2778.12,
+      "2026-12": 3031.2
+    }
+  },
+  "abzuege": {
+    "_": "Vorschüsse (n°115 : demandés dans l'acte 1, retenus le 2026-12-09, dernier jour des sept chantiers) et Kraftstoff-Abzüge (290 € au total, au mois du jour où le Kraftstoff les propose : Beleg + 3 jours) — deux portes, deux motifs.",
+    "m01": {
+      "vorschuss": 300,
+      "monat_vorschuss": "2026-12"
+    },
+    "m02": {
+      "kraftstoff": 30,
+      "monat_kraftstoff": "2026-12"
+    },
+    "m03": {
+      "kraftstoff": 50,
+      "monat_kraftstoff": "2026-11"
+    },
+    "m04": {
+      "vorschuss": 200,
+      "monat_vorschuss": "2026-12"
+    },
+    "m05": {
+      "kraftstoff": 25,
+      "monat_kraftstoff": "2026-11"
+    },
+    "m07": {
+      "vorschuss": 250,
+      "monat_vorschuss": "2026-12"
+    },
+    "m09": {
+      "kraftstoff": 100,
+      "monat_kraftstoff": "2026-11"
+    },
+    "m11": {
+      "kraftstoff": 35,
+      "monat_kraftstoff": "2026-12"
+    },
+    "m12": {
+      "vorschuss": 150,
+      "monat_vorschuss": "2026-12"
+    },
+    "m13": {
+      "kraftstoff": 50,
+      "monat_kraftstoff": "2026-11"
+    },
+    "m14": {
+      "vorschuss": 400,
+      "monat_vorschuss": "2026-12"
+    },
+    "summe": 1590
+  },
+  "nachweis": {
+    "_": "Le Stundenzettel imprimé contre le Brutto, document par document : 15 hommes × 2 mois = 30, delta 0,00.",
+    "delta": 0,
+    "dokumente": 30,
+    "stdUndZulagen": {
+      "m01": {
+        "2026-11": 3275.2,
+        "2026-12": 6047.2
+      },
+      "m02": {
+        "2026-11": 2856,
+        "2026-12": 5456
+      },
+      "m03": {
+        "2026-11": 2924.08,
+        "2026-12": 5652.72
+      },
+      "m04": {
+        "2026-11": 3423.48,
+        "2026-12": 4896.52
+      },
+      "m05": {
+        "2026-11": 2896.68,
+        "2026-12": 5522.52
+      },
+      "m06": {
+        "2026-11": 2607.56,
+        "2026-12": 4866.84
+      },
+      "m07": {
+        "2026-11": 3426.68,
+        "2026-12": 6310.92
+      },
+      "m08": {
+        "2026-11": 2797.8,
+        "2026-12": 5779
+      },
+      "m09": {
+        "2026-11": 2924.6,
+        "2026-12": 4526.6
+      },
+      "m10": {
+        "2026-11": 2513.4,
+        "2026-12": 5406.6
+      },
+      "m11": {
+        "2026-11": 3277.2,
+        "2026-12": 4805.2
+      },
+      "m12": {
+        "2026-11": 2763.4,
+        "2026-12": 3530.2
+      },
+      "m13": {
+        "2026-11": 2653.2,
+        "2026-12": 5193.2
+      },
+      "m14": {
+        "2026-11": 3890.88,
+        "2026-12": 4950.72
+      },
+      "m15": {
+        "2026-11": 2652.12,
+        "2026-12": 2857.48
+      }
+    }
+  },
+  "kosten": {
+    "_": "130 830 € par SEPT sources (cahier §5 H), chacune entrée par la porte de SON domaine.",
+    "lohn": 91500,
+    "kraftstoff": 8400,
+    "material": 5950,
+    "unterkunft": 6500,
+    "fuhrpark": 4910,
+    "verwaltung": 7290,
+    "statistiker": 6280,
+    "summe": 130830,
+    "jeKategorie": {
+      "material": 6100,
+      "kraftstoff": 8400,
+      "unterkunft": 6900,
+      "frei": 3600,
+      "leasing": 1800,
+      "steuern": 1760,
+      "verpflegung": 3750,
+      "ausbildung": 1440,
+      "psa_kleidung": 850,
+      "fremdleistung": 4480,
+      "verwaltung": 250
+    }
+  },
+  "statistik": {
+    "_": "La Rentabilität par Baustelle (période « jahr », ancre 2026-12-16, le dernier jour de la fenêtre) — la matrice §5 I/J du cahier, au centime.",
+    "B01": {
+      "erloes": 34400,
+      "kosten": 18332.41,
+      "lohn": 14800,
+      "kraftstoff": 1100,
+      "material": 671.03,
+      "sonstige": 1761.38,
+      "unterkunft": 0,
+      "kfz": 720.12,
+      "gewinn": 16067.59,
+      "marge": 46.7,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "B02": {
+      "erloes": 27500,
+      "kosten": 18339.9,
+      "lohn": 13600,
+      "kraftstoff": 1300,
+      "material": 928.33,
+      "sonstige": 1411.57,
+      "unterkunft": 1100,
+      "kfz": 794.42,
+      "gewinn": 9160.1,
+      "marge": 33.3,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "B03": {
+      "erloes": 30600,
+      "kosten": 21832.84,
+      "lohn": 14900,
+      "kraftstoff": 1500,
+      "material": 1219.4,
+      "sonstige": 3013.44,
+      "unterkunft": 1200,
+      "kfz": 564.68,
+      "gewinn": 8767.16,
+      "marge": 28.7,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "B04": {
+      "erloes": 18500,
+      "kosten": 20443.72,
+      "lohn": 12400,
+      "kraftstoff": 1200,
+      "material": 816.14,
+      "sonstige": 4127.58,
+      "unterkunft": 1900,
+      "kfz": 403.81,
+      "gewinn": -1943.72,
+      "marge": -10.5,
+      "defizit": true,
+      "erloesFehlt": false
+    },
+    "B05": {
+      "erloes": 21000,
+      "kosten": 12385.13,
+      "lohn": 10200,
+      "kraftstoff": 600,
+      "material": 427.93,
+      "sonstige": 1157.2,
+      "unterkunft": 0,
+      "kfz": 393.1,
+      "gewinn": 8614.87,
+      "marge": 41,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "B06": {
+      "erloes": 38600,
+      "kosten": 26956.27,
+      "lohn": 16700,
+      "kraftstoff": 1900,
+      "material": 1322.19,
+      "sonstige": 5134.08,
+      "unterkunft": 1900,
+      "kfz": 373.97,
+      "gewinn": 11643.73,
+      "marge": 30.2,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "B07": {
+      "erloes": 18700,
+      "kosten": 12539.73,
+      "lohn": 8900,
+      "kraftstoff": 800,
+      "material": 714.98,
+      "sonstige": 1324.75,
+      "unterkunft": 800,
+      "kfz": 309.9,
+      "gewinn": 6160.27,
+      "marge": 32.9,
+      "defizit": false,
+      "erloesFehlt": false
+    },
+    "summe": {
+      "lohn": 91500,
+      "kraftstoff": 8400,
+      "material": 6100,
+      "sonstige": 17930,
+      "unterkunft": 6900,
+      "kfz": 3560,
+      "sonstigeRest": 14370,
+      "pauschalUmlage": 0,
+      "kosten": 130830,
+      "erloes": 189300,
+      "gewinn": 58470,
+      "marge": 30.9,
+      "margeGenau": 30.89,
+      "defizitaer": 1,
+      "erloesFehlt": 0
+    },
+    "_spalten": {
+      "_": "Les colonnes d'écran attendues, modélisées depuis le sol (voir le commentaire de la dérivation).",
+      "B01": {
+        "material": 671.03,
+        "unterkunft": 0,
+        "kfz": 720.12
+      },
+      "B02": {
+        "material": 928.33,
+        "unterkunft": 1100,
+        "kfz": 794.42
+      },
+      "B03": {
+        "material": 1219.4,
+        "unterkunft": 1200,
+        "kfz": 564.68
+      },
+      "B04": {
+        "material": 816.14,
+        "unterkunft": 1900,
+        "kfz": 403.81
+      },
+      "B05": {
+        "material": 427.93,
+        "unterkunft": 0,
+        "kfz": 393.1
+      },
+      "B06": {
+        "material": 1322.19,
+        "unterkunft": 1900,
+        "kfz": 373.97
+      },
+      "B07": {
+        "material": 714.98,
+        "unterkunft": 800,
+        "kfz": 309.9
+      }
+    }
+  },
+  "vorRechnungen": {
+    "_": "Au 2026-12-05 (fin de l'acte 2) : B05 et B07 ont des Kosten et aucune Rechnung — erloesFehlt, jamais un déficit artificiel (cahier §4 T).",
+    "bis": "2026-12-05",
+    "B05": {
+      "erloes": 0,
+      "erloesFehlt": true,
+      "defizit": false,
+      "lohn": 6932.6,
+      "kosten": 9317.73
+    },
+    "B07": {
+      "erloes": 0,
+      "erloesFehlt": true,
+      "defizit": false,
+      "lohn": 6316.56,
+      "kosten": 9716.29
+    }
+  },
+  "welt": {
+    "_": "La forme du sol, en nombres.",
+    "mitarbeiter": 15,
+    "baustellen": 7,
+    "fahrzeuge": 8,
+    "unterkuenfte": 4,
+    "artikel": 8,
+    "profile": 15,
+    "funktionsCodes": 13,
+    "schichten": 162,
+    "bueroTage": 34,
+    "abwesenheiten": {
+      "krank": 17,
+      "urlaub": 21,
+      "up": 19
+    },
+    "kraftstoffAnfragen": 32,
+    "materialAusgaben": 24,
+    "rechnungen": 8,
+    "phasen": 4,
+    "tage": 21
+  },
+  "wirtschaft": {
+    "_": "Les trois niveaux d'Erlös et la complétude AVANT le mot déficit, par Baustelle (Wirtschaft.jsx) — dérivés de erloesStufenJeBaustelle/vollstaendigkeit/defizitUrteil, jamais recalculés ici.",
+    "B01": {
+      "fakturiert": {
+        "wert": 34400,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 34400,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    },
+    "B02": {
+      "fakturiert": {
+        "wert": 27500,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 27500,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    },
+    "B03": {
+      "fakturiert": {
+        "wert": 30600,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 30600,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    },
+    "B04": {
+      "fakturiert": {
+        "wert": 18500,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 18500,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "defizit_bestaetigt",
+        "wort": "Defizit bestätigt"
+      }
+    },
+    "B05": {
+      "fakturiert": {
+        "wert": 21000,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 21000,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    },
+    "B06": {
+      "fakturiert": {
+        "wert": 38600,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 38600,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    },
+    "B07": {
+      "fakturiert": {
+        "wert": 18700,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 18700,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    }
+  },
+  "bueroMonat": {
+    "_": "La photo bueroLohnMonat() par mois et par homme de bureau — heures ERFASST, heures qui FONT FOI (geprueft), Bürolohn ou salaire fixe, Soll de la configuration (bueroSoll). Un homme sans ligne de bureau ce mois-là est ABSENT de la section, jamais un zéro inventé.",
+    "2026-11": {
+      "m01": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 235.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m02": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 211.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m03": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 206.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m04": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 240,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m05": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 201.6,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m06": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 196.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m07": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 244.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m08": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 206.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m09": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 206.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m10": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 240,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m11": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 230.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m12": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 196.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m13": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 187.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m14": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 273.6,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m15": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 201.6,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      }
+    },
+    "2026-12": {
+      "m01": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 235.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m02": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 211.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m03": {
+        "erfasst": 8,
+        "stunden": 8,
+        "betrag": 412.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m04": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 240,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m05": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 201.6,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m06": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 196.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m07": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 244.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m08": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 206.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m09": {
+        "erfasst": 8,
+        "stunden": 8,
+        "betrag": 412.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m10": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 240,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m11": {
+        "erfasst": 8,
+        "stunden": 8,
+        "betrag": 460.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m12": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 196.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m13": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 187.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m14": {
+        "erfasst": 8,
+        "stunden": 8,
+        "betrag": 547.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m15": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 201.6,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      }
+    }
+  },
+  "tankgeldSeuil": {
+    "standard": {
+      "tankAufmerksamkeitAbEuro": 150,
+      "tankAufmerksamkeitAbTagen": 2,
+      "tankHochAbEuro": 400,
+      "ruheHinweisAbTagenInFolge": 5,
+      "ruheMitfahrerFaktor": 2
+    },
+    "redefini": false,
+    "aktuell": {
+      "tankAufmerksamkeitAbEuro": 150,
+      "tankAufmerksamkeitAbTagen": 2,
+      "tankHochAbEuro": 400,
+      "ruheHinweisAbTagenInFolge": 5,
+      "ruheMitfahrerFaktor": 2
+    }
+  },
+  "lohnkonditionenDatiert": {
+    "seme": false,
+    "konditionen": []
+  },
+  "jalons": {
+    "_": "L'état du monde à chaque jalon de l'écran (concept LAUF 4, §7 point 3), dérivé par jalonMessen sur mondeMitLohn(jalon). Avant le 09.12 le monde est incomplet : ces nombres ne sont pas les cibles du cahier, ils sont ce que l'écran doit montrer ce jour-là.",
+    "2026-11-30": {
+      "bis": "2026-11-30",
+      "lohnBaustelle": {
+        "B01": 9040.64,
+        "B02": 5578.96,
+        "B03": 7084.8,
+        "B04": 5999.8,
+        "B05": 3817.4,
+        "B06": 8896.72,
+        "B07": 3187.16
+      },
+      "lohnTotal": 43605.48,
+      "lohnJeMonat": {
+        "2026-11": 43605.48,
+        "2026-12": 0
+      },
+      "zuschlaegeJeMonat": {
+        "2026-11": 4653,
+        "2026-12": 0
+      },
+      "absenzenJeMonat": {
+        "2026-11": 1276.8,
+        "2026-12": 0
+      },
+      "bruttoJeMonat": {
+        "2026-11": 46955.28,
+        "2026-12": 0
+      },
+      "auszahlungJeMonat": {
+        "2026-11": 46730.28,
+        "2026-12": 0
+      },
+      "bruttoJeMitarbeiter": {
+        "m01": {
+          "2026-11": 3422.2
+        },
+        "m02": {
+          "2026-11": 2991
+        },
+        "m03": {
+          "2026-11": 3056.08
+        },
+        "m04": {
+          "2026-11": 3576.48
+        },
+        "m05": {
+          "2026-11": 3022.68
+        },
+        "m06": {
+          "2026-11": 2732.56
+        },
+        "m07": {
+          "2026-11": 3582.68
+        },
+        "m08": {
+          "2026-11": 2926.8
+        },
+        "m09": {
+          "2026-11": 3055.6
+        },
+        "m10": {
+          "2026-11": 2663.4
+        },
+        "m11": {
+          "2026-11": 3424.2
+        },
+        "m12": {
+          "2026-11": 2886.4
+        },
+        "m13": {
+          "2026-11": 2773.2
+        },
+        "m14": {
+          "2026-11": 4063.88
+        },
+        "m15": {
+          "2026-11": 2778.12
+        }
+      },
+      "absenzenBezahlt": {
+        "m01": {
+          "2026-11": 0
+        },
+        "m02": {
+          "2026-11": 0
+        },
+        "m03": {
+          "2026-11": 0
+        },
+        "m04": {
+          "2026-11": 0
+        },
+        "m05": {
+          "2026-11": 0
+        },
+        "m06": {
+          "2026-11": 393.6
+        },
+        "m07": {
+          "2026-11": 0
+        },
+        "m08": {
+          "2026-11": 0
+        },
+        "m09": {
+          "2026-11": 0
+        },
+        "m10": {
+          "2026-11": 480
+        },
+        "m11": {
+          "2026-11": 0
+        },
+        "m12": {
+          "2026-11": 0
+        },
+        "m13": {
+          "2026-11": 0
+        },
+        "m14": {
+          "2026-11": 0
+        },
+        "m15": {
+          "2026-11": 403.2
+        }
+      },
+      "auszahlung": {
+        "m01": {
+          "2026-11": 3422.2
+        },
+        "m02": {
+          "2026-11": 2991
+        },
+        "m03": {
+          "2026-11": 3006.08
+        },
+        "m04": {
+          "2026-11": 3576.48
+        },
+        "m05": {
+          "2026-11": 2997.68
+        },
+        "m06": {
+          "2026-11": 2732.56
+        },
+        "m07": {
+          "2026-11": 3582.68
+        },
+        "m08": {
+          "2026-11": 2926.8
+        },
+        "m09": {
+          "2026-11": 2955.6
+        },
+        "m10": {
+          "2026-11": 2663.4
+        },
+        "m11": {
+          "2026-11": 3424.2
+        },
+        "m12": {
+          "2026-11": 2886.4
+        },
+        "m13": {
+          "2026-11": 2723.2
+        },
+        "m14": {
+          "2026-11": 4063.88
+        },
+        "m15": {
+          "2026-11": 2778.12
+        }
+      },
+      "kosten": {
+        "lohn": 43605.48,
+        "kraftstoff": 5080,
+        "material": 7350,
+        "unterkunft": 6500,
+        "fuhrpark": 420,
+        "verwaltung": 7290,
+        "statistiker": 6280,
+        "summe": 76525.48
+      },
+      "statistik": {
+        "B07": {
+          "erloes": 0,
+          "kosten": 5906.89,
+          "lohn": 3187.16,
+          "kraftstoff": 500,
+          "material": 714.98,
+          "sonstige": 704.75,
+          "unterkunft": 800,
+          "kfz": 89.9,
+          "gewinn": -5906.89,
+          "marge": null,
+          "defizit": false,
+          "erloesFehlt": true
+        },
+        "B05": {
+          "erloes": 0,
+          "kosten": 5382.53,
+          "lohn": 3817.4,
+          "kraftstoff": 430,
+          "material": 427.93,
+          "sonstige": 707.2,
+          "unterkunft": 0,
+          "kfz": 93.1,
+          "gewinn": -5382.53,
+          "marge": null,
+          "defizit": false,
+          "erloesFehlt": true
+        },
+        "B04": {
+          "erloes": 18500,
+          "kosten": 13243.52,
+          "lohn": 5999.8,
+          "kraftstoff": 600,
+          "material": 816.14,
+          "sonstige": 3927.58,
+          "unterkunft": 1900,
+          "kfz": 203.81,
+          "gewinn": 5256.48,
+          "marge": 28.4,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B03": {
+          "erloes": 28000,
+          "kosten": 13497.64,
+          "lohn": 7084.8,
+          "kraftstoff": 600,
+          "material": 2019.4,
+          "sonstige": 2593.44,
+          "unterkunft": 1200,
+          "kfz": 144.68,
+          "gewinn": 14502.36,
+          "marge": 51.8,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B02": {
+          "erloes": 27500,
+          "kosten": 9868.86,
+          "lohn": 5578.96,
+          "kraftstoff": 950,
+          "material": 1228.33,
+          "sonstige": 1011.57,
+          "unterkunft": 1100,
+          "kfz": 394.42,
+          "gewinn": 17631.14,
+          "marge": 64.1,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B01": {
+          "erloes": 34400,
+          "kosten": 12673.05,
+          "lohn": 9040.64,
+          "kraftstoff": 1100,
+          "material": 971.03,
+          "sonstige": 1561.38,
+          "unterkunft": 0,
+          "kfz": 520.12,
+          "gewinn": 21726.95,
+          "marge": 63.2,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B06": {
+          "erloes": 38600,
+          "kosten": 15952.99,
+          "lohn": 8896.72,
+          "kraftstoff": 900,
+          "material": 1322.19,
+          "sonstige": 2934.08,
+          "unterkunft": 1900,
+          "kfz": 373.97,
+          "gewinn": 22647.01,
+          "marge": 58.7,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "summe": {
+          "lohn": 43605.48,
+          "kraftstoff": 5080,
+          "material": 7500,
+          "sonstige": 13440,
+          "unterkunft": 6900,
+          "kfz": 1820,
+          "kosten": 76525.48,
+          "erloes": 147000,
+          "gewinn": 70474.52,
+          "marge": 47.9,
+          "margeGenau": 47.94,
+          "defizitaer": 0,
+          "erloesFehlt": 2
+        }
+      },
+      "welt": {
+        "schichten": 72,
+        "schichtenDurchgefuehrt": 72,
+        "abwesenheiten": {
+          "krank": 2,
+          "urlaub": 1
+        },
+        "schulungen": 0,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 17,
+        "kraftstoffFreigegeben": 5340,
+        "kraftstoffBelege": 4300,
+        "lohnabzuege": {
+          "anzahl": 4,
+          "summe": 225
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 21,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 8,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      }
+    },
+    "2026-12-05": {
+      "bis": "2026-12-05",
+      "lohnBaustelle": {
+        "B01": 12446.24,
+        "B02": 9549.96,
+        "B03": 11203.8,
+        "B04": 8681.6,
+        "B05": 6932.6,
+        "B06": 12563.9,
+        "B07": 6316.56
+      },
+      "lohnTotal": 67694.66,
+      "lohnJeMonat": {
+        "2026-11": 43605.48,
+        "2026-12": 24089.18
+      },
+      "zuschlaegeJeMonat": {
+        "2026-11": 4653,
+        "2026-12": 328.5
+      },
+      "absenzenJeMonat": {
+        "2026-11": 1276.8,
+        "2026-12": 10972.8
+      },
+      "bruttoJeMonat": {
+        "2026-11": 46955.28,
+        "2026-12": 37002.7
+      },
+      "auszahlungJeMonat": {
+        "2026-11": 46730.28,
+        "2026-12": 36937.7
+      },
+      "bruttoJeMitarbeiter": {
+        "m01": {
+          "2026-11": 3422.2,
+          "2026-12": 2727.6
+        },
+        "m02": {
+          "2026-11": 2991,
+          "2026-12": 2455.2
+        },
+        "m03": {
+          "2026-11": 3056.08,
+          "2026-12": 2495.4
+        },
+        "m04": {
+          "2026-11": 3576.48,
+          "2026-12": 2994.4
+        },
+        "m05": {
+          "2026-11": 3022.68,
+          "2026-12": 2354.4
+        },
+        "m06": {
+          "2026-11": 2732.56,
+          "2026-12": 2446
+        },
+        "m07": {
+          "2026-11": 3582.68,
+          "2026-12": 2851.2
+        },
+        "m08": {
+          "2026-11": 2926.8,
+          "2026-12": 2413.2
+        },
+        "m09": {
+          "2026-11": 3055.6,
+          "2026-12": 2345.8
+        },
+        "m10": {
+          "2026-11": 2663.4,
+          "2026-12": 3003
+        },
+        "m11": {
+          "2026-11": 3424.2,
+          "2026-12": 2509.2
+        },
+        "m12": {
+          "2026-11": 2886.4,
+          "2026-12": 1484.8
+        },
+        "m13": {
+          "2026-11": 2773.2,
+          "2026-12": 2188.8
+        },
+        "m14": {
+          "2026-11": 4063.88,
+          "2026-12": 2534.1
+        },
+        "m15": {
+          "2026-11": 2778.12,
+          "2026-12": 2199.6
+        }
+      },
+      "absenzenBezahlt": {
+        "m01": {
+          "2026-11": 0,
+          "2026-12": 940.8
+        },
+        "m02": {
+          "2026-11": 0,
+          "2026-12": 844.8
+        },
+        "m03": {
+          "2026-11": 0,
+          "2026-12": 825.6
+        },
+        "m04": {
+          "2026-11": 0,
+          "2026-12": 480
+        },
+        "m05": {
+          "2026-11": 0,
+          "2026-12": 806.4
+        },
+        "m06": {
+          "2026-11": 393.6,
+          "2026-12": 393.6
+        },
+        "m07": {
+          "2026-11": 0,
+          "2026-12": 979.2
+        },
+        "m08": {
+          "2026-11": 0,
+          "2026-12": 825.6
+        },
+        "m09": {
+          "2026-11": 0,
+          "2026-12": 825.6
+        },
+        "m10": {
+          "2026-11": 480,
+          "2026-12": 480
+        },
+        "m11": {
+          "2026-11": 0,
+          "2026-12": 921.6
+        },
+        "m12": {
+          "2026-11": 0,
+          "2026-12": 0
+        },
+        "m13": {
+          "2026-11": 0,
+          "2026-12": 748.8
+        },
+        "m14": {
+          "2026-11": 0,
+          "2026-12": 1094.4
+        },
+        "m15": {
+          "2026-11": 403.2,
+          "2026-12": 806.4
+        }
+      },
+      "auszahlung": {
+        "m01": {
+          "2026-11": 3422.2,
+          "2026-12": 2727.6
+        },
+        "m02": {
+          "2026-11": 2991,
+          "2026-12": 2425.2
+        },
+        "m03": {
+          "2026-11": 3006.08,
+          "2026-12": 2495.4
+        },
+        "m04": {
+          "2026-11": 3576.48,
+          "2026-12": 2994.4
+        },
+        "m05": {
+          "2026-11": 2997.68,
+          "2026-12": 2354.4
+        },
+        "m06": {
+          "2026-11": 2732.56,
+          "2026-12": 2446
+        },
+        "m07": {
+          "2026-11": 3582.68,
+          "2026-12": 2851.2
+        },
+        "m08": {
+          "2026-11": 2926.8,
+          "2026-12": 2413.2
+        },
+        "m09": {
+          "2026-11": 2955.6,
+          "2026-12": 2345.8
+        },
+        "m10": {
+          "2026-11": 2663.4,
+          "2026-12": 3003
+        },
+        "m11": {
+          "2026-11": 3424.2,
+          "2026-12": 2474.2
+        },
+        "m12": {
+          "2026-11": 2886.4,
+          "2026-12": 1484.8
+        },
+        "m13": {
+          "2026-11": 2723.2,
+          "2026-12": 2188.8
+        },
+        "m14": {
+          "2026-11": 4063.88,
+          "2026-12": 2534.1
+        },
+        "m15": {
+          "2026-11": 2778.12,
+          "2026-12": 2199.6
+        }
+      },
+      "kosten": {
+        "lohn": 67694.66,
+        "kraftstoff": 7900,
+        "material": 7830,
+        "unterkunft": 6500,
+        "fuhrpark": 4510,
+        "verwaltung": 7290,
+        "statistiker": 6280,
+        "summe": 108004.66
+      },
+      "statistik": {
+        "B07": {
+          "erloes": 0,
+          "kosten": 9716.29,
+          "lohn": 6316.56,
+          "kraftstoff": 800,
+          "material": 874.98,
+          "sonstige": 924.75,
+          "unterkunft": 800,
+          "kfz": 309.9,
+          "gewinn": -9716.29,
+          "marge": null,
+          "defizit": false,
+          "erloesFehlt": true
+        },
+        "B05": {
+          "erloes": 0,
+          "kosten": 9317.73,
+          "lohn": 6932.6,
+          "kraftstoff": 600,
+          "material": 627.93,
+          "sonstige": 1157.2,
+          "unterkunft": 0,
+          "kfz": 393.1,
+          "gewinn": -9317.73,
+          "marge": null,
+          "defizit": false,
+          "erloesFehlt": true
+        },
+        "B04": {
+          "erloes": 18500,
+          "kosten": 16725.32,
+          "lohn": 8681.6,
+          "kraftstoff": 1200,
+          "material": 816.14,
+          "sonstige": 4127.58,
+          "unterkunft": 1900,
+          "kfz": 403.81,
+          "gewinn": 1774.68,
+          "marge": 9.6,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B03": {
+          "erloes": 28000,
+          "kosten": 18436.64,
+          "lohn": 11203.8,
+          "kraftstoff": 1000,
+          "material": 2019.4,
+          "sonstige": 3013.44,
+          "unterkunft": 1200,
+          "kfz": 564.68,
+          "gewinn": 9563.36,
+          "marge": 34.2,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B02": {
+          "erloes": 27500,
+          "kosten": 14589.86,
+          "lohn": 9549.96,
+          "kraftstoff": 1300,
+          "material": 1228.33,
+          "sonstige": 1411.57,
+          "unterkunft": 1100,
+          "kfz": 794.42,
+          "gewinn": 12910.14,
+          "marge": 46.9,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B06": {
+          "erloes": 38600,
+          "kosten": 22940.17,
+          "lohn": 12563.9,
+          "kraftstoff": 1900,
+          "material": 1442.19,
+          "sonstige": 5134.08,
+          "unterkunft": 1900,
+          "kfz": 373.97,
+          "gewinn": 15659.83,
+          "marge": 40.6,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B01": {
+          "erloes": 34400,
+          "kosten": 16278.65,
+          "lohn": 12446.24,
+          "kraftstoff": 1100,
+          "material": 971.03,
+          "sonstige": 1761.38,
+          "unterkunft": 0,
+          "kfz": 720.12,
+          "gewinn": 18121.35,
+          "marge": 52.7,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "summe": {
+          "lohn": 67694.66,
+          "kraftstoff": 7900,
+          "material": 7980,
+          "sonstige": 17530,
+          "unterkunft": 6900,
+          "kfz": 3560,
+          "kosten": 108004.66,
+          "erloes": 147000,
+          "gewinn": 38995.34,
+          "marge": 26.5,
+          "margeGenau": 26.53,
+          "defizitaer": 0,
+          "erloesFehlt": 2
+        }
+      },
+      "welt": {
+        "schichten": 120,
+        "schichtenDurchgefuehrt": 120,
+        "abwesenheiten": {
+          "krank": 14,
+          "urlaub": 1
+        },
+        "schulungen": 15,
+        "bueroTage": 28,
+        "kraftstoffAnfragen": 29,
+        "kraftstoffFreigegeben": 8190,
+        "kraftstoffBelege": 7400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 2
+        },
+        "kfzKosten": 21,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      }
+    },
+    "2026-12-09": {
+      "bis": "2026-12-09",
+      "lohnBaustelle": {
+        "B01": 14800,
+        "B02": 13600,
+        "B03": 14900,
+        "B04": 12400,
+        "B05": 10200,
+        "B06": 16700,
+        "B07": 8900
+      },
+      "lohnTotal": 91500,
+      "lohnJeMonat": {
+        "2026-11": 43605.48,
+        "2026-12": 47894.52
+      },
+      "zuschlaegeJeMonat": {
+        "2026-11": 4653,
+        "2026-12": 4748.78
+      },
+      "absenzenJeMonat": {
+        "2026-11": 1276.8,
+        "2026-12": 17606.4
+      },
+      "bruttoJeMonat": {
+        "2026-11": 46955.28,
+        "2026-12": 70222.34
+      },
+      "auszahlungJeMonat": {
+        "2026-11": 46730.28,
+        "2026-12": 68857.34
+      },
+      "bruttoJeMitarbeiter": {
+        "m01": {
+          "2026-11": 3422.2,
+          "2026-12": 5148.6
+        },
+        "m02": {
+          "2026-11": 2991,
+          "2026-12": 4804.8
+        },
+        "m03": {
+          "2026-11": 3056.08,
+          "2026-12": 4644
+        },
+        "m04": {
+          "2026-11": 3576.48,
+          "2026-12": 5039.68
+        },
+        "m05": {
+          "2026-11": 3022.68,
+          "2026-12": 4509.96
+        },
+        "m06": {
+          "2026-11": 2732.56,
+          "2026-12": 4619.2
+        },
+        "m07": {
+          "2026-11": 3582.68,
+          "2026-12": 5369.4
+        },
+        "m08": {
+          "2026-11": 2926.8,
+          "2026-12": 4713.6
+        },
+        "m09": {
+          "2026-11": 3055.6,
+          "2026-12": 4474.6
+        },
+        "m10": {
+          "2026-11": 2663.4,
+          "2026-12": 5492.6
+        },
+        "m11": {
+          "2026-11": 3424.2,
+          "2026-12": 5089.4
+        },
+        "m12": {
+          "2026-11": 2886.4,
+          "2026-12": 3677.8
+        },
+        "m13": {
+          "2026-11": 2773.2,
+          "2026-12": 4280.4
+        },
+        "m14": {
+          "2026-11": 4063.88,
+          "2026-12": 5327.1
+        },
+        "m15": {
+          "2026-11": 2778.12,
+          "2026-12": 3031.2
+        }
+      },
+      "absenzenBezahlt": {
+        "m01": {
+          "2026-11": 0,
+          "2026-12": 1411.2
+        },
+        "m02": {
+          "2026-11": 0,
+          "2026-12": 1267.2
+        },
+        "m03": {
+          "2026-11": 0,
+          "2026-12": 1238.4
+        },
+        "m04": {
+          "2026-11": 0,
+          "2026-12": 1440
+        },
+        "m05": {
+          "2026-11": 0,
+          "2026-12": 1209.6
+        },
+        "m06": {
+          "2026-11": 393.6,
+          "2026-12": 787.2
+        },
+        "m07": {
+          "2026-11": 0,
+          "2026-12": 1468.8
+        },
+        "m08": {
+          "2026-11": 0,
+          "2026-12": 1238.4
+        },
+        "m09": {
+          "2026-11": 0,
+          "2026-12": 1238.4
+        },
+        "m10": {
+          "2026-11": 480,
+          "2026-12": 960
+        },
+        "m11": {
+          "2026-11": 0,
+          "2026-12": 1382.4
+        },
+        "m12": {
+          "2026-11": 0,
+          "2026-12": 393.6
+        },
+        "m13": {
+          "2026-11": 0,
+          "2026-12": 1123.2
+        },
+        "m14": {
+          "2026-11": 0,
+          "2026-12": 1641.6
+        },
+        "m15": {
+          "2026-11": 403.2,
+          "2026-12": 806.4
+        }
+      },
+      "auszahlung": {
+        "m01": {
+          "2026-11": 3422.2,
+          "2026-12": 4848.6
+        },
+        "m02": {
+          "2026-11": 2991,
+          "2026-12": 4774.8
+        },
+        "m03": {
+          "2026-11": 3006.08,
+          "2026-12": 4644
+        },
+        "m04": {
+          "2026-11": 3576.48,
+          "2026-12": 4839.68
+        },
+        "m05": {
+          "2026-11": 2997.68,
+          "2026-12": 4509.96
+        },
+        "m06": {
+          "2026-11": 2732.56,
+          "2026-12": 4619.2
+        },
+        "m07": {
+          "2026-11": 3582.68,
+          "2026-12": 5119.4
+        },
+        "m08": {
+          "2026-11": 2926.8,
+          "2026-12": 4713.6
+        },
+        "m09": {
+          "2026-11": 2955.6,
+          "2026-12": 4474.6
+        },
+        "m10": {
+          "2026-11": 2663.4,
+          "2026-12": 5492.6
+        },
+        "m11": {
+          "2026-11": 3424.2,
+          "2026-12": 5054.4
+        },
+        "m12": {
+          "2026-11": 2886.4,
+          "2026-12": 3527.8
+        },
+        "m13": {
+          "2026-11": 2723.2,
+          "2026-12": 4280.4
+        },
+        "m14": {
+          "2026-11": 4063.88,
+          "2026-12": 4927.1
+        },
+        "m15": {
+          "2026-11": 2778.12,
+          "2026-12": 3031.2
+        }
+      },
+      "kosten": {
+        "lohn": 91500,
+        "kraftstoff": 8400,
+        "material": 5950,
+        "unterkunft": 6500,
+        "fuhrpark": 4910,
+        "verwaltung": 7290,
+        "statistiker": 6280,
+        "summe": 130830
+      },
+      "statistik": {
+        "B04": {
+          "erloes": 18500,
+          "kosten": 20443.72,
+          "lohn": 12400,
+          "kraftstoff": 1200,
+          "material": 816.14,
+          "sonstige": 4127.58,
+          "unterkunft": 1900,
+          "kfz": 403.81,
+          "gewinn": -1943.72,
+          "marge": -10.5,
+          "defizit": true,
+          "erloesFehlt": false
+        },
+        "B07": {
+          "erloes": 18700,
+          "kosten": 12539.73,
+          "lohn": 8900,
+          "kraftstoff": 800,
+          "material": 714.98,
+          "sonstige": 1324.75,
+          "unterkunft": 800,
+          "kfz": 309.9,
+          "gewinn": 6160.27,
+          "marge": 32.9,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B05": {
+          "erloes": 21000,
+          "kosten": 12385.13,
+          "lohn": 10200,
+          "kraftstoff": 600,
+          "material": 427.93,
+          "sonstige": 1157.2,
+          "unterkunft": 0,
+          "kfz": 393.1,
+          "gewinn": 8614.87,
+          "marge": 41,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B03": {
+          "erloes": 30600,
+          "kosten": 21832.84,
+          "lohn": 14900,
+          "kraftstoff": 1500,
+          "material": 1219.4,
+          "sonstige": 3013.44,
+          "unterkunft": 1200,
+          "kfz": 564.68,
+          "gewinn": 8767.16,
+          "marge": 28.7,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B02": {
+          "erloes": 27500,
+          "kosten": 18339.9,
+          "lohn": 13600,
+          "kraftstoff": 1300,
+          "material": 928.33,
+          "sonstige": 1411.57,
+          "unterkunft": 1100,
+          "kfz": 794.42,
+          "gewinn": 9160.1,
+          "marge": 33.3,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B06": {
+          "erloes": 38600,
+          "kosten": 26956.27,
+          "lohn": 16700,
+          "kraftstoff": 1900,
+          "material": 1322.19,
+          "sonstige": 5134.08,
+          "unterkunft": 1900,
+          "kfz": 373.97,
+          "gewinn": 11643.73,
+          "marge": 30.2,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B01": {
+          "erloes": 34400,
+          "kosten": 18332.41,
+          "lohn": 14800,
+          "kraftstoff": 1100,
+          "material": 671.03,
+          "sonstige": 1761.38,
+          "unterkunft": 0,
+          "kfz": 720.12,
+          "gewinn": 16067.59,
+          "marge": 46.7,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "summe": {
+          "lohn": 91500,
+          "kraftstoff": 8400,
+          "material": 6100,
+          "sonstige": 17930,
+          "unterkunft": 6900,
+          "kfz": 3560,
+          "kosten": 130830,
+          "erloes": 189300,
+          "gewinn": 58470,
+          "marge": 30.9,
+          "margeGenau": 30.89,
+          "defizitaer": 1,
+          "erloesFehlt": 0
+        }
+      },
+      "welt": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 30,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      }
+    },
+    "2026-12-16": {
+      "bis": "2026-12-16",
+      "lohnBaustelle": {
+        "B01": 14800,
+        "B02": 13600,
+        "B03": 14900,
+        "B04": 12400,
+        "B05": 10200,
+        "B06": 16700,
+        "B07": 8900
+      },
+      "lohnTotal": 91500,
+      "lohnJeMonat": {
+        "2026-11": 43605.48,
+        "2026-12": 47894.52
+      },
+      "zuschlaegeJeMonat": {
+        "2026-11": 4653,
+        "2026-12": 4748.78
+      },
+      "absenzenJeMonat": {
+        "2026-11": 1276.8,
+        "2026-12": 27907.2
+      },
+      "bruttoJeMonat": {
+        "2026-11": 46955.28,
+        "2026-12": 80523.14
+      },
+      "auszahlungJeMonat": {
+        "2026-11": 46730.28,
+        "2026-12": 79158.14
+      },
+      "bruttoJeMitarbeiter": {
+        "m01": {
+          "2026-11": 3422.2,
+          "2026-12": 6559.8
+        },
+        "m02": {
+          "2026-11": 2991,
+          "2026-12": 5649.6
+        },
+        "m03": {
+          "2026-11": 3056.08,
+          "2026-12": 5882.4
+        },
+        "m04": {
+          "2026-11": 3576.48,
+          "2026-12": 5519.68
+        },
+        "m05": {
+          "2026-11": 3022.68,
+          "2026-12": 5719.56
+        },
+        "m06": {
+          "2026-11": 2732.56,
+          "2026-12": 5012.8
+        },
+        "m07": {
+          "2026-11": 3582.68,
+          "2026-12": 6838.2
+        },
+        "m08": {
+          "2026-11": 2926.8,
+          "2026-12": 5952
+        },
+        "m09": {
+          "2026-11": 3055.6,
+          "2026-12": 4887.4
+        },
+        "m10": {
+          "2026-11": 2663.4,
+          "2026-12": 5972.6
+        },
+        "m11": {
+          "2026-11": 3424.2,
+          "2026-12": 5089.4
+        },
+        "m12": {
+          "2026-11": 2886.4,
+          "2026-12": 3677.8
+        },
+        "m13": {
+          "2026-11": 2773.2,
+          "2026-12": 5403.6
+        },
+        "m14": {
+          "2026-11": 4063.88,
+          "2026-12": 5327.1
+        },
+        "m15": {
+          "2026-11": 2778.12,
+          "2026-12": 3031.2
+        }
+      },
+      "absenzenBezahlt": {
+        "m01": {
+          "2026-11": 0,
+          "2026-12": 2822.4
+        },
+        "m02": {
+          "2026-11": 0,
+          "2026-12": 2112
+        },
+        "m03": {
+          "2026-11": 0,
+          "2026-12": 2476.8
+        },
+        "m04": {
+          "2026-11": 0,
+          "2026-12": 1920
+        },
+        "m05": {
+          "2026-11": 0,
+          "2026-12": 2419.2
+        },
+        "m06": {
+          "2026-11": 393.6,
+          "2026-12": 1180.8
+        },
+        "m07": {
+          "2026-11": 0,
+          "2026-12": 2937.6
+        },
+        "m08": {
+          "2026-11": 0,
+          "2026-12": 2476.8
+        },
+        "m09": {
+          "2026-11": 0,
+          "2026-12": 1651.2
+        },
+        "m10": {
+          "2026-11": 480,
+          "2026-12": 1440
+        },
+        "m11": {
+          "2026-11": 0,
+          "2026-12": 1382.4
+        },
+        "m12": {
+          "2026-11": 0,
+          "2026-12": 393.6
+        },
+        "m13": {
+          "2026-11": 0,
+          "2026-12": 2246.4
+        },
+        "m14": {
+          "2026-11": 0,
+          "2026-12": 1641.6
+        },
+        "m15": {
+          "2026-11": 403.2,
+          "2026-12": 806.4
+        }
+      },
+      "auszahlung": {
+        "m01": {
+          "2026-11": 3422.2,
+          "2026-12": 6259.8
+        },
+        "m02": {
+          "2026-11": 2991,
+          "2026-12": 5619.6
+        },
+        "m03": {
+          "2026-11": 3006.08,
+          "2026-12": 5882.4
+        },
+        "m04": {
+          "2026-11": 3576.48,
+          "2026-12": 5319.68
+        },
+        "m05": {
+          "2026-11": 2997.68,
+          "2026-12": 5719.56
+        },
+        "m06": {
+          "2026-11": 2732.56,
+          "2026-12": 5012.8
+        },
+        "m07": {
+          "2026-11": 3582.68,
+          "2026-12": 6588.2
+        },
+        "m08": {
+          "2026-11": 2926.8,
+          "2026-12": 5952
+        },
+        "m09": {
+          "2026-11": 2955.6,
+          "2026-12": 4887.4
+        },
+        "m10": {
+          "2026-11": 2663.4,
+          "2026-12": 5972.6
+        },
+        "m11": {
+          "2026-11": 3424.2,
+          "2026-12": 5054.4
+        },
+        "m12": {
+          "2026-11": 2886.4,
+          "2026-12": 3527.8
+        },
+        "m13": {
+          "2026-11": 2723.2,
+          "2026-12": 5403.6
+        },
+        "m14": {
+          "2026-11": 4063.88,
+          "2026-12": 4927.1
+        },
+        "m15": {
+          "2026-11": 2778.12,
+          "2026-12": 3031.2
+        }
+      },
+      "kosten": {
+        "lohn": 91500,
+        "kraftstoff": 8400,
+        "material": 5950,
+        "unterkunft": 6500,
+        "fuhrpark": 4910,
+        "verwaltung": 7290,
+        "statistiker": 6280,
+        "summe": 130830
+      },
+      "statistik": {
+        "B04": {
+          "erloes": 18500,
+          "kosten": 20443.72,
+          "lohn": 12400,
+          "kraftstoff": 1200,
+          "material": 816.14,
+          "sonstige": 4127.58,
+          "unterkunft": 1900,
+          "kfz": 403.81,
+          "gewinn": -1943.72,
+          "marge": -10.5,
+          "defizit": true,
+          "erloesFehlt": false
+        },
+        "B07": {
+          "erloes": 18700,
+          "kosten": 12539.73,
+          "lohn": 8900,
+          "kraftstoff": 800,
+          "material": 714.98,
+          "sonstige": 1324.75,
+          "unterkunft": 800,
+          "kfz": 309.9,
+          "gewinn": 6160.27,
+          "marge": 32.9,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B05": {
+          "erloes": 21000,
+          "kosten": 12385.13,
+          "lohn": 10200,
+          "kraftstoff": 600,
+          "material": 427.93,
+          "sonstige": 1157.2,
+          "unterkunft": 0,
+          "kfz": 393.1,
+          "gewinn": 8614.87,
+          "marge": 41,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B03": {
+          "erloes": 30600,
+          "kosten": 21832.84,
+          "lohn": 14900,
+          "kraftstoff": 1500,
+          "material": 1219.4,
+          "sonstige": 3013.44,
+          "unterkunft": 1200,
+          "kfz": 564.68,
+          "gewinn": 8767.16,
+          "marge": 28.7,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B02": {
+          "erloes": 27500,
+          "kosten": 18339.9,
+          "lohn": 13600,
+          "kraftstoff": 1300,
+          "material": 928.33,
+          "sonstige": 1411.57,
+          "unterkunft": 1100,
+          "kfz": 794.42,
+          "gewinn": 9160.1,
+          "marge": 33.3,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B06": {
+          "erloes": 38600,
+          "kosten": 26956.27,
+          "lohn": 16700,
+          "kraftstoff": 1900,
+          "material": 1322.19,
+          "sonstige": 5134.08,
+          "unterkunft": 1900,
+          "kfz": 373.97,
+          "gewinn": 11643.73,
+          "marge": 30.2,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "B01": {
+          "erloes": 34400,
+          "kosten": 18332.41,
+          "lohn": 14800,
+          "kraftstoff": 1100,
+          "material": 671.03,
+          "sonstige": 1761.38,
+          "unterkunft": 0,
+          "kfz": 720.12,
+          "gewinn": 16067.59,
+          "marge": 46.7,
+          "defizit": false,
+          "erloesFehlt": false
+        },
+        "summe": {
+          "lohn": 91500,
+          "kraftstoff": 8400,
+          "material": 6100,
+          "sonstige": 17930,
+          "unterkunft": 6900,
+          "kfz": 3560,
+          "kosten": 130830,
+          "erloes": 189300,
+          "gewinn": 58470,
+          "marge": 30.9,
+          "margeGenau": 30.89,
+          "defizitaer": 1,
+          "erloesFehlt": 0
+        }
+      },
+      "welt": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      }
+    }
+  },
+  "woche3": {
+    "_": "La troisième semaine (acte A4, 10.12 au 16.12) : ce qu'elle a posé, relu dans les clefs que ses portes ont écrites, et ce qu'elle change entre le jalon du 09.12 et celui du 16.12. Aucun euro sur les chantiers de 2026 : le Brutto de décembre bouge par les absences payées, le Büro-Monat par les journées de bureau.",
+    "unterkunft": {
+      "belegungen": 10,
+      "offenNachEnde": 0
+    },
+    "fuhrpark": {
+      "zugeordnet": [
+        {
+          "kennzeichen": "MA-VT 2602",
+          "maId": "m09"
+        }
+      ]
+    },
+    "monatsabschluss": {
+      "2026-11": {
+        "lohn": "geschlossen",
+        "buero": "geschlossen"
+      },
+      "2026-12": {
+        "lohn": null,
+        "buero": null
+      }
+    },
+    "auftrag": {
+      "projekt": {
+        "titel": "VT2609-B08 Ludwigshafen",
+        "kunde": "DB InfraGO · RB Südwest",
+        "anrs": [
+          "A9001008"
+        ],
+        "zeitraum": {
+          "von": "2027-01-04",
+          "bis": "2027-01-08"
+        },
+        "budget": {
+          "gesamt": 14500
+        }
+      },
+      "plan": {
+        "schichten": 20,
+        "unbestaetigt": 20,
+        "tage": [
+          "2027-01-04",
+          "2027-01-05",
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "lohn": 0
+      },
+      "rentabilitaetZeile": false,
+      "unterkunftZuordnungen": [
+        {
+          "von": "2027-01-04",
+          "bis": "2027-01-08",
+          "geplant": 4
+        }
+      ]
+    },
+    "abwesenheiten": [
+      {
+        "typ": "urlaub",
+        "maId": "m01",
+        "von": "2026-12-14",
+        "bis": "2026-12-16"
+      },
+      {
+        "typ": "krank",
+        "maId": "m02",
+        "von": "2026-12-14",
+        "bis": "2026-12-15"
+      },
+      {
+        "typ": "urlaub",
+        "maId": "m03",
+        "von": "2026-12-14",
+        "bis": "2026-12-16"
+      },
+      {
+        "typ": "up",
+        "maId": "m04",
+        "von": "2026-12-15",
+        "bis": "2026-12-15"
+      },
+      {
+        "typ": "urlaub",
+        "maId": "m05",
+        "von": "2026-12-14",
+        "bis": "2026-12-16"
+      },
+      {
+        "typ": "up",
+        "maId": "m06",
+        "von": "2026-12-15",
+        "bis": "2026-12-15"
+      },
+      {
+        "typ": "urlaub",
+        "maId": "m07",
+        "von": "2026-12-14",
+        "bis": "2026-12-16"
+      },
+      {
+        "typ": "urlaub",
+        "maId": "m08",
+        "von": "2026-12-14",
+        "bis": "2026-12-16"
+      },
+      {
+        "typ": "up",
+        "maId": "m09",
+        "von": "2026-12-15",
+        "bis": "2026-12-15"
+      },
+      {
+        "typ": "up",
+        "maId": "m10",
+        "von": "2026-12-15",
+        "bis": "2026-12-15"
+      },
+      {
+        "typ": "krank",
+        "maId": "m12",
+        "von": "2026-12-14",
+        "bis": "2026-12-14"
+      },
+      {
+        "typ": "urlaub",
+        "maId": "m13",
+        "von": "2026-12-14",
+        "bis": "2026-12-16"
+      }
+    ],
+    "bueroTage": [
+      {
+        "maId": "m03",
+        "datum": "2026-12-11",
+        "von": "08:00",
+        "bis": "12:00"
+      },
+      {
+        "maId": "m09",
+        "datum": "2026-12-14",
+        "von": "08:00",
+        "bis": "12:00"
+      },
+      {
+        "maId": "m11",
+        "datum": "2026-12-11",
+        "von": "08:00",
+        "bis": "12:00"
+      },
+      {
+        "maId": "m14",
+        "datum": "2026-12-10",
+        "von": "08:00",
+        "bis": "12:00"
+      }
+    ],
+    "bruttoDezember": {
+      "m01": {
+        "am09": 5148.6,
+        "am16": 6559.8,
+        "delta": 1411.2
+      },
+      "m02": {
+        "am09": 4804.8,
+        "am16": 5649.6,
+        "delta": 844.8
+      },
+      "m03": {
+        "am09": 4644,
+        "am16": 5882.4,
+        "delta": 1238.4
+      },
+      "m04": {
+        "am09": 5039.68,
+        "am16": 5519.68,
+        "delta": 480
+      },
+      "m05": {
+        "am09": 4509.96,
+        "am16": 5719.56,
+        "delta": 1209.6
+      },
+      "m06": {
+        "am09": 4619.2,
+        "am16": 5012.8,
+        "delta": 393.6
+      },
+      "m07": {
+        "am09": 5369.4,
+        "am16": 6838.2,
+        "delta": 1468.8
+      },
+      "m08": {
+        "am09": 4713.6,
+        "am16": 5952,
+        "delta": 1238.4
+      },
+      "m09": {
+        "am09": 4474.6,
+        "am16": 4887.4,
+        "delta": 412.8
+      },
+      "m10": {
+        "am09": 5492.6,
+        "am16": 5972.6,
+        "delta": 480
+      },
+      "m13": {
+        "am09": 4280.4,
+        "am16": 5403.6,
+        "delta": 1123.2
+      },
+      "summe": 10300.8
+    },
+    "absenzenDezember": {
+      "m01": 1411.2,
+      "m02": 844.8,
+      "m03": 1238.4,
+      "m04": 480,
+      "m05": 1209.6,
+      "m06": 393.6,
+      "m07": 1468.8,
+      "m08": 1238.4,
+      "m09": 412.8,
+      "m10": 480,
+      "m13": 1123.2
+    }
+  },
+  "varianteSatzDatiert": {
+    "_": "Variante A : le même monde, avec les taux datés du complément REBASÉS sur le sol (sol : woche3.satzDatiert.konditionen) posés au J0 par lohnRepository.konditionenSetzen. À lire à la place du premier niveau dès que le staging porte ces taux (et les Grundlöhne du sol). Seuls M03 et M08, et leurs chantiers B01 et B03, bougent, et seulement en décembre.",
+    "konditionen": [
+      {
+        "mitarbeiterId": "m03",
+        "art": "grundlohn",
+        "schluessel": "",
+        "wert": 51.6,
+        "gueltigAb": "2026-11-26"
+      },
+      {
+        "mitarbeiterId": "m03",
+        "art": "grundlohn",
+        "schluessel": "",
+        "wert": 54,
+        "gueltigAb": "2026-12-01"
+      },
+      {
+        "mitarbeiterId": "m08",
+        "art": "grundlohn",
+        "schluessel": "",
+        "wert": 51.6,
+        "gueltigAb": "2026-11-26"
+      },
+      {
+        "mitarbeiterId": "m08",
+        "art": "grundlohn",
+        "schluessel": "",
+        "wert": 50.4,
+        "gueltigAb": "2026-12-01"
+      }
+    ],
+    "lohnTotal": 91569.46,
+    "lohnBaustelle": {
+      "B01": 14944.06,
+      "B02": 13600,
+      "B03": 14825.4,
+      "B04": 12400,
+      "B05": 10200,
+      "B06": 16700,
+      "B07": 8900
+    },
+    "lohnJeMitarbeiter": {
+      "m01": {
+        "2026-11": 3275.2,
+        "2026-12": 3224.8
+      },
+      "m02": {
+        "2026-11": 2856,
+        "2026-12": 3344
+      },
+      "m03": {
+        "2026-11": 2924.08,
+        "2026-12": 3319.98
+      },
+      "m04": {
+        "2026-11": 3423.48,
+        "2026-12": 2976.52
+      },
+      "m05": {
+        "2026-11": 2896.68,
+        "2026-12": 3103.32
+      },
+      "m06": {
+        "2026-11": 2213.96,
+        "2026-12": 3686.04
+      },
+      "m07": {
+        "2026-11": 3426.68,
+        "2026-12": 3373.32
+      },
+      "m08": {
+        "2026-11": 2797.8,
+        "2026-12": 3227.6
+      },
+      "m09": {
+        "2026-11": 2924.6,
+        "2026-12": 2875.4
+      },
+      "m10": {
+        "2026-11": 2033.4,
+        "2026-12": 3966.6
+      },
+      "m11": {
+        "2026-11": 3277.2,
+        "2026-12": 3422.8
+      },
+      "m12": {
+        "2026-11": 2763.4,
+        "2026-12": 3136.6
+      },
+      "m13": {
+        "2026-11": 2653.2,
+        "2026-12": 2946.8
+      },
+      "m14": {
+        "2026-11": 3890.88,
+        "2026-12": 3309.12
+      },
+      "m15": {
+        "2026-11": 2248.92,
+        "2026-12": 2051.08
+      }
+    },
+    "bruttoJeMonat": {
+      "2026-11": 46955.28,
+      "2026-12": 80656.64
+    },
+    "statistik": {
+      "B01": {
+        "kosten": 18476.47,
+        "gewinn": 15923.53,
+        "marge": 46.3,
+        "defizit": false
+      },
+      "B02": {
+        "kosten": 18339.9,
+        "gewinn": 9160.1,
+        "marge": 33.3,
+        "defizit": false
+      },
+      "B03": {
+        "kosten": 21758.24,
+        "gewinn": 8841.76,
+        "marge": 28.9,
+        "defizit": false
+      },
+      "B04": {
+        "kosten": 20443.72,
+        "gewinn": -1943.72,
+        "marge": -10.5,
+        "defizit": true
+      },
+      "B05": {
+        "kosten": 12385.13,
+        "gewinn": 8614.87,
+        "marge": 41,
+        "defizit": false
+      },
+      "B06": {
+        "kosten": 26956.27,
+        "gewinn": 11643.73,
+        "marge": 30.2,
+        "defizit": false
+      },
+      "B07": {
+        "kosten": 12539.73,
+        "gewinn": 6160.27,
+        "marge": 32.9,
+        "defizit": false
+      }
+    },
+    "summe": {
+      "lohn": 91569.46,
+      "kosten": 130899.46,
+      "erloes": 189300,
+      "gewinn": 58400.54,
+      "margeGenau": 30.85,
+      "defizitaer": 1
+    },
+    "delta": {
+      "lohn": 69.46,
+      "kosten": 69.46,
+      "gewinn": -69.46
+    }
+  },
+  "varianteGrundlohnStaging": {
+    "_": "Variante B : le même monde, payé aux Grundlöhne que le staging porte depuis le semis de septembre (sol : stagingGrundloehne), sans taux daté. C'est ce que l'écran montrera tant que le staging n'a pas reçu les Grundlöhne du sol : le cahier n'y ferme pas.",
+    "grundloehne": {
+      "m01": {
+        "staging": 49.2,
+        "sol": 58.8
+      },
+      "m02": {
+        "staging": 46.8,
+        "sol": 52.8
+      },
+      "m03": {
+        "staging": 45.6,
+        "sol": 51.6
+      },
+      "m04": {
+        "staging": 51.6,
+        "sol": 60
+      },
+      "m05": {
+        "staging": 46.8,
+        "sol": 50.4
+      },
+      "m06": {
+        "staging": 44.4,
+        "sol": 49.2
+      },
+      "m07": {
+        "staging": 51.6,
+        "sol": 61.2
+      },
+      "m08": {
+        "staging": 45.6,
+        "sol": 51.6
+      },
+      "m09": {
+        "staging": 44.4,
+        "sol": 51.6
+      },
+      "m10": {
+        "staging": 50.4,
+        "sol": 60
+      },
+      "m11": {
+        "staging": 52.8,
+        "sol": 57.6
+      },
+      "m12": {
+        "staging": 43.2,
+        "sol": 49.2
+      },
+      "m13": {
+        "staging": 40.8,
+        "sol": 46.8
+      },
+      "m14": {
+        "staging": 60,
+        "sol": 68.4
+      },
+      "m15": {
+        "staging": 43.2,
+        "sol": 50.4
+      }
+    },
+    "lohnTotal": 80348.78,
+    "lohnBaustelle": {
+      "B01": 13080.11,
+      "B02": 11931.14,
+      "B03": 13253.64,
+      "B04": 10877.84,
+      "B05": 8871.12,
+      "B06": 14431.63,
+      "B07": 7903.3
+    },
+    "lohnJeMitarbeiter": {
+      "m01": {
+        "2026-11": 2753.28,
+        "2026-12": 2708
+      },
+      "m02": {
+        "2026-11": 2539.4,
+        "2026-12": 2973
+      },
+      "m03": {
+        "2026-11": 2593.28,
+        "2026-12": 2815.77
+      },
+      "m04": {
+        "2026-11": 2957,
+        "2026-12": 2568.28
+      },
+      "m05": {
+        "2026-11": 2697.36,
+        "2026-12": 2886.84
+      },
+      "m06": {
+        "2026-11": 2001.64,
+        "2026-12": 3333.08
+      },
+      "m07": {
+        "2026-11": 2902.52,
+        "2026-12": 2855.56
+      },
+      "m08": {
+        "2026-11": 2481.8,
+        "2026-12": 2929.2
+      },
+      "m09": {
+        "2026-11": 2529.08,
+        "2026-12": 2482.7
+      },
+      "m10": {
+        "2026-11": 1713.4,
+        "2026-12": 3344.68
+      },
+      "m11": {
+        "2026-11": 3013.44,
+        "2026-12": 3146.08
+      },
+      "m12": {
+        "2026-11": 2433.9,
+        "2026-12": 2761.6
+      },
+      "m13": {
+        "2026-11": 2323.2,
+        "2026-12": 2580.1
+      },
+      "m14": {
+        "2026-11": 3423.56,
+        "2026-12": 2906.55
+      },
+      "m15": {
+        "2026-11": 1932.36,
+        "2026-12": 1762.12
+      }
+    },
+    "bruttoJeMonat": {
+      "2026-11": 41214.22,
+      "2026-12": 70535.42
+    },
+    "statistik": {
+      "B01": {
+        "kosten": 16612.52,
+        "gewinn": 17787.48,
+        "marge": 51.7,
+        "defizit": false
+      },
+      "B02": {
+        "kosten": 16671.04,
+        "gewinn": 10828.96,
+        "marge": 39.4,
+        "defizit": false
+      },
+      "B03": {
+        "kosten": 20186.48,
+        "gewinn": 10413.52,
+        "marge": 34,
+        "defizit": false
+      },
+      "B04": {
+        "kosten": 18921.56,
+        "gewinn": -421.56,
+        "marge": -2.3,
+        "defizit": true
+      },
+      "B05": {
+        "kosten": 11056.25,
+        "gewinn": 9943.75,
+        "marge": 47.4,
+        "defizit": false
+      },
+      "B06": {
+        "kosten": 24687.9,
+        "gewinn": 13912.1,
+        "marge": 36,
+        "defizit": false
+      },
+      "B07": {
+        "kosten": 11543.03,
+        "gewinn": 7156.97,
+        "marge": 38.3,
+        "defizit": false
+      }
+    },
+    "summe": {
+      "lohn": 80348.78,
+      "kosten": 119678.78,
+      "erloes": 189300,
+      "gewinn": 69621.22,
+      "margeGenau": 36.78,
+      "defizitaer": 1
+    },
+    "delta": {
+      "lohn": -11151.22,
+      "kosten": -11151.22,
+      "gewinn": 11151.22
+    }
+  },
+  "varianteGrundlohnStagingMitErgaenzung": {
+    "_": "Variante B+ : la variante B, avec le complément du LAUF 3 TEL QU'IL EST ÉCRIT (M03 45,60 puis 48,00 € ; M08 45,60 puis 44,40 € au 01.12) : le staging s'il a reçu le complément sans recevoir les Grundlöhne du sol.",
+    "konditionen": [
+      {
+        "mitarbeiterId": "m03",
+        "art": "grundlohn",
+        "schluessel": "",
+        "wert": 45.6,
+        "gueltigAb": "2026-11-26"
+      },
+      {
+        "mitarbeiterId": "m03",
+        "art": "grundlohn",
+        "schluessel": "",
+        "wert": 48,
+        "gueltigAb": "2026-12-01"
+      },
+      {
+        "mitarbeiterId": "m08",
+        "art": "grundlohn",
+        "schluessel": "",
+        "wert": 45.6,
+        "gueltigAb": "2026-11-26"
+      },
+      {
+        "mitarbeiterId": "m08",
+        "art": "grundlohn",
+        "schluessel": "",
+        "wert": 44.4,
+        "gueltigAb": "2026-12-01"
+      }
+    ],
+    "lohnTotal": 80418.24,
+    "lohnBaustelle": {
+      "B01": 13224.17,
+      "B02": 11931.14,
+      "B03": 13179.04,
+      "B04": 10877.84,
+      "B05": 8871.12,
+      "B06": 14431.63,
+      "B07": 7903.3
+    },
+    "lohnJeMitarbeiter": {
+      "m01": {
+        "2026-11": 2753.28,
+        "2026-12": 2708
+      },
+      "m02": {
+        "2026-11": 2539.4,
+        "2026-12": 2973
+      },
+      "m03": {
+        "2026-11": 2593.28,
+        "2026-12": 2959.83
+      },
+      "m04": {
+        "2026-11": 2957,
+        "2026-12": 2568.28
+      },
+      "m05": {
+        "2026-11": 2697.36,
+        "2026-12": 2886.84
+      },
+      "m06": {
+        "2026-11": 2001.64,
+        "2026-12": 3333.08
+      },
+      "m07": {
+        "2026-11": 2902.52,
+        "2026-12": 2855.56
+      },
+      "m08": {
+        "2026-11": 2481.8,
+        "2026-12": 2854.6
+      },
+      "m09": {
+        "2026-11": 2529.08,
+        "2026-12": 2482.7
+      },
+      "m10": {
+        "2026-11": 1713.4,
+        "2026-12": 3344.68
+      },
+      "m11": {
+        "2026-11": 3013.44,
+        "2026-12": 3146.08
+      },
+      "m12": {
+        "2026-11": 2433.9,
+        "2026-12": 2761.6
+      },
+      "m13": {
+        "2026-11": 2323.2,
+        "2026-12": 2580.1
+      },
+      "m14": {
+        "2026-11": 3423.56,
+        "2026-12": 2906.55
+      },
+      "m15": {
+        "2026-11": 1932.36,
+        "2026-12": 1762.12
+      }
+    },
+    "bruttoJeMonat": {
+      "2026-11": 41214.22,
+      "2026-12": 70668.92
+    },
+    "statistik": {
+      "B01": {
+        "kosten": 16756.58,
+        "gewinn": 17643.42,
+        "marge": 51.3,
+        "defizit": false
+      },
+      "B02": {
+        "kosten": 16671.04,
+        "gewinn": 10828.96,
+        "marge": 39.4,
+        "defizit": false
+      },
+      "B03": {
+        "kosten": 20111.88,
+        "gewinn": 10488.12,
+        "marge": 34.3,
+        "defizit": false
+      },
+      "B04": {
+        "kosten": 18921.56,
+        "gewinn": -421.56,
+        "marge": -2.3,
+        "defizit": true
+      },
+      "B05": {
+        "kosten": 11056.25,
+        "gewinn": 9943.75,
+        "marge": 47.4,
+        "defizit": false
+      },
+      "B06": {
+        "kosten": 24687.9,
+        "gewinn": 13912.1,
+        "marge": 36,
+        "defizit": false
+      },
+      "B07": {
+        "kosten": 11543.03,
+        "gewinn": 7156.97,
+        "marge": 38.3,
+        "defizit": false
+      }
+    },
+    "summe": {
+      "lohn": 80418.24,
+      "kosten": 119748.24,
+      "erloes": 189300,
+      "gewinn": 69551.76,
+      "margeGenau": 36.74,
+      "defizitaer": 1
+    },
+    "delta": {
+      "lohn": -11081.76,
+      "kosten": -11081.76,
+      "gewinn": 11081.76
+    }
+  },
+  "winterTage": {
+    "_": "Les sept jours d'hiver des gestes de régression (sol : woche3.winterTage), hors fenêtre du test. `feiertagImSol` est ce que le MOTEUR voit : la liste du monde est vide, donc aucune majoration FZ, ce qui est le fait du calendrier et non du barème (la règle reste active à 125 %).",
+    "fzRegel": {
+      "proz": 125,
+      "aktiv": true
+    },
+    "tage": {
+      "2026-12-24": {
+        "name": "Heiligabend",
+        "wochentag": "Donnerstag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2026-12-25": {
+        "name": "1. Weihnachtstag",
+        "wochentag": "Freitag",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "alle"
+        ],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2026-12-26": {
+        "name": "2. Weihnachtstag",
+        "wochentag": "Samstag",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "alle"
+        ],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2026-12-31": {
+        "name": "Silvester",
+        "wochentag": "Donnerstag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2027-01-04": {
+        "name": "erster Werktag des Jahres",
+        "wochentag": "Montag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2027-01",
+        "monatImLauf": false,
+        "monatsabschluss": null,
+        "schichtenImPlan": 4,
+        "davonUnbestaetigt": 4,
+        "lohn": 0,
+        "baustellen": [
+          "VT2609-B08 Ludwigshafen"
+        ]
+      },
+      "2027-01-06": {
+        "name": "Heilige Drei Könige",
+        "wochentag": "Mittwoch",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "BW",
+          "BY",
+          "ST"
+        ],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2027-01",
+        "monatImLauf": false,
+        "monatsabschluss": null,
+        "schichtenImPlan": 4,
+        "davonUnbestaetigt": 4,
+        "lohn": 0,
+        "baustellen": [
+          "VT2609-B08 Ludwigshafen"
+        ]
+      },
+      "2027-01-07": {
+        "name": "Werktag",
+        "wochentag": "Donnerstag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2027-01",
+        "monatImLauf": false,
+        "monatsabschluss": null,
+        "schichtenImPlan": 4,
+        "davonUnbestaetigt": 4,
+        "lohn": 0,
+        "baustellen": [
+          "VT2609-B08 Ludwigshafen"
+        ]
+      }
+    }
+  },
+  "winterGesten": {
+    "_": "Ce que les moteurs répondent aux neuf gestes des sept jours d'hiver (K8). Le monde ne porte AUCUN Feiertag : la règle FZ reste active à 125 % et ne mord sur rien, ce qui est le fait du calendrier. Les jours des gestes sont hors fenêtre : aucun euro de chantier n'y entre.",
+    "2026-12-24": {
+      "geste": "lecture des Feiertage de la semaine",
+      "isoWoche": 52,
+      "feiertageImSol": [],
+      "erwartet": "aucun Feiertag : la liste du monde est vide. Un geste qui attend le 25 et le 26.12 fériés attend un SEMIS, pas un comportement de l'app : le catalogue des Feiertage vit aux Stammdaten (`state:lohnsaetze#zuschlaege.feiertage`), et le LAUF 3 l'a laissé vide exprès (aucun férié dans sa fenêtre)."
+    },
+    "2026-12-25": {
+      "geste": "le jour du 25.12 de M01",
+      "kategorienDesMonats": [],
+      "feiertagTage": 0,
+      "erwartet": "aucune catégorie Feiertag : le 25.12 n'est ni une Schicht ni une absence du monde, et la liste des Feiertage est vide."
+    },
+    "2026-12-26": {
+      "geste": "les Feiertage payés de décembre, par Mitarbeiter",
+      "feiertagBetrag": 0,
+      "erwartet": "0,00 € : personne n'a de jour férié payé en décembre dans ce monde."
+    },
+    "2026-12-31": {
+      "geste": "numéro de la semaine du 28.12.2026",
+      "isoWoche": 53,
+      "isoWoche31": 53,
+      "erwartet": "la semaine du 28.12.2026 est la 53 : 2026 a cinquante-trois semaines ISO, et la 53 court jusqu'au 03.01.2027."
+    },
+    "2027-01-04": {
+      "geste": "Urlaub 2027 repris, et l'AZK du Vormonat de janvier",
+      "urlaub": {
+        "vorher": {
+          "anspruch": 28,
+          "genommen": 6,
+          "uebertrag": 1,
+          "jahr": 2026,
+          "zugeordnetVon": "VT2609 Verwaltung · Petra Sommer",
+          "zugeordnetAm": "2026-12-16"
+        },
+        "uebernommen": 0,
+        "nachher": {
+          "anspruch": 28,
+          "genommen": 6,
+          "uebertrag": 1,
+          "jahr": 2026,
+          "zugeordnetVon": "VT2609 Verwaltung · Petra Sommer",
+          "zugeordnetAm": "2026-12-16"
+        }
+      },
+      "azkDezember": {
+        "soll": 168,
+        "ist": 96.34,
+        "vormonat": -115.14,
+        "neu": -186.8
+      },
+      "erwartet": "le compte d'Urlaub de 2027 porte le report de 2026 (`jahresUebergang`) ; l'AZK Vormonat de janvier 2027 doit égaler le NEU de décembre 2026, mesuré ici. Janvier n'a pas de Lohn-Monat dans ce monde : les deux mois du lauf sont novembre et décembre."
+    },
+    "2027-01-06": {
+      "geste": "Lohn de décembre freigegeben, puis décembre clos",
+      "freigabe": {
+        "ergebnis": "accepté",
+        "motif": null,
+        "wert": null
+      },
+      "abschluss": {
+        "ergebnis": "accepté",
+        "motif": null,
+        "wert": null
+      },
+      "monate": {
+        "2026-11": true,
+        "2026-12": true
+      },
+      "erwartet": "les deux acceptés : au 06.01.2027 décembre est un mois PASSÉ, et la clôture ne refuse que l'avenir (`zukunftFehler`)."
+    },
+    "2027-01-07": {
+      "geste": "reprendre la Freigabe de décembre, mois clos",
+      "ergebnis": "refusé",
+      "motif": "Der Monat 2026-12 ist geschlossen. Monat wieder öffnen",
+      "kontrolle": "CLOSED MONTH",
+      "erwartet": "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)."
+    }
+  },
+  "winterJalon": {
+    "_": "Les dix-neuf compteurs du monde à chacun des sept jours d'hiver, plus le dernier jour du lauf comme référence. Dérivé d'avance pour K13 et K11 : le calendrier ne joue rien après le 16.12, mais les Schichten PLANIFIÉES de 2027 entrent dans le compte à mesure que leurs dates passent, sans qu'un euro bouge.",
+    "bezugstag": "2026-12-16",
+    "tage": {
+      "2026-12-16": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-24": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-25": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-26": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-31": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2027-01-04": {
+        "schichten": 166,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2027-01-06": {
+        "schichten": 174,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2027-01-07": {
+        "schichten": 178,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      }
+    },
+    "bewegt": {
+      "2026-12-24": [],
+      "2026-12-25": [],
+      "2026-12-26": [],
+      "2026-12-31": [],
+      "2027-01-04": [
+        {
+          "zaehler": "schichten",
+          "amLetztenTag": 162,
+          "anDiesemTag": 166
+        }
+      ],
+      "2027-01-06": [
+        {
+          "zaehler": "schichten",
+          "amLetztenTag": 162,
+          "anDiesemTag": 174
+        }
+      ],
+      "2027-01-07": [
+        {
+          "zaehler": "schichten",
+          "amLetztenTag": 162,
+          "anDiesemTag": 178
+        }
+      ]
+    },
+    "zaehler": [
+      "schichten",
+      "schichtenDurchgefuehrt",
+      "abwesenheiten.krank",
+      "abwesenheiten.urlaub",
+      "schulungen",
+      "bueroTage",
+      "kraftstoffAnfragen",
+      "kraftstoffFreigegeben",
+      "kraftstoffBelege",
+      "lohnabzuege.anzahl",
+      "lohnabzuege.summe",
+      "vorschuesse.beantragt",
+      "vorschuesse.abgezogen",
+      "material.ausgaben",
+      "material.verluste",
+      "material.rueckgaben",
+      "kfzKosten",
+      "rechnungen",
+      "rechnungenSumme",
+      "lohnFreigabe.freigegeben",
+      "lohnFreigabe.zurueckgenommen",
+      "lohnKlaerung.faelle",
+      "lohnKlaerung.offen"
+    ],
+    "unveraendert": [
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-31"
+    ],
+    "veraendert": [
+      "2027-01-04",
+      "2027-01-06",
+      "2027-01-07"
+    ],
+    "geldUnberuehrt": true,
+    "geplantGegenDurchgefuehrt": {
+      "2026-12-24": {
+        "schichten": 162,
+        "durchgefuehrt": 162
+      },
+      "2026-12-25": {
+        "schichten": 162,
+        "durchgefuehrt": 162
+      },
+      "2026-12-26": {
+        "schichten": 162,
+        "durchgefuehrt": 162
+      },
+      "2026-12-31": {
+        "schichten": 162,
+        "durchgefuehrt": 162
+      },
+      "2027-01-04": {
+        "schichten": 166,
+        "durchgefuehrt": 162
+      },
+      "2027-01-06": {
+        "schichten": 174,
+        "durchgefuehrt": 162
+      },
+      "2027-01-07": {
+        "schichten": 178,
+        "durchgefuehrt": 162
+      }
+    }
+  },
+  "beschriebeneGesten": {
+    "_": "Les quatre gestes que le sol décrit sans les jouer (spielt: false), joués ici par les portes qu'il nomme, sur un monde jetable, avec l'argent relu avant et après. « aucun euro » n'est plus une affirmation : c'est une mesure.",
+    "vorher": {
+      "brutto": {
+        "2026-11": 46955.28,
+        "2026-12": 80523.14
+      },
+      "rechnungen": 8,
+      "rechnungenSumme": 189300,
+      "zeilenDerRentabilitaet": 7,
+      "stammdaten": 120
+    },
+    "pforten": {
+      "abnahmen": {
+        "porte": "koordinationRepository.todoSpeichern + todoStatus geprueft",
+        "anzahl": 7,
+        "je": [
+          {
+            "baustelle": "B01",
+            "datum": "2026-12-10",
+            "anlegen": "accepté",
+            "pruefen": "accepté",
+            "motif": null,
+            "status": "geprueft"
+          },
+          {
+            "baustelle": "B02",
+            "datum": "2026-12-10",
+            "anlegen": "accepté",
+            "pruefen": "accepté",
+            "motif": null,
+            "status": "geprueft"
+          },
+          {
+            "baustelle": "B03",
+            "datum": "2026-12-11",
+            "anlegen": "accepté",
+            "pruefen": "accepté",
+            "motif": null,
+            "status": "geprueft"
+          },
+          {
+            "baustelle": "B04",
+            "datum": "2026-12-10",
+            "anlegen": "accepté",
+            "pruefen": "accepté",
+            "motif": null,
+            "status": "geprueft"
+          },
+          {
+            "baustelle": "B05",
+            "datum": "2026-12-11",
+            "anlegen": "accepté",
+            "pruefen": "accepté",
+            "motif": null,
+            "status": "geprueft"
+          },
+          {
+            "baustelle": "B06",
+            "datum": "2026-12-10",
+            "anlegen": "accepté",
+            "pruefen": "accepté",
+            "motif": null,
+            "status": "geprueft"
+          },
+          {
+            "baustelle": "B07",
+            "datum": "2026-12-11",
+            "anlegen": "accepté",
+            "pruefen": "accepté",
+            "motif": null,
+            "status": "geprueft"
+          }
+        ],
+        "alleGeprueft": true
+      },
+      "schlussrechnung": {
+        "porte": "statistikRepository.rechnungZeitraumSetzen",
+        "wortImCode": 0,
+        "je": [
+          {
+            "nr": "RE-VT2609-9001",
+            "ergebnis": "refusé",
+            "motif": "Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+            "rueckgabe": null
+          },
+          {
+            "nr": "RE-VT2609-9002",
+            "ergebnis": "refusé",
+            "motif": "Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+            "rueckgabe": null
+          },
+          {
+            "nr": "RE-VT2609-9003",
+            "ergebnis": "refusé",
+            "motif": "Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+            "rueckgabe": null
+          },
+          {
+            "nr": "RE-VT2609-9003-N1",
+            "ergebnis": "accepté",
+            "motif": null,
+            "rueckgabe": true
+          },
+          {
+            "nr": "RE-VT2609-9004",
+            "ergebnis": "refusé",
+            "motif": "Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+            "rueckgabe": null
+          },
+          {
+            "nr": "RE-VT2609-9005",
+            "ergebnis": "refusé",
+            "motif": "Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+            "rueckgabe": null
+          },
+          {
+            "nr": "RE-VT2609-9006",
+            "ergebnis": "refusé",
+            "motif": "Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+            "rueckgabe": null
+          },
+          {
+            "nr": "RE-VT2609-9007",
+            "ergebnis": "refusé",
+            "motif": "Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+            "rueckgabe": null
+          }
+        ]
+      },
+      "austritt": {
+        "person": "u310-b",
+        "datum": "2026-12-15",
+        "imStammVorher": true,
+        "stammdatenVorher": 120,
+        "kaskade": {
+          "porte": "verwaltungRepository.mitarbeiterEntfernt",
+          "ergebnis": "accepté",
+          "motif": null,
+          "rueckgabe": true
+        },
+        "stammdatenNachKaskade": 120,
+        "register": {
+          "porte": "lib/stammdaten.js mitarbeiterEntfernen (fonction pure) + la porte des Stammdaten",
+          "ergebnis": "accepté",
+          "motif": null,
+          "rueckgabe": null
+        },
+        "stammdatenNachher": 119,
+        "nochImStamm": false,
+        "dieFuenfzehnUnberuehrt": true
+      },
+      "einstellung": {
+        "porte": "le geste « + Mitarbeiter » de l'écran (legacy/App.jsx:18051) ; aucune porte de repository",
+        "tuer": "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus est le constat d avant (gardé)",
+        "spielbarAmBanc": true,
+        "exporte": 2,
+        "vorkommen": 5,
+        "grund": "la fermeture d'App.jsx délègue à src/modules/verwaltung/mitarbeiterAnlegen.js, qui l'exporte : le banc la joue par une porte"
+      }
+    },
+    "nachher": {
+      "brutto": {
+        "2026-11": 46955.28,
+        "2026-12": 80523.14
+      },
+      "rechnungen": 8,
+      "rechnungenSumme": 189300,
+      "zeilenDerRentabilitaet": 7,
+      "stammdaten": 119
+    },
+    "euroBewegt": {
+      "brutto": false,
+      "rechnungen": false,
+      "rechnungenSumme": false,
+      "zeilenDerRentabilitaet": false,
+      "stammdaten": true
+    }
+  },
+  "tagesJalon": {
+    "_": "Les dix-neuf compteurs du monde à CHACUN des vingt et un jours, chacun mesuré sur un monde neuf rejoué jusqu'à ce jour-là. Même définition que les jalons (weltZaehlerMessen). Ce que l'écran doit montrer le jour où le Drehbuch le lit, et non seulement en fin de fenêtre.",
+    "von": "2026-11-26",
+    "bis": "2026-12-16",
+    "tage": {
+      "2026-11-26": {
+        "schichten": 16,
+        "schichtenDurchgefuehrt": 16,
+        "abwesenheiten": {
+          "krank": 0,
+          "urlaub": 0
+        },
+        "schulungen": 0,
+        "bueroTage": 4,
+        "kraftstoffAnfragen": 7,
+        "kraftstoffFreigegeben": 2250,
+        "kraftstoffBelege": 0,
+        "lohnabzuege": {
+          "anzahl": 0,
+          "summe": 0
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 7,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 0,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-11-27": {
+        "schichten": 30,
+        "schichtenDurchgefuehrt": 30,
+        "abwesenheiten": {
+          "krank": 1,
+          "urlaub": 0
+        },
+        "schulungen": 0,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 11,
+        "kraftstoffFreigegeben": 3525,
+        "kraftstoffBelege": 2200,
+        "lohnabzuege": {
+          "anzahl": 0,
+          "summe": 0
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 11,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 0,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-11-28": {
+        "schichten": 44,
+        "schichtenDurchgefuehrt": 44,
+        "abwesenheiten": {
+          "krank": 1,
+          "urlaub": 0
+        },
+        "schulungen": 0,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 14,
+        "kraftstoffFreigegeben": 4560,
+        "kraftstoffBelege": 3300,
+        "lohnabzuege": {
+          "anzahl": 0,
+          "summe": 0
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 16,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 0,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-11-29": {
+        "schichten": 59,
+        "schichtenDurchgefuehrt": 59,
+        "abwesenheiten": {
+          "krank": 1,
+          "urlaub": 0
+        },
+        "schulungen": 0,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 14,
+        "kraftstoffFreigegeben": 4560,
+        "kraftstoffBelege": 4300,
+        "lohnabzuege": {
+          "anzahl": 1,
+          "summe": 50
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 18,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 0,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-11-30": {
+        "schichten": 72,
+        "schichtenDurchgefuehrt": 72,
+        "abwesenheiten": {
+          "krank": 2,
+          "urlaub": 1
+        },
+        "schulungen": 0,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 17,
+        "kraftstoffFreigegeben": 5340,
+        "kraftstoffBelege": 4300,
+        "lohnabzuege": {
+          "anzahl": 4,
+          "summe": 225
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 21,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 8,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-01": {
+        "schichten": 80,
+        "schichtenDurchgefuehrt": 80,
+        "abwesenheiten": {
+          "krank": 7,
+          "urlaub": 1
+        },
+        "schulungen": 3,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 20,
+        "kraftstoffFreigegeben": 6390,
+        "kraftstoffBelege": 5050,
+        "lohnabzuege": {
+          "anzahl": 5,
+          "summe": 260
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 22,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 20,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-02": {
+        "schichten": 85,
+        "schichtenDurchgefuehrt": 85,
+        "abwesenheiten": {
+          "krank": 11,
+          "urlaub": 1
+        },
+        "schulungen": 9,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 21,
+        "kraftstoffFreigegeben": 6390,
+        "kraftstoffBelege": 6100,
+        "lohnabzuege": {
+          "anzahl": 5,
+          "summe": 260
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 22,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 20,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-03": {
+        "schichten": 99,
+        "schichtenDurchgefuehrt": 99,
+        "abwesenheiten": {
+          "krank": 11,
+          "urlaub": 1
+        },
+        "schulungen": 10,
+        "bueroTage": 27,
+        "kraftstoffAnfragen": 25,
+        "kraftstoffFreigegeben": 7090,
+        "kraftstoffBelege": 6100,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 2
+        },
+        "kfzKosten": 20,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-04": {
+        "schichten": 105,
+        "schichtenDurchgefuehrt": 105,
+        "abwesenheiten": {
+          "krank": 14,
+          "urlaub": 1
+        },
+        "schulungen": 15,
+        "bueroTage": 28,
+        "kraftstoffAnfragen": 27,
+        "kraftstoffFreigegeben": 7690,
+        "kraftstoffBelege": 6800,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 2
+        },
+        "kfzKosten": 21,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-05": {
+        "schichten": 120,
+        "schichtenDurchgefuehrt": 120,
+        "abwesenheiten": {
+          "krank": 14,
+          "urlaub": 1
+        },
+        "schulungen": 15,
+        "bueroTage": 28,
+        "kraftstoffAnfragen": 29,
+        "kraftstoffFreigegeben": 8190,
+        "kraftstoffBelege": 7400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 2
+        },
+        "kfzKosten": 21,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-06": {
+        "schichten": 135,
+        "schichtenDurchgefuehrt": 135,
+        "abwesenheiten": {
+          "krank": 14,
+          "urlaub": 1
+        },
+        "schulungen": 15,
+        "bueroTage": 28,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 7900,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 2
+        },
+        "kfzKosten": 21,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-07": {
+        "schichten": 137,
+        "schichtenDurchgefuehrt": 137,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 12
+        },
+        "schulungen": 15,
+        "bueroTage": 29,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 3
+        },
+        "kfzKosten": 22,
+        "rechnungen": 6,
+        "rechnungenSumme": 168000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-08": {
+        "schichten": 148,
+        "schichtenDurchgefuehrt": 148,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 30,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 5
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-09": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 30,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-10": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 31,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-11": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 33,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-12": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 33,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-13": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 33,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-14": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 15,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-15": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      },
+      "2026-12-16": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
+      }
+    },
+    "zaehler": [
+      "schichten",
+      "schichtenDurchgefuehrt",
+      "abwesenheiten.krank",
+      "abwesenheiten.urlaub",
+      "schulungen",
+      "bueroTage",
+      "kraftstoffAnfragen",
+      "kraftstoffFreigegeben",
+      "kraftstoffBelege",
+      "lohnabzuege.anzahl",
+      "lohnabzuege.summe",
+      "vorschuesse.beantragt",
+      "vorschuesse.abgezogen",
+      "material.ausgaben",
+      "material.verluste",
+      "material.rueckgaben",
+      "kfzKosten",
+      "rechnungen",
+      "rechnungenSumme",
+      "lohnFreigabe.freigegeben",
+      "lohnFreigabe.zurueckgenommen",
+      "lohnKlaerung.faelle",
+      "lohnKlaerung.offen"
+    ],
+    "ruecklaeufig": [],
+    "ersterTag": {
+      "schichten": "2026-11-26",
+      "schichtenDurchgefuehrt": "2026-11-26",
+      "abwesenheiten.krank": "2026-11-27",
+      "abwesenheiten.urlaub": "2026-11-30",
+      "schulungen": "2026-12-01",
+      "bueroTage": "2026-11-26",
+      "kraftstoffAnfragen": "2026-11-26",
+      "kraftstoffFreigegeben": "2026-11-26",
+      "kraftstoffBelege": "2026-11-27",
+      "lohnabzuege.anzahl": "2026-11-29",
+      "lohnabzuege.summe": "2026-11-29",
+      "vorschuesse.beantragt": "2026-12-09",
+      "vorschuesse.abgezogen": "2026-12-09",
+      "material.ausgaben": "2026-11-26",
+      "material.verluste": "2026-12-03",
+      "material.rueckgaben": "2026-12-03",
+      "kfzKosten": "2026-11-30",
+      "rechnungen": "2026-11-26",
+      "rechnungenSumme": "2026-11-26",
+      "lohnFreigabe.freigegeben": null,
+      "lohnFreigabe.zurueckgenommen": null,
+      "lohnKlaerung.faelle": null,
+      "lohnKlaerung.offen": null
+    },
+    "summe": {
+      "schichten": 162,
+      "schichtenDurchgefuehrt": 162,
+      "abwesenheiten.krank": 17,
+      "abwesenheiten.urlaub": 21,
+      "schulungen": 19,
+      "bueroTage": 34,
+      "kraftstoffAnfragen": 31,
+      "kraftstoffFreigegeben": 8690,
+      "kraftstoffBelege": 8400,
+      "lohnabzuege.anzahl": 6,
+      "lohnabzuege.summe": 290,
+      "vorschuesse.beantragt": 5,
+      "vorschuesse.abgezogen": 5,
+      "material.ausgaben": 24,
+      "material.verluste": 2,
+      "material.rueckgaben": 8,
+      "kfzKosten": 23,
+      "rechnungen": 8,
+      "rechnungenSumme": 189300,
+      "lohnFreigabe.freigegeben": 0,
+      "lohnFreigabe.zurueckgenommen": 0,
+      "lohnKlaerung.faelle": 0,
+      "lohnKlaerung.offen": 0
+    }
+  },
+  "tagesZaehler": {
+    "_": "Ce que les deux compteurs doivent montrer CHAQUE jour de la fenêtre : le compte du jour, le cumul depuis le premier jour, les heures, et les hommes concernés. Lecture pure des deux dépôts, répartis par leur date ; aucun identifiant tiré n'y entre.",
+    "von": "2026-11-26",
+    "bis": "2026-12-16",
+    "tage": {
+      "2026-11-26": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 4,
+          "kumuliert": 4,
+          "stunden": 16,
+          "stundenKumuliert": 16,
+          "maIds": [
+            "m01",
+            "m03",
+            "m05",
+            "m10"
+          ],
+          "geprueft": 4
+        }
+      },
+      "2026-11-27": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 11,
+          "kumuliert": 15,
+          "stunden": 44,
+          "stundenKumuliert": 60,
+          "maIds": [
+            "m02",
+            "m04",
+            "m06",
+            "m07",
+            "m08",
+            "m09",
+            "m11",
+            "m12",
+            "m13",
+            "m14",
+            "m15"
+          ],
+          "geprueft": 11
+        }
+      },
+      "2026-11-28": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-11-29": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-11-30": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-01": {
+        "schulungen": {
+          "neu": 3,
+          "kumuliert": 3,
+          "stunden": 24,
+          "stundenKumuliert": 24,
+          "maIds": [
+            "m02",
+            "m03",
+            "m12"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-02": {
+        "schulungen": {
+          "neu": 6,
+          "kumuliert": 9,
+          "stunden": 48,
+          "stundenKumuliert": 72,
+          "maIds": [
+            "m01",
+            "m06",
+            "m11",
+            "m13",
+            "m14",
+            "m15"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-03": {
+        "schulungen": {
+          "neu": 1,
+          "kumuliert": 10,
+          "stunden": 8,
+          "stundenKumuliert": 80,
+          "maIds": [
+            "m09"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 12,
+          "kumuliert": 27,
+          "stunden": 48,
+          "stundenKumuliert": 108,
+          "maIds": [
+            "m01",
+            "m02",
+            "m04",
+            "m05",
+            "m06",
+            "m07",
+            "m08",
+            "m10",
+            "m11",
+            "m12",
+            "m13",
+            "m15"
+          ],
+          "geprueft": 12
+        }
+      },
+      "2026-12-04": {
+        "schulungen": {
+          "neu": 5,
+          "kumuliert": 15,
+          "stunden": 40,
+          "stundenKumuliert": 120,
+          "maIds": [
+            "m04",
+            "m05",
+            "m07",
+            "m08",
+            "m10"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 28,
+          "stunden": 4,
+          "stundenKumuliert": 112,
+          "maIds": [
+            "m09"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-05": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 28,
+          "stunden": 0,
+          "stundenKumuliert": 112,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-06": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 28,
+          "stunden": 0,
+          "stundenKumuliert": 112,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-07": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 29,
+          "stunden": 4,
+          "stundenKumuliert": 116,
+          "maIds": [
+            "m03"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-08": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 30,
+          "stunden": 4,
+          "stundenKumuliert": 120,
+          "maIds": [
+            "m14"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-09": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 30,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-10": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 31,
+          "stunden": 4,
+          "stundenKumuliert": 124,
+          "maIds": [
+            "m14"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-11": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 2,
+          "kumuliert": 33,
+          "stunden": 8,
+          "stundenKumuliert": 132,
+          "maIds": [
+            "m03",
+            "m11"
+          ],
+          "geprueft": 2
+        }
+      },
+      "2026-12-12": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 33,
+          "stunden": 0,
+          "stundenKumuliert": 132,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-13": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 33,
+          "stunden": 0,
+          "stundenKumuliert": 132,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-14": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 34,
+          "stunden": 4,
+          "stundenKumuliert": 136,
+          "maIds": [
+            "m09"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-15": {
+        "schulungen": {
+          "neu": 4,
+          "kumuliert": 19,
+          "stunden": 32,
+          "stundenKumuliert": 152,
+          "maIds": [
+            "m04",
+            "m06",
+            "m09",
+            "m10"
+          ],
+          "themen": [
+            "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 34,
+          "stunden": 0,
+          "stundenKumuliert": 136,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-16": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 19,
+          "stunden": 0,
+          "stundenKumuliert": 152,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 34,
+          "stunden": 0,
+          "stundenKumuliert": 136,
+          "maIds": [],
+          "geprueft": 0
+        }
+      }
+    },
+    "summe": {
+      "tage": 21,
+      "schulungen": 19,
+      "schulungenImDepot": 19,
+      "schulungStunden": 152,
+      "bueroTage": 34,
+      "bueroTageImDepot": 34,
+      "bueroStunden": 136,
+      "ausserhalbDerPeriode": {
+        "schulungen": 0,
+        "buero": 0
+      }
+    },
+    "jeMitarbeiter": {
+      "m01": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m02": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m03": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m04": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m05": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m06": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m07": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m08": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m09": {
+        "schulungen": 2,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m10": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m11": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m12": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m13": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m14": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m15": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      }
+    }
+  },
+  "woche2027": {
+    "_": "La semaine de 2027 du nouvel Auftrag : son contenu lu dans la planification, et la preuve que pas un euro de 2026 n'en vient. Le zéro tient par l'ÉTAT des Schichten (planifiées, pas constatées), par le MOIS (janvier 2027 n'est pas un mois de paie du lauf) et par l'ANNÉE (l'ancre de la Rentabilität est le dernier jour du lauf). Lecture pure.",
+    "auftrag": {
+      "key": "B08",
+      "name": "VT2609-B08 Ludwigshafen",
+      "anr": "A9001008",
+      "budget": 14500,
+      "leistungszeitraum": {
+        "von": "2027-01-04",
+        "bis": "2027-01-08"
+      },
+      "team": [
+        "m04",
+        "m06",
+        "m09",
+        "m10"
+      ]
+    },
+    "inhalt": {
+      "woche": "04.01-10.01.27",
+      "existiert": true,
+      "kaesten": 4,
+      "schichten": 20,
+      "jeMannUndFunktion": {
+        "m04|250 BAE": 5,
+        "m06|250 BAE": 5,
+        "m09|250 BAE": 5,
+        "m10|200 HELFER": 5
+      },
+      "maenner": [
+        "m04",
+        "m06",
+        "m09",
+        "m10"
+      ],
+      "zeiten": [
+        "06:00-18:00"
+      ],
+      "nettoMinuten": 13200,
+      "bestaetigt": 0,
+      "durchgefuehrt": 0,
+      "baustellen": [
+        "VT2609-B08 Ludwigshafen"
+      ]
+    },
+    "nullEuro": {
+      "ausDemZustand": {
+        "monat": "2027-01",
+        "zeilen": 0,
+        "brutto": 0,
+        "regel": "une ligne de paie naît d'un Einsatz CONSTATÉ : ces vingt Schichten ne sont ni confirmées ni constatées"
+      },
+      "ausDemMonat": {
+        "monateDesLaufs": [
+          "2026-11",
+          "2026-12"
+        ],
+        "januarImLauf": false
+      },
+      "ausDemJahr": {
+        "einsaetzeInDerMaterie": 20,
+        "zeilenDerRentabilitaet": 7,
+        "baustellenDerRentabilitaet": [
+          "VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern"
+        ],
+        "neueBaustelleHatZeile": false
+      }
+    }
+  },
+  "verriegelungFamilie": {
+    "_": "Chaque porte qui écrit de l'argent, jouée DEUX fois : le même geste daté dans le mois CLOS (novembre, clos depuis le 03.12) où la garde doit mordre, puis dans le mois OUVERT (décembre) où elle doit laisser passer. Chaque essai rend les clés du dépôt qui ont bougé : « accepté » sans écriture ne prouve pas que la porte a été vue, et ne compte donc pas pour un trou.",
+    "geschlossen": {
+      "tag": "2026-11-20",
+      "monat": "2026-11",
+      "woche": "23.11-29.11.26"
+    },
+    "offen": {
+      "tag": "2026-12-14",
+      "monat": "2026-12",
+      "woche": "07.12-13.12.26"
+    },
+    "pforten": {
+      "buero": {
+        "porte": "bueroRepository.eintragen",
+        "was": "un Bürotag rattrapé",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Büro-Monat 2026-11 ist geschlossen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:buero",
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:eventlog_tag_2026-12-14"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "zeitbefund": {
+        "porte": "zeitbefundRepository.istSetzen",
+        "was": "l'IST d'une Schicht du mois",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:ist",
+            "state:zeitbefunde"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "fuhrpark": {
+        "porte": "fuhrparkRepository.kfzKostenSpeichern",
+        "was": "un coût de véhicule daté",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist geschlossen — Kfz-Kosten erfassen nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:fuhrpark"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "material": {
+        "porte": "materialRepository.verbrauchBuchen",
+        "was": "la consommation d'un article sur une Schicht",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist geschlossen — Verbrauch erfassen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:material"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "kraftstoff": {
+        "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
+        "was": "un justificatif de carburant daté",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:fuelreq"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "durchfuehrung": {
+        "porte": "durchfuehrungRepository.setzen",
+        "was": "constater une Schicht, SANS motif",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "durchfuehrungMitGrund": {
+        "porte": "durchfuehrungRepository.setzen (notiz)",
+        "was": "le MÊME constat, avec un rôle permis ET un motif écrit",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
+      },
+      "bestaetigung": {
+        "porte": "bestaetigungRepository.antwort",
+        "was": "confirmer une Schicht",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:conf2",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:conf2",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
+      },
+      "planung": {
+        "porte": "planungRepository.writeWeek",
+        "was": "réécrire une semaine, avec un changement réel",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "plan:week:23.11-29.11.26"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "plan:week:07.12-13.12.26"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
+      }
+    },
+    "monate": {
+      "2026-11": true,
+      "2026-12": false
+    },
+    "schichten": {
+      "2026-11": {
+        "datum": "2026-11-26",
+        "name": "Jonas Weber",
+        "baustelle": "VT2609-B05 Darmstadt"
+      },
+      "2026-12": {
+        "datum": "2026-12-03",
+        "name": "Emre Kaya",
+        "baustelle": "VT2609-B05 Darmstadt"
+      }
+    },
+    "klassen": {
+      "verriegelt": {
+        "was": "refusent dans le mois clos ET laissent passer dans le mois ouvert, écriture prouvée des deux côtés",
+        "pforten": [
+          "buero",
+          "zeitbefund",
+          "fuhrpark",
+          "material",
+          "kraftstoff",
+          "durchfuehrung"
+        ]
+      },
+      "dienstTuer": {
+        "was": "passent dans le mois clos PARCE QUE l'app le prévoit : rôle permis et motif écrit, la correction entrant comme Nachtrag (durchfuehrung/abschluss.js:132-137). Règle lue, pas déduite.",
+        "pforten": [
+          "durchfuehrungMitGrund"
+        ]
+      },
+      "ohneVerriegelung": {
+        "was": "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de Wilfrid",
+        "pforten": [
+          "bestaetigung",
+          "planung"
+        ]
+      },
+      "nichtBeweisbar": {
+        "was": "acceptent sans rien écrire : la porte n'est pas prouvée vue, et cela ne compte pas pour un trou",
+        "pforten": []
+      },
+      "beidseitigAbgelehnt": {
+        "was": "refusent AUSSI dans le mois ouvert : leur refus ne prouve rien du verrou du mois",
+        "pforten": []
+      }
+    },
+    "summe": {
+      "verriegelt": 6,
+      "dienstTuer": 1,
+      "ohneVerriegelung": 2,
+      "nichtBeweisbar": 0,
+      "beidseitigAbgelehnt": 0
+    }
+  },
+  "lohnZeilen": {
+    "_": "Le nombre de LIGNES que `berechneLohnMonat` rend par mois, contre la taille de Stammdaten. Une ligne naît d'un Einsatz, pas d'une fiche : c'est ce que l'écran Lohn doit montrer.",
+    "stammdaten": 120,
+    "genannteMitarbeiter": 15,
+    "monate": {
+      "2026-11": {
+        "zeilen": 15,
+        "ohneSatz": 0,
+        "aufNull": 0,
+        "maIds": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10",
+          "m11",
+          "m12",
+          "m13",
+          "m14",
+          "m15"
+        ]
+      },
+      "2026-12": {
+        "zeilen": 15,
+        "ohneSatz": 0,
+        "aufNull": 0,
+        "maIds": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10",
+          "m11",
+          "m12",
+          "m13",
+          "m14",
+          "m15"
+        ]
+      }
+    }
+  },
+  "k7Konflikt": {
+    "_": "Les gestes d'argent de K7 lus dans ses fichiers par la règle du sol. `gesten` sont ceux qui contredisent le sol, `ausserhalb` ceux qui le jouent (un plan dont la semaine est hors fenêtre). Aucun monde n'est bâti : c'est une lecture.",
+    "entschieden": "mon sol fait foi, K7 déplace",
+    "dateien": [
+      "2026-12-10.woche3.json",
+      "2026-12-11.woche3.json",
+      "2026-12-12.woche3.json",
+      "2026-12-13.woche3.json",
+      "2026-12-14.woche3.json",
+      "2026-12-15.woche3.json",
+      "2026-12-16.woche3.json"
+    ],
+    "anzahl": 0,
+    "jeBaustelle": {},
+    "gesten": [],
+    "ausserhalb": [
+      {
+        "id": "2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3",
+        "datei": "2026-12-14.woche3.json",
+        "tag": "2026-12-14",
+        "baustelle": "B08",
+        "tor": "planungRepository.writeWeek",
+        "geplanteWoche": "04.01-10.01.27",
+        "wirktAb": "2027-01-04",
+        "grund": "geste de plan dont la semaine est HORS de la fenêtre : il joue le sol, il ne le contredit pas"
+      },
+      {
+        "id": "2026-12-15|material|position-status|B08-2027-01-05#woche3",
+        "datei": "2026-12-15.woche3.json",
+        "tag": "2027-01-05",
+        "baustelle": "B08",
+        "tor": "planungRepository.writeWeek",
+        "geplanteWoche": "04.01-10.01.27",
+        "wirktAb": "2027-01-04",
+        "grund": "geste de plan dont la semaine est HORS de la fenêtre : il joue le sol, il ne le contredit pas"
+      }
+    ],
+    "bekannt": [
+      "2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3",
+      "2026-12-15|material|position-status|B08-2027-01-05#woche3"
+    ]
+  },
+  "monatsverriegelung": {
+    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire. Depuis le 28.10.2026 (Inhaber-Entscheid, EXT-05b) : une facture se rattache, se détache et se refuse AUSSI dans un mois de paie clos — la facture ne change aucun salaire — et la Zuordnung le note (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).",
+    "datum": "2026-12-16",
+    "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.woche3.json",
+    "vorher": {
+      "2026-10": false,
+      "2026-11": true,
+      "2026-12": false
+    },
+    "bueroImGeschlossenenMonat": {
+      "maId": "m12",
+      "datum": "2026-11-30",
+      "ergebnis": "refusé",
+      "motif": "Büro-Monat 2026-11 ist geschlossen."
+    },
+    "oktoberOeffnenWieImDrehbuch": {
+      "monat": "2026-10",
+      "drehbuchErwartet": "accepté",
+      "ergebnis": "refusé",
+      "motif": "Monat ist nicht geschlossen"
+    },
+    "fehlenderSchritt": {
+      "porte": "abschlussRepository.schliessen",
+      "monat": "2026-10",
+      "regel": "à ajouter AVANT le geste 2 du 16.12 : on ne rouvre pas un mois qui n'est pas clos (src/modules/abschluss/repository.js:307). Octobre n'est clos par aucun geste du Drehbuch ni par le monde de l'oracle.",
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "oktoberOeffnen": {
+      "monat": "2026-10",
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "endetImGeschlossenenMonat": {
+      "kasten": "30.11-06.12.26|1",
+      "zrVon": "2026-10-28",
+      "zrBis": "2026-11-30",
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "zeitraumImDepot": {
+      "bestaetigt": true,
+      "nr": "RE-VT2609-9005",
+      "betrag": 21000,
+      "von": "2026-10-28",
+      "bis": "2026-11-30"
+    },
+    "vermerkImDepot": [
+      "2026-11"
+    ],
+    "zuordnungAufheben": {
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "oktoberSchliessen": {
+      "monat": "2026-10",
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "nachher": {
+      "2026-10": true,
+      "2026-11": true,
+      "2026-12": false
+    },
+    "serverFunktion": {
+      "datei": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql",
+      "zeile": "411",
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
+      "monatImText": 0,
+      "zeilen": 591
+    },
+    "beginntImGeschlossenenMonat": {
+      "zrVon": "2026-11-02",
+      "zrBis": "2026-11-20",
+      "ergebnis": "accepté",
+      "motif": null,
+      "vermerk": [
+        "2026-11"
+      ]
+    }
+  },
+  "dokumentAblauf": {
+    "am": "2026-12-16",
+    "avisGesamt": 10,
+    "fremdeFichen": {
+      "anzahl": 7,
+      "erwartet": 7,
+      "je": [
+        {
+          "maId": "fit-anon-001",
+          "fiche": "fiche-f01",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 100 SI Sicherungsposten",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-002",
+          "fiche": "fiche-f02",
+          "echeance": "2026-12-11",
+          "type": "Prüfungsschein 150 SA Sakra",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-11"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-003",
+          "fiche": "fiche-f03",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 100 SI Sicherungsposten",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-004",
+          "fiche": "fiche-f04",
+          "echeance": "2026-11-29",
+          "type": "Prüfungsschein 150 SA Sakra",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-11-29"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-005",
+          "fiche": "fiche-f05",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 250 BAE Bahnerder",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-006",
+          "fiche": "fiche-f06",
+          "echeance": "2026-12-04",
+          "type": "Bahnarzt-Untersuchung",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-04"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-007",
+          "fiche": "fiche-f07",
+          "echeance": "2026-12-03",
+          "type": "Bahnarzt-Untersuchung",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-03"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        }
+      ]
+    },
+    "welt": {
+      "anzahl": 2,
+      "je": [
+        {
+          "maId": "m06",
+          "datum": "2026-12-02",
+          "stufe": "abgelaufen",
+          "typ": "Psychologische Untersuchung"
+        },
+        {
+          "maId": "m12",
+          "datum": "2026-12-06",
+          "stufe": "abgelaufen",
+          "typ": "Bahnarzt-Untersuchung"
+        }
+      ]
+    },
+    "sonstige": {
+      "anzahl": 1,
+      "woher": [
+        "dn07"
+      ]
+    },
+    "_": "Les avis « dokument_ablauf » que la porte envoie à la Verwaltung au jour `am`, rattachés par l'identifiant du DOCUMENT. `fremdeFichen` : les échéances relevées au staging (anonymes, sol : stagingPersonen.dokumentEcheancen), chacune avec `regel`, ce que la fonction de l'app (`warnStufe`) dit du palier courant au jour `am` ; `welt` : les pièces des quinze ; `sonstige` : ce qui ne vient pas d'un document du monde (le monde de démonstration en pose un)."
+  },
+  "dokumentAblaufErweitert": {
+    "am": "2027-01-07",
+    "avisGesamt": 10,
+    "fremdeFichen": {
+      "anzahl": 7,
+      "erwartet": 7,
+      "je": [
+        {
+          "maId": "fit-anon-001",
+          "fiche": "fiche-f01",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 100 SI Sicherungsposten",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-002",
+          "fiche": "fiche-f02",
+          "echeance": "2026-12-11",
+          "type": "Prüfungsschein 150 SA Sakra",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-11"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-003",
+          "fiche": "fiche-f03",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 100 SI Sicherungsposten",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-004",
+          "fiche": "fiche-f04",
+          "echeance": "2026-11-29",
+          "type": "Prüfungsschein 150 SA Sakra",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-11-29"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-005",
+          "fiche": "fiche-f05",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 250 BAE Bahnerder",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-006",
+          "fiche": "fiche-f06",
+          "echeance": "2026-12-04",
+          "type": "Bahnarzt-Untersuchung",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-04"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        },
+        {
+          "maId": "fit-anon-007",
+          "fiche": "fiche-f07",
+          "echeance": "2026-12-03",
+          "type": "Bahnarzt-Untersuchung",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-03"
+          ],
+          "regel": {
+            "paliere": [
+              30,
+              7
+            ],
+            "stufe": "abgelaufen",
+            "avis": 1
+          }
+        }
+      ]
+    },
+    "welt": {
+      "anzahl": 2,
+      "je": [
+        {
+          "maId": "m06",
+          "datum": "2026-12-02",
+          "stufe": "abgelaufen",
+          "typ": "Psychologische Untersuchung"
+        },
+        {
+          "maId": "m12",
+          "datum": "2026-12-06",
+          "stufe": "abgelaufen",
+          "typ": "Bahnarzt-Untersuchung"
+        }
+      ]
+    },
+    "sonstige": {
+      "anzahl": 1,
+      "woher": [
+        "dn07"
+      ]
+    },
+    "_": "Les avis « dokument_ablauf » que la porte envoie à la Verwaltung au jour `am`, rattachés par l'identifiant du DOCUMENT. `fremdeFichen` : les échéances relevées au staging (anonymes, sol : stagingPersonen.dokumentEcheancen), chacune avec `regel`, ce que la fonction de l'app (`warnStufe`) dit du palier courant au jour `am` ; `welt` : les pièces des quinze ; `sonstige` : ce qui ne vient pas d'un document du monde (le monde de démonstration en pose un)."
+  },
+  "varianteWoche3K7": {
+    "_": "Variante : la troisième semaine telle que K7 la joue (sol : woche3.k7), mesurée par les moteurs. `delta` compare au premier niveau de cet oracle.",
+    "gespielt": {
+      "wochen": [
+        {
+          "key": "B03-restabbau",
+          "tag": "07.12-13.12.26",
+          "schichten": 2,
+          "inDerWoche": 29
+        },
+        {
+          "key": "B08",
+          "tag": "14.12-20.12.26",
+          "schichten": 11,
+          "inDerWoche": 11
+        }
+      ],
+      "schichten": 13,
+      "bestaetigt": 13,
+      "rechnung": "RE-VT2609-9003-S",
+      "kfz": {
+        "art": "sonstiges",
+        "betrag": 80,
+        "datum": "2026-12-11",
+        "kennzeichen": "KA-VT 2603",
+        "zugeordnet": "VT2609-B03 Karlsruhe",
+        "idGezogen": true
+      }
+    },
+    "lohnBaustelle": {
+      "B05": 10200,
+      "B01": 14800,
+      "B07": 8900,
+      "B02": 13600,
+      "B06": 16700,
+      "B03": 15507.2,
+      "B04": 12400,
+      "VT2609-B08 Heidelberg": 4665.6
+    },
+    "lohnTotal": 96772.8,
+    "lohnJeMonat": {
+      "2026-11": 43605.48,
+      "2026-12": 53167.32
+    },
+    "ohneSatz": {
+      "2026-11": [],
+      "2026-12": [
+        {
+          "maId": "m16-anon",
+          "name": "VT2609 Einstellung K7 · M16",
+          "ohneSatz": 2,
+          "brutto": 0
+        }
+      ]
+    },
+    "zeilen": [
+      {
+        "key": "B01",
+        "erloes": 34400,
+        "kosten": 18332.41,
+        "lohn": 14800,
+        "gewinn": 16067.59,
+        "marge": 46.7,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B02",
+        "erloes": 27500,
+        "kosten": 18339.9,
+        "lohn": 13600,
+        "gewinn": 9160.1,
+        "marge": 33.3,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B03",
+        "erloes": 32000,
+        "kosten": 22520.04,
+        "lohn": 15507.2,
+        "gewinn": 9479.96,
+        "marge": 29.6,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B04",
+        "erloes": 18500,
+        "kosten": 20443.72,
+        "lohn": 12400,
+        "gewinn": -1943.72,
+        "marge": -10.5,
+        "defizit": true,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B05",
+        "erloes": 21000,
+        "kosten": 12385.13,
+        "lohn": 10200,
+        "gewinn": 8614.87,
+        "marge": 41,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B06",
+        "erloes": 38600,
+        "kosten": 26956.27,
+        "lohn": 16700,
+        "gewinn": 11643.73,
+        "marge": 30.2,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B07",
+        "erloes": 18700,
+        "kosten": 12539.73,
+        "lohn": 8900,
+        "gewinn": 6160.27,
+        "marge": 32.9,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "VT2609-B08 Heidelberg",
+        "erloes": 0,
+        "kosten": 4665.6,
+        "lohn": 4665.6,
+        "gewinn": -4665.6,
+        "marge": null,
+        "defizit": false,
+        "erloesFehlt": true
+      }
+    ],
+    "summe": {
+      "lohn": 96772.8,
+      "kosten": 136182.8,
+      "erloes": 190700,
+      "gewinn": 54517.2,
+      "margeGenau": 28.59,
+      "defizitaer": 1
+    },
+    "delta": {
+      "lohn": 5272.8,
+      "kosten": 5352.8,
+      "erloes": 1400,
+      "gewinn": -3952.8,
+      "zeilen": 1
+    },
+    "neueZeile": {
+      "key": "VT2609-B08 Heidelberg",
+      "erloes": 0,
+      "kosten": 4665.6,
+      "lohn": 4665.6,
+      "gewinn": -4665.6,
+      "marge": null,
+      "defizit": false,
+      "erloesFehlt": true
+    },
+    "rechnungen": 9
+  }
+}

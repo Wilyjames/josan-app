@@ -1,0 +1,193 @@
+{
+ "schema": "sim5-korrektur-lohn-s028-01-carte-du-terrain-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto_ouvert": "p-rolle-einsatzleiter",
+ "konto_habituel": "p-rolle-lohn",
+ "ordre": "Wilfrid, 25.10, confirmé une 2e fois via d2 : « Oui il doit faire le s028 au staging ». Staging uniquement, chaque écriture consignée, poussée après chaque bloc",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:59:08.014Z",
+ "soll_de_S028_lu_a_la_source": {
+  "fichier": "docs/.../SIM5-2026-10-21/paket/02-SOLL-144-ETAPES.json",
+  "page_source": 11,
+  "action": "Choisissez chaque salarié et sa fonction, dont la Sakra si nécessaire. Complétez les besoins matériels et mit Auto. Vérifiez les alertes de qualification, formation, absence, disponibilité et chevauchement. Sur B, repérez le salarié de réserve avant de lui confier une mission.",
+  "ui_entry": "Wochenplan → Baustelle → personnes et détail de Schicht",
+  "assertions": {
+   "P01": "la bonne personne et la bonne fonction sur chaque journée",
+   "P02": "matériel et mit Auto conservés comme besoins/affectations",
+   "P03": "les alertes lisibles et leur origine vérifiable",
+   "P04": "la réserve de B repérée AVANT attribution",
+   "N01": "une cellule du plan ne confirme PAS livraison matérielle",
+   "N02": "elle ne réserve NI logement NI réponse salarié"
+  },
+  "sujets": [
+   "M01",
+   "M02",
+   "M03",
+   "M04",
+   "M05"
+  ]
+ },
+ "fonctions_de_mes_sujets": {
+  "Alice Muster": "150 SA",
+  "Benoit Muster": "100 SI",
+  "Cem Muster": "150 SA",
+  "Daria Muster": "100 SI",
+  "Elena Beispiel": "150 SA"
+ },
+ "cette_passe_n_ecrit_rien": "elle dresse la carte du terrain. Écrire sans elle serait deviner — et j'ai déjà payé aujourd'hui le prix d'un sélecteur qui devine",
+ "regle_de_fer": "prise NOMMÉE uniquement ; aucun closest(), aucun « premier bouton trouvé » ; le bouton 🗑 `kasten.person-loeschen` n'entre dans aucun sélecteur de cette ligne",
+ "build_servi": "index-CYE75cJk.js",
+ "inventaire": {
+  "nb_cartes": 38,
+  "cartes_par_baustelle": {
+   "‹sans titre›": 38
+  },
+  "cartes_d_exercice": [],
+  "nb_cartes_d_exercice": 0,
+  "echantillon_des_autres": [
+   {
+    "i": 0,
+    "baustelle": null,
+    "est_exercice": false,
+    "heure": "08:00-16:30",
+    "equipe_vide": false,
+    "postes": [
+     {
+      "fonction": "SI",
+      "nom_ou_offen": "offen"
+     },
+     {
+      "fonction": "SA",
+      "nom_ou_offen": "offen"
+     }
+    ],
+    "confirmations": "0/0",
+    "nb_lacunes": "7"
+   },
+   {
+    "i": 1,
+    "baustelle": null,
+    "est_exercice": false,
+    "heure": "08:00-16:30",
+    "equipe_vide": false,
+    "postes": [
+     {
+      "fonction": "SA",
+      "nom_ou_offen": "offen"
+     },
+     {
+      "fonction": "SI",
+      "nom_ou_offen": "offen"
+     }
+    ],
+    "confirmations": "0/0",
+    "nb_lacunes": "8"
+   },
+   {
+    "i": 2,
+    "baustelle": null,
+    "est_exercice": false,
+    "heure": "08:00-16:30",
+    "equipe_vide": true,
+    "postes": [],
+    "confirmations": "0/0",
+    "nb_lacunes": "6"
+   },
+   {
+    "i": 3,
+    "baustelle": null,
+    "est_exercice": false,
+    "heure": "08:00-16:30",
+    "equipe_vide": true,
+    "postes": [],
+    "confirmations": "0/0",
+    "nb_lacunes": "6"
+   }
+  ],
+  "sommaire_des_lignes": [
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›",
+   "‹une autre Baustelle›"
+  ]
+ },
+ "detail_carte_0": {
+  "lignes": [
+   {
+    "fonction": "100 SI",
+    "zeile": "0",
+    "tag": "Mon Nov 02 2026",
+    "baustelle": "Musterstadt A - déroulement nominal"
+   },
+   {
+    "fonction": "150 SA",
+    "zeile": "3",
+    "tag": "Mon Nov 02 2026",
+    "baustelle": "Musterstadt A - déroulement nominal"
+   }
+  ],
+  "champs_de_nom": [
+   {
+    "valeur": "",
+    "vide": true,
+    "zeile": "0",
+    "tag": "Mon Nov 02 2026",
+    "desactive": false
+   },
+   {
+    "valeur": "",
+    "vide": true,
+    "zeile": "3",
+    "tag": "Mon Nov 02 2026",
+    "desactive": false
+   }
+  ],
+  "prises_materiel": [
+   "wochenplan.material",
+   "wochenplan.material.name",
+   "k2-material",
+   "k2-material-feld"
+  ],
+  "cases_du_kasten": [
+   {
+    "ancre": null,
+    "cochee": false,
+    "etiquette": "Kein Material nötig"
+   },
+   {
+    "ancre": null,
+    "cochee": false,
+    "etiquette": "Ohne Fahrzeug"
+   }
+  ],
+  "alertes": {
+   "wm_warn": 0,
+   "chips_rouges": 1,
+   "chips_ambre": 3
+  },
+  "mes_sujets_cites_sur_l_ecran": []
+ },
+ "requetes_d_ecriture_observees": 23,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

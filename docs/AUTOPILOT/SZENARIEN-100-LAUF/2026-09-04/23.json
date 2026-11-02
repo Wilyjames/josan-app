@@ -1,0 +1,18 @@
+{
+  "nr": "S23",
+  "titre": "Gruppenschulung « alle » : quand la formation ferme la semaine",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les trois ecrans du tableau d'impact existent et repondent : PERSONAL & KOSTEN>Schulungen (bouton « ＋ Schulung » confirme present — la creation est possible), PLANUNG>Wochenplan (Einsatzleitung), PLANUNG>Material (role Materialwirtschaft absent des 11 comptes de role, tuile atteinte quand meme via bascule de profil du maitre). Aucun ecran manquant. Le mot « alle » n'apparait pas dans les 500 premiers caracteres du corps de la liste des Schulungen — attendu, ce mot vit dans le SELECT du formulaire de creation, non ouvert a ce passage. La creation reelle d'une Gruppenschulung destinataire « * », le double-clic de refus sur le Wochenplan et la verification que Material/Fuhrpark restent inchanges n'ont pas ete rejoues au geste dans le temps du lot.",
+  "akte": [
+    { "akt": "Verwaltung navigue PERSONAL & KOSTEN > Schulungen", "bildschirm": "Schulungen", "knopf": "＋ Schulung — PRESENT, non clique", "gelesen": "liste des Schulungen (boutons repérés : « Schulungen », « ＋ Schulung »)", "verdikt": "ecran atteint, bouton de creation present" },
+    { "akt": "Einsatzleitung navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; refus « in Schulung » NON rejoue" },
+    { "akt": "bascule vers le role Material (tuile « Materialwirtschaft » absente des 11 comptes/tuiles de campagne — substitution Administrator consignee) navigue PLANUNG > Material", "bildschirm": "Material", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" }
+  ],
+  "rot": [
+    { "was": "Deux refus motives « in Schulung 21.09–22.09 », une seule ligne de Verlauf pour le double-clic", "wo": "Kasten B-A2-03/B-A2-01, Wochenplan KW39", "erwartet": "refus nomme, zero Schicht fantome", "gelesen": "non rejoue", "ecran_manquant": false },
+    { "was": "0 ATWS reserve les 21-22.09 sur B-A2-03 (Material inchange, c'est la preuve)", "wo": "PLANUNG > Material, semaine KW39", "erwartet": "0 reservation ces deux jours", "gelesen": "non mesure (aucune Schulung/Schicht semee)", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture effectuee (bouton « ＋ Schulung » repere, jamais clique). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s23-hommes-lot-voie5.schirm.mjs (+ _s21-25-hommes-gemeinsam.mjs)",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-04 nuit"
+}

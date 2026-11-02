@@ -1,0 +1,90 @@
+{
+  "nr": "S35",
+  "titre": "Sonntagabend, 20:40 : die Tür des Plans sagt WARUM — CONFIRMATION KONF2 (voie2)",
+  "verdikt": "ROUGE",
+  "motif": "8 lignes repariert[] dans 2026-09-04/35.fix.json. VERT lues a l'ecran, sans aucune ecriture sur le reglage documentaire global (doctrine de prudence : le fix lui-meme dit que ce reglage ne se bascule pas sur la base d'exploitation) : [1] Einsatzleitung n'atteint pas l'ecran du reglage (menu), [2] Verwaltung atteint et VOIT le reglage sur VERWALTUNG > Stammdaten (pas Dokumente & Scheine), [3] un motif reel porte type+date (« abgelaufen · bis 06.08.26 », temoin P-A2-MA4/Daniel Frei, nomme par le scenario), [7] la bascule ouvre une DECISION (frage(), titre/texte/okLabel lus mot pour mot, ANNULEE sans ecrire — regime verifie inchange apres). kein Bildschirm (ecriture globale exclue par prudence, ou auto-declaree non-ecran par la ligne elle-meme) : [0], [4], [5]. ROUGE, non confirmee dans le temps imparti : [6] — je n'ai pas retrouve, sur les deux ecrans essayes (Koordination, Wochenplan), une surface d'assistant distincte de la matrice documentaire portant le MEME motif pour Daniel Frei ; ceci ne prouve PAS un defaut de l'app (le banc cite par le fix reste vert), c'est une lecture d'ecran non aboutie de ma part dans le temps imparti.",
+  "sonde": "scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2.schirm.mjs (passage A) + s35-s36-s37-konf2-voie2b.schirm.mjs (passage B, corrige un bug d'instrument : variable mal nommee dans un page.evaluate empechait de lire les controles du regime) + s35-s36-s37-konf2-voie2c.schirm.mjs (passage C, corrige l'ecran cible : Stammdaten, pas Dokumente & Scheine) + s35-s36-s37-konf2-voie2d.schirm.mjs (passage D, corrige le clic : par le LABEL du radio, pas par un id qui n'existe pas dans le JSX) — 4 laufs, rapports SCHIRM-KONF2-VOIE2.json / -B / -C / -D.json",
+  "akte": [
+    {
+      "akt": "Recherche d'une ecriture complete du regime (droit + valeur + ecriture + cloches + trace Verlauf) — sans jamais actionner le bouton de confirmation, le reglage etant global a la production.",
+      "bildschirm": "VERWALTUNG > Stammdaten (section NACHWEISE — SPERRREGEL)",
+      "knopf": "n/a — non actionne par prudence",
+      "gelesen": "35.fix.json (offen) le dit lui-meme : « Le regime reste un reglage GLOBAL : aucun scenario ne peut le basculer sur la base d'exploitation sans changer la planification de tout le monde. La preuve du 1->3->1 est donc machine (banc), pas ecran ». La porte (droit) et la boite de decision SONT lues (akte suivants) ; l'ECRITURE elle-meme (valeur qui change reellement, cloches, ligne Verlauf) exigerait de faire basculer la regle en vrai sur la production — non tente.",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "Bascule sur Einsatzleitung ; tentative d'atteindre le meme ecran (VERWALTUNG > Stammdaten) que la Verwaltung a atteint juste avant.",
+      "bildschirm": "menu lateral sous le profil Einsatzleitung",
+      "knopf": "n/a — l'ecran lui-meme est absent de son menu, aucun controle a atteindre",
+      "gelesen": "naviZu(VERWALTUNG, Stammdaten) rend { ok:false, grund: « entree Stammdaten absente du groupe VERWALTUNG » } — son groupe VERWALTUNG ne porte, a l'ecran, que Fahrzeugliste/TÜV & Wartung/Versicherung/Kfz-Kosten (fuhrpark), pas Stammdaten. Conforme au tableau d'impact (Rôles & droits : « refus écran + réseau »). Le volet RESEAU (darfDokumentRegel('einsatzleiter')===false, throw Keine Berechtigung) reste prouve par le banc S35 cite dans le fix : aucun controle ne se rend sous ce profil pour le solliciter par un clic.",
+      "verdikt": "VERT (moitie ecran confirmee ; moitie reseau tenue par le banc cite, aucun chemin de clic n'existe pour la solliciter depuis l'ecran)"
+    },
+    {
+      "akt": "Bascule sur Verwaltung, navigation VERWALTUNG > Stammdaten, defilement jusqu'a la section, lecture des deux radios du regime.",
+      "bildschirm": "VERWALTUNG > Stammdaten, section « 📋 NACHWEISE — SPERRREGEL FÜR DIE PLANUNG »",
+      "knopf": "les deux radios (labels « NUR ABGELAUFENE NACHWEISE SPERREN » / « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »)",
+      "gelesen": "Section presente, 2 radios (name=dokregel) lus ; regime courant de production = « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN » (auch_fehlend) coche. La Verwaltung ATTEINT et VOIT ce reglage — le droit `verwaltung` (DOKUMENTREGEL_ROLLEN) le lui accorde desormais (avant le fix, la section etait gardee par DARF_RECHTE_AENDERN, invisible pour elle).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture SEULE (aucune ecriture) de la matrice reelle « PERSONAL & KOSTEN > Dokumente & Scheine » — les documents des 66 etant charges (decision 13), des blocages reels y sont deja lisibles sans rien construire.",
+      "bildschirm": "PERSONAL & KOSTEN > Dokumente & Scheine",
+      "knopf": "n/a — lecture seule",
+      "gelesen": "Radar lu : « NICHT PLANBAR (126) ». Au moins un motif porte le TYPE ET LA DATE : « abgelaufen · bis 06.08.26 » pour « 👤 P-A2-MA4 (Daniel Frei) » — Daniel Frei est nomme PAR LE SCENARIO S35 lui-meme comme l'un des deux hommes bloques par un document manquant. Format « (abgelaufen · DATE) » conforme a la construction du fix, jamais le type seul.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Recherche d'une cloche « nicht_planbar » — sans jamais declencher l'ecriture qui la produit (le passage au regime strict, exclu par prudence, voir akte[0]).",
+      "bildschirm": "aucun — depend de l'ecriture non tentee",
+      "knopf": "n/a",
+      "gelesen": "La cloche par nouveau bloque n'existe QUE comme consequence de dokumentRegelSetzen -> notificationsRepository.sende ; cette ecriture n'a pas ete tentee.",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "Verification du texte de la ligne repariert elle-meme (compteur 1->3->1).",
+      "bildschirm": "aucun — la ligne le dit elle-meme",
+      "knopf": "n/a",
+      "gelesen": "La ligne dit litteralement : « non rejoue a l'ecran parce que le reglage est global et l'app en exploitation reelle : mesure par machine sur un semis P-A2-* de cinq hommes ». Le correcteur declare lui-meme cette preuve comme non-ecran.",
+      "verdikt": "kein Bildschirm (auto-declare par la ligne elle-meme)"
+    },
+    {
+      "akt": "Recherche d'un ecran d'assistant de planification (« Prüfassistent ») distinct de la matrice, portant le MEME motif pour le MEME homme (Daniel Frei / P-A2-MA4, motif matrice = « abgelaufen · bis 06.08.26 »). Essais successifs : KOORDINATION > Koordination (ecran generique du jour, aucune mention documentaire), PLANUNG > Wochenplan (Daniel Frei n'apparait pas sur la semaine affichee par defaut).",
+      "bildschirm": "KOORDINATION > Koordination, puis PLANUNG > Wochenplan",
+      "knopf": "n/a",
+      "gelesen": "Aucun des deux ecrans essayes ne montre, dans le temps imparti, le motif documentaire de Daniel Frei pour le comparer mot pour mot a celui de la matrice. La ligne elle-meme cite un banc (src/lib/planungsAssistent.js, comparaison de fonctions) sans nommer d'ecran precis autre que « l'assistant de planification » du recit.",
+      "verdikt": "ROUGE — non confirmee (surface d'ecran de comparaison non localisee dans le temps imparti ; ne met PAS en cause le banc, qui reste vert selon le fix)"
+    },
+    {
+      "akt": "Clic sur le LABEL du radio decoche (l'autre valeur du regime — le radio n'a pas d'id, un premier essai par id a echoue silencieusement), lecture de la boite de decision, ANNULATION (Abbrechen) sans jamais confirmer.",
+      "bildschirm": "VERWALTUNG > Stammdaten, boite `.frage-box`",
+      "knopf": "label « NUR ABGELAUFENE NACHWEISE SPERREN » puis bouton « Abbrechen »",
+      "gelesen": "Boite ouverte, lue mot pour mot : titre = « Sperrregel für die Planung ändern? », texte = « Nur abgelaufene Nachweise sperren », okLabel = « Regel ändern », gefahr=false — conforme exactement aux 2 chaines i18n_manquant du fix. (gefahr=false est attendu ICI : le regime de production est deja auch_fehlend, donc la SEULE bascule offerte va VERS nur_abgelaufen, le sens non dangereux ; « gefahr=true vers auch_fehlend » nommee par la ligne s'appliquerait a l'autre sens, non disponible tant que la production reste en auch_fehlend.) Apres Abbrechen : les deux radios restent EXACTEMENT dans leur etat d'avant (auch_fehlend toujours coche) — verifie, aucune ecriture silencieuse.",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Ligne repariert [6] — identite des motifs porte / assistant de planification",
+      "wo": "KOORDINATION > Koordination ; PLANUNG > Wochenplan",
+      "erwartet": "un ecran d'assistant de planification affichant, pour Daniel Frei (P-A2-MA4), le MEME motif documentaire que la matrice (« abgelaufen · bis 06.08.26 »)",
+      "gelesen": "Koordination : ecran generique du jour (Ziele/Aufgaben), aucune mention de Daniel Frei ni de motif documentaire. Wochenplan : Daniel Frei n'apparait pas du tout sur la semaine affichee par defaut.",
+      "ecran_manquant": false
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2b.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2c.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2d.schirm.mjs",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2.json",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-B.json",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-C.json",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-D.json"
+  ],
+  "gesaet": [
+    "Aucun objet neuf : les lectures reposent sur des temoins et une matrice DEJA en place a la production (documents des 66 charges par decision 13, temoins P-A2-* d'une vague precedente). Aucune ecriture sur le reglage documentaire global. Rien a rendre."
+  ],
+  "tests_verts": null,
+  "joue_par": "voie2 (Sonnet, mesureur — confirmation), 2026-09-05 soir — passage KONF2",
+  "notes": "Le rouge [6] n'est pas un rouge de l'application : c'est un rouge de MESURE (surface d'ecran de comparaison non localisee dans le temps imparti). Trois bugs d'instrument ont ete trouves et corriges EN COURS de mesure (jamais un defaut d'app) : (1) une variable mal nommee dans un page.evaluate rendait 'radios is not defined' et empechait de lire le reglage du tout (passage A) ; (2) le mauvais ecran etait vise (Dokumente & Scheine, qui porte la matrice mais pas le reglage — le reglage vit dans Stammdaten, a cote de PAUSENREGEL, verifie par lecture du source src/legacy/App.jsx l.11991) ; (3) le clic sur le radio se faisait par un `id` qui n'existe pas dans le JSX (aucun attribut id sur `<input type=radio name='dokregel'>') — corrige en cliquant le LABEL, qui enveloppe le radio. Le regime documentaire de PRODUCTION est actuellement 'auch_fehlend' (strict), avec 126 personnes non planifiables — coherent avec la decision 13 (chargement des documents des 66 en cours)."
+}

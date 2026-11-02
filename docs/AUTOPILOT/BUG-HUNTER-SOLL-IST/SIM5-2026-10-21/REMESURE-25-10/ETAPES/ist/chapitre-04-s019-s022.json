@@ -1,0 +1,18 @@
+{
+  "chapitre": 4,
+  "sous_parties": ["S019", "S022"],
+  "source": "T15, 25.10.2026 — lecture de evidence/chap3-journal/S013-S022-2026-10-25T05-55-32-883Z.json",
+  "constat": "S019 (Verwaltung → Medizin. Unterlagen → créer une pièce médicale pour M01, Bahnarzt-Untersuchung) montre EXACTEMENT le même motif que S017 : formulaire rempli sans erreur, aucun toast, aucune ligne visible ensuite. S022 (retrait/restauration) ne trouve aucune ligne à retirer — dépendance attendue, puisque les pièces de S013 (M01/M02) sont déjà connues FAILED.",
+  "observation_transversale": "Deux formulaires de création distincts côté Verwaltung (Schulung en S017, pièce médicale en S019) échouent tous deux silencieusement de la même façon (pas d'erreur JS, pas de toast, pas de ligne visible). C'est soit un motif d'instrument partagé par les deux scripts (mêmes sélecteurs de champ copiés, même défaut), soit un motif applicatif réel partagé par ces deux écrans — à départager par la contre-épreuve de S017 avant de conclure quoi que ce soit ici.",
+  "instances": [
+    { "id": "S019-M02", "statut": "NOT_RUN", "note": "non tenté — dépend de l'issue de la contre-épreuve S017 (même motif de silence).", "preuve": null },
+    { "id": "S019-M03", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S019-M04", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S019-M05", "statut": "NOT_RUN", "note": "idem.", "preuve": null },
+    { "id": "S022-M01", "statut": "NOT_RUN", "note": "dépend de S013-M01 (déjà FAILED, connu) — rien à retirer tant que ce blanc n'est pas comblé autrement.", "preuve": null },
+    { "id": "S022-M02", "statut": "NOT_RUN", "note": "dépend de S013-M02 (déjà FAILED, connu).", "preuve": null },
+    { "id": "S022-M03", "statut": "NOT_RUN", "note": "dépend de S013-M03 (pas encore mesuré, chapitre 3).", "preuve": null },
+    { "id": "S022-M04", "statut": "NOT_RUN", "note": "dépend de S013-M04 (pas encore mesuré, chapitre 3).", "preuve": null },
+    { "id": "S022-M05", "statut": "NOT_RUN", "note": "dépend de S013-M05 (pas encore mesuré, chapitre 3).", "preuve": null }
+  ]
+}

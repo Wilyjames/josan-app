@@ -1,0 +1,16 @@
+{
+  "familie": "tor-zeitbefundRepository-korrigieren",
+  "schirm": "lohnmonat",
+  "braucht": ["person", "ort", "kategorie", "text"],
+  "toren": ["zeitbefundRepository.korrigieren"],
+  "schritte": [
+    { "klick": "[data-anker=\"lm-volet-zeit\"]", "nav": true },
+    { "waehle": "[data-anker=\"ze-filter-person\"]", "text": "$eingabe.person.name" },
+    { "klick": "[data-anker=\"ze-kasten\"]:has(.ze-kasten-tag:has-text(\"${eingabe.ort.d}\")) [data-anker=\"ze-zeile\"]:has(.ze-name:text-is(\"${eingabe.person.name}\")) [data-anker=\"ze-korrektur\"]", "nav": true },
+    { "fuelle": ".frage-box input.frage-voll", "wert": "$eingabe.kategorie" },
+    { "bestaetige": true },
+    { "fuelle": ".frage-box textarea.frage-voll", "wert": "$eingabe.text" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Même écran/scope que zeitbefundRepository.abrechnungSetzen (lm-volet-zeit, ze-filter-person, ze-kasten/ze-kasten-tag, ze-zeile/ze-name text-is) — Zeiterfassung.jsx:1145-1147, bouton ze-korrektur → onKorrektur(z)=korrigieren(z) (:354-368) : DEUX frage() séquentielles, pas un formulaire inline. La première (:355-358) demande la Kategorie en TEXTE LIBRE (le label ne fait que LISTER les ids valides, ce n'est pas un select) → .frage-box input.frage-voll (non mehrzeilig) ; la seconde (:360-363) demande la Begründung → .frage-box textarea.frage-voll (mehrzeilig) → korrigieren({sid,tag,person,ort,kategorie,text,akteur,rolle}) avec exactement les clefs mesurées. Le brouillon du document citait ${eingabe.tagDE}, un champ qui n'existe pas dans eingabe (seul ort.d existe, déjà vérifié sur abrechnungSetzen) — corrigé. Catalogue vérifié sans doublon."
+}

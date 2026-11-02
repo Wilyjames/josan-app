@@ -1,0 +1,10 @@
+     × ① À TRAVERS un août clos : refus, qui nomme août et dit quoi faire 3299ms
+     × ② une fin OUVERTE court jusqu'à maintenant : le bail traverse août 325ms
+     × ③ MÊME À 0 € : le bail neuf remplace le repli kostenMonat, et le refus tient 281ms
+     × ④ et RIEN n'est écrit quand le verrou refuse 258ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: le loyer d'août changeait : le bail doit être refusé: expected null to be truthy
+AssertionError: ouvert depuis juillet, il fait le loyer d'août: expected null to be truthy
+AssertionError: le coût d'août passait de 900 à 0: expected null to be truthy
+AssertionError: aucun bail n'est posé: expected 1 to be +0 // Object.is equality
+      Tests  4 failed | 3 passed (7)

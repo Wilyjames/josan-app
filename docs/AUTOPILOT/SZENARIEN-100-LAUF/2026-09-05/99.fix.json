@@ -1,0 +1,92 @@
+{
+  "nr": "S99",
+  "repariert": [
+    {
+      "was": "Nachweis/LN — la RE-ZUORDNUNG d'un LN ne demandait le mois a personne. neuZuordnen() et boxNeuZuordnen() etaient les DEUX seules portes de ce repository sans lnMonatVerriegelt : leurs trois soeurs (akzeptanzZuruecknehmen, entkoppeln, boxZuordnungAufheben) la posent toutes. Le geste le plus lourd des quatre — il retire le Nachweis d'un jour ET le pose sur un autre, donc il decoche un haken et en coche un second — passait sur un mois clos sans un mot. Le verrou demande desormais les DEUX mois (source ET cible) : sortir un LN d'un septembre clos vide la preuve d'une facture deja partie ; en poser un dedans fabrique une preuve que la cloture n'a jamais vue. Le doute ne refuse jamais (mois inconnu => on ecrit comme avant). L'ecran passe les deux mois depuis e.dd / box.vonD, meme source de date que les trois soeurs.",
+      "wo": "src/modules/ln/managementRepository.js (neuZuordnen, boxNeuZuordnen) + src/modules/ln/hooks.js (monatVon, boxMonat)",
+      "beweis": "src/__tests__/agenten-szenario-99-monat-geschlossen-ueberall.test.js — 6 cellules VERTES : mois ouvert => passe ; mois clos cote SOURCE => refus, le LN reste sur P-BST-HANAU-NORD, rien n'arrive sur P-BST-KASSEL-OST ; mois clos cote CIBLE => refus, rien n'arrive ; le refus NOMME le mois et dit la sortie (« Monat wieder oeffnen ») ; la BOX porte le meme verrou et sa Zuordnung tient (bestaetigt=true) ; mois inconnu => aucun interdit fabrique."
+    },
+    {
+      "was": "Nachweis/LN — l'ecran ECRIVAIT LE PLAN AVANT DE DEMANDER LA PORTE. Dans boxNeuZuordnen (hooks.js) l'ordre etait : updateWeek decoche la semaine d'origine et coche la cible, PUIS le depot ecrit. Le jour ou le depot refuse (le verrou ci-dessus), le plan aurait deja menti — haken deplaces, box rec restee en place, et aucun moyen pour l'ecran de revenir en arriere. On demande d'abord, on decoche ensuite.",
+      "wo": "src/modules/ln/hooks.js (boxNeuZuordnen)",
+      "beweis": "Ordre inverse dans la source ; la cellule « la BOX porte le meme verrou » du banc lit la box d'origine APRES le refus et la trouve intacte (bestaetigt === true)."
+    },
+    {
+      "was": "PWA / Bestaetigung — LE REFUS ETAIT TRADUIT ET IL SORTAIT EN ALLEMAND. Signature d'echec nommee mot pour mot par S99 : « le refus affiche en allemand a un profil turc ». Le banc voisin agenten-axe-r09-a8-sechs-sprachen-der-logik.test.js est VERT et affirme « la dette de R09 est a zero » — il pese le DICTIONNAIRE, personne ne pesait le CABLE : bestaetigung/befehle.js rendait ses phrases de refus en allemand BRUT, elles traversaient BefehlFehler, et App.jsx les affichait par toast(err.message). Osman lisait donc son refus en allemand alors que sa traduction turque etait deja au dictionnaire. Les dix phrases des trois portes (rechte + pruefen) passent desormais par tt() — la regle ecrite de la maison, citee telle quelle : abschluss/repository.js l.17-23, « la phrase est traduite AU MOMENT DU THROW ». Les fabricants de phrases (ablehnungGrundFehler, rueckwirkendFehler, RUECKWIRKEND_TEXT) restent ALLEMANDS : ils sont les CLEFS que le banc A8 lit — on traduit a la sortie, jamais a la source. Le MAGASIN traduit aussi (repository.antwort) : la cloche du Mitarbeiter l'appelle DIRECTEMENT, sans passer par la commande.",
+      "wo": "src/modules/bestaetigung/befehle.js (schichtBestaetigen.rechte/.pruefen, wocheBestaetigen.pruefen, rueckmeldungErfassen.pruefen, rueckmeldungValidieren.pruefen) + src/modules/bestaetigung/repository.js (antwort)",
+      "beweis": "src/__tests__/agenten-szenario-99-monat-geschlossen-ueberall.test.js — 5 cellules VERTES : la traduction turque existe et n'est pas l'allemand recopie ; en de la phrase sort inchangee (l'allemand est la source) ; en tr le refus « diese Schicht gehoert einer anderen Person » arrive en turc et N'EST PLUS l'allemand ; le §3.4 (« Die Schicht ist vorbei ») arrive en turc et differe de l'allemand ; le motif de refus obligatoire arrive traduit PAR LE MAGASIN (chemin de la cloche)."
+    },
+    {
+      "was": "Kraftstoff — « Rueckforderung 5,57 EUR FIGEE » (tableau d'impact S99). Asymetrie : ROUVRIR une Rueckzahlung soldee demandait deja le mois (rueckzahlungWiederOeffnen), la SOLDER ne le demandait pas — alors que l'art « mit Lohn aufgerechnet » prend l'argent SUR LA PAIE, donc sur le mois meme que la cloture vient de figer. Le module l'annoncait de lui-meme (repository.js l.199-205 : « les portes anciennes restent a cabler »). rueckzahlungErledigen appelle desormais monatsTor, sur le mois de la Schicht de l'Anfrage liee (repli : le mois de creation de la Rueckzahlung).",
+      "wo": "src/modules/kraftstoff/repository.js (rueckzahlungErledigen)",
+      "beweis": "src/__tests__/agenten-szenario-99-monat-geschlossen-ueberall.test.js — 2 cellules VERTES : mois ouvert => la quittance se pose (status erledigt) ; mois clos => refus qui NOMME le mois, status reste 'offen' et le montant reste 5,57 EUR."
+    }
+  ],
+  "offen": [
+    {
+      "was": "Notifications — S99 attend « 1 cloche par refus vers l'auteur, 0 vers les autres = 7 cloches ciblees ». AUCUN mecanisme de ce genre n'existe dans la maison : un refus est un throw, il n'ecrit rien et il ne sonne rien. Et l'auteur du geste est PRECISEMENT celui qui vient de lire le toast du refus a l'ecran — lui envoyer en plus une cloche pour son propre geste refuse double le meme fait sur le meme homme. Decision de doctrine, pas de code : Wilfrid tranche. Chiffres : 10 portes essayees dans le scenario, 9 refus attendus, donc 9 cloches supplementaires pour 0 changement de donnee."
+    },
+    {
+      "was": "Verlauf — S99 attend « chaque refus est une ligne = 9 refus + 2 lignes d'Abschluss ». La doctrine ecrite du journal dit l'inverse, mot pour mot (src/lib/verlauf.js l.4-9, cahier §1, 25.07) : « chaque OPERATION doit apparaitre dans un Verlauf clair », avec « ancien et nouveau statut, LORSQU'IL Y A UNE MODIFICATION ». Un refus ne modifie rien : il n'a ni vorher ni nachher. Aujourd'hui ZERO refus n'est journalise nulle part dans la maison — ce n'est pas un trou de ce module, c'est une regle. Chiffres pour trancher : la fenetre vive du journal est de 500 entrees (EVENTLOG_MAX) et les archives de 4000 (ARCHIV_MAX) ; a 9 refus par tentative de correction sur mois clos, la fenetre vive se remplirait de gestes qui n'ont rien change et pousserait les vraies decisions a l'archive plus vite. Wilfrid tranche : journaliser les refus (et alors : tous, ou seulement ceux qui touchent l'argent ?), ou tenir la doctrine."
+    },
+    {
+      "was": "Nachweis/LN — la RE-ZUORDNUNG n'a toujours pas de garde de ROLE. Ses trois soeurs exigent lnRolleFehler (master/chefin/lnb, lu dans SCHREIB_BEREICHE.ln) ; neuZuordnen et boxNeuZuordnen acceptent n'importe quel appelant. Je N'AI PAS tranche : rendre la rolle obligatoire refuserait 6 bancs existants qui appellent ces portes sans se nommer (szenario.05 x2, szenario.15 x2, szenario.27b-P07 x2) — c'est exactement la decision Q26/Q29 que Wilfrid a prise le 03.09 pour monatSchliessen (« une porte de service qui fige la paie est une porte tout court »). Meme question, meme forme : la rolle devient-elle obligatoire ici aussi, les 6 bancs etant alors a renommer ?"
+    },
+    {
+      "was": "Bestaetigung — le chemin STELLVERTRETEND n'a pas de verrou de mois clos. Le §3.4 refuse deja le Mitarbeiter lui-meme sur une Schicht finie (c'est ce qui sauve la porte 6 de S99), mais l'Einsatzleitung qui inscrit « a la place » (motif + source exiges) passe sur un mois DEJA CLOS et paye : la Schicht se met a compter apres la cloture. Toutes les autres portes de la paie posent la question (Lohn, Kraftstoff, LN, Durchfuehrung, PlanEdit, Ist-Zeit). Je ne l'ai pas ajoute de mon propre chef : c'est precisement le geste de rattrapage que l'Einsatzleitung doit pouvoir faire, et le scenario ne le nomme pas. Wilfrid tranche : refus sec, ou aiguillage vers la Klaerung de la paie comme saveIst le fait deja (App.jsx l.12017-12040) ?"
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/ln/managementRepository.js",
+    "C:/Users/wilfr/josan-app/src/modules/ln/hooks.js",
+    "C:/Users/wilfr/josan-app/src/modules/bestaetigung/befehle.js",
+    "C:/Users/wilfr/josan-app/src/modules/bestaetigung/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/kraftstoff/repository.js",
+    "C:/Users/wilfr/josan-app/src/__tests__/agenten-szenario-99-monat-geschlossen-ueberall.test.js"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [
+    {
+      "de": "Schicht oder Woche fehlt",
+      "fr": "Schicht ou semaine manquante",
+      "en": "Shift or week missing",
+      "tr": "Vardiya veya hafta eksik",
+      "pl": "Brak zmiany lub tygodnia",
+      "ro": "Lipsește tura sau săptămâna"
+    },
+    {
+      "de": "Woche oder Name fehlt",
+      "fr": "Semaine ou nom manquant",
+      "en": "Week or name missing",
+      "tr": "Hafta veya isim eksik",
+      "pl": "Brak tygodnia lub nazwiska",
+      "ro": "Lipsește săptămâna sau numele"
+    },
+    {
+      "de": "nichts zu bestätigen",
+      "fr": "rien à confirmer",
+      "en": "nothing to confirm",
+      "tr": "onaylanacak bir şey yok",
+      "pl": "nic do potwierdzenia",
+      "ro": "nimic de confirmat"
+    },
+    {
+      "de": "Woche oder Rückmeldung fehlt",
+      "fr": "Semaine ou retour manquant",
+      "en": "Week or response missing",
+      "tr": "Hafta veya geri bildirim eksik",
+      "pl": "Brak tygodnia lub odpowiedzi",
+      "ro": "Lipsește săptămâna sau răspunsul"
+    },
+    {
+      "de": "Wochen-Übersicht",
+      "fr": "Aperçu des semaines",
+      "en": "Weekly overview",
+      "tr": "Haftalık genel bakış",
+      "pl": "Przegląd tygodni",
+      "ro": "Prezentare săptămânală"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "PORTEE. Six rouges rendus par le mesureur, aucun avec ecran_manquant=true. Je les ai tries en lisant le code aux endroits que les rouges nomment, porte par porte, les DIX portes du terrain S99.\n\nCE QUI ETAIT UN VRAI DEFAUT (4 reparations) : porte 2 (LN neuZuordnen/boxNeuZuordnen sans verrou de mois — le trou le plus net du lot), l'ordre inverse plan-avant-porte du meme ecran (trouve en reparant le premier), la porte 6 (refus non cable a tt() — la traduction turque existait, personne ne l'appelait), et la Rueckforderung de la porte 3 cote SOLDE.\n\nFAUX ROUGES — l'app est deja juste, la mesure n'a pas pu l'atteindre (aucune touche a l'app) : porte 1 (Abzug sur mois clos, lohn/repository.js l.221) ; porte 3 cote FREIGABE (freigabeKorrigieren appelle monatsTor l.1087) ; porte 4 (case du Wochenplan : PlanEdit lit istGeschlossen par mois de la semaine affichee, tagGesperrt/monatSperrt, App.jsx l.3456-3497 — pose le 04.09 en nommant S99) ; porte 5 (Kontrolle abschliessen, durchfuehrung/kontrolle.js l.101 par korrekturKontext) ; porte 7 (Ist-Zeit corrective : App.jsx l.12009-12040 refuse ET aiguille vers la Klaerung, avec cloche dispo:lohn) ; portes 8/9/10 deja mesurees VERTES a l'ecran. Ces six-la n'ont RIEN a reparer : le mesureur n'a pas pu fermer le mois reel (regle 4), c'est tout.\n\nLES DEUX ROUGES QUI NE SONT PAS DES DEFAUTS D'APP mais des DECISIONS (rendus dans offen, avec les chiffres) : Notifications (7 cloches par refus) et Verlauf (9 lignes de refus). Ni l'un ni l'autre n'existe nulle part dans la maison, et le Verlauf porte une doctrine ECRITE qui dit l'inverse (« chaque OPERATION », « lorsqu'il y a une MODIFICATION » — un refus ne modifie rien). Je n'ai pas tranche.\n\nROUGE ETRANGER MESURE, PAS DE MOI : src/__tests__/i18n.coverage.test.js est rouge sur la clef « Wochen-Übersicht », introduite par un tt() neuf dans src/legacy/App.jsx l.1118 par un autre correcteur de la nuit. Le garde ne lit que les .jsx ; mes quatre fichiers modifies sont tous des .js, aucun n'entre dans son parcours. La clef est rendue dans i18n_manquant avec ses cinq langues pour que la session la pose.\n\nBANCS. npx vitest run sur mes modules (ln, bestaetigung, abschluss, kraftstoff) + le banc neuf + les 17 bancs de src/__tests__ qui touchent une des portes changees : 127 fichiers / 1653 tests verts, puis 17 fichiers / 474 tests verts. eslint propre sur les 6 fichiers. Aucune suite complete lancee. n158-kein-akt-ohne-spur (rouge connu et etranger) non touche.\n\nRIEN N'A ETE JOUE A L'ECRAN NI ECRIT DANS LA BASE D'EXPLOITATION : le banc ferme un mois de BANC (2026-04), jamais 2026-09."
+}

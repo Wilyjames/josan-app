@@ -1,0 +1,122 @@
+{
+  "base": "https://josan-cockpit.de",
+  "cpu": 20,
+  "reseau": "lent (400 ms, 200 kb/s)",
+  "manches": [
+    {
+      "attente": "domcontentloaded",
+      "manche": 1,
+      "navigation_ms": 68486,
+      "rendu_apres_navigation_ms": 5459,
+      "rendu_total_ms": 73945,
+      "lu": {
+        "formulaires": 1,
+        "options": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+      }
+    },
+    {
+      "attente": "domcontentloaded",
+      "manche": 2,
+      "navigation_ms": 68886,
+      "rendu_apres_navigation_ms": 54599,
+      "rendu_total_ms": 123485,
+      "lu": {
+        "formulaires": 1,
+        "options": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+      }
+    },
+    {
+      "attente": "domcontentloaded",
+      "manche": 3,
+      "navigation_ms": 108508,
+      "rendu_apres_navigation_ms": 58757,
+      "rendu_total_ms": 167266,
+      "lu": {
+        "formulaires": 1,
+        "options": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+      }
+    },
+    {
+      "attente": "networkidle2",
+      "manche": 1,
+      "navigation_ms": 96464,
+      "rendu_apres_navigation_ms": 539,
+      "rendu_total_ms": 97003,
+      "lu": {
+        "formulaires": 1,
+        "options": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+      }
+    },
+    {
+      "attente": "networkidle2",
+      "manche": 2,
+      "navigation_ms": 180027,
+      "echec": "TimeoutError: Navigation timeout of 180000 ms exceeded",
+      "rendu_apres_navigation_ms": 1216,
+      "rendu_total_ms": 181246,
+      "lu": {
+        "formulaires": 1,
+        "options": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+      }
+    },
+    {
+      "attente": "networkidle2",
+      "manche": 3,
+      "navigation_ms": 108070,
+      "rendu_apres_navigation_ms": 32306,
+      "rendu_total_ms": 140382,
+      "lu": {
+        "formulaires": 1,
+        "options": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · S"
+      }
+    }
+  ]
+}

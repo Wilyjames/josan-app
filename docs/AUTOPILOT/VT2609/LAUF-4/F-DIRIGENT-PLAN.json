@@ -1,0 +1,1906 @@
+{
+  "art": "F-DIRIGENT-PLAN",
+  "quoi": "LAUF 4, lot F1 : le plan de conduite de la phase F en données — l'ordre des jours, les comptes, les pauses, le budget, les portes et les gardes. Le texte qui fait loi est F-DIRIGENT.md, même dossier ; chaque règle y cite sa source. Ce fichier appartient au lot F1 seul.",
+  "ecrit_le": "2026-10-12",
+  "socle": "tete mesuree 13e0d5c48, socle d3e1828ec (train 35)",
+  "ordre": "Wilfrid, 12.10.2026 : « le maximum d'agents, très vite »",
+  "concept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §8 (phase F) et §8 bis",
+  "modele_execution": {
+    "conduite_des_journees": "Sonnet 5",
+    "classement_des_ecarts": "Opus 5",
+    "source": "concept §8 bis, « Le modèle de chaque lot » (clause 548)"
+  },
+  "fenetre": {
+    "j0": "2026-11-25",
+    "von": "2026-11-26",
+    "bis": "2026-12-16",
+    "wintertage": [
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-31",
+      "2027-01-04",
+      "2027-01-06",
+      "2027-01-07"
+    ],
+    "source": "scripts/v10/lauf4/geste-schema.mjs (FENSTER, WINTERTAGE)"
+  },
+  "machine": {
+    "ou": "le PC de Wilfrid (les mots de passe vivent au coffre DPAPI local et n'en sortent pas — concept §12 décision 9)",
+    "adresse_de_jeu": "http://lauf4.staging.localhost:4609",
+    "etats_de_session": "C:/Users/wilfr/JosanV10/lauf4-state/<compte>.json (hors dépôt, README K9 §2)",
+    "traces_des_rouges": "C:/Users/wilfr/JosanV10/lauf4-traces/<jour>/ (jeton dedans : jamais commitées, K9 décision 7)",
+    "copie_figee": "C:/Users/wilfr/JosanV10/lauf4-kopie/<entrée>/ avec KOPIE-MANIFEST.json (README K9 §1)"
+  },
+  "etat_du_12_10": {
+    "gestes_au_socle": 3835,
+    "cible_de_l_ordre": 7228,
+    "jouables_au_juge": 1015,
+    "a_reprendre_au_juge": 2467,
+    "mesure": "TZ=Europe/Berlin node scripts/v10/lauf4/ecran/pruefen.mjs (F1, 12.10)",
+    "etats_de_session_vivants": "5 sur 30 (master, einsatzleiter, fuhrpark, kraftstoff, lohn — M3-PHASE-D)",
+    "garde_reseau_dans_spielen": false,
+    "garde_reseau_note": "aucun context.route dans spielen.mjs ; le joueur compte les écritures spontanées (schreibungen, spielen.mjs:95-102), il ne les empêche pas — correctif a de M3-PHASE-D §9, demandé à K9",
+    "p5_a_ouvrir": "42/42 à ouverture: null (P5-A-OUVRIR.json, M3-HARMONIE)",
+    "profil_tage": "origin/lauf4-k13-bilan d3bbb37c0, dérivée des 3 835 gestes du 12.10 ; à régénérer au lancement (node scripts/v10/lauf4/profil-tage.mjs)",
+    "jouables_au_juge_detail": "1 015 jouables + 2 467 à reprendre + 343 écartés avec motif = 3 825 gestes jugés ; les 10 gestes des sept jours d hiver ne sont PAS dans ce compte (3 835 au schéma)",
+    "j0_juge": {
+      "gestes": 10,
+      "jouables": 0,
+      "a_reprendre": 10,
+      "fautes_de_schema": 10,
+      "obstacles": [
+        {
+          "quoi": "la fenêtre : 10 fautes « tag hors de la fenêtre » ; tagesplan.mjs:88-90 — l appelant refuse un jour dont le Drehbuch est faux",
+          "a": "K9 (accepter FENSTER.j0) ou la coordination (verser le J0 dans drehbuch/ avec son exception écrite)"
+        },
+        {
+          "quoi": "les comptes : 10 × « acteur : compte invalide » (le texte laissé par M5 en place du compte)",
+          "a": "la coordination (registre des comptes)"
+        },
+        {
+          "quoi": "les pas : 10 × « aucune recette : une porte sans un seul pas »",
+          "a": "le lot qui possède J0-PLAN.json (M5)"
+        }
+      ],
+      "mesure": "pruefen.mjs --tag 2026-11-25 --drehbuch <J0 recopié hors du dépôt>, F1 le 12.10",
+      "bonne_nouvelle": "spielen.mjs ne valide que la FORME de la date (spielen.mjs:521), pas la fenêtre : ni le J0 ni les jours d hiver ne sont refusés à la porte du joueur"
+    }
+  },
+  "sequence_jour": [
+    {
+      "pas": 1,
+      "quoi": "la machine respire : mémoire libre >= 600 Mo, aucun autre Chrome, aucune suite vitest, zéro agent local",
+      "source": "clauses 285, 387 ; concept §9 point 10 ; F-DIRIGENT.md §1.3 et §3.4"
+    },
+    {
+      "pas": 2,
+      "quoi": "la copie figée se revérifie ; un correctif livré entre entre deux jours par une NOUVELLE copie, jamais en cours de jour",
+      "commande": "node scripts/v10/lauf4/ecran/kopie.mjs pruefen --kopie <dossier> → sortie 0",
+      "source": "README K9 §1 ; concept §9 point 4"
+    },
+    {
+      "pas": 3,
+      "quoi": "le serveur de la copie, port fixe 4609 (un état vaut pour UNE origine)",
+      "commande": "node scripts/v10/lauf4/ecran/kopie.mjs servieren --kopie <dossier> --port 4609",
+      "source": "README K9 §1"
+    },
+    {
+      "pas": 4,
+      "quoi": "les états de session du jour présents et vivants ; reconnexion des seuls morts",
+      "commande": "node scripts/v10/lauf4/ecran/anmelden.mjs --pruefen ; puis anmelden.mjs --konten <les morts>",
+      "source": "README K9 §2 ; M3-PHASE-D §5"
+    },
+    {
+      "pas": 5,
+      "quoi": "l'horloge : posée par le joueur geste par geste (uhr.mjs, addInitScript, jamais page.clock) ; TZ=Europe/Berlin dans la fenêtre",
+      "source": "README K9 ; M3-PHASE-D §4"
+    },
+    {
+      "pas": 6,
+      "quoi": "le jeu",
+      "commande": "node scripts/v10/lauf4/ecran/spielen.mjs --tag <jour>",
+      "source": "README K9 §4 ; ordre du jour par tagesplan.mjs (uhr, puis nach, puis l'histoire avant les essais)"
+    },
+    {
+      "pas": 7,
+      "quoi": "les preuves : BEWEIS-<jour>.jsonl (le « BEWEIS-ECRAN-<jour> » de l'ordre, au nom que K9 écrit, format LAUF 2) ; traces des rouges hors dépôt",
+      "source": "README K9 §4 ; K9 décision 7"
+    },
+    {
+      "pas": 8,
+      "quoi": "l'instantané du jour, lecture seule, production refusée",
+      "commande": "node scripts/v10/lauf4/schnappschuss.mjs --welt staging",
+      "source": "schnappschuss.mjs (K15)"
+    },
+    {
+      "pas": 9,
+      "quoi": "la comparaison à l'oracle (classes A/B/C/I/M, OFFEN à part), puis le bilan",
+      "commande": "node scripts/v10/lauf4/vergleich.mjs --tag <jour> ; node scripts/v10/lauf4/bilan.mjs",
+      "source": "vergleich.mjs (K2), concept §4.3 ; bilan.mjs (K13)"
+    },
+    {
+      "pas": 10,
+      "quoi": "l'arrêt propre : contextes refermés, états réécrits (fait par le joueur), commit et push des seules preuves du jour",
+      "source": "README K9 §2 et §4 ; F-DIRIGENT.md §1.3"
+    }
+  ],
+  "j0": {
+    "tag": "2026-11-25",
+    "gestes": "les 10 gestes de Rückweg de J0-PLAN.json (M5) : 4 delP (einsatzleiter), 5 zuruecknehmen (motif obligatoire), 1 antragBearbeiten abgelehnt (gf ou teamleiter) ; banc.spielbar false, ecran.spielbar true",
+    "chemin_execution": "mesuré le 12.10 : 0 jouable sur 10, trois obstacles (voir etat_du_12_10.j0_juge) ; spielen.mjs ne refuse pas le --tag du 25.11, c est le Drehbuch faux qui arrête ; repli assumé : la coordination joue les 10 gestes avec les primitives de K9, garde posée, preuve au format beweis.mjs — le pi de chaque ligne se repère à l écran par le nom (M5), ce qu un exécuteur générique ne saurait pas faire seul",
+    "a_trancher_avant": [
+      "les Lohnkosten de la Statistik (valeur d'avant le 10.10 — M5)",
+      "les Grundlöhne du staging (classe M, K3 défaut 1 : sans les quinze taux du sol, l'écran rend la variante B+)"
+    ],
+    "fin": "instantané de référence (schnappschuss.mjs --welt staging) = l'état que l'oracle du jour 1 attend (K3 fait 4) ; Verlauf-Sol relu (les huit actes présents, ou la décision écrite de leur rectification)",
+    "source": "F-DIRIGENT.md §1.2"
+  },
+  "comptes": {
+    "table_qui_fait_foi": "docs/AUTOPILOT/VT2609/LAUF-4/PROFIL-TAGE.json (K13), régénérée sur le Drehbuch complet avant le départ",
+    "comptes": "30 : les quinze rôles p-rolle-* et M01 à M15 (README K9 §2)",
+    "prealables": [
+      "30 états vivants : anmelden.mjs --pruefen → 30/30 (au 12.10 : 5/30)",
+      "garde réseau dans anmelden.mjs avant d'enregistrer les 25 restants (M3, contrôle d'innocuité : la marge n'est pas une garde)",
+      "les comptes exacts du J0 résolus (J0-PLAN : « compte exact non relevé par M5 »)",
+      "la file d'écritures en attente des profils Chrome M01/M02 (constat 93 LAUF 3) vérifiée avant toute réutilisation d'état (M5)",
+      "le mot de passe de p-vt2609-m16 au coffre DPAPI avant le 14.12 du test (préalable Wilfrid, avec sa date) : une invitation ne pose pas de mot de passe, et anmelden.mjs le tape",
+      "zéro compte hors registre : p-rolle-gf (61 gestes) à trancher par les lots du Drehbuch ou la coordination avant le lancement"
+    ],
+    "jamais_sur_deux_machines": "README K9 §2 ; la phase F entière sur le PC de Wilfrid ; le cloud « Josan LAUF 4 Écran » ne reçoit AUCUN compte tant que Wilfrid n'y a pas rangé lui-même le mot de passe ; les profils Chrome de l'œil restent fermés pendant les séances",
+    "repartition": null,
+    "repartition_note": "null = tout sur le PC. Si le cloud entre un jour : deux listes disjointes écrites ICI avant la séance (--konten @fichier, --maschine), un compte dans UNE seule liste.",
+    "mesure_du_12_10": {
+      "comptes_nommes_dans_le_drehbuch": 32,
+      "registre": "scripts/v10/oeil/rollen-konten.mjs : 15 roles (master, chefin, lohn, einsatzleiter, verwaltung, kraftstoff, fuhrpark, unterkunft, fahrgemeinschaft, projektmanager, teamleiter, material, statistiker, lnb, qm) + 15 Mitarbeiter M01 a M15 = 30",
+      "hors_registre": [
+        {
+          "konto": "p-rolle-gf",
+          "gestes": 61
+        },
+        {
+          "konto": "p-vt2609-m16",
+          "gestes": 14
+        }
+      ],
+      "le_registre_na_pas_de_gf": "le role de la Geschaeftsfuehrung se nomme « chefin » (p-rolle-chefin) ; le profil « gf » de PROFILE joue donc sous p-rolle-chefin (130 gestes) ET sous p-rolle-gf (61 gestes), ce second compte n existant nulle part",
+      "pourquoi_le_juge_ne_le_voit_pas": "kontoPruefen (ecran/konten.mjs:52) ne verifie que la FORME du nom (regex), pas l appartenance au registre : un geste passe le juge avec un compte inconnectable et echoue a l ecran en BLOCKED cause sitzung, comme M3 l a mesure en phase D pour p-vt2609-m01"
+    }
+  },
+  "pauses_reprises": {
+    "pause": "à tout moment : l'état est réécrit après chaque geste (README K9 §2) ; reprise = kopie.mjs pruefen, serveur même port, spielen.mjs --tag <jour> --fortsetzen (ne rejoue pas les verts)",
+    "pause_longue": "au-delà d'une heure (jeton) : anmelden.mjs --pruefen d'abord, reconnexion des morts",
+    "rejeu_d_un_jour": "l'instantané de la veille est la référence du sol ; ce que la course rouge a écrit se défait par les Rückwege du Drehbuch ; sans porte de retour : nommé et versé à l'oracle (loi de M5, sans_rueckweg), jamais un nettoyage à la main ; --fortsetzen rejoue les seuls non-verts ; un rejeu total est une décision de coordination écrite",
+    "correctif": "classe A/B/C : par la chaîne habituelle, puis NOUVELLE copie figée entre deux jours (concept §9 point 4) ; classe I : correctif d'outil, pas de copie nouvelle, rejeu des BLOCKED à la reprise"
+  },
+  "budget": {
+    "ram": {
+      "libre_mesure": "600 à 900 Mo (590 à 940 le 08.10 — concept §12 décision 5)",
+      "regles": [
+        "un seul navigateur (Chrome canal chrome)",
+        "au plus 3 contextes en jeu à la fois (concept §9 point 10, clause 198)",
+        "jamais deux contextes sur un compte (K9 décision 11)",
+        "aucun autre Chrome, aucune suite vitest (clause 387), zéro agent local pendant le jeu (clause 285 ; concept §9 point 9)",
+        "sous 600 Mo libres : on ne lance pas"
+      ]
+    },
+    "temps": {
+      "couts_unitaires": {
+        "connexion_s": 18,
+        "lecture_s": 2,
+        "ecriture_s": 5,
+        "lecteur_s": 2,
+        "marge": 1.2
+      },
+      "source_couts": "M3-PHASE-D §5 ; ecriture et marge : modele F1",
+      "formule": "minutes_jour = (lectures*2 + ecritures*5 + lecteurs*2) * 1,2 / 60",
+      "total_minutes": 1196,
+      "total_heures": 19.9,
+      "jour_le_plus_lourd": "2026-11-26 : 983 gestes, environ 168 min (2 h 48), 30 etats de session avant",
+      "cinq_premiers_jours_min": 636,
+      "a_midi": "653 min sur 3 835 gestes — le volume a presque double",
+      "consequence": "un jour n est plus une seance : le 26.11 seul demande pres de trois heures de jeu continu, hors preparation et hors rouges ; la reprise par --fortsetzen est prevue et sans cout, a condition de rester sur le meme jour de test"
+    }
+  },
+  "portes": [
+    {
+      "nr": 1,
+      "nom": "le banc C vert de bout en bout",
+      "mesure": "BEWEIS-BANC-<jour>.jsonl et SCHNAPPSCHUSS-BANC-<jour>.json pour les 28 jours ; vergleich sans classe A sur aucun jour ; npx vitest run src/__tests__/lauf4/ vert",
+      "etat_12_10": "ROUGE — seuls les essais de K2 (BANC-ESSAI, 26-27.11)",
+      "source": "concept §8 porte C ; K2.md"
+    },
+    {
+      "nr": 2,
+      "nom": "jouables : tous au juge sur les 28 jours, J0 compris",
+      "mesure": "HUIT commandes, parce que le juge ne balaie que les 21 jours : pruefen.mjs sans --tag → sortie 0 et 0 à reprendre, puis --tag <jour> pour chacun des sept WINTERTAGE ; plus le J0 (--tag 2026-11-25 --drehbuch <dossier J0>) ; même verdict avec --banc-anker quand la table du banc existe",
+      "etat_12_10": "ROUGE — 3 825 gestes jugés (1 015 jouables + 2 467 à reprendre + 343 écartés avec motif), 0 faute de schéma ; les 10 gestes des jours d hiver hors de ce compte ; le J0 à 0 jouable sur 10",
+      "source": "README K9 §2 bis"
+    },
+    {
+      "nr": 3,
+      "nom": "la règle P5 de K9 posée",
+      "mesure": "porte 2 verte (le juge refuse un écran P5 pris pour une vue, pruefen.mjs:85) ET les 42 écrans de P5-A-OUVRIR.json avec ouverture non nulle (écran hôte + ancre), les 8 hors menu de M3-HARMONIE compris",
+      "etat_12_10": "ROUGE — 42/42 à ouverture: null ; M3-HARMONIE : 50 des 52 P5 hors d'atteinte",
+      "source": "pruefen.mjs:85 ; P5-A-OUVRIR.json ; M3-HARMONIE.md"
+    },
+    {
+      "nr": 4,
+      "nom": "les états de session présents, et zéro compte hors registre",
+      "mesure": "anmelden.mjs --pruefen → 30/30 « session ouverte » ; ET la confrontation des comptes du Drehbuch au registre (F-DIRIGENT.md §2.4) rend une liste vide, ou le seul p-vt2609-m16 avec sa décision écrite",
+      "etat_12_10": "ROUGE deux fois — 5/30 états (M3-PHASE-D) ; deux comptes hors registre : p-rolle-gf (61 gestes, fantôme) et p-vt2609-m16 (14 gestes, né dans le test, invité le 11.12 10:30, joue le 14.12 08:30)",
+      "source": "README K9 §2"
+    },
+    {
+      "nr": 5,
+      "nom": "l'oracle complet de K3",
+      "mesure": "ORAKEL-21-TAGE.md et orakel.json : quatre jalons + woche3 ; la décision Grundlöhne écrite ; les Lohnkosten Statistik instruites ; une ligne écrite pour les sept Wintertage (oracle, ou jugement par erwartet seul)",
+      "etat_12_10": "ROUGE — jalons et woche3 faits (K3) ; Grundlöhne classe M ouverte ; Lohnkosten à instruire ; rien d'écrit pour les Wintertage",
+      "source": "K3.md faits 3 et défaut 1 ; M5-J0.md"
+    },
+    {
+      "nr": 6,
+      "nom": "la signature des exclusions par Wilfrid",
+      "mesure": "la liste existe, porte sa mention de signature (date) et couvre les 276 éléments mesurés ; OU ces éléments ont reçu un geste jouable et la liste est vide ; les trous de PROFIL-TAGE#trous y figurent ou bloquent",
+      "etat_12_10": "ROUGE, et la liste n est pas vide : 343 gestes à ecran.spielbar false (233 motifs, source v3 pour 340), dont 340 aussi à banc.spielbar false — aucune preuve des deux côtés ; 276 éléments d inventaire (187 fonctions, 87 portes, 2 clauses) ne sont nommés que par ces gestes morts",
+      "source": "concept §12 décision 4, §8 porte B, §2 précision 3"
+    }
+  ],
+  "prealables_techniques": [
+    {
+      "nom": "la garde réseau posée chez K9 (spielen.mjs --trocken et anmelden.mjs)",
+      "mesure": "le banc de K9 qui la prouve ; une passe à blanc sous garde : 0 écriture partie",
+      "etat_12_10": "ABSENTE (mesuré : aucun context.route dans spielen.mjs)",
+      "source": "M3-PHASE-D §8, §9 a, contrôle d'innocuité"
+    },
+    {
+      "nom": "le chemin d'exécution du J0 chez K9",
+      "mesure": "spielen.mjs --tag 2026-11-25 --drehbuch <dossier J0> --trocken → sortie 0",
+      "etat_12_10": "ABSENT (pruefeGeste refuse le 25.11 : tag hors fenêtre — M5)",
+      "source": "M5-J0.md, « La fenêtre du schéma »"
+    },
+    {
+      "nom": "la phase E verte",
+      "mesure": "le staging égale l'instantané du banc au J0 ; D0 relu après les 10 Rückwege",
+      "etat_12_10": "en voie (phases A à E « faites ou en voie de l'être »)",
+      "source": "concept §8 porte E"
+    },
+    {
+      "nom": "le Drehbuch complet et PROFIL-TAGE régénérée",
+      "mesure": "liesDrehbuch lit les 7 228 gestes, 0 faute ; node scripts/v10/lauf4/profil-tage.mjs rejoué",
+      "etat_12_10": "3 835 gestes au socle",
+      "source": "ordre du 12.10 ; K13 d3bbb37c0"
+    },
+    {
+      "nom": "la fenêtre des trois outils étendue aux sept jours d hiver",
+      "mesure": "pruefen.mjs sans --tag compte les 28 jours ; bilan.mjs --tag 2026-12-24 rend un bilan au lieu d un refus ; le plan de couverture porte une case par jour d hiver",
+      "etat_12_10": "NON FAIT (mesuré, voir wintertage_balayage)",
+      "bloquant": "non pour jouer (joueur et comparateur les prennent déjà) ; oui pour les déclarer fermés comme les autres",
+      "source": "F-DIRIGENT.md §1.4 et §4 préalable 5"
+    }
+  ],
+  "gardes": [
+    {
+      "nom": "aucune écriture hors des gestes du Drehbuch",
+      "regle": "la garde réseau de M3 comme socle : nommer ce qui passe (/rpc/*lesen, /auth/v1/*), jamais un tri par méthode seule ; six chemins d'écriture mesurés arrêtés ; en jeu réel : écrans du menu seulement, cascade comptée par geste (schreibungen) et versée au comparateur, tx=rollback sur l'essai interdit, rien à la main sur le staging",
+      "source": "M3-PHASE-D §8 et §9 a ; K9 décisions 3 et 6 ; clause 480 ; décision M5"
+    },
+    {
+      "nom": "le staging seulement",
+      "regle": "lauf4.staging.localhost:4609 (umgebungVonHost → staging) ; localhost = PRODUCTION, refusé 421 par le serveur, refusé par --basis, refusé par schnappschuss ; adresse publique : fenêtre à part annoncée, staging toujours",
+      "source": "umgebung.js:28 ; kopie.mjs:149 ; K9 décision 8 ; M3-PHASE-D §1 ; concept §12 décision 2"
+    },
+    {
+      "nom": "le Verlauf-Sol attendu par l'oracle",
+      "regle": "les huit actes du 26.11 05:40 (VERLAUF-SOL-2026-11-26.json) sont le sol : AUDIT et NOTIFICATION du jour 1 les soustraient, comme le reliquat du LAUF 3 (42 avis / 164 lignes, 252 entrées de journal, 45 versions — J0-PLAN sans_rueckweg) ; une rectification de Wilfrid AJOUTE huit entrées et se décide avant le J0",
+      "source": "M3-PHASE-D « Le retour des trois écritures » ; M5-J0.md"
+    },
+    {
+      "nom": "le jour rouge",
+      "regle": "on finit le jour (le joueur continue, chaque rouge sa trace et sa cause) ; on n'édite JAMAIS un geste ni l'oracle en vol ; après le jour, Opus 5 classe chaque écart ; ouvert = sans classe ou sans suite écrite ; I → correctif d'outil + rejeu des BLOCKED ; A/B/C → chaîne habituelle + nouvelle copie entre deux jours + rejeu depuis l'instantané ; M → inscrit façon J0-WELT ; le jour suivant ne s'ouvre pas avant la fermeture",
+      "source": "concept §4.3, §8 phase F, §8 bis ; ursache.mjs ; F-DIRIGENT.md §5.4"
+    },
+    {
+      "nom": "ce qui ne s'écrit jamais",
+      "regle": "secrets nulle part (traces hors dépôt, BEWEIS sans secret) ; TROCKEN jamais dans BEWEIS ; un registre d'un autre lauf jamais dans la couverture ; rien sur la production",
+      "source": "K9 décisions 4 et 7 ; beweis.mjs ; concept §12 décision 6"
+    }
+  ],
+  "jours": {
+    "2026-11-26": {
+      "art": "fenster",
+      "gesten": 983,
+      "lectures": 97,
+      "ecritures": 886,
+      "lecteurs": 1884,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 168,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-11-27": {
+      "art": "fenster",
+      "gesten": 541,
+      "lectures": 84,
+      "ecritures": 457,
+      "lecteurs": 1026,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 91,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-11-28": {
+      "art": "fenster",
+      "gesten": 816,
+      "lectures": 118,
+      "ecritures": 698,
+      "lecteurs": 1495,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 135,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-11-29": {
+      "art": "fenster",
+      "gesten": 818,
+      "lectures": 155,
+      "ecritures": 663,
+      "lecteurs": 1525,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 134,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-11-30": {
+      "art": "fenster",
+      "gesten": 728,
+      "lectures": 87,
+      "ecritures": 641,
+      "lecteurs": 1250,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 118,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-01": {
+      "art": "fenster",
+      "gesten": 217,
+      "lectures": 55,
+      "ecritures": 162,
+      "lecteurs": 395,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 35,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-02": {
+      "art": "fenster",
+      "gesten": 206,
+      "lectures": 42,
+      "ecritures": 164,
+      "lecteurs": 345,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 32,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-03": {
+      "art": "fenster",
+      "gesten": 444,
+      "lectures": 60,
+      "ecritures": 384,
+      "lecteurs": 797,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 73,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-04": {
+      "art": "fenster",
+      "gesten": 575,
+      "lectures": 57,
+      "ecritures": 518,
+      "lecteurs": 789,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 86,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-05": {
+      "art": "fenster",
+      "gesten": 210,
+      "lectures": 56,
+      "ecritures": 154,
+      "lecteurs": 467,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 37,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-06": {
+      "art": "fenster",
+      "gesten": 266,
+      "lectures": 59,
+      "ecritures": 207,
+      "lecteurs": 595,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 47,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-07": {
+      "art": "fenster",
+      "gesten": 236,
+      "lectures": 47,
+      "ecritures": 189,
+      "lecteurs": 404,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 37,
+      "comptes": {
+        "nombre": 30,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m15"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-08": {
+      "art": "fenster",
+      "gesten": 221,
+      "lectures": 59,
+      "ecritures": 162,
+      "lecteurs": 444,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 37,
+      "comptes": {
+        "nombre": 29,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-09": {
+      "art": "fenster",
+      "gesten": 235,
+      "lectures": 78,
+      "ecritures": 157,
+      "lecteurs": 527,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 40,
+      "comptes": {
+        "nombre": 29,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-10": {
+      "art": "fenster",
+      "gesten": 117,
+      "lectures": 54,
+      "ecritures": 63,
+      "lecteurs": 219,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 18,
+      "comptes": {
+        "nombre": 24,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m06",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-11": {
+      "art": "fenster",
+      "gesten": 129,
+      "lectures": 60,
+      "ecritures": 69,
+      "lecteurs": 263,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 20,
+      "comptes": {
+        "nombre": 26,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m04",
+          "p-vt2609-m05",
+          "p-vt2609-m06",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-12": {
+      "art": "fenster",
+      "gesten": 80,
+      "lectures": 39,
+      "ecritures": 41,
+      "lecteurs": 159,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 13,
+      "comptes": {
+        "nombre": 22,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m06",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-13": {
+      "art": "fenster",
+      "gesten": 74,
+      "lectures": 40,
+      "ecritures": 34,
+      "lecteurs": 142,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 11,
+      "comptes": {
+        "nombre": 21,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m04",
+          "p-vt2609-m06",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-14": {
+      "art": "fenster",
+      "gesten": 111,
+      "lectures": 69,
+      "ecritures": 42,
+      "lecteurs": 256,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 18,
+      "comptes": {
+        "nombre": 29,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m13",
+          "p-vt2609-m14",
+          "p-vt2609-m16"
+        ],
+        "hors_registre": [
+          "p-vt2609-m16"
+        ]
+      }
+    },
+    "2026-12-15": {
+      "art": "fenster",
+      "gesten": 117,
+      "lectures": 56,
+      "ecritures": 61,
+      "lecteurs": 239,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 18,
+      "comptes": {
+        "nombre": 26,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m02",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m06",
+          "p-vt2609-m07",
+          "p-vt2609-m09",
+          "p-vt2609-m11",
+          "p-vt2609-m12",
+          "p-vt2609-m14",
+          "p-vt2609-m16"
+        ],
+        "hors_registre": [
+          "p-vt2609-m16"
+        ]
+      }
+    },
+    "2026-12-16": {
+      "art": "fenster",
+      "gesten": 133,
+      "lectures": 81,
+      "ecritures": 52,
+      "lecteurs": 307,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 21,
+      "comptes": {
+        "nombre": 25,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-chefin",
+          "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
+          "p-rolle-fuhrpark",
+          "p-rolle-kraftstoff",
+          "p-rolle-lnb",
+          "p-rolle-lohn",
+          "p-rolle-master",
+          "p-rolle-material",
+          "p-rolle-projektmanager",
+          "p-rolle-qm",
+          "p-rolle-statistiker",
+          "p-rolle-teamleiter",
+          "p-rolle-unterkunft",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01",
+          "p-vt2609-m03",
+          "p-vt2609-m04",
+          "p-vt2609-m07",
+          "p-vt2609-m08",
+          "p-vt2609-m09",
+          "p-vt2609-m10",
+          "p-vt2609-m11",
+          "p-vt2609-m14",
+          "p-vt2609-m16"
+        ],
+        "hors_registre": [
+          "p-vt2609-m16"
+        ]
+      }
+    },
+    "2026-12-24": {
+      "art": "wintertag",
+      "gesten": 1,
+      "lectures": 1,
+      "ecritures": 0,
+      "lecteurs": 2,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "lohn",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
+      "comptes": {
+        "nombre": 2,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-einsatzleiter",
+          "p-vt2609-m01"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-25": {
+      "art": "wintertag",
+      "gesten": 1,
+      "lectures": 1,
+      "ecritures": 0,
+      "lecteurs": 1,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "einsatzleiter",
+        "lohn",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm"
+      ],
+      "minutes_jeu_estimees": 1,
+      "comptes": {
+        "nombre": 1,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-vt2609-m01"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-26": {
+      "art": "wintertag",
+      "gesten": 1,
+      "lectures": 1,
+      "ecritures": 0,
+      "lecteurs": 2,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "einsatzleiter",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
+      "comptes": {
+        "nombre": 2,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-lohn",
+          "p-vt2609-m01"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2026-12-31": {
+      "art": "wintertag",
+      "gesten": 1,
+      "lectures": 1,
+      "ecritures": 0,
+      "lecteurs": 2,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "lohn",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
+      "comptes": {
+        "nombre": 2,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-einsatzleiter",
+          "p-vt2609-m01"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2027-01-04": {
+      "art": "wintertag",
+      "gesten": 2,
+      "lectures": 1,
+      "ecritures": 1,
+      "lecteurs": 5,
+      "profils_acteurs": 2,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "einsatzleiter",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
+      "comptes": {
+        "nombre": 3,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-lohn",
+          "p-rolle-verwaltung",
+          "p-vt2609-m01"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2027-01-06": {
+      "art": "wintertag",
+      "gesten": 3,
+      "lectures": 1,
+      "ecritures": 2,
+      "lecteurs": 6,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "einsatzleiter",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
+      "comptes": {
+        "nombre": 2,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-lohn",
+          "p-vt2609-m01"
+        ],
+        "hors_registre": []
+      }
+    },
+    "2027-01-07": {
+      "art": "wintertag",
+      "gesten": 1,
+      "lectures": 0,
+      "ecritures": 1,
+      "lecteurs": 1,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "einsatzleiter",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
+      "comptes": {
+        "nombre": 1,
+        "etats_a_avoir_avant_ce_jour": [
+          "p-rolle-lohn"
+        ],
+        "hors_registre": []
+      }
+    }
+  },
+  "relu_le": "2026-10-13, train 16 : cinquieme releve (3 835, 7 236, 7 267, 7 278, 7 280 gestes). Aucune mesure d ecran.",
+  "wintertage_balayage": {
+    "constat": "imFenster (geste-schema.mjs:43) accepte les sept jours d hiver ; trois outils construisent leur liste de jours depuis FENSTER.von → bis seulement et ne les voient pas. Mesuré par F1 le 12.10.",
+    "outils": [
+      {
+        "outil": "scripts/v10/lauf4/ecran/pruefen.mjs",
+        "lot": "K9",
+        "mesure": "sans --tag : 3 825 gestes, les 21 jours seuls (fensterTage(), ecran/tagesplan.mjs:79) ; avec --tag 2026-12-24 : jugé normalement",
+        "consequence": "la porte 2 se mesure en huit commandes"
+      },
+      {
+        "outil": "scripts/v10/lauf4/bilan.mjs",
+        "lot": "K13",
+        "mesure": "--tag 2026-12-24 REFUSÉ (« hors de la fenêtre 2026-11-26 à 2026-12-16 ») ; le 16.12 rend son bilan",
+        "consequence": "un jour d hiver n a pas de bilan : la fermeture se juge sur VERGLEICH seul"
+      },
+      {
+        "outil": "scripts/v10/lauf4/deckung-plan.mjs",
+        "lot": "K11",
+        "mesure": "liste de jours = fensterTage() (deckung-plan.mjs:341)",
+        "consequence": "ni perturbation ni case profil × jour pour les sept jours d hiver"
+      },
+      {
+        "outil": "scripts/v10/lauf4/vergleich.mjs",
+        "lot": "K2",
+        "mesure": "ACCEPTE un jour d hiver (le geste classé OFFEN, VERGLEICH écrit ; fichier d essai retiré aussitôt, F1 ne pose aucune preuve)",
+        "consequence": "c est ce qui rend les sept jours conduisibles"
+      }
+    ],
+    "demandes": [
+      "K9 : que fensterTage() ajoute les WINTERTAGE comme imFenster le fait",
+      "K13 : que bilan.mjs accepte un jour d hiver",
+      "K11 : que le plan de couverture porte les sept jours"
+    ],
+    "regle_de_conduite": "les sept jours se jouent et se comparent ; ils se jugent par sept commandes nommées ; tant que les trois demandes ne sont pas faites, la conduite ne déclare pas un jour d hiver « fermé comme les autres » : elle dit ce qui l a jugé (comparateur) et ce qui ne l a pas vu (bilan, couverture)."
+  },
+  "exclusions_de_fait": {
+    "mesure": "F1 sur 54ddb85c2",
+    "gestes_ecran_injouables": 1455,
+    "morts_des_deux_cotes": 371,
+    "elements_sans_aucun_geste_vivant": {
+      "total": 226,
+      "funktion": 190
+    },
+    "etat": "la liste signee existe (PORTE-6-AUSSCHLUSS-LISTE.json) ; ce qui manque est son application par le plan de couverture"
+  },
+  "dependances_entre_jours": {
+    "mesure": "F1, 12.10 au soir, sur les 7 236 gestes",
+    "liens_dans_le_meme_jour": 4153,
+    "liens_vers_un_jour_anterieur": 268,
+    "liens_vers_un_geste_absent": 0,
+    "jours_concernes": 20,
+    "ce_que_l_outil_ne_garde_pas": "vorgaengerOffen (ecran/tagesplan.mjs) passe un nach qui sort du jour et ne bloque que sur un predecesseur du meme jour qui n est pas PASS : aucun outil n empechera de jouer le 16.12 alors que les gestes dont ses 58 liens dependent n ont jamais passe",
+    "consequence": "l ordre des jours est la SEULE garde de ces 215 liens ; un jour saute, joue hors de son rang ou laisse rouge sans etre ferme empoisonne silencieusement les suivants, d autant plus qu on avance"
+  },
+  "check_list_du_top_depart": {
+    "ou": "F-DIRIGENT.md §6, chaque ligne avec son proprietaire",
+    "bloquants": [
+      {
+        "n": 1,
+        "quoi": "le banc n a pas joue les 28 jours, et ses 28 VERGLEICH sont perimes (7 280 entrees pour 7 267 gestes)",
+        "qui": "K2 ; les lots du Drehbuch pour les gestes refuses"
+      },
+      {
+        "n": 2,
+        "quoi": "les 955 A et 599 M non instruits, a re-classer apres le rejeu",
+        "qui": "Opus 5 classe ; K2 et K3 instruisent ; les lots du Drehbuch corrigent"
+      },
+      {
+        "n": 3,
+        "quoi": "3 121 gestes non jouables a l ecran",
+        "qui": "les lots du Drehbuch, juge de K9 en arbitre"
+      },
+      {
+        "n": 4,
+        "quoi": "la liste signee des 226 n est appliquee par aucun plan de couverture (190 des 402 trous de fonction)",
+        "qui": "K11, en LISANT la liste"
+      }
+    ],
+    "mesures_de_la_machine": [
+      {
+        "quoi": "les 30 etats de session vivants",
+        "qui": "la coordination"
+      },
+      {
+        "quoi": "la copie figee servie et verifiee, paquet egal sur les deux mondes",
+        "qui": "la coordination"
+      },
+      {
+        "quoi": "la phase E : staging egal a l instantane du banc au J0",
+        "qui": "la coordination"
+      }
+    ],
+    "a_ecrire": [
+      {
+        "quoi": "la decision datee de M16 (mot de passe au coffre avant le 14.12, etat cree entre le 11.12 10:30 et le 14.12 08:30)",
+        "qui": "Wilfrid"
+      },
+      {
+        "quoi": "le chemin d execution du J0",
+        "qui": "K9 ou la coordination"
+      }
+    ],
+    "tombees_dans_la_nuit": [
+      "PROFIL-TAGE.json regeneree sur 7 267 gestes",
+      "la facon de fermer un jour d hiver (decision 4 de la porte 5)"
+    ],
+    "top_depart": "le jeu d ecran s ouvre le jour ou le banc est vert sur les 28 jours de cette tete et ou le juge ne refuse plus un geste ; le reste se fait en parallele, sauf la decision de M16 qui a une echeance interne au test"
+  },
+  "hash_mesure": "13e0d5c48",
+  "vergleich_perimes": {
+    "mandat": "mesure demandee par la coordination ; la regeneration des comparateurs ne m appartient pas et je ne l ai pas lancee",
+    "sur_54ddb85c2": {
+      "socle": "439002bca",
+      "quand": "12.10 vers 23 h",
+      "entrees": 7280,
+      "gestes": 7267,
+      "ecart_net_trompeur": 13,
+      "en_trop": 170,
+      "cause_unique": "id absent du Drehbuch (zero doublon, zero entree datee d un autre jour)",
+      "par_jour": {
+        "2026-12-10": 20,
+        "2026-12-11": 19,
+        "2026-12-12": 16,
+        "2026-12-13": 16,
+        "2026-12-14": 31,
+        "2026-12-15": 43,
+        "2026-12-16": 25
+      },
+      "par_source": {
+        "woche3": 145,
+        "stoerung": 25
+      },
+      "jamais_compares": 157,
+      "jamais_par_source": {
+        "woche3": 97,
+        "deckung": 31,
+        "stoerung": 23,
+        "kontrolle": 6
+      },
+      "depuis_quel_hash": {
+        "les_preuves": "BEWEIS-BANC, VERGLEICH et SCHNAPPSCHUSS-BANC portent tous le meme dernier commit : ae853e66d, 12.10 16:43 (K2, onze adaptateurs de plus)",
+        "les_retraits": [
+          {
+            "hash": "3bc80d23b",
+            "heure": "12.10 13:23",
+            "quoi": "K7 voie 3, etapes 2b et 2c : B08 prend la semaine, l equipe et le vehicule du sol",
+            "ids": "KW51-B08 et les B08-* de la semaine 51"
+          },
+          {
+            "hash": "0792128e3",
+            "heure": "12.10 13:37",
+            "quoi": "K7 voie 3, etape 2d : B03 finit le 09.12, ses Abnahmen remplacent le Restabbau",
+            "ids": "B03-abbau, B03-restabbau"
+          }
+        ],
+        "conclusion": "la course du banc de 16:43 a tourne sur un arbre qui n avait pas la reecriture de K7, faite trois heures plus tot : un arbre en retard, pas une course de vitesse"
+      },
+      "defaut_d_instrument": "le champ erzeugt de chaque VERGLEICH porte la DATE DU TEST (22:59 du jour joue), jamais la date reelle de production : un fichier ne dit pas de quel Drehbuch il vient. A qui veut le corriger : K2"
+    },
+    "sur_4a89e62de": {
+      "quand": "2026-10-13",
+      "gestes": 7278,
+      "entrees": 7236,
+      "en_trop": 0,
+      "jamais_compares": 42,
+      "verifie_deux_fois": "en natif sur cette tete, et par extraction de 4c83a3bef (la tete donnee d abord) : resultat identique",
+      "les_42": [
+        {
+          "famille": "deckung",
+          "nombre": 31,
+          "quoi": "gestes de couverture k10-<profil>-nichtgetragen-… , un a deux par jour du 27.11 au 16.12",
+          "qui": "K10 les a ecrits, K2 les comparera"
+        },
+        {
+          "famille": "kontrolle",
+          "nombre": 11,
+          "quoi": "tous le 07.01, passage-ecran-final|<porte> : backup.*, baustelleCascade.*, les six *.mitarbeiterEntfernt",
+          "qui": "K4/K16 les ont ecrits, K2 les comparera"
+        }
+      ],
+      "conclusion": "rien a supprimer, personne a reprendre : la prochaine course du banc les ramasse. La seule garde a tenir est de verifier que le nombre d entrees d un comparateur egale le nombre de gestes de son jour avant de relire ses classes"
+    }
+  },
+  "etat": {
+    "gestes": 7280,
+    "fautes": 0,
+    "juge": {
+      "jouables_pour_de_bon": 3382,
+      "a_blanc_seulement": 266,
+      "a_reprendre": 2510,
+      "sur": 7280,
+      "pourcentage": "46,5 %",
+      "accord": "egal au JOUBAR a l unite"
+    },
+    "banc": {
+      "A": 2445,
+      "M": 739,
+      "I": 156,
+      "OFFEN": 3927,
+      "offen_sans_banc": 1348,
+      "offen_sans_ecran": 2579,
+      "progres": "les classes I tombent de 575 a 156 et les M de 930 a 739 ; les A restent a environ 2 450"
+    },
+    "vergleich": {
+      "gestes": 7280,
+      "entrees": 7267,
+      "en_trop": 0,
+      "jamais_compares": 13,
+      "les_13": "tous du 07.01, source kontrolle, passage-ecran-final|<porte>"
+    },
+    "p5": {
+      "ouvertures": "42 sur 42",
+      "prouves_a_l_ecran": "21 sur 42, juges sans un divergent (releve de la coordination, non mesurable de cette fenetre)"
+    },
+    "comptes": {
+      "nommes": 31,
+      "registre": 30,
+      "hors_registre": "p-vt2609-m16 (28 gestes), legitimement",
+      "m16": "sa decision datee n existe toujours que dans ce plan"
+    },
+    "porte_6": "presque : a une re-application pres (voir verification_porte_6)"
+  },
+  "thermometre_officiel": {
+    "nom": "JOUBAR",
+    "valeur": "3 382 jouables sur 7 280 (46,5 %)",
+    "mon_releve_natif": "identique a l unite (pruefen.mjs sur 84acb413c : 3 382 pour de bon, 266 de plus a blanc, 2 510 a reprendre)",
+    "ecart_de_hier_clos": "les 106 que je signalais venaient de mon arbre en retard, pas d une definition ; ce plan cite desormais le JOUBAR et ne propose plus un second compte"
+  },
+  "verification_porte_6": {
+    "mandat": "controle independant apres l application par K11 ; je n ai pas reprus son compte, j ai compte moi-meme ; je ne touche ni la liste ni sa signature",
+    "hash": "6bf40715e",
+    "liste_signee": {
+      "elements": 207,
+      "sorten": {
+        "funktion": 187,
+        "kontrolle": 16,
+        "klausel": 2,
+        "tor": 2
+      },
+      "mesuree_sur": "7 279 gestes, 369 morts",
+      "maigrissement": "226 -> 222 -> 207 en deux lots (7bb780d16 a 02:09 apres le train 8, ec2b7feb2 a 02:50 apres le train 13) ; les 19 departs sont TOUS inscrits dans le journal sorties avec leur preuve — la condition de la delegation de Wilfrid est donc tenue",
+      "le_nombre_226_est_perime": "de 19 : la liste dit 207, et son journal dit pourquoi"
+    },
+    "plan": {
+      "angewendet": 221,
+      "nichtAngewendet": 1,
+      "nichtAngewendet_detail": "ansicht:navigation, grund « element inconnu »"
+    },
+    "ecart": {
+      "signes_non_appliques": 0,
+      "appliques_non_signes": 14,
+      "les_14": [
+        "klausel:294",
+        "klausel:305",
+        "klausel:357",
+        "klausel:360",
+        "klausel:361",
+        "klausel:363",
+        "klausel:364",
+        "klausel:373",
+        "klausel:407",
+        "klausel:417",
+        "klausel:476",
+        "klausel:494",
+        "klausel:507",
+        "schirm-p5:navigation"
+      ],
+      "cote": "appliques mais PLUS signes ; ce sont 14 des 19 elements sortis de la liste, tous presents dans les 226 signes du 12.10 (verifie en relisant la version du commit 0a8d30c99)",
+      "nature": "le plan a applique la liste de l ere 226, pas la liste courante a 207 : une entree perimee, le meme defaut que celui du paragraphe 7",
+      "pourquoi_ce_n_est_pas_comptable": "un element ne sort de la liste que parce qu un lot lui a donne un geste jouable ; l exclure quand meme CACHE un element couvert derriere une exclusion",
+      "second_effet": "chaque entree appliquee porte signiert {von Wilfrid, am 2026-10-12}, les 14 comprises : le tampon survit au registre qui le fondait, il devrait etre lu dans la liste au moment de l application"
+    },
+    "gain_reel": "les trous de fonction tombent de 372 a 83 (767 fonctions, 187 exclues, 497 prouvees des deux cotes) et les trous totaux de 3 398 a 3 236",
+    "reparations": [
+      {
+        "ecart": "14 appliques non signes",
+        "qui": "K11",
+        "comment": "relancer l application contre la liste courante (207), pas contre l instantane des 226"
+      },
+      {
+        "ecart": "le tampon recopie",
+        "qui": "K11",
+        "comment": "lire signiert dans la liste au moment de l application"
+      },
+      {
+        "ecart": "le nombre 226 qui circule",
+        "qui": "la coordination",
+        "comment": "la liste dit 207 et son journal dit pourquoi"
+      },
+      {
+        "ecart": "la liste elle-meme",
+        "qui": "Wilfrid seul",
+        "comment": "ni K11, ni la coordination, ni F1 ne la modifient"
+      }
+    ],
+    "se_referme_quand": "angewendet compte 207 et cite exactement les 207 de la liste du moment",
+    "condition_d_hier_tenue": "la liste porte summe.gesten 7 279 : elle a bien ete re-mesuree apres les gestes neufs",
+    "pas_1_recit_tranche": {
+      "question": "le registre a-t-il maigri pendant que le plan appliquait un etat anterieur, ou le plan a-t-il gagne des lignes que le registre n a jamais eues ?",
+      "reponse": "LE PREMIER, mesure et non deduit : la liste que l arbre portait au commit d application de K11 (018d88d47, 13.10 00:57) comptait 222 elements (gemessen 00:06) et LES 14 Y ETAIENT TOUS. La liste a ensuite maigri a 207 (gemessen 00:49, commitee a 02:50 par ec2b7feb2).",
+      "le_plan_n_a_rien_invente": true,
+      "histoire_du_registre": "226 (12.10 21:02 et 21:19, gemessen 18:59) -> 227 puis 226 (13.10 00:17 et 00:21) -> 222 (02:09, gemessen 00:06) -> 207 (02:50, gemessen 00:49)",
+      "article_de_k3_verifie": "les deux artefacts ont ete produits a 43 minutes d ecart (sources du plan 23:44, liste mesuree 00:49) et commites a 1 h 53 d ecart (00:57 et 02:50) : c est toute l explication des quatorze"
+    },
+    "pas_1_les_quatorze": {
+      "cote_commun": "toutes manquent du cote de la LISTE SIGNEE : appliquees par le plan, plus portees par le registre",
+      "toutes_dans_la_liste_lue_par_k11": "14 sur 14",
+      "raison_commune_de_sortie": "journal sorties du 13.10 : « couvert par un geste vivant », avec le geste cite",
+      "lignes": [
+        {
+          "ids": [
+            "klausel:294",
+            "klausel:305",
+            "klausel:363",
+            "klausel:364",
+            "klausel:476"
+          ],
+          "motif": "mise en page sous 430 px (pastilles, respiration, libelles) : seul l ecran la juge",
+          "geste": "2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:357",
+            "klausel:360",
+            "klausel:361"
+          ],
+          "motif": "mise en page au telephone (375 px) : seul l ecran la juge",
+          "geste": "2026-11-29|master|tutorial-telefon|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:373"
+          ],
+          "motif": "la page d accueil du Tutorial est une feuille du navigateur",
+          "geste": "2026-11-29|master|tutorial-start|alle-profile#v3"
+        },
+        {
+          "ids": [
+            "klausel:407",
+            "klausel:417",
+            "schirm-p5:navigation"
+          ],
+          "motif": "le rechargement de la page et l adresse sont des gestes du navigateur",
+          "geste": "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3"
+        },
+        {
+          "ids": [
+            "klausel:494"
+          ],
+          "motif": "mise en page sous 430 px (barre du bas) : seul l ecran la juge",
+          "geste": "2026-11-29|mitarbeiter|mobbar|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:507"
+          ],
+          "motif": "le defilement du doigt et l overscroll sont des gestes du navigateur sur telephone",
+          "geste": "2026-11-27|mitarbeiter|telefon-scroll|M04#v3"
+        }
+      ],
+      "preuves_de_sortie_verifiees": "les six gestes cites existent tous dans le Drehbuch de cette tete et sont tous VIVANTS (jouables a l ecran, non jouables au banc — juste pour des clauses de mise en page et de navigateur)",
+      "arithmetique": "15 elements sortis entre 222 et 207 ; le plan en applique 14 ; le quinzieme, ansicht:navigation, etait deja refuse par K11 et figure dans nichtAngewendet avec le motif « element inconnu ». Rien n est inexplique."
+    },
+    "consequence_realisee": {
+      "exclusions_fantomes": "OUI, 14 : des elements ecartes par une liste qui ne les ecarte plus, et chacun est sorti PARCE QU UN GESTE VIVANT LE COUVRE — le plan compte donc comme exclus 14 elements qui ont un geste jouable",
+      "jeux_interdits": "AUCUN, mesure : zero signe non applique, donc rien que la liste courante interdise n est compte comme couvert",
+      "effet_sur_le_chiffre": "le chiffre de couverture est faux de 14 sans qu une seule ligne soit rouge"
+    },
+    "pas_3_mon_recomptage": "viendra apres celui de K11 et ne lira pas son compte : angewendet doit porter 207 entrees, citer exactement les 207 de la liste du moment, les quatorze doivent en etre absentes, et la liste et le plan doivent avoir ete produits par la meme tete",
+    "ou_j_ai_cherche": "les deux fichiers sur cette tete, les sept versions du registre dans l historique git, la version exacte portee par l arbre au commit d application de K11, le journal sorties, et le Drehbuch pour les six gestes couvrants. Pas dans les branches non fusionnees : si une version du registre y vit, elle n entre pas dans ce compte."
+  },
+  "methode_de_recompte_pre_enregistree": {
+    "ou": "F-DIRIGENT.md §9",
+    "ecrite_le": "2026-10-13",
+    "preuve_d_anteriorite": "commitee avant toute lecture de l etat posterieur a la re-application de K11 ; l ordre des commits de la branche en est la preuve",
+    "je_lis": {
+      "registre": "PORTE-6-AUSSCHLUSS-LISTE.json, elemente[], id lu dans element puis id",
+      "plan": "DECKUNG-PLAN-LAUF-4.json, ausschluesse.angewendet[] et nichtAngewendet[]",
+      "tete": "celle de la branche apres fetch et fusion ; le hash mesure ET le hash du socle sont nommes ; si la tete bouge pendant la mesure, je refais tout sur la neuve"
+    },
+    "je_compte": "|elemente| ; |angewendet| ; A moins S (appliques non signes) ; S moins A (signes non appliques) ; les doublons de A ; et la presence une par une des quatorze du paragraphe 8.2",
+    "test_de_provenance": "liste.gemessen contre plan.quellen.inventar.abdeckungErzeugt ; le commit qui a ecrit chaque fichier ; et surtout le registre tel que l arbre le portait AU COMMIT D APPLICATION (git show <commit du plan>:<registre>), compte et compare a angewendet",
+    "test_du_tampon": "pour chaque entree de angewendet, son signiert doit correspondre a ce que le registre portait au moment de l application ; une entree tamponnee dont l element n etait pas dans le registre lu est le defaut",
+    "verdicts": {
+      "ferme": "A = S exactement, zero doublon, les quatorze absentes, provenance concordante",
+      "ouvert_fantome": "A moins S non vide : chaque ligne nommee, avec sa presence dans le registre lu et son entree au journal sorties",
+      "ouvert_interdit": "S moins A non vide — le cas le plus grave, un element exclu par Wilfrid compte comme couvert",
+      "non_concluant": "provenance discordante : ni ferme ni ouvert, le couple n est pas comparable, les deux moments sont nommes"
+    },
+    "piege_que_je_m_interdis": "ne pas figer 207 comme cible : le registre peut legitimement maigrir encore (journal sorties). La cible est l egalite des ensembles au moment de la mesure ; 204 des deux cotes avec ensembles egaux = FERME, 207 des deux cotes avec ensembles differents = OUVERT",
+    "ce_que_je_ne_lirai_pas": "ni le compte de K11, ni son rapport, ni un message annoncant le resultat ; un chiffre recu est consigne comme annonce et confronte APRES ma mesure",
+    "ce_que_je_ne_ferai_pas": "modifier le registre, sa signature ou le plan ; re-appliquer. Si l ecart persiste, je le nomme et je rends",
+    "deux_quatorze_a_ne_pas_confondre": {
+      "miens": "les exclusions fantomes du paragraphe 8.2, appliquees mais plus signees",
+      "de_cet": "les portes « non jouable par dessein » (le seul chemin d ecran entrainerait une ecriture non demandee, ou clorait ou detruirait un etat partage), qui font passer le tableau a combler de 342 a 328 sur 387 — elles ne comptent PAS comme obstacles et n entrent pas dans A moins S"
+    }
+  },
+  "consigne_de_langage": "Le registre dit 207 et son journal dit pourquoi. L ancien nombre ne subsiste qu a un seul endroit, la chaine de provenance du paragraphe 8.1, ou il nomme un etat historique date dont la disparition a tranche le recit ; le retirer de la effacerait la mesure qui a ferme le pas 1. Partout ailleurs, la taille du registre est celle qu il porte au moment de la mesure.",
+  "recompte_execute": {
+    "verdict": "FERME",
+    "anteriorite": "la methode a ete commitee en 31a6763a6 ; ce recompte vient apres, et l ordre des commits de la branche le prouve",
+    "sans_lire": "ni le compte de K11, ni son rapport, ni aucune annonce de resultat",
+    "tete": "13e0d5c48 (socle d3e1828ec, train 35) ; application de K11 au commit ddf79b160, 13.10 a 05:08",
+    "compte": {
+      "elemente": 207,
+      "angewendet": 207,
+      "A_moins_S": 0,
+      "S_moins_A": 0,
+      "doublons": 0,
+      "nichtAngewendet": 0,
+      "les_quatorze_du_8_2": "0 sur 14 — toutes tombees, une par une",
+      "nichtAngewendet_note": "il portait ansicht:navigation avant ; cet element a quitte le registre, il n est donc plus ni applique ni refuse"
+    },
+    "lecture_decisive": "le registre tel que l arbre le portait au commit d application comptait 207 elements (gemessen 00:49), deja commite a 02:50 quand l application a tourne a 05:08 ; A moins (registre lu) = 0 et (registre lu) moins A = 0 : l application a lu l ETAT COURANT",
+    "tampon": "les 207 entrees portent toutes leur signiert, et il n y a qu un seul tampon distinct {von Wilfrid, am 2026-10-12}, desormais pose sur des lignes que le registre porte vraiment : le defaut nomme au paragraphe 8.3 est corrige a sa racine",
+    "gain_mesure": "767 fonctions, 187 exclues, 497 prouvees des deux cotes, 83 trous de fonction",
+    "garde_fou_du_9_5": "je n avais pas fige 207 comme cible mais l egalite des ensembles ; le registre n ayant pas maigri depuis, le nombre et l egalite disent la meme chose — c eut ete vrai aussi s il avait maigri",
+    "ce_qui_ne_concorde_pas_et_que_je_ne_range_pas_dans_le_verdict": {
+      "fait": "plan.quellen.inventar.abdeckungErzeugt vaut 2026-10-12T23:44, soit 5 h 24 avant l application de 05:08 : l inventaire pris en entree est plus vieux que la course du plan",
+      "hors_de_mon_mandat": "les exclusions ne viennent pas de l inventaire mais du registre, et la lecture decisive prouve directement l egalite des ensembles",
+      "mais_touche": "les autres nombres du meme fichier — 767 fonctions, 3 254 trous, les familles — comptes contre un inventaire de la veille au soir",
+      "a_qui": "K11 et F2, qui mesurent l ecart du plan par categorie ; signale comme observation datee, pas comme defaut mesure, parce que je n ai pas mesure ce que l inventaire a change entre-temps"
+    },
+    "ou_j_ai_cherche": "les deux fichiers sur 13e0d5c48 ; le registre au commit ddf79b160 ; les commits des deux fichiers ; les tampons des 207 entrees un par un ; les quatorze identifiants cherches nommement dans angewendet. Pas les branches non fusionnees."
+  }
+}

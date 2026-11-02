@@ -1,0 +1,462 @@
+{
+  "quand": "2026-10-25T08:43:38.080Z",
+  "lot": "T15-B",
+  "ecrans": {
+    "tl-koord": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/koord",
+      "mots": {
+        "Koordination": 6,
+        "WhatsApp": 1,
+        "Reichweite": 0,
+        "öffentlich": 0,
+        "privat": 0,
+        "Kopie": 1,
+        "senden": 0,
+        "Abbrechen": 0,
+        "Bericht": 9,
+        "Notation": 1,
+        "Stellungnahme": 1,
+        "Erfassen": 0,
+        "Antwort erfassen": 0,
+        "Frist": 15,
+        "Schuldfrage": 0,
+        "Keine": 2,
+        "gelesen": 5,
+        "bearbeitet": 0,
+        "Zuweisen": 1,
+        "Entwurf": 0
+      },
+      "ancres": [
+        "menue-gruppe-KOORDINATION",
+        "menue-gruppe-kopf-KOORDINATION",
+        "menue-gruppe-pin-KOORDINATION",
+        "menue-eintrag-koord",
+        "menue-gruppe-MEINE AUFGABEN",
+        "menue-gruppe-kopf-MEINE AUFGABEN",
+        "menue-gruppe-pin-MEINE AUFGABEN",
+        "teamleiter-koord-cockpit",
+        "teamleiter-koord-cockpit-liste",
+        "teamleiter-koord-cockpit-fakt",
+        "teamleiter-koord-cockpit-oeffnen",
+        "teamleiter-koord-cockpit-stumm",
+        "koordination.koordination.bericht-als-gelesen",
+        "koordination.koordination.bericht-status-setzen",
+        "mobbar-koord"
+      ],
+      "boutons": [
+        {
+          "t": "Notation & Stellungnahme",
+          "off": false
+        },
+        {
+          "t": "WhatsApp",
+          "off": false
+        },
+        {
+          "t": "🔗\nLink kopieren",
+          "off": false
+        },
+        {
+          "t": "＋ Aufgabe zuweisen",
+          "off": false
+        },
+        {
+          "t": "Alle Berichte",
+          "off": false
+        },
+        {
+          "t": "📄 BE-TL Lagebericht lesen 0917105547\nTEAMLEIT",
+          "off": false
+        },
+        {
+          "t": "📄 BE-GF Lagebericht 0923205314\nGESCHÄFTSFÜHRU",
+          "off": false
+        }
+      ],
+      "extrait": "0 %\n🔑\nStandard\n▾\nAbmelden\nKoordination\n99+\n🔎\n🌙\nDeutsch\n▾\n🔑\nKOORDINATION\n›\nKoordination\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n52\nLage öffnen\n🎯\nKOORDINATION — LAGE HEUTE\n＋ Aufgabe zuweisen\nLäuft alles reibungslos? Ziele erreicht, alle Anfragen beantwortet, keine Eskalation offen.\nZIELE HEUTE\n0/0\nZIELE WOCHE\n0/0\nAUFGABEN OFFEN\n23\nÜBERFÄLLIG\n12\nNicht alle Anfragen beantwortet: 9 Kraftstoff · 26 LN offen\n🚨\nESKALATIONEN & RADAR (14)\n⛓ Aufgabe blockiert\nOFFEN\nÖffnen\nSonde VT2609 — Aufgabe bloquée (échéance dépassée, KW39)\nDie Aufgabe ist blockiert — der Grund wartet auf eine Entscheidung.\nBAUSTELLE\nzu ergänzen\nSCHICHT\nzu ergänzen\nFRIST\n25.09.26\nVERANTWORTLICH\n🎯 Teamleiter\nNACHWEIS\nBefund · todosBlockiert\nAUSWIRKUNG\nTermin\n📄 LN fehlt\nKRITISCH\nÖffnen\nVT2609-B01 Frankfurt\nFür einen geschuldeten Tag liegt kein Leistungsnachweis vor.\nBAUSTELLE\nVT2609-B01 Frankfurt\nSCHICHT\nzu ergänzen\nFRIST\nzu ergänzen\nVERANTWORTLICH\n✅ LN-Management\nNACHWEIS\nBeleg · lnFehlt\nAUSWIRKUNG\nGeld\n📄 LN fehlt\nKRITISCH\nÖffnen\nVT2609-B02 Mannheim\nFür einen geschuldeten Tag liegt kein Leistungsnachweis vor.\nBAUSTELLE\nVT2609-B02 Mannheim\nSCHICHT\nzu ergänzen\nFRIST\nzu ergänzen\nVERANTWORTLICH\n✅ LN-Management\nNACHWEIS\nBeleg · lnFehlt\nAUSWIRKUNG\nGeld\n📄 LN fehlt\nKRITISCH\nÖffnen\nVT2609-B03 Karlsruhe\nFür einen geschuldeten Tag liegt kein Leistungsnachweis vor.\nBAUSTELLE\nVT2609-B03 Karlsruhe\nSCHICHT\nzu ergänzen\nFRIST\nzu ergänzen\nVERANTWORTLICH\n✅ LN-Management\nNACHWEIS\nBeleg · lnFehlt\nAUSWIRKUNG\nGeld\n📄 LN fehlt\nKRITISC"
+    },
+    "tl-whatsapp": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/wa/kw43-2026",
+      "mots": {
+        "Koordination": 2,
+        "WhatsApp": 4,
+        "Reichweite": 0,
+        "öffentlich": 0,
+        "privat": 0,
+        "Kopie": 3,
+        "senden": 1,
+        "Abbrechen": 0,
+        "Bericht": 0,
+        "Notation": 1,
+        "Stellungnahme": 1,
+        "Erfassen": 0,
+        "Antwort erfassen": 0,
+        "Frist": 0,
+        "Schuldfrage": 0,
+        "Keine": 0,
+        "gelesen": 0,
+        "bearbeitet": 0,
+        "Zuweisen": 0,
+        "Entwurf": 0
+      },
+      "ancres": [
+        "menue-eintrag-ueberwachung",
+        "menue-eintrag-wa",
+        "menue-gruppe-VERWALTUNG",
+        "menue-gruppe-kopf-VERWALTUNG",
+        "menue-gruppe-pin-VERWALTUNG",
+        "nav.link-kopieren",
+        "mobbar-wa"
+      ],
+      "boutons": [
+        {
+          "t": "Notation & Stellungnahme",
+          "off": false
+        },
+        {
+          "t": "WhatsApp",
+          "off": false
+        },
+        {
+          "t": "WhatsApp",
+          "off": false
+        },
+        {
+          "t": "WhatsApp",
+          "off": false
+        },
+        {
+          "t": "🔗\nLink kopieren",
+          "off": false
+        },
+        {
+          "t": "Alle Texte kopieren",
+          "off": false
+        },
+        {
+          "t": "Kopieren",
+          "off": false
+        },
+        {
+          "t": "🖼\nAls Bild senden",
+          "off": false
+        },
+        {
+          "t": "WhatsApp",
+          "off": false
+        }
+      ],
+      "extrait": "0 %\n🔑\nStandard\n▾\nAbmelden\nWhatsApp\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n99+\n🔎\n🌙\nDeutsch\n▾\n🔑\nKOMMUNIKATION\n›\nWhatsApp\n›\nKW 43\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n52\nLage öffnen\nAlle Texte kopieren\nTXT\n0\n/14 gesendet\n0\n/14 bestätigt\nAndrei Popescu\n2\n2 offen\nCamille Perrin\n2\n2 offen\nEmre Kaya\n2\n2 offen\nIoana Dumitru\n2\n2 offen\nJonas Weber\n2\n2 offen\nKamil Nowak\n2\n2 offen\nLéa Martin\n2\n2 offen\nLukas Brandt\n2\n2 offen\nMehmet Yıldız\n2\n2 offen\nOliver Grant\n1\n1 offen\nPiotr Zieliński\n2\n2 offen\nSarah Collins\n2\n2 offen\nStefan Huber\n2\n2 offen\nTobias Reim\n2\n2 offen\nAndrei Popescu\n2 Einsätze · kein Telefon\nKopieren\nWhatsApp\n🖼\nAls Bild senden\nBESTÄTIGUNG JE TAG ZURÜCKNEHMEN\nDienstag\noffen\n↩ Tag zurücknehmen\nMittwoch\noffen\n↩ Tag zurücknehmen\nText\n🖼 Bild\n*JOSAN-BAHNBETRIEB · Einsatzplan KW 43*\n_19.10-25.10.26_\n*Mitarbeiter:* Andrei Popescu\n*Deine Woche im Überblick:* 2 Einsätze · 17:24 h netto\n*Marți, 20.10.*\n🏗 VT2609-B02 Mannheim — 375 HIB\n🕒 Arbeitszeit: 06:00-18:00\n🚗 Fără vehicul\n❗ Încă neconfirmat\n*Miercuri, 21.10.*\n🏗 VT2609-B02 Mannheim — 200 HELFER\n🕒 Arbeitszeit: 08:00-14:54\n🚗 Fără vehicul\n❗ Încă neconfirmat\nVă rugăm să confirmați pe scurt. Mulțumim mult.\nJosan-Bahnbetrieb · Disposition\n⚠ STAGING · TEST"
+    },
+    "tl-notation": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/notation",
+      "mots": {
+        "Koordination": 2,
+        "WhatsApp": 1,
+        "Reichweite": 0,
+        "öffentlich": 0,
+        "privat": 0,
+        "Kopie": 1,
+        "senden": 0,
+        "Abbrechen": 0,
+        "Bericht": 0,
+        "Notation": 3,
+        "Stellungnahme": 4,
+        "Erfassen": 4,
+        "Antwort erfassen": 3,
+        "Frist": 0,
+        "Schuldfrage": 10,
+        "Keine": 3,
+        "gelesen": 0,
+        "bearbeitet": 0,
+        "Zuweisen": 0,
+        "Entwurf": 0
+      },
+      "ancres": [
+        "menue-eintrag-notation",
+        "notation",
+        "notation.notation.stellungnahme-status",
+        "notation.notation.stellungnahme-loeschen",
+        "notation.notation.ereignis-entscheiden",
+        "mobbar-notation"
+      ],
+      "boutons": [
+        {
+          "t": "Notation & Stellungnahme",
+          "off": false
+        },
+        {
+          "t": "WhatsApp",
+          "off": false
+        },
+        {
+          "t": "🔗\nLink kopieren",
+          "off": false
+        },
+        {
+          "t": "＋ Erfassen",
+          "off": false
+        },
+        {
+          "t": "💬 Antwort erfassen",
+          "off": false
+        },
+        {
+          "t": "💬 Antwort erfassen",
+          "off": false
+        },
+        {
+          "t": "💬 Antwort erfassen",
+          "off": false
+        },
+        {
+          "t": "Notation & Stellungnahme",
+          "off": false
+        }
+      ],
+      "extrait": "0 %\n🔑\nStandard\n▾\nAbmelden\nNotation & Stellungnahme\n99+\n🔎\n🌙\nDeutsch\n▾\n🔑\nPLANUNG\n›\nNotation & Stellungnahme\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n52\nLage öffnen\n📝\nSTELLUNGNAHMEN (3 offen)\n⚖ 3 SCHULDFRAGE(N) ZU ENTSCHEIDEN\n＋ Erfassen\nEinen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen.\n⚙ Bewertungsregeln\n📝 VT2609 BE · Vorfall VT2609-B04 Saarbrücken (Probe)\nVT2609-B04 SAARBRÜCKEN\nOFFEN\n👤 Jonas Weber\nSCHULDFRAGE OFFEN\n💬 ANTWORT STEHT AUS\n💬 Antwort erfassen\n⚖ Schuldfrage entscheiden\n📅 07.10.26\n✓ Erledigt\n🗑\n📝 BE-GF2 · Schuldfrage\nVT2609-B01 FRANKFURT\nOFFEN\nBE-Lauf 07.10 — Vorfall zur Prüfung der Schuldfrage.\n👤 Jonas Weber\nSCHULDFRAGE OFFEN\n💬 ANTWORT STEHT AUS\n— BE-Lauf 07.10 — Korrektur-Tür geschlossen, die Feststellung wird zurückgenommen. · BE-GF2 · chefin-note-korrektur · Tür · schließen · 07.10.2026\n(chefin, 07.10.26)\n💬 Antwort erfassen\n⚖ Schuldfrage entscheiden\n📅 07.10.26\n✓ Erledigt\n🗑\n📝 VT2609 BE · Vorfall BE-EL2 Probekasten 2026-10-07 (Probe)\nBE-EL2 PROBEKASTEN 2026-10-07\nOFFEN\n👤 BE-Probe Verwaltung\nSCHULDFRAGE OFFEN\n💬 ANTWORT STEHT AUS\n💬 Antwort erfassen\n⚖ Schuldfrage entscheiden\n📅 07.10.26\n✓ Erledigt\n🗑\n⚖\nNotenpunkt vorgeschlagen (1)\nVORGESCHLAGEN\n👤 Jonas Weber\nPÜNKTLICHKEIT (CHECK-IN)\n-5\n+1568′\nVT2609-B01 Frankfurt\n07.10.26\n✓ Annehmen\n✕ Ablehnen\n★\nNOTEN-ÜBERSICHT (0)\nNur für Disposition & Leitung sich"
+    },
+    "gf-berichte": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/berichte",
+      "mots": {
+        "Koordination": 4,
+        "WhatsApp": 1,
+        "Reichweite": 0,
+        "öffentlich": 0,
+        "privat": 0,
+        "Kopie": 1,
+        "senden": 0,
+        "Abbrechen": 0,
+        "Bericht": 26,
+        "Notation": 1,
+        "Stellungnahme": 1,
+        "Erfassen": 0,
+        "Antwort erfassen": 0,
+        "Frist": 0,
+        "Schuldfrage": 0,
+        "Keine": 4,
+        "gelesen": 13,
+        "bearbeitet": 0,
+        "Zuweisen": 0,
+        "Entwurf": 0
+      },
+      "ancres": [
+        "menue-eintrag-berichte",
+        "gf.berichte",
+        "chefin-bericht-lesen",
+        "gf.bericht-lesen",
+        "koordination.koordination.bericht-loeschen",
+        "mobbar-berichte"
+      ],
+      "boutons": [
+        {
+          "t": "Berichte",
+          "off": false
+        },
+        {
+          "t": "Notation & Stellungnahme",
+          "off": false
+        },
+        {
+          "t": "WhatsApp",
+          "off": false
+        },
+        {
+          "t": "🔗\nLink kopieren",
+          "off": false
+        },
+        {
+          "t": "Einsatzleitung\n👁 GELESEN\n☀ TAGESBERICHT\n07.10",
+          "off": false
+        },
+        {
+          "t": "Teamleiter\n● NEU\n☀ TAGESBERICHT\n07.10.2026\nBE-",
+          "off": false
+        },
+        {
+          "t": "Geschäftsführung\n👁 GELESEN\n☀ TAGESBERICHT\n07.",
+          "off": false
+        },
+        {
+          "t": "📄 BE-TL Lagebericht lesen 0917105547\nTEAMLEIT",
+          "off": false
+        },
+        {
+          "t": "📄 BE-TL Lagebericht archivieren 0917105547\nTE",
+          "off": false
+        },
+        {
+          "t": "📄 BE-TL Lagebericht lesen 0917123638\nTEAMLEIT",
+          "off": false
+        },
+        {
+          "t": "📄 BE-TL Lagebericht archivieren 0917123638\nTE",
+          "off": false
+        },
+        {
+          "t": "📄 BE-GF Lagebericht 0923205314\nGESCHÄFTSFÜHRU",
+          "off": false
+        },
+        {
+          "t": "📄 Wochenbericht KW 40 — Koordination (sonde V",
+          "off": false
+        },
+        {
+          "t": "📄 Wochenbericht KW 39 — Koordination (sonde V",
+          "off": false
+        },
+        {
+          "t": "Berichte",
+          "off": false
+        }
+      ],
+      "extrait": "BEITER-ANSICHT\n›\nAR\nAbdel Rahman Karche\nAA\nAbdulkader Alhoumadi\nAZ\nAbel Zéphyrin Moffo\nAC\nAchile Colins Feunou Fotsing\nAM\nAhmed Mohamoud Abdullahi\nAP\nAlain Pierre Nguemnang\nAB\nAlex Bolzano Nguefack\nAlice Muster\nAK\nAlparslan Kolbasar\nAB\nAmer Bervary\nAR\nAmir Reza Hashemi\nAP\nAndrei Popescu\nAF\nAnnie Flore Begue Kouam\nAT\nAntoine Tchatchueng Kamdem\nAZ\nArtem Zuentin\nAA\nAzem Alija\nAD\nAziz Daoudi\nBA\nBashar Alsaleh\nBV\nBE-Probe Verwaltung\nBK\nBehzad Khairi\nBM\nBenoit Muster\nBB\nBertan Bogazkaya\nBB\nBesjan Berisha\nBT\nBrice Tchouami Yaho\nBŞ\nBurak Şahin\nCM\nCallicles Merlo Nietcho\nCP\nCamille Perrin\nCM\nCem Muster\nCN\nChristian Nwanchan Tekoh\nCD\nCyrille Dubois Nono Nankap\nDD\nDaniel Derr\nDM\nDaria Muster\nDF\nDarious Fonkou Tchoulla\nDK\nDeniz Kevin Bubrowski\nDP\nDimitri Prado Deumeni Koungoue\nDI\nDino Islamovic\nES\nEdem Sleimani\nEN\nEdmond Ngano\nEB\nElena Beispiel\nEB\nEmmanuel Brice Wafo Fotso\nEK\nEmre Kaya\nEM\nEngin Muhacir\nEO\nEpraim Okbai\nEV\nEvrey Vaneck Nya Mendjiadeu\nFA\nFahad Ahmad\nFB\nFidan Berisha\nFN\nFlaubert Ngogang Patio\nFN\nFranck-Victor Nami Tatchou\nGL\nGarcia Lontsi\nGN\nGaspard Ngameleu\nGK\nGeorgios Karavasileiadis\nGB\nGökhan Boybeyi\nHK\nHamza Kaddouri\nHÖ\nHayreddin Öztürk Diyarbakis\nHM\nHiruy Mehari\nHK\nHodr Khodr\nHK\nHonore Kaptchumen Nzoupet\nIP\nIlias Pirzada\nID\nIoana Dumitru\nIG\nIshaq Gran\nJR\nJean Rodrigue Mongo\nJJ\nJimmy Jevremovic\nJF\nJob Franck Njanwouo Ndjampou\nJM\nJojo Marco Taguele Vougmo\nJW\nJonas Weber\nJG\nJurij Gette\nKY\nKaan Yilmazer\nKS\nKamal Soulimani\nKN\nKamil Nowak\nLM\nLéa Martin\nLN\nLili Nidelle Diffo Eya´ane\nLB\nLukas Brandt\nLK\nLulzim Krasnici\nLK\nLutrin Keitchou"
+    },
+    "gf-notation": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/notation",
+      "mots": {
+        "Koordination": 2,
+        "WhatsApp": 1,
+        "Reichweite": 0,
+        "öffentlich": 0,
+        "privat": 0,
+        "Kopie": 1,
+        "senden": 0,
+        "Abbrechen": 0,
+        "Bericht": 1,
+        "Notation": 3,
+        "Stellungnahme": 4,
+        "Erfassen": 4,
+        "Antwort erfassen": 3,
+        "Frist": 0,
+        "Schuldfrage": 10,
+        "Keine": 3,
+        "gelesen": 0,
+        "bearbeitet": 0,
+        "Zuweisen": 0,
+        "Entwurf": 0
+      },
+      "ancres": [
+        "menue-eintrag-notation",
+        "notation",
+        "notation.notation.stellungnahme-status",
+        "notation.notation.stellungnahme-loeschen",
+        "notation.notation.ereignis-entscheiden",
+        "mobbar-notation"
+      ],
+      "boutons": [
+        {
+          "t": "Berichte",
+          "off": false
+        },
+        {
+          "t": "Notation & Stellungnahme",
+          "off": false
+        },
+        {
+          "t": "WhatsApp",
+          "off": false
+        },
+        {
+          "t": "🔗\nLink kopieren",
+          "off": false
+        },
+        {
+          "t": "＋ Erfassen",
+          "off": false
+        },
+        {
+          "t": "💬 Antwort erfassen",
+          "off": false
+        },
+        {
+          "t": "💬 Antwort erfassen",
+          "off": false
+        },
+        {
+          "t": "💬 Antwort erfassen",
+          "off": false
+        },
+        {
+          "t": "Notation & Stellungnahme",
+          "off": false
+        }
+      ],
+      "extrait": "BEITER-ANSICHT\n›\nAR\nAbdel Rahman Karche\nAA\nAbdulkader Alhoumadi\nAZ\nAbel Zéphyrin Moffo\nAC\nAchile Colins Feunou Fotsing\nAM\nAhmed Mohamoud Abdullahi\nAP\nAlain Pierre Nguemnang\nAB\nAlex Bolzano Nguefack\nAlice Muster\nAK\nAlparslan Kolbasar\nAB\nAmer Bervary\nAR\nAmir Reza Hashemi\nAP\nAndrei Popescu\nAF\nAnnie Flore Begue Kouam\nAT\nAntoine Tchatchueng Kamdem\nAZ\nArtem Zuentin\nAA\nAzem Alija\nAD\nAziz Daoudi\nBA\nBashar Alsaleh\nBV\nBE-Probe Verwaltung\nBK\nBehzad Khairi\nBM\nBenoit Muster\nBB\nBertan Bogazkaya\nBB\nBesjan Berisha\nBT\nBrice Tchouami Yaho\nBŞ\nBurak Şahin\nCM\nCallicles Merlo Nietcho\nCP\nCamille Perrin\nCM\nCem Muster\nCN\nChristian Nwanchan Tekoh\nCD\nCyrille Dubois Nono Nankap\nDD\nDaniel Derr\nDM\nDaria Muster\nDF\nDarious Fonkou Tchoulla\nDK\nDeniz Kevin Bubrowski\nDP\nDimitri Prado Deumeni Koungoue\nDI\nDino Islamovic\nES\nEdem Sleimani\nEN\nEdmond Ngano\nEB\nElena Beispiel\nEB\nEmmanuel Brice Wafo Fotso\nEK\nEmre Kaya\nEM\nEngin Muhacir\nEO\nEpraim Okbai\nEV\nEvrey Vaneck Nya Mendjiadeu\nFA\nFahad Ahmad\nFB\nFidan Berisha\nFN\nFlaubert Ngogang Patio\nFN\nFranck-Victor Nami Tatchou\nGL\nGarcia Lontsi\nGN\nGaspard Ngameleu\nGK\nGeorgios Karavasileiadis\nGB\nGökhan Boybeyi\nHK\nHamza Kaddouri\nHÖ\nHayreddin Öztürk Diyarbakis\nHM\nHiruy Mehari\nHK\nHodr Khodr\nHK\nHonore Kaptchumen Nzoupet\nIP\nIlias Pirzada\nID\nIoana Dumitru\nIG\nIshaq Gran\nJR\nJean Rodrigue Mongo\nJJ\nJimmy Jevremovic\nJF\nJob Franck Njanwouo Ndjampou\nJM\nJojo Marco Taguele Vougmo\nJW\nJonas Weber\nJG\nJurij Gette\nKY\nKaan Yilmazer\nKS\nKamal Soulimani\nKN\nKamil Nowak\nLM\nLéa Martin\nLN\nLili Nidelle Diffo Eya´ane\nLB\nLukas Brandt\nLK\nLulzim Krasnici\nLK\nLutrin Keitchou"
+    },
+    "qm-notation": {
+      "entree_absente": true,
+      "anc": "menue-eintrag-notation"
+    }
+  },
+  "menu_chefin": [
+    "menue-eintrag-lage",
+    "menue-eintrag-assistent",
+    "menue-eintrag-entscheidungen",
+    "menue-eintrag-gfcockpit",
+    "menue-eintrag-berichte",
+    "menue-eintrag-koord",
+    "menue-eintrag-todosall",
+    "menue-eintrag-ziele",
+    "menue-eintrag-ueberwachung",
+    "menue-eintrag-cockpit",
+    "menue-eintrag-monat",
+    "menue-eintrag-finanzen",
+    "menue-eintrag-rentab",
+    "menue-eintrag-statzuord",
+    "menue-eintrag-statkosten",
+    "menue-eintrag-defizit",
+    "menue-eintrag-plan",
+    "menue-eintrag-quartal",
+    "menue-eintrag-bilanz",
+    "menue-eintrag-postfach",
+    "menue-eintrag-datencenter",
+    "menue-eintrag-fuel",
+    "menue-eintrag-material",
+    "menue-eintrag-matverfolgung",
+    "menue-eintrag-ln",
+    "menue-eintrag-notation",
+    "menue-eintrag-wa",
+    "menue-eintrag-unbest",
+    "menue-eintrag-durchfuehrung",
+    "menue-eintrag-msgs",
+    "menue-eintrag-antr",
+    "menue-eintrag-abwesenheiten",
+    "menue-eintrag-todos",
+    "menue-eintrag-unterkunft",
+    "menue-eintrag-fahrgemeinschaft",
+    "menue-eintrag-fzliste",
+    "menue-eintrag-fzzuord",
+    "menue-eintrag-fzprotokoll",
+    "menue-eintrag-fzpostfach",
+    "menue-eintrag-fzfuehrerschein",
+    "menue-eintrag-fzadac",
+    "menue-eintrag-fzwartung",
+    "menue-eintrag-fzereignis",
+    "menue-eintrag-fzfahrten",
+    "menue-eintrag-fzversicherung",
+    "menue-eintrag-fzkosten",
+    "menue-eintrag-dokumente",
+    "menue-eintrag-schulungen",
+    "menue-eintrag-urlaubverw",
+    "menue-eintrag-bestaetigungen",
+    "menue-eintrag-kosten",
+    "menue-eintrag-psakleidung",
+    "menue-eintrag-medizinisch",
+    "menue-eintrag-lohnauto",
+    "menue-eintrag-lohn",
+    "menue-eintrag-lohnmonat",
+    "menue-eintrag-loehne",
+    "menue-eintrag-speicher",
+    "menue-eintrag-stamm",
+    "menue-eintrag-projekte",
+    "menue-eintrag-qmcockpit",
+    "menue-eintrag-abweichungen",
+    "menue-eintrag-auditmappe",
+    "menue-eintrag-dokumentation",
+    "menue-eintrag-verlauf",
+    "menue-eintrag-konto",
+    "menue-eintrag-showroom"
+  ],
+  "qm_a_notation": false
+}

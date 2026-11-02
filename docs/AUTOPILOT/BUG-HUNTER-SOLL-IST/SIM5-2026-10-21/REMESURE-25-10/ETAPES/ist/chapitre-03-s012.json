@@ -1,0 +1,14 @@
+{
+  "chapitre": 3,
+  "sous_partie": "S012",
+  "source": "T15, 25.10.2026, chap3-s012.mjs corrigé (deux bugs d'instrument, pas des défauts Josan) puis rejoué sous les cinq comptes p-sim5-m0x",
+  "historique_instrument": "Deux passes ont échoué 5/5 avant celle-ci, toutes deux pour des causes d'instrument : (1) attendreProfilPose guettait la section 🎓 sans d'abord attendre la coque Mitarbeiter (.maapp/nav.tabbar) ; (2) la route visée était « /profil » au lieu de « /ma/profil », donc la coque Mitarbeiter n'était jamais posée. Diagnostiqué par t15-diag-s012-profil.mjs, corrigé dans chap3-s012.mjs (commits be86e4d07, 59cdaaf3c). Aucune de ces deux passes n'a généré de capture ou de verdict invalide — les deux ont échoué avant d'atteindre quoi que ce soit à relever.",
+  "instances": [
+    { "id": "S012-M01", "statut": "PASS", "note": "S012.P01/P02 : dépôt du Nachweis « Prüfungsschein 150 SA Sakra » (échéance 2027-11-02, le type exact demandé en S011) réussi — visible sans rechargement (toast « Nachweis gespeichert »), puis RELU après rechargement complet de la page et renavigation (persistance confirmée, pas une confiance dans le DOM courant).", "preuve": "evidence/S012-p-sim5-m01/meine-nachweise-apres-reload.png" },
+    { "id": "S012-M02", "statut": "PASS", "note": "même mesure — Benoit Muster, type « Prüfungsschein 100 SI Sicherungsposten » conforme à sa fonction, dépôt et persistance confirmés après rechargement.", "preuve": "evidence/S012-p-sim5-m02/meine-nachweise-apres-reload.png" },
+    { "id": "S012-M03", "statut": "PASS", "note": "même mesure — Cem Muster, 150 SA Sakra, dépôt et persistance confirmés.", "preuve": "evidence/S012-p-sim5-m03/meine-nachweise-apres-reload.png" },
+    { "id": "S012-M04", "statut": "PASS", "note": "même mesure — Daria Muster, 100 SI Sicherungsposten, dépôt et persistance confirmés.", "preuve": "evidence/S012-p-sim5-m04/meine-nachweise-apres-reload.png" },
+    { "id": "S012-M05", "statut": "PASS", "note": "même mesure — Elena Beispiel, 150 SA Sakra, dépôt et persistance confirmés.", "preuve": "evidence/S012-p-sim5-m05/meine-nachweise-apres-reload.png" }
+  ],
+  "journal_complet": "evidence/chap3-journal/S012-2026-10-25T05-50-01-391Z.json"
+}

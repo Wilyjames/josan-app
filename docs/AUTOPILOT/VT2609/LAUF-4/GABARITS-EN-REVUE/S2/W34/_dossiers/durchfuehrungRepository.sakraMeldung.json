@@ -1,0 +1,153 @@
+{
+ "tor": "durchfuehrungRepository.sakraMeldung",
+ "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.sakraMeldung (src/modules/durchfuehrung/repository.js:196)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "weekTag": 6,
+  "bi": 6,
+  "d": 6,
+  "pi": 6,
+  "schichtDatum": 6,
+  "baustelle": 6,
+  "name": 6,
+  "melder": 6,
+  "status": 6,
+  "vorher": 6
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:plan",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "statistiker: ma:plan",
+  "einsatzleiter: ma:plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|mitarbeiter|passage|durchfuehrungRepository.sakraMeldung#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m01"
+  },
+  "eingabe": {
+   "weekTag": "23.11-29.11.26",
+   "bi": 0,
+   "d": 6,
+   "pi": 1,
+   "schichtDatum": "2026-11-29",
+   "baustelle": "VT2609-B01 Frankfurt",
+   "name": "Oliver Grant",
+   "melder": "Jonas Weber",
+   "status": "abwesend",
+   "vorher": null
+  },
+  "erwartet": {
+   "ergebnis": "ok"
+  },
+  "text": "mitarbeiter : la ligne de Verlauf « praesenz_sakra_gemeldet » d'une Meldung du Sakra (un coéquipier absent ou présent) ; la porte n'écrit aucun magasin (durchfuehrungRepository.sakraMeldung), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|mitarbeiter|passage|durchfuehrungRepository.sakraMeldung#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "weekTag",
+    "bi",
+    "d",
+    "pi",
+    "schichtDatum",
+    "baustelle",
+    "name",
+    "melder",
+    "status",
+    "vorher"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|durchfuehrungRepository.sakraMeldung#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "weekTag",
+    "bi",
+    "d",
+    "pi",
+    "schichtDatum",
+    "baustelle",
+    "name",
+    "melder",
+    "status",
+    "vorher"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|ohne-s3|durchfuehrungRepository.sakraMeldung#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "weekTag",
+    "bi",
+    "d",
+    "pi",
+    "schichtDatum",
+    "baustelle",
+    "name",
+    "melder",
+    "status",
+    "vorher"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.sakraMeldung#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "weekTag",
+    "bi",
+    "d",
+    "pi",
+    "schichtDatum",
+    "baustelle",
+    "name",
+    "melder",
+    "status",
+    "vorher"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|ohne-r2|durchfuehrungRepository.sakraMeldung#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "weekTag",
+    "bi",
+    "d",
+    "pi",
+    "schichtDatum",
+    "baustelle",
+    "name",
+    "melder",
+    "status",
+    "vorher"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|durchfuehrungRepository.sakraMeldung#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "weekTag",
+    "bi",
+    "d",
+    "pi",
+    "schichtDatum",
+    "baustelle",
+    "name",
+    "melder",
+    "status",
+    "vorher"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

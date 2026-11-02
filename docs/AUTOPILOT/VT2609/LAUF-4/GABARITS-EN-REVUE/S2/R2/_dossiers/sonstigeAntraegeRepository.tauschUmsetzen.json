@@ -1,0 +1,126 @@
+{
+ "tor": "sonstigeAntraegeRepository.tauschUmsetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1646)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "umgesetztVon": 5,
+  "anwenden": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1,
+  "antrag": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: antr",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "statistiker: antr",
+  "gf: antr",
+  "einsatzleiter: ma-tab:plan",
+  "fahrgemeinschaft: fahrgemeinschaft",
+  "lohn: lohnauto"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|einsatzleiter|passage|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "id": "vt2609-av-m09-tausch",
+   "umgesetztVon": "einsatzleiter",
+   "anwenden": null,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:sonstige_antraege"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : un Schichttausch genehmigt : statut umgesetzt (umgesetztVon, umgesetztAm) après que `anwenden` a écrit l'échange au plan ; l'écran passe `anwenden`, une fonction qui n'a pas de forme JSON (null ici : le statut est écrit sans écriture au plan) (sonstigeAntraegeRepository.tauschUmsetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|einsatzleiter|passage|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "umgesetztVon",
+    "anwenden",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "umgesetztVon",
+    "anwenden",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "umgesetztVon",
+    "anwenden",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "umgesetztVon",
+    "anwenden",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|teamleiter|tausch-umsetzen|M07-M14#v3",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "antrag"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "umgesetztVon",
+    "anwenden"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

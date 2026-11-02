@@ -1,0 +1,42 @@
+{
+ "_lire": "Fragment einsatzleiter de la sequence finale (24.09.2026). Le jour desactive de la chaine S (einsatzleiter-plan-jour-desactiver) est dans le fragment kraftstoff, a sa place dans la chaine. Ici, rang 25 : l Ist ouvert de m01 et sa resolution au Cockpit, la masse « Durch alle bestätigen » sur un Kasten d essai du passe, la relance de tout le board. Tout s ecrit dans le magasin et revient avec la photo A. Non repris ici : einsatzleiter-unbest-fall-erledigt (le cas nait hors fenetre de la Freigabe-Probe, decision n°5, e95109a4) et einsatzleiter-durch-klaerung-lohn (FAIL du tour 5 repare par un autre agent).",
+ "schritte": [
+  {
+   "profil": "mitarbeiter",
+   "anker": "mitarbeiter-ist-zeit",
+   "spieler": "m01",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 25,
+   "warum": "Preparation de einsatzleiter-cockpit-ist-zeiten (mitarbeiter-1, istOffenSaeen) : sous m01, la carte du jour recoit une Ist-Zeit reelle qui s ecarte du plan (fin plus 45 minutes), confirmee si la carte le demande, relue apres rechargement avec sa pastille ambre ; le carnet ist_offen note nom affiche, heures, Baustelle et jour.",
+   "schreibt": ["state:ist (Ist-Zeit de m01 du jour)", "state:conf2 (si la carte demandait la confirmation)", "state:eventlog"]
+  },
+  {
+   "profil": "einsatzleiter",
+   "anker": "einsatzleiter-cockpit-ist-zeiten",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 25.1,
+   "warum": "La decision n°1 du pupitre (pas de porte de retour pour une Ist-Zeit confirmee par l Einsatzleiter) tombe dans la fenetre : la ligne exacte du carnet ist_offen (nom, debut, fin) est tranchee au Cockpit, relue ; la restauration de la photo A est le retour. Sans carnet, BLOCKED sans clic.",
+   "schreibt": ["state:ist (Ist-Zeit confirmee ou corrigee)", "state:notifv2", "state:eventlog"]
+  },
+  {
+   "profil": "einsatzleiter",
+   "anker": "einsatzleiter-durch-alle-bestaetigen",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 25.3,
+   "warum": "Decision 12 : un Kasten « BE-EL3 Massenprobe » pose dans le PASSE de la semaine de campagne (veille ou avant-veille ou m01 et m02 sont libres, 06:00 a 08:00), ses hommes, puis le bouton de masse, seulement si les lignes ouvertes du board sont exactement les siennes et que le bouton annonce ce nombre ; PASS sur tout vert, « Noch offen » a 0 et bouton parti apres rechargement.",
+   "schreibt": ["plan:week:* (le Kasten d essai et ses hommes)", "state:durchfuehrung (constats de masse)", "state:notifv2", "state:eventlog"]
+  },
+  {
+   "profil": "einsatzleiter",
+   "anker": "einsatzleiter-unbest-erinnern",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 25.5,
+   "warum": "« ⏰ Alle erinnern » joue sur le board de la semaine tel qu il est, campagne comprise (einsatzleiter-2, branche armee) : il faut au moins une ligne en attente ; la boite est confirmee, le cran d escalade relu. Hors fenetre, la regle du 13.09 le garde BLOCKED des qu un homme de la campagne attend.",
+   "schreibt": ["state:conf2 (crans d escalade de tout le board)", "state:notifv2 (App-Mitteilungen)", "state:eventlog"]
+  }
+ ]
+}

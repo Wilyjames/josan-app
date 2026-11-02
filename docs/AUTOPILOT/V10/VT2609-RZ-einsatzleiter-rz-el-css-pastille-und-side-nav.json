@@ -1,0 +1,515 @@
+{
+  "joue_le": "2026-09-11T17:26:34.726Z",
+  "rapport": "VT2609-RZ-einsatzleiter-rz-el-css-pastille-und-side-nav.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter --filtre rz-el-css-pastille-und-side-nav",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-el-css-pastille-und-side-nav",
+      "origine": "Ordres de Wilfrid du 11.09.2026 : pastille « NICHT IM BESTAND » lisible (capture), menu latéral fixe au défilement — styles.js l.154-158 et l.548-557",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Wochenplan atteint"
+        },
+        {
+          "ok": true,
+          "phrase": ".side est collée en haut (position sticky, top 0px, z-index 30)"
+        },
+        {
+          "ok": true,
+          "phrase": "nav.side-nav défile en interne (overflow-y: auto) quand la liste dépasse la fenêtre"
+        },
+        {
+          "ok": true,
+          "phrase": "semaine du 2026-10-12 affichée (déjà affichée)"
+        },
+        {
+          "ok": true,
+          "phrase": "un Kasten d'essai s'ouvre le 2026-10-12 (bouton + Schicht)"
+        },
+        {
+          "ok": true,
+          "phrase": "après défilement (scrollY 1184), la barre occupe toujours toute la hauteur (top 0, bottom 800)"
+        },
+        {
+          "ok": true,
+          "phrase": "le premier groupe du menu reste visible dans la fenêtre"
+        },
+        {
+          "ok": true,
+          "phrase": "un point au milieu de la barre touche bien la barre (rien du contenu ne passe dessus)"
+        },
+        {
+          "ok": true,
+          "phrase": "bouton « + Material » cliqué dans le Kasten d'essai"
+        },
+        {
+          "ok": true,
+          "phrase": "nom d'article posé : « CSS-Probe Artikel ohne Bestand »"
+        },
+        {
+          "ok": true,
+          "phrase": "la pastille rouge « nicht im Bestand » est rendue dans la colonne d'action"
+        },
+        {
+          "ok": true,
+          "phrase": "la pastille tient sur 1.6 ligne(s) au plus deux (hauteur 23 px, interligne 14 px) — plus d'empilement lettre par lettre"
+        },
+        {
+          "ok": true,
+          "phrase": "la pastille est large de 136 px (au moins 60)"
+        },
+        {
+          "ok": true,
+          "phrase": "la pastille vit sur sa propre ligne sous la croix (display block)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne d'action mesure 155 px (plancher 46, min-width 46px)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 390 px la barre est un tiroir replié hors écran (position fixed, right -19)"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne d'essai et le Kasten d'essai sont retirés (rien ne reste hors de la fenêtre de la campagne)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 31
+        },
+        "side_regel": {
+          "ahnen": [
+            {
+              "tag": "div",
+              "klasse": "shell",
+              "id": "",
+              "overflow": "visible",
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "display": "grid",
+              "position": "static",
+              "transform": "none",
+              "height": 1545,
+              "alignItems": "normal"
+            },
+            {
+              "tag": "div",
+              "klasse": "app-bg",
+              "id": "",
+              "overflow": "visible",
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "display": "block",
+              "position": "static",
+              "transform": "none",
+              "height": 1545,
+              "alignItems": "normal"
+            },
+            {
+              "tag": "div",
+              "klasse": "",
+              "id": "root",
+              "overflow": "visible",
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "display": "block",
+              "position": "static",
+              "transform": "none",
+              "height": 1545,
+              "alignItems": "normal"
+            },
+            {
+              "tag": "body",
+              "klasse": "",
+              "id": "",
+              "overflow": "clip visible",
+              "overflowX": "clip",
+              "overflowY": "visible",
+              "display": "block",
+              "position": "static",
+              "transform": "none",
+              "height": 1545,
+              "alignItems": "normal"
+            },
+            {
+              "tag": "html",
+              "klasse": "",
+              "id": "",
+              "overflow": "hidden auto",
+              "overflowX": "hidden",
+              "overflowY": "auto",
+              "display": "block",
+              "position": "static",
+              "transform": "none",
+              "height": 1545,
+              "alignItems": "normal"
+            }
+          ],
+          "alignSelf": "auto",
+          "position": "sticky",
+          "top": "0px",
+          "height": "800px",
+          "zIndex": "30",
+          "transform": "none",
+          "rect": {
+            "top": 0,
+            "bottom": 800,
+            "left": 0,
+            "right": 236
+          },
+          "nav": {
+            "overflowY": "auto",
+            "flex": "1 1 0%",
+            "minHeight": "0px"
+          },
+          "ersterGruppenknopfSichtbar": true,
+          "mitteGehoertZurSeite": true,
+          "scrollY": 0,
+          "seitenHoehe": 1545,
+          "fensterHoehe": 800
+        },
+        "kasten_anlegen": {
+          "ok": true,
+          "wie": "bouton + Schicht"
+        },
+        "side_nach_scroll": {
+          "gerollt": {
+            "scrollY": 1035,
+            "mainScrollTop": 0
+          },
+          "unten": {
+            "ahnen": [
+              {
+                "tag": "div",
+                "klasse": "shell",
+                "id": "",
+                "overflow": "visible",
+                "overflowX": "visible",
+                "overflowY": "visible",
+                "display": "grid",
+                "position": "static",
+                "transform": "none",
+                "height": 1984,
+                "alignItems": "normal"
+              },
+              {
+                "tag": "div",
+                "klasse": "app-bg",
+                "id": "",
+                "overflow": "visible",
+                "overflowX": "visible",
+                "overflowY": "visible",
+                "display": "block",
+                "position": "static",
+                "transform": "none",
+                "height": 1984,
+                "alignItems": "normal"
+              },
+              {
+                "tag": "div",
+                "klasse": "",
+                "id": "root",
+                "overflow": "visible",
+                "overflowX": "visible",
+                "overflowY": "visible",
+                "display": "block",
+                "position": "static",
+                "transform": "none",
+                "height": 1984,
+                "alignItems": "normal"
+              },
+              {
+                "tag": "body",
+                "klasse": "",
+                "id": "",
+                "overflow": "clip visible",
+                "overflowX": "clip",
+                "overflowY": "visible",
+                "display": "block",
+                "position": "static",
+                "transform": "none",
+                "height": 1984,
+                "alignItems": "normal"
+              },
+              {
+                "tag": "html",
+                "klasse": "",
+                "id": "",
+                "overflow": "hidden auto",
+                "overflowX": "hidden",
+                "overflowY": "auto",
+                "display": "block",
+                "position": "static",
+                "transform": "none",
+                "height": 1984,
+                "alignItems": "normal"
+              }
+            ],
+            "alignSelf": "auto",
+            "position": "sticky",
+            "top": "0px",
+            "height": "800px",
+            "zIndex": "30",
+            "transform": "none",
+            "rect": {
+              "top": 0,
+              "bottom": 800,
+              "left": 0,
+              "right": 236
+            },
+            "nav": {
+              "overflowY": "auto",
+              "flex": "1 1 0%",
+              "minHeight": "0px"
+            },
+            "ersterGruppenknopfSichtbar": true,
+            "mitteGehoertZurSeite": true,
+            "scrollY": 1184,
+            "seitenHoehe": 1984,
+            "fensterHoehe": 800
+          }
+        },
+        "seite_rollbar": true,
+        "pastille": {
+          "text": "NICHT IM BESTAND",
+          "textContent": "nicht im Bestand",
+          "breite": 136,
+          "hoehe": 23,
+          "zeilen": 1.6,
+          "fontSize": 10,
+          "lineHeight": 14,
+          "display": "block",
+          "overflowWrap": "anywhere",
+          "spalteBreite": 155,
+          "spalteMinWidth": "46px"
+        },
+        "side_mobil": {
+          "ahnen": [
+            {
+              "tag": "div",
+              "klasse": "shell",
+              "id": "",
+              "overflow": "visible",
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "display": "block",
+              "position": "static",
+              "transform": "none",
+              "height": 3849,
+              "alignItems": "normal"
+            },
+            {
+              "tag": "div",
+              "klasse": "app-bg",
+              "id": "",
+              "overflow": "visible",
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "display": "block",
+              "position": "static",
+              "transform": "none",
+              "height": 3849,
+              "alignItems": "normal"
+            },
+            {
+              "tag": "div",
+              "klasse": "",
+              "id": "root",
+              "overflow": "visible",
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "display": "block",
+              "position": "static",
+              "transform": "none",
+              "height": 3849,
+              "alignItems": "normal"
+            },
+            {
+              "tag": "body",
+              "klasse": "",
+              "id": "",
+              "overflow": "clip visible",
+              "overflowX": "clip",
+              "overflowY": "visible",
+              "display": "block",
+              "position": "static",
+              "transform": "none",
+              "height": 3849,
+              "alignItems": "normal"
+            },
+            {
+              "tag": "html",
+              "klasse": "",
+              "id": "",
+              "overflow": "hidden auto",
+              "overflowX": "hidden",
+              "overflowY": "auto",
+              "display": "block",
+              "position": "static",
+              "transform": "none",
+              "height": 3849,
+              "alignItems": "normal"
+            }
+          ],
+          "alignSelf": "auto",
+          "position": "fixed",
+          "top": "0px",
+          "height": "800px",
+          "zIndex": "9000",
+          "transform": "matrix(1, 0, 0, 1, -339.2, 0)",
+          "rect": {
+            "top": 0,
+            "bottom": 800,
+            "left": -339,
+            "right": -19
+          },
+          "nav": {
+            "overflowY": "auto",
+            "flex": "1 1 auto",
+            "minHeight": "0px"
+          },
+          "ersterGruppenknopfSichtbar": true,
+          "mitteGehoertZurSeite": false,
+          "scrollY": 1207,
+          "seitenHoehe": 3849,
+          "fensterHoehe": 800
+        },
+        "aufraeumen": {
+          "zeileWeg": true,
+          "geloescht": true,
+          "ruhe": {
+            "ok": true,
+            "sekunden": 0.5,
+            "inFlight": 0
+          },
+          "kartenDanach": {
+            "spalten": 7,
+            "kopf": "12 MO HEUTE",
+            "karten": [
+              {
+                "i": 0,
+                "titel": "VT10-PSF Prüfschein-Probe",
+                "zustand": "",
+                "uhrzeit": "07:00-15:00",
+                "kunde": "",
+                "anr": "",
+                "team": [
+                  {
+                    "nm": "(offen)",
+                    "fn": "100 SI"
+                  }
+                ]
+              },
+              {
+                "i": 1,
+                "titel": "—",
+                "zustand": "",
+                "uhrzeit": "07:00-15:00",
+                "kunde": "",
+                "anr": "",
+                "team": []
+              },
+              {
+                "i": 2,
+                "titel": "—",
+                "zustand": "",
+                "uhrzeit": "07:00-15:00",
+                "kunde": "",
+                "anr": "",
+                "team": []
+              },
+              {
+                "i": 3,
+                "titel": "—",
+                "zustand": "",
+                "uhrzeit": "07:00-15:00",
+                "kunde": "",
+                "anr": "",
+                "team": []
+              }
+            ]
+          },
+          "toasts": []
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T18:11:24.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

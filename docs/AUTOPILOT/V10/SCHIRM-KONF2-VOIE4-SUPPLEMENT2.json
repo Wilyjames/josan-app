@@ -1,0 +1,114 @@
+{
+  "joue_le": "2026-09-06T00:38:08.290Z",
+  "rapport": "SCHIRM-KONF2-VOIE4-SUPPLEMENT2.json",
+  "aufruf": "--serveur --url http://localhost:4197 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie4 --filtre s71-supplement-konf2",
+  "base": "http://localhost:4197",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s71-supplement-konf2-voie4",
+      "origine": "Supplement KONF2 voie4 — S71 repariert[6], lecture seule de .kf-lt-betraege sous Belege & Konten (contrat d'ecran, pas un extrait de menu)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session arrivee connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "hat « Kraftstoff » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "Leitstand Kraftstoff atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Belege & Konten est bien atteint (.kf-liste presente)"
+        }
+      ],
+      "mesures": {
+        "s71supp_segments_lus": [
+          "⛽ Anfragen8",
+          "🧾 Belege & Konten2",
+          "🛠 Zuordnung",
+          "↩ Rückzahlungen"
+        ],
+        "s71supp_onglet_belege_clic": true,
+        "s71supp_belege_etat": {
+          "segmentActifTexte": "Kraftstoff8",
+          "kfListeExiste": true,
+          "nbCartes": 4,
+          "betragesPaires": [],
+          "revisionBoutons": [],
+          "verrouTextes": [],
+          "corpsPrincipalExtrait": "☰Kraftstoff‹KW 32 · 03.08-09.08.26KW 33 · 10.08-16.08.26KW 34 · 17.08-23.08.26KW 35 · 24.08-30.08.26KW 36 · 31.08-06.09.26KW 37 · 07.09-13.09.26KW 53 · 28.12-03.01.27KW 07 · 15.02-21.02.27›30🔎🌙DeutschFrançaisEnglishTürkçePolskiRomână🔑⛽ Leitstand (Anfragen & Belege)📊 Auswertung (Wochen-Tabelle)🚨 2 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: P-R01-VOLLZEIT, P-R01-VOLLZEIT→ Belege & Konten⛽ Anfragen8🧾 Belege & Konten2🛠 Zuordnung↩ RückzahlungenΣ Bericht⏳ 8 Anfrage(n) warten auf Freigabe — Reiter „Anfragen“.🧾FREIGEGEBEN — BELEG FEHLT (3)P-R01-VOLLZEIT⭐ P-KETTE-S50-KONF2-VOIE2 — confirmation, Testfahrt Kraftstoff🧾 Beleg fehlt seit 0 Tagen01:09Vorschlag: 8,13 €Freigegeben: 8,13 €Gesendet: 8"
+        },
+        "s71supp_aucun_exemple_deux_montants": "aucune carte .kf-lt-betraege peuplee des deux cotes n'est visible en ce moment sur Belege & Konten (lecture seule, rien tente pour en fabriquer un)"
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie4",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.5,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-06T01:33:29.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie4 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T00:32:54.736Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "quand": "2026-10-21T10:22:24.586Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-einsatzleiter",
+      "ok": false,
+      "verdict_porte": {
+        "lebt": false,
+        "zustand": "kein_netz",
+        "geste": "nichts",
+        "sekunden": 21.9,
+        "grund": "« Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien"
+      },
+      "bandeaux": [],
+      "onglets_monde": [],
+      "reponses_auth": [
+        {
+          "chemin": "/auth/v1/token",
+          "methode": "POST",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        },
+        {
+          "chemin": "/auth/v1/user",
+          "methode": "GET",
+          "statut": 200
+        }
+      ],
+      "abandons_garde": [],
+      "capture": null
+    }
+  ]
+}

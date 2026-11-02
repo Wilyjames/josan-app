@@ -1,0 +1,223 @@
+{
+ "schema": "sim5-s3-transversal-ist-v2",
+ "ligne": "S3",
+ "soll_ref": "DROITS-ATTENDUS.md § 5",
+ "maj_le": "2026-10-21T14:31:54.063Z",
+ "niveau_preuve": "BROWSER_STAGING (ce qui est mesuré) / BLOCKED_ENV (le reste, nommé)",
+ "ecarts": [],
+ "blancs": [
+  {
+   "id": "BLANC-X01-GOOD-ACTOR-ACTE",
+   "cause": "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ferme_quand": "S1 a bâti le monde (S002 et les chapitres qui créent les objets des cinq salariés) et l'a écrit dans RUN/WELT-SIM5.json"
+  },
+  {
+   "id": "BLANC-X02-FUITE-TABLES-VIDES",
+   "cause": "3 table(s) de la couche 4 sont VIDES sur ce monde (statistik_kostenmodell, zeitbefunde, kraftstoff_wochen) : un profil autorisé les lit de plein droit et n'y voit rien, donc le zéro rendu aux autres ne prouve aucun refus.",
+   "ferme_quand": "le monde porte un objet de ces domaines, puis `node scripts/s3/table-lecture.mjs <role>` est rejoué et `--juger` repassé"
+  },
+  {
+   "id": "BLANC-X02-FUITE-SANS-TEMOIN",
+   "cause": "14 table(s) de la couche 4 (lohn_stundensaetze, lohn_funktionszusaetze, lohn_abrechnungen, lohn_konfig, lohn_exporte, personalakte_dokumente, medizinisch_zugriffe, bareme, event_log, reset_protokolle, baustellen_loeschungen, sicherungen, ma_bewertung_ereignisse, notation_regeln) n'ont AUCUN témoin autorisé parmi les trois comptes de S3 : aucun de ces profils ne porte la permission qu'exige leur policy, donc « refusé » et « table vide » restent indistinguables. Un zéro sans témoin ne vaut pas un refus.",
+   "ferme_quand": "une ligne qui tient un compte portant la permission joue le même outil — p-rolle-lohn ou p-rolle-qm (S2) pour lohn.select et lohnsatz.select, p-rolle-verwaltung (S1) pour personal.select : `node scripts/s3/table-lecture.mjs p-rolle-lohn --ligne S2`"
+  },
+  {
+   "id": "BLANC-X02-WRONG-ACTOR-ACTE",
+   "cause": "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ferme_quand": "S1 a bâti le monde (S002 et les chapitres qui créent les objets des cinq salariés) et l'a écrit dans RUN/WELT-SIM5.json"
+  },
+  {
+   "id": "BLANC-X03-RETRAIT-DE-DROIT",
+   "cause": "le retrait d'un droit en cours de session exige l'écran Stammdaten → Schreibrechte (master / chefin / teamleiter, roles.js:1754) ; aucun de ces trois comptes n'appartient à S3",
+   "ferme_quand": "une ligne qui tient master, chefin ou teamleiter (S1) retire un droit nommé pendant qu'une session S3 est ouverte, ou la coordination confie ce transversal à cette ligne-là"
+  }
+ ],
+ "crosscuts": [
+  {
+   "id": "X01-GOOD-ACTOR-projektmanager",
+   "title": "GOOD ACTOR",
+   "expected": "Le bon acteur réalise l'acte prévu et son identité est conservée.",
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (/lage), son menu est exactement celui de son profil, et ses 7 écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/projektmanager.json"
+   ]
+  },
+  {
+   "id": "X01-GOOD-ACTOR-statistiker",
+   "title": "GOOD ACTOR",
+   "expected": "Le bon acteur réalise l'acte prévu et son identité est conservée.",
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (/lage), son menu est exactement celui de son profil, et ses 8 écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/statistiker.json"
+   ]
+  },
+  {
+   "id": "X01-GOOD-ACTOR-kraftstoff",
+   "title": "GOOD ACTOR",
+   "expected": "Le bon acteur réalise l'acte prévu et son identité est conservée.",
+   "profil": "kraftstoff",
+   "konto": "p-rolle-kraftstoff",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — « le bon acteur réalise l'acte prévu et son identité est conservée » suppose UN ACTE sur un objet du jeu. Mesuré à ce jour, et seulement cela : le bon acteur ARRIVE bien chez lui (/lage), son menu est exactement celui de son profil, et ses 7 écrans propres s'ouvrent sous son nom. L'ACTE lui-même, et donc la conservation de l'identité dans le Verlauf/la signature, reste à jouer : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/kraftstoff.json"
+   ]
+  },
+  {
+   "id": "X02-WRONG-ACTOR-projektmanager",
+   "title": "WRONG ACTOR",
+   "expected": "Un acteur non autorisé est refusé avant écriture ; aucun effet métier ni fuite.",
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "PASS_PARTIEL",
+   "ist": "PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : 21 adresses interdites à « projektmanager » demandées par l'URL, 21 RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (0 mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « ni fuite » (couche 4, table dédiée) MESURÉE : 36 sondes sur 34 tables, demandées par un appel réseau authentifié en LECTURE SEULE sous « projektmanager », 0 fuite(s) ; dont 5 refus DÉMONTRÉ(S) CONTRE « projektmanager » par comparaison — un profil autorisé y voit des lignes, lui zéro : statistik_eigene_kosten, statistik_entscheidungen, kraftstoff_transaktionen, tankbelege, ma_konten ; et sa propre lecture sert de TÉMOIN pour 4 autre(s) refus (projekte, nachtraege, nachtrag_verlauf, kunden_katalog_preise) — sans elle, ces zéros-là resteraient indistinguables d'une table vide. Les 22 autres zéros restent ambigus (refus ou table vide) et sont nommés en blanc, jamais comptés verts. Preuve : evidence/S3-fuite/projektmanager.json et evidence/S3-fuite/ARBITRAGE.json. Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/projektmanager.json",
+    "evidence/S3-fuite/projektmanager.json",
+    "evidence/S3-fuite/ARBITRAGE.json"
+   ]
+  },
+  {
+   "id": "X02-WRONG-ACTOR-statistiker",
+   "title": "WRONG ACTOR",
+   "expected": "Un acteur non autorisé est refusé avant écriture ; aucun effet métier ni fuite.",
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "PASS_PARTIEL",
+   "ist": "PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : 17 adresses interdites à « statistiker » demandées par l'URL, 17 RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (0 mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « ni fuite » (couche 4, table dédiée) MESURÉE : 36 sondes sur 34 tables, demandées par un appel réseau authentifié en LECTURE SEULE sous « statistiker », 0 fuite(s) ; dont 0 refus DÉMONTRÉ(S) CONTRE « statistiker » par comparaison — un profil autorisé y voit des lignes, lui zéro ; et sa propre lecture sert de TÉMOIN pour 9 autre(s) refus (projekte, nachtraege, nachtrag_verlauf, kunden_katalog_preise, statistik_eigene_kosten, statistik_entscheidungen, kraftstoff_transaktionen, tankbelege, ma_konten) — sans elle, ces zéros-là resteraient indistinguables d'une table vide. Les 14 autres zéros restent ambigus (refus ou table vide) et sont nommés en blanc, jamais comptés verts. Preuve : evidence/S3-fuite/statistiker.json et evidence/S3-fuite/ARBITRAGE.json. Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/statistiker.json",
+    "evidence/S3-fuite/statistiker.json",
+    "evidence/S3-fuite/ARBITRAGE.json"
+   ]
+  },
+  {
+   "id": "X02-WRONG-ACTOR-kraftstoff",
+   "title": "WRONG ACTOR",
+   "expected": "Un acteur non autorisé est refusé avant écriture ; aucun effet métier ni fuite.",
+   "profil": "kraftstoff",
+   "konto": "p-rolle-kraftstoff",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "PASS_PARTIEL",
+   "ist": "PASS PARTIEL, niveau BROWSER_STAGING — moitié « écran » mesurée : 19 adresses interdites à « kraftstoff » demandées par l'URL, 19 RABATTUES par l'app, 0 servie ; et aucune mutation métier observée sur le réseau pendant ces tentatives (0 mutation(s) métier sur tout le run, le ménage de l'app mis à part). Moitié « ni fuite » (couche 4, table dédiée) MESURÉE : 36 sondes sur 34 tables, demandées par un appel réseau authentifié en LECTURE SEULE sous « kraftstoff », 0 fuite(s) ; dont 6 refus DÉMONTRÉ(S) CONTRE « kraftstoff » par comparaison — un profil autorisé y voit des lignes, lui zéro : projekte, nachtraege, nachtrag_verlauf, kunden_katalog_preise, statistik_eigene_kosten, statistik_entscheidungen ; et sa propre lecture sert de TÉMOIN pour 3 autre(s) refus (kraftstoff_transaktionen, tankbelege, ma_konten) — sans elle, ces zéros-là resteraient indistinguables d'une table vide. Les 22 autres zéros restent ambigus (refus ou table vide) et sont nommés en blanc, jamais comptés verts. Preuve : evidence/S3-fuite/kraftstoff.json et evidence/S3-fuite/ARBITRAGE.json. Moitié « acte d'écriture refusé avant écriture sur un objet réel » : BLOCKED_ENV, aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/kraftstoff.json",
+    "evidence/S3-fuite/kraftstoff.json",
+    "evidence/S3-fuite/ARBITRAGE.json"
+   ]
+  },
+  {
+   "id": "X03-LIVE-RIGHT-projektmanager",
+   "title": "LIVE RIGHT REMOVED",
+   "expected": "Droit retiré après ouverture : un nouvel appel est refusé sans recharger pour contourner.",
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « projektmanager » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : les surcharges « schreibrechte » réellement réglées sur ce monde portent 5 domaine(s) — kosten: master/chefin/statistiker/lnb · material: master/chefin/teamleiter/einsatzleiter/material · bestaetigung: master/chefin/einsatzleiter/teamleiter · lohn_abzuege: master/chefin/lohn · kraftstoff: master/chefin/kraftstoff — toutes ADDITIVES (aucun rôle retiré nulle part), et aucune ne touche un domaine de « projektmanager » ; et aucun des trois profils de S3 n'est « indécochable » dans aucun domaine où il figure (unentziehbar() ne nomme que master/chefin/teamleiter), donc le terrain est prêt — il ne manque que la main qui retire. Preuve de l'état de départ : evidence/S3-profils/projektmanager.json, champ stammdaten_surcharges.",
+   "evidence": [
+    "evidence/S3-profils/projektmanager.json"
+   ]
+  },
+  {
+   "id": "X03-LIVE-RIGHT-statistiker",
+   "title": "LIVE RIGHT REMOVED",
+   "expected": "Droit retiré après ouverture : un nouvel appel est refusé sans recharger pour contourner.",
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « statistiker » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : les surcharges « schreibrechte » réellement réglées sur ce monde portent 5 domaine(s) — kosten: master/chefin/statistiker/lnb · material: master/chefin/teamleiter/einsatzleiter/material · bestaetigung: master/chefin/einsatzleiter/teamleiter · lohn_abzuege: master/chefin/lohn · kraftstoff: master/chefin/kraftstoff — toutes ADDITIVES (aucun rôle retiré nulle part), et aucune ne touche un domaine de « statistiker » ; et aucun des trois profils de S3 n'est « indécochable » dans aucun domaine où il figure (unentziehbar() ne nomme que master/chefin/teamleiter), donc le terrain est prêt — il ne manque que la main qui retire. Preuve de l'état de départ : evidence/S3-profils/projektmanager.json, champ stammdaten_surcharges.",
+   "evidence": [
+    "evidence/S3-profils/statistiker.json"
+   ]
+  },
+  {
+   "id": "X03-LIVE-RIGHT-kraftstoff",
+   "title": "LIVE RIGHT REMOVED",
+   "expected": "Droit retiré après ouverture : un nouvel appel est refusé sans recharger pour contourner.",
+   "profil": "kraftstoff",
+   "konto": "p-rolle-kraftstoff",
+   "application": "chaque porte ou parcours concerné ; sans objet seulement avec justification enregistrée, jamais pour masquer un contrôle applicable",
+   "employee_population": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+   ],
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV — retirer un droit PENDANT qu'une session de « kraftstoff » est ouverte exige l'écran Stammdaten → Schreibrechte, que seuls master / chefin / teamleiter ouvrent (DARF_RECHTE_AENDERN, src/lib/roles.js:1754) : ces trois comptes appartiennent à la ligne S1 et S3 ne les ouvre jamais. Mesuré en revanche, et c'est le socle de X03 : les surcharges « schreibrechte » réellement réglées sur ce monde portent 5 domaine(s) — kosten: master/chefin/statistiker/lnb · material: master/chefin/teamleiter/einsatzleiter/material · bestaetigung: master/chefin/einsatzleiter/teamleiter · lohn_abzuege: master/chefin/lohn · kraftstoff: master/chefin/kraftstoff — toutes ADDITIVES (aucun rôle retiré nulle part), et aucune ne touche un domaine de « kraftstoff » ; et aucun des trois profils de S3 n'est « indécochable » dans aucun domaine où il figure (unentziehbar() ne nomme que master/chefin/teamleiter), donc le terrain est prêt — il ne manque que la main qui retire. Preuve de l'état de départ : evidence/S3-profils/projektmanager.json, champ stammdaten_surcharges.",
+   "evidence": [
+    "evidence/S3-profils/kraftstoff.json"
+   ]
+  }
+ ]
+}

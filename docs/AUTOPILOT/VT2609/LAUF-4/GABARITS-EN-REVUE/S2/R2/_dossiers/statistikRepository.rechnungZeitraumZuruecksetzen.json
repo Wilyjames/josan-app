@@ -1,0 +1,141 @@
+{
+ "tor": "statistikRepository.rechnungZeitraumZuruecksetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:895)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "nr": 6,
+  "vorher": 6,
+  "grund": 6,
+  "akteur": 6,
+  "drole": 6
+ },
+ "schirmHints": [
+  "statistiker: rentab",
+  "master: verlauf",
+  "statistiker: glocke",
+  "projektmanager: rentab"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|statistiker|passage|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
+  "akteur": {
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker"
+  },
+  "eingabe": {
+   "nr": "RE-VT2609-9003",
+   "vorher": {
+    "von": "2026-11-01",
+    "bis": "2026-11-30",
+    "akzeptiert": true
+   },
+   "grund": "LAUF 4, essai : retour au Vorschlag automatique, période saisie à la main erronée",
+   "akteur": "Jonas Reuter",
+   "drole": "statistiker"
+  },
+  "erwartet": {
+   "ergebnis": "ok"
+  },
+  "text": "Jonas Reuter : Retour au Vorschlag automatique du Leistungszeitraum d'une facture (statistikRepository.rechnungZeitraumZuruecksetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|statistiker|ohne-grund|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "nr",
+    "vorher",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|passage|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "nr",
+    "vorher",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-29|projektmanager|falscher-akteur|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "nr",
+    "vorher",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|ohne-s3|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "nr",
+    "vorher",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "nr",
+    "vorher",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-03|statistiker|monat-zu|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "nr",
+    "vorher",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|statistiker|funktion|statistiker-leistungszeitraum-reset#v3",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-leistungszeitraum-reset"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "monat": "2026-11",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "text": "VT2609 · Rentabilität › Rechnungen — Leistungszeitraum zurücksetzen"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "statistiker",
+   "funktion": "Rentabilität › Rechnungen — Leistungszeitraum zurücksetzen",
+   "input": "Bouton « ↩ zurücksetzen » sur la ligne de la facture. Question frage() , gefahr:true — dit explicitement que la période saisie à la main disparaît de…",
+   "anker": "statistiker-leistungszeitraum-reset",
+   "szenario": "BE|statistiker|statistiker-leistungszeitraum-reset"
+  }
+ ]
+}

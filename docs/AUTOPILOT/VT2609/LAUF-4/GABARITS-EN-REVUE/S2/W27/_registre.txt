@@ -1,0 +1,53 @@
+{
+  "dokumentationRepository.erstellen": {
+    "etat": "deja-au-catalogue",
+    "note": "scripts/v10/lauf4/ecran/rezepte/rz-dok-lohn-senden.json déclare déjà cette porte dans ses toren (vérifié par grep -l avant toute investigation)."
+  },
+  "dokumentationRepository.senden": {
+    "etat": "ecrit"
+  },
+  "dokumentationRepository.postfachArchiv": {
+    "etat": "ecrit"
+  },
+  "dokumentationRepository.regelnSpeichern": {
+    "etat": "ecrit"
+  },
+  "dokumentationRepository.archivMitBelegen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "REPRIS après renvoi de CET (relecture W27, paquet 12, règle 5 quater) : les 5 variantes du dossier archivent la SEMAINE (dok.titel = « … Woche KW49 2026 », dok.dateiname = « …_Woche_2026-W49.pdf ») mais AUCUN champ de l'eingabe ({dok, anlagen, akteur, drole}) ne nomme l'art « woche » — seulement le texte narratif du titre, jamais une clef exploitable. La date (anlagen.0.datum=\"2026-12-06\") donnerait bien le bon jour pour periodeSpanne, mais sans pouvoir régler le sélecteur Zeitraum sur « woche » (aucune clef source), l'écran resterait sur son défaut « tag » (DokumentationBereich.jsx:66) et l'archive produite serait celle d'un jour, pas de la semaine demandée. Cause (ii) comme demandé par CET plutôt qu'une constante « woche » posée en dur dans le gabarit."
+  },
+  "dokumentationRepository.monatArchivieren": {
+    "etat": "non",
+    "cause": "v",
+    "dessein": "Le seul chemin d'écran vers cette porte est le clic « Monat schließen » (rz-abschluss-schliessen.json, déjà au catalogue), qui CLÔTURE un mois — une écriture qu'aucun geste de monatArchivieren ne demande (son eingabe ne porte même pas le motif de clôture), et sur LE MOIS DE L'ÉCRAN, jamais sur eingabe.monat. Jouer ce clic pour cette porte écrirait donc autre chose que ce que le geste demande, en détruisant un état partagé (un mois clos ne se rouvre pas sans motif). ÉCARTÉ sur instruction de CET (règle 5 ter, 13.10) : non jouable par dessein, rien à reprendre, aucun gabarit."
+  },
+  "dokumentationRepository.archivieren": {
+    "etat": "non",
+    "cause": "iii",
+    "note": "src/modules/dokumentation/repository.js:1031 (archivieren) est appelée en cascade par TROIS chemins UI incompatibles, confirmé par les eingabeKeys de son propre dossier (9 variantes) : (1) erstellen() (:1136-1146, bouton Erstellen/Herunterladen/Senden, eingabeKeys avec dok/fokus/variante/stand/basis) ; (2) senden() (:1220, bouton Senden, MÊME forme) ; (3) monatArchivieren() (:1111, cascade de Monat schließen, eingabeKeys={monat,akteur,drole} SEULEMENT, sans dok/spanne/stand). Trois variantes du dossier le prouvent directement : leur id nomme une AUTRE porte (dokumentationRepository.erstellen#kontrolle, .monatArchivieren#kontrolle, .senden#kontrolle) alors que leur tor réel est archivieren — RÜCKWEG mesuré, pas supposé. Un gabarit fixé sur un seul de ces trois clics viserait le mauvais chemin pour les deux autres."
+  },
+  "lohnRepository.konditionenZuruecknehmen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "eingabe.id = « m03|grundlohn||2026-12-01 » = konditionSchluessel(k) + « | » + gueltigAb (src/modules/lohn/konditionen.js:125-134,183). Le bouton « Zurücknehmen » est bien adressable SANS deviner : data-testid={\"kge-zurueck-\"+v.id} (KonditionenGueltigAb.jsx:308), exact match par ${eingabe.id}. Mais il est caché dans l'historique d'une « Serie » repliée par défaut (auf===false, :286-296) qu'il faut d'abord ouvrir via data-testid={\"kge-serie-\"+serie.schluessel} (:290) — et schluessel est le PRÉFIXE de l'id MOINS son dernier segment « |2026-12-01 », une sous-chaîne que le DSL ne sait pas extraire (aucune primitive de split/slice, seulement des lectures de chemin entières ou une interpolation littérale). Aucun autre champ de l'eingabe (grund, akteur, drole) ne porte séparément le Mitarbeiter ni l'art pour nommer la Serie autrement."
+  },
+  "lohnRepository.freigeben": {
+    "etat": "non",
+    "cause": "i",
+    "note": "src/modules/lohn/components/LohnBereich.jsx:340 (mk, l'état du mois affiché), :680 (monat: mk — c'est LE MOIS À L'ÉCRAN qui part dans la porte, pas une valeur saisie), :936-942 (.mp, SEULES deux flèches ‹/› pas-à-pas, aucun saut direct ni JosanWahl de mois sur cet écran — contrairement à NachweisTab, cf. lohnRepository.nachweisErzeugt ci-dessus, ÉCRIT). Atteindre eingabe.monat=\"2026-11\" depuis le mois ouvert par défaut exige de compter un nombre de clics ‹/› dérivé d'une différence de dates — arithmétique que le DSL ne sait pas faire (aucune primitive de calcul de date, seulement des lectures/substitutions littérales)."
+  },
+  "lohnRepository.nachweisErzeugt": {
+    "etat": "ecrit"
+  },
+  "rueckRepository.verwerfen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "eingabe = {id:\"wr-vt2609-k4-verwerfen-1\", entschiedenVon, grund, basis} — PAS une valeur de remplacement entre < > ou { } (règle 4), mais un id réel SANS aucune ancre : src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:690 (<div key={r.id} className=\"ub-rk\">, key React, jamais un attribut DOM) et :702 (bouton ✕ Verwerfen, sans data-testid ni data-anker portant r.id). Le nom du Mitarbeiter (r.name) EST affiché à l'écran (:692) mais n'existe dans l'eingabe d'AUCUN champ de cette porte (seulement id/entschiedenVon/grund/basis) : rien à substituer pour viser la bonne ligne par texte non plus."
+  },
+  "rueckRepository.erfassen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "Chemin trouvé et praticable pour viser la bonne ligne : .ub-row:has-text(\"${eingabe.rueck.name}\") (UnbestaetigtBoard.jsx:471-473, rueck.name EST lisible, contrairement à verwerfen) puis bouton 💬 Rückmeldung erfassen (:552-555) puis, dans le panneau .ub-erf qui s'ouvre (:567-631, même rangée), le bouton « Ganze Woche bestätigt » (umfang=woche, antwort=bestaetigt — seule forme mesurée dans les 3 variantes ok du dossier). BLOCAGE réel : erfasse() lit le motif depuis l'ÉTAT RÉACT `grund` (:297, grund:grund.trim()||null), pas depuis un paramètre du clic. Deux des trois variantes ok portent eingabe.rueck.grund=null (le panneau doit rester VIDE, :554 setGrund(\"\") au clic d'ouverture) et une porte un texte réel qui DOIT être saisi (:582-587, textarea) — remplir systématiquement avec ${eingabe.rueck.grund} écrirait le texte littéral « null » (String(null), seite.mjs:530 el.fill(String(wert))) pour les deux premières, et l'omettre systématiquement laisserait la troisième écrire grund=null au lieu du motif demandé. Le DSL n'a pas de pas conditionnel pour choisir entre remplir et ne pas remplir selon que la valeur est présente ou absente."
+  }
+}

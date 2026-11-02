@@ -1,0 +1,33 @@
+{
+  "nr": "S01",
+  "verdikt": "VERT",
+  "sonde": "scripts/v10/schirm/proben/s01-s02-s03-konf2-voie1.schirm.mjs",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S01.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 (confirmer les seules lignes repariert[], aucun replay du scenario) + ordre 06.09 01h50 (rejouer sur dist/ post-commit d1e284dd, build CN_pofE6)",
+  "sol": "Kasten P-KETTE-KONF2-S01 (Wochenplan, semaine 31.08-06.09.26), ligne Montag, temoin P-R01-VOLLZEIT (p-rolle-mitarbeiter). Kasten deja pose par une relance anterieure de cette meme sonde ce soir ; aucune ecriture de sol nouvelle necessaire, rejoue tel quel.",
+  "akte": [
+    {
+      "akt": "Sur la ligne Montag du Kasten P-KETTE-KONF2-S01, le champ « Name … » porte deja P-R01-VOLLZEIT (saisie complete anterieure, fonction retenue a l'origine « 275 MO LF »). On y tape le PREFIXE STRICT « P-R01-VO » (clic + Ctrl+A + frappe clavier reelle) puis Tab, et on relit le champ avant/apres blur, puis apres un F5 complet de la page.",
+      "bildschirm": "PLANUNG > Wochenplan > detail du Kasten P-KETTE-KONF2-S01, table Montag, input StabilesFeld placeholder « Name … » (list=k2-manames)",
+      "knopf": "input Name (clic + Ctrl+A + frappe), touche Tab",
+      "gelesen": "pendant la frappe : « P-R01-VO » (activeElement.value, le texte tape est garde — n423 intact) ; immediatement apres Tab (blur) : « P-R01-VOLLZEIT » — le champ REVIENT a la vraie valeur enregistree, jamais au texte tape refuse. Confirme sur 3 lauf consecutifs (2026-09-06, 00:04 / 00:11 / 00:17 UTC), valeur identique a chaque fois. Le cas normal (saisie complete acceptee) a ete verifie separement au 1er lauf : « P-R01-VOLLZEIT » tape puis Tab -> champ affiche « P-R01-VOLLZEIT », et un F5 complet de la page (reconnexion, re-navigation, reouverture du Kasten) le confirme identique — le defaut d'origine (retour a vide apres rechargement) n'est plus reproduit.",
+      "verdikt": "vrai — StabilesFeld.jsx consulte bien lib/feldEcho.uebernehmen une seconde fois au blur ; une ecriture refusee fait revenir le champ a l'etat reellement enregistre, jamais au texte tape ni a vide"
+    },
+    {
+      "akt": "Meme geste que ci-dessus (prefixe « P-R01-VO » refuse + Tab) : lecture du/des toast(s) d'ecran affiches juste apres le blur.",
+      "bildschirm": "PLANUNG > Wochenplan > detail du Kasten P-KETTE-KONF2-S01, toast d'ecran (.toast)",
+      "knopf": "n/a (lecture passive apres le geste ci-dessus)",
+      "gelesen": "toast final lu : « ⛔ P-R01-VO kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » — exactement le motif que la ligne repariert promet. (Un toast intermediaire, du a un caractere transitoire « P » pendant la sequence Ctrl+A+frappe qui a matche une fiche Stammdaten resterale nommee « P » avec documents manquants, a ete lu et ecarte comme bruit de frappe — non pertinent pour cette ligne : c'est le toast FINAL, sur le texte reellement abandonne « P-R01-VO », qui compte.)",
+      "verdikt": "vrai — nameEntgangen (App.jsx) affiche desormais « Kein Mitarbeiter mit diesem Namen » pour un nom incomplet abandonne, plus de champ qui se vide sans un mot"
+    },
+    {
+      "akt": "Navigation PROTOKOLL > Verlauf (wer hat was getan), recherche texte « Kasten » (le nom du Baustelle n'etant pas garanti dans le texte de la ligne kasten_angelegt elle-meme).",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan), champ de recherche input.vlf-such, liste .vlf-e",
+      "knopf": "n/a (recherche texte, lecture de liste)",
+      "gelesen": "plusieurs lignes trouvees, forme identique a chaque lauf : « 06.09.2026, HH:MM • plan Kasten angelegt 👤 wilfried_r@yahoo.fr · Einsatzleitung — → Kasten <n> ... 31.08-06.09.26 » (Kasten 40/41/42 selon le lauf — chaque relance de la sonde qui recree ou revisite le Kasten ajoute sa propre ligne, ce qui est justement le fait attendu : chaque naissance de Kasten laisse SA trace). Domaine « plan », action « Kasten angelegt » (payload allemand, cf. i18n_manquant du fix), akteur nomme, avant vide implicite / apres « Kasten <n> » — conforme au libelle repariert (domaene:\"plan\", aktion:\"kasten_angelegt\").",
+      "verdikt": "vrai — la creation d'un Kasten ecrit desormais une ligne de Verlauf (kastenAngelegt(), App.jsx), la ou avant addB n'ecrivait aucune trace"
+    }
+  ],
+  "rot": [],
+  "notes": "Les trois lignes repariert[] de S01.fix.json sont confirmees vraies a l'ecran, de facon repetee et stable sur 3 lauf consecutifs de la sonde (00:04, 00:11, 00:17 UTC le 06.09.2026), sur dist/ build CN_pofE6 (commit d1e284dd). Le Kasten P-KETTE-KONF2-S01 preexistait au premier de ces lauf (pose par une relance anterieure de cette meme sonde, memes acteurs P-KETTE) : aucune donnee des 66 Mitarbeiter reels n'a ete touchee, aucun Werksreset ni restauration globale. La ligne repariert #3 (Verlauf kasten_angelegt) n'avait PAS ete lue au tout premier lauf de ce soir (le code sautait la verification quand le Kasten preexistait deja) — la sonde a ete completee pour la lire INCONDITIONNELLEMENT (la ligne Verlauf est permanente, sa lecture ne depend pas de qui a cree le Kasten ni quand) ; relancee, elle confirme. Aucun changement de code hors la sonde elle-meme (scripts/v10/schirm/proben/s01-s02-s03-konf2-voie1.schirm.mjs)."
+}

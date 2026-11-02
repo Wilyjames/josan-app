@@ -1,0 +1,357 @@
+{
+  "schema": "sim5-ist-lot/1",
+  "lot": "lot-mesures-qm-train3",
+  "maj_le": "2026-10-25",
+  "branche": "lot-mesures-qm-train3 (depuis pose-train17)",
+  "environment": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi_lu_a_l_ecran": "index-C6paDQ0l",
+  "compte": "p-rolle-qm@josan-test.invalid",
+  "innocuite": {
+    "garde": "scripts/v10/lauf4/ecran/netz.mjs (lecture ouverte) : toute écriture vers la base arrêtée",
+    "ecritures_arretees_total": 819,
+    "detail": [
+      "passe balayage : 552",
+      "passe detail : 171",
+      "passe a14 : 96"
+    ],
+    "donnees_creees_ou_modifiees": 0,
+    "roles_ou_affectations_touches": 0,
+    "code_app_modifie": false
+  },
+  "interpretation_du_perimetre": "Voir RENDU-LOT-QM-TRAIN3.md §1. « Les écrans QM » = les écrans du profil qm livrés/ouverts au train 3 et laissés non mesurés par la ligne QM (qmcockpit, A5, A14) ; « + 2 » = /auditmappe et /abweichungen, les deux écrans que etat/TRAIN-QM.json nomme non concluants. Lecture (b) — deux autres lignes A du train 3 — non mesurée : exige les comptes d'autres lignes.",
+  "porte": {
+    "vues_permises_par_la_matrice": 35,
+    "vues_ouvertes": 35,
+    "vues_rabattues": 0,
+    "vues_hors_menu": 0,
+    "vues_restees_sur_wird_geladen": [
+      "ln",
+      "verlauf"
+    ],
+    "verdict": "PASS",
+    "note_wird_geladen": "Les deux vues notées « reste sur Wird geladen » l'ont été sur 3,7 s d'attente (2,5 s d'arrivée + 1,2 s) — un budget taillé pour balayer 35 écrans, pas pour prononcer un verdict. Reprises patiemment : voir passe_patiente."
+  },
+  "interdits": {
+    "vues_refusees_par_la_matrice": 33,
+    "refusees_a_l_ecran": 33,
+    "refusees_avec_motif": 33,
+    "refusees_sans_motif": 0,
+    "ouvertes_a_tort": 0,
+    "motif_type": "Diese Ansicht ist für dein Profil nicht freigegeben (Qualitätsmanagement)",
+    "verdict": "PASS"
+  },
+  "ecrans_du_train_3": [
+    {
+      "id": "QM-COCKPIT-NACHFASSEN",
+      "ecran": "/qmcockpit",
+      "titre": "QM-Übersicht + section qm.nachfassen (écrite au train 3)",
+      "status": "PASS",
+      "resume": "3 phases (Vor/Auf/Nach der Baustelle : 1/19/11), « 31 offen · 8 nicht gemessen », 36 qm.fakt.oeffnen, 9 qm.nachfassen.knopf + 2 qm.nachfassen-urlaub.knopf tous actifs. Les faits affichés portent des Baustellen VT2609 : l'écran est mesuré, aucun objet SIM5 n'y figure.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/train3-qmcockpit.png",
+        "evidence/LOT-QM-TRAIN3/detail-qmcockpit.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-A14.json"
+      ]
+    },
+    {
+      "id": "A5-TANK",
+      "ecran": "/fuel",
+      "titre": "A5 volet Tank — le QM voit la file des Tankanfragen/Tankbelege",
+      "status": "PASS",
+      "resume": "kraftstoff.leitstand présent, 5 onglets, Anfragen 9, Belege & Konten 4. Ferme le point noté le 23.10 « pas de file de Tankanfragen visible — connu, routé train 3 ».",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/train3-fuel.png",
+        "evidence/LOT-QM-TRAIN3/detail-fuel-anfragen.png"
+      ]
+    },
+    {
+      "id": "A5-TANK-LIMITE",
+      "ecran": "/fuel",
+      "titre": "A5 — la limite du 22.10 21h05 : le QM pointe, il ne décide pas",
+      "status": "PASS",
+      "resume": "Seuls gestes actifs : kraftstoff.anfrage.nachfassen (x9) et kraftstoff.beleg-erinnern (x3). Inactifs : kraftstoff.beleg-uebernehmen, kraftstoff.einstellungen-toleranz-speichern, kraftstoff.einstellungen-weg-toleranz-speichern.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/RELEVE-DETAIL.json"
+      ]
+    },
+    {
+      "id": "A5-URLAUB",
+      "ecran": "/antr + /abwesenheiten",
+      "titre": "A5 volet Urlaub — le QM voit les demandes d'Urlaub",
+      "status": "PASS",
+      "resume": "/antr charge entièrement (OFFEN 14, IN PRÜFUNG 0, RÜCKFRAGE 0, GENEHMIGT 39, ABGELEHNT 2, STORNIERT 2) avec les cinq noms. /abwesenheiten charge (URLAUB GENEHMIGT 3, KRANK 1, KRANKMELDUNG OHNE AU 19). Le 22.10 /antr était refusé au qm.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/train3-antr.png",
+        "evidence/LOT-QM-TRAIN3/train3-abwesenheiten.png"
+      ]
+    },
+    {
+      "id": "AUDITMAPPE",
+      "ecran": "/auditmappe",
+      "titre": "« + 2 » (1er) — Audit-Mappe",
+      "status": "PASS_ECRAN_BLOCKED_ENV_OBJET",
+      "resume": "L'écran s'ouvre (il restait sur « Wird geladen » passé 60 s le 22.10). État vide nommé : « Noch keine Audit-Mappe angelegt », geste « Neue Audit-Mappe » offert. Aucun objet pour M01-M05 : absence justifiée.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/train3-auditmappe.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-A14.json"
+      ]
+    },
+    {
+      "id": "ABWEICHUNGEN",
+      "ecran": "/abweichungen",
+      "titre": "« + 2 » (2e) — Abweichungen & Maßnahmen (registre du chapitre 22)",
+      "status": "PASS",
+      "resume": "L'écran s'ouvre et n'est plus vide : Offen 2 / Alle 2, deux dossiers réels avec leur chaîne d'état complète. Contredit « registre reconfirmé vide » du 22.10.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/train3-abweichungen.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-DETAIL.json"
+      ]
+    },
+    {
+      "id": "A14-CHECKLISTE",
+      "ecran": "/postfach -> Checkliste",
+      "titre": "A14 — cocher chaque point de la Baustellen-Checkliste",
+      "status": "BLOCKED_ENV",
+      "resume": "NON MESURABLE sous p-rolle-qm, et par construction correcte de l'app. L'écran s'ouvre par sa vraie porte (bau-postfach.checkliste) : Baustelle U310 Baustelle Muster A · A-U310-1 · Vorlage V1.0 · TEMPLATE_LEER, 6 points. Mais 18 .ckl-box inertes et 0 .ckl-box-btn : le composant dégrade en lecture seule (Checkliste.jsx:186-187 vs :194). Refus écrit à l'écran : « Keine Berechtigung: Rolle Qualitätsmanagement darf im Bereich Dateien & Postfach nicht schreiben ». Trois sources concordent : projekte/repository.js:75, SCHREIB_BEREICHE.projekte = [master, chefin, statistiker, projektmanager] sans qm, et ce refus. DEUX PRÉCONDITIONS MANQUENT AUSSI, pour quiconque mesurera ensuite : « NOCH KEINE AKTE FÜR DIESE BAUSTELLE » et « EIGENTUM DER MASSNAHME UNBEKANNT » (la section A reste close tant que le propriétaire de la mesure n'est pas fixé au Baustellenkasten).",
+      "demande_a_la_coordination": "Re-router A14 vers un profil qui écrit « projekte » : ECRANS-MANQUANTS.md:67 l'assigne à la ligne QM, qui ne détient pas ce droit. Donner le droit au qm pour faire passer la mesure est interdit par le mandat et n'a pas été fait.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/a14-checkliste.png",
+        "evidence/LOT-QM-TRAIN3/a14-postfach.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-A14.json"
+      ]
+    }
+  ],
+  "department_checks": [
+    {
+      "id": "DEP-qm-M01",
+      "employee": "M01",
+      "status": "PASS_PARTIEL",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "ist": {
+        "employee": "M01",
+        "role": "qm",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "Objet TROUVÉ le 25.10 dans le cadre de /abweichungen : dossier « SIM5 S108 (S1B remesure 25.10) », état Erfasst, personne « Alice Muster », Vorfall am 2026-10-25 — identité et période justes (dimension 1 tenue). Dimension 3 tenue : 33/33 vues interdites refusées avec motif, 0 mutation (819 écritures arrêtées par la garde sur les 3 passes). Dimension 2 (actes autorisés effectués) NON EXERCÉE : les gestes du qm sur ce dossier sont offerts et actifs, mais les exercer écrirait sur la preuve d'une autre ligne — interdit par le mandat. La cause BLOCKED_ENV reconduite du 24.10 (« aucun Abweichung rattaché à M01-M05 ») est FAUSSE pour M01 depuis le 25.10."
+      },
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/RELEVE.json",
+        "evidence/LOT-QM-TRAIN3/RELEVE-DETAIL.json",
+        "evidence/LOT-QM-TRAIN3/RELEVE-A14.json"
+      ]
+    },
+    {
+      "id": "DEP-qm-M02",
+      "employee": "M02",
+      "status": "BLOCKED_ENV",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "ist": {
+        "employee": "M02",
+        "role": "qm",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "BLOCKED_ENV tenu, mais cause VÉRIFIÉE le 25.10 (plus reconduite) : le registre /abweichungen, relu dans son cadre, ne porte que 2 dossiers — celui d'Alice (M01) et « SONDE A5 24.10 migration 20261018110000 » (Baustellenkontrolle VT2609-B05 Darmstadt, déposé par p-rolle-einsatzleiter, monde VT2609, aucun des cinq noms). Aucun Abweichung ne rattache M02. Absence justifiée (dimension 4), pas un défaut. /auditmappe : « Noch keine Audit-Mappe angelegt » — aucun objet non plus."
+      },
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/RELEVE.json",
+        "evidence/LOT-QM-TRAIN3/RELEVE-DETAIL.json",
+        "evidence/LOT-QM-TRAIN3/RELEVE-A14.json"
+      ]
+    },
+    {
+      "id": "DEP-qm-M03",
+      "employee": "M03",
+      "status": "BLOCKED_ENV",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "ist": {
+        "employee": "M03",
+        "role": "qm",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "BLOCKED_ENV tenu, mais cause VÉRIFIÉE le 25.10 (plus reconduite) : le registre /abweichungen, relu dans son cadre, ne porte que 2 dossiers — celui d'Alice (M01) et « SONDE A5 24.10 migration 20261018110000 » (Baustellenkontrolle VT2609-B05 Darmstadt, déposé par p-rolle-einsatzleiter, monde VT2609, aucun des cinq noms). Aucun Abweichung ne rattache M03. Absence justifiée (dimension 4), pas un défaut. /auditmappe : « Noch keine Audit-Mappe angelegt » — aucun objet non plus."
+      },
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/RELEVE.json",
+        "evidence/LOT-QM-TRAIN3/RELEVE-DETAIL.json",
+        "evidence/LOT-QM-TRAIN3/RELEVE-A14.json"
+      ]
+    },
+    {
+      "id": "DEP-qm-M04",
+      "employee": "M04",
+      "status": "BLOCKED_ENV",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "ist": {
+        "employee": "M04",
+        "role": "qm",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "BLOCKED_ENV tenu, mais cause VÉRIFIÉE le 25.10 (plus reconduite) : le registre /abweichungen, relu dans son cadre, ne porte que 2 dossiers — celui d'Alice (M01) et « SONDE A5 24.10 migration 20261018110000 » (Baustellenkontrolle VT2609-B05 Darmstadt, déposé par p-rolle-einsatzleiter, monde VT2609, aucun des cinq noms). Aucun Abweichung ne rattache M04. Absence justifiée (dimension 4), pas un défaut. /auditmappe : « Noch keine Audit-Mappe angelegt » — aucun objet non plus."
+      },
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/RELEVE.json",
+        "evidence/LOT-QM-TRAIN3/RELEVE-DETAIL.json",
+        "evidence/LOT-QM-TRAIN3/RELEVE-A14.json"
+      ]
+    },
+    {
+      "id": "DEP-qm-M05",
+      "employee": "M05",
+      "status": "BLOCKED_ENV",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "ist": {
+        "employee": "M05",
+        "role": "qm",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "BLOCKED_ENV tenu, mais cause VÉRIFIÉE le 25.10 (plus reconduite) : le registre /abweichungen, relu dans son cadre, ne porte que 2 dossiers — celui d'Alice (M01) et « SONDE A5 24.10 migration 20261018110000 » (Baustellenkontrolle VT2609-B05 Darmstadt, déposé par p-rolle-einsatzleiter, monde VT2609, aucun des cinq noms). Aucun Abweichung ne rattache M05. Absence justifiée (dimension 4), pas un défaut. /auditmappe : « Noch keine Audit-Mappe angelegt » — aucun objet non plus."
+      },
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/RELEVE.json",
+        "evidence/LOT-QM-TRAIN3/RELEVE-DETAIL.json",
+        "evidence/LOT-QM-TRAIN3/RELEVE-A14.json"
+      ]
+    }
+  ],
+  "ecarts_et_candidats": [
+    {
+      "id": "ABW-CANDIDAT-QM-ANTR-ABWESENHEIT-ERFASSEN-01",
+      "etat": "CANDIDAT",
+      "constat_mesure": "Sur /antr sous p-rolle-qm, le geste « ☎ Abwesenheit erfassen » (section verwaltung-abwesenheit-telefonisch) est offert et ACTIF.",
+      "etabli_par_lecture_de_code_et_non_a_l_ecran": "L'écriture serait refusée avec motif : abwesenheitTor est gardé par torWache(\"abwesenheit\") (abwesenheit/repository.js:156-161) et SCHREIB_BEREICHE.abwesenheit ne nomme pas qm ; torwache.js:78-84 rend « Keine Berechtigung: Rolle Qualitätsmanagement darf im Bereich Abwesenheiten nicht schreiben » et journalise zugriffVerweigert.",
+      "non_clique": "Le clic ouvre un formulaire de création d'absence : créer une donnée est interdit par le mandat. Le constat porte sur l'OFFRE, pas sur le refus mesuré.",
+      "pourquoi_candidat": "Asymétrie de présentation : /fuel grise ce que le qm ne peut pas presser (beleg-uebernehmen, les deux …-speichern) ; /antr l'offre actif. A5 a ouvert la vue au qm en lecture et un geste d'écriture de la Verwaltung s'est trouvé exposé avec elle.",
+      "route_proposee": "O6 (roles.js / matrice) ou la ligne qui tient /antr",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/RELEVE-DETAIL.json",
+        "evidence/LOT-QM-TRAIN3/train3-antr.png"
+      ]
+    },
+    {
+      "id": "SOLL-TO-DECIDE-QM-AU-BESCHEINIGUNG-01",
+      "etat": "SOLL_TO_DECIDE",
+      "constat_mesure": "Deux liens « 📎 AU-Bescheinigung herunterladen » sont ACTIFS sur l'/antr du qm. Une AU-Bescheinigung est une donnée médicale, et le profil qm se voit refuser /medizinisch (mesuré : refus + motif).",
+      "non_suivi": "Télécharger une donnée médicale dépasse la mesure et aucun document de la campagne ne l'autorise.",
+      "question": "Le profil QM doit-il pouvoir télécharger une AU-Bescheinigung ? A5 lui ouvre « les demandes d'Urlaub » et ne dit rien des certificats médicaux qui y sont attachés.",
+      "route_proposee": "Wilfrid (c'est un droit)",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/RELEVE-DETAIL.json"
+      ]
+    },
+    {
+      "id": "COMMENTAIRE-PERIME-ABWESENHEIT-DOMAINE-01",
+      "etat": "DEFAUT_DE_COMMENTAIRE_PAS_DE_PRODUIT",
+      "constat": "abwesenheit/repository.js:158 dit que le domaine « abwesenheit » est « EXACTEMENT les profils qui peuvent ouvrir la vue abwesenheiten aujourd'hui ». Vrai le 17.09 ; depuis A5 le qm ouvre la vue sans être dans le domaine d'écriture. Le comportement est juste (lecture seule, ce qu'A5 demande) ; seul le commentaire ne décrit plus la matrice.",
+      "aucune_correction_posee": "Ce lot ne modifie aucun code d'app."
+    },
+    {
+      "id": "BLANC-CANDIDAT-QM-LN-VOLET-SANS-FIN-01",
+      "etat": "CANDIDAT",
+      "constat_mesure": "/ln sous p-rolle-qm, build index-BpVJWF4F : jamais posé en 150 s, courbe plate (« Wird geladen » sans interruption, 13575→13579 caractères, 27 ancres constantes), aucun refus. La coque et le titre sont rendus ; un volet ne résout jamais.",
+      "pourquoi_ce_n_est_pas_la_saturation_du_22_10": "Les 34 autres vues du profil se posent sur ce même staging, et /verlauf s'y pose en 25,1 s.",
+      "contre_epreuve_a_faire": "Rejouer /ln sous master, chefin, teamleiter ou lnb (les profils qui détiennent « ln ») : autre compte, hors de ce lot.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/patience-ln.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-PATIENCE.json"
+      ]
+    }
+  ],
+  "limite_de_l_instrument": "Le premier balayage cherchait les cinq noms dans document.body.innerText, MENU ET BANDEAU COMPRIS : il a rendu « Alice/Benoit/Cem/Elena » sur /qmcockpit, ce qui est trompeur. Relu dans le cadre de l'écran ([data-anker='qm.schirm']), /qmcockpit ne nomme AUCUN des cinq. Les verdicts department_checks ne reposent que sur les lectures en cadre (RELEVE-A14.json#cadres), où seul /abweichungen nomme Alice. Les champs « namen » de RELEVE.json ne valent que comme indice de page, jamais comme preuve d'objet.",
+  "non_mesure_et_pourquoi": [
+    "Les douze lignes A du train 3 qui ne sont pas de la ligne QM (A1, A2, A3, A4, A6..A13) : chacune exige le compte d'une autre ligne ; « un compte = une session » l'interdit tant que la coordination ne les nomme pas.",
+    "Cocher un point de la Checkliste (le geste d'A14) : la case n'est pas offerte au qm, et cocher écrirait.",
+    "Les gestes d'évaluation sur le dossier d'Alice (dimension 2 de DEP-qm-M01) : écriture sur la preuve d'une autre ligne.",
+    "Presser « ☎ Abwesenheit erfassen » : créerait une absence.",
+    "Télécharger les AU-Bescheinigungen : donnée médicale, aucune autorisation.",
+    "Chapitres 21-22 au-delà des écrans (S105..S111) : hors du mandat de ce lot, qui porte sur les écrans."
+  ],
+  "instruments": [
+    "scripts/sim5/qm-train3-mesure.mjs",
+    "scripts/sim5/qm-train3-detail.mjs",
+    "scripts/sim5/qm-train3-a14.mjs",
+    "scripts/sim5/qm-train3-patience.mjs"
+  ],
+  "builds_mesures": {
+    "passes_1_a_3": "index-C6paDQ0l",
+    "passe_patiente_4": "index-BpVJWF4F (staging redéployé entre-temps — très probablement la fonte du train 19, qui contient ce lot)",
+    "regle_appliquee": "etat/TRAIN-QM.json consigne de reprise §0 : un build différent se NOTE et ses résultats ne se combinent pas. Les verdicts « porte », « interdits » et « ecrans_du_train_3 » valent sur C6paDQ0l ; « passe_patiente » vaut sur BpVJWF4F. Rien n'est reconduit en silence d'un build à l'autre.",
+    "demande": "Si le périmètre doit être certifié sur le build du train 19, re-jouer le balayage (35 + 33 + 7) sur BpVJWF4F : l'instrument est rejouable, ~12 min."
+  },
+  "passe_patiente": {
+    "build_servi_lu_a_l_ecran": "index-BpVJWF4F",
+    "patience_par_ecran_sekunden": 150,
+    "regard_toutes_les_sekunden": 5,
+    "ecritures_arretees": 224,
+    "verlauf": {
+      "ecran": "/verlauf",
+      "verdict_precedent": "BLOCKED_ENV (faux)",
+      "verdict": "PASS",
+      "correction": "MON VERDICT ÉTAIT FAUX. /verlauf se pose après 25,1 s : écran LENT, pas mort. La cause de l'erreur est dans l'instrument (budget d'attente de balayage appliqué à un verdict), pas dans l'app.",
+      "courbe": "0 → 20,1 s : charge, 1023 caractères, 13 ancres d'écran ; 25,1 s : POSÉ, 31317 caractères, 22 ancres",
+      "pose_apres_sekunden": 25.1,
+      "ancres_a_l_arrivee": [
+        "verlauf",
+        "verlauf.liste",
+        "verlauf.filter-bereich",
+        "verlauf.filter-person",
+        "verlauf.filter-zeitraum",
+        "verlauf.suche"
+      ],
+      "titre": "🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/patience-verlauf.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-PATIENCE.json"
+      ]
+    },
+    "ln": {
+      "ecran": "/ln",
+      "verdict": "BLOCKED_ENV",
+      "cause_precisee": "JAMAIS posé en 150 s, courbe PLATE : « Wird geladen » présent sans interruption, 13575 → 13579 caractères (4 signes en 2 min 30), 27 ancres d'écran constantes. Aucun refus, aucune erreur. La coque EST rendue (titre « 🎯 WOMIT ANFANGEN », « 06 BAUSTELLENBOXEN OHNE LN · 19.10-25.10.26 », ancre ln présente) : c'est un volet de l'écran qui ne résout jamais, et non la saturation globale du 22.10 — les 34 autres vues du profil se posent sur ce même staging.",
+      "candidat": "BLANC-CANDIDAT-QM-LN-VOLET-SANS-FIN-01",
+      "contre_epreuve_a_faire_hors_de_ce_lot": "Rejouer /ln sous un autre profil qui détient « ln » (master, chefin, teamleiter, lnb) : cela dirait si le volet sans fin tient au profil ou à l'écran. Autre compte, donc hors de ce lot.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/patience-ln.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-PATIENCE.json"
+      ]
+    },
+    "a14_boutons_checkliste": {
+      "aveu_du_rendu_referme": "L'état des boutons checkliste.* n'avait pas été relevé aux passes 1-3.",
+      "ancres_presentes": 14,
+      "boutons_tous_actifs": [
+        {
+          "anker": "checkliste.akte-anlegen",
+          "text": "Akte anlegen und Entwurf erzeugen",
+          "etat": "ACTIF",
+          "lecture": "le qm PEUT créer l'Akte : il détient le droit « akte » (SCHREIB_BEREICHE.akte)"
+        },
+        {
+          "anker": "checkliste.alle-anzeigen",
+          "text": "Alle anzeigen (6)",
+          "etat": "ACTIF",
+          "lecture": "6 points, lecture"
+        },
+        {
+          "anker": "checkliste.version-oeffnen",
+          "text": "Version 1 · 2026-10-08",
+          "etat": "ACTIF",
+          "lecture": "lecture d'une version"
+        },
+        {
+          "anker": "checkliste.schliessen",
+          "text": "✕",
+          "etat": "ACTIF",
+          "lecture": "pur fermer"
+        }
+      ],
+      "aucun_presse": "akte-anlegen créerait une Akte, donc une donnée : interdit par le mandat.",
+      "ckl_box": 18,
+      "ckl_box_btn": 0,
+      "verdict_inchange": "Sur le build du train 19 comme sur le précédent, cocher un point n'est PAS offert au qm.",
+      "chemin_de_deblocage_desormais_connu_trois_gestes_trois_acteurs": [
+        "1. Créer l'Akte : le qm lui-même peut le faire (bouton actif, droit « akte ») — il faut une autorisation d'écrire, que ce lot n'a pas.",
+        "2. Fixer l'« Eigentum der Maßnahme » au Baustellenkasten du Wochenplan : sans quoi la section A reste close par conception.",
+        "3. Cocher les points : un profil qui écrit « projekte » (master, chefin, statistiker, projektmanager) — jamais le qm."
+      ],
+      "consequence": "AUCUN ACTEUR UNIQUE ne peut fermer A14. Le re-routage demandé n'est donc pas administratif mais nécessaire.",
+      "evidence": [
+        "evidence/LOT-QM-TRAIN3/patience-checkliste-knoepfe.png",
+        "evidence/LOT-QM-TRAIN3/RELEVE-PATIENCE.json"
+      ]
+    }
+  }
+}

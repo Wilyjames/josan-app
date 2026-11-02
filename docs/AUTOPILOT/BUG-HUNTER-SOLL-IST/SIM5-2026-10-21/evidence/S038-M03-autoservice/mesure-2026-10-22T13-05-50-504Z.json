@@ -1,0 +1,16 @@
+{
+  "quand": "2026-10-22T13:04:32.941Z",
+  "compte": "p-sim5-m03",
+  "nom": "Cem Muster",
+  "mission": "S038-M03 auto-service, meme periode que l'Urlaub GENEHMIGT du chemin bureau (2026-11-10)",
+  "build_servi": "index-DDW1eYaE.js",
+  "nav": {
+    "ok": false,
+    "attente_ms": 45659
+  },
+  "avant": {
+    "nb_total": 0,
+    "textes": []
+  },
+  "erreur_fatale": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"ma-antrag-urlaub\"]').first() to be visible\u001b[22m\n"
+}

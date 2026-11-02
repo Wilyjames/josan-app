@@ -1,0 +1,68 @@
+-- =============================================================================
+--  13.09.2026 — LES DEUX PROFILS QUI LISENT LA RENTABILITÉ PEUVENT ENFIN
+--  CHIFFRER LE TRAVAIL, SANS APPROCHER UNE SEULE FICHE DE PAIE.
+--
+--  LE DÉFAUT, MESURÉ À L'ÉCRAN (classe A). Le même jour, sur le MÊME écran, le
+--  MÊME jour de campagne et le MÊME monde, la ligne « Summe » de
+--  « Rentabilität je Baustelle » rendait deux vérités :
+--
+--      profil master        Lohn  88 131,80 €   Kosten  131 181,80 €
+--      profil statistiker   Lohn       0,00 €   Kosten   43 050,00 €
+--
+--  Le cahier V10 attend 130 830 € de coûts et 30,89 % de marge. Le master
+--  tombe juste ; le statistiker — dont c'est le métier — lisait 77 % de marge
+--  sur les mêmes chantiers. Le chiffre sur lequel une direction décide
+--  d'ouvrir ou de fermer un chantier, faux des deux tiers.
+--
+--  LA CAUSE. Le coût du travail n'était transporté NULLE PART : il est
+--  recalculé à chaque ouverture d'écran, dans le navigateur du lecteur, depuis
+--  les taux bruts. `rateFor` (src/lib/lohn.js l.725) ouvre sur
+--  `sd.loehne?.[maId]; if (!l) return 0;` — sans barème, zéro, et le `?.`
+--  avale l'absence sans un mot. La paie existait pourtant (quinze paies
+--  chiffrées au Lohn-Monat, 52 348,74 € en septembre, 52 631,06 € en octobre) :
+--  elle n'arrivait pas jusqu'à celui qui devait la compter.
+--
+--  POURQUOI ON N'OUVRE PAS SIMPLEMENT LES SALAIRES. Les deux voies directes
+--  ont été essayées le même jour, et chacune ouvre une porte à ne pas ouvrir :
+--   · la VUE `loehne` est AUSSI le droit d'écrire les taux — `darfLohnsaetze`
+--     (src/lib/lohnsaetze.js l.128) est la garde d'écriture (l.240) et n'est
+--     rien d'autre que cette vue. Aucune lecture seule par ce chemin ;
+--   · `lohnsatz.select` ferait arriver TOUS les barèmes dans le navigateur du
+--     statistiker. L'écran ne les montrerait pas, le réseau les livrerait — et
+--     cela casse l'invariante tenue depuis Q15 : « ce que l'écran cache, le
+--     réseau le cache aussi » (banc agenten-rollen-lohnsaetze-am-netz).
+--
+--  CE QUE CETTE MIGRATION FAIT, ET RIEN DE PLUS. Elle donne `lohn.select` —
+--  la permission du SUIVI — à `statistiker` et `projektmanager`, les deux
+--  seuls profils qui portent la vue `rentab` sans porter `loehne` (recensement
+--  dans src/lib/roles.js ; il n'y en a pas un troisième). Ils lisent ainsi la
+--  clé neuve `state:lohnkosten`, qui ne porte QUE des sommes par chantier et
+--  par période :
+--      { "2026-10": { "VT2609-B02 Mannheim": 1072020 } }   (centimes)
+--  Jamais un nom, jamais un taux, jamais une heure, jamais un homme. On ne
+--  remonte pas d'une somme de chantier à ce que gagne quelqu'un.
+--
+--  LE NOM DE LA CLÉ EST UN CHOIX DE SÉCURITÉ, PAS UNE COMMODITÉ.
+--  `state:lohnkosten` tombe sous le `like 'state:lohn%'` de
+--  `app_state_ist_lohn`, donc sous `lohn.select`. La renommer autrement la
+--  ferait glisser dans le `else true` de `app_state_lesbar` : lisible par tout
+--  compte connecté, y compris un Mitarbeiter. C'est écrit ici et dans
+--  l'en-tête de src/modules/statistik/lohnkosten.js — les deux se relisent
+--  avant tout renommage.
+--
+--  CE QU'ELLE N'OUVRE PAS. `lohnsatz.select` n'est PAS donné : les barèmes
+--  restent à `administrator`, `geschaeftsfuehrung`, `lohn`, exactement comme
+--  la décision 36 l'a voulu. L'ÉCRITURE ne bouge pas non plus :
+--  `app_state_schreibbar` juge la paie par `lohn.write`, que ces deux rôles
+--  n'ont pas — la Lohn-Freigabe leur reste fermée. Celui qui contrôle les
+--  coûts ne déclenche pas le versement.
+--
+--  Elle se juge par son EFFET — les permissions réellement portées — jamais
+--  par `schema_migrations`, qui ment dans cette maison.
+--  Idempotente : ON CONFLICT DO NOTHING.
+-- =============================================================================
+
+insert into public.role_permissions (rolle, permission) values
+  ('statistiker',    'lohn.select'),
+  ('projektmanager', 'lohn.select')
+on conflict do nothing;

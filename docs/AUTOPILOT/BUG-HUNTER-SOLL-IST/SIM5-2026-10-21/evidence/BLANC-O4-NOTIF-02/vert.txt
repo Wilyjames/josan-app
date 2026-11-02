@@ -1,0 +1,20 @@
+# BLANC-O4-NOTIF-02 — VERT (migration ECRITE, jamais appliquee)
+# 2026-10-23T02:29:48Z
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ① une clef fraiche n apparie rien > dix emissions d un avis SANS identifiant n ecrivent plus qu UNE ligne 26ms
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ① une clef fraiche n apparie rien > et la clef stockee est NULL, non un nx- invente 6ms
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ② un refus nomme ce qu on reconnait > ohne_empfaenger ne rend plus un nx-<uuid> illisible 5ms
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ② un refus nomme ce qu on reconnait > un avis QUI PORTE son identifiant se nomme toujours par lui 3ms
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ce que le correctif ne doit PAS casser > un avis AVEC identifiant apparie comme avant 9ms
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ce que le correctif ne doit PAS casser > un TEXTE different est un autre avis, meme sans identifiant 6ms
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ce que le correctif ne doit PAS casser > et l idempotence reste ETROITE : un avis LU peut revenir 7ms
+ ✓ src/__tests__/sim5-blanc-o4-notif-02-erfundene-quelle-pglite.test.js > BLANC-O4-NOTIF-02 · ce que le correctif ne doit PAS casser > la clef inventee a disparu du CODE de glocke_senden 1ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  04:29:49
+   Duration  24.74s (transform 7.71s, setup 9.48s, import 56ms, tests 14.97s, environment 0ms)
+

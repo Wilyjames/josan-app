@@ -1,0 +1,125 @@
+{
+ "tor": "kettenRepository.schrittWiederholen",
+ "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:879)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "ketteId": 5,
+  "schritt": 5,
+  "von": 5,
+  "drole": 5,
+  "woche": 4,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
+  "gf: Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+   "schritt": "bestaetigung_anfordern",
+   "von": null,
+   "drole": "einsatzleiter",
+   "woche": null,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:ketten"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la reprise d'une étape fehlgeschlagen ou blockiert, le même geste que schrittAusfuehren, avec le contrôle schrittWiederholbar posé AVANT toute écriture (kettenRepository.schrittWiederholen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "woche",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.schrittWiederholen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "woche",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.schrittWiederholen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittWiederholen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "woche",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittWiederholen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "woche",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

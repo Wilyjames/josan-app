@@ -1,0 +1,41 @@
+{
+  "schema": "josan-ist-consolidation-rapport-v1",
+  "genere_le": "2026-10-21T17:29:47.510Z",
+  "fichiers_ist_lus": [
+    "ist/bascule-554-sigles.json",
+    "ist/conservation-materiel.json",
+    "ist/oracles-moteur.json",
+    "ist/x04-mois-ferme-moteur.json",
+    "ist/x19-origine-moteur.json"
+  ],
+  "en_tete": {
+    "application_sha": {
+      "valeur": "2f4b9ca99f3ba2c45e00272553997e94e689cdb1",
+      "source": "repli git (aucune ligne n'a encore déclaré de build_servi) : tip de origin/sim5/kampagne (cet arbre est actuellement sur la branche sim5/mesure-s4, pas kampagne — ignoré à dessein), non confirmé par une lecture d'écran",
+      "conflit": false,
+      "candidats": []
+    },
+    "environment": {
+      "valeur": "https://josan-app-staging.josan-cockpit.workers.dev",
+      "source": "constante documentée dans RUN.md (monde de jeu de la campagne), aucune ligne n'a encore déclaré son environnement mesuré",
+      "conflit": false,
+      "candidats": []
+    },
+    "executed_by": {
+      "valeur": null,
+      "source": "aucune ligne n'a encore déclaré son identité dans ses fichiers ist/",
+      "candidats": []
+    }
+  },
+  "appliques": {
+    "step": 0,
+    "department": 0,
+    "crosscut": 0,
+    "numeric": 0
+  },
+  "ids_inconnus_du_contrat": [],
+  "doublons": [],
+  "pass_refuses": [],
+  "statuts_inconnus": [],
+  "fichiers_illisibles": []
+}

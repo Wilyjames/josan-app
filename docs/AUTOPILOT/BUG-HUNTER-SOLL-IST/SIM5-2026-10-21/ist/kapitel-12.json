@@ -1,0 +1,467 @@
+{
+  "schema": "sim5-kapitel-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 12,
+  "chapitre_title": "Unterkunft organise les séjours",
+  "ligne": "Train Unterkunft (vague 1, 22h50, sim5/kap-12-unterkunft) — compte prêté p-rolle-unterkunft seul",
+  "mesure_le": "2026-10-22T20:31:05+00:00",
+  "build_servi": "index-Bm9QYjqY.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "maj_22_10": "Reprise du 22.10 (merge sim5/kampagne fait, .env posé pour l'environnement cloud, voir etat/TRAIN-unterkunft.json). Le blanc BLANC-TRAIN-UNTERKUNFT-chap12-001 (chapitre 6 pas joué) est VÉRIFIÉ FERMÉ : S1-planung a posé et confirmé persistantes les Baustellen A/B/C/D sur KW45 depuis le 22.10 11h42 (commit 06163d0fe et suivants, origin/sim5/kap-06-planung). Le rejeu de S058 échoue TOUJOURS, mais pour une AUTRE cause, prouvée et reproduite cette passe : ABW-PLAN-UNTERKUNFT-KASTEN-01 (voir instance S058, champ abw). S028 (affectation des noms, nécessaire à S059+) reste par ailleurs NOT_RUN sur origin/sim5/kap-06-planung à cette heure — guetté, pas encore posé.",
+  "audit_incident_15h50_18h": "Reponse a la consigne generale du coordinateur cloud (19h45, relais ReadNotifications) : audit des 18 instances contre la fenetre d'incident ABW-CPU-SIGNAL-FANOUT (15h50-18h locale). AUCUNE des 18 instances n'a besoin d'etre marquee A REJOUER. S058 (seule instance avec une mesure a l'ecran) a sa preuve ecrite AVANT la fenetre (evidence/S058-COMMUN/S058-CREATION-2026-10-22T12-56-23-590Z.json = 14h56 locale ; evidence/ABW-PLAN-UNTERKUNFT-KASTEN-01/REPRODUCTION-2026-10-22T13-22-36-631Z.json = 15h22 locale, avant la pose 15h40) : son statut FAILED et l'ecart ABW-PLAN-UNTERKUNFT-KASTEN-01 tiennent, inchanges. S059-M01..M05/S060/S061-M01..M05/S062 restent BLOCKED_ENV, bloques en CASCADE par S058/S028 (jamais mesures a l'ecran, incident ou pas) ; S063-M01..M05 restent DELEGUE_MA (hors perimetre de compte). Deux tentatives de rejeu de S058 FAITES PENDANT la fenetre (evidence/ABW-PLAN-UNTERKUNFT-KASTEN-01/REPRODUCTION-2026-10-22T14-34-39-383Z.json et -14-39-48-767Z.json, 16h34/16h39 locale) sont deja marquees INCONCLUANTES dans leur propre fichier (panne constatee, aucune conclusion tiree, le statut FAILED de S058 n'en depend pas). Le seul geste touche par l'incident est HORS de la liste des 18 instances : BLANC-O8-DATUM-01 (demande separee du coordinateur, pas une etape du contrat chapitre 12), deja marque blanc dans BLANCS.jsonl avec cause corrigee (evidence/BLANC-O8-DATUM-01/CONSTAT-PANNE-STAGING-2026-10-22T15h.md) — A REJOUER : chap12-blanc-o8-datum.mjs tel quel, dans la foulee de S058 une fois le signal STAGING PRET donne. Correction au passage : compteurs.FAILED/BLOCKED_ENV etaient restes a 0/13 (oubli de mise a jour depuis le passage BLOCKED_ENV->FAILED de S058, cette passe), corriges a 1/12 pour matcher resume et les 18 instances.",
+  "befunde_m4_lus": "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl lu en entier avant toute mesure : 1 des 6 constats tenus ouverts touche src/modules/unterkunft (unterkunftRepository.freigeben, repository.js:529 — un Auszug sur un mois CLOS n'est pas refusé, le Gate Sweep CLOSED MONTH est vert sur la définition de monatSperrePruefen, pas sur un appel). Aucune instance de ce chapitre n'a atteint le geste Auszug/freigeben (chaîne bloquée en amont, voir resume) : ce constat ne s'est donc pas recoupé avec une mesure de cette passe, et reste tel quel pour la prochaine passe qui jouera S061 (reprise d'un départ, fin de Zuordnung).",
+  "divergence_comptage_contrat": "Aucune : PLAN-DE-JEU.json donne exactement 18 instances pour le chapitre 12 (S058 COMMUN x1, S059 PAR_MA x5, S060 COMMUN x1, S061 PAR_MA x5, S062 COMMUN x1, S063 PAR_MA x5), vérifié directement contre paket/02-SOLL-144-ETAPES.json (mêmes 6 étapes, mêmes required_assertion_ids).",
+  "resume": "[22.10, mise à jour] 0 PASS, 1 FAILED (S058, écart ABW-PLAN-UNTERKUNFT-KASTEN-01), 12 BLOCKED_ENV (S059-M01..M05, S060, S061-M01..M05, S062 — bloqués en cascade par S058/S028, plus pour une cause différente de celle d'hier), 5 DELEGUE_MA (S063-M01..M05), 0 NOT_RUN sur 18 instances. Texte original de la passe du 21.10 conservé ci-dessous pour mémoire (sa conclusion sur le chapitre 6 est désormais FAUSSE, voir maj_22_10 et l'instance S058) : CAUSE UNIQUE DE TOUTE LA CHAÎNE, PROUVÉE DEUX FOIS À L'ÉCRAN (BROWSER_STAGING, compte p-rolle-unterkunft, build index-DDW1eYaE.js) : les chantiers A/B/C de la fixture (03-FIXTURE-5-MA.json: sites[], ref SIM-A/SIM-B/SIM-C, client KUNDE-MUSTER) ne sont PAS encore des « Baustellen actives » au sens où le module Unterkunft les lit — App.jsx:6061 passe baustellen={aktiveBaustellenNamen(data.weeks)}, qui dérive du planning RÉEL (le Wochenplan), pas d'une liste de chantiers créés. (1) Le datalist #ukz-baustellen (onglet Baustellen) et la table BEDARF JE BAUSTELLE sont TOUS DEUX VIDES — aucun chantier actif, quel qu'il soit, pas seulement les nôtres. (2) Les logements H-A/H-B/H-C de la fixture (housing[], capacités 2/2/1, M01+M02/M03+M04/M05) N'EXISTENT PAS encore parmi les Unterkünfte du staging (12 noms relevés par le seul sélecteur de nom b.uk-name, aucun n'est « H-A », « H-B » ou « H-C » — les 11 existantes sont des restes VT2609/bloc BE sans rapport avec notre fixture). CONCLUSION : S058 dépend explicitement du step 27 (chapitre 6, « Nous construisons A B et C dans le planning »), qui n'a pas encore été joué par S1 (dernier état connu, RUN/STATE.json : lots chapitre 3 à 13 tous « A_FAIRE », prochaine_action = chapitre 3) ni par aucun autre train de cette vague (aucun train de la vague 1 ne porte le chapitre 6, réservé à S1 dans la colonne séquentielle). Toute la chaîne S059/S060/S061/S062 dépend transitivement de S058/S027 (dependances citées dans PLAN-DE-JEU.json et le contrat), donc BLOCKED_ENV en cascade — conformément à CONSIGNES-SIM5.md §5 (« un prérequis manquant à cause d'une autre session donne BLOCKED_ENV avec la cause ») et à la règle de vague (COORDINATION.md, 22h50 : chapitre 6 reste dans la colonne séquentielle de S1, aucun train de vague 1 ne le porte). CE N'EST PAS UN ÉCART D'APPLICATION : aucune action n'a été tentée contre une porte qui l'aurait refusée à tort, la cause est un ordre de jeu non encore atteint. Semeur : je ne crée PAS les logements H-A/H-B/H-C par anticipation — les rattacher à une Baustelle qui n'existe pas encore dans le planning réel inventerait un lien que le geste de chapitre 6 doit produire lui-même (RÈGLE : ne jamais inventer une valeur / un objet hors de son domaine ; la planification A/B/C n'est pas du domaine Unterkunft). Les 5 instances S063 (Mitarbeiter → Profil → Meine Unterkunft → Problem melden) portent sur les comptes p-sim5-m01..m05, propriété exclusive de S1 (PERIMETRES-SIM5.md, règle la plus dure de la campagne) : marquées DELEGUE_MA et écrites dans DEMANDES-MA.jsonl de cette branche, elles dépendent de toute façon de S059 (donc également bloquées en amont pour l'instant). AUCUN COMPTE HORS PÉRIMÈTRE N'A ÉTÉ OUVERT : seul p-rolle-unterkunft (le compte prêté à ce train) a été utilisé, essai de connexion réussi (jeton de session déjà vivant, pas de reconnexion par mot de passe nécessaire). AUCUNE CAPTURE ni relevé ne montre une personne hors des cinq salariés du jeu : une première reconnaissance a lu par erreur des cartes de logement entières (donc des noms d'occupants réels du staging partagé) — ces fichiers (2 captures PNG, 1 JSON) ont été détruits avant tout commit, et les deux vérifications retenues ici se limitent strictement à des noms de chantier (donnée projet) et à b.uk-name (nom de logement seul, jamais la carte entière avec ses occupants).",
+  "instances": [
+    {
+      "id": "S058",
+      "chapitre": 12,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "status": "FAILED",
+      "required_assertion_ids": [
+        "S058.P01",
+        "S058.P02",
+        "S058.P03",
+        "S058.N01"
+      ],
+      "ist": {
+        "constat_22_10": "Le prérequis du BLANC-TRAIN-UNTERKUNFT-chap12-001 (chapitre 6, Baustellen A/B/C) EST SATISFAIT depuis le 22.10 11h42 (S1-planung, commit 06163d0fe, confirmé persistant par plusieurs lectures indépendantes sur origin/sim5/kap-06-planung). Rejeu de S058 sous p-rolle-unterkunft (build index-DDW1eYaE.js) : TOUJOURS aucune Baustelle visible, mais la CAUSE A CHANGÉ — ce n'est plus l'absence des chantiers, c'est un écart d'application prouvé et reproduit cette passe (ABW-PLAN-UNTERKUNFT-KASTEN-01, voir champ abw). S058 passe de BLOCKED_ENV à FAILED."
+      },
+      "abw": {
+        "id": "ABW-PLAN-UNTERKUNFT-KASTEN-01",
+        "instance": "S058",
+        "assertion": "S058.P01/P02 : le lien chantier-logement se crée depuis une Baustelle active, retrouvée par le compte Unterkunft",
+        "soll": "Les Baustellen A/B/C/D (KW45, 02.11-08.11.26), créées et persistantes selon S1-planung (ist/kapitel-06.json de sim5/kap-06-planung, commit 06163d0fe et suivants), doivent apparaître dans aktiveBaustellenNamen(data.weeks) pour TOUT compte qui lit cette semaine, donc dans le datalist Baustelle de l'écran Unterkunft (S058) et dans les Kästen du Wochenplan (/plan).",
+        "ist": "Sous p-rolle-unterkunft (rôle LECTURE SEULE du Wochenplan, roles.js:89), /plan avec KW45 sélectionnée (confirmé par l'URL /plan/kw45-2026 et le texte du sélecteur « KW 45 · 02.11-08.11.26 ») affiche 0 Kasten (.bcard/.k2, reproduit 3 fois indépendamment) ; le datalist Baustelle du formulaire de création d'Unterkunft (S058) est vide. UN RELEVÉ RÉSEAU BRUT DISTINCT (même compte, même tag) montre que le RPC plan_woche_lesen rend POURTANT 31 blocs pour EXACTEMENT ce tag à cet instant — la donnée fraîche existe côté serveur, mais n'atteint jamais l'écran de ce compte. PREUVE LA PLUS FORTE, SUR UNE SEULE CAPTURE (plan-kw45-vide.png) : le panneau « JOSAN DENKT MIT » (Kompass) de CETTE MÊME page, CE MÊME compte, nomme explicitement et noment « Musterstadt A », « Musterstadt B » et « Musterstadt C » comme Schichten du 2026-11-02 (ex. « Schicht unvollständig · Musterstadt A - déroulement nominal · 2026-11-02 ») — alors que la grille des Kästen juste en dessous, sur LA MÊME page chargée au même instant, n'en affiche AUCUN. Deux consommateurs du même fait, sur le même écran, se contredisent : le Kompass (qui doit lire les Baustellen par un autre chemin, probablement plus proche des tables brutes) les voit ; le rendu principal du Wochenplan (qui passe par data.weeks via readWeek/tabellenAbgleichen) ne les voit pas.",
+        "impact": "Toute la chaîne S058→S059→S060→S061→S062 reste bloquée pour ce train, ALORS QUE sa vraie dépendance (chapitre 6) est satisfaite depuis plusieurs heures — le verrou n'est plus un ordre de jeu, c'est ce défaut.",
+        "bloquant": true,
+        "repro": "1) Compte p-rolle-unterkunft, se connecter par la porte de la maison. 2) Naviguer vers /plan. 3) Attendre le rendu du sélecteur de semaine (.wp), choisir « KW 45 · 02.11-08.11.26 ». 4) Observer : aucun Kasten (.bcard/.k2) ne s'affiche, quel que soit le chantier (pas seulement A/B/C). 5) Naviguer vers /unterkunft, onglet Unterkünfte, ouvrir le formulaire de création : le champ Baustelle (datalist) est vide. 6) En parallèle, sous un compte QUI PEUT écrire le Wochenplan (p-rolle-master/einsatzleiter), la même semaine KW45 montre bien les Baustellen A/B/C/D avec leurs Kästen remplis (déjà prouvé par S1-planung, ist/kapitel-06.json).",
+        "candidat_cause_a_contre_verifier_par_O3": "src/data/repositories/planung.js, fonction tabellenAbgleichen() (l.510-521, Wortlaut 532) : quand la copie KV lue (ausKv) diffère de la lecture fraîche des tables (ausTabellen), la fonction tente de réconcilier en RÉÉCRIVANT ausKv dans les tables via tabellenSchreiben() — UNE ÉCRITURE, qui exige plan.write (migration 20261010100000 l.214). Le rôle unterkunft ne porte QUE plan.select (seed_config/q13_drei_profile_rechte, jamais plan.write) : cette écriture de réconciliation échoue côté serveur (403 attendu), l'exception est attrapée, et la fonction rend ALORS ausKv (la copie KV, probablement absente/périmée pour un compte qui n'écrit jamais cette clé) AU LIEU DE ausTabellen (la lecture correcte). Un rôle purement lecteur recevrait ainsi, silencieusement, une version périmée de CHAQUE semaine dont la copie KV personnelle diffère des tables — jamais la fraîche. NON CORRIGÉ par cette passe (hors périmètre de mesure) : routé à O3 (ROUTAGE.jsonl), propriétaire de src/data/repositories/planung.js (PERIMETRES-SIM5.md).",
+        "preuves": [
+          "evidence/ABW-PLAN-UNTERKUNFT-KASTEN-01/REPRODUCTION-2026-10-22T13-22-36-631Z.json",
+          "evidence/ABW-PLAN-UNTERKUNFT-KASTEN-01/plan-kw45-vide.png",
+          "evidence/ABW-PLAN-UNTERKUNFT-KASTEN-01/unterkunft-formulaire-datalist-vide.png",
+          "evidence/S058-COMMUN/S058-CREATION-2026-10-22T12-56-23-590Z.json",
+          "evidence/CRENEAU-UNTERKUNFT-22-10/PASSE-2026-10-22T20-31-05-147Z.json",
+          "evidence/CRENEAU-UNTERKUNFT-22-10/01-plan-kw45.png"
+        ]
+      },
+      "blanc_ferme": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-001",
+        "statut": "FERMÉ (requalifié en écart ABW-PLAN-UNTERKUNFT-KASTEN-01)",
+        "cause_originale_devenue_fausse": "La cause originale (chapitre 6 pas joué) ne tient plus : vérifié FAUX cette passe, le chapitre 6 est joué et persistant depuis le 22.10 11h42 sous un autre compte. Le symptôme écran, lui, persiste — mais pour une cause différente, désormais un écart nommé."
+      }
+    },
+    {
+      "id": "S059-M01",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S059.P01",
+        "S059.P02",
+        "S059.P03",
+        "S059.P04",
+        "S059.N01",
+        "S059.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-002",
+        "cause": "Dépend de S027/S028/S058 (tous non joués) : sans logement créé (S058) et sans Baustelle active, Einquartieren M01 dans H-A n'a pas d'objet réel à affecter sans inventer une valeur hors du domaine Unterkunft.",
+        "ferme_quand": "S058 PASS, lui-même conditionné par le chapitre 6"
+      }
+    },
+    {
+      "id": "S059-M02",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S059.P01",
+        "S059.P02",
+        "S059.P03",
+        "S059.P04",
+        "S059.N01",
+        "S059.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-003",
+        "cause": "Même cause que S059-M01 (logement H-A inexistant, M02 partage H-A avec M01 dans la fixture).",
+        "ferme_quand": "S058 PASS"
+      }
+    },
+    {
+      "id": "S059-M03",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S059.P01",
+        "S059.P02",
+        "S059.P03",
+        "S059.P04",
+        "S059.N01",
+        "S059.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-004",
+        "cause": "Même cause (logement H-B inexistant, M03 partage H-B avec M04 dans la fixture).",
+        "ferme_quand": "S058 PASS"
+      }
+    },
+    {
+      "id": "S059-M04",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S059.P01",
+        "S059.P02",
+        "S059.P03",
+        "S059.P04",
+        "S059.N01",
+        "S059.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-005",
+        "cause": "Même cause (logement H-B inexistant).",
+        "ferme_quand": "S058 PASS"
+      }
+    },
+    {
+      "id": "S059-M05",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S059.P01",
+        "S059.P02",
+        "S059.P03",
+        "S059.P04",
+        "S059.N01",
+        "S059.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-006",
+        "cause": "Même cause (logement H-C inexistant).",
+        "ferme_quand": "S058 PASS"
+      }
+    },
+    {
+      "id": "S060",
+      "chapitre": 12,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S060.P01",
+        "S060.P02",
+        "S060.P03",
+        "S060.P04",
+        "S060.P05",
+        "S060.N01",
+        "S060.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-007",
+        "cause": "Dépend de S058 et S059 (tous deux bloqués) : Verträge & Zahlungen se prépare sur un logement réel, qui n'existe pas encore.",
+        "ferme_quand": "S058 et S059 PASS"
+      }
+    },
+    {
+      "id": "S061-M01",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S061.P01",
+        "S061.P02",
+        "S061.P03",
+        "S061.P04",
+        "S061.N01",
+        "S061.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-008",
+        "cause": "Dépend de S059 et S060 (bloqués) ainsi que de S040/S042/S047 (chapitres de l'absence/maladie de B, hors de ce train, statut non vérifié ici) : l'absence de B ne peut changer un besoin de logement qui n'existe pas encore.",
+        "ferme_quand": "S059 et S060 PASS ; S040/S042/S047 vérifiés"
+      }
+    },
+    {
+      "id": "S061-M02",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S061.P01",
+        "S061.P02",
+        "S061.P03",
+        "S061.P04",
+        "S061.N01",
+        "S061.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-009",
+        "cause": "Même cause que S061-M01.",
+        "ferme_quand": "S059 et S060 PASS ; S040/S042/S047 vérifiés"
+      }
+    },
+    {
+      "id": "S061-M03",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S061.P01",
+        "S061.P02",
+        "S061.P03",
+        "S061.P04",
+        "S061.N01",
+        "S061.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-010",
+        "cause": "Même cause que S061-M01.",
+        "ferme_quand": "S059 et S060 PASS ; S040/S042/S047 vérifiés"
+      }
+    },
+    {
+      "id": "S061-M04",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S061.P01",
+        "S061.P02",
+        "S061.P03",
+        "S061.P04",
+        "S061.N01",
+        "S061.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-011",
+        "cause": "Même cause que S061-M01.",
+        "ferme_quand": "S059 et S060 PASS ; S040/S042/S047 vérifiés"
+      }
+    },
+    {
+      "id": "S061-M05",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S061.P01",
+        "S061.P02",
+        "S061.P03",
+        "S061.P04",
+        "S061.N01",
+        "S061.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-012",
+        "cause": "Même cause que S061-M01.",
+        "ferme_quand": "S059 et S060 PASS ; S040/S042/S047 vérifiés"
+      }
+    },
+    {
+      "id": "S062",
+      "chapitre": 12,
+      "scope": "COMMUN",
+      "subject": "COMMUN",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S062.P01",
+        "S062.P02",
+        "S062.P03",
+        "S062.P04",
+        "S062.P05",
+        "S062.N01",
+        "S062.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-013",
+        "cause": "Dépend de S058/S059/S060 (bloqués) : l'onglet Entscheidung a été observé ACCESSIBLE pour ce profil (31 cas déjà présents, non liés à notre fixture — données partagées du staging), mais un « cas calculable » de la fixture (distances/nuits/carburant/logement A/B/C) ne peut être ouvert tant que les chantiers et logements de ce chapitre n'existent pas.",
+        "ferme_quand": "S058, S059, S060 PASS"
+      }
+    },
+    {
+      "id": "S063-M01",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "DELEGUE_MA",
+      "required_assertion_ids": [
+        "S063.P01",
+        "S063.P02",
+        "S063.P03",
+        "S063.P04",
+        "S063.N01",
+        "S063.N02"
+      ],
+      "ist": {},
+      "delegue_ma": {
+        "compte": "p-sim5-m01@josan-test.invalid",
+        "raison": "Compte salarié, propriété exclusive de S1 (PERIMETRES-SIM5.md, la règle la plus dure de la campagne) : jamais ouvert par ce train.",
+        "ecrit_dans": "DEMANDES-MA.jsonl de cette branche (sim5/kap-12-unterkunft)"
+      },
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-014",
+        "cause": "Dépend en plus de S059 (bloqué) : même sans la restriction de compte, le séjour à signaler (Meine Unterkunft) n'existe pas encore.",
+        "ferme_quand": "S059 PASS, puis S1 joue l'instance sous p-sim5-m01"
+      }
+    },
+    {
+      "id": "S063-M02",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "DELEGUE_MA",
+      "required_assertion_ids": [
+        "S063.P01",
+        "S063.P02",
+        "S063.P03",
+        "S063.P04",
+        "S063.N01",
+        "S063.N02"
+      ],
+      "ist": {},
+      "delegue_ma": {
+        "compte": "p-sim5-m02@josan-test.invalid",
+        "raison": "Compte salarié, propriété exclusive de S1.",
+        "ecrit_dans": "DEMANDES-MA.jsonl de cette branche"
+      },
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-015",
+        "cause": "Même cause que S063-M01.",
+        "ferme_quand": "S059 PASS, puis S1 joue l'instance sous p-sim5-m02"
+      }
+    },
+    {
+      "id": "S063-M03",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "DELEGUE_MA",
+      "required_assertion_ids": [
+        "S063.P01",
+        "S063.P02",
+        "S063.P03",
+        "S063.P04",
+        "S063.N01",
+        "S063.N02"
+      ],
+      "ist": {},
+      "delegue_ma": {
+        "compte": "p-sim5-m03@josan-test.invalid",
+        "raison": "Compte salarié, propriété exclusive de S1.",
+        "ecrit_dans": "DEMANDES-MA.jsonl de cette branche"
+      },
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-016",
+        "cause": "Même cause que S063-M01.",
+        "ferme_quand": "S059 PASS, puis S1 joue l'instance sous p-sim5-m03"
+      }
+    },
+    {
+      "id": "S063-M04",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "DELEGUE_MA",
+      "required_assertion_ids": [
+        "S063.P01",
+        "S063.P02",
+        "S063.P03",
+        "S063.P04",
+        "S063.N01",
+        "S063.N02"
+      ],
+      "ist": {},
+      "delegue_ma": {
+        "compte": "p-sim5-m04@josan-test.invalid",
+        "raison": "Compte salarié, propriété exclusive de S1.",
+        "ecrit_dans": "DEMANDES-MA.jsonl de cette branche"
+      },
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-017",
+        "cause": "Même cause que S063-M01.",
+        "ferme_quand": "S059 PASS, puis S1 joue l'instance sous p-sim5-m04"
+      }
+    },
+    {
+      "id": "S063-M05",
+      "chapitre": 12,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "DELEGUE_MA",
+      "required_assertion_ids": [
+        "S063.P01",
+        "S063.P02",
+        "S063.P03",
+        "S063.P04",
+        "S063.N01",
+        "S063.N02"
+      ],
+      "ist": {},
+      "delegue_ma": {
+        "compte": "p-sim5-m05@josan-test.invalid",
+        "raison": "Compte salarié, propriété exclusive de S1.",
+        "ecrit_dans": "DEMANDES-MA.jsonl de cette branche"
+      },
+      "blanc": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-018",
+        "cause": "Même cause que S063-M01.",
+        "ferme_quand": "S059 PASS, puis S1 joue l'instance sous p-sim5-m05"
+      }
+    }
+  ],
+  "compteurs": {
+    "instances": 18,
+    "PASS": 0,
+    "FAILED": 1,
+    "BLOCKED_ENV": 12,
+    "DELEGUE_MA": 5,
+    "NOT_RUN": 0,
+    "BLOCKED_CALENDAR": 0,
+    "SOLL_TO_DECIDE": 0
+  },
+  "prochaine_action": "Dès que chapitre 6 (S027) est joué par S1 et que les Baustellen A/B/C deviennent actives (aktiveBaustellenNamen non vide) : reprendre S058 en premier (créer les 3 logements H-A/H-B/H-C au gabarit réel — capacité, adresse et conditions du formulaire — SANS inventer les champs non fixés par la fixture, cf. 03-FIXTURE-5-MA.json:housing[] pour capacité/dates/tarifs), puis S059 (Einquartieren M01..M05 par logement), S060 (Verträge & Zahlungen), S061 (dépend en plus de S040/S042/S047 — vérifier leur statut), S062 (Entscheidung), et relancer S063-M01..M05 via DEMANDES-MA.jsonl une fois S059 PASS.",
+  "reconfirmation_22_10_apres_incident_et_resize": "Creneau de relais du 22.10 apres 'staging sain' (passage Small, deux coupures ABW-CPU-SIGNAL-FANOUT puis resize). build_servi lu en premier geste : index-Bm9QYjqY.js (conforme, different du index-DDW1eYaE.js des mesures precedentes -- donc l'ecart survit a un changement de build, ce n'est pas un artefact d'une version figee). Rejeu de la lecture /plan + KW45 sous p-rolle-unterkunft : bcard_count=0 (toujours aucun Kasten), identique a la mesure d'avant incident -- ABW-PLAN-UNTERKUNFT-KASTEN-01 EST TOUJOURS PRESENT, non corrige par O3 a cette heure. S058 reste FAILED, aucun changement. Preuve : evidence/CRENEAU-UNTERKUNFT-22-10/PASSE-2026-10-22T20-31-05-147Z.json (champ etapes.plan_kw45) + evidence/CRENEAU-UNTERKUNFT-22-10/01-plan-kw45.png.",
+  "a15_unterkunft_bedarf_01": {
+    "demande_par": "Coordinateur cloud, relais ReadNotifications, verifiee contre COORDINATION.md avant action",
+    "question": "Une tache/badge/cloche apparait-elle dans la file de l'Unterkunft-Manager quand le plan decide qu'un logement est a chercher ? (scope strict : mon propre compte p-rolle-unterkunft)",
+    "reponse": "OUI, le mecanisme existe deja dans le code et SE DECLENCHE A L'ECRAN -- ce n'est pas une fonctionnalite absente. UnterkunftWaechter.jsx (monte dans App.jsx, rend null) fait tourner en arriere-plan bedarfGlocken()/leerstandGlocken() (src/modules/unterkunft/glocken.js), qui emettent des notifications de type unterkunft_bedarf_offen adressees a 'dispo:unterkunft' -- cible confirmee par glockeWer={art:'dispo', drole, kontoId} (src/legacy/App.jsx:4493), qui correspond exactement au role de ce compte.",
+    "preuve_a_l_ecran": "Panneau de cloches (schale-glocke-panel) ouvert sous p-rolle-unterkunft : au moins 2 avis de type 'Unterkunft-Bedarf offen' presents, texte sans aucun nom de personne (Baustelle + chiffres seulement, par construction du type) : 'VT2609-B05 Darmstadt: 1 Personen mit Bedarf, 0 Platze vorgesehen - 1 ohne Unterkunft' et 'VT2609-B01 Frankfurt: 1 Personen mit Bedarf, 0 Platze vorgesehen - 1 ohne Unterkunft'. Ces deux Baustellen appartiennent a une autre campagne (VT2609/LAUF 3) partageant le meme staging -- aucune n'est une Baustelle de la fixture SIM5, et aucun nom de personne n'a ete retenu dans aucune preuve ecrite.",
+    "limite_connue": "Je ne peux PAS encore verifier ce mecanisme avec les donnees de MA PROPRE fixture (Musterstadt A/B/C) : tant que ABW-PLAN-UNTERKUNFT-KASTEN-01 empeche ce compte de lire data.weeks a jour, le calcul de bedarf pour mes propres Baustellen reste potentiellement fausse par la meme cause. Ce n'est donc pas une preuve 'A15 marche pour SIM5', seulement 'A15 marche structurellement, demontre par des donnees d'un autre jeu sur le meme ecran'.",
+    "incident_lors_de_la_mesure": "Un premier filtre de script (par type seulement) a capture du texte brut nommant des personnes reelles hors des 5 salaries du jeu (types 'Unterkunft pruefen', qui NOMME volontairement la personne) -- voir INCIDENT-TRAINUNTERKUNFT-filtrage-001.md dans le meme dossier de preuve. Assaini avant tout commit ; aucune fuite n'a quitte la machine ; script corrige pour ne plus jamais retenir de texte verbatim de ce type.",
+    "conclusion": "A15 : mecanisme present et fonctionnel (pas une fonctionnalite a construire par O6, contrairement a l'hypothese initiale d'ECRANS-MANQUANTS.md) -- a signaler en correction a ce fichier / au proprietaire de la demande.",
+    "preuves": [
+      "evidence/CRENEAU-UNTERKUNFT-22-10/PASSE-2026-10-22T20-31-05-147Z.json",
+      "evidence/CRENEAU-UNTERKUNFT-22-10/02-glocke-panel.png",
+      "evidence/CRENEAU-UNTERKUNFT-22-10/INCIDENT-TRAINUNTERKUNFT-filtrage-001.md"
+    ]
+  }
+}

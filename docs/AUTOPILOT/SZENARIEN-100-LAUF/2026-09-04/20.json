@@ -1,0 +1,40 @@
+{
+  "nr": "S20",
+  "titre": "Die Schicht auf der Monatsgrenze (30.09 → 01.10)",
+  "verdikt": "SANS_MESURE",
+  "motif": "Ecrans du recit atteints sous Administrator/master : VERWALTUNG > Lohn-Monat, PLANUNG > Kraftstoff, FUHRPARK > Fahrten je Fahrzeug, UNTERKUNFT & FAHRTEN > Fahrgemeinschaft — quatre navigations, quatre ecrans actifs. Le releve des mois visibles sur l'ecran Lohn-Monat au moment du lauf n'a montre ni « 2026-09 » ni « 2026-10 » comme boutons/onglets de mois (base sans Schicht de septembre/octobre semee, coherent avec la doctrine K-1417 « la barre des mois ne porte que les mois qui comptent une Schicht »absente ici). La choregraphie precise (Schicht de nuit 30.09→01.10, repartition 57,75 EUR septembre / 92,81 EUR octobre, Beleg hors ligne date du geste, correction +0:20 sur mois clos) suppose une Schicht reelle de bord de mois et un mois de septembre deja clos (sol S13) qui n'existent pas dans la base au moment de ce lauf et n'ont pas ete recrees dans le budget de cette voie. Aucune ecriture reelle.",
+  "akte": [
+    {
+      "akt": "Navigation VERWALTUNG > Lohn-Monat",
+      "bildschirm": "Lohn-Monat",
+      "knopf": "aucun onglet/bouton « 2026-09 » ni « 2026-10 » trouve",
+      "gelesen": "ecran atteint mais aucun mois avec Schicht n'est encore affiche (base vide de planning) — coherent avec K-1417, pas necessairement une porte absente",
+      "verdikt": "VERT pour la presence de l'ecran ; SANS_MESURE pour la repartition double-mois (rien seme)"
+    },
+    {
+      "akt": "Navigation PLANUNG > Kraftstoff",
+      "bildschirm": "Kraftstoff",
+      "knopf": "ecran atteint",
+      "gelesen": "ecran repond",
+      "verdikt": "VERT pour la presence de l'ecran"
+    },
+    {
+      "akt": "Navigation FUHRPARK > Fahrten je Fahrzeug",
+      "bildschirm": "Fahrten je Fahrzeug",
+      "knopf": "ecran atteint",
+      "gelesen": "ecran repond",
+      "verdikt": "VERT pour la presence de l'ecran"
+    },
+    {
+      "akt": "Navigation UNTERKUNFT & FAHRTEN > Fahrgemeinschaft",
+      "bildschirm": "Fahrgemeinschaft",
+      "knopf": "ecran atteint",
+      "gelesen": "ecran repond",
+      "verdikt": "VERT pour la presence de l'ecran"
+    }
+  ],
+  "rot": [],
+  "sol": "Rien seme, rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s20-schicht-auf-der-monatsgrenze.schirm.mjs (7/7 assertions VERT — existence d'ecran uniquement)",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-04 soir"
+}

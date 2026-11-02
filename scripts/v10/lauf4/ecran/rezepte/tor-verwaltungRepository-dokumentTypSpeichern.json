@@ -1,0 +1,14 @@
+{
+  "familie": "tor-verwaltungRepository-dokumentTypSpeichern",
+  "schirm": "dokumente",
+  "braucht": ["name", "kategorie", "warnungTage"],
+  "toren": ["verwaltungRepository.dokumentTypSpeichern"],
+  "schritte": [
+    { "klick": ".sec-h button.btn-ghost:has-text(\"＋ Typ\")", "nav": true },
+    { "fuelle": ".fp-form:has([data-testid=\"dokumenttyp-warnstufen\"]) > label.lbl:first-child > input.inp", "wert": "$eingabe.name" },
+    { "waehle": ".fp-form:has([data-testid=\"dokumenttyp-warnstufen\"]) .jw", "wert": "$eingabe.kategorie" },
+    { "fuelle": "dokumenttyp-warnstufen", "wert": "$eingabe.warnungTage" },
+    { "klick": ".kf-item.blau:has([data-testid=\"dokumenttyp-warnstufen\"]) .kf-lt-akt button.btn-prim" }
+  ],
+  "anmerkung": "Écran dokumente (« Dokumente & Scheine », VerwaltungBereich.jsx:2881-2883 → DokumenteTab, qui monte <DokumentTypen> sans volet à ouvrir, ligne 452 ; vue ouverte à gf, master, qm, verwaltung selon APP-STRUKTUR-LAUF-4.json). Section « DOKUMENTTYPEN — REGISTER » (DokumentTypen, VerwaltungBereich.jsx:608). ① « ＋ Typ » : <button className=\"btn-ghost sm no-print\"> dans .sec-h, lignes 676-679, sans ancre propre ; c'est le seul <button> de l'écran dont le texte contient « ＋ Typ » (la ligne 815 « mit ＋ Typ anlegen » est un <td>) ; il ouvre le formulaire VIDE (name \"\", kategorie \"schein\", pflicht false, voraussetzungFuerFunktionen [], ligne 677-679) : clic de navigation, il n'écrit rien. ② Name : premier label.lbl de .fp-form, <input className=\"inp\">, lignes 688-690. ③ Kategorie : la JosanWahl (div.jw, src/modules/gemeinsam/JosanWahl.jsx:231-232) de la ligne 692, options DOKUMENT_KATEGORIEN (src/modules/verwaltung/logic.js:40-46) dont la valeur est la clef du magasin (data-wert, JosanWahl.jsx:217 ; josanWahlOptionen.js:23) : on choisit par `wert` = eingabe.kategorie. ④ Warnung (Tage vor Ablauf) : data-testid=\"dokumenttyp-warnstufen\", ligne 700. ⑤ Speichern : button.btn-prim.fp-einst-btn dans .kf-lt-akt, lignes 749-750 → speichern() → vw.dokumentTypSpeichern(form), lignes 613-615 ; pas de boîte de question. Les sélecteurs ②③⑤ sont bornés au conteneur qui porte dokumenttyp-warnstufen : l'Unterlagenkasten ouvre lui aussi un .kf-item.blau/.fp-form (« ＋ Dokument hinzufügen », ligne 1202-1207) et son Speichern déposerait une pièce. Pflicht et Funktionen ne sont PAS touchés : le formulaire s'ouvre pflicht false et sans fonction cochée (ligne 677-678), et les cinq gestes de la porte portent pflicht false et voraussetzungFuerFunktionen []. Recette de la maison suivie : scripts/v10/schirm/proben/be/verwaltung-1.mjs:1337-1440 (probeTypAnlegen : « ＋ Typ » = .sec-h button.btn-ghost du registre, champs bornés par [data-testid=dokumenttyp-warnstufen] → .kf-item.blau, Speichern = .kf-item.blau .kf-lt-akt .btn-prim)."
+}

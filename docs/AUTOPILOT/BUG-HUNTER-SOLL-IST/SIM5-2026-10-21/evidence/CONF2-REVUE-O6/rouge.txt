@@ -1,0 +1,47 @@
+
+ RUN  v4.1.11 /tmp/claude-0/-home-user-josan-app/0d10a1b7-be6a-5ac2-99f7-70b0fe2a9fb1/scratchpad/wt-conf2
+
+ ❯ src/lib/__tests__/zz-o6-revue-conf2.test.js (3 tests | 2 failed) 123ms
+     × ② `versionVergessen` ne desarme PLUS l'attente — l'oubli ne reste pas ce qu'il dit 32ms
+     × ③ base SANS colonne version (supabase.js:219) — la garantie ne tient pas 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/zz-o6-revue-conf2.test.js > O6 · revue adverse du correctif conf2 > ② `versionVergessen` ne desarme PLUS l'attente — l'oubli ne reste pas ce qu'il dit
+Error: Kollision: state:conf2
+ ❯ Object.set src/lib/__tests__/zz-o6-revue-conf2.test.js:25:21
+     23|       if (erwartung && erwartung.v != null && erwartung.da) {
+     24|         if (!r || r.version !== erwartung.v) {
+     25|           const k = new Error("Kollision: " + key); k.kollision = true…
+       |                     ^
+     26|         tisch.set(key, { value, version: r.version + 1 }); return { ve…
+     27|       const v = (r ? r.version : 0) + 1;      // upsert INCONDITIONNEL
+ ❯ src/lib/storage.js:720:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/__tests__/zz-o6-revue-conf2.test.js > O6 · revue adverse du correctif conf2 > ③ base SANS colonne version (supabase.js:219) — la garantie ne tient pas
+AssertionError: la confirmation de l'Einsatzleitung survit-elle ?: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/lib/__tests__/zz-o6-revue-conf2.test.js:87:80
+     85|     await B.sGet(K, {}).catch(() => {});
+     86|     await B.sSet(K, { [MA]: eintrag("ja") });
+     87|     expect(w.lies(K)[EL], "la confirmation de l'Einsatzleitung survit-…
+       |                                                                                ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  19:08:36
+   Duration  4.10s (transform 3.36s, setup 3.74s, import 18ms, tests 123ms, environment 0ms)
+

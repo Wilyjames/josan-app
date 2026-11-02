@@ -1,0 +1,146 @@
+{
+  "joue_le": "2026-09-02T19:04:42.179Z",
+  "rapport": "n431suite-transversal.json",
+  "aufruf": "--produktion --profil C:/Users/wilfr/JosanV10/profil --filtre lohn-transversal-konkurrenz",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "sondes": [
+    {
+      "nom": "lohn-transversal-konkurrenz",
+      "origine": "R01 · IV. LE TRANSVERSAL DU LIEU (concurrence Konditionen, n°307)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "PAGE A arrive connectée (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "PAGE B (second onglet, MÊME navigateur/profil — même session) arrive connectée aussi"
+        },
+        {
+          "ok": true,
+          "phrase": "les DEUX onglets atteignent STUNDENLÖHNE JE MITARBEITER, chacun sa propre lecture de l'état"
+        },
+        {
+          "ok": true,
+          "phrase": "les deux champs acceptent la frappe concurrente avant tout règlement serveur (A: 19, B: 18)"
+        },
+        {
+          "ok": true,
+          "phrase": "après rechargement franc, STUNDENLÖHNE se retrouve pour lire la vérité serveur"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 18, cible: 19, avant: 18)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TZ80-OHNE-Z vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 18, cible: 18, avant: 17)"
+        },
+        {
+          "ok": true,
+          "phrase": "PAGE A n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=false, collisionA=true)"
+        },
+        {
+          "ok": true,
+          "phrase": "si l'écriture de A a été refusée (valeur restée à 18), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionA=true"
+        },
+        {
+          "ok": true,
+          "phrase": "PAGE B n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=true, collisionB=false)"
+        },
+        {
+          "ok": true,
+          "phrase": "si l'écriture de B a été refusée (valeur restée à 17), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionB=false"
+        },
+        {
+          "ok": true,
+          "phrase": "sol rendu : P-R01-GERING36 reprend son Grundlohn CANONIQUE 18, pas une lecture de départ (lu: 18)"
+        },
+        {
+          "ok": true,
+          "phrase": "sol rendu : P-R01-TZ80-OHNE-Z reprend son Grundlohn CANONIQUE 17, pas une lecture de départ (lu: 17)"
+        }
+      ],
+      "mesures": {
+        "transversal_A_grundlohn_gefunden": {
+          "ma": "P-R01-GERING36",
+          "trouve": "18",
+          "soll": "18",
+          "glissement": false
+        },
+        "transversal_B_grundlohn_gefunden": {
+          "ma": "P-R01-TZ80-OHNE-Z",
+          "trouve": "17",
+          "soll": "17",
+          "glissement": false
+        },
+        "transversal_toasts_A": [
+          {
+            "texte": "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.",
+            "type": "toast err"
+          },
+          {
+            "texte": "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.",
+            "type": "toast err"
+          }
+        ],
+        "transversal_toasts_B": [],
+        "transversal_collision": {
+          "A": true,
+          "B": false
+        },
+        "transversal_manche2": {
+          "jouee": true,
+          "onglet": "A",
+          "ecran_net": true,
+          "champ_de_l_autre_avant": "18",
+          "encore_perime": false,
+          "cible2": "20"
+        },
+        "transversal_apres_A": "18",
+        "transversal_apres_B": "18",
+        "transversal_A_grundlohn_sol_rendu": {
+          "ma": "P-R01-GERING36",
+          "soll": "18",
+          "rendu": "18"
+        },
+        "transversal_B_grundlohn_sol_rendu": {
+          "ma": "P-R01-TZ80-OHNE-Z",
+          "soll": "17",
+          "rendu": "17"
+        }
+      },
+      "console_erreurs": []
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
+    "zustand": "profilwahl",
+    "sekunden": 7.1,
+    "gesehen": {
+      "seitenleiste": false,
+      "profilwahl": true,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Profil wählen · Wähle dein Profil, um fortzufahren. · 👑"
+    },
+    "profilwahlDurchschritten": false
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-02T19:46:02.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  }
+}

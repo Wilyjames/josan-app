@@ -1,0 +1,199 @@
+{
+ "tor": "planungRepository.planKonfliktWahlSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:876)",
+ "gestenSansRecette": 13,
+ "eingabeKeysFrequence": {
+  "tag": 6,
+  "pfad": 6,
+  "wahl": 6,
+  "grund": 6,
+  "basis": 7
+ },
+ "schirmHints": [
+  "einsatzleiter: Wochenplan › Konflikte (PlanKonflikte) › meine nehmen / die andere behalten",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Wochenplan › Konflikte (PlanKonflikte) › meine nehmen / die andere behalten",
+  "lnb: plan",
+  "verwaltung: plan",
+  "statistiker: plan",
+  "qm: plan",
+  "fahrgemeinschaft: plan",
+  "projektmanager: plan",
+  "unterkunft: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|planungRepository.planKonfliktWahlSetzen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "pfad": "blocks.0.days.3.uhrzeit",
+   "wahl": "meins",
+   "grund": "LAUF 4, essai : ma saisie 13:00-19:00 reste"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la réponse à un conflit de fusion du plan (meins ou server) pour un chemin d'une semaine ; « meins » réécrit la semaine fusionnée. Les conflits vivent en mémoire de la session (_konflikte) : il faut d'abord provoquer une fusion conflictuelle par writeWeekZusammengefuehrt (planungRepository.planKonfliktWahlSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|ohne-g0|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "pfad",
+    "wahl",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|passage|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "pfad",
+    "wahl",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "pfad",
+    "wahl",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "pfad",
+    "wahl",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-27|k10-lnb-refus-plan#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "plan"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "pfad",
+    "wahl",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-30|k10-verwaltung-refus-plan#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "plan"
+   ]
+  },
+  {
+   "id": "2026-12-03|k10-statistiker-refus-plan#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "plan"
+   ]
+  },
+  {
+   "id": "2026-12-04|k10-qm-refus-plan#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "plan"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "pfad",
+    "wahl",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-08|k10-fahrgemeinschaft-refus-plan#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "plan"
+   ]
+  },
+  {
+   "id": "2026-12-09|k10-projektmanager-refus-plan#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "plan"
+   ]
+  },
+  {
+   "id": "2026-12-13|k10-unterkunft-refus-plan#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "plan"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

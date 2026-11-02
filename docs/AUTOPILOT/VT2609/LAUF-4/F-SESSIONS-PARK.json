@@ -1,0 +1,225 @@
+{
+ "genere_le": "2026-10-12T09:30:00.000Z",
+ "par": "LAUF 4, M4 (inventaire initial) puis coordination (connexions du 12.10, ordre direct de Wilfrid : « fais les connexions »)",
+ "base": "http://lauf4.staging.localhost:4609 (copie figee locale, umgebung=staging via src/lib/umgebung.js)",
+ "dossier_etats": "C:UserswilfrJosanV10lauf4-state (hors depot ; defaut de scripts/v10/lauf4/ecran/konten.mjs#stateDir)",
+ "comptes_attendus": 30,
+ "source_inventaire": "scripts/v10/oeil/rollen-konten.mjs (ALLE_ROLLEN=15 profils p-rolle-*, VT2609_KONTEN=15 Mitarbeiter p-vt2609-m01..m15)",
+ "methode": "connexions par scripts/v10/lauf4/ecran/anmelden.mjs (porte anmeldenVt2609ImFenster, secret par geheimnisLesen seulement, copie figée servie en local) ; contrôle final --pruefen du 12.10 ~09:30 : 30/30 vivants",
+ "non_fait": [
+  "La RE-VERIFICATION a l'ecran de chaque compte (ouvrir le navigateur et lire un ecran authentifie) : volontairement laissee au premier rideau de la phase F, qui la fera compte par compte de toute facon."
+ ],
+ "comptes": [
+  {
+   "compte": "p-rolle-master",
+   "fichier": "p-rolle-master.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-chefin",
+   "fichier": "p-rolle-chefin.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-lohn",
+   "fichier": "p-rolle-lohn.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-einsatzleiter",
+   "fichier": "p-rolle-einsatzleiter.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-verwaltung",
+   "fichier": "p-rolle-verwaltung.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-kraftstoff",
+   "fichier": "p-rolle-kraftstoff.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-fuhrpark",
+   "fichier": "p-rolle-fuhrpark.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-unterkunft",
+   "fichier": "p-rolle-unterkunft.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-fahrgemeinschaft",
+   "fichier": "p-rolle-fahrgemeinschaft.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-projektmanager",
+   "fichier": "p-rolle-projektmanager.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-teamleiter",
+   "fichier": "p-rolle-teamleiter.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-material",
+   "fichier": "p-rolle-material.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-statistiker",
+   "fichier": "p-rolle-statistiker.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-lnb",
+   "fichier": "p-rolle-lnb.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-rolle-qm",
+   "fichier": "p-rolle-qm.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m01",
+   "fichier": "p-vt2609-m01.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m02",
+   "fichier": "p-vt2609-m02.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m03",
+   "fichier": "p-vt2609-m03.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m04",
+   "fichier": "p-vt2609-m04.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m05",
+   "fichier": "p-vt2609-m05.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m06",
+   "fichier": "p-vt2609-m06.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m07",
+   "fichier": "p-vt2609-m07.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m08",
+   "fichier": "p-vt2609-m08.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m09",
+   "fichier": "p-vt2609-m09.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m10",
+   "fichier": "p-vt2609-m10.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m11",
+   "fichier": "p-vt2609-m11.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m12",
+   "fichier": "p-vt2609-m12.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m13",
+   "fichier": "p-vt2609-m13.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m14",
+   "fichier": "p-vt2609-m14.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  },
+  {
+   "compte": "p-vt2609-m15",
+   "fichier": "p-vt2609-m15.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "etat": "vivant",
+   "verifie": "pruefen (jeton valide au 12.10 ~09:30 ; la preuve ecran viendra du premier rideau de la phase F)"
+  }
+ ],
+ "historique_12_10": "Deux coureurs ont couru en parallèle sans se voir (M4 sur ordre direct de Wilfrid dans sa fenêtre, la coordination sur ordre direct dans la sienne) ; collision détectée sur m02 (échec M4, repris par la coordination), M4 a arrêté son processus à l'alerte. Provenance finale : M4 = 10 p-rolle + m01, m03-m09 ; coordination = m02, m10-m15 (m11-m14 réécrits plus frais par le coureur, les états de M4 n'étant pas perdus mais remplacés par plus récent). Règle actée : un seul coureur de connexions à la fois, orchestré par la coordination."
+}

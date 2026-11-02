@@ -1,0 +1,5814 @@
+[
+ {
+  "profil": "mitarbeiter",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/mitarbeiter-1.mjs",
+  "anker": [
+   {
+    "anker": "mitarbeiter-schicht-bestaetigen",
+    "seite": 11,
+    "titel": "Plan › Schicht bestätigen / unsicher / ablehnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/bestaetigung/repository.js",
+     "src/modules/bestaetigung/logic.js",
+     "src/modules/bestaetigung/befehle.js"
+    ],
+    "tore": [
+     "bestaetigungRepository.antwort"
+    ]
+   },
+   {
+    "anker": "mitarbeiter-ganze-woche",
+    "seite": 11,
+    "titel": "Plan › Ganze Woche bestätigen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/bestaetigung/repository.js",
+     "src/modules/bestaetigung/befehle.js"
+    ],
+    "tore": [
+     "bestaetigungRepository.wocheBestaetigen"
+    ]
+   },
+   {
+    "anker": "mitarbeiter-ist-zeit",
+    "seite": 11,
+    "titel": "Plan › Ist-Zeit erfassen (et sa correction après clôture)",
+    "art": "geste",
+    "komponenten": [],
+    "tore": [
+     "abschlussRepository.istGeschlossen",
+     "lohnKlaerungRepository.anlegen"
+    ]
+   },
+   {
+    "anker": "mitarbeiter-ln",
+    "seite": 12,
+    "titel": "Plan › Leistungsnachweis hochladen / digital erfasst / entfernen",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-anwesenheit",
+    "seite": 12,
+    "titel": "Plan › Anwesenheit melden (unterwegs / vor Ort / Feierabend)",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-sakra-team",
+    "seite": 12,
+    "titel": "Plan › Team melden (Sakra)",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-problem-melden",
+    "seite": 12,
+    "titel": "Plan › Problem auf dieser Baustelle melden",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-kann-nicht",
+    "seite": 13,
+    "titel": "Plan › « Kann nicht — Einsatzleitung informieren » (Absage)",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-psa",
+    "seite": 13,
+    "titel": "Plan › PSA & Kleidung — case « vollständig »",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-notfall",
+    "seite": 13,
+    "titel": "Plan › Notfall (112, GF anrufen, Standort senden)",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "mitarbeiter",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/mitarbeiter-2.mjs",
+  "anker": [
+   {
+    "anker": "mitarbeiter-wecker",
+    "seite": 13,
+    "titel": "Plan › Wecker laden (.ics) & Browser-Erinnerung",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-stunden",
+    "seite": 14,
+    "titel": "Stunden › Verlauf & Urlaubskonto (lecture seule)",
+    "art": "lesung",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-chat-schicht",
+    "seite": 14,
+    "titel": "Chat › Team-Chat par Schicht (groupe et privé)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/chat/components/MaChatSchichten.jsx"
+    ],
+    "tore": [
+     "chatRepository.schichtKonvId"
+    ]
+   },
+   {
+    "anker": "mitarbeiter-chat-dispo",
+    "seite": 14,
+    "titel": "Chat › Disposition-Chat (par thème)",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-schwarzes-brett",
+    "seite": 14,
+    "titel": "Chat › Schwarzes Brett — lire et signer « gelesen & verstanden »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/anschlaege/components/MaAnschlaege.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-kraftstoff-anfrage",
+    "seite": 15,
+    "titel": "Anträge › ⛽ Kraftstoff — Neue Anfrage (Stepper 5 étapes)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+     "src/modules/kraftstoff/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-kraftstoff-beleg",
+    "seite": 15,
+    "titel": "Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/components/MeineAnfragen.jsx",
+     "src/modules/kraftstoff/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-urlaub",
+    "seite": 16,
+    "titel": "Anträge › 🏖 Urlaub beantragen",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-krank",
+    "seite": 16,
+    "titel": "Anträge › 🤒 Krankmeldung (+ AU-Bescheinigung)",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-gespraech",
+    "seite": 16,
+    "titel": "Anträge › 💬 Gespräch anfragen",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "mitarbeiter",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/mitarbeiter-3.mjs",
+  "anker": [
+   {
+    "anker": "mitarbeiter-sonstige",
+    "seite": 16,
+    "titel": "Anträge › 📝 Sonstiger Antrag",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-tausch",
+    "seite": 17,
+    "titel": "Anträge › 🔄 Schicht-Tausch beantragen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+     "src/modules/antraege/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-tausch-antwort",
+    "seite": 17,
+    "titel": "Anträge › Répondre à une demande de Tausch d'un collègue",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+     "src/modules/antraege/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-vorschuss",
+    "seite": 17,
+    "titel": "Anträge › 💶 Vorschuss beantragen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+     "src/modules/antraege/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-checkin",
+    "seite": 18,
+    "titel": "Anträge › 📍 Check-in « Ich bin vor Ort »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+     "src/modules/antraege/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-material-qr",
+    "seite": 18,
+    "titel": "Material › QR-Code scannen & mitnehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/components/MaterialMaBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-material-zurueck",
+    "seite": 18,
+    "titel": "Material › Zurückbringen (ins Lager) — Foto Pflicht",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/components/MaterialMaBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-material-uebergabe",
+    "seite": 18,
+    "titel": "Material › Übergabe am Einsatzort bestätigen (annehmen / teilweise / ablehnen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/components/MaterialMaBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-foto",
+    "seite": 19,
+    "titel": "Profil › Profilfoto ändern / entfernen",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-lohnabrechnung",
+    "seite": 19,
+    "titel": "Profil › Lohnabrechnungen herunterladen",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "mitarbeiter",
+  "nr": 4,
+  "datei": "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs",
+  "anker": [
+   {
+    "anker": "mitarbeiter-meine-daten",
+    "seite": 19,
+    "titel": "Profil › Meine Daten — Startpunkt (adresse) & Telefon",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-nachweise",
+    "seite": 19,
+    "titel": "Profil › Nachweise (Sehtest, Tauglichkeit …) — réponse à un document demandé",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/datencenter/repository.js"
+    ],
+    "tore": [
+     "datencenterRepository.unterlageAnfordern"
+    ]
+   },
+   {
+    "anker": "mitarbeiter-sprache-notfall",
+    "seite": 19,
+    "titel": "Profil › Sprache, Geburtstag & Notfallkontakt",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-verfuegbarkeit",
+    "seite": 20,
+    "titel": "Profil › Meine Verfügbarkeit — 21 prochains jours",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-push",
+    "seite": 20,
+    "titel": "Profil › Benachrichtigungen (Push)",
+    "art": "geste",
+    "komponenten": [],
+    "tore": [
+     "notificationsRepository.sende"
+    ]
+   },
+   {
+    "anker": "mitarbeiter-passwort",
+    "seite": 20,
+    "titel": "Profil › Passwort ändern",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-fahrzeug",
+    "seite": 20,
+    "titel": "Profil › Mein Fahrzeug — Übernahme/Rückgabe, Panne, Fahrzeug anfragen",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-unterkunft",
+    "seite": 21,
+    "titel": "Profil › Meine Unterkunft — Problem melden",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-fahrgemeinschaft",
+    "seite": 21,
+    "titel": "Profil › Meine Fahrgemeinschaft — Ich komme / Doch nicht / Kann nicht / Problem",
+    "art": "geste",
+    "komponenten": [],
+    "tore": [
+     "fahrgemeinschaftenRepository.empfangBestaetigen",
+     "fgProblemRepository.melden",
+     "fahrgemeinschaftenRepository.statusSetzen"
+    ]
+   },
+   {
+    "anker": "mitarbeiter-cloche",
+    "seite": 21,
+    "titel": "Cloche › Bestätigen/Ablehnen directement depuis la notification",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "bestaetigungRepository.antwort"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "mitarbeiter",
+  "nr": 5,
+  "datei": "scripts/v10/schirm/proben/be/mitarbeiter-5.mjs",
+  "anker": [
+   {
+    "anker": "mitarbeiter-connexion",
+    "seite": 21,
+    "titel": "Connexion & langue — écran de départ",
+    "art": "geste",
+    "komponenten": [
+     "src/AuthGate.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-erstlogin",
+    "seite": 22,
+    "titel": "FirstLogin — premier démarrage (assistant de bienvenue)",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-sans-fiche",
+    "seite": 22,
+    "titel": "Compte sans fiche — « Kein Mitarbeiter-Datensatz »",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-hors-ligne",
+    "seite": 22,
+    "titel": "Hors ligne — la file d'attente qui ne perd rien",
+    "art": "lesung",
+    "komponenten": [
+     "src/lib/storage.js",
+     "src/components/OfflineLeiste.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "mitarbeiter-neue-version",
+    "seite": 22,
+    "titel": "Neue Version — le bandeau de mise à jour",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/pwa/components/NeueVersionBanner.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "einsatzleiter",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/einsatzleiter-1.mjs",
+  "anker": [
+   {
+    "anker": "einsatzleiter-cockpit-accueil",
+    "seite": 25,
+    "titel": "Cockpit — la vue du jour (Cockpit › Heute im Einsatz / Warnungen)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-cockpit-ist-zeiten",
+    "seite": 25,
+    "titel": "Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-plan-semaine-naviguer",
+    "seite": 25,
+    "titel": "Wochenplan › WeekPicker — choisir la semaine",
+    "art": "lesung",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-plan-kasten-poser",
+    "seite": 26,
+    "titel": "Wochenplan › Kasten — poser une nouvelle case de chantier",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-plan-kasten-nommer",
+    "seite": 26,
+    "titel": "Wochenplan › Kasten — nommer le chantier et son adresse",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": [
+     "distanzRepository.adresseGeaendert"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-plan-equipe-affecter",
+    "seite": 27,
+    "titel": "Wochenplan › Kasten — affecter un homme à une cellule (l'équipe)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-plan-jour-desactiver",
+    "seite": 27,
+    "titel": "Wochenplan › Kasten — désactiver un jour",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-plan-schicht-supprimer",
+    "seite": 27,
+    "titel": "Wochenplan › Kasten — supprimer un jour de Schicht (miniature ×)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-plan-kasten-dupliquer",
+    "seite": 28,
+    "titel": "Wochenplan › Kasten — dupliquer un Kasten",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": [
+     "chatRepository.bloeckeVerschieben",
+     "bestaetigungRepository.bloeckeVerschieben"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-plan-baustelle-supprimer",
+    "seite": 28,
+    "titel": "Wochenplan › Kasten — supprimer une Baustelle entière (delB, cascade)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "einsatzleiter",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs",
+  "anker": [
+   {
+    "anker": "einsatzleiter-plan-semaine-copier",
+    "seite": 28,
+    "titel": "Wochenplan — copier la semaine (+7 jours)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-plan-material-auto",
+    "seite": 29,
+    "titel": "Wochenplan › Kasten — Material posé et colonne « mit Auto »",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-plan-stellungnahme-banner",
+    "seite": 29,
+    "titel": "Wochenplan › Kasten — bandeau Stellungnahme ouverte",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-plan-fuhrpark-lecture",
+    "seite": 29,
+    "titel": "Fuhrpark — lire véhicules et Führerscheine en planifiant",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-quartal-bilanz-lecture",
+    "seite": 29,
+    "titel": "Wochen-Übersicht & Wochenbilanz — lecture, huit blocs sur neuf",
+    "art": "lesung",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-unbest-board-lecture",
+    "seite": 30,
+    "titel": "Bestätigungen › Unbestätigt-Board — qui n'a pas confirmé",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-unbest-erinnern",
+    "seite": 30,
+    "titel": "Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"
+    ],
+    "tore": [
+     "rueckRepository.erinnern"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-unbest-rueckmeldung-erfassen",
+    "seite": 30,
+    "titel": "Bestätigungen — saisir une réponse au nom du Mitarbeiter (stellvertretend)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-unbest-valider",
+    "seite": 31,
+    "titel": "Bestätigungen — Validieren & übernehmen (appliquer une réponse recueillie)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-unbest-verwerfen",
+    "seite": 31,
+    "titel": "Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"
+    ],
+    "tore": [
+     "rueckRepository.verwerfen"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "einsatzleiter",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/einsatzleiter-3.mjs",
+  "anker": [
+   {
+    "anker": "einsatzleiter-unbest-fall-erledigt",
+    "seite": 31,
+    "titel": "Bestätigungen — marquer un Planungs-Fall comme résolu",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"
+    ],
+    "tore": [
+     "rueckRepository.fallErledigt"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-wa-rueckmeldung",
+    "seite": 32,
+    "titel": "WhatsApp-Rückmeldung — envoyer le plan, relancer, marquer bestätigt, retirer un jour",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": [
+     "bestaetigungRepository.antwort"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-durch-alle-bestaetigen",
+    "seite": 32,
+    "titel": "Durchführung — « Alle offenen als durchgeführt bestätigen »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-durch-nicht-durchgefuehrt",
+    "seite": 32,
+    "titel": "Durchführung — « Nicht durchgeführt » (Schicht non payée, motif obligatoire)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/fahrgemeinschaft/repository.js"
+    ],
+    "tore": [
+     "durchfuehrungRepository.setzen"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-durch-zuruecknehmen",
+    "seite": 33,
+    "titel": "Durchführung — « Feststellung zurücknehmen »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-praesenz-kontrolle",
+    "seite": 33,
+    "titel": "Durchführung › Präsenz-Kontrolle — Plan ⇄ Realität",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx"
+    ],
+    "tore": [
+     "kontrolleRepository.setzen"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-durch-klaerung-ln",
+    "seite": 33,
+    "titel": "Durchführung › Klärungen des LN-Managements — répondre",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx"
+    ],
+    "tore": [
+     "klaerungRepository.antworten"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-durch-klaerung-lohn",
+    "seite": 34,
+    "titel": "Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/lohn/klaerung.js",
+     "src/modules/lohn/components/LohnBereich.jsx"
+    ],
+    "tore": [
+     "lohnKlaerungRepository.antworten"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-antr-krank-decider",
+    "seite": 34,
+    "titel": "Anträge — décider une Krankmeldung (seule exception d'Anträge qu'elle tranche)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-antr-urlaub-voir",
+    "seite": 34,
+    "titel": "Anträge — voir un Urlaub ou un Tausch (sans pouvoir décider)",
+    "art": "lesung",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "einsatzleiter",
+  "nr": 4,
+  "datei": "scripts/v10/schirm/proben/be/einsatzleiter-4.mjs",
+  "anker": [
+   {
+    "anker": "einsatzleiter-antr-telephonique",
+    "seite": 35,
+    "titel": "Anträge — saisir une absence signalée par téléphone (« Telefonisch gemeldet »)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-antr-au-fehlt",
+    "seite": 35,
+    "titel": "Anträge — AU manquante encore visible (le dossier reste ouvert)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/abwesenheit/components/AbwesenheitenView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-freigabe-decider",
+    "seite": 35,
+    "titel": "Abwesenheiten › Einsatz-Freigabe — décider si l'homme sort de ses Schichten planifiées",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+     "src/modules/verwaltung/repository.js",
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "verwaltungRepository.einsatzFreigabeEntscheiden"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-freigabe-zuruecknehmen",
+    "seite": 36,
+    "titel": "Abwesenheiten › Einsatz-Freigabe — reprendre une décision déjà tranchée",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/abwesenheit/components/AbwesenheitenView.jsx"
+    ],
+    "tore": [
+     "verwaltungRepository.einsatzFreigabeZurueckziehen"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-uk-bett-zuweisen",
+    "seite": 36,
+    "titel": "Unterkunft — assigner un lit pour une période (belegen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js",
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "unterkunftRepository.belegen"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-uk-vertraege",
+    "seite": 36,
+    "titel": "Unterkunft › Verträge & Zahlungen — suivre l'échéancier",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/components/UnterkunftBereich.jsx"
+    ],
+    "tore": [
+     "unterkunftVertragRepository.planen",
+     "unterkunftZahlungRepository.erfassen"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-fg-vorschlag-valider",
+    "seite": 37,
+    "titel": "Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js",
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "fahrgemeinschaftenRepository.bestaetigen"
+    ]
+   },
+   {
+    "anker": "einsatzleiter-fg-fahrer-fehlt",
+    "seite": 37,
+    "titel": "Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Durchführung)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js",
+     "src/modules/durchfuehrung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-msgs-envoyer",
+    "seite": 37,
+    "titel": "Mitteilungen — écrire à un Mitarbeiter / diffuser à tous",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-brett-publier",
+    "seite": 38,
+    "titel": "Mitteilungen › Schwarzes Brett — publier un Anschlag",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "einsatzleiter",
+  "nr": 5,
+  "datei": "scripts/v10/schirm/proben/be/einsatzleiter-5.mjs",
+  "anker": [
+   {
+    "anker": "einsatzleiter-lohn-suivi-lecture",
+    "seite": 38,
+    "titel": "Lohn (automatisch) — suivi Büro/Baustelle, en lecture, jamais le taux (Q23)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/components/LohnBereich.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-postfach-foto",
+    "seite": 38,
+    "titel": "Baustellen-Postfach — ajouter/valider une photo de chantier",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/dateien/components/BaustellenPostfach.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-todos-meine-aufgaben",
+    "seite": 39,
+    "titel": "Meine Aufgaben — le coin todo (trois sources, répondre avec Frist)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/todo/components/TodoEcke.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "einsatzleiter-todos-ziele-bericht",
+    "seite": 39,
+    "titel": "Meine Aufgaben › Ziele & Bericht — lire ses objectifs, signaler un fait accompli, rendre compte",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/MeineZiele.jsx",
+     "src/modules/todo/components/TodoEcke.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "gf",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/gf-1.mjs",
+  "anker": [
+   {
+    "anker": "chefin-digest",
+    "seite": 42,
+    "titel": "Zahlen-Cockpit › Morgen-Digest — « Heute zuerst »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/GfCockpit.jsx",
+     "src/modules/koordination/logic.js",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-kacheln",
+    "seite": 42,
+    "titel": "Zahlen-Cockpit › Dashboards je Abteilung — la tuile cliquable",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/GfCockpit.jsx",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-mitarbeiter-dashboard",
+    "seite": 42,
+    "titel": "Zahlen-Cockpit › Mitarbeiter-Dashboard — la ligne qui ouvre le dossier",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/GfCockpit.jsx",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-zuweisen",
+    "seite": 43,
+    "titel": "Zahlen-Cockpit › Aufgabe zuweisen",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/koordination/components/GfCockpit.jsx",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-bericht-lesen",
+    "seite": 43,
+    "titel": "Berichte › Bericht lesen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/GfCockpit.jsx",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-bericht-archivieren",
+    "seite": 43,
+    "titel": "Berichte › Bericht archivieren",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/GfCockpit.jsx",
+     "src/modules/koordination/logic.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-bericht-wiederherstellen",
+    "seite": 44,
+    "titel": "Berichte › Archiv › Bericht wiederherstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/GfCockpit.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-bericht-loeschen",
+    "seite": 44,
+    "titel": "Berichte › Bericht löschen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/GfCockpit.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-organisation-zuruecknehmen",
+    "seite": 44,
+    "titel": "Koordination › Organisation d'une tâche — la retirer",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/logic.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-pruefung-aufheben",
+    "seite": 44,
+    "titel": "Koordination › Prüfung d'une tâche — l'annuler",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/logic.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "gf",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/gf-2.mjs",
+  "anker": [
+   {
+    "anker": "chefin-aufgabe-pruefen",
+    "seite": 45,
+    "titel": "Alle Aufgaben › Aufgabe prüfen (abschließen ou renvoyer « unzureichend »)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/logic.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-ziel-pruefen",
+    "seite": 45,
+    "titel": "Ziele › Ziel prüfen (jour/semaine)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-ueberwachung",
+    "seite": 45,
+    "titel": "Überwachung › radar des escalades",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-schuldfrage",
+    "seite": 45,
+    "titel": "Notation & Stellungnahme › Schuldfrage entscheiden",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/notation/logic.js",
+     "src/modules/notation/repository.js",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-note-korrektur",
+    "seite": 46,
+    "titel": "Notation & Stellungnahme › Note corriger (retirer un point manuellement)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/notation/logic.js",
+     "src/modules/notation/components/StellungnahmeBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-vorschuss",
+    "seite": 46,
+    "titel": "Anträge › Vorschuss genehmigen / ablehnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/antraege/logic.js",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-fuel-annehmen",
+    "seite": 46,
+    "titel": "Kraftstoff › Anfrage freigeben (« Annehmen »)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-fuel-ablehnen",
+    "seite": 46,
+    "titel": "Kraftstoff › Anfrage ablehnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandAnfragen.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-einsatzfreigabe-zurueck",
+    "seite": 47,
+    "titel": "Urlaub › Einsatz-Freigabe zurücknehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-nachtrag",
+    "seite": 47,
+    "titel": "Projekte › Nachtrag genehmigen / ablehnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/projekte/nachtrag.js",
+     "src/modules/projekte/components/ProjekteBereich.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "gf",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/gf-3.mjs",
+  "anker": [
+   {
+    "anker": "chefin-durchfuehrung",
+    "seite": 47,
+    "titel": "Durchführung › corriger le constat d'une Schicht",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/durchfuehrung/repository.js",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-lohn-freigeben",
+    "seite": 48,
+    "titel": "Lohn (automatisch) › Lohn freigeben",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/repository.js",
+     "src/modules/lohn/components/LohnBereich.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "lohnRepository.freigeben"
+    ]
+   },
+   {
+    "anker": "chefin-lohn-freigabe-zurueck",
+    "seite": 48,
+    "titel": "Lohn (automatisch) › Lohn-Freigabe zurücknehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/repository.js"
+    ],
+    "tore": [
+     "lohnRepository.freigabeZuruecknehmen"
+    ]
+   },
+   {
+    "anker": "chefin-lohn-export",
+    "seite": 48,
+    "titel": "Lohn-Monat › Export (CSV / DATEV / PDF / Excel)",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/modules/lohn/components/LohnBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-lohn-abzuege",
+    "seite": 48,
+    "titel": "Lohnabrechnungen › Lohnabzüge — inscrire une retenue",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/components/LohnabzuegeTab.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-monat-schliessen",
+    "seite": 49,
+    "titel": "Monat & Statistik › Monat endgültig schließen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/abschluss/repository.js",
+     "src/modules/abschluss/components/MonatsAbschluss.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "abschlussRepository.schliessen"
+    ]
+   },
+   {
+    "anker": "chefin-monat-oeffnen",
+    "seite": 49,
+    "titel": "Monat & Statistik › Monat wieder öffnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/abschluss/repository.js",
+     "src/modules/abschluss/components/MonatsAbschluss.jsx"
+    ],
+    "tore": [
+     "abschlussRepository.oeffnen"
+    ]
+   },
+   {
+    "anker": "chefin-schreibrechte",
+    "seite": 49,
+    "titel": "Stammdaten › Schreibrechte — régler la matrice des droits",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-material-admin",
+    "seite": 50,
+    "titel": "Material-QR › Administrator-Werkzeuge (Storno, Suppression, Audit)",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-bestaetigung-stellvertretend",
+    "seite": 50,
+    "titel": "Bestätigungen › répondre stellvertretend (à la place du Mitarbeiter)",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "gf",
+  "nr": 4,
+  "datei": "scripts/v10/schirm/proben/be/gf-4.mjs",
+  "anker": [
+   {
+    "anker": "chefin-ma-ansicht",
+    "seite": 50,
+    "titel": "Mitarbeiter-Ansicht › regarder par les yeux d'un salarié",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-kosten-zuordnung",
+    "seite": 50,
+    "titel": "Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/logic.js",
+     "src/modules/statistik/components/KostenInventar.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "chefin-rentab-defizit",
+    "seite": 51,
+    "titel": "Rentabilität je Baustelle / Defizit-Analyse — lecture",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/logic.js",
+     "src/modules/koordination/components/GfCockpit.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "teamleiter",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/teamleiter-1.mjs",
+  "anker": [
+   {
+    "anker": "teamleiter-koord-cockpit",
+    "seite": 53,
+    "titel": "Koordinations-Cockpit (koord › accueil)",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-aufgabe-zuweisen",
+    "seite": 54,
+    "titel": "Alle Aufgaben › ＋ Aufgabe zuweisen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": [
+     "koordinationRepository.todoSpeichern"
+    ]
+   },
+   {
+    "anker": "teamleiter-aufgabe-statut",
+    "seite": 54,
+    "titel": "Alle Aufgaben › ligne d'une tâche — cycle de statut",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": [
+     "koordinationRepository.todoStatus"
+    ]
+   },
+   {
+    "anker": "teamleiter-aufgabe-pruefung",
+    "seite": 54,
+    "titel": "Alle Aufgaben › Abschließen (geprüft) / Unzureichend",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-aufgabe-pruefung-aufheben",
+    "seite": 55,
+    "titel": "Alle Aufgaben › Prüfung aufheben",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-aufgabe-organisation",
+    "seite": 55,
+    "titel": "Überwachung › Organisation akzeptieren",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-aufgabe-organisation-zurueck",
+    "seite": 55,
+    "titel": "Überwachung › Organisation zurücknehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-aufgabe-loeschen",
+    "seite": 56,
+    "titel": "Alle Aufgaben › 🗑 (corbeille d'une tâche)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-aufgabe-kommentare",
+    "seite": 56,
+    "titel": "Alle Aufgaben › 💬 Kommentare",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-ziel-anlegen",
+    "seite": 56,
+    "titel": "Ziele › ＋ Ziel anlegen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "teamleiter",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/teamleiter-2.mjs",
+  "anker": [
+   {
+    "anker": "teamleiter-ziel-pruefung",
+    "seite": 57,
+    "titel": "Ziele › Prüfung (Abschließen / Unzureichend d'une Rückmeldung)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-ziel-verdict-manuel",
+    "seite": 57,
+    "titel": "Ziele › erreicht / verfehlt / offen (verdict direct, sans Rückmeldung)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-ziel-loeschen",
+    "seite": 57,
+    "titel": "Ziele › 🗑 Ziel löschen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-berichte-lesen",
+    "seite": 58,
+    "titel": "Koordination › Berichte der Abteilungen — lesen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-berichte-archiv",
+    "seite": 58,
+    "titel": "Koordination › Berichte — archivieren / wiederherstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/repository.js",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-ueberwachung-abteilungen",
+    "seite": 58,
+    "titel": "Überwachung › toutes les Abteilungen (tableau + clic-through)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-ueberwachung-zugewiesen",
+    "seite": 58,
+    "titel": "Überwachung › tâches assignées (avancée & Organisation)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/koordination/components/TeamleiterBereich.jsx",
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-eskalation-aufgabe-fallige",
+    "seite": 59,
+    "titel": "Aufgaben › escalade automatique (24 h sans réponse)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/koordination/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-praesenz-kontrolle",
+    "seite": 59,
+    "titel": "Durchführung › Präsenz-Kontrolle (l'appel du chantier)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/lib/roles.js",
+     "src/lib/dienste.js"
+    ],
+    "tore": [
+     "kontrolleRepository.setzen"
+    ]
+   },
+   {
+    "anker": "teamleiter-durchfuehrung-abschluss",
+    "seite": 59,
+    "titel": "Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "durchfuehrungRepository.setzen"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "teamleiter",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/teamleiter-3.mjs",
+  "anker": [
+   {
+    "anker": "teamleiter-sakra-kanal",
+    "seite": 60,
+    "titel": "LN-Management › Sakra-Kanal",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/ln/components/SakraKanal.jsx",
+     "src/modules/ln/kanal.js",
+     "src/modules/ln/hooks.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-ln-anfordern",
+    "seite": 60,
+    "titel": "LN-Management › réclamer un Nachweis (LN anfordern) — chasser, pas décider",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/anfrageRepository.js",
+     "src/modules/ln/components/LnManagementView.jsx"
+    ],
+    "tore": [
+     "lnAnfrageRepository.anfordern",
+     "anfrageRepository.js"
+    ]
+   },
+   {
+    "anker": "teamleiter-antrag-urlaub",
+    "seite": 60,
+    "titel": "Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/antraege/repository.js",
+     "src/modules/antraege/timeline.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-nachtrag-einreichen",
+    "seite": 61,
+    "titel": "Projekte › Nachtrag erfassen & einreichen (sans décider)",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/modules/projekte/components/ProjekteBereich.jsx",
+     "src/modules/projekte/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-entscheidung-umsetzen",
+    "seite": 61,
+    "titel": "Entscheidungen umsetzen — un droit sans écran atteignable",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/modules/statistik/components/WirtschaftCockpit.jsx",
+     "src/legacy/App.jsx"
+    ],
+    "tore": [
+     "entscheidungRepository.statusSetzen"
+    ]
+   },
+   {
+    "anker": "teamleiter-schreibrechte",
+    "seite": 61,
+    "titel": "Stammdaten › Schreibrechte — régler la matrice des domaines d'écriture",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-verlauf-lire",
+    "seite": 62,
+    "titel": "Verlauf › lire le journal global de l'application",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/verlauf/components/VerlaufView.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-verlauf-richtigstellen",
+    "seite": 62,
+    "titel": "Verlauf › Richtigstellung d'une ligne",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verlauf/repository.js"
+    ],
+    "tore": [
+     "verlaufRepository.richtigstellen"
+    ]
+   },
+   {
+    "anker": "teamleiter-postfach",
+    "seite": 62,
+    "titel": "Baustellen-Postfach — le dossier complet d'un chantier",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-unbest-board",
+    "seite": 62,
+    "titel": "Bestätigungen (unbest) — surveiller les confirmations, sans les signer",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "teamleiter",
+  "nr": 4,
+  "datei": "scripts/v10/schirm/proben/be/teamleiter-4.mjs",
+  "anker": [
+   {
+    "anker": "teamleiter-plan-kasten",
+    "seite": 63,
+    "titel": "Wochenplan (plan) — poser un Kasten (droit rarement exercé)",
+    "art": "lesung",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "teamleiter-schwarzes-brett",
+    "seite": 63,
+    "titel": "Schwarzes Brett (msgs) — publier un Aushang",
+    "art": "lesung",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "lohn",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/lohn-1.mjs",
+  "anker": [
+   {
+    "anker": "lohn-monat-ouvrir",
+    "seite": 66,
+    "titel": "Lohn-Monat › ouvrir le mois, déplier une ligne",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/components/LohnBereich.jsx",
+     "src/modules/lohn/logic.js",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-export-pdf",
+    "seite": 66,
+    "titel": "Lohn-Monat › Export PDF (Premium)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/components/LohnBereich.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-export-excel",
+    "seite": 66,
+    "titel": "Lohn-Monat › Export Excel (Premium)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/components/LohnBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-export-csv",
+    "seite": 67,
+    "titel": "Lohn-Monat › Export CSV",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/components/LohnBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-export-datev",
+    "seite": 67,
+    "titel": "Lohn-Monat › Export DATEV",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/components/LohnBereich.jsx",
+     "src/modules/lohn/logic.js",
+     "src/lib/sentinelle.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-freigeben",
+    "seite": 67,
+    "titel": "Lohn-Monat › Lohn freigeben (par salarié)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/repository.js",
+     "src/modules/lohn/components/LohnBereich.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "verwaltungRepository.uebersicht",
+     "lohnRepository.freigeben"
+    ]
+   },
+   {
+    "anker": "lohn-freigabe-zurueck",
+    "seite": 68,
+    "titel": "Lohn-Monat › Freigabe zurücknehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/repository.js"
+    ],
+    "tore": [
+     "lohnRepository.freigabeZuruecknehmen"
+    ]
+   },
+   {
+    "anker": "lohn-pruefassistent",
+    "seite": 68,
+    "titel": "Lohn-Monat › Prüfassistent (le panneau des anomalies)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/pruefassistent.js",
+     "src/modules/lohn/components/PruefassistentPanel.jsx",
+     "src/modules/abschluss/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-klaerung-anlegen",
+    "seite": 68,
+    "titel": "Klärung › Fall anlegen (« Klärung erforderlich »)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/klaerung.js",
+     "src/modules/lohn/components/KlaerungTab.jsx"
+    ],
+    "tore": [
+     "lohnKlaerungRepository.anlegen"
+    ]
+   },
+   {
+    "anker": "lohn-klaerung-fragen",
+    "seite": 69,
+    "titel": "Klärung › poser la question à l'Einsatzleitung (« Frage gesendet »)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/klaerung.js",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx"
+    ],
+    "tore": [
+     "lohnKlaerungRepository.fragen",
+     "lohnKlaerungRepository.antworten"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "lohn",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/lohn-2.mjs",
+  "anker": [
+   {
+    "anker": "lohn-klaerung-geklaert",
+    "seite": 69,
+    "titel": "Klärung › trancher (« geklärt »)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/klaerung.js"
+    ],
+    "tore": [
+     "lohnKlaerungRepository.geklaert"
+    ]
+   },
+   {
+    "anker": "lohn-klaerung-freigeben",
+    "seite": 69,
+    "titel": "Klärung › libérer pour la paie (« für Lohn freigegeben »)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/klaerung.js"
+    ],
+    "tore": [
+     "lohnKlaerungRepository.freigeben"
+    ]
+   },
+   {
+    "anker": "lohn-klaerung-freigabe-zurueck",
+    "seite": 69,
+    "titel": "Klärung › reprendre une libération (« für Lohn freigegeben » → « geklärt »)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/klaerung.js"
+    ],
+    "tore": [
+     "lohnKlaerungRepository.freigabeZuruecknehmen"
+    ]
+   },
+   {
+    "anker": "lohn-klaerung-verwerfen",
+    "seite": 70,
+    "titel": "Klärung › écarter un cas / le reprendre (corbeille)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/klaerung.js"
+    ],
+    "tore": [
+     "lohnKlaerungRepository.fallVerwerfen"
+    ]
+   },
+   {
+    "anker": "lohn-stundenloehne",
+    "seite": 70,
+    "titel": "Konditionen › Stundenlöhne — Grundlohn & Funktionszusatz",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/lohnsaetze.js",
+     "src/modules/lohn/components/LohnBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-zuschlag-saetze",
+    "seite": 70,
+    "titel": "Konditionen › Zuschlag-Sätze (règles + Lohnart DATEV)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/components/LohnBereich.jsx",
+     "src/modules/lohn/nachweis.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-pausenregeln",
+    "seite": 71,
+    "titel": "Konditionen › Pausenregeln",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/lohn/components/LohnBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-absenzen-lohn",
+    "seite": 71,
+    "titel": "Konditionen › Absenzen × Lohn (payé/non payé par Vertragsart)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/components/LohnBereich.jsx",
+     "src/lib/vertrag.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-konfig-auto",
+    "seite": 71,
+    "titel": "Konditionen › Automatischer Lohn — réglages (v2)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/repository.js",
+     "src/modules/lohn/components/LohnBereich.jsx"
+    ],
+    "tore": [
+     "lohnRepository.konfigSetzen"
+    ]
+   },
+   {
+    "anker": "lohn-nachweis-saetze",
+    "seite": 71,
+    "titel": "Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/lohn/nachweis.js",
+     "src/modules/lohn/components/LohnBereich.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "lohn",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/lohn-3.mjs",
+  "anker": [
+   {
+    "anker": "lohn-nachweis-pdf",
+    "seite": 72,
+    "titel": "Nachweis › générer le Stundenzettel (PDF Vorlage)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/repository.js",
+     "src/modules/lohn/components/NachweisTab.jsx",
+     "src/modules/lohn/nachweis.js"
+    ],
+    "tore": [
+     "lohnRepository.nachweisErzeugt"
+    ]
+   },
+   {
+    "anker": "lohn-nachweis-azk",
+    "seite": 72,
+    "titel": "Nachweis › AZK Vormonat (la chaîne du compte-temps)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/lohn/nachweis.js",
+     "src/modules/lohn/components/NachweisTab.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-nachweis-buero-baustelle",
+    "seite": 72,
+    "titel": "Nachweis › Baustelle/Büro — deux documents indépendants",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/lohn/nachweis.js",
+     "src/modules/lohn/components/NachweisTab.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-verlauf-exports",
+    "seite": 73,
+    "titel": "Mitarbeiter-Verlauf › exports (PDF Vorlage, Übersicht, CSV)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/components/LohnBereich.jsx",
+     "src/modules/lohn/export.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-buero-eintragen",
+    "seite": 73,
+    "titel": "Büro › saisir une heure (eintragen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/buero.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "lohnRepository.freigabeSperre",
+     "bueroRepository.eintragen"
+    ]
+   },
+   {
+    "anker": "lohn-buero-bearbeiten",
+    "seite": 73,
+    "titel": "Büro › corriger une écriture (bearbeiten)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/buero.js"
+    ],
+    "tore": [
+     "bueroRepository.bearbeiten"
+    ]
+   },
+   {
+    "anker": "lohn-buero-pruefen",
+    "seite": 73,
+    "titel": "Büro › valider une ligne ou tout le mois (pruefen / monatPruefen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/buero.js"
+    ],
+    "tore": [
+     "bueroRepository.pruefen"
+    ]
+   },
+   {
+    "anker": "lohn-buero-pruefung-aufheben",
+    "seite": 74,
+    "titel": "Büro › reprendre une validation (pruefungAufheben)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/buero.js"
+    ],
+    "tore": [
+     "bueroRepository.pruefungAufheben"
+    ]
+   },
+   {
+    "anker": "lohn-buero-corbeille",
+    "seite": 74,
+    "titel": "Büro › supprimer / restaurer une écriture (corbeille)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/buero.js"
+    ],
+    "tore": [
+     "bueroRepository.loeschen",
+     "bueroRepository.wiederherstellen"
+    ]
+   },
+   {
+    "anker": "lohn-buero-konditionen",
+    "seite": 74,
+    "titel": "Büro › régler la condition d'un homme (Fixgehalt/Soll)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/buero.js"
+    ],
+    "tore": [
+     "bueroRepository.konditionSetzen"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "lohn",
+  "nr": 4,
+  "datei": "scripts/v10/schirm/proben/be/lohn-4.mjs",
+  "anker": [
+   {
+    "anker": "lohn-buero-abschluss",
+    "seite": 75,
+    "titel": "Büro › fermer / rouvrir le mois (photo + DATEV Büro)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/buero.js"
+    ],
+    "tore": [
+     "bueroRepository.monatSchliessen",
+     "bueroRepository.monatOeffnen"
+    ]
+   },
+   {
+    "anker": "lohn-abzuege-vorschuss",
+    "seite": 75,
+    "titel": "Abzüge › couper un Vorschuss au 15 (abziehen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/antraege/repository.js",
+     "src/modules/lohn/components/LohnabzuegeTab.jsx",
+     "src/modules/lohn/rechte.js"
+    ],
+    "tore": [
+     "sonstigeAntraegeRepository.vorschussAbziehen"
+    ]
+   },
+   {
+    "anker": "lohn-abzuege-vorschuss-storno",
+    "seite": 75,
+    "titel": "Abzüge › reprendre une coupe de Vorschuss (abzugStornieren)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/antraege/repository.js",
+     "src/modules/lohn/components/LohnabzuegeTab.jsx"
+    ],
+    "tore": [
+     "sonstigeAntraegeRepository.abzugStornieren"
+    ]
+   },
+   {
+    "anker": "lohn-abzuege-kraftstoff-decide",
+    "seite": 76,
+    "titel": "Abzüge › décider une retenue carburant (bestätigen/ablehnen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/lohn/components/LohnabzuegeTab.jsx"
+    ],
+    "tore": [
+     "kraftstoffRepository.lohnabzugVorschlagen",
+     "kraftstoffRepository.lohnabzugBestaetigen",
+     "kraftstoffRepository.lohnabzugAblehnen"
+    ]
+   },
+   {
+    "anker": "lohn-abzuege-kraftstoff-storno",
+    "seite": 76,
+    "titel": "Abzüge › reprendre une retenue carburant confirmée (lohnabzugStornieren)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.lohnabzugStornieren"
+    ]
+   },
+   {
+    "anker": "lohn-abschluss-schliessen",
+    "seite": 76,
+    "titel": "Monatsabschluss › fermer le mois (photo)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/abschluss/repository.js",
+     "src/modules/abschluss/logic.js",
+     "src/modules/abschluss/components/MonatsAbschluss.jsx"
+    ],
+    "tore": [
+     "abschlussRepository.schliessen"
+    ]
+   },
+   {
+    "anker": "lohn-abschluss-erzwungen",
+    "seite": 77,
+    "titel": "Monatsabschluss › fermer malgré des points ouverts (trotzdem schließen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/abschluss/components/MonatsAbschluss.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lohn-abschluss-oeffnen",
+    "seite": 77,
+    "titel": "Monatsabschluss › rouvrir le mois (motif, point de restauration)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/abschluss/repository.js",
+     "src/modules/abschluss/components/MonatsAbschluss.jsx",
+     "src/lib/backup.js"
+    ],
+    "tore": [
+     "abschlussRepository.oeffnen"
+    ]
+   },
+   {
+    "anker": "lohn-suche-globale",
+    "seite": 77,
+    "titel": "Recherche globale › « Mitarbeiter suchen … »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/lohn/components/LohnBereich.jsx",
+     "src/modules/lohn/components/KlaerungTab.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "verwaltung",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/verwaltung-1.mjs",
+  "anker": [
+   {
+    "anker": "verwaltung-stamm-nouveau-mitarbeiter",
+    "seite": 80,
+    "titel": "Stammdaten › « + Mitarbeiter » — entrée d'un nouvel homme",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-stamm-mitarbeiter-entfernen",
+    "seite": 80,
+    "titel": "Stammdaten › « × » — un départ (Austritt)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": [
+     "verwaltungRepository.mitarbeiterEntfernt",
+     "fuhrparkRepository.mitarbeiterEntfernt",
+     "sonstigeAntraegeRepository.mitarbeiterEntfernt",
+     "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+     "unterkunftRepository.mitarbeiterEntfernt",
+     "materialRepository.mitarbeiterEntfernt"
+    ]
+   },
+   {
+    "anker": "verwaltung-sperrregel",
+    "seite": 81,
+    "titel": "Stammdaten › « Sperrregel für die Planung ändern? » — le régime documentaire",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-eigener-verlauf",
+    "seite": 81,
+    "titel": "Stammdaten › journal filtré — relire ses propres écritures",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-dokumenttyp-anlegen",
+    "seite": 81,
+    "titel": "Dokumente & Scheine › « + Typ » — créer un Dokumenttyp",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js",
+     "src/modules/verwaltung/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-dokumenttyp-pflicht",
+    "seite": 82,
+    "titel": "Dokumenttypen-Register › « ⚠ Pflicht » — armer/désarmer le blocage",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js",
+     "src/modules/verwaltung/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-dokumenttyp-warnung",
+    "seite": 82,
+    "titel": "Dokumenttypen-Register › « Warnung (Tage vor Ablauf) » — l'escalier d'alerte",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-dokumenttyp-loeschen-retour",
+    "seite": 82,
+    "titel": "Dokumenttypen-Register › 🗑 supprimer et ↩ rendre un Dokumenttyp",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-funktionen",
+    "seite": 83,
+    "titel": "Unterlagenkasten › « Funktionen bearbeiten »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js",
+     "src/modules/verwaltung/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-dokument-hinzufuegen",
+    "seite": 83,
+    "titel": "Unterlagenkasten › « ＋ Dokument hinzufügen » — déposer une pièce",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "verwaltung",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/verwaltung-2.mjs",
+  "anker": [
+   {
+    "anker": "verwaltung-dokument-pruefen",
+    "seite": 83,
+    "titel": "Unterlagenkasten › « ✓ geprüft / ? unklar / ✕ ungültig » — le contrôle",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js",
+     "src/modules/verwaltung/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-dokument-entfernen-retour",
+    "seite": 84,
+    "titel": "Unterlagenkasten › 🗑 retirer et ↩ rendre un document",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-dokument-endgueltig",
+    "seite": 84,
+    "titel": "Archivierte Dokumente › « 🗑 Endgültig löschen » — la purge Art. 17 DSGVO",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-radare-dokumente",
+    "seite": 84,
+    "titel": "Dokumente & Scheine › les deux radars — « Wer ist nicht planbar » / « Läuft demnächst ab »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-schulung-anlegen",
+    "seite": 85,
+    "titel": "Schulungen › « ＋ Schulung »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js",
+     "src/modules/verwaltung/logic.js",
+     "src/modules/notifications/ereignisse.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-schulung-bezahlt",
+    "seite": 85,
+    "titel": "Schulungen › « ⏳ offen — bezahlt? » — marquer réglé",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-schulung-loeschen-retour",
+    "seite": 85,
+    "titel": "Schulungen › 🗑 entfernen et ↩ wiederherstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-urlaub-vorlage",
+    "seite": 86,
+    "titel": "Urlaub-Verwaltung › « 📤 Vorlage hochladen » — le formulaire officiel",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-urlaubskonto-bearbeiten",
+    "seite": 86,
+    "titel": "Urlaub-Verwaltung › « ✎ bearbeiten » — corriger le compte de congés",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-verfall-aufheben",
+    "seite": 86,
+    "titel": "Urlaub-Verwaltung › « ↩ Verfall aufheben » — démentir une péremption",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "verwaltung",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/verwaltung-3.mjs",
+  "anker": [
+   {
+    "anker": "verwaltung-abwesenheit-telefonisch",
+    "seite": 87,
+    "titel": "Anträge › « ☎ Abwesenheit erfassen » — un appel téléphonique reçu",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": [
+     "verwaltungRepository.urlaubVerbuchen"
+    ]
+   },
+   {
+    "anker": "verwaltung-kosten-erfassen",
+    "seite": 87,
+    "titel": "Kosten › « ＋ Kostenposition »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js",
+     "src/modules/verwaltung/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-verpflegung-baustelle",
+    "seite": 87,
+    "titel": "Kosten › « ＋ » — Verpflegung je Baustelle",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-kosten-loeschen-retour",
+    "seite": 87,
+    "titel": "Kosten › 🗑 entfernen et ↩ wiederherstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-medizinisch-hochladen",
+    "seite": 88,
+    "titel": "Medizinische Unterlagen › « ＋ Hochladen »",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-medizinisch-oeffnen",
+    "seite": 88,
+    "titel": "Medizinische Unterlagen › « 🔓 Öffnen (protokolliert) »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-medizinisch-loeschen",
+    "seite": 88,
+    "titel": "Medizinische Unterlagen › « 🗑 löschen »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-psa-artikel",
+    "seite": 88,
+    "titel": "PSA & Kleidung › « ＋ PSA-Artikel » et sa corbeille",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-psa-bestellung-anlegen",
+    "seite": 89,
+    "titel": "PSA & Kleidung › « ＋ » — commander",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-psa-livraison",
+    "seite": 89,
+    "titel": "PSA & Kleidung › « ✓ Buchen » et « ↩ zurücknehmen » — la livraison",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "verwaltung",
+  "nr": 4,
+  "datei": "scripts/v10/schirm/proben/be/verwaltung-4.mjs",
+  "anker": [
+   {
+    "anker": "verwaltung-psa-bestellung-loeschen-retour",
+    "seite": 89,
+    "titel": "PSA & Kleidung › 🗑 entfernen et ↩ wiederherstellen la Bestellung",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-datencenter-pruefen",
+    "seite": 90,
+    "titel": "Datencenter › « Dokument prüfen » — Bearbeitungsstand & Notiz",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/datencenter/components/DokumentPruefDialog.jsx",
+     "src/modules/datencenter/repository.js",
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "dateienRepository.statusSetzen"
+    ]
+   },
+   {
+    "anker": "verwaltung-datencenter-anfordern",
+    "seite": 90,
+    "titel": "Datencenter › « 📨 Dokument anfordern » — réclamer la pièce à celui qui l'a",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/datencenter/repository.js",
+     "src/modules/datencenter/components/DokumentPruefDialog.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-bestaetigungen",
+    "seite": 90,
+    "titel": "Bestätigungen › « WER HAT FÜR WEN BESTÄTIGT » — Personalakte, lecture seule",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/verwaltung/components/BestaetigungenTab.jsx",
+     "src/modules/verwaltung/bestaetigungenAkte.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "verwaltung-unterkunft-vertrag",
+    "seite": 91,
+    "titel": "Unterkunft › contrats & paiements — co-écriture",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/modules/unterkunft/repository.js",
+     "src/modules/unterkunft/components/UnterkunftVertraege.jsx"
+    ],
+    "tore": [
+     "unterkuntRepository.mitarbeiterEntfernt"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "material",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/material-1.mjs",
+  "anker": [
+   {
+    "anker": "material-woche-position-editer",
+    "seite": 94,
+    "titel": "Material › Woche (bearbeiten) — éditer une position matérielle",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/legacy/App.jsx",
+     "src/modules/material/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-bedarf-historie",
+    "seite": 94,
+    "titel": "Material › Woche — « Bedarf aus der Historie » (prévision proposée)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/material/bestandslage.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-message-equipe-jour",
+    "seite": 94,
+    "titel": "Material › Woche — message au jour à l'équipe (MatTeamMsg)",
+    "art": "lesung",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-verlauf-filtrable",
+    "seite": 95,
+    "titel": "Material › Verlauf — consulter le journal du matériel (filtrable)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/material/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-artikel-anlegen",
+    "seite": 95,
+    "titel": "Material › Bestand & Radar — « + Artikel » (créer une fiche d'inventaire)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/logic.js",
+     "src/legacy/App.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "materialRepository.inventarSpeichern"
+    ]
+   },
+   {
+    "anker": "material-artikel-modifier",
+    "seite": 95,
+    "titel": "Material › Bestand & Radar — modifier un article (formulaire ✎ / édition rapide)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "materialRepository.inventarFeld"
+    ]
+   },
+   {
+    "anker": "material-artikel-supprimer",
+    "seite": 96,
+    "titel": "Material › Bestand & Radar — supprimer un article (🗑)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "materialRepository.inventarLoeschen"
+    ]
+   },
+   {
+    "anker": "material-nachbestell-radar",
+    "seite": 96,
+    "titel": "Material › Bestand & Radar — NACHBESTELL-RADAR (lecture)",
+    "art": "lesung",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/material/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-rueckgabe-radar",
+    "seite": 96,
+    "titel": "Material › Bestand & Radar — RÜCKGABE-RADAR (lecture + lien)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/material/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-kaskade-storno",
+    "seite": 97,
+    "titel": "Material › Bestand & Radar — kaskade « MATERIAL-AUSGANG ANNULLIERT »",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/material/bestandslage.js",
+     "src/modules/material/logic.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "material",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/material-2.mjs",
+  "anker": [
+   {
+    "anker": "material-engpass-avant-einsatz",
+    "seite": 97,
+    "titel": "Material › Woche — alerte « Materialprüfung vor Einsatz erforderlich » (Engpass)",
+    "art": "lesung",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/material/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-lage-bestandslage",
+    "seite": 97,
+    "titel": "Material › Lage & Analyse — BESTANDSLAGE (les neuf états réels)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/material/bestandslage.js",
+     "src/modules/material/components/MaterialLage.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-lage-reutilisation",
+    "seite": 98,
+    "titel": "Material › Lage & Analyse — « Vor dem Neu-Ausgeben » (réutilisation)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/bestandslage.js",
+     "src/modules/material/components/MaterialLage.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-lage-cout-pour-rien",
+    "seite": 98,
+    "titel": "Material › Lage & Analyse — « Was das Material umsonst kostet » (pertes, immobilisé, surstock)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/bestandslage.js",
+     "src/modules/material/components/MaterialLage.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-qr-scannen",
+    "seite": 98,
+    "titel": "Material-QR › Scannen — résoudre un code (caméra ou saisie manuelle)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/material/components/MaterialScan.jsx",
+     "src/modules/material/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-ausgeben-direkt",
+    "seite": 99,
+    "titel": "Material-QR › Artikel — Ausgeben (sortie directe vers un chantier)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/components/MaterialAktionSheet.jsx",
+     "src/modules/notifications/ereignisse.js"
+    ],
+    "tore": [
+     "materialRepository.bewegungBuchen"
+    ]
+   },
+   {
+    "anker": "material-ausgeben-depot",
+    "seite": 99,
+    "titel": "Material-QR › Artikel — Ausgeben « am Ausgabeort ablegen » (remise différée, à confirmer)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/components/MaterialAktionSheet.jsx",
+     "src/modules/material/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-zuruecknehmen-direkt",
+    "seite": 99,
+    "titel": "Material-QR › Artikel — Zurücknehmen (retour direct au comptoir)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/logic.js",
+     "src/modules/material/components/MaterialAktionSheet.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-storno-position",
+    "seite": 100,
+    "titel": "QR-Verfolgung › Übersicht — « Ganze Position stornieren » & Journal › « ↩ Storno »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/logic.js",
+     "src/modules/material/components/MaterialVerfolgung.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "materialRepository.ausgabeStornieren"
+    ]
+   },
+   {
+    "anker": "material-storno-aufheben",
+    "seite": 100,
+    "titel": "QR-Verfolgung › Journal — « ↺ Storno aufheben »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "materialRepository.stornoAufheben"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "material",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/material-3.mjs",
+  "anker": [
+   {
+    "anker": "material-transferieren",
+    "seite": 100,
+    "titel": "QR-Verfolgung › Übersicht / Bericht — « ⇄ Transferieren » (Baustelle → Baustelle)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/verlauf/aktionen.js",
+     "src/modules/material/components/MaterialVerfolgung.jsx"
+    ],
+    "tore": [
+     "materialRepository.transferBuchen"
+    ]
+   },
+   {
+    "anker": "material-sammel-rueckgabe",
+    "seite": 101,
+    "titel": "QR-Verfolgung › Übersicht — Sammel-Rückgabe (retour par exception)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/bestandslage.js",
+     "src/modules/material/components/MaterialVerfolgung.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-rueckgabe-freigeben",
+    "seite": 101,
+    "titel": "QR-Verfolgung › Prüfung — « ✓ Freigeben » (une Rückgabe soumise par un Mitarbeiter)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/components/MaterialVerfolgung.jsx",
+     "src/modules/notifications/ereignisse.js"
+    ],
+    "tore": [
+     "materialRepository.rueckgabeEntscheiden"
+    ]
+   },
+   {
+    "anker": "material-rueckgabe-ablehnen",
+    "seite": 101,
+    "titel": "QR-Verfolgung › Prüfung — « Ablehnen » (une Rückgabe soumise, refusée)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/components/MaterialVerfolgung.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-rueckgabe-decision-changer",
+    "seite": 102,
+    "titel": "QR-Verfolgung › Prüfung — « ↩ Entscheidung ändern » (démentir une Freigabe ou un refus)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/components/MaterialVerfolgung.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "materialRepository.rueckgabeNeuEntscheiden"
+    ]
+   },
+   {
+    "anker": "material-vorschlaege-radar",
+    "seite": 102,
+    "titel": "QR-Verfolgung › Vorschläge — accepter / refuser un Vorschlag du radar",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/logic.js",
+     "src/modules/material/repository.js",
+     "src/modules/material/components/MaterialVorschlaege.jsx",
+     "src/modules/notifications/ereignisse.js"
+    ],
+    "tore": [
+     "materialRepository.vorschlagEntscheiden"
+    ]
+   },
+   {
+    "anker": "material-nicht-angekommen",
+    "seite": 103,
+    "titel": "QR-Verfolgung › Journal — « ⚠ Nicht angekommen » (Fehlschlag) & la veille automatique des 14 jours",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/logic.js",
+     "src/modules/material/components/MaterialVerfolgung.jsx",
+     "src/modules/notifications/ereignisse.js"
+    ],
+    "tore": [
+     "materialRepository.fehlschlagVerbuchen"
+    ]
+   },
+   {
+    "anker": "material-fehlschlag-aufheben",
+    "seite": 103,
+    "titel": "QR-Verfolgung › Journal — « ↺ Fehlschlag aufheben »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "materialRepository.fehlschlagAufheben"
+    ]
+   },
+   {
+    "anker": "material-menge-korrigieren",
+    "seite": 103,
+    "titel": "QR-Verfolgung › Journal — « ✎ Menge » (corriger la quantité d'une écriture)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "materialRepository.bewegungMengeKorrigieren"
+    ]
+   },
+   {
+    "anker": "material-annahme-korrigieren",
+    "seite": 104,
+    "titel": "QR-Verfolgung › Journal — « ✎ Doch voll erhalten / Doch abgelehnt / Teilannahme » (corriger une réponse d'Übergabe)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "materialRepository.annahmeKorrigieren"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "material",
+  "nr": 4,
+  "datei": "scripts/v10/schirm/proben/be/material-4.mjs",
+  "anker": [
+   {
+    "anker": "material-verlust-melden",
+    "seite": 104,
+    "titel": "QR-Verfolgung › Journal — « ✖ Verlust » (l'objet perdu)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/logic.js",
+     "src/modules/verlauf/aktionen.js",
+     "src/modules/material/components/MaterialVerfolgung.jsx"
+    ],
+    "tore": [
+     "materialRepository.verlustBuchen"
+    ]
+   },
+   {
+    "anker": "material-schaden-melden",
+    "seite": 104,
+    "titel": "QR-Verfolgung › Journal — « 💥 Schaden » (matériel détruit sur place)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-journal-supprimer-ligne",
+    "seite": 105,
+    "titel": "QR-Verfolgung › Journal — 🗑 supprimer une ligne / réinitialiser tout le tableau (Administrator)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/legacy/App.jsx"
+    ],
+    "tore": [
+     "materialRepository.bewegungLoeschen",
+     "materialRepository.bewegungenLeeren"
+    ]
+   },
+   {
+    "anker": "material-etiketten-qr-einzel",
+    "seite": 105,
+    "titel": "QR-Verfolgung › Artikel — Étiquettes QR & « Individuelle QR-Codes je Kategorie » (Administrator)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/logic.js",
+     "src/legacy/App.jsx"
+    ],
+    "tore": [
+     "materialRepository.qrEinzelKategorieSetzen"
+    ]
+   },
+   {
+    "anker": "material-ma-mitnehmen",
+    "seite": 105,
+    "titel": "Mitarbeiter › Material — « ➡ Mitnehmen » (scan QR pour prendre)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/components/MaterialMaBereich.jsx",
+     "src/lib/roles.js",
+     "src/modules/notifications/ereignisse.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-ma-rueckgabe-einreichen",
+    "seite": 106,
+    "titel": "Mitarbeiter › Material — « Noch bei mir » › « ↩ Ins Lager zurückbringen » (Rückgabe einreichen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/components/MaterialMaBereich.jsx",
+     "src/modules/notifications/ereignisse.js"
+    ],
+    "tore": [
+     "materialRepository.rueckgabeEinreichen"
+    ]
+   },
+   {
+    "anker": "material-ma-uebergabe-bestaetigen",
+    "seite": 106,
+    "titel": "Mitarbeiter › Material — « Übergabe am Einsatzort bestätigen » (Alles annehmen / Teilannahme / Ablehnen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/components/MaterialMaBereich.jsx",
+     "src/modules/notifications/ereignisse.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "materialRepository.uebergabeBestaetigen"
+    ]
+   },
+   {
+    "anker": "material-ma-mein-verlauf",
+    "seite": 106,
+    "titel": "Mitarbeiter › Material — « Mein Verlauf » (lecture personnelle)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/material/logic.js",
+     "src/modules/material/components/MaterialMaBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-aushang-publier",
+    "seite": 107,
+    "titel": "Mitteilungen › Schwarzes Brett — publier / modifier / supprimer un Aushang",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/modules/notifications/ereignisse.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "material-mitarbeiter-entfernt",
+    "seite": 107,
+    "titel": "Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte du matériel",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/material/repository.js",
+     "src/modules/material/components/MaterialVerfolgung.jsx"
+    ],
+    "tore": [
+     "materialRepository.mitarbeiterEntfernt"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "fuhrpark",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/fuhrpark-1.mjs",
+  "anker": [
+   {
+    "anker": "fuhrpark-fahrzeug-anlegen",
+    "seite": 110,
+    "titel": "Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js",
+     "src/modules/fuhrpark/logic.js",
+     "src/modules/fuhrpark/components/FuhrparkBereich.jsx"
+    ],
+    "tore": [
+     "fuhrparkRepository.speichern"
+    ]
+   },
+   {
+    "anker": "fuhrpark-fahrzeug-loeschen",
+    "seite": 110,
+    "titel": "Fahrzeugliste › 🗑 Löschen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js",
+     "src/modules/fuhrpark/logic.js"
+    ],
+    "tore": [
+     "fuhrparkRepository.loeschen"
+    ]
+   },
+   {
+    "anker": "fuhrpark-verbrauch-einstellungen",
+    "seite": 111,
+    "titel": "Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": [
+     "fuhrparkRepository.einstellungenSpeichern"
+    ]
+   },
+   {
+    "anker": "fuhrpark-unnoetige-kosten",
+    "seite": 111,
+    "titel": "Fahrzeugliste › WAS DER FUHRPARK UNNÖTIG KOSTET",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/fuhrpark/effizienz.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-fuehrerschein-datenbank",
+    "seite": 111,
+    "titel": "Zuordnung › FÜHRERSCHEIN-DATENBANK",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": [
+     "fuhrparkRepository.fuehrerscheinSetzen"
+    ]
+   },
+   {
+    "anker": "fuhrpark-welches-fahrzeug",
+    "seite": 112,
+    "titel": "Zuordnung › WELCHES FAHRZEUG (recommandation)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/effizienz.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-zuordnen-sofort",
+    "seite": 112,
+    "titel": "Zuordnung › Aktueller Fahrer (sofort)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": [
+     "fuhrparkRepository.zuordnen"
+    ]
+   },
+   {
+    "anker": "fuhrpark-zuordnen-periode",
+    "seite": 112,
+    "titel": "Zuordnung › ➕ Neue Periode (von–bis)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-periode-bearbeiten",
+    "seite": 113,
+    "titel": "Zuordnung › Historie › ✎ Periode bearbeiten",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-periode-loeschen",
+    "seite": 113,
+    "titel": "Zuordnung › Historie › 🗑 Periode löschen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "fuhrpark",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/fuhrpark-2.mjs",
+  "anker": [
+   {
+    "anker": "fuhrpark-protokoll-unterschreiben",
+    "seite": 113,
+    "titel": "Zuordnung / Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": [
+     "fuhrparkRepository.protokollAnlegen"
+    ]
+   },
+   {
+    "anker": "fuhrpark-protokoll-papier-hochladen",
+    "seite": 114,
+    "titel": "Zuordnung / Übergabe-Protokolle › 📥 Papier-Protokoll hochladen",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-qr-drucken",
+    "seite": 114,
+    "titel": "Zuordnung / Übergabe-Protokolle › 🖨 Fahrzeug-QR drucken",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-anfrage-beantworten",
+    "seite": 114,
+    "titel": "Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-protokoll-widerrufen",
+    "seite": 114,
+    "titel": "Übergabe-Protokolle › ↩ Protokoll widerrufen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js",
+     "src/modules/fuhrpark/hooks.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-postfach-hochladen",
+    "seite": 115,
+    "titel": "Fahrzeugpostfach › 📎 Dokument hochladen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-postfach-oeffnen",
+    "seite": 115,
+    "titel": "Fahrzeugpostfach › 👁 Öffnen",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-postfach-loeschen",
+    "seite": 115,
+    "titel": "Fahrzeugpostfach › 🗑 Dokument entfernen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-adac-bearbeiten",
+    "seite": 115,
+    "titel": "ADAC › ✎ Bearbeiten",
+    "art": "geste",
+    "komponenten": [],
+    "tore": [
+     "fuhrparkRepository.speichern"
+    ]
+   },
+   {
+    "anker": "fuhrpark-adac-postfach",
+    "seite": 116,
+    "titel": "ADAC › 📮 ADAC-Ausweis hochladen",
+    "art": "geste",
+    "komponenten": [],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "fuhrpark",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/fuhrpark-3.mjs",
+  "anker": [
+   {
+    "anker": "fuhrpark-tuev-radar",
+    "seite": 116,
+    "titel": "TÜV & Wartung › TÜV FÄLLIG / DEMNÄCHST (radar)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-tuev-waechter",
+    "seite": 116,
+    "titel": "TÜV & Wartung › cloches automatiques (FuhrparkWaechter)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/components/FuhrparkWaechter.jsx"
+    ],
+    "tore": [
+     "notificationsRepository.sendeAlle",
+     "notificationsRepository.raeumeAuf"
+    ]
+   },
+   {
+    "anker": "fuhrpark-ereignis-anlegen",
+    "seite": 116,
+    "titel": "Ereignisse › ＋ Ereignis (Panne/Unfall/Wartung/TÜV/Sonstiges)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-ereignis-loeschen",
+    "seite": 117,
+    "titel": "Ereignisse › 🗑 Ereignis entfernen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-panne-schaetzen",
+    "seite": 117,
+    "titel": "Ereignisse › 💶 Kosten schätzen (cycle Panne)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-panne-leitung",
+    "seite": 117,
+    "titel": "Ereignisse › ➡ Rechnung an die Leitung senden",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-panne-erledigt",
+    "seite": 117,
+    "titel": "Ereignisse › ✓ Erledigt (Panne réparée)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-fahrten",
+    "seite": 118,
+    "titel": "Fahrten je Fahrzeug (Tag/Woche/Monat/Alle)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-versicherung-anlegen",
+    "seite": 118,
+    "titel": "Versicherung › ＋ Versicherung / ✎ Bearbeiten",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-versicherung-loeschen",
+    "seite": 118,
+    "titel": "Versicherung › 🗑 Vertrag löschen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "fuhrpark",
+  "nr": 4,
+  "datei": "scripts/v10/schirm/proben/be/fuhrpark-4.mjs",
+  "anker": [
+   {
+    "anker": "fuhrpark-kfzkosten-erfassen",
+    "seite": 118,
+    "titel": "Kfz-Kosten › ＋ Kfz-Kosten",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-kfzkosten-loeschen",
+    "seite": 119,
+    "titel": "Kfz-Kosten › 🗑 Kostenposition entfernen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-panne-melden-ma",
+    "seite": 119,
+    "titel": "(côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-anfrage-ma",
+    "seite": 119,
+    "titel": "(côté Mitarbeiter) Mein Fahrzeug › 🙋 Fahrzeug anfragen",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/fuhrpark/repository.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fuhrpark-qr-selfservice-ma",
+    "seite": 119,
+    "titel": "(côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx",
+     "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "kraftstoff",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/kraftstoff-1.mjs",
+  "anker": [
+   {
+    "anker": "kraftstoff-annehmen",
+    "seite": 122,
+    "titel": "Leitstand › Anfragen › ✓ Annehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+     "src/modules/kraftstoff/hooks.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.annehmen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-ablehnen",
+    "seite": 122,
+    "titel": "Leitstand › Anfragen › ✕ Ablehnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.ablehnen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-wieder-oeffnen",
+    "seite": 123,
+    "titel": "Leitstand › Anfragen › ↩ Entscheidung zurücknehmen (rouvrir un refus)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.anfrageWiederOeffnen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-freigabe-korrigieren",
+    "seite": 123,
+    "titel": "Leitstand › Anfragen › ✎ Freigegeben — Korrigieren",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.freigabeKorrigieren"
+    ]
+   },
+   {
+    "anker": "kraftstoff-tankbeleg-pruefen",
+    "seite": 124,
+    "titel": "Leitstand › Belege & Konten › Prüfung (Eingabe behalten / OCR übernehmen / Korrigieren)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+     "src/modules/kraftstoff/logic.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.belegPruefen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-pruefung-wieder-oeffnen",
+    "seite": 124,
+    "titel": "Leitstand › Belege › ↩ Prüfung wieder öffnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.pruefungWiederOeffnen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-erinnern",
+    "seite": 125,
+    "titel": "Leitstand › Belege › 🔔 Erinnern",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+     "src/modules/kraftstoff/logic.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.erinnern"
+    ]
+   },
+   {
+    "anker": "kraftstoff-belegverlust",
+    "seite": 125,
+    "titel": "Leitstand › Belege › 🚫 Beleg verloren (Belegverlust erfassen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/plausibilitaet.js",
+     "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.belegverlustErfassen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-belegverlust-zuruecknehmen",
+    "seite": 125,
+    "titel": "Leitstand › Belege › ↩ Belegverlust zurücknehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.belegverlustZuruecknehmen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-buchung-zuruecknehmen",
+    "seite": 126,
+    "titel": "Leitstand › Belege › ↩ Buchung zurücknehmen (dette « argent manquant » posée par erreur)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.bewegungStornieren"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "kraftstoff",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/kraftstoff-2.mjs",
+  "anker": [
+   {
+    "anker": "kraftstoff-aufrechnung",
+    "seite": 126,
+    "titel": "Leitstand › Belege › Aufrechnung (case à cocher par Mitarbeiter)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.aufrechnungFreischalten"
+    ]
+   },
+   {
+    "anker": "kraftstoff-lohnabzug-vorschlagen",
+    "seite": 126,
+    "titel": "Leitstand › Belege › 💶 Vom Lohn abziehen (proposer une retenue sur salaire)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/hooks.js",
+     "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.lohnabzugVorschlagen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-tankbeleg-papierkorb",
+    "seite": 127,
+    "titel": "Leitstand › Belege › Papierkorb — Tankbeleg wiederherstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+     "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.tankbelegWiederherstellen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-rueckzahlung-anfordern",
+    "seite": 127,
+    "titel": "Leitstand › Rückzahlungen › ↩ Rückzahlung anfordern",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/logic.js",
+     "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx"
+    ],
+    "tore": [
+     "kraftstoffRepository.rueckzahlungAnfordern"
+    ]
+   },
+   {
+    "anker": "kraftstoff-rueckzahlung-erledigen",
+    "seite": 127,
+    "titel": "Leitstand › Rückzahlungen › ✓ Zurückgezahlt / ⚖ Mit Lohn aufgerechnet",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.rueckzahlungErledigen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-nicht-zurueckgezahlt",
+    "seite": 128,
+    "titel": "Leitstand › Rückzahlungen › ✗ Nicht zurückgezahlt → fehlendes Geld",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.vorschussFehlend"
+    ]
+   },
+   {
+    "anker": "kraftstoff-rueckzahlung-wieder-oeffnen",
+    "seite": 128,
+    "titel": "Leitstand › Rückzahlungen › ↩ Rückzahlung wieder öffnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.rueckzahlungWiederOeffnen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-zuordnung-manuell",
+    "seite": 128,
+    "titel": "Leitstand › Zuordnung › 🛠 Zuordnen (rattacher un Tankbeleg à un chantier)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+     "src/legacy/App.jsx",
+     "src/modules/kraftstoff/logic.js"
+    ],
+    "tore": [
+     "lnManagementRepository.tankbelegZuordnen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-zuordnung-auto",
+    "seite": 129,
+    "titel": "Leitstand › Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen Vorschläge übernehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+     "src/modules/kraftstoff/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "kraftstoff-zuordnung-aufheben",
+    "seite": 129,
+    "titel": "Leitstand › Zuordnung › ✕ Zuordnung aufheben",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/components/LeitstandZuordnung.jsx"
+    ],
+    "tore": [
+     "lnManagementRepository.tankbelegAufheben"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "kraftstoff",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/kraftstoff-3.mjs",
+  "anker": [
+   {
+    "anker": "kraftstoff-bericht",
+    "seite": 129,
+    "titel": "Leitstand › Bericht › Σ Bericht — Baustellen vs Besonderheiten",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/components/LeitstandBericht.jsx",
+     "src/modules/kraftstoff/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "kraftstoff-abweichungen",
+    "seite": 129,
+    "titel": "Leitstand › Bericht › ⚖️ Kraftstoff — Abweichungen (Vorschlag ≠ gesendet)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
+     "src/modules/kraftstoff/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "kraftstoff-auswertung-berechnen",
+    "seite": 130,
+    "titel": "Kraftstoff › Auswertung (Wochen-Tabelle) › berechnen",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "kraftstoff-whatsapp-bericht",
+    "seite": 130,
+    "titel": "Kraftstoff › Auswertung › 📲 WhatsApp-Bericht (Woche / Monat) à la Chefin",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "kraftstoff-parametres",
+    "seite": 130,
+    "titel": "Kraftstoff › Auswertung › Adressen & Budget (Parameter)",
+    "art": "lesung",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "kraftstoff-postfach-hochladen",
+    "seite": 131,
+    "titel": "Baustellen-Postfach › 📎 Tankbeleg hochladen (dépôt direct)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/kraftstoff/repository.js",
+     "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.tankbelegDirektAnlegen",
+     "lnManagementRepository.tankbelegMehrfachZuordnen"
+    ]
+   },
+   {
+    "anker": "kraftstoff-postfach-entfernen",
+    "seite": 131,
+    "titel": "Baustellen-Postfach › 🗑 Tankbeleg entfernen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "src/modules/kraftstoff/repository.js"
+    ],
+    "tore": [
+     "lnManagementRepository.tankbelegAufheben"
+    ]
+   },
+   {
+    "anker": "kraftstoff-fuhrpark-lecture",
+    "seite": 131,
+    "titel": "Fuhrpark (onze écrans, dont Kfz-Kosten) — Nur-Lesen",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "src/modules/kraftstoff/repository.js"
+    ],
+    "tore": [
+     "kraftstoffRepository.fahrzeuge",
+     "fuhrparkRepository.liste"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "unterkunft",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/unterkunft-1.mjs",
+  "anker": [
+   {
+    "anker": "unterkunft-anlegen",
+    "seite": 134,
+    "titel": "Unterkünfte › + (Unterkunft anlegen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js",
+     "src/modules/unterkunft/logic.js",
+     "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "unterkunftRepository.anlegen"
+    ]
+   },
+   {
+    "anker": "unterkunft-aendern",
+    "seite": 134,
+    "titel": "Unterkünfte › ✏️ Ändern",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js",
+     "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    ],
+    "tore": [
+     "unterkunftRepository.aendern"
+    ]
+   },
+   {
+    "anker": "unterkunft-loeschen",
+    "seite": 135,
+    "titel": "Unterkünfte › 🗑 Löschen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js",
+     "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    ],
+    "tore": [
+     "unterkunftRepository.loeschen"
+    ]
+   },
+   {
+    "anker": "unterkunft-einquartieren",
+    "seite": 135,
+    "titel": "Unterkünfte › + einquartieren (loger une équipe)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js",
+     "src/modules/unterkunft/logic.js",
+     "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    ],
+    "tore": [
+     "unterkunftRepository.belegen"
+    ]
+   },
+   {
+    "anker": "unterkunft-belegung-datum",
+    "seite": 136,
+    "titel": "Unterkünfte › champs von/bis d'une Belegung (déplacer un séjour)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js"
+    ],
+    "tore": [
+     "unterkunftRepository.belegungAendern"
+    ]
+   },
+   {
+    "anker": "unterkunft-auszieht-heute",
+    "seite": 136,
+    "titel": "Unterkünfte › ↩ auszieht heute (freigeben)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js"
+    ],
+    "tore": [
+     "unterkunftRepository.freigeben"
+    ]
+   },
+   {
+    "anker": "unterkunft-auszug-zuruecknehmen",
+    "seite": 136,
+    "titel": "Unterkünfte › ↺ Auszug zurücknehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js",
+     "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    ],
+    "tore": [
+     "unterkunftRepository.belegungWiederOeffnen"
+    ]
+   },
+   {
+    "anker": "unterkunft-zahlung-erfassen-legacy",
+    "seite": 137,
+    "titel": "Unterkünfte › 💶 Zahlung erfassen (encaissement rapide)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+     "src/modules/unterkunft/repository.js"
+    ],
+    "tore": [
+     "unterkunftZahlungRepository.erfassen"
+    ]
+   },
+   {
+    "anker": "unterkunft-zahlung-loeschen-legacy",
+    "seite": 137,
+    "titel": "Unterkünfte › × (Zahlung löschen, legacy)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js"
+    ],
+    "tore": [
+     "unterkunftRepository.zahlungLoeschen"
+    ]
+   },
+   {
+    "anker": "unterkunft-zuordnung-anlegen",
+    "seite": 137,
+    "titel": "Baustellen › + Zuordnung anlegen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js",
+     "src/modules/unterkunft/logic.js"
+    ],
+    "tore": [
+     "unterkunftZuordnungRepository.anlegen"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "unterkunft",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/unterkunft-2.mjs",
+  "anker": [
+   {
+    "anker": "unterkunft-zuordnung-beenden",
+    "seite": 138,
+    "titel": "Baustellen › ⏹ Zuordnung beenden",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js",
+     "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx"
+    ],
+    "tore": [
+     "unterkunftZuordnungRepository.beenden"
+    ]
+   },
+   {
+    "anker": "unterkunft-zuordnung-wieder-oeffnen",
+    "seite": 138,
+    "titel": "Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js"
+    ],
+    "tore": [
+     "unterkunftZuordnungRepository.wiederOeffnen"
+    ]
+   },
+   {
+    "anker": "unterkunft-vertrag-anlegen",
+    "seite": 138,
+    "titel": "Verträge › + Vertrag anlegen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js",
+     "src/modules/unterkunft/logic.js"
+    ],
+    "tore": [
+     "unterkunftVertragRepository.anlegen"
+    ]
+   },
+   {
+    "anker": "unterkunft-vertrag-beenden",
+    "seite": 139,
+    "titel": "Verträge › ⏹ Vertrag beenden",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js",
+     "src/modules/unterkunft/components/UnterkunftVertraege.jsx"
+    ],
+    "tore": [
+     "unterkunftVertragRepository.beenden"
+    ]
+   },
+   {
+    "anker": "unterkunft-vertrag-wieder-oeffnen",
+    "seite": 139,
+    "titel": "Verträge › ↺ Vertrag wieder öffnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js"
+    ],
+    "tore": [
+     "unterkunftVertragRepository.wiederOeffnen"
+    ]
+   },
+   {
+    "anker": "unterkunft-zahlung-korrigieren",
+    "seite": 139,
+    "titel": "Verträge › Gezahlten Betrag korrigieren",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js"
+    ],
+    "tore": [
+     "unterkunftZahlungRepository.korrigieren"
+    ]
+   },
+   {
+    "anker": "unterkunft-faelligkeit-loeschen",
+    "seite": 139,
+    "titel": "Verträge › 🗑 Fälligkeit löschen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js"
+    ],
+    "tore": [
+     "unterkunftZahlungRepository.loeschen"
+    ]
+   },
+   {
+    "anker": "unterkunft-regeln",
+    "seite": 140,
+    "titel": "Verträge › Regeln einstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/unterkunft/repository.js",
+     "src/modules/unterkunft/components/UnterkunftVertraege.jsx"
+    ],
+    "tore": [
+     "unterkunftRegelnRepository.setzen"
+    ]
+   },
+   {
+    "anker": "unterkunft-schwarzes-brett",
+    "seite": 140,
+    "titel": "Mitteilungen › Schwarzes Brett — Veröffentlichen",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "unterkunft-msgs",
+    "seite": 140,
+    "titel": "Mitteilungen › fils « Allgemein » et « Problem »",
+    "art": "lesung",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "fahrgemeinschaft",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/fahrgemeinschaft-1.mjs",
+  "anker": [
+   {
+    "anker": "fg-analyse",
+    "seite": 142,
+    "titel": "Vorschläge › Analyse aktualisieren (calcul des propositions)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/logic.js",
+     "src/modules/fahrgemeinschaft/repository.js",
+     "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx"
+    ],
+    "tore": [
+     "fgVorschlagRepository.speichern"
+    ]
+   },
+   {
+    "anker": "fg-bestaetigen",
+    "seite": 143,
+    "titel": "Vorschläge › ✓ Bestätigen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js",
+     "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx"
+    ],
+    "tore": [
+     "fahrgemeinschaftenRepository.bestaetigen",
+     "fgVorschlagRepository.entfernen"
+    ]
+   },
+   {
+    "anker": "fg-ablehnen",
+    "seite": 143,
+    "titel": "Vorschläge › ✗ Ablehnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js"
+    ],
+    "tore": [
+     "fahrgemeinschaftenRepository.ablehnen"
+    ]
+   },
+   {
+    "anker": "fg-bestaetigung-aufheben",
+    "seite": 143,
+    "titel": "Vorschläge › ↩ Bestätigung zurücknehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js",
+     "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx"
+    ],
+    "tore": [
+     "fahrgemeinschaftenRepository.bestaetigungAufheben"
+    ]
+   },
+   {
+    "anker": "fg-ablehnung-aufheben",
+    "seite": 144,
+    "titel": "Vorschläge › ↩ Ablehnung aufheben",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js"
+    ],
+    "tore": [
+     "fahrgemeinschaftenRepository.ablehnungAufheben"
+    ]
+   },
+   {
+    "anker": "fg-fahrer-wechseln",
+    "seite": 144,
+    "titel": "Vorschläge › 🔁 Fahrer wechseln",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js",
+     "src/modules/fahrgemeinschaft/logic.js"
+    ],
+    "tore": [
+     "fahrgemeinschaftenRepository.fahrerWechseln"
+    ]
+   },
+   {
+    "anker": "fg-treffpunkt-aendern",
+    "seite": 144,
+    "titel": "Vorschläge › ✏ ändern (Treffpunkt / Abfahrtszeit)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js"
+    ],
+    "tore": [
+     "fahrgemeinschaftenRepository.aendern"
+    ]
+   },
+   {
+    "anker": "fg-problem-melden-vorschlaege",
+    "seite": 145,
+    "titel": "Vorschläge › ⚠ Problem melden",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx"
+    ],
+    "tore": [
+     "fgProblemRepository.melden",
+     "fahrgemeinschaftenRepository.statusSetzen"
+    ]
+   },
+   {
+    "anker": "fg-durchgefuehrt",
+    "seite": 145,
+    "titel": "Vorschläge › ✓ durchgeführt / ↩ Durchführung zurücknehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js",
+     "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx"
+    ],
+    "tore": [
+     "fahrgemeinschaftenRepository.durchgefuehrtSetzen"
+    ]
+   },
+   {
+    "anker": "fg-fahrt-anlegen",
+    "seite": 145,
+    "titel": "Fahrten › + Fahrt anlegen (manuelle)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js",
+     "src/modules/fahrgemeinschaft/logic.js"
+    ],
+    "tore": [
+     "fahrgemeinschaftRepository.anlegen"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "fahrgemeinschaft",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/fahrgemeinschaft-2.mjs",
+  "anker": [
+   {
+    "anker": "fg-fahrt-loeschen",
+    "seite": 146,
+    "titel": "Fahrten › 🗑 Fahrt löschen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js"
+    ],
+    "tore": [
+     "fahrgemeinschaftRepository.loeschen"
+    ]
+   },
+   {
+    "anker": "fg-fahrt-wiederherstellen",
+    "seite": 146,
+    "titel": "Fahrten › Papierkorb › ↩ Wiederherstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js",
+     "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"
+    ],
+    "tore": [
+     "fahrgemeinschaftRepository.wiederherstellen"
+    ]
+   },
+   {
+    "anker": "fg-einsteigen",
+    "seite": 146,
+    "titel": "Fahrten › Einsteigen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js"
+    ],
+    "tore": [
+     "fahrgemeinschaftRepository.einsteigen"
+    ]
+   },
+   {
+    "anker": "fg-aussteigen",
+    "seite": 146,
+    "titel": "Fahrten › Aussteigen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js"
+    ],
+    "tore": [
+     "fahrgemeinschaftRepository.aussteigen"
+    ]
+   },
+   {
+    "anker": "fg-nicht-optimiert",
+    "seite": 147,
+    "titel": "Nicht optimiert › doublons, voitures vides, conflit Kraftstoff (lecture + relance)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/logic.js",
+     "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "fg-problem-klaeren",
+    "seite": 147,
+    "titel": "Probleme › Klären",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js"
+    ],
+    "tore": [
+     "fgProblemRepository.geklaert"
+    ]
+   },
+   {
+    "anker": "fg-problem-wieder-oeffnen",
+    "seite": 147,
+    "titel": "Probleme › ↺ Wieder öffnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js"
+    ],
+    "tore": [
+     "fgProblemRepository.wiederOeffnen"
+    ]
+   },
+   {
+    "anker": "fg-regeln",
+    "seite": 147,
+    "titel": "Statistik › Regeln einstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/fahrgemeinschaft/repository.js",
+     "src/modules/fahrgemeinschaft/components/FgStatistik.jsx"
+    ],
+    "tore": [
+     "fgRegelnRepository.setzen"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "statistiker",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/statistiker-1.mjs",
+  "anker": [
+   {
+    "anker": "statistiker-kostenmodell-aendern",
+    "seite": 150,
+    "titel": "Kosten-Inventar › Wirkung einer Kategorie ändern (Kosten-Zuordnung › panneau du haut)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/KostenInventar.jsx",
+     "src/modules/statistik/repository.js",
+     "src/modules/statistik/logic.js",
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "statistikRepository.kostenmodellSetzen"
+    ]
+   },
+   {
+    "anker": "statistiker-kostenmodell-standard",
+    "seite": 150,
+    "titel": "Kosten-Inventar › Auf Standard zurücksetzen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/KostenInventar.jsx",
+     "src/modules/statistik/repository.js"
+    ],
+    "tore": [
+     "statistikRepository.kostenmodellZuruecksetzen"
+    ]
+   },
+   {
+    "anker": "statistiker-vorschlag-entscheiden",
+    "seite": 151,
+    "titel": "Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehnen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/repository.js",
+     "src/modules/statistik/logic.js"
+    ],
+    "tore": [
+     "statistikRepository.zuordnungSetzen"
+    ]
+   },
+   {
+    "anker": "statistiker-alle-annehmen",
+    "seite": 151,
+    "titel": "Kosten-Zuordnung › Alle offenen Vorschläge annehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "statistiker-masse-ablehnen",
+    "seite": 152,
+    "titel": "Kosten-Zuordnung › Auswahl ou Alle ablehnen → Pauschal-Umlage",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/repository.js"
+    ],
+    "tore": [
+     "statistikRepository.zuordnungenEntscheiden"
+    ]
+   },
+   {
+    "anker": "statistiker-alle-zuruecksetzen",
+    "seite": 152,
+    "titel": "Kosten-Zuordnung › Alle Zuordnungen zurücksetzen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/repository.js"
+    ],
+    "tore": [
+     "statistikRepository.zuordnungenZuruecksetzen"
+    ]
+   },
+   {
+    "anker": "statistiker-leistungszeitraum",
+    "seite": 152,
+    "titel": "Rentabilität › Rechnungen — Leistungszeitraum übernehmen / ändern",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/repository.js"
+    ],
+    "tore": [
+     "statistikRepository.rechnungZeitraumSetzen"
+    ]
+   },
+   {
+    "anker": "statistiker-leistungszeitraum-reset",
+    "seite": 153,
+    "titel": "Rentabilität › Rechnungen — Leistungszeitraum zurücksetzen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/repository.js"
+    ],
+    "tore": [
+     "statistikRepository.rechnungZeitraumZuruecksetzen"
+    ]
+   },
+   {
+    "anker": "statistiker-periode",
+    "seite": 153,
+    "titel": "Rentabilität / Defizit-Analyse › Zeitraum wählen (Tag/Woche/Monat/Jahr) et trier",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "statistiker-rentab-export",
+    "seite": 153,
+    "titel": "Rentabilität › Exports (PDF/Excel Premium, CSV, DATEV)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/logic.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "statistiker",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/statistiker-2.mjs",
+  "anker": [
+   {
+    "anker": "statistiker-rentab-analysieren",
+    "seite": 154,
+    "titel": "Rentabilität › « Analysieren » / « Details » (ouvrir la Defizit-Analyse d'un chantier)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "statistiker-alarme",
+    "seite": 154,
+    "titel": "Wirtschafts-Cockpit › lire et ouvrir une alarme",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/WirtschaftCockpit.jsx",
+     "src/modules/statistik/wirtschaft.js",
+     "src/modules/statistik/entscheidungen.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "statistiker-pilotage",
+    "seite": 154,
+    "titel": "Wirtschafts-Cockpit › ouvrir une ligne du Baustellen-Pilotage",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/WirtschaftCockpit.jsx",
+     "src/modules/statistik/wirtschaft.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "statistiker-entscheidung-vorschlagen",
+    "seite": 155,
+    "titel": "Wirtschafts-Cockpit › Entscheidung vorschlagen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/WirtschaftCockpit.jsx",
+     "src/modules/statistik/entscheidungen.js",
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "entscheidungRepository.vorschlagen"
+    ]
+   },
+   {
+    "anker": "statistiker-entscheidung-korrigieren",
+    "seite": 155,
+    "titel": "Wirtschafts-Cockpit › Vorschlag korrigieren (avant qu'un humain n'ait tranché)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/WirtschaftCockpit.jsx",
+     "src/modules/statistik/entscheidungen.js"
+    ],
+    "tore": [
+     "entscheidungRepository.korrigieren"
+    ]
+   },
+   {
+    "anker": "statistiker-wirtschaftsregeln-aendern",
+    "seite": 155,
+    "titel": "Wirtschafts-Cockpit › Wirtschafts-Regeln ändern (seuils Grün/Orange, Verwaltungsmethode)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/WirtschaftCockpit.jsx",
+     "src/modules/statistik/entscheidungen.js"
+    ],
+    "tore": [
+     "wirtschaftRegelnRepository.setzen"
+    ]
+   },
+   {
+    "anker": "statistiker-wirtschaftsregeln-reset",
+    "seite": 156,
+    "titel": "Wirtschafts-Cockpit › Wirtschafts-Regeln auf Standard zurücksetzen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/WirtschaftCockpit.jsx",
+     "src/modules/statistik/entscheidungen.js"
+    ],
+    "tore": [
+     "wirtschaftRegelnRepository.zuruecksetzen"
+    ]
+   },
+   {
+    "anker": "statistiker-simulation",
+    "seite": 156,
+    "titel": "Wirtschafts-Cockpit › Simulation (§L, « ändert nie die echten Daten »)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/WirtschaftCockpit.jsx",
+     "src/modules/statistik/wirtschaft.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "statistiker-eigene-kosten-erfassen",
+    "seite": 156,
+    "titel": "Kostenmodell › Eigene Kosten erfassen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/repository.js",
+     "src/modules/statistik/logic.js"
+    ],
+    "tore": [
+     "statistikRepository.eigeneKostenSpeichern"
+    ]
+   },
+   {
+    "anker": "statistiker-eigene-kosten-korrigieren",
+    "seite": 157,
+    "titel": "Kostenmodell › Eigene Kosten korrigieren",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/repository.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "statistiker",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/statistiker-3.mjs",
+  "anker": [
+   {
+    "anker": "statistiker-eigene-kosten-loeschen",
+    "seite": 157,
+    "titel": "Kostenmodell › Eigene Kosten löschen (→ Papierkorb)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/repository.js"
+    ],
+    "tore": [
+     "statistikRepository.eigeneKostenLoeschen"
+    ]
+   },
+   {
+    "anker": "statistiker-eigene-kosten-wiederherstellen",
+    "seite": 157,
+    "titel": "Kostenmodell › Eigene Kosten wiederherstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/repository.js"
+    ],
+    "tore": [
+     "statistikRepository.eigeneKostenWiederherstellen"
+    ]
+   },
+   {
+    "anker": "statistiker-remontees",
+    "seite": 158,
+    "titel": "Kostenmodell › Remontées aus den Abteilungen (lecture)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/hooks.js",
+     "src/modules/statistik/sammler.js",
+     "src/modules/statistik/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "statistiker-defizit",
+    "seite": 158,
+    "titel": "Defizit-Analyse › choisir une Baustelle et lire les Maßnahmen chiffrées",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/statistik/components/StatistikBereich.jsx",
+     "src/modules/statistik/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "statistiker-finanzen-rechnung",
+    "seite": 158,
+    "titel": "Kosten & Erlöse (Finanzen) › Rechnungs-Nr. am Kasten setzen / manuelle Rechnung erfassen",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "statistiker-bilanz",
+    "seite": 159,
+    "titel": "Wochenbilanz › lire les neuf blocs (dont le bloc 04, Kraftstoff en euros)",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "statistiker-projekte-lecture",
+    "seite": 159,
+    "titel": "Projekte & Nachträge › lecture seule",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/projekte/components/ProjekteBereich.jsx",
+     "src/lib/roles.js",
+     "src/modules/statistik/components/StatistikBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "statistiker-mitteilungen",
+    "seite": 159,
+    "titel": "Mitteilungen › un onglet sans sujet assigné",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "notificationsRepository.sende"
+    ]
+   },
+   {
+    "anker": "statistiker-socle-lecture",
+    "seite": 160,
+    "titel": "Wochenplan, Baustellen-Postfach, Datencenter › lecture seule (le socle STATS_BASE)",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "dateienRepository.statusSetzen"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "lnb",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/lnb-1.mjs",
+  "anker": [
+   {
+    "anker": "lnb-liste-travail",
+    "seite": 163,
+    "titel": "Leistungsnachweise › Liste de travail (« Nach Baustellenbox » / « Nach Tag »)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/management.js",
+     "src/modules/ln/logic.js",
+     "src/modules/ln/components/LnManagementView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lnb-ouvrir-avant-decider",
+    "seite": 163,
+    "titel": "Leistungsnachweise › Ouvrir le fichier avant de pouvoir décider",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/management.js",
+     "src/modules/ln/components/LnManagementView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lnb-akzeptieren",
+    "seite": 164,
+    "titel": "Leistungsnachweise › ✓ Akzeptieren",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js",
+     "src/modules/ln/components/LnManagementView.jsx",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "lnManagementRepository.akzeptieren",
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-ablehnen",
+    "seite": 164,
+    "titel": "Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js",
+     "src/modules/ln/repository.js",
+     "src/modules/ln/components/LnManagementView.jsx"
+    ],
+    "tore": [
+     "lnManagementRepository.ablehnen",
+     "managementRepository.js",
+     "koordinationRepository.todoSpeichern"
+    ]
+   },
+   {
+    "anker": "lnb-akzeptanz-zurueck",
+    "seite": 165,
+    "titel": "Leistungsnachweise › Akzeptanz zurücknehmen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js",
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-entkoppeln",
+    "seite": 165,
+    "titel": "Leistungsnachweise › Entkoppeln (le chantier a disparu)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-neu-zuordnen",
+    "seite": 165,
+    "titel": "Leistungsnachweise › Re-Zuordnung (jour → jour, LN mal affecté)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js",
+     "src/modules/ln/management.js"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-box-akzeptieren",
+    "seite": 166,
+    "titel": "Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js",
+     "src/modules/ln/management.js",
+     "src/modules/ln/components/LnManagementView.jsx"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-box-manuell",
+    "seite": 166,
+    "titel": "Leistungsnachweise › Zuordnung manuelle (période ajustée à la main)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-zeitraum-multi",
+    "seite": 166,
+    "titel": "Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js",
+     "src/modules/ln/management.js"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "lnb",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/lnb-2.mjs",
+  "anker": [
+   {
+    "anker": "lnb-box-zuordnung-aufheben",
+    "seite": 167,
+    "titel": "Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-box-neu-zuordnen",
+    "seite": 167,
+    "titel": "Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-ln-hochladen",
+    "seite": 167,
+    "titel": "Leistungsnachweise › Uploader lui-même un LN (3ᵉ source)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js",
+     "src/modules/ln/logic.js"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-als-erhalten",
+    "seite": 167,
+    "titel": "Leistungsnachweise › « per WhatsApp / analog erhalten »",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-sakra-anschreiben",
+    "seite": 168,
+    "titel": "Leistungsnachweise › Écrire au Sakra / Relancer tous les manquants",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/management.js",
+     "src/modules/ln/hooks.js",
+     "src/modules/ln/components/LnManagementView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lnb-ln-anfordern",
+    "seite": 168,
+    "titel": "Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/anfrageRepository.js",
+     "src/modules/ln/components/LnManagementView.jsx"
+    ],
+    "tore": [
+     "lnAnfrageRepository.anfordern",
+     "anfrageRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-datei-loeschen",
+    "seite": 168,
+    "titel": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js",
+     "src/modules/ln/components/LnManagementView.jsx"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-klaerung-fragen",
+    "seite": 169,
+    "titel": "Klärung › Poser une question à l'Einsatzleitung",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/klaerung.js",
+     "src/modules/ln/components/LnManagementView.jsx"
+    ],
+    "tore": [
+     "klaerungRepository.fragen"
+    ]
+   },
+   {
+    "anker": "lnb-klaerung-reponse-cloture",
+    "seite": 169,
+    "titel": "Klärung › Lire la réponse et clore par une décision",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/klaerung.js"
+    ],
+    "tore": [
+     "klaerungRepository.abschliessen"
+    ]
+   },
+   {
+    "anker": "lnb-sakra-kanal",
+    "seite": 169,
+    "titel": "Sakra-Kanal › Message de groupe / annonce épinglée",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/kanal.js",
+     "src/modules/ln/kanalRepository.js",
+     "src/modules/ln/components/SakraKanal.jsx"
+    ],
+    "tore": [
+     "kanalRepository.senden",
+     "kanalRepository.js",
+     "kanalRepository.pinnen"
+    ]
+   }
+  ]
+ },
+ {
+  "profil": "lnb",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/lnb-3.mjs",
+  "anker": [
+   {
+    "anker": "lnb-rechnung-abgleich",
+    "seite": 170,
+    "titel": "Rechnung › Bestätigen & RE setzen / Ablehnen / Wiederherstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/rechnung.js",
+     "src/modules/ln/rechnungRepository.js",
+     "src/modules/ln/components/RechnungAbgleich.jsx"
+    ],
+    "tore": [
+     "rechnungRepository.bestaetigen",
+     "rechnungRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-rechnung-manuel-zeitraum-anr",
+    "seite": 170,
+    "titel": "Rechnung › Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/rechnung.js",
+     "src/modules/ln/rechnungRepository.js",
+     "src/modules/ln/components/RechnungAbgleich.jsx"
+    ],
+    "tore": [
+     "rechnungRepository.zeitraumZuordnen",
+     "rechnungRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-tankbeleg",
+    "seite": 170,
+    "titel": "Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/managementRepository.js",
+     "src/modules/ln/components/LnManagementView.jsx"
+    ],
+    "tore": [
+     "managementRepository.js"
+    ]
+   },
+   {
+    "anker": "lnb-postfach-dokument",
+    "seite": 171,
+    "titel": "Baustellen-Postfach › Dokument hinzufügen (LN / Rechnung / Tankbeleg unifié)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/dateien/components/BaustellenPostfach.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "lnb-sakra-qualitaet",
+    "seite": 171,
+    "titel": "Leistungsnachweise › Sakra-Qualität (taux de rejet, lecture)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/ln/management.js",
+     "src/modules/ln/components/LnManagementView.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "projektmanager",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/projektmanager-1.mjs",
+  "anker": [
+   {
+    "anker": "pm-projekt-anlegen",
+    "seite": 173,
+    "titel": "Projekte › Neues Projekt (créer une Maßnahme)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/projekte/repository.js",
+     "src/lib/roles.js",
+     "src/modules/projekte/components/ProjekteBereich.jsx"
+    ],
+    "tore": [
+     "projekteRepository.anlegen"
+    ]
+   },
+   {
+    "anker": "pm-baustellen-uebernehmen",
+    "seite": 174,
+    "titel": "Projekte › Baustellen übernehmen (rattacher les numéros du plan)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/projekte/logic.js",
+     "src/modules/projekte/components/ProjekteBereich.jsx"
+    ],
+    "tore": [
+     "projekteRepository.aendern"
+    ]
+   },
+   {
+    "anker": "pm-projekt-bearbeiten",
+    "seite": 174,
+    "titel": "Projekte › Soll, Budget, Preise, Ist-Korrektur",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/projekte/logic.js",
+     "src/modules/projekte/repository.js"
+    ],
+    "tore": [
+     "projekteRepository.aendern"
+    ]
+   },
+   {
+    "anker": "pm-katalog-preis",
+    "seite": 174,
+    "titel": "Projekte › Kundenkatalog — prix de vente par code, par client",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/projekte/repository.js",
+     "src/modules/projekte/logic.js"
+    ],
+    "tore": [
+     "projekteRepository.katalogSetzen"
+    ]
+   },
+   {
+    "anker": "pm-projekt-loeschen",
+    "seite": 175,
+    "titel": "Projekte › Projekt löschen (avec ses Nachträge)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/projekte/repository.js",
+     "src/modules/projekte/components/ProjekteBereich.jsx"
+    ],
+    "tore": [
+     "projekteRepository.loeschen"
+    ]
+   },
+   {
+    "anker": "pm-nachtrag-candidat",
+    "seite": 175,
+    "titel": "Nachträge › « Als Nachtrag erfassen » (le candidat détecté par la machine)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/projekte/nachtrag.js",
+     "src/modules/projekte/logic.js",
+     "src/modules/projekte/repository.js"
+    ],
+    "tore": [
+     "projekteRepository.nachtragErfassen"
+    ]
+   },
+   {
+    "anker": "pm-nachtrag-circuit",
+    "seite": 175,
+    "titel": "Nachträge › Faire avancer le circuit (Prüfung → Eingereicht)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/projekte/nachtrag.js",
+     "src/modules/projekte/repository.js",
+     "src/modules/verlauf/aktionen.js"
+    ],
+    "tore": [
+     "projekteRepository.nachtragStatus"
+    ]
+   },
+   {
+    "anker": "pm-nachtrag-decision",
+    "seite": 176,
+    "titel": "Nachträge › La décision du client — ce que le Projektmanager voit sans pouvoir trancher",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/projekte/nachtrag.js",
+     "src/modules/projekte/repository.js",
+     "src/modules/projekte/components/ProjekteBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "pm-nachtrag-abrechnen",
+    "seite": 176,
+    "titel": "Nachträge › Abrechnet (dernière étape, définitive)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/projekte/nachtrag.js",
+     "src/modules/projekte/components/ProjekteBereich.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "pm-pdf-export",
+    "seite": 176,
+    "titel": "Projekte / Nachträge › Export PDF",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/projekte/export.js",
+     "src/modules/projekte/components/ProjekteBereich.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "projektmanager",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/projektmanager-2.mjs",
+  "anker": [
+   {
+    "anker": "pm-aushang-veroeffentlichen",
+    "seite": 177,
+    "titel": "Schwarzes Brett › Veröffentlichen (publier un Aushang)",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/modules/anschlaege/repository.js",
+     "src/modules/anschlaege/logic.js",
+     "src/legacy/App.jsx"
+    ],
+    "tore": [
+     "anschlaegeRepository.erstellen"
+    ]
+   },
+   {
+    "anker": "pm-aushang-suivi",
+    "seite": 177,
+    "titel": "Schwarzes Brett › Ändern / Löschen / Lesung zurücknehmen / Erinnern",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/anschlaege/repository.js",
+     "src/modules/anschlaege/logic.js",
+     "src/modules/anschlaege/components/SchwarzesBrett.jsx"
+    ],
+    "tore": [
+     "anschlaegeRepository.aendern",
+     "anschlaegeRepository.loeschen"
+    ]
+   },
+   {
+    "anker": "pm-postfach-lecture",
+    "seite": 177,
+    "titel": "Baustellen-Postfach › Consulter (sans écrire)",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "src/modules/dateien/logic.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "pm-rentabilitaet",
+    "seite": 178,
+    "titel": "Rentabilität je Baustelle (lecture, écran partagé avec le Statistiker)",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "master",
+  "nr": 1,
+  "datei": "scripts/v10/schirm/proben/be/master-1.mjs",
+  "anker": [
+   {
+    "anker": "master-demo-globale-on",
+    "seite": 180,
+    "titel": "Diagnose › MASTER-SCHALTER › Demo einschalten",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/demo/global.js",
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-demo-globale-off",
+    "seite": 180,
+    "titel": "Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/demo/global.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-werksreset",
+    "seite": 181,
+    "titel": "Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/demo/global.js",
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": [
+     "notificationsRepository.sende"
+    ]
+   },
+   {
+    "anker": "master-auto-pruefungen",
+    "seite": 181,
+    "titel": "Diagnose › AUTOMATISCHE PRÜFUNGEN — les onze auto-contrôles",
+    "art": "lesung",
+    "komponenten": [
+     "src/lib/diagnose.js",
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-journal-leeren",
+    "seite": 182,
+    "titel": "Diagnose › FEHLER & BUGS › Journal leeren",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-warnungen-bereiche",
+    "seite": 182,
+    "titel": "Diagnose › WARNUNGEN ALLER BEREICHE",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-backfill-tables",
+    "seite": 182,
+    "titel": "Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-lese-umschalter",
+    "seite": 182,
+    "titel": "Diagnose › SYNCHRO › Lese-Umschalter (Team) — bascule KV/Tables par domaine",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-v2-rollen",
+    "seite": 183,
+    "titel": "Diagnose › SYNCHRO › v2-Rollen simulieren / setzen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-lupe-sentinelle",
+    "seite": 183,
+    "titel": "Diagnose › SYSTEM-LUPE › Sentinelle (Konstate)",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/diagnose/components/SystemLupe.jsx",
+     "src/lib/sentinelle.js"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "master",
+  "nr": 2,
+  "datei": "scripts/v10/schirm/proben/be/master-2.mjs",
+  "anker": [
+   {
+    "anker": "master-lupe-datei",
+    "seite": 183,
+    "titel": "Diagnose › SYSTEM-LUPE › Datei-Integrität",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/diagnose/components/SystemLupe.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-lupe-warteschlange",
+    "seite": 183,
+    "titel": "Diagnose › SYSTEM-LUPE › Warteschlange",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/diagnose/components/SystemLupe.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-backup-herunterladen",
+    "seite": 184,
+    "titel": "Diagnose › DATENSICHERUNG › Backup herunterladen",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/backup.js",
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-backup-restaurer",
+    "seite": 184,
+    "titel": "Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/backup.js",
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-backup-rueckgaengig",
+    "seite": 184,
+    "titel": "Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-backup-mois-reouvert",
+    "seite": 185,
+    "titel": "Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/diagnose/components/DiagnoseView.jsx",
+     "src/modules/abschluss/repository.js"
+    ],
+    "tore": [
+     "abschlussRepository.oeffnen"
+    ]
+   },
+   {
+    "anker": "master-dashboards-zuruecksetzen",
+    "seite": 185,
+    "titel": "Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen",
+    "art": "lesung",
+    "komponenten": [
+     "src/lib/backup.js",
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-baustellen-waisen",
+    "seite": 185,
+    "titel": "Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen",
+    "art": "lesung",
+    "komponenten": [
+     "src/modules/diagnose/components/DiagnoseView.jsx",
+     "src/lib/baustelleCascade.js"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-protokolle-leeren",
+    "seite": 186,
+    "titel": "Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren",
+    "art": "lesung",
+    "komponenten": [
+     "src/lib/backup.js",
+     "src/modules/diagnose/components/DiagnoseView.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-einladen",
+    "seite": 186,
+    "titel": "Mein Konto › Team & Rollen › Einladen",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "master",
+  "nr": 3,
+  "datei": "scripts/v10/schirm/proben/be/master-3.mjs",
+  "anker": [
+   {
+    "anker": "master-rollen-editer",
+    "seite": 186,
+    "titel": "Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-passwort-reset",
+    "seite": 187,
+    "titel": "Mein Konto › Team & Rollen › Passwort zurücksetzen",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-aktivieren-deaktivieren",
+    "seite": 187,
+    "titel": "Mein Konto › Team & Rollen › Aktivieren / Deaktivieren",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-compte-supprimer",
+    "seite": 187,
+    "titel": "Mein Konto › Team & Rollen › Löschen (supprimer un accès)",
+    "art": "lesung",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-ma-konto-einladen",
+    "seite": 187,
+    "titel": "Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-schreibrecht-case",
+    "seite": 188,
+    "titel": "Stammdaten › Schreibrechte › cocher/décocher une case",
+    "art": "geste",
+    "komponenten": [
+     "src/lib/roles.js",
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-schreibrecht-standard",
+    "seite": 188,
+    "titel": "Stammdaten › Schreibrechte › Standard (effacer une surcharge)",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-sperrregel",
+    "seite": 188,
+    "titel": "Stammdaten › Nachweise › Sperrregel für die Planung",
+    "art": "lesung",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   },
+   {
+    "anker": "master-mitarbeiter-crud",
+    "seite": 189,
+    "titel": "Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter",
+    "art": "geste",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": [
+     "verwaltungRepository.mitarbeiterEntfernt",
+     "distanzRepository.adresseGeaendert"
+    ]
+   },
+   {
+    "anker": "master-speicher-freigeben",
+    "seite": 189,
+    "titel": "Speicher › libérer les fichiers (LN, AU, Lohn)",
+    "art": "lesung",
+    "komponenten": [
+     "src/legacy/App.jsx"
+    ],
+    "tore": []
+   }
+  ]
+ },
+ {
+  "profil": "master",
+  "nr": 4,
+  "datei": "scripts/v10/schirm/proben/be/master-4.mjs",
+  "anker": [
+   {
+    "anker": "master-mois-reouvrir",
+    "seite": 189,
+    "titel": "Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/abschluss/repository.js",
+     "src/modules/abschluss/components/MonatsAbschluss.jsx",
+     "src/lib/roles.js"
+    ],
+    "tore": [
+     "abschlussRepository.oeffnen",
+     "notificationsRepository.sende"
+    ]
+   },
+   {
+    "anker": "master-personalakte-trennen",
+    "seite": 190,
+    "titel": "Verwaltung › Personalakte trennen (migration automatique, PAS un bouton du Master)",
+    "art": "geste",
+    "komponenten": [
+     "src/modules/verwaltung/repository.js",
+     "src/modules/verwaltung/hooks.js",
+     "src/modules/verwaltung/components/VerwaltungBereich.jsx"
+    ],
+    "tore": [
+     "verwaltungRepository.personalakteTrennen"
+    ]
+   }
+  ]
+ }
+]

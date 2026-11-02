@@ -1,0 +1,882 @@
+{
+ "_": "Les lignes « droits » des VERGLEICH, passées à la passe de droits de K4 (scripts/v10/lauf4/droits-pass.mjs au commit 810ff8522). OUI = l'acteur AVAIT le droit, donc l'attendu qui exigeait un refus de droit est trop sévère : correction de sol. NON = l'acteur n'avait pas le droit, donc la garde de droit aurait dû refuser et une AUTRE a mordu d'abord : question d'ordre des gardes. INDÉCIDABLE = l'instrument le dit lui-même, et alors c'est l'instrument qu'on regarde, pas la ligne.",
+ "instrument": "scripts/v10/lauf4/droits-pass.mjs @ 810ff8522",
+ "anzahl": 55,
+ "je": [
+  {
+   "id": "2026-11-26|lohn|ohne-g0|bueroRepository.monatOeffnen#kontrolle",
+   "tag": "2026-11-26",
+   "tor": "bueroRepository.monatOeffnen",
+   "besitzer": "kontrolle",
+   "profil": "lohn",
+   "attendu": "Grund ist Pflicht",
+   "obtenu": "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"buero\", \"lohn\") = true (lohn → lohn)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|falscher-akteur|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
+   "tag": "2026-11-27",
+   "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Nur die Administration darf Baustellendaten vollständig löschen.",
+   "obtenu": "(weeks || []).flatMap is not a function",
+   "verdict": "INDECIDABLE",
+   "motif": "baustelleCascade.verwaisteBaustellendatenBereinigen : recht.art=\"eigen\" ne se dérive pas de roles.js seul",
+   "preuve": [],
+   "folge": "l'instrument ne tranche pas, et il dit pourquoi"
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.setzen#kontrolle",
+   "tag": "2026-11-28",
+   "tor": "distanzRepository.setzen",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+   "obtenu": "Unvollständige Strecke: art, von und nach sind Pflicht.",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"plan\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|distanzRepository.setzenViele#kontrolle",
+   "tag": "2026-11-28",
+   "tor": "distanzRepository.setzenViele",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+   "obtenu": "(paare || []).filter is not a function",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"plan\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antworten#kontrolle",
+   "tag": "2026-11-28",
+   "tor": "faelleRepository.antworten",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+   "obtenu": "Cannot destructure property 'bereich' of 'undefined' as it is undefined.",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"plan\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.anlegen#kontrolle",
+   "tag": "2026-11-28",
+   "tor": "projekteRepository.anlegen",
+   "besitzer": "kontrolle",
+   "profil": "projektmanager",
+   "attendu": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Projekte & Kataloge“ nicht schreiben",
+   "obtenu": "Titel oder Projekt-Nr angeben",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"projekte\", \"projektmanager\") = true (projektmanager → projektmanager)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-29|gf|recht-entzogen|dokumentAblage.archivieren#kontrolle",
+   "tag": "2026-11-29",
+   "tor": "dokumentAblage.archivieren",
+   "besitzer": "kontrolle",
+   "profil": "gf",
+   "attendu": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben",
+   "obtenu": "Ohne Grund wird kein Leistungsnachweis archiviert. · archiv_ohne_grund",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"dokument_archivieren\", \"chefin\") = true (gf → chefin)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.zuordnungPeriodeSpeichern#kontrolle",
+   "tag": "2026-11-30",
+   "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
+   "besitzer": "kontrolle",
+   "profil": "fuhrpark",
+   "attendu": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben",
+   "obtenu": "Léa Martin · Kein Führerschein erfasst — Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"fuhrpark\", \"fuhrpark\") = true (fuhrpark → fuhrpark)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
+   "tag": "2026-11-30",
+   "tor": "statistikRepository.eigeneKostenWiederherstellen",
+   "besitzer": "kontrolle",
+   "profil": "statistiker",
+   "attendu": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
+   "obtenu": "Diese Position liegt nicht im Papierkorb.",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"kosten\", \"statistiker\") = true (statistiker → statistiker)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-30|material|recht-entzogen|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
+   "tag": "2026-11-30",
+   "tor": "materialRepository.nichtErhaltenZuruecknehmen",
+   "besitzer": "kontrolle",
+   "profil": "material",
+   "attendu": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
+   "obtenu": "Ohne Grund wird eine Meldung nicht zurückgezogen",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"material\", \"material\") = true (material → material)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-30|material|recht-entzogen|materialRepository.rueckgabeEinreichen#kontrolle",
+   "tag": "2026-11-30",
+   "tor": "materialRepository.rueckgabeEinreichen",
+   "besitzer": "kontrolle",
+   "profil": "material",
+   "attendu": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
+   "obtenu": "Rückgabemenge ist höher als die noch zugeordnete Menge",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"material\", \"material\") = true (material → material)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-30|material|recht-entzogen|materialRepository.transferBuchen#kontrolle",
+   "tag": "2026-11-30",
+   "tor": "materialRepository.transferBuchen",
+   "besitzer": "kontrolle",
+   "profil": "material",
+   "attendu": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
+   "obtenu": "Auf der Quell-Baustelle liegt nicht so viel",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"material\", \"material\") = true (material → material)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-30|material|recht-entzogen|materialRepository.verlustBuchen#kontrolle",
+   "tag": "2026-11-30",
+   "tor": "materialRepository.verlustBuchen",
+   "besitzer": "kontrolle",
+   "profil": "material",
+   "attendu": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben",
+   "obtenu": "Auf dieser Baustelle liegt nicht so viel",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"material\", \"material\") = true (material → material)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
+   "tag": "2026-11-30",
+   "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
+   "obtenu": "Ohne Begründung ist keine Korrektur möglich",
+   "verdict": "INDECIDABLE",
+   "motif": "notificationsRepository.letzteLesemarkierungZuruecknehmen : recht.art=\"eigen\" ne se dérive pas de roles.js seul",
+   "preuve": [],
+   "folge": "l'instrument ne tranche pas, et il dit pourquoi"
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|recht-entzogen|verwaltungRepository.dokumentAblaufMelden#kontrolle",
+   "tag": "2026-11-30",
+   "tor": "verwaltungRepository.dokumentAblaufMelden",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
+   "obtenu": "(mitarbeiter || []).map is not a function",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"meldungen\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-02|qm|nk-schliessen-zu-frueh|M08#v3",
+   "tag": "2026-12-02",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "besitzer": "v3",
+   "profil": "qm",
+   "attendu": "la clôture avant la sixième étape est refusée avec son motif",
+   "obtenu": "Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben · keine_berechtigung",
+   "verdict": "NON",
+   "motif": "darfSchreiben(\"nichtkonformitaet_abschluss\", \"qm\") = false (qm → qm)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "la garde de droit aurait dû refuser, une autre a mordu d'abord : ORDRE DES GARDES"
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.freigeben#kontrolle",
+   "tag": "2026-12-02",
+   "tor": "kettenRepository.freigeben",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
+   "obtenu": "Diese Kette ist abgebrochen. · kette_abgebrochen",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"kette\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittAusfuehren#kontrolle",
+   "tag": "2026-12-02",
+   "tor": "kettenRepository.schrittAusfuehren",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
+   "obtenu": "Diese Kette ist abgebrochen. · kette_abgebrochen",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"kette\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittWiederholen#kontrolle",
+   "tag": "2026-12-02",
+   "tor": "kettenRepository.schrittWiederholen",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
+   "obtenu": "Diese Kette ist abgebrochen. · kette_abgebrochen",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"kette\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittZurueckziehen#kontrolle",
+   "tag": "2026-12-02",
+   "tor": "kettenRepository.schrittZurueckziehen",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
+   "obtenu": "Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"kette\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.starten#kontrolle",
+   "tag": "2026-12-02",
+   "tor": "kettenRepository.starten",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Handlungsketten“ nicht schreiben",
+   "obtenu": "Diese Kette ist abgebrochen. · kette_abgebrochen",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"kette\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
+   "tag": "2026-12-03",
+   "tor": "kraftstoffRepository.lohnabzugVorschlagen",
+   "besitzer": "kontrolle",
+   "profil": "kraftstoff",
+   "attendu": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
+   "obtenu": "Keine offene Differenz — nichts abzuziehen",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"kraftstoff\", \"kraftstoff\") = true (kraftstoff → kraftstoff)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterRepository.ablegen#kontrolle",
+   "tag": "2026-12-04",
+   "tor": "dokumentregisterRepository.ablegen",
+   "besitzer": "kontrolle",
+   "profil": "lnb",
+   "attendu": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
+   "obtenu": "Ohne Dokument-Wurzel geht nichts ins Register. · ohne_wurzel",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"dateien\", \"lnb\") = true (lnb → lnb)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterRepository.ablegenViele#kontrolle",
+   "tag": "2026-12-04",
+   "tor": "dokumentregisterRepository.ablegenViele",
+   "besitzer": "kontrolle",
+   "profil": "lnb",
+   "attendu": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
+   "obtenu": "(fichen || []) is not iterable",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"dateien\", \"lnb\") = true (lnb → lnb)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+   "tag": "2026-12-04",
+   "tor": "dokumentregisterZeigerRepository.zeigerSetzenViele",
+   "besitzer": "kontrolle",
+   "profil": "lnb",
+   "attendu": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
+   "obtenu": "(liste || []) is not iterable",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"dateien\", \"lnb\") = true (lnb → lnb)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.speichern#kontrolle",
+   "tag": "2026-12-04",
+   "tor": "dokumentAblage.speichern",
+   "besitzer": "kontrolle",
+   "profil": "lnb",
+   "attendu": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
+   "obtenu": "Ohne Feldnamen · kein_feldname",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"dateien\", \"lnb\") = true (lnb → lnb)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|recht-entzogen|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle",
+   "tag": "2026-12-04",
+   "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformität melden“ nicht schreiben",
+   "obtenu": "Diese Frage ist an eine andere Person gerichtet. · nicht_angefragt",
+   "verdict": "INDECIDABLE",
+   "motif": "nichtkonformitaetenRepository.erklaerungAbgeben : recht.art=\"eigen\" ne se dérive pas de roles.js seul",
+   "preuve": [],
+   "folge": "l'instrument ne tranche pas, et il dit pourquoi"
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "tag": "2026-12-04",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+   "obtenu": "Ein Nachtrag nach dem Monatsabschluss ist der Geschäftsführung vorbehalten",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"zeitbefund\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abrechnungSetzen#kontrolle",
+   "tag": "2026-12-04",
+   "tor": "zeitbefundRepository.abrechnungSetzen",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+   "obtenu": "Nur Lohnbuchhaltung, Geschäftsführung und Administrator rechnen Stunden ab",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"zeitbefund\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.istSetzen#kontrolle",
+   "tag": "2026-12-04",
+   "tor": "zeitbefundRepository.istSetzen",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+   "obtenu": "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"zeitbefund\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.monatArchivieren#kontrolle",
+   "tag": "2026-12-06",
+   "tor": "dokumentationRepository.monatArchivieren",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
+   "obtenu": "[]",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"dokumentation\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.regelnSpeichern#kontrolle",
+   "tag": "2026-12-06",
+   "tor": "dokumentationRepository.regelnSpeichern",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
+   "obtenu": "Nur Geschäftsführung und Administrator dürfen die Schwellen regeln",
+   "verdict": "INDECIDABLE",
+   "motif": "dokumentationRepository.regelnSpeichern : recht.art=\"eigen\" ne se dérive pas de roles.js seul",
+   "preuve": [],
+   "folge": "l'instrument ne tranche pas, et il dit pourquoi"
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.senden#kontrolle",
+   "tag": "2026-12-06",
+   "tor": "dokumentationRepository.senden",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
+   "obtenu": "Nur die eigene Abteilung — Einsatzleitung dokumentiert nicht Kraftstoff",
+   "verdict": "INDECIDABLE",
+   "motif": "dokumentationRepository.senden : recht.art=\"eigen\" ne se dérive pas de roles.js seul",
+   "preuve": [],
+   "folge": "l'instrument ne tranche pas, et il dit pourquoi"
+  },
+  {
+   "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
+   "tag": "2026-12-06",
+   "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
+   "besitzer": "kontrolle",
+   "profil": "qm",
+   "attendu": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+   "obtenu": "Diese Frage wurde zurückgezogen. · erklaerung_zurueckgezogen",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"nichtkonformitaet\", \"qm\") = true (qm → qm)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "unterkunftRepository.belegen",
+   "besitzer": "kontrolle",
+   "profil": "unterkunft",
+   "attendu": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
+   "obtenu": "Cannot destructure property 'maId' of 'undefined' as it is undefined.",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"unterkunft\", \"unterkunft\") = true (unterkunft → unterkunft)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungErfassen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "unterkunftRepository.zahlungErfassen",
+   "besitzer": "kontrolle",
+   "profil": "unterkunft",
+   "attendu": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
+   "obtenu": "Cannot destructure property 'monat' of 'undefined' as it is undefined.",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"unterkunft\", \"unterkunft\") = true (unterkunft → unterkunft)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "unterkunftZahlungRepository.planen",
+   "besitzer": "kontrolle",
+   "profil": "unterkunft",
+   "attendu": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
+   "obtenu": "Betrag (Soll) muss positiv sein",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"unterkunft\", \"unterkunft\") = true (unterkunft → unterkunft)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
+   "besitzer": "kontrolle",
+   "profil": "verwaltung",
+   "attendu": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "obtenu": "Erst entfernen, dann endgültig löschen — das Dokument liegt noch in der Akte",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"verwaltung\", \"verwaltung\") = true (verwaltung → verwaltung)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
+   "besitzer": "kontrolle",
+   "profil": "verwaltung",
+   "attendu": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "obtenu": "Dokumenttyp nicht im Papierkorb",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"verwaltung\", \"verwaltung\") = true (verwaltung → verwaltung)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "verwaltungRepository.dokumentTypWiederherstellen",
+   "besitzer": "kontrolle",
+   "profil": "verwaltung",
+   "attendu": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "obtenu": "Dokumenttyp nicht im Papierkorb",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"verwaltung\", \"verwaltung\") = true (verwaltung → verwaltung)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentWiederherstellen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "verwaltungRepository.dokumentWiederherstellen",
+   "besitzer": "kontrolle",
+   "profil": "verwaltung",
+   "attendu": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "obtenu": "Dokument ist nicht entfernt — nichts wiederherzustellen",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"verwaltung\", \"verwaltung\") = true (verwaltung → verwaltung)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenWiederherstellen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "verwaltungRepository.kostenWiederherstellen",
+   "besitzer": "kontrolle",
+   "profil": "verwaltung",
+   "attendu": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "obtenu": "Kostenposition nicht im Papierkorb",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"verwaltung\", \"verwaltung\") = true (verwaltung → verwaltung)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.medizinischOeffnen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "verwaltungRepository.medizinischOeffnen",
+   "besitzer": "kontrolle",
+   "profil": "verwaltung",
+   "attendu": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "obtenu": "Dokument ist nicht medizinisch — normaler Zugriff",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"verwaltung\", \"verwaltung\") = true (verwaltung → verwaltung)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "verwaltungRepository.psaArtikelWiederherstellen",
+   "besitzer": "kontrolle",
+   "profil": "verwaltung",
+   "attendu": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "obtenu": "PSA-Artikel nicht im Papierkorb",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"verwaltung\", \"verwaltung\") = true (verwaltung → verwaltung)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "verwaltungRepository.psaBestellungWiederherstellen",
+   "besitzer": "kontrolle",
+   "profil": "verwaltung",
+   "attendu": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "obtenu": "Bestellung nicht im Papierkorb",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"verwaltung\", \"verwaltung\") = true (verwaltung → verwaltung)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaLieferungStornieren#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "verwaltungRepository.psaLieferungStornieren",
+   "besitzer": "kontrolle",
+   "profil": "verwaltung",
+   "attendu": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "obtenu": "Nicht geliefert — nichts zurückzunehmen",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"verwaltung\", \"verwaltung\") = true (verwaltung → verwaltung)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungWiederherstellen#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "verwaltungRepository.schulungWiederherstellen",
+   "besitzer": "kontrolle",
+   "profil": "verwaltung",
+   "attendu": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "obtenu": "Schulung nicht im Papierkorb",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"verwaltung\", \"verwaltung\") = true (verwaltung → verwaltung)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle",
+   "tag": "2026-12-07",
+   "tor": "verwaltungRepository.urlaubSpeichern",
+   "besitzer": "kontrolle",
+   "profil": "verwaltung",
+   "attendu": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "obtenu": "Cannot read properties of undefined (reading 'jahr')",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"verwaltung\", \"verwaltung\") = true (verwaltung → verwaltung)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "tag": "2026-12-08",
+   "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "besitzer": "kontrolle",
+   "profil": "einsatzleiter",
+   "attendu": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+   "obtenu": "Für diese Aufgabe steht keine Erinnerung offen",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"koordination\", \"einsatzleiter\") = true (einsatzleiter → einsatzleiter)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.umfangSetzen#kontrolle",
+   "tag": "2026-12-09",
+   "tor": "auditMappeRepository.umfangSetzen",
+   "besitzer": "kontrolle",
+   "profil": "qm",
+   "attendu": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
+   "obtenu": "Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"audit_mappe\", \"qm\") = true (qm → qm)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.wiederherstellen#kontrolle",
+   "tag": "2026-12-09",
+   "tor": "auditMappeRepository.wiederherstellen",
+   "besitzer": "kontrolle",
+   "profil": "qm",
+   "attendu": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
+   "obtenu": "Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet",
+   "verdict": "OUI",
+   "motif": "darfSchreiben(\"audit_mappe\", \"qm\") = true (qm → qm)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "l'attendu est trop sévère : correction de SOL"
+  },
+  {
+   "id": "2026-12-12|k10-material-refus-datencenter-datencenterrepository-bearbstatussetzen#deckung",
+   "tag": "2026-12-12",
+   "tor": "datencenterRepository.bearbStatusSetzen",
+   "besitzer": "deckung",
+   "profil": "material",
+   "attendu": "Menu déroulant « Stand",
+   "obtenu": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
+   "verdict": "INDECIDABLE",
+   "motif": "porte absente de FAKTEN : datencenterRepository.bearbStatusSetzen",
+   "preuve": [],
+   "folge": "l'instrument ne tranche pas, et il dit pourquoi"
+  },
+  {
+   "id": "2026-12-14|lohn|austritt-refus|U310-A#woche3",
+   "tag": "2026-12-14",
+   "tor": "lohnsaetze.stammdatenSchreiben",
+   "besitzer": "woche3",
+   "profil": "lohn",
+   "attendu": "Keine Berechtigung",
+   "obtenu": "Cannot destructure property 'schreiben' of 'undefined' as it is undefined.",
+   "verdict": "INDECIDABLE",
+   "motif": "porte absente de FAKTEN : lohnsaetze.stammdatenSchreiben",
+   "preuve": [],
+   "folge": "l'instrument ne tranche pas, et il dit pourquoi"
+  },
+  {
+   "id": "2026-12-16|kraftstoff|fahrzeugpostfach-refus|KA-VT2603#woche3",
+   "tag": "2026-12-16",
+   "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+   "besitzer": "woche3",
+   "profil": "kraftstoff",
+   "attendu": "Kein Schreibrecht „Fuhrpark“",
+   "obtenu": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
+   "verdict": "NON",
+   "motif": "darfSchreiben(\"fuhrpark\", \"kraftstoff\") = false (kraftstoff → kraftstoff)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "la garde de droit aurait dû refuser, une autre a mordu d'abord : ORDRE DES GARDES"
+  },
+  {
+   "id": "2026-12-16|qm|nk-schliessen-refus|B03#woche3",
+   "tag": "2026-12-16",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "besitzer": "woche3",
+   "profil": "qm",
+   "attendu": "Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts.",
+   "obtenu": "Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben · keine_berechtigung",
+   "verdict": "NON",
+   "motif": "darfSchreiben(\"nichtkonformitaet_abschluss\", \"qm\") = false (qm → qm)",
+   "preuve": [
+    "src/lib/roles.js:1798 (darfSchreiben)",
+    "src/lib/roles.js:1095 (SCHREIB_BEREICHE)"
+   ],
+   "folge": "la garde de droit aurait dû refuser, une autre a mordu d'abord : ORDRE DES GARDES"
+  }
+ ],
+ "compte": {
+  "OUI": 45,
+  "INDECIDABLE": 7,
+  "NON": 3
+ },
+ "parBesitzer": {
+  "kontrolle": 50,
+  "v3": 1,
+  "deckung": 1,
+  "woche3": 3
+ },
+ "indecidableParMotif": {
+  "recht.art=\"eigen\" ne se dérive pas de roles.js seul": 5,
+  "datencenterRepository.bearbStatusSetzen": 1,
+  "lohnsaetze.stammdatenSchreiben": 1
+ }
+}

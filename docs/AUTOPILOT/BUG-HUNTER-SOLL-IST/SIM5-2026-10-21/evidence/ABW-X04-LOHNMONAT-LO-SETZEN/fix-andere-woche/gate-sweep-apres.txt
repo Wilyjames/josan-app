@@ -1,0 +1,11 @@
+{
+ "summe": {
+  "portes": 673,
+  "gruen": 4206,
+  "rot": 0,
+  "ohne": 3197,
+  "ohneTor": 68
+ },
+ "proKontrolle": {},
+ "proModul": {}
+}

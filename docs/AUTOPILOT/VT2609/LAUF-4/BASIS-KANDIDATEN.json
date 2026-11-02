@@ -1,0 +1,1597 @@
+{
+ "titel": "LAUF 4 · les candidats de `eingabe.basis` des essais interdits sans base",
+ "regel": "le registre donne TOUT ce qu'une porte touche ; le journal d'audit et la cloche n'en sont jamais le sujet. Cet outil sépare, il ne tranche pas : `verbot.mjs` refuse de deviner la table d'une porte, et il a raison.",
+ "erzeugtAm": "2026-10-15T05:53:15.433Z",
+ "quelle": "LIENS-LAUF-4.json (portes.fakten) croise avec les fautes « essai par la base » de pruefen.mjs",
+ "summe": {
+  "gestes": 62,
+  "portes": 51,
+  "inconnues": 0,
+  "sansSujet": 14,
+  "avecUnSeulSujet": 6,
+  "avecPlusieursSujets": 31
+ },
+ "portes": {
+  "anschlaegeRepository.erstellen": {
+   "gestes": [
+    "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.erstellen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:anschlaege",
+    "kv:state:anschlag_lesungen"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/anschlaege/repository.js",
+   "zeile": 72,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:anschlaege"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:anschlag_lesungen"
+     }
+    }
+   ]
+  },
+  "global.globalDemoAktivieren": {
+   "gestes": [
+    "2026-11-26|gf|falscher-akteur|global.globalDemoAktivieren#kontrolle"
+   ],
+   "sujet": [
+    "kv:app:demoglobal",
+    "kv:demo:app:stammdaten",
+    "kv:demo:plan:index",
+    "kv:demo:state:eventlog_stand"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [
+    "kv:demo:*",
+    "kv:demo:chat:konv:*",
+    "kv:demo:file:*",
+    "kv:demo:foto:*",
+    "kv:demo:foto:d:*",
+    "kv:demo:plan:week:*"
+   ],
+   "manque": false,
+   "datei": "src/modules/demo/global.js",
+   "zeile": 68,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.app:demoglobal"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.demo:app:stammdaten"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.demo:plan:index"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.demo:state:eventlog_stand"
+     }
+    }
+   ]
+  },
+  "verwaltungRepository.dokumentPruefen": {
+   "gestes": [
+    "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentPruefen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:personalakte",
+    "kv:state:verwaltung"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/verwaltung/repository.js",
+   "zeile": 3178,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:personalakte"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
+   ]
+  },
+  "verwaltungRepository.dokumentSpeichern": {
+   "gestes": [
+    "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentSpeichern#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:personalakte",
+    "kv:state:verwaltung"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/verwaltung/repository.js",
+   "zeile": 3162,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:personalakte"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
+   ]
+  },
+  "zeitbefundRepository.durchfuehrungSetzen": {
+   "gestes": [
+    "2026-11-26|qm|falscher-akteur|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:durchfuehrung",
+    "kv:state:fahrgemeinschaft",
+    "kv:state:fahrgemeinschaften",
+    "kv:state:notation",
+    "kv:state:zeitbefunde"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/zeitbefund/repository.js",
+   "zeile": 476,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:durchfuehrung"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:notation"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:zeitbefunde"
+     }
+    }
+   ]
+  },
+  "zeitbefundRepository.istSetzen": {
+   "gestes": [
+    "2026-11-26|qm|falscher-akteur|zeitbefundRepository.istSetzen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:anwesen",
+    "kv:state:ist",
+    "kv:state:zeitbefunde"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/zeitbefund/repository.js",
+   "zeile": 368,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:anwesen"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:ist"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:zeitbefunde"
+     }
+    }
+   ]
+  },
+  "zeitbefundRepository.melden": {
+   "gestes": [
+    "2026-11-26|statistiker|falscher-akteur|zeitbefundRepository.melden#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:anwesen",
+    "kv:state:ist",
+    "kv:state:zeitbefunde"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/zeitbefund/repository.js",
+   "zeile": 249,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:anwesen"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:ist"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:zeitbefunde"
+     }
+    }
+   ]
+  },
+  "zeitbefundRepository.qualifizieren": {
+   "gestes": [
+    "2026-11-26|qm|falscher-akteur|zeitbefundRepository.qualifizieren#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:anwesen",
+    "kv:state:ist",
+    "kv:state:zeitbefunde"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/zeitbefund/repository.js",
+   "zeile": 317,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:anwesen"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:ist"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:zeitbefunde"
+     }
+    }
+   ]
+  },
+  "anschlaegeRepository.loeschen": {
+   "gestes": [
+    "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.loeschen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:anschlaege",
+    "kv:state:dateien_status"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/anschlaege/repository.js",
+   "zeile": 252,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:anschlaege"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:dateien_status"
+     }
+    }
+   ]
+  },
+  "verwaltung.dokumentRegelSetzen": {
+   "gestes": [
+    "2026-11-27|einsatzleiter|falscher-akteur|verwaltung.dokumentRegelSetzen#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/verwaltung/repository.js",
+   "zeile": 3417,
+   "inconnue": false,
+   "cibles": []
+  },
+  "zeitbefundRepository.kastenNachPlan": {
+   "gestes": [
+    "2026-11-27|qm|falscher-akteur|zeitbefundRepository.kastenNachPlan#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:anwesen",
+    "kv:state:ist",
+    "kv:state:zeitbefunde"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/zeitbefund/repository.js",
+   "zeile": 878,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:anwesen"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:ist"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:zeitbefunde"
+     }
+    }
+   ]
+  },
+  "projekteRepository.loeschen": {
+   "gestes": [
+    "2026-11-27|qm|falscher-akteur|projekteRepository.loeschen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:nachtraege",
+    "kv:state:projekte"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/projekte/repository.js",
+   "zeile": 265,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:nachtraege"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:projekte"
+     }
+    }
+   ]
+  },
+  "verwaltungRepository.kostenLoeschen": {
+   "gestes": [
+    "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenLoeschen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:statistik",
+    "kv:state:verwaltung"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/verwaltung/repository.js",
+   "zeile": 3232,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:statistik"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
+   ]
+  },
+  "zeitbefundRepository.qualifizierungZuruecknehmen": {
+   "gestes": [
+    "2026-11-27|qm|falscher-akteur|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:anwesen",
+    "kv:state:ist",
+    "kv:state:zeitbefunde"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/zeitbefund/repository.js",
+   "zeile": 941,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:anwesen"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:ist"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:zeitbefunde"
+     }
+    }
+   ]
+  },
+  "verwaltungRepository.dokumentEndgueltigLoeschen": {
+   "gestes": [
+    "2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:fileindex",
+    "kv:state:personalakte",
+    "kv:state:verwaltung"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [
+    "kv:file:*"
+   ],
+   "manque": false,
+   "datei": "src/modules/verwaltung/repository.js",
+   "zeile": 3174,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fileindex"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:personalakte"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
+   ]
+  },
+  "verwaltungRepository.kostenWiederherstellen": {
+   "gestes": [
+    "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenWiederherstellen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:statistik",
+    "kv:state:verwaltung"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/verwaltung/repository.js",
+   "zeile": 3234,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:statistik"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
+   ]
+  },
+  "dateienRepository.baustelleArchivieren": {
+   "gestes": [
+    "2026-11-28|statistiker|falscher-akteur|dateienRepository.baustelleArchivieren#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:dateien_archiv",
+    "kv:state:dateien_status"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/dateien/repository.js",
+   "zeile": 288,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:dateien_archiv"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:dateien_status"
+     }
+    }
+   ]
+  },
+  "aktenRepository.konsolidieren": {
+   "gestes": [
+    "2026-11-28|mitarbeiter|falscher-akteur|aktenRepository.konsolidieren#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:akten",
+    "kv:state:dokumentationen"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/projekte/repository.js",
+   "zeile": 139,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:akten"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:dokumentationen"
+     }
+    }
+   ]
+  },
+  "kraftstoffRepository.pruefungWiederOeffnen": {
+   "gestes": [
+    "2026-11-28|qm|falscher-akteur|kraftstoffRepository.pruefungWiederOeffnen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:fuelreq",
+    "kv:state:tankbelegzuordnung"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/kraftstoff/repository.js",
+   "zeile": 2580,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:tankbelegzuordnung"
+     }
+    }
+   ]
+  },
+  "unterkunftRepository.loeschen": {
+   "gestes": [
+    "2026-11-28|qm|falscher-akteur|unterkunftRepository.loeschen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:unterkunft",
+    "kv:state:unterkunft_zuordnungen"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/unterkunft/repository.js",
+   "zeile": 174,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:unterkunft"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:unterkunft_zuordnungen"
+     }
+    }
+   ]
+  },
+  "zeitbefundRepository.kastenNachPlanZuruecknehmen": {
+   "gestes": [
+    "2026-11-28|qm|falscher-akteur|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:anwesen",
+    "kv:state:ist",
+    "kv:state:zeitbefunde"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/zeitbefund/repository.js",
+   "zeile": 1008,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:anwesen"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:ist"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:zeitbefunde"
+     }
+    }
+   ]
+  },
+  "rueckRepository.validieren": {
+   "gestes": [
+    "2026-11-29|lohn|falscher-akteur|rueckRepository.validieren#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:conf2",
+    "kv:state:warueck"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/bestaetigung/repository.js",
+   "zeile": 605,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:conf2"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:warueck"
+     }
+    }
+   ]
+  },
+  "datencenterRepository.unterlageAnfordern": {
+   "gestes": [
+    "2026-11-29|statistiker|falscher-akteur|datencenterRepository.unterlageAnfordern#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/datencenter/repository.js",
+   "zeile": 315,
+   "inconnue": false,
+   "cibles": []
+  },
+  "durchfuehrungRepository.sakraMeldung": {
+   "gestes": [
+    "2026-11-29|statistiker|falscher-akteur|durchfuehrungRepository.sakraMeldung#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/durchfuehrung/repository.js",
+   "zeile": 196,
+   "inconnue": false,
+   "cibles": []
+  },
+  "fahrgemeinschaftenRepository.fahrerAusgefallen": {
+   "gestes": [
+    "2026-11-29|qm|falscher-akteur|fahrgemeinschaftenRepository.fahrerAusgefallen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:fahrgemeinschaft",
+    "kv:state:fahrgemeinschaften"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/fahrgemeinschaft/repository.js",
+   "zeile": 1037,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
+   ]
+  },
+  "fahrgemeinschaftRepository.fahrerAusgefallen": {
+   "gestes": [
+    "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:fahrgemeinschaft",
+    "kv:state:fahrgemeinschaften"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/fahrgemeinschaft/repository.js",
+   "zeile": 447,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
+   ]
+  },
+  "statistikRepository.rechnungZeitraumSetzen": {
+   "gestes": [
+    "2026-11-29|projektmanager|falscher-akteur|statistikRepository.rechnungZeitraumSetzen#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/statistik/repository.js",
+   "zeile": 894,
+   "inconnue": false,
+   "cibles": []
+  },
+  "rueckRepository.zuruecknehmen": {
+   "gestes": [
+    "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:conf2",
+    "kv:state:warueck"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/bestaetigung/repository.js",
+   "zeile": 575,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:conf2"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:warueck"
+     }
+    }
+   ]
+  },
+  "dateienRepository.fotoLoeschen": {
+   "gestes": [
+    "2026-11-29|statistiker|falscher-akteur|dateienRepository.fotoLoeschen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:baustellenfotos",
+    "kv:state:baustellenfotos_papierkorb"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/dateien/repository.js",
+   "zeile": 430,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:baustellenfotos"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:baustellenfotos_papierkorb"
+     }
+    }
+   ]
+  },
+  "fahrgemeinschaftenRepository.fahrerZurueck": {
+   "gestes": [
+    "2026-11-29|qm|falscher-akteur|fahrgemeinschaftenRepository.fahrerZurueck#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:fahrgemeinschaft",
+    "kv:state:fahrgemeinschaften"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/fahrgemeinschaft/repository.js",
+   "zeile": 1074,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
+   ]
+  },
+  "fahrgemeinschaftRepository.fahrerZurueck": {
+   "gestes": [
+    "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.fahrerZurueck#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:fahrgemeinschaft",
+    "kv:state:fahrgemeinschaften"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/fahrgemeinschaft/repository.js",
+   "zeile": 478,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
+   ]
+  },
+  "fahrgemeinschaftRepository.loeschen": {
+   "gestes": [
+    "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.loeschen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:fahrgemeinschaft",
+    "kv:state:fahrgemeinschaft_papierkorb"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/fahrgemeinschaft/repository.js",
+   "zeile": 223,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft_papierkorb"
+     }
+    }
+   ]
+  },
+  "statistikRepository.rechnungZeitraumZuruecksetzen": {
+   "gestes": [
+    "2026-11-29|projektmanager|falscher-akteur|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/statistik/repository.js",
+   "zeile": 895,
+   "inconnue": false,
+   "cibles": []
+  },
+  "dateienRepository.fotoWiederherstellen": {
+   "gestes": [
+    "2026-11-29|statistiker|falscher-akteur|dateienRepository.fotoWiederherstellen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:baustellenfotos",
+    "kv:state:baustellenfotos_papierkorb"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/dateien/repository.js",
+   "zeile": 535,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:baustellenfotos"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:baustellenfotos_papierkorb"
+     }
+    }
+   ]
+  },
+  "fahrgemeinschaftRepository.wiederherstellen": {
+   "gestes": [
+    "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.wiederherstellen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:fahrgemeinschaft",
+    "kv:state:fahrgemeinschaft_papierkorb"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/fahrgemeinschaft/repository.js",
+   "zeile": 346,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft_papierkorb"
+     }
+    }
+   ]
+  },
+  "lohnRepository.nachweisErzeugt": {
+   "gestes": [
+    "2026-11-30|qm|falscher-akteur|lohnRepository.nachweisErzeugt#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/lohn/repository.js",
+   "zeile": 915,
+   "inconnue": false,
+   "cibles": []
+  },
+  "notificationsRepository.ablehnungGrundKorrigieren": {
+   "gestes": [
+    "2026-11-30|einsatzleiter|falscher-akteur|notificationsRepository.ablehnungGrundKorrigieren#kontrolle"
+   ],
+   "sujet": [
+    "tabelle:notifications"
+   ],
+   "journal": [],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/notifications/repository.js",
+   "zeile": 1407,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "notifications"
+    }
+   ]
+  },
+  "verlaufRepository.richtigstellen": {
+   "gestes": [
+    "2026-11-30|qm|falscher-akteur|verlaufRepository.richtigstellen#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/verlauf/repository.js",
+   "zeile": 140,
+   "inconnue": false,
+   "cibles": []
+  },
+  "kraftstoffRepository.tankbelegWiederherstellen": {
+   "gestes": [
+    "2026-11-30|qm|falscher-akteur|kraftstoffRepository.tankbelegWiederherstellen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:fuelreq",
+    "kv:state:tankbelegzuordnung"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": false,
+   "datei": "src/modules/kraftstoff/repository.js",
+   "zeile": 2422,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    },
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:tankbelegzuordnung"
+     }
+    }
+   ]
+  },
+  "verwaltungRepository.dokumentAnfordern": {
+   "gestes": [
+    "2026-12-01|statistiker|falscher-akteur|verwaltungRepository.dokumentAnfordern#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/verwaltung/repository.js",
+   "zeile": 3182,
+   "inconnue": false,
+   "cibles": []
+  },
+  "kraftstoffRepository.tuevAbweisen": {
+   "gestes": [
+    "2026-12-03|statistiker|falscher-akteur|kraftstoffRepository.tuevAbweisen#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/kraftstoff/repository.js",
+   "zeile": 2389,
+   "inconnue": false,
+   "cibles": []
+  },
+  "dokumentationRepository.archivMitBelegen": {
+   "gestes": [
+    "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.archivMitBelegen#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/dokumentation/repository.js",
+   "zeile": 1286,
+   "inconnue": false,
+   "cibles": []
+  },
+  "dokumentationRepository.erstellen": {
+   "gestes": [
+    "2026-12-06|lohn|falscher-akteur|dokumentationRepository.erstellen#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/dokumentation/repository.js",
+   "zeile": 1135,
+   "inconnue": false,
+   "cibles": []
+  },
+  "dokumentationRepository.monatArchivieren": {
+   "gestes": [
+    "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.monatArchivieren#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/dokumentation/repository.js",
+   "zeile": 1104,
+   "inconnue": false,
+   "cibles": []
+  },
+  "dokumentationRepository.postfachArchiv": {
+   "gestes": [
+    "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.postfachArchiv#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/dokumentation/repository.js",
+   "zeile": 1329,
+   "inconnue": false,
+   "cibles": []
+  },
+  "dokumentationRepository.senden": {
+   "gestes": [
+    "2026-12-06|unterkunft|falscher-akteur|dokumentationRepository.senden#kontrolle"
+   ],
+   "sujet": [],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [
+    "kv:state:notifv2",
+    "tabelle:notifications"
+   ],
+   "joker": [],
+   "manque": true,
+   "datei": "src/modules/dokumentation/repository.js",
+   "zeile": 1185,
+   "inconnue": false,
+   "cibles": []
+  },
+  "auditMappeRepository.befundSetzen": {
+   "gestes": [
+    "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.befundSetzen#kontrolle",
+    "2026-12-09|gf|veraltet|auditMappeRepository.befundSetzen#kontrolle",
+    "2026-12-09|qm|recht-entzogen|auditMappeRepository.befundSetzen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:auditmappen"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/data/repositories/auditMappe.js",
+   "zeile": 229,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:auditmappen"
+     }
+    }
+   ]
+  },
+  "auditMappeRepository.gleisSetzen": {
+   "gestes": [
+    "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.gleisSetzen#kontrolle",
+    "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
+    "2026-12-09|qm|recht-entzogen|auditMappeRepository.gleisSetzen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:auditmappen"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/data/repositories/auditMappe.js",
+   "zeile": 257,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:auditmappen"
+     }
+    }
+   ]
+  },
+  "auditMappeRepository.umfangSetzen": {
+   "gestes": [
+    "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.umfangSetzen#kontrolle",
+    "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
+    "2026-12-09|qm|recht-entzogen|auditMappeRepository.umfangSetzen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:auditmappen"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/data/repositories/auditMappe.js",
+   "zeile": 192,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:auditmappen"
+     }
+    }
+   ]
+  },
+  "auditMappeRepository.wiederherstellen": {
+   "gestes": [
+    "2026-12-09|qm|recht-entzogen|auditMappeRepository.wiederherstellen#kontrolle",
+    "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.wiederherstellen#kontrolle",
+    "2026-12-09|gf|veraltet|auditMappeRepository.wiederherstellen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:auditmappen"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/data/repositories/auditMappe.js",
+   "zeile": 320,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:auditmappen"
+     }
+    }
+   ]
+  },
+  "auditMappeRepository.zurueckziehen": {
+   "gestes": [
+    "2026-12-09|qm|recht-entzogen|auditMappeRepository.zurueckziehen#kontrolle",
+    "2026-12-09|qm|ohne-grund|auditMappeRepository.zurueckziehen#kontrolle",
+    "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.zurueckziehen#kontrolle",
+    "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle"
+   ],
+   "sujet": [
+    "kv:state:auditmappen"
+   ],
+   "journal": [
+    "kv:state:eventlog",
+    "kv:state:eventlog_stand"
+   ],
+   "cloche": [],
+   "joker": [],
+   "manque": false,
+   "datei": "src/data/repositories/auditMappe.js",
+   "zeile": 300,
+   "inconnue": false,
+   "cibles": [
+    {
+     "tabelle": "app_state",
+     "filter": {
+      "key": "eq.state:auditmappen"
+     }
+    }
+   ]
+  }
+ }
+}

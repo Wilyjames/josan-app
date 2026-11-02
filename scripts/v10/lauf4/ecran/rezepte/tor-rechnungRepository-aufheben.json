@@ -1,0 +1,28 @@
+{
+  "familie": "tor-rechnungRepository-aufheben",
+  "schirm": "postfach",
+  "braucht": [
+    "baustelle",
+    "grund"
+  ],
+  "toren": [
+    "rechnungRepository.aufheben"
+  ],
+  "schritte": [
+    {
+      "waehle": ".plan-toolbar .jw-knopf",
+      "text": "$eingabe.baustelle"
+    },
+    {
+      "klick": "button:has-text(\"Rechnungs-Zuordnung entfernen\")"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Écran autonome « postfach », chemin DÉJÀ ÉTABLI par `tor-aktenRepository-konsolidieren` et, avant lui, en W33 par `rechnungRepository.zeitraumZuordnen` : le sélecteur de dossier est `.plan-toolbar .jw-knopf`, une JosanWahl dont les options portent `b.title` en clair. Je reprends ce pas tel quel plutôt que d'en inventer un autre — **le geste porte `baustelle: \"VT2609-B01 Frankfurt\"`, qui EST ce titre.** Tête de relevé l4c-k2 70f209d18. LE BOUTON N'A PAS D'ANCRE : `BaustellenPostfach.jsx:1242`, `button.linkbtn` libellé « 🗑 Rechnungs-Zuordnung entfernen », rendu seulement si `canRech && kannSchreiben && (kasten.rechnr || rechnungen.length)` (:1241) — préalable de monde, qui se mesure à l'écran. Il appelle `delRechnung` (:931), qui ouvre une `frage` avec `eingabe: { label: \"Grund\", pflicht: true }` — **SANS `mehrzeilig`**, donc le champ est un `input.inp.frage-voll` (Bestaetigen.jsx:115) et non un `textarea` ; la porte n'est appelée qu'après (:948). Cette boîte ne porte **pas** de `wort` : il n'y a donc qu'un seul `.frage-voll` dans la boîte, et le sélecteur reste sans ambiguïté. Je vise quand même la BALISE `input` plutôt que la seule classe, parce que c'est ce qui distingue les deux champs ailleurs (cf. mes gabarits `backup`) et qu'un gabarit se lit aussi comme une description de la boîte. `key` ET `akteur` HORS DE `braucht`, alors que les gestes les portent : l'écran les fabrique lui-même — `key: `${kasten.weekTag}|${kasten.bi}`` et `akteur` de la session (:948). Forme ③ de la loi du 15.10. ⚠ UN CONTRÔLE NE POURRA PAS ABOUTIR PAR L'ÉCRAN, et je le nomme AVANT le jeu, comme pour `tor-notificationsRepository-ablehnungGrundKorrigieren` : le geste MISSING REASON porte `grund: \"\"`. La boîte est `pflicht: true`, donc `Bestaetigen.jsx` garde son bouton OK fermé tant que le champ est vide (`frei = … && textOk`, :47) : le pas `bestaetige` ne trouvera pas de bouton actif et **la porte ne sera jamais appelée**. Le juge compte ce geste jouable — la chaîne vide n'est pas une absence, et c'est VOULU — mais devant Chrome il sera rouge pour « bouton fermé », pas pour le motif attendu de la porte. DEUXIÈME OCCURRENCE DE CE CAS DANS MON LOT : **un contrôle MISSING REASON dont l'ÉCRAN interdit d'atteindre la porte n'est pas jouable à l'écran, quel que soit le gabarit.** C'est une question pour la coordination, pas pour un gabarit : ces contrôles-là se mesurent au banc, où la porte est appelée directement."
+}

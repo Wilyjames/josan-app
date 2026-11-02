@@ -1,0 +1,21 @@
+{
+  "familie": "tor-materialRepository-inventarSpeichern",
+  "schirm": "material",
+  "braucht": ["name", "kategorie", "einheit", "bestand", "mindest", "preis", "standort", "lager"],
+  "toren": ["materialRepository.inventarSpeichern"],
+  "schritte": [
+    { "klick": "mat-volet-bestand", "nav": true },
+    { "klick": "[data-anker=\"mat.inventar\"] .kf-lt-akt > button.btn-addp", "nav": true },
+    { "warte": "[data-anker=\"mat.inventar\"] .fp-form" },
+    { "fuelle": "[data-anker=\"mat.inventar\"] .fp-form > label.lbl:nth-of-type(1):has-text(\"Bezeichnung\") input.inp", "wert": "$eingabe.name" },
+    { "waehle": "[data-anker=\"mat.inventar\"] .fp-form > label.lbl:nth-of-type(2):has-text(\"Kategorie\") .jw-knopf", "wert": "$eingabe.kategorie" },
+    { "fuelle": "[data-anker=\"mat.inventar\"] .fp-form > label.lbl:nth-of-type(4):has-text(\"Einheit\") input.inp", "wert": "$eingabe.einheit" },
+    { "fuelle": "[data-anker=\"mat.inventar\"] .fp-form > label.lbl:nth-of-type(5):has-text(\"Gesamtbestand\") input.inp", "wert": "$eingabe.bestand" },
+    { "fuelle": "[data-anker=\"mat.inventar\"] .fp-form > label.lbl:nth-of-type(6):has-text(\"Mindestbestand\") input.inp", "wert": "$eingabe.mindest" },
+    { "fuelle": "[data-anker=\"mat.inventar\"] .fp-form > label.lbl:nth-of-type(7):has-text(\"Wert\") input.inp", "wert": "$eingabe.preis" },
+    { "fuelle": "[data-anker=\"mat.inventar\"] .fp-form > label.lbl:nth-of-type(8):has-text(\"Standort im Lager\") input.inp", "wert": "$eingabe.standort" },
+    { "waehle": "[data-anker=\"mat.inventar\"] .fp-form > label.lbl:nth-of-type(9):has-text(\"Lager\") .jw-knopf", "wert": "$eingabe.lager" },
+    { "klick": "[data-anker=\"mat.inventar\"] .fp-form ~ .kf-lt-akt > button.btn-prim.fp-einst-btn" }
+  ],
+  "anmerkung": "Chemin Material › Bestand & Radar › + Artikel › Speichern (schirmHints material/qm/gf). Vue « material » = MaterialView (src/legacy/App.jsx:5700 ; profils einsatzleiter, gf, master, material, qm, teamleiter, docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json) ; elle s'ouvre sur le volet « woche » (useState, App.jsx:15078). (1) mat-volet-bestand : data-anker du bouton « Bestand & Radar », App.jsx:15276 (nav, setSeg). (2) section INVENTAR = <Sec anker=\"mat.inventar\"> App.jsx:15486, rendue section.sec[data-anker] par Sec App.jsx:881 ; « + Artikel » = seul button.btn-addp de son .kf-lt-akt, App.jsx:15488-15489, rendu tant que invForm est null ; il ne fait que setInvForm (gruppe « Sonstiges », qrAnzahl \"\" par défaut) : nav. (3) le formulaire div.fp-form, App.jsx:15496, dans div.kf-item.blau (l.15495) sous la même section. Ses dix label.lbl sont enfants directs de .fp-form, sans data-anker : visés par POSITION (comme la maison, scripts/v10/schirm/proben/be/material-1.mjs:778-781 « On vise la POSITION ») ET par le libellé allemand source, les deux devant coïncider : 1 Bezeichnung * input l.15497-15498 ; 2 Kategorie JosanWahl l.15499-15501, options value=k de MAT_KATEGORIEN (src/modules/material/logic.js:193-209, « werkzeug » y est), data-wert posé par src/modules/gemeinsam/JosanWahl.jsx:217 ; 3 Gruppe (non rempli, défaut « Sonstiges ») ; 4 Einheit l.15504-15505 (position exigée : « Wert € / Einheit » contient aussi « Einheit ») ; 5 Gesamtbestand l.15506-15507 ; 6 Mindestbestand l.15508-15509 ; 7 Wert € / Einheit l.15510-15511 ; 8 Standort im Lager l.15512-15513 ; 9 Lager JosanWahl l.15514-15516, options MAT_LAGER [baustelle|buero] (logic.js:212). Le champ 10 (Einzel-QR) reste vide. (4) Speichern = button.btn-prim.fp-einst-btn, l.15521, dans le .kf-lt-akt frère de .fp-form (même sélecteur que la maison material-1.mjs:854 « .fp-form ~ .kf-lt-akt button.btn-prim ») → invSpeichern l.15206 → mat.inventarSpeichern(invForm) (hooks.js:56 → materialRepository.inventarSpeichern). Aucun objet existant à viser : le formulaire est neuf (bouton « + Artikel », pas ✎). Réserve : la maison dit le libellé traduit (l.781) ; ici libellé ET rang doivent coïncider, donc un compte non allemand échoue sans écrire. Recette de la maison : scripts/v10/schirm/proben/be/material-1.mjs:1846-1907 (material-artikel-anlegen : onglet Bestand, « + Artikel » = section 📦 button.btn-addp l.747-756 (l.753), champs par rang l.802-850, Speichern l.852-856)."
+}

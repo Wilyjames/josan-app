@@ -1,0 +1,78 @@
+// ============================================================
+//  15.08 · DÉFAUT n°162 — TROIS GROUPES DE MENU PARLAIENT ALLEMAND À TOUT LE
+//  MONDE.
+//
+//  TEST 7, clause 1, mesuré à l'écran dans les CINQ langues : sur les 16
+//  groupes de la barre latérale, 13 se traduisaient et trois restaient
+//  allemands — « UNTERKUNFT & FAHRTEN », « PROJEKTMANAGEMENT »,
+//  « PROTOKOLL ». Zéro traduction sur cinq, partout. Ce sont exactement les
+//  trois derniers arrivés (satellites du 08.08, Projektmanagement n°108,
+//  Verlauf global n°99).
+//
+//  CAUSE, famille (iii) — un déclencheur qui manque : ajouter un groupe au
+//  menu n'oblige à rien. Les treize autres ont leur entrée parce que
+//  quelqu'un y a pensé ce jour-là.
+//
+//  CE BANC NE GARDE PAS TROIS MOTS, IL GARDE LA RÈGLE : il lit les groupes
+//  dans le VRAI NAVG d'App.jsx, et exige que CHACUN — ceux d'aujourd'hui
+//  comme celui qu'on ajoutera demain — parle les six langues. C'est le
+//  déclencheur qui manquait.
+//
+//  RÉFÉRENCE : I6 du contrat (« a new German UI string ships with its 5
+//  translations ») et le NAVG réel — jamais une liste recopiée.
+// ============================================================
+import { describe, it, expect, afterAll } from "vitest";
+import { readFileSync } from "node:fs";
+import { ttFor, setActiveLang } from "../i18n.js";
+
+const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
+// ------------------------------------------------------------
+//  L'INSTRUMENT DOIT ÊTRE CELUI DE L'ÉCRAN (leçon 6, payée ici même).
+//
+//  Ce banc a d'abord mesuré avec `ttFor`, la recherche BRUTE. L'écran, lui,
+//  passe par `tt`, qui sait replier « TITRE (…) » sur « TITRE » et couper sur
+//  « · ». Les deux ne donnent pas le même verdict : `ttFor` criait au manque
+//  là où l'écran affichait un titre traduit — et surtout, `tt` rendait
+//  « Historique (wer hat was getan) », une moitié traduite que `ttFor` ne
+//  voyait pas non plus. On mesure donc comme l'écran, puis on exige mieux
+//  que le repli : la chaîne ENTIÈRE doit changer de langue.
+// ------------------------------------------------------------
+afterAll(() => setActiveLang("de"));
+const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8")
+  .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+
+/** Les groupes tels que NAVG les déclare : ["GROUPE",[ ["id","Label",I.x], … ]]. */
+const NAVG_BLOCK = APP.slice(APP.indexOf("const NAVG=["), APP.indexOf('["TEAM",[["konto"') + 400);
+const GRUPPEN = [...new Set([...NAVG_BLOCK.matchAll(/\["([A-ZÄÖÜ][-A-ZÄÖÜ &.]+)",\[/g)].map((m) => m[1]))];
+/** Les libellés d'entrées du même NAVG. */
+const LABELS = [...new Set([...NAVG_BLOCK.matchAll(/\["[a-z0-9]+","([^"]+)",I\./g)].map((m) => m[1]))];
+/** Mots qui sont les mêmes dans plusieurs langues — ce n'est pas de l'allemand oublié. */
+// 07.10.2026 · SMART v2 (clause 384, réponse 2) : « SMART » est le nom du
+// groupe de tête, un nom de marque de la maison, le même dans les six langues
+// comme ADAC ou TEAM ; ses ENTRÉES (Lage, Josan-Assistent, Entscheidungen) se
+// traduisent, elles, et le banc ② des libellés le tient.
+
+describe("n°162 · UNIT — chaque groupe du menu parle les six langues", () => {
+  it("garde-fou : le NAVG réel est bien lu", () => {
+    expect(GRUPPEN.length).toBeGreaterThanOrEqual(14);
+    expect(LABELS.length).toBeGreaterThanOrEqual(50);
+    expect(GRUPPEN).toContain("PROTOKOLL");
+  });
+
+  
+  
+  
+  
+  });
+
+describe("n°162 · KETTE — du NAVG au dictionnaire, et l'ordre qui compte", () => {
+  
+  
+  it("⑦ un groupe AJOUTÉ DEMAIN sans traduction ferait tomber ce banc", () => {
+    // la garde ne connaît aucune liste figée : elle relit NAVG à chaque fois.
+    const inconnu = "EIN NEUER BEREICH";
+    expect(GRUPPEN).not.toContain(inconnu);
+    for (const lang of SPRACHEN) expect(ttFor(lang, inconnu)).toBe(inconnu);
+    // …donc si NAVG le déclarait, le test ① le verrait immédiatement.
+  });
+});

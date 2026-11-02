@@ -1,0 +1,1061 @@
+// ============================================================
+//  Repository Bestätigung — point de passage unique des réponses
+//  du Mitarbeiter (PLAN-V2 §2.2 / §7 P2, cahier §3).
+//
+//  Interface : list(tag) / antwort({...}) / wocheBestaetigen({...})
+//
+//  Backends :
+//    'kv'     → extension RÉTROCOMPATIBLE de state:conf :
+//               · state:conf (v1) n'est JAMAIS écrit ici — la projection
+//                 semaine (entrée = « Woche bestätigt ») reste écrite par le
+//                 setConf legacy, seul écrivain historique de cette clé ;
+//               · le tri-état par Schicht (+ version + horodatage) vit dans
+//                 la clé À PART state:conf2 — l'ancien format reste lisible
+//                 (une entrée v1 vaut « tout bestätigt », sans version).
+//    'tables' → RPCs P2 (schicht_bestaetigen/_ablehnen/_pendeln,
+//               woche_bestaetigen) appelées en plus du sidecar KV : le KV
+//               reste le modèle de lecture tant que le mapping des ids
+//               (zuweisung_id ↔ Einsatz) n'est pas câblé (P3).
+//  Mode DÉMO : backend 'kv' sur la mémoire (sGet/sSet gèrent MEM) — le banc
+//  de recette exerce EXACTEMENT le code de prod, seedé par
+//  seedeDemoBestaetigung() avec les 4 états visibles.
+// ============================================================
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
+import { nachZeilenLoeschungReindexieren } from "../../lib/schichtSpeicher.js";
+import { positionsUmbau } from "../../lib/umzug/d6Ziele.js";   // UMZUG U6 R9 : Umnummerierung über den heutigen Weg
+import { isoWeek } from "../../lib/dates.js";
+import { clean, gleicherName } from "../../lib/format.js";
+import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
+import { queryClient } from "../../data/queryClient.js";
+import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErledigen } from "../notifications/repository.js";
+import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
+import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
+import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js";
+import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
+import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
+import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+// 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
+import { tt } from "../../i18n.js";
+
+/** Trace best-effort (Bloc 2, mission 48) : une confirmation/refus DOIT
+ *  apparaître dans le Verlauf central (date+heure, utilisateur, rôle,
+ *  ancien→nouveau statut, motif) — mais une trace qui échoue ne doit
+ *  jamais faire échouer la réponse du Mitarbeiter. */
+async function spure(e) {
+  try { const lauf = logEreignis({ domaene: "bestaetigung", ...e }); await ohneWarten(lauf); }
+  catch (err) { console.warn("[bestaetigung] Verlauf", err); }
+}
+
+/** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
+ *  de cloche ne doit jamais faire échouer l'action métier. */
+async function melde(n) {
+  try { await notificationsRepository.sende(n); }
+  catch (e) { console.warn("[bestaetigung] notification", e); }
+}
+
+export const CONF_KEY = "state:conf";   // v1 — lecture seule ici
+export const CONF2_KEY = "state:conf2"; // extension tri-état (sidecar)
+export const RUECK_KEY = "state:warueck";         // retours WhatsApp erfasst (sidecar v2)
+export const FAELLE_KEY = "state:planungsfaelle"; // miroir KV de planungs_faelle (table P1)
+// ============================================================
+//  10.09.2026 · VT10F-G1-004 — LA FRONTIÈRE NEGATIVE RIGHTS DE LA RÉPONSE.
+//  `antwort()` ne lisait ni le profil ni l'identité de l'appelant : n'importe
+//  quel acteur pouvait répondre au nom de `name`, sans procuration. Règle :
+//   · un Mitarbeiter répond pour SA Schicht (même nom, `gleicherName`) ;
+//     pour un autre, il faut la Einsatzplanung, « stellvertretend » ;
+//   · un profil de disposition répond à la place d'un Mitarbeiter s'il a le
+//     domaine `bestaetigung` (master, chefin, einsatzleiter, surcharge des
+//     Stammdaten comprise) ;
+//   · sans acteur ou sans code de profil, la porte passe comme avant — le
+//     doute ne refuse jamais (cloche du MA en rejeu, bancs, machine).
+//  La garde est posée sur le repository EXTERNE, avant la RPC : un refus
+//  n'écrit ni en KV ni sur le serveur.
+// ============================================================
+function antwortRechtFehler(name) {
+  const a = verlaufAkteur();
+  const drole = a && a.drole ? String(a.drole).trim() : "";
+  if (!drole) return null;
+  if (drole === "mitarbeiter") {
+    if (!a.name || !name || gleicherName(a.name, name)) return null;
+    return `Nur die eigene Schicht: ${a.name} kann nicht für ${name} antworten — stellvertretend antwortet die Einsatzplanung`;
+  }
+  if (darfSchreiben("bestaetigung", drole, schreibRechteAktuell())) return null;
+  return `Keine Berechtigung: Rolle „${drole}“ hat kein Schreibrecht „Bestätigungen (stellvertretend)“`;
+}
+
+export const ERINNER_KEY = "state:erinner";       // relances par TAG_Name (stufe = 1 + länge)
+// 16.10.2026 · BUGS-947 (F09/S098-3) — la fenêtre dans laquelle deux appels
+// de relance comptent pour UN SEUL geste. Une minute : le double-clic, le F5
+// pendant l'envoi et le rejeu hors-ligne tiennent dedans ; deux relances
+// réellement décidées à une minute d'intervalle, non.
+export const REJEU_FENSTER_MS = 60000;
+
+export function bestaetigungBackend() {
+  if (DEMO) return "kv"; // démo = adapter kv sur la mémoire (recette réelle)
+  try {
+    // Le drapeau LOCAL de recette est purgé au démarrage (backendFlag.js) :
+    // on ne le consulte plus ici, sinon la purge ne protégerait pas ce module.
+  } catch { /* localStorage indisponible */ }
+  return "kv";
+}
+
+const uid = () =>
+  (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+// ============================================================
+//  Backend KV
+// ============================================================
+const nurWoche = (o, tag) => {
+  const out = {};
+  for (const k in o || {}) if (k.startsWith(tag + "_")) out[k] = o[k];
+  return out;
+};
+
+/** Matérialisation à la PREMIÈRE écriture : une confirmation v1 couvrait
+ *  toute la semaine — on la déplie par Schicht pour qu'une réponse unitaire
+ *  (p. ex. un refus) ne fasse pas retomber les AUTRES Schichten à « offen ».
+ *
+ *  ------------------------------------------------------------
+ *  16.10.2026 · BUGS-947 S097-1 — ET ELLE SE REFAISAIT À CHAQUE ÉCRITURE.
+ *
+ *  La clé v1 `conf[k]` ne part jamais (son écrivain historique est le
+ *  `setConf` legacy) : tant qu'elle est là, CHAQUE écriture repliait la
+ *  confirmation de semaine sur toutes les Schichten qui n'avaient pas encore
+ *  d'entrée conf2 — y compris celles que la Disposition a AJOUTÉES après la
+ *  confirmation. Une Schicht neuve se retrouvait « bestaetigt », horodatée au
+ *  jour de la confirmation d'avant, sans que personne l'ait vue : c'est
+ *  exactement ce que le §3.4 refuse (« toute la semaine ne signe pas pour ce
+ *  que la Disposition ajoutera demain »), et le commentaire au-dessus le
+ *  promettait déjà — « à la PREMIÈRE écriture ».
+ *
+ *  `schonMaterialisiert` est vrai dès que la semaine a son entrée conf2 : le
+ *  dépliage a alors déjà eu lieu, et ce qui manque manque pour une raison.
+ *  ------------------------------------------------------------ */
+function materialisiereLegacy(schichten, legacyVal, alleSchichten, schonMaterialisiert = false) {
+  const legacy = leseLegacyConf(legacyVal);
+  if (!legacy || !alleSchichten || schonMaterialisiert) return schichten;
+  const neu = { ...schichten };
+  for (const s of alleSchichten) {
+    if (!neu[s.schichtKey])
+      neu[s.schichtKey] = { st: "bestaetigt", ts: legacy.ts, quelle: legacy.quelle,
+        v: fingerprint(s.snap), snap: s.snap };
+  }
+  return neu;
+}
+
+const kv = {
+  async list(tag) {
+    const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
+    // La porte de confirmation (lib/woche.js) lit ces deux cartes : chaque
+    // list() — donc chaque invalidation après une réponse, un retour WhatsApp
+    // ou un événement temps réel — la rafraîchit. Un seul point de passage.
+    try { setBestaetigungsTor({ conf, conf2 }); } catch { /* hors app */ }
+    return { conf: nurWoche(conf, tag), conf2: nurWoche(conf2, tag) };
+  },
+
+  async antwort({ tag, name, schichtKey, status, grund, snap, quelle, alleSchichten,
+    stellvertretend = false, erfasstVon = null }) {
+    // Le magasin est le point de passage unique — donc le dernier verrou.
+    // La cloche du Mitarbeiter appelle ce repository DIRECTEMENT, sans
+    // passer par la commande : c'est exactement par là que le verrou
+    // rétroactif avait déjà fui une fois (JOSAN-P1-023).
+    const gFehler = ablehnungGrundFehler({ status, grund });
+    // 05.09.2026 — S99 : ce magasin est aussi appelé DIRECTEMENT par la cloche
+    // du Mitarbeiter (l.109) ; le refus y arrive donc sur SON écran, dans SA
+    // langue. Traduit au moment du throw, comme partout ailleurs
+    // (`abschluss/repository.js` l.17-23) — `ablehnungGrundFehler` reste la
+    // clef allemande que le banc A8 pèse.
+    if (gFehler) throw new Error(tt(gFehler));
+    const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
+    const k = wKey(tag, name);
+    const alt = conf2[k] || { schichten: {} };
+    const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
+    const ts = new Date().toISOString();
+    const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";
+    const eintrag = { st: status, ts, quelle: quelle || "app" };
+    if (status === "bestaetigt") { eintrag.v = fingerprint(snap); eintrag.snap = snap; }
+    if (status === "abgelehnt" && grund) eintrag.grund = grund;
+    // 03.09.2026 · R09/A13 — LA PROCURATION PORTE LE NOM DE QUI ÉCRIT.
+    // l.167 du Wortlaut : « le einsatzplanner peut néanmoins confirmer à sa
+    // place ». À SA place, donc sous SON nom — et l'entrée elle-même doit le
+    // dire, pas seulement le journal : six mois plus tard, c'est l'entrée que
+    // relit l'écran de la Schicht.
+    if (stellvertretend) {
+      eintrag.stellvertretend = true;
+      eintrag.erfasst_von = erfasstVon || "";
+      if (grund) eintrag.grund = grund;
+    }
+    schichten[schichtKey] = eintrag;
+    // §3.4 : répondre à UNE Schicht, c'est aussi l'avoir vue. Sans cette
+    // ligne, une Schicht ajoutée après la confirmation groupée resterait
+    // marquée « neue Schicht » même une fois répondu.
+    const gedeckt = alt.gedeckt
+      ? { ...alt.gedeckt, schluessel: [...new Set([...(alt.gedeckt.schluessel || []), schichtKey])] }
+      : alt.gedeckt;
+    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten, gedeckt } });
+    // 03.09.2026 · R09/A13 — L'AUTEUR RÉEL, ET LUI SEUL, DANS LA CASE « QUI ».
+    // Ce que cela remplace : `akteur: name` — le nom du SALARIÉ, quel que soit
+    // le chemin. Une inscription faite par l'Einsatzleitung en procuration se
+    // relisait donc comme une confirmation donnée par l'homme lui-même : le
+    // n°159 (« un rôle n'est jamais un auteur ») avait nettoyé la colonne,
+    // mais ici c'est une PERSONNE qui en remplaçait une autre — la garde de
+    // `akteurPerson` ne pouvait rien voir. Le salarié POUR QUI on signe reste
+    // nommé dans `ref.name`, comme il l'était déjà.
+    await spure({ aktion: "schicht_" + status,
+      akteur: (stellvertretend && erfasstVon) ? erfasstVon : name,
+      vorher, nachher: status,
+      grund: grund || null, ref: { tag, schichtKey, name },
+      details: { quelle: eintrag.quelle, baustelle: (snap && snap.b) || null,
+        ...(stellvertretend ? { stellvertretend: true, fuer: name } : {}) } });
+    return eintrag;
+  },
+
+  // 02.09.2026 — décision de Wilfrid, les 245 : LE VERROU RÉTROACTIF DE LA
+  // SEMAINE EST POSÉ, ET IL EST POSÉ À LA PORTE — `wocheBestaetigen.pruefen`
+  // (befehle.js), exactement là où la porte UNITAIRE porte déjà le §3.4
+  // (befehle.js l.74-78). Ce que cela remplace : « la règle rétroactive vit
+  // UNIQUEMENT dans le hook React (`faelligeVon`, hooks.js:68) » — une règle
+  // qui ne vit que dans un écran n'est pas une règle, et la fenêtre mordait
+  // même par cet écran (liste `faellige` calculée à 14:59, postée à 15:01).
+  // Ici, dans le magasin, le refus n'est PAS dupliqué : `antwort` ne le porte
+  // pas non plus, et dix bancs de la maison (szenario.02, szenario.27b,
+  // lauf500.familie02, n°246, n°192…) écrivent par ce magasin des semaines
+  // historiques déjà finies — il est tenu, et voulu, comme un magasin.
+  async wocheBestaetigen({ tag, name, faellige, alleSchichten,
+    stellvertretend = false, erfasstVon = null }) {
+    const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
+    const k = wKey(tag, name);
+    const alt = conf2[k] || { schichten: {} };
+    const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
+    const ts = new Date().toISOString();
+    // 16.10.2026 · BUGS-947 S097-2 — « GANZE WOCHE » PORTE AUSSI LE NOM DE
+    // QUI SIGNE. `antwort` le fait depuis le 03.09 (R09/A13) : une
+    // confirmation posée en procuration dit, DANS L'ENTRÉE, qu'elle l'a été
+    // et par qui — c'est l'entrée que relit l'écran de la Schicht six mois
+    // plus tard, pas seulement le Verlauf. La semaine entière, elle,
+    // s'inscrivait toujours sous le nom du salarié.
+    for (const f of faellige || [])
+      schichten[f.schichtKey] = { st: "bestaetigt", ts, quelle: "app",
+        v: fingerprint(f.snap), snap: f.snap,
+        ...(stellvertretend ? { stellvertretend: true, erfasst_von: erfasstVon || "" } : {}) };
+    // §3.4 — CE QUE LE CLIC A COUVERT, écrit noir sur blanc : les Schichten
+    // qui existaient à cet instant. « Toute la semaine » ne signe pas pour ce
+    // que la Disposition ajoutera demain ; l'ajout d'après se voit comme tel.
+    // La liste s'ACCUMULE : une confirmation ne fait jamais oublier la
+    // précédente.
+    const gedeckt = { am: ts, schluessel: [...new Set([
+      ...(((alt.gedeckt || {}).schluessel) || []),
+      ...Object.keys(schichten),
+      ...(alleSchichten || []).map((s) => s.schichtKey),
+    ])] };
+    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten, gedeckt } });
+    if ((faellige || []).length)
+      await spure({ aktion: "woche_bestaetigt",
+        akteur: (stellvertretend && erfasstVon) ? erfasstVon : name,
+        nachher: "bestaetigt",
+        ref: { tag, name }, details: { anzahl: faellige.length,
+          schichten: faellige.map((f) => f.schichtKey),
+          ...(stellvertretend ? { stellvertretend: true, fuer: name } : {}) } });
+    return (faellige || []).length;
+  },
+};
+
+// ============================================================
+//  Backend TABLES — RPCs P2 (best-effort tant que les ids arrivent en P3)
+// ============================================================
+async function sb() {
+  const m = await import("../../supabase.js");
+  return m.supabase;
+}
+
+function isoJahrKw(mondayIso) {
+  const m = new Date(mondayIso);
+  if (isNaN(m)) return null;
+  const donnerstag = new Date(m); donnerstag.setDate(m.getDate() + 3);
+  return { jahr: donnerstag.getFullYear(), kw: isoWeek(m) };
+}
+
+/** Bascule 24.07 : résout l'uuid de la Zuweisung tables depuis la clé KV —
+ *  source_key canonique `plan:<tag>:b<bi>:t<d>` (écrit par le miroir
+ *  Doppelschreiben ET le backfill v5) + eigene_mitarbeiter_id() (RLS).
+ *  Best-effort : null si la ligne n'est pas (encore) dans les tables. */
+async function zuweisungIdFinden({ tag, schichtKey }) {
+  const m = String(schichtKey || "").match(/^b(\d+):t(\d+)/); // clé conf2 b<bi>:t<d>[:p<pi>]
+  if (!m || !tag) return null;
+  try {
+    const supabase = await sb();
+    const { data: s } = await supabase.from("schichten").select("id")
+      .eq("source_key", `plan:${tag}:b${m[1]}:t${m[2]}`).maybeSingle();
+    if (!s) return null;
+    const { data: mid } = await supabase.rpc("eigene_mitarbeiter_id");
+    if (!mid) return null;
+    const { data: z } = await supabase.from("zuweisungen").select("id")
+      .eq("schicht_id", s.id).eq("mitarbeiter_id", mid).maybeSingle();
+    return z ? z.id : null;
+  } catch { return null; }
+}
+
+async function rpcAntwort({ zuweisungId, status, grund }) {
+  if (!zuweisungId) {
+    console.warn("[bestaetigung] RPC übersprungen — Zuweisung (noch) nicht in den Tables");
+    return null;
+  }
+  const supabase = await sb();
+  const fn = status === "bestaetigt" ? "schicht_bestaetigen"
+    : status === "abgelehnt" ? "schicht_ablehnen" : "schicht_pendeln";
+  const args = { p_zuweisung_id: zuweisungId, p_request_id: uid() };
+  if (fn === "schicht_ablehnen") args.p_grund = grund || null;
+  const { data, error } = await supabase.rpc(fn, args);
+  if (error) throw new Error(fn + ": " + error.message);
+  return data;
+}
+
+async function rpcWoche({ monday }) {
+  const jk = isoJahrKw(monday);
+  if (!jk) return null;
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("woche_bestaetigen",
+    { p_jahr: jk.jahr, p_kw: jk.kw, p_request_id: uid() });
+  if (error) throw new Error("woche_bestaetigen: " + error.message);
+  return data;
+}
+
+// ============================================================
+//  Façade
+// ============================================================
+const _bestaetigungRepositoryRoh = {
+  /** { conf, conf2 } de la semaine `tag` (formes v1 + extension). */
+  async list(tag) { return kv.list(tag); },
+
+  /** Réponse unitaire du MA. 'tables' : RPC en plus (best-effort), le
+   *  sidecar KV reste le modèle de lecture jusqu'au câblage P3. */
+  /** @rueckweg zuruecknehmen — une confirmation posée à la place d'un homme se reprend. */
+  async antwort(args) {
+    // VT10F-G1-004 — le droit AVANT le magasin, et avant la RPC.
+    const rf = antwortRechtFehler(args && args.name);
+    if (rf) throw new Error(rf);
+    // 16.10.2026 · BUGS-947 S098-1 — ET LE MOTIF AUSSI AVANT LA RPC. La
+    // garde `ablehnungGrundFehler` vivait dans `kv.antwort`, c'est-à-dire
+    // APRÈS le bloc `dualSchreiben` : un refus sans motif appelait d'abord
+    // `schicht_ablehnen` sur le serveur (dont l'erreur est avalée par le
+    // `.catch`), puis échouait en KV. Le serveur gardait un refus que le
+    // magasin de lecture n'a jamais eu. La même question, posée d'abord.
+    const gFehlerVorab = ablehnungGrundFehler(args || {});
+    if (gFehlerVorab) throw new Error(tt(gFehlerVorab));
+    if (dualSchreiben())
+      await (async () => {
+        const zid = args.zuweisungId || await zuweisungIdFinden(args);
+        return rpcAntwort({ ...args, zuweisungId: zid });
+      })().catch((e) => console.error("[bestaetigung] RPC", e));
+    const res = await kv.antwort(args);
+    // Wortlaut 18.07 : la réponse du MA (accept/absage/pendeln) remonte EN
+    // PRIORITÉ à l'Einsatzplanung ; le ziel ouvre le Kasten concerné.
+    if (args && args.status)
+      // 16.10.2026 · BUGS-947 S180-6 (etape 3) — L'AVIS PORTE L'IDENTITE, PAS
+      // LE NOM. `zuweisungStatusId` keye par `maId || name` : sans le champ,
+      // deux homonymes qui repondent la meme chose sur la meme Schicht
+      // ecrasaient le meme avis. Le `maId` est DEJA la — il sert quatre lignes
+      // plus bas pour solder la cloche — il ne manquait qu'au keyage.
+      melde(zuweisungStatusNotif({ name: args.name, maId: args.maId || null,
+        status: args.status, baustelle: args.baustelle,
+        tag: args.tag, schichtKey: args.schichtKey, grund: args.grund, ziel: args.ziel || {} }));
+    // 477 : la réponse donnée solde la cloche qui la demandait, quel que soit
+    // le chemin (carte du plan, cloche, procuration). Best-effort.
+    if (args && args.status && args.maId && args.ziel)
+      await schichtGlockenErledigen(args.maId, { weekTag: args.tag, block: args.ziel.bi, tag: args.ziel.tag });
+    return res;
+  },
+
+  /** « Ganze Woche bestätigen » — uniquement offen/pendeln (comme la RPC). */
+  /** @rueckweg zuruecknehmen — la semaine se reprend jour par jour. */
+  async wocheBestaetigen(args) {
+    // VT10F-G1-004 — même garde que `antwort` : la semaine entière aussi.
+    const rf = antwortRechtFehler(args && args.name);
+    if (rf) throw new Error(rf);
+    if (dualSchreiben())
+      await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));
+    const n = await kv.wocheBestaetigen(args);
+    // 16.10.2026 · BUGS-947 S180-6 (etape 3) — LA CLEF DE SEMAINE, ET LE CHAMP
+    // QU'IL FAUT ALLER CHERCHER. La maison a tranche
+    // `zuweisung-status-woche:<maId>:<tag>` (porte de L11). Mais cette porte-ci
+    // recoit { tag, name, faellige, alleSchichten } : elle n'a PAS d'args.maId,
+    // parce que le magasin keye sa semaine par `wKey(tag, name)`. Les `maId`
+    // vivent dans `faellige[]`, et ils designent tous la MEME personne, celle
+    // que `name` nomme. On prend donc le premier qui en porte un — pas le
+    // premier tout court : une entree sans `maId` ne doit pas voler la place.
+    //
+    // Et le garde `n > 0` au-dessus ne promet rien ici : il vient de
+    // `(faellige || []).length` rendu par la porte KV, donc il dit seulement
+    // que `faellige` n'est pas vide. Sans `maId`, `zuweisungStatusWocheId`
+    // rend `null` et l'avis part SANS id — c'est le comportement d'hier,
+    // deliberement garde par L11 (pas de repli par le nom pour la semaine :
+    // deux homonymes qui confirment la meme semaine sont le cas que cette
+    // clef doit separer).
+    if (n > 0) {
+      const mitId = (args.faellige || []).find((f) => f && f.maId);
+      melde(zuweisungStatusNotif({ name: args.name, maId: (mitId && mitId.maId) || null,
+        woche: true, status: "bestaetigt",
+        baustelle: `Ganze Woche · ${args.tag}`, tag: args.tag,
+        ziel: { weekTag: args.tag } }));
+    }
+    // 477 : chaque Schicht confirmée solde sa cloche « bitte bestätigen ».
+    if (n > 0) await schichtenGlockenErledigen((args.faellige || []).map((f) => {
+      const m = String((f && f.schichtKey) || "").match(/^b(\d+):t(\d+)/);
+      return m && f.maId ? { maId: f.maId, ziel: { weekTag: args.tag, block: Number(m[1]), tag: Number(m[2]) } } : null;
+    }).filter(Boolean));
+    return n;
+  },
+
+  /** « Bestätigung zurücknehmen » (Dispo, vue WhatsApp) : efface AUSSI le
+   *  tri-état du MA pour la semaine — sinon une réponse matérialisée
+   *  garderait la semaine verte alors que l'entrée v1 vient d'être retirée. */
+  async zuruecknehmen(tag, name, grund) {
+    const conf2 = await sGet(CONF2_KEY, {});
+    const k = wKey(tag, name);
+    if (!(k in conf2)) return;
+    // 23.09.2026 (Gate Sweep ⑤) — LA CONFIRMATION REPRISE DIT POURQUOI. Elle
+    // remet la semaine d'un homme à « offen » : la Disposition le relance, la
+    // paie cesse de compter ce qu'il avait confirmé. Le geste partait d'un
+    // clic nu dans le plan ; la boîte demande désormais le mot (App.jsx,
+    // `toggleConf`), et la porte le refuse sans lui.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const neu = { ...conf2 };
+    delete neu[k];
+    await sSet(CONF2_KEY, neu);
+    // Annulation tracée (Bloc 2) — l'acteur/rôle Dispo viennent de la session.
+    await spure({ aktion: "bestaetigung_zurueckgenommen", vorher: "bestaetigt",
+      nachher: "offen", grund: clean(grund), ref: { tag, name } });
+  },
+
+  // ============================================================
+  //  03.09.2026, agents (REJEU du refus R08) — LE SIDECAR POSITIONNEL DOIT
+  //  SUIVRE LE SPLICE, COMME LES FILS DE CHAT LE FONT DEPUIS LE 23.07.
+  //
+  //  La loi du lieu est écrite dans `App.jsx#delP` : « JAMAIS de splice au
+  //  milieu : les Bestätigungen (conf2) sont clées par POSITION de ligne …
+  //  décaler les lignes suivantes ferait passer un MA vert à "offen" ».
+  //  `dupB` fait exactement ce splice, un cran au-dessus (les KASTEN), et
+  //  ne déplaçait QUE `chatRepository.bloeckeVerschieben`.
+  //
+  //  Le 02.09 avait réfuté la sortie annoncée en jouant un scénario où la
+  //  personne confirmée n'est PAS dans le Kasten dupliqué — alors la clé
+  //  rangée sous son nom n'atteint effectivement aucun clone. REJOUÉ avec
+  //  la même personne des deux côtés (le cas ordinaire : une équipe revient
+  //  sur deux Baustellen dans la semaine), la sortie se produit, mesurée
+  //  par la VRAIE `wochenStatus` :
+  //    · le clone, que personne n'a jamais confirmé, s'affiche BESTÄTIGT ;
+  //    · et le Kasten voisin, réellement confirmé, retombe à « offen ».
+  //  Deux mensonges d'un seul splice, dans les deux sens.
+  //
+  //  On ne change pas la forme des clés (elles portent la position depuis
+  //  l'origine, et les migrer serait un autre chantier) : on fait ce que le
+  //  chat fait déjà — décaler ce qui suit. Trace n°158 comme toute écriture
+  //  de décision.
+  // ============================================================
+  /** Décale d'un cran les Bestätigungen des blocs ≥ `abBi` de la semaine
+   *  `tag` (insertion d'un Kasten). Rend le nombre d'entrées déplacées. */
+  // 18.10.2026 · train 4 — LE MÊME DÉCALAGE NE SE REJOUE PAS. Ce geste est un
+  // DELTA positionnel : rejoué, il décale UNE FOIS DE PLUS (b7 → b8 → b9), et
+  // le banc le mesurait (DOUBLE CLICK et IDEMPOTENCE : les clefs de la semaine
+  // glissent au rejeu). L'unicité vit chez l'appelant (`dupB` insère UN
+  // Kasten, donc UN décalage) ; le temps ne peut pas trancher deux insertions
+  // légitimes coup sur coup. C'est la CLEF DU FORMULAIRE qui tranche (règle
+  // 19, l'idiome de la maison) : la même clef est le même geste, et sa trace
+  // vit dans le magasin même (`__verschiebungen`, une entrée méta sans
+  // `schichten` — chaque lecteur de conf2 a été relu : tous la traversent,
+  // baustelleCascade la rend telle quelle, les lectures par clef ne la voient
+  // pas). Un appelant sans clef garde le comportement d'hier.
+  async bloeckeVerschieben(tag, abBi, clientRequestId = null) {
+    const ab = Number(abBi);
+    if (!tag || !Number.isFinite(ab)) return 0;
+    const conf2 = await sGet(CONF2_KEY, {});
+    const ruf = String(clientRequestId || "").trim() || null;
+    const rufe = (conf2.__verschiebungen && conf2.__verschiebungen[tag]) || {};
+    if (ruf && Object.prototype.hasOwnProperty.call(rufe, ruf)) return rufe[ruf];
+    let verschoben = 0;
+    const neu = {};
+    for (const wk of Object.keys(conf2 || {})) {
+      const eintrag = conf2[wk];
+      if (!wk.startsWith(tag + "_") || !eintrag || !eintrag.schichten) { neu[wk] = eintrag; continue; }
+      const schichten = {};
+      for (const sk of Object.keys(eintrag.schichten)) {
+        const m = /^b(\d+)(:.*)$/.exec(sk);
+        // Un bloc décalé ne peut jamais retomber sur un bloc resté en place :
+        // les mouvants partent de `ab`, les immobiles s'arrêtent à `ab - 1`.
+        if (!m || Number(m[1]) < ab) { schichten[sk] = eintrag.schichten[sk]; continue; }
+        schichten[`b${Number(m[1]) + 1}${m[2]}`] = eintrag.schichten[sk];
+        verschoben++;
+      }
+      // ------------------------------------------------------------
+      //  16.10.2026 · BUGS-947 S097-4 — LA COUVERTURE DU §3.4 NE SUIVAIT PAS
+      //  LE SPLICE. Seules les clés de `schichten` étaient décalées ;
+      //  `gedeckt.schluessel` — la liste de ce que le clic a COUVERT — gardait
+      //  ses anciens `b<n>`. Le bloc décalé s'affichait donc « neue Schicht »
+      //  (sa clé n'est plus dans la couverture) et le clone resté à l'ancien
+      //  index se lisait couvert par un clic qui ne l'a jamais vu. Deux
+      //  mensonges d'un seul splice, comme pour les clés elles-mêmes.
+      // ------------------------------------------------------------
+      const gedeckt = eintrag.gedeckt && Array.isArray(eintrag.gedeckt.schluessel)
+        ? { ...eintrag.gedeckt, schluessel: eintrag.gedeckt.schluessel.map((sk) => {
+          const g = /^b(\d+)(:.*)$/.exec(String(sk || ""));
+          return !g || Number(g[1]) < ab ? sk : `b${Number(g[1]) + 1}${g[2]}`;
+        }) }
+        : eintrag.gedeckt;
+      neu[wk] = { ...eintrag, schichten, gedeckt };
+    }
+    if (!verschoben && !ruf) return 0;
+    // La clef se garde MÊME pour un décalage à vide : le rejeu d'un geste qui
+    // n'a rien déplacé ne doit pas déplacer non plus ce qu'un autre a posé
+    // entre-temps. L'entrée méta ne porte pas de `schichten` : la boucle
+    // ci-dessus l'ignore (elle ne commence pas par `tag + "_"`).
+    if (ruf) neu.__verschiebungen = { ...(conf2.__verschiebungen || {}),
+      [tag]: { ...rufe, [ruf]: verschoben } };
+    if (!verschoben) { if (ruf) await positionsUmbau(() => sSet(CONF2_KEY, neu)); return 0; }
+    await positionsUmbau(() => sSet(CONF2_KEY, neu));   // UMZUG U6 R9 : Duplikation nummeriert um
+    await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
+      vorher: `b>=${ab}`, nachher: `b>=${ab + 1}`,
+      details: { tag, abBlock: ab, verschoben } });
+    return verschoben;
+  },
+
+  // 08.10.2026 · Wortlaut 456 ③ — la rangée `pi` du Kasten `bi` a été effacée
+  // (`delPersonenZeile`) : les Bestätigungen des rangées suivantes remontent
+  // d'un cran, celle de la rangée effacée part avec elle. La règle est pure
+  // (lib/baustelleCascade.js `nachZeilenLoeschungReindexieren`) ; ici la
+  // lecture, l'écriture sérialisée et la trace n°158.
+  //
+  // 08.10.2026 · LAUF 3 (Gate Sweep, contrôle MISSING REASON, motif G2) — LE
+  // MOTIF DE LA SUPPRESSION VOYAGE JUSQU'ICI. La porte effaçait la
+  // Bestätigung de la rangée effacée sans motif : une réponse d'un Mitarbeiter
+  // disparaissait sans que personne ait dit pourquoi. Le motif est demandé une
+  // fois, à l'écran qui efface la rangée (`delPersonenZeile`, App.jsx), et il
+  // arrive ici ; sans lui, la porte refuse d'effacer une réponse. Une rangée
+  // dont rien ne part (seuls des décalages) n'a rien à justifier.
+  // ------------------------------------------------------------
+  //  16.10.2026 · BUGS-947 R2-47 — LA GARDE NE COUVRAIT QU'UN SEUL CHEMIN.
+  //
+  //  Le Gate Sweep lisait `if (r.zahl.entfernt && !sauberGrund)` et comptait le
+  //  contrôle MISSING REASON comme VERT. Le banc, lui, le relevait FAIL
+  //  (BEWEIS-BANC-2026-12-10 l.6 : « sans grund, l'écriture passe »), parce que
+  //  cette condition ne regarde QUE le chemin où une réponse part. Les deux
+  //  autres passaient sans motif : celui qui ne fait que DÉCALER — une
+  //  Bestätigung change de clé, donc de rangée, et la décision d'un homme
+  //  change de place sans que personne dise pourquoi — et celui qui ne trouve
+  //  rien à faire, qui rendait « ok ».
+  //
+  //  Règle de Wilfrid pour cette campagne : une écriture refusée faute de motif
+  //  l'est sur TOUS les chemins de la fonction. Le motif se demande une fois, à
+  //  l'écran qui efface la rangée (`delPersonenZeile`, App.jsx l.9390-9398, qui
+  //  pose « leere Zeile » quand la rangée ne porte aucun nom) : aucun appel de
+  //  l'app n'arrive ici sans lui.
+  // ------------------------------------------------------------
+  /** Rend `{ verschoben, entfernt }`, ou `{ ..., refus: "ohne_grund" }`. */
+  async zeileEntfernt(tag, bi, pi, grund = "") {
+    if (!tag) return { verschoben: 0, entfernt: 0 };
+    const sauberGrund = String(grund ?? "").trim();
+    // BUGS-947 R2-47 (voir le bloc au-dessus) : le motif d'abord, sur TOUS
+    // les chemins — y compris le simple décalage et le « rien à faire ».
+    if (!sauberGrund) return { verschoben: 0, entfernt: 0, refus: "ohne_grund" };
+    const conf2 = await sGet(CONF2_KEY, {});
+    const r = nachZeilenLoeschungReindexieren({ weekTag: tag, speicher: { [CONF2_KEY]: conf2 || {} } }, bi, pi);
+    if (!r.geaendert.length) return r.zahl;
+    // La garde d'origine reste en place : elle est CITÉE par le registre
+    // (gate-sweep.json, contrôle MISSING REASON) et par le banc du Wortlaut
+    // 456 ③. Elle est désormais couverte par celle du dessus.
+    if (r.zahl.entfernt && !sauberGrund) return { ...r.zahl, refus: "ohne_grund" };
+    await positionsUmbau(() => sSet(CONF2_KEY, r.speicher[CONF2_KEY]));   // UMZUG U6 R9 : Zeilen-Löschung nummeriert um
+    await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
+      // 18.10.2026 · train 4 — le motif vivait dans `details`, invisible à la
+      // colonne Grund que l'écran du Verlauf relit : il monte au premier
+      // étage, et reste dans details pour les lecteurs d'hier.
+      ...(sauberGrund ? { grund: sauberGrund } : {}),
+      vorher: `b${bi}:p>=${pi}`, nachher: `b${bi}:p>=${pi}-1`,
+      details: { tag, block: bi, zeile: pi, ...r.zahl, ...(sauberGrund ? { grund: sauberGrund } : {}) } });
+    return r.zahl;
+  },
+};
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const bestaetigungRepository = seriellesRepository(CONF2_KEY, _bestaetigungRepositoryRoh, { nurLesen: ["list"],
+  // 17.09.2026 — domaine `bestaetigung` : « qui repond A LA PLACE du
+  // Mitarbeiter ». Le Mitarbeiter qui repond pour lui-meme n'a pas de profil
+  // Dispo — la garde se tait, exactement comme le domaine le dit.
+  wache: torWache("bestaetigung"),
+});
+
+// ============================================================
+//  Repository Rückmeldung WhatsApp + relances + planungs_faelle
+//  (cahier §19 : erfasst par l'Einsatzplaner, PRÜFUNG et validation
+//  par l'Einsatzleiter AVANT tout update du tableau — tout horodaté).
+//  Sidecars KV purs (state:warueck / state:planungsfaelle /
+//  state:erinner) — aucune clé v1 touchée ; en backend 'tables' les
+//  conflits sont EN PLUS documentés dans la table P1 planungs_faelle
+//  (best-effort : zuweisung_id nullable tant que le mapping P3 manque).
+// ============================================================
+const _rueckRepositoryRoh = {
+  /** Tout ce que voit le board d'une semaine : retours, fälle, relances. */
+  async uebersicht(tag) {
+    const [rueck, faelle, erinner] = await Promise.all([
+      sGet(RUECK_KEY, []), sGet(FAELLE_KEY, []), sGet(ERINNER_KEY, {})]);
+    return {
+      rueck: (rueck || []).filter((r) => r.tag === tag),
+      faelle: (faelle || []).filter((f) => f.tag === tag),
+      erinnerungen: nurWoche(erinner, tag),
+    };
+  },
+
+  /** Erfassen (Einsatzplaner) : le retour rejoint la file — RIEN n'est appliqué.
+   *  §3.4 : si le retour couvre une Schicht déjà terminée, on le dit TOUT DE
+   *  SUITE plutôt qu'au moment de valider — la vraie barrière est dans
+   *  `validieren` (rien ne s'applique sans passer par elle), celle-ci évite
+   *  simplement de laisser saisir ce qui sera refusé. */
+  async erfassen(rueck, { week, istEinsatzleiter = true } = {}) {
+    const rueckwirkend = !!(week && istRueckwirkend(week, rueck));
+    if (rueckwirkend) {
+      const fehler = rueckwirkendFehler({ istEinsatzleiter, grund: rueck.grund, quelle: rueck.quelle });
+      if (fehler) throw new Error(fehler);
+    }
+    const all = await sGet(RUECK_KEY, []);
+    // 23.09.2026 (Gate Sweep ⑦) — LE MÊME RETOUR NE SE TRANSCRIT PAS DEUX
+    // FOIS. Le retour porte son identifiant dès sa fabrication
+    // (`neueRueckmeldung`, « wr-<instant>-<hasard> ») ; un rejeu de la même
+    // saisie — la commande relancée après une coupure, le même objet repassé
+    // deux fois — l'ajoutait une seconde fois à la file. L'Einsatzleitung
+    // aurait alors validé DEUX fois la même parole, et le Verlauf porté deux
+    // `whatsapp_rueckmeldung_erfasst` pour un seul appel reçu. Déjà rangé :
+    // on rend ce qui est rangé.
+    const schon = rueck && rueck.id ? (all || []).find((r) => r && r.id === rueck.id) : null;
+    if (schon) return schon;
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+    // RETOUR NE SE TRANSCRIT PAS DEUX FOIS, Y COMPRIS QUAND LA TRANSCRIPTION
+    // EST NEUVE. La garde du dessus est armee par l'`id` du retour, et une
+    // transcription a la main n'en apporte pas : elle en RECOIT un a sa
+    // fabrication, et deux fabrications font deux ids. Mesure du banc rouge :
+    // deux transcriptions de la meme parole posaient 2 retours dans la file de
+    // l'Einsatzleitung, chacun se laissant valider — la maison croyait avoir
+    // recu deux reponses d'un homme qui n'avait parle qu'une fois. L'envoi
+    // porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de `todoSpeichern` l.334).
+    const ruf = clean(rueck && rueck.clientRequestId) || null;
+    const gleicherRuf = ruf
+      && (all || []).find((r) => r && r.clientRequestId === ruf);
+    if (gleicherRuf) return gleicherRuf;
+    // Le champ n'entre que s'il a ete DIT : une transcription sans clef garde
+    // la forme exacte qu'elle avait hier.
+    await sSet(RUECK_KEY, [...(all || []), ruf ? { ...rueck, clientRequestId: ruf } : rueck]);
+    // 03.09.2026 — n°158, DETTE DES ÉCRITURES MUETTES. La saisie était le
+    // SEUL geste durable de ce magasin sans une ligne au Verlauf : ses deux
+    // voisins immédiats tracent (`whatsapp_rueckmeldung_validiert`,
+    // `..._verworfen`), et `befehle.js` justifiait le silence par « la trace
+    // est portée par la validation, qui est la décision ». C'est vrai de
+    // l'EFFET — rien ne s'applique ici — et faux du FAIT : quelqu'un vient
+    // d'écrire une réponse À LA PLACE d'un Mitarbeiter, avec un canal
+    // (WhatsApp, téléphone) et, si la Schicht est déjà passée, un motif
+    // qu'exige `rueckwirkendFehler`. Un retour saisi puis JAMAIS validé —
+    // ou verworfen — ne laissait alors aucune trace universelle de qui
+    // l'avait transcrit ni d'où il venait, alors que le §3.4 promet que
+    // « le motif et le canal restent dans le dossier ». On trace le FAIT
+    // (vorher rien → nachher « offen », l'état de la file), pas l'effet.
+    await spure({ aktion: "whatsapp_rueckmeldung_erfasst",
+      akteur: (rueck && rueck.erfasst_von) || null,
+      vorher: null, nachher: "offen",
+      grund: (rueck && rueck.grund) || null,
+      ref: { tag: rueck && rueck.tag, name: rueck && rueck.name, rueckId: rueck && rueck.id },
+      details: { antwort: (rueck && rueck.antwort) || null, quelle: (rueck && rueck.quelle) || null,
+        umfang: (rueck && rueck.umfang) || null, schichtKey: (rueck && rueck.schichtKey) || null,
+        empfangen_am: (rueck && rueck.empfangen_am) || null, rueckwirkend } });
+    return rueck;
+  },
+
+  /** Relance groupée : horodate une Erinnerung par MA (stufe = 1 + länge).
+   *
+   *  « La relance n'est pas idempotente au rejeu : un double-clic fait passer
+   *  l'escalade de 1 à 3 » (02.09.2026, agents). Rien ne comparait, donc rien
+   *  ne pouvait dédoublonner : deux appels du MÊME geste (double-clic, F5
+   *  pendant l'envoi, retry hors-ligne rejoué à la reconnexion) empilaient le
+   *  MÊME horodatage sous la même clé, et `stufeFuer` sautait de 1 à 3 —
+   *  c'est-à-dire directement à l'escalade Teamleiter — pour un homme relancé
+   *  une seule fois. Le verrou `busy` de l'écran est un useState : il protège
+   *  l'écran, pas le magasin. RÈGLE RETENUE PAR WILFRID (02.09.2026) : bug
+   *  franc — deux relances du même instant comptent pour UN cran. Le geste,
+   *  pas le nombre d'appels ni le nombre de cellules : deux orthographes d'un
+   *  même nom retombent sur la même clé (n°345) et n'y posent qu'un rappel.
+   *
+   *  Doctrine n°158 : cette écriture fait bouger le compteur d'escalade vers
+   *  l'alerte Teamleiter — elle laisse donc sa ligne au Verlauf, comme toutes
+   *  les autres écritures de ces deux repositories. */
+  async erinnern(tag, namen, jetzt = new Date()) {
+    const erinner = await sGet(ERINNER_KEY, {});
+    const ts = jetzt.toISOString();
+    const neu = { ...(erinner || {}) };
+    const erinnert = [];
+    for (const n of namen || []) {
+      const k = wKey(tag, n);
+      const bisher = neu[k] || [];
+      // 16.10.2026 · BUGS-947 JOSAN-V2-F09 / S098-3 — LE REJEU N'EST PAS
+      // SEULEMENT L'INSTANT EXACT. La comparaison portait sur l'horodatage à
+      // la milliseconde : deux appels du même geste (double-clic sur le lien
+      // WhatsApp de la ligne, qui n'a aucun verrou `busy`, F5 pendant l'envoi,
+      // retry hors-ligne rejoué) tombent presque jamais sur la MÊME
+      // milliseconde — ils empilaient donc deux crans pour un homme relancé
+      // une seule fois, et `stufeFuer` sautait à l'escalade Teamleiter. La
+      // règle de Wilfrid parle du GESTE : on dédoublonne sur une FENÊTRE.
+      if (bisher.some((b) => Math.abs(Date.parse(ts) - Date.parse(b)) < REJEU_FENSTER_MS)) continue;
+      neu[k] = [...bisher, ts];
+      erinnert.push(n);
+    }
+    // Le retour reste ce qu'il a toujours dit : COMBIEN DE MA la relance
+    // visait. Le dédoublonnage porte sur le compteur d'escalade stocké, pas
+    // sur ce qu'on annonce à celui qui vient de cliquer.
+    if (erinnert.length) {
+      await sSet(ERINNER_KEY, neu);
+      await spure({ aktion: "bestaetigung_erinnert", ref: { tag },
+        details: { namen: erinnert, anzahl: erinnert.length, erinnert_am: ts } });
+    }
+    return (namen || []).length;
+  },
+
+  /** 12.10.2026 — Wilfrid : « le chemin retour doit pouvoir se faire ».
+   *  Reprend une décision validée : chaque Schicht qu'elle a écrite retrouve
+   *  son entrée d'avant (`vorher`), sauf celles auxquelles quelqu'un a
+   *  répondu depuis (`nimmRueckZurueck`). Le retour reste au registre, marqué
+   *  « zurueckgenommen », et le Verlauf le dit.
+   *  @rueckweg validieren — une décision reprise se redécide par le même geste. */
+  async zuruecknehmen({ id, week, entschiedenVon, grund }) {
+    // 17.10.2026 (BUGS-947 · train 4, G2) — REPRENDRE UNE DECISION VALIDEE
+    // EXIGE SON MOTIF (n°228 : tout chemin de retour porte le sien) : des
+    // Schichten retrouvent leur etat d'avant, et le Verlauf doit pouvoir
+    // dire POURQUOI. Le refus precede toute lecture.
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const all = await sGet(RUECK_KEY, []);
+    const rueck = (all || []).find((r) => r.id === id && r.st === "validiert");
+    if (!rueck || !week || !rueck.vorher) return null;
+    const conf2 = await sGet(CONF2_KEY, {});
+    const k = wKey(rueck.tag, rueck.name);
+    const alt = conf2[k] || { schichten: {} };
+    const { schichten, wiederhergestellt, uebersprungen } = nimmRueckZurueck(alt.schichten, rueck);
+    const ts = new Date().toISOString();
+    if (wiederhergestellt.length)
+      await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten } });
+    await sSet(RUECK_KEY, (all || []).map((r) => r.id === id
+      ? { ...r, st: "zurueckgenommen", zurueckgenommen_von: entschiedenVon || "",
+          zurueckgenommen_am: ts, zurueckgenommen_grund: clean(grund),
+          wiederhergestellt, nicht_zurueck: uebersprungen }
+      : r));
+    await spure({ aktion: "whatsapp_rueckmeldung_zurueckgenommen", akteur: entschiedenVon || null,
+      vorher: "validiert", nachher: "zurueckgenommen", grund: clean(grund),
+      ref: { tag: rueck.tag, name: rueck.name, rueckId: id },
+      details: { antwort: rueck.antwort, wiederhergestellt: wiederhergestellt.length,
+        uebersprungen: uebersprungen.length } });
+    return { rueck: { ...rueck, st: "zurueckgenommen", zurueckgenommen_am: ts },
+      wiederhergestellt, uebersprungen };
+  },
+
+  /** Validation Einsatzleiter : applique le statut (quelle:'whatsapp') sur les
+   *  Schichten couvertes en LAST-WRITE-WINS (Wortlaut 18.07 : la dernière
+   *  décision gagne, quelle que soit la source ; le MA peut toujours re-changer).
+   *  Plus de blocage ni de planungs_fall décisionnel : une décision app
+   *  strictement plus récente reste simplement gagnante (uebersprungen). */
+  /** @rueckweg verwerfen — valider et écarter sont les deux faces du même cas. */
+  async validieren({ id, week, entschiedenVon, maId = null }) {
+    const all = await sGet(RUECK_KEY, []);
+    const rueck = (all || []).find((r) => r.id === id && r.st === "offen");
+    if (!rueck || !week) return null;
+    // §3.4 — LA BARRIÈRE EST ICI, parce que c'est ici que le retour prend
+    // effet. Valider un retour qui couvre une Schicht déjà travaillée, c'est
+    // écrire une confirmation à la place de quelqu'un qui ne peut plus
+    // répondre : le motif et le canal doivent rester dans le dossier.
+    // Une Schicht à venir n'est pas concernée — le MA peut encore répondre.
+    if (istRueckwirkend(week, rueck)) {
+      const fehler = rueckwirkendFehler({ istEinsatzleiter: true,
+        grund: rueck.grund, quelle: rueck.quelle });
+      if (fehler) throw new Error(fehler);
+    }
+    const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
+    const k = wKey(rueck.tag, rueck.name);
+    const alt = conf2[k] || { schichten: {} };
+    const alle = weekEinsaetze(week)
+      // n°321 : même appariement que `rueck.js` — retour SAISI contre cellule.
+      .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, rueck.name))
+      .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+    const anwendungen = gedeckteEinsaetze(week, rueck)
+      .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+    const basis = materialisiereLegacy({ ...alt.schichten }, conf[k], alle, k in conf2);
+    const jetzt = new Date();
+    const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen);
+    if (angewendet.length)
+      await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts: jetzt.toISOString(), schichten } });
+    // 12.10.2026 — l'état d'AVANT, Schicht par Schicht : c'est lui que le
+    // chemin retour (`zuruecknehmen`) remet en place. `null` = sans réponse.
+    const vorher = Object.fromEntries(angewendet.map((sk) => [sk, basis[sk] || null]));
+    // décision horodatée / tracée sur le retour
+    const ts = jetzt.toISOString();
+    await sSet(RUECK_KEY, (all || []).map((r) => r.id === id
+      ? { ...r, st: "validiert", entschieden_von: entschiedenVon || "", entschieden_am: ts, angewendet, uebersprungen, vorher }
+      : r));
+    await spure({ aktion: "whatsapp_rueckmeldung_validiert", akteur: entschiedenVon || null,
+      vorher: "offen", nachher: "validiert",
+      ref: { tag: rueck.tag, name: rueck.name, rueckId: id },
+      details: { antwort: rueck.antwort, angewendet: angewendet.length,
+        uebersprungen: uebersprungen.length } });
+    // 12.10.2026 — Wortlaut 477, « la cloche tombe quand la réponse est
+    // donnée, quel que soit le chemin » : la carte du plan, la cloche et
+    // « Ganze Woche » la soldaient, la réponse inscrite ici par l'Einsatzleitung
+    // non. Vérifié en production : Antoine Kamdem confirmé par l'Einsatzleitung
+    // gardait « Bitte bestätigen » et ses boutons dans son app. Toute Schicht
+    // couverte est répondue (appliquée, ou sautée parce qu'une réponse plus
+    // récente existe déjà). Best-effort, comme ailleurs (doctrine B).
+    if (maId && anwendungen.length)
+      await schichtenGlockenErledigen(anwendungen.map((a) => {
+        const m = String(a.schichtKey || "").match(/^b(\d+):t(\d+)/);
+        return m ? { maId, ziel: { weekTag: rueck.tag, block: Number(m[1]), tag: Number(m[2]) } } : null;
+      }).filter(Boolean));
+    return { rueck: { ...rueck, st: "validiert", entschieden_am: ts }, angewendet, uebersprungen };
+  },
+
+  /** Refus Einsatzleiter : le retour est rejeté, rien n'est appliqué (tracé).
+   *
+   *  04.09.2026 (règle de Wilfrid, audit A1-20) — l'écran demande désormais un
+   *  MOTIF avant de jeter la réponse d'un Mitarbeiter. Il se garde sur le
+   *  retour et part au Verlauf : sans lui, le registre dirait « verworfen »
+   *  sans que personne puisse dire pourquoi la parole du MA n'a pas été
+   *  retenue. Le paramètre est facultatif — les appels d'avant ce jour
+   *  continuent de fonctionner et écrivent simplement `null`.
+   *
+   *  @grund-am-schirm modules/bestaetigung/components/UnbestaetigtBoard.jsx
+   *
+   *  23.09.2026 (Gate Sweep ⑤) — LE MOT SE DEMANDE À L'ÉCRAN, et c'est une
+   *  décision mesurée : le banc bauD (« un appel SANS motif reste possible :
+   *  le paramètre est facultatif ») la tient. La boîte de l'écran nommé
+   *  ci-dessus exige le motif (`eingabe.pflicht`, bouton OK mort tant que le
+   *  champ est vide — components/Bestaetigen.jsx:46) et la porte l'écrit dès
+   *  qu'il vient (`entscheid_grund`). */
+  async verwerfen({ id, entschiedenVon, grund = null }) {
+    const all = await sGet(RUECK_KEY, []);
+    const alt = (all || []).find((r) => r.id === id && r.st === "offen");
+    // 23.09.2026 (Gate Sweep ⑦) — UN RETOUR DÉJÀ ÉCARTÉ (ou déjà validé) NE
+    // SE REJETTE PAS UNE SECONDE FOIS. Le second clic relisait la file, n'y
+    // trouvait plus rien d'ouvert, et réécrivait quand même tout le magasin :
+    // une version de plus, et une écriture qui pouvait écraser la décision
+    // d'un collègue posée entre-temps. Rien d'ouvert : rien à écrire.
+    if (!alt) return null;
+    const ts = new Date().toISOString();
+    await sSet(RUECK_KEY, (all || []).map((r) => r.id === id && r.st === "offen"
+      ? { ...r, st: "verworfen", entschieden_von: entschiedenVon || "", entschieden_am: ts,
+          entscheid_grund: (grund && String(grund).trim()) || null }
+      : r));
+    if (alt)
+      await spure({ aktion: "whatsapp_rueckmeldung_verworfen", akteur: entschiedenVon || null,
+        vorher: "offen", nachher: "verworfen",
+        grund: (grund && String(grund).trim()) || null,
+        ref: { tag: alt.tag, name: alt.name, rueckId: id } });
+  },
+
+  /** Clôture d'un planungs_fall (aligné sur l'enum P1 offen/entschieden).
+   *
+   *  « Clore un planungs_fall se fait en silence, alors que son ouverture est
+   *  tracée » (02.09.2026, agents) : la bascule qui OUVRE le cas écrit sa ligne
+   *  (`abwesenheit_abgeglichen`), la clôture n'écrivait rien — un dossier qui
+   *  s'ouvre au journal et se ferme en dehors. Doctrine n°158 : une écriture
+   *  sans trace est une faute. */
+  async fallErledigt(id, entschiedenVon) {
+    const all = await sGet(FAELLE_KEY, []);
+    const ts = new Date().toISOString();
+    const alt = (all || []).find((f) => f.id === id);
+    // 23.09.2026 (Gate Sweep ⑦) — UN CAS DÉJÀ TRANCHÉ NE SE TRANCHE PAS
+    // DEUX FOIS. Le second clic sur « erledigt » réécrivait `entschieden_von`
+    // et `entschieden_am` : le dossier disait alors que le SECOND clic avait
+    // décidé (l'heure et parfois la main changeaient), et le Verlauf portait
+    // deux `planungs_fall_entschieden` « entschieden → entschieden ». Le cas
+    // introuvable n'a rien à écrire non plus.
+    if (!alt || alt.status === "entschieden") return alt || null;
+    await sSet(FAELLE_KEY, (all || []).map((f) => f.id === id
+      ? { ...f, status: "entschieden", entschieden_von: entschiedenVon || "", entschieden_am: ts }
+      : f));
+    if (alt)
+      await spure({ aktion: "planungs_fall_entschieden", akteur: entschiedenVon || null,
+        vorher: alt.status || "offen", nachher: "entschieden",
+        ref: { tag: alt.tag, name: alt.name, fallId: id },
+        details: { quelle: alt.quelle || null, schichtKey: alt.schichtKey || null } });
+  },
+
+  /** A2 — réconcilie les absences avec les Zuweisungen VERTES d'une semaine :
+   *  chaque Zuweisung bestätigt dont le MA est absent (Urlaub/Krank genehmigt
+   *  ou state:verf 'nein') ce jour-là repasse en « pendeln », un planungs_fall
+   *  documente le conflit (quelle:'abwesenheit', visible Admin/GF/Teamleiter/
+   *  Einsatzleiter) et l'Einsatzleiter est notifié (routage strict).
+   *  Idempotent : un fall OUVERT existant (tag|name|schichtKey) n'est pas
+   *  recréé — et une entrée déjà repassée pendeln ne redéclenche pas (seul le
+   *  vert bascule). N'écrit RIEN sans conflit neuf (pas de boucle de rendu).
+   *    istAbwesend(name, maId, isoTag) → raison | falsy · maId(name) → id */
+  async abwesenheitAbgleichen({ week, istAbwesend, maId, jetzt = new Date() }) {
+    if (!week || !week.tag || typeof istAbwesend !== "function")
+      return { faelle: [], notifs: [] };
+    const [conf, conf2, bestand] = await Promise.all([
+      sGet(CONF_KEY, {}), sGet(CONF2_KEY, {}), sGet(FAELLE_KEY, [])]);
+    const statusMap = wochenStatus(week, conf, conf2);
+    const konflikte = abwesenheitsKonflikte(week, statusMap, istAbwesend, maId);
+    if (!konflikte.length) return { faelle: [], notifs: [] };
+    // dédup sur les fälle « abwesenheit » ENCORE ouverts (un conflit re-jugé
+    // après clôture peut légitimement re-remonter).
+    const offen = new Set((bestand || [])
+      .filter((f) => f.quelle === "abwesenheit" && f.status === "offen")
+      .map((f) => `${f.tag}|${f.name}|${f.schichtKey}`));
+    const ts = jetzt.toISOString();
+    const neuConf2 = { ...conf2 };
+    const neueFaelle = [];
+    const notifs = [];
+    for (const k of konflikte) {
+      const dk = `${k.tag}|${k.name}|${k.schichtKey}`;
+      if (offen.has(dk)) continue;
+      offen.add(dk);
+      const wk = wKey(k.tag, k.name);
+      const alt = neuConf2[wk] || { schichten: {} };
+      // ------------------------------------------------------------
+      //  16.10.2026 · BUGS-947 S098-4 — LA BASCULE AUTOMATIQUE FAISAIT ROUGIR
+      //  TOUTE LA SEMAINE.
+      //
+      //  Cette porte écrivait la PREMIÈRE entrée conf2 de la semaine d'un
+      //  homme — avec la seule Schicht passée en « pendeln » — sans jamais
+      //  déplier la confirmation v1 qui couvrait les autres. `statusFuer`
+      //  (logic.js) rendait alors « offen » pour chacune des autres : un
+      //  conflit d'absence sur UN jour repeignait la semaine entière en
+      //  rouge, et la Disposition relançait un homme qui avait répondu.
+      //  On déplie d'abord, comme `antwort` et `validieren` le font.
+      // ------------------------------------------------------------
+      const seine = weekEinsaetze(week)
+        .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, k.name))
+        .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+      const basis = materialisiereLegacy({ ...alt.schichten }, conf[wk], seine, wk in conf2);
+      neuConf2[wk] = { ...alt, ts, schichten: { ...basis,
+        [k.schichtKey]: { st: "pendeln", ts, quelle: "app", grund: abwesenheitPendelnGrund(k) } } };
+      neueFaelle.push({
+        id: uid(), tag: k.tag, name: k.name, schichtKey: k.schichtKey, day: k.day,
+        beschreibung: abwesenheitFallText(k), status: "offen",
+        quelle: "abwesenheit", created_at: ts,
+      });
+      notifs.push(abwesenheitNotif(k));
+    }
+    if (!neueFaelle.length) return { faelle: [], notifs: [] };
+    await sSet(CONF2_KEY, neuConf2);
+    await sSet(FAELLE_KEY, [...(bestand || []), ...neueFaelle]);
+    // Changement de statut AUTOMATIQUE (vert → pendeln) : tracé comme tel.
+    await spure({ aktion: "abwesenheit_abgeglichen", akteur: "System", rolle: "system",
+      vorher: "bestaetigt", nachher: "pendeln",
+      ref: { tag: week.tag },
+      details: { anzahl: neueFaelle.length,
+        betroffen: neueFaelle.map((f) => `${f.name} ${f.schichtKey}`) } });
+    // best-effort : table P1 en backend 'tables' (même schéma que validieren)
+    if (dualSchreiben()) {
+      try {
+        const supabase = await sb();
+        // 16.10.2026 · BUGS-947 S097-8 — supabase ne LÈVE pas : il rend
+        // `{ error }`. Un refus RLS ou une contrainte violée passait donc en
+        // silence, et le `catch` d'à côté n'attrapait rien. Le KV porte le
+        // cas, c'est pourquoi on ne fait que le DIRE ; mais on le dit.
+        const { error } = await supabase.from("planungs_faelle")
+          .insert(neueFaelle.map((f) => ({ beschreibung: f.beschreibung, status: "offen" })));
+        if (error) console.error("[abwesenheit] planungs_faelle", error);
+      } catch (e) { console.error("[abwesenheit] planungs_faelle", e); }
+    }
+    for (const n of notifs) await melde(n);
+    try {
+      queryClient.invalidateQueries({ queryKey: ["bestaetigung", week.tag] });
+      queryClient.invalidateQueries({ queryKey: ["unbestaetigt", week.tag] });
+    } catch { /* hors React */ }
+    return { faelle: neueFaelle, notifs };
+  },
+};
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+// Bloc 27b (n°85 SYNCHRONISATION) : validieren/abwesenheitAbgleichen écrivent
+// AUSSI le magasin des confirmations (CONF2_KEY). Sous une file à part
+// (RUECK_KEY), une réponse in-app simultanée à une validation WhatsApp se
+// perdait (lost update). Une seule file — celle des confirmations — protège
+// les deux magasins ; le débit ne compte pas ici, l'exactitude oui.
+export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRoh, { nurLesen: ["list"],
+  // 17.09.2026 — meme domaine que les confirmations : c'est le meme magasin
+  // et le meme metier (le retour de la Schicht).
+  wache: torWache("bestaetigung", {
+    ohneWache: ["uebersicht"],
+  }),
+});
+
+// ============================================================
+//  Seed DÉMO — la semaine courante montre les 4 états (recette) :
+//    Dorian Hellmann  → bestätigt (vert, cohérent avec state:conf seedé)
+//    Timon Neuber     → pendeln (orange)
+//    Milan Alder      → abgelehnt + motif (rouge — colle à sa Krankmeldung)
+//    Fabian Nack      → bestätigt sur une ANCIENNE version → geändert (orange,
+//                       bandeau « Geändert » : Uhrzeit puis Ort modifiés)
+//    Bertil Bornemann → aucune réponse → offen (rouge « non répondu »)
+// ============================================================
+export function seedeDemoBestaetigung(week, jetzt = new Date()) {
+  if (!week || !week.tag) return;
+  const vor = (h) => new Date(jetzt.getTime() - h * 3600000).toISOString();
+  const E = weekEinsaetze(week).filter((e) => e.wirk.zaehlt || e.unbestaetigt);
+  const conf2 = {};
+  const setz = (name, st, extra = {}, ts = vor(5)) => {
+    const eigene = E.filter((e) => gleicherName(e.name, name));   // n°320
+    if (!eigene.length) return;
+    const schichten = {};
+    for (const e of eigene) {
+      const snap = schnappschuss(e, week.monday);
+      const eintrag = { st, ts, quelle: "app", ...extra };
+      if (st === "bestaetigt") { eintrag.v = fingerprint(snap); eintrag.snap = snap; }
+      schichten[sKey(e)] = eintrag;
+    }
+    conf2[wKey(week.tag, name)] = { ts, schichten };
+  };
+  setz("Dorian Hellmann", "bestaetigt", {}, vor(26));
+  setz("Timon Neuber", "pendeln", {}, vor(3));
+  setz("Milan Alder", "abgelehnt", { grund: "Bin krank — AU kommt" }, vor(2));
+  // Fabian Nack : confirmé AVANT la modification du plan → geändert.
+  const fn = E.filter((e) => e.name === "Fabian Nack");
+  if (fn.length) {
+    const schichten = {};
+    fn.forEach((e, i) => {
+      const alt = schnappschuss(e, week.monday);
+      if (i === 0) alt.u = "06:00-14:00";              // Uhrzeit geändert
+      else if (i === 1) alt.b = alt.b + " (Süd)";      // Ort geändert
+      schichten[sKey(e)] = { st: "bestaetigt", ts: vor(30), quelle: "app",
+        v: fingerprint(alt), snap: alt };
+    });
+    conf2[wKey(week.tag, "Fabian Nack")] = { ts: vor(30), schichten };
+  }
+  // Bertil Bornemann : volontairement absent → offen.
+  sSet(CONF2_KEY, conf2);
+  // ---- Retours WhatsApp en attente de validation (recette Einsatzleiter) :
+  //   Timon — « Woche bestätigt » reçu APRÈS son pendeln → validable sans conflit.
+  //   Milan — « bestätigt » reçu AVANT son refus app (vor 2 h, plus récent)
+  //           → à la validation : conflit → planungs_fall documenté.
+  const rueck = [];
+  // §3.4 : motif + source renseignés — la semaine de démo contient des
+  // Schichten déjà passées, et sur celles-là la validation les exige.
+  if (E.some((e) => e.name === "Timon Neuber"))
+    rueck.push({ id: "wr-demo-timon", tag: week.tag, name: "Timon Neuber",
+      umfang: "woche", schichtKey: null, antwort: "bestaetigt",
+      grund: "Antwort kam per Sprachnachricht, App-Zugang gesperrt", quelle: "whatsapp",
+      empfangen_am: vor(1), erfasst_von: "Einsatzplanung (Demo)", erfasst_am: vor(1), st: "offen" });
+  const milan = E.find((e) => e.name === "Milan Alder");
+  if (milan)
+    rueck.push({ id: "wr-demo-milan", tag: week.tag, name: "Milan Alder",
+      umfang: "schicht", schichtKey: sKey(milan), antwort: "bestaetigt",
+      grund: "telefonisch zugesagt, danach in der App abgelehnt", quelle: "telefon",
+      empfangen_am: vor(4), erfasst_von: "Einsatzplanung (Demo)", erfasst_am: vor(4), st: "offen" });
+  sSet(RUECK_KEY, rueck);
+  sSet(FAELLE_KEY, []);
+  sSet(ERINNER_KEY, {});
+  try {
+    queryClient.invalidateQueries({ queryKey: ["bestaetigung"] });
+    queryClient.invalidateQueries({ queryKey: ["unbestaetigt"] });
+  } catch { /* hors React */ }
+}

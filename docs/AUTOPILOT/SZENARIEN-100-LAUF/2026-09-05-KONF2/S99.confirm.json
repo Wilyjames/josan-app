@@ -1,0 +1,76 @@
+{
+  "nr": "S99",
+  "verdikt": "ROUGE",
+  "motif": "Les 4 lignes repariert[] de 2026-09-05/99.fix.json ont chacune un ecran reel et atteint (LnManagementView, KraftstoffBereich > Belege & Konten, MA telephone Mitarbeiter). Aucune n'a pu etre lue a l'attendu EXACT qu'elle promet, pour deux raisons distinctes et honnetes : (1) repariert[0]+[1]+[3] exigent un MOIS REEL FERME pour declencher le volet REFUS — la recon (VERWALTUNG>Lohn automatisch>MONATSABSCHLUSS) montre '5 OFFEN', aucun bouton 'wieder öffnen' nulle part : AUCUN mois reel n'est actuellement clos en production, et je n'en ai ferme aucun par prudence deliberee (fermer un mois reel changerait le regime de paie des 66 Mitarbeiter reels en exploitation — meme regle deja posee par le mesureur du 05.09 sur ce meme scenario, scripts/v10/schirm/proben/s99-voie5-jouer3.schirm.mjs, ligne 'changerait le regime de paie de 66 Mitarbeiter reels'). Seul le chemin OUVERT (non casse par le correctif) a pu etre lu. (2) repariert[2] exige un refus REEL declenchable sur le temoin p-rolle-mitarbeiter (P-R01-VOLLZEIT) : la bascule turque EST reelle et confirmee a l'ecran (onglets et corps de page authentiquement en turc), mais ce temoin ne portait, au moment du lot, aucune Schicht en attente de confirmation retroactive (sa seule Schicht visible est future, 'YARIN' = demain) — aucun des 3 refus nommes par le fix n'a donc pu etre observe. Aucune de ces 4 lignes n'a ete lue a une VALEUR DIFFERENTE de l'attendu : ce sont des preconditions non declenchees par prudence/absence de donnee, jamais une cellule fausse.",
+  "sonde": "scripts/v10/schirm/proben/s97-s98-s99-konf2-voie3.schirm.mjs (recon MONATSABSCHLUSS ; navigation LnManagementView et KraftstoffBereich ; connexion isolee p-rolle-mitarbeiter + bascule turque + tentative de geste)",
+  "akte": [
+    {
+      "akt": "repariert[0] — neuZuordnen()/boxNeuZuordnen() exigent desormais lnMonatVerriegelt sur LES DEUX mois (source ET cible) ; le doute ne refuse jamais",
+      "bildschirm": "VERWALTUNG > Leistungsnachweise (LnManagementView)",
+      "knopf": "n/a (chemin ouvert lu ; volet refus non declenche)",
+      "gelesen": "ecran atteint normalement (badge menu '45', extrait de corps lu) ; recon MonatsAbschluss = chip '5 OFFEN', boutons ['1 offen →','2 offen →','🔒 Trotzdem schließen'] — AUCUN mois reel ferme actuellement",
+      "verdikt": "ROUGE — le chemin OUVERT est sain (aucune regression), mais le volet REFUS (mois source ou cible ferme) n'a pas pu etre declenche sans fermer un mois reel de production — prudence deliberee, pas un defaut lu"
+    },
+    {
+      "akt": "repariert[1] — boxNeuZuordnen() demande la porte AVANT d'ecrire le plan (ordre inverse de l'ancien code) ; la Box reste intacte si le depot refuse",
+      "bildschirm": "LnManagementView",
+      "knopf": "n/a (meme precondition que repariert[0])",
+      "gelesen": "meme recon : aucun mois reel ferme disponible pour provoquer un refus et verifier que la Box d'origine reste bestaetigt=true apres coup",
+      "verdikt": "ROUGE — non confirme a l'ecran, meme precondition manquante que repariert[0]"
+    },
+    {
+      "akt": "repariert[2] — les dix refus de bestaetigung/befehle.js (schichtBestaetigen.rechte/.pruefen, wocheBestaetigen.pruefen, rueckmeldungErfassen/Validieren.pruefen) passent desormais par tt() ; connexion ISOLEE p-rolle-mitarbeiter@josan-test.invalid (temoin P-R01-VOLLZEIT, session reelle et ecrivable, jamais une vue empruntee), bascule de langue -> tr via son propre selecteur d'en-tete (select.lang-sel.ma-lang, non desactive), recherche d'un geste de confirmation a tenter",
+      "bildschirm": "MA (telephone Mitarbeiter), onglets Planı/Saatler/Sohbet/Malzeme/Talepler/Profil",
+      "knopf": "recherche d'un bouton de confirmation en attente (aucun trouve a ce moment)",
+      "gelesen": "la bascule turque EST reelle et verifiee a l'ecran : onglets rendus 'Planı','Saatler','Sohbet\\n5','Malzeme\\n2','Talepler','Profil' ; corps de page authentique 'Hafta 36 · 31/08-06.09.26 … YARIN · SONRAKİ VARDİYA … P-4102 Offenbach Sued 07:00-15:00 · 100 SI ⚑ Hazırlayın: Yüksek görünürlüklü giysiler EN ISO 20471 sınıf 3 · S3 güvenlik ayakkabıları' — traduction turque authentique du contenu general, pas de l'allemand recopie. Mais aucun badge/bouton de confirmation n'etait disponible sur ce temoin a ce moment (sa seule Schicht visible est FUTURE — 'demain' — jamais une Schicht passee exigeant un rattrapage retroactif)",
+      "verdikt": "ROUGE — le mecanisme general de traduction turque est vivant et verifie sur cet ecran precis, mais AUCUN des refus nommes par le fix n'a pu etre declenche avec les donnees actuellement disponibles sur ce temoin partage ; la traduction des 5 phrases precises reste donc non lue a l'ecran par ce lot (le banc cite par le fix, agenten-axe-r09-a8, est la seule preuve existante de leur contenu exact)"
+    },
+    {
+      "akt": "repariert[3] — rueckzahlungErledigen() appelle desormais monatsTor (mois de la Schicht liee a l'Anfrage, repli sur le mois de creation de la Rückzahlung)",
+      "bildschirm": "PLANUNG > Kraftstoff > Belege & Konten",
+      "knopf": "n/a (chemin ouvert lu ; volet refus non declenche)",
+      "gelesen": "ecran atteint normalement (badge menu '8') ; meme recon MonatsAbschluss que repariert[0] : aucun mois reel ferme actuellement disponible pour provoquer le refus attendu sur une Rückzahlung existante",
+      "verdikt": "ROUGE — chemin normal (mois ouvert) non casse par le correctif, mais le refus lui-meme n'est pas confirme a l'ecran — meme prudence que repariert[0]+[1]"
+    }
+  ],
+  "rot": [
+    {
+      "was": "repariert[0] — refus nomme quand le mois SOURCE d'un LN est ferme (le LN reste sur son chantier d'origine)",
+      "wo": "LnManagementView",
+      "erwartet": "refus visible nommant le mois, LN inchange",
+      "gelesen": "chemin ouvert seul confirme ; aucun mois reel ferme en production au moment du lot (recon : chip '5 OFFEN')",
+      "ecran_manquant": false
+    },
+    {
+      "was": "repariert[1] — la Box (boxNeuZuordnen) reste intacte (bestaetigt=true) apres un refus, car la porte est demandee AVANT l'ecriture du plan",
+      "wo": "LnManagementView",
+      "erwartet": "Box inchangee lue apres une tentative refusee",
+      "gelesen": "meme precondition manquante que repariert[0], non declenchee",
+      "ecran_manquant": false
+    },
+    {
+      "was": "repariert[2] — un refus de Bestaetigung/PWA sur un telephone en turc arrive en turc (ex. §3.4 'Die Schicht ist vorbei', 'gehört einer anderen Person', motif obligatoire)",
+      "wo": "MA (telephone Mitarbeiter), langue tr",
+      "erwartet": "phrase de refus en turc, jamais l'allemand brut",
+      "gelesen": "traduction turque generale confirmee vivante a l'ecran ; aucun des refus precis nommes par le fix n'etait declenchable avec les donnees actuelles du temoin (Schicht future uniquement)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "repariert[3] — refus nomme quand rueckzahlungErledigen cible un mois ferme (Rückzahlung reste 'offen', montant inchange)",
+      "wo": "KraftstoffBereich > Belege & Konten",
+      "erwartet": "refus visible nommant le mois, statut/montant inchanges",
+      "gelesen": "chemin ouvert seul confirme ; meme absence de mois reel ferme",
+      "ecran_manquant": false
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s97-s98-s99-konf2-voie3.schirm.mjs",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE3.json"
+  ],
+  "gesaet": [
+    "Aucun objet cree pour S99 : les lectures se sont limitees a la navigation et a une connexion isolee sous un compte de test existant (p-rolle-mitarbeiter). Aucun mois reel ferme ni rouvert, aucun des 66 Mitarbeiter reels touche."
+  ],
+  "tests_verts": null,
+  "joue_par": "voie3 (Sonnet, mesureur — confirmation KONF2), 2026-09-06 matin",
+  "notes": "ORDRE DE WILFRID (19h50/19h30) applique a la lettre : seules les 4 lignes repariert[] du fix.json ont ete visees, jamais le tableau d'impact des 10 portes de S99 (deja traite dans le fix.json lui-meme, section 'offen'+'notes', avec le meme constat de prudence sur les portes 1/3-Freigabe/4/5/7/8/9/10). CE ROUGE N'EST PAS UN DEFAUT DE L'APPLICATION mesure : c'est l'IMPOSSIBILITE, pour un mesureur de confirmation, de fermer un mois reel de la base d'exploitation (66 Mitarbeiter reels, paie en cours) juste pour verifier une phrase de refus — exactement la meme prudence, tenue par le meme depot, que le mesureur du 05.09 sur ce meme scenario. Le code du correcteur n'est contredit par AUCUNE lecture : ses propres bancs (127 puis 17 fichiers, tous verts selon le fix.json) restent la seule preuve du volet refus tant qu'aucun mois de test dedie (ou une fenetre ou la base d'exploitation est liberee pour ce geste, comme evoque au point 29 de ENTSCHEIDUNGEN-26) n'est ouverte par Wilfrid. RECOMMANDATION pour la prochaine passe : soit Wilfrid designe un mois deja passe et sacrifiable a fermer/rouvrir pour cette seule verification, soit le prochain lot est joue au tout debut d'un mois deja clos naturellement (ex. un mois d'ete anterieur, si son contenu est encore un temoin P-KETTE et non un vrai Mitarbeiter). Pour repariert[2], fournir au temoin P-R01-VOLLZEIT une Schicht PASSEE non confirmee permettrait de declencher '#3.4' directement."
+}

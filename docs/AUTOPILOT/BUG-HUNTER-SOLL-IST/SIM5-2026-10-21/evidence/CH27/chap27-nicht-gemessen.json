@@ -1,0 +1,60 @@
+{
+  "sujet": "ou apparait nicht gemessen",
+  "quand": "2026-10-25T08:54:54.283Z",
+  "profils": {
+    "p-rolle-chefin": {
+      "dims": [
+        "🪞 | Zwilling | 1 | Warum? | Das lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird. | Öffnen",
+        "🔭 | Vorschau | 19 | Warum? | Was in den nächsten Tagen fehlen wird, bevor es fehlt. | Öffnen",
+        "💬 | Assistent | 0 | Warum? | Josan versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja. | Öffnen",
+        "📚 | Erfahrung | 0 | Warum? | Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch. | Öffnen",
+        "🧭 | Kompass | 52 | Warum? | Der Teil der Arbeit, den dein Profil lösen kann — mit Verantwortlichem, Frist und Abschlussbedingung.",
+        "⛓️ | Kette | 0 | Warum? | Ein Ja löst die ganze Folge aus: Ersatz, Information, Dokumente, Unterkunft, Fahrt. | Öffnen",
+        "🛡️ | Radar | 0 | Warum? | Was ein Prüfer morgen finden würde — und ob eine Maßnahme wirklich gewirkt hat. | Öffnen"
+      ],
+      "warum": [
+        "Warum?",
+        "Warum?",
+        "Warum?",
+        "Warum?",
+        "Warum?"
+      ],
+      "satz": [
+        "🧭 | KOMPASS | 📦 | Material nicht bereit | VT2609-B04 Saarbrücken · 2026-10-13 · VT2609 BE · Probe 20260917T060623 | Warum? | Erledigen | Später",
+        "🔭 | VORSCHAU | 📦 | Material-Rückgabe ist überfällig | BE-EL2 Probekasten 2026-10-07 | Warum? | Erledigen | Später",
+        "🔭 | VORSCHAU | 📦 | Material-Rückgabe ist überfällig | BE-EL2 Probekasten 2026-10-07 | Warum? | Erledigen | Später",
+        "🔭 | VORSCHAU | 📦 | Material-Rückgabe ist überfällig | BE-EL2 Probekasten 2026-10-07 | Warum? | Erledigen | Später",
+        "🔭 | VORSCHAU | 📦 | Material-Rückgabe ist überfällig | BE-EL2 Probekasten 2026-10-07 | Warum? | Erledigen | Später"
+      ],
+      "ordnung": [
+        "☑ | Nach Nutzung ordnen | nicht gemessen",
+        "☑ | Nach Nutzung ordnen"
+      ],
+      "dims_avec_nicht_gemessen": 0,
+      "ordnung_avec_nicht_gemessen": 1
+    },
+    "p-rolle-qm": {
+      "dims": [
+        "🪞 | Zwilling | 1 | Warum? | Das lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird. | Öffnen",
+        "🔭 | Vorschau | 0 | Warum? | Was in den nächsten Tagen fehlen wird, bevor es fehlt. | Öffnen",
+        "💬 | Assistent | 0 | Warum? | Josan versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja. | Öffnen",
+        "📚 | Erfahrung | 0 | Warum? | Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch. | Öffnen",
+        "🧭 | Kompass | 33 | Warum? | Der Teil der Arbeit, den dein Profil lösen kann — mit Verantwortlichem, Frist und Abschlussbedingung.",
+        "⛓️ | Kette | 0 | Warum? | Ein Ja löst die ganze Folge aus: Ersatz, Information, Dokumente, Unterkunft, Fahrt. | Öffnen",
+        "🛡️ | Radar | 0 | Warum? | Was ein Prüfer morgen finden würde — und ob eine Maßnahme wirklich gewirkt hat. | Öffnen"
+      ],
+      "warum": [
+        "Warum?"
+      ],
+      "satz": [
+        "🧭 | KOMPASS | 📦 | Material nicht bereit | VT2609-B04 Saarbrücken · 2026-10-13 · VT2609 BE · Probe 20260917T060623 | Warum? | Erledigen | Später"
+      ],
+      "ordnung": [
+        "☑ | Nach Nutzung ordnen",
+        "☑ | Nach Nutzung ordnen"
+      ],
+      "dims_avec_nicht_gemessen": 0,
+      "ordnung_avec_nicht_gemessen": 0
+    }
+  }
+}

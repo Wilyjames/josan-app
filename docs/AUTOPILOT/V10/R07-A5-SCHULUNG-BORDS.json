@@ -1,0 +1,55 @@
+{
+ "am": "2026-08-29T06:19:18.334Z",
+ "etapes": [
+  {
+   "pas": "bord_bis_avant_von_rejete",
+   "ok": true
+  },
+  {
+   "pas": "gruppenschulung_creee_sans_mitarbeiterId",
+   "ok": true
+  },
+  {
+   "pas": "zuweisung_pendant_gruppenschulung",
+   "attendu": "refus (in Schulung)",
+   "constate": "ACCEPTE (aucun verrou)",
+   "ok_conforme_wortlaut_72": false
+  },
+  {
+   "pas": "contre_epreuve_finale",
+   "ok": true
+  }
+ ],
+ "session_ok": true,
+ "bord_bisvon": {
+  "rejete_toast": false,
+  "cree_en_storage": false,
+  "formulaire_reste_ouvert": true
+ },
+ "date_kasten_baustelle": {
+  "iso": "2026-08-29"
+ },
+ "sol_baustelle_avant": "P-R08-BAUSTELLE\n×\nLN\nRE\nLO\n0/0",
+ "gruppenschulung_mitarbeiter_select": "",
+ "gruppenschulung_creation": {
+  "mitarbeiterId": null,
+  "von": "2026-08-29",
+  "bis": "2026-08-29"
+ },
+ "tentative_zuweisung_pendant_gruppenschulung": {
+  "ligne_ajoutee": false,
+  "valeur_apres_saisie": "P-R01-GERING36",
+  "accepte": true,
+  "toast_refus_vu": false,
+  "toast_extrait": null
+ },
+ "sol_baustelle_apres_nettoyage": "P-R08-BAUSTELLE\n×\nLN\nRE\nLO\n0/0",
+ "sol_identique": true,
+ "contre_epreuve_finale": {
+  "bisvon_absente": true,
+  "gruppe_absente": true,
+  "sol_baustelle_identique": true
+ },
+ "verdict": "DEFAUT_CONSTATE",
+ "erreurs_console": []
+}

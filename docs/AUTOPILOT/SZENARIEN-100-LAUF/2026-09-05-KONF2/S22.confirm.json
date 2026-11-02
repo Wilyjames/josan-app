@@ -1,0 +1,53 @@
+{
+  "nr": "S22",
+  "verdikt": "VERT",
+  "motif": "Les six lignes repariert[] de 22.fix.json (2026-09-05) ont ete rejouees a l'ecran sur le type P-KETTE-S22-WARN60 (pflicht=false, seme par un lot precedent, restaure a son etat trouve [60,30,7] en fin de passage) : le champ « Warnung (Tage vor Ablauf) » existe au formulaire ET au registre avec un apercu live conforme, sa grammaire (warnungTageParsen) trie/dedoublonne une saisie sale et filtre les valeurs hors-borne, dokumentTypSpeichern normalise et persiste la valeur (inchangee par un simple renommage), et le Verlauf nomme distinctement le geste (« Dokumentart geändert » pour un renommage seul, « Warnstufen der Dokumentart geändert » avec vorher/nachher pour un changement de paliers). La ligne 5 (l'escalier a trois dates reelles, pilotage de `now`) ne cite qu'un banc __tests__ comme wo, sans surface d'ecran nommee : kein Bildschirm, elle ne compte pas. La ligne 6 (fix ETRANGER du parse-error double-declaration) est confirmee indirectement : tout le module Verwaltung a fonctionne sans accroc pendant l'ensemble du lot (S22+S23+S24, 39/40 assertions vertes, la seule non-verte etant un bruit de console 403 sur /auth/v1/logout, etranger a ce module et a ce fix).",
+  "akte": [
+    {
+      "akt": "Ouverture de l'edition du type P-KETTE-S22-WARN60 (Verwaltung > Dokumente & Scheine > registre DOKUMENTTYPEN), lecture du champ et de la colonne du registre AVANT tout geste de ce lot.",
+      "bildschirm": "Verwaltung > PERSONAL & KOSTEN > Dokumente & Scheine — registre DOKUMENTTYPEN",
+      "knopf": "✎ (edition du type)",
+      "gelesen": "Champ data-testid=dokumenttyp-warnstufen present, valeur « 60, 30, 7 », avec l'apercu « Vorschau : J-60 · J-30 · J-7 » sous le champ ; colonne du registre (data-testid=dokumenttyp-stufen-<id>) porte exactement les 3 chips [\"J-60\",\"J-30\",\"J-7\"] — les deux surfaces (formulaire, registre) s'accordent.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Dans le meme formulaire d'edition, saisie de « 45,90,14,45 » (doublon 45, ordre desordonne) dans le champ warnstufen ; lecture de l'apercu « Vorschau » calcule EN DIRECT par warnungTageParsen, avant tout enregistrement.",
+      "bildschirm": "Verwaltung > Dokumente & Scheine — formulaire d'edition du Dokumenttyp (kf-item.blau)",
+      "knopf": "champ data-testid=dokumenttyp-warnstufen (saisie seule, pas de clic)",
+      "gelesen": "Apercu live lu : « Vorschau : J-90 · J-45 · J-14 » — trie du plus large au plus serre, dedoublonne (un seul J-45 malgre deux frappes) — conforme a la grammaire promise (warnungTageParsen : tri desc, dedup, entiers 1..3650).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Deux enregistrements successifs sur le meme type : (a) renommage SEUL (nom -> « P-KETTE-S22-WARN60 (konf2) », champ warnstufen non touche) puis Speichern ; (b) nom RESTAURE + warnstufen change vers la saisie sale « 45,90,14,45 », puis Speichern. Lecture du registre apres chacun.",
+      "bildschirm": "Verwaltung > Dokumente & Scheine — registre DOKUMENTTYPEN",
+      "knopf": "Speichern",
+      "gelesen": "Apres (a) : chips INCHANGES [\"J-60\",\"J-30\",\"J-7\"] malgre le renommage — la porte ne rabote pas les marches sur un simple renommage. Apres (b) : chips exacts [\"J-90\",\"J-45\",\"J-14\"] — la porte a normalise la saisie sale et l'a ecrite. Le sous-cas « bascule Pflicht ne rabote pas non plus » n'a PAS ete rejoue a l'ecran meme sur ce type P-KETTE : Pflicht est un attribut UNIVERSEL du type (n°75 — un document Pflicht manquant bloque TOUTES les fonctions de QUICONQUE n'en a pas d'exemplaire) ; le basculer, meme sur un type frais sans exemplaire, marquerait a tort les 66 Mitarbeiter reels « nicht planbar » le temps du test — risque juge disproportionne pour une mesure de confirmation. Ce sous-cas reste couvert par le seul test cite dans le fix (beweis②, 4 it() verts, dont la bascule Pflicht conservant [60,30,7]).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture de PROTOKOLL > Verlauf (recherche sur le nom du type) immediatement apres chacun des deux enregistrements ci-dessus.",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
+      "knopf": "n/a (recherche input.vlf-such)",
+      "gelesen": "Apres le renommage seul, la ligne la plus recente dit mot pour mot : « Dokumentart geändert ... P-KETTE-S22-WARN60 → P-KETTE-S22-WARN60 (konf2) » — AUCUNE mention de Warnstufen. Apres le changement de paliers, la ligne la plus recente dit : « Warnstufen der Dokumentart geändert ... 60, 30, 7 Tage → 90, 45, 14 Tage » — vorher ET nachher nommes en toutes lettres, action distincte du libelle de renommage.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "n/a — cette ligne ne cite que docs/.../__tests__/agenten-szenario-22-die-ablauf-treppe.test.js ④ comme wo (dokumentAblaufMelden -> notificationsRepository.list appeles directement, hors UI, avec un `now` pilote pour rejouer J-60/J-30/J-7 aux dates reelles du scenario, 01.08/31.08/23.09.2026).",
+      "bildschirm": "n/a",
+      "knopf": "n/a",
+      "gelesen": "Aucune surface d'ecran nommee par cette ligne repariert : reproduire ce banc a l'ecran exigerait de piloter la date systeme (machine a annees), hors de portee d'une confirmation par navigateur reel a la date du jour (05.09.2026). L'escalier des paliers lui-meme (le mecanisme J-60/J-30/J-7) est confirme par la ligne 1 ci-dessus ; ce qui reste propre a cette ligne — les TROIS dates exactes du scenario et l'absence de doublon/de sonnerie intermediaire — n'a pas de surface d'ecran.",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "Usage continu et intensif du module Verwaltung entier pendant ce lot (ouverture x3 du registre Dokumenttypen, 2 enregistrements, PROTOKOLL>Verlauf x2, plus la Gruppenschulung et le Lohn-Monat de S23/S24) sous le build servi (dist/, verifie contenir les marqueurs de ce fix : dokumenttyp-warnstufen, dokumenttyp_warnstufen_geaendert).",
+      "bildschirm": "Verwaltung (Dokumente & Scheine, edition, Verlauf)",
+      "knopf": "n/a",
+      "gelesen": "Toutes les operations ont fonctionne sans PARSE_ERROR ni ecran casse/blanc tout au long du lot (39/40 assertions vertes sur l'ensemble S22+S23+S24 de ce passage, la seule non-verte etant un bruit de console 403 sur /auth/v1/logout?scope=global, etranger a ce module et provoque par les changements de session du lot) — preuve indirecte mais reelle que la double declaration notificationsRepository (qui bloquait TOUT src/modules/verwaltung au PARSE_ERROR) n'est plus la.",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/s22-s24-konf2-voie3.schirm.mjs",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE3.json (sonde s22-s24-konf2-voie3, rejoue 2 fois ce passage — 1re fois 35/36, 2e fois 39/40 apres correction de l'instrument S23②)",
+  "joue_par": "voie3 (Sonnet, mesureur, confirmation), 2026-09-05"
+}

@@ -1,0 +1,147 @@
+{
+ "tor": "dateienRepository.fotoVerschieben",
+ "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:606)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "vonKey": 7,
+  "nachKey": 7,
+  "fotoId": 7,
+  "wer": 7,
+  "drole": 7,
+  "grund": 7,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: Baustellen-Postfach › Foto in ein anderes Postfach verschieben",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Baustellen-Postfach › Foto in ein anderes Postfach verschieben",
+  "gf: Baustellen-Postfach › Foto in ein anderes Postfach verschieben",
+  "lnb: Baustellen-Postfach › Foto in ein anderes Postfach verschieben"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|dateienRepository.fotoVerschieben#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "vonKey": "23.11-29.11.26|0",
+   "nachKey": "23.11-29.11.26|1",
+   "fotoId": "foto-{fileId du fichier téléversé}",
+   "wer": "Marek Wolf",
+   "drole": "einsatzleiter",
+   "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : une photo de chantier qui change de Kasten (Postfach) : retirée de la liste source, ajoutée à la liste cible avec herkunftKasten, verschobenVon, verschobenAm, verschobenGrund (dateienRepository.fotoVerschieben), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|einsatzleiter|ohne-g0|dateienRepository.fotoVerschieben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vonKey",
+    "nachKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|passage|dateienRepository.fotoVerschieben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vonKey",
+    "nachKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|dateienRepository.fotoVerschieben#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vonKey",
+    "nachKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|dateienRepository.fotoVerschieben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vonKey",
+    "nachKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|ohne-r2|dateienRepository.fotoVerschieben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vonKey",
+    "nachKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.fotoVerschieben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vonKey",
+    "nachKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|dateienRepository.fotoVerschieben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vonKey",
+    "nachKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

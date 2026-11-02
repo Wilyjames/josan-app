@@ -1,0 +1,57 @@
+{
+  "nr": "S01",
+  "rolle": "correcteur",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S01.json (verdikt ROUGE, joue a l'ecran)",
+  "repariert": [
+    {
+      "was": "Le champ « GEMELDET ALS » du Wochenplan montrait un homme que le plan ne portait pas : le texte tape restait affiche apres le Tab, apres 7 s, apres avoir quitte le champ — et disparaissait au rechargement. C'est LE rouge du scenario, et la cause de toutes ses cellules non lues (Bestaetigung 0/20, cloches, Unterkunft, Fahrgemeinschaft, Material, Rentabilitaet).",
+      "wo": "src/components/StabilesFeld.jsx — handlers.onBlur",
+      "beweis": "n°423 fait garder au champ le texte tape pendant la frappe ; il le gardait AUSSI quand setP avait refuse la valeur (mois clos, darfEingeplantWerden, garde de prefixe). Le seul retour a la verite etait un useEffect de dependance [extern] : quand le magasin ne bouge pas — exactement le cas d'un refus — l'effet ne se rejoue JAMAIS. Correctif : la MEME regle (lib/feldEcho.uebernehmen) est consultee une seconde fois au blur, hatFokus:false. Ecriture acceptee -> extern === letzteEmission -> rien ne bouge (24.07 et n°423 intacts, l'echo differe reste ignore). Ecriture refusee -> le champ revient a ce qui est reellement enregistre. Banc src/__tests__/agenten-szenario-s01-der-kasten-am-sonntagabend.test.js ① ②."
+    },
+    {
+      "was": "Un nom incomplet abandonne s'effaçait sans un mot. Avec le retour au magasin ci-dessus, le champ se vide au blur : la maison doit dire pourquoi.",
+      "wo": "src/legacy/App.jsx — nameEntgangen (a cote de setP) + onBlur du StabilesFeld list=\"k2-manames\"",
+      "beweis": "setP n'a qu'UN retour muet sur la colonne des noms : la garde de prefixe de n°423. Muet a raison pendant la frappe (un toast par lettre serait n°423 lui-meme), muet de trop une fois le focus parti. La garde ne s'arme QUE sur le prefixe — un nom complet refuse a deja reçu zellenRefusText au dernier caractere, aucun double message. Les deux textes (« kann nicht eingeplant werden », « Kein Mitarbeiter mit diesem Namen ») existent deja dans les cinq langues : aucune chaine neuve. Banc ③."
+    },
+    {
+      "was": "Le Kasten naissait sans trace : la ligne plan.kasten.angelegt que le tableau d'impact de S01 exige n'existait nulle part, alors que la SUPPRESSION du meme Kasten (delB) ecrit deja la sienne.",
+      "wo": "src/legacy/App.jsx — kastenAngelegt(), appelee par addB et addForDay ; libelle dans src/modules/verlauf/aktionen.js",
+      "beweis": "addB etait `const addB=()=>{const idx=week.blocks.length;mut(w=>w.blocks.push(emptyBlock()));openKasten(idx);}` — aucun logEreignis. n158 « kein Akt ohne Spur » ne peut pas s'arreter a la porte de l'objet dont descendent les Einsaetze, les Bestaetigungen, les nuits et la paie. La ligne porte domaene:\"plan\", aktion:\"kasten_angelegt\", ref:week.tag, vorher:null, nachher:`Kasten <n>`, details{woche,block,tag}. Une lecture seule ne fabrique NI Kasten NI ligne (garde nurLesen posee DERRIERE monatSperrt, pour ne pas desarmer le banc bau7 des six portes). Payload en allemand : le Verlauf est la memoire de la maison (doctrine S02). Banc ④."
+    }
+  ],
+  "faux_rouges": [
+    {
+      "was": "« Bestaetigung — 0 ligne au lieu de 20 » et les cellules Notifications / Unterkunft / Fahrgemeinschaft / Material / Rentabilitaet « non lues faute de matiere »",
+      "verdikt": "consequence, pas defaut propre",
+      "beweis": "Ces sept lecteurs lisent weekEinsaetze, qui n'existe QUE par le nom d'un homme sur un jour. Aucun nom enregistre => 0 Einsatz : les ecrans ont dit vrai. Aucune correction n'a ete faite dans ces modules ; ils se remesurent une fois le nom pose."
+    },
+    {
+      "was": "« aucun toast d'erreur » (rouge n°1 du rendu de la voie)",
+      "verdikt": "la sonde ne pouvait pas le voir",
+      "beweis": "s01-diag-name-persist.schirm.mjs cherchait /nicht gespeichert|Fehler|gespeichert/i. Le refus du plan ne dit jamais ces mots : il dit « ⛔ <Nom> kann nicht eingeplant werden — <motif> » (zellenRefusText) ou « Monat abgeschlossen: keine Änderung mehr möglich. ». Le filtre rendait donc TOUJOURS null. Sonde corrigee (le motif est lu, pas son absence) — l'app n'a pas ete touchee pour ce point."
+    },
+    {
+      "was": "« Verlauf — apres = 20 Einsaetze » (valeur attendue du tableau d'impact)",
+      "verdikt": "l'attendu du scenario date d'avance un fait qui n'a pas eu lieu",
+      "beweis": "Un Kasten naît VIDE : le nom du chantier et les quatre hommes arrivent apres, chacun avec sa propre ligne schicht_zugewiesen (20 lignes, une trace plus fine que la ligne unique attendue). La ligne de naissance porte ce qui est vrai a cet instant — la semaine et le rang du Kasten — et rien de plus."
+    }
+  ],
+  "offen": [
+    "SOL, pour la prochaine mesure de S01 : les quatre P-KETTE ont ete semes avec un NOM SEUL. Si le reglage `dokumentRegel` de la maison vaut « auch_fehlend », darfEingeplantWerden les refuse legitimement (motif « <Typ> (fehlt) ») et AUCUNE correction de code ne les fera entrer au plan. Le semis doit poser les Nachweise exiges par 100 SI / 325 BÜP / 150 SA, ou la voie doit lire le reglage et le dire. Depuis ce correctif le refus est VISIBLE (le champ se vide et le motif s'affiche) : la prochaine mesure saura lequel des deux cas elle a sous les yeux.",
+    "ROUGE ETRANGER, non repare : src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js ② est rouge sur `foto_verschoben` — l'action est emise par src/modules/dateien/repository.js:478 (travail concurrent d'un autre correcteur) sans son libelle dans AKTION_LABEL. Une ligne a ajouter par la voie qui a pose l'action ; je n'ai pas touche a son fichier."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/components/StabilesFeld.jsx",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/aktionen.js",
+    "C:/Users/wilfr/josan-app/src/__tests__/agenten-szenario-s01-der-kasten-am-sonntagabend.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s01-diag-name-persist.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run (17 fichiers : mon banc S01, bau7-monatsschloss, n423, feldEcho, n320, n400, verlauf/__tests__, u0-1-maid, plan-abgerechnet-homonyme, axe-r08, bauD) --no-file-parallelism -> 216 verts, 1 rouge ETRANGER (foto_verschoben). npx eslint sur les 4 fichiers src : exit 0.",
+  "i18n_manquant": [
+    { "de": "Kasten angelegt", "fr": "Case créée", "en": "Box created", "tr": "Kutu oluşturuldu", "pl": "Utworzono skrzynkę", "ro": "Casetă creată" }
+  ],
+  "css_manquant": [],
+  "notes": "Le rouge de S01 n'etait pas dans le Wochenplan : il etait dans le CHAMP. n°423 avait appris au champ a garder le texte tape pendant la frappe, et personne ne lui avait appris a le rendre quand la porte refuse. L'ecran affirmait une affectation qui n'existait dans aucun magasin, et les dix modules qui lisent le plan la contredisaient en silence — c'est exactement le 0 contre 20 mesure au Unbestaetigt-Board, et c'est ce qui a rendu S16 « 0/0 equipe » sur le meme Kasten. Le correctif ne change pas une regle, il l'applique a un second instant (le blur) : quand le focus part, la verite est celle du magasin. Le cas normal ne bouge pas d'un pixel."
+}

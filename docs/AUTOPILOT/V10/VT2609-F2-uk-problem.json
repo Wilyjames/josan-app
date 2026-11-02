@@ -1,0 +1,54 @@
+{
+  "joue_le": "2026-09-11T16:58:00.629Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-unterkunft",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-unterkunft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-unterkunft",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|unterkunft|0#problem-gelesen · Problem Mitarbeiter (lecture chez le gestionnaire) : FAIL — la cloche s'ouvre (0 ligne(s)) mais aucune ne porte « Unterkunft-Problem », alors que M13 a signalé son problème et que l'app lui a répondu « informiert: Unterkunft, Verwaltung, Einsatzleitung »"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 14
+        },
+        "geste:2026-09-30|unterkunft|0#problem-gelesen": {
+          "statut": "FAIL",
+          "lu": {
+            "cloche": {
+              "presente": true,
+              "badge": "28",
+              "entete": "Unterkunft 28 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑"
+            },
+            "panneau": true,
+            "lignes_du_panneau": [],
+            "ligne_trouvee": null
+          },
+          "grund": "la cloche s'ouvre (0 ligne(s)) mais aucune ne porte « Unterkunft-Problem », alors que M13 a signalé son problème et que l'app lui a répondu « informiert: Unterkunft, Verwaltung, Einsatzleitung »"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

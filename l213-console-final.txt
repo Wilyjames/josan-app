@@ -1,0 +1,5 @@
+Total messages: 1 (Errors: 0, Warnings: 0)
+Returning 2 messages for level "error"
+
+[ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex:0
+[ERROR] [realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1006 @ https://josan-cockpit.de/assets/kanalstatus-DnI9P-sA.js:0

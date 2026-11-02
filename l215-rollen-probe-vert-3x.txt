@@ -1,0 +1,24 @@
+=== PASSAGE 1 ===
+  vert  master         SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents · menu rendu en 8.1 s
+  vert  chefin         SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents · menu rendu en 2.2 s
+  vert  lohn           SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents · menu rendu en 4.0 s
+  vert  einsatzleiter  SOLL lohnauto · LU libelles de paie presents · menu rendu en 3.1 s
+  vert  verwaltung     SOLL aucune vue de paie · LU aucun libelle de paie · menu rendu en 2.2 s
+VERT · les 5 roles se connectent et voient ce que DISPO_ALLOW leur promet.
+EXIT=0
+=== PASSAGE 2 ===
+  vert  master         SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents · menu rendu en 2.3 s
+  vert  chefin         SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents · menu rendu en 3.2 s
+  vert  lohn           SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents · menu rendu en 3.3 s
+  vert  einsatzleiter  SOLL lohnauto · LU libelles de paie presents · menu rendu en 3.7 s
+  vert  verwaltung     SOLL aucune vue de paie · LU aucun libelle de paie · menu rendu en 3.0 s
+VERT · les 5 roles se connectent et voient ce que DISPO_ALLOW leur promet.
+EXIT=0
+=== PASSAGE 3 ===
+  vert  master         SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents · menu rendu en 3.0 s
+  vert  chefin         SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents · menu rendu en 3.4 s
+  vert  lohn           SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents · menu rendu en 2.2 s
+  vert  einsatzleiter  SOLL lohnauto · LU libelles de paie presents · menu rendu en 3.0 s
+  vert  verwaltung     SOLL aucune vue de paie · LU aucun libelle de paie · menu rendu en 4.0 s
+VERT · les 5 roles se connectent et voient ce que DISPO_ALLOW leur promet.
+EXIT=0

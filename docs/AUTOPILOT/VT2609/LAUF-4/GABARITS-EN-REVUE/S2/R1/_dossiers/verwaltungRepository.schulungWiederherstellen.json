@@ -1,0 +1,141 @@
+{
+ "tor": "verwaltungRepository.schulungWiederherstellen",
+ "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3197)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "grund": 7,
+  "akteur": 7,
+  "drole": 7,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "verwaltung: schulungen",
+  "master: verlauf",
+  "verwaltung: glocke",
+  "qm: schulungen",
+  "gf: schulungen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-27|verwaltung|passage|verwaltungRepository.schulungWiederherstellen#kontrolle",
+  "akteur": {
+   "profil": "verwaltung",
+   "konto": "p-rolle-verwaltung"
+  },
+  "eingabe": {
+   "id": "vt2609-up-m02-2026-12-01",
+   "grund": "LAUF 4, essai : Schulung wird doch gebraucht",
+   "akteur": "Petra Sommer",
+   "drole": "verwaltung",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:verwaltung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Petra Sommer : une Schulung retirée : elle revient du Papierkorb dans schulungen avec son coût et sa période (verwaltungRepository.schulungWiederherstellen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|verwaltung|ohne-g0|verwaltungRepository.schulungWiederherstellen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-27|verwaltung|passage|verwaltungRepository.schulungWiederherstellen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.schulungWiederherstellen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|gf|veraltet|verwaltungRepository.schulungWiederherstellen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.schulungWiederherstellen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.schulungWiederherstellen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungWiederherstellen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

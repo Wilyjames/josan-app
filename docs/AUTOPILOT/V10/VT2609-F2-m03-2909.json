@@ -1,0 +1,47 @@
+{
+  "joue_le": "2026-09-11T16:32:21.964Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m03",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#up-schicht · UP + Schicht (M03) : BLOCKED — la Schicht du jour est bien affichée, mais aucune porte ni aucun affichage Mitarbeiter ne nomme la Sicherheitsunterweisung (mentionneUP=false) — la Schulung reste un objet Verwaltung (REZEPTE.md §7.9), sa coexistence avec la Schicht n'est donc pas un fait observable depuis cet écran"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-29|mitarbeiter|18#up-schicht": {
+          "statut": "BLOCKED",
+          "lu": {
+            "carte": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B01 Frankfurt",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ confirmé",
+              "psa_acc_present": true,
+              "psa_ouvert": false,
+              "psa_checked": null,
+              "boutons_problem": [
+                "⚠ Signaler un problème sur ce chantier",
+                "✋ Empêché — prévenir la direction des opérations"
+              ]
+            },
+            "mentionne_up_a_l_ecran": false
+          },
+          "grund": "la Schicht du jour est bien affichée, mais aucune porte ni aucun affichage Mitarbeiter ne nomme la Sicherheitsunterweisung (mentionneUP=false) — la Schulung reste un objet Verwaltung (REZEPTE.md §7.9), sa coexistence avec la Schicht n'est donc pas un fait observable depuis cet écran"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

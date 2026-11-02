@@ -1,0 +1,133 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o2
+
+ ❯ src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js (9 tests | 6 failed) 74ms
+     × la nuit de 25 h : 22:00-06:00 vaut 540 min brutes, donc 495 nettes 23ms
+     × la nuit de 23 h : la même saisie vaut 420 min brutes, donc 390 nettes 3ms
+     × la nuit de 25 h : la mesure du samedi vaut 495 min, pas 450 14ms
+     × la nuit de 23 h : la mesure du samedi vaut 390 min, pas 450 4ms
+     × octobre : un repos réellement de 11:30 h ne prend AUCUN constat 7ms
+     × mars : un repos réellement de 10 h PREND un constat, bien que l'horloge en affiche 11 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js > X18 ① la paie compte ce qui s'est écoulé > la nuit de 25 h : 22:00-06:00 vaut 540 min brutes, donc 495 nettes
+AssertionError: neuf heures de présence, pause de la maison déduite: expected 450 to be 495 // Object.is equality
+
+- Expected
++ Received
+
+- 495
++ 450
+
+ ❯ src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js:80:62
+     78|   it("la nuit de 25 h : 22:00-06:00 vaut 540 min brutes, donc 495 nett…
+     79|     expect(netMinutes("22:00", "06:00", new Date(2026, 9, 24)),
+     80|       "neuf heures de présence, pause de la maison déduite").toBe(495);
+       |                                                              ^
+     81|   });
+     82|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js > X18 ① la paie compte ce qui s'est écoulé > la nuit de 23 h : la même saisie vaut 420 min brutes, donc 390 nettes
+AssertionError: sept heures de présence, pause de la maison déduite: expected 450 to be 390 // Object.is equality
+
+- Expected
++ Received
+
+- 390
++ 450
+
+ ❯ src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js:85:62
+     83|   it("la nuit de 23 h : la même saisie vaut 420 min brutes, donc 390 n…
+     84|     expect(netMinutes("22:00", "06:00", new Date(2026, 2, 28)),
+     85|       "sept heures de présence, pause de la maison déduite").toBe(390);
+       |                                                              ^
+     86|   });
+     87|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js > X18 ② le plafond du jour compte ce qui s'est écoulé > la nuit de 25 h : la mesure du samedi vaut 495 min, pas 450
+AssertionError: expected 450 to be 495 // Object.is equality
+
+- Expected
++ Received
+
+- 495
++ 450
+
+ ❯ src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js:102:45
+    100|   it("la nuit de 25 h : la mesure du samedi vaut 495 min, pas 450", ()…
+    101|     const w = mkWoche(OKT, "19.10-25.10.26", { [SA]: "22:00-06:00" });
+    102|     expect(arbzgMessung(w, NAME).jeTag[SA]).toBe(495);
+       |                                             ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js > X18 ② le plafond du jour compte ce qui s'est écoulé > la nuit de 23 h : la mesure du samedi vaut 390 min, pas 450
+AssertionError: expected 450 to be 390 // Object.is equality
+
+- Expected
++ Received
+
+- 390
++ 450
+
+ ❯ src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js:107:45
+    105|   it("la nuit de 23 h : la mesure du samedi vaut 390 min, pas 450", ()…
+    106|     const w = mkWoche(MRZ, "23.03-29.03.26", { [SA]: "22:00-06:00" });
+    107|     expect(arbzgMessung(w, NAME).jeTag[SA]).toBe(390);
+       |                                             ^
+    108|   });
+    109| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js > X18 ③ le repos compte ce qui s'est écoulé — et les trois lois disent pareil > octobre : un repos réellement de 11:30 h ne prend AUCUN constat
+AssertionError: la mesure suit les instants, pas l'horloge: expected 630 to be 690 // Object.is equality
+
+- Expected
++ Received
+
+- 690
++ 630
+
+ ❯ src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js:120:74
+    118|     // les deux jumelles, qui doivent dire la même chose
+    119|     const luecke = arbzgMessung(w, NAME).ruheLuecken.find((l) => l.tag…
+    120|     expect(luecke.minuten, "la mesure suit les instants, pas l'horloge…
+       |                                                                          ^
+    121|     expect(luecke.minuten).toBeGreaterThanOrEqual(ARBZG_MINUTEN.ruhe);
+    122|     expect(arbzgMap(w)[`${KEY}|${SO}`], "aucun faux constat sur la cel…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js > X18 ③ le repos compte ce qui s'est écoulé — et les trois lois disent pareil > mars : un repos réellement de 10 h PREND un constat, bien que l'horloge en affiche 11
+AssertionError: dix heures, pas onze: expected 660 to be 600 // Object.is equality
+
+- Expected
++ Received
+
+- 600
++ 660
+
+ ❯ src/lib/__tests__/sim5-x18-zeitumstellung-verstrichene-stunden.test.js:133:52
+    131|     // les deux jumelles, aujourd'hui muettes pendant une violation ré…
+    132|     const luecke = arbzgMessung(w, NAME).ruheLuecken.find((l) => l.tag…
+    133|     expect(luecke.minuten, "dix heures, pas onze").toBe(600);
+       |                                                    ^
+    134|     expect(luecke.minuten).toBeLessThan(ARBZG_MINUTEN.ruhe);
+    135|     expect(arbzgMap(w)[`${KEY}|${SO}`], "la cellule doit le dire aussi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 3 passed (9)
+   Start at  21:02:06
+   Duration  11.11s (transform 8.74s, setup 7.41s, import 2.98s, tests 74ms, environment 0ms)
+

@@ -1,0 +1,93 @@
+{
+  "backup.adminProtokolleLoeschen": {
+    "tag": "2026-11-27",
+    "tagBeleg": "DREHBUCH-14-TAGE.md:189 : « Couverture · Diagnose (2/2) : 7 fonction(s) de l'app jouées PAR LEUR ANCRE — … ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren [master-protokolle-leeren] » ; le jour est le 27.11 (vendredi), en-tête DREHBUCH-14-TAGE.md:183, dans la fenêtre (datensatz.json periode.von 2026-11-26)",
+    "akteur": "master",
+    "ansicht": "diagnose",
+    "objekt": "l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés.",
+    "schirm": "Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren",
+    "anker": "master-protokolle-leeren",
+    "funktion": ["BE|master|master-protokolle-leeren"],
+    "eingabe": {
+      "wer": "Wilfrid Nya",
+      "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
+    },
+    "recht": {
+      "art": "ansicht",
+      "ansicht": "diagnose",
+      "quelle": "src/lib/roles.js:222",
+      "erklaerung": "aucune garde de droit dans la porte (src/lib/backup.js n'appelle ni torWache, ni darfSchreiben, ni rolleFehler) : le droit vient de la VUE, « diagnose » étant exclusive au master (roles.js:203 et l.222). Même faiblesse que sa carte voisine dashboardsZuruecksetzen."
+    },
+    "grund": {
+      "motif": "Grund ist Pflicht",
+      "quelle": "src/lib/backup.js:1250",
+      "erklaerung": "depuis la décision Q3 du 03.09, le motif est obligatoire, blancs compris, et le refus est jeté AVANT la photo. Ce qui a été remplacé : `grund: String(grund || \"\").trim() || null` — le motif était facultatif et l'écran ne le demandait même pas ; l'audit portait `grund: null` sur le geste qui efface justement la mémoire de l'app. L'écran le réclame aussi (DiagnoseView.jsx:850, champ « Grund (Pflicht) » plus le mot LÖSCHEN)."
+    },
+    "monat": {
+      "essai": "M1 : le 04.12, après la clôture de novembre du 03.12, l'effacement des journaux est joué. Il vide le journal du mois ARRÊTÉ — les lignes de Verlauf qui prouvent ce qui a été écrit, corrigé et payé en novembre — sans jamais demander abschlussRepository.istGeschlossen. Le mot « abschluss » n'apparaît dans src/lib/backup.js que dans des noms de clés (l.92, l.199, l.268) et un commentaire (l.514), jamais en appel.",
+      "ergebnis": "ok",
+      "erwartet": "refus, ou au moins une réserve nommée sur les mois clos",
+      "quelle": "src/lib/backup.js:1275",
+      "eingabe": {
+        "wer": "Wilfrid Nya",
+        "grund": "Nach dem Monatsabschluss November: Protokolle leeren"
+      },
+      "erklaerung": "la porte n'est PAS au Gate Sweep (voir zweifel) : le code M1 est lu ici dans le code. M2 serait faux : un journal porte les dates et les montants de ce qui a été fait."
+    },
+    "doppel": {
+      "essai": "D1 : deux clics à la suite sur le même bouton",
+      "ergebnis": "ok",
+      "zaehlt": "le second clic rejoue l'effacement (sur un journal déjà vide) et AJOUTE une seconde entrée d'audit (id « admin-protokolle-<Date.now()> », l.1298) plus une seconde ligne de Verlauf. Rien n'est refusé entre la relecture de l'état et l'écriture. Ce qui est protégé : la PHOTO — sicherungAblegen (l.1265, défini l.976) garde la plus lourde, donc le second clic n'écrase pas la sauvegarde pleine par une photo du vide (« backupBehalten: true » dans l'entrée).",
+      "quelle": "src/lib/backup.js:976"
+    },
+    "idempotenz": {
+      "verhalten": "les clés du journal sont écrites EN ENTIER à `[]` (I0 : une répétition remplace, elle n'accumule pas) ; l'entrée d'audit, elle, porte un id de temps (I1, l.1298), donc rejouer ajoute une entrée — deux effacements sont deux actes.",
+      "quelle": "src/lib/backup.js:1298"
+    },
+    "cas": {
+      "essai": "S : écriture clé par clé via sSet (magasin versionné) ; une collision est détectée et la mutation entière rejouée sur l'état relu",
+      "ergebnis": "ok",
+      "motif": "Kollision: {key}",
+      "quelle": "src/supabase.js:289",
+      "reprise": "src/lib/storage.js:1505",
+      "endzustand": "l'effacement reprend sur l'état frais ; l'entrée d'audit est posée après le vidage (l.1301), donc elle survit"
+    },
+    "audit": {
+      "aktion": "protokolle_geloescht",
+      "domaene": "system",
+      "quelle": "src/lib/backup.js:1312",
+      "zweiteSpur": {
+        "wo": "state:admin_reset_audit",
+        "quelle": "src/lib/backup.js:1301",
+        "erklaerung": "DEUX traces, et l'ordre est le fait : l'historique des resets est lu AVANT le vidage (l.1274), l'entrée est ajoutée APRÈS (l.1301), et la ligne de Verlauf (R26 ⒬) devient la PREMIÈRE entrée du journal neuf — « un journal qu'on efface ne prouve plus rien ». Elle nomme la personne et non le rôle : akteurPerson(wer) ou l'acteur de session, « System » quand aucun nom n'est connu (l.1264, n°159)."
+      }
+    },
+    "besonderes": {
+      "abbruch": {
+        "motif": "effacement refusé : les tranches du journal archivé dépassent le plafond de lecture du serveur ({n} lues) ; en effacer une partie laisserait un journal à moitié vide sans le dire",
+        "quelle": "src/lib/backup.js:1287",
+        "erklaerung": "clause 480 : la porte REFUSE plutôt que d'effacer à moitié. Le refus tombe après la photo et après la lecture de l'audit, mais avant toute écriture des tranches — un journal partiellement vidé mentirait plus qu'un journal plein."
+      }
+    },
+    "ohne": {
+      "GOOD ACTOR": {
+        "essai": "A1 bis : la signature ne porte que `wer` (un nom), aucun rôle ; le master joue et la porte aurait accepté le même appel de n'importe qui.",
+        "ergebnis": "ok"
+      },
+      "WRONG ACTOR": {
+        "essai": "W1 : aucune vérification de droit avant l'écriture. À l'écran, le mauvais acteur ne peut pas être essayé (la vue « diagnose » est fermée à tous sauf au master) ; la porte, elle, ne refuserait pas.",
+        "ergebnis": "ok"
+      },
+      "LIVE RIGHT REMOVED": {
+        "essai": "V1 : il n'y a aucune vérification de droit, donc rien qui doive rester vivant.",
+        "ergebnis": "ok"
+      },
+      "RÜCKWEG": {
+        "essai": "R1 bis : aucune porte symétrique ne rend les journaux. Le seul retour est la photo posée juste avant (AUTO_RESET_BACKUP_KEY, l.1265), qui se rejoue par backup.letztesResetBackupWiederherstellen (l.1225) — mais c'est la restauration de TOUTE l'app, pas le retour de ce geste-ci.",
+        "ergebnis": "ok"
+      }
+    },
+    "zweifel": "QUATRE doutes. ① LA PORTE N'EST PAS AU GATE SWEEP : src/diagnose/gate-sweep.json ne porte aucune porte de src/lib/backup.js, le balayage ne relevant que les repositories (gate-sweep.mjs:1480) ; les codes écrits ici sont les miens, lus dans le code, à confronter avec K12. ② NOTIFICATION, et c'est l'écart le plus net : cette porte ne sonne CHEZ PERSONNE (zéro appel à notificationsRepository entre les lignes 1240 et 1320), alors que sa carte voisine dashboardsZuruecksetzen sonne la chefin (l.1126) et que le simple TÉLÉCHARGEMENT d'une photo la sonne aussi. Les deux boutons de la même carte effacent la même mémoire ; un seul le dit à celle qui répond de l'entreprise. Code N1 (« le tore décide et ne prévient personne »), à instruire comme défaut. ③ LE MOIS CLOS, voir `monat`. ④ LE DROIT : la seule garde est la vue.",
+    "wache": null
+  }
+}

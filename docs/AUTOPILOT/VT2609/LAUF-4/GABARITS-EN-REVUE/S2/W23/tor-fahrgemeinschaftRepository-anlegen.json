@@ -1,0 +1,19 @@
+{
+  "familie": "tor-fahrgemeinschaftRepository-anlegen",
+  "schirm": "fahrgemeinschaft",
+  "braucht": ["datum", "baustelle", "fahrerId", "fahrzeugId", "plaetze", "abfahrtZeit", "abfahrtOrt", "zielOrt"],
+  "toren": ["fahrgemeinschaftRepository.anlegen"],
+  "schritte": [
+    { "warte": ".uk-karte:has-text(\"Neue Fahrt\")" },
+    { "fuelle": "label:text-is(\"Tag\") input[type=date]", "wert": "$eingabe.datum" },
+    { "fuelle": ".uk-karte:has-text(\"Neue Fahrt\") input[list=\"fg-baustellen\"]", "wert": "$eingabe.baustelle" },
+    { "waehle": ".uk-karte:has-text(\"Neue Fahrt\") label:text-is(\"Fahrer\") .jw-knopf", "wert": "$eingabe.fahrerId" },
+    { "waehle": ".uk-karte:has-text(\"Neue Fahrt\") label:text-is(\"Fahrzeug\") .jw-knopf", "wert": "$eingabe.fahrzeugId" },
+    { "fuelle": ".uk-karte:has-text(\"Neue Fahrt\") label:text-is(\"Plätze\") input", "wert": "$eingabe.plaetze" },
+    { "fuelle": ".uk-karte:has-text(\"Neue Fahrt\") label:text-is(\"Abfahrt\") input", "wert": "$eingabe.abfahrtZeit" },
+    { "fuelle": ".uk-karte:has-text(\"Neue Fahrt\") label:text-is(\"Abfahrtsort\") input", "wert": "$eingabe.abfahrtOrt" },
+    { "fuelle": ".uk-karte:has-text(\"Neue Fahrt\") label:has-text(\"Ziel-Adresse\") input", "wert": "$eingabe.zielOrt" },
+    { "klick": ".uk-karte:has-text(\"Neue Fahrt\") button:has-text(\"Anlegen\")" }
+  ],
+  "anmerkung": "REPRISE après le renvoi de CET (relecture du 13.10) : `datum` est l'état de l'écran (FahrgemeinschaftBereich.jsx:48, useState(heute())), réglé par le DatumFeld de la barre du haut (:283-284, label \"Tag\", sans ancre) — le gabarit ne le réglait pas, donc la Fahrt se créait sur heute() (le jour du test réel) au lieu de eingabe.datum, faussant par exemple la variante monat-zu (geste du 03.12, eingabe.datum='2026-11-29' : sans ce pas, la Fahrt serait créée en décembre, mois ouvert, au lieu de novembre, mois clos que la porte doit refuser). Ajouté en premier pas : {\"fuelle\":\"label:text-is(\\\"Tag\\\") input[type=date]\",\"wert\":\"$eingabe.datum\"} (DatumFeld.jsx:85-95, l'input type=date interne, sans classe). braucht += 'datum'. Le reste inchangé : carte .uk-karte \"Neue Fahrt\" (:512-571), sélecteurs scopés par label exact (:text-is) pour distinguer \"Abfahrt\" de \"Abfahrtsort\". Vérifié (CET) : la variante gf|veraltet (refus) n'a pas de zielOrt dans ses eingabeKeys — sans conséquence car braucht/zitiertePfade ne sont jugés que pour les gestes OK (scripts/v10/lauf4/ecran/pruefen.mjs, refusErwartet), jamais pour un refus. DOUTE restant : form.fahrerId visé par wert (value={m.id}) plutôt que text=m.name."
+}

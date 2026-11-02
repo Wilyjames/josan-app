@@ -1,0 +1,39 @@
+=== LES ROUGES AVANT MES COMMITS (arbre separe sur e7ccca3b1) ===
+kontrollen.test.js :: ① les fichiers de jour sont exactement ce que le générateur rend
+kontrollen.test.js :: ③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé
+kontrollen.test.js :: ⑦ chaque motif cité se lit à sa ligne de source
+leser-anker-poser.test.js :: ⑬ l'artefact sur disque est au niveau de son générateur
+liens.test.js :: ④ aucune porte d'écriture du Gate Sweep n'est oubliée
+liens.test.js :: ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui
+liens.test.js :: ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent
+liens.test.js :: ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch
+liens.test.js :: ⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur
+ Test Files  3 failed | 2 passed (5)
+      Tests  9 failed | 73 passed (82)
+
+=== LES ROUGES SUR MON ARBRE, AVANT CE CORRECTIF ===
+kontrollen.test.js :: ① les fichiers de jour sont exactement ce que le générateur rend
+kontrollen.test.js :: ③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé
+kontrollen.test.js :: ⑦ chaque motif cité se lit à sa ligne de source
+leser-anker-poser.test.js :: ⑬ l'artefact sur disque est au niveau de son générateur
+leser-anker-uebertragen.test.js :: ⑤ la table écrite passe son propre juge, et dit ce qu'elle ne couvre pas
+leser-anker-uebertragen.test.js :: ⑨ une ligne qui ne construit plus rien RÉGRESSE, un déplacement DÉRIVE
+leser-anker-uebertragen.test.js :: ⑫ chacun porte sa preuve : l'écran ne résout pas, ou il dit lui-même qu'il n'y en a pas
+leser-anker.test.js :: ⑱ la vraie table de kontrolle : aucune faute, et les « sans écran » sont prouvés
+liens.test.js :: ④ aucune porte d'écriture du Gate Sweep n'est oubliée
+liens.test.js :: ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui
+liens.test.js :: ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent
+liens.test.js :: ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch
+liens.test.js :: ⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur
+ Test Files  5 failed | 138 passed (143)
+      Tests  13 failed | 1579 passed | 2 skipped (1594)
+
+=== LES QUATRE QUI ETAIENT A MOI : 13 - 9 ===
+leser-anker.test.js :: ⑱
+leser-anker-uebertragen.test.js :: ⑤ ⑨ ⑫
+cause unique : ma decision « ancre-a-poser » pour qmcockpit.nachfassen
+
+=== APRES LE RETRAIT ===
+juge de la table (pruefeTabelle) : 0 faute, 1 derive non bloquante
+ Test Files  2 passed (2)
+      Tests  41 passed (41)

@@ -1,0 +1,124 @@
+{
+ "schema": "sim5-korrektur-lohn-scenario15-kw45-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T00:48:43.210Z",
+ "question": "les Schichten des cinq sujets existent-elles en KW45 (02-06.11) — donc blanc de DATE — ou nulle part — donc blanc de S028, en amont et hors de mon compte ?",
+ "passes": [
+  {
+   "vue": "durchfuehrung",
+   "kw_demandee": "kw45-2026",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin": "/durchfuehrung/kw45-2026",
+   "sections": [
+    "DURCHFÜHRUNG DER SCHICHTEN",
+    "BEENDETE SCHICHTEN (0)",
+    "PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT"
+   ],
+   "kw_affichee": [
+    "KW 45",
+    "KW 45"
+   ],
+   "mois_affiche": [],
+   "mes_sujets": [],
+   "nb_cartes_ou_lignes": 0,
+   "phrases_de_vide": [
+    "Nichts offen — alle beendeten Schichten sind erfasst."
+   ]
+  },
+  {
+   "vue": "unbest",
+   "kw_demandee": "kw45-2026",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin": "/unbest/kw45-2026",
+   "sections": [
+    "Stand der ganzen Woche",
+    "WER HAT NICHT BESTÄTIGT (0)",
+    "ENTSCHIEDEN (0)",
+    "WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG (0)",
+    "PLANUNGS-FÄLLE (0)"
+   ],
+   "kw_affichee": [
+    "KW 45",
+    "KW 45"
+   ],
+   "mois_affiche": [],
+   "mes_sujets": [],
+   "nb_cartes_ou_lignes": 0,
+   "phrases_de_vide": [
+    "Keine Schichten in dieser Woche",
+    "Noch nichts entschieden.",
+    "Keine offenen Rückmeldungen.",
+    "Keine offenen Planungs-Fälle."
+   ]
+  },
+  {
+   "vue": "durchfuehrung",
+   "kw_demandee": "kw44-2026",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin": "/durchfuehrung/kw44-2026",
+   "sections": [
+    "DURCHFÜHRUNG DER SCHICHTEN",
+    "BEENDETE SCHICHTEN (0)",
+    "PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT"
+   ],
+   "kw_affichee": [
+    "KW 44",
+    "KW 44"
+   ],
+   "mois_affiche": [
+    "Oktober 2026"
+   ],
+   "mes_sujets": [],
+   "nb_cartes_ou_lignes": 0,
+   "phrases_de_vide": [
+    "Nichts offen — alle beendeten Schichten sind erfasst."
+   ]
+  },
+  {
+   "vue": "unbest",
+   "kw_demandee": "kw44-2026",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin": "/unbest/kw44-2026",
+   "sections": [
+    "Stand der ganzen Woche",
+    "WER HAT NICHT BESTÄTIGT (37)",
+    "ENTSCHIEDEN (0)",
+    "WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG (0)",
+    "PLANUNGS-FÄLLE (0)"
+   ],
+   "kw_affichee": [
+    "KW 44",
+    "KW 44"
+   ],
+   "mois_affiche": [],
+   "mes_sujets": [],
+   "nb_cartes_ou_lignes": 0,
+   "phrases_de_vide": [
+    "Noch nichts entschieden.",
+    "Keine offenen Rückmeldungen.",
+    "Keine offenen Planungs-Fälle."
+   ]
+  }
+ ],
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

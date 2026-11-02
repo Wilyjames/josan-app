@@ -1,0 +1,74 @@
+{
+  "tag": "2026-12-31",
+  "quelle": "regression",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
+  "gesten": [
+    {
+      "quelle": "regression",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "kontrollen": [],
+      "id": "2026-12-31|einsatzleiter|kw53-jahreswechsel|plan#regression",
+      "tag": "2026-12-31",
+      "uhr": "2026-12-31T08:00",
+      "herkunft": "S200:016,TU:TEST22,SZ:15D",
+      "tor": null,
+      "eingabe": {
+        "woche": "KW 53 (28.12.2026 au 03.01.2027), puis KW 1 de 2027"
+      },
+      "rezept": {
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "warte": "wochenplan.raster"
+          },
+          {
+            "lies": "wochenplan.navigation"
+          }
+        ]
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Numéro de la semaine du 28.12.2026",
+            "regel": "2026 a 53 semaines ISO : la semaine du 28.12 est la KW 53, celle du 04.01.2027 la KW 1",
+            "code": "src/lib/dates.js:6"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "plan",
+          "anker": "wochenplan.navigation",
+          "ankerArt": "data-anker",
+          "zustand": "KW 53 à cheval sur deux années, puis KW 1"
+        },
+        {
+          "profil": "mitarbeiter",
+          "konto": "p-vt2609-m01",
+          "schirm": "ma/plan",
+          "anker": "ma-plan-naechste",
+          "ankerArt": "data-anker",
+          "zustand": "la date du prochain jour porte la bonne année"
+        }
+      ],
+      "deckt": [
+        "funktion:BE|einsatzleiter|einsatzleiter-plan-semaine-naviguer"
+      ],
+      "text": "Le 31.12, l'Einsatzleitung passe de la KW 53 de 2026 à la KW 1 de 2027 : la semaine à cheval sur deux années garde son numéro et ses dates"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "art": "J0-PLAN",
+  "quoi": "LAUF 4, lot M5 : le plan du jour zéro (25.11.2026, la veille du jour 1) — les gestes qui remettent le staging en état par les portes de retour de l'app, et ce qui n'a pas de porte et reste assumé. Rien n'est joué ici : ce fichier est lu par qui jouera les gestes (écran).",
+  "tag": "2026-11-25",
+  "quelle": "deckung",
+  "sources": [
+    "docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-STAGING-2026-10-12.json (lot K15, lu le 12.10.2026 à 00:21 UTC)",
+    "docs/AUTOPILOT/VT2609/LAUF-4/DIAGNOSE-D0-LAUF4.json (lot K15, même lecture)",
+    "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/K15.md",
+    "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/M2-PHASE-E.md (branche origin/lauf4-m2-phase-e, non fusionnée ; mesure du 11.10.2026 au soir)",
+    "docs/AUTOPILOT/VT2609/LAUF-4/RELIQUAT-JOUR-1.json (même branche M2)"
+  ],
+  "avertissement_fenetre": "FENSTER (geste-schema.mjs) commence au 2026-11-26 ; le 2026-11-25 lui est antérieur par construction (c'est la veille). pruefeGeste refusera donc le champ tag de chaque geste ci-dessous avec « tag hors de la fenetre » : c'est la SEULE faute attendue, nommee et non corrigee, pas une erreur de ce lot. Voir RAPPORTS/M5-J0.md.",
+  "gestes": [
+    {
+      "id": "2026-11-25|einsatzleiter|ligne-hors-drehbuch-retrait|kasten0-M01",
+      "tag": "2026-11-25",
+      "uhr": "2026-11-25T23:50",
+      "akteur": { "profil": "einsatzleiter", "konto": "einsatzleiter·vt2609 (compte exact non releve par M5, voir registre des comptes du LAUF 4)" },
+      "quelle": "deckung",
+      "herkunft": "RELIQUAT-JOUR-1.json#objets.0.lignes_hors_drehbuch.0 ; M2-PHASE-E.md §4",
+      "tor": "src/legacy/App.jsx:9566 delP(bi,pi,d)",
+      "eingabe": { "kasten": 0, "baustelle": "B05", "jour": "2026-11-26", "ma": "M01", "funktion": "100 SI", "uhrzeit_en_trop": "06:00-18:00", "note": "pi (index de ligne dans la cellule) non releve par l'instantane ; a identifier a l'ecran par la ligne qui porte M01" },
+      "erwartet": { "ergebnis": "ok", "werte": [ { "was": "ligne M01 dans Kasten 0 (B05)", "wert": "absente" }, { "was": "M01 double journee (DOPPEL, >10H) le 26.11", "wert": "levee" } ] },
+      "kontrollen": [ "RÜCKWEG", "GOOD ACTOR" ],
+      "deckt": [ "funktion:J0|einsatzleiter|ligne-hors-drehbuch-retrait", "kontrolle:RÜCKWEG" ],
+      "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge ; ce geste ne corrige que le STAGING reel avant l'ecran" },
+      "ecran": { "spielbar": false, "motif": "porte src/legacy/App.jsx:9566 delP(bi,pi,d) : le bouton de la corbeille (App.jsx:10682, <button className=\"edp-del\" onClick={()=>delP(bi,pi,d)}>x</button>) n'a ni data-anker ni data-testid. Le seul repere du Kasten est le champ de nom voisin (NamensWahl anker=\"k2-gemeldet\", App.jsx:10561), partage par TOUTES les lignes de TOUS les Kaesten (pas unique par pi) : il situe l'ecran, jamais la ligne a retirer. Aucune ancre reelle ne couvre ce pas : excusee plutot qu'inventee." },
+      "rezept": { "anker": ["k2-gemeldet"], "quelle": "App.jsx:10561 (NamensWahl anker=\"k2-gemeldet\") : seule ancre reelle de ce Kasten (verifiee sur le socle 3b96d032b) ; elle verifie que l'ecran du Kasten est atteint, elle ne designe pas la ligne a retirer." },
+      "text": "Einsatzleiter retire par la corbeille de la cellule la ligne M01/B05 06:00-18:00, laissee par un tour precedent du jour 1 du LAUF 3 (Kasten 0, 26.11.2026)."
+    },
+    {
+      "id": "2026-11-25|einsatzleiter|ligne-hors-drehbuch-retrait|kasten1-M03",
+      "tag": "2026-11-25",
+      "uhr": "2026-11-25T23:51",
+      "akteur": { "profil": "einsatzleiter", "konto": "einsatzleiter·vt2609 (compte exact non releve par M5, voir registre des comptes du LAUF 4)" },
+      "quelle": "deckung",
+      "herkunft": "RELIQUAT-JOUR-1.json#objets.0.lignes_hors_drehbuch.1 ; M2-PHASE-E.md §4",
+      "tor": "src/legacy/App.jsx:9566 delP(bi,pi,d)",
+      "eingabe": { "kasten": 1, "baustelle": "B01", "jour": "2026-11-26", "ma": "M03", "funktion": "150 SA", "uhrzeit_en_trop": "06:00-12:00", "note": "pi non releve ; Kasten 1 porte aussi M05 en trop (geste suivant) et au moins une ligne du Drehbuch : identifier a l'ecran par le nom" },
+      "erwartet": { "ergebnis": "ok", "werte": [ { "was": "ligne M03 dans Kasten 1 (B01)", "wert": "absente" } ] },
+      "kontrollen": [ "RÜCKWEG", "GOOD ACTOR" ],
+      "deckt": [ "funktion:J0|einsatzleiter|ligne-hors-drehbuch-retrait", "kontrolle:RÜCKWEG" ],
+      "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge ; ce geste ne corrige que le STAGING reel avant l'ecran" },
+      "ecran": { "spielbar": false, "motif": "porte src/legacy/App.jsx:9566 delP(bi,pi,d) : le bouton de la corbeille (App.jsx:10682, <button className=\"edp-del\" onClick={()=>delP(bi,pi,d)}>x</button>) n'a ni data-anker ni data-testid. Le seul repere du Kasten est le champ de nom voisin (NamensWahl anker=\"k2-gemeldet\", App.jsx:10561), partage par TOUTES les lignes de TOUS les Kaesten (pas unique par pi) : il situe l'ecran, jamais la ligne a retirer. Aucune ancre reelle ne couvre ce pas : excusee plutot qu'inventee." },
+      "rezept": { "anker": ["k2-gemeldet"], "quelle": "App.jsx:10561 (NamensWahl anker=\"k2-gemeldet\") : seule ancre reelle de ce Kasten (verifiee sur le socle 3b96d032b) ; elle verifie que l'ecran du Kasten est atteint, elle ne designe pas la ligne a retirer." },
+      "text": "Einsatzleiter retire la ligne M03/B01 06:00-12:00 (Kasten 1), laissee par un tour precedent du jour 1 du LAUF 3 (26.11.2026)."
+    },
+    {
+      "id": "2026-11-25|einsatzleiter|ligne-hors-drehbuch-retrait|kasten1-M05",
+      "tag": "2026-11-25",
+      "uhr": "2026-11-25T23:52",
+      "akteur": { "profil": "einsatzleiter", "konto": "einsatzleiter·vt2609 (compte exact non releve par M5, voir registre des comptes du LAUF 4)" },
+      "quelle": "deckung",
+      "herkunft": "RELIQUAT-JOUR-1.json#objets.0.lignes_hors_drehbuch.2 ; M2-PHASE-E.md §4",
+      "tor": "src/legacy/App.jsx:9566 delP(bi,pi,d)",
+      "eingabe": { "kasten": 1, "baustelle": "B01", "jour": "2026-11-26", "ma": "M05", "funktion": "100 SI", "uhrzeit_en_trop": "06:00-12:00", "note": "pi non releve ; jouer ce geste APRES le retrait de M03 dans le meme Kasten pour ne pas confondre les deux lignes a l'ecran" },
+      "erwartet": { "ergebnis": "ok", "werte": [ { "was": "ligne M05 dans Kasten 1 (B01)", "wert": "absente" } ] },
+      "nach": [ "2026-11-25|einsatzleiter|ligne-hors-drehbuch-retrait|kasten1-M03" ],
+      "kontrollen": [ "RÜCKWEG", "GOOD ACTOR" ],
+      "deckt": [ "funktion:J0|einsatzleiter|ligne-hors-drehbuch-retrait", "kontrolle:RÜCKWEG" ],
+      "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge ; ce geste ne corrige que le STAGING reel avant l'ecran" },
+      "ecran": { "spielbar": false, "motif": "porte src/legacy/App.jsx:9566 delP(bi,pi,d) : le bouton de la corbeille (App.jsx:10682, <button className=\"edp-del\" onClick={()=>delP(bi,pi,d)}>x</button>) n'a ni data-anker ni data-testid. Le seul repere du Kasten est le champ de nom voisin (NamensWahl anker=\"k2-gemeldet\", App.jsx:10561), partage par TOUTES les lignes de TOUS les Kaesten (pas unique par pi) : il situe l'ecran, jamais la ligne a retirer. Aucune ancre reelle ne couvre ce pas : excusee plutot qu'inventee." },
+      "rezept": { "anker": ["k2-gemeldet"], "quelle": "App.jsx:10561 (NamensWahl anker=\"k2-gemeldet\") : seule ancre reelle de ce Kasten (verifiee sur le socle 3b96d032b) ; elle verifie que l'ecran du Kasten est atteint, elle ne designe pas la ligne a retirer." },
+      "text": "Einsatzleiter retire la ligne M05/B01 06:00-12:00 (Kasten 1), laissee par un tour precedent du jour 1 du LAUF 3 (26.11.2026)."
+    },
+    {
+      "id": "2026-11-25|einsatzleiter|ligne-hors-drehbuch-retrait|kasten5-M06",
+      "tag": "2026-11-25",
+      "uhr": "2026-11-25T23:53",
+      "akteur": { "profil": "einsatzleiter", "konto": "einsatzleiter·vt2609 (compte exact non releve par M5, voir registre des comptes du LAUF 4)" },
+      "quelle": "deckung",
+      "herkunft": "RELIQUAT-JOUR-1.json#objets.0.lignes_hors_drehbuch.3 ; M2-PHASE-E.md §4",
+      "tor": "src/legacy/App.jsx:9566 delP(bi,pi,d)",
+      "eingabe": { "kasten": 5, "baustelle": "B02", "jour": "2026-11-26", "ma": "M06", "funktion": null, "uhrzeit_en_trop": null, "note": "seule ligne de ce Kasten (personen=1 au D0) ; sans heure ni fonction, donc tres visible a l'ecran" },
+      "erwartet": { "ergebnis": "ok", "werte": [ { "was": "ligne M06 dans Kasten 5 (B02)", "wert": "absente" } ] },
+      "kontrollen": [ "RÜCKWEG", "GOOD ACTOR" ],
+      "deckt": [ "funktion:J0|einsatzleiter|ligne-hors-drehbuch-retrait", "kontrolle:RÜCKWEG" ],
+      "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge ; ce geste ne corrige que le STAGING reel avant l'ecran" },
+      "ecran": { "spielbar": false, "motif": "porte src/legacy/App.jsx:9566 delP(bi,pi,d) : le bouton de la corbeille (App.jsx:10682, <button className=\"edp-del\" onClick={()=>delP(bi,pi,d)}>x</button>) n'a ni data-anker ni data-testid. Le seul repere du Kasten est le champ de nom voisin (NamensWahl anker=\"k2-gemeldet\", App.jsx:10561), partage par TOUTES les lignes de TOUS les Kaesten (pas unique par pi) : il situe l'ecran, jamais la ligne a retirer. Aucune ancre reelle ne couvre ce pas : excusee plutot qu'inventee." },
+      "rezept": { "anker": ["k2-gemeldet"], "quelle": "App.jsx:10561 (NamensWahl anker=\"k2-gemeldet\") : seule ancre reelle de ce Kasten (verifiee sur le socle 3b96d032b) ; elle verifie que l'ecran du Kasten est atteint, elle ne designe pas la ligne a retirer." },
+      "text": "Einsatzleiter retire la seule ligne du Kasten 5/B02 (M06, sans heure ni fonction), laissee par un tour precedent du jour 1 du LAUF 3 (26.11.2026)."
+    },
+    {
+      "id": "2026-11-25|einsatzleiter|bestaetigung-zuruecknehmen|M01",
+      "tag": "2026-11-25",
+      "uhr": "2026-11-25T23:54",
+      "akteur": { "profil": "einsatzleiter", "konto": "einsatzleiter·vt2609 (compte exact non releve par M5, voir registre des comptes du LAUF 4)" },
+      "quelle": "deckung",
+      "herkunft": "RELIQUAT-JOUR-1.json#objets.1 ; DIAGNOSE-D0-LAUF4.json#bestaetigungen.schicht_kv ; src/modules/bestaetigung/repository.js:349",
+      "tor": "src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund)",
+      "eingabe": { "tag_semaine": "23.11-29.11.26", "name": "M01", "grund": "remise en etat du J0 avant LAUF 4 : confirmation posee par un tour precedent du jour 1 du LAUF 3" },
+      "erwartet": { "ergebnis": "ok", "werte": [ { "was": "conf2 de M01 pour la semaine 23.11-29.11.26", "wert": "efface, statut repart a offen" } ] },
+      "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
+      "deckt": [ "funktion:J0|einsatzleiter|bestaetigung-zuruecknehmen", "kontrolle:RÜCKWEG" ],
+      "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund) : dans src/legacy/App.jsx (WhatsAppExport, vue view===\"wa\"), ni la ligne de la personne (bouton className=\"wax-row\", App.jsx:12750) ni le bouton qui l'ouvre (App.jsx:12769, onClick={()=>rueckName(cur)}) ne portent de data-anker ou data-testid. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker ni anker= trouvee autour du board WhatsAppExport (App.jsx:12420-12800, grep exhaustif) : le gabarit reste absent plutot que faux." },
+      "text": "Einsatzleiter reprend la confirmation de Schicht de M01 pour la semaine du 23.11, posee par un tour precedent du jour 1 du LAUF 3."
+    },
+    {
+      "id": "2026-11-25|einsatzleiter|bestaetigung-zuruecknehmen|M02",
+      "tag": "2026-11-25",
+      "uhr": "2026-11-25T23:55",
+      "akteur": { "profil": "einsatzleiter", "konto": "einsatzleiter·vt2609 (compte exact non releve par M5, voir registre des comptes du LAUF 4)" },
+      "quelle": "deckung",
+      "herkunft": "RELIQUAT-JOUR-1.json#objets.1 et #objets.2 (M02 porte aussi la Wochenbestätigung) ; src/modules/bestaetigung/repository.js:349",
+      "tor": "src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund)",
+      "eingabe": { "tag_semaine": "23.11-29.11.26", "name": "M02", "grund": "remise en etat du J0 avant LAUF 4 : confirmation de Schicht ET Wochenbestätigung posees par un tour precedent" },
+      "erwartet": { "ergebnis": "ok", "werte": [ { "was": "conf2 et conf (Wochenbestätigung) de M02 pour 23.11-29.11.26", "wert": "effaces, statut repart a offen" } ] },
+      "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
+      "deckt": [ "funktion:J0|einsatzleiter|bestaetigung-zuruecknehmen", "kontrolle:RÜCKWEG" ],
+      "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund) : dans src/legacy/App.jsx (WhatsAppExport, vue view===\"wa\"), ni la ligne de la personne (bouton className=\"wax-row\", App.jsx:12750) ni le bouton qui l'ouvre (App.jsx:12769, onClick={()=>rueckName(cur)}) ne portent de data-anker ou data-testid. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker ni anker= trouvee autour du board WhatsAppExport (App.jsx:12420-12800, grep exhaustif) : le gabarit reste absent plutot que faux." },
+      "text": "Einsatzleiter reprend la confirmation de Schicht ET la Wochenbestätigung de M02 pour la semaine du 23.11, un seul appel effacant les deux (meme cle de semaine)."
+    },
+    {
+      "id": "2026-11-25|einsatzleiter|bestaetigung-zuruecknehmen|M03",
+      "tag": "2026-11-25",
+      "uhr": "2026-11-25T23:56",
+      "akteur": { "profil": "einsatzleiter", "konto": "einsatzleiter·vt2609 (compte exact non releve par M5, voir registre des comptes du LAUF 4)" },
+      "quelle": "deckung",
+      "herkunft": "RELIQUAT-JOUR-1.json#objets.1 ; src/modules/bestaetigung/repository.js:349",
+      "tor": "src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund)",
+      "eingabe": { "tag_semaine": "23.11-29.11.26", "name": "M03", "grund": "remise en etat du J0 avant LAUF 4" },
+      "erwartet": { "ergebnis": "ok", "werte": [ { "was": "conf2 de M03 pour la semaine 23.11-29.11.26", "wert": "efface, statut repart a offen" } ] },
+      "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
+      "deckt": [ "funktion:J0|einsatzleiter|bestaetigung-zuruecknehmen", "kontrolle:RÜCKWEG" ],
+      "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund) : dans src/legacy/App.jsx (WhatsAppExport, vue view===\"wa\"), ni la ligne de la personne (bouton className=\"wax-row\", App.jsx:12750) ni le bouton qui l'ouvre (App.jsx:12769, onClick={()=>rueckName(cur)}) ne portent de data-anker ou data-testid. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker ni anker= trouvee autour du board WhatsAppExport (App.jsx:12420-12800, grep exhaustif) : le gabarit reste absent plutot que faux." },
+      "text": "Einsatzleiter reprend la confirmation de Schicht de M03 pour la semaine du 23.11, posee par un tour precedent du jour 1 du LAUF 3."
+    },
+    {
+      "id": "2026-11-25|einsatzleiter|bestaetigung-zuruecknehmen|M04",
+      "tag": "2026-11-25",
+      "uhr": "2026-11-25T23:57",
+      "akteur": { "profil": "einsatzleiter", "konto": "einsatzleiter·vt2609 (compte exact non releve par M5, voir registre des comptes du LAUF 4)" },
+      "quelle": "deckung",
+      "herkunft": "RELIQUAT-JOUR-1.json#objets.1 ; src/modules/bestaetigung/repository.js:349",
+      "tor": "src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund)",
+      "eingabe": { "tag_semaine": "23.11-29.11.26", "name": "M04", "grund": "remise en etat du J0 avant LAUF 4" },
+      "erwartet": { "ergebnis": "ok", "werte": [ { "was": "conf2 de M04 (Kasten 1, ligne 2) pour la semaine 23.11-29.11.26", "wert": "efface, statut repart a offen" } ] },
+      "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
+      "deckt": [ "funktion:J0|einsatzleiter|bestaetigung-zuruecknehmen", "kontrolle:RÜCKWEG" ],
+      "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund) : dans src/legacy/App.jsx (WhatsAppExport, vue view===\"wa\"), ni la ligne de la personne (bouton className=\"wax-row\", App.jsx:12750) ni le bouton qui l'ouvre (App.jsx:12769, onClick={()=>rueckName(cur)}) ne portent de data-anker ou data-testid. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker ni anker= trouvee autour du board WhatsAppExport (App.jsx:12420-12800, grep exhaustif) : le gabarit reste absent plutot que faux." },
+      "text": "Einsatzleiter reprend la confirmation de Schicht de M04 pour la semaine du 23.11, posee par un tour precedent du jour 1 du LAUF 3."
+    },
+    {
+      "id": "2026-11-25|einsatzleiter|bestaetigung-zuruecknehmen|M05",
+      "tag": "2026-11-25",
+      "uhr": "2026-11-25T23:58",
+      "akteur": { "profil": "einsatzleiter", "konto": "einsatzleiter·vt2609 (compte exact non releve par M5, voir registre des comptes du LAUF 4)" },
+      "quelle": "deckung",
+      "herkunft": "RELIQUAT-JOUR-1.json#objets.1 ; src/modules/bestaetigung/repository.js:349",
+      "tor": "src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund)",
+      "eingabe": { "tag_semaine": "23.11-29.11.26", "name": "M05", "grund": "remise en etat du J0 avant LAUF 4" },
+      "erwartet": { "ergebnis": "ok", "werte": [ { "was": "conf2 de M05 pour la semaine 23.11-29.11.26", "wert": "efface, statut repart a offen" } ] },
+      "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
+      "deckt": [ "funktion:J0|einsatzleiter|bestaetigung-zuruecknehmen", "kontrolle:RÜCKWEG" ],
+      "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund) : dans src/legacy/App.jsx (WhatsAppExport, vue view===\"wa\"), ni la ligne de la personne (bouton className=\"wax-row\", App.jsx:12750) ni le bouton qui l'ouvre (App.jsx:12769, onClick={()=>rueckName(cur)}) ne portent de data-anker ou data-testid. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker ni anker= trouvee autour du board WhatsAppExport (App.jsx:12420-12800, grep exhaustif) : le gabarit reste absent plutot que faux." },
+      "text": "Einsatzleiter reprend la confirmation de Schicht de M05 pour la semaine du 23.11, posee par un tour precedent du jour 1 du LAUF 3."
+    },
+    {
+      "id": "2026-11-25|gf|vorschuss-ablehnen|M01-i50wzu2",
+      "tag": "2026-11-25",
+      "uhr": "2026-11-25T23:59",
+      "akteur": { "profil": "gf", "konto": "gf·vt2609 (compte exact non releve par M5, voir registre des comptes du LAUF 4)" },
+      "quelle": "deckung",
+      "herkunft": "RELIQUAT-JOUR-1.json#objets.4 ; DIAGNOSE-D0-LAUF4.json#vorschuesse ; src/modules/antraege/repository.js:447",
+      "tor": "src/modules/antraege/repository.js:447 antragBearbeiten({id,status:'abgelehnt',notiz,bearbeitetVon})",
+      "eingabe": { "id": "i50wzu2", "status": "abgelehnt", "notiz": "remise en etat du J0 avant LAUF 4 : Vorschuss depose par un tour precedent du jour 1 du LAUF 3", "ma": "M01", "betrag": 300 },
+      "erwartet": { "ergebnis": "ok", "werte": [ { "was": "statut du Vorschuss i50wzu2", "wert": "abgelehnt (pas efface : aucune porte ne retire un Antrag, seul son statut bouge)" } ] },
+      "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
+      "deckt": [ "funktion:J0|gf|vorschuss-ablehnen", "kontrolle:RÜCKWEG" ],
+      "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/antraege/repository.js:447 antragBearbeiten({id,status:'abgelehnt',notiz,bearbeitetVon}) : dans src/modules/antraege/components/SonstigeAntraegeBereich.jsx (vue view===\"antr\"), aucun element du composant ne porte data-anker (grep exhaustif, 0 resultat) ; le bouton Ablehnen (l.221-224, onClick={() => wrap(\"abgelehnt\")}) et le champ notiz qu'il exige (l.201) n'en ont pas. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker dans tout SonstigeAntraegeBereich.jsx (grep exhaustif, 0 resultat) : le gabarit reste absent plutot que faux." },
+      "text": "Gf rejette avec motif le Vorschuss de 300 EUR de M01 (id i50wzu2), depose par un tour precedent du jour 1 du LAUF 3 ; l'objet reste visible au statut « abgelehnt », aucune porte ne l'efface."
+    }
+  ],
+  "sans_rueckweg": [
+    {
+      "objet": "Statuts de deplacement du telephone (state:anwesen)",
+      "valeur": "M01 vorort, M02 vorort, M03 unterwegs, M04 feierabend (26.11)",
+      "pourquoi_sans_porte": "mutiereAnwesen (App.jsx l.2090-2130) ecrit sans Verlauf ; seul le bouton SUIVANT de la personne remplace la valeur, aucun bouton ne l'efface ou ne revient en arriere.",
+      "decision": "assume tel quel ; le jour 1 du LAUF 4 ecrasera ces statuts par ses propres gestes des le premier Check-in."
+    },
+    {
+      "objet": "Documents derives du plan (Leistungsnachweise et Checklisten)",
+      "valeur": "45 versions : 37 le 26.11 (17 LN, 20 Checklisten), 8 le 30.11 (Checklisten)",
+      "pourquoi_sans_porte": "aucune porte ne retire une VERSION de la chaine ; le planFolger en relie une neuve a chaque changement du plan, les anciennes restent. « archivieren » (ablage.js l.1484) retire un document de la vue courante mais pas la chaine de versions elle-meme.",
+      "decision": "assume tel quel ; le jour 1 du LAUF 4 ajoutera ses propres versions a la suite (2 a 9 au lieu de versions neuves), a nommer dans l'oracle."
+    },
+    {
+      "objet": "Avis de la cloche dans la fenetre",
+      "valeur": "42 avis KV, 164 lignes ouvertes dans les tables (mesure K15, 12.10) — Einsatzleitung, materiel de septembre non rendu, taches escaladees, besoins de logement",
+      "pourquoi_sans_porte": "un avis se retire seul quand sa cause disparait, ou par quittance du destinataire (statusKorrigieren, notifications/repository.js l.548) ; aucune porte ne les efface en bloc.",
+      "decision": "assume tel quel ; a soustraire dans le comparateur des controles AUDIT et NOTIFICATION du jour 1 du LAUF 4, sans quoi ils compteront comme des avis du jour 1."
+    },
+    {
+      "objet": "Journal (event log)",
+      "valeur": "252 entrees datees du 26.11 et du 30.11 (mesure M2, 11.10)",
+      "pourquoi_sans_porte": "aucune porte, par construction : le journal n'est jamais edite.",
+      "decision": "assume tel quel."
+    },
+    {
+      "objet": "Semaine vide 30.11-06.12 (KW49) et index des semaines",
+      "valeur": "plan:week:30.11-06.12.26 a 0 Kasten, plan:index porte la semaine",
+      "pourquoi_sans_porte": "aucune porte ; creee au chargement par la regle de la semaine courante (src/lib/laufendeWoche.js), sans ligne woche_angelegt au journal.",
+      "decision": "pas une action necessaire : le LAUF 4 recreerait la meme chose de lui-meme au bon moment."
+    },
+    {
+      "objet": "Lohnkosten de la Statistik (state:lohnkosten)",
+      "valeur": "reecrites le 10.10.2026 par la session de Wilfrid (hors Drehbuch), valeur anterieure non connue de ce lot",
+      "pourquoi_sans_porte": "une porte existe (ressaisir la valeur dans l'ecran de la Statistik) mais exige de CONNAITRE l'ancienne valeur, que ni le D0 ni le reliquat ne portent.",
+      "decision": "a instruire par la coordination avant le J0 : soit la valeur d'avant le 10.10 est retrouvee et ressaisie, soit l'ecart est accepte et nomme dans l'oracle de la Statistik."
+    }
+  ],
+  "constats_hors_action": [
+    {
+      "quoi": "Fiche 4m474fm (verwaltung, champ tel) differe entre la table et le bloc app:stammdaten",
+      "mesure": "confirme au 12.10 (ecarts_anzahl.'verwaltung fiche_differente': 1) comme au 11.10",
+      "consequence": "aucune action : la regle fichenAbgleichen reecrit la ligne depuis le bloc a la premiere lecture des Stammdaten par un profil mitarbeiter.write ; ce n'est pas un reste du LAUF 3, la fiche 4m474fm n'appartient pas au monde VT2609."
+    },
+    {
+      "quoi": "Decalage d'un jour des colonnes plan_wochen.monday / schichten.datum (migration 20261010100000, correctif attribue au lot K14)",
+      "mesure": "toujours present au 12.10 : KW48 (23.11-29.11.26) a montag_tabelle=2026-11-22 au lieu de 2026-11-23, 91 Schichten a -1 jour ; neuf semaines affectees en tout (ecarts_anzahl.'planung date_un_jour_de_retard': 9)",
+      "consequence": "aucune action de ce lot : la cause et le correctif appartiennent au lot K14 (migration non encore posee sur le staging a cette lecture). L'app ne date jamais une Schicht par ces colonnes (source_key et wochentag) ; le J0-PLAN et tout comparateur SQL du LAUF 4 ne doivent pas les lire non plus."
+    },
+    {
+      "quoi": "5 lignes schicht_bestaetigungen et 6 lignes wochen_bestaetigungen dans les TABLES (nouveau depuis le 11.10, ou les tables etaient vides)",
+      "mesure": "datees de la semaine 21.09-27.09.26 (SCHNAPPSCHUSS-STAGING-2026-10-12.json#tabellen.bestaetigungen), donc hors de la fenetre du LAUF 4 (25.11-16.12)",
+      "consequence": "aucune action : sans lien avec le reliquat du jour 1 du LAUF 3 ni avec la fenetre du J0. A signaler neanmoins : l'ecart D0 'bestaetigung tables_et_kv_toutes_deux_peuplees' vient de ces lignes hors fenetre, pas d'un reste a defaire."
+    },
+    {
+      "quoi": "Vorschuss i50wzu2 sans sa trace (aucune ligne antrag_gestellt au journal, aucun avis antrag_neu a la Verwaltung)",
+      "mesure": "constate par M2 le 11.10 (antragStellen ecrit magasin puis trace et avis en best-effort, repository.js l.363/367/381) ; non remesure par ce lot (M5 ne touche aucune base)",
+      "consequence": "aucune action de ce lot : possible defaut des controles AUDIT/NOTIFICATION, a instruire separement. Le geste d'Ablehnen ci-dessus reste valable quel que soit ce defaut, puisqu'il porte sur l'Antrag lui-meme, pas sur sa trace."
+    },
+    {
+      "quoi": "File d'ecritures en attente des profils navigateur M01/M02 (constat 93 de BEFUNDE.jsonl, LAUF 3)",
+      "mesure": "non remesure par M2 ni par M5 (aucun navigateur ouvert par ce lot, consigne du brief)",
+      "consequence": "a verifier par le lot qui jouera l'ecran (M3) avant de reutiliser un etat de session Playwright issu de ces profils : une confirmation en attente ecrirait un geste du 08.10 dans le LAUF 4."
+    },
+    {
+      "quoi": "16 lignes du Drehbuch et 13 Kästen de la semaine KW48, deja poses par le jour 1 du LAUF 3 (hors des 4 lignes en trop)",
+      "mesure": "confirme identique au banc et a l'ecran (M2, §3 : 0 ecart table/KV a la regle de l'app)",
+      "consequence": "hors du perimetre de ce lot (le brief M5 ne demande que les 4 lignes en trop). Decision deja posee a la coordination par M2 et non tranchee : les defaire par la corbeille (16 retraits, autant d'avis et de nouvelles versions de LN) ou les garder et faire partir le jour 1 du LAUF 4 d'une semaine deja planifiee. Ce choix reste a trancher avant de jouer le J0."
+    }
+  ],
+  "fiches_120": {
+    "mesure_12_10": { "bloc_app_stammdaten": 120, "lignes_tables_avec_cle": 193, "identiques": 119, "differentes": 1, "lignes_sans_fiche_toutes_inactives": 73 },
+    "origine": "import FIT ELBA du 09.10.2026 (clause 529), joue sur le staging mais nettoye (20 fiches retirees) seulement en PRODUCTION le soir du 09.10 ; decision de coordination : on ne supprime rien sur le staging",
+    "consequence_3_lignes": [
+      "Listes et selecteurs de personnel (Dispo, affectation a un Kasten) montreront 120 personnes au lieu des 18 du monde VT2609 : l'Einsatzleiter verra une centaine de candidats etrangers au test en choisissant qui affecter aux sept chantiers B01-B07.",
+      "Verwaltung : au moins 7 pieces de documents des nouvelles fiches expirent dans la fenetre du 25.11 au 16.12 ; des alertes et avis de cloche « dokument_ablauf » que l'oracle du LAUF 4 ne prevoit pas vont apparaitre.",
+      "Statistik/Lohn : tout compte global non filtre par chantier (effectif total, masse salariale globale) affichera 120 au lieu de 18-15 ; les comptes PAR CHANTIER restent corrects puisqu'ils suivent les affectations reelles, seuls les totaux bruts de l'entreprise entiere sont a lire avec cette reserve."
+    ]
+  }
+}

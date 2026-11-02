@@ -1,0 +1,366 @@
+{
+  "joue_le": "2026-10-01T13:48:43.943Z",
+  "rapport": "VT2609-RZ-teamleiter-rz-be-teamleiter.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter --filtre rz-be-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-teamleiter",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil teamleiter)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|teamleiter|teamleiter-praesenz-kontrolle · Durchführung › Präsenz-Kontrolle (l'appel du chantier) : BLOCKED — aucune carte de Präsenz-Kontrolle semee par ce lot : jouer la fonction ecrirait une presence, une Ist-Zeit et une cloture sur une Schicht de la campagne, et « ↩ wieder öffnen » effacerait la confirmation de l Einsatzleiter au lieu de la reposer. Il manque une Schicht a ce lot — elle ne se fabrique pas depuis cet ecran. L ecran, ses cartes, ses lignes et le bord n°95 sont relus ci-dessus"
+        },
+        {
+          "ok": false,
+          "phrase": "3 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "FVMdxoLn",
+          "seite": "FVMdxoLn",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.1,
+          "stand": {
+            "seite": "FVMdxoLn",
+            "marke": "muxti1uj1mkpq",
+            "servi": "FVMdxoLn",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "FVMdxoLn",
+            "kontrolliert": true
+          },
+          "servi": "FVMdxoLn",
+          "wie": "service worker au build de la page (FVMdxoLn)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 5496,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "bloc-be": {
+          "profil": "teamleiter",
+          "gefragt": 1,
+          "bekannt": 32
+        },
+        "navi_wahl_kommunikation_durchf_hrung": {
+          "wo": "data-view",
+          "imGruppe": 6,
+          "imMenu": 33
+        },
+        "geste:BE|teamleiter|teamleiter-praesenz-kontrolle": {
+          "statut": "BLOCKED",
+          "lu": {
+            "kopf": "PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT",
+            "hinweise": [
+              "Der Plan ist NICHT automatisch die Realität — hier steht, wer wirklich da war, wer ersetzt hat, und die echten Zeiten. Der SAKRA meldet, die Einsatzleitung korr",
+              "⚠ Schicht ohne Namen — Wochenplan › Gemeldet als (15)"
+            ],
+            "karten_gesamt": 30,
+            "mit_schreibrecht": 30,
+            "offen": 30,
+            "abgeschlossen": 0,
+            "mit_s63_warnung": 0,
+            "bord_95_ist_felder_weg_auf_geschlossenen_karten": null,
+            "karten": [
+              {
+                "baustelle": "VT2609-B01 Frankfurt",
+                "tag": "Mo 05.10.26",
+                "statusText": "VOM EINSATZLEITER BESTÄTIGT",
+                "statusFarbe": "green",
+                "bilanz": "geplant: 1 · Ersatz: 0 · abwesend: 0 · mit Ist-Zeit: 1",
+                "warnung": null,
+                "aktionen": [
+                  "✓ Situation bestätigen",
+                  "🔒 Kontrolle abschließen",
+                  "↩ wieder öffnen"
+                ],
+                "personen": [
+                  {
+                    "name": "M03 Camille Perrin",
+                    "soll": "13:00–19:00",
+                    "ist": "",
+                    "istFelder": 2,
+                    "statusText": "ANWESEND",
+                    "statusFarbe": "green",
+                    "differenz": {
+                      "text": "±0:00",
+                      "farbe": "green"
+                    },
+                    "grund": null,
+                    "geste": [
+                      "🟢 anwesend",
+                      "🔴 abwesend"
+                    ]
+                  }
+                ]
+              },
+              {
+                "baustelle": "VT2609-B07 Kaiserslautern",
+                "tag": "Mo 05.10.26",
+                "statusText": "VOM EINSATZLEITER BESTÄTIGT",
+                "statusFarbe": "green",
+                "bilanz": "geplant: 1 · Ersatz: 0 · abwesend: 0 · mit Ist-Zeit: 1",
+                "warnung": null,
+                "aktionen": [
+                  "✓ Situation bestätigen",
+                  "🔒 Kontrolle abschließen",
+                  "↩ wieder öffnen"
+                ],
+                "personen": [
+                  {
+                    "name": "M05 Lukas Brandt",
+                    "soll": "08:00–10:40",
+                    "ist": "",
+                    "istFelder": 2,
+                    "statusText": "ANWESEND",
+                    "statusFarbe": "green",
+                    "differenz": {
+                      "text": "±0:00",
+                      "farbe": "green"
+                    },
+                    "grund": null,
+                    "geste": [
+                      "🟢 anwesend",
+                      "🔴 abwesend"
+                    ]
+                  }
+                ]
+              },
+              {
+                "baustelle": "VT2609-B01 Frankfurt",
+                "tag": "Di 06.10.26",
+                "statusText": "VOM SAKRA GEMELDET",
+                "statusFarbe": "blue",
+                "bilanz": "geplant: 1 · Ersatz: 0 · abwesend: 0 · mit Ist-Zeit: 1",
+                "warnung": null,
+                "aktionen": [
+                  "✓ Situation bestätigen",
+                  "🔒 Kontrolle abschließen"
+                ],
+                "personen": [
+                  {
+                    "name": "M01 Jonas Weber",
+                    "soll": "08:00–19:46",
+                    "ist": "",
+                    "istFelder": 2,
+                    "statusText": "FEIERABEND",
+                    "statusFarbe": "slate",
+                    "differenz": {
+                      "text": "±0:00",
+                      "farbe": "green"
+                    },
+                    "grund": null,
+                    "geste": [
+                      "🟢 anwesend",
+                      "🔴 abwesend"
+                    ]
+                  }
+                ]
+              },
+              {
+                "baustelle": "VT2609-B05 Darmstadt",
+                "tag": "Di 06.10.26",
+                "statusText": "VOM SAKRA GEMELDET",
+                "statusFarbe": "blue",
+                "bilanz": "geplant: 1 · Ersatz: 0 · abwesend: 0 · mit Ist-Zeit: 1",
+                "warnung": null,
+                "aktionen": [
+                  "✓ Situation bestätigen",
+                  "🔒 Kontrolle abschließen"
+                ],
+                "personen": [
+                  {
+                    "name": "M02 Emre Kaya",
+                    "soll": "06:00–18:00",
+                    "ist": "",
+                    "istFelder": 2,
+                    "statusText": "FEIERABEND",
+                    "statusFarbe": "slate",
+                    "differenz": {
+                      "text": "±0:00",
+                      "farbe": "green"
+                    },
+                    "grund": null,
+                    "geste": [
+                      "🟢 anwesend",
+                      "🔴 abwesend"
+                    ]
+                  }
+                ]
+              },
+              {
+                "baustelle": "VT2609-B02 Mannheim",
+                "tag": "Di 06.10.26",
+                "statusText": "VOM SAKRA GEMELDET",
+                "statusFarbe": "blue",
+                "bilanz": "geplant: 1 · Ersatz: 0 · abwesend: 0 · mit Ist-Zeit: 1",
+                "warnung": null,
+                "aktionen": [
+                  "✓ Situation bestätigen",
+                  "🔒 Kontrolle abschließen"
+                ],
+                "personen": [
+                  {
+                    "name": "M06 Andrei Popescu",
+                    "soll": "06:00–18:00",
+                    "ist": "",
+                    "istFelder": 2,
+                    "statusText": "FEIERABEND",
+                    "statusFarbe": "slate",
+                    "differenz": {
+                      "text": "±0:00",
+                      "farbe": "green"
+                    },
+                    "grund": null,
+                    "geste": [
+                      "🟢 anwesend",
+                      "🔴 abwesend"
+                    ]
+                  }
+                ]
+              },
+              {
+                "baustelle": "VT2609-B07 Kaiserslautern",
+                "tag": "Di 06.10.26",
+                "statusText": "VOM SAKRA GEMELDET",
+                "statusFarbe": "blue",
+                "bilanz": "geplant: 1 · Ersatz: 0 · abwesend: 0 · mit Ist-Zeit: 1",
+                "warnung": null,
+                "aktionen": [
+                  "✓ Situation bestätigen",
+                  "🔒 Kontrolle abschließen"
+                ],
+                "personen": [
+                  {
+                    "name": "M07 Kamil Nowak",
+                    "soll": "08:00–17:25",
+                    "ist": "",
+                    "istFelder": 2,
+                    "statusText": "FEIERABEND",
+                    "statusFarbe": "slate",
+                    "differenz": {
+                      "text": "±0:00",
+                      "farbe": "green"
+                    },
+                    "grund": null,
+                    "geste": [
+                      "🟢 anwesend",
+                      "🔴 abwesend"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "nicht_gespielt": "🟢/🔴, « Ist von/bis », « 🔒 Kontrolle abschließen » et « ↩ wieder öffnen » : les quatre ecritures de cet ecran tomberaient sur des Schichten de la campagne VT2609 (presence, motif d absence, heures payees, attestation de l Einsatzleiter), et aucune ne se defait — « ↩ wieder öffnen » SUPPRIME l entree de contrôle au lieu de la rendre"
+          },
+          "grund": "aucune carte de Präsenz-Kontrolle semee par ce lot : jouer la fonction ecrirait une presence, une Ist-Zeit et une cloture sur une Schicht de la campagne, et « ↩ wieder öffnen » effacerait la confirmation de l Einsatzleiter au lieu de la reposer. Il manque une Schicht a ce lot — elle ne se fabrique pas depuis cet ecran. L ecran, ses cartes, ses lignes et le bord n°95 sont relus ci-dessus",
+          "be": [
+            "teamleiter-praesenz-kontrolle"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+      ],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T14:48:46.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

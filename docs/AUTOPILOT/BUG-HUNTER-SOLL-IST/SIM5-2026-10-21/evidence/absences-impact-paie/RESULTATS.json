@@ -1,0 +1,144 @@
+{
+  "konto": "p-rolle-lohn",
+  "quand": "2026-10-22T12:50:58.052Z",
+  "mission": "ABSENCES -> PAIE (T0=22.10.2026, absences au 10.11 et 11.11.2026)",
+  "build_servi": "index-DDW1eYaE.js",
+  "antr": {
+    "navigation": {
+      "ok": true,
+      "grund": "écran /antr"
+    },
+    "attente": {
+      "ok": false,
+      "longueur": 43,
+      "chargement": true,
+      "versuche": 57
+    },
+    "cem_muster_visible": false,
+    "daria_muster_visible": false,
+    "genehmigt_vu": 0,
+    "hint_planung_texte": null,
+    "refus_lu": null
+  },
+  "abwesenheiten": {
+    "navigation": {
+      "ok": true,
+      "grund": "écran /abwesenheiten"
+    },
+    "attente": {
+      "ok": true,
+      "longueur": 3803,
+      "chargement": false,
+      "versuche": 20
+    },
+    "cem_muster_visible": true,
+    "daria_muster_visible": true,
+    "hint_regle_lohn_texte": "Genehmigte Urlaube und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen).",
+    "lignes_m03_m04": [
+      "Cem Muster 10.11.26 10.11.26 telefonisch erfasst kommend",
+      "Daria Muster 11.11.26 11.11.26 telefonisch erfasst kommend"
+    ],
+    "refus_lu": null
+  },
+  "loehne_inchange": {
+    "cem_M03_100SI": "19 €/h · 19 € geerbt",
+    "cem_M03_150SA": "21 €/h · 19 € geerbt + 2 € Ausgangswert",
+    "daria_M04_100SI": "17 €/h · 17 € geerbt",
+    "daria_M04_150SA": "19 €/h · 17 € geerbt + 2 € Ausgangswert"
+  },
+  "lohnauto": {
+    "attente": {
+      "ok": true,
+      "longueur": 1039,
+      "chargement": false,
+      "versuche": 1
+    },
+    "texte_releve": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. Prüfen & senden 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION 14 › ▾ Bestätigungen 14 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben VERWALTUNG › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen nicht gemessen 🌙 100 % 🔑 Standard ▾ 1 Änderung wartet · 1 verweigert — wartet auf dein OK state:notifv2 Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. · 22.10.2026, 14:41 ✕ Verwerfen Abmelden Lohn (automatisch) 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Lohn ☆ 🔗 Link kopieren ⚠ STAGING · TEST",
+    "mentionne_urlaub_krank": false,
+    "mentionne_novembre": false
+  },
+  "lohnmonat": {
+    "navigation": {
+      "ok": true,
+      "grund": "écran /lohnmonat"
+    },
+    "attente": {
+      "ok": true,
+      "longueur": 13389,
+      "chargement": false,
+      "versuche": 1
+    },
+    "texte_releve": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. Prüfen & senden 🎓 Tutorial SMART › ▾ Lage Josan-Assistent STEUERUNG › ▾ Monat & Statistik PLANUNG › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION 14 › ▾ Bestätigungen 14 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben VERWALTUNG › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen nicht gemessen 🌙 100 % 🔑 Standard ▾ 1 Änderung wartet · 1 verweigert — wartet auf dein OK state:notifv2 Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. · 22.10.2026, 14:41 ✕ Verwerfen Abmelden Lohn-Monat 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Lohn-Monat ☆ 🔗 Link kopieren Lohn-Monat — Zuständig hier: Unteransicht derselben Berechnung Alle Mitarbeiter Mitarbeiter-Verlauf Zuschläge & Feiertage 🕐 Zeiterfassung ‹ Oktober 2026 › nur Erfolgreich / Ausfall bezahlt CSV exportieren DATEV-Export Drucken € LOHN-GRUNDLAGE OKTOBER 2026 — ALLE MITARBEITER Kalendermonat · Grundlohn = Netto-Stunden × Stundenlohn je Funktion · Zuschläge nach den Regeln (Tab oben). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschlä",
+    "mentionne_novembre": false,
+    "mentionne_m03_m04": false,
+    "refus_lu": null
+  },
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T12:51:32.707Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:51:32.715Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:51:41.263Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:51:43.025Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:51:43.894Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:51:43.896Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:51:44.274Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:51:44.296Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:51:45.639Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:51:45.694Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:51:45.695Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    }
+  ]
+}

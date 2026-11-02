@@ -1,0 +1,149 @@
+{
+  "joue_le": "2026-08-29T11:10:06.946Z",
+  "rapport": "SCHIRM-K0094-PROD-VERT.json",
+  "aufruf": "--produktion --filtre lohn-ohne-sitzung",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "sondes": [
+    {
+      "nom": "lohn-ohne-sitzung",
+      "origine": "R01 · A1 (les droits du lieu), branche anonyme · n°365",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le lien profond est bien servi (lu: /lohn)"
+        },
+        {
+          "ok": true,
+          "phrase": "sans session, le lien profond rend le formulaire de connexion"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun mot d'un écran de paie ne franchit la porte de connexion"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun montant en euros n'est affiché sans session (lu: 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 5)"
+        },
+        {
+          "ok": true,
+          "phrase": "a AUCUN instant de la montee de l'ecran un montant ou un mot de la paie n'a paru (montants max vus: 0, mots de la paie: jamais)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'adresse du projet et la clé publiable sont lues dans le bundle servi"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohn : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnabschluss : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnkonfig : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:lohnklaerung : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:buero : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:buerokonfig : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "state:bueroabschluss : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "app:stammdaten : lecture anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "modification anonyme refusée (lu: HTTP 401)"
+        },
+        {
+          "ok": true,
+          "phrase": "suppression anonyme refusée (lu: HTTP 401)"
+        }
+      ],
+      "mesures": {
+        "navigation_ms": 838,
+        "navigation_plafond_franchi_ms": null,
+        "rendu_du_formulaire_ms": 111,
+        "chemin_servi": "/lohn",
+        "montants_a_l_ecran": 0,
+        "veille_echantillons": 5,
+        "veille_montants_max": 0,
+        "bundle": "index-3zs23bUO.js",
+        "projet": "https://uvtruhrykxkvjutbzkup.supabase.co",
+        "lecture_state_lohn": 401,
+        "lecture_state_lohnabschluss": 401,
+        "lecture_state_lohnkonfig": 401,
+        "lecture_state_lohnklaerung": 401,
+        "lecture_state_buero": 401,
+        "lecture_state_buerokonfig": 401,
+        "lecture_state_bueroabschluss": 401,
+        "lecture_app_stammdaten": 401,
+        "patch_anonyme": 401,
+        "suppression_anonyme": 401
+      },
+      "console_erreurs": [],
+      "console_absorbiert": [
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohn",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnabschluss",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnkonfig",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Alohnklaerung",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abuero",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abuerokonfig",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.state%3Abueroabschluss",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value&key=eq.app%3Astammdaten",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde:existiert-nicht",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.p-sonde:existiert-nicht",
+          "warum": "la sonde MESURE un refus : chaque 401 de app_state est une assertion verte, pas un incident"
+        }
+      ]
+    }
+  ],
+  "verdict": "VERT"
+}

@@ -1,0 +1,38 @@
+{
+  "nr": "S05",
+  "voie": 2,
+  "verdikt": "ROUGE",
+  "motif": "3 lignes repariert. La ligne 3 (cloche 'au_eingegangen' a la Verwaltung) est SPLENDIDEMENT confirmee a l'ecran, mot pour mot. La ligne 2 (contrat de retour de korrekturFreigabe) est 'kein Bildschirm' : elle ne se manifeste que sur un mois CLOS, un geste hors du sol minimal d'une confirmation (fermer un mois est un geste partage/global). La ligne 1 (motif d'absence obligatoire + trace praesenz_gesetzt/praesenz_korrigiert) n'a PAS pu etre lue, pour la MEME raison structurelle que S04 ligne 2 : aucune ligne Praesenz-Kontrolle portant un acteur P-KETTE n'a pu naitre (porte documentaire de planification, decision 13) — le bouton 🔴 abwesend sur lequel cette correction vit n'a donc jamais ete atteignable.",
+  "akte": [
+    {
+      "akt": "Sur la ligne du Kasten P-KETTE-V2-S0456 en Praesenz-Kontrolle, cliquer 🔴 abwesend sans motif (doit etre refuse), puis avec un motif (doit s'afficher en clair), puis re-cliquer 🔴 abwesend pour corriger le motif (doit rester 'abwesend' mais changer de motif, et les deux etats doivent coexister au Verlauf).",
+      "bildschirm": "Durchführung > Praesenz-Kontrolle, ligne du poste P-KETTE-V2-S0456, puis Verlauf (wer hat was getan)",
+      "knopf": "bouton .anw '🔴 abwesend' (jamais atteint — n'existe que sur une ligne qui n'a jamais existe)",
+      "gelesen": "non lue — MEME BLOCAGE QUE S04#2 : aucune ligne Praesenz-Kontrolle ne porte d'acteur P-KETTE (quatre acteurs essayes, tous refuses a la porte 'kann nicht eingeplant werden — documents Pflicht manquants'), donc aucun bouton 🔴 abwesend n'a jamais ete atteignable pour cette ligne. Verlauf a ete atteint et interroge (recherche 'P-KETTE-S75-ZEUGE' dans le champ input.vlf-such) : aucune entree praesenz_gesetzt/praesenz_korrigiert trouvee — coherent avec l'absence de toute ligne Praesenz pour cet acteur. Le CODE, lui, est verifie par ailleurs (lecture directe de src/modules/durchfuehrung/components/PraesenzKontrolle.jsx l.280-331 : anwesenSetzen exige bien frage({eingabe:{pflicht:true}}) pour tout premier 'abwesend', et src/modules/durchfuehrung/logic.js porte bien praesenzGrundFehler/praesenzAktion/praesenzWortlaut).",
+      "verdikt": "non lue — ecran atteignable, cellule/bouton precis jamais formes (porte documentaire, decision 13)"
+    },
+    {
+      "akt": "Verifier que korrekturFreigabe (PraesenzKontrolle.jsx l.189) rend desormais grund||true sur un mois CLOS, evitant une double question.",
+      "bildschirm": "aucun — chemin exerce uniquement sur un mois d'Abschluss deja ferme",
+      "knopf": "n/a",
+      "gelesen": "non applicable — fermer un mois (Monatsabschluss) est un geste GLOBAL/partage (touche toute la maison), hors du sol minimal qu'un mesureur seme pour une confirmation ponctuelle, et hors mandat (aucune remise a zero ni geste global n'est permis a ce role). La ligne decrit un contrat de fonction pur (une valeur de retour consommee en booleen par 2 appelants), verifie par le banc cite dans le fix (cas ⑳, 'meme banc, cas 20') — aucune cellule d'ecran DISTINCTE de la ligne 1 ci-dessus ne porte ce fait.",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "Administrator ouvre Anträge > '☎ Abwesenheit erfassen', choisit le temoin P-KETTE-S89-ZEUGE, Art='Krankmeldung (AU)', von=bis=05.09.2026, clique '☎ Erfassen' (Krankmeldung immediate, sans piece). Puis ouvre Abwesenheiten, trouve ce temoin dans 'KRANKMELDUNG OHNE AU-BESCHEINIGUNG', clique 'AU nachreichen' et depose un fichier. Puis bascule de profil vers Verwaltung et ouvre sa cloche.",
+      "bildschirm": "Anträge (formulaire 'TELEFONISCH GEMELDET') > Abwesenheiten (section 'KRANKMELDUNG OHNE AU-BESCHEINIGUNG') > cloche NotificationBell du profil Verwaltung",
+      "knopf": "bouton '☎ Erfassen' ; libelle-bouton fichier '📎 AU nachreichen' (input[type=file]) ; bouton .nbell (cloche)",
+      "gelesen": "Toast apres Erfassen : « Erfasst — gilt sofort und fließt in die Planung ein » (confirme 'Krankmeldungen gelten sofort' du formulaire). Toast apres depot du fichier : « 📎 AU-Bescheinigung nachgereicht — P-KETTE-S89-ZEUGE ». Panneau de la cloche Verwaltung, section INFOS, LIGNE EXACTE lue : « AU eingegangen / P-KETTE-S89-ZEUGE · 05.09.26 / Jetzt / Öffnen » — texte = QUI + QUAND, priorite 'info' (rangee sous INFOS, pas sous 'ZU ERLEDIGEN'), cible view:abwesenheiten (bouton 'Öffnen'). Correspond au mot pres a ce que la ligne repariert promet. Captures : docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/voie2-s05-p3-form-krank.png, voie2-s05-p3-abwesenheiten-apres-au.png, voie2-cloche-s05_p3_cloche_verwaltung.png.",
+      "verdikt": "vrai — la cloche 'au_eingegangen' existe, part vers dispo:verwaltung, dit le fait (nom+date), priorite info — exactement comme decrit"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Praesenz-Kontrolle : bouton 🔴 abwesend d'une ligne P-KETTE, motif obligatoire puis correction, trace praesenz_gesetzt/praesenz_korrigiert au Verlauf",
+      "wo": "Durchführung > Praesenz-Kontrolle, ligne du poste P-KETTE-V2-S0456",
+      "erwartet": "clic sans motif refuse (OK desactive) ; avec motif, la ligne affiche '· <motif>' et une entree praesenz_gesetzt apparait au Verlauf ; re-clic corrige le motif affiche et ajoute une entree praesenz_korrigiert (avant/apres) sans effacer la premiere",
+      "gelesen": "aucune ligne portant un acteur P-KETTE n'existe sur cet ecran (voir S04 rot#1 — meme porte documentaire) ; Verlauf interroge (recherche du nom), aucune entree praesenz_* trouvee",
+      "ecran_manquant": false
+    }
+  ]
+}

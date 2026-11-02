@@ -1,0 +1,38 @@
+{
+  "familie": "tor-bueroRepository-konditionEntfernen",
+  "schirm": "lohnauto",
+  "braucht": [
+    "monat",
+    "maId",
+    "grund"
+  ],
+  "toren": [
+    "bueroRepository.konditionEntfernen"
+  ],
+  "schritte": [
+    {
+      "klick": ".lohn-bar .seg2 button:has-text(\"Büro\")",
+      "nav": true
+    },
+    {
+      "fuelle": ".kf-lt .sec-h input[type=\"month\"]",
+      "wert": "$eingabe.monat"
+    },
+    {
+      "waehle": ".uk-karte:has-text(\"Büro-Konditionen\") label:has-text(\"Mitarbeiter\") .jw-knopf",
+      "wert": "$eingabe.maId"
+    },
+    {
+      "klick": "buero-kondition-entfernen",
+      "nav": true
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Chemin Lohn (automatisch) › Büro › carte « ⚙ Büro-Konditionen » › « ✕ Kondition entfernen » (schirmHints lohn/qm/gf). Vue « lohnauto » = LohnBereich (src/legacy/App.jsx:5856 ; profils einsatzleiter, gf, lohn, master, qm : docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json). (1) Onglet Büro sans ancre : src/modules/lohn/components/LohnBereich.jsx:2303-2304 (div.lohn-bar > div.seg2), bouton tt(\"Büro\") l.2310, rendu pour tous les profils (NUR_SUIVI einsatzleiter/qm compris, src/modules/lohn/rechte.js:91, LohnBereich.jsx:2186) → BueroTab l.2327. (2) Le mois : BueroTab.jsx:61 le pose au mois de l'horloge (celle du geste), l'action porte sur le mois AFFICHÉ ; il se choisit par le seul input[type=month] de l'en-tête, BueroTab.jsx:478 (div.kf-lt l.432 > section.sec > div.sec-h l.434 ; la maison le vise de même, scripts/v10/schirm/proben/be/lohn-3.mjs:318-329 bueroMonatSetzen), rempli par eingabe.monat (« 2026-10 », « 2026-11 » : forme AAAA-MM de l'input). Ici le mois compte : la porte reçoit le mois affiché (konditionEntfernen(kForm.maId, wer, a.text, monat), BueroTab.jsx:418) et le juge par wennOffen (buero.js:562). (3) Carte des Konditionen : div.uk-karte BueroTab.jsx:484-525, en-tête .uk-name tt(\"Büro-Konditionen — Fixgehalt & Soll-Stunden\") l.486 (rendue si darfBuchen, mois clos ou non). Mitarbeiter : JosanWahl dans <label>{tt(\"Mitarbeiter\")} l.488-492, options value={m.id} → data-wert (src/modules/gemeinsam/JosanWahl.jsx:216-217), visée par eingabe.maId (« m03 », égalité stricte) ; le choix ne fait que charger la carte (kWahl l.424-429), il n'écrit rien. La maison vise la même liste (index 0 de KONDI_KARTE, scripts/v10/schirm/proben/be/lohn-3.mjs:350, 412-414). (4) « ✕ Kondition entfernen » : data-testid buero-kondition-entfernen l.517-519, rendu seulement si l'homme choisi porte une condition ; la maison le vise par ce testid (lohn-3.mjs:652-668). Il n'écrit pas : il ouvre frage() avec un motif obligatoire non multiligne (l.408-417) → input.frage-voll (src/components/Bestaetigen.jsx:115), bouton .m-actions .btn-prim fermé tant qu'il est vide (Bestaetigen.jsx:46-47, 150-151) → pas « bestaetige » → bueroRepository.konditionEntfernen l.418. Variantes : ohne-grund (grund vide) → bouton de la boîte fermé ; qm, lohn recht-entzogen → carte absente (darfBuchen faux) ; gf veraltet : refus attendu de la porte ; monat-zu (03.12, monat 2026-11 clos) → la porte refuse par wennOffen."
+}

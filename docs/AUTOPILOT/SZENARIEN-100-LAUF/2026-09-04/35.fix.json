@@ -1,0 +1,73 @@
+{
+  "nr": "S35",
+  "rolle": "correcteur",
+  "datum": "2026-09-04",
+  "repariert": [
+    {
+      "was": "Le regime documentaire n'avait AUCUNE porte : l'onChange des deux radios appelait setStammdaten et rien d'autre — pas de garde de role nommee, pas de cloche, pas une ligne de Verlauf. Construit : dokumentRegelSetzen() — droit, valeur, ecriture, cloches aux nouveaux bloques, trace n158 'dokumentregel_geaendert' (avant -> apres, auteur, role).",
+      "wo": "src/modules/verwaltung/repository.js (DOKUMENTREGEL_ROLLEN, darfDokumentRegel, dokumentRegelSetzen)",
+      "beweis": "banc agenten-szenario-s35-die-tuer-des-plans-sagt-warum.test.js — 'la DECISION laisse sa ligne au Verlauf', 'une ecriture qui ne tient pas n'invente ni cloche ni trace', 'le MEME regime deux fois n'est pas une decision'"
+    },
+    {
+      "was": "Refus reseau a l'Einsatzleitung (rouge 2 du mesureur, forme reelle du bord (2) du scenario) : le menu lui cachait deja Stammdaten (DISPO_ALLOW, doctrine n156) mais rien ne refusait une ecriture hors menu — n403 « la porte ecran n'est pas la porte reseau ». darfDokumentRegel('einsatzleiter') = false et la porte jette 'Keine Berechtigung'.",
+      "wo": "src/modules/verwaltung/repository.js + src/legacy/App.jsx (section NACHWEISE — SPERRREGEL)",
+      "beweis": "banc S35 — 'l'EINSATZLEITUNG ne bascule pas le regime — ni a l'ecran, ni au reseau' (rejects.toThrow(/Keine Berechtigung/), Verlauf vide apres le refus)"
+    },
+    {
+      "was": "La Verwaltung — que le scenario envoie basculer le regime a 20 h 50, et dont c'est le metier — ne VOYAIT pas le reglage : la section etait gardee par darfRegelnAendern (DARF_RECHTE_AENDERN = master/chefin/teamleiter), c'est-a-dire par le droit de regler la MATRICE DES DROITS, emprunte faute de garde a lui. Le droit porte desormais son propre nom, celui que S35 nomme (« droit verwaltung »).",
+      "wo": "src/legacy/App.jsx (darfDokRegel), src/modules/verwaltung/repository.js (DOKUMENTREGEL_ROLLEN = master, chefin, teamleiter, verwaltung)",
+      "beweis": "banc S35 — 'la VERWALTUNG bascule — c'est son metier' ; DARF_RECHTE_AENDERN n'est pas touche (bancs schreibrechte / bau7 / rollen-schreibrechte-ohne-schirm restent verts)"
+    },
+    {
+      "was": "Le motif d'un document bloquant disait le TYPE et la CAUSE, jamais DEPUIS QUAND — le scenario attend « T3 Erste-Hilfe — abgelaufen 12.09.2026 ». maPlanbar fait voyager ablaufAm, la porte le transporte tel quel, sperrText l'affiche selon la MEME regle qu'un conge ou une formation (seulement si l'appelant passe son datumLabel).",
+      "wo": "src/modules/verwaltung/logic.js (maPlanbar), src/modules/einsatzsteuerung/logic.js (darfEingeplantWerden, sperrText)",
+      "beweis": "banc S35 — sperrText(..., dateLabel) === 'T3 Erste-Hilfe (abgelaufen · 12.09.2026)' ET sperrText(...) sans formateur === 'T3 Erste-Hilfe (abgelaufen)' : aucun banc voisin desarme (n334, axe-r07-t-quer, lauf500.familie01b restent verts)"
+    },
+    {
+      "was": "La cloche du passage au regime strict n'existait nulle part (aucun 'nicht_planbar' dans tout le depot) : les nouveaux bloques l'apprenaient au chantier. La porte envoie une cloche par NOUVEAU bloque (difference des deux listes, pas la liste d'arrivee), id deterministe, avec le nom de la piece manquante.",
+      "wo": "src/modules/verwaltung/repository.js (dokumentRegelSetzen -> notificationsRepository.sende, typ 'nicht_planbar')",
+      "beweis": "banc S35 — 'le regime STRICT previent les NOUVEAUX bloques — eux seuls' : 2 cloches (ma4, ma5), 0 pour celui qui etait deja bloque"
+    },
+    {
+      "was": "Compteur 1 -> 3 -> 1 (rouge 3, non rejoue a l'ecran parce que le reglage est global et l'app en exploitation reelle) : mesure par machine sur un semis P-A2-* de cinq hommes, trois types Pflicht.",
+      "wo": "src/modules/verwaltung/logic.js (nichtPlanbar), banc S35",
+      "beweis": "banc S35 — 'nur_abgelaufen' = 1, 'auch_fehlend' = 3, retour = 1 (« le regime est LU, jamais accumule ») ; et la porte et l'assistant ecartent le MEME monde sous chaque regime"
+    },
+    {
+      "was": "Identite des motifs porte / assistant (rouge 3) : figee, la ou elle n'etait qu'une intention de commentaire.",
+      "wo": "src/lib/planungsAssistent.js (tuerLage / kandidatenBefund) lus par le banc, aucune ligne modifiee",
+      "beweis": "banc S35 — 'l'ASSISTANT dit le meme motif que la porte' : sperrText(assistant) === sperrText(porte), formateur de date compris"
+    },
+    {
+      "was": "La bascule est une DECISION : frage() avant l'acte, avec le libelle du regime et ce qu'il coute (gefahr=true vers auch_fehlend), okLabel « Regel andern ».",
+      "wo": "src/legacy/App.jsx (dokRegelWechseln)",
+      "beweis": "eslint propre ; bancs de balayage d'App.jsx (bau7, rollen-schreibrechte-ohne-schirm, r08-k0379) verts"
+    }
+  ],
+  "offen": [
+    "app:stammdaten n'est pas ferme par RLS : la porte du regime garde le geste de l'ecran et toute requete qui l'appelle, mais un role qui deposerait le BLOB entier par REST ecrirait encore dokumentRegel. Fermer la cle demande une migration (modele n403 / state:personalakte) — hors de ce chantier, nommee ici.",
+    "stammdatenSchreiben (src/lib/lohnsaetze.js, fichier de la PAIE) n'a aucune garde de role sur le blob : c'est la meme frontiere que ci-dessus, vue de l'autre cote.",
+    "Le 401 console recurrent sur .../functions/v1/admin-accounts (rouge 1 du mesureur) n'est pas touche : il ne vient d'aucun module de S35 (comptes/administration), il apparait sur TOUTES les pages du lot. A traiter par le correcteur de l'ecran des acces, avec la fonction serveur — pas depuis ici.",
+    "Le scenario demande les cloches « dans leur langue » : la cloche part en allemand (comme toutes les cloches de la maison) et c'est l'ecran du destinataire qui la traduit. Les deux nouvelles chaines de la cloche ne sont pas encore dans i18n (voir i18n_manquant) : elles s'afficheront en allemand tant qu'elles n'y sont pas.",
+    "Le regime reste un reglage GLOBAL : aucun scenario ne peut le basculer sur la base d'exploitation sans changer la planification de tout le monde. La preuve du 1 -> 3 -> 1 est donc machine (banc), pas ecran — et le restera tant que la base de production sera la seule base."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/einsatzsteuerung/logic.js",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/__tests__/agenten-szenario-s35-die-tuer-des-plans-sagt-warum.test.js"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [
+    { "de": "Sperrregel für die Planung ändern?", "fr": "Modifier la règle de blocage de la planification ?", "en": "Change the planning blocking rule?", "tr": "Planlama engelleme kuralı değiştirilsin mi?", "pl": "Zmienić regułę blokowania planowania?", "ro": "Modificați regula de blocare a planificării?" },
+    { "de": "Regel ändern", "fr": "Modifier la règle", "en": "Change rule", "tr": "Kuralı değiştir", "pl": "Zmień regułę", "ro": "Modifică regula" },
+    { "de": "Mitarbeiter neu gesperrt", "fr": "salariés nouvellement bloqués", "en": "employees newly blocked", "tr": "yeni engellenen çalışan", "pl": "nowo zablokowanych pracowników", "ro": "angajați nou blocați" },
+    { "de": "Nicht planbar — Nachweis fehlt", "fr": "Non planifiable — justificatif manquant", "en": "Not schedulable — certificate missing", "tr": "Planlanamaz — belge eksik", "pl": "Nie można zaplanować — brak zaświadczenia", "ro": "Nu poate fi planificat — lipsește documentul" },
+    { "de": "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel", "fr": "Pas de droit — l'administration décide de la règle de blocage", "en": "Not permitted — administration decides the blocking rule", "tr": "Yetki yok — engelleme kuralına idare karar verir", "pl": "Brak uprawnień — o regule blokowania decyduje administracja", "ro": "Fără drept — administrația decide regula de blocare" },
+    { "de": "Unbekannte Sperrregel — die Planung kennt nur zwei", "fr": "Règle de blocage inconnue — la planification n'en connaît que deux", "en": "Unknown blocking rule — planning knows only two", "tr": "Bilinmeyen engelleme kuralı — planlama yalnızca ikisini bilir", "pl": "Nieznana reguła blokowania — planowanie zna tylko dwie", "ro": "Regulă de blocare necunoscută — planificarea cunoaște doar două" },
+    { "de": "Sperrregel nicht gespeichert — nichts geändert", "fr": "Règle de blocage non enregistrée — rien n'a changé", "en": "Blocking rule not saved — nothing changed", "tr": "Engelleme kuralı kaydedilmedi — hiçbir şey değişmedi", "pl": "Reguła blokowania nie zapisana — nic nie zmieniono", "ro": "Regula de blocare nu a fost salvată — nimic nu s-a schimbat" }
+  ],
+  "css_manquant": [],
+  "notes": "FAUX ROUGE nomme : le rouge 2 du mesureur (« elle n'atteint pas l'ecran du tout, groupe VERWALTUNG absent du menu ») ne contredit pas l'app, il constate une doctrine ECRITE — DISPO_ALLOW dans src/lib/roles.js ne donne pas la vue 'stamm' a l'einsatzleiter (n156, « le profil s'ouvrait sur l'ecran d'un autre metier »). Cacher est PLUS fort que montrer-et-refuser ; l'attendu du scenario (« elle voit mais ne peut pas toucher ») decrit un ecran que la maison a decide de ne pas montrer. Ce qui manquait vraiment n'etait pas l'ecran : c'etait le refus DERRIERE l'ecran (n403, « la porte ecran n'est pas la porte reseau ») — construit. Le banc fige les DEUX moities pour que le prochain mesureur ne rejoue pas le meme rouge. Le rouge 1 (401 admin-accounts) est reel mais etranger a S35 : il tombe sur toutes les pages du lot, hors des modules de ce scenario, et n'est pas touche ici. Bancs voisins ROUGES ce soir et ETRANGERS a ce chantier (verifie : ils portent sur des cles betten/fahrgemeinschaften/material et psaLieferungStornieren, ajoutees par un autre correcteur dans le meme fichier pendant cette session) : n430-der-entfernte-hat-keine-waisen (3), agenten-axe-r07-a10-waisen-und-kaskaden (1), agenten-axe-r07-t-quer-nebenlauf-integritaet-grenzen (1), n158-kein-akt-ohne-spur ⑩ (1). Aucun semis en base : tout le travail de ce correcteur est machine (banc en memoire, setDemo(true)) — rien a rendre au sol."
+}

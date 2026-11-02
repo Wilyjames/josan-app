@@ -1,0 +1,1513 @@
+{
+ "tag": "2026-12-05",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-12-05|k10-kraftstoff-abweichungen#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T08:06",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/abweichungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "abweichungen",
+     "anker": "abweichungen.tor"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen"
+   ],
+   "kontrollen": [],
+   "text": "Kraftstoff ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-gf-lohnmonat#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T08:24",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/lohnmonat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "lohnmonat",
+     "anker": "lohnmonat"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohnmonat"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Lohn-Monat » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-fahrgemeinschaft-refus-buero#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T08:24",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/buero",
+   "tor": "bueroRepository.bearbeiten",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:buero"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Büro-Stunden“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:bueroRepository.bearbeiten"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie bueroRepository.bearbeiten (domaine buero) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "lohn-buero-eintragen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-master-postfach#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T09:00",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/postfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "postfach",
+     "anker": "postfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:postfach"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-verwaltung-refus-berichte-lesen#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T09:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/berichte_lesen",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Berichte lesen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.berichtAlsGelesen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie koordinationRepository.berichtAlsGelesen (domaine berichte_lesen) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "chefin-bericht-lesen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-qm-quartal#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T09:18",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-mitarbeiter-refus-material-planungrepository-writeweek#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T09:36",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/material/verweigert",
+   "tor": "planungRepository.writeWeek",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "plan:week:<semaine du geste>"
+     },
+     "hinweis": "la porte écrit la clef « plan:week:<semaine du geste> » du magasin (data/repositories/planung.js) : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Même garde planRechtFehler (src/data/repositories/planung.js:583-603, writeWeek à :789), même chemin updateWeek"
+   },
+   "deckt": [
+    "ma-tab:material",
+    "tor:planungRepository.writeWeek"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie planungRepository.writeWeek depuis « Material » : refusé.",
+   "rezept": {
+    "anker": [
+     "material-woche-position-editer"
+    ],
+    "schirm": "ma:material",
+    "quelle": "fiche BE|material|material-woche-position-editer de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "material-woche-position-editer"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-unterkunft-bilanz#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T09:54",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-projektmanager-refus-ln-anforderung#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T09:54",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/ln_anforderung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lnanfragen"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „LN anfordern“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lnAnfrageRepository.anfordern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie lnAnfrageRepository.anfordern (domaine ln_anforderung) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "teamleiter-ln-anfordern"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-teamleiter-quartal#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T10:30",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-statistiker-refus-lohn-export#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T10:30",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/lohn_export",
+   "tor": "lohnExportRepository.hinterlegen",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lohnexporte"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Export“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lohnExportRepository.hinterlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie lohnExportRepository.hinterlegen (domaine lohn_export) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "chefin-lohn-export"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-lohn-abweichungen#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T10:48",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/abweichungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "abweichungen",
+     "anker": "abweichungen.tor"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-master-fzfahrten#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T11:06",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fzfahrten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fzfahrten",
+     "anker": "fzfahrten"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzfahrten"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Fahrten je Fahrzeug » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-verwaltung-refus-entscheidung#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T11:06",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/entscheidung",
+   "tor": "entscheidungRepository.statusSetzen",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_entscheidungen"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:entscheidungRepository.statusSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "teamleiter-entscheidung-umsetzen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-einsatzleiter-nichtgetragen-nav-r2#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T11:06",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/aufgaben/einsatzleiter:tag:nav-r2",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "funktion:U|navigation|nav-r2",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/18"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "einsatzleiter:tag:nav-r2"
+   ],
+   "text": "Einsatzleitung fait : T13 ① L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est"
+  },
+  {
+   "id": "2026-12-05|k10-qm-verlauf#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T11:24",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/verlauf",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "verlauf",
+     "anker": "verlauf"
+    }
+   ],
+   "deckt": [
+    "ansicht:verlauf"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Verlauf (wer hat was getan) » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-mitarbeiter-refus-profil-notificationsrepository-sende#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T11:42",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/profil/verweigert",
+   "tor": "notificationsRepository.sende",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:notifv2"
+     },
+     "hinweis": "la porte écrit la clef « state:notifv2 » du magasin (notifications/repository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : Problem melden Unterkunft : src/legacy/App.jsx:19599 et boutons `gesperrt` :19637 et :19643"
+   },
+   "deckt": [
+    "ma-tab:profil",
+    "tor:notificationsRepository.sende"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie notificationsRepository.sende depuis « Profil » : refusé.",
+   "rezept": {
+    "anker": [
+     "master-backup-herunterladen"
+    ],
+    "schirm": "ma:profil",
+    "quelle": "fiche BE|master|master-backup-herunterladen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "master-backup-herunterladen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-fahrgemeinschaft-todos#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T12:00",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/menue/todos",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "text": "Fahrgemeinschaft ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-qm-refus-dateien#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T12:00",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/dateien",
+   "tor": "dateienRepository.baustelleArchivieren",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dateien_status"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben (porte dateienRepository.baustelleArchivieren, darfDateien)"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation",
+    "tor:dateienRepository.baustelleArchivieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie dateienRepository.baustelleArchivieren (domaine dateien) depuis « dokumentation » : refusé.",
+   "rezept": {
+    "anker": [
+     "dokumentation"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-material-refus-postfach-lnpostfachrepository-prioritaetsetzen#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T12:18",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/postfach/verweigert",
+   "tor": "lnPostfachRepository.prioritaetSetzen",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:ln_postfach"
+     },
+     "hinweis": "la porte écrit la clef « state:ln_postfach » du magasin (ln/postfachRepository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:postfach",
+    "tor:lnPostfachRepository.prioritaetSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Materialwirtschaft essaie lnPostfachRepository.prioritaetSetzen depuis « Baustellen-Postfach » : refusé.",
+   "rezept": {
+    "anker": [
+     "ln-postfach.prio-speichern"
+    ],
+    "schirm": "postfach",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "ln-postfach.prio-speichern"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-teamleiter-verlauf#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T12:36",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/verlauf",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf"
+    }
+   ],
+   "deckt": [
+    "ansicht:verlauf"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Verlauf (wer hat was getan) » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-statistiker-refus-qm-freigabe#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T12:36",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/qm_freigabe",
+   "tor": "qmFreigabeRepository.freigabeErteilen",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:qm_freigaben"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "abweichungen",
+     "anker": "abweichungen.tor"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:qmFreigabeRepository.freigabeErteilen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé.",
+   "rezept": {
+    "anker": [
+     "kontrolle-vorbereiten-r8"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-material-konto#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T12:54",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/konto",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "konto",
+     "anker": "konto"
+    }
+   ],
+   "deckt": [
+    "ansicht:konto"
+   ],
+   "kontrollen": [],
+   "text": "Materialwirtschaft ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-unterkunft-nichtgetragen-experience#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T12:54",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/1",
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Lage de Unterkunft consultée sous les trois réglages (téléphone 375 px, mode sombre, cran 140 %) : aucun défilement horizontal, aucun texte coupé. Échantillon sur l'écran d'arrivée ; la directive vaut pour tous les écrans, non reprise ici écran par écran."
+  },
+  {
+   "id": "2026-12-05|k10-gf-monat#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T13:12",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/monat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-unterkunft-refus-nichtkonformitaet#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T13:12",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/nichtkonformitaet",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "abweichungen",
+     "anker": "abweichungen.tor"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.bewerten"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie nichtkonformitaetenRepository.bewerten (domaine nichtkonformitaet) depuis « abweichungen » : refusé.",
+   "rezept": {
+    "anker": [
+     "nk-r2"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-teamleiter-refus-lohn-abzuege#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T13:48",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/lohn_abzuege",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kraftstoffRepository.lohnabzugAblehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "lage"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-statistiker-projekte#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T14:06",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/projekte",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "projekte",
+     "anker": "projekte"
+    }
+   ],
+   "deckt": [
+    "ansicht:projekte"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Projekte & Nachträge » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-qm-refus-entscheidung-vorschlag#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T14:06",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/entscheidung_vorschlag",
+   "tor": "entscheidungRepository.korrigieren",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_entscheidungen"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:entscheidungen",
+    "tor:entscheidungRepository.korrigieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie entscheidungRepository.korrigieren (domaine entscheidung_vorschlag) depuis « entscheidungen » : refusé.",
+   "rezept": {
+    "anker": [
+     "statistiker-entscheidung-korrigieren"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-kraftstoff-refus-assistent-planungrepository-writeweekzusammengefue#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T14:24",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/assistent/verweigert",
+   "tor": "planungRepository.writeWeekZusammengefuehrt",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "plan:week:<semaine du geste>"
+     },
+     "hinweis": "la porte écrit la clef « plan:week:<semaine du geste> » du magasin (data/repositories/planung.js) : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Ordre « Plane … » : la porte planSchreiben (src/legacy/App.jsx:5915-5921) n'a aucune garde de droit avant updateWeek (src/lib/assistent/planTuer.js, aucun darfSchreiben), le refus tombe à la porte : Keine Berechtigung: Rolle „kraftstoff“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). Lu, non exécuté."
+   },
+   "deckt": [
+    "ansicht:assistent",
+    "tor:planungRepository.writeWeekZusammengefuehrt"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie planungRepository.writeWeekZusammengefuehrt depuis « Josan-Assistent » : refusé.",
+   "rezept": {
+    "anker": [
+     "einsatzleiter-plan-kasten-poser"
+    ],
+    "schirm": "assistent",
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-kasten-poser de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-kasten-poser"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-einsatzleiter-fzliste#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T14:42",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/fzliste",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzliste",
+     "anker": "fzliste"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzliste"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Fahrzeugliste » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-lnb-refus-lohn-abzuege#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T14:42",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/lohn_abzuege",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kraftstoffRepository.lohnabzugAblehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "lage"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-fuhrpark-abweichungen#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T15:00",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/abweichungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "abweichungen",
+     "anker": "abweichungen.tor"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-gf-fahrgemeinschaft#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T15:18",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fahrgemeinschaft"
+    }
+   ],
+   "deckt": [
+    "ansicht:fahrgemeinschaft"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Fahrgemeinschaft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-fahrgemeinschaft-refus-antraege#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T15:18",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/antraege",
+   "tor": "sonstigeAntraegeRepository.abzugStornieren",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten",
+    "tor:sonstigeAntraegeRepository.abzugStornieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie sonstigeAntraegeRepository.abzugStornieren (domaine antraege) depuis « abwesenheiten » : refusé.",
+   "rezept": {
+    "anker": [
+     "lohn-abzuege-vorschuss-storno"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-teamleiter-nichtgetragen-cloches#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T15:18",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-09/teamleiter/0",
+    "ansicht:lage",
+    "kette:T7"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter relit sur sa Lage les faits qu'un maillon de chaîne (T7) lui a adressés : chacun nomme son objet et s'ouvre sur lui."
+  },
+  {
+   "id": "2026-12-05|k10-einsatzleiter-refus-nichtkonformitaet-abschluss#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T15:54",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/nichtkonformitaet_abschluss",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "abweichungen",
+     "anker": "abweichungen.tor"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé.",
+   "rezept": {
+    "anker": [
+     "nk-r2"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-projektmanager-assistent#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T16:12",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "assistent",
+     "anker": "assistent.tor"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-kraftstoff-refus-fzversicherung-fuhrparkrepository-versicherungloeschen#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T16:30",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzversicherung/verweigert",
+   "tor": "fuhrparkRepository.versicherungLoeschen",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzversicherung",
+    "tor:fuhrparkRepository.versicherungLoeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.versicherungLoeschen depuis « Versicherung » : refusé.",
+   "rezept": {
+    "anker": [
+     "fuhrpark-versicherung-loeschen"
+    ],
+    "schirm": "fzversicherung",
+    "quelle": "fiche BE|fuhrpark|fuhrpark-versicherung-loeschen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "fuhrpark-versicherung-loeschen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-05|k10-verwaltung-datencenter#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T16:48",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-projektmanager-refus-abschluss#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T16:48",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/abschluss",
+   "tor": "abschlussRepository.oeffnen",
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:monatsabschluss"
+     },
+     "body": {}
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Monatsabschluss“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat",
+    "tor:abschlussRepository.oeffnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé.",
+   "rezept": {
+    "anker": [
+     "chefin-monat-oeffnen"
+    ]
+   }
+  }
+ ]
+}

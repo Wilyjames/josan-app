@@ -1,0 +1,142 @@
+{
+ "tor": "verwaltungRepository.psaArtikelWiederherstellen",
+ "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3241)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "grund": 7,
+  "akteur": 7,
+  "drole": 7,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "verwaltung: psakleidung",
+  "master: verlauf",
+  "verwaltung: glocke",
+  "qm: psakleidung",
+  "gf: psakleidung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+  "akteur": {
+   "profil": "verwaltung",
+   "konto": "p-rolle-verwaltung"
+  },
+  "eingabe": {
+   "id": "vt2609-psa-art-weste",
+   "grund": "LAUF 4, essai : Artikel wird gebraucht",
+   "akteur": "Petra Sommer",
+   "drole": "verwaltung",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:verwaltung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Petra Sommer : un PSA-Artikel retiré : il revient du Papierkorb dans psaArtikel avec son id, son stock et son seuil (verwaltungRepository.psaArtikelWiederherstellen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|verwaltung|ohne-g0|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

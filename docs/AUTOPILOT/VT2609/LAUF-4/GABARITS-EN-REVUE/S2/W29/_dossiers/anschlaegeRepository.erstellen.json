@@ -1,0 +1,230 @@
+{
+ "tor": "anschlaegeRepository.erstellen",
+ "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "titel": 5,
+  "text": 5,
+  "zielgruppe": 5,
+  "gueltigBis": 5,
+  "dateiName": 5,
+  "dateiId": 5,
+  "von": 5,
+  "vonRolle": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "projektmanager: msgs",
+  "master: verlauf",
+  "projektmanager: glocke",
+  "statistiker: msgs",
+  "gf: msgs"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle",
+  "akteur": {
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager"
+  },
+  "eingabe": {
+   "titel": "LAUF 4, essai : Betriebsversammlung am Freitag",
+   "text": "Liebe Kolleginnen und Kollegen, am Freitag um 15:00 Uhr findet die Betriebsversammlung im Lager statt. Bitte pünktlich erscheinen.",
+   "zielgruppe": "alle",
+   "gueltigBis": "2026-12-04",
+   "dateiName": null,
+   "dateiId": null,
+   "von": "Ruben Alt",
+   "vonRolle": "projektmanager"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Ruben Alt : un Aushang au Schwarzes Brett (state:anschlaege, items) avec sa cible, sa validité et sa pièce jointe facultative (anschlaegeRepository.erstellen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "titel",
+    "text",
+    "zielgruppe",
+    "gueltigBis",
+    "dateiName",
+    "dateiId",
+    "von",
+    "vonRolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.erstellen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "titel",
+    "text",
+    "zielgruppe",
+    "gueltigBis",
+    "dateiName",
+    "dateiId",
+    "von",
+    "vonRolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|anschlaegeRepository.erstellen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "titel",
+    "text",
+    "zielgruppe",
+    "gueltigBis",
+    "dateiName",
+    "dateiId",
+    "von",
+    "vonRolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.erstellen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "titel",
+    "text",
+    "zielgruppe",
+    "gueltigBis",
+    "dateiName",
+    "dateiId",
+    "von",
+    "vonRolle"
+   ]
+  },
+  {
+   "id": "2026-12-04|projektmanager|ohne-m2|anschlaegeRepository.erstellen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "titel",
+    "text",
+    "zielgruppe",
+    "gueltigBis",
+    "dateiName",
+    "dateiId",
+    "von",
+    "vonRolle"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|projektmanager|funktion|pm-aushang-veroeffentlichen#v3",
+   "rezept": {
+    "familie": "be/projektmanager-2.mjs",
+    "anker": [
+     "pm-aushang-veroeffentlichen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Schwarzes Brett › Veröffentlichen (publier un Aushang)"
+   }
+  },
+  {
+   "id": "2026-11-27|gf|aushang-veroeffentlichen|brett#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   },
+   "eingabe": {
+    "titel": "VT2609 · Sicherheitshinweis Dezember",
+    "ziel": "alle Mitarbeiter",
+    "anhang": "VT2609-Aushang.pdf",
+    "gelesenVerstanden": true
+   }
+  },
+  {
+   "id": "2026-11-27|teamleiter|funktion|teamleiter-schwarzes-brett#v3",
+   "rezept": {
+    "familie": "be/teamleiter-4.mjs",
+    "anker": [
+     "teamleiter-schwarzes-brett"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-27",
+    "mitarbeiter": "M03",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Schwarzes Brett (msgs) — publier un Aushang"
+   }
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|funktion|einsatzleiter-brett-publier#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-4.mjs",
+    "anker": [
+     "einsatzleiter-brett-publier"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Mitteilungen › Schwarzes Brett — publier un Anschlag"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Mitteilungen › Schwarzes Brett — publier un Anschlag",
+   "input": "MsgsView monte <SchwarzesBrett darfVerwalten={darfSchreiben(\"anschlaege\",drole,brettRechte)}…/> ( App.jsx:7554-7562 ). Titre + texte + cible (tous / …",
+   "anker": "einsatzleiter-brett-publier",
+   "szenario": "BE|einsatzleiter|einsatzleiter-brett-publier"
+  },
+  {
+   "profil": "teamleiter",
+   "funktion": "Schwarzes Brett (msgs) — publier un Aushang",
+   "input": "Écran msgs › section Schwarzes Brett : champ Titel, publication (« Veröffentlichen »).",
+   "anker": "teamleiter-schwarzes-brett",
+   "szenario": "BE|teamleiter|teamleiter-schwarzes-brett"
+  },
+  {
+   "profil": "material",
+   "funktion": "Mitteilungen › Schwarzes Brett — publier / modifier / supprimer un Aushang",
+   "input": "Écran « Mitteilungen » → section Schwarzes Brett → Titel + texte → « Veröffentlichen ». L'id de la notification de publication est déterministe par (…",
+   "anker": "material-aushang-publier",
+   "szenario": "BE|material|material-aushang-publier"
+  },
+  {
+   "profil": "unterkunft",
+   "funktion": "Mitteilungen › Schwarzes Brett — Veröffentlichen",
+   "input": "Écran Mitteilungen (vue msgs ), section Schwarzes Brett, champ Titel + bouton Veröffentlichen. Le droit est vérifié par darfSchreiben(\"anschlaege\", d…",
+   "anker": "unterkunft-schwarzes-brett",
+   "szenario": "BE|unterkunft|unterkunft-schwarzes-brett"
+  }
+ ]
+}

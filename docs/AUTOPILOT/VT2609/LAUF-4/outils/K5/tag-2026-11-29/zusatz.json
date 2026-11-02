@@ -1,0 +1,3549 @@
+[
+  {
+    "id": "2026-11-29|master|tutorial-start|alle-profile#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:30",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:5214",
+    "eingabe": {
+      "menue": "🎓 Tutorial"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "chapitres du master",
+          "wert": "5"
+        },
+        {
+          "was": "chapitres des autres profils",
+          "wert": "les quinze autres profils, chacun avec les siens (Wortlaut 360)"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "menue",
+        "anker": "menue-tutorial"
+      },
+      {
+        "profil": "master",
+        "schirm": "menue",
+        "anker": "tutorial.start"
+      },
+      {
+        "profil": "master",
+        "schirm": "menue",
+        "anker": "tutorial.alle-profile"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346",
+      "klausel:347",
+      "klausel:373"
+    ],
+    "rezept": {
+      "anker": [
+        "menue-tutorial",
+        "tutorial.start",
+        "tutorial.alle-profile"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "kette": "T13",
+    "glied": 3,
+    "banc": {
+      "spielbar": false,
+      "motif": "la page d'accueil du Tutorial est une feuille du navigateur ; le banc tient le registre des chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le master ouvre 🎓 Tutorial : ses cinq chapitres et ceux des quinze autres profils"
+  },
+  {
+    "id": "2026-11-29|master|tutorial-kapitel|adm-konten-rechte#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:32",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "adm-konten-rechte",
+      "sicht": "stamm",
+      "schritte": 2,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre adm-konten-rechte",
+          "wert": "2 / 2"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "stamm",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "master",
+        "schirm": "stamm",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "master",
+        "schirm": "stamm",
+        "anker": "tutorial.stand",
+        "wert": "2 / 2"
+      },
+      {
+        "profil": "master",
+        "schirm": "stamm",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346",
+      "klausel:351"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "nach": [
+      "2026-11-29|master|tutorial-start|alle-profile#v3"
+    ],
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil master joue son chapitre « adm-konten-rechte » sur la démonstration : 2 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|gf|tutorial-kapitel|gf-stand-des-hauses#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:33",
+    "akteur": {
+      "profil": "gf",
+      "konto": "p-rolle-gf"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "gf-stand-des-hauses",
+      "sicht": "gfcockpit",
+      "schritte": 5,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre gf-stand-des-hauses",
+          "wert": "5 / 5"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "gf",
+        "schirm": "gfcockpit",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "gf",
+        "schirm": "gfcockpit",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "gf",
+        "schirm": "gfcockpit",
+        "anker": "tutorial.stand",
+        "wert": "5 / 5"
+      },
+      {
+        "profil": "gf",
+        "schirm": "gfcockpit",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil gf joue son chapitre « gf-stand-des-hauses » sur la démonstration : 5 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|teamleiter|tutorial-kapitel|tl-durchfuehrung-pruefen#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:34",
+    "akteur": {
+      "profil": "teamleiter",
+      "konto": "p-rolle-teamleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "tl-durchfuehrung-pruefen",
+      "sicht": "durchfuehrung",
+      "schritte": 7,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre tl-durchfuehrung-pruefen",
+          "wert": "7 / 7"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "durchfuehrung",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "durchfuehrung",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "durchfuehrung",
+        "anker": "tutorial.stand",
+        "wert": "7 / 7"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "durchfuehrung",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil teamleiter joue son chapitre « tl-durchfuehrung-pruefen » sur la démonstration : 7 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|einsatzleiter|tutorial-kapitel|el-wochenplan#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:35",
+    "akteur": {
+      "profil": "einsatzleiter",
+      "konto": "p-rolle-einsatzleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "el-wochenplan",
+      "sicht": "plan",
+      "schritte": 5,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre el-wochenplan",
+          "wert": "5 / 5"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "tutorial.stand",
+        "wert": "5 / 5"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil einsatzleiter joue son chapitre « el-wochenplan » sur la démonstration : 5 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|lohn|tutorial-kapitel|lohn-stunden-pruefen#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:36",
+    "akteur": {
+      "profil": "lohn",
+      "konto": "p-rolle-lohn"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "lohn-stunden-pruefen",
+      "sicht": "lohnmonat",
+      "schritte": 7,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre lohn-stunden-pruefen",
+          "wert": "7 / 7"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "tutorial.stand",
+        "wert": "7 / 7"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil lohn joue son chapitre « lohn-stunden-pruefen » sur la démonstration : 7 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|verwaltung|tutorial-kapitel|vw-wer-ist-planbar#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:37",
+    "akteur": {
+      "profil": "verwaltung",
+      "konto": "p-rolle-verwaltung"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "vw-wer-ist-planbar",
+      "sicht": "dokumente",
+      "schritte": 6,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre vw-wer-ist-planbar",
+          "wert": "6 / 6"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "tutorial.stand",
+        "wert": "6 / 6"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil verwaltung joue son chapitre « vw-wer-ist-planbar » sur la démonstration : 6 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|material|tutorial-kapitel|mat-woche#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:38",
+    "akteur": {
+      "profil": "material",
+      "konto": "p-rolle-material"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "mat-woche",
+      "sicht": "material",
+      "schritte": 5,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre mat-woche",
+          "wert": "5 / 5"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "material",
+        "schirm": "material",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "material",
+        "schirm": "material",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "material",
+        "schirm": "material",
+        "anker": "tutorial.stand",
+        "wert": "5 / 5"
+      },
+      {
+        "profil": "material",
+        "schirm": "material",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil material joue son chapitre « mat-woche » sur la démonstration : 5 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|fuhrpark|tutorial-kapitel|fp-fahrzeuge#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:39",
+    "akteur": {
+      "profil": "fuhrpark",
+      "konto": "p-rolle-fuhrpark"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "fp-fahrzeuge",
+      "sicht": "fzliste",
+      "schritte": 4,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre fp-fahrzeuge",
+          "wert": "4 / 4"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "fuhrpark",
+        "schirm": "fzliste",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "fuhrpark",
+        "schirm": "fzliste",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "fuhrpark",
+        "schirm": "fzliste",
+        "anker": "tutorial.stand",
+        "wert": "4 / 4"
+      },
+      {
+        "profil": "fuhrpark",
+        "schirm": "fzliste",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil fuhrpark joue son chapitre « fp-fahrzeuge » sur la démonstration : 4 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|kraftstoff|tutorial-kapitel|kf-anfrage-entscheiden#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:40",
+    "akteur": {
+      "profil": "kraftstoff",
+      "konto": "p-rolle-kraftstoff"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "kf-anfrage-entscheiden",
+      "sicht": "fuel",
+      "schritte": 7,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre kf-anfrage-entscheiden",
+          "wert": "7 / 7"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "tutorial.stand",
+        "wert": "7 / 7"
+      },
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil kraftstoff joue son chapitre « kf-anfrage-entscheiden » sur la démonstration : 7 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|unterkunft|tutorial-kapitel|uk-wer-braucht-ein-bett#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:41",
+    "akteur": {
+      "profil": "unterkunft",
+      "konto": "p-rolle-unterkunft"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "uk-wer-braucht-ein-bett",
+      "sicht": "unterkunft",
+      "schritte": 7,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre uk-wer-braucht-ein-bett",
+          "wert": "7 / 7"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "unterkunft",
+        "schirm": "unterkunft",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "unterkunft",
+        "schirm": "unterkunft",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "unterkunft",
+        "schirm": "unterkunft",
+        "anker": "tutorial.stand",
+        "wert": "7 / 7"
+      },
+      {
+        "profil": "unterkunft",
+        "schirm": "unterkunft",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil unterkunft joue son chapitre « uk-wer-braucht-ein-bett » sur la démonstration : 7 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|fahrgemeinschaft|tutorial-kapitel|fg-abfahrten#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:42",
+    "akteur": {
+      "profil": "fahrgemeinschaft",
+      "konto": "p-rolle-fahrgemeinschaft"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "fg-abfahrten",
+      "sicht": "fahrgemeinschaft",
+      "schritte": 5,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre fg-abfahrten",
+          "wert": "5 / 5"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "fahrgemeinschaft",
+        "schirm": "fahrgemeinschaft",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "fahrgemeinschaft",
+        "schirm": "fahrgemeinschaft",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "fahrgemeinschaft",
+        "schirm": "fahrgemeinschaft",
+        "anker": "tutorial.stand",
+        "wert": "5 / 5"
+      },
+      {
+        "profil": "fahrgemeinschaft",
+        "schirm": "fahrgemeinschaft",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil fahrgemeinschaft joue son chapitre « fg-abfahrten » sur la démonstration : 5 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|statistiker|tutorial-kapitel|st-wirtschaft#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:43",
+    "akteur": {
+      "profil": "statistiker",
+      "konto": "p-rolle-statistiker"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "st-wirtschaft",
+      "sicht": "defizit",
+      "schritte": 5,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre st-wirtschaft",
+          "wert": "5 / 5"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "tutorial.stand",
+        "wert": "5 / 5"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil statistiker joue son chapitre « st-wirtschaft » sur la démonstration : 5 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|lnb|tutorial-kapitel|lnb-postfach-lesen#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:44",
+    "akteur": {
+      "profil": "lnb",
+      "konto": "p-rolle-lnb"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "lnb-postfach-lesen",
+      "sicht": "ln",
+      "schritte": 7,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre lnb-postfach-lesen",
+          "wert": "7 / 7"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "tutorial.stand",
+        "wert": "7 / 7"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil lnb joue son chapitre « lnb-postfach-lesen » sur la démonstration : 7 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|projektmanager|tutorial-kapitel|pm-projekt-lesen#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:45",
+    "akteur": {
+      "profil": "projektmanager",
+      "konto": "p-rolle-projektmanager"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "pm-projekt-lesen",
+      "sicht": "projekte",
+      "schritte": 5,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre pm-projekt-lesen",
+          "wert": "5 / 5"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "projektmanager",
+        "schirm": "projekte",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "projektmanager",
+        "schirm": "projekte",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "projektmanager",
+        "schirm": "projekte",
+        "anker": "tutorial.stand",
+        "wert": "5 / 5"
+      },
+      {
+        "profil": "projektmanager",
+        "schirm": "projekte",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil projektmanager joue son chapitre « pm-projekt-lesen » sur la démonstration : 5 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|qm|tutorial-kapitel|qm-abweichung#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:46",
+    "akteur": {
+      "profil": "qm",
+      "konto": "p-rolle-qm"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "qm-abweichung",
+      "sicht": "abweichungen",
+      "schritte": 6,
+      "modus": "Übungsmodus (Demonstration)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre qm-abweichung",
+          "wert": "6 / 6"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "qm",
+        "schirm": "abweichungen",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "qm",
+        "schirm": "abweichungen",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "qm",
+        "schirm": "abweichungen",
+        "anker": "tutorial.stand",
+        "wert": "6 / 6"
+      },
+      {
+        "profil": "qm",
+        "schirm": "abweichungen",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.weiter",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le profil qm joue son chapitre « qm-abweichung » sur la démonstration : 6 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|mitarbeiter|tutorial-kapitel|ma-heute#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T19:00",
+    "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m07"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/TutorialStart.jsx:65",
+    "eingabe": {
+      "kapitel": "ma-heute",
+      "sicht": "heute",
+      "schritte": 7,
+      "rolleImUebungsmodus": "le Mitarbeiter d'exemple de la démonstration (demoRolle), jamais Kamil Nowak"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "halos du chapitre ma-heute",
+          "wert": "7 / 7"
+        },
+        {
+          "was": "écritures vers le serveur pendant le chapitre",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "heute",
+        "anker": "tutorial.leiste"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "heute",
+        "anker": "tutorial.halo"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "heute",
+        "anker": "tutorial.ende"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:346"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.kapitel",
+        "tutorial.halo",
+        "tutorial.ende"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "nach": [
+      "2026-11-29|mitarbeiter|anwesenheit-feierabend|M07-B06-0600#v3"
+    ],
+    "banc": {
+      "spielbar": false,
+      "motif": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "M07, après son Feierabend, joue le chapitre « ma-heute » du Mitarbeiter sur la démonstration : 7 halos, aucune écriture serveur"
+  },
+  {
+    "id": "2026-11-29|master|tutorial-null-schreiben|uebungsmodus#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:50",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/modules/tutorial/sitzung.js:17",
+    "eingabe": {
+      "beenden": "Beenden (bandeau du Übungsmodus)",
+      "kapitelGespielt": [
+        "adm-konten-rechte",
+        "gf-stand-des-hauses",
+        "tl-durchfuehrung-pruefen",
+        "el-wochenplan",
+        "lohn-stunden-pruefen",
+        "vw-wer-ist-planbar",
+        "mat-woche",
+        "fp-fahrzeuge",
+        "kf-anfrage-entscheiden",
+        "uk-wer-braucht-ein-bett",
+        "fg-abfahrten",
+        "st-wirtschaft",
+        "lnb-postfach-lesen",
+        "pm-projekt-lesen",
+        "qm-abweichung",
+        "ma-heute"
+      ]
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "écritures vers le serveur pendant les seize chapitres",
+          "wert": "0"
+        },
+        {
+          "was": "le monde réel après Beenden",
+          "wert": "inchangé : le Wochenplan du 29.11 porte les quinze Schichten posées à 04:30"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "menue",
+        "anker": "tutorial.leiste-beenden"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "wochenplan.zeile",
+        "wert": "06:00-18:00"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:347",
+      "klausel:351"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.leiste",
+        "tutorial.leiste-beenden"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "nach": [
+      "2026-11-29|master|tutorial-kapitel|adm-konten-rechte#v3",
+      "2026-11-29|gf|tutorial-kapitel|gf-stand-des-hauses#v3",
+      "2026-11-29|teamleiter|tutorial-kapitel|tl-durchfuehrung-pruefen#v3",
+      "2026-11-29|einsatzleiter|tutorial-kapitel|el-wochenplan#v3",
+      "2026-11-29|lohn|tutorial-kapitel|lohn-stunden-pruefen#v3",
+      "2026-11-29|verwaltung|tutorial-kapitel|vw-wer-ist-planbar#v3",
+      "2026-11-29|material|tutorial-kapitel|mat-woche#v3",
+      "2026-11-29|fuhrpark|tutorial-kapitel|fp-fahrzeuge#v3",
+      "2026-11-29|kraftstoff|tutorial-kapitel|kf-anfrage-entscheiden#v3",
+      "2026-11-29|unterkunft|tutorial-kapitel|uk-wer-braucht-ein-bett#v3",
+      "2026-11-29|fahrgemeinschaft|tutorial-kapitel|fg-abfahrten#v3",
+      "2026-11-29|statistiker|tutorial-kapitel|st-wirtschaft#v3",
+      "2026-11-29|lnb|tutorial-kapitel|lnb-postfach-lesen#v3",
+      "2026-11-29|projektmanager|tutorial-kapitel|pm-projekt-lesen#v3",
+      "2026-11-29|qm|tutorial-kapitel|qm-abweichung#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le master quitte le Übungsmodus : rien de ce que les chapitres ont fait n'a quitté l'appareil, le Wochenplan réel est intact"
+  },
+  {
+    "id": "2026-11-29|master|demo-daten|showroom#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:55",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:6061",
+    "eingabe": {
+      "modus": "Übungsmodus (Demonstration)",
+      "ansicht": "Showroom"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Team-Feed de la démonstration",
+          "wert": "une mitteilung angepinnt et une question avec réponse, signées de noms inventés"
+        },
+        {
+          "was": "écritures vers le serveur",
+          "wert": "0"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "showroom",
+        "anker": "hoch474-showroom"
+      },
+      {
+        "profil": "master",
+        "schirm": "dokumentation",
+        "anker": "dokumentation.wahl"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "ansicht:showroom",
+      "klausel:345",
+      "klausel:350",
+      "klausel:484",
+      "klausel:199"
+    ],
+    "rezept": {
+      "anker": [
+        "hoch474-showroom",
+        "dokumentation.wahl"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "nach": [
+      "2026-11-29|master|tutorial-start|alle-profile#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Dans le Übungsmodus, le master ouvre le Showroom et la Dokumentation : les données de démo, aux noms inventés, expliquent l'écran"
+  },
+  {
+    "id": "2026-11-29|master|tutorial-telefon|375px#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:00",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:5214",
+    "eingabe": {
+      "breite": "375 x 812 (téléphone en portrait)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "page d'accueil et carte du lecteur",
+          "wert": "dans la largeur, sans défilement horizontal"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "menue",
+        "anker": "tutorial.start"
+      },
+      {
+        "profil": "master",
+        "schirm": "menue",
+        "anker": "tutorial.karte"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:357",
+      "klausel:360",
+      "klausel:361"
+    ],
+    "rezept": {
+      "anker": [
+        "tutorial.start",
+        "tutorial.karte"
+      ],
+      "ankerVorschlag": [
+        "tutorial"
+      ]
+    },
+    "nach": [
+      "2026-11-29|master|tutorial-start|alle-profile#v3"
+    ],
+    "banc": {
+      "spielbar": false,
+      "motif": "mise en page au téléphone (375 px) : seul l'écran la juge"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le Tutorial au téléphone en portrait : la page d'accueil et la carte du lecteur tiennent dans 375 px"
+  },
+  {
+    "id": "2026-11-29|master|gate-sweep-lesen|diagnose#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:10",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/1",
+    "tor": null,
+    "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:1259",
+    "eingabe": {
+      "ansicht": "System-Health › GATE SWEEP · REPOSITORY-TORE"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "portes du registre (gate-sweep.json du 10.10, mesuré)",
+          "wert": "661"
+        },
+        {
+          "was": "contrôles verts",
+          "wert": "4039"
+        },
+        {
+          "was": "contrôles rouges",
+          "wert": "0"
+        },
+        {
+          "was": "sans objet",
+          "wert": "3232"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "diagnose",
+        "anker": "gate-sweep",
+        "wert": "661 portes · 0 rouge"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:232"
+    ],
+    "rezept": {
+      "familie": "rz-master-gate-sweep.schirm.mjs",
+      "anker": [
+        "gate-sweep"
+      ]
+    },
+    "kette": "T14",
+    "glied": 1,
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le master relit à la Diagnose le Gate Sweep que le banc a produit : 661 portes (la prose en annonçait 633), onze contrôles, zéro rouge"
+  },
+  {
+    "id": "2026-11-29|teamleiter|falscher-akteur|dokumentation-schwellen#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:20",
+    "akteur": {
+      "profil": "teamleiter",
+      "konto": "p-rolle-teamleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/2",
+    "tor": "dokumentationRepository.regelnSpeichern",
+    "torOrt": "src/modules/dokumentation/repository.js:913",
+    "aufruf": "src/modules/dokumentation/components/DokumentationBereich.jsx:223",
+    "eingabe": {
+      "schwellen": {
+        "lnTage": 5
+      },
+      "drole": "teamleiter",
+      "ecran": "le panneau des Schwellen est absent pour le Teamleiter ; la même écriture part ensuite avec sa session"
+    },
+    "erwartet": {
+      "ergebnis": "refus",
+      "motif": "Nur Geschäftsführung und Administrator dürfen die Schwellen regeln"
+    },
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "dokumentation",
+        "anker": "dokumentation.schritte"
+      },
+      {
+        "profil": "master",
+        "schirm": "diagnose",
+        "anker": "gate-sweep",
+        "zustand": "WRONG ACTOR vert pour dokumentationRepository.regelnSpeichern"
+      }
+    ],
+    "kontrollen": [
+      "WRONG ACTOR"
+    ],
+    "deckt": [
+      "tor:dokumentationRepository.regelnSpeichern"
+    ],
+    "rezept": {
+      "anker": [
+        "dokumentation.schritte"
+      ],
+      "ankerVorschlag": [
+        "master-gate-sweep"
+      ]
+    },
+    "kette": "T14",
+    "glied": 2,
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Famille Dokumentation (11.09) : le Teamleiter pousse le réglage des Schwellen ; la porte refuse et nomme son motif"
+  },
+  {
+    "id": "2026-11-29|statistiker|falscher-akteur|datencenter-anfordern#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:25",
+    "akteur": {
+      "profil": "statistiker",
+      "konto": "p-rolle-statistiker"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/2",
+    "tor": "datencenterRepository.unterlageAnfordern",
+    "torOrt": "src/modules/datencenter/repository.js:315",
+    "aufruf": "src/modules/datencenter/hooks.js:166",
+    "eingabe": {
+      "dokument": "P-VT2609-M12-Bahnarzt-Untersuchung.pdf (Ioana Dumitru, gültig bis 2026-12-06)",
+      "notiz": "",
+      "drole": "statistiker"
+    },
+    "erwartet": {
+      "ergebnis": "refus",
+      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
+    },
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "datencenter",
+        "anker": "dcz-r2"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "verlauf",
+        "anker": "teamleiter-verlauf-lire",
+        "zustand": "zugriff verweigert, domaine dateien"
+      }
+    ],
+    "kontrollen": [
+      "WRONG ACTOR"
+    ],
+    "deckt": [
+      "tor:datencenterRepository.unterlageAnfordern"
+    ],
+    "rezept": {
+      "anker": [
+        "dcz-r2"
+      ],
+      "ankerVorschlag": [
+        "master-gate-sweep"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Famille Datencenter (30.09) : le Statistiker réclame une pièce au Datencenter ; la garde « Dateien & Postfach » refuse et le toast nomme le motif"
+  },
+  {
+    "id": "2026-11-29|master|vue-oeffnen|material#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:30",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/5",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:5304",
+    "eingabe": {
+      "menue": "Material",
+      "view": "material"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "écran material",
+          "wert": "rendu, ni « Wird geladen » ni écran vide"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "material",
+        "anker": "material-rueckgabe-radar"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "ansicht:material"
+    ],
+    "rezept": {
+      "familie": "u-menue.schirm.mjs",
+      "anker": [
+        "material-rueckgabe-radar"
+      ],
+      "ankerVorschlag": [
+        "navg.material"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le master ouvre « Material » par son entrée du menu : l'écran se rend"
+  },
+  {
+    "id": "2026-11-29|master|vue-oeffnen|unbest#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:31",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/5",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:5304",
+    "eingabe": {
+      "menue": "Bestätigungen (KOMMUNIKATION)",
+      "view": "unbest"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "écran unbest",
+          "wert": "rendu, ni « Wird geladen » ni écran vide"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "ansicht:unbest"
+    ],
+    "rezept": {
+      "familie": "u-menue.schirm.mjs",
+      "anker": [
+        "einsatzleiter-unbest-board-lecture"
+      ],
+      "ankerVorschlag": [
+        "navg.unbest"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le master ouvre « Bestätigungen (KOMMUNIKATION) » par son entrée du menu : l'écran se rend"
+  },
+  {
+    "id": "2026-11-29|master|vue-oeffnen|lohnauto#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:32",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/5",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:5304",
+    "eingabe": {
+      "menue": "Lohn (automatisch)",
+      "view": "lohnauto"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "écran lohnauto",
+          "wert": "rendu, ni « Wird geladen » ni écran vide"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "ansicht:lohnauto"
+    ],
+    "rezept": {
+      "familie": "u-menue.schirm.mjs",
+      "anker": [
+        "lohn-monat-ouvrir"
+      ],
+      "ankerVorschlag": [
+        "navg.lohnauto"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le master ouvre « Lohn (automatisch) » par son entrée du menu : l'écran se rend"
+  },
+  {
+    "id": "2026-11-29|master|vue-oeffnen|lohn#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:33",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/5",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:5304",
+    "eingabe": {
+      "menue": "Lohnabrechnungen",
+      "view": "lohn"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "écran lohn",
+          "wert": "rendu, ni « Wird geladen » ni écran vide"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "lohn",
+        "anker": "chefin-lohn-abzuege"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "ansicht:lohn"
+    ],
+    "rezept": {
+      "familie": "u-menue.schirm.mjs",
+      "anker": [
+        "chefin-lohn-abzuege"
+      ],
+      "ankerVorschlag": [
+        "navg.lohn"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le master ouvre « Lohnabrechnungen » par son entrée du menu : l'écran se rend"
+  },
+  {
+    "id": "2026-11-29|master|vue-oeffnen|loehne#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:34",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/5",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:5304",
+    "eingabe": {
+      "menue": "Stundenlöhne",
+      "view": "loehne"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "écran loehne",
+          "wert": "rendu, ni « Wird geladen » ni écran vide"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "loehne",
+        "anker": "lohn-stundenloehne"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "ansicht:loehne"
+    ],
+    "rezept": {
+      "familie": "u-menue.schirm.mjs",
+      "anker": [
+        "lohn-stundenloehne"
+      ],
+      "ankerVorschlag": [
+        "navg.loehne"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le master ouvre « Stundenlöhne » par son entrée du menu : l'écran se rend"
+  },
+  {
+    "id": "2026-11-29|master|vue-oeffnen|projekte#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:35",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/5",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:5304",
+    "eingabe": {
+      "menue": "Projekte & Nachträge",
+      "view": "projekte"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "écran projekte",
+          "wert": "rendu, ni « Wird geladen » ni écran vide"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "projekte",
+        "anker": "chefin-nachtrag"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "ansicht:projekte"
+    ],
+    "rezept": {
+      "familie": "u-menue.schirm.mjs",
+      "anker": [
+        "chefin-nachtrag"
+      ],
+      "ankerVorschlag": [
+        "navg.projekte"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le master ouvre « Projekte & Nachträge » par son entrée du menu : l'écran se rend"
+  },
+  {
+    "id": "2026-11-29|master|vue-oeffnen|stamm#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:36",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/5",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:5304",
+    "eingabe": {
+      "menue": "Stammdaten",
+      "view": "stamm"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "écran stamm",
+          "wert": "rendu, ni « Wird geladen » ni écran vide"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "stamm",
+        "anker": "master-mitarbeiter-crud"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "ansicht:stamm"
+    ],
+    "rezept": {
+      "familie": "u-menue.schirm.mjs",
+      "anker": [
+        "master-mitarbeiter-crud"
+      ],
+      "ankerVorschlag": [
+        "navg.stamm"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le master ouvre « Stammdaten » par son entrée du menu : l'écran se rend"
+  },
+  {
+    "id": "2026-11-29|master|vue-oeffnen|bestaetigungen#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:37",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/5",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:5304",
+    "eingabe": {
+      "menue": "Bestätigungen (PERSONAL & KOSTEN)",
+      "view": "bestaetigungen"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "écran bestaetigungen",
+          "wert": "rendu, ni « Wird geladen » ni écran vide"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "bestaetigungen",
+        "anker": "verwaltung-bestaetigungen"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "ansicht:bestaetigungen"
+    ],
+    "rezept": {
+      "familie": "u-menue.schirm.mjs",
+      "anker": [
+        "verwaltung-bestaetigungen"
+      ],
+      "ankerVorschlag": [
+        "navg.bestaetigungen"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le master ouvre « Bestätigungen (PERSONAL & KOSTEN) » par son entrée du menu : l'écran se rend"
+  },
+  {
+    "id": "2026-11-29|teamleiter|wochenbericht|KW48#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:45",
+    "akteur": {
+      "profil": "teamleiter",
+      "konto": "p-rolle-teamleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/teamleiter/0",
+    "tor": "koordinationRepository.berichtSpeichern",
+    "torOrt": "src/modules/koordination/repository.js:1757",
+    "aufruf": "src/modules/todo/components/TodoEcke.jsx:115",
+    "eingabe": {
+      "periode": "woche",
+      "datum": "2026-11-23",
+      "abteilung": "teamleiter",
+      "titel": "Lage der Woche KW 48",
+      "text": "Sieben Baustellen besetzt (B01 bis B07), Sonntag 29.11 mit Sonntagszuschlag 50 % auf allen fünfzehn Schichten, Tankbelege nr 4, 6, 14 und 25 in Prüfung, Lohnabzug M03 50 € vorgeschlagen."
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Bericht KW 48 du Teamleiter",
+          "wert": "Wochenbericht · 23.11.2026 bis 29.11.2026"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "gf",
+        "schirm": "berichte",
+        "anker": "chefin-bericht-lesen",
+        "zustand": "neu"
+      },
+      {
+        "profil": "master",
+        "schirm": "berichte",
+        "anker": "chefin-bericht-lesen"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT",
+      "NOTIFICATION"
+    ],
+    "deckt": [
+      "tor:koordinationRepository.berichtSpeichern"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le Teamleiter envoie son Wochenbericht KW 48 à la Leitung"
+  },
+  {
+    "id": "2026-11-29|teamleiter|ziel-setzen|durchfuehrung-29-11#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:50",
+    "akteur": {
+      "profil": "teamleiter",
+      "konto": "p-rolle-teamleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/teamleiter/0",
+    "tor": "koordinationRepository.zielSpeichern",
+    "torOrt": "src/modules/koordination/repository.js:1752",
+    "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1242",
+    "eingabe": {
+      "periode": "tag",
+      "datum": "2026-11-29",
+      "rolle": "einsatzleiter",
+      "titel": "Durchführung der 15 Sonntagsschichten festgestellt"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Ziel du 29.11 pour l'Einsatzleitung",
+          "wert": "offen"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "todos",
+        "anker": "einsatzleiter-todos-ziele-bericht",
+        "zustand": "offen"
+      },
+      {
+        "profil": "gf",
+        "schirm": "ziele",
+        "anker": "chefin-ziel-pruefen"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT",
+      "NOTIFICATION"
+    ],
+    "deckt": [
+      "tor:koordinationRepository.zielSpeichern"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le Teamleiter fixe à l'Einsatzleitung l'objectif du jour : la Durchführung des quinze Schichten du dimanche"
+  },
+  {
+    "id": "2026-11-29|teamleiter|ziel-anpassen|durchfuehrung-29-11#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T08:55",
+    "akteur": {
+      "profil": "teamleiter",
+      "konto": "p-rolle-teamleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/teamleiter/0",
+    "tor": "koordinationRepository.zielSpeichern",
+    "torOrt": "src/modules/koordination/repository.js:1752",
+    "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1242",
+    "eingabe": {
+      "ziel": "Durchführung der 15 Sonntagsschichten festgestellt",
+      "titel": "Durchführung der 15 Sonntagsschichten bis 18:30 festgestellt",
+      "beschreibung": "Feierabend 18:00, Feststellung je Mann danach"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "titre de l'objectif",
+          "wert": "Durchführung der 15 Sonntagsschichten bis 18:30 festgestellt"
+        },
+        {
+          "was": "statut",
+          "wert": "offen (inchangé)"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "todos",
+        "anker": "einsatzleiter-todos-ziele-bericht"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "ziele",
+        "anker": "teamleiter-ziel-anlegen"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT",
+      "NOTIFICATION"
+    ],
+    "deckt": [
+      "tor:koordinationRepository.zielSpeichern"
+    ],
+    "nach": [
+      "2026-11-29|teamleiter|ziel-setzen|durchfuehrung-29-11#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le Teamleiter ajuste l'objectif : l'heure limite 18:30 entre dans le titre, le statut reste ouvert"
+  },
+  {
+    "id": "2026-11-29|teamleiter|aufgabe-blockiert|absperrmaterial-B06#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T13:20",
+    "akteur": {
+      "profil": "teamleiter",
+      "konto": "p-rolle-teamleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/teamleiter/0",
+    "tor": "koordinationRepository.todoStatus",
+    "torOrt": "src/modules/koordination/repository.js:1744",
+    "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:686",
+    "eingabe": {
+      "aufgabe": "Absperrmaterial für VT2609-B06 Nürnberg nachliefern (2 Pakete)",
+      "status": "blockiert",
+      "blockGrund": "Bestand VT2609 Absperrmaterial reserviert, Nachlieferung frühestens 01.12"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "statut de l'Aufgabe",
+          "wert": "blockiert"
+        },
+        {
+          "was": "motif lu par le porteur",
+          "wert": "Bestand VT2609 Absperrmaterial reserviert, Nachlieferung frühestens 01.12"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "material",
+        "schirm": "todos",
+        "anker": "einsatzleiter-todos-meine-aufgaben",
+        "zustand": "blockiert"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "ueberwachung",
+        "anker": "teamleiter-ueberwachung-zugewiesen",
+        "zustand": "blockiert"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT",
+      "NOTIFICATION"
+    ],
+    "deckt": [
+      "tor:koordinationRepository.todoStatus"
+    ],
+    "nach": [
+      "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-zuweisen#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "L'Aufgabe confiée au Material pour B06 est bloquée, avec son motif"
+  },
+  {
+    "id": "2026-11-29|gf|eskalation-lesen|absperrmaterial-B06#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T13:25",
+    "akteur": {
+      "profil": "gf",
+      "konto": "p-rolle-gf"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/teamleiter/0",
+    "tor": null,
+    "aufruf": "src/modules/koordination/components/TeamleiterBereich.jsx:1377",
+    "eingabe": {
+      "ansicht": "Überwachung"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Aufgabe Absperrmaterial B06",
+          "wert": "blockiert, motif affiché, remontée à la Geschäftsführung"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "gf",
+        "schirm": "ueberwachung",
+        "anker": "chefin-ueberwachung",
+        "zustand": "blockiert"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "koord",
+        "anker": "teamleiter-koord-cockpit"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [],
+    "nach": [
+      "2026-11-29|teamleiter|aufgabe-blockiert|absperrmaterial-B06#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "L'escalade : la GF lit dans son Überwachung l'Aufgabe bloquée et son motif"
+  },
+  {
+    "id": "2026-11-29|einsatzleiter|bestaetigung-erinnern|alle-29-11#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T04:51",
+    "akteur": {
+      "profil": "einsatzleiter",
+      "konto": "p-rolle-einsatzleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/15",
+    "tor": "rueckRepository.erinnern",
+    "torOrt": "src/modules/bestaetigung/repository.js:546",
+    "aufruf": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:253",
+    "eingabe": {
+      "woche": "KW 48 (Montag 2026-11-23)",
+      "tag": "2026-11-29",
+      "namen": [
+        "Jonas Weber",
+        "Emre Kaya",
+        "Camille Perrin",
+        "Oliver Grant",
+        "Lukas Brandt",
+        "Andrei Popescu",
+        "Kamil Nowak",
+        "Léa Martin",
+        "Mehmet Yıldız",
+        "Tobias Reim",
+        "Sarah Collins",
+        "Ioana Dumitru",
+        "Piotr Zieliński",
+        "Stefan Huber",
+        "Burak Şahin"
+      ],
+      "hinweis": "Sonntag, Sonntagszuschlag 50 %"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Mitarbeiter relancés",
+          "wert": "15"
+        },
+        {
+          "was": "cran d'escalade",
+          "wert": "Stufe 1"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-erinnern",
+        "zustand": "Stufe 1"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "chat",
+        "anker": "mitarbeiter-chat-dispo"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT"
+    ],
+    "deckt": [
+      "tor:rueckRepository.erinnern"
+    ],
+    "nach": [
+      "2026-11-29|einsatzleiter|schicht-setzen|M15-B06-0600#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Dimanche (SZ 50 %) : l'Einsatzleitung relance les quinze Schichten encore à confirmer"
+  },
+  {
+    "id": "2026-11-29|einsatzleiter|bestaetigung-stellvertretend|M15-B06-0600#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T05:00",
+    "akteur": {
+      "profil": "einsatzleiter",
+      "konto": "p-rolle-einsatzleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/15",
+    "tor": "rueckRepository.erfassen",
+    "torOrt": "src/modules/bestaetigung/repository.js:487",
+    "aufruf": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:269",
+    "eingabe": {
+      "mitarbeiter": "M15",
+      "name": "Burak Şahin",
+      "umfang": "schicht",
+      "schicht": "2026-11-29 VT2609-B06 Nürnberg 06:00-18:00 375 HIB",
+      "antwort": "bestaetigt",
+      "quelle": "whatsapp"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Rückmeldung M15",
+          "wert": "erfasst, wartet auf Validierung"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-rueckmeldung-erfassen",
+        "zustand": "offen"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT"
+    ],
+    "deckt": [
+      "tor:rueckRepository.erfassen"
+    ],
+    "nach": [
+      "2026-11-29|einsatzleiter|bestaetigung-erinnern|alle-29-11#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "M15 répond à la relance par WhatsApp : l'Einsatzleitung saisit sa réponse stellvertretend"
+  },
+  {
+    "id": "2026-11-29|einsatzleiter|bestaetigung-validieren|M15-B06-0600#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T05:01",
+    "akteur": {
+      "profil": "einsatzleiter",
+      "konto": "p-rolle-einsatzleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/15",
+    "tor": "rueckRepository.validieren",
+    "torOrt": "src/modules/bestaetigung/repository.js:575",
+    "aufruf": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:307",
+    "eingabe": {
+      "rueckmeldung": "M15 · Schicht 2026-11-29 B06 · bestätigt (WhatsApp)"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Schicht M15 2026-11-29 B06",
+          "wert": "bestätigt (stellvertretend erfasst)"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-schicht-bestaetigen",
+        "zustand": "bestätigt"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "unbest",
+        "anker": "teamleiter-unbest-board"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "wochenplan.zeile",
+        "zustand": "bestätigt"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT"
+    ],
+    "deckt": [
+      "tor:rueckRepository.validieren"
+    ],
+    "nach": [
+      "2026-11-29|einsatzleiter|bestaetigung-stellvertretend|M15-B06-0600#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "L'Einsatzleitung valide la réponse de M15 : sa Schicht passe à « bestätigt » stellvertretend"
+  },
+  {
+    "id": "2026-11-29|einsatzleiter|nav-lupe|sahin#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:20",
+    "akteur": {
+      "profil": "einsatzleiter",
+      "konto": "p-rolle-einsatzleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/16",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:4969",
+    "eingabe": {
+      "taste": "Ctrl+K",
+      "suche": "Şahin"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "résultat",
+          "wert": "Burak Şahin, s'ouvre sur sa Personalakte"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nav-lupe",
+        "anker": "lupe-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nav-lupe",
+        "anker": "lupe-r2"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "schirm-p5:nav-lupe"
+    ],
+    "rezept": {
+      "anker": [
+        "lupe-r1",
+        "lupe-r2"
+      ],
+      "ankerVorschlag": [
+        "nav-lupe"
+      ]
+    },
+    "kette": "T13",
+    "glied": 4,
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "La loupe étendue : Ctrl+K, « Şahin », la Personalakte de M15 s'ouvre"
+  },
+  {
+    "id": "2026-11-29|einsatzleiter|nav-favoriten|unbest#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:22",
+    "akteur": {
+      "profil": "einsatzleiter",
+      "konto": "p-rolle-einsatzleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/16",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:4979",
+    "eingabe": {
+      "ansicht": "Bestätigungen (unbest)",
+      "geste": "☆ Favorit"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "groupe Favoriten en tête du menu",
+          "wert": "Bestätigungen"
+        },
+        {
+          "was": "stockage",
+          "wert": "sur l'appareil seulement (josan:navigation), rien au Verlauf"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nav-favoriten",
+        "anker": "nav.favorit"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "menue",
+        "anker": "menue-favoriten"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "menue",
+        "anker": "nav-fav-zeile"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "schirm-p5:nav-favoriten"
+    ],
+    "rezept": {
+      "anker": [
+        "nav.favorit",
+        "menue-favoriten"
+      ],
+      "ankerVorschlag": [
+        "nav-lupe"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "L'Einsatzleitung met « Bestätigungen » en favori : le groupe « Favoriten » apparaît en tête du menu"
+  },
+  {
+    "id": "2026-11-29|einsatzleiter|nav-tasten|kurz#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T07:24",
+    "akteur": {
+      "profil": "einsatzleiter",
+      "konto": "p-rolle-einsatzleiter"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/16",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:4969",
+    "eingabe": {
+      "tasten": [
+        "?",
+        "G puis W"
+      ]
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "?",
+          "wert": "la feuille des raccourcis s'ouvre"
+        },
+        {
+          "was": "G puis W",
+          "wert": "le Wochenplan s'ouvre"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nav-tasten",
+        "anker": "nav.tasten"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "wochenplan.zeile"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "schirm-p5:nav-tasten"
+    ],
+    "rezept": {
+      "anker": [
+        "nav.tasten"
+      ],
+      "ankerVorschlag": [
+        "nav-lupe"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le jeu court de raccourcis : « ? » ouvre la feuille, « G » puis « W » ouvre le Wochenplan"
+  },
+  {
+    "id": "2026-11-29|verwaltung|funktionen-setzen|M10#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T09:30",
+    "akteur": {
+      "profil": "verwaltung",
+      "konto": "p-rolle-verwaltung"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/0",
+    "tor": "verwaltungRepository.funktionenSetzen",
+    "torOrt": "src/modules/verwaltung/repository.js:3123",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:940",
+    "eingabe": {
+      "mitarbeiter": "M10",
+      "name": "Tobias Reim",
+      "funktionen": [
+        "100 SI",
+        "150 SA",
+        "200 ARB",
+        "300 SAS",
+        "325 BÜP",
+        "175 SA W"
+      ],
+      "geste": "un seul Speichern"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Funktionen de M10",
+          "wert": "100 SI · 150 SA · 175 SA W · 200 ARB · 300 SAS · 325 BÜP"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-funktionen",
+        "wert": "6 Funktionen"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "stamm",
+        "anker": "funktionsliste.bestaetigt"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "wochenplan.zeile"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT"
+    ],
+    "deckt": [
+      "klausel:519",
+      "klausel:521",
+      "tor:verwaltungRepository.funktionenSetzen"
+    ],
+    "rezept": {
+      "familie": "be/verwaltung-1.mjs",
+      "anker": [
+        "verwaltung-funktionen"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "À l'Unterlagenkasten de M10, « Funktionen bearbeiten » porte six fonctions en un seul Speichern (ajout de 175 SA W)"
+  },
+  {
+    "id": "2026-11-29|verwaltung|funktionen-katalog|M10#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T09:32",
+    "akteur": {
+      "profil": "verwaltung",
+      "konto": "p-rolle-verwaltung"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/0",
+    "tor": null,
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:935",
+    "eingabe": {
+      "mitarbeiter": "M10",
+      "funktionen": "100 SI, 150 SA, 175 SAW"
+    },
+    "erwartet": {
+      "ergebnis": "refus",
+      "motif": "Keine dieser Funktionen steht im Katalog : 175 SAW"
+    },
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-funktionen",
+        "wert": "6 Funktionen (inchangé)"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:520"
+    ],
+    "rezept": {
+      "familie": "be/verwaltung-1.mjs",
+      "anker": [
+        "verwaltung-funktionen"
+      ]
+    },
+    "nach": [
+      "2026-11-29|verwaltung|funktionen-setzen|M10#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "La liste offerte est celle du code : un sigle hors catalogue (« 175 SAW ») est refusé et nommé, rien n'est raccourci"
+  },
+  {
+    "id": "2026-11-29|master|reparieren-lesen|praefixe#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T09:40",
+    "akteur": {
+      "profil": "master",
+      "konto": "p-rolle-master"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/0",
+    "tor": null,
+    "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:173",
+    "eingabe": {
+      "ansicht": "System-Health › AUTOMATISCHE PRÜFUNGEN"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "préfixes d'adresse jugés",
+          "wert": "ceux que le code émet (dispo:, ma:, …), lus par sammler.js"
+        },
+        {
+          "was": "réparation",
+          "wert": "« Jetzt reparieren » est un bouton qui porte sa porte (clause 520)"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "diagnose",
+        "anker": "master-auto-pruefungen"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "klausel:520"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "« Réparer » est un geste : la vérification des adresses lit les préfixes du code et offre « Jetzt reparieren »"
+  },
+  {
+    "id": "2026-11-29|verwaltung|funktion-zuruecknehmen|M10-175-SA-W#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T15:30",
+    "akteur": {
+      "profil": "verwaltung",
+      "konto": "p-rolle-verwaltung"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/0",
+    "tor": "funktionenRepository.funktionenZuruecknehmen",
+    "torOrt": "src/modules/verwaltung/funktionenRepository.js:164",
+    "aufruf": "src/legacy/App.jsx:18937",
+    "eingabe": {
+      "mitarbeiter": "M10",
+      "codes": [
+        "175 SA W"
+      ],
+      "grund": "SA W für KW 49 nicht eingeplant, Zuordnung wie vorher"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Funktionen de M10",
+          "wert": "100 SI · 150 SA · 200 ARB · 300 SAS · 325 BÜP"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "stamm",
+        "anker": "funktionsliste.rueckweg"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-funktionen",
+        "wert": "5 Funktionen"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT",
+      "NOTIFICATION"
+    ],
+    "deckt": [
+      "klausel:519",
+      "tor:funktionenRepository.funktionenZuruecknehmen"
+    ],
+    "nach": [
+      "2026-11-29|verwaltung|funktionen-setzen|M10#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Plus tard, la Zuordnung se modifie fonction par fonction : 175 SA W est retirée à M10, avec son motif"
+  },
+  {
+    "id": "2026-11-29|verwaltung|pruefungsschein-lesen|M10#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T15:35",
+    "akteur": {
+      "profil": "verwaltung",
+      "konto": "p-rolle-verwaltung"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/0",
+    "tor": null,
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1068",
+    "eingabe": {
+      "mitarbeiter": "M10",
+      "ansicht": "Unterlagenkasten, état fonction par fonction"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "lecteurs de la Zuordnung de M10",
+          "wert": "la carte par fonction et le Prüfungsschein lisent les cinq mêmes fonctions"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "funktions-lage"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "stamm",
+        "anker": "funktionsliste.funktion"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [],
+    "rezept": {
+      "familie": "rz-vw-pruefungsschein-funktion.schirm.mjs",
+      "anker": [
+        "funktions-lage"
+      ]
+    },
+    "nach": [
+      "2026-11-29|verwaltung|funktion-zuruecknehmen|M10-175-SA-W#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le Prüfungsschein (T6 ②) relit la même matrice : une valeur, deux lecteurs"
+  },
+  {
+    "id": "2026-11-29|mitarbeiter|fg-problem-melden|B06-M15#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T05:35",
+    "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m15"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/fahrgemeinschaft/4",
+    "tor": "fgProblemRepository.melden",
+    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1447",
+    "aufruf": "src/legacy/App.jsx:19676",
+    "eingabe": {
+      "fahrgemeinschaft": "VT2609-B06 Nürnberg 2026-11-29 · Fahrer M14 (N-VT 2606)",
+      "typ": "sonstiges",
+      "text": "Burak Şahin (VT2609-B06 Nürnberg 2026-11-29): Ich bin um 06:00 nicht am Sammelplatz VT2609 Nürnberg, ich komme zehn Minuten später."
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Fahrgemeinschaft B06 du 29.11",
+          "wert": "Problem"
+        },
+        {
+          "was": "avertis",
+          "wert": "Fahrgemeinschaft, Einsatzleitung"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "fahrgemeinschaft",
+        "schirm": "fahrgemeinschaft",
+        "anker": "fg.reiter-probleme",
+        "zustand": "offen"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-fg-fahrer-fehlt"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "heute",
+        "anker": "mitarbeiter-fahrgemeinschaft",
+        "zustand": "Problem"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT",
+      "NOTIFICATION"
+    ],
+    "deckt": [
+      "tor:fgProblemRepository.melden"
+    ],
+    "nach": [
+      "2026-11-29|fahrgemeinschaft|fg-bestaetigen|B06-M14#v3",
+      "2026-11-29|mitarbeiter|schicht-bestaetigen|M15-B06-0600#v3"
+    ],
+    "kette": "T9",
+    "glied": 4,
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Problem : M15 signale qu'il arrivera dix minutes après l'Abfahrt au Sammelplatz de Nürnberg"
+  },
+  {
+    "id": "2026-11-29|fahrgemeinschaft|fg-problem-klaeren|B06-M15#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T05:40",
+    "akteur": {
+      "profil": "fahrgemeinschaft",
+      "konto": "p-rolle-fahrgemeinschaft"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/fahrgemeinschaft/4",
+    "tor": "fgProblemRepository.geklaert",
+    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
+    "aufruf": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx:33",
+    "eingabe": {
+      "problem": "M15, Fahrgemeinschaft B06 du 29.11",
+      "grund": "Fahrer M14 wartet bis 06:10 am Sammelplatz"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "problème",
+          "wert": "geklärt"
+        },
+        {
+          "was": "Fahrgemeinschaft B06",
+          "wert": "Bestätigt"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "fahrgemeinschaft",
+        "schirm": "fahrgemeinschaft",
+        "anker": "fg-problem-klaeren"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "heute",
+        "anker": "mitarbeiter-fahrgemeinschaft"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT"
+    ],
+    "deckt": [
+      "tor:fgProblemRepository.geklaert"
+    ],
+    "nach": [
+      "2026-11-29|mitarbeiter|fg-problem-melden|B06-M15#v3"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le Fahrgemeinschaft-Manager clôt le problème : M14 attend M15 jusqu'à 06:10"
+  },
+  {
+    "id": "2026-11-29|lnb|wochenbericht|KW48#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T11:00",
+    "akteur": {
+      "profil": "lnb",
+      "konto": "p-rolle-lnb"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/lnb/0",
+    "tor": "koordinationRepository.berichtSpeichern",
+    "torOrt": "src/modules/koordination/repository.js:1757",
+    "aufruf": "src/modules/todo/components/TodoEcke.jsx:115",
+    "eingabe": {
+      "periode": "woche",
+      "datum": "2026-11-23",
+      "abteilung": "lnb",
+      "titel": "LN-Lage KW 48",
+      "text": "Leistungsnachweise der KW 48 für B01 bis B07: Eingang und Zuordnung je Baustellenbox, offene Boxen mit Name der Sakra."
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Bericht KW 48 du LN-Management",
+          "wert": "Wochenbericht · 23.11.2026 bis 29.11.2026"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "koord",
+        "anker": "teamleiter-berichte-lesen",
+        "zustand": "neu"
+      },
+      {
+        "profil": "gf",
+        "schirm": "berichte",
+        "anker": "chefin-bericht-lesen"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT",
+      "NOTIFICATION"
+    ],
+    "deckt": [
+      "tor:koordinationRepository.berichtSpeichern"
+    ],
+    "rezept": {
+      "familie": "be/teamleiter-2.mjs",
+      "anker": [
+        "teamleiter-berichte-lesen"
+      ]
+    },
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le LN-Management envoie le Wochenbericht LN de la KW 48"
+  },
+  {
+    "id": "2026-11-29|lnb|tagesbericht|29-11#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T16:45",
+    "akteur": {
+      "profil": "lnb",
+      "konto": "p-rolle-lnb"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/lnb/0",
+    "tor": "koordinationRepository.berichtSpeichern",
+    "torOrt": "src/modules/koordination/repository.js:1757",
+    "aufruf": "src/modules/todo/components/TodoEcke.jsx:115",
+    "eingabe": {
+      "periode": "tag",
+      "datum": "2026-11-29",
+      "abteilung": "lnb",
+      "titel": "LN-Lage Sonntag 29.11",
+      "text": "Sonntag 29.11: fünfzehn Schichten auf sieben Baustellen, die Leistungsnachweise des Tages werden nach Feierabend erwartet."
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "Bericht du 29.11 du LN-Management",
+          "wert": "Tagesbericht · 29.11.2026"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "koord",
+        "anker": "teamleiter-berichte-lesen",
+        "zustand": "neu"
+      },
+      {
+        "profil": "gf",
+        "schirm": "berichte",
+        "anker": "chefin-bericht-lesen"
+      }
+    ],
+    "kontrollen": [
+      "GOOD ACTOR",
+      "DOUBLE CLICK",
+      "IDEMPOTENCE",
+      "AUDIT",
+      "NOTIFICATION"
+    ],
+    "deckt": [
+      "tor:koordinationRepository.berichtSpeichern"
+    ],
+    "banc": {
+      "spielbar": true
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Le LN-Management envoie son Tagesbericht du dimanche"
+  },
+  {
+    "id": "2026-11-29|mitarbeiter|menue-tiroir|375px#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T19:05",
+    "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m07"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/18",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:5304",
+    "eingabe": {
+      "breite": "375 x 812",
+      "geste": "☰ ouvrir le tiroir"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "pastilles du menu",
+          "wert": "un nombre, jamais un tiret"
+        },
+        {
+          "was": "libellés",
+          "wert": "entiers, l'explication dans l'infobulle"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "menue",
+        "anker": "menue-oeffnen"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "menue",
+        "anker": "menue-r2"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "schirm-p5:menue",
+      "klausel:294",
+      "klausel:305",
+      "klausel:363",
+      "klausel:364",
+      "klausel:476"
+    ],
+    "rezept": {
+      "familie": "u-menue.schirm.mjs",
+      "anker": [
+        "menue-oeffnen",
+        "menue-r2"
+      ],
+      "ankerVorschlag": [
+        "menue"
+      ]
+    },
+    "nach": [
+      "2026-11-29|mitarbeiter|anwesenheit-feierabend|M07-B06-0600#v3"
+    ],
+    "kette": "T13",
+    "glied": 5,
+    "banc": {
+      "spielbar": false,
+      "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "Sous 430 px, le menu en tiroir se lit : pastilles chiffrées, jamais un tiret, libellés entiers"
+  },
+  {
+    "id": "2026-11-29|mitarbeiter|mobbar|375px#v3",
+    "tag": "2026-11-29",
+    "uhr": "2026-11-29T19:06",
+    "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m07"
+    },
+    "quelle": "v3",
+    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/18",
+    "tor": null,
+    "aufruf": "src/legacy/App.jsx:6130",
+    "eingabe": {
+      "breite": "375 x 812"
+    },
+    "erwartet": {
+      "ergebnis": "ok",
+      "werte": [
+        {
+          "was": "barre du bas",
+          "wert": "elle respire, chaque onglet porte une étiquette lisible et sa pastille chiffrée"
+        }
+      ]
+    },
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "mobbar",
+        "anker": "mobbar-r1"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "mobbar",
+        "anker": "mobbar-r2"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "mobbar",
+        "anker": "mobbar-n"
+      }
+    ],
+    "kontrollen": [],
+    "deckt": [
+      "schirm-p5:mobbar",
+      "klausel:447",
+      "klausel:494"
+    ],
+    "rezept": {
+      "familie": "u-mobbar.schirm.mjs",
+      "anker": [
+        "mobbar-r1",
+        "mobbar-r2"
+      ],
+      "ankerVorschlag": [
+        "menue"
+      ]
+    },
+    "nach": [
+      "2026-11-29|mitarbeiter|anwesenheit-feierabend|M07-B06-0600#v3"
+    ],
+    "banc": {
+      "spielbar": false,
+      "motif": "mise en page sous 430 px (barre du bas) : seul l'écran la juge"
+    },
+    "ecran": {
+      "spielbar": true
+    },
+    "text": "La barre mobile du Mitarbeiter sous 430 px : elle respire, ses étiquettes se lisent"
+  }
+]

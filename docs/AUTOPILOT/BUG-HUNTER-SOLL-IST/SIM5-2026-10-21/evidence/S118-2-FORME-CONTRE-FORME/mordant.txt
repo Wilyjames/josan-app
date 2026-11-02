@@ -1,0 +1,29 @@
+# LE MORDANT DE LA CLAUSE ⑥ APRÈS CORRECTIF — cinq mutations JETABLES
+# (appliquées à src/modules/dokumentation/{repository.js,logic.js},
+#  clause jouée seule par -t "l'inventaire s'appelle",
+#  fichiers restaurés puis VÉRIFIÉS PAR cmp OCTET POUR OCTET — jamais livrées)
+
+=== (a) l'inventaire change de nom :  archivName("Verzeichnis.pdf", 0, gesehen)
+ Test Files  1 failed (1)       Tests  1 failed | 89 skipped (90)
+
+=== (b) l'assignation disparaît :  dateien[...] = await pdfBytes(verzeichnis);  ->  void 0;
+ Test Files  1 failed (1)       Tests  1 failed | 89 skipped (90)
+
+=== (c) la casse glisse :  archivName("inhaltsverzeichnis.pdf", 0, gesehen)
+ Test Files  1 failed (1)       Tests  1 failed | 89 skipped (90)
+
+=== (d) le nom devient calculé AUTREMENT :  archivName("Inhalts" + "verzeichnis.pdf", 0, gesehen)
+ Test Files  1 failed (1)       Tests  1 failed | 89 skipped (90)
+
+=== (e) NOUVEAU — la RÈGLE DE NOMMAGE de la maison cède (logic.js:851) :
+         `${String(rang).padStart(3, "0")}_...`  ->  padStart(2, "0")
+ Test Files  1 failed (1)       Tests  1 failed | 89 skipped (90)
+
+# (e) est la FORCE AJOUTÉE par ce lot : avant, la règle de nommage pouvait
+# cesser de produire « 000_ » sans que cette clause s'en aperçoive — elle
+# lisait des lettres, elle EXÉCUTE maintenant.
+#
+# restauration :
+#   cmp src/modules/dokumentation/repository.js <orig>  -> identique
+#   cmp src/modules/dokumentation/logic.js      <orig>  -> identique
+#   git diff --numstat src/modules/dokumentation/       -> (vide)

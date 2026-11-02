@@ -1,0 +1,17 @@
+=== LE MODULE ENTIER ===
+ Test Files  91 passed (91)
+      Tests  1178 passed (1178)
+
+=== LES BANCS HORS MODULE QUI NOMMENT LE VERTRAG ===
+ Test Files  37 passed (37)
+      Tests  705 passed (705)
+
+=== GATE SWEEP (--tor unterkunftVertragRepository.beenden) ===
+  GOOD ACTOR          gruen  1470  wache: torWache("unterkunft"),
+  CLOSED MONTH        gruen  1450  if (vFehler) throw new Error(vFehler); for (const m of auszugMonate({ alt: v, ende })) awa
+  MISSING REASON      ohne         Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar
+  STALE VERSION/CAS   gruen  1454  await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
+  DOUBLE CLICK        gruen  1450  if (vFehler) throw new Error(vFehler); for (const m of auszugMonate({ alt: v, ende })) awa
+  IDEMPOTENCE         gruen  1440  const v = alt.find((x) => x.id === id);
+  AUDIT               gruen  1455  await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,
+  -> la l.1450 CITEE porte l'acte cite EN TETE, et desormais DEUX controles : DOUBLE CLICK et CLOSED MONTH.

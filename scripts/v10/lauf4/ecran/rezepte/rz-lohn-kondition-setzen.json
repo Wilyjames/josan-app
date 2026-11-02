@@ -1,0 +1,15 @@
+{
+  "familie": "rz-lohn-kondition-setzen",
+  "schirm": "loehne",
+  "braucht": ["kondition"],
+  "toren": ["lohnRepository.konditionenSetzen"],
+  "schritte": [
+    { "waehle": "kondition.mitarbeiter", "wert": "$eingabe.kondition.mitarbeiterId" },
+    { "waehle": "kondition.art", "wert": "$eingabe.kondition.art" },
+    { "fuelle": "kondition.betrag", "wert": "$eingabe.kondition.wert" },
+    { "fuelle": "kondition.gueltig-ab", "wert": "$eingabe.kondition.gueltigAb" },
+    { "fuelle": "kondition.notiz", "wert": "$eingabe.kondition.notiz" },
+    { "klick": "kondition.speichern" }
+  ],
+  "anmerkung": "src/modules/lohn/components/KonditionenGueltigAb.jsx:188-271 (kge-neu, toujours rendu, aucun bouton d'ouverture) ; le champ « Funktion » (kondition.funktion) n'est pas rempli ici : tous les gestes de ce lot sont « grundlohn », où le champ est désactivé (entfällt, ligne 215). L'écran est loehne (confirmé par l'inventaire des 68 vues)."
+}

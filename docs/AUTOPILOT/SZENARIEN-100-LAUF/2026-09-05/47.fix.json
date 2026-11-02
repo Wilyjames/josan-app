@@ -1,0 +1,51 @@
+{
+  "nr": "S47",
+  "titre": "Der Vorschlag, der aus dem Plan geboren wird",
+  "korrektor": "Opus, 05.09.2026 — MAISON, arbre v2-socle non commite",
+  "verdikt_mesure": "ROUGE (2026-09-05, voie3)",
+  "lecture_du_correcteur": "UN FAUX ROUGE + UN VRAI DEFAUT trouve en remesurant.",
+
+  "repariert": [
+    {
+      "was": "UNE PORTE, UN DETOUR — fgAnalyse additionnait le detour UNE FOIS PAR TETE. Les trois hommes de P-UK-HAUS-LINDEN sont ramasses a UNE seule porte : le conducteur s'y detourne une fois, pas trois. Le code connaissait deja la notion (gleicheTuer met le detour a 0 quand le passager dort chez le CONDUCTEUR) mais ne l'appliquait pas ENTRE passagers. Le defaut mordait exactement sur le terrain de S47 : conducteur venu d'ailleurs (Braun habite Hannover), passagers derriere une porte commune. Consequences chiffrees sur le sol du banc (Braun->Ziel 38,0 km ; Braun->Linden 6,0 km ; Linden->Ziel 41,8 km, detour 9,8 km) : detour compte 29,4 km au lieu de 9,8 ; km Fahrgemeinschaft 134,8 au lieu de 95,6 ; economie annoncee 192,0 km au lieu de 231,2 ; depart recommande 04:24 au lieu de 04:48. 39,2 km d'economie perdus sur UN trajet — et ce nombre remonte a la FgStatistik (§19.4) ou plus personne ne peut le retracer ; les 24 minutes sont l'heure que quatre hommes lisent le matin, et le §12 du fichier exige d'elle qu'elle dise VRAI.",
+      "wo": "src/modules/fahrgemeinschaft/logic.js — fgAnalyse §7, calcul de gesamtUmweg (regroupement par porte : unterkunftId partagee, a defaut adresse de depart identique). Deux portes distinctes se paient toujours deux fois.",
+      "beweis": "src/modules/fahrgemeinschaft/__tests__/agenten-szenario-s47-eine-tuer-ein-umweg.test.js — ROUGE avant le geste (3 echecs : 134.8 attendu 95.6 ; '04:24' attendu '04:48' ; 135.2 attendu 115.6), VERT apres. Module entier : 22 fichiers / 307 tests verts, --no-file-parallelism."
+    },
+    {
+      "was": "LA SONDE N'AVAIT JAMAIS CHOISI SON CHANTIER. FgVorschlaege.jsx pose `gewaehlt = zielBs || bedarf[0].baustelle` : sans toucher au <select> « Baustelle », l'analyse porte sur le chantier LE PLUS PEUPLE du jour (baustellenMitBedarf trie par nombre de tetes). En exploitation reelle (66 Mitarbeiter), c'est un des chantiers reels, jamais P-S41-BAHNHOF-NORD. Le « VORSCHLÄGE (0) » lu le 05.09 pouvait donc avoir ete lu sur un TOUT AUTRE chantier : la sonde mesurait un objet qu'elle n'avait pas nomme.",
+      "wo": "scripts/v10/schirm/proben/_s47-action-voie3.mjs — le chantier du scenario est desormais CHOISI dans le <select> avant le clic, et la sonde MESURE lequel a reellement ete analyse (s47_baustelle_analysee, s47_baustelle_options).",
+      "beweis": "node --check OK, eslint muet. Lecture du code de l'ecran : FgVorschlaege.jsx, `const gewaehlt = zielBs || (bedarf[0] && bedarf[0].baustelle) || \"\"`."
+    },
+    {
+      "was": "LA SONDE NE LISAIT PAS LE PANNEAU QUI EXPLIQUE LE ZERO. L'ecran porte « Nicht vorgeschlagen — und warum » (§5) qui nomme chaque homme ecarte et son motif : « Adresse prüfen » quand le sol manque, « ohne Fahrer » quand c'est le permis, « allein », « unterwegs ». C'est CE panneau qui separe un manque de sol d'un defaut de calcul ; sans lui le nombre lu ne prouve rien.",
+      "wo": "scripts/v10/schirm/proben/_s47-action-voie3.mjs — mesures s47_panneau_warum_present et s47_panneau_warum_zeilen apres le clic d'analyse.",
+      "beweis": "FgVorschlaege.jsx, bloc `.ln-panel` « Nicht vorgeschlagen — und warum » : quatre listes (adressePruefen, bereitsUnterwegs, alleine, ohneFahrer)."
+    }
+  ],
+
+  "faux_rouge": {
+    "was": "« 0 Vorschlag calcule malgre un Kasten correspondant » et « Unterkunft P-UK-HAUS-LINDEN non semee » — un seul et meme fait : le SOL manquait.",
+    "warum": "Le mesureur l'a lui-meme nomme sans oser conclure. Le sol du scenario semé (l'Unterkunft LINDEN avec ses trois occupations 07.-18.09, les quatre fiches, le permis de Braun seul valable, la -412 zugeordnet), la MEME analyse rend bien UN Vorschlag, quatre places, Braun au volant, adressePruefen vide — banc ①, VERT avant comme apres le geste. Sans logement ni adresse, startpunktVon rend `quelle: \"unbekannt\"` et le §5 range l'homme dans « Adresse prüfen » au lieu de l'escamoter : DOCTRINE ECRITE, logic.js en tete du fichier — « Sans distance connue, rien n'est inventé : la personne passe en Adresse prüfen (§5) — jamais une estimation trompeuse, jamais une exclusion silencieuse. » Le moteur s'est tenu a sa loi. Le ROUGE ne se comptait pas contre l'app.",
+    "restant": "Le sol reste a semer a l'ecran pour que les cellules dependantes (confirmation/fgId, 4 notifications 4 langues, empfangBestaetigen, marquage Fuhrpark) se lisent enfin."
+  },
+
+  "offen": [
+    {
+      "frage": "DE QUELLE PORTE SE COMPTE LE TRAJET ANNONCE — celle du conducteur, ou le Treffpunkt de l'equipage ?",
+      "warum": "La cellule S47 « 1 Vorschlag, 4 places, 83,6 km A/R » contredit son propre terrain. 83,6 = 2 x 41,8, soit le trajet mesure DEPUIS l'Unterkunft. Mais le terrain du meme scenario dit que le seul conducteur possible, Braun, « habite Hannover » — pas au Lindenweg. Le module, lui, mesure depuis le point de depart REEL du conducteur (§5C) et chiffre le detour (§6.6) : sur ce terrain il annoncera toujours 95,6 km, jamais 83,6. Aucune correction de calcul ne peut rapprocher les deux : c'est un choix de fond.",
+      "chiffres": "Sur le sol du banc, par jour : depuis la porte du conducteur 95,6 km ; depuis le Treffpunkt 83,6 km ; ecart 12,0 km. Aux taux de reglage de la maison (8,5 L/100 km, 1,80 EUR/L) : 1,02 L et 1,84 EUR par jour. Sur KW37 (Mo-Fr, un equipage) : 60 km, 5,1 L, 9,18 EUR. Ces montants sont ADDITIONNES par la FgStatistik (§19.4) — l'ecart se multiplie par le nombre d'equipages et de jours.",
+      "was_ich_nicht_entschieden_habe": "Je n'ai pas tranche. J'ai repare le triple comptage (defaut franc) et laisse la question du point de mesure a Wilfrid : les kilometres du conducteur avant le ramassage sont-ils une economie du chantier, ou son trajet domicile-travail ?"
+    }
+  ],
+
+  "fichiers": [
+    "src/modules/fahrgemeinschaft/logic.js",
+    "src/modules/fahrgemeinschaft/__tests__/agenten-szenario-s47-eine-tuer-ein-umweg.test.js",
+    "scripts/v10/schirm/proben/_s47-action-voie3.mjs"
+  ],
+  "tests_verts": true,
+  "tests_kommando": "npx vitest run src/modules/fahrgemeinschaft --no-file-parallelism -> 22 fichiers, 307 tests verts. + src/__tests__/audit.storno-fahrgemeinschaft.test.js et agenten-szenario-s77 -> 2 fichiers, 21 tests verts. eslint muet sur les trois fichiers.",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "Aucun ecran ni bouton manquant : tout ce que S47 nomme existe (FgVorschlaege avec colonnes km/places/Grund, « ablehnen » avec motif obligatoire via frage(), FgNichtOptimiert avec son etat vide NOMME « Nichts zu bemängeln », panneau « Nicht vorgeschlagen — und warum »). Le bord ① (double acceptation) est deja garde : _fahrgemeinschaften passe par seriellesRepository(FAHRGN_KEY), et bestaetigen appelle pruefeKollision — le second clic voit l'equipage du premier et refuse, un seul fgId. RECETTE DE SEMIS POUR LE PROCHAIN MESUREUR (le banc la porte deja, chiffres compris) : 1 Unterkunft P-UK-HAUS-LINDEN (Lindenweg 7, Hannover) avec trois Belegungen 07.-18.09 pour P-MA-KOWALSKI / P-MA-YILMAZ / P-MA-DUMITRU ; 1 fiche P-MA-BRAUN avec une adresse de depart a Hannover ; 1 Fuehrerschein valable pour Braun SEUL ; 1 vehicule P-FZ-HAN-JS-412 (4 sitze, aktiv) zugeordnet a Braun sur la periode ; le Kasten KW37 existe deja. Sans ces cinq objets, l'ecran rendra 0 en toute honnetete et le panneau « Nicht vorgeschlagen » nommera les quatre hommes en « Adresse prüfen ». Rien n'a ete seme ni detruit dans la base par ce passage : le correcteur n'a touche qu'au code et aux bancs."
+}

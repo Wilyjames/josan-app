@@ -1,0 +1,21 @@
+{
+  "nr": "S25",
+  "titre": "Urlaub : Antrag am Sonntag, Freigabe am Montag, Zähler am Dienstag",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les six ecrans du tableau d'impact existent et repondent : KOMMUNIKATION>Anträge (bouton « Urlaub » confirme present), KOMMUNIKATION>Abwesenheiten, PERSONAL & KOSTEN>Urlaub (Verwaltung), PLANUNG>Wochenplan (Einsatzleitung), UNTERKUNFT & FAHRTEN>Unterkunft, VERWALTUNG>Lohn-Monat (Lohnbuchhaltung). Aucun ecran manquant. Ionuț Barbu (p-a2-ma3) n'est pas seme (absent de l'ecran Urlaub-Verwaltung), donc le depot reel d'un Antrag Urlaub par un compte mitarbeiter (en roumain, dimanche soir), son passage en pruefung puis freigegeben par l'Einsatzleitung, le retrait des trois Schichten KW38, le mouvement du compteur (genommen 6->11, Rest 15->10) et le second Antrag chevauchant refuse n'ont pas ete rejoues au geste dans le temps du lot.",
+  "akte": [
+    { "akt": "Administrator navigue KOMMUNIKATION > Anträge", "bildschirm": "Anträge", "knopf": "bouton « Urlaub » — PRESENT, non clique", "gelesen": "ecran de liste des demandes, filtre/type Urlaub disponible", "verdikt": "ecran atteint" },
+    { "akt": "Administrator navigue KOMMUNIKATION > Abwesenheiten", "bildschirm": "Abwesenheiten", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "Verwaltung navigue PERSONAL & KOSTEN > Urlaub", "bildschirm": "Urlaub — Verwaltung (Konten)", "knopf": "n/a", "gelesen": "« Ionuț Barbu » absent (base d'exploitation reset)", "verdikt": "ecran atteint ; sol non seme" },
+    { "akt": "Einsatzleitung navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan KW38", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; retrait de Schichten NON rejoue" },
+    { "akt": "bascule Unterkunft (ou Administrator en repli) navigue UNTERKUNFT & FAHRTEN > Unterkunft", "bildschirm": "Unterkunft", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "Lohnbuchhaltung navigue VERWALTUNG > Lohn-Monat", "bildschirm": "Lohn-Monat", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; 448,00 EUR d'Urlaubslohn NON mesurable (rien seme)" }
+  ],
+  "rot": [
+    { "was": "Compteur Urlaub genommen 6 -> 11, Rest 15 -> 10, exactement 5 jours", "wo": "PERSONAL & KOSTEN > Urlaub, fiche Barbu", "erwartet": "genommen 6->11 / Rest 15->10", "gelesen": "non mesure", "ecran_manquant": false },
+    { "was": "Un jour ne compte jamais deux fois — second Antrag chevauchant 17-19.09 refuse avec motif", "wo": "Anträge, dépôt via compte mitarbeiter", "erwartet": "refus motive, aucune seconde absence creee", "gelesen": "non rejoue", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture effectuee. Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s25-hommes-lot-voie5.schirm.mjs (+ _s21-25-hommes-gemeinsam.mjs)",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-04 nuit"
+}

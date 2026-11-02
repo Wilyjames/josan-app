@@ -1,0 +1,60 @@
+{
+ "schema": "sim5-korrektur-lohn-ligne3-reelle-v2",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T07:53:07.511Z",
+ "build_servi": "index-C6paDQ0l.js",
+ "pourquoi_cette_passe": "la passe 12 a rendu « 0 ligne de détail » sur 16 lignes d'agrégat ; je ne l'inscris pas comme un constat sans avoir PROUVÉ que le dépliage fonctionne — trois erreurs de sélecteur dans cette campagne, et « 0 » est la forme qu'un instrument fautif renvoie",
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "etat_initial": {
+  "nb_agregat": 16,
+  "nb_det": 0,
+  "chevrons": 27,
+  "classes_premiere_ligne": "lm-row",
+  "cellules_premiere_ligne": [
+   "b",
+   "Einsätze",
+   "Netto h",
+   "Grundlohn",
+   "Zuschläge",
+   "Brutto €",
+   "Abzüge",
+   "Auszahlung €",
+   "r no-print lohn-zeile-akt"
+  ]
+ },
+ "essais_de_depliage": [
+  {
+   "cible": "la rangée entière",
+   "det_avant": 0,
+   "det_apres": 0,
+   "ok": false
+  },
+  {
+   "cible": "la cellule du nom (td.b)",
+   "det_avant": 0,
+   "det_apres": 0,
+   "ok": false
+  },
+  {
+   "cible": "le chevron en fin de rangée",
+   "det_avant": 0,
+   "det_apres": 0,
+   "ok": false
+  }
+ ],
+ "methode_de_depliage_qui_marche": null,
+ "agregat_des_lignes_de_detail": null,
+ "verdict_zuschlaege_ausfall_bezahlt": "INCONCLUANT — aucune des trois cibles de clic n'a fait apparaître une ligne de détail. Je ne conclus RIEN sur la ligne ③ : c'est mon instrument qui n'a pas su déplier, ou ces lignes ne se déplient pas, et je n'ai pas de quoi départager. À reprendre avec le gabarit réel sous les yeux.",
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

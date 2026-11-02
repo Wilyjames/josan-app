@@ -1,0 +1,90 @@
+{
+  "joue_le": "2026-09-11T02:43:48.991Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lnb",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T08:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lnb",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session lnb connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|lnb|0 · Les 7 slots LN de l'Abschnitt 1 ouverts (24. au 28.09.) : FAIL — seulement 6/7 slots ouverts le 2026-09-24"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-27|lnb|0 · Tagesbericht / Wochenbericht LN : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-24|lnb|0": {
+          "statut": "FAIL",
+          "lu": {
+            "semaine": "KW 39 · 21.09-27.09.26",
+            "cartes": [
+              {
+                "baustelle": "B01",
+                "ouverte": true,
+                "extrait": "Do 24.09.26 🛠 VT2609-B01 Frankfurt 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · DB InfraG"
+              },
+              {
+                "baustelle": "B02",
+                "ouverte": true,
+                "extrait": "Do 24.09.26 🛠 VT2609-B02 Mannheim 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · DB InfraGO"
+              },
+              {
+                "baustelle": "B03",
+                "ouverte": true,
+                "extrait": "Do 24.09.26 🛠 VT2609-B03 Karlsruhe 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · AVG Karls"
+              },
+              {
+                "baustelle": "B04",
+                "ouverte": true,
+                "extrait": "Do 24.09.26 🛠 VT2609-B04 Saarbrücken 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · Saarbah"
+              },
+              {
+                "baustelle": "B05",
+                "ouverte": true,
+                "extrait": "Do 24.09.26 🛠 VT2609-B05 Darmstadt 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · HEAG mobi"
+              },
+              {
+                "baustelle": "B06",
+                "ouverte": true,
+                "extrait": "Do 24.09.26 🛠 VT2609-B06 Nürnberg 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · DB InfraGO"
+              },
+              {
+                "baustelle": "B07",
+                "ouverte": false,
+                "extrait": null
+              }
+            ]
+          },
+          "grund": "seulement 6/7 slots ouverts le 2026-09-24"
+        },
+        "navi_wahl_meine_aufgaben_meine_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 12
+        },
+        "geste:2026-09-27|lnb|0": {
+          "statut": "PASS",
+          "lu": {
+            "wochenbericht_choisi": true,
+            "titel_pose": true,
+            "envoye": true,
+            "relu": true
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

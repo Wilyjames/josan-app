@@ -1,0 +1,29 @@
+# ROUGE REPRODUIT CHEZ MOI, AVANT TOUT CORRECTIF — 23.10.2026, branche sim5/korrektur-o4
+# (le rouge vient de MON lot S118-2, 773628f89 ; signalé par la coordination
+#  depuis la suite complète sur a751e1457, shard 4/4)
+
+$ npx vitest run src/__tests__/agenten-11-09-rezepte-dokumentation.test.js --maxWorkers=1
+
+ ❯ src/__tests__/agenten-11-09-rezepte-dokumentation.test.js:345:19
+    343|     // CE nom de fichier exact, celui que `WORTE.verzeichnisDatei` lit…
+    344|     // en dessous. Seule la ponctuation cède ; le nom, lui, ne cède pa…
+    345|     expect(PORTE).toMatch(/dateien\["000_Inhaltsverzeichnis\.pdf"\] = …
+       |                   ^
+    346|     expect(WORTE.verzeichnisDatei).toBe("000_Inhaltsverzeichnis.pdf");
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 89 passed (90)
+
+# UN SEUL échec, exactement celui annoncé.
+
+# ------------------------------------------------------------------
+# BEFUNDE-M4.jsonl RELU INTÉGRALEMENT AVANT D'AGIR (interdit de campagne)
+# docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl — SIX lignes :
+#   1. unterkunft / freigeben (Auszug) — mois clos
+#   2. ln / rechnungRepository.bestaetigen — Rechnung stornée
+#   3. antraege / Vorschuss 300 EUR sans acte d'audit
+#   4. praesenz — état de trajet pris pour une journée renseignée
+#   5. ln / n°466 — le verrou du mois ne juge que le début de la période
+#   6. ln / n°467 — rechnung_zeitraum_zuordnen sans verrou de mois
+# AUCUNE ne parle de l'inventaire, d'archivName, du ZIP ni de ce banc.
+# Le rouge est bien ABSENT du cahier.

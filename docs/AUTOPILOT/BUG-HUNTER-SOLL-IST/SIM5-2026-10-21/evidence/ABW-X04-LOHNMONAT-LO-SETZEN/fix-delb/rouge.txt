@@ -1,0 +1,380 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js (14 tests | 4 failed) 31ms
+       × il interroge l'autorité unique de la maison 15ms
+       × sur les mois des semaines que son PLAN nomme, pas la seule affichée 2ms
+       × et le refus parle, en ERREUR, au MOT du Wochenplan 1ms
+       × le refus vient après le plan et avant la question 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js > SIM5 · X04/delB — une Baustelle n'emporte pas un mois clos > ③ le branchement : delB demande le mois de CHAQUE semaine touchée > il interroge l'autorité unique de la maison
+AssertionError: expected 'onst delB=async(bi,{nurZeile=false}={…' to contain 'ersterGesperrterMonat'
+
+- Expected
++ Received
+
+- ersterGesperrterMonat
++ onst delB=async(bi,{nurZeile=false}={})=>{
++     if(nurLesen)return;
++     const block=week.blocks[bi];if(!block)return;
++
++
++
++     const loeschSchluessel=`${week.tag}|${bi}`;
++     if(loeschLaeuft.current.has(loeschSchluessel))return;
++     const originalTitel=clean((block.titles||[]).find(Boolean));
++     const titel=originalTitel||`${tt("Baustelle")} ${bi+1}`;
++
++
++     const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
++     const plan=nurZeile
++       ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
++       :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
++
++     if(nurZeile){
++       if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
++         details:`${plan.refs.length} ${tt("Baustellenkasten")} · ${tt("nur diese Woche")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Die Baustelle bleibt in den anderen Wochen bestehen.")}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
++         wort:tt("LÖSCHEN"),okLabel:tt("OK, Zeile löschen")}))return;
++     }else if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
++       details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}\n${tt("Dieser Schritt ist unwiderruflich.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
++       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
++
++
++
++     loeschLaeuft.current.add(loeschSchluessel);setLoeschtBi(bi);
++
++
++
++
++
++
++     const maZiele=new Map();
++     plan.refs.forEach((r)=>{const w=data.weeks.find(x=>x.tag===r.weekTag);const b=w&&w.blocks[r.bi];
++       (b&&b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{
++         const eff=effektivePerson(pd,data.stammdaten);
++         if(eff.maId)maZiele.set(eff.maId,eff.name);}));});
++     try{
++
++       toast(`⏳ ${titel} ${tt("wird gelöscht …")}`);
++
++
++
++
++
++
++       setOpenBi(null);setPostfachBi(null);
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++       const werLoescht=verlaufAkteur()?.name||drole||"Disposition";
++       const erg=await baustelleSidecarsLoeschen(plan,{wer:werLoescht,grund:"Baustelle im Einsatzplan gelöscht"});
++       const proWoche={};plan.refs.forEach(r=>(proWoche[r.weekTag]||(proWoche[r.weekTag]=new Set())).add(r.bi));
++       data.weeks.forEach((w,i)=>{const ids=proWoche[w.tag];if(ids)updateWeek(i,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
++
++
++
++
++
++
++
++       const wegHier=proWoche[week.tag];
++       if(wegHier&&wegHier.size){
++         const nachruecken=(o)=>(o==null?o:wegHier.has(o)?null:o-[...wegHier].filter(x=>x<o).length);
++         setOpenBi(nachruecken);setPostfachBi(nachruecken);}
++       setHinweise(await sGet("state:hinweise",{}));
++       setLnState(await sGet("state:ln",{}));
++       await Promise.allSettled([...maZiele.keys()].map(id=>
++         notificationsRepository.sende(baustelleGeloeschtNotif(id,titel,Object.keys(proWoche).sort().join(",")))));
++       toast(`✓ ${titel} · ${erg.kaesten} ${tt("Kasten vollständig gelöscht")}`);
++
++
++
++
++     }catch(e){toast(tt(e&&e.message?schreibFehlerText(e):"Löschen fehlgeschlagen"),"err");}
++
++
++     finally{loeschLaeuft.current.delete(loeschSchluessel);setLoeschtBi(null);}
++   };
+
+ ❯ src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js:116:20
+    114|   describe("③ le branchement : delB demande le mois de CHAQUE semaine …
+    115|     it("il interroge l'autorité unique de la maison", () => {
+    116|       expect(DELB).toContain("ersterGesperrterMonat");
+       |                    ^
+    117|       expect(DELB).toContain("abschlussRepository.istGeschlossen");
+    118|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js > SIM5 · X04/delB — une Baustelle n'emporte pas un mois clos > ③ le branchement : delB demande le mois de CHAQUE semaine touchée > sur les mois des semaines que son PLAN nomme, pas la seule affichée
+AssertionError: expected 'onst delB=async(bi,{nurZeile=false}={…' to match /plan\.refs[\s\S]{0,200}wochenMonate\(/
+
+- Expected:
+/plan\.refs[\s\S]{0,200}wochenMonate\(/
+
++ Received:
+"onst delB=async(bi,{nurZeile=false}={})=>{
+    if(nurLesen)return;
+    const block=week.blocks[bi];if(!block)return;
+
+
+
+    const loeschSchluessel=`${week.tag}|${bi}`;
+    if(loeschLaeuft.current.has(loeschSchluessel))return;
+    const originalTitel=clean((block.titles||[]).find(Boolean));
+    const titel=originalTitel||`${tt(\"Baustelle\")} ${bi+1}`;
+
+
+    const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
+    const plan=nurZeile
+      ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
+      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
+
+    if(nurZeile){
+      if(!await frage({titel:tt(\"Diese Zeile wirklich löschen?\"),text:`${titel} · ${weekLabel(week)}`,
+        details:`${plan.refs.length} ${tt(\"Baustellenkasten\")} · ${tt(\"nur diese Woche\")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\\n\\n${tt(\"Die Baustelle bleibt in den anderen Wochen bestehen.\")}\\n${tt(\"Dieser Schritt ist unwiderruflich.\")}`,
+        wort:tt(\"LÖSCHEN\"),okLabel:tt(\"OK, Zeile löschen\")}))return;
+    }else if(!await frage({titel:tt(\"Baustelle wirklich vollständig löschen?\"),text:titel,
+      details:`${plan.refs.length} ${tt(\"Baustellenkasten\")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\\n\\n${tt(\"Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.\")}\\n${tt(\"Dieser Schritt ist unwiderruflich.\")}\\n${tt(\"Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.\")}`,
+      wort:tt(\"LÖSCHEN\"),okLabel:tt(\"OK, löschen\")}))return;
+
+
+
+    loeschLaeuft.current.add(loeschSchluessel);setLoeschtBi(bi);
+
+
+
+
+
+
+    const maZiele=new Map();
+    plan.refs.forEach((r)=>{const w=data.weeks.find(x=>x.tag===r.weekTag);const b=w&&w.blocks[r.bi];
+      (b&&b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{
+        const eff=effektivePerson(pd,data.stammdaten);
+        if(eff.maId)maZiele.set(eff.maId,eff.name);}));});
+    try{
+
+      toast(`⏳ ${titel} ${tt(\"wird gelöscht …\")}`);
+
+
+
+
+
+
+      setOpenBi(null);setPostfachBi(null);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      const werLoescht=verlaufAkteur()?.name||drole||\"Disposition\";
+      const erg=await baustelleSidecarsLoeschen(plan,{wer:werLoescht,grund:\"Baustelle im Einsatzplan gelöscht\"});
+      const proWoche={};plan.refs.forEach(r=>(proWoche[r.weekTag]||(proWoche[r.weekTag]=new Set())).add(r.bi));
+      data.weeks.forEach((w,i)=>{const ids=proWoche[w.tag];if(ids)updateWeek(i,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
+
+
+
+
+
+
+
+      const wegHier=proWoche[week.tag];
+      if(wegHier&&wegHier.size){
+        const nachruecken=(o)=>(o==null?o:wegHier.has(o)?null:o-[...wegHier].filter(x=>x<o).length);
+        setOpenBi(nachruecken);setPostfachBi(nachruecken);}
+      setHinweise(await sGet(\"state:hinweise\",{}));
+      setLnState(await sGet(\"state:ln\",{}));
+      await Promise.allSettled([...maZiele.keys()].map(id=>
+        notificationsRepository.sende(baustelleGeloeschtNotif(id,titel,Object.keys(proWoche).sort().join(\",\")))));
+      toast(`✓ ${titel} · ${erg.kaesten} ${tt(\"Kasten vollständig gelöscht\")}`);
+
+
+
+
+    }catch(e){toast(tt(e&&e.message?schreibFehlerText(e):\"Löschen fehlgeschlagen\"),\"err\");}
+
+
+    finally{loeschLaeuft.current.delete(loeschSchluessel);setLoeschtBi(null);}
+  };"
+
+ ❯ src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js:120:20
+    118|     });
+    119|     it("sur les mois des semaines que son PLAN nomme, pas la seule aff…
+    120|       expect(DELB).toMatch(/plan\.refs[\s\S]{0,200}wochenMonate\(/);
+       |                    ^
+    121|     });
+    122|     it("et le refus parle, en ERREUR, au MOT du Wochenplan", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js > SIM5 · X04/delB — une Baustelle n'emporte pas un mois clos > ③ le branchement : delB demande le mois de CHAQUE semaine touchée > et le refus parle, en ERREUR, au MOT du Wochenplan
+AssertionError: expected 'onst delB=async(bi,{nurZeile=false}={…' to match /toast\(monatsSperrSatz\([A-Za-z]+\),"…/
+
+- Expected:
+/toast\(monatsSperrSatz\([A-Za-z]+\),"err"\)/
+
++ Received:
+"onst delB=async(bi,{nurZeile=false}={})=>{
+    if(nurLesen)return;
+    const block=week.blocks[bi];if(!block)return;
+
+
+
+    const loeschSchluessel=`${week.tag}|${bi}`;
+    if(loeschLaeuft.current.has(loeschSchluessel))return;
+    const originalTitel=clean((block.titles||[]).find(Boolean));
+    const titel=originalTitel||`${tt(\"Baustelle\")} ${bi+1}`;
+
+
+    const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
+    const plan=nurZeile
+      ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
+      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
+
+    if(nurZeile){
+      if(!await frage({titel:tt(\"Diese Zeile wirklich löschen?\"),text:`${titel} · ${weekLabel(week)}`,
+        details:`${plan.refs.length} ${tt(\"Baustellenkasten\")} · ${tt(\"nur diese Woche\")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\\n\\n${tt(\"Die Baustelle bleibt in den anderen Wochen bestehen.\")}\\n${tt(\"Dieser Schritt ist unwiderruflich.\")}`,
+        wort:tt(\"LÖSCHEN\"),okLabel:tt(\"OK, Zeile löschen\")}))return;
+    }else if(!await frage({titel:tt(\"Baustelle wirklich vollständig löschen?\"),text:titel,
+      details:`${plan.refs.length} ${tt(\"Baustellenkasten\")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\\n\\n${tt(\"Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.\")}\\n${tt(\"Dieser Schritt ist unwiderruflich.\")}\\n${tt(\"Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.\")}`,
+      wort:tt(\"LÖSCHEN\"),okLabel:tt(\"OK, löschen\")}))return;
+
+
+
+    loeschLaeuft.current.add(loeschSchluessel);setLoeschtBi(bi);
+
+
+
+
+
+
+    const maZiele=new Map();
+    plan.refs.forEach((r)=>{const w=data.weeks.find(x=>x.tag===r.weekTag);const b=w&&w.blocks[r.bi];
+      (b&&b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{
+        const eff=effektivePerson(pd,data.stammdaten);
+        if(eff.maId)maZiele.set(eff.maId,eff.name);}));});
+    try{
+
+      toast(`⏳ ${titel} ${tt(\"wird gelöscht …\")}`);
+
+
+
+
+
+
+      setOpenBi(null);setPostfachBi(null);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      const werLoescht=verlaufAkteur()?.name||drole||\"Disposition\";
+      const erg=await baustelleSidecarsLoeschen(plan,{wer:werLoescht,grund:\"Baustelle im Einsatzplan gelöscht\"});
+      const proWoche={};plan.refs.forEach(r=>(proWoche[r.weekTag]||(proWoche[r.weekTag]=new Set())).add(r.bi));
+      data.weeks.forEach((w,i)=>{const ids=proWoche[w.tag];if(ids)updateWeek(i,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
+
+
+
+
+
+
+
+      const wegHier=proWoche[week.tag];
+      if(wegHier&&wegHier.size){
+        const nachruecken=(o)=>(o==null?o:wegHier.has(o)?null:o-[...wegHier].filter(x=>x<o).length);
+        setOpenBi(nachruecken);setPostfachBi(nachruecken);}
+      setHinweise(await sGet(\"state:hinweise\",{}));
+      setLnState(await sGet(\"state:ln\",{}));
+      await Promise.allSettled([...maZiele.keys()].map(id=>
+        notificationsRepository.sende(baustelleGeloeschtNotif(id,titel,Object.keys(proWoche).sort().join(\",\")))));
+      toast(`✓ ${titel} · ${erg.kaesten} ${tt(\"Kasten vollständig gelöscht\")}`);
+
+
+
+
+    }catch(e){toast(tt(e&&e.message?schreibFehlerText(e):\"Löschen fehlgeschlagen\"),\"err\");}
+
+
+    finally{loeschLaeuft.current.delete(loeschSchluessel);setLoeschtBi(null);}
+  };"
+
+ ❯ src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js:123:20
+    121|     });
+    122|     it("et le refus parle, en ERREUR, au MOT du Wochenplan", () => {
+    123|       expect(DELB).toMatch(/toast\(monatsSperrSatz\([A-Za-z]+\),"err"\…
+       |                    ^
+    124|       expect(corps("monatsSperrSatz")).toContain(`tt("${WOCHENPLAN_SAT…
+    125|       expect(DELB).not.toContain(WOCHENPLAN_SATZ);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js > SIM5 · X04/delB — une Baustelle n'emporte pas un mois clos > ④ le mur se dit AVANT qu'on tape « LÖSCHEN » > le refus vient après le plan et avant la question
+AssertionError: expected -1 to be greater than 517
+ ❯ src/__tests__/sim5-x04-eine-baustelle-nimmt-einen-abgeschlossenen-monat-nicht-mit.test.js:136:21
+    134|       const frage = DELB.indexOf("await frage(");
+    135|       expect(plan).toBeGreaterThan(-1);
+    136|       expect(refus).toBeGreaterThan(plan);
+       |                     ^
+    137|       expect(frage).toBeGreaterThan(refus);
+    138|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 10 passed (14)
+   Start at  14:07:17
+   Duration  3.89s (transform 3.21s, setup 3.51s, import 104ms, tests 31ms, environment 0ms)
+

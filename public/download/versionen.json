@@ -1,0 +1,18 @@
+{
+    "windows":  {
+                    "version":  "1.0.0",
+                    "datei":  "/download/JosanCockpit-Setup.exe",
+                    "groesse":  102912,
+                    "sha256":  "1be1a6564ea3a76e902ff978cf9e43d4c5f91b246265e5cd18bfe9038a1d9cd7",
+                    "system":  "Windows 10, Windows 11"
+                },
+    "android":  {
+                    "version":  "2",
+                    "datei":  "/download/JosanCockpit.apk",
+                    "groesse":  1544646,
+                    "sha256":  "3bfd01685faf200bef8876466b78cdeb439c8036c5a51b5c4ee24327e9329899",
+                    "paket":  "de.josan_cockpit.twa",
+                    "system":  "Android 5 oder neuer"
+                },
+    "stand":  "2026-09-24"
+}

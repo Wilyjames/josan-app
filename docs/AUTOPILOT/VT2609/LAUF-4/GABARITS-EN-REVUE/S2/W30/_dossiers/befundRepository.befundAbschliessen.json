@@ -1,0 +1,148 @@
+{
+ "tor": "befundRepository.befundAbschliessen",
+ "herkunft": "src/diagnose/gate-sweep.json#befundRepository.befundAbschliessen (src/modules/statistik/befunde.js:195)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "nachherWert": 6,
+  "grund": 6,
+  "akteur": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "statistiker: defizit",
+  "master: verlauf",
+  "statistiker: glocke",
+  "gf: glocke",
+  "qm: defizit",
+  "gf: defizit"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle",
+  "akteur": {
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker"
+  },
+  "eingabe": {
+   "id": "{id du Befund posé par befundAnlegen}",
+   "nachherWert": "-800",
+   "grund": "Korrektur nachgewiesen: Rechnung RE-VT2609-9004 gegen die Fremdleistung abgeglichen",
+   "akteur": "Jonas Reuter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:statistik_befunde"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Jonas Reuter : la clôture d'un Befund avec la mesure d'après (avant et après gardés, state:statistik_befunde) (befundRepository.befundAbschliessen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|statistiker|ohne-g0|befundRepository.befundAbschliessen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "nachherWert",
+    "grund",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "wirtschaft.befund.abschliessen"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "nachherWert",
+    "grund",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "wirtschaft.befund.abschliessen"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundAbschliessen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "nachherWert",
+    "grund",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "wirtschaft.befund.abschliessen"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|befundRepository.befundAbschliessen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "nachherWert",
+    "grund",
+    "akteur",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "wirtschaft.befund.abschliessen"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundAbschliessen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "nachherWert",
+    "grund",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "wirtschaft.befund.abschliessen"
+   ]
+  },
+  {
+   "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundAbschliessen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "nachherWert",
+    "grund",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "wirtschaft.befund.abschliessen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

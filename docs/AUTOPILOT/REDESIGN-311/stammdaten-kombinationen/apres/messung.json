@@ -1,0 +1,218 @@
+{
+ "ecran": "stammdaten-kombinationen",
+ "phase": "apres",
+ "gemessenAm": "2026-10-01T18:29:17.361Z",
+ "breiten": {
+  "375": {
+   "lauf1": {
+    "breite": 375,
+    "hscroll": false,
+    "hoehe": 463,
+    "doppelRollen": 0,
+    "doppelRollenBeispiele": [],
+    "ueberlauf": 0,
+    "defileurs": 1,
+    "ueberlaufBeispiele": [
+     {
+      "el": "div.table-scroll[stammdaten.kombinationen]",
+      "um": 792,
+      "defileur": true
+     }
+    ],
+    "ziele": 8,
+    "zieleUnter44": 1,
+    "zieleBeispiele": [
+     "input[stammdaten.kombinationen.aktiv] 28.0px"
+    ],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 0,
+    "anker": 11,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 2,
+    "hilfenHoehe": 210,
+    "ersteDatenzeileAb": 253
+   },
+   "lauf2": {
+    "breite": 375,
+    "hscroll": false,
+    "hoehe": 463,
+    "doppelRollen": 0,
+    "doppelRollenBeispiele": [],
+    "ueberlauf": 0,
+    "defileurs": 1,
+    "ueberlaufBeispiele": [
+     {
+      "el": "div.table-scroll[stammdaten.kombinationen]",
+      "um": 792,
+      "defileur": true
+     }
+    ],
+    "ziele": 8,
+    "zieleUnter44": 1,
+    "zieleBeispiele": [
+     "input[stammdaten.kombinationen.aktiv] 28.0px"
+    ],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 0,
+    "anker": 11,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 2,
+    "hilfenHoehe": 210,
+    "ersteDatenzeileAb": 253,
+    "fegen": {
+     "von": 280,
+     "bis": 375,
+     "largeursFautives": 0,
+     "premieres": []
+    }
+   },
+   "einig": true
+  },
+  "1440": {
+   "lauf1": {
+    "breite": 1440,
+    "hscroll": false,
+    "hoehe": 302,
+    "doppelRollen": 0,
+    "doppelRollenBeispiele": [],
+    "ueberlauf": 0,
+    "defileurs": 0,
+    "ueberlaufBeispiele": [],
+    "ziele": 8,
+    "zieleUnter44": 7,
+    "zieleBeispiele": [
+     "input.inp.cell.mat-mg[stammdaten.kombinationen.code] 32.0px",
+     "input.inp.cell[stammdaten.kombinationen.kuerzel] 32.0px",
+     "select.inp.cell 34.0px",
+     "select.inp.cell 34.0px",
+     "input[stammdaten.kombinationen.aktiv] 22.0px",
+     "button.edp-del[stammdaten.kombinationen.entfernen] 32.0px",
+     "button.btn-ghost[stammdaten.kombinationen.hinzufuegen] 39.0px"
+    ],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 0,
+    "anker": 11,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 2,
+    "hilfenHoehe": 87,
+    "ersteDatenzeileAb": 135
+   },
+   "lauf2": {
+    "breite": 1440,
+    "hscroll": false,
+    "hoehe": 302,
+    "doppelRollen": 0,
+    "doppelRollenBeispiele": [],
+    "ueberlauf": 0,
+    "defileurs": 0,
+    "ueberlaufBeispiele": [],
+    "ziele": 8,
+    "zieleUnter44": 7,
+    "zieleBeispiele": [
+     "input.inp.cell.mat-mg[stammdaten.kombinationen.code] 32.0px",
+     "input.inp.cell[stammdaten.kombinationen.kuerzel] 32.0px",
+     "select.inp.cell 34.0px",
+     "select.inp.cell 34.0px",
+     "input[stammdaten.kombinationen.aktiv] 22.0px",
+     "button.edp-del[stammdaten.kombinationen.entfernen] 32.0px",
+     "button.btn-ghost[stammdaten.kombinationen.hinzufuegen] 39.0px"
+    ],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 0,
+    "anker": 11,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 2,
+    "hilfenHoehe": 87,
+    "ersteDatenzeileAb": 135,
+    "fegen": {
+     "von": 761,
+     "bis": 1400,
+     "largeursFautives": 171,
+     "premieres": [
+      {
+       "b": 761,
+       "ueber": 1,
+       "coupe": 0,
+       "wer": [
+        "input.inp.cell +31"
+       ]
+      },
+      {
+       "b": 762,
+       "ueber": 1,
+       "coupe": 0,
+       "wer": [
+        "input.inp.cell +31"
+       ]
+      },
+      {
+       "b": 763,
+       "ueber": 1,
+       "coupe": 0,
+       "wer": [
+        "input.inp.cell +31"
+       ]
+      },
+      {
+       "b": 764,
+       "ueber": 1,
+       "coupe": 0,
+       "wer": [
+        "input.inp.cell +31"
+       ]
+      },
+      {
+       "b": 765,
+       "ueber": 1,
+       "coupe": 0,
+       "wer": [
+        "input.inp.cell +31"
+       ]
+      },
+      {
+       "b": 766,
+       "ueber": 1,
+       "coupe": 0,
+       "wer": [
+        "input.inp.cell +31"
+       ]
+      },
+      {
+       "b": 767,
+       "ueber": 1,
+       "coupe": 0,
+       "wer": [
+        "input.inp.cell +31"
+       ]
+      },
+      {
+       "b": 768,
+       "ueber": 1,
+       "coupe": 0,
+       "wer": [
+        "input.inp.cell +31"
+       ]
+      }
+     ]
+    }
+   },
+   "einig": true
+  }
+ }
+}

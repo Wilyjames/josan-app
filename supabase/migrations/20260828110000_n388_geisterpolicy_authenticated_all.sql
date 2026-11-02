@@ -1,0 +1,108 @@
+-- =============================================================================
+-- 20260828110000_n388_geisterpolicy_authenticated_all.sql
+-- DÉFAUT n°388 (28.08.2026) — LA SERRURE DE LA PAIE N'A JAMAIS FERMÉ,
+-- PARCE QU'UNE POLICY FANTÔME DISAIT OUI À TOUT.
+-- =============================================================================
+--
+--  L'ÉTAT AVANT, MESURÉ EN PRODUCTION LE 28.08 (Wortlaut 177), d'abord au
+--  NAVIGATEUR avec trois comptes de rôle réellement connectés
+--  (scripts/v10/oeil/n370-serrure-kontrolle.mjs, N370-SERRURE-KONTROLLE.json) :
+--
+--    clé lue par REST          lohn      einsatzleiter   verwaltung
+--    state:lohn                200 · 1     200 · 1        200 · 1
+--    state:lohnabschluss       200 · 1     200 · 1        200 · 1
+--    state:nachweis            200 · 1     200 · 1        200 · 1
+--    state:buero               200 · 1     200 · 1        200 · 1
+--    state:lohnsaetze          200 · 1     200 · 1        200 · 1
+--    state:material            200 · 1     200 · 1        200 · 1   ← témoin
+--    app:stammdaten            200 · 1     200 · 1        200 · 1
+--
+--  `einsatzleiter` et `verwaltung` n'ont AUCUN droit sur la paie. Ils lisaient
+--  la paie de toute l'entreprise en une requête, sans ouvrir un seul écran.
+--
+--  PUIS À LA SOURCE, dans les catalogues Postgres, parce qu'un refus mesuré ne
+--  dit pas encore POURQUOI (scripts/v10/oeil/serrure-app-state-lesen.ps1) :
+--
+--    pg_class : app_state.relrowsecurity = true          ← la RLS est bien allumée
+--
+--    pg_policies sur app_state :
+--      app_state_lesen      SELECT  PERMISSIVE  using app_state_lesbar(key)
+--      app_state_aendern    UPDATE  PERMISSIVE  using app_state_lesbar(key)
+--      app_state_einfuegen  INSERT  PERMISSIVE  check app_state_lesbar(key)
+--      authenticated_all    ALL     PERMISSIVE  using true   with check true
+--
+--  LA CAUSE, NOMMÉE. `authenticated_all` n'apparaît dans AUCUNE migration du
+--  dépôt : `grep -rn authenticated_all supabase/` ne rend rien. C'est une
+--  policy d'avant le socle, posée à la main, que personne n'a jamais eu de
+--  raison de regarder. Or Postgres unit les policies PERMISSIVES par un OU :
+--  il suffit qu'UNE seule dise oui pour que la ligne passe. Les trois policies
+--  soigneusement écrites le 07.08 puis le 13.08 n'ont donc jamais rien refusé
+--  à personne — elles étaient correctes, et elles étaient court-circuitées.
+--
+--  Ce n'est pas la lecture seule qui était ouverte : `for all` couvre aussi
+--  INSERT, UPDATE et DELETE. La migration du 13.08 se terminait sur « Pas de
+--  policy DELETE : inchangé, personne n'efface app_state depuis le client ».
+--  C'était faux depuis le début : `authenticated_all` en fournissait une, et
+--  toute session connectée pouvait effacer n'importe quelle clé du KV.
+--
+--  LA LEÇON, et elle vaut au-delà de ce défaut : on avait vérifié que la BONNE
+--  policy existait, jamais qu'elle était la SEULE. Une serrure neuve ne prouve
+--  rien tant qu'on n'a pas compté les portes. C'est la même leçon que le
+--  n°130 (« compter les portes avant d'écrire une règle métier »), appliquée
+--  cette fois à la base.
+--
+-- =============================================================================
+--  L'ORDRE, ET POURQUOI IL N'EST PAS NÉGOCIABLE
+-- =============================================================================
+--
+--  Cette migration part APRÈS 20260828100000 (défaut n°389), qui rend leur
+--  rôle serveur aux comptes qui n'en avaient plus. Mesuré le 28.08 :
+--  `authorize('lohn.select')` répondait FAUX même au rôle `lohn`, faute de
+--  claim `user_role` dans son jeton. Retirer la policy fantôme AVANT ce
+--  correctif aurait fermé la paie à la Lohnbuchhaltung elle-même : on ne
+--  troque pas une faille contre une panne, et la panne se serait appelée
+--  « la paie d'août ».
+--
+--  CE QUI NE BOUGE PAS. `app_state_lesbar(key)` rend `true` pour toute clé qui
+--  n'est PAS de la paie. Les dizaines de clés du KV (le plan, les Anträge, les
+--  hinweise, le matériel, les Stammdaten…) restent lisibles et modifiables
+--  exactement comme avant, par tout le monde. Seules les neuf clés que la
+--  serrure nomme changent de comportement, et elles changent pour faire ce
+--  qu'on leur demandait déjà depuis le 13.08.
+--
+--  CE QUI SE FERME VRAIMENT, et qu'il faut savoir : le DELETE depuis le
+--  client. Il n'existe aucune policy DELETE après cette migration, ce qui est
+--  l'intention écrite le 07.08 comme le 13.08. Si un écran s'appuyait sur un
+--  delete client de `app_state`, il cesserait de fonctionner — aucun n'a été
+--  trouvé (le code écrit par `upsert`), et la porte 6 du script de migration
+--  vérifie dans la MÊME transaction que le rôle applicatif lit encore la
+--  table : si elle ne le peut plus, tout le fichier est annulé.
+--
+--  Réversible en une ligne, si la mesure d'après devait démentir celle-ci :
+--      create policy authenticated_all on public.app_state
+--        for all to authenticated using (true) with check (true);
+--
+--  LA BAISSE EST ANNONCÉE, ET EXIGÉE AU COMPTE EXACT. La porte 6 du script de
+--  migration vérifie, dans la même transaction, que le rôle applicatif voit
+--  encore autant de lignes qu'avant. Ici il en verra MOINS, et c'est tout
+--  l'objet du fichier. La ligne ci-dessous annonce le nombre : neuf, parce que
+--  la serrure nomme neuf clés et que la base en porte exactement neuf —
+--  mesuré le 28.08 :
+--
+--    select key from app_state where app_state_ist_lohn(key)
+--      → state:buero, state:bueroabschluss, state:buerokonfig, state:lohn,
+--        state:lohnabschluss, state:lohnklaerung, state:lohnkonfig,
+--        state:lohnsaetze, state:nachweis                        (9 lignes)
+--
+--  L'annonce ne desserre pas la garde, elle la resserre : sans elle la garde
+--  accepte « au moins autant », avec elle elle exige LE COMPTE JUSTE. Une clé
+--  de trop qui disparaîtrait — ou une de moins — annulerait tout le fichier.
+--
+-- GARDE-DROITS-ERWARTET: app_state -9
+--
+-- =============================================================================
+
+drop policy if exists authenticated_all on public.app_state;
+
+comment on table public.app_state is
+  'Le KV de l''application. Ses policies sont app_state_lesen / _aendern / _einfuegen, et elles consultent app_state_lesbar(key) pour les clés de paie. ATTENTION (défaut n°388, 28.08.2026) : toute policy PERMISSIVE ajoutée ici s''UNIT aux autres par un OU et peut donc rouvrir la paie en silence. Une policy authenticated_all (for all using true), absente du dépôt et posée à la main avant le socle, a neutralisé cette serrure du 13.08 au 28.08. Avant d''ajouter une policy sur cette table, compter celles qui existent déjà.';

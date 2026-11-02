@@ -1,0 +1,47 @@
+{
+  "nr": "S74",
+  "titre": "Ein Ziel, das erreicht bleibt — und die Eskalation, wenn nichts kommt",
+  "role": "MESUREUR (Sonnet), voie5 — PASSAGE DE CONFIRMATION KONF2 (ordre de Wilfrid 19h50 : confirmer les corrections a l'ecran, ne PAS rejouer le scenario ni lire son tableau d'impact entier)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/74.fix.json (correcteur Opus, 2026-09-05) — 3 lignes repariert[]",
+  "verdikt": "ROUGE",
+  "motif": "DEUX des trois lignes repariert sont VRAIES a l'ecran, lues sur la situation minimale qui les declenche. L1 (`erreichtAm`/`erreichtVon`) : un Ziel temoin cree, passe « ✓ erreicht » (la ligne se met a porter « erreicht am 06.09.26 »), puis bascule « ✗ verfehlt » — la date NE BOUGE PAS (relue identique), confirmant que le passe ne se reecrit pas ; Ziel supprime, sol rendu. L2 (l'alarme nomme son objet + eskalationsNamen()) : lue SANS RIEN SEMER, en donnee reelle de la base d'exploitation — KOORDINATION > Koordination affiche « 📄 LN fehlt (31) » avec, sous la phrase, 4 noms puis « +27 » (P-4103 Frankfurt Ost Gleis 7 · BS-KETTE-NORD · P-A2-B01 (B-A2-01 Bahnhof Landau) · P-A2-B02 (B-A2-02 Güterbahnhof Karlsruhe) · +27) — c'est EXACTEMENT la forme `eskalationsNamen(liste, ESK_NENN_MAX=4)` : 4 noms + le solde, et 4+27=31 retombe sur le compte du titre. L3 (PORTE MANQUANTE — sentinelle d'escalade a 24h, KoordinationWaechter) : le bord NEGATIF est confirme vrai a l'ecran (une Aufgabe temoin fraiche, age 0h, ne declenche AUCUNE cloche — « a 23h rien ») et aucune escalade preexistante n'a ete retrouvee ailleurs dans la base pour en lire le POSITIF sans rien fabriquer. Le declenchement POSITIF (cloche kritisch apres >=24h reelles chez le poseur ET la chefin) n'a PU ETRE LU A L'ECRAN dans cette fenetre de mesure continue : aucune sonde du depot n'a le droit de geler ou d'avancer l'horloge (garde explicite du cadre SCHIRM, « AUCUNE DATE EN DUR, NULLE PART », schirm.mjs) — fabriquer 24h reelles depasse le budget d'une ligne de confirmation, exactement le constat deja fait DEUX FOIS par les vagues precedentes sur ce meme point (2026-09-04/74.json et 2026-09-05/74.json). Ce n'est PAS une preuve que la sentinelle est cassee — la porte existe, est montee (App.jsx), et son bord negatif est vrai — c'est l'aveu honnete qu'un fait a 24h ne se lit pas dans une session de quelques minutes. Rendu strict de la doctrine (verite d'ecran, jamais VERT sans lecture) : le scenario passe ROUGE sur cette seule ligne, nommee dans rot[].",
+  "akte": [
+    {
+      "akt": "Teamleiter cree un Ziel temoin (P-KETTE-S74-KONF2-ZIEL), le fait passer « ✓ erreicht », relit la ligne, puis le fait basculer « ✗ verfehlt », relit de nouveau",
+      "bildschirm": "KOORDINATION > Ziele (TeamleiterBereich, ZielBlock/kf-item-z)",
+      "knopf": "＋ Ziel anlegen -> Speichern ; bouton « ✓ erreicht » ; bouton « ✗ verfehlt »",
+      "gelesen": "avant verdict : « 📅 06.09.26 » (aucune date d'atteinte). Apres ✓ erreicht : « 📅 06.09.26 ✓ erreicht am 06.09.26 » (chip « erreicht »). Apres ✗ verfehlt (chip relu « verfehlt », le statut a bien bouge) : la ligne reste IDENTIQUE « 📅 06.09.26 ✓ erreicht am 06.09.26 » — la date d'atteinte ne bouge pas malgre le nouveau verdict. Ziel supprime en fin de passage (boite « 🗑 Ziel löschen? » nommant « P-KETTE-S74-KONF2-ZIEL » en clair, confirmee), disparition reverifiee.",
+      "verdikt": "conforme — VERT (23/23 assertions de l'instrument sur ce volet, rapport SCHIRM-KONF2-VOIE5.json)"
+    },
+    {
+      "akt": "Teamleiter lit KOORDINATION > Koordination (cockpit), section « ESKALATIONEN & RADAR », SANS RIEN SEMER — donnee reelle de la base d'exploitation",
+      "bildschirm": "TeamleiterBereich (KoordCockpit) — section ESKALATIONEN & RADAR (.kf-liste.esk-liste)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "« 📄 LN fehlt (31) » avec, sous la phrase, la ligne d'objets : « P-4103 Frankfurt Ost Gleis 7 · BS-KETTE-NORD · P-A2-B01 (B-A2-01 Bahnhof Landau) · P-A2-B02 (B-A2-02 Güterbahnhof Karlsruhe) · +27 ». 4 noms puis un solde « +27 » — la forme exacte de `eskalationsNamen(liste, ESK_NENN_MAX=4)`, et 4+27=31 retombe pile sur le compte du titre. Les 4 autres alarmes du meme radar (LN abgelehnt, Mitarbeiter nicht planbar, Kraftstoff-Anfragen, Tankbelege) n'ont pas d'objets a nommer sur ce lauf (population vide ou sans nom pertinent) — sans consequence, la ligne testee est celle qui EST peuplee.",
+      "verdikt": "conforme — VERT, confirme sur donnee reelle (aucun semis necessaire)"
+    },
+    {
+      "akt": "Teamleiter cherche une escalade DEJA existante (cloche), puis cree une Aufgabe temoin fraiche (Alle Aufgaben > Aufgabe zuweisen -> Verwaltung « Material ») et relit immediatement la cloche",
+      "bildschirm": "KOORDINATION > Koordination (cloche 🔔 du Teamleiter) + KOORDINATION > Alle Aufgaben",
+      "knopf": "cloche 🔔 (lecture) ; « Aufgabe zuweisen » -> « Zuweisen » ; suppression finale « 🗑 » + boite « OK, löschen »",
+      "gelesen": "avant semis : cloche du Teamleiter lue (badge « 24 », 0 item d'escalade nommant une tache). Aufgabe temoin « P-KETTE-S74-KONF2-ESK Testaufgabe » creee et visible. Immediatement apres (age ~0h) : la cloche NE NOMME TOUJOURS PAS cette tache — comportement attendu (« a 23h rien »). Aucune Aufgabe deja escaladee (>=24h, sans reponse) n'a ete retrouvee ailleurs dans la base pour lire le declenchement POSITIF sans rien fabriquer. Aufgabe supprimee en fin de passage (boite « 🗑 Wirklich löschen? … P-KETTE-S74-KONF2-ESK Testaufgabe … Der/die Auftraggeber:in wird über die Löschung benachrichtigt. » confirmee), disparition reverifiee.",
+      "verdikt": "PORTE construite ; bord NEGATIF confirme VRAI (age 0h -> aucune cloche) ; bord POSITIF (>=24h reelles) NON LU dans cette fenetre — aucune sonde du depot ne gele l'horloge (doctrine)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "PORTE MANQUANTE construite — la sentinelle d'escalade a 24h (KoordinationWaechter, koordination/logic.js eskalationsFaelligeAufgaben) doit faire sonner une cloche `kritisch`, NOMMANT l'objet, chez le poseur ET chez la chefin, pour une Aufgabe zugewiesen restee 24h sans la moindre reponse",
+      "wo": "cloche (Teamleiter et chefin), apres 24 h reelles depuis la creation de l'Aufgabe",
+      "erwartet": "cloche kritisch nommant la tache en clair, aux deux destinataires",
+      "gelesen": "confirme a l'instant 0h : AUCUNE cloche pour la tache fraiche (bord negatif exact) ; a l'echeance de 24h : NON OBSERVE — aucune Aufgabe deja escaladee n'existait ailleurs dans la base a l'instant du lauf, et fabriquer 24h reelles (ou geler l'horloge pour les simuler) est hors du budget d'un passage de confirmation ET interdit par la doctrine du cadre SCHIRM (aucune sonde ne gele une date). Meme constat, deux fois deja, dans les vagues precedentes (2026-09-04/74.json, 2026-09-05/74.json).",
+      "ecran_manquant": false
+    }
+  ],
+  "gesaet": [
+    "P-KETTE-S74-KONF2-ZIEL — Ziel temoin (KOORDINATION > Ziele) : cree, verdict pose (erreicht puis verfehlt), SUPPRIME en fin de passage, disparition reverifiee.",
+    "P-KETTE-S74-KONF2-ESK Testaufgabe — Aufgabe temoin (KOORDINATION > Alle Aufgaben, Teamleiter -> Material) : creee, lue, SUPPRIMEE en fin de passage, disparition reverifiee."
+  ],
+  "sol": "Sol rendu integralement : le Ziel temoin et l'Aufgabe temoin sont tous deux supprimes, chacun revérifie absent a l'ecran. Aucun des deux temoins ne touche un des 66 Mitarbeiter reels ni aucun objet de production (le seul objet de production LU, jamais ecrit, est la population reelle « LN fehlt » de la ligne L2).",
+  "sonde": "scripts/v10/schirm/proben/s74-konf2-voie5.schirm.mjs (sonde neuve, ecrite pour ce passage — situation minimale par ligne repariert, pas un rejeu du scenario) — rapport docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE5.json, 23/23 assertions, 0 erreur console",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06 (nuit) — build servi dist/ du 05.09 18:59 (commit 6844bfc5), port 4198, couloir s100k2-voie5 (coffre DPAPI, sans session copiee)"
+}

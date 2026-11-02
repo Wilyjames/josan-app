@@ -1,0 +1,88 @@
+{
+ "tor": "notificationsRepository.markAlleGelesen",
+ "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1372)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "who": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: Glocke (en-tête) › Alle als gelesen markieren",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "mitarbeiter: Glocke (en-tête) › Alle als gelesen markieren",
+  "gf: Glocke (en-tête) › Alle als gelesen markieren"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.markAlleGelesen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "who": {
+    "art": "dispo",
+    "drole": "einsatzleiter"
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la marque de lecture g de toutes les cloches non lues du destinataire (state:notifstatus) et une ligne de Verlauf pour le lot, avec tous les ids (notificationsRepository.markAlleGelesen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.markAlleGelesen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "who"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.markAlleGelesen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "who"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|notificationsRepository.markAlleGelesen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "who",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.markAlleGelesen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "who"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.markAlleGelesen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "who"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

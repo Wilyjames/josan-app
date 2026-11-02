@@ -1,0 +1,590 @@
+{
+ "tag": "2026-12-14",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S19 (fait imposé) : à 09:00 la Schlussrechnung RE-VT2609-9003-S est d'abord essayée sur 26.11 au 10.12 : refus du mois clos ; le geste woche3 de 09:30 la pose sur 10.12 au 10.12. Suite de S17 : la panne de KA-VT 2603 passe erledigt à 04:45, la réparation devient 180 € de Kfz-Kosten du 14.12, affectés à B08 à 16:30. Argent : 180 € de coût Fuhrpark sur B08 (décembre). Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-12-14|fuhrpark|panne-erledigt|KA-VT2603#stoerung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T04:45",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "fuhrpark",
+   "tor": "fuhrparkRepository.panneStatusSetzen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1498",
+   "eingabe": {
+    "fahrzeug": "KA-VT 2603",
+    "panneStatus": "erledigt",
+    "kosten": "180,00 €",
+    "werkstatt": "Bremsen am 13.12 repariert"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Panne KA-VT 2603",
+      "wert": "erledigt · 180,00 €"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzereignis",
+     "anker": "fuhrpark-panne-erledigt",
+     "wert": "KA-VT 2603",
+     "zustand": "erledigt"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzereignis",
+     "anker": "fuhrpark-panne-erledigt",
+     "wert": "KA-VT 2603"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fuhrpark|fuhrpark-panne-erledigt",
+    "tor:fuhrparkRepository.panneStatusSetzen"
+   ],
+   "nach": [
+    "2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "Le Fuhrpark clôt la panne avant le départ de 05:00",
+   "rezept": {
+    "familie": "panne-erledigt",
+    "schirm": "fzereignis",
+    "schritte": [
+     {
+      "klick": "fuhrpark-panne-erledigt"
+     }
+    ],
+    "quelle": "fiche BE|fuhrpark|fuhrpark-panne-erledigt de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 3 fiches pour cette porte, choisie sur le titre « Ereignisse › ✓ Erledigt (Panne réparée) »",
+    "ankerVorschlag": [
+     "fuhrpark-panne-erledigt"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-14|mitarbeiter|fg-b08-lesen|B08-M09#stoerung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T04:55",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m11"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrgemeinschaft B08 14.12",
+      "wert": "05:00 · Sammelplatz VT2609 Mannheim · Fahrer M09 (MA-VT 2602) · Mitfahrer M06, du 04.01 au 08.01.2027"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "plan.fg-indikator",
+     "wert": "du fährst · KA-VT 2603",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "B08 05:00"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:fahrgemeinschaft"
+   ],
+   "nach": [
+    "2026-12-14|fuhrpark|panne-erledigt|KA-VT2603#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "M09 relit sa Fahrt de janvier : la Pritsche réparée ce matin n'est pas son véhicule"
+  },
+  {
+   "id": "2026-12-14|gf|glocke-lesen|panne-erledigt#stoerung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T07:15",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloches de la Geschäftsführung",
+      "wert": "la remontée « an Leitung » du 12.12 est lue ; la panne se lit erledigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "schale-glocke-panel",
+     "wert": "KA-VT 2603"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationCenter.jsx"
+   ],
+   "nach": [],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "La Geschäftsführung voit le cycle de la panne fermé"
+  },
+  {
+   "id": "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T09:00",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S19",
+   "modul": "ln",
+   "tor": "rechnungRepository.zeitraumZuordnen",
+   "torOrt": "src/modules/ln/rechnungRepository.js:149",
+   "eingabe": {
+    "nr": "RE-VT2609-9003",
+    "betrag": "28 000,00 €",
+    "baustellen": [
+     "VT2609-B03 Karlsruhe"
+    ],
+    "von": "2026-11-26",
+    "bis": "2026-12-09"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Monat 2026-11 ist geschlossen - die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
+    "werte": [
+     {
+      "was": "Zuordnung RE-VT2609-9003",
+      "wert": "aucune"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "lnb-rechnung-abgleich",
+     "wert": "RE-VT2609-9003 unverändert zugeordnet"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "deckt": [
+    "funktion:BE|lnb|lnb-rechnung-manuel-zeitraum-anr",
+    "tor:rechnungRepository.zeitraumZuordnen",
+    "kette:T15"
+   ],
+   "nach": [
+    "2026-12-11|qm|qm-freigabe|B03-abnahme#woche3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S19",
+    "art": "Un Leistungszeitraum refusé sur le mois clos",
+    "titel": "Le Leistungszeitraum de RE-VT2609-9003, du 26.11 au 09.12, est reposé tel quel : refus, son début tombe en novembre, qui est clos ; le Leistungszeitraum qui passe est celui du Nachtrag, repris le 15.12",
+    "module": [
+     "ln",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "Le LN-Management repose le Leistungszeitraum de la première Rechnung de B03, du 26.11 au 09.12 : son début tombe en novembre, qui est clos (rechnungRepository.js:80 ne juge que le début), refus",
+   "rezept": {
+    "familie": "schlussrechnung-refus",
+    "anker": [
+     "lnb-rechnung-abgleich"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-14|lnb|zeitraum-refus-wiederholt|RE-9003#stoerung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T09:02",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S19",
+   "modul": "ln",
+   "tor": "rechnungRepository.zeitraumZuordnen",
+   "torOrt": "src/modules/ln/rechnungRepository.js:149",
+   "eingabe": {
+    "nr": "RE-VT2609-9003",
+    "betrag": "28 000,00 €",
+    "baustellen": [
+     "VT2609-B03 Karlsruhe"
+    ],
+    "von": "2026-11-26",
+    "bis": "2026-12-09",
+    "clics": 2
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Monat 2026-11 ist geschlossen - die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen."
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "lnb-rechnung-abgleich",
+     "wert": "nicht zugeordnet"
+    }
+   ],
+   "kontrollen": [
+    "DOUBLE CLICK"
+   ],
+   "deckt": [
+    "tor:rechnungRepository.zeitraumZuordnen"
+   ],
+   "nach": [
+    "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S19",
+    "art": "Un Leistungszeitraum refusé sur le mois clos",
+    "titel": "RE-VT2609-9003 est d'abord rattachée avec le Leistungszeitraum du 26.11 au 10.12 : refus, novembre est clos",
+    "module": [
+     "ln",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "Le double clic rend deux fois le même refus",
+   "rezept": {
+    "familie": "schlussrechnung-refus-wiederholt",
+    "anker": [
+     "lnb-rechnung-abgleich"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-14|lohn|abschluss-lesen|2026-11#stoerung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T09:05",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S19",
+   "modul": "abschluss",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Monatsabschluss 2026-11",
+      "wert": "geschlossen"
+     },
+     {
+      "was": "Monatsabschluss 2026-12",
+      "wert": "offen"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "wert": "2026-11 geschlossen"
+    },
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "lnb-rechnung-abgleich",
+     "wert": "Monat 2026-11 ist geschlossen"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/abschluss/components/MonatsAbschluss.jsx"
+   ],
+   "nach": [
+    "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S19",
+    "art": "Un Leistungszeitraum refusé sur le mois clos",
+    "titel": "Le Leistungszeitraum de RE-VT2609-9003, du 26.11 au 09.12, est reposé tel quel : refus, son début tombe en novembre, qui est clos ; le Leistungszeitraum qui passe est celui du Nachtrag, repris le 15.12",
+    "module": [
+     "ln",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "La Lohnbuchhaltung lit la clôture qui fonde le refus"
+  },
+  {
+   "id": "2026-12-14|statistiker|erloes-lesen|B03#stoerung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T09:10",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S19",
+   "modul": "statistik",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Erlös B03",
+      "wert": "30 600,00 € : le refus n'a rien changé, et les deux Rechnungen couvrent tout"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-rentab-analysieren",
+     "wert": "B03 · 30 600,00 €"
+    },
+    {
+     "profil": "projektmanager",
+     "schirm": "rentab",
+     "anker": "pm-rentabilitaet",
+     "wert": "B03 · 30 600,00 €"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|statistiker|statistiker-finanzen-rechnung"
+   ],
+   "nach": [
+    "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S19",
+    "art": "Un Leistungszeitraum refusé sur le mois clos",
+    "titel": "Le Leistungszeitraum de RE-VT2609-9003, du 26.11 au 09.12, est reposé tel quel : refus, son début tombe en novembre, qui est clos ; le Leistungszeitraum qui passe est celui du Nachtrag, repris le 15.12",
+    "module": [
+     "ln",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "La Statistik n'a rien compté du refus ; le Leistungszeitraum qui passe est celui du Nachtrag, repris le 15.12"
+  },
+  {
+   "id": "2026-12-14|lnb|rechnung-abgleich-lesen|B03#stoerung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T09:15",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S19",
+   "modul": "ln",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Rechnung-Abgleich B03",
+      "wert": "RE-VT2609-9003 et RE-VT2609-9003-N1 rattachées, aucune troisième attendue"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "lnb-rechnung-abgleich",
+     "wert": "zwei Rechnungen, keine dritte"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/ln/components/RechnungAbgleich.jsx"
+   ],
+   "nach": [
+    "2026-12-14|lohn|abschluss-lesen|2026-11#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S19",
+    "art": "Un Leistungszeitraum refusé sur le mois clos",
+    "titel": "Le Leistungszeitraum de RE-VT2609-9003, du 26.11 au 09.12, est reposé tel quel : refus, son début tombe en novembre, qui est clos ; le Leistungszeitraum qui passe est celui du Nachtrag, repris le 15.12",
+    "module": [
+     "ln",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "Le LN-Management relit le Rechnung-Abgleich : les deux Rechnungen de B03 couvrent tout son Leistungszeitraum"
+  },
+  {
+   "id": "2026-12-14|statistiker|fuhrpark-quelle-lesen|B08#stoerung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T16:40",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S17",
+   "modul": "statistik",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Statistik source fuhrpark, B08",
+      "wert": "180,00 € (Reparatur Bremsen, 14.12)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-rentab-analysieren",
+     "wert": "B08 · Fuhrpark 0,00 €"
+    },
+    {
+     "profil": "projektmanager",
+     "schirm": "rentab",
+     "anker": "pm-rentabilitaet",
+     "wert": "B08 · 0,00 €"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|statistiker|statistiker-rentab-analysieren"
+   ],
+   "nach": [],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S17",
+    "art": "Une panne de véhicule avant le nouvel Auftrag",
+    "titel": "KA-VT 2603, rentrée de B03 le 10.12, tombe en panne (freins) le 12.12 à 11:30 ; la réparation est estimée (180 €), portée à la direction et faite le 14.12 à 04:45, et n'appartient à aucun chantier",
+    "module": [
+     "fuhrpark",
+     "notifications",
+     "statistik"
+    ]
+   },
+   "text": "La Rentabilität de B08 porte les 180 € dès le premier jour"
+  }
+ ]
+}

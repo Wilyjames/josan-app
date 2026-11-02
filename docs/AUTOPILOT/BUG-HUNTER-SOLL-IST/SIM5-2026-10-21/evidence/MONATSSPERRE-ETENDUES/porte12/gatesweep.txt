@@ -1,0 +1,12 @@
+== unterkunftZuordnungRepository.anlegen
+  GOOD ACTOR          gruen  1338  wache: torWache("unterkunft"),
+  WRONG ACTOR         gruen  1338  wache: torWache("unterkunft"),
+  LIVE RIGHT REMOVED  gruen  1338  wache: torWache("unterkunft"),
+  CLOSED MONTH        gruen  1206  if (anteilFehler) throw new Error(anteilFehler); for (const m of anlegenMonate({ von: z.vo
+  MISSING REASON      ohne         Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Pr�
+  STALE VERSION/CAS   gruen  1208  await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
+  DOUBLE CLICK        gruen  1193  throw new Error("Unterkunft nicht gefunden.");
+  IDEMPOTENCE         gruen  1192  if (!(await _roh.liste()).some((u) => u.id === daten.unterkunftId))
+  AUDIT               gruen  1209  await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_angelegt", akteur, ref: z.id
+  NOTIFICATION        gruen  1214  await melde({ an: "dispo:" + drole, typ: "unterkunft_zuordnung_geaendert", prioritaet: "in
+  RÜCKWEG             gruen        Symmetrisches Tor: wiederOeffnen

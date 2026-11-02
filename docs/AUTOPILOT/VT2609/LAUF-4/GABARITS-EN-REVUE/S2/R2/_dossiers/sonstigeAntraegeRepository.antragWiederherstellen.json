@@ -1,0 +1,130 @@
+{
+ "tor": "sonstigeAntraegeRepository.antragWiederherstellen",
+ "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1604)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "grund": 6,
+  "akteur": 6,
+  "rolle": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "gf: antr",
+  "gf: verlauf",
+  "mitarbeiter: glocke",
+  "statistiker: antr",
+  "teamleiter: antr",
+  "einsatzleiter: antr"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "id": "vt2609-av-m01-vorschuss",
+   "grund": "LAUF 4, essai : l'Antrag supprimé revient de la corbeille",
+   "akteur": "chefin",
+   "rolle": "chefin",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:sonstige_antraege"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : un Antrag de la corbeille : il revient dans l'état où le clic l'a pris (geloescht false, wiederhergestelltAm, wiederherstellungGrund) (sonstigeAntraegeRepository.antragWiederherstellen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|teamleiter|veraltet|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|ohne-m2|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

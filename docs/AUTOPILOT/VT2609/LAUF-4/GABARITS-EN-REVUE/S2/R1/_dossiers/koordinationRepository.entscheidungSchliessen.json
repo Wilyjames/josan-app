@@ -1,0 +1,189 @@
+{
+ "tor": "koordinationRepository.entscheidungSchliessen",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:1775)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "regel": 6,
+  "sid": 6,
+  "baustelle": 6,
+  "besitzer": 6,
+  "text": 6,
+  "grund": 6,
+  "wer": 6,
+  "ziel": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: entscheidungen",
+  "master: verlauf",
+  "kraftstoff: glocke",
+  "mitarbeiter: entscheidungen",
+  "gf: entscheidungen",
+  "einsatzleiter: entscheidungen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "id": "beleg_fehlt:VT2609-B03",
+   "regel": "beleg_fehlt",
+   "sid": null,
+   "baustelle": "VT2609-B03",
+   "besitzer": "kraftstoff",
+   "text": "Tankbeleg fehlt",
+   "grund": "Beleg liegt vor, die Quittung vom 24.11. ist nachgereicht",
+   "wer": "Wilfrid Nya",
+   "ziel": "fuel",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : une décision nommée au registre entscheidungen de state:koordination : un fait de la file est clos avec son motif (id, grund, wer, regel, besitzer) (koordinationRepository.entscheidungSchliessen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|ohne-g0|koordinationRepository.entscheidungSchliessen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "grund",
+    "wer",
+    "ziel"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "grund",
+    "wer",
+    "ziel",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungSchliessen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "grund",
+    "wer",
+    "ziel",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungSchliessen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "grund",
+    "wer",
+    "ziel",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|koordinationRepository.entscheidungSchliessen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "grund",
+    "wer",
+    "ziel",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "grund",
+    "wer",
+    "ziel",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

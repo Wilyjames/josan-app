@@ -1,0 +1,104 @@
+{
+  "nr": "S53",
+  "titre": "Das Bett folgt dem Plan — correction",
+  "korrektor": "Opus, 2026-09-05",
+  "repariert": [
+    {
+      "was": "LE ROUGE CENTRAL — deux tetes occupent DEUX maisons les memes nuits (LINDEN 14→30.09 et ROSEN 14→18.09) et l'application ne dit RIEN : ni au geste, ni sur la carte, ni au Verlauf, ni a la cloche. Deux loyers pour un corps, cinq nuits. Nouvelle autorite `hausKonflikte` (la tete se reconnait par maId, sinon par `gleicherName` — n°319) + ses deux phrases (`hausWarnungText` pour la trace, `hausKonfliktSatz` pour l'ecran, leçon S98).",
+      "wo": "src/modules/unterkunft/logic.js (hausKonflikte, selbeKopf, hausWarnungText, hausKonfliktSatz)",
+      "beweis": "agenten-szenario-s53-das-bett-folgt-dem-plan.test.js ②⑤⑤b — 15/15 verts"
+    },
+    {
+      "was": "`belegen` REND le conflit avec le sejour (`hausKonflikte`/`hausWarnung`), l'ECRIT au Verlauf sur SA propre ligne (aktion `haus_doppelt_belegt`, motif « Regel 15: melden statt blockieren ») et le SONNE au profil unterkunft — le seul qui puisse deplacer quelqu'un. Id deterministe `uk-haus-doppelt:<hausId>:<belegungId>` (regle 19). RIEN N'EST REFUSE : regle 15 de Wilfrid (04.09), la meme que la decision C1 a posee pour le lit double.",
+      "wo": "src/modules/unterkunft/repository.js (belegen, meldeHausDoppelt)",
+      "beweis": "banc ①②③③b"
+    },
+    {
+      "was": "LA CAUSE DE L'INDECISION DU MESUREUR (« attribution non etablie ») : le geste de raccourcissement etait muet dans les deux sens. `belegungAendern` et `freigeben` remontent desormais le conflit, et RETIRENT l'avis des DEUX cotes des que le chevauchement disparait — l'avis meurt avec son probleme (n°315). La suppression d'une maison emporte aussi l'avis pose sur son jumeau (regle S55 : jamais d'orpheline).",
+      "wo": "src/modules/unterkunft/repository.js (belegungAendern, freigeben, loeschen, raeumeHausDoppelt, zieheHausDoppeltZurueck)",
+      "beweis": "banc ⑦ ⑦b ⑦c ⑧"
+    },
+    {
+      "was": "La commande du kernel ANNONCE le double loyer comme un effet du geste (`auswirkungen` → `haus_doppelt`) : sans cela l'ecran ne peut rien dire de ce que le repository a vu. Les effets d'hier (`kosten`, `kapazitaet`, `bett_doppelt`) restent — on ajoute, on ne remplace pas.",
+      "wo": "src/lib/befehle.metier.js (unterkunftZuordnen §⑥)",
+      "beweis": "banc ④ ④b ④c"
+    },
+    {
+      "was": "L'ECRAN DU GESTE le dit enfin : toast `warn` avec la phrase de l'ecran (autre maison, nuits communes, « zweimal Miete für denselben Kopf ») sur `einquartieren` ET sur le champ von/bis — la maison doublee passe avant le lit double, elle coute un loyer entier la ou l'autre coute une place.",
+      "wo": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx (belegen, periodeSetzen)",
+      "beweis": "banc ④ (l'annonce que l'ecran consomme) ; lint propre"
+    },
+    {
+      "was": "ET APRES F5 : la ligne d'occupation porte une puce rouge nommant l'autre maison (`uk-haus-zeile-<id>`), comme la colonne 🛏 de S98. Le toast dure 2,6 s, le double loyer dure cinq nuits — c'est exactement l'ecran que le mesureur a relu sans rien y trouver.",
+      "wo": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx (colonne Wer)",
+      "beweis": "hausKonflikte lue a chaque rendu, la meme autorite que le repository"
+    },
+    {
+      "was": "SECOND ROUGE DE FOND, trouve en reparant : la banniere `doppelt` de l'Ubersicht ne regardait qu'AUJOURD'HUI (`doppelBelegungen(unterkuenfte, heute())`). Le doublon de S53 est ecrit le 05.09 pour le 14→18.09 : neuf jours de silence, puis un cri le matin ou les deux loyers sont deja engages. La fenetre va desormais jusqu'a la fin du mois affiche (l'horizon que cet ecran chiffre partout ailleurs), la ligne DIT les nuits et distingue « doppelt » de « doppelt geplant ». Deux sejours dans la MEME maison ne comptent plus comme double loyer : c'est le lit qui parle alors.",
+      "wo": "src/modules/unterkunft/logic.js (doppelBelegungen, option `bis`) + components/UnterkunftUebersicht.jsx",
+      "beweis": "banc ⑥ ⑥b ; l'appel par defaut reste le jour seul — aucun appelant d'hier ne change (lauf500.familie05, n319, logic.test.js verts)"
+    }
+  ],
+  "offen": [
+    {
+      "was": "ROT ③ du mesureur, « 3 Schichten passent de P-S41-BAHNHOF-NORD a P-S41-BRUECKE-SUED », rendu avec ecran_manquant=true et le motif « bouton + Baustelle clique, aucune Baustelle apparue ensuite ».",
+      "constat": "FAUX ROUGE SUR L'ECRAN MANQUANT — la porte existe : src/legacy/App.jsx l.5682 rend le bouton `+ Baustelle` (cache, pas grise, quand `nurLesen`) et l.3953 `addB` pousse un Kasten vide dans la semaine puis l'ouvre (`kastenAngelegt` + `openKasten`). Un Kasten neuf n'a PAS de nom de Baustelle : il n'apparait dans aucune liste de chantiers tant que le nom n'est pas saisi dans le Kasten ouvert. Le mesureur a cherche une Baustelle dans une liste apres un clic qui cree une CASE de plan. Aucun defaut d'ecran etabli, et je ne touche pas au plan legacy sur une observation non concluante.",
+      "fuer": "campagne — a rejouer avec un instrument qui saisit le NOM dans le Kasten ouvert, puis relit KW38"
+    },
+    {
+      "was": "ROT ② du mesureur, l'avis `überplant` qui « naît puis meurt avec son probleme ».",
+      "constat": "NON CONCLUANT, jamais mis a l'epreuve : le sol du mesureur n'a jamais depasse une capacite (LINDEN 5/8, ROSEN 2/6). Le mecanisme existe et a son banc (n106-ueberplant, n315-die-warnung-blieb-nach-dem-problem) ; rien a reparer sur une cellule non jouee.",
+      "fuer": "campagne — semer 6 lits / 7 tetes avant de lire la banniere"
+    },
+    {
+      "was": "Six cellules du tableau d'impact restent NON LUES (Fahrgemeinschaft, Kraftstoff, Abwesenheit, Statistik/Kosten, Notifications, comptage 5 nuits mosaique vs formulaire).",
+      "constat": "aucune n'est un defaut constate : « non lue dans le budget de temps » (et pour Kraftstoff, le Stepper cote Mitarbeiter deja rendu absent en S52). Le verdict S53 reste ROUGE tant qu'elles ne sont pas lues.",
+      "fuer": "campagne"
+    },
+    {
+      "was": "REGLE DE FOND, pour Wilfrid — faut-il un geste UNIQUE « umziehen » (deplacer un sejour d'une maison a l'autre en un acte) ?",
+      "constat": "Aujourd'hui le deplacement se joue en DEUX gestes (einquartieren la-bas, borner le sejour ici) et rien n'oblige a faire le second : c'est exactement ce qui a produit le doublon mesure. `tagSetzen` (colonne 🏠 du plan) sait deja demenager en un geste — « choisir un logement ferme proprement la periode couvrante d'un AUTRE logement ». Un `umziehen` sur la carte alignerait les deux portes. JE NE TRANCHE PAS : ce serait une porte NOUVELLE, et la regle 15 (alerte, jamais blocage) rend l'avertissement suffisant tant que Wilfrid n'a pas dit qu'un demenagement doit etre atomique. Chiffres : 1 doublon mesure = 1 loyer entier paye en double sur 5 nuits (LINDEN 1 600,00 €/mois → ~266,67 € pour 5 nuits, ROSEN 1 200,00 €/mois → ~200,00 €).",
+      "fuer": "Wilfrid"
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/unterkunft/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/unterkunft/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/unterkunft/index.js",
+    "C:/Users/wilfr/josan-app/src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+    "C:/Users/wilfr/josan-app/src/lib/befehle.metier.js",
+    "C:/Users/wilfr/josan-app/src/modules/unterkunft/__tests__/agenten-szenario-s53-das-bett-folgt-dem-plan.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/unterkunft --no-file-parallelism → 44 fichiers, 590 tests verts (dont le nouveau banc S53, 15/15). npx vitest run src/__tests__/lauf500.familie05.test.js src/__tests__/n158-kein-akt-ohne-spur.test.js → 38 verts. npx vitest run src/__tests__/architektur.befehle.test.js src/__tests__/lauf500.familie02.test.js src/modules/einsatzsteuerung/__tests__/agenten-bauB-befehle-ohne-schirm.test.js → 60 verts. npx eslint sur les 7 fichiers → aucun message.",
+  "i18n_manquant": [
+    {
+      "de": "schläft dieselben Nächte auch hier",
+      "fr": "dort aussi ici les mêmes nuits",
+      "en": "sleeps here the same nights too",
+      "tr": "aynı gecelerde burada da uyuyor",
+      "pl": "śpi tu również te same noce",
+      "ro": "doarme și aici în aceleași nopți"
+    },
+    {
+      "de": "doppelt geplant",
+      "fr": "doublon planifié",
+      "en": "double-booked ahead",
+      "tr": "önceden çift planlanmış",
+      "pl": "zaplanowane podwójnie",
+      "ro": "planificat dublu"
+    },
+    {
+      "de": "schon belegt",
+      "fr": "déjà occupé",
+      "en": "already occupied",
+      "tr": "zaten dolu",
+      "pl": "już zajęte",
+      "ro": "deja ocupat",
+      "note": "PREEXISTANT — introduit par la correction S98 (bettKonfliktSatz), jamais entre dans i18n.auto.js. Meme famille de phrase que la mienne : les deux avertissements sortiraient en allemand sur un ecran francais, ce que S98 nomme lui-meme une signature d'echec."
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Le rouge central de S53 etait REEL et il etait PLUS PROFOND que ce que le mesureur a pu etablir. Il a ecrit : « aucun geste de fin de sejour LINDEN n'a ete localise/actionne … attribution non etablie (limite d'instrument probable) ». LES DEUX ONT TORT ET RAISON. La porte de raccourcissement EXISTE (UnterkunftHaeuser, colonne `bis` = un DatumFeld sous `darfIchSchreiben`, plus « ↩ auszieht heute ») : ce n'est pas un ecran manquant, et je n'en ai construit aucun. Mais l'application ne disait NULLE PART que la tete dormait dans deux maisons a la fois — pas de toast, pas de puce, pas de ligne de Verlauf, pas de cloche, et la banniere `doppelt` de l'Ubersicht ne regardait qu'aujourd'hui alors que le doublon etait planifie pour dans neuf jours. C'est pour cela que le mesureur n'a pas pu trancher : l'ecran ne lui a rien montre. Le defaut repare n'est donc pas « la porte manque » mais « le fait ne se dit pas » — exactement la lecon de S98 un cran plus haut (le lit double coute une place, la maison doublee coute un loyer entier). DOCTRINE TENUE ET CITEE : regle 15 de Wilfrid (04.09), « alerte, jamais blocage » — le second sejour reste ECRIT, comme la decision C1 l'a impose pour le lit ; je n'ai fabrique aucun refus. La maison portait deja la regle du demenagement dans `tagSetzen` (« choisir un logement ferme proprement la periode couvrante d'un AUTRE logement ») : la colonne 🏠 du plan demenageait, le formulaire « einquartieren » de la carte empilait en silence. Les deux portes disent maintenant la meme chose. SOL LAISSE PAR LE MESUREUR, NON TOUCHE : les tetes P-KETTE-S54-1/2 sont toujours a LINDEN et a ROSEN en base d'exploitation (le mesureur l'a signale au prochain passant) ; avec cette correction, ce doublon est desormais VISIBLE — puce rouge sur les deux cartes et ligne « doppelt geplant » dans l'Ubersicht d'Unterkunft. C'est le comportement voulu, pas un regression : reset-september le balaiera. Aucun objet seme par moi, aucune ecriture en base, aucun git."
+}

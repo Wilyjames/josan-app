@@ -1,0 +1,208 @@
+// ============================================================
+//  FahrzeugProtokollSheet — Übernahme/Rückgabe d'un véhicule DANS l'app
+//  (Wortlaut 23.07) : état du véhicule zustimmé, conditions écrites,
+//  clause Schäden/Strafen, SIGNATURE sur le téléphone, remise en
+//  ENTREPRISE. Utilisé par le Fuhrpark-Manager ET en self-service par
+//  QR quand le Manager n'est pas là (selbst=true → il est notifié).
+//  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
+// ============================================================
+import { useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { saveFile } from "../../../lib/files.js";
+import { fzDeepLink } from "../../../lib/qr.js";
+import { dateLabel } from "../../../lib/dates.js";
+import { QrCode } from "../../../components/QrCode.jsx";
+import SignaturPad from "../../../components/SignaturPad.jsx";
+import { TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund } from "../logic.js";
+const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
+// Q58 (02.09.2026, agents) — DÉCISION WILFRID : « seul le conducteur courant ou
+// le rôle Fuhrpark peut signer la Rückgabe ». Le sheet transmet donc le rôle de
+// l'écran qui l'ouvre (`rolle`) ; le flux QR self-service n'en a pas, et c'est
+// exactement le point : là-bas, seul le conducteur courant signe sa restitution.
+export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose }) {
+  const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
+  const startArt = letzte && letzte.art === "uebernahme" ? "rueckgabe" : "uebernahme";
+  const [art, setArt] = useState(startArt);
+  const [maName, setMaName] = useState(maVorgabe?.name || "");
+  const [km, setKm] = useState("");
+  const [tank, setTank] = useState("voll");
+  const [zustand, setZustand] = useState("");
+  const [maengel, setMaengel] = useState("");
+  const [bedingungen, setBedingungen] = useState(fahrzeug.notiz || "");
+  const [bedingungenOk, setBedingungenOk] = useState(false);
+  const [schaeden, setSchaeden] = useState(false);
+  const [unterschrift, setUnterschrift] = useState(null);
+  const [busy, setBusy] = useState(false); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste, l.87 et l.89
+  // 05.09.2026, S11 (confirmation KONF2) — LE REFUS QUE PERSONNE NE LISAIT,
+  // DEUXIÈME PORTE. La même faute que le formulaire du véhicule (repariert[1],
+  // confirmée VERTE à l'écran le même jour) vivait ici, sur le geste le plus
+  // lourd du module : `protokollFehler` refuse en NOMMANT sa raison — « Zustand
+  // des Fahrzeugs ist Pflicht », « Die Übernahme von Schäden/Strafen muss
+  // bestätigt werden », « Kilometerstand kann nicht zurückgehen (zuletzt N km) »
+  // — et le sheet envoyait tout cela dans un TOAST qui s'efface. L'homme (ou le
+  // mesureur) signe au doigt, appuie sur le bouton contraignant, la fenêtre
+  // reste ouverte et RIEN ne dit pourquoi : trois lauf de la sonde KONF2 ont
+  // buté là, « cause non élucidée ». Doctrine n°83 : ce qui refuse une saisie
+  // paraît à l'endroit même où on l'a saisie, et il y reste jusqu'à correction.
+  const [fehler, setFehler] = useState("");
+
+  const ma = maVorgabe || (mitarbeiter || []).find((m) => clean(m.name).toLowerCase() === clean(maName).toLowerCase()) || null;
+  const fsAkte = (fp.fuehrerscheine || {})[ma?.id];   // la fiche porte la DATE
+  const fs = fuehrerscheinStatus(fsAkte);             // le statut porte l'ÉTAT
+  // S44 (05.09.2026) — la serrure du VÉHICULE, à l'entrée et avec sa date.
+  // Elle ne pèse que sur l'Übernahme : une RÜCKGABE reste possible sur un TÜV
+  // dépassé — c'est même le seul geste qui sort la voiture de la circulation
+  // (doctrine n°331 ⑦, inchangée).
+  const tuevSperre = tuevSperrGrund(fahrzeug);
+
+  // n°420 (K-0263, mesuré en production) : deux clics dans le MÊME tour de
+  // pile JS créaient DEUX protokolle — `busy` est un état React, posé APRÈS
+  // le rendu, donc invisible au second clic. La garde doit être synchrone.
+  const laeuft = useRef(false);
+  const speichern = async () => {
+    if (laeuft.current) return;
+    laeuft.current = true;
+    setBusy(true);
+    setFehler("");
+    try {
+      if (!unterschrift) throw new Error("Unterschrift auf dem Telefon ist Pflicht");
+      const unterschriftId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "sig-" + Date.now();
+      await saveFile(unterschriftId, { name: `Unterschrift-${fahrzeug.kennzeichen}-${art}.png`, type: "image/png", data: unterschrift });
+      await fp.protokollAnlegen({ fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
+        art, km, tank, zustand, maengel, bedingungen, bedingungenOk, schaedenUebernahme: schaeden,
+        selbstAbholung: selbst, unterschriftId, wer, rolle });
+      toast && toast("✓ " + (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben")));
+      onClose && onClose();
+    } catch (e) {
+      // Le sheet NE SE FERME PAS (il ne se fermait déjà pas) — mais désormais
+      // il PARLE : le motif de la porte s'écrit sous le formulaire. Le toast
+      // demeure : il alerte, il ne remplace pas l'écrit.
+      setFehler(tt(e && e.message ? e.message : "Nicht gespeichert"));
+      toast && toast(tt(e.message), "err");
+    }
+    finally { laeuft.current = false; setBusy(false); }
+  };
+  const fondVerlassen = () => { if (clean(km) || clean(zustand) || clean(maengel) || unterschrift || tank !== "voll" || (!maVorgabe && clean(maName)) || (art === "uebernahme" && (bedingungenOk || schaeden || clean(bedingungen) !== clean(fahrzeug.notiz || "")))) { setFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } onClose && onClose(); };   // n°83 : l'écrit reste, le toast alerte
+  return (
+    <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) fondVerlassen(); }}>
+      <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-h"><b>🚗 {fahrzeug.kennzeichen}{fahrzeug.name ? ` · ${fahrzeug.name}` : ""}</b>
+          <button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
+        <div className="modal-b">
+          <div className="mat-sheet-kopf" style={{ display: "flex", gap: 14, alignItems: "center" }}>
+            <QrCode value={fzDeepLink(fahrzeug.id)} size={96} label={fahrzeug.kennzeichen} badge="🚗" />
+            <div className="fns">{tt("Übergabe und Rückgabe finden im BETRIEB statt. Das Protokoll wird in der App ausgefüllt und auf dem Telefon unterschrieben.")}</div>
+          </div>
+          <div className="seg2" style={{ margin: "8px 0" }}>
+            <button className={art === "uebernahme" ? "on" : ""} onClick={() => { setFehler(""); setArt("uebernahme"); }}>➡ {tt("Übernahme")}</button>
+            <button className={art === "rueckgabe" ? "on" : ""} onClick={() => { setFehler(""); setArt("rueckgabe"); }}>↩ {tt("Rückgabe")}</button>
+          </div>
+          {/* Corriger un champ efface le motif : il ne survit pas à sa réparation. */}
+          <div className="fp-form" onInput={() => { if (fehler) setFehler(""); }}
+            onChange={() => { if (fehler) setFehler(""); }}>
+            {/* S44 — LE REFUS À L'ENTRÉE, AVEC SA DATE. Le QR du pare-brise
+                mène ici : c'est la première ligne que l'homme lit, avant le
+                kilométrage et avant la signature. « seit » et le conseil
+                passent par tt() ; la date, elle, reste une date. */}
+            {art === "uebernahme" && tuevSperre && (
+              <div className="okrow warte" style={{ gridColumn: "1 / -1" }}>
+                ⛔ <span><b>{tt(tuevSperre.wort)} {tuevSperre.datum}</b>
+                  {" — " + tt(tuevSperre.hinweis)}</span></div>
+            )}
+            {!maVorgabe && <label className="lbl">{tt("Mitarbeiter")} *
+              <input className="inp" list="fz-prot-ma" value={maName} onChange={(e) => setMaName(e.target.value)} />
+              <datalist id="fz-prot-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist></label>}
+            {/* n°332 — BALAYAGE : cette porte disait déjà le permis à l'entrée,
+                mais avec les mêmes mots pour deux faits différents. Le dossier
+                incomplet nomme désormais l'endroit où compléter ; le document
+                périmé nomme sa date.
+                S48 (05.09.2026) — il la nommait en ISO : « Führerschein
+                abgelaufen (2026-09-09) ». Le scénario attend ce que le TÜV dit
+                déjà trois lignes plus haut, « <mot> seit <date> », et l'homme
+                du parking lit désormais les deux refus dans la même langue. */}
+            {art === "uebernahme" && (ma || maName) && (() => {
+              const sp = fuehrerscheinSperre(fs);
+              const g = fuehrerscheinSperrGrund(fsAkte);
+              return (
+                <div className={"okrow" + (sp ? " warte" : "")} style={{ gridColumn: "1 / -1" }}>
+                  🪪 <span>{tt("Führerschein")}: <b>{tt(sp ? (g ? g.wort : sp.grund) : fs.label)}
+                    {g && g.datum ? " " + g.datum : ""}</b>
+                    {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(sp.hinweis)}</span></div>
+              );
+            })()}
+            {/* S11 (05.09.2026, KONF2) — LE PLANCHER DU COMPTEUR SE LIT AVANT
+                DE SIGNER. `protokollFehler` exige la monotonie du compteur
+                (02.09 : « il pouvait RECULER de 162 000 km ») ; le sheet, lui,
+                ne montrait NULLE PART le dernier relevé — on tapait un nombre,
+                on signait au doigt, et le refus tombait après. Le PV révoqué
+                ne compte plus (letztesProtokoll). */}
+            <label className="lbl">{tt("Kilometerstand")} *
+              <input className="inp" type="number" min="0" inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} />
+              {letzte && Number(letzte.km) >= 0 && (
+                <span className="fns fz-prot-kmvor">📍 {tt("Zuletzt eingetragen")}: {letzte.km} {tt("km")} · {letzte.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{letzte.ts ? " · " + dateLabel(new Date(letzte.ts)) : ""}</span>
+              )}</label>
+            <label className="lbl">{tt("Tankstand")}
+              <JosanWahl className="inp" value={tank} onChange={(e) => setTank(e.target.value)}>
+                {TANKSTAND.map((tk) => <option key={tk} value={tk}>{tk}</option>)}</JosanWahl></label>
+            {/* 04.09.2026, audit des champs (B, territoire 3, lignes 99/101/104) :
+                un constat SIGNÉ tient rarement sur une ligne. Les trois champs
+                passent en `.inp.ta` — la hauteur de départ montre ce qu'on
+                approuve, au lieu de le faire défiler sous le curseur. */}
+            <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand des Fahrzeugs (wird zugestimmt)")} *
+              <textarea className="inp ta" rows={3} value={zustand} onChange={(e) => setZustand(e.target.value)} placeholder={tt("z. B. sauber, keine neuen Kratzer, Warnweste vorhanden")} /></label>
+            <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Mängel / vorhandene Schäden")}
+              <textarea className="inp ta" rows={3} value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label>
+            {art === "uebernahme" && <>
+              <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Schriftliche Bedingungen")}
+                <textarea className="inp ta" rows={4} value={bedingungen} onChange={(e) => setBedingungen(e.target.value)}
+                  placeholder={tt("Bedingungen der Nutzung (werden vom Mitarbeiter bestätigt)")} /></label>
+              <label className="lbl fz-prot-check" style={{ gridColumn: "1 / -1" }}>
+                <input type="checkbox" checked={bedingungenOk} onChange={(e) => setBedingungenOk(e.target.checked)} />
+                <span>{tt("Ich habe die schriftlichen Bedingungen gelesen und stimme zu.")}</span></label>
+              <label className="lbl fz-prot-check" style={{ gridColumn: "1 / -1" }}>
+                <input type="checkbox" checked={schaeden} onChange={(e) => setSchaeden(e.target.checked)} />
+                <span><b>{tt("Ich bestätige: Schäden und Strafen während meiner Nutzung übernehme ICH.")}</b></span></label>
+            </>}
+            <div style={{ gridColumn: "1 / -1" }}>
+              <span className="lbl" style={{ display: "block" }}>{tt("Unterschrift")} *</span>
+              <SignaturPad onChange={setUnterschrift} />
+            </div>
+            {/* S11 : le motif du refus, écrit ici, et il y reste jusqu'à la correction. */}
+            {fehler && <div className="hint rot fp-form-fehler" style={{ gridColumn: "1 / -1" }}>✕ {fehler}</div>}
+            <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
+              {/* S38 (11.09.2026) — cette signature ENGAGE : l'homme prend sur
+                  lui les dégâts et les amendes. Les deux serrures de
+                  l'Übernahme se disent donc chacune, et se VOIENT.
+                  Celle du TÜV était déjà écrite en haut du formulaire (l.108),
+                  celle du permis dans la ligne 🪪 (l.124) : les deux phrases
+                  sont RECOMPOSÉES ici avec les mêmes morceaux et les mêmes
+                  fonctions, jamais réécrites à la main — c'est exactement la
+                  faute que le n°332 avait déjà coûtée à cette porte. */}
+              {/* 01.10.2026 · Wortlaut 318 — LA PLEINE LARGEUR SE DEMANDE
+                  MAINTENANT. `.btn-prim` ne la prend plus d'office : elle
+                  écrasait ses voisins partout où le geste principal vit PARMI
+                  d'autres, et trente-trois endroits avaient déjà dû la défaire
+                  à la main. Ici elle est JUSTE, et le banc de ce territoire
+                  l'avait déjà écrit : « le Speichern du protocole de remise vit
+                  seul au bas d'un bottom-sheet, pleine largeur y est la bonne
+                  réponse ». Elle est donc dite, au lieu d'être héritée. */}
+              <button className="btn-prim btn-prim-breit" disabled={busy || !!(art === "uebernahme" && tuevSperre) || (art === "uebernahme" && (ma || maName) && !fs.fahrbereit)}
+                title={art === "uebernahme" && tuevSperre ? `${tt(tuevSperre.wort)} ${tuevSperre.datum} — ${tt(tuevSperre.hinweis)}`
+                  : (art === "uebernahme" && (ma || maName) && !fs.fahrbereit ? (() => {
+                    const sp = fuehrerscheinSperre(fs);
+                    const g = fuehrerscheinSperrGrund(fsAkte);
+                    if (!sp) return tt(fs.label);
+                    return `${tt(g ? g.wort : sp.grund)}${g && g.datum ? " " + g.datum : ""} — ${tt("Übernahme nicht möglich")} · ${tt(sp.hinweis)}`;
+                  })() : "")}
+                onClick={speichern}>
+                ✓ {art === "uebernahme" ? tt("Übernahme verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>
+              <button className="btn-ghost sm" disabled={busy} onClick={onClose}>{tt("Abbrechen")}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

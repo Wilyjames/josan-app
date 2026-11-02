@@ -1,0 +1,279 @@
+{
+  "sonde": "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/anmeldung-sprachen.schirm.mjs",
+  "nom": "anmeldung-sprachen",
+  "cpu": 20,
+  "reseau": "lent",
+  "base": "https://josan-cockpit.de",
+  "tours": [
+    {
+      "tour": 1,
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "le choix de langue ne s'est JAMAIS rendu en 150 s — dernier ecran lu : « JOSAN COCKPIT WIRD GELADEN ». Ce n'est pas une lenteur, c'est un ecran qui ne vient pas."
+        },
+        {
+          "ok": false,
+          "phrase": "le choix de langue offre 6 entrees (lu: 0)"
+        },
+        {
+          "ok": false,
+          "phrase": "la langue « Deutsch » est offerte, avec ses signes"
+        },
+        {
+          "ok": false,
+          "phrase": "la langue « Français » est offerte, avec ses signes"
+        },
+        {
+          "ok": false,
+          "phrase": "la langue « English » est offerte, avec ses signes"
+        },
+        {
+          "ok": false,
+          "phrase": "la langue « Türkçe » est offerte, avec ses signes"
+        },
+        {
+          "ok": false,
+          "phrase": "la langue « Polski » est offerte, avec ses signes"
+        },
+        {
+          "ok": false,
+          "phrase": "la langue « Română » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute du dictionnaire en allemand"
+        },
+        {
+          "ok": false,
+          "phrase": "exception: TypeError: Cannot read properties of null (reading 'options')"
+        }
+      ],
+      "mesures": {
+        "navigation_ms": null,
+        "navigation_plafond_franchi_ms": 60648,
+        "rendu_du_choix_ms": null,
+        "options_langue": []
+      },
+      "console_erreurs": [],
+      "duree_ms": 212475,
+      "sur": 10,
+      "ok": 1,
+      "fehl": [
+        "le choix de langue ne s'est JAMAIS rendu en 150 s — dernier ecran lu : « JOSAN COCKPIT WIRD GELADEN ». Ce n'est pas une lenteur, c'est un ecran qui ne vient pas.",
+        "le choix de langue offre 6 entrees (lu: 0)",
+        "la langue « Deutsch » est offerte, avec ses signes",
+        "la langue « Français » est offerte, avec ses signes",
+        "la langue « English » est offerte, avec ses signes",
+        "la langue « Türkçe » est offerte, avec ses signes",
+        "la langue « Polski » est offerte, avec ses signes",
+        "la langue « Română » est offerte, avec ses signes",
+        "exception: TypeError: Cannot read properties of null (reading 'options')"
+      ]
+    },
+    {
+      "tour": 2,
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le choix de langue offre 6 entrees (lu: 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Deutsch » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Français » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « English » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Türkçe » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Polski » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Română » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute du dictionnaire en allemand"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au francais change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en francais"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au turc change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "le turc porte ses signes (hors le nom de la langue)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en turc"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en roumain"
+        },
+        {
+          "ok": true,
+          "phrase": "le retour a l'allemand rend l'ecran de depart, caractere pour caractere"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 424)"
+        },
+        {
+          "ok": true,
+          "phrase": "a AUCUN instant du voyage une cle brute du dictionnaire n'a paru a l'ecran (vue: jamais)"
+        }
+      ],
+      "mesures": {
+        "navigation_ms": null,
+        "navigation_plafond_franchi_ms": 60014,
+        "rendu_du_choix_ms": 10057,
+        "options_langue": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "longueurs": {
+          "de": 262,
+          "fr": 279,
+          "tr": 259,
+          "ro": 259
+        },
+        "veille_echantillons": 424,
+        "veille_langues_max": 6,
+        "veille_cle_brute_vue": null
+      },
+      "console_erreurs": [],
+      "duree_ms": 72819,
+      "sur": 17,
+      "ok": 17,
+      "fehl": []
+    },
+    {
+      "tour": 3,
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le choix de langue offre 6 entrees (lu: 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Deutsch » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Français » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « English » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Türkçe » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Polski » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Română » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute du dictionnaire en allemand"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au francais change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en francais"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au turc change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "le turc porte ses signes (hors le nom de la langue)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en turc"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en roumain"
+        },
+        {
+          "ok": true,
+          "phrase": "le retour a l'allemand rend l'ecran de depart, caractere pour caractere"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 427)"
+        },
+        {
+          "ok": true,
+          "phrase": "a AUCUN instant du voyage une cle brute du dictionnaire n'a paru a l'ecran (vue: jamais)"
+        }
+      ],
+      "mesures": {
+        "navigation_ms": null,
+        "navigation_plafond_franchi_ms": 60014,
+        "rendu_du_choix_ms": 8710,
+        "options_langue": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "longueurs": {
+          "de": 262,
+          "fr": 279,
+          "tr": 259,
+          "ro": 259
+        },
+        "veille_echantillons": 427,
+        "veille_langues_max": 6,
+        "veille_cle_brute_vue": null
+      },
+      "console_erreurs": [],
+      "duree_ms": 71633,
+      "sur": 17,
+      "ok": 17,
+      "fehl": []
+    }
+  ],
+  "tours_rouges": 1
+}

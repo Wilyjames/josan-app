@@ -1,0 +1,6769 @@
+{
+ "tag": "2026-12-07",
+ "quelle": "v3",
+ "_": "Conversion du jour 12 (lundi 07.12.2026) du Drehbuch v3 en prose (DREHBUCH-14-TAGE.json) ; lot K6 du LAUF 4, Wortlaut 540. Une phrase de prose donne un ou plusieurs gestes ; chacun porte son origine (herkunft) et la prose (prosa).",
+ "gesten": [
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-krank|M04#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T05:30",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m04"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/3",
+   "prosa": "M04 : Krankmeldung (AU) du 07.12.",
+   "text": "M04 envoie sa Krankmeldung du 07.12. avec AU",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20904 « 🤒 Krankmeldung » (data-testid antrag-krank)",
+   "eingabe": {
+    "maId": "m04",
+    "art": "krank",
+    "von": "2026-12-07",
+    "bis": "2026-12-07",
+    "au": true
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Krankmeldung M04",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-krank",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-krank",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "abw-volet-uebersicht",
+     "mitarbeiter-krank",
+     "wochenplan.besetzung"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "antrag-krank"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|einsatzleiter|schicht-planen|M05#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T06:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/einsatzleiter/1",
+   "prosa": "Schicht M05 · VT2609-B07 Kaiserslautern · 100 SI · 08:00-18:29 · Ausgleich dérivé, 569 minutes nettes (cellule S)",
+   "text": "L'Einsatzleitung planifie M05 (Lukas Brandt) sur VT2609-B07 Kaiserslautern, fonction 100 SI, de 08:00 à 18:29 (Ausgleich dérivé, 569 minutes nettes (cellule S))",
+   "tor": "planungRepository.writeWeekZusammengefuehrt",
+   "torOrt": "src/data/repositories/planung.js:836",
+   "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
+   "eingabe": {
+    "maId": "m05",
+    "baustelle": "B07",
+    "funktion": "100 SI",
+    "von": "08:00",
+    "bis": "18:29",
+    "datum": "2026-12-07",
+    "fall": "Ausgleich dérivé, 569 minutes nettes (cellule S)"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Schicht M05 B07",
+      "wert": "08:00-18:29"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:plan",
+     "anker": "ma-plan-naechste",
+     "ankerArt": "data-anker",
+     "wert": "VT2609-B07 Kaiserslautern 08:00-18:29",
+     "konto": "p-vt2609-m05"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:planungRepository.writeWeekZusammengefuehrt",
+    "funktion:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
+    "ansicht:plan"
+   ],
+   "rezept": {
+    "familie": "rz-el-schicht",
+    "anker": [
+     "wochenplan.besetzung"
+    ],
+    "schirm": "plan",
+    "schritte": [
+     {
+      "geh": "plan"
+     },
+     {
+      "klick": "button.btn-addp"
+     },
+     {
+      "waehle": "select.k2-in.cell",
+      "text": "100 SI"
+     },
+     {
+      "fuelle": "k2-gemeldet-feld",
+      "wert": "Lukas Brandt"
+     },
+     {
+      "fuelle": "input.k2-in.s",
+      "wert": "08:00"
+     },
+     {
+      "fuelle": "input.k2-in.t",
+      "wert": "18:29"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-urlaub|M01#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T06:40",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/0",
+   "prosa": "M01 : Urlaubsantrag du 07.12.",
+   "text": "M01 dépose son Urlaubsantrag du 07.12.",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20903 « Urlaub » (data-anker ma-antrag-urlaub)",
+   "eingabe": {
+    "maId": "m01",
+    "art": "urlaub",
+    "von": "2026-12-07",
+    "bis": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubsantrag M01",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-urlaub"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-urlaub|M02#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T06:44",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m02"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/1",
+   "prosa": "M02 : Urlaubsantrag du 07.12.",
+   "text": "M02 dépose son Urlaubsantrag du 07.12.",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20903 « Urlaub » (data-anker ma-antrag-urlaub)",
+   "eingabe": {
+    "maId": "m02",
+    "art": "urlaub",
+    "von": "2026-12-07",
+    "bis": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubsantrag M02",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-urlaub"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-urlaub|M06#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T06:48",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m06"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/4",
+   "prosa": "M06 : Urlaubsantrag du 07.12.",
+   "text": "M06 dépose son Urlaubsantrag du 07.12.",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20903 « Urlaub » (data-anker ma-antrag-urlaub)",
+   "eingabe": {
+    "maId": "m06",
+    "art": "urlaub",
+    "von": "2026-12-07",
+    "bis": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubsantrag M06",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-urlaub"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-urlaub|M07#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T06:52",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m07"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/5",
+   "prosa": "M07 : Urlaubsantrag du 07.12.",
+   "text": "M07 dépose son Urlaubsantrag du 07.12.",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20903 « Urlaub » (data-anker ma-antrag-urlaub)",
+   "eingabe": {
+    "maId": "m07",
+    "art": "urlaub",
+    "von": "2026-12-07",
+    "bis": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubsantrag M07",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-urlaub"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M05#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T06:55",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m05"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/einsatzleiter/1",
+   "prosa": "Schicht M05 · VT2609-B07 Kaiserslautern · 100 SI · 08:00-18:29 · Ausgleich dérivé, 569 minutes nettes (cellule S)",
+   "text": "M05 confirme sa Schicht sur VT2609-B07 Kaiserslautern, 08:00-18:29",
+   "tor": "bestaetigungRepository.antwort",
+   "torOrt": "src/modules/bestaetigung/repository.js:303",
+   "knopf": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:114 « ✓ »",
+   "eingabe": {
+    "maId": "m05",
+    "baustelle": "B07",
+    "von": "08:00",
+    "bis": "18:29",
+    "antwort": "bestaetigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Schicht M05",
+      "wert": "bestätigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:plan",
+     "anker": "bestaetigung.zeile",
+     "ankerArt": "data-anker",
+     "zustand": "bestätigt"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker",
+     "zustand": "bestätigt"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr › Kraftstoff (étape ①)",
+     "anker": "kraftstoff.schicht-heute",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:bestaetigungRepository.antwort",
+    "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
+    "ma-tab:plan"
+   ],
+   "rezept": {
+    "familie": "rz-ma-schicht",
+    "anker": [
+     "bestaetigung.zeile"
+    ],
+    "schirm": "ma/plan",
+    "schritte": [
+     {
+      "geh": "ma/plan"
+     },
+     {
+      "warte": "bestaetigung.zeile"
+     },
+     {
+      "klick": "bestaetigung.ja"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|einsatzleiter|schicht-planen|M05#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-urlaub|M08#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T06:56",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m08"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/6",
+   "prosa": "M08 : Urlaubsantrag du 07.12.",
+   "text": "M08 dépose son Urlaubsantrag du 07.12.",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20903 « Urlaub » (data-anker ma-antrag-urlaub)",
+   "eingabe": {
+    "maId": "m08",
+    "art": "urlaub",
+    "von": "2026-12-07",
+    "bis": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubsantrag M08",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-urlaub"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|einsatzleiter|schicht-planen|M03#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T07:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/einsatzleiter/0",
+   "prosa": "Schicht M03 · VT2609-B01 Frankfurt · 325 BÜP · 13:00-19:00 · Büro am Vormittag, Baustelle am Nachmittag (5,5 h)",
+   "text": "L'Einsatzleitung planifie M03 (Camille Perrin) sur VT2609-B01 Frankfurt, fonction 325 BÜP, de 13:00 à 19:00 (Büro am Vormittag, Baustelle am Nachmittag (5,5 h))",
+   "tor": "planungRepository.writeWeekZusammengefuehrt",
+   "torOrt": "src/data/repositories/planung.js:836",
+   "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
+   "eingabe": {
+    "maId": "m03",
+    "baustelle": "B01",
+    "funktion": "325 BÜP",
+    "von": "13:00",
+    "bis": "19:00",
+    "datum": "2026-12-07",
+    "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Schicht M03 B01",
+      "wert": "13:00-19:00"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:plan",
+     "anker": "ma-plan-naechste",
+     "ankerArt": "data-anker",
+     "wert": "VT2609-B01 Frankfurt 13:00-19:00",
+     "konto": "p-vt2609-m03"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:planungRepository.writeWeekZusammengefuehrt",
+    "funktion:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
+    "ansicht:plan"
+   ],
+   "rezept": {
+    "familie": "rz-el-schicht",
+    "anker": [
+     "wochenplan.besetzung"
+    ],
+    "schirm": "plan",
+    "schritte": [
+     {
+      "geh": "plan"
+     },
+     {
+      "klick": "button.btn-addp"
+     },
+     {
+      "waehle": "select.k2-in.cell",
+      "text": "325 BÜP"
+     },
+     {
+      "fuelle": "k2-gemeldet-feld",
+      "wert": "Camille Perrin"
+     },
+     {
+      "fuelle": "input.k2-in.s",
+      "wert": "13:00"
+     },
+     {
+      "fuelle": "input.k2-in.t",
+      "wert": "19:00"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-urlaub|M09#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T07:00",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m09"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/7",
+   "prosa": "M09 : Urlaubsantrag du 07.12.",
+   "text": "M09 dépose son Urlaubsantrag du 07.12.",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20903 « Urlaub » (data-anker ma-antrag-urlaub)",
+   "eingabe": {
+    "maId": "m09",
+    "art": "urlaub",
+    "von": "2026-12-07",
+    "bis": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubsantrag M09",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-urlaub"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-urlaub|M10#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T07:04",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m10"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/8",
+   "prosa": "M10 : Urlaubsantrag du 07.12.",
+   "text": "M10 dépose son Urlaubsantrag du 07.12.",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20903 « Urlaub » (data-anker ma-antrag-urlaub)",
+   "eingabe": {
+    "maId": "m10",
+    "art": "urlaub",
+    "von": "2026-12-07",
+    "bis": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubsantrag M10",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-urlaub"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-urlaub|M11#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T07:08",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m11"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/9",
+   "prosa": "M11 : Urlaubsantrag du 07.12.",
+   "text": "M11 dépose son Urlaubsantrag du 07.12.",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20903 « Urlaub » (data-anker ma-antrag-urlaub)",
+   "eingabe": {
+    "maId": "m11",
+    "art": "urlaub",
+    "von": "2026-12-07",
+    "bis": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubsantrag M11",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-urlaub"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-urlaub|M12#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T07:12",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m12"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/10",
+   "prosa": "M12 : Urlaubsantrag du 07.12.",
+   "text": "M12 dépose son Urlaubsantrag du 07.12.",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20903 « Urlaub » (data-anker ma-antrag-urlaub)",
+   "eingabe": {
+    "maId": "m12",
+    "art": "urlaub",
+    "von": "2026-12-07",
+    "bis": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubsantrag M12",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-urlaub"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-urlaub|M13#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T07:16",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m13"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/11",
+   "prosa": "M13 : Urlaubsantrag du 07.12.",
+   "text": "M13 dépose son Urlaubsantrag du 07.12.",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20903 « Urlaub » (data-anker ma-antrag-urlaub)",
+   "eingabe": {
+    "maId": "m13",
+    "art": "urlaub",
+    "von": "2026-12-07",
+    "bis": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubsantrag M13",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-urlaub"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|antrag-urlaub|M14#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T07:20",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m14"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/12",
+   "prosa": "M14 : Urlaubsantrag du 07.12.",
+   "text": "M14 dépose son Urlaubsantrag du 07.12.",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "knopf": "src/legacy/App.jsx:20903 « Urlaub » (data-anker ma-antrag-urlaub)",
+   "eingabe": {
+    "maId": "m14",
+    "art": "urlaub",
+    "von": "2026-12-07",
+    "bis": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Urlaubsantrag M14",
+      "wert": "eingereicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr (KOMMUNIKATION › Anträge)",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.erfassen",
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-urlaub"
+     },
+     {
+      "fuelle": ".modal-bg input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+      "wert": "2026-12-07"
+     },
+     {
+      "klick": ".modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M03#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T07:25",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m03"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/2",
+   "prosa": "M03 confirme sa Schicht (B01 13:00-19:00), Check-in, Feierabend ; l'Einsatzleitung constate (Durchführung)",
+   "text": "M03 confirme sa Schicht sur VT2609-B01 Frankfurt, 13:00-19:00",
+   "tor": "bestaetigungRepository.antwort",
+   "torOrt": "src/modules/bestaetigung/repository.js:303",
+   "knopf": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:114 « ✓ »",
+   "eingabe": {
+    "maId": "m03",
+    "baustelle": "B01",
+    "von": "13:00",
+    "bis": "19:00",
+    "antwort": "bestaetigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Schicht M03",
+      "wert": "bestätigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:plan",
+     "anker": "bestaetigung.zeile",
+     "ankerArt": "data-anker",
+     "zustand": "bestätigt"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "ankerArt": "data-anker",
+     "zustand": "bestätigt"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr › Kraftstoff (étape ①)",
+     "anker": "kraftstoff.schicht-heute",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:bestaetigungRepository.antwort",
+    "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
+    "ma-tab:plan"
+   ],
+   "rezept": {
+    "familie": "rz-ma-schicht",
+    "anker": [
+     "bestaetigung.zeile"
+    ],
+    "schirm": "ma/plan",
+    "schritte": [
+     {
+      "geh": "ma/plan"
+     },
+     {
+      "warte": "bestaetigung.zeile"
+     },
+     {
+      "klick": "bestaetigung.ja"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|einsatzleiter|schicht-planen|M03#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|fuhrpark|uebergabe|KL-VT2607#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T07:30",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/2",
+   "prosa": "TÜV-Nachuntersuchung du Kombi Kaiserslautern (KL-VT 2607, TÜV au 07.12.) ; Effizienz Fahrzeug ; Übergabe / Rücknahme avec Signatur, Kilometer, Tank, Zustand",
+   "text": "Le Fuhrpark remet le KL-VT 2607 à M05 avec Signatur, Kilometer, Tank et Zustand",
+   "tor": "fuhrparkRepository.protokollAnlegen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1493",
+   "eingabe": {
+    "kennzeichen": "KL-VT 2607",
+    "maId": "m05",
+    "art": "uebergabe",
+    "km": 48210,
+    "tank": "voll",
+    "zustand": "ohne Mängel",
+    "signatur": true
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Protokoll Übergabe",
+      "wert": "signiert"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzprotokoll",
+     "anker": "fuhrpark-postfach-oeffnen",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:heute",
+     "anker": "schale-glocke",
+     "ankerArt": "data-anker",
+     "konto": "p-vt2609-m05"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:fuhrparkRepository.protokollAnlegen",
+    "ansicht:fzprotokoll"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "Kilomètres et niveau d'essence de démonstration : le sol ne les porte pas ; ils ne touchent aucun montant.",
+   "nach": [],
+   "rezept": {
+    "anker": [
+     "fuhrpark-postfach-oeffnen"
+    ],
+    "schirm": "fzprotokoll",
+    "schritte": [
+     {
+      "geh": "fzprotokoll"
+     },
+     {
+      "warte": "fp.uebergabe"
+     },
+     {
+      "klick": "[data-anker='fp.uebergabe'] button.btn-prim.fp-einst-btn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|check-in|M05#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:00",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m05"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/einsatzleiter/1",
+   "prosa": "Schicht M05 · VT2609-B07 Kaiserslautern · 100 SI · 08:00-18:29 · Ausgleich dérivé, 569 minutes nettes (cellule S)",
+   "text": "M05 fait son Check-in sur VT2609-B07 Kaiserslautern à 08:00 (« 📍 Ich bin vor Ort »)",
+   "tor": "sonstigeAntraegeRepository.checkinBuchen",
+   "torOrt": "src/modules/antraege/repository.js:1616",
+   "knopf": "src/modules/antraege/components/MaSonstigeAntraege.jsx:61 « 📍 Ich bin vor Ort »",
+   "eingabe": {
+    "maId": "m05",
+    "baustelle": "B07",
+    "von": "08:00",
+    "bis": "18:29"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Check-in M05",
+      "wert": "08:00"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr › Check-in",
+     "anker": "mitarbeiter-checkin",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-praesenz",
+     "ankerArt": "data-anker",
+     "was": "présence M05"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "cockpit › HEUTE IM EINSATZ",
+     "anker": "einsatzleiter-cockpit-accueil",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:sonstigeAntraegeRepository.checkinBuchen",
+    "funktion:BE|mitarbeiter|mitarbeiter-checkin",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-schicht",
+    "anker": [
+     "mitarbeiter-checkin",
+     "ze-chip-praesenz",
+     "einsatzleiter-cockpit-accueil"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": ".antr-btns .antr-checkin",
+      "nav": true
+     },
+     {
+      "klick": ".checkin-btn"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|schicht-bestaetigen|M05#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M01-urlaub#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:05",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/0",
+   "prosa": "Urlaubsantrag de M01 : décision genehmigt",
+   "text": "La Geschäftsführung accorde la demande d'Urlaub de M01 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Genehmigen » (vue antr)",
+   "eingabe": {
+    "maId": "m01",
+    "art": "urlaub",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M01 Urlaub 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M01 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m01"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-urlaub"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-urlaub|M01#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M02-urlaub#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:09",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/1",
+   "prosa": "Urlaubsantrag de M02 : décision genehmigt",
+   "text": "La Geschäftsführung accorde la demande d'Urlaub de M02 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Genehmigen » (vue antr)",
+   "eingabe": {
+    "maId": "m02",
+    "art": "urlaub",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M02 Urlaub 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M02 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m02"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-urlaub"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-urlaub|M02#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|kraftstoff|beleg-pruefen|nr24#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:10",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/kraftstoff/0",
+   "prosa": "Beleg nr 24 contrôlé : 500 €",
+   "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 24 (M15) : 500 €",
+   "tor": "kraftstoffRepository.belegPruefen",
+   "torOrt": "src/modules/kraftstoff/repository.js:2534",
+   "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
+   "eingabe": {
+    "nr": 24,
+    "maId": "m15",
+    "betrag": 500
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Beleg nr 24",
+      "wert": "500 €"
+     },
+     {
+      "was": "Kosten par la source kraftstoff",
+      "wert": "8 400 € à la fin",
+      "orakel": "orakel.json#kosten.kraftstoff"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel › Saldo",
+     "anker": "kraftstoff.saldo",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel › Belege",
+     "anker": "kraftstoff.reiter-belege",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr › Kraftstoff",
+     "anker": "kraftstoff.meine-anfragen",
+     "ankerArt": "data-anker",
+     "zustand": "geprüft",
+     "konto": "p-vt2609-m15"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "defizit (Wirtschaft)",
+     "anker": "wirtschaft.kosten",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:kraftstoffRepository.belegPruefen",
+    "funktion:BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen",
+    "ansicht:fuel"
+   ],
+   "rezept": {
+    "familie": "rz-ks-beleg-pruefen",
+    "anker": [
+     "kraftstoff.reiter-belege"
+    ],
+    "schirm": "fuel",
+    "schritte": [
+     {
+      "geh": "fuel"
+     },
+     {
+      "warte": "kraftstoff.beleg"
+     },
+     {
+      "klick": "kraftstoff.beleg-uebernehmen"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-06|mitarbeiter|tankbeleg-hochladen|nr24#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M04-krank#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:13",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/2",
+   "prosa": "Krankmeldung (AU) de M04 : décision genehmigt",
+   "text": "La Geschäftsführung prend acte de la Krankmeldung de M04 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Bestätigen » (vue antr)",
+   "eingabe": {
+    "maId": "m04",
+    "art": "krank",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M04 krank 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M04 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-krank",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m04"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|einsatzleiter|einsatzleiter-antr-krank-decider",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-krank"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-krank|M04#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M06-urlaub#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:17",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/3",
+   "prosa": "Urlaubsantrag de M06 : décision genehmigt",
+   "text": "La Geschäftsführung accorde la demande d'Urlaub de M06 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Genehmigen » (vue antr)",
+   "eingabe": {
+    "maId": "m06",
+    "art": "urlaub",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M06 Urlaub 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M06 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m06"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-urlaub"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-urlaub|M06#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M07-urlaub#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:21",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/4",
+   "prosa": "Urlaubsantrag de M07 : décision genehmigt",
+   "text": "La Geschäftsführung accorde la demande d'Urlaub de M07 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Genehmigen » (vue antr)",
+   "eingabe": {
+    "maId": "m07",
+    "art": "urlaub",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M07 Urlaub 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M07 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m07"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-urlaub"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-urlaub|M07#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M08-urlaub#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:25",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/5",
+   "prosa": "Urlaubsantrag de M08 : décision genehmigt",
+   "text": "La Geschäftsführung accorde la demande d'Urlaub de M08 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Genehmigen » (vue antr)",
+   "eingabe": {
+    "maId": "m08",
+    "art": "urlaub",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M08 Urlaub 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M08 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m08"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-urlaub"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-urlaub|M08#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M09-urlaub#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:29",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/6",
+   "prosa": "Urlaubsantrag de M09 : décision genehmigt",
+   "text": "La Geschäftsführung accorde la demande d'Urlaub de M09 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Genehmigen » (vue antr)",
+   "eingabe": {
+    "maId": "m09",
+    "art": "urlaub",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M09 Urlaub 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M09 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m09"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-urlaub"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-urlaub|M09#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|tankbeleg-hochladen|nr12#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:30",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m11"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/14",
+   "prosa": "M11 dépose le Tankbeleg de l'Anfrage nr 12 : 500 €",
+   "text": "M11 dépose le Tankbeleg de l'Anfrage nr 12 : 500 €",
+   "tor": "kraftstoffRepository.belegEinreichen",
+   "torOrt": "src/modules/kraftstoff/repository.js:2395",
+   "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
+   "eingabe": {
+    "nr": 12,
+    "maId": "m11",
+    "betrag": 500,
+    "foto": "Tankbeleg.jpg"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Beleg nr 12",
+      "wert": "500 €"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel › Belege",
+     "anker": "kraftstoff.reiter-belege",
+     "ankerArt": "data-anker",
+     "wert": "500 €"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel › Saldo",
+     "anker": "kraftstoff.saldo",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr › Kraftstoff",
+     "anker": "kraftstoff.meine-anfragen",
+     "ankerArt": "data-anker",
+     "zustand": "Beleg eingereicht"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:kraftstoffRepository.belegEinreichen",
+    "funktion:BE|mitarbeiter|mitarbeiter-kraftstoff-beleg",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-tankbeleg",
+    "anker": [
+     "kraftstoff.meine-anfragen"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": "ma-antrag-kraftstoff",
+      "nav": true
+     },
+     {
+      "fuelle": "input[inputmode='decimal']",
+      "wert": "500"
+     },
+     {
+      "klick": "button.kf-beleg-send"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-06|kraftstoff|anfrage-freigeben|nr12#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|fuhrpark|ereignis|KL-VT2607#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:30",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/0",
+   "prosa": "Ereignis tuev · KL-VT 2607 Kombi Kaiserslautern · TÜV-Nachuntersuchung",
+   "text": "Le Fuhrpark pose l'Ereignis tuev sur KL-VT 2607 (Kombi Kaiserslautern) : TÜV-Nachuntersuchung",
+   "tor": "fuhrparkRepository.ereignisSpeichern",
+   "torOrt": "src/modules/fuhrpark/repository.js:1480",
+   "knopf": "Fuhrpark › Ereignisse (vue fzereignis), « Ereignis speichern »",
+   "eingabe": {
+    "kennzeichen": "KL-VT 2607",
+    "art": "tuev",
+    "beschreibung": "TÜV-Nachuntersuchung",
+    "datum": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Ereignis KL-VT 2607",
+      "wert": "tuev"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzereignis",
+     "anker": "fuhrpark-ereignis-anlegen",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzliste",
+     "anker": "fp.fahrzeug",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "fzliste",
+     "anker": "fuhrpark-tuev-radar",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:fuhrparkRepository.ereignisSpeichern",
+    "funktion:BE|fuhrpark|fuhrpark-ereignis-anlegen"
+   ],
+   "rezept": {
+    "familie": "rz-fp-ereignis",
+    "anker": [
+     "fuhrpark-ereignis-anlegen",
+     "fp.fahrzeug",
+     "fuhrpark-tuev-radar"
+    ],
+    "schirm": "fzereignis",
+    "schritte": [
+     {
+      "geh": "fzereignis"
+     },
+     {
+      "klick": "button.btn-ghost.sm.no-print",
+      "nav": true
+     },
+     {
+      "klick": "button.btn-prim.fp-einst-btn"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M10-urlaub#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:33",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/7",
+   "prosa": "Urlaubsantrag de M10 : décision genehmigt",
+   "text": "La Geschäftsführung accorde la demande d'Urlaub de M10 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Genehmigen » (vue antr)",
+   "eingabe": {
+    "maId": "m10",
+    "art": "urlaub",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M10 Urlaub 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M10 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m10"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-urlaub"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-urlaub|M10#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M11-urlaub#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:37",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/8",
+   "prosa": "Urlaubsantrag de M11 : décision genehmigt",
+   "text": "La Geschäftsführung accorde la demande d'Urlaub de M11 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Genehmigen » (vue antr)",
+   "eingabe": {
+    "maId": "m11",
+    "art": "urlaub",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M11 Urlaub 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M11 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m11"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-urlaub"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-urlaub|M11#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M12-urlaub#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:41",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/9",
+   "prosa": "Urlaubsantrag de M12 : décision genehmigt",
+   "text": "La Geschäftsführung accorde la demande d'Urlaub de M12 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Genehmigen » (vue antr)",
+   "eingabe": {
+    "maId": "m12",
+    "art": "urlaub",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M12 Urlaub 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M12 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m12"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-urlaub"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-urlaub|M12#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M13-urlaub#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:45",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/10",
+   "prosa": "Urlaubsantrag de M13 : décision genehmigt",
+   "text": "La Geschäftsführung accorde la demande d'Urlaub de M13 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Genehmigen » (vue antr)",
+   "eingabe": {
+    "maId": "m13",
+    "art": "urlaub",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M13 Urlaub 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M13 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m13"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-urlaub"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-urlaub|M13#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|fuhrpark|t10-7-nachuntersuchung|KL-VT2607#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:45",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/3",
+   "prosa": "T10 ⑦ La TÜV-Nachuntersuchung du KL-VT 2607 (TÜV au 07.12.) est posée, et le véhicule redevient utilisable le jour même",
+   "text": "La TÜV-Nachuntersuchung du KL-VT 2607 est posée : le véhicule redevient utilisable le jour même",
+   "tor": "fuhrparkRepository.speichern",
+   "torOrt": "src/modules/fuhrpark/repository.js:1434",
+   "eingabe": {
+    "kennzeichen": "KL-VT 2607",
+    "tuevBis": "2028-12-07",
+    "nachuntersuchung": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "KL-VT 2607",
+      "wert": "TÜV gültig, einsatzbereit"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzliste",
+     "anker": "fp.fahrzeug",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzliste",
+     "anker": "fuhrpark-tuev-radar",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel › Anfragen",
+     "anker": "kraftstoff.reiter-anfragen",
+     "ankerArt": "data-anker",
+     "zustand": "véhicule à nouveau accepté"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:fuhrparkRepository.speichern",
+    "funktion:BE|fuhrpark|fuhrpark-tuev-radar",
+    "ansicht:fzliste"
+   ],
+   "nach": [
+    "2026-12-07|fuhrpark|ereignis|KL-VT2607#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "La nouvelle échéance (deux ans) n'est écrite nulle part dans le sol : 2028-12-07 est la règle des deux ans, à confirmer par l'oracle re-dérivé.",
+   "kette": "T10",
+   "glied": 7,
+   "ankerProsa": [
+    "fuhrpark-nachuntersuchung"
+   ],
+   "rezept": {
+    "anker": [
+     "fp.fahrzeug",
+     "fuhrpark-tuev-radar",
+     "kraftstoff.reiter-anfragen"
+    ],
+    "schirm": "fzwartung",
+    "schritte": [
+     {
+      "geh": "fzwartung"
+     },
+     {
+      "warte": "fp.tuev-faellig"
+     },
+     {
+      "klick": "button.btn-prim.fp-einst-btn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|gf|antrag-entscheiden|M14-urlaub#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:49",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/11",
+   "prosa": "Urlaubsantrag de M14 : décision genehmigt",
+   "text": "La Geschäftsführung accorde la demande d'Urlaub de M14 (genehmigt)",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "knopf": "src/legacy/App.jsx:13098 « Genehmigen » (vue antr)",
+   "eingabe": {
+    "maId": "m14",
+    "art": "urlaub",
+    "datum": "2026-12-07",
+    "entscheidung": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M14 Urlaub 2026-12-07",
+      "wert": "genehmigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Kasten)",
+     "anker": "kette.oeffnen",
+     "ankerArt": "data-anker",
+     "zustand": "M14 abwesend"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-abwesenheit",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat (absence payée selon la Vertragsart)",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr",
+     "anker": "mitarbeiter-urlaub",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m14"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:abwesenheitTor.entscheiden",
+    "funktion:BE|teamleiter|teamleiter-antrag-urlaub",
+    "ansicht:antr"
+   ],
+   "rezept": {
+    "familie": "rz-gf-antrag",
+    "anker": [
+     "kette.oeffnen",
+     "ze-chip-abwesenheit",
+     "abw-volet-uebersicht",
+     "lohn-monat-ouvrir",
+     "mitarbeiter-urlaub"
+    ],
+    "schirm": "antr",
+    "schritte": [
+     {
+      "geh": "antr"
+     },
+     {
+      "warte": ".antrag-row"
+     },
+     {
+      "lies": ".antrag-row",
+      "wert": {
+       "enthaelt": "genehmigt"
+      }
+     },
+     {
+      "klick": ".antrag-row button.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|antrag-urlaub|M14#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "abwesenheitTor.entscheiden : « Nur Lesen » au Gate Sweep alors qu'elle écrit (relevé S1)."
+  },
+  {
+   "id": "2026-12-07|fuhrpark|kfz-kosten|KL-VT2607#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T09:00",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/1",
+   "prosa": "Kfz-Kosten reparatur · KL-VT 2607 · Bremsen hinten · 250 €",
+   "text": "Le Fuhrpark saisit une Kfz-Kosten reparatur sur KL-VT 2607 : « Bremsen hinten », 250 €",
+   "tor": "fuhrparkRepository.kfzKostenSpeichern",
+   "torOrt": "src/modules/fuhrpark/repository.js:1482",
+   "knopf": "Fuhrpark › Kosten (vue fzkosten), bouton d'enregistrement des Kfz-Kosten",
+   "eingabe": {
+    "kennzeichen": "KL-VT 2607",
+    "art": "reparatur",
+    "bezeichnung": "Bremsen hinten",
+    "betrag": 250,
+    "datum": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kfz-Kosten KL-VT 2607",
+      "wert": "250 €"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-kfzkosten-erfassen",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "statzuord (Kosten-Zuordnung)",
+     "anker": "statistiker-vorschlag-entscheiden",
+     "ankerArt": "be",
+     "was": "position à affecter"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "defizit (Wirtschaft)",
+     "anker": "wirtschaft.kosten",
+     "ankerArt": "data-anker",
+     "was": "source fuhrpark"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:fuhrparkRepository.kfzKostenSpeichern",
+    "funktion:BE|fuhrpark|fuhrpark-kfzkosten-erfassen",
+    "ansicht:fzkosten"
+   ],
+   "rezept": {
+    "familie": "rz-fp-kfzkosten",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen",
+     "statistiker-vorschlag-entscheiden",
+     "wirtschaft.kosten"
+    ],
+    "schirm": "fzkosten",
+    "schritte": [
+     {
+      "geh": "fzkosten"
+     },
+     {
+      "fuelle": "input.inp[type='number']",
+      "wert": "250"
+     },
+     {
+      "klick": "button.btn-prim.fp-einst-btn"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|verwaltung|austritt-vorschau|M15#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T09:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/verwaltung/0",
+   "prosa": "Austritt M15 (07.12.) : les cascades (Fuhrpark, Unterkunft, Material, FG) ; Personalakte, medizinisch / DSGVO, Archiv, Restore, Purge",
+   "text": "La Verwaltung ouvre l'Austritt de M15 et lit les cascades annoncées (Fuhrpark, Unterkunft, Material, Fahrgemeinschaft, Schichten à venir) sans confirmer",
+   "tor": null,
+   "eingabe": {
+    "maId": "m15",
+    "austrittAm": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "cascades annoncées",
+      "wert": "Fuhrpark, Unterkunft (VT2609-U04 Nürnberg), Material, Fahrgemeinschaft"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "stamm",
+     "anker": "master-mitarbeiter-crud",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft › Verträge",
+     "anker": "unterkunft.seg-vertraege",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzzuord",
+     "anker": "fp.fahrzeuge",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "material",
+     "schirm": "material › Inventar",
+     "anker": "mat.inventar",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft › Vorschläge",
+     "anker": "fg.vorschlaege",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:stamm"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "Le sol porte encore m15.austritt = 2026-12-07 (datensatz.json, Belegung jusqu'au 07.12) alors que le concept du LAUF 4, §12 décision 4 : l'Austritt se joue sur une personne U310 en troisième semaine (chaîne T17, lot K7), M15 reste entier ; les données de test ne s'effacent pas : écart à trancher par le lot K3 (oracle re-dérivé) et la coordination.",
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|verwaltung|austritt-kaskade|M15#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T09:10",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/verwaltung/0",
+   "prosa": "Austritt M15 (07.12.) : les cascades (Fuhrpark, Unterkunft, Material, FG) ; Personalakte, medizinisch / DSGVO, Archiv, Restore, Purge",
+   "text": "L'Austritt de M15 avec ses cascades n'est pas confirmé ici",
+   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/verwaltung/repository.js:3157",
+   "eingabe": {
+    "maId": "m15",
+    "austrittAm": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Austritt",
+      "wert": "joué en troisième semaine sur une personne U310 (T17)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:verwaltungRepository.mitarbeiterEntfernt",
+    "tor:fuhrparkRepository.mitarbeiterEntfernt",
+    "tor:unterkunftRepository.mitarbeiterEntfernt",
+    "tor:materialRepository.mitarbeiterEntfernt",
+    "tor:fahrgemeinschaftRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "concept du LAUF 4, §12 décision 4 : l'Austritt se joue sur une personne U310 en troisième semaine (chaîne T17, lot K7), M15 reste entier ; les données de test ne s'effacent pas"
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "concept du LAUF 4, §12 décision 4 : l'Austritt se joue sur une personne U310 en troisième semaine (chaîne T17, lot K7), M15 reste entier ; les données de test ne s'effacent pas"
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|verwaltung|personalakte-medizinisch|M15#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T09:20",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/verwaltung/0",
+   "prosa": "Austritt M15 (07.12.) : les cascades (Fuhrpark, Unterkunft, Material, FG) ; Personalakte, medizinisch / DSGVO, Archiv, Restore, Purge",
+   "text": "La Verwaltung ouvre la partie médicale de la Personalakte de M15, séparée du reste (DSGVO)",
+   "tor": "verwaltungRepository.medizinischOeffnen",
+   "torOrt": "src/modules/verwaltung/repository.js:3185",
+   "eingabe": {
+    "maId": "m15",
+    "grund": "Prüfung der Unterlagen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "médical M15",
+      "wert": "geöffnet, accès tracé"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "akte.schirm",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:verwaltungRepository.medizinischOeffnen",
+    "ansicht:medizinisch"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": [],
+   "rezept": {
+    "anker": [
+     "akte.schirm",
+     "verlauf.liste"
+    ],
+    "schirm": "dokumente",
+    "schritte": [
+     {
+      "geh": "dokumente"
+     },
+     {
+      "lies": ".akte-zeile, .doktab-zeile",
+      "wert": {
+       "enthaelt": "DSGVO"
+      }
+     },
+     {
+      "klick": ".akte-zeile button, .doktab-zeile button"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|kosten-zuordnen|bremsen-hinten#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T09:30",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/statistiker/0",
+   "prosa": "Affecte la position « Bremsen hinten » (250 €) à VT2609-B07 Kaiserslautern, manuell",
+   "text": "Le Statistiker affecte à la main la position « Bremsen hinten » (250 €) à VT2609-B07 Kaiserslautern",
+   "tor": "statistikRepository.zuordnungSetzen",
+   "torOrt": "src/modules/statistik/repository.js:794",
+   "knopf": "STATISTIK › Kosten-Zuordnung (vue statzuord), affectation manuelle",
+   "eingabe": {
+    "bezeichnung": "Bremsen hinten",
+    "betrag": 250,
+    "baustelle": "B07",
+    "art": "manuell"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Bremsen hinten → B07",
+      "wert": "250 €"
+     },
+     {
+      "was": "Kosten fuhrpark (fin)",
+      "wert": "4 910 €",
+      "orakel": "orakel.json#kosten.fuhrpark"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "statzuord",
+     "anker": "statistiker-vorschlag-entscheiden",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "defizit (Wirtschaft)",
+     "anker": "wirtschaft.kosten",
+     "ankerArt": "data-anker",
+     "was": "B07 source fuhrpark"
+    },
+    {
+     "profil": "gf",
+     "schirm": "rentab",
+     "anker": "chefin-rentab-defizit",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "projektmanager",
+     "schirm": "rentab",
+     "anker": "pm-rentabilitaet",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:statistikRepository.zuordnungSetzen",
+    "funktion:BE|statistiker|statistiker-vorschlag-entscheiden",
+    "ansicht:statzuord"
+   ],
+   "rezept": {
+    "familie": "rz-stat-zuordnung",
+    "anker": [
+     "statistiker-vorschlag-entscheiden",
+     "wirtschaft.kosten",
+     "chefin-rentab-defizit",
+     "pm-rentabilitaet"
+    ],
+    "schirm": "statzuord",
+    "schritte": [
+     {
+      "geh": "statzuord"
+     },
+     {
+      "klick": ".st-actions button.btn",
+      "nav": true
+     },
+     {
+      "klick": ".st-actions button.btn.green, .st-actions button.btn.ok"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|fuhrpark|kfz-kosten|KL-VT2607#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|verwaltung|akte-archiv-restore-purge|M15#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T09:30",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/verwaltung/0",
+   "prosa": "Austritt M15 (07.12.) : les cascades (Fuhrpark, Unterkunft, Material, FG) ; Personalakte, medizinisch / DSGVO, Archiv, Restore, Purge",
+   "text": "Archiv, Restore et Purge de la Personalakte ne se jouent pas sur M15",
+   "tor": null,
+   "eingabe": {
+    "maId": "m15"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Akte M15",
+      "wert": "intacte"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "akte",
+     "anker": "akte.schirm",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "schirm-p5:akte"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "concept du LAUF 4, §12 décision 4 : l'Austritt se joue sur une personne U310 en troisième semaine (chaîne T17, lot K7), M15 reste entier ; les données de test ne s'effacent pas"
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "concept du LAUF 4, §12 décision 4 : l'Austritt se joue sur une personne U310 en troisième semaine (chaîne T17, lot K7), M15 reste entier ; les données de test ne s'effacent pas ; le Purge est irréversible"
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|lnb|rechnung-9007s-posee|RE-VT2609-9007-S#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T09:40",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/lnb/1",
+   "prosa": "B07 : la Rechnung RE-VT2609-9007-S est POSÉE, puis STORNÉE avec son motif ; son rattachement à B07 est ensuite essayé et REFUSÉ (une pièce stornée ne porte pas un Erlös) ; B05 : la Rechnung absente est rattachée (B05 cesse d'être unvollständig)",
+   "text": "La LNB pose la Rechnung RE-VT2609-9007-S sur VT2609-B07 Kaiserslautern",
+   "tor": "rechnungRepository.bestaetigen",
+   "torOrt": "src/modules/ln/rechnungRepository.js:102",
+   "eingabe": {
+    "nummer": "RE-VT2609-9007-S",
+    "baustelle": "B07",
+    "manuell": true
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "RE-VT2609-9007-S",
+      "wert": "posée"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "ln › Rechnungen",
+     "anker": "lnb-rechnung-abgleich",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:rechnungRepository.bestaetigen",
+    "funktion:BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": [],
+   "rezept": {
+    "anker": [
+     "lnb-rechnung-abgleich"
+    ],
+    "schirm": "ln",
+    "schritte": [
+     {
+      "geh": "ln"
+     },
+     {
+      "klick": ".btn-mini",
+      "nav": true
+     },
+     {
+      "klick": "button.btn-mini.green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|lnb|rechnung-9007s-storno|RE-VT2609-9007-S#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T09:50",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/lnb/1",
+   "prosa": "B07 : la Rechnung RE-VT2609-9007-S est POSÉE, puis STORNÉE avec son motif ; son rattachement à B07 est ensuite essayé et REFUSÉ (une pièce stornée ne porte pas un Erlös) ; B05 : la Rechnung absente est rattachée (B05 cesse d'être unvollständig)",
+   "text": "La LNB storne RE-VT2609-9007-S avec son motif",
+   "tor": "rechnungRepository.aufheben",
+   "torOrt": "src/modules/ln/rechnungRepository.js:249",
+   "eingabe": {
+    "nummer": "RE-VT2609-9007-S",
+    "baustelle": "B07",
+    "grund": "Rechnung storniert, falscher Betrag"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "RE-VT2609-9007-S",
+      "wert": "storniert"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "ln › Rechnungen",
+     "anker": "lnb-rechnung-abgleich",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:rechnungRepository.aufheben"
+   ],
+   "nach": [
+    "2026-12-07|lnb|rechnung-9007s-posee|RE-VT2609-9007-S#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "rezept": {
+    "anker": [
+     "lnb-rechnung-abgleich",
+     "verlauf.liste"
+    ],
+    "schirm": "ln",
+    "schritte": [
+     {
+      "geh": "ln"
+     },
+     {
+      "klick": ".zuordnung-zeile .linkbtn, .rechnung-zeile .linkbtn"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|master|diagnose-dead-refs|austritt#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T10:00",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/master/0",
+   "prosa": "Diagnose : après Austritt / Baustelle (dead refs)",
+   "text": "Le Master lit la Diagnose après l'Austritt annoncé et les Baustellen : aucune référence morte",
+   "tor": null,
+   "eingabe": {
+    "pruefung": "dead refs"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "références mortes",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "diagnose",
+     "anker": "dg.pruefungen",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|master|master-baustellen-waisen",
+    "ansicht:diagnose"
+   ],
+   "nach": [
+    "2026-12-07|verwaltung|austritt-vorschau|M15#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|lnb|rechnung-9007s-refus|RE-VT2609-9007-S#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T10:00",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/lnb/1",
+   "prosa": "B07 : la Rechnung RE-VT2609-9007-S est POSÉE, puis STORNÉE avec son motif ; son rattachement à B07 est ensuite essayé et REFUSÉ (une pièce stornée ne porte pas un Erlös) ; B05 : la Rechnung absente est rattachée (B05 cesse d'être unvollständig)",
+   "text": "Le rattachement de la pièce stornée à B07 est essayé : refusé, une pièce stornée ne porte pas un Erlös",
+   "tor": "rechnungRepository.bestaetigen",
+   "torOrt": "src/modules/ln/rechnungRepository.js:102",
+   "eingabe": {
+    "nummer": "RE-VT2609-9007-S",
+    "baustelle": "B07",
+    "manuell": true
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "la pièce stornée n'est pas offerte au rattachement : la liste de choix de l'écran l'écarte (ausgangNummern) ; la porte bestaetigen, poussée directement, accepte — constat M4 n°467, montré, pas réparé (décision de Wilfrid, 12.10.2026)",
+    "motifOrt": "src/modules/ln/rechnung.js:344 (ausgangNummern écarte istStorno) ; rechnungRepository.js sans « storn »"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistik.wirtschaft",
+     "ankerArt": "data-anker",
+     "zustand": "B07 sans Erlös"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:rechnungRepository.bestaetigen"
+   ],
+   "nach": [
+    "2026-12-07|lnb|rechnung-9007s-storno|RE-VT2609-9007-S#v3"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "la porte bestaetigen accepte une pièce stornée (mesuré : src/__tests__/lauf4/befunde-02-stornierte-rechnung-zuordnen.test.js, clause ③) : le refus n'existe qu'à l'écran, où la liste de choix l'écarte ; le banc, qui pousse la porte, ne peut pas jouer ce refus"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "INSTRUIT par le banc M4 (befunde-02, vert) : bestaetigen accepte, la liste de choix refuse. Constat n°467 (BEFUNDE-M4.jsonl), classe C en miroir avec le serveur qui, lui, refuse le storno (migration 20260717360000, l.441). Voisin des constats du verrou du mois (BEFUNDE.jsonl l.89-90), joués par T14 au 16.12 : rien ne se répare en chemin.",
+   "rezept": {
+    "anker": [
+     "statistik.wirtschaft"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|b05-vollstaendig|B05#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T10:10",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/lnb/1",
+   "prosa": "B07 : la Rechnung RE-VT2609-9007-S est POSÉE, puis STORNÉE avec son motif ; son rattachement à B07 est ensuite essayé et REFUSÉ (une pièce stornée ne porte pas un Erlös) ; B05 : la Rechnung absente est rattachée (B05 cesse d'être unvollständig)",
+   "text": "B05 a sa Rechnung : la Rentabilität ne la dit plus « unvollständig »",
+   "tor": null,
+   "eingabe": {
+    "baustelle": "B05"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "B05",
+      "wert": "vollständig",
+      "orakel": "orakel.json#wirtschaft.B05"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistik.wirtschaft",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "gf",
+     "schirm": "rentab",
+     "anker": "chefin-rentab-defizit",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:rentab"
+   ],
+   "nach": [
+    "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9005#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|unterkunft|t9-8-auszug|M14#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T10:30",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/0",
+   "prosa": "T9 ⑧ L'Auszug est posé, puis repris (Auszug zurücknehmen) ; l'économie RÉELLE se compare à l'économie prévue, et jamais « −0 »",
+   "text": "L'Unterkunft pose l'Auszug de M14 de VT2609-U04 Nürnberg ; l'économie réelle se compare à l'économie prévue, jamais « −0 »",
+   "tor": "unterkunftRepository.freigeben",
+   "torOrt": "src/modules/unterkunft/repository.js:529",
+   "eingabe": {
+    "maId": "m14",
+    "unterkunft": "VT2609-U04 Nürnberg",
+    "auszug": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Belegung M14",
+      "wert": "ausgezogen"
+     },
+     {
+      "was": "économie",
+      "wert": "réelle comparée à prévue, jamais −0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft › Übersicht",
+     "anker": "unterkunft.seg-vertraege",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "uu-r1",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft › Vorschläge",
+     "anker": "fg.vorschlaege",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:unterkunftRepository.freigeben",
+    "funktion:BE|unterkunft|unterkunft-auszieht-heute"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "defekt": "Le corps de unterkunftRepository.freigeben (repository.js:529-560) n'appelle jamais monatSperrePruefen alors que le Gate Sweep lui donne CLOSED MONTH vert (relevé S4).",
+   "kette": "T9",
+   "glied": 8,
+   "ankerProsa": [
+    "unterkunft-auszug"
+   ],
+   "nach": [],
+   "rezept": {
+    "anker": [
+     "unterkunft.seg-vertraege",
+     "uu-r1",
+     "fg.vorschlaege"
+    ],
+    "schirm": "unterkunft",
+    "schritte": [
+     {
+      "geh": "unterkunft"
+     },
+     {
+      "klick": "unterkunft.seg-vertraege",
+      "nav": true
+     },
+     {
+      "klick": ".uk-bett-zeile .linkbtn, td .linkbtn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|unterkunft|t9-8-auszug-zuruecknehmen|M14#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T10:45",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/0",
+   "prosa": "T9 ⑧ L'Auszug est posé, puis repris (Auszug zurücknehmen) ; l'économie RÉELLE se compare à l'économie prévue, et jamais « −0 »",
+   "text": "L'Unterkunft reprend l'Auszug de M14 (Auszug zurücknehmen) : la Belegung revient",
+   "tor": "unterkunftRepository.belegungWiederOeffnen",
+   "torOrt": "src/modules/unterkunft/repository.js:580",
+   "eingabe": {
+    "maId": "m14",
+    "unterkunft": "VT2609-U04 Nürnberg"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Belegung M14",
+      "wert": "aktiv"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft › Übersicht",
+     "anker": "unterkunft.seg-vertraege",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:unterkunftRepository.belegungWiederOeffnen",
+    "funktion:BE|unterkunft|unterkunft-auszug-zuruecknehmen"
+   ],
+   "nach": [
+    "2026-12-07|unterkunft|t9-8-auszug|M14#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "rezept": {
+    "anker": [
+     "unterkunft.seg-vertraege",
+     "verlauf.liste"
+    ],
+    "schirm": "unterkunft",
+    "schritte": [
+     {
+      "geh": "unterkunft"
+     },
+     {
+      "klick": "unterkunft.seg-vertraege",
+      "nav": true
+     },
+     {
+      "klick": ".uk-bett-zeile .linkbtn, td .linkbtn"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|fuhrpark|t10-8-fahrzeugpostfach|KL-VT2607#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T11:00",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/4",
+   "prosa": "T10 ⑧ Le Fahrzeugpostfach reçoit la pièce ADAC ; les Fahrten par véhicule se lisent par jour, semaine, mois et tout",
+   "text": "Le Fahrzeugpostfach reçoit la pièce ADAC du KL-VT 2607 ; les Fahrten par véhicule se lisent par jour, semaine, mois et tout",
+   "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1489",
+   "eingabe": {
+    "kennzeichen": "KL-VT 2607",
+    "art": "ADAC",
+    "datei": "adac-kl-vt-2607.pdf"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrzeugpostfach",
+      "wert": "pièce ADAC"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzpostfach",
+     "anker": "fuhrpark-adac-postfach",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzfahrten",
+     "anker": "hoch474-fzfahrten",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:fuhrparkRepository.fahrzeugDokumentAnlegen",
+    "funktion:BE|fuhrpark|fuhrpark-adac-postfach",
+    "ansicht:fzpostfach",
+    "ansicht:fzadac",
+    "ansicht:fzfahrten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "kette": "T10",
+   "glied": 8,
+   "ankerProsa": [
+    "fuhrpark-postfach"
+   ],
+   "nach": [],
+   "rezept": {
+    "anker": [
+     "fuhrpark-adac-postfach",
+     "hoch474-fzfahrten"
+    ],
+    "schirm": "fzpostfach",
+    "schritte": [
+     {
+      "geh": "fzpostfach"
+     },
+     {
+      "klick": "button.btn-ghost.sm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|lohn|buero-erfassen|M03#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T12:10",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/lohn/0",
+   "prosa": "Bürotag M03 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
+   "text": "Le Lohn saisit le Bürotag de M03 (Camille Perrin) du 07.12, 08:00-12:00",
+   "tor": "bueroRepository.eintragen",
+   "torOrt": "src/modules/lohn/buero.js:208",
+   "knopf": "src/modules/lohn/components/BueroTab.jsx:586 « Erfassen » (carte « Tag für Tag »)",
+   "eingabe": {
+    "maId": "m03",
+    "datum": "2026-12-07",
+    "von": "08:00",
+    "bis": "12:00",
+    "stunden": 4
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Bürotag M03",
+      "wert": "4,00 h erfasst"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto › Büro",
+     "anker": "buero-erfassung-tag",
+     "ankerArt": "data-anker",
+     "wert": "4,00 h"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto › Nachweis",
+     "anker": "lohn-nachweis-buero-baustelle",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:stunden",
+     "anker": "mitarbeiter-stunden",
+     "ankerArt": "be",
+     "konto": "p-vt2609-m03"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:bueroRepository.eintragen",
+    "funktion:BE|lohn|lohn-buero-eintragen",
+    "funktion:BE|lohn|lohn-nachweis-buero-baustelle",
+    "ansicht:lohnauto",
+    "schirm-p5:buero-kalender"
+   ],
+   "rezept": {
+    "familie": "rz-lohn-buero",
+    "anker": [
+     "buero-erfassung-tag"
+    ],
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "geh": "lohnauto"
+     },
+     {
+      "klick": "buero-erfassung-tag",
+      "nav": true
+     },
+     {
+      "fuelle": "input[type='time']",
+      "wert": "08:00"
+     },
+     {
+      "klick": ".uk-karte button.btn-prim, .sec button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|gf|buero-pruefen|M03#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T12:40",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/lohn/0",
+   "prosa": "Bürotag M03 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
+   "text": "La GF contrôle le Bürotag de M03 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
+   "tor": "bueroRepository.pruefen",
+   "torOrt": "src/modules/lohn/buero.js:379",
+   "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
+   "eingabe": {
+    "maId": "m03",
+    "datum": "2026-12-07",
+    "von": "08:00",
+    "bis": "12:00"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Bürotag M03",
+      "wert": "geprüft"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto › Büro",
+     "anker": "buero-erfassung-tag",
+     "ankerArt": "data-anker",
+     "zustand": "geprüft"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lohnauto (lecture)",
+     "anker": "lohn-buero-pruefen",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:bueroRepository.pruefen",
+    "funktion:BE|lohn|lohn-buero-pruefen",
+    "ansicht:lohnauto"
+   ],
+   "rezept": {
+    "familie": "rz-lohn-buero",
+    "anker": [
+     "buero-erfassung-tag"
+    ],
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "geh": "lohnauto"
+     },
+     {
+      "klick": "buero-erfassung-tag",
+      "nav": true
+     },
+     {
+      "klick": ".uk-karte button.btn-ghost, .sec button.btn-ghost"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|lohn|buero-erfassen|M03#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|check-in|M03#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T13:00",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m03"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/2",
+   "prosa": "M03 confirme sa Schicht (B01 13:00-19:00), Check-in, Feierabend ; l'Einsatzleitung constate (Durchführung)",
+   "text": "M03 fait son Check-in sur VT2609-B01 Frankfurt à 13:00 (« 📍 Ich bin vor Ort »)",
+   "tor": "sonstigeAntraegeRepository.checkinBuchen",
+   "torOrt": "src/modules/antraege/repository.js:1616",
+   "knopf": "src/modules/antraege/components/MaSonstigeAntraege.jsx:61 « 📍 Ich bin vor Ort »",
+   "eingabe": {
+    "maId": "m03",
+    "baustelle": "B01",
+    "von": "13:00",
+    "bis": "19:00"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Check-in M03",
+      "wert": "13:00"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:antr › Check-in",
+     "anker": "mitarbeiter-checkin",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-praesenz",
+     "ankerArt": "data-anker",
+     "was": "présence M03"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "cockpit › HEUTE IM EINSATZ",
+     "anker": "einsatzleiter-cockpit-accueil",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:sonstigeAntraegeRepository.checkinBuchen",
+    "funktion:BE|mitarbeiter|mitarbeiter-checkin",
+    "ma-tab:antr"
+   ],
+   "rezept": {
+    "familie": "rz-ma-schicht",
+    "anker": [
+     "mitarbeiter-checkin",
+     "ze-chip-praesenz",
+     "einsatzleiter-cockpit-accueil"
+    ],
+    "schirm": "ma/antr",
+    "schritte": [
+     {
+      "geh": "ma/antr"
+     },
+     {
+      "klick": ".antr-btns .antr-checkin",
+      "nav": true
+     },
+     {
+      "klick": ".checkin-btn"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|schicht-bestaetigen|M03#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|defizit-b04|B04#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T13:00",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/statistiker/1",
+   "prosa": "Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Mehrerlös sans toucher aux données réelles ; Entscheidung vorschlagen ; Wirtschafts-Regel 2 % vom Erlös (3 786 €) puis Haus-Standard restauré ; Kostenmodell ändern / Standard herstellen ; Sortierung, PeriodSwitch, PDF/Excel/CSV, DATEV Buchungen",
+   "text": "Le Statistiker analyse le Defizit de VT2609-B04 Saarbrücken",
+   "tor": null,
+   "eingabe": {
+    "baustelle": "B04"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "B04",
+      "wert": "selon l'oracle",
+      "orakel": "orakel.json#statistik.B04"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "defizit (Wirtschaft)",
+     "anker": "wirtschaft.kosten",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistik.wirtschaft",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|statistiker|statistiker-defizit"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|statistiker|simulation|B04#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T13:15",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/statistiker/1",
+   "prosa": "Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Mehrerlös sans toucher aux données réelles ; Entscheidung vorschlagen ; Wirtschafts-Regel 2 % vom Erlös (3 786 €) puis Haus-Standard restauré ; Kostenmodell ändern / Standard herstellen ; Sortierung, PeriodSwitch, PDF/Excel/CSV, DATEV Buchungen",
+   "text": "Simulation sur B04 : −1 000 € de Fremdleistung et +2 500 € de Mehrerlös, sans toucher aux données réelles",
+   "tor": null,
+   "eingabe": {
+    "baustelle": "B04",
+    "fremdleistung": -1000,
+    "mehrerloes": 2500
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "données réelles",
+      "wert": "inchangées"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "defizit",
+     "anker": "statistiker-simulation",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "defizit (Wirtschaft)",
+     "anker": "wirtschaft.kosten",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|statistiker|statistiker-simulation"
+   ],
+   "nach": [
+    "2026-12-07|statistiker|defizit-b04|B04#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T13:30",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/statistiker/1",
+   "prosa": "Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Mehrerlös sans toucher aux données réelles ; Entscheidung vorschlagen ; Wirtschafts-Regel 2 % vom Erlös (3 786 €) puis Haus-Standard restauré ; Kostenmodell ändern / Standard herstellen ; Sortierung, PeriodSwitch, PDF/Excel/CSV, DATEV Buchungen",
+   "text": "Le Statistiker propose une Entscheidung sur B04 à la Geschäftsführung",
+   "tor": "entscheidungRepository.vorschlagen",
+   "torOrt": "src/modules/statistik/entscheidungen.js:60",
+   "eingabe": {
+    "baustelle": "B04",
+    "vorschlag": "Fremdleistung reduzieren"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Entscheidung B04",
+      "wert": "vorgeschlagen"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "entscheidungen",
+     "anker": "chefin-rentab-defizit",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "schale-glocke",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:entscheidungRepository.vorschlagen",
+    "funktion:BE|statistiker|statistiker-entscheidung-vorschlagen",
+    "ansicht:entscheidungen"
+   ],
+   "nach": [
+    "2026-12-07|statistiker|simulation|B04#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "rezept": {
+    "anker": [
+     "chefin-rentab-defizit"
+    ],
+    "schirm": "entscheidungen",
+    "schritte": [
+     {
+      "geh": "entscheidungen"
+     },
+     {
+      "klick": ".sec button.btn-ghost.sm",
+      "nav": true
+     },
+     {
+      "klick": "button.btn-prim.uk-btn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|wirtschaftsregel|2-prozent#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T13:45",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/statistiker/1",
+   "prosa": "Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Mehrerlös sans toucher aux données réelles ; Entscheidung vorschlagen ; Wirtschafts-Regel 2 % vom Erlös (3 786 €) puis Haus-Standard restauré ; Kostenmodell ändern / Standard herstellen ; Sortierung, PeriodSwitch, PDF/Excel/CSV, DATEV Buchungen",
+   "text": "Le Statistiker pose la Wirtschafts-Regel « 2 % vom Erlös » (3 786 €)",
+   "tor": "wirtschaftRegelnRepository.setzen",
+   "torOrt": "src/modules/statistik/entscheidungen.js:248",
+   "eingabe": {
+    "regel": "verwaltungsumlage",
+    "prozent": 2,
+    "betrag": 3786
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "règle",
+      "wert": "2 % vom Erlös = 3 786 €"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "defizit (Wirtschaft)",
+     "anker": "wirtschaft.kosten",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "gf",
+     "schirm": "rentab",
+     "anker": "chefin-rentab-defizit",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:wirtschaftRegelnRepository.setzen",
+    "funktion:BE|statistiker|statistiker-wirtschaftsregeln-aendern"
+   ],
+   "nach": [
+    "2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "rezept": {
+    "anker": [
+     "wirtschaft.kosten",
+     "chefin-rentab-defizit"
+    ],
+    "schirm": "defizit",
+    "schritte": [
+     {
+      "geh": "defizit"
+     },
+     {
+      "klick": ".sec button.btn-ghost.sm.no-print",
+      "nav": true
+     },
+     {
+      "klick": ".fgrid button.btn-prim, .sec button.btn-prim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|wirtschaftsregel-standard|haus#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T13:55",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/statistiker/1",
+   "prosa": "Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Mehrerlös sans toucher aux données réelles ; Entscheidung vorschlagen ; Wirtschafts-Regel 2 % vom Erlös (3 786 €) puis Haus-Standard restauré ; Kostenmodell ändern / Standard herstellen ; Sortierung, PeriodSwitch, PDF/Excel/CSV, DATEV Buchungen",
+   "text": "Le Statistiker restaure le Haus-Standard des règles économiques",
+   "tor": "wirtschaftRegelnRepository.zuruecksetzen",
+   "torOrt": "src/modules/statistik/entscheidungen.js:285",
+   "eingabe": {
+    "regel": "verwaltungsumlage"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "règles",
+      "wert": "Haus-Standard"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "defizit (Wirtschaft)",
+     "anker": "wirtschaft.kosten",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:wirtschaftRegelnRepository.zuruecksetzen",
+    "funktion:BE|statistiker|statistiker-wirtschaftsregeln-reset"
+   ],
+   "nach": [
+    "2026-12-07|statistiker|wirtschaftsregel|2-prozent#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "rezept": {
+    "anker": [
+     "wirtschaft.kosten"
+    ],
+    "schirm": "defizit",
+    "schritte": [
+     {
+      "geh": "defizit"
+     },
+     {
+      "klick": ".sec button.btn-ghost.sm.no-print"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|kostenmodell-aendern|modell#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T14:05",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/statistiker/1",
+   "prosa": "Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Mehrerlös sans toucher aux données réelles ; Entscheidung vorschlagen ; Wirtschafts-Regel 2 % vom Erlös (3 786 €) puis Haus-Standard restauré ; Kostenmodell ändern / Standard herstellen ; Sortierung, PeriodSwitch, PDF/Excel/CSV, DATEV Buchungen",
+   "text": "Le Statistiker change le Kostenmodell",
+   "tor": "statistikRepository.kostenmodellSetzen",
+   "torOrt": "src/modules/statistik/repository.js:900",
+   "eingabe": {
+    "modell": "aufteilen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kostenmodell",
+      "wert": "geändert"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "statkosten",
+     "anker": "statistiker-kostenmodell-aendern",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:statistikRepository.kostenmodellSetzen",
+    "funktion:BE|statistiker|statistiker-kostenmodell-aendern"
+   ],
+   "nach": [
+    "2026-12-07|statistiker|wirtschaftsregel-standard|haus#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "rezept": {
+    "anker": [
+     "statistiker-kostenmodell-aendern"
+    ],
+    "schirm": "statkosten",
+    "schritte": [
+     {
+      "geh": "statkosten"
+     },
+     {
+      "klick": ".sec button.btn-prim, .sec button.btn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|kostenmodell-standard|modell#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T14:10",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/statistiker/1",
+   "prosa": "Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Mehrerlös sans toucher aux données réelles ; Entscheidung vorschlagen ; Wirtschafts-Regel 2 % vom Erlös (3 786 €) puis Haus-Standard restauré ; Kostenmodell ändern / Standard herstellen ; Sortierung, PeriodSwitch, PDF/Excel/CSV, DATEV Buchungen",
+   "text": "Le Statistiker rétablit le Kostenmodell standard",
+   "tor": "statistikRepository.kostenmodellZuruecksetzen",
+   "torOrt": "src/modules/statistik/repository.js:901",
+   "eingabe": {
+    "modell": "standard"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kostenmodell",
+      "wert": "Standard"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "statkosten",
+     "anker": "statistiker-kostenmodell-standard",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "defizit (Wirtschaft)",
+     "anker": "wirtschaft.kosten",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:statistikRepository.kostenmodellZuruecksetzen",
+    "funktion:BE|statistiker|statistiker-kostenmodell-standard"
+   ],
+   "nach": [
+    "2026-12-07|statistiker|kostenmodell-aendern|modell#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "rezept": {
+    "anker": [
+     "statistiker-kostenmodell-standard",
+     "wirtschaft.kosten"
+    ],
+    "schirm": "statkosten",
+    "schritte": [
+     {
+      "geh": "statkosten"
+     },
+     {
+      "klick": ".sec button.btn-ghost.sm"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|rentab-export|fenster#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T14:20",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/statistiker/1",
+   "prosa": "Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Mehrerlös sans toucher aux données réelles ; Entscheidung vorschlagen ; Wirtschafts-Regel 2 % vom Erlös (3 786 €) puis Haus-Standard restauré ; Kostenmodell ändern / Standard herstellen ; Sortierung, PeriodSwitch, PDF/Excel/CSV, DATEV Buchungen",
+   "text": "Tri, PeriodSwitch, exports PDF, Excel et CSV, et Buchungen DATEV de la Rentabilität",
+   "tor": null,
+   "eingabe": {
+    "formate": [
+     "PDF",
+     "Excel",
+     "CSV",
+     "DATEV"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "exports",
+      "wert": "mêmes totaux que l'écran"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-rentab-export",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-periode",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|statistiker|statistiker-rentab-export",
+    "funktion:BE|statistiker|statistiker-periode"
+   ],
+   "nach": [
+    "2026-12-07|statistiker|kostenmodell-standard|modell#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|qm|t7-9-lohn-lesen|2026-11#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T15:00",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/qm/0",
+   "prosa": "T7 ⑨ Le Qualitätsmanager LIT le Lohn (loehne, lohnauto) en lecture seule pour signaler ce qui manque, et n'écrit rien, ne valide rien, ne clôt rien",
+   "text": "Le Qualitätsmanager lit le Lohn (loehne, lohnauto) en lecture seule pour signaler ce qui manque",
+   "tor": null,
+   "eingabe": {
+    "monat": "2026-11"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "accès",
+      "wert": "lecture seule"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "loehne",
+     "anker": "lohn-stundenloehne",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "qm",
+     "schirm": "lohnauto",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:loehne",
+    "ansicht:lohnauto",
+    "klausel:309"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "kette": "T7",
+   "glied": 9,
+   "ankerProsa": [
+    "qm-lohn-lesen"
+   ],
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|qm|t7-9-lohn-freigeben-versuch|2026-12#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T15:10",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/qm/0",
+   "prosa": "T7 ⑨ Le Qualitätsmanager LIT le Lohn (loehne, lohnauto) en lecture seule pour signaler ce qui manque, et n'écrit rien, ne valide rien, ne clôt rien",
+   "text": "Le QM tente de libérer une paie : refusé, il n'écrit rien, ne valide rien, ne clôt rien",
+   "tor": "lohnRepository.freigeben",
+   "torOrt": "src/modules/lohn/repository.js:542",
+   "eingabe": {
+    "maId": "m01",
+    "monat": "2026-12"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur Administrator, Geschäftsführung, Lohnbuchhaltung dürfen den Lohn freigeben",
+    "motifOrt": "src/modules/lohn/repository.js (relevé S4)"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:lohnRepository.freigeben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": [],
+   "rezept": {
+    "anker": [
+     "verlauf.liste"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|gf|erfahrung-375|gf#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:00",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/12",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil gf sont mesurés en téléphone vertical à 375 px par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "viewport": "375x812",
+    "schirme": [
+     "gfcockpit",
+     "entscheidungen",
+     "berichte",
+     "rentab"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "hoch474-gfcockpit",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "gf",
+     "schirm": "entscheidungen",
+     "anker": "hoch474-entscheidungen",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "gf",
+     "schirm": "berichte",
+     "anker": "hoch474-berichte",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "gf",
+     "schirm": "rentab",
+     "anker": "hoch474-rentab",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:U|telefon-hochformat-474|hoch474-gfcockpit",
+    "funktion:U|telefon-hochformat-474|hoch474-entscheidungen",
+    "funktion:U|telefon-hochformat-474|hoch474-berichte",
+    "funktion:U|telefon-hochformat-474|hoch474-rentab",
+    "ansicht:gfcockpit",
+    "ansicht:entscheidungen",
+    "ansicht:berichte",
+    "ansicht:rentab"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "ankerProsa": [
+    "erfahrung-karte"
+   ],
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|verwaltung|erfahrung-375|verwaltung#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/verwaltung/1",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil verwaltung sont mesurés en téléphone vertical à 375 px par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "viewport": "375x812",
+    "schirme": [
+     "dokumente",
+     "schulungen",
+     "urlaubverw",
+     "medizinisch"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "hoch474-dokumente",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "schulungen",
+     "anker": "hoch474-schulungen",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "urlaubverw",
+     "anker": "hoch474-urlaubverw",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "medizinisch",
+     "anker": "hoch474-medizinisch",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:U|telefon-hochformat-474|hoch474-dokumente",
+    "funktion:U|telefon-hochformat-474|hoch474-schulungen",
+    "funktion:U|telefon-hochformat-474|hoch474-urlaubverw",
+    "funktion:U|telefon-hochformat-474|hoch474-medizinisch",
+    "ansicht:dokumente",
+    "ansicht:schulungen",
+    "ansicht:urlaubverw",
+    "ansicht:medizinisch"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "ankerProsa": [
+    "erfahrung-karte"
+   ],
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|unterkunft|erfahrung-375|unterkunft#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:00",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/1",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil unterkunft sont mesurés en téléphone vertical à 375 px par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "viewport": "375x812",
+    "schirme": [
+     "unterkunft"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "hoch474-unterkunft",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:U|telefon-hochformat-474|hoch474-unterkunft",
+    "ansicht:unterkunft"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "ankerProsa": [
+    "erfahrung-karte"
+   ],
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|projektmanager|erfahrung-375|projektmanager#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:00",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/projektmanager/0",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil projektmanager sont mesurés en téléphone vertical à 375 px par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "viewport": "375x812",
+    "schirme": [
+     "projekte",
+     "rentab"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "projekte",
+     "anker": "hoch474-projekte",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "projektmanager",
+     "schirm": "rentab",
+     "anker": "hoch474-rentab",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:U|telefon-hochformat-474|hoch474-projekte",
+    "funktion:U|telefon-hochformat-474|hoch474-rentab",
+    "ansicht:projekte",
+    "ansicht:rentab"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "ankerProsa": [
+    "erfahrung-karte"
+   ],
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|gf|erfahrung-dunkel|gf#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:10",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/12",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil gf sont mesurés en mode sombre (prefers-color-scheme: dark) par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "colorScheme": "dark",
+    "schirme": [
+     "gfcockpit",
+     "entscheidungen",
+     "berichte",
+     "rentab"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "hoch474-gfcockpit",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "gf",
+     "schirm": "entscheidungen",
+     "anker": "hoch474-entscheidungen",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "gf",
+     "schirm": "berichte",
+     "anker": "hoch474-berichte",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "gf",
+     "schirm": "rentab",
+     "anker": "hoch474-rentab",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:gfcockpit",
+    "ansicht:entscheidungen",
+    "ansicht:berichte",
+    "ansicht:rentab"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:10",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/verwaltung/1",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil verwaltung sont mesurés en mode sombre (prefers-color-scheme: dark) par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "colorScheme": "dark",
+    "schirme": [
+     "dokumente",
+     "schulungen",
+     "urlaubverw",
+     "medizinisch"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "hoch474-dokumente",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "schulungen",
+     "anker": "hoch474-schulungen",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "urlaubverw",
+     "anker": "hoch474-urlaubverw",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "medizinisch",
+     "anker": "hoch474-medizinisch",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:dokumente",
+    "ansicht:schulungen",
+    "ansicht:urlaubverw",
+    "ansicht:medizinisch"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:10",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/1",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil unterkunft sont mesurés en mode sombre (prefers-color-scheme: dark) par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "colorScheme": "dark",
+    "schirme": [
+     "unterkunft"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "hoch474-unterkunft",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:unterkunft"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:10",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/projektmanager/0",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil projektmanager sont mesurés en mode sombre (prefers-color-scheme: dark) par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "colorScheme": "dark",
+    "schirme": [
+     "projekte",
+     "rentab"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "projekte",
+     "anker": "hoch474-projekte",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "projektmanager",
+     "schirm": "rentab",
+     "anker": "hoch474-rentab",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:projekte",
+    "ansicht:rentab"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|gf|erfahrung-140|gf#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:20",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/gf/12",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil gf sont mesurés en police au cran 140 % par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "schrift": "140%",
+    "schirme": [
+     "gfcockpit",
+     "entscheidungen",
+     "berichte",
+     "rentab"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "hoch474-gfcockpit",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "gf",
+     "schirm": "entscheidungen",
+     "anker": "hoch474-entscheidungen",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "gf",
+     "schirm": "berichte",
+     "anker": "hoch474-berichte",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "gf",
+     "schirm": "rentab",
+     "anker": "hoch474-rentab",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:gfcockpit",
+    "ansicht:entscheidungen",
+    "ansicht:berichte",
+    "ansicht:rentab"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:20",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/verwaltung/1",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil verwaltung sont mesurés en police au cran 140 % par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "schrift": "140%",
+    "schirme": [
+     "dokumente",
+     "schulungen",
+     "urlaubverw",
+     "medizinisch"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "hoch474-dokumente",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "schulungen",
+     "anker": "hoch474-schulungen",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "urlaubverw",
+     "anker": "hoch474-urlaubverw",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "medizinisch",
+     "anker": "hoch474-medizinisch",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:dokumente",
+    "ansicht:schulungen",
+    "ansicht:urlaubverw",
+    "ansicht:medizinisch"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:20",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/1",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil unterkunft sont mesurés en police au cran 140 % par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "schrift": "140%",
+    "schirme": [
+     "unterkunft"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "hoch474-unterkunft",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:unterkunft"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:20",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/projektmanager/0",
+   "prosa": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+   "text": "Les écrans principaux du profil projektmanager sont mesurés en police au cran 140 % par les instruments de la maison : aucun défilement horizontal, aucun texte coupé ni chevauchant, aucune hauteur sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, menu tenu au cran 140 %",
+   "tor": null,
+   "eingabe": {
+    "schrift": "140%",
+    "schirme": [
+     "projekte",
+     "rentab"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "défilement horizontal de la page",
+      "wert": "0 px"
+     },
+     {
+      "was": "textes coupés ou chevauchants",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "projekte",
+     "anker": "hoch474-projekte",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "projektmanager",
+     "schirm": "rentab",
+     "anker": "hoch474-rentab",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:projekte",
+    "ansicht:rentab"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:40",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m03"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/13",
+   "prosa": "M03 rend 2 × VT2609 Funkgerät (B01), intact, photo ; le Material accepte",
+   "text": "M03 rend 2 × VT2609 Funkgerät de VT2609-B01 Frankfurt, intact, avec photo",
+   "tor": "materialRepository.rueckgabeEinreichen",
+   "torOrt": "src/modules/material/repository.js:2298",
+   "knopf": "src/modules/material/components/MaterialMaBereich.jsx:415 (Rückgabe, photo Pflicht)",
+   "eingabe": {
+    "maId": "m03",
+    "artikel": "VT2609 Funkgerät",
+    "menge": 2,
+    "baustelle": "B01",
+    "zustand": "intakt",
+    "foto": "rueckgabe.jpg"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Rückgabe VT2609 Funkgerät",
+      "wert": "Prüfung"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "matverfolgung › Journal",
+     "anker": "material.journal.liste",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "material",
+     "schirm": "material",
+     "anker": "schale-glocke",
+     "ankerArt": "data-anker"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:materialRepository.rueckgabeEinreichen",
+    "funktion:BE|mitarbeiter|mitarbeiter-material-zurueck"
+   ],
+   "rezept": {
+    "familie": "rz-ma-rueckgabe",
+    "anker": [
+     "material.journal.liste"
+    ],
+    "schirm": "ma/material",
+    "schritte": [
+     {
+      "geh": "ma/material"
+     },
+     {
+      "klick": "ma-material-scan",
+      "nav": true
+     },
+     {
+      "klick": ".ma-mat-karte button.btn-prim, .modal-bg .m-actions button.btn-prim"
+     }
+    ]
+   },
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "nach": []
+  },
+  {
+   "id": "2026-12-07|material|rueckgabe-annehmen|M03-funkgeraet#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T17:05",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/13",
+   "prosa": "M03 rend 2 × VT2609 Funkgerät (B01), intact, photo ; le Material accepte",
+   "text": "Le Material accepte la Rückgabe de M03 (2 × VT2609 Funkgerät)",
+   "tor": "materialRepository.rueckgabeEntscheiden",
+   "torOrt": "src/modules/material/repository.js:2325",
+   "knopf": "src/modules/material/components/MaterialVerfolgung.jsx:1090 « ✓ Freigeben »",
+   "eingabe": {
+    "maId": "m03",
+    "artikel": "VT2609 Funkgerät",
+    "menge": 2,
+    "baustelle": "B01",
+    "entscheidung": "freigeben",
+    "zustand": "intakt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "VT2609 Funkgerät au Lager",
+      "wert": "+2"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "material › Inventar",
+     "anker": "mat.inventar",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "material",
+     "schirm": "matverfolgung › Journal",
+     "anker": "material.journal.liste",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "defizit (Wirtschaft)",
+     "anker": "statistik.wirtschaft",
+     "ankerArt": "data-anker",
+     "was": "source material"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan (Material)",
+     "anker": "wochenplan.material.status",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:heute",
+     "anker": "schale-glocke",
+     "ankerArt": "data-anker",
+     "konto": "p-vt2609-m03"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:materialRepository.rueckgabeEntscheiden"
+   ],
+   "rezept": {
+    "familie": "rz-mat-rueckgabe-annehmen",
+    "anker": [
+     "mat.inventar"
+    ],
+    "schirm": "material",
+    "schritte": [
+     {
+      "geh": "material"
+     },
+     {
+      "warte": "material.journal.liste"
+     },
+     {
+      "klick": ".mv-journal .bst-ok, .mv-journal button"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|feierabend|M05#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T18:29",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m05"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/einsatzleiter/1",
+   "prosa": "Schicht M05 · VT2609-B07 Kaiserslautern · 100 SI · 08:00-18:29 · Ausgleich dérivé, 569 minutes nettes (cellule S)",
+   "text": "M05 pose son Feierabend à 18:29 (statut de présence 🏁)",
+   "tor": null,
+   "knopf": "src/legacy/App.jsx:20341-20345 « 🏁 feierabend » (span.anw-btns)",
+   "eingabe": {
+    "maId": "m05",
+    "baustelle": "B07",
+    "von": "08:00",
+    "bis": "18:29",
+    "status": "feierabend"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "présence M05",
+      "wert": "feierabend"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-praesenz",
+     "ankerArt": "data-anker",
+     "was": "présence M05"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "cockpit › HEUTE IM EINSATZ",
+     "anker": "einsatzleiter-cockpit-accueil",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:plan",
+     "anker": "mitarbeiter-anwesenheit",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-anwesenheit",
+    "ma-tab:plan"
+   ],
+   "rezept": {
+    "familie": "rz-ma-schicht",
+    "anker": [],
+    "schritte": [
+     {
+      "geh": "ma:plan"
+     },
+     {
+      "warte": "bestaetigung.zeile"
+     },
+     {
+      "klick": "bestaetigung.ja"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|check-in|M05#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+  },
+  {
+   "id": "2026-12-07|einsatzleiter|durchfuehrung|M05#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T18:44",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/einsatzleiter/1",
+   "prosa": "Schicht M05 · VT2609-B07 Kaiserslautern · 100 SI · 08:00-18:29 · Ausgleich dérivé, 569 minutes nettes (cellule S)",
+   "text": "L'Einsatzleitung constate la Schicht de M05 sur VT2609-B07 Kaiserslautern (08:00-18:29) : durchgeführt",
+   "tor": "durchfuehrungRepository.setzen",
+   "torOrt": "src/modules/durchfuehrung/repository.js:232",
+   "knopf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:530 « ✓ durchgeführt »",
+   "eingabe": {
+    "maId": "m05",
+    "baustelle": "B07",
+    "von": "08:00",
+    "bis": "18:29",
+    "datum": "2026-12-07",
+    "status": "durchgefuehrt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Durchführung M05",
+      "wert": "durchgeführt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung",
+     "anker": "df.zeile",
+     "ankerArt": "data-anker",
+     "zustand": "durchgeführt"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-durchfuehrung",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:heute",
+     "anker": "schale-glocke",
+     "ankerArt": "data-anker",
+     "konto": "p-vt2609-m05"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:durchfuehrungRepository.setzen",
+    "funktion:BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen",
+    "ansicht:durchfuehrung"
+   ],
+   "rezept": {
+    "familie": "rz-el-durchfuehrung",
+    "anker": [
+     "df.zeile"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "geh": "durchfuehrung"
+     },
+     {
+      "warte": "df.zeile"
+     },
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|feierabend|M05#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  },
+  {
+   "id": "2026-12-07|fuhrpark|ruecknahme|KL-VT2607#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T18:45",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/2",
+   "prosa": "TÜV-Nachuntersuchung du Kombi Kaiserslautern (KL-VT 2607, TÜV au 07.12.) ; Effizienz Fahrzeug ; Übergabe / Rücknahme avec Signatur, Kilometer, Tank, Zustand",
+   "text": "Le Fuhrpark reprend le KL-VT 2607 de M05 avec Signatur, Kilometer, Tank et Zustand",
+   "tor": "fuhrparkRepository.protokollAnlegen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1493",
+   "eingabe": {
+    "kennzeichen": "KL-VT 2607",
+    "maId": "m05",
+    "art": "ruecknahme",
+    "km": 48390,
+    "tank": "3/4",
+    "zustand": "ohne Mängel",
+    "signatur": true
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Protokoll Rücknahme",
+      "wert": "signiert"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzprotokoll",
+     "anker": "fuhrpark-postfach-oeffnen",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzfahrten",
+     "anker": "hoch474-fzfahrten",
+     "ankerArt": "be",
+     "was": "Effizienz Fahrzeug"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:fuhrparkRepository.protokollAnlegen",
+    "ansicht:fzprotokoll",
+    "ansicht:fzfahrten"
+   ],
+   "nach": [
+    "2026-12-07|fuhrpark|uebergabe|KL-VT2607#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "rezept": {
+    "anker": [
+     "fuhrpark-postfach-oeffnen",
+     "hoch474-fzfahrten"
+    ],
+    "schirm": "fzprotokoll",
+    "schritte": [
+     {
+      "geh": "fzprotokoll"
+     },
+     {
+      "warte": "fp.uebergabe"
+     },
+     {
+      "klick": "[data-anker='fp.uebergabe'] button.btn-prim.fp-einst-btn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-07|mitarbeiter|feierabend|M03#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T19:00",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m03"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/2",
+   "prosa": "M03 confirme sa Schicht (B01 13:00-19:00), Check-in, Feierabend ; l'Einsatzleitung constate (Durchführung)",
+   "text": "M03 pose son Feierabend à 19:00 (statut de présence 🏁)",
+   "tor": null,
+   "knopf": "src/legacy/App.jsx:20341-20345 « 🏁 feierabend » (span.anw-btns)",
+   "eingabe": {
+    "maId": "m03",
+    "baustelle": "B01",
+    "von": "13:00",
+    "bis": "19:00",
+    "status": "feierabend"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "présence M03",
+      "wert": "feierabend"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-praesenz",
+     "ankerArt": "data-anker",
+     "was": "présence M03"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "cockpit › HEUTE IM EINSATZ",
+     "anker": "einsatzleiter-cockpit-accueil",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:plan",
+     "anker": "mitarbeiter-anwesenheit",
+     "ankerArt": "be"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-anwesenheit",
+    "ma-tab:plan"
+   ],
+   "rezept": {
+    "familie": "rz-ma-schicht",
+    "anker": [],
+    "schritte": [
+     {
+      "geh": "ma:plan"
+     },
+     {
+      "warte": "bestaetigung.zeile"
+     },
+     {
+      "klick": "bestaetigung.ja"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|check-in|M03#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+  },
+  {
+   "id": "2026-12-07|einsatzleiter|durchfuehrung|M03#v3",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T19:16",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "v3",
+   "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/2",
+   "prosa": "M03 confirme sa Schicht (B01 13:00-19:00), Check-in, Feierabend ; l'Einsatzleitung constate (Durchführung)",
+   "text": "L'Einsatzleitung constate la Schicht de M03 sur VT2609-B01 Frankfurt (13:00-19:00) : durchgeführt",
+   "tor": "durchfuehrungRepository.setzen",
+   "torOrt": "src/modules/durchfuehrung/repository.js:232",
+   "knopf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:530 « ✓ durchgeführt »",
+   "eingabe": {
+    "maId": "m03",
+    "baustelle": "B01",
+    "von": "13:00",
+    "bis": "19:00",
+    "datum": "2026-12-07",
+    "status": "durchgefuehrt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Durchführung M03",
+      "wert": "durchgeführt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung",
+     "anker": "df.zeile",
+     "ankerArt": "data-anker",
+     "zustand": "durchgeführt"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung › Zeiterfassung",
+     "anker": "ze-chip-durchfuehrung",
+     "ankerArt": "data-anker"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "ankerArt": "be"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-tab:heute",
+     "anker": "schale-glocke",
+     "ankerArt": "data-anker",
+     "konto": "p-vt2609-m03"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:durchfuehrungRepository.setzen",
+    "funktion:BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen",
+    "ansicht:durchfuehrung"
+   ],
+   "rezept": {
+    "familie": "rz-el-durchfuehrung",
+    "anker": [
+     "df.zeile"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "geh": "durchfuehrung"
+     },
+     {
+      "warte": "df.zeile"
+     },
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ]
+   },
+   "nach": [
+    "2026-12-07|mitarbeiter|feierabend|M03#v3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   }
+  }
+ ]
+}

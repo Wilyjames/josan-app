@@ -1,0 +1,155 @@
+// ============================================================
+//  MaAnschlaege — bannière compacte du Schwarzes Brett côté Mitarbeiter
+//  (mobile-first). Affiche les annonces qui ciblent ce Mitarbeiter (Zielgruppe
+//  + validité), avec accusé de lecture « gelesen & verstanden ✓ ».
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { getFile } from "../../../lib/files.js";
+import { frage } from "../../../lib/frage.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import { useAnschlaege } from "../hooks.js";
+import { lesungGueltig } from "../logic.js";
+
+//  Même écriture de date que côté Disposition (SchwarzesBrett.jsx l.23) —
+//  une seule façon de lire un jour dans la maison.
+function revDatum(iso) {
+  const [y, m, d] = String(iso || "").split("-");
+  return d && m ? `${d}.${m}.${y}` : iso;
+}
+
+//  `quittiert` (n°302) — « gelesen & verstanden ✓ » est une SIGNATURE :
+//  elle dit que cette personne a lu et compris. Dans la vue empruntée elle
+//  serait signée par quelqu'un d'autre ; le bouton ne se monte donc pas, et
+//  l'état affiché reste celui du salarié, inchangé. Défaut = `true`.
+export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = true }) {
+  const leser = useMemo(
+    () => ({ istDispo: false, istSakra, id: (me && me.id) || null, name: (me && me.name) || "" }),
+    [me, istSakra]
+  );
+  const an = useAnschlaege(leser);
+  const [vorschau, setVorschau] = useState(null);
+
+  if (an.liste.length === 0) return null;
+
+  // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A2-36 : « motif via `eingabe`,
+  // pas de phrase ; efface une signature déjà posée »). Le titre n'était même
+  // pas une QUESTION, et rien ne disait ce qu'on retire : « gelesen &
+  // verstanden ✓ » est une signature (n°302), pas une case à cocher.
+  // R3.3 — die Bestätigung, die die Porte ablehnt (Recht aus der Matrix
+  // genommen, Kollision erschöpft), sagt es : vorher lief der Fehler
+  // ungefangen ins Leere und der Knopf tat schlicht nichts.
+  const lesen = async (a) => {
+    try { await an.alsGelesen(a.id); }
+    catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); }
+  };
+  const zurueckziehen = async (a) => {
+    const r = await frage({ titel: tt("Lesebestätigung zurücknehmen?"), text: a && a.titel,
+      details: tt("Die bereits gegebene Unterschrift „gelesen & verstanden“ wird endgültig entfernt. Sie kann nur durch ein erneutes Bestätigen wieder entstehen — mit dem heutigen Datum, nicht mit dem alten."),
+      gefahr: true,
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Ja, Bestätigung zurücknehmen") });
+    if (!r || !r.ok) return;
+    try {
+      await an.lesungZuruecknehmen(a.id, null, r.text);
+      toast && toast("↩ " + tt("Lesebestätigung zurückgenommen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
+  const oeffnen = async (a) => {
+    if (!a.dateiId) return;
+    const f = await getFile(a.dateiId);
+    if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
+    setVorschau({ ...f, name: f.name || a.dateiName || "Anhang" });
+  };
+
+  return (
+    <div className="ma-anschlaege">
+      {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
+      <div className="ma-an-head">📌 {tt("Schwarzes Brett")}{an.ungelesen > 0 && <span className="wchip red">{an.ungelesen} {tt("neu")}</span>}</div>
+      {an.liste.map((a) => {
+        const gelesen = an.hatGelesen(a.id);
+        // La date de MA signature, pour ne dire « après ta confirmation » que
+        // quand c'est vrai (deux ISO se comparent comme deux chaînes).
+        const signiertAm = ((an.lesungen || {})[a.id] || {})[an.leserId] || null;
+        const nachSignatur = !!(signiertAm && a.geaendertAm
+          && String(a.geaendertAm) > String(signiertAm));
+        // S72 — la signature a-t-elle CESSÉ DE VALOIR ? Seul un changement de
+        // FOND (`inhaltGeaendertAm`, posé par la porte) l'invalide ; corriger
+        // la seule Zielgruppe garde le « ✎ » de la ronde ABC sans redemander
+        // une lecture que rien ne justifie.
+        const musErneutLesen = !!signiertAm && !lesungGueltig(a, signiertAm);
+        return (
+          <div key={a.id} className={"ma-an-item" + (gelesen ? "" : " ungelesen")} data-anker="mitarbeiter-schwarzes-brett" data-id={a.id}>
+            <div className="ma-an-titel">{a.titel}</div>
+            <div className="ma-an-text">{a.text}</div>
+            {/* ============================================================
+                04.09.2026 — ronde ABC · « ✎ GEÄNDERT AM … » CÔTÉ MITARBEITER
+                (liste B).
+                La marque existait DEPUIS LE 04.09 côté Disposition
+                (SchwarzesBrett.jsx ~l.202) et manquait exactement là où elle
+                compte : chez celui qui a signé. Un homme qui a coché
+                « gelesen & verstanden » sur « Betriebsversammlung am
+                Freitag » lisait « … am Samstag » sans qu'une ligne lui dise
+                que le texte avait bougé APRÈS sa signature — et sa signature,
+                elle, était toujours là. Le motif est affiché : c'est lui qui
+                répond à la seule question qui vaille, « qu'est-ce qui a
+                changé, et pourquoi ».
+                ============================================================ */}
+            {a.geaendertAm && (
+              <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(String(a.geaendertAm).slice(0, 10))}
+                {a.geaendertVon ? " · " + a.geaendertVon : ""}
+                {a.geaendertGrund ? " · " + a.geaendertGrund : ""}
+                {/* Le texte a-t-il bougé APRÈS ma signature ? La marque le dit
+                    sans une phrase neuve (qui serait sans ses cinq traductions,
+                    banc A8) : l'avis redevient « ungelesen » à l'œil, comme
+                    tout ce qu'on n'a pas encore lu. */}
+                {/* ============================================================
+                    05.09.2026, S72 — LA MARQUE DIT ENFIN CE QU ELLE DEMANDE.
+                    Depuis la ronde ABC, un « ✎ » rouge signalait qu'un texte
+                    avait bougé après ma signature — et rien de plus : le
+                    « gelesen ✓ » restait, le compteur me comptait parmi ceux
+                    qui avaient lu. S72 : « geändert am 24.09 — bitte erneut
+                    lesen », et le bilan retombe de 1/6 à 0/6. Ma signature
+                    n'est pas effacée (elle date un fait) : elle a cessé de
+                    valoir pour CE texte, donc le bouton de confirmation
+                    revient et l'avis redevient non lu.
+                    ============================================================ */}
+                {nachSignatur && <span className="wchip red">✎{musErneutLesen ? " " + tt("Bitte erneut lesen") : ""}</span>}
+              </div>
+            )}
+            {a.dateiName && <button className="linkbtn" onClick={() => oeffnen(a)}>📎 {a.dateiName}</button>}
+            <div className="ma-an-f">
+              <span className="fns">{a.von}</span>
+              <span className="grow" />
+              {gelesen
+                ? <>
+                    {/* 04.09.2026 — `.wchip.green` EXISTE (styles.js) et porte
+                        son pendant sombre : la couleur écrite en dur ici
+                        restait vert clair sur fond nuit, illisible. */}
+                    <span className="wchip green">{tt("gelesen ✓")}</span>
+                    {/* 04.09.2026 — R7 · UNE SIGNATURE POSÉE PAR ERREUR SE
+                        RETIRE. (audit l.249.) Sur un téléphone, « gelesen &
+                        verstanden ✓ » est à un doigt qui glisse de l'onglet
+                        voisin — et il n'y avait aucun retour : la maison
+                        gardait la preuve qu'un homme avait lu une consigne
+                        qu'il n'avait pas ouverte. Une preuve fausse est pire
+                        qu'une preuve absente. Le motif est Pflicht, le retrait
+                        va au Verlauf avec la date qu'il efface, et la vue
+                        empruntée (`quittiert === false`) ne l'offre pas : on
+                        ne défait pas plus la signature d'un autre qu'on ne la
+                        pose. */}
+                    {quittiert && (
+                      <button className="linkbtn" title={tt("Lesebestätigung zurücknehmen")}
+                        onClick={() => zurueckziehen(a)}>↩</button>
+                    )}
+                  </>
+                : quittiert
+                  ? <button className="linkbtn" onClick={() => lesen(a)}>{tt("gelesen & verstanden ✓")}</button>
+                  : null}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

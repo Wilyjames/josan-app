@@ -1,0 +1,152 @@
+{
+  "chapitre": 9,
+  "sous_parties": ["S042", "S043", "S044"],
+  "source": "T15, 25.10.2026 — t15-chap9-s042-s043-s044.mjs, t15-chap9-s042-s044-complement.mjs (×2), t15-chap9-teamleiter-diag2.mjs. Comptes p-sim5-m01/m03/m04/m05, p-rolle-verwaltung, p-rolle-einsatzleiter, p-rolle-chefin, p-rolle-teamleiter. Dates toutes en décembre 2026, jamais réutilisées ailleurs ce jour.",
+  "build_servi": "index-C6paDQ0l.js",
+  "mecanisme_lu_dans_la_source_avant_mesure": "App.jsx:13202-13373 (darfEntscheiden/telErfassen) et 13516-13631 (openAU/seenAU/locked) : Krankmeldung telefonisch = décision immédiate pour einsatzleiter/chefin/teamleiter/master, JAMAIS verwaltung ; Urlaub telefonisch = décision immédiate seulement pour chefin/teamleiter/master/lohn, JAMAIS einsatzleiter ni verwaltung ; une pièce AU jointe verrouille Bestätigen/Genehmigen/Ablehnen tant qu'elle n'a pas été ouverte dans LA MÊME session (état React local, non persisté).",
+  "candidat_defaut_non_arbitre": {
+    "titre": "S044 — le Teamleiter voit un formulaire « Abwesenheit erfassen » entièrement utilisable (bouton actif, sélections acceptées) dont l'écriture est refusée EN SILENCE par le serveur.",
+    "constat": "Deux tentatives indépendantes (Alice Muster puis Cem Muster, dates distinctes, compte p-rolle-teamleiter) : formulaire rempli sans erreur, bouton « Erfassen » visible et ACTIF (non désactivé), clic exécuté, puis RIEN — aucun toast, aucune ligne créée, ni immédiatement ni après attente longue (15 s interrogés). Une contre-épreuve avec capture de la console du navigateur a trouvé la cause : `page_errors` contient littéralement « Error: Keine Berechtigung: Rolle „Teamleiter' darf im Bereich „Abwesenheiten' nicht schreiben » — un refus de permission CÔTÉ SERVEUR/GARDE, jamais montré à l'écran (ni toast d'erreur, ni message dans le formulaire).",
+    "hypothese": "Deux lectures possibles, non départagées par cette mesure : (a) le rôle Teamleiter n'est délibérément PAS habilité à écrire dans ce domaine (Abwesenheiten), et le défaut est alors que le formulaire reste actif et silencieux au lieu d'informer l'utilisateur AVANT ou PENDANT le geste ; (b) le rôle devrait être habilité (cohérent avec `darfEntscheiden` qui le compte comme décideur immédiat pour krank ET urlaub, au même titre que chefin) et c'est la garde serveur qui est en retard sur cette intention. Dans les deux cas, le constat transverse tient : « droits effectifs, pas un menu seul » et « erreurs visibles » (exigences transverses de ce paquet) sont l'une et l'autre en défaut ici.",
+    "arbitrage_necessaire": "Pas un défaut d'instrument (deux comptes/sujets/dates distincts, même résultat, cause confirmée par la console du navigateur elle-même, pas une inférence). La décision — aligner la garde serveur sur `darfEntscheiden`, ou rendre le refus visible côté écran (désactiver le bouton, afficher le message d'erreur) — appartient à Wilfrid/à la coordination.",
+    "preuves": [
+      "evidence/chap9-journal/S042-S043-S044-2026-10-25T08-35-47-147Z.json (S044.teamleiter_krank_alice/teamleiter_urlaub_alice : toast null, ligne_trouvee false)",
+      "evidence/chap9-journal/complement-2026-10-25T08-40-43-788Z.json (S044_teamleiter_krank_diag : bouton actif, toast null, ligne_trouvee false, après correction du diagnostic)",
+      "evidence/chap9-journal/teamleiter-diag2-2026-10-25T08-42-12-153Z.json (page_errors : « Keine Berechtigung: Rolle „Teamleiter' darf im Bereich „Abwesenheiten' nicht schreiben »)"
+    ]
+  },
+  "instances": [
+    {
+      "id": "S042-M01",
+      "statut": "PASS_PARTIEL",
+      "note": "Alice Muster, auto-service Krankmeldung AVEC AU jointe (2026-12-01→02). P01 confirmé : déclaration ET AU conservées (le lien « 📎 AU-Bescheinigung herunterladen (au-exercice.pdf) » est toujours présent après décision et rechargement). P02 confirmé DE BOUT EN BOUT (round-trip complet, deux passes) : bouton Bestätigen désactivé (« 📎 zuerst öffnen ») AVANT ouverture de l'AU, ouverture de l'AU, fermeture de sa prévisualisation (bouton dédié, pas seulement Échap), verrou levé, Bestätigen réussi (« Antrag genehmigt »), GENEHMIGT confirmé après rechargement. Découverte en chemin, non un défaut : le verrou « pièce vue » (`seenAU`) est un état React purement local — une session rechargée doit rouvrir la pièce, même si elle l'avait déjà fait juste avant. P03 confirmé au niveau « eingereicht » relu juste après envoi (pas re-vérifié après la décision, dans cette passe). P04 : NON APPLICABLE ici — aucun panneau « Auswirkungen » ne s'est affiché, parce qu'Alice n'a aucun Einsatz sur cette période dans ce staging (precondition absente, pas un refus de l'app).",
+      "preuve": "evidence/S042-AU/au-exercice.pdf, evidence/chap9-journal/S042-S043-S044-*.json, evidence/chap9-journal/complement-2026-10-25T08-40-43-788Z.json",
+      "assertions": {
+        "S042.P01": { "actual": true },
+        "S042.P02": { "actual": true },
+        "S042.P03": { "actual": true, "note": "confirmé au stade « eingereicht » immédiatement après l'envoi ; pas re-vérifié après la décision du chefin dans cette passe" },
+        "S042.P04": { "actual": null, "raison": "aucun Einsatz pour Alice sur cette période dans ce staging — rien à examiner, precondition absente" },
+        "S042.N01": { "actual": null, "raison": "non vérifié par un geste direct" },
+        "S042.N02": { "actual": null, "raison": "non vérifié par un geste direct" }
+      }
+    },
+    {
+      "id": "S042-M03",
+      "statut": "PASS_PARTIEL",
+      "note": "Cem Muster, auto-service Krankmeldung SANS AU jointe (2026-12-03). P01 confirmé pour la partie déclaration (eingereicht visible) ; le volet AU de P01 n'a pas été exercé pour ce sujet (mécanisme déjà confirmé sur M01). P02/P04 non rejoués pour ce sujet (décision testée seulement sur M01).",
+      "preuve": "evidence/chap9-journal/S042-S043-S044-2026-10-25T08-35-47-147Z.json",
+      "assertions": {
+        "S042.P01": { "actual": true, "note": "partie déclaration confirmée ; AU non jointe pour ce sujet" },
+        "S042.P02": { "actual": null, "raison": "non rejoué pour ce sujet, confirmé sur M01" },
+        "S042.P03": { "actual": true },
+        "S042.P04": { "actual": null, "raison": "non rejoué pour ce sujet" },
+        "S042.N01": { "actual": null, "raison": "non vérifié par un geste direct" },
+        "S042.N02": { "actual": null, "raison": "non vérifié par un geste direct" }
+      }
+    },
+    {
+      "id": "S042-M04",
+      "statut": "PASS_PARTIEL",
+      "note": "Daria Muster, auto-service Krankmeldung SANS AU jointe (2026-12-04). Même constat que M03.",
+      "preuve": "evidence/chap9-journal/S042-S043-S044-2026-10-25T08-35-47-147Z.json",
+      "assertions": {
+        "S042.P01": { "actual": true, "note": "partie déclaration confirmée ; AU non jointe pour ce sujet" },
+        "S042.P02": { "actual": null, "raison": "non rejoué pour ce sujet, confirmé sur M01" },
+        "S042.P03": { "actual": true },
+        "S042.P04": { "actual": null, "raison": "non rejoué pour ce sujet" },
+        "S042.N01": { "actual": null, "raison": "non vérifié par un geste direct" },
+        "S042.N02": { "actual": null, "raison": "non vérifié par un geste direct" }
+      }
+    },
+    {
+      "id": "S042-M05",
+      "statut": "PASS_PARTIEL",
+      "note": "Elena Beispiel, auto-service Krankmeldung SANS AU jointe (2026-12-05). Même constat que M03/M04.",
+      "preuve": "evidence/chap9-journal/S042-S043-S044-2026-10-25T08-35-47-147Z.json",
+      "assertions": {
+        "S042.P01": { "actual": true, "note": "partie déclaration confirmée ; AU non jointe pour ce sujet" },
+        "S042.P02": { "actual": null, "raison": "non rejoué pour ce sujet, confirmé sur M01" },
+        "S042.P03": { "actual": true },
+        "S042.P04": { "actual": null, "raison": "non rejoué pour ce sujet" },
+        "S042.N01": { "actual": null, "raison": "non vérifié par un geste direct" },
+        "S042.N02": { "actual": null, "raison": "non vérifié par un geste direct" }
+      }
+    },
+    {
+      "id": "S043-M01",
+      "statut": "NOT_RUN",
+      "note": "Aucun cas préparé pour ce sujet dans cette passe (budget concentré sur M02/M03).",
+      "preuve": null
+    },
+    {
+      "id": "S043-M02",
+      "statut": "PASS",
+      "note": "Benoit Muster, Krankmeldung saisie par Verwaltung (2026-12-06) — cas choisi EXPRÈS pour contre-épreuve de N01 (Krankmeldung est pourtant « sofort » pour d'autres rôles). P01 confirmé : les cinq champs (Mitarbeiter/Art/Von/Bis/Notiz) relus dans la ligne. P02/N01 confirmés : statut reste « ⏳ Entscheidung: Geschäftsführung / Teamleiter », jamais GENEHMIGT — Verwaltung ne décide JAMAIS immédiatement, même pour Krankmeldung, malgré le texte d'aide général de l'écran. P03/N02 confirmés : chefin reprend la MÊME ligne (une seule ligne avant ET après, nb_lignes vérifié=1 dans les deux cas), Bestätigen réussi (« Antrag genehmigt »), aucun doublon créé.",
+      "preuve": "evidence/chap9-journal/S042-S043-S044-2026-10-25T08-35-47-147Z.json",
+      "assertions": {
+        "S043.P01": { "actual": true },
+        "S043.P02": { "actual": true },
+        "S043.P03": { "actual": true },
+        "S043.N01": { "actual": true },
+        "S043.N02": { "actual": true }
+      }
+    },
+    {
+      "id": "S043-M03",
+      "statut": "PASS_PARTIEL",
+      "note": "Cem Muster, Urlaub saisi par Verwaltung (2026-12-07). P01/P02 confirmés (cinq champs, statut en attente). P03/N02 non rejoués pour ce sujet (confirmés sur le cas Benoit/krank). N01 confirmé (Urlaub via Verwaltung = pas sofort, cohérent avec darfEntscheiden).",
+      "preuve": "evidence/chap9-journal/S042-S043-S044-2026-10-25T08-35-47-147Z.json",
+      "assertions": {
+        "S043.P01": { "actual": true },
+        "S043.P02": { "actual": true },
+        "S043.P03": { "actual": null, "raison": "non rejoué pour ce sujet, confirmé sur Benoit (krank)" },
+        "S043.N01": { "actual": true },
+        "S043.N02": { "actual": null, "raison": "non rejoué pour ce sujet" }
+      }
+    },
+    { "id": "S043-M04", "statut": "NOT_RUN", "note": "Aucun cas préparé pour ce sujet dans cette passe.", "preuve": null },
+    { "id": "S043-M05", "statut": "NOT_RUN", "note": "Aucun cas préparé pour ce sujet dans cette passe.", "preuve": null },
+    {
+      "id": "S044-M01",
+      "statut": "NOT_RUN",
+      "note": "Tentative Teamleiter/Krankmeldung sur Alice dans la première passe : formulaire rempli, bouton actif, clic exécuté, AUCUN effet visible (toast null, ligne absente) — à l'époque sans diagnostic. Voir candidat_defaut_non_arbitre : la cause (refus de permission serveur silencieux pour le rôle Teamleiter) a été confirmée ensuite sur un AUTRE sujet (Cem) avec capture console ; non re-confirmée nommément pour Alice, mais la même cause générale (rôle, pas sujet) s'applique vraisemblablement.",
+      "preuve": "evidence/chap9-journal/S042-S043-S044-2026-10-25T08-35-47-147Z.json"
+    },
+    { "id": "S044-M02", "statut": "NOT_RUN", "note": "Aucun cas préparé pour ce sujet dans cette passe.", "preuve": null },
+    {
+      "id": "S044-M03",
+      "statut": "NOT_RUN",
+      "note": "Cem Muster — tentative Teamleiter/Krankmeldung, contre-épreuve avec capture console : échec confirmé, cause identifiée (voir candidat_defaut_non_arbitre). Aucune des assertions S044 n'est donc prouvée pour ce sujet via ce chemin ; P01 (Krankmeldung décision immédiate) reste à démontrer pour Cem par un AUTRE décideur habilité si besoin.",
+      "preuve": "evidence/chap9-journal/teamleiter-diag2-2026-10-25T08-42-12-153Z.json"
+    },
+    {
+      "id": "S044-M04",
+      "statut": "PASS_PARTIEL",
+      "note": "Daria Muster. P01 confirmé : Krankmeldung saisie par Einsatzleitung (2026-12-08) → GENEHMIGT IMMÉDIATEMENT, toast « Erfasst — gilt sofort und fließt in die Planung ein », sans aucun clic de décision séparé. P03 confirmé côté Geschäftsführung : Krankmeldung ET Urlaub saisis par chefin (2026-12-14/15) → GENEHMIGT immédiatement pour les deux types, même toast. P03 NON confirmé côté Teamleiter pour ce sujet (non tenté sur Daria). P02 (Urlaub par Einsatzleitung reste en attente) non rejoué pour ce sujet — confirmé séparément sur Elena (M05). P04/N01/N02 non vérifiés par un geste direct distinct au-delà des toasts/statuts déjà lus.",
+      "preuve": "evidence/chap9-journal/S042-S043-S044-2026-10-25T08-35-47-147Z.json, evidence/chap9-journal/complement-2026-10-25T08-40-43-788Z.json",
+      "assertions": {
+        "S044.P01": { "actual": true },
+        "S044.P02": { "actual": null, "raison": "non rejoué pour ce sujet, confirmé sur Elena (M05)" },
+        "S044.P03": { "actual": true, "note": "confirmé côté Geschäftsführung (chefin), les deux types ; Teamleiter non tenté sur ce sujet (voir S044-M03/M01 pour le volet Teamleiter)" },
+        "S044.P04": { "actual": true, "note": "le toast reçu par l'opérateur reflète correctement « sofort » — le message PROPRE au salarié (Chat) n'a pas été relu séparément" },
+        "S044.N01": { "actual": true, "note": "confirmé en creux : le même geste (telefonisch) donne un statut différent selon le profil et le type — jamais présumé genehmigt par la seule étiquette" },
+        "S044.N02": { "actual": true, "note": "confirmé : le statut sofort de Daria/Einsatzleitung n'a pas été généralisé — Elena/Einsatzleitung-urlaub reste distinctement en attente" }
+      }
+    },
+    {
+      "id": "S044-M05",
+      "statut": "PASS_PARTIEL",
+      "note": "Elena Beispiel. P02 confirmé : Urlaub saisi par Einsatzleitung (2026-12-09) reste « ⏳ Entscheidung: Geschäftsführung / Teamleiter », PAS sofort — contre-épreuve propre de la distinction par type pour ce rôle (krank=sofort chez Daria/M04, urlaub=en attente ici, même rôle). N01 confirmé (telefonisch ≠ genehmigt pour ce cas précis). P01/P03/P04/N02 non rejoués pour ce sujet.",
+      "preuve": "evidence/chap9-journal/S042-S043-S044-2026-10-25T08-35-47-147Z.json",
+      "assertions": {
+        "S044.P01": { "actual": null, "raison": "non rejoué pour ce sujet (Urlaub testé, pas Krankmeldung)" },
+        "S044.P02": { "actual": true },
+        "S044.P03": { "actual": null, "raison": "non rejoué pour ce sujet" },
+        "S044.P04": { "actual": null, "raison": "non rejoué pour ce sujet" },
+        "S044.N01": { "actual": true },
+        "S044.N02": { "actual": null, "raison": "non rejoué pour ce sujet" }
+      }
+    }
+  ],
+  "a_refaire": "S042.P02/P04 sur M03-M05 (répéter le round-trip AU+décision par sujet, pas seulement Alice) ; S043 sur M01/M04/M05 ; S044 sur M02, et re-confirmer M01/M03 une fois le candidat de défaut Teamleiter arbitré (avec un AUTRE décideur habilité en attendant, pour ne pas laisser ces sujets sans aucune preuve de décision immédiate) ; chapitre 9 : S045 (AU nachreichen), S046 (disponibilité + chevauchement) et S047 (chaîne de remplacement) restent NOT_RUN, pas encore abordés dans cette passe."
+}

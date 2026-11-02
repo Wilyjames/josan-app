@@ -1,0 +1,14 @@
+{
+  "am": "2026-09-03T23:18:56.195Z",
+  "cible": "http://localhost:4192/",
+  "role": "verwaltung",
+  "connexion_ok": true,
+  "stammdaten_clic_ok": true,
+  "nom_seed": "P-K1541-VERW-1788477612261",
+  "lignes_avant": 155,
+  "add_clic_ok": true,
+  "present_avant_reload": false,
+  "reload_menu_ok": true,
+  "present_apres_reload": false,
+  "idx_trouve": -1
+}

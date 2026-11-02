@@ -1,0 +1,71 @@
+{
+  "nr": "S21",
+  "rolle": "correcteur (Opus) — remesure S21 du 05.09.2026",
+  "repariert": [
+    {
+      "was": "L'Unterlagenkasten de « Dokumente & Scheine » ouvrait TOUT SEUL le dossier d'un salarie reel (le premier de la liste) — c'est la porte par laquelle les deux documents de l'incident sont entres sur la Personalakte d'Alain Pierre Nguemnang. Le tiroir demarre desormais sur PERSONNE ; le choix est un clic (selecteur « — Mitarbeiter wählen — » ou ligne de l'Uebersicht), et le formulaire de depot ne se monte pas tant que personne n'est designe.",
+      "wo": "src/modules/verwaltung/components/VerwaltungBereich.jsx — DokumenteTab, `const [maId, setMaId] = useState(\"\")` (etait `useState((mitarbeiter[0] && mitarbeiter[0].id) || \"\")`) + option vide et hint `Erst einen Mitarbeiter wählen.`",
+      "beweis": "banc agenten-szenario-s21-der-neue-mann-tuer-und-sprache.test.js ①② — VERT ; 53 fichiers / 596 verts sur src/modules/verwaltung + agenten-responsive-legacy-dispo"
+    },
+    {
+      "was": "Le TYPE du document venait de l'ordre du catalogue : « ＋ Dokument hinzufügen » ouvrait un formulaire deja regle sur `dokumentTypen[0]` — « Bahnarzt-Untersuchung », exactement le type sous lequel les deux pieces de l'incident ont ete enregistrees alors que la sonde visait T1/T3. Le formulaire s'ouvre vide, porte une option « — wählen — », et `speichernDok` refuse AVANT d'ecrire en nommant le champ manquant.",
+      "wo": "src/modules/verwaltung/components/VerwaltungBereich.jsx — MaDokumente, `setForm({ typId: \"\", … })`, `<option value=\"\">— wählen —</option>`, garde `if (!form || !form.typId)` en tete de `speichernDok`",
+      "beweis": "banc ③ — VERT. L'attribut `disabled={dokBusy}` du bouton est laisse MOT POUR MOT : le banc voisin n415-n419-n401-n402-die-stumme-verwaltung le garde (double-clic, n°401/n°420) et n'est pas desarme — le refus vit dans la fonction."
+    },
+    {
+      "was": "Meme defaut, plus grave, sur les UNTERLAGEN MEDICALES (Art. 9 DSGVO) : le formulaire d'upload s'ouvrait pre-adresse a `mitarbeiter[0]` avec `medTypen[0]` et « Speichern » etait actif d'emblee — on pouvait enregistrer une piece medicale sur un dossier que personne n'avait designe. Les deux selecteurs demarrent vides, le bouton est ferme tant que les deux manquent, et la fonction refuse en plus avant d'appeler le magasin.",
+      "wo": "src/modules/verwaltung/components/VerwaltungBereich.jsx — MedizinischTab, `setForm({ mitarbeiterId: \"\", typId: \"\", … })`, deux options vides, garde `if (!form || !form.mitarbeiterId || !form.typId)`, `disabled={busy || !form.mitarbeiterId || !form.typId}`",
+      "beweis": "banc ④⑤ — VERT"
+    },
+    {
+      "was": "ECRAN MANQUANT construit — la langue d'un homme n'avait aucune porte du cote de la maison. `m.sprache` decide de la langue de SES ecrans et de SES cloches, et le seul endroit ou elle se reglait etait le selecteur en tete de l'app du Mitarbeiter LUI-MEME ; l'« Ansicht als Mitarbeiter » de l'Administrator est LECTURE SEULE par doctrine (n°303). Le nouvel embauche recevait donc sa premiere Schicht, sa premiere cloche et son ecran de Bestaetigung en allemand — ce que S21 (Elena en `ro`), S22 (cloche en `tr`) et S23 (cinq cloches tr/pl/ro/de/tr) exigent explicitement. Une colonne « Sprache / Language » entre dans la table MITARBEITER des Stammdaten, la ou l'homme est cree.",
+      "wo": "src/legacy/App.jsx — composant Stammdaten, table MITARBEITER : `<th>{tt(\"Sprache / Language\")}</th>` et `<td data-lbl={tt(\"Sprache / Language\")}><select …value={m.sprache||\"de\"} onChange={e=>upd(i,\"sprache\",e.target.value)}>{LANGS.map(…)}</select></td>`",
+      "beweis": "banc ⑥⑦⑧ — VERT. Elle ecrit par `upd`, donc au Verlauf (`mitarbeiter_geaendert`, n°158), sans seconde ecriture de journal ; la liste vient de LANGS (i18n.js), pas d'une liste ecrite a la main ; la colonne porte son `data-lbl` et garde la forme carte sous 620 px (agenten-responsive-legacy-dispo VERT)."
+    },
+    {
+      "was": "FAUX ROUGE corrige DANS L'INSTRUMENT (pas dans l'app) : « aucun bouton de creation d'un Mitarbeiter ». Le bouton `+ Mitarbeiter` existe (App.jsx, `<button className=\"btn-addp\" … onClick={add}>`) et ne porte AUCUNE garde de role. La sonde lisait `[...document.querySelectorAll(\"button\")].slice(0, 100)` : la table porte deux boutons par ligne (Konto + ×) et la maison compte 66 hommes — plus de 130 boutons AVANT celui-la. La coupe passe a 600.",
+      "wo": "scripts/v10/schirm/proben/s21-hommes-lot-voie5.schirm.mjs — `boutonsLire`",
+      "beweis": "banc ⑨⑩ fixe le bouton et sa trace `mitarbeiter_angelegt` pour que personne ne le « repare » a l'aveugle — VERT"
+    },
+    {
+      "was": "CAUSE RACINE DE L'INCIDENT, cotee instrument : la sonde deposait meme quand `klickText(\"Elena Popa\")` avait rendu `false`. Trois gardes posees — (1) elle relit le porteur reellement ouvert dans le selecteur du Kasten et n'ecrit que si c'est Elena ; (2) elle n'enregistre pas un formulaire dont le TYPE n'a pas ete pose (`remplirParLibelle` rend `ok:false` et laisse le defaut en place — c'est ce qui a produit les « Bahnarzt-Untersuchung ») ; (3) le geste de creation est reecrit a la forme REELLE de l'ecran : « + Mitarbeiter » ajoute une LIGNE nommee « Neuer Mitarbeiter » qui s'enregistre a la frappe — il n'y a ni modal ni Speichern, et la sonde en cherchait un.",
+      "wo": "scripts/v10/schirm/proben/s21-hommes-lot-voie5.schirm.mjs — bloc (2) creation, bloc (4) depot",
+      "beweis": "node --check VERT, npx eslint VERT. Sonde non rejouee par le correcteur (le correcteur n'ecrit pas dans la base d'exploitation) : elle est rendue au prochain mesureur."
+    }
+  ],
+  "offen": [
+    {
+      "quoi": "INCIDENT NON RESOLU — deux documents fictifs restent sur le dossier d'un salarie REEL",
+      "detail": "Deux « Bahnarzt-Untersuchung » (categorie MEDIZINISCH, Art. 9 DSGVO), statut NOCH NICHT KONTROLLIERT, dates factices, avec un fichier temoin, ont ete enregistrees le 05.09 sur la Personalakte d'Alain Pierre Nguemnang par la sonde S21. Le correcteur n'ecrit pas dans la base d'exploitation : le retrait appartient a Wilfrid.",
+      "chemin_de_retrait": "VERWALTUNG > Dokumente & Scheine > UNTERLAGENKASTEN — JE MITARBEITER > choisir « Alain Pierre Nguemnang » > sur chaque piece « Bahnarzt-Untersuchung » du 05.09 : bouton 🗑 (question « Dokument wirklich entfernen? » qui nomme type · porteur · echeance). Si elles apparaissent aussi sous VERWALTUNG > Medizin. Unterlagen : bouton 🗑 « Dokument löschen » avec le mot LÖSCHEN a taper. Le retrait pose un `deletedAt` et reste lisible au Verlauf — rien n'est efface en silence.",
+      "verification": "PROTOKOLL > Verlauf, 05.09, `dokument_hinzugefuegt` sur ref Alain Pierre Nguemnang — deux lignes ; apres retrait, deux `dokument_geloescht` en regard."
+    },
+    {
+      "quoi": "ROUGE ETRANGER — i18n.coverage rouge par un autre chantier de la nuit",
+      "detail": "src/__tests__/i18n.coverage.test.js est ROUGE sur la cle « Bitte Ziel-Baustelle wählen », introduite par src/modules/dateien/components/BaustellenPostfach.jsx (fichier non commite, +79 lignes, chantier d'un autre correcteur). Elle n'existe dans aucune des cinq langues. Ce n'est PAS mon fait : verifie, aucune des cles tt() de mes deux fichiers ne manque a une seule des cinq langues (controle exhaustif, 0 manquante). A rendre a la voie qui a ecrit BaustellenPostfach.jsx."
+    },
+    {
+      "quoi": "SOL — la troupe P-A2 n'existe pas dans la base d'exploitation",
+      "detail": "Aucun des hommes P-A2-MA1..MA6 ni des chantiers B-A2-01..04 n'est seme. La 1re remesure a declare ROUGE l'absence de B-A2-01 au Wochenplan : ce n'est pas un defaut de l'app, c'est un sol manquant, et la doctrine de la vague charge le MESUREUR de le semer. Rien a corriger cote code ; le prochain mesureur seme avant de jouer."
+    },
+    {
+      "quoi": "CELLULES DU TABLEAU D'IMPACT ENCORE NON LUES (pour le prochain mesureur, pas pour le correcteur)",
+      "detail": "Sept des dix lignes du tableau S21 n'ont jamais ete lues a l'ecran, faute d'Elena : Wochenplan (le refus doit nommer « T1 fehlt · T3 fehlt », pas « nicht möglich »), Verwaltung/Prüfung (T1+T3 `geprueft`), Verwaltung/planbar (1 → 0), Bestaetigung (bestätigt 05:07, ecran `ro`), Notifications (1 cloche MA6, 0 pour MA1..MA5), Unterkunft (INCHANGE : 4 lits, Elena absente), Nachweis/LN (Popa 8,00 h). Aucun defaut ne peut leur etre impute tant qu'elles n'ont pas ete jouees — je n'ai rien touche a ces chemins."
+    },
+    {
+      "quoi": "QUESTION DE FOND pour Wilfrid — l'embauche est eclatee sur deux ecrans",
+      "detail": "S21 decrit UNE creation qui porte Funktion, Vertragsart, Steuerklasse, langue et Grundlohn. L'app les repartit : nom / Startpunkt / telephone / Geburtstag / e-mail / langue (posee ce jour) / Urlaub dans VERWALTUNG > Stammdaten ; Vertragsart, Steuerklasse et Grundlohn dans VERWALTUNG > Stundenlöhne (`LohnSaetze`) ; les Funktionen dans la Personalakte. Ce n'est pas un defaut — c'est un choix de la maison — mais le scenario suppose un formulaire unique. Je ne tranche pas : soit S21 se reecrit en deux ecrans, soit la maison veut un vrai formulaire d'embauche. Chiffre : trois ecrans, six champs obligatoires pour rendre un homme planifiable et payable."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/__tests__/agenten-szenario-s21-der-neue-mann-tuer-und-sprache.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s21-hommes-lot-voie5.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "tests_detail": "npx vitest run src/modules/verwaltung src/__tests__/agenten-responsive-legacy-dispo.test.jsx --no-file-parallelism → 53 fichiers, 596 tests, 0 rouge. npx eslint sur les quatre fichiers → 0 probleme. node --check sur la sonde → VERT. i18n : controle exhaustif des cles tt() de mes fichiers contre les cinq langues → 0 manquante.",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "AUCUNE phrase allemande neuve n'est entree dans l'app : toutes les cles que je pose (« — Mitarbeiter wählen — », « — wählen — », « Erst einen Mitarbeiter wählen. », « Bitte das Pflichtfeld ausfüllen », « Mitarbeiter », « Dokumenttyp », « Sprache / Language », « Sprache der App (Mitarbeiter-Ansicht) ») existent deja dans les cinq langues de src/i18n.auto.js — je n'ai donc pas eu a rendre d'i18n_manquant, et i18n.coverage ne rougit pas de mon fait. Aucune classe CSS neuve : `.hint`, `.inp cell w-menge`, `.sec-act kf-lt-akt` sont des formes de la maison. LECON DE L'INCIDENT : la sonde a fait une faute de sequencement, mais l'app la lui a rendue POSSIBLE — trois selecteurs (le porteur du Kasten, le type du document, le porteur et le type du document medical) se pre-remplissaient par ordre de liste, et le geste le plus protege de la maison, Art. 9 DSGVO, etait le seul ou l'on pouvait tout enregistrer sans rien avoir designe. Les trois sont fermes. Un formulaire qui devine son sujet n'est pas un formulaire commode : c'est une ecriture qui attend un accident."
+}

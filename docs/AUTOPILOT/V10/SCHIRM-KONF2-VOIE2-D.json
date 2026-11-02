@@ -1,0 +1,122 @@
+{
+  "joue_le": "2026-09-05T19:39:19.969Z",
+  "rapport": "SCHIRM-KONF2-VOIE2-D.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2 --filtre s35-s36-s37-konf2-voie2d",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s35-s36-s37-konf2-voie2d",
+      "origine": "KONF2 voie2 — PASSAGE D, cible unique : S35#L7 (clic par LABEL, pas par id vide)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "role Verwaltung actif"
+        },
+        {
+          "ok": true,
+          "phrase": "Stammdaten atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S35#L7 — la bascule du regime documentaire ouvre une DECISION (frage()) AVANT l'acte : titre=\"Sperrregel für die Planung ändern?\" texte=\"Nur abgelaufene Nachweise sperren\" okLabel=\"Regel ändern\" gefahr=false"
+        },
+        {
+          "ok": true,
+          "phrase": "S35 (securite) — apres Abbrechen, le regime documentaire n'a PAS change : avant=[false,true] apres=[false,true]"
+        }
+      ],
+      "mesures": {
+        "s35d_avant": [
+          false,
+          true
+        ],
+        "s35d_clic_label": {
+          "ok": true,
+          "texte": "NUR ABGELAUFENE NACHWEISE SPERREN\nSTANDARD: EINE UNVOLLSTÄNDIGE AKTE HÄLT DEN BE"
+        },
+        "s35d_frage_lue": {
+          "present": true,
+          "titre": "Sperrregel für die Planung ändern?",
+          "texte": "Nur abgelaufene Nachweise sperren",
+          "okLabel": "Regel ändern",
+          "okDisabled": false,
+          "gefahr": false
+        },
+        "s35d_annule": true,
+        "s35d_apres_annulation": [
+          false,
+          true
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.6,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T20:18:33.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T19:08:01.317Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

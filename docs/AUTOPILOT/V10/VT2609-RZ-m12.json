@@ -1,0 +1,163 @@
+{
+  "joue_le": "2026-09-11T09:01:17.574Z",
+  "rapport": "VT2609-RZ-m12.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12 --filtre rz-ma-fahrgemeinschaft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-fahrgemeinschaft",
+      "origine": "VT2609 · famille fg-team, pas du Mitarbeiter (App.jsx MaFahrgemeinschaftPanel)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|fahrgemeinschaft|3 · Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 26 : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-24|fahrgemeinschaft|3": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B04 Saarbrücken · 2026-09-24",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "MERGI CU ALȚII"
+              },
+              "fakten": [
+                "🕓 Plecare: 05:43",
+                "📍 Punct de întâlnire: Sammelplatz VT2609 Saarbrücken",
+                "🚙 SB-VT 2604",
+                "👤 Șofer: M13 Piotr Zieliński"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "✓",
+                  "text": "✓ Vin",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Raportează o problemă",
+                  "aus": false
+                },
+                {
+                  "picto": "✗",
+                  "text": "✗ Nu pot merge",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B04 Saarbrücken · 2026-09-24 MERGI CU ALȚII 🕓 Plecare: 05:43 📍 Punct de întâlnire: Sammelplatz VT2609 Saarbrücken 🚙 SB-VT 2604 👤 Șofer: M13 Piotr Zieliński ✓ Vin ⚠ Raportează o problemă ✗ Nu pot merge"
+            },
+            "treffpunkt_gelesen": true,
+            "clic": {
+              "ok": true
+            },
+            "apres": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B04 Saarbrücken · 2026-09-24",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "MERGI CU ALȚII"
+              },
+              "fakten": [
+                "🕓 Plecare: 05:43",
+                "📍 Punct de întâlnire: Sammelplatz VT2609 Saarbrücken",
+                "🚙 SB-VT 2604",
+                "👤 Șofer: M13 Piotr Zieliński"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "↩",
+                  "text": "↩ Totuși nu vin",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Raportează o problemă",
+                  "aus": false
+                },
+                {
+                  "picto": "✗",
+                  "text": "✗ Nu pot merge",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B04 Saarbrücken · 2026-09-24 MERGI CU ALȚII 🕓 Plecare: 05:43 📍 Punct de întâlnire: Sammelplatz VT2609 Saarbrücken 🚙 SB-VT 2604 👤 Șofer: M13 Piotr Zieliński ↩ Totuși nu vin ⚠ Raportează o problemă ✗ Nu pot merge"
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Bună dimineața, M12 👋 · M12 Ioana Dumitru"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T10:01:19.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

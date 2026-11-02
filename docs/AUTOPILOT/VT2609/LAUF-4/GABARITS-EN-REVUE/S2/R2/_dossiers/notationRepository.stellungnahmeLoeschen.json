@@ -1,0 +1,116 @@
+{
+ "tor": "notationRepository.stellungnahmeLoeschen",
+ "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1021)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "grund": 6,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: notation",
+  "gf: notation",
+  "gf: verlauf",
+  "gf: glocke",
+  "statistiker: notation",
+  "teamleiter: notation"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|gf|passage|notationRepository.stellungnahmeLoeschen#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "id": "st-vt2609-b05-2026-11-28",
+   "grund": "Affäre doppelt erfasst, irrtümlich angelegt",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:notation"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : la Stellungnahme supprimée avec les malus qu'elle avait posés et les cloches qu'elle avait envoyées (notationRepository.stellungnahmeLoeschen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.stellungnahmeLoeschen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|ohne-grund|notationRepository.stellungnahmeLoeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|passage|notationRepository.stellungnahmeLoeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.stellungnahmeLoeschen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|teamleiter|veraltet|notationRepository.stellungnahmeLoeschen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|ohne-m2|notationRepository.stellungnahmeLoeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

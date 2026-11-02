@@ -1,0 +1,229 @@
+#!/bin/sh
+# ============================================================
+#  DEFAUT n298 — LE DECLENCHEUR MANQUANT DU REGISTRE DU WORTLAUT
+#  DEFAUT n340 — LE MEME MANQUE, SUR LE REGISTRE DES QUESTIONS
+#
+#  La regle d'unicite des numeros `[-> (n)` existait et etait juste ;
+#  elle n'etait appelee qu'au bout de la suite complete, donc des HEURES
+#  apres l'ecriture, et elle bloquait alors tous les deploiements.
+#  Ce crochet l'appelle a l'instant ou le fait devient durable : le commit.
+#
+#  n340 (26.08) : la meme regle n'avait JAMAIS ete appelee sur
+#  `docs/TEST-ULTIME/FRAGEN-WILFRID.md`, qui numerote pourtant lui aussi —
+#  et dont les numeros sont ce que Wilfrid CITE quand il tranche. Deux
+#  `Q10` et deux `Q12` s'y sont installes. Meme famille (iii) : la regle
+#  est ecrite, elle est correcte, rien ne l'appelle quand le fait arrive.
+#  Un garde arme sur UN registre n'est pas arme sur LES registres.
+#
+#  POURQUOI ICI ET PAS AILLEURS (decision tracee, cf. SZENARIEN n298) :
+#   - `.git/hooks` n'est pas versionne  -> ce dossier l'est, et
+#     `core.hooksPath` le designe. ARME PAR `npm install` (defaut n486,
+#     12.10.2026) : le script `prepare` du package appelle
+#     scripts/githooks-arm.mjs, donc quiconque prepare ce depot arme le
+#     garde. Cette ligne annoncait « arme par run-marathon.ps1 a chaque
+#     tick » : ce script n'existe plus, et le seul armage qui restait dans
+#     tout le depot etait scripts/reprise/deploy-chain.sh, c'est-a-dire AU
+#     DEPLOIEMENT — l'endroit meme que la ligne d'en dessous refuse. Tout
+#     clone frais commettait donc avec ce garde INERTE ;
+#   - un crochet d'outil d'agent ne verrait que les ecritures d'agent ;
+#     git voit TOUS les auteurs, y compris un editeur de texte ;
+#   - la porte du deploiement est trop tard : c'est elle que le doublon bloque.
+#
+#  IL NE PEUT PAS ARRETER LE MARATHON : chaque garde ne s'execute que si SON
+#  fichier est INDEXE, et il sort 0 des que quelque chose d'autre qu'un
+#  doublon cloche. Un garde qui bloque pour une raison d'outillage apprend a
+#  etre contourne.
+# ============================================================
+
+# Un registre = un fichier, son verificateur, et le mot qui le nomme.
+#   $1 chemin du registre (relatif a la racine)
+#   $2 nom du script verificateur dans scripts/
+#   $3 libelle affiche a l'humain
+#   $4 la phrase qui dit A QUI appartient la numerotation de ce registre
+# Sort 1 SEULEMENT sur un doublon avere. Tout le reste : 0.
+pruefe_registre() {
+  REG="$1"
+  SKRIPT="$2"
+  NAME="$3"
+  EIGNER="$4"
+
+  # 1. Rien a faire si ce registre n'est pas dans ce commit.
+  if ! git diff --cached --name-only --diff-filter=ACMR -- "$REG" | grep -q .; then
+    return 0
+  fi
+
+  TOP=$(git rev-parse --show-toplevel 2>/dev/null) || return 0
+  PRUEFER="$TOP/scripts/$SKRIPT"
+
+  # 2. Portes ouvertes : outillage absent = avertissement VISIBLE, jamais un blocage.
+  if [ ! -f "$PRUEFER" ]; then
+    echo "${SKRIPT%.mjs} : $PRUEFER introuvable — garde INACTIF sur ce commit." >&2
+    return 0
+  fi
+  if ! command -v node >/dev/null 2>&1; then
+    echo "${SKRIPT%.mjs} : node absent du PATH — garde INACTIF sur ce commit." >&2
+    return 0
+  fi
+
+  # 3. On juge la version INDEXEE, pas celle de l'arbre de travail : c'est
+  #    elle qui va entrer dans l'histoire.
+  git show ":$REG" | node "$PRUEFER" - >/dev/null
+  CODE=$?
+
+  if [ "$CODE" -ne 1 ]; then
+    return 0
+  fi
+
+  echo "" >&2
+  echo "------------------------------------------------------------" >&2
+  echo " COMMIT REFUSE — $NAME porte un doublon" >&2
+  echo "------------------------------------------------------------" >&2
+  echo " Le detail est au-dessus : le numero, et les lignes ou il apparait." >&2
+  echo " Ce garde ne propose aucun numero de remplacement : $EIGNER" >&2
+  echo " La meme regle est appliquee par la suite de tests (recette 28)," >&2
+  echo " donc passer outre (git commit --no-verify) ne supprime pas le" >&2
+  echo " probleme : il ressort au prochain deploiement." >&2
+  echo "------------------------------------------------------------" >&2
+  return 1
+}
+
+# --- Registre du Wortlaut (n298) — le document de Wilfrid, lui seul le numerote.
+pruefe_registre "docs/ANFORDERUNGEN-WORTLAUT.md" "wortlaut-registre.mjs" \
+  "le registre du Wortlaut" \
+  "le Wortlaut est le document de Wilfrid, lui seul le numerote." || exit 1
+
+# --- Registre des questions (n340) — les numeros que Wilfrid cite pour trancher.
+pruefe_registre "docs/TEST-ULTIME/FRAGEN-WILFRID.md" "fragen-register.mjs" \
+  "le registre des questions" \
+  "la plus RECENTE bouge, jamais la plus ancienne, et ses citations la suivent." || exit 1
+
+# ============================================================
+#  H8 (08.10.2026) — LE DOCUMENT CALCULE SUIT SON REGISTRE, PAR CONSTRUCTION.
+#
+#  CE QUI A ETE MESURE, ET CE QUI NE L'A PAS ETE. J'ai d'abord CRU mesurer une
+#  derive (registre a 507, document a 506) ; c'etait faux, je lisais ma propre
+#  regeneration d'avant la fusion. Verifie ensuite : le document committe dit
+#  507 comme sa source, la chaine 18 l'avait regenere, et le seul ecart etait
+#  la ligne d'horodatage. AUCUNE derive n'a eu lieu.
+#
+#  CE QUI EST VRAI QUAND MEME, et c'est le motif de ce crochet : RIEN
+#  n'oblige a regenerer apres avoir inscrit une clause. Ce soir une fenetre
+#  l'a fait a la main ; une inscription arrive toutes les vingt minutes la
+#  nuit, et un document qui dit de lui-meme « ne pas editer a la main : ce
+#  fichier est un CALCUL » ne doit pas dependre d'une main qui se souvient.
+#
+#  ON SUPPRIME LA CAUSE ICI, ET ON GARDE LE CONSTAT AILLEURS. Le banc
+#  v10.loi ③c refuse un document qui a derive, mais un banc qui rougit toutes
+#  les vingt minutes apprend a etre contourne : le crochet fait que la derive
+#  N'ARRIVE PLUS, et le banc reste la garde pour les arbres ou ce crochet
+#  n'est pas arme (un worktree d'agent qui a reecrit core.hooksPath). Deux
+#  gardes, jamais une.
+#
+#  IL NE PEUT PAS ARRETER UN COMMIT, meme discipline que les gardes
+#  ci-dessus : outillage absent ou compilateur en echec = avertissement
+#  VISIBLE et sortie 0. Le banc le dira de toute facon.
+#
+#  CE QU'IL NE PRETEND PAS. Le compilateur lit l'ARBRE DE TRAVAIL (il balaye
+#  src par `git grep`), pas l'index. Sur un commit partiel, le document posé
+#  decrit donc l'arbre et non exactement le commit. C'est assume : sur un
+#  commit partiel aucun instantane coherent n'existe, et le banc ne juge que
+#  sur un arbre propre, pour ne jamais accuser a tort.
+# ============================================================
+regeneriere_abdeckung() {
+  DOK="docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md"
+
+  # 1. Rien a faire si le registre n'est pas dans ce commit.
+  if ! git diff --cached --name-only --diff-filter=ACMR -- "docs/ANFORDERUNGEN-WORTLAUT.md" | grep -q .; then
+    return 0
+  fi
+
+  TOP=$(git rev-parse --show-toplevel 2>/dev/null) || return 0
+  KOMP="$TOP/scripts/v10/loi/wortlaut-abdeckung.mjs"
+
+  # 2. Portes ouvertes : outillage absent = avertissement VISIBLE, jamais un blocage.
+  if [ ! -f "$KOMP" ]; then
+    echo "abdeckung : $KOMP introuvable — document NON regenere sur ce commit." >&2
+    return 0
+  fi
+  if ! command -v node >/dev/null 2>&1; then
+    echo "abdeckung : node absent du PATH — document NON regenere sur ce commit." >&2
+    return 0
+  fi
+  if ! node "$KOMP" >/dev/null 2>&1; then
+    echo "abdeckung : le compilateur a echoue — document NON regenere, le banc le dira." >&2
+    return 0
+  fi
+
+  # 3. L'HORODATAGE NE SALIT PAS L'HISTOIRE. Le document porte sa date de
+  #    compilation, donc toute regeneration produit un diff MEME quand rien
+  #    n'a change de fond. Si le seul ecart avec la version committee est
+  #    cette ligne, on remet la version committee : un commit par vingt
+  #    minutes avec pour seul contenu une heure apprendrait a etre ignore.
+  ECART=$(git -C "$TOP" diff -U0 HEAD -- "$DOK" 2>/dev/null \
+    | grep -E '^[+-][^+-]' | grep -v '^[+-]Compile le ')
+  if [ -z "$ECART" ]; then
+    git -C "$TOP" checkout HEAD -- "$DOK" 2>/dev/null || true
+    return 0
+  fi
+
+  # 4. Il entre dans CE commit, sinon il derive d'un cran des la prochaine lecture.
+  git -C "$TOP" add -- "$DOK" 2>/dev/null \
+    && echo "abdeckung : $DOK regenere (le fond a change) et ajoute au commit." >&2
+  return 0
+}
+regeneriere_abdeckung
+
+
+# ============================================================
+#  LES FICHIERS DE WILFRID (29.08) — LA REGLE EXISTAIT, RIEN NE L'APPLIQUAIT.
+#
+#  L'interdit est ecrit depuis le premier jour au contrat des workers
+#  (PROMPT-MOTEUR.md, chapitre « LES INTERDITS »). Mesure du 29.08 :
+#  c'etait sa SEULE existence. Une phrase dans un texte lu par un modele
+#  n'est pas un garde, c'est un souhait. Or Wilfrid travaille dans le MEME
+#  arbre que le moteur et ces cinq fichiers y sont modifies en permanence :
+#  un worker qui en indexe un enverrait son travail en cours vers la
+#  PRODUCTION, par la porte de deploiement, sans que personne l'ait voulu.
+#
+#  QUI EST BLOQUE, ET QUI NE L'EST PAS : la serie marque ses workers d'un
+#  JOSAN_V10_TICK que ni Wilfrid ni un humain a son terminal ne portent. Le
+#  worker est arrete net ; l'humain est seulement AVERTI, et il passe. C'est
+#  la doctrine deja ecrite plus haut : un garde qui bloque celui qui a le
+#  droit d'agir apprend a se faire contourner.
+# ============================================================
+SEINE=$(git diff --cached --name-only --diff-filter=ACMR \
+  | grep -E '^(\.claude/launch\.json|package\.json|package-lock\.json|capacitor\.config\.json|Stellungnahme.*)$')
+
+if [ -n "$SEINE" ]; then
+  if [ -n "$JOSAN_V10_TICK" ]; then
+    echo "------------------------------------------------------------" >&2
+    echo " COMMIT REFUSE : un worker du moteur touche aux fichiers de Wilfrid." >&2
+    echo "$SEINE" | sed 's/^/   /' >&2
+    echo " Ces fichiers sont a lui. Il travaille dans le meme arbre que toi," >&2
+    echo " et son travail en cours partirait en production par la porte." >&2
+    echo " Desindexe-les puis refais ton commit avec les SEULS fichiers que" >&2
+    echo " ta mesure a changes :  git restore --staged <fichier>" >&2
+    echo "------------------------------------------------------------" >&2
+    exit 1
+  fi
+  echo "note : ce commit contient des fichiers de Wilfrid. Un worker en serait" >&2
+  echo "       empeche, toi non. Les voici :" >&2
+  echo "$SEINE" | sed 's/^/         /' >&2
+fi
+
+# ============================================================
+#  30.10.2026 · Audit 19-H1 (W1-a Datenschutz) — KEINE PROD-SICHERUNG INS REPO.
+#  `.gitignore` hält neue Sicherungen draußen ; diese Wache fängt das
+#  `git add -f` und Sicherungen unter fremdem Namen (Inhalt welt=prod).
+#  Sie blockiert NUR bei einem echten Fund ; fehlt node, warnt sie.
+# ============================================================
+if command -v node >/dev/null 2>&1; then
+  TOP=$(git rev-parse --show-toplevel 2>/dev/null)
+  if [ -n "$TOP" ] && [ -f "$TOP/scripts/datenschutz/prod-sicherungen.mjs" ]; then
+    (cd "$TOP" && node scripts/datenschutz/prod-sicherungen.mjs --index) || exit 1
+  fi
+else
+  echo "prod-sicherungen : node absent du PATH — garde INACTIF sur ce commit." >&2
+fi
+
+exit 0

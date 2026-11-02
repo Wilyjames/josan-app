@@ -1,0 +1,13 @@
+net HORLOGE (avant) : 450 | net ECOULE (apres) : 495
+
+AVANT (450) · zuschlaegeFuer, taux 20 EUR :
+    Nachtzuschlag · 7.500 h · 37.50 EUR
+    Sonntagszuschlag · 5.625 h · 56.25 EUR
+    somme : 93.75 EUR
+
+APRES (495) · zuschlaegeFuer, taux 20 EUR :
+    Nachtzuschlag · 8.000 h · 40.00 EUR
+    Sonntagszuschlag · 6.000 h · 60.00 EUR
+    somme : 100.00 EUR
+
+Presence reelle cette nuit-la : 540 min brutes, 495 nettes (9 h / 8:15 h).

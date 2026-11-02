@@ -1,0 +1,138 @@
+// ============================================================
+//  TUTORIAL · L'HÔTE. (Wortlaut 346 et 347 ; concept, sections 2 et 4.)
+//
+//  Il tient ensemble la page d'accueil, le monde d'exercice et le lecteur :
+//   · ouvrir l'onglet « Tutorial » montre la page d'accueil, dans le monde où
+//     l'on se trouve (c'est une liste, elle ne joue rien) ;
+//   · choisir un chapitre pose l'ordre de mission et RECHARGE : l'app revient
+//     dans le mode de démonstration, donc dans la mémoire de l'appareil ;
+//   · après le rechargement, l'hôte prend le rôle d'exercice, ouvre la vue du
+//     chapitre comme une personne l'ouvre (l'entrée du menu, l'onglet), et
+//     lance le lecteur ;
+//   · quitter retire l'ordre et recharge : l'app revient comme elle était.
+//
+//  L'hôte ne donne aucun droit : le rôle d'exercice est celui du profil, et
+//  le monde d'exercice n'écrit rien vers le serveur.
+// ============================================================
+import { useEffect, useMemo, useRef, useState } from "react";
+import { tt } from "../../i18n.js";
+import TutorialStart from "./TutorialStart.jsx";
+import TutorialSpieler from "./TutorialSpieler.jsx";
+import { kapitelFuer, kapitelNach, PROFIL_TEXT, PROFILE } from "../../lib/tutorial/kapitel/index.js";
+import { fortschrittLesen, fortschrittMerken } from "../../lib/tutorial/lauf.js";
+import { auftragSetzen, profilVon, sichtAnker, schonAngeboten, angebotenMerken } from "../../lib/tutorial/welt.js";
+import { sitzung, tutorialAuftrag, tutorialBeenden } from "./sitzung.js";
+
+const geraet = () => { try { return window.localStorage; } catch { return null; } };
+
+/**
+ *  Le bandeau du monde d'exercice (concept, 4.2) : il le dit EN PERMANENCE.
+ *  L'app le pose à la place de la barre de démonstration.
+ */
+export function TutorialLeiste({ onUebersicht }) {
+  return (
+    <div className="tut-leiste no-print" data-anker="tutorial.leiste" role="status">
+      <span className="tut-leiste-t">🎓 {tt("Übungsmodus: Beispieldaten, nichts wird gespeichert.")}</span>
+      <button type="button" className="tut-leiste-b" data-anker="tutorial.leiste-kapitel" onClick={onUebersicht}>{tt("Kapitel")}</button>
+      <button type="button" className="tut-leiste-b" data-anker="tutorial.leiste-beenden" onClick={tutorialBeenden}>{tt("Beenden")}</button>
+    </div>
+  );
+}
+
+/** Qui voit les chapitres de tous les profils : ceux qui en ont tous les droits. */
+const ALLES_SEHEN = ["master", "chefin"];
+
+/** La première fois (concept, 2.2) : seulement là où l'app est la vraie, ou
+ *  quand l'adresse le demande pour la vérification. Les mondes de test
+ *  n'ouvrent rien d'eux-mêmes : une feuille surgie masquerait leurs écrans. */
+function erstesMalHier() {
+  try {
+    if (/[?&]tutorial=auto\b/.test(window.location.search)) return true;
+    return window.location.hostname === "josan-cockpit.de";
+  } catch { return false; }
+}
+
+export default function TutorialHost({ session, demoOn, data, offen, sicht = null, sprache = "de", bereit = true, onOeffnen, onSchliessen, toast }) {
+  const auftrag = useMemo(() => tutorialAuftrag(), []);
+  const profil = (auftrag && auftrag.profil) || profilVon(session);
+  const kapitel = useMemo(() => kapitelFuer(profil), [profil]);
+  // Wortlaut 360 : l'Administrator et la Geschäftsführung ont tous les droits ;
+  // ils voient donc les chapitres de tous les profils, chacun joué dans le rôle
+  // de son profil. Les autres profils ne voient que les leurs.
+  const weitere = useMemo(() => (!auftrag && ALLES_SEHEN.includes(profil)
+    ? PROFILE.filter((p) => p !== profil).map((p) => ({ profil: p, name: PROFIL_TEXT[p].name, kapitel: kapitelFuer(p) })).filter((g) => g.kapitel.length)
+    : []), [auftrag, profil]);
+  const [fortschritt, setFortschritt] = useState(() => fortschrittLesen(geraet()));
+  const [spielt, setSpielt] = useState(null);
+  const gestartet = useRef(false);
+
+  // Le rôle d'exercice est pris par l'APP (Wortlaut 357) : il doit l'être avant
+  // ses écrans de repli, que cet hôte ne voit pas. Ici on attend la session.
+
+  // Puis ouvrir la vue du chapitre, et lancer le lecteur. Sans chapitre dans
+  // l'ordre, c'est la page d'accueil qui s'ouvre.
+  useEffect(() => {
+    if (!auftrag || !demoOn || !data || !session || gestartet.current) return undefined;
+    const k = auftrag.kapitel ? kapitelNach(auftrag.profil, auftrag.kapitel) : null;
+    if (!k) { gestartet.current = true; onOeffnen(); return undefined; }
+    const anker = sichtAnker(auftrag.profil, k.sicht);
+    let versuche = 0;
+    const t = setInterval(() => {
+      versuche += 1;
+      const el = document.querySelector('[data-anker="' + anker + '"]');
+      if (el) {
+        clearInterval(t); gestartet.current = true;
+        try { el.click(); } catch { /* le lecteur dira ce qui manque */ }
+        setTimeout(() => setSpielt(k), 600);
+      } else if (versuche > 60) {
+        clearInterval(t); gestartet.current = true; onOeffnen();
+      }
+    }, 250);
+    return () => clearInterval(t);
+  }, [auftrag, demoOn, data, session, onOeffnen]);
+
+  // L'invitation de la première fois, une seule fois par appareil.
+  useEffect(() => {
+    // Jamais sur une page sans chapitre : une feuille vide qui surgit n'apprend rien.
+    if (auftrag || demoOn || !session || !profil || !bereit || !(kapitel.length || weitere.length) || !erstesMalHier()) return;
+    if (schonAngeboten(geraet()) !== false) return;
+    if (angebotenMerken(geraet())) onOeffnen();
+  }, [auftrag, demoOn, session, profil, bereit, kapitel, weitere, onOeffnen]);
+
+  const kapitelStarten = (k) => {
+    // Le chapitre se joue dans le rôle de SON profil (celui de la personne, ou
+    // celui du chapitre quand l'Administrator regarde un autre profil).
+    const ok = auftragSetzen(sitzung(), { profil: k.profil || profil, kapitel: k.id, von: auftrag ? auftrag.von : (demoOn ? "demo" : "echt") });
+    if (!ok) { if (toast) toast(tt("Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen."), "err"); return; }
+    window.location.reload();
+  };
+
+  const kapitelFertig = (id) => {
+    const neu = fortschrittMerken(geraet(), id);
+    if (neu) setFortschritt(neu);
+    // L'ordre garde le profil et perd le chapitre : un rechargement ramène à la page d'accueil.
+    // S196-1 (BUGS-947) : le retour de `auftragSetzen` etait ignore ICI, alors
+    //  qu il est lu a l OUVERTURE (vingt lignes plus haut, avec son toast). Si
+    //  le `sessionStorage` refuse l ecriture, l ordre garde son chapitre : au
+    //  prochain rechargement, le Tutorial rejoue le chapitre que la personne
+    //  vient de terminer, sans fin visible et sans un mot. On le dit, avec le
+    //  libelle que cet ecran emploie deja pour le meme magasin.
+    if (auftrag) {
+      const ok = auftragSetzen(sitzung(), { profil: auftrag.profil, kapitel: null, von: auftrag.von });
+      if (!ok && toast) toast(tt("Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen."), "err");
+    }
+    setSpielt(null);
+    onOeffnen();
+  };
+
+  if (!profil) return null;
+  if (spielt) {
+    return <TutorialSpieler kapitel={spielt} sprache={sprache} onEnde={kapitelFertig}
+      onAbbruch={() => { setSpielt(null); onOeffnen(); }} />;
+  }
+  if (!offen) return null;
+  return (
+    <TutorialStart profil={profil} profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} weitere={weitere} fortschritt={fortschritt} sicht={sicht}
+      uebung={!!auftrag} onKapitel={kapitelStarten} onSchliessen={onSchliessen} onBeenden={tutorialBeenden} />
+  );
+}

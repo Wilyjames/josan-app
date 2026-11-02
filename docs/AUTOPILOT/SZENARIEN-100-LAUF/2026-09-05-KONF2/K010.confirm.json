@@ -1,0 +1,27 @@
+{
+ "nr": "K010",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K010 (decision 15)",
+ "verdikt": "ANNULE",
+ "motif": "kein Bildschirm — la ligne decrit un REFACTOR pur, et le dit elle-meme en toutes lettres : « le banc s25 lisait un if(k&&k.inKraft){ dans App.jsx ; la regle A QUITTE L'ECRAN pour la porte pure `ueberschneidungVerdikt`, desormais JOUEE SUR TROIS CAS » — c'est-a-dire deplacee d'un `if` inline (qui vivait dans le JSX, donc a l'ecran) vers une fonction pure testee au BANC (vitest, trois cas), precisement pour la sortir de la dependance a l'ecran. La ligne elle-meme revendique ce deplacement comme son propos : la preuve qu'elle annonce est un resultat de banc, pas une lecture d'ecran. La CONSTRUCTION de l'ecran de Rückfrage (les boutons, le groupe visuel, la traduction) appartient a un territoire different du registre (K017-K019, « antraege & abwesenheit »), hors de ce lot. Observation incidente, non requise par cette ligne mais honnetement notee : en tentant de construire un chevauchement reel (deux Urlaub de P-R01-VOLLZEIT), KOMMUNIKATION > Anträge affiche bien une categorie nommee « RÜCKFRAGE (0) » a cote de OFFEN/IN PRÜFUNG/GENEHMIGT — le mot-statut existe reellement sur cet ecran — mais la construction complete du chevauchement (Urlaub #1 approuve puis Urlaub #2 chevauchant) n'a pas abouti dans le budget de ce lot ; cette observation ne sert pas de preuve pour K010, dont la promesse reste bancaire.",
+ "akte": [
+  {
+   "akt": "Lecture de la ligne K010 du registre — verification que la promesse porte explicitement sur un deplacement de logique vers une porte pure testee au banc (« a quitte l'ecran », « JOUEE sur trois cas »), jamais sur un geste d'ecran.",
+   "bildschirm": "(aucun requis par la ligne — elle revendique l'inverse)",
+   "knopf": "n/a",
+   "gelesen": "« la regle a quitte l'ecran pour la porte pure ueberschneidungVerdikt, desormais JOUEE sur trois cas » — la ligne designe elle-meme sa preuve comme bancaire.",
+   "verdikt": "kein Bildschirm"
+  },
+  {
+   "akt": "(Observation incidente, hors promesse de la ligne) KOMMUNIKATION > Anträge, cote Geschäftsführung : lecture des categories de statut affichees.",
+   "bildschirm": "KOMMUNIKATION > Anträge",
+   "knopf": "n/a (lecture)",
+   "gelesen": "« OFFEN (3) ... IN PRÜFUNG (0) Keine Einträge. RÜCKFRAGE (0) Keine Einträge. GENEHMIGT (18) ... » — le statut « RÜCKFRAGE » existe bel et bien comme categorie nommee de cet ecran (vide au moment de la lecture).",
+   "verdikt": "kein Bildschirm pour K010 (observation incidente, ne fonde pas le verdict de cette ligne — le chevauchement complet n'a pas ete construit)"
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs (phase 2/2b, tentative incidente)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

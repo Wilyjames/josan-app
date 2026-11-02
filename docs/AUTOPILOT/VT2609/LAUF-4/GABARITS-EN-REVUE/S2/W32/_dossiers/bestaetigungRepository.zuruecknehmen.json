@@ -1,0 +1,188 @@
+{
+ "tor": "bestaetigungRepository.zuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:349)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "tag": 7,
+  "name": 7,
+  "grund": 7,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: wa",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "mitarbeiter: ma:plan",
+  "teamleiter: wa",
+  "gf: wa"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "name": "Lukas Brandt",
+   "grund": "LAUF 4, essai : la confirmation de la semaine est reprise",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:conf2"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la confirmation d'une semaine reprise : l'entrée tag_nom de state:conf2 est effacée, la semaine repart à « offen » (bestaetigungRepository.zuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|rueckweg|bestaetigungRepository.antwort#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-grund|bestaetigungRepository.zuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|teamleiter|falscher-akteur|bestaetigungRepository.zuruecknehmen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|bestaetigungRepository.zuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.zuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|bestaetigungRepository.zuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|einsatzleiter|zuruecknehmen-ohne-grund|M10-KW48#stoerung",
+   "rezept": {
+    "familie": "zuruecknehmen-ohne-grund",
+    "anker": [
+     "einsatzleiter-wa-rueckmeldung"
+    ]
+   },
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B02 Mannheim",
+    "schicht": "26.11.2026 13:00-19:00",
+    "funktion": "100 SI",
+    "woche": "KW48",
+    "geste": "WhatsApp-Rückmeldung › Bestätigung zurücknehmen",
+    "grund": ""
+   }
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|zuruecknehmen|M10-KW48#stoerung",
+   "rezept": {
+    "familie": "zuruecknehmen",
+    "schirm": "unbest",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-wa-rueckmeldung"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-wa-rueckmeldung de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "einsatzleiter-wa-rueckmeldung"
+    ]
+   },
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B02 Mannheim",
+    "schicht": "26.11.2026 13:00-19:00",
+    "funktion": "100 SI",
+    "woche": "KW48",
+    "geste": "WhatsApp-Rückmeldung › Bestätigung zurücknehmen",
+    "grund": "Arzttermin verschoben, M10 kommt um 13:00 auf B02"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "WhatsApp-Rückmeldung — envoyer le plan, relancer, marquer bestätigt, retirer un jour",
+   "input": "« 📨 Plan an alle senden » → frage() nomme tous les destinataires → une App-Mitteilung par homme, texte généré par planNachricht ( App.jsx:6917-6928 )…",
+   "anker": "einsatzleiter-wa-rueckmeldung",
+   "szenario": "BE|einsatzleiter|einsatzleiter-wa-rueckmeldung"
+  }
+ ]
+}

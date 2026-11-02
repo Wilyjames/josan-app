@@ -1,0 +1,173 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc3b-sujets-offerts-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto_ouvert": "p-rolle-einsatzleiter",
+ "konto_habituel": "p-rolle-lohn",
+ "mandat": "Wilfrid, 25.10 : « Fait s028 tu as mon approbation.. u as ma signature »",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:47:34.571Z",
+ "question": "un de mes cinq sujets est-il OFFERT à l'affectation sur une ligne dont la fonction est la sienne, et la liste porte-t-elle une marque de refus à côté de son nom ?",
+ "ce_que_cette_passe_fait": "elle OUVRE une liste de noms et relève ce qu'elle contient, puis la referme par Échap. Aucun choix, aucune validation, aucune écriture",
+ "source_de_la_liste": "App.jsx:10846 — <NamensWahl anker=\"k2-gemeldet\" eintraege={maEintraegeFuer(pd.funktion)} pruefe={zellePruefen(...)} /> : les entrées sont filtrées par la FONCTION de la ligne, et chaque choix passe par une porte",
+ "cartes_examinees": [
+  {
+   "carte": 0,
+   "fonctions_des_lignes": [
+    {
+     "j": 0,
+     "valeur": "100 SI",
+     "tag": "Mon Nov 02 2026 00:00:00 GMT+0100 (Mitteleuropäische Normalzeit)",
+     "zeile": "0"
+    }
+   ],
+   "prises_de_nom": [
+    {
+     "j": 0,
+     "tag": "Mon Nov 02 2026 00:00:00 GMT+0100 (Mitteleuropäische Normalzeit)",
+     "zeile": "0",
+     "tagName": "span",
+     "classe": "nwahl"
+    }
+   ]
+  }
+ ],
+ "build_servi": "index-CYE75cJk.js",
+ "nb_cartes": 38,
+ "liste_relevee": {
+  "ouverte": false,
+  "grund": "aucune liste `k2-gemeldet-liste` ouverte après le focus"
+ },
+ "ligne_ciblee": {
+  "index": 0,
+  "fonction": {
+   "j": 0,
+   "valeur": "100 SI",
+   "tag": "Mon Nov 02 2026 00:00:00 GMT+0100 (Mitteleuropäische Normalzeit)",
+   "zeile": "0"
+  }
+ },
+ "ecritures_reseau_de_ma_main": [
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  }
+ ],
+ "nb_ecritures": 23,
+ "journal_page": {
+  "console_erreurs": [
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+   "TypeError: Cannot read properties of undefined (reading 'default')\n    at F (https://josan-app-staging.josan-cockpit.workers.dev/assets/react-BUD3sqOU.js:1:3685)\n    at Na (https://josan-app-staging.josan-cockpit.workers.dev/assets/index-C6paDQ0l.js:21379:37115)\n    at B (https://josan-app-staging.j"
+  ],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

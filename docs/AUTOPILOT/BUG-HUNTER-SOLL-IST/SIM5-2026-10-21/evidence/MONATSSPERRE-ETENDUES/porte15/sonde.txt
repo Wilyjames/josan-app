@@ -1,0 +1,21 @@
+=== SONDE A : le verrou de unterkunft.loeschen retire (l etat d avant) ===
+sonde appliquee : 1 remplacement(s)
+     × ① un séjour À TRAVERS un août clos : refus, qui nomme août et le geste 4609ms
+     × ② un séjour OUVERT depuis juillet traverse août : refus aussi 367ms
+     × ③ et RIEN ne part quand le verrou refuse 331ms
+      Tests  3 failed | 4 passed (7)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE B : le verrou place AVANT le motif ===
+sonde appliquee : 1 remplacement(s)
+     × ⑦ L'AUTRE BORD : L'ORDRE DES REFUS — sans motif, c'est le motif qui est nommé 353ms
+      Tests  1 failed | 6 passed (7)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE C : les deux BORNES du sejour seulement, pas l etendue ===
+sonde appliquee : 1 remplacement(s)
+     × ① un séjour À TRAVERS un août clos : refus, qui nomme août et le geste 4056ms
+     × ② un séjour OUVERT depuis juillet traverse août : refus aussi 435ms
+     × ③ et RIEN ne part quand le verrou refuse 355ms
+      Tests  3 failed | 4 passed (7)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+=== RENDU A SON ETAT ===
+      Tests  7 passed (7)

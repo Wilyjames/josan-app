@@ -1,0 +1,40 @@
+{
+  "am": "2026-09-03T10:06:06.645Z",
+  "rolle": "p-rolle-einsatzleiter@josan-test.invalid",
+  "erreurs_console": [],
+  "actes_joues_jusqua": 1,
+  "avant": {
+    "version": 45,
+    "treffer": []
+  },
+  "jour_actif_apres_toggle": [
+    "Mo"
+  ],
+  "acte1_apres_premier_add": {
+    "lignes_a_l_ecran": [],
+    "pers_dans_l_etat": null,
+    "offen_sur_la_carte": 0
+  },
+  "acte1_pose_ligne1": false,
+  "acte1_pose_ligne2": false,
+  "acte1_apres_second_add": {
+    "lignes_a_l_ecran": 0,
+    "pers_dans_l_etat": null
+  },
+  "acte1_lignes": [],
+  "acte1_state_wa": {
+    "version": 45,
+    "treffer": []
+  },
+  "nettoyage_croix_cliquee": true,
+  "nettoyage_boite": {
+    "texte": "🗑\nBaustelle wirklich vollständig löschen?\n×\n\nP-R08-A6\n\n3 Baustellenkasten · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\nDiese Löschung betrifft die ganze Anwendung und ",
+    "exige_un_mot": true
+  },
+  "nettoyage_mot": "LÖSCHEN",
+  "nettoyage_bouton_clique": true,
+  "nettoyage_sol_rendu": {
+    "version": 46,
+    "treffer": []
+  }
+}

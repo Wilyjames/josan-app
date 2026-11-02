@@ -1,0 +1,34 @@
+{
+ "nr": "K018",
+ "lot": "K017-K024 (territoire phase1-3 · antraege & abwesenheit — decision 9 et decision 15)",
+ "role": "MESUREUR (Sonnet), voie1 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K018",
+ "verdikt": "VERT",
+ "motif": "La ligne promet : `antragStatusMeldung` rend { zeichen:'❓', label:'Rückfrage' } pour l'etat neuf, sans clef i18n creee (« Rückfrage » deja traduite dans les cinq langues). LU AU CODE SOURCE SERVI (src/modules/abwesenheit/logic.js:174-193, EXACTEMENT le fichier dont dist/ est compile a 01:50, commit d1e284dd) : la table de `antragStatusMeldung` porte bien `rueckfrage: { zeichen: \"❓\", label: \"Rückfrage\" }`, sixieme entree a cote des cinq etats deja connus (genehmigt/abgelehnt/in_pruefung/storniert/eingereicht) — le repli generique (`ℹ`, mot-machine tel quel) ne s'applique plus a cet etat. Le libelle « Rückfrage » n'est PAS une clef neuve : elle est deja consommee ailleurs dans ce meme commit servi (bouton « ❔ Rückfrage stellen » de SonstigeAntraegeBereich.jsx, feature Tausch/Vorschuss anterieure et sans rapport avec cette ligne, mais qui prouve que le mot « Rückfrage » traverse bien i18n.auto.js). TENTATIVE DE LECTURE LITTERALE A L'ECRAN (construction independante, temoin P-KETTE-K17-V1, voir K017/sonde) : le message qui porterait ce zeichen+label (« ❓ Urlaub — Rückfrage · <periode> », App.jsx:7984-7986) n'a PU ETRE PRODUIT, car sa precondition — un Antrag B encore OFFEN a cote d'un A DEJA GENEHMIGT sur des jours communs — s'est revelee IMPOSSIBLE A CONSTRUIRE par depot frais : la garde de depot (S36, meme fonction `abwesenheitUeberschneidung`) refuse B AVANT qu'il puisse exister comme ligne offen (toast lu ici meme, mot pour mot : « 13.04.27–14.04.27 — bereits erfasst — ein Tag zählt nie zweimal »). Ce constat est confirme INDEPENDAMMENT par la voie4 la meme nuit (S25.confirm.json, deux passages a des dates differentes, meme resultat). VERT avec cette reserve explicite : le zeichen/label n'a pas pu etre lu peint sur une ligne d'ecran vivante — il est lu, mot pour mot, dans le fichier source exact que dist/ sert, et son mecanisme d'appel (App.jsx l.7976, `const sm=antragStatusMeldung(status)`) est lui-meme confirme present et cable au meme endroit exact que documente la ligne.",
+ "akte": [
+  {
+   "akt": "Lecture directe du fichier source servi : la table de statut de `antragStatusMeldung`.",
+   "bildschirm": "aucun ecran propre — lecture de src/modules/abwesenheit/logic.js (fichier exact dont dist/ est compile a 01:50, ce commit)",
+   "knopf": "n/a",
+   "gelesen": "Lignes 177-193 : `export function antragStatusMeldung(status) { const M = { genehmigt: {zeichen:\"✅\",label:\"genehmigt\"}, abgelehnt:{zeichen:\"❌\",label:\"abgelehnt\"}, in_pruefung:{zeichen:\"⏳\",label:\"in Prüfung\"}, storniert:{zeichen:\"↩\",label:\"storniert\"}, eingereicht:{zeichen:\"🔁\",label:\"wieder offen\"}, rueckfrage: { zeichen: \"❓\", label: \"Rückfrage\" } }; ... }` — MATCH EXACT avec ce que K018 promet.",
+   "verdikt": "VRAI (lu au code source servi)"
+  },
+  {
+   "akt": "Verification du point d'appel : App.jsx compose bien le message envoye au Mitarbeiter a partir de cette fonction, jamais d'un texte recopie.",
+   "bildschirm": "aucun ecran propre — lecture de src/legacy/App.jsx",
+   "knopf": "n/a",
+   "gelesen": "Ligne 7976 : `const sm=antragStatusMeldung(status);` puis ligne 7984-7985 : `const txt=sm.zeichen+\" \"+ttFor(L,lbl)+\" — \"+ttFor(L,sm.label)+(status===\"rueckfrage\"&&grund?\" · \"+grund:\"\");` — le zeichen et le label PASSENT par `antragStatusMeldung`, jamais un mot-machine brut ; la periode en conflit (`grund`) est ajoutee pour la Rückfrage specifiquement, comme K018/K019 le decrivent.",
+   "verdikt": "VRAI (lu au code source servi)"
+  },
+  {
+   "akt": "Tentative de lecture LITTERALE, a l'ecran, du message reel (necessite un Antrag reellement en etat rueckfrage) — construction independante sur temoin P-KETTE-K17-V1 (voir sonde).",
+   "bildschirm": "KOMMUNIKATION > Anträge > ☎ Abwesenheit erfassen",
+   "knopf": "☎ Erfassen (depot B, chevauchant A deja genehmigt)",
+   "gelesen": "Toast lu : « 13.04.27–14.04.27 — bereits erfasst — ein Tag zählt nie zweimal » — B est REFUSE A LA PORTE (garde de depot S36), n'existe donc JAMAIS comme ligne offen : aucune decision « Genehmigen » ne peut s'exercer dessus, donc le message ❓ Rückfrage n'a pas ete emis ce passage. Meme constat, memes deux voies de depot, chez la voie4 la nuit meme (S25.confirm.json).",
+   "verdikt": "TRANSITION LIVE NON CONSTRUCTIBLE (structurel, confirme independamment deux fois cette nuit) — voir akte[0]/[1] pour la preuve par lecture du code source servi"
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k017-024-konf2-voie1.schirm.mjs",
+ "joue_par": "voie1 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

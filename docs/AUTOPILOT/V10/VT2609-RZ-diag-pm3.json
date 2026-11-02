@@ -1,0 +1,63 @@
+{
+  "joue_le": "2026-09-11T01:01:01.822Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-diag-pm",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-diag-pm",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Projekte atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "diagnostic terminé"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 12
+        },
+        "diag_avant_texte": "📁 PROJEKTE & NACHTRÄGE (1) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst",
+        "diag_neues_projekt_clique": true,
+        "diag_titel": {
+          "ok": true,
+          "trouve": 1,
+          "valeurApres": "VT2609-B01 Frankfurt (diag)"
+        },
+        "diag_kunde": {
+          "ok": true,
+          "trouve": 4,
+          "valeurApres": "DB InfraGO · RB Mitte"
+        },
+        "diag_anr": {
+          "ok": true,
+          "trouve": 1,
+          "valeurApres": "A-VT2609-9001"
+        },
+        "diag_texte_avant_anlegen": "📁 PROJEKTE & NACHTRÄGE (1) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. TITEL (MASSNAHME) KUNDE PROJEKT-NR. A-NUMMERN (KOMMA) SHARE-ID",
+        "diag_anlegen_clique": true,
+        "diag_texte_apres_anlegen": "📁 VT2609-B01 Frankfurt (diag) 📄 PDF 🗑 Löschen ← Alle Projekte 💼 DB InfraGO · RB Mitte A-Nr: A-VT2609-9001 BUDGET — SOLL — IST 250,7 h ABWEICHUNG — VERBRAUCHT 0,00 € REST — Kein Budget gesetzt Marge gesichert: 0,00 € 🛠 BAUSTELLEN DES PROJEKTS A-Nr A-VT2609-9001× BAUSTELLE VON HAND ZUORDNEN (NAME) ➕ zuordnen 🎯 SOLL — WAS DER KUNDE BESTELLT HAT BUDGET (€, VOM KUNDEN) PERSONAL (SOLL, FREI) ANFOR",
+        "diag_console_erreurs": [
+          "log: ✅ Supabase — Mode Team + Temps réel aktiv",
+          "warn: [storage] Kollision beim Nachsenden — wartet auf Bestaetigung: state:eventlog"
+        ],
+        "diag_a_baustelle_avant_reload": true,
+        "diag_texte_apres_reload": "📁 PROJEKTE & NACHTRÄGE (2) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. 📁 VT2609-B01 Frankfurt (diag) DB InfraGO · RB Mitte Kein Budg",
+        "diag_a_baustelle_apres_reload": true
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "familie": "tor-lnPostfachRepository-ausnahmeZuruecknehmen",
+  "schirm": "ln",
+  "braucht": [
+    "datum",
+    "baustelleKey",
+    "grund"
+  ],
+  "toren": [
+    "lnPostfachRepository.ausnahmeZuruecknehmen"
+  ],
+  "schritte": [
+    {
+      "klick": "ln-volet-postfach",
+      "nav": true
+    },
+    {
+      "warte": "ln-postfach.sichten"
+    },
+    {
+      "klick": "ln-postfach.sicht-deckung",
+      "nav": true
+    },
+    {
+      "fuelle": "ln-postfach.filter-von",
+      "wert": "$eingabe.datum"
+    },
+    {
+      "fuelle": "ln-postfach.filter-bis",
+      "wert": "$eingabe.datum"
+    },
+    {
+      "fuelle": "ln-postfach.erw-grund",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": ".lnp-erwartung:has-text(\"${eingabe.baustelleKey}\") [data-anker=\"ln-postfach.ausnahme-zuruecknehmen\"]"
+    }
+  ],
+  "anmerkung": "Le bouton « Ausnahme zurücknehmen » est `LnPostfach.jsx:1046`, même rangée, et n'est rendu que si `e.ausnahme` (:1045) — l'exacte symétrie de `ausnahmeSetzen`. Les deux ne peuvent donc jamais être visibles ensemble sur la même rangée, ce qui écarte l'ambiguïté qui aurait obligé à un sélecteur plus étroit. LA DEMANDE QUE J'AVAIS FAITE EST SERVIE, ET C'ÉTAIT LA BONNE. Le 14.10 j'avais écrit à la coordination que ces deux portes n'étaient PAS débloquées par l'ancre posée sur elles (`data-id={e.sid}`) parce que leur `sid` reste une valeur de REMPLACEMENT, et que la levée était « les deux mêmes clefs que K4 vient de poser sur leur voisine de rangée, `erwartungZuruecknehmen` » — prouvée par précédent, pas supposée. K4 les a posées : mesuré sur sa branche (`_outils/fakten-manque.mjs`), ces deux portes gagnent exactement `datum` et `baustelleKey`. Le gabarit n'a donc toujours PAS besoin du `sid` : il trouve la rangée par le filtre de date et par le nom de chantier RENDU, et le `sid` vient de la rangée cliquée (`LnPostfach.jsx:424-430`). ANCRES RELUES UNE PAR UNE sur `560baa328` : « ln-volet-postfach » = LnManagementView.jsx:1140 ; « ln-postfach.sichten » = LnPostfach.jsx:787 ; « ln-postfach.sicht-deckung » = :795 ; « ln-postfach.filter-von » = :839 ; « ln-postfach.filter-bis » = :841 ; « ln-postfach.erw-grund » = :1001, le champ de motif PARTAGÉ par toute la liste (d'où le pas avant le clic) ; la rangée « .lnp-erwartung » = :1012. DOUTE NOMMÉ, le même que pour leur sœur : le bouton est `disabled={laeuft || !!sperre(\"erwartung\")}`, et `sperre` (:1009-1010) s'allume sur le droit retiré ET sur le motif vide — les variantes qui attendent un refus de DROIT ou de MOTIF l'obtiendraient donc par le bouton éteint, c'est-à-dire par l'ÉCRAN et non par la garde de la porte. GABARIT PRÉPARÉ, PAS ENCORE POSÉ : ces clefs sont sur `lauf4-k4-reprise` et pas au socle `560baa328`. Il entre au catalogue au train qui suit leur pose, après le test d'ancêtre."
+}

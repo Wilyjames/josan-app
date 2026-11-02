@@ -1,0 +1,637 @@
+{
+  "tag": "2026-12-02",
+  "quelle": "stoerung",
+  "_note": "K7 stoerung S07 : la Mappe de M04 attend 2 × VT2609 Signalmittel sur B07 (sortis à son nom le 01.12) ; il ne les trouve pas et signale « nicht erhalten ». Le Material reçoit la tâche kritisch, la Lage nomme « Material nicht bereit ». À 06:35 M04 les retrouve dans le Bauwagen ; le signalement est retiré avec son motif. Aucun mouvement de stock, aucun argent. Défaut : aucun écran n'appelle la porte de retrait (material/hooks.js:69), le Rückweg ne se joue qu'au banc. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+  "gesten": [
+    {
+      "id": "2026-12-02|mitarbeiter|material-nicht-erhalten|B07-signal-M04#stoerung",
+      "tag": "2026-12-02",
+      "uhr": "2026-12-02T06:05",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m04"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S07",
+      "modul": "material",
+      "tor": "materialRepository.nichtErhaltenMelden",
+      "torOrt": "src/modules/material/repository.js:2279",
+      "eingabe": {
+        "mitarbeiter": "M04 Oliver Grant",
+        "baustelle": "VT2609-B07 Kaiserslautern",
+        "datum": "2026-12-02",
+        "artikel": "VT2609 Signalmittel",
+        "menge": 2,
+        "eigentum": "Josan",
+        "geste": "Sakra-Mappe › Material › nicht erhalten"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Meldung",
+            "wert": "offen · VT2609 Signalmittel · VT2609-B07 Kaiserslautern 2026-12-02 · Oliver Grant"
+          },
+          {
+            "was": "Bestand Signalmittel",
+            "wert": "inchangé (aucun mouvement)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "material",
+          "schirm": "material",
+          "anker": "material.journal.liste",
+          "wert": "VT2609 Signalmittel · B07",
+          "zustand": "offen",
+          "ankerQuelle": "src/modules/material/components/MaterialVerfolgung.jsx:1206"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:heute",
+          "anker": "sakra-mappe-material-nicht-erhalten",
+          "wert": "gemeldet"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:BE|material|material-nicht-angekommen",
+        "tor:materialRepository.nichtErhaltenMelden",
+        "schirm-p5:sakra-mappe"
+      ],
+      "liens": [
+        "material › notifications",
+        "material › smart"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S07",
+        "art": "Du Material déclaré non reçu, puis retrouvé",
+        "titel": "M04 déclare 2 × Signalmittel de B07 non reçus et les retrouve une demi-heure plus tard",
+        "module": [
+          "material",
+          "notifications",
+          "smart"
+        ]
+      },
+      "text": "M04 ne trouve pas les deux Signalmittel attendus sur B07 et le signale depuis sa Mappe",
+      "rezept": {
+        "familie": "material-nicht-erhalten",
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "klick": "material-nicht-angekommen"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|material|material-nicht-angekommen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste ; aucune fiche sous le profil mitarbeiter, celle du profil material est prise",
+        "ankerVorschlag": [
+          "material-nicht-angekommen"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-02|material|glocke-lesen|nicht-erhalten-B07#stoerung",
+      "tag": "2026-12-02",
+      "uhr": "2026-12-02T06:08",
+      "akteur": {
+        "profil": "material",
+        "konto": "p-rolle-material"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S07",
+      "modul": "notifications",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Cloche kritisch dispo:material",
+            "wert": "Material nicht erhalten · VT2609 Signalmittel · VT2609-B07 Kaiserslautern 2026-12-02 · Oliver Grant"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "material",
+          "schirm": "lage",
+          "anker": "schale-glocke-panel",
+          "wert": "Material nicht erhalten",
+          "zustand": "kritisch"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "komponente:src/modules/notifications/components/NotificationBell.jsx"
+      ],
+      "nach": [
+        "2026-12-02|mitarbeiter|material-nicht-erhalten|B07-signal-M04#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S07",
+        "art": "Du Material déclaré non reçu, puis retrouvé",
+        "titel": "M04 déclare 2 × Signalmittel de B07 non reçus et les retrouve une demi-heure plus tard",
+        "module": [
+          "material",
+          "notifications",
+          "smart"
+        ]
+      },
+      "text": "La Materialwirtschaft reçoit la cloche kritisch"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|lage-lesen|material-nicht-bereit#stoerung",
+      "tag": "2026-12-02",
+      "uhr": "2026-12-02T06:10",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S07",
+      "modul": "smart",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Lage / Josan denkt mit",
+            "wert": "Material nicht bereit (règle material_nicht_bereit), Besitzer Material"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "lage",
+          "anker": "josan-satz",
+          "wert": "Material nicht bereit",
+          "zustand": "rot"
+        },
+        {
+          "profil": "material",
+          "schirm": "lage",
+          "anker": "lage.dimension",
+          "wert": "Befund"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:lage",
+        "schirm-p5:lage"
+      ],
+      "nach": [
+        "2026-12-02|mitarbeiter|material-nicht-erhalten|B07-signal-M04#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S07",
+        "art": "Du Material déclaré non reçu, puis retrouvé",
+        "titel": "M04 déclare 2 × Signalmittel de B07 non reçus et les retrouve une demi-heure plus tard",
+        "module": [
+          "material",
+          "notifications",
+          "smart"
+        ]
+      },
+      "text": "La Lage de l'Einsatzleitung et celle du Material nomment le manque"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|material-nicht-erhalten-wiederholt|B07-signal-M04#stoerung",
+      "tag": "2026-12-02",
+      "uhr": "2026-12-02T06:15",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m04"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S07",
+      "modul": "material",
+      "tor": "materialRepository.nichtErhaltenMelden",
+      "torOrt": "src/modules/material/repository.js:2279",
+      "eingabe": {
+        "mitarbeiter": "M04 Oliver Grant",
+        "baustelle": "VT2609-B07 Kaiserslautern",
+        "datum": "2026-12-02",
+        "artikel": "VT2609 Signalmittel",
+        "menge": 2,
+        "eigentum": "Josan",
+        "geste": "second tap sur le même bouton"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Réponse",
+            "wert": "la même Meldung, wiederholt : Diese Meldung liegt bereits bei der Materialwirtschaft."
+          },
+          {
+            "was": "Meldungen offen",
+            "wert": "1"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "material",
+          "schirm": "material",
+          "anker": "material.journal.liste",
+          "wert": "1 Meldung",
+          "ankerQuelle": "src/modules/material/components/MaterialVerfolgung.jsx:1206"
+        }
+      ],
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ],
+      "deckt": [
+        "tor:materialRepository.nichtErhaltenMelden"
+      ],
+      "nach": [
+        "2026-12-02|mitarbeiter|material-nicht-erhalten|B07-signal-M04#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S07",
+        "art": "Du Material déclaré non reçu, puis retrouvé",
+        "titel": "M04 déclare 2 × Signalmittel de B07 non reçus et les retrouve une demi-heure plus tard",
+        "module": [
+          "material",
+          "notifications",
+          "smart"
+        ]
+      },
+      "text": "M04 retouche le bouton : une seule tâche existe",
+      "rezept": {
+        "familie": "material-nicht-erhalten-wiederholt",
+        "schirm": "ma:material",
+        "schritte": [
+          {
+            "klick": "sakra-mappe-material-oeffnen",
+            "nav": true
+          },
+          {
+            "klick": "sakra-mappe-material-nicht-erhalten"
+          }
+        ],
+        "quelle": "les ancres de la Sakra-Mappe du Mitarbeiter ; l onglet material la porte"
+      }
+    },
+    {
+      "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
+      "tag": "2026-12-02",
+      "uhr": "2026-12-02T06:35",
+      "akteur": {
+        "profil": "material",
+        "konto": "p-rolle-material"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S07",
+      "modul": "material",
+      "tor": "materialRepository.nichtErhaltenZuruecknehmen",
+      "torOrt": "src/modules/material/repository.js:2280",
+      "eingabe": {
+        "mitarbeiter": "M04 Oliver Grant",
+        "baustelle": "VT2609-B07 Kaiserslautern",
+        "datum": "2026-12-02",
+        "artikel": "VT2609 Signalmittel",
+        "menge": 2,
+        "eigentum": "Josan",
+        "grund": ""
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Ohne Grund wird eine Meldung nicht zurückgezogen"
+      },
+      "lesen": [
+        {
+          "profil": "material",
+          "schirm": "material",
+          "anker": "material.journal.liste",
+          "wert": "offen",
+          "ankerQuelle": "src/modules/material/components/MaterialVerfolgung.jsx:1206"
+        }
+      ],
+      "kontrollen": [
+        "MISSING REASON"
+      ],
+      "deckt": [
+        "tor:materialRepository.nichtErhaltenZuruecknehmen"
+      ],
+      "nach": [
+        "2026-12-02|mitarbeiter|material-nicht-erhalten-wiederholt|B07-signal-M04#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": false,
+        "motif": "aucun écran n'appelle materialRepository.nichtErhaltenZuruecknehmen (exposé par material/hooks.js:69 seulement) : défaut rapporté, à signer comme exclusion tant qu'il n'est pas réparé"
+      },
+      "stoerung": {
+        "id": "S07",
+        "art": "Du Material déclaré non reçu, puis retrouvé",
+        "titel": "M04 déclare 2 × Signalmittel de B07 non reçus et les retrouve une demi-heure plus tard",
+        "module": [
+          "material",
+          "notifications",
+          "smart"
+        ]
+      },
+      "text": "M04 a retrouvé le matériel ; le Material veut retirer le signalement sans motif : refus",
+      "rezept": {
+        "familie": "zurueckziehen-ohne-grund",
+        "anker": [
+          "material-nicht-angekommen"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-02|material|zurueckziehen|B07-signal#stoerung",
+      "tag": "2026-12-02",
+      "uhr": "2026-12-02T06:36",
+      "akteur": {
+        "profil": "material",
+        "konto": "p-rolle-material"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S07",
+      "modul": "material",
+      "tor": "materialRepository.nichtErhaltenZuruecknehmen",
+      "torOrt": "src/modules/material/repository.js:2280",
+      "eingabe": {
+        "mitarbeiter": "M04 Oliver Grant",
+        "baustelle": "VT2609-B07 Kaiserslautern",
+        "datum": "2026-12-02",
+        "artikel": "VT2609 Signalmittel",
+        "menge": 2,
+        "eigentum": "Josan",
+        "grund": "Am 01.12 an M04 ausgegeben, im Bauwagen B07 gefunden"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Meldung",
+            "wert": "zurückgezogen, Grund lisible, ligne gardée"
+          },
+          {
+            "was": "Bestand Signalmittel",
+            "wert": "inchangé"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "material",
+          "schirm": "material",
+          "anker": "material.journal.liste",
+          "wert": "zurückgezogen",
+          "ankerQuelle": "src/modules/material/components/MaterialVerfolgung.jsx:1206"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:heute",
+          "anker": "sakra-mappe-material-erwartet",
+          "wert": "VT2609 Signalmittel bei mir"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "MISSING REASON",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "tor:materialRepository.nichtErhaltenZuruecknehmen",
+        "funktion:BE|material|material-nicht-angekommen"
+      ],
+      "nach": [
+        "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": false,
+        "motif": "aucun écran n'appelle materialRepository.nichtErhaltenZuruecknehmen (material/hooks.js:69) : le Rückweg ne se joue qu'au banc, défaut rapporté"
+      },
+      "stoerung": {
+        "id": "S07",
+        "art": "Du Material déclaré non reçu, puis retrouvé",
+        "titel": "M04 déclare 2 × Signalmittel de B07 non reçus et les retrouve une demi-heure plus tard",
+        "module": [
+          "material",
+          "notifications",
+          "smart"
+        ]
+      },
+      "text": "Rückweg : le signalement est retiré avec son motif, il reste lisible"
+    },
+    {
+      "id": "2026-12-02|material|glocke-zurueck-lesen|nicht-erhalten-B07#stoerung",
+      "tag": "2026-12-02",
+      "uhr": "2026-12-02T06:40",
+      "akteur": {
+        "profil": "material",
+        "konto": "p-rolle-material"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S07",
+      "modul": "notifications",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Cloche dispo:material",
+            "wert": "Meldung „Material nicht erhalten“ zurückgezogen · VT2609 Signalmittel · VT2609-B07 Kaiserslautern"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "material",
+          "schirm": "lage",
+          "anker": "schale-glocke-panel",
+          "wert": "Meldung „Material nicht erhalten“ zurückgezogen",
+          "zustand": "wichtig"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "komponente:src/modules/notifications/components/NotificationCenter.jsx"
+      ],
+      "nach": [
+        "2026-12-02|material|zurueckziehen|B07-signal#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S07",
+        "art": "Du Material déclaré non reçu, puis retrouvé",
+        "titel": "M04 déclare 2 × Signalmittel de B07 non reçus et les retrouve une demi-heure plus tard",
+        "module": [
+          "material",
+          "notifications",
+          "smart"
+        ]
+      },
+      "text": "La cloche du retrait arrive au Material"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|lage-zurueck-lesen|material-nicht-bereit#stoerung",
+      "tag": "2026-12-02",
+      "uhr": "2026-12-02T06:45",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S07",
+      "modul": "smart",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Lage",
+            "wert": "plus de « Material nicht bereit » pour B07"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "lage",
+          "anker": "josan-band",
+          "zustand": "ohne Material-Meldung B07"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "schirm-p5:lage"
+      ],
+      "nach": [
+        "2026-12-02|material|zurueckziehen|B07-signal#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S07",
+        "art": "Du Material déclaré non reçu, puis retrouvé",
+        "titel": "M04 déclare 2 × Signalmittel de B07 non reçus et les retrouve une demi-heure plus tard",
+        "module": [
+          "material",
+          "notifications",
+          "smart"
+        ]
+      },
+      "text": "La Lage se tait sur B07"
+    },
+    {
+      "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
+      "tag": "2026-12-02",
+      "uhr": "2026-12-02T06:50",
+      "akteur": {
+        "profil": "material",
+        "konto": "p-rolle-material"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S07",
+      "modul": "material",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Material-Lage Signalmittel",
+            "wert": "aucun mouvement depuis l'Ausgabe du 01.12 ; 2 chez M04 sur B07"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "material",
+          "schirm": "matverfolgung",
+          "anker": "material.journal.liste",
+          "wert": "VT2609 Signalmittel · M04"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "material",
+          "anker": "mlv",
+          "wert": "Signalmittel",
+          "ankerQuelle": "src/modules/material/components/MaterialLageVerbrauch.jsx:231"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|material|material-lage-bestandslage",
+        "ansicht:matverfolgung"
+      ],
+      "nach": [
+        "2026-12-02|material|zurueckziehen|B07-signal#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S07",
+        "art": "Du Material déclaré non reçu, puis retrouvé",
+        "titel": "M04 déclare 2 × Signalmittel de B07 non reçus et les retrouve une demi-heure plus tard",
+        "module": [
+          "material",
+          "notifications",
+          "smart"
+        ]
+      },
+      "text": "Le journal du matériel n'a pas bougé : le signalement n'était pas un mouvement"
+    }
+  ]
+}

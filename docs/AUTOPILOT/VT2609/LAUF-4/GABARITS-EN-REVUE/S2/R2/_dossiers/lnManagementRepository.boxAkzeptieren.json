@@ -1,0 +1,215 @@
+{
+ "tor": "lnManagementRepository.boxAkzeptieren",
+ "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxAkzeptieren (src/modules/ln/managementRepository.js:574)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "tag": 5,
+  "bi": 5,
+  "von": 5,
+  "bis": 5,
+  "vonD": 5,
+  "bisD": 5,
+  "tage": 5,
+  "baustelle": 5,
+  "akteur": 5,
+  "lnId": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "lnb: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|lnb|passage|lnManagementRepository.boxAkzeptieren#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "bi": 0,
+   "von": "2026-11-26",
+   "bis": "2026-11-29",
+   "vonD": 3,
+   "bisD": 6,
+   "tage": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "baustelle": "VT2609-B01 Frankfurt",
+   "akteur": "Carla Ihde",
+   "lnId": null,
+   "basis": {
+    "art": "rpc",
+    "rpc": "ln_zuordnung_bestaetigen"
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : le rec de box state:ln (typ vorschlag, bestaetigt true) qui confirme le Leistungszeitraum d'une Baustellenbox (lnManagementRepository.boxAkzeptieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|lnb|passage|lnManagementRepository.boxAkzeptieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "von",
+    "bis",
+    "vonD",
+    "bisD",
+    "tage",
+    "baustelle",
+    "akteur",
+    "lnId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|lnManagementRepository.boxAkzeptieren#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "von",
+    "bis",
+    "vonD",
+    "bisD",
+    "tage",
+    "baustelle",
+    "akteur",
+    "lnId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|lnManagementRepository.boxAkzeptieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "von",
+    "bis",
+    "vonD",
+    "bisD",
+    "tage",
+    "baustelle",
+    "akteur",
+    "lnId",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.boxAkzeptieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "von",
+    "bis",
+    "vonD",
+    "bisD",
+    "tage",
+    "baustelle",
+    "akteur",
+    "lnId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.boxAkzeptieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "von",
+    "bis",
+    "vonD",
+    "bisD",
+    "tage",
+    "baustelle",
+    "akteur",
+    "lnId"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|lnb|funktion|lnb-box-akzeptieren#v3",
+   "rezept": {
+    "familie": "be/lnb-1.mjs",
+    "anker": [
+     "lnb-box-akzeptieren"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox)"
+   }
+  },
+  {
+   "id": "2026-12-11|lnb|box-akzeptieren|B03-KW50#woche3",
+   "rezept": {
+    "familie": "box-akzeptieren",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-box-akzeptieren"
+     }
+    ],
+    "quelle": "fiche BE|lnb|lnb-box-akzeptieren de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "lnb-box-akzeptieren"
+    ]
+   },
+   "eingabe": {
+    "box": "VT2609-B03 Karlsruhe, semaine 07.12-13.12.26",
+    "vorschlag": "Leistungszeitraum 01.12.2026 bis 10.12.2026",
+    "baustelle": "VT2609-B03 Karlsruhe"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lnb",
+   "funktion": "Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox)",
+   "input": "Écran vue « Nach Baustellenbox » → « ✓ Vorschlag akzeptieren » (LnManagementView.jsx:725). Porte boxAkzeptieren({tag, bi, von, bis, vonD, bisD, tage,…",
+   "anker": "lnb-box-akzeptieren",
+   "szenario": "BE|lnb|lnb-box-akzeptieren"
+  },
+  {
+   "profil": "lnb",
+   "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Un LN de cinq jours se lit sous chacun de ses jours, et il compte UNE fois",
+   "input": "Passer à ln-postfach.sicht-zeitraum, presser ln-postfach.achse-tag, puis ln-postfach.achse-woche sur un LN du 27.09 au 01.10.",
+   "anker": "lnp-r2",
+   "szenario": "U|ln-postfach|lnp-r2"
+  }
+ ]
+}

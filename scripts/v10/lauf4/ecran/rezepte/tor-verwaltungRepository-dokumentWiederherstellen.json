@@ -1,0 +1,14 @@
+{
+  "familie": "tor-verwaltungRepository-dokumentWiederherstellen",
+  "schirm": "dokumente",
+  "braucht": ["mitarbeiterName", "typName", "grund"],
+  "toren": ["verwaltungRepository.dokumentWiederherstellen"],
+  "schritte": [
+    { "waehle": "verwaltung.ma-wahl", "text": "$eingabe.mitarbeiterName" },
+    { "klick": "details.vw-archiv > summary", "nav": true },
+    { "klick": ".kf-item.grau:has(.kf-item-t:has-text(\"${eingabe.typName}\")) [data-testid^=\"dok-zurueck-\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Même famille que verwaltungRepository.dokumentEndgueltigLoeschen (même carte .kf-item.grau, même écran) : src/modules/verwaltung/components/VerwaltungBereich.jsx:467-469 (verwaltung.ma-wahl, option value=m.id texte=m.name) ; :1305-1313 (details.vw-archiv, carte archivée scopée par son typName visible, \"🗃 {d.typName}\") ; :1316-1324 (RueckwegKnopf testId={\"dok-zurueck-\"+d.id}, label \"↩ Wiederherstellen\") ; RueckwegKnopf.jsx:48-56 (frage mehrzeilig pflicht → .frage-box .frage-voll → bestaetige). eingabe.id reste une valeur de remplacement mais mitarbeiterName et typName sont réels sur les six gestes kontrolle mesurés (ohne-g0, passage, falscher-akteur, veraltet, monat-zu, recht-entzogen). Catalogue vérifié sans doublon."
+}

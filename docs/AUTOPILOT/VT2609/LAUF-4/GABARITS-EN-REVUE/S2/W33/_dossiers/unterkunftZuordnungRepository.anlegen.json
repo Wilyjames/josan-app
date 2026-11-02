@@ -1,0 +1,167 @@
+{
+ "tor": "unterkunftZuordnungRepository.anlegen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.anlegen (src/modules/unterkunft/repository.js:1045)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "daten": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "einsatzleiter: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "daten": {
+    "unterkunftId": "vt2609-uk-02",
+    "baustelle": "VT2609-B07 Kaiserslautern",
+    "von": "2026-11-28",
+    "bis": "2026-12-09",
+    "geplant": 1,
+    "tatsaechlich": 0
+   },
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_zuordnungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : une affectation Baustelle et logement (période, têtes prévues) dans state:unterkunft_zuordnungen (unterkunftZuordnungRepository.anlegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|unterkunftZuordnungRepository.anlegen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.anlegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|unterkunft|ohne-m2|unterkunftZuordnungRepository.anlegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.anlegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|unterkunft|funktion|unterkunft-zuordnung-anlegen#v3",
+   "rezept": {
+    "familie": "be/unterkunft-1.mjs",
+    "anker": [
+     "unterkunft-zuordnung-anlegen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M05",
+    "monat": "2026-11",
+    "text": "VT2609 · Baustellen › + Zuordnung anlegen"
+   }
+  },
+  {
+   "id": "2026-12-11|unterkunft|zuordnung-anlegen|U01-B08#woche3",
+   "rezept": {
+    "familie": "zuordnung-anlegen",
+    "schirm": "unterkunft › unterkunft-uebersicht",
+    "schritte": [
+     {
+      "klick": "unterkunft.seg-uebersicht",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft-zuordnung-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-zuordnung-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "unterkunft-zuordnung-anlegen"
+    ]
+   },
+   "eingabe": {
+    "geste": "Zuordnung aus der Entscheidung",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "von": "2027-01-04",
+    "bis": "2027-01-08",
+    "geplant": 4,
+    "quelle": "einsatzplanung",
+    "anteilProzent": null
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "unterkunft",
+   "funktion": "Baustellen › + Zuordnung anlegen",
+   "input": "Écran Baustellen, formulaire (unterkunftId, baustelle, von/bis, geplant, tatsächlich). Porte unterkunftZuordnungRepository.anlegen(daten, akteur) ( r…",
+   "anker": "unterkunft-zuordnung-anlegen",
+   "szenario": "BE|unterkunft|unterkunft-zuordnung-anlegen"
+  }
+ ]
+}

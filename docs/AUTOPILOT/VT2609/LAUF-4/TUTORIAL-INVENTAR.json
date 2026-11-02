@@ -1,0 +1,5848 @@
+{
+ "_": "LAUF 4 · lot K16, phase 1 : l'inventaire de l'existant du Tutorial, mesuré dans le code (ordre de Wilfrid du 12.10.2026 : suppression des pages Tutorial de chaque profil, remplacement par un tutoriel interactif intégré à chaque écran ; précision du même jour : organisé par MODULE, animé, avec emplacement vidéo). Règle de la maison : un chapitre vit sur UNE seule vue (champ sicht du registre). Ce fichier se régénère par « node scripts/tutorial/inventar.mjs » ; rien n'y est écrit à la main.",
+ "erzeugt": "2026-10-12",
+ "basis": "origin/v2-socle d817a97a1",
+ "lot": "K16",
+ "signatur": {
+  "lot": "K16",
+  "branche": "lauf4-k16-tutorial",
+  "werkzeug": "scripts/tutorial/inventar.mjs",
+  "sitzung": "agent K16 (LAUF 4)"
+ },
+ "summe": {
+  "kapitel": 82,
+  "profile": 16,
+  "sichten": 28,
+  "module": 34,
+  "texte": 690,
+  "sprachen": [
+   "de",
+   "fr",
+   "en",
+   "tr",
+   "pl",
+   "ro"
+  ],
+  "bancs": 8
+ },
+ "seiten": {
+  "_": "la page Tutorial d'aujourd'hui : une feuille posée sur le corps de la page (createPortal), AUCUNE route ni vue de la matrice ; elle s'ouvre par une entrée de menu (bureau) ou un bouton d'icône (Mitarbeiter)",
+  "komponenten": [
+   {
+    "datei": "src/modules/tutorial/TutorialHost.jsx",
+    "rolle": "l'hôte : tient la page d'accueil, le monde d'exercice et le lecteur ; exporte TutorialLeiste (le bandeau permanent du mode Übung)"
+   },
+   {
+    "datei": "src/modules/tutorial/TutorialStart.jsx",
+    "rolle": "la page d'accueil « Dein Profil in fünf Minuten » : trois lignes du métier, cartes des chapitres, anneau de progression ; porte DÉJÀ la section « Diese Seite erklären » quand une vue lui est passée"
+   },
+   {
+    "datei": "src/modules/tutorial/TutorialSpieler.jsx",
+    "rolle": "le lecteur d'un chapitre : voile, halo sur l'élément (data-anker), carte de la phrase, modes « Zeig es mir » et « Ich probiere es »"
+   },
+   {
+    "datei": "src/modules/tutorial/sitzung.js",
+    "rolle": "les deux gestes qui touchent sessionStorage et location : lire l'ordre de mission, quitter"
+   }
+  ],
+  "montage": [
+   {
+    "datei": "src/legacy/App.jsx",
+    "zeile": 3211,
+    "was": "l'hôte, à la racine, pour les seize profils"
+   },
+   {
+    "datei": "src/legacy/App.jsx",
+    "zeile": 3210,
+    "was": "le bandeau du monde d'exercice, à la place de la barre de démonstration"
+   },
+   {
+    "datei": "src/legacy/App.jsx",
+    "zeile": 3019,
+    "was": "le même bandeau sur les écrans de repli sans session (Wortlaut 357 : chaque écran porte la sortie)"
+   }
+  ],
+  "eingaenge": [
+   {
+    "datei": "src/legacy/App.jsx",
+    "zeile": 5227,
+    "anker": "menue-tutorial",
+    "wo": "l'onglet « Tutorial » en tête du menu latéral de chaque profil du bureau"
+   },
+   {
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19331,
+    "anker": "ma-tutorial",
+    "wo": "le bouton d'icône 🎓 dans la tête de l'app Mitarbeiter"
+   }
+  ],
+  "oeffnungGeraete": "l'invitation de la première fois (TutorialHost, erstesMalHier) : une seule fois par appareil, seulement sur josan-cockpit.de ou ?tutorial=auto"
+ },
+ "uebungsmodus": {
+  "_": "INVARIANT À CONSERVER : le Tutorial joue dans le mode de démonstration que l'app porte déjà (Beispieldaten, mémoire de l'appareil, aucune écriture vers le serveur). Les phrases ci-dessous sont extraites de la source en toutes lettres ; la nouvelle forme intégrée doit les tenir à l'identique.",
+  "versprechen": [
+   {
+    "datei": "src/modules/tutorial/TutorialStart.jsx",
+    "zeile": 120,
+    "satz": "Jedes Kapitel läuft im Übungsmodus mit Beispieldaten. Nichts wird gespeichert, niemand bekommt eine Meldung."
+   },
+   {
+    "datei": "src/modules/tutorial/TutorialStart.jsx",
+    "zeile": 146,
+    "satz": "Übungsmodus verlassen"
+   },
+   {
+    "datei": "src/modules/tutorial/TutorialHost.jsx",
+    "zeile": 35,
+    "satz": "Übungsmodus: Beispieldaten, nichts wird gespeichert."
+   },
+   {
+    "datei": "src/modules/tutorial/TutorialHost.jsx",
+    "zeile": 106,
+    "satz": "Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen."
+   }
+  ],
+  "mechanik": "auftragSetzen pose josan_tutorial et lève josan_demo, l'hôte RECHARGE ; chaque chapitre part d'un monde neuf ; auftragBeenden rend « neu_laden » (venu du vrai monde) ou « bleiben » (venu d'une démonstration)",
+  "rollen": "demoRolle : un profil de bureau garde le sien (d:<profil>), un Mitarbeiter joue le Mitarbeiter d'exemple (m:<name>), jamais son propre nom"
+ },
+ "speicher": [
+  {
+   "schluessel": "josan_tutorial",
+   "ablage": "sessionStorage",
+   "was": "l'ordre de mission (profil, chapitre, d'où l'on venait), lu après le rechargement",
+   "leserUndSchreiber": [
+    "scripts/tutorial/inventar.mjs",
+    "src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js",
+    "src/lib/tutorial/welt.js",
+    "src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js",
+    "src/modules/diagnose/sammler.js"
+   ]
+  },
+  {
+   "schluessel": "josan_demo",
+   "ablage": "sessionStorage",
+   "was": "le mode de démonstration (le Tutorial le lève, il existait avant lui)",
+   "leserUndSchreiber": [
+    "scripts/handbuch/aufnehmen.mjs",
+    "scripts/handbuch/einfuehrung-bilder.mjs",
+    "scripts/handbuch/unterweisung-bilder-dispo.mjs",
+    "scripts/handbuch/unterweisung-bilder.mjs",
+    "scripts/tutorial/inventar.mjs",
+    "scripts/v10/schirm/proben/_s86-90-transversal-voie3-gemeinsam.mjs",
+    "scripts/v10/schirm/proben/be/mitarbeiter-5.mjs",
+    "scripts/v10/schirm/proben/m8-k0345-schicht-lebenszyklus.schirm.mjs",
+    "scripts/v10/schirm/proben/m8-k0358-clause28-loeschbestaetigung.schirm.mjs",
+    "scripts/v10/schirm/proben/m8-k1541-n429-stammdaten-verwaltung.schirm.mjs",
+    "scripts/v10/schirm/proben/m9-k0336-convergence-ecriture-echouee.schirm.mjs",
+    "scripts/v10/schirm/proben/rz-demo-blick.schirm.mjs",
+    "src/__tests__/agenten-widerlegt-r25-r26-reset.test.js",
+    "src/__tests__/szenario.27c-globale-demo.test.js",
+    "src/__tests__/v10.be-recettes-310.test.js",
+    "src/legacy/App.jsx",
+    "src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js",
+    "src/lib/tutorial/welt.js",
+    "src/modules/demo/__tests__/agenten-axe-r25-a1-a4-a12-a13-rechte-ausloeser-zeit-und-spur.test.js",
+    "src/modules/demo/__tests__/agenten-axe-r25-a3-a10-a14-lebenszyklus-waisen-und-gewicht.test.js",
+    "src/modules/demo/__tests__/agenten-axe-r25-a5-a6-a7-raender-wiederholung-und-panne.test.js",
+    "src/modules/demo/__tests__/agenten-axe-r25-transversal-nebenlaeufigkeit-integritaet-grenzen.test.js",
+    "src/modules/demo/__tests__/agenten-nachspiel-werksreset-zwei-fahnen.test.js",
+    "src/modules/demo/__tests__/agenten-r25-dichtigkeit.test.js",
+    "src/modules/demo/__tests__/global.test.js",
+    "src/modules/demo/global.js"
+   ]
+  },
+  {
+   "schluessel": "josan:tutorial:fortschritt",
+   "ablage": "localStorage",
+   "was": "la progression par appareil : { [kapitelId]: { gesehen, zuletzt } } ; à CONSERVER par profil dans la forme intégrée",
+   "leserUndSchreiber": [
+    "scripts/tutorial/inventar.mjs",
+    "src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js",
+    "src/lib/tutorial/lauf.js"
+   ]
+  },
+  {
+   "schluessel": "josan:tutorial:angeboten",
+   "ablage": "localStorage",
+   "was": "l'invitation de la première fois, une fois par appareil",
+   "leserUndSchreiber": [
+    "scripts/tutorial/inventar.mjs",
+    "src/lib/tutorial/welt.js",
+    "src/modules/diagnose/sammler.js"
+   ]
+  }
+ ],
+ "i18n": {
+  "_": "la clé est la phrase allemande elle-même ; tt() la rend, i18n.auto.js porte les cinq langues (fr, en, tr, pl, ro), i18n.js les entrées à la main. La liste unique des textes du Tutorial vit dans scripts/tutorial/texte.mjs (jamais une seconde liste).",
+  "texte": 690,
+  "liste": "scripts/tutorial/texte.mjs",
+  "pruefung": "node scripts/tutorial/texte.mjs --fehlend"
+ },
+ "bancs": [
+  {
+   "datei": "src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js",
+   "garde": "le moteur pur, le progrès, l'ordre de mission ; les 82 chapitres bien formés, ids uniques, 1 à 3 minutes ; chaque ancre citée existe dans la source ; la porte de chaque vue (sichtAnker) existe ; les seize profils ; les six langues sans phrase manquante ; le monde de démonstration (anciens noms bannis, semaine ouverte)"
+  },
+  {
+   "datei": "src/lib/tutorial/__tests__/kapitel-chaque-phrase-affichee-a-ses-cinq-langues.test.js",
+   "garde": "tt() rend chaque phrase du Tutorial dans les cinq langues (fr, en, tr, pl, ro) ; la liste unique scripts/tutorial/texte.mjs reste branchée sur les champs que les écrans traduisent ; EXACTEMENT trois .jsx sous src/modules/tutorial (un quatrième écran y serait relevé par personne)"
+  },
+  {
+   "datei": "src/__tests__/n301-das-kreuz-lag-unter-der-kopfzeile.test.js",
+   "garde": "TutorialStart et TutorialSpieler se posent sur document.body (createPortal) : aucun ancêtre à transform ou backdrop-filter ne recadre leur position fixe"
+  },
+  {
+   "datei": "src/__tests__/v10.ladewache-echter-geste.test.js",
+   "garde": "TutorialSpieler est dans la liste fermée des fichiers autorisés à faire un .click() programmatique (il joue le geste comme une personne)"
+  },
+  {
+   "datei": "src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js",
+   "garde": "le préfixe « josan:tutorial: » est béni au schéma des clés ; josan_demo et josan_tutorial sont de l'ancien format, suivis par le contrôle des migrations"
+  },
+  {
+   "datei": "src/modules/koordination/__tests__/n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js",
+   "garde": "le dictionnaire ne prend pas leurs signes aux mots du Tutorial (GLEICHLAUT nommé mot par mot avec son motif)"
+  },
+  {
+   "datei": "src/__tests__/lauf4/woche3.test.js",
+   "garde": "« tutorial » est un module connu des gestes K7 du Drehbuch LAUF 4 (la troisième semaine le joue)"
+  },
+  {
+   "datei": "src/__tests__/p2.phasec-premium.test.js",
+   "garde": "la feuille du Tutorial est citée comme témoin du défaut n°301 (mention, la garde vit dans n301)"
+  }
+ ],
+ "profile": {
+  "mitarbeiter": {
+   "name": "Mitarbeiter",
+   "kapitel": [
+    "ma-heute",
+    "ma-plan",
+    "ma-verfuegbarkeit",
+    "ma-stunden",
+    "ma-antraege",
+    "ma-material",
+    "ma-benachrichtigungen",
+    "ma-material-vor-der-schicht",
+    "ma-einweisung-nachweis"
+   ]
+  },
+  "einsatzleiter": {
+   "name": "Einsatzleitung",
+   "kapitel": [
+    "el-wochenplan",
+    "el-wochenplan-zeilen",
+    "el-planungsassistent",
+    "el-checkliste",
+    "einsatzleiter-kompass",
+    "einsatzleiter-assistent"
+   ]
+  },
+  "teamleiter": {
+   "name": "Teamleiter",
+   "kapitel": [
+    "tl-durchfuehrung-pruefen",
+    "tl-abweichungen-lesen",
+    "tl-lnw-vorbereiten",
+    "teamleiter-kompass",
+    "teamleiter-assistent"
+   ]
+  },
+  "chefin": {
+   "name": "Geschäftsführung",
+   "kapitel": [
+    "gf-stand-des-hauses",
+    "gf-entscheiden",
+    "gf-bericht-lesen",
+    "chefin-kompass",
+    "chefin-assistent"
+   ]
+  },
+  "lohn": {
+   "name": "Lohnbuchhaltung",
+   "kapitel": [
+    "lohn-stunden-pruefen",
+    "lohn-abweichung-klaeren",
+    "lohn-monat-abschliessen",
+    "lohn-kompass",
+    "lohn-assistent"
+   ]
+  },
+  "verwaltung": {
+   "name": "Verwaltung",
+   "kapitel": [
+    "vw-wer-ist-planbar",
+    "vw-nachweis-erfassen",
+    "vw-nachweis-pruefen",
+    "verwaltung-kompass",
+    "verwaltung-assistent"
+   ]
+  },
+  "material": {
+   "name": "Materialwirtschaft",
+   "kapitel": [
+    "mat-woche",
+    "mat-bestand-radar",
+    "mat-verbrauch",
+    "material-kompass",
+    "material-assistent"
+   ]
+  },
+  "fuhrpark": {
+   "name": "Fuhrpark",
+   "kapitel": [
+    "fp-fahrzeuge",
+    "fp-protokolle",
+    "fp-fristen",
+    "fuhrpark-kompass",
+    "fuhrpark-assistent"
+   ]
+  },
+  "kraftstoff": {
+   "name": "Kraftstoff",
+   "kapitel": [
+    "kf-anfrage-entscheiden",
+    "kf-belege",
+    "kf-salden",
+    "kraftstoff-assistent"
+   ]
+  },
+  "unterkunft": {
+   "name": "Unterkunft",
+   "kapitel": [
+    "uk-wer-braucht-ein-bett",
+    "uk-entscheiden-und-begruenden",
+    "uk-automatische-pruefung",
+    "unterkunft-kompass",
+    "unterkunft-assistent"
+   ]
+  },
+  "fahrgemeinschaft": {
+   "name": "Fahrgemeinschaft",
+   "kapitel": [
+    "fg-abfahrten",
+    "fg-auto-bestaetigen",
+    "fg-nach-planaenderung",
+    "fahrgemeinschaft-kompass",
+    "fahrgemeinschaft-assistent"
+   ]
+  },
+  "statistiker": {
+   "name": "Statistiker",
+   "kapitel": [
+    "st-wirtschaft",
+    "st-beitraege",
+    "st-reihen",
+    "statistiker-assistent"
+   ]
+  },
+  "lnb": {
+   "name": "LN-Management",
+   "kapitel": [
+    "lnb-postfach-lesen",
+    "lnb-vorbereiten-freigeben",
+    "lnb-scan-zuordnen",
+    "lnb-kompass",
+    "lnb-assistent"
+   ]
+  },
+  "projektmanager": {
+   "name": "Projektmanager",
+   "kapitel": [
+    "pm-projekt-lesen",
+    "pm-machbarkeit",
+    "pm-nachtrag",
+    "projektmanager-assistent"
+   ]
+  },
+  "qm": {
+   "name": "Qualitätsmanagement",
+   "kapitel": [
+    "qm-abweichung",
+    "qm-freigabe",
+    "qm-audit",
+    "qm-kompass",
+    "qm-assistent"
+   ]
+  },
+  "master": {
+   "name": "Administrator",
+   "kapitel": [
+    "adm-konten-rechte",
+    "adm-system-health",
+    "adm-verlauf",
+    "master-kompass",
+    "master-assistent"
+   ]
+  }
+ },
+ "sichten": {
+  "heute": {
+   "kapitel": [
+    "ma-heute",
+    "ma-material-vor-der-schicht",
+    "ma-einweisung-nachweis"
+   ],
+   "profile": [
+    "mitarbeiter"
+   ]
+  },
+  "plan": {
+   "kapitel": [
+    "ma-plan",
+    "el-wochenplan",
+    "el-wochenplan-zeilen",
+    "el-planungsassistent",
+    "el-checkliste"
+   ],
+   "profile": [
+    "mitarbeiter",
+    "einsatzleiter"
+   ]
+  },
+  "profil": {
+   "kapitel": [
+    "ma-verfuegbarkeit",
+    "ma-benachrichtigungen"
+   ],
+   "profile": [
+    "mitarbeiter"
+   ]
+  },
+  "stunden": {
+   "kapitel": [
+    "ma-stunden"
+   ],
+   "profile": [
+    "mitarbeiter"
+   ]
+  },
+  "antr": {
+   "kapitel": [
+    "ma-antraege"
+   ],
+   "profile": [
+    "mitarbeiter"
+   ]
+  },
+  "material": {
+   "kapitel": [
+    "ma-material",
+    "mat-woche",
+    "mat-bestand-radar",
+    "mat-verbrauch",
+    "material-kompass"
+   ],
+   "profile": [
+    "mitarbeiter",
+    "material"
+   ]
+  },
+  "unbest": {
+   "kapitel": [
+    "einsatzleiter-kompass"
+   ],
+   "profile": [
+    "einsatzleiter"
+   ]
+  },
+  "assistent": {
+   "kapitel": [
+    "einsatzleiter-assistent",
+    "teamleiter-assistent",
+    "chefin-assistent",
+    "lohn-assistent",
+    "verwaltung-assistent",
+    "material-assistent",
+    "fuhrpark-assistent",
+    "kraftstoff-assistent",
+    "unterkunft-assistent",
+    "fahrgemeinschaft-assistent",
+    "statistiker-assistent",
+    "lnb-assistent",
+    "projektmanager-assistent",
+    "qm-assistent",
+    "master-assistent"
+   ],
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "chefin",
+    "lohn",
+    "verwaltung",
+    "material",
+    "fuhrpark",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "lnb",
+    "projektmanager",
+    "qm",
+    "master"
+   ]
+  },
+  "durchfuehrung": {
+   "kapitel": [
+    "tl-durchfuehrung-pruefen",
+    "tl-abweichungen-lesen"
+   ],
+   "profile": [
+    "teamleiter"
+   ]
+  },
+  "ln": {
+   "kapitel": [
+    "tl-lnw-vorbereiten",
+    "lnb-postfach-lesen",
+    "lnb-vorbereiten-freigeben",
+    "lnb-scan-zuordnen",
+    "lnb-kompass"
+   ],
+   "profile": [
+    "teamleiter",
+    "lnb"
+   ]
+  },
+  "koord": {
+   "kapitel": [
+    "teamleiter-kompass"
+   ],
+   "profile": [
+    "teamleiter"
+   ]
+  },
+  "gfcockpit": {
+   "kapitel": [
+    "gf-stand-des-hauses",
+    "gf-entscheiden",
+    "gf-bericht-lesen",
+    "chefin-kompass",
+    "master-kompass"
+   ],
+   "profile": [
+    "chefin",
+    "master"
+   ]
+  },
+  "lohnmonat": {
+   "kapitel": [
+    "lohn-stunden-pruefen",
+    "lohn-abweichung-klaeren",
+    "lohn-monat-abschliessen"
+   ],
+   "profile": [
+    "lohn"
+   ]
+  },
+  "lohnauto": {
+   "kapitel": [
+    "lohn-kompass"
+   ],
+   "profile": [
+    "lohn"
+   ]
+  },
+  "dokumente": {
+   "kapitel": [
+    "vw-wer-ist-planbar",
+    "vw-nachweis-erfassen",
+    "vw-nachweis-pruefen",
+    "verwaltung-kompass"
+   ],
+   "profile": [
+    "verwaltung"
+   ]
+  },
+  "fzliste": {
+   "kapitel": [
+    "fp-fahrzeuge",
+    "fuhrpark-kompass"
+   ],
+   "profile": [
+    "fuhrpark"
+   ]
+  },
+  "fzprotokoll": {
+   "kapitel": [
+    "fp-protokolle"
+   ],
+   "profile": [
+    "fuhrpark"
+   ]
+  },
+  "fzwartung": {
+   "kapitel": [
+    "fp-fristen"
+   ],
+   "profile": [
+    "fuhrpark"
+   ]
+  },
+  "fuel": {
+   "kapitel": [
+    "kf-anfrage-entscheiden",
+    "kf-belege",
+    "kf-salden"
+   ],
+   "profile": [
+    "kraftstoff"
+   ]
+  },
+  "unterkunft": {
+   "kapitel": [
+    "uk-wer-braucht-ein-bett",
+    "uk-entscheiden-und-begruenden",
+    "uk-automatische-pruefung",
+    "unterkunft-kompass"
+   ],
+   "profile": [
+    "unterkunft"
+   ]
+  },
+  "fahrgemeinschaft": {
+   "kapitel": [
+    "fg-abfahrten",
+    "fg-auto-bestaetigen",
+    "fg-nach-planaenderung",
+    "fahrgemeinschaft-kompass"
+   ],
+   "profile": [
+    "fahrgemeinschaft"
+   ]
+  },
+  "defizit": {
+   "kapitel": [
+    "st-wirtschaft",
+    "st-beitraege",
+    "st-reihen"
+   ],
+   "profile": [
+    "statistiker"
+   ]
+  },
+  "projekte": {
+   "kapitel": [
+    "pm-projekt-lesen",
+    "pm-machbarkeit",
+    "pm-nachtrag"
+   ],
+   "profile": [
+    "projektmanager"
+   ]
+  },
+  "abweichungen": {
+   "kapitel": [
+    "qm-abweichung"
+   ],
+   "profile": [
+    "qm"
+   ]
+  },
+  "postfach": {
+   "kapitel": [
+    "qm-freigabe",
+    "qm-audit",
+    "qm-kompass"
+   ],
+   "profile": [
+    "qm"
+   ]
+  },
+  "stamm": {
+   "kapitel": [
+    "adm-konten-rechte"
+   ],
+   "profile": [
+    "master"
+   ]
+  },
+  "diagnose": {
+   "kapitel": [
+    "adm-system-health"
+   ],
+   "profile": [
+    "master"
+   ]
+  },
+  "verlauf": {
+   "kapitel": [
+    "adm-verlauf"
+   ],
+   "profile": [
+    "master"
+   ]
+  }
+ },
+ "module": {
+  "Heute": [
+   "ma-heute",
+   "ma-einweisung-nachweis"
+  ],
+  "Plan": [
+   "ma-plan"
+  ],
+  "Profil": [
+   "ma-verfuegbarkeit",
+   "ma-benachrichtigungen"
+  ],
+  "Stunden": [
+   "ma-stunden",
+   "lohn-stunden-pruefen"
+  ],
+  "Anträge": [
+   "ma-antraege"
+  ],
+  "Material": [
+   "ma-material",
+   "ma-material-vor-der-schicht",
+   "mat-woche",
+   "mat-bestand-radar",
+   "mat-verbrauch"
+  ],
+  "Wochenplan": [
+   "el-wochenplan",
+   "el-wochenplan-zeilen"
+  ],
+  "Planungsassistent": [
+   "el-planungsassistent"
+  ],
+  "Checkliste": [
+   "el-checkliste"
+  ],
+  "Kompass": [
+   "einsatzleiter-kompass",
+   "teamleiter-kompass",
+   "gf-entscheiden",
+   "chefin-kompass",
+   "lohn-kompass",
+   "verwaltung-kompass",
+   "material-kompass",
+   "fuhrpark-kompass",
+   "unterkunft-kompass",
+   "fahrgemeinschaft-kompass",
+   "lnb-kompass",
+   "qm-kompass",
+   "master-kompass"
+  ],
+  "Josan-Assistent": [
+   "einsatzleiter-assistent",
+   "teamleiter-assistent",
+   "chefin-assistent",
+   "lohn-assistent",
+   "verwaltung-assistent",
+   "material-assistent",
+   "fuhrpark-assistent",
+   "kraftstoff-assistent",
+   "unterkunft-assistent",
+   "fahrgemeinschaft-assistent",
+   "statistiker-assistent",
+   "lnb-assistent",
+   "projektmanager-assistent",
+   "qm-assistent",
+   "master-assistent"
+  ],
+  "Durchführung": [
+   "tl-durchfuehrung-pruefen",
+   "tl-abweichungen-lesen"
+  ],
+  "Leistungsnachweis": [
+   "tl-lnw-vorbereiten",
+   "lnb-vorbereiten-freigeben"
+  ],
+  "Cockpit": [
+   "gf-stand-des-hauses"
+  ],
+  "Berichte": [
+   "gf-bericht-lesen"
+  ],
+  "Lohn": [
+   "lohn-abweichung-klaeren"
+  ],
+  "Monat": [
+   "lohn-monat-abschliessen"
+  ],
+  "Nachweise": [
+   "vw-wer-ist-planbar"
+  ],
+  "Akte": [
+   "vw-nachweis-erfassen"
+  ],
+  "Kontrolle": [
+   "vw-nachweis-pruefen"
+  ],
+  "Fuhrpark": [
+   "fp-fahrzeuge",
+   "fp-protokolle",
+   "fp-fristen"
+  ],
+  "Kraftstoff": [
+   "kf-anfrage-entscheiden",
+   "kf-belege",
+   "kf-salden"
+  ],
+  "Unterkunft": [
+   "uk-wer-braucht-ein-bett",
+   "uk-entscheiden-und-begruenden",
+   "uk-automatische-pruefung"
+  ],
+  "Fahrgemeinschaft": [
+   "fg-abfahrten",
+   "fg-auto-bestaetigen",
+   "fg-nach-planaenderung"
+  ],
+  "Wirtschaft": [
+   "st-wirtschaft",
+   "st-beitraege",
+   "st-reihen"
+  ],
+  "Postfach": [
+   "lnb-postfach-lesen",
+   "lnb-scan-zuordnen"
+  ],
+  "Projekte": [
+   "pm-projekt-lesen",
+   "pm-nachtrag"
+  ],
+  "Machbarkeit": [
+   "pm-machbarkeit"
+  ],
+  "Abweichungen": [
+   "qm-abweichung"
+  ],
+  "QM-Freigabe": [
+   "qm-freigabe"
+  ],
+  "Audit": [
+   "qm-audit"
+  ],
+  "Konten": [
+   "adm-konten-rechte"
+  ],
+  "System-Health": [
+   "adm-system-health"
+  ],
+  "Verlauf": [
+   "adm-verlauf"
+  ]
+ },
+ "kapitel": [
+  {
+   "id": "ma-heute",
+   "profil": "mitarbeiter",
+   "modul": "Heute",
+   "titel": "Meine Schicht heute",
+   "minuten": 2,
+   "sicht": "heute",
+   "sichtErlaubt": true,
+   "tor": "ma-tab-heute",
+   "datei": "src/lib/tutorial/kapitel/mitarbeiter.js",
+   "schritte": [
+    {
+     "id": "mappe",
+     "geste": "lesen",
+     "anker": "sakra-mappe-kopf"
+    },
+    {
+     "id": "zeit",
+     "geste": "lesen",
+     "anker": "sakra-mappe-zeit"
+    },
+    {
+     "id": "treffpunkt",
+     "geste": "lesen",
+     "anker": "sakra-mappe-treffpunkt"
+    },
+    {
+     "id": "funktion",
+     "geste": "lesen",
+     "anker": "sakra-mappe-funktion"
+    },
+    {
+     "id": "offen",
+     "geste": "lesen",
+     "anker": "sakra-mappe-kopfpunkte"
+    },
+    {
+     "id": "dokumente",
+     "geste": "lesen",
+     "anker": "sakra-mappe-dokumente"
+    },
+    {
+     "id": "chat",
+     "geste": "tippen",
+     "anker": "sakra-mappe-chat-oeffnen"
+    }
+   ],
+   "anker": [
+    "sakra-mappe-kopf",
+    "sakra-mappe-zeit",
+    "sakra-mappe-treffpunkt",
+    "sakra-mappe-funktion",
+    "sakra-mappe-kopfpunkte",
+    "sakra-mappe-dokumente",
+    "sakra-mappe-chat-oeffnen"
+   ],
+   "schluessel": [
+    "Meine Schicht heute",
+    "Du siehst auf einen Blick, wo und wann du heute arbeitest und was noch fehlt.",
+    "Heute",
+    "Das ist deine Mappe für heute. Sie zeigt nur deine eigene Schicht.",
+    "Hier stehen Beginn und Ende deiner Schicht.",
+    "Der Treffpunkt: Dort triffst du dein Team vor der Schicht.",
+    "Deine Funktion in dieser Schicht steht hier.",
+    "Was vor der Schicht noch offen ist, steht in dieser Liste.",
+    "Dokumente für deine Schicht erscheinen hier. Unterschreiben musst du immer selbst, mit dem Finger.",
+    "Ein Tipp öffnet den Chat deiner Schicht. Dort erreichst du dein Team.",
+    "Schau vor jeder Schicht in deine Mappe.",
+    "Steht dort „nicht gemessen“, weiß die App es nicht. Das ist kein OK.",
+    "Ein leeres Feld ist keine Freigabe. Frag im Zweifel die Einsatzleitung."
+   ]
+  },
+  {
+   "id": "ma-plan",
+   "profil": "mitarbeiter",
+   "modul": "Plan",
+   "titel": "Mein Plan und meine Bestätigung",
+   "minuten": 2,
+   "sicht": "plan",
+   "sichtErlaubt": true,
+   "tor": "ma-tab-plan",
+   "datei": "src/lib/tutorial/kapitel/mitarbeiter.js",
+   "schritte": [
+    {
+     "id": "naechste",
+     "geste": "lesen",
+     "anker": "ma-plan-naechste"
+    },
+    {
+     "id": "stand",
+     "geste": "lesen",
+     "anker": "bestaetigung.zeile"
+    },
+    {
+     "id": "nein",
+     "geste": "lesen",
+     "anker": "bestaetigung.nein"
+    }
+   ],
+   "anker": [
+    "ma-plan-naechste",
+    "bestaetigung.zeile",
+    "bestaetigung.nein"
+   ],
+   "schluessel": [
+    "Mein Plan und meine Bestätigung",
+    "Du siehst deine nächsten Schichten und sagst der Einsatzleitung, ob du kommst.",
+    "Plan",
+    "Ganz oben steht deine nächste Schicht: Ort, Uhrzeit und Funktion.",
+    "Unter jeder Schicht siehst du, ob du sie schon bestätigt hast.",
+    "Kannst du nicht kommen, tippst du auf Ablehnen und schreibst den Grund dazu.",
+    "Bestätige jede Schicht, sobald sie im Plan steht.",
+    "Ändert sich eine Schicht, fragt dich die App noch einmal.",
+    "Ablehnen ohne Grund hilft niemandem: Die Einsatzleitung braucht ihn, um Ersatz zu finden."
+   ]
+  },
+  {
+   "id": "ma-verfuegbarkeit",
+   "profil": "mitarbeiter",
+   "modul": "Profil",
+   "titel": "Meine Verfügbarkeit",
+   "minuten": 1,
+   "sicht": "profil",
+   "sichtErlaubt": true,
+   "tor": "ma-tab-profil",
+   "datei": "src/lib/tutorial/kapitel/mitarbeiter.js",
+   "schritte": [
+    {
+     "id": "tage",
+     "geste": "lesen",
+     "anker": "ma-verfuegbarkeit"
+    },
+    {
+     "id": "wechsel",
+     "geste": "lesen",
+     "anker": "ma-verfuegbarkeit"
+    }
+   ],
+   "anker": [
+    "ma-verfuegbarkeit"
+   ],
+   "schluessel": [
+    "Meine Verfügbarkeit",
+    "Du sagst, an welchen Tagen du arbeiten möchtest und an welchen nicht.",
+    "Profil",
+    "Hier stehen die nächsten drei Wochen, Tag für Tag.",
+    "Tippe auf einen Tag: einmal für „möchte gern arbeiten“, noch einmal für „nicht verfügbar“.",
+    "Die Einsatzleitung sieht deine Angabe sofort bei der Planung.",
+    "Eine Angabe hier ist kein Urlaubsantrag. Urlaub stellst du unter Anträge."
+   ]
+  },
+  {
+   "id": "ma-stunden",
+   "profil": "mitarbeiter",
+   "modul": "Stunden",
+   "titel": "Meine Stunden",
+   "minuten": 1,
+   "sicht": "stunden",
+   "sichtErlaubt": true,
+   "tor": "ma-tab-stunden",
+   "datei": "src/lib/tutorial/kapitel/mitarbeiter.js",
+   "schritte": [
+    {
+     "id": "monat",
+     "geste": "lesen",
+     "anker": "ma-stunden-kopf"
+    },
+    {
+     "id": "verlauf",
+     "geste": "lesen",
+     "anker": null
+    }
+   ],
+   "anker": [
+    "ma-stunden-kopf"
+   ],
+   "schluessel": [
+    "Meine Stunden",
+    "Du prüfst selbst, wie viele Stunden für dich gezählt wurden.",
+    "Stunden",
+    "Das sind deine Netto-Stunden in diesem Monat, ohne Pausen.",
+    "Darunter findest du den Verlauf pro Tag, Woche oder Monat und dein Urlaubskonto.",
+    "Stimmt eine Zahl nicht, schreib der Lohnbuchhaltung im Chat."
+   ]
+  },
+  {
+   "id": "ma-antraege",
+   "profil": "mitarbeiter",
+   "modul": "Anträge",
+   "titel": "Anträge und Tankbeleg",
+   "minuten": 2,
+   "sicht": "antr",
+   "sichtErlaubt": true,
+   "tor": "ma-tab-antr",
+   "datei": "src/lib/tutorial/kapitel/mitarbeiter.js",
+   "schritte": [
+    {
+     "id": "urlaub",
+     "geste": "lesen",
+     "anker": "ma-antrag-urlaub"
+    },
+    {
+     "id": "kraftstoff",
+     "geste": "tippen",
+     "anker": "ma-antrag-kraftstoff"
+    }
+   ],
+   "anker": [
+    "ma-antrag-urlaub",
+    "ma-antrag-kraftstoff"
+   ],
+   "schluessel": [
+    "Anträge und Tankbeleg",
+    "Urlaub, Krankmeldung und Tankbeleg gehen von hier direkt an das Büro.",
+    "Anträge",
+    "Urlaub beantragst du hier. Du wählst die Tage und schickst den Antrag ab.",
+    "Unter Kraftstoff reichst du deinen Tankbeleg ein, mit Foto.",
+    "Ein Antrag gilt erst, wenn er genehmigt ist. Den Stand siehst du auf dieser Seite.",
+    "Ein Tankbeleg ohne Foto kann nicht erstattet werden."
+   ]
+  },
+  {
+   "id": "ma-material",
+   "profil": "mitarbeiter",
+   "modul": "Material",
+   "titel": "Mein Material",
+   "minuten": 1,
+   "sicht": "material",
+   "sichtErlaubt": true,
+   "tor": "ma-tab-material",
+   "datei": "src/lib/tutorial/kapitel/mitarbeiter.js",
+   "schritte": [
+    {
+     "id": "scan",
+     "geste": "lesen",
+     "anker": "ma-material-scan"
+    },
+    {
+     "id": "beimir",
+     "geste": "lesen",
+     "anker": null
+    }
+   ],
+   "anker": [
+    "ma-material-scan"
+   ],
+   "schluessel": [
+    "Mein Material",
+    "Du weißt jederzeit, welches Material bei dir ist, und gibst es sauber zurück.",
+    "Material",
+    "Scanne den QR-Code, wenn du Material mitnimmst und wenn du es zurückbringst.",
+    "Was du mitgenommen hast, steht unter „Noch bei mir“, bis das Lager die Rückgabe geprüft hat.",
+    "Erst der Scan bei der Rückgabe nimmt das Material von deiner Liste."
+   ]
+  },
+  {
+   "id": "ma-benachrichtigungen",
+   "profil": "mitarbeiter",
+   "modul": "Profil",
+   "titel": "Benachrichtigungen einschalten",
+   "minuten": 1,
+   "sicht": "profil",
+   "sichtErlaubt": true,
+   "tor": "ma-tab-profil",
+   "datei": "src/lib/tutorial/kapitel/mitarbeiter.js",
+   "schritte": [
+    {
+     "id": "abschnitt",
+     "geste": "lesen",
+     "anker": "ma-profil.benachrichtigungen"
+    },
+    {
+     "id": "aktivieren",
+     "geste": "lesen",
+     "anker": "push.aktivieren"
+    }
+   ],
+   "anker": [
+    "ma-profil.benachrichtigungen",
+    "push.aktivieren"
+   ],
+   "schluessel": [
+    "Benachrichtigungen einschalten",
+    "Mit Push erfährst du sofort, wenn sich dein Plan ändert, auch wenn die App geschlossen ist.",
+    "Profil",
+    "In deinem Profil stehen die Benachrichtigungen: Schicht-Zuweisungen, Änderungen und Erinnerungen.",
+    "Ein Tipp schaltet Push ein. Dein Telefon fragt dich einmal um Erlaubnis; antworte mit Ja.",
+    "Ohne Push siehst du eine Änderung erst, wenn du die App öffnest.",
+    "Du kannst Push hier jederzeit wieder ausschalten.",
+    "Die Frage des Telefons wegdrücken. Dann bleibt Push aus, bis du es in den Einstellungen des Telefons erlaubst."
+   ]
+  },
+  {
+   "id": "ma-material-vor-der-schicht",
+   "profil": "mitarbeiter",
+   "modul": "Material",
+   "titel": "Mein Material vor der Schicht",
+   "minuten": 2,
+   "sicht": "heute",
+   "sichtErlaubt": true,
+   "tor": "ma-tab-heute",
+   "datei": "src/lib/tutorial/kapitel/mitarbeiter.js",
+   "schritte": [
+    {
+     "id": "erwartet",
+     "geste": "lesen",
+     "anker": "sakra-mappe-material-erwartet"
+    },
+    {
+     "id": "posten",
+     "geste": "lesen",
+     "anker": "sakra-mappe-material-posten"
+    },
+    {
+     "id": "beimir",
+     "geste": "lesen",
+     "anker": "sakra-mappe-material-beimir"
+    },
+    {
+     "id": "eigentum",
+     "geste": "lesen",
+     "anker": "sakra-mappe-material-eigentum"
+    },
+    {
+     "id": "nicht",
+     "geste": "lesen",
+     "anker": "sakra-mappe-material-nicht-erhalten"
+    }
+   ],
+   "anker": [
+    "sakra-mappe-material-erwartet",
+    "sakra-mappe-material-posten",
+    "sakra-mappe-material-beimir",
+    "sakra-mappe-material-eigentum",
+    "sakra-mappe-material-nicht-erhalten"
+   ],
+   "schluessel": [
+    "Mein Material vor der Schicht",
+    "Deine Mappe sagt, welches Material für deine Schicht erwartet wird, was schon bei dir ist, und was fehlt.",
+    "Material",
+    "Hier steht, was für deine Schicht vorgesehen ist.",
+    "Jede Zeile ist ein Gegenstand mit seiner Menge.",
+    "„Bei mir“ zeigt, was schon auf dich gebucht ist.",
+    "Gehört ein Gerät einer Fremdfirma, steht das dabei. Dann stellt die Fremdfirma es bereit.",
+    "„Nicht erhalten“ meldet, dass etwas fehlt. Die Materialwirtschaft bekommt sofort eine Aufgabe mit Schicht, Ort und Gegenstand.",
+    "Melde ein fehlendes Teil vor der Schicht, nicht danach. Dann kann noch jemand helfen.",
+    "Ohne ein vorgesehenes Gerät losfahren, ohne es zu melden."
+   ]
+  },
+  {
+   "id": "ma-einweisung-nachweis",
+   "profil": "mitarbeiter",
+   "modul": "Heute",
+   "titel": "Einweisung und Leistungsnachweis in der Mappe",
+   "minuten": 2,
+   "sicht": "heute",
+   "sichtErlaubt": true,
+   "tor": "ma-tab-heute",
+   "datei": "src/lib/tutorial/kapitel/mitarbeiter.js",
+   "schritte": [
+    {
+     "id": "einweisung",
+     "geste": "lesen",
+     "anker": "sakra-mappe-einweisung-stand"
+    },
+    {
+     "id": "nachweis",
+     "geste": "lesen",
+     "anker": "sakra-mappe-nachweis-stand"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "sakra-mappe-nachweis-oeffnen"
+    },
+    {
+     "id": "kontakt",
+     "geste": "lesen",
+     "anker": "sakra-mappe-kontakt"
+    },
+    {
+     "id": "kunde",
+     "geste": "lesen",
+     "anker": "sakra-mappe-kunde"
+    }
+   ],
+   "anker": [
+    "sakra-mappe-einweisung-stand",
+    "sakra-mappe-nachweis-stand",
+    "sakra-mappe-nachweis-oeffnen",
+    "sakra-mappe-kontakt",
+    "sakra-mappe-kunde"
+   ],
+   "schluessel": [
+    "Einweisung und Leistungsnachweis in der Mappe",
+    "Vor der Schicht wartet vielleicht eine Einweisung, danach dein Leistungsnachweis. Beides steht in deiner Mappe.",
+    "Heute",
+    "Hier steht, ob deine Einweisung für diese Schicht vorliegt.",
+    "Der Stand deines Leistungsnachweises: offen, unterschrieben, abgegeben.",
+    "Du öffnest den Nachweis und unterschreibst selbst. Das Tutorial unterschreibt nie für dich.",
+    "Die Kontakte deiner Schicht: wen du anrufst, wenn etwas fehlt.",
+    "Der Kunde und seine Ansprechperson vor Ort stehen hier.",
+    "Ohne Einweisung beginnt die Schicht nicht. Fehlt sie, sag es sofort.",
+    "Den Nachweis erst Tage später unterschreiben. Dann fehlt er im Postfach."
+   ]
+  },
+  {
+   "id": "el-wochenplan",
+   "profil": "einsatzleiter",
+   "modul": "Wochenplan",
+   "titel": "Den Wochenplan lesen",
+   "minuten": 2,
+   "sicht": "plan",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-plan",
+   "datei": "src/lib/tutorial/kapitel/einsatzleiter.js",
+   "schritte": [
+    {
+     "id": "raster",
+     "geste": "lesen",
+     "anker": "wochenplan.raster"
+    },
+    {
+     "id": "karte",
+     "geste": "lesen",
+     "anker": "wochenplan.karte"
+    },
+    {
+     "id": "besetzung",
+     "geste": "lesen",
+     "anker": "wochenplan.besetzung"
+    },
+    {
+     "id": "fuss",
+     "geste": "lesen",
+     "anker": "wochenplan.fuss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "tippen",
+     "anker": "wochenplan.karte"
+    }
+   ],
+   "anker": [
+    "wochenplan.raster",
+    "wochenplan.karte",
+    "wochenplan.besetzung",
+    "wochenplan.fuss"
+   ],
+   "schluessel": [
+    "Den Wochenplan lesen",
+    "Du siehst die ganze Woche: jede Baustelle, jede Schicht, und was noch fehlt.",
+    "Wochenplan",
+    "Der Wochenplan zeigt sieben Tage nebeneinander. Jede Karte ist eine Baustelle an einem Tag.",
+    "Eine Karte nennt Baustelle, Uhrzeit, Kunde und Auftragsnummer. Die Farbe am Rand zeigt den Stand.",
+    "Hier steht, wer eingeplant ist. Grün heißt bestätigt, Orange noch offen, Rot abgelehnt.",
+    "Unten auf der Karte siehst du, was für diese Schicht schon erledigt ist.",
+    "Ein Tipp auf die Karte öffnet die Schicht mit allen Einzelheiten.",
+    "Die Farbe einer Karte sagt dir, wo du zuerst hinschauen musst.",
+    "Ein leerer Posten ist nie in Ordnung: Er ist offen.",
+    "Orange heißt nicht bestätigt. Rechne erst mit einer Person, wenn sie grün ist."
+   ]
+  },
+  {
+   "id": "el-wochenplan-zeilen",
+   "profil": "einsatzleiter",
+   "modul": "Wochenplan",
+   "titel": "Baustellen in Zeilen planen",
+   "minuten": 2,
+   "sicht": "plan",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-plan",
+   "datei": "src/lib/tutorial/kapitel/einsatzleiter.js",
+   "schritte": [
+    {
+     "id": "zeile",
+     "geste": "lesen",
+     "anker": "wochenplan.zeile"
+    },
+    {
+     "id": "rot",
+     "geste": "lesen",
+     "anker": "wochenplan.zeile"
+    },
+    {
+     "id": "duplizieren",
+     "geste": "lesen",
+     "anker": "wochenplan.duplizieren"
+    },
+    {
+     "id": "schichten",
+     "geste": "lesen",
+     "anker": "wochenplan.schichten"
+    }
+   ],
+   "anker": [
+    "wochenplan.zeile",
+    "wochenplan.duplizieren",
+    "wochenplan.schichten"
+   ],
+   "schluessel": [
+    "Baustellen in Zeilen planen",
+    "Eine Baustelle bleibt die ganze Woche auf ihrer Zeile. So siehst du sofort, was fehlt.",
+    "Wochenplan",
+    "Jede Baustelle hat ihre eigene Zeile. Früh-, Spät- und Nachtschicht stehen untereinander in derselben Zeile.",
+    "Dunkelrot heißt: Hier fehlt noch etwas. Die Karte sagt dir, was fehlt.",
+    "Mit ⧉ übernimmst du einen ganzen Tag auf die folgenden Tage und passt ihn danach an.",
+    "„+ Schicht“ legt Früh-, Spät- oder Nachtschicht an, auch rund um die Uhr.",
+    "Eine neue Baustelle hat keine Uhrzeit. Du trägst sie selbst ein.",
+    "Einen duplizierten Tag nicht anzupassen: „⧉ von Mo“ bleibt stehen, bis du ihn geprüft hast."
+   ]
+  },
+  {
+   "id": "el-planungsassistent",
+   "profil": "einsatzleiter",
+   "modul": "Planungsassistent",
+   "titel": "Einen Posten mit dem Planungsassistenten besetzen",
+   "minuten": 3,
+   "sicht": "plan",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-plan",
+   "datei": "src/lib/tutorial/kapitel/einsatzleiter.js",
+   "schritte": [
+    {
+     "id": "panel",
+     "geste": "lesen",
+     "anker": "planung.panel"
+    },
+    {
+     "id": "vorschlagen",
+     "geste": "tippen",
+     "anker": "planung.woche-vorschlagen"
+    },
+    {
+     "id": "vorschlag",
+     "geste": "lesen",
+     "anker": "planung.vorschlag"
+    },
+    {
+     "id": "ja",
+     "geste": "lesen",
+     "anker": "planung.vorschlag"
+    }
+   ],
+   "anker": [
+    "planung.panel",
+    "planung.woche-vorschlagen",
+    "planung.vorschlag"
+   ],
+   "schluessel": [
+    "Einen Posten mit dem Planungsassistenten besetzen",
+    "Der Assistent schlägt für jeden offenen Posten eine passende Person vor. Du entscheidest.",
+    "Planungsassistent",
+    "Der Planungsassistent sammelt, was in dieser Woche noch zu tun ist.",
+    "„Woche vorschlagen“ sucht für jeden offenen Posten eine Person.",
+    "Jeder Vorschlag nennt seine Gründe: Qualifikation, Ruhezeit und Entfernung.",
+    "Erst dein Ja trägt eine Person in den Plan ein. Vorher ist nichts gespeichert.",
+    "Nichts wird ohne dein Ja eingetragen.",
+    "Findet der Assistent niemanden, sagt er dir, warum.",
+    "Ein Vorschlag ist keine Zusage: Die Person muss die Schicht noch bestätigen."
+   ]
+  },
+  {
+   "id": "el-checkliste",
+   "profil": "einsatzleiter",
+   "modul": "Checkliste",
+   "titel": "Checkliste und Leistungsnachweis vorbereiten",
+   "minuten": 3,
+   "sicht": "plan",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-plan",
+   "datei": "src/lib/tutorial/kapitel/einsatzleiter.js",
+   "schritte": [
+    {
+     "id": "karte",
+     "geste": "tippen",
+     "anker": "wochenplan.karte"
+    },
+    {
+     "id": "detail",
+     "geste": "tippen",
+     "anker": "wochenplan.zelle.zusatz.detail"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "tippen",
+     "anker": "schicht-detail.phasec.checkliste"
+    },
+    {
+     "id": "kopf",
+     "geste": "lesen",
+     "anker": "checkliste.kopf"
+    },
+    {
+     "id": "personal",
+     "geste": "lesen",
+     "anker": "checkliste.personal"
+    },
+    {
+     "id": "offen",
+     "geste": "lesen",
+     "anker": "checkliste.offen"
+    },
+    {
+     "id": "entwurf",
+     "geste": "lesen",
+     "anker": "checkliste.entwurf-speichern"
+    }
+   ],
+   "anker": [
+    "wochenplan.karte",
+    "wochenplan.zelle.zusatz.detail",
+    "schicht-detail.phasec.checkliste",
+    "checkliste.schirm",
+    "checkliste.kopf",
+    "checkliste.personal",
+    "checkliste.offen",
+    "checkliste.entwurf-speichern"
+   ],
+   "schluessel": [
+    "Checkliste und Leistungsnachweis vorbereiten",
+    "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.",
+    "Checkliste",
+    "Öffne die Schicht mit einem Tipp auf ihre Karte.",
+    "„Schicht-Details“ zeigt Kontakte, Hinweise und die Dokumente dieser Schicht.",
+    "Von hier öffnest du die Baustellen-Checkliste.",
+    "Die Checkliste kennt schon Baustelle und Auftragsnummer. Sie kommt aus dem Plan.",
+    "Das Personal steht schon da. Du trägst es nicht noch einmal ein.",
+    "Was noch fehlt, steht in dieser Liste. Ein leeres Kästchen ist kein OK.",
+    "Der Entwurf geht ins Baustellen-Postfach. Von dort wird er unterschrieben und verschickt.",
+    "Checkliste und Leistungsnachweis füllen sich aus derselben Schicht. Pflege zuerst den Plan.",
+    "Den Leistungsnachweis bereitet das LN-Management aus denselben Daten vor.",
+    "Ein Dokument von Hand nachzutragen, statt den Plan zu korrigieren: Dann stimmen Plan und Papier nicht mehr überein."
+   ]
+  },
+  {
+   "id": "einsatzleiter-kompass",
+   "profil": "einsatzleiter",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "unbest",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-unbest",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "einsatzleiter-assistent",
+   "profil": "einsatzleiter",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "tl-durchfuehrung-pruefen",
+   "profil": "teamleiter",
+   "modul": "Durchführung",
+   "titel": "Anwesenheit und Durchführung prüfen",
+   "minuten": 3,
+   "sicht": "durchfuehrung",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-durchfuehrung",
+   "datei": "src/lib/tutorial/kapitel/teamleiter.js",
+   "schritte": [
+    {
+     "id": "volet",
+     "geste": "tippen",
+     "anker": "df-volet-board"
+    },
+    {
+     "id": "filter",
+     "geste": "tippen",
+     "anker": "df.filter-offen"
+    },
+    {
+     "id": "zeile",
+     "geste": "lesen",
+     "anker": "df.zeile"
+    },
+    {
+     "id": "durchgefuehrt",
+     "geste": "lesen",
+     "anker": "df.durchgefuehrt"
+    },
+    {
+     "id": "nicht",
+     "geste": "lesen",
+     "anker": "df.nicht-durchgefuehrt"
+    },
+    {
+     "id": "alle",
+     "geste": "lesen",
+     "anker": "df.alle-bestaetigen"
+    },
+    {
+     "id": "zurueck",
+     "geste": "lesen",
+     "anker": "df.zuruecknehmen"
+    }
+   ],
+   "anker": [
+    "df-volet-board",
+    "df.schichten",
+    "df.filter-offen",
+    "df.zeile",
+    "df.durchgefuehrt",
+    "df.nicht-durchgefuehrt",
+    "df.alle-bestaetigen",
+    "df.zuruecknehmen"
+   ],
+   "schluessel": [
+    "Anwesenheit und Durchführung prüfen",
+    "Nach der Schicht stellst du fest, was wirklich stattgefunden hat. Erst danach gehen Stunden in den Lohn.",
+    "Durchführung",
+    "Die Tafel zeigt die Schichten der Woche, Person für Person.",
+    "„Nur offene“ zeigt, was noch keine Feststellung hat.",
+    "Eine Zeile ist eine Person auf einer Schicht. Ihre Farbe sagt, was festgestellt ist.",
+    "„Durchgeführt“ stellt fest, dass die Schicht stattgefunden hat. Dein Name steht dabei.",
+    "„Nicht durchgeführt“ verlangt einen Grund. Diese Schicht wird nicht vergütet und zählt nicht in der Statistik.",
+    "War alles wie geplant, bestätigst du die offenen Zeilen in einem Zug. Die Zahl sagt vorher, wie viele es sind.",
+    "Eine Feststellung lässt sich zurücknehmen. In einem abgeschlossenen Monat nur mit Grund.",
+    "Eine offene Zeile ist keine durchgeführte. Ohne Feststellung geht nichts in den Lohn.",
+    "„Nicht durchgeführt“ ohne Grund gibt es nicht.",
+    "Alles in einem Zug bestätigen, obwohl jemand gefehlt hat."
+   ]
+  },
+  {
+   "id": "tl-abweichungen-lesen",
+   "profil": "teamleiter",
+   "modul": "Durchführung",
+   "titel": "Lesen, was anders war",
+   "minuten": 2,
+   "sicht": "durchfuehrung",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-durchfuehrung",
+   "datei": "src/lib/tutorial/kapitel/teamleiter.js",
+   "schritte": [
+    {
+     "id": "volet",
+     "geste": "tippen",
+     "anker": "df-volet-board"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "df.abschluss"
+    },
+    {
+     "id": "anders",
+     "geste": "lesen",
+     "anker": "df.abweichungen"
+    },
+    {
+     "id": "widersprueche",
+     "geste": "lesen",
+     "anker": "df.widersprueche"
+    }
+   ],
+   "anker": [
+    "df-volet-board",
+    "df.schichten",
+    "df.abschluss",
+    "df.abweichungen",
+    "df.widersprueche"
+   ],
+   "schluessel": [
+    "Lesen, was anders war",
+    "Was vom Plan abwich und was sich widerspricht, steht oben, bevor die Woche abgeschlossen wird.",
+    "Durchführung",
+    "Du bleibst auf der Tafel der Durchführung.",
+    "Der Abschluss sagt in Prozent, wie vollständig die Woche festgestellt ist.",
+    "„Was anders war“ nennt jede Abweichung vom Plan: eine andere Person, eine andere Zeit, ein Ausfall.",
+    "Die Widersprüche zeigen, was nicht zusammenpasst. Sie blockieren nicht: sie zeigen sich, und du entscheidest.",
+    "Ein Widerspruch ist eine Frage, keine Sperre. Er bleibt sichtbar, bis jemand ihn klärt.",
+    "Eine Woche abschließen, ohne die Widersprüche gelesen zu haben."
+   ]
+  },
+  {
+   "id": "tl-lnw-vorbereiten",
+   "profil": "teamleiter",
+   "modul": "Leistungsnachweis",
+   "titel": "Den Leistungsnachweis vorbereiten",
+   "minuten": 2,
+   "sicht": "ln",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-ln",
+   "datei": "src/lib/tutorial/kapitel/teamleiter.js",
+   "schritte": [
+    {
+     "id": "vorbereitung",
+     "geste": "lesen",
+     "anker": "ln.lnw-vorbereitung"
+    },
+    {
+     "id": "wahl",
+     "geste": "lesen",
+     "anker": "lnw.wahl"
+    },
+    {
+     "id": "baustelle",
+     "geste": "lesen",
+     "anker": "lnw.baustelle-waehlen"
+    },
+    {
+     "id": "vorlage",
+     "geste": "lesen",
+     "anker": "lnwv.vorlage"
+    },
+    {
+     "id": "unterschreitung",
+     "geste": "lesen",
+     "anker": "lnwv.unterschreitung"
+    }
+   ],
+   "anker": [
+    "ln.lnw-vorbereitung",
+    "lnw.wahl",
+    "lnw.baustelle-waehlen",
+    "lnwv.vorlage",
+    "lnwv.unterschreitung"
+   ],
+   "schluessel": [
+    "Den Leistungsnachweis vorbereiten",
+    "Du bereitest den Nachweis aus dem Muster des Kunden vor. Danach geht er zur Unterschrift.",
+    "Leistungsnachweis",
+    "Hier bereitest du den Leistungsnachweis vor: nach Kunde und Periode, aus dem Muster des Kunden.",
+    "Wähle zuerst Kunde und Periode.",
+    "Dann die Baustelle. Die Stunden kommen aus den bestätigten Ist-Zeiten, nicht aus dem Plan.",
+    "Die Vorlage ist das Muster dieses Kunden. Sie bestimmt die Spalten und die Unterschriftsfelder.",
+    "Bleibt die Leistung unter dem Bestellten, sagt es diese Zeile, bevor der Kunde es sieht.",
+    "Die Vorbereitung ist kein angenommener Nachweis. Sie geht zur Unterschrift.",
+    "Wer welches Feld unterschreibt, steht auf dem Vordruck. Das Tutorial unterschreibt nie für jemanden.",
+    "Einen Nachweis mit den Stunden des Plans vorbereiten, weil die Ist-Zeiten noch nicht bestätigt sind."
+   ]
+  },
+  {
+   "id": "teamleiter-kompass",
+   "profil": "teamleiter",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "koord",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-koord",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "teamleiter-assistent",
+   "profil": "teamleiter",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "gf-stand-des-hauses",
+   "profil": "chefin",
+   "modul": "Cockpit",
+   "titel": "Den Stand des Hauses lesen",
+   "minuten": 2,
+   "sicht": "gfcockpit",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-gfcockpit",
+   "datei": "src/lib/tutorial/kapitel/chefin.js",
+   "schritte": [
+    {
+     "id": "gesamtlage",
+     "geste": "lesen",
+     "anker": "gf.gesamtlage"
+    },
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass-gfcockpit"
+    },
+    {
+     "id": "abteilungen",
+     "geste": "lesen",
+     "anker": "gf.abteilungen"
+    },
+    {
+     "id": "dashboard",
+     "geste": "lesen",
+     "anker": "gf.ma-dashboard"
+    },
+    {
+     "id": "berichte",
+     "geste": "lesen",
+     "anker": "gf.berichte"
+    }
+   ],
+   "anker": [
+    "gf.gesamtlage",
+    "kompass-gfcockpit",
+    "gf.abteilungen",
+    "gf.ma-dashboard",
+    "gf.berichte"
+   ],
+   "schluessel": [
+    "Den Stand des Hauses lesen",
+    "Das Zahlen-Cockpit zeigt auf einer Seite, wie es um das Haus steht, und was davon eine Entscheidung von dir braucht.",
+    "Cockpit",
+    "Die Gesamtlage zeigt die Zahlen des Hauses: Schichten, Stunden, offene Entscheidungen.",
+    "Dein Kompass sammelt, was nur du entscheiden kannst. Er steht oben, damit nichts darunter verschwindet.",
+    "Die Dashboards je Abteilung zeigen, was jede Abteilung offen hat.",
+    "Das Mitarbeiter-Dashboard zeigt jede Person mit ihren Stunden, Abwesenheiten und Hinweisen.",
+    "Die Berichte der Abteilungen kommen hier an. Ein kritischer Bericht steht oben.",
+    "Das Cockpit rechnet nicht selbst. Es liest dieselbe Warteschlange wie jeder andere Bildschirm.",
+    "Eine Zahl ohne ihre Quelle weitergeben. „Nicht gemessen“ ist kein Null."
+   ]
+  },
+  {
+   "id": "gf-entscheiden",
+   "profil": "chefin",
+   "modul": "Kompass",
+   "titel": "Entscheiden, was bei dir liegt",
+   "minuten": 3,
+   "sicht": "gfcockpit",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-gfcockpit",
+   "datei": "src/lib/tutorial/kapitel/chefin.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass-gfcockpit"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    },
+    {
+     "id": "vertagen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-vertagen"
+    },
+    {
+     "id": "ablehnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-ablehnen"
+    },
+    {
+     "id": "zuweisen",
+     "geste": "tippen",
+     "anker": "gf.aufgabe-neu"
+    },
+    {
+     "id": "senden",
+     "geste": "lesen",
+     "anker": "gf.aufgabe-zuweisen"
+    }
+   ],
+   "anker": [
+    "kompass-gfcockpit",
+    "kompass-aufgabe",
+    "kompass-aufgabe-oeffnen",
+    "kompass-aufgabe-vertagen",
+    "kompass-aufgabe-ablehnen",
+    "gf.aufgabe-neu",
+    "gf.aufgabe-zuweisen"
+   ],
+   "schluessel": [
+    "Entscheiden, was bei dir liegt",
+    "Manche Entscheidungen kann nur die Geschäftsführung treffen: eine Ausnahme, ein Nachtrag, eine Freigabe. Du entscheidest, verschiebst mit Datum oder lehnst mit Grund ab.",
+    "Kompass",
+    "Oben stehen die Fälle, die eine Entscheidung von dir brauchen.",
+    "Eine Aufgabe nennt den Fall, wer ihn trägt und bis wann.",
+    "„Öffnen“ bringt dich an die Stelle, an der du entscheidest.",
+    "„Verschieben“ trägt ein Datum. An diesem Tag kommt die Aufgabe zurück.",
+    "„Ablehnen“ verlangt einen Grund. Eine Pflicht bleibt trotzdem bestehen.",
+    "Was eine andere Abteilung lösen soll, weist du ihr als Aufgabe zu, mit Frist.",
+    "„Zuweisen“ legt die Aufgabe bei der Abteilung ab. Sie meldet sich, wenn sie erledigt ist.",
+    "Ein Nein löscht keine Pflicht. Die Aufgabe kommt wieder, solange der Fakt besteht.",
+    "Eine zugewiesene Aufgabe trägt deinen Namen als Absender.",
+    "Eine Aufgabe ohne Frist zuweisen. Ohne Frist erinnert niemand daran."
+   ]
+  },
+  {
+   "id": "gf-bericht-lesen",
+   "profil": "chefin",
+   "modul": "Berichte",
+   "titel": "Einen Bericht lesen und beantworten",
+   "minuten": 2,
+   "sicht": "gfcockpit",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-gfcockpit",
+   "datei": "src/lib/tutorial/kapitel/chefin.js",
+   "schritte": [
+    {
+     "id": "berichte",
+     "geste": "lesen",
+     "anker": "gf.berichte"
+    },
+    {
+     "id": "lesen",
+     "geste": "tippen",
+     "anker": "gf.bericht-lesen"
+    },
+    {
+     "id": "kopf",
+     "geste": "lesen",
+     "anker": "bericht-leser-kopf"
+    },
+    {
+     "id": "fakten",
+     "geste": "lesen",
+     "anker": "bericht-leser-fakten"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "bericht-leser-aufgabe"
+    },
+    {
+     "id": "gelesen",
+     "geste": "lesen",
+     "anker": "bericht-leser-gelesen"
+    },
+    {
+     "id": "schliessen",
+     "geste": "lesen",
+     "anker": "bericht-leser-schliessen"
+    }
+   ],
+   "anker": [
+    "gf.berichte",
+    "gf.bericht-lesen",
+    "bericht-leser",
+    "bericht-leser-kopf",
+    "bericht-leser-fakten",
+    "bericht-leser-aufgabe",
+    "bericht-leser-gelesen",
+    "bericht-leser-schliessen"
+   ],
+   "schluessel": [
+    "Einen Bericht lesen und beantworten",
+    "Ein Bericht aus einer Abteilung braucht eine Antwort: gelesen, eine Aufgabe daraus, oder beides.",
+    "Berichte",
+    "Die Berichte der Abteilungen stehen hier, die kritischen zuerst.",
+    "„Lesen“ öffnet den Bericht.",
+    "Der Kopf nennt Baustelle, Schicht und Stand.",
+    "Die Fakten sagen, wer ihn geschrieben hat und wann. Was nicht angegeben ist, steht so da.",
+    "Aus einem Bericht wird eine Aufgabe. Der Text bleibt beim Bericht, die Aufgabe verweist darauf.",
+    "„Gelesen“ hält fest, dass du ihn gelesen hast. Der Absender sieht es.",
+    "Schließen führt zurück ins Cockpit.",
+    "Ein gelesener Bericht ist noch nicht beantwortet. Die Antwort ist eine Aufgabe oder eine Entscheidung.",
+    "Einen kritischen Bericht als gelesen markieren und keine Aufgabe daraus machen."
+   ]
+  },
+  {
+   "id": "chefin-kompass",
+   "profil": "chefin",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "gfcockpit",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-gfcockpit",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "chefin-assistent",
+   "profil": "chefin",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "lohn-stunden-pruefen",
+   "profil": "lohn",
+   "modul": "Stunden",
+   "titel": "Die Stunden des Monats prüfen",
+   "minuten": 3,
+   "sicht": "lohnmonat",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-lohnmonat",
+   "datei": "src/lib/tutorial/kapitel/lohn.js",
+   "schritte": [
+    {
+     "id": "volet",
+     "geste": "tippen",
+     "anker": "lm-volet-zeit"
+    },
+    {
+     "id": "filter",
+     "geste": "lesen",
+     "anker": "ze-filter"
+    },
+    {
+     "id": "kasten",
+     "geste": "lesen",
+     "anker": "ze-kasten"
+    },
+    {
+     "id": "praesenz",
+     "geste": "lesen",
+     "anker": "ze-chip-praesenz"
+    },
+    {
+     "id": "durchfuehrung",
+     "geste": "lesen",
+     "anker": "ze-chip-durchfuehrung"
+    },
+    {
+     "id": "abweichung",
+     "geste": "lesen",
+     "anker": "ze-chip-abweichung"
+    },
+    {
+     "id": "abrechnung",
+     "geste": "lesen",
+     "anker": "ze-kopf-abrechnung"
+    }
+   ],
+   "anker": [
+    "lm-volet-zeit",
+    "ze-kopf",
+    "ze-filter",
+    "ze-kasten",
+    "ze-chip-praesenz",
+    "ze-chip-durchfuehrung",
+    "ze-chip-abweichung",
+    "ze-kopf-abrechnung"
+   ],
+   "schluessel": [
+    "Die Stunden des Monats prüfen",
+    "Du siehst jede Schicht des Monats mit dem, was über sie bekannt ist: wer da war, was durchgeführt wurde, was abweicht.",
+    "Stunden",
+    "„Zeiterfassung“ zeigt die Stunden des Monats, Schicht für Schicht.",
+    "Die Filter grenzen ein: nach Baustelle, nach Person, nach Kanal.",
+    "Ein Kasten ist eine Schicht: Baustelle, Tag und die Personen, die darauf standen.",
+    "Die Pastillen sagen für jede Person, was bekannt ist. Die Präsenz zuerst.",
+    "Die Durchführung sagt, ob die Schicht stattgefunden hat. Eine nicht durchgeführte Schicht wird nicht bezahlt.",
+    "„Abweichung“ heißt: die gemeldeten Stunden weichen vom Plan ab. „Nicht gemessen“ heißt: niemand hat Stunden gemeldet.",
+    "Die Spalte „Abrechnung“ ist deine. Dort steht, was du für den Lohn festhältst.",
+    "„Nicht gemessen“ ist kein Null. Es heißt, dass für diese Schicht nichts gemeldet wurde.",
+    "Eine nicht durchgeführte Schicht zählt weder für den Lohn noch für die Statistik.",
+    "Eine leere Zelle als null Stunden lesen."
+   ]
+  },
+  {
+   "id": "lohn-abweichung-klaeren",
+   "profil": "lohn",
+   "modul": "Lohn",
+   "titel": "Eine Abweichung klären und abrechnen",
+   "minuten": 3,
+   "sicht": "lohnmonat",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-lohnmonat",
+   "datei": "src/lib/tutorial/kapitel/lohn.js",
+   "schritte": [
+    {
+     "id": "volet",
+     "geste": "tippen",
+     "anker": "lm-volet-zeit"
+    },
+    {
+     "id": "abweichung",
+     "geste": "lesen",
+     "anker": "ze-chip-abweichung"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "tippen",
+     "anker": "ze-abr-oeffnen"
+    },
+    {
+     "id": "vorschlag",
+     "geste": "lesen",
+     "anker": "ze-abr-vorschlag"
+    },
+    {
+     "id": "minuten",
+     "geste": "lesen",
+     "anker": "ze-abr-minuten"
+    },
+    {
+     "id": "kategorie",
+     "geste": "lesen",
+     "anker": "ze-abr-eingabe-kategorie"
+    },
+    {
+     "id": "speichern",
+     "geste": "lesen",
+     "anker": "ze-abr-speichern"
+    }
+   ],
+   "anker": [
+    "lm-volet-zeit",
+    "ze-kopf",
+    "ze-chip-abweichung",
+    "ze-abr-oeffnen",
+    "ze-abr-form",
+    "ze-abr-vorschlag",
+    "ze-abr-minuten",
+    "ze-abr-eingabe-kategorie",
+    "ze-abr-speichern"
+   ],
+   "schluessel": [
+    "Eine Abweichung klären und abrechnen",
+    "Weichen die bestätigten Stunden vom Plan ab, entscheidest du, was in den Lohn geht. Die Entscheidung trägt ihren Grund.",
+    "Lohn",
+    "Du beginnst in der Zeiterfassung des Monats.",
+    "Fang bei den Abweichungen an. Dein Kompass nennt sie auch, sobald die Ist-Zeit bestätigt ist.",
+    "„Abrechnen“ öffnet das Formular für diese Schicht.",
+    "Der Vorschlag kommt aus der bestätigten Ist-Zeit, sonst aus dem Plan. Er ist kein Urteil.",
+    "Die Minuten sind deine Entscheidung. Die Abweichung zum Vorschlag steht in Minuten und in Euro daneben.",
+    "Kategorie und Grund sind Pflicht. Ein Beleg kommt aus der Ablage, nie von einem losen Foto.",
+    "„Speichern“ hält die Abrechnung fest. Geschäftsführung, Teamleiter und Administrator sehen sie danach.",
+    "Der Vorschlag ist eine Lesart, kein Befehl. Entschieden wird im Formular.",
+    "Eine Abrechnung wird nicht überschrieben: eine neue Fassung zählt weiter, die alte bleibt lesbar.",
+    "Ohne Grund abrechnen. In drei Monaten kann niemand mehr sagen, warum."
+   ]
+  },
+  {
+   "id": "lohn-monat-abschliessen",
+   "profil": "lohn",
+   "modul": "Monat",
+   "titel": "Den Monat abschließen",
+   "minuten": 2,
+   "sicht": "lohnmonat",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-lohnmonat",
+   "datei": "src/lib/tutorial/kapitel/lohn.js",
+   "schritte": [
+    {
+     "id": "volet",
+     "geste": "tippen",
+     "anker": "lm-volet-zeit"
+    },
+    {
+     "id": "klaerung",
+     "geste": "lesen",
+     "anker": "ze-klaerung"
+    },
+    {
+     "id": "ungesehen",
+     "geste": "lesen",
+     "anker": "ze-abschluss-ungesehen"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "ze-abschluss"
+    }
+   ],
+   "anker": [
+    "lm-volet-zeit",
+    "ze-kopf",
+    "ze-klaerung",
+    "ze-abschluss-ungesehen",
+    "ze-abschluss"
+   ],
+   "schluessel": [
+    "Den Monat abschließen",
+    "Ein Monat schließt erst, wenn keine Frage mehr offen ist. Danach ändert ihn nur noch ein Nachtrag.",
+    "Monat",
+    "Der Abschluss liegt in der Zeiterfassung des Monats.",
+    "Die Klärungen sind die Fragen, die noch offen sind. Ein Monat schließt nicht über einer offenen Frage.",
+    "Hier stehen die Abrechnungen, die Geschäftsführung, Teamleiter und Administrator noch nicht alle gesehen haben.",
+    "„Monat abschließen“ friert den Monat ein. Danach ändert eine Korrektur ihn nur noch als Nachtrag.",
+    "Ein geschlossener Monat wird nicht stillschweigend geändert. Jede spätere Änderung ist ein Nachtrag mit Grund.",
+    "Den Monat schließen, solange noch eine Klärung offen ist."
+   ]
+  },
+  {
+   "id": "lohn-kompass",
+   "profil": "lohn",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "lohnauto",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-lohnauto",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "lohn-assistent",
+   "profil": "lohn",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "vw-wer-ist-planbar",
+   "profil": "verwaltung",
+   "modul": "Nachweise",
+   "titel": "Sehen, wer nicht planbar ist, und warum",
+   "minuten": 3,
+   "sicht": "dokumente",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-dokumente",
+   "datei": "src/lib/tutorial/kapitel/verwaltung.js",
+   "schritte": [
+    {
+     "id": "uebersicht",
+     "geste": "lesen",
+     "anker": "verwaltung.uebersicht"
+    },
+    {
+     "id": "gesperrt",
+     "geste": "lesen",
+     "anker": "verwaltung.uebersicht.gesperrt"
+    },
+    {
+     "id": "vorschau",
+     "geste": "lesen",
+     "anker": "vorschau.verwaltung"
+    },
+    {
+     "id": "zeile",
+     "geste": "tippen",
+     "anker": "verwaltung.uebersicht.zeile"
+    },
+    {
+     "id": "dokument",
+     "geste": "lesen",
+     "anker": "verwaltung.dokument"
+    },
+    {
+     "id": "status",
+     "geste": "lesen",
+     "anker": "verwaltung.dokument.status"
+    }
+   ],
+   "anker": [
+    "verwaltung.uebersicht",
+    "verwaltung.uebersicht.gesperrt",
+    "vorschau.verwaltung",
+    "verwaltung.uebersicht.zeile",
+    "verwaltung.dokument",
+    "verwaltung.dokument.status"
+   ],
+   "schluessel": [
+    "Sehen, wer nicht planbar ist, und warum",
+    "Ein fehlender oder abgelaufener Pflichtnachweis sperrt eine Person für ihre Funktionen. Du siehst es, bevor die Planung es merkt.",
+    "Nachweise",
+    "Die Übersicht stellt jeden Mitarbeiter gegen jeden Dokumenttyp. Eine Zelle ist ein Nachweis mit seinem Stand.",
+    "„Gesperrt“ neben einem Namen heißt: ein Pflichtnachweis fehlt oder ist abgelaufen. Für diese Funktionen ist die Person nicht planbar.",
+    "Die Vorschau zeigt die Nachweise, die bald ablaufen, und die Schichten, die sie betreffen.",
+    "Ein Tipp auf eine Zeile öffnet den Unterlagenkasten dieser Person.",
+    "Jeder Nachweis steht mit Typ, Datum und Stand. Die Farbe des Kastens folgt dem Stand.",
+    "Die Pastille sagt, wie lange er noch gilt. Dreißig Tage vorher warnt die App, sieben Tage vorher sperrt sie.",
+    "Gesperrt ist kein Urteil über die Person. Es sagt, welcher Nachweis fehlt.",
+    "Die Vorschau warnt, bevor die erste betroffene Schicht beginnt.",
+    "Eine gesperrte Person trotzdem einplanen und den Nachweis „später“ nachreichen wollen."
+   ]
+  },
+  {
+   "id": "vw-nachweis-erfassen",
+   "profil": "verwaltung",
+   "modul": "Akte",
+   "titel": "Einen Nachweis erfassen",
+   "minuten": 2,
+   "sicht": "dokumente",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-dokumente",
+   "datei": "src/lib/tutorial/kapitel/verwaltung.js",
+   "schritte": [
+    {
+     "id": "kasten",
+     "geste": "lesen",
+     "anker": "verwaltung.unterlagenkasten"
+    },
+    {
+     "id": "wahl",
+     "geste": "lesen",
+     "anker": "verwaltung.ma-wahl"
+    },
+    {
+     "id": "neu",
+     "geste": "tippen",
+     "anker": "verwaltung.dokument-neu"
+    },
+    {
+     "id": "form",
+     "geste": "lesen",
+     "anker": "verwaltung.dokument-form"
+    },
+    {
+     "id": "speichern",
+     "geste": "lesen",
+     "anker": "verwaltung.dokument-speichern"
+    }
+   ],
+   "anker": [
+    "verwaltung.unterlagenkasten",
+    "verwaltung.ma-wahl",
+    "verwaltung.dokument-neu",
+    "verwaltung.dokument-form",
+    "verwaltung.dokument-speichern"
+   ],
+   "schluessel": [
+    "Einen Nachweis erfassen",
+    "Ein neuer oder erneuerter Nachweis gehört in den Unterlagenkasten der Person, mit seinem Ablaufdatum.",
+    "Akte",
+    "Der Unterlagenkasten zeigt die Nachweise einer Person.",
+    "Wähle zuerst die Person. Ihr Kasten öffnet sich darunter.",
+    "„Dokument hinzufügen“ öffnet das Formular.",
+    "Typ, ausgestellt am, gültig bis. Das Ablaufdatum entscheidet, ab wann die Planung warnt.",
+    "„Speichern“ legt den Nachweis in die Akte, mit deinem Namen und dem Datum.",
+    "Ohne Ablaufdatum kann die App nicht warnen. Trage es immer ein, wenn der Nachweis eines hat.",
+    "Den falschen Dokumenttyp wählen, weil er im Menü oben steht. Der Typ bestimmt, welche Funktion er freigibt."
+   ]
+  },
+  {
+   "id": "vw-nachweis-pruefen",
+   "profil": "verwaltung",
+   "modul": "Kontrolle",
+   "titel": "Einen Nachweis prüfen",
+   "minuten": 2,
+   "sicht": "dokumente",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-dokumente",
+   "datei": "src/lib/tutorial/kapitel/verwaltung.js",
+   "schritte": [
+    {
+     "id": "dokument",
+     "geste": "lesen",
+     "anker": "verwaltung.dokument"
+    },
+    {
+     "id": "geprueft",
+     "geste": "lesen",
+     "anker": "verwaltung.dokument-geprueft"
+    },
+    {
+     "id": "unklar",
+     "geste": "lesen",
+     "anker": "verwaltung.dokument-unklar"
+    },
+    {
+     "id": "vorschau",
+     "geste": "lesen",
+     "anker": "vorschau.verwaltung"
+    }
+   ],
+   "anker": [
+    "verwaltung.dokument",
+    "verwaltung.dokument-geprueft",
+    "verwaltung.dokument-unklar",
+    "vorschau.verwaltung"
+   ],
+   "schluessel": [
+    "Einen Nachweis prüfen",
+    "Ein erfasster Nachweis ist noch kein geprüfter. Die Prüfung sagt, dass jemand das Original gesehen hat.",
+    "Kontrolle",
+    "Öffne den Nachweis, den du prüfen willst.",
+    "„Geprüft“ heißt: du hast das Original gesehen, und es stimmt. Dein Name und die Uhrzeit stehen dabei.",
+    "„Unklar“ hält fest, dass eine Frage offen ist. Der Nachweis bleibt sichtbar, mit diesem Vermerk.",
+    "Läuft ein Nachweis bald ab, schlägt die Vorschau vor: die Erneuerung prüfen, Ersatz suchen, die Schichten öffnen.",
+    "Ein Nachweis ohne Prüfung gilt nicht als kontrolliert. Die Planung sieht den Unterschied.",
+    "Einen Scan als geprüft markieren, ohne das Original gesehen zu haben."
+   ]
+  },
+  {
+   "id": "verwaltung-kompass",
+   "profil": "verwaltung",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "dokumente",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-dokumente",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "verwaltung-assistent",
+   "profil": "verwaltung",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "mat-woche",
+   "profil": "material",
+   "modul": "Material",
+   "titel": "Sehen, was diese Woche das Lager verlässt",
+   "minuten": 2,
+   "sicht": "material",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-material",
+   "datei": "src/lib/tutorial/kapitel/material.js",
+   "schritte": [
+    {
+     "id": "volet",
+     "geste": "tippen",
+     "anker": "mat-volet-woche"
+    },
+    {
+     "id": "baustelle",
+     "geste": "lesen",
+     "anker": "mat.baustelle"
+    },
+    {
+     "id": "position",
+     "geste": "lesen",
+     "anker": "mat.position"
+    },
+    {
+     "id": "status",
+     "geste": "lesen",
+     "anker": "mat.position-status"
+    },
+    {
+     "id": "neu",
+     "geste": "lesen",
+     "anker": "mat.position-neu"
+    }
+   ],
+   "anker": [
+    "mat-volet-woche",
+    "mat.baustelle",
+    "mat.position",
+    "mat.position-status",
+    "mat.position-neu"
+   ],
+   "schluessel": [
+    "Sehen, was diese Woche das Lager verlässt",
+    "Jede Baustelle der Woche hat ihre Liste: was gebraucht wird, an welchem Tag, und in welchem Stand es ist.",
+    "Material",
+    "„Woche“ zeigt das Material der geplanten Woche, Baustelle für Baustelle.",
+    "Ein Kasten ist eine Baustelle mit ihren Tagen. Darin steht jede Position, die sie braucht.",
+    "Eine Position nennt den Tag, den Artikel, die Menge und den Standort.",
+    "Der Stand sagt, wo die Position steht: reserviert, ausgegeben, zurück. Die App schlägt ihn aus den Bewegungen vor.",
+    "„+ Material“ fügt eine Position hinzu, wenn eine Baustelle mehr braucht als geplant.",
+    "Eine leere Menge ist keine Null. Ohne Menge ist die Position nicht erfasst.",
+    "Material ausgeben, ohne die Position zu buchen. Dann weiß niemand, wo es ist."
+   ]
+  },
+  {
+   "id": "mat-bestand-radar",
+   "profil": "material",
+   "modul": "Material",
+   "titel": "Bestand und Radar lesen",
+   "minuten": 2,
+   "sicht": "material",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-material",
+   "datei": "src/lib/tutorial/kapitel/material.js",
+   "schritte": [
+    {
+     "id": "volet",
+     "geste": "tippen",
+     "anker": "mat-volet-bestand"
+    },
+    {
+     "id": "inventar",
+     "geste": "lesen",
+     "anker": "mat.inventar"
+    },
+    {
+     "id": "nachbestellen",
+     "geste": "lesen",
+     "anker": "mat.nachbestellen"
+    },
+    {
+     "id": "rueckgabe",
+     "geste": "lesen",
+     "anker": "mat.rueckgabe-radar"
+    }
+   ],
+   "anker": [
+    "mat-volet-bestand",
+    "mat.inventar",
+    "mat.nachbestellen",
+    "mat.rueckgabe-radar"
+   ],
+   "schluessel": [
+    "Bestand und Radar lesen",
+    "Der Bestand sagt, was im Lager liegt. Die beiden Radare sagen, was fehlen wird und was draußen ist.",
+    "Material",
+    "„Bestand & Radar“ zeigt das Lager und seine zwei Warnungen.",
+    "Das Inventar zeigt jeden Artikel mit seiner Menge im Lager.",
+    "Das Nachbestell-Radar nennt, was unter seine Mindestmenge fällt, bevor es fehlt.",
+    "Das Rückgabe-Radar zeigt, was draußen ist und zurückkommen muss, mit seinem Wert.",
+    "Was draußen ist, gehört noch dem Lager. Das Radar zeigt, bei wem es liegt.",
+    "Das Nachbestell-Radar erst lesen, wenn der Artikel schon fehlt."
+   ]
+  },
+  {
+   "id": "mat-verbrauch",
+   "profil": "material",
+   "modul": "Material",
+   "titel": "Die Lage mit dem Verbrauch buchen",
+   "minuten": 3,
+   "sicht": "material",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-material",
+   "datei": "src/lib/tutorial/kapitel/material.js",
+   "schritte": [
+    {
+     "id": "volet",
+     "geste": "tippen",
+     "anker": "mat-volet-verbrauch"
+    },
+    {
+     "id": "schicht",
+     "geste": "lesen",
+     "anker": "mlv-schicht-wahl"
+    },
+    {
+     "id": "kopf",
+     "geste": "lesen",
+     "anker": "mlv-kopf"
+    },
+    {
+     "id": "tabelle",
+     "geste": "lesen",
+     "anker": "mlv-tbl"
+    },
+    {
+     "id": "verbrauch",
+     "geste": "lesen",
+     "anker": "mlv-verbrauch-tbl"
+    },
+    {
+     "id": "neu",
+     "geste": "lesen",
+     "anker": "mlv-neu"
+    },
+    {
+     "id": "storno",
+     "geste": "lesen",
+     "anker": "mlv-storno-vorschau"
+    }
+   ],
+   "anker": [
+    "mat-volet-verbrauch",
+    "mlv-schicht-wahl",
+    "mlv-kopf",
+    "mlv-tbl",
+    "mlv-verbrauch-tbl",
+    "mlv-neu",
+    "mlv-storno-vorschau"
+   ],
+   "schluessel": [
+    "Die Lage mit dem Verbrauch buchen",
+    "Für eine Schicht siehst du, was reserviert, was ausgegeben und was verbraucht wurde, und du buchst den Verbrauch.",
+    "Material",
+    "„Material-Lage mit Verbrauch“ zeigt das Material einer Schicht.",
+    "Wähle zuerst die Schicht.",
+    "Der Kopf nennt die Schicht, die Scans und ob sie storniert ist.",
+    "Die Tabelle stellt für jeden Artikel Reservierung, Ausgabe und Rückgabe nebeneinander.",
+    "Der bestätigte Verbrauch steht in seiner eigenen Tabelle. Er wird nicht aus der Differenz geraten.",
+    "Hier buchst du einen Verbrauch: Artikel und Menge. Ohne Menge ist nichts erfasst.",
+    "Wird die Schicht storniert, fällt die Reservierung. Die erfassten Bewegungen bleiben bestehen.",
+    "Verbrauch wird gebucht, nicht geschätzt.",
+    "Eine Stornierung löscht keine Bewegung. Sie hebt nur die Reservierung auf.",
+    "Eine leere Menge als null Verbrauch lesen."
+   ]
+  },
+  {
+   "id": "material-kompass",
+   "profil": "material",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "material",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-material",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "material-assistent",
+   "profil": "material",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "fp-fahrzeuge",
+   "profil": "fuhrpark",
+   "modul": "Fuhrpark",
+   "titel": "Die Fahrzeuge führen",
+   "minuten": 2,
+   "sicht": "fzliste",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-fzliste",
+   "datei": "src/lib/tutorial/kapitel/fuhrpark.js",
+   "schritte": [
+    {
+     "id": "liste",
+     "geste": "lesen",
+     "anker": "fp.fahrzeuge"
+    },
+    {
+     "id": "karte",
+     "geste": "lesen",
+     "anker": "fp.fahrzeug"
+    },
+    {
+     "id": "bearbeiten",
+     "geste": "lesen",
+     "anker": "fp.fahrzeug-bearbeiten"
+    },
+    {
+     "id": "unnoetig",
+     "geste": "lesen",
+     "anker": "fp.unnoetig"
+    }
+   ],
+   "anker": [
+    "fp.fahrzeuge",
+    "fp.fahrzeug",
+    "fp.fahrzeug-bearbeiten",
+    "fp.unnoetig"
+   ],
+   "schluessel": [
+    "Die Fahrzeuge führen",
+    "Jedes Fahrzeug hat seine Karte: Kennzeichen, Typ, Stand und Fristen. Und die App sagt, was der Fuhrpark unnötig kostet.",
+    "Fuhrpark",
+    "Die Liste zeigt jedes Fahrzeug des Fuhrparks.",
+    "Eine Karte ist ein Fahrzeug. Ihre Farbe folgt seinem Stand: frei, unterwegs, gesperrt.",
+    "„Bearbeiten“ ändert Kennzeichen, Typ, Sitze und Fristen. Jede Änderung steht im Verlauf.",
+    "Hier steht, was der Fuhrpark unnötig kostet: Fahrzeuge, die stehen, und Fahrten, die doppelt laufen.",
+    "Ein gesperrtes Fahrzeug lässt sich keiner Fahrt zuordnen. Die Sperre nennt ihren Grund.",
+    "Ein Fahrzeug löschen, das noch in einer Fahrgemeinschaft eingeplant ist."
+   ]
+  },
+  {
+   "id": "fp-protokolle",
+   "profil": "fuhrpark",
+   "modul": "Fuhrpark",
+   "titel": "Übergabe und Rückgabe protokollieren",
+   "minuten": 2,
+   "sicht": "fzprotokoll",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-fzprotokoll",
+   "datei": "src/lib/tutorial/kapitel/fuhrpark.js",
+   "schritte": [
+    {
+     "id": "anfragen",
+     "geste": "lesen",
+     "anker": "fp.anfragen"
+    },
+    {
+     "id": "uebergabe",
+     "geste": "lesen",
+     "anker": "fp.uebergabe"
+    },
+    {
+     "id": "protokolle",
+     "geste": "lesen",
+     "anker": "fp.protokolle"
+    },
+    {
+     "id": "unterschrift",
+     "geste": "lesen",
+     "anker": "fp.protokoll-unterschrift"
+    }
+   ],
+   "anker": [
+    "fp.anfragen",
+    "fp.uebergabe",
+    "fp.protokolle",
+    "fp.protokoll-unterschrift"
+   ],
+   "schluessel": [
+    "Übergabe und Rückgabe protokollieren",
+    "Wer ein Fahrzeug übernimmt, und wer es zurückgibt, unterschreibt ein Protokoll: Kilometer, Tank, Schäden.",
+    "Fuhrpark",
+    "Oben stehen die Anfragen der Mitarbeiter, die ein Fahrzeug brauchen. Jede wartet auf deine Antwort.",
+    "Je Fahrzeug siehst du, bei wem es ist und welches Protokoll offen ist.",
+    "Die Protokolle stehen mit Datum, Person, Kilometern und Stand.",
+    "„Unterschrift“ öffnet das Protokoll zur Unterschrift. Die Person unterschreibt selbst, auf ihrem Gerät oder auf Papier.",
+    "Ein irrtümliches Protokoll wird widerrufen, nicht gelöscht. Es bleibt lesbar.",
+    "Ohne Rückgabe-Protokoll bleibt das Fahrzeug bei der Person, die es übernommen hat.",
+    "Ein Fahrzeug übergeben, ohne den Kilometerstand festzuhalten."
+   ]
+  },
+  {
+   "id": "fp-fristen",
+   "profil": "fuhrpark",
+   "modul": "Fuhrpark",
+   "titel": "Die Fristen im Blick behalten",
+   "minuten": 2,
+   "sicht": "fzwartung",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-fzwartung",
+   "datei": "src/lib/tutorial/kapitel/fuhrpark.js",
+   "schritte": [
+    {
+     "id": "faellig",
+     "geste": "lesen",
+     "anker": "fp.tuev-faellig"
+    },
+    {
+     "id": "alle",
+     "geste": "lesen",
+     "anker": "fp.tuev-alle"
+    }
+   ],
+   "anker": [
+    "fp.tuev-faellig",
+    "fp.tuev-alle"
+   ],
+   "schluessel": [
+    "Die Fristen im Blick behalten",
+    "TÜV, Wartung und Versicherung haben ihre Fristen. Die App warnt rechtzeitig und sperrt ein Fahrzeug, das nicht mehr fahren darf.",
+    "Fuhrpark",
+    "Oben steht, welcher TÜV fällig ist oder bald fällig wird.",
+    "Darunter stehen alle TÜV-Termine, nach Datum.",
+    "Ein abgelaufener TÜV sperrt das Fahrzeug für den Tag, an dem es fahren soll, nicht erst für den Tag, an dem man hinsieht.",
+    "Ein Fahrzeug einplanen, dessen TÜV vor der Fahrt abläuft."
+   ]
+  },
+  {
+   "id": "fuhrpark-kompass",
+   "profil": "fuhrpark",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "fzliste",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-fzliste",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "fuhrpark-assistent",
+   "profil": "fuhrpark",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "kf-anfrage-entscheiden",
+   "profil": "kraftstoff",
+   "modul": "Kraftstoff",
+   "titel": "Über eine Tankgeld-Anfrage entscheiden",
+   "minuten": 3,
+   "sicht": "fuel",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-fuel",
+   "datei": "src/lib/tutorial/kapitel/kraftstoff.js",
+   "schritte": [
+    {
+     "id": "leitstand",
+     "geste": "tippen",
+     "anker": "kraftstoff.leitstand"
+    },
+    {
+     "id": "reiter",
+     "geste": "tippen",
+     "anker": "kraftstoff.reiter-anfragen"
+    },
+    {
+     "id": "anfrage",
+     "geste": "lesen",
+     "anker": "kraftstoff.anfrage"
+    },
+    {
+     "id": "mission",
+     "geste": "lesen",
+     "anker": "kraftstoff.anfrage.mission"
+    },
+    {
+     "id": "pruefung",
+     "geste": "lesen",
+     "anker": "kraftstoff.anfrage.unterkunft-pruefung"
+    },
+    {
+     "id": "annehmen",
+     "geste": "lesen",
+     "anker": "kraftstoff.anfrage.annehmen"
+    },
+    {
+     "id": "ablehnen",
+     "geste": "lesen",
+     "anker": "kraftstoff.anfrage.ablehnen"
+    }
+   ],
+   "anker": [
+    "kraftstoff.leitstand",
+    "kraftstoff.reiter-anfragen",
+    "kraftstoff.anfrage",
+    "kraftstoff.anfrage.mission",
+    "kraftstoff.anfrage.unterkunft-pruefung",
+    "kraftstoff.anfrage.annehmen",
+    "kraftstoff.anfrage.ablehnen"
+   ],
+   "schluessel": [
+    "Über eine Tankgeld-Anfrage entscheiden",
+    "Ein Mitarbeiter bittet um Tankgeld für eine Fahrt. Du prüfst den Beleg und den Einsatz, dann nimmst du an oder lehnst mit Grund ab.",
+    "Kraftstoff",
+    "Der Leitstand sammelt Anfragen, Belege und Konten.",
+    "„Anfragen“ zeigt, was auf deine Entscheidung wartet. Die Zahl sagt, wie viele.",
+    "Eine Karte ist eine Anfrage: wer, wann, wie viel, und ihr Stand.",
+    "Der Einsatz steht dabei: Baustelle und Schicht, für die gefahren wurde.",
+    "Die Prüfung sagt, ob eine Unterkunft günstiger gewesen wäre als die tägliche Fahrt.",
+    "„Annehmen“ geht erst, wenn du den hochgeladenen Beleg geöffnet hast.",
+    "„Ablehnen“ verlangt einen Grund. Die Person sieht ihn in ihrer App.",
+    "Ohne geöffneten Beleg gibt es keine Entscheidung. Das schützt beide Seiten.",
+    "Ablehnen ohne Grund. Wer nicht weiß warum, fragt wieder."
+   ]
+  },
+  {
+   "id": "kf-belege",
+   "profil": "kraftstoff",
+   "modul": "Kraftstoff",
+   "titel": "Belege zuordnen und prüfen",
+   "minuten": 2,
+   "sicht": "fuel",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-fuel",
+   "datei": "src/lib/tutorial/kapitel/kraftstoff.js",
+   "schritte": [
+    {
+     "id": "leitstand",
+     "geste": "tippen",
+     "anker": "kraftstoff.leitstand"
+    },
+    {
+     "id": "reiter",
+     "geste": "tippen",
+     "anker": "kraftstoff.reiter-belege"
+    },
+    {
+     "id": "phase",
+     "geste": "lesen",
+     "anker": "kraftstoff.belege-phase"
+    },
+    {
+     "id": "beleg",
+     "geste": "lesen",
+     "anker": "kraftstoff.beleg"
+    },
+    {
+     "id": "uebernehmen",
+     "geste": "lesen",
+     "anker": "kraftstoff.beleg-uebernehmen"
+    },
+    {
+     "id": "erinnern",
+     "geste": "lesen",
+     "anker": "kraftstoff.beleg-erinnern"
+    }
+   ],
+   "anker": [
+    "kraftstoff.leitstand",
+    "kraftstoff.reiter-belege",
+    "kraftstoff.belege-phase",
+    "kraftstoff.beleg",
+    "kraftstoff.beleg-uebernehmen",
+    "kraftstoff.beleg-erinnern"
+   ],
+   "schluessel": [
+    "Belege zuordnen und prüfen",
+    "Jeder Tankbeleg gehört zu einer freigegebenen Anfrage. Du prüfst die Eingabe, übernimmst sie oder erinnerst an den fehlenden Beleg.",
+    "Kraftstoff",
+    "Du beginnst im Leitstand.",
+    "„Belege & Konten“ zeigt die Belege nach ihrem Stand.",
+    "Jede Gruppe ist ein Stand: freigegeben ohne Beleg, Beleg erhalten, geprüft.",
+    "Ein Beleg nennt Betrag, Liter und Datum, und die Anfrage, zu der er gehört.",
+    "Stimmt die Eingabe, übernimmst du sie. Sonst korrigierst du sie mit Grund.",
+    "Fehlt ein Beleg, erinnert ein Tipp die Person daran.",
+    "Ein Beleg ohne Anfrage hat keinen Platz. Er wird nicht einfach irgendwo verbucht.",
+    "Eine Eingabe übernehmen, ohne Betrag und Liter mit dem Foto zu vergleichen."
+   ]
+  },
+  {
+   "id": "kf-salden",
+   "profil": "kraftstoff",
+   "modul": "Kraftstoff",
+   "titel": "Den Saldo jedes Mitarbeiters lesen",
+   "minuten": 2,
+   "sicht": "fuel",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-fuel",
+   "datei": "src/lib/tutorial/kapitel/kraftstoff.js",
+   "schritte": [
+    {
+     "id": "leitstand",
+     "geste": "tippen",
+     "anker": "kraftstoff.leitstand"
+    },
+    {
+     "id": "reiter",
+     "geste": "tippen",
+     "anker": "kraftstoff.reiter-belege"
+    },
+    {
+     "id": "salden",
+     "geste": "lesen",
+     "anker": "kraftstoff.salden"
+    },
+    {
+     "id": "saldo",
+     "geste": "lesen",
+     "anker": "kraftstoff.saldo"
+    },
+    {
+     "id": "rueck",
+     "geste": "lesen",
+     "anker": "kraftstoff.reiter-rueck"
+    }
+   ],
+   "anker": [
+    "kraftstoff.leitstand",
+    "kraftstoff.reiter-belege",
+    "kraftstoff.salden",
+    "kraftstoff.saldo",
+    "kraftstoff.reiter-rueck"
+   ],
+   "schluessel": [
+    "Den Saldo jedes Mitarbeiters lesen",
+    "Jeder Mitarbeiter hat ein Konto: was er vorgestreckt hat, was erstattet wurde, was offen ist.",
+    "Kraftstoff",
+    "Die Konten liegen im Leitstand.",
+    "„Belege & Konten“ zeigt unten die Konten.",
+    "Die Mitarbeiter-Konten stellen Salden und Aufrechnung nebeneinander.",
+    "Eine Zeile ist eine Person: was offen ist, und in welche Richtung.",
+    "„Rückzahlungen“ zeigt, was zurückgezahlt werden muss und was schon zurückkam.",
+    "Ein Saldo hat zwei Seiten. Ein offener Betrag ist kein Fehler, solange er erklärt ist.",
+    "Einen Saldo aufrechnen, ohne den Beleg dazu gesehen zu haben."
+   ]
+  },
+  {
+   "id": "kraftstoff-assistent",
+   "profil": "kraftstoff",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "uk-wer-braucht-ein-bett",
+   "profil": "unterkunft",
+   "modul": "Unterkunft",
+   "titel": "Sehen, wer ein Bett braucht",
+   "minuten": 3,
+   "sicht": "unterkunft",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-unterkunft",
+   "datei": "src/lib/tutorial/kapitel/unterkunft.js",
+   "schritte": [
+    {
+     "id": "tab",
+     "geste": "tippen",
+     "anker": "unterkunft.seg-entscheidung"
+    },
+    {
+     "id": "filter",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.filter.unterkunft-pruefen"
+    },
+    {
+     "id": "fall",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.fall"
+    },
+    {
+     "id": "stand",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.fall.stand"
+    },
+    {
+     "id": "motiv",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.fall.motiv"
+    },
+    {
+     "id": "entfernung",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.fall.entfernung"
+    },
+    {
+     "id": "naechte",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.fall.naechte"
+    }
+   ],
+   "anker": [
+    "unterkunft.seg-entscheidung",
+    "unterkunft-entscheidung.liste",
+    "unterkunft-entscheidung.filter.unterkunft-pruefen",
+    "unterkunft-entscheidung.fall",
+    "unterkunft-entscheidung.fall.stand",
+    "unterkunft-entscheidung.fall.motiv",
+    "unterkunft-entscheidung.fall.entfernung",
+    "unterkunft-entscheidung.fall.naechte"
+   ],
+   "schluessel": [
+    "Sehen, wer ein Bett braucht",
+    "Die Liste stellt für jeden Einsatz dieselbe Frage: lohnt sich eine Unterkunft, oder fährt die Person täglich?",
+    "Unterkunft",
+    "„Entscheidung“ ist der erste Reiter. Hier steht jeder Einsatz, der eine Antwort braucht.",
+    "Die Filter zählen die Fälle nach ihrem Stand. „Unterkunft prüfen“ sind die, die auf dich warten.",
+    "Eine Karte ist eine Person auf einer Baustelle, für die Tage, die im Plan stehen.",
+    "Der Stand steht in seiner eigenen Pastille, nie in der Farbe eines Knopfes.",
+    "Darunter steht, warum die Frage überhaupt gestellt wird: die Tage in Folge, die Kosten, die Ruhezeit.",
+    "Die Entfernung sagt auch, woher sie kommt. „Berechnet“ darf entscheiden, „geschätzt“ nicht.",
+    "Die Nächte sind nicht die Tage: Wer am letzten Abend heimfährt, schläft eine Nacht weniger.",
+    "„Angaben fehlen“ ist kein Nein. Es heißt, dass die Entfernung noch niemand gemessen hat.",
+    "Eine geschätzte Entfernung darf niemanden vor einen anderen stellen.",
+    "Nach der Zahl allein entscheiden. Lies zuerst, woher sie kommt."
+   ]
+  },
+  {
+   "id": "uk-entscheiden-und-begruenden",
+   "profil": "unterkunft",
+   "modul": "Unterkunft",
+   "titel": "Entscheiden und den Grund nennen",
+   "minuten": 3,
+   "sicht": "unterkunft",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-unterkunft",
+   "datei": "src/lib/tutorial/kapitel/unterkunft.js",
+   "schritte": [
+    {
+     "id": "angebot",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.fall.angebot.name"
+    },
+    {
+     "id": "ersparnis",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.fall.ersparnis"
+    },
+    {
+     "id": "suche",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.fall.suche.fiche"
+    },
+    {
+     "id": "wahl",
+     "geste": "tippen",
+     "anker": "unterkunft-entscheidung.fall.wahl.unterkunft"
+    },
+    {
+     "id": "grund",
+     "geste": "schreiben",
+     "anker": "unterkunft-entscheidung.fall.grund"
+    },
+    {
+     "id": "festhalten",
+     "geste": "tippen",
+     "anker": "unterkunft-entscheidung.fall.festhalten"
+    }
+   ],
+   "anker": [
+    "unterkunft-entscheidung.fall.angebot.name",
+    "unterkunft-entscheidung.fall.ersparnis",
+    "unterkunft-entscheidung.fall.suche.fiche",
+    "unterkunft-entscheidung.fall.wahl.unterkunft",
+    "unterkunft-entscheidung.fall.grund",
+    "unterkunft-entscheidung.fall.festhalten"
+   ],
+   "schluessel": [
+    "Entscheiden und den Grund nennen",
+    "Du hältst fest, was gilt: Unterkunft oder tägliche Fahrt. Der Grund gehört dazu, damit die Entscheidung in drei Monaten noch lesbar ist.",
+    "Unterkunft",
+    "Das Angebot nennt Haus, Preis und Quelle. Ein Preis ohne Quelle lässt sich später nicht nachprüfen.",
+    "Die Ersparnis vergleicht Unterkunft und tägliche Fahrt. Die tägliche Fahrt bleibt eine Schätzung, und das steht dabei.",
+    "Die Suchfiche fasst zusammen, was du für eine Anfrage brauchst: Ort, Zeitraum, Personen.",
+    "Mit der Wahl sagst du, was gilt. Nichts ist damit gebucht: Die App reserviert nichts.",
+    "Der Grund ist Pflicht. Er erklärt die Entscheidung dem, der sie später liest — auch dir selbst.",
+    "Erst „Festhalten“ schreibt die Entscheidung mit deinem Namen und dem Datum.",
+    "Die App bucht nichts und ruft niemanden an. Sie hält fest, was du entschieden hast.",
+    "Eine festgehaltene Entscheidung lässt sich zurücknehmen; sie verschwindet nicht einfach.",
+    "Den Grund leer lassen oder „passt so“ schreiben. In drei Monaten weiß das niemand mehr zu lesen."
+   ]
+  },
+  {
+   "id": "uk-automatische-pruefung",
+   "profil": "unterkunft",
+   "modul": "Unterkunft",
+   "titel": "Die automatische Prüfung lesen",
+   "minuten": 2,
+   "sicht": "unterkunft",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-unterkunft",
+   "datei": "src/lib/tutorial/kapitel/unterkunft.js",
+   "schritte": [
+    {
+     "id": "lauf",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.pruefung-lauf"
+    },
+    {
+     "id": "uebergangen",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.pruefung-lauf.uebergangen"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.fall.manuell"
+    },
+    {
+     "id": "kandidat",
+     "geste": "lesen",
+     "anker": "unterkunft-entscheidung.kandidat-neu"
+    }
+   ],
+   "anker": [
+    "unterkunft-entscheidung.pruefung-lauf",
+    "unterkunft-entscheidung.pruefung-lauf.uebergangen",
+    "unterkunft-entscheidung.fall.manuell",
+    "unterkunft-entscheidung.kandidat-neu"
+   ],
+   "schluessel": [
+    "Die automatische Prüfung lesen",
+    "Die Prüfung läuft von selbst, auch wenn niemand den Schirm öffnet. Sie schlägt vor; entschieden wird hier.",
+    "Unterkunft",
+    "Das Band nennt die Uhrzeit des letzten Laufs, wie viele Fälle geprüft wurden und was neu ist.",
+    "„Übergangen“ sagt, was die Prüfung NICHT beurteilt hat, und warum. Ein Schweigen wäre keine Antwort.",
+    "Jede Karte sagt, wer sie vorgeschlagen hat: die automatische Prüfung oder ein Mensch.",
+    "Du kannst jederzeit selbst jemanden eintragen. Die Prüfung nimmt dir das Urteil nicht ab.",
+    "Die Prüfung trägt vor, sie entscheidet nicht. Kein Geld wird ohne deinen Klick ausgegeben.",
+    "Wen du von Hand entfernst, trägt die Prüfung nicht am nächsten Tag wieder ein.",
+    "Ein leeres Band für „alles in Ordnung“ halten. Steht dort nichts, hat die Prüfung vielleicht gar nicht gelesen."
+   ]
+  },
+  {
+   "id": "unterkunft-kompass",
+   "profil": "unterkunft",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "unterkunft",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-unterkunft",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "unterkunft-assistent",
+   "profil": "unterkunft",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "fg-abfahrten",
+   "profil": "fahrgemeinschaft",
+   "modul": "Fahrgemeinschaft",
+   "titel": "Die Abfahrten des Tages lesen",
+   "minuten": 2,
+   "sicht": "fahrgemeinschaft",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-fahrgemeinschaft",
+   "datei": "src/lib/tutorial/kapitel/fahrgemeinschaft.js",
+   "schritte": [
+    {
+     "id": "reiter",
+     "geste": "tippen",
+     "anker": "fg.reiter-vorschlaege"
+    },
+    {
+     "id": "baustelle",
+     "geste": "lesen",
+     "anker": "fg.baustelle-wahl"
+    },
+    {
+     "id": "analyse",
+     "geste": "lesen",
+     "anker": "fg.analyse"
+    },
+    {
+     "id": "vorschlag",
+     "geste": "lesen",
+     "anker": "fg.vorschlag"
+    },
+    {
+     "id": "entschieden",
+     "geste": "lesen",
+     "anker": "fg.entschieden"
+    }
+   ],
+   "anker": [
+    "fg.reiter-vorschlaege",
+    "fg.vorschlaege",
+    "fg.baustelle-wahl",
+    "fg.analyse",
+    "fg.vorschlag",
+    "fg.entschieden"
+   ],
+   "schluessel": [
+    "Die Abfahrten des Tages lesen",
+    "Für jede Baustelle des Tages schlägt die App vor, wer mit wem fährt, ab wo und wann. Du liest, warum.",
+    "Fahrgemeinschaft",
+    "„Vorschläge“ zeigt die Fahrgemeinschaften, die die App für diesen Tag vorschlägt.",
+    "Wähle die Baustelle. Die Zahl sagt, wie viele Personen dort an diesem Tag arbeiten.",
+    "„Analyse aktualisieren“ rechnet neu: nach Startpunkt, Abfahrtszeit und Richtung.",
+    "Ein Vorschlag nennt Fahrer, Mitfahrer, die empfohlene Abfahrt und die Ersparnis.",
+    "Darunter steht, was an diesem Tag schon entschieden ist.",
+    "Ein Vorschlag ist keine Bestätigung. Niemand wird informiert, bevor du bestätigst.",
+    "Einen alten Vorschlag bestätigen, ohne die Analyse nach einer Planänderung zu aktualisieren."
+   ]
+  },
+  {
+   "id": "fg-auto-bestaetigen",
+   "profil": "fahrgemeinschaft",
+   "modul": "Fahrgemeinschaft",
+   "titel": "Ein Auto zusammenstellen und bestätigen",
+   "minuten": 2,
+   "sicht": "fahrgemeinschaft",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-fahrgemeinschaft",
+   "datei": "src/lib/tutorial/kapitel/fahrgemeinschaft.js",
+   "schritte": [
+    {
+     "id": "reiter",
+     "geste": "tippen",
+     "anker": "fg.reiter-vorschlaege"
+    },
+    {
+     "id": "vorschlag",
+     "geste": "lesen",
+     "anker": "fg.vorschlag"
+    },
+    {
+     "id": "auswahl",
+     "geste": "tippen",
+     "anker": "fg.vorschlag-bestaetigen"
+    },
+    {
+     "id": "bestaetigen",
+     "geste": "lesen",
+     "anker": "fg.bestaetigen"
+    },
+    {
+     "id": "ablehnen",
+     "geste": "lesen",
+     "anker": "fg.vorschlag-ablehnen"
+    }
+   ],
+   "anker": [
+    "fg.reiter-vorschlaege",
+    "fg.vorschlaege",
+    "fg.vorschlag",
+    "fg.vorschlag-bestaetigen",
+    "fg.bestaetigen",
+    "fg.vorschlag-ablehnen"
+   ],
+   "schluessel": [
+    "Ein Auto zusammenstellen und bestätigen",
+    "Du nimmst einen Vorschlag an, legst Treffpunkt und Abfahrt fest und bestätigst. Erst dann wissen Fahrer und Mitfahrer Bescheid.",
+    "Fahrgemeinschaft",
+    "Du beginnst bei den Vorschlägen.",
+    "Wähle den Vorschlag, der passt.",
+    "„Bestätigen“ öffnet Treffpunkt und Abfahrt. Eine Simulation mit unbestätigten Schichten lässt sich nicht bestätigen.",
+    "Mit „Bestätigen“ wird die Fahrt festgehalten. Fahrer und Mitfahrer werden informiert, und nur sie.",
+    "Passt ein Vorschlag nicht, lehnst du ihn mit Grund ab. Der Grund steht im Verlauf.",
+    "Die private Adresse eines Mitfahrers sieht niemand. Treffpunkt ist ein vereinbarter Ort oder die Unterkunft.",
+    "Bestätigen, ohne den Treffpunkt einzutragen."
+   ]
+  },
+  {
+   "id": "fg-nach-planaenderung",
+   "profil": "fahrgemeinschaft",
+   "modul": "Fahrgemeinschaft",
+   "titel": "Nach einer Planänderung nachjustieren",
+   "minuten": 2,
+   "sicht": "fahrgemeinschaft",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-fahrgemeinschaft",
+   "datei": "src/lib/tutorial/kapitel/fahrgemeinschaft.js",
+   "schritte": [
+    {
+     "id": "entschieden",
+     "geste": "lesen",
+     "anker": "fg.entschieden"
+    },
+    {
+     "id": "treffpunkt",
+     "geste": "lesen",
+     "anker": "fg.treffpunkt-aendern"
+    },
+    {
+     "id": "probleme",
+     "geste": "lesen",
+     "anker": "fg.reiter-probleme"
+    }
+   ],
+   "anker": [
+    "fg.entschieden",
+    "fg.treffpunkt-aendern",
+    "fg.reiter-probleme"
+   ],
+   "schluessel": [
+    "Nach einer Planänderung nachjustieren",
+    "Wird jemand ersetzt, passt die Fahrgemeinschaft nicht mehr zum Plan. Dein Kompass sagt es dir, und hier stellst du Platz und Treffpunkt neu ein.",
+    "Fahrgemeinschaft",
+    "Die bestätigten Fahrten des Tages stehen hier. Ein Fahrer, der nicht mehr eingeplant ist, fällt auf.",
+    "Treffpunkt oder Abfahrt änderst du hier. Die Beteiligten werden informiert.",
+    "„Probleme“ zeigt, was eine Entscheidung braucht: ein Fahrer fällt aus, ein Platz wird frei.",
+    "Die Aufgabe im Kompass verschwindet von selbst, sobald die Fahrgemeinschaft wieder zum Plan passt.",
+    "Eine Fahrgemeinschaft stehen lassen, deren Fahrer gar nicht mehr auf der Baustelle ist."
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft-kompass",
+   "profil": "fahrgemeinschaft",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "fahrgemeinschaft",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-fahrgemeinschaft",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "fahrgemeinschaft-assistent",
+   "profil": "fahrgemeinschaft",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "st-wirtschaft",
+   "profil": "statistiker",
+   "modul": "Wirtschaft",
+   "titel": "Kosten und Erlös einer Baustelle lesen",
+   "minuten": 2,
+   "sicht": "defizit",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-defizit",
+   "datei": "src/lib/tutorial/kapitel/statistiker.js",
+   "schritte": [
+    {
+     "id": "wahl",
+     "geste": "tippen",
+     "anker": "wirtschaft.baustelle-wahl"
+    },
+    {
+     "id": "kosten",
+     "geste": "lesen",
+     "anker": "wirtschaft.kosten"
+    },
+    {
+     "id": "erloes",
+     "geste": "lesen",
+     "anker": "wirtschaft.erloes"
+    },
+    {
+     "id": "vollstaendig",
+     "geste": "lesen",
+     "anker": "wirtschaft.vollstaendigkeit"
+    },
+    {
+     "id": "urteil",
+     "geste": "lesen",
+     "anker": "wirtschaft.urteil"
+    }
+   ],
+   "anker": [
+    "wirtschaft.baustelle-wahl",
+    "wirtschaft.kopf",
+    "wirtschaft.kosten",
+    "wirtschaft.erloes",
+    "wirtschaft.vollstaendigkeit",
+    "wirtschaft.urteil"
+   ],
+   "schluessel": [
+    "Kosten und Erlös einer Baustelle lesen",
+    "Du siehst für eine Baustelle, was sie gekostet und was sie gebracht hat — und wie sicher die Zahl ist.",
+    "Wirtschaft",
+    "Wähle zuerst die Baustelle. Alles Weitere gilt nur für sie.",
+    "Hier stehen die Kosten, die dieser Baustelle zugeordnet sind.",
+    "Daneben steht der Erlös aus den Rechnungen dieser Baustelle.",
+    "Diese Zeile sagt, worauf die Zahl beruht: Was nicht gelesen wurde, wird nicht als Null gezählt.",
+    "Das Urteil fasst zusammen. Es nennt sich unsicher, solange eine Quelle fehlt.",
+    "Eine Zahl ohne ihre Vollständigkeit ist keine Zahl, sondern eine Vermutung.",
+    "Nicht gelesen und null sind zwei verschiedene Dinge, und der Schirm trennt sie.",
+    "Ein Minus für ein Urteil zu halten, bevor alle Kosten zugeordnet sind."
+   ]
+  },
+  {
+   "id": "st-beitraege",
+   "profil": "statistiker",
+   "modul": "Wirtschaft",
+   "titel": "Den Abstand durch Beiträge erklären",
+   "minuten": 3,
+   "sicht": "defizit",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-defizit",
+   "datei": "src/lib/tutorial/kapitel/statistiker.js",
+   "schritte": [
+    {
+     "id": "luecke",
+     "geste": "lesen",
+     "anker": "wirtschaft.luecke"
+    },
+    {
+     "id": "beitraege",
+     "geste": "lesen",
+     "anker": "wirtschaft.beitraege"
+    },
+    {
+     "id": "ungedeckt",
+     "geste": "lesen",
+     "anker": "wirtschaft.beitraege.ungedeckt"
+    },
+    {
+     "id": "vorschlagen",
+     "geste": "lesen",
+     "anker": "wirtschaft.beitrag.vorschlagen"
+    }
+   ],
+   "anker": [
+    "wirtschaft.luecke",
+    "wirtschaft.beitraege",
+    "wirtschaft.beitraege.ungedeckt",
+    "wirtschaft.beitrag.vorschlagen"
+   ],
+   "schluessel": [
+    "Den Abstand durch Beiträge erklären",
+    "Ein Fehlbetrag erklärt sich nicht von selbst. Hier bekommt jeder Teil davon einen Namen und einen Urheber.",
+    "Wirtschaft",
+    "Die Lücke ist der Teil des Abstands, den noch niemand erklärt hat.",
+    "Darunter stehen die Beiträge: benannte Ursachen mit ihrem Betrag.",
+    "Was keine Ursache hat, bleibt sichtbar. Eine Lücke verschwindet nicht, weil man sie nicht benennt.",
+    "Du schlägst eine Ursache vor; eintragen tut sie erst ein Mensch, der zustimmt.",
+    "Ein Beitrag nennt immer seinen Betrag und seine Quelle.",
+    "Ein Vorschlag ist keine Buchung: Erst die Zustimmung trägt ihn ein.",
+    "Eine Lücke mit einem runden Betrag zu schließen, nur damit die Summe aufgeht."
+   ]
+  },
+  {
+   "id": "st-reihen",
+   "profil": "statistiker",
+   "modul": "Wirtschaft",
+   "titel": "Vergleichen und die Reihe im Tabellenblatt lesen",
+   "minuten": 3,
+   "sicht": "defizit",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-defizit",
+   "datei": "src/lib/tutorial/kapitel/statistiker.js",
+   "schritte": [
+    {
+     "id": "vergleich",
+     "geste": "lesen",
+     "anker": "wirtschaft.vergleich"
+    },
+    {
+     "id": "nenner",
+     "geste": "tippen",
+     "anker": "wirtschaft.vergleich.nenner-wahl"
+    },
+    {
+     "id": "kein",
+     "geste": "lesen",
+     "anker": "wirtschaft.vergleich.kein"
+    },
+    {
+     "id": "achse",
+     "geste": "tippen",
+     "anker": "wirtschaft.reihen.achse-wahl"
+    },
+    {
+     "id": "tabelle",
+     "geste": "lesen",
+     "anker": "wirtschaft.reihen.tabelle"
+    },
+    {
+     "id": "ohne-datum",
+     "geste": "lesen",
+     "anker": "wirtschaft.reihen.ohne-datum"
+    }
+   ],
+   "anker": [
+    "wirtschaft.vergleich",
+    "wirtschaft.vergleich.nenner-wahl",
+    "wirtschaft.vergleich.ergebnis",
+    "wirtschaft.vergleich.kein",
+    "wirtschaft.reihen.achse-wahl",
+    "wirtschaft.reihen.tabelle",
+    "wirtschaft.reihen.ohne-datum"
+   ],
+   "schluessel": [
+    "Vergleichen und die Reihe im Tabellenblatt lesen",
+    "Zwei Baustellen nebeneinander, und dieselbe Zahl über die Zeit: so siehst du, was wirklich aus der Reihe fällt.",
+    "Wirtschaft",
+    "Der Vergleich stellt zwei Baustellen nebeneinander.",
+    "Wähle, worauf du beziehst — zwei Baustellen verschiedener Größe vergleichen sich nicht roh.",
+    "Fehlt einer Seite ihre Zahl, sagt der Schirm es, statt eine Null zu vergleichen.",
+    "In der Reihe wählst du die Achse: Woche, Monat oder Jahr.",
+    "Die Tabelle zeigt jeden Punkt der Reihe mit seinem Wert.",
+    "Was kein Datum trägt, steht gesondert: Es gehört zu keiner Periode und wird in keine gerechnet.",
+    "Ein Ausreißer ist erst einer, wenn die Reihe lang genug ist, um ihn zu erkennen.",
+    "Zwei Seiten vergleichen sich nur, wenn beide gelesen sind.",
+    "Rohe Beträge zweier verschieden großer Baustellen nebeneinanderzustellen und das einen Vergleich zu nennen.",
+    "Einen Punkt ohne Datum stillschweigend der laufenden Periode zuzuschlagen."
+   ]
+  },
+  {
+   "id": "statistiker-assistent",
+   "profil": "statistiker",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "lnb-postfach-lesen",
+   "profil": "lnb",
+   "modul": "Postfach",
+   "titel": "Das Postfach der Leistungsnachweise lesen",
+   "minuten": 3,
+   "sicht": "ln",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-ln",
+   "datei": "src/lib/tutorial/kapitel/lnb.js",
+   "schritte": [
+    {
+     "id": "volet",
+     "geste": "tippen",
+     "anker": "ln-volet-postfach"
+    },
+    {
+     "id": "zahlen",
+     "geste": "lesen",
+     "anker": "ln-postfach.zahlen"
+    },
+    {
+     "id": "sichten",
+     "geste": "lesen",
+     "anker": "ln-postfach.sichten"
+    },
+    {
+     "id": "zutun",
+     "geste": "tippen",
+     "anker": "ln-postfach.sicht-zutun"
+    },
+    {
+     "id": "zeile",
+     "geste": "lesen",
+     "anker": "ln-postfach.zeile"
+    },
+    {
+     "id": "lage",
+     "geste": "lesen",
+     "anker": "ln-postfach.lage"
+    },
+    {
+     "id": "filter",
+     "geste": "lesen",
+     "anker": "ln-postfach.filter"
+    }
+   ],
+   "anker": [
+    "ln-volet-postfach",
+    "ln-postfach",
+    "ln-postfach.zahlen",
+    "ln-postfach.sichten",
+    "ln-postfach.sicht-zutun",
+    "ln-postfach.zeile",
+    "ln-postfach.lage",
+    "ln-postfach.filter"
+   ],
+   "schluessel": [
+    "Das Postfach der Leistungsnachweise lesen",
+    "Jeder Nachweis landet hier, digital unterschrieben oder als Papier gescannt. Du siehst auf einen Blick, was auf dich wartet.",
+    "Postfach",
+    "„Postfach“ ist dein Eingang. Hier steht jeder Leistungsnachweis, ganz gleich, wie er angekommen ist.",
+    "Die Zahlen oben zählen, was auf eine Entscheidung wartet: zuordnen, freigeben, prüfen.",
+    "Drei Sichten: „Zu tun“, der Zeitraum und die Deckung. Jede beantwortet eine andere Frage.",
+    "„Zu tun“ zeigt nur, was eine Entscheidung braucht. Das Erledigte bleibt draußen.",
+    "Eine Zeile ist ein Nachweis: Baustelle, Zeitraum, Träger und Stand.",
+    "Die Lage sagt in einem Satz, was diesem Nachweis noch fehlt.",
+    "Die Filter grenzen ein: nach Modell, nach Träger, nach Zeitraum, oder nur das, was noch keiner Baustelle gehört.",
+    "Ein Nachweis gehört zum Zeitraum der Leistung, nicht zur Woche, in der er ankommt.",
+    "Steht „nicht gemessen“ da, wurde eine Quelle nicht gelesen. Das ist kein leeres Postfach.",
+    "Einen zweiten Nachweis anlegen, weil der erste über zwei Wochen läuft."
+   ]
+  },
+  {
+   "id": "lnb-vorbereiten-freigeben",
+   "profil": "lnb",
+   "modul": "Leistungsnachweis",
+   "titel": "Vorbereiten, freigeben, korrigieren",
+   "minuten": 3,
+   "sicht": "ln",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-ln",
+   "datei": "src/lib/tutorial/kapitel/lnb.js",
+   "schritte": [
+    {
+     "id": "volet",
+     "geste": "tippen",
+     "anker": "ln-volet-postfach"
+    },
+    {
+     "id": "zeile",
+     "geste": "lesen",
+     "anker": "ln-postfach.zeile"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "ln-postfach.oeffnen"
+    },
+    {
+     "id": "freigeben",
+     "geste": "lesen",
+     "anker": "ln-postfach.freigeben"
+    },
+    {
+     "id": "korrektur",
+     "geste": "lesen",
+     "anker": "ln-postfach.korrektur"
+    },
+    {
+     "id": "annehmen",
+     "geste": "lesen",
+     "anker": "ln-postfach.annehmen"
+    },
+    {
+     "id": "archivieren",
+     "geste": "lesen",
+     "anker": "ln-postfach.archivieren"
+    }
+   ],
+   "anker": [
+    "ln-volet-postfach",
+    "ln-postfach",
+    "ln-postfach.zeile",
+    "ln-postfach.oeffnen",
+    "ln-postfach.freigeben",
+    "ln-postfach.korrektur",
+    "ln-postfach.annehmen",
+    "ln-postfach.archivieren"
+   ],
+   "schluessel": [
+    "Vorbereiten, freigeben, korrigieren",
+    "Du führst einen Nachweis von der Prüfung bis zur Annahme. Jeder Schritt trägt deinen Namen und kann gelesen werden.",
+    "Leistungsnachweis",
+    "Du startest wieder im Postfach.",
+    "Wähle einen Nachweis, der auf dich wartet. Sein Stand steht in der eigenen Pastille.",
+    "„Öffnen“ zeigt die Seiten so, wie der Kunde sie lesen wird, mit allen Tagen und Unterschriften.",
+    "„Freigeben“ gibt die geprüfte Fassung frei. Erst danach geht sie an einen benannten Empfänger.",
+    "„Korrektur“ schickt den Nachweis mit Grund zurück. Ohne Grund weiß niemand, was zu ändern ist.",
+    "„Annehmen“ hält fest, dass der Kunde diese Fassung angenommen hat. Erst dann ist der Zeitraum gedeckt.",
+    "„Archivieren“ legt einen erledigten Nachweis ab. Er verschwindet nicht: er bleibt lesbar.",
+    "Eine Freigabe ohne Empfänger ist nicht versandt. Die Glocke erinnert daran.",
+    "Eine Korrektur löscht nichts. Die alte Fassung bleibt neben der neuen lesbar.",
+    "Freigeben, solange noch eine Unterschrift fehlt."
+   ]
+  },
+  {
+   "id": "lnb-scan-zuordnen",
+   "profil": "lnb",
+   "modul": "Postfach",
+   "titel": "Einen Scan zuordnen",
+   "minuten": 2,
+   "sicht": "ln",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-ln",
+   "datei": "src/lib/tutorial/kapitel/lnb.js",
+   "schritte": [
+    {
+     "id": "volet",
+     "geste": "tippen",
+     "anker": "ln-volet-postfach"
+    },
+    {
+     "id": "filter",
+     "geste": "tippen",
+     "anker": "ln-postfach.filter-nicht-zugeordnet"
+    },
+    {
+     "id": "zeile",
+     "geste": "lesen",
+     "anker": "ln-postfach.zeile"
+    },
+    {
+     "id": "zuordnen",
+     "geste": "tippen",
+     "anker": "ln-postfach.zuordnen"
+    },
+    {
+     "id": "baustelle",
+     "geste": "lesen",
+     "anker": "ln-postfach.zu-baustelle"
+    },
+    {
+     "id": "zeitraum",
+     "geste": "lesen",
+     "anker": "ln-postfach.zu-von"
+    },
+    {
+     "id": "speichern",
+     "geste": "lesen",
+     "anker": "ln-postfach.zu-speichern"
+    }
+   ],
+   "anker": [
+    "ln-volet-postfach",
+    "ln-postfach",
+    "ln-postfach.filter-nicht-zugeordnet",
+    "ln-postfach.zeile",
+    "ln-postfach.zuordnen",
+    "ln-postfach.zuordnen-form",
+    "ln-postfach.zu-baustelle",
+    "ln-postfach.zu-von",
+    "ln-postfach.zu-speichern"
+   ],
+   "schluessel": [
+    "Einen Scan zuordnen",
+    "Ein gescanntes Papier gehört erst dann zu einer Baustelle, wenn du es zuordnest. Bis dahin zählt es nirgends.",
+    "Postfach",
+    "Im Postfach suchst du die Scans, die noch keiner Baustelle gehören.",
+    "„Nicht zugeordnet“ zeigt genau diese Scans und sonst nichts.",
+    "Jede Zeile ist ein Papier, das auf seinen Platz wartet.",
+    "„Zuordnen“ öffnet das Formular für diesen Scan.",
+    "Zuerst die Baustelle. Die App schlägt vor, du entscheidest.",
+    "Von und bis sind der Zeitraum der Leistung, nicht das Datum des Scans.",
+    "Erst „Speichern“ ordnet zu, mit deinem Namen und dem Datum.",
+    "Ein Vorschlag der App ist keine Zuordnung. Gezählt wird erst, was du gespeichert hast.",
+    "Ein falsch zugeordneter Scan lässt sich neu zuordnen. Die erste Zuordnung bleibt im Verlauf.",
+    "Den Zeitraum nach dem Datum des Scans setzen. Der Scan kommt oft Tage nach der Leistung."
+   ]
+  },
+  {
+   "id": "lnb-kompass",
+   "profil": "lnb",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "ln",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-ln",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "lnb-assistent",
+   "profil": "lnb",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "pm-projekt-lesen",
+   "profil": "projektmanager",
+   "modul": "Projekte",
+   "titel": "Ein Projekt lesen",
+   "minuten": 2,
+   "sicht": "projekte",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-projekte",
+   "datei": "src/lib/tutorial/kapitel/projektmanager.js",
+   "schritte": [
+    {
+     "id": "projekt",
+     "geste": "tippen",
+     "anker": "projekte.projekt"
+    },
+    {
+     "id": "baustellen",
+     "geste": "lesen",
+     "anker": "projekte.baustellen"
+    },
+    {
+     "id": "soll",
+     "geste": "lesen",
+     "anker": "projekte.soll"
+    },
+    {
+     "id": "verlauf",
+     "geste": "lesen",
+     "anker": "projekte.verlauf"
+    },
+    {
+     "id": "zurueck",
+     "geste": "lesen",
+     "anker": "projekte.zurueck"
+    }
+   ],
+   "anker": [
+    "projekte.projekt",
+    "projekte.titel",
+    "projekte.baustellen",
+    "projekte.soll",
+    "projekte.verlauf",
+    "projekte.zurueck"
+   ],
+   "schluessel": [
+    "Ein Projekt lesen",
+    "Ein Projekt ist eine Maßnahme des Kunden. Es sammelt seine Baustellen, stellt das Ist gegen das Soll und zeigt, was übrig bleibt.",
+    "Projekte",
+    "Jede Karte ist ein Projekt. Ihre Farbe sagt, wie es um das Budget steht. Ein Tipp öffnet es.",
+    "Ein Projekt sammelt seine Baustellen über die Nummern des Kastens: die Projekt-Nummer zuerst, sonst die A-Nummer.",
+    "Das Soll ist, was der Kunde bestellt hat: Budget, Leistungen und Personal.",
+    "Der Verlauf stellt das Ist gegen das Soll, Woche für Woche, in Euro.",
+    "„Alle Projekte“ führt zurück zur Liste.",
+    "Eine Baustelle ohne Projekt-Nummer und ohne A-Nummer gehört zu keinem Projekt. Trage die Nummer im Kasten ein.",
+    "Das Ist mit dem Erlös verwechseln. Das Ist sind die Kosten; der Erlös kommt aus den angenommenen Leistungen."
+   ]
+  },
+  {
+   "id": "pm-machbarkeit",
+   "profil": "projektmanager",
+   "modul": "Machbarkeit",
+   "titel": "Die Machbarkeit prüfen",
+   "minuten": 3,
+   "sicht": "projekte",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-projekte",
+   "datei": "src/lib/tutorial/kapitel/projektmanager.js",
+   "schritte": [
+    {
+     "id": "projekt",
+     "geste": "tippen",
+     "anker": "projekte.projekt"
+    },
+    {
+     "id": "anfrage",
+     "geste": "lesen",
+     "anker": "machbarkeit.anfrage"
+    },
+    {
+     "id": "pruefen",
+     "geste": "tippen",
+     "anker": "machbarkeit.pruefen"
+    },
+    {
+     "id": "tabelle",
+     "geste": "lesen",
+     "anker": "machbarkeit.tabelle"
+    },
+    {
+     "id": "optionen",
+     "geste": "lesen",
+     "anker": "machbarkeit.optionen"
+    },
+    {
+     "id": "wirtschaft",
+     "geste": "lesen",
+     "anker": "machbarkeit.wirtschaft"
+    },
+    {
+     "id": "variante",
+     "geste": "lesen",
+     "anker": "machbarkeit.variante.speichern"
+    }
+   ],
+   "anker": [
+    "projekte.projekt",
+    "machbarkeit.tor",
+    "machbarkeit.anfrage",
+    "machbarkeit.pruefen",
+    "machbarkeit.tabelle",
+    "machbarkeit.optionen",
+    "machbarkeit.wirtschaft",
+    "machbarkeit.variante.speichern"
+   ],
+   "schluessel": [
+    "Die Machbarkeit prüfen",
+    "Bevor du einen Auftrag annimmst, rechnet die App mit dem echten Plan, ob du ihn tragen kannst und was er dich kostet.",
+    "Machbarkeit",
+    "Öffne das Projekt, um das es geht.",
+    "Die Anfrage nennt Ort, Nächte und die Funktionen, die jede Schicht braucht.",
+    "„Machbarkeit prüfen“ rechnet mit Wochenplan, Nachweisen, Abwesenheiten, Material und Unterkünften.",
+    "Die Tabelle sagt für jeden Punkt, was der Plan hergibt: gedeckt, offen oder zu bestätigen.",
+    "Unter einer offenen Nacht stehen Optionen. Wer jemanden versetzt, sieht, was er am anderen Ort aufreißt.",
+    "Die Wirtschaft vergleicht die Varianten: tägliche Fahrt oder Unterkunft, mit dem Ergebnis jeder Variante.",
+    "„Variante speichern“ hält deine Wahl fest. Der Wochenplan ändert sich erst nach der erlaubten Entscheidung.",
+    "Die Machbarkeit schreibt nichts in den Wochenplan. Sie zeigt, was möglich ist.",
+    "Ein fehlender Preis bleibt fehlend. Er wird nicht als null gerechnet.",
+    "Ein Problem lösen, indem man es auf eine andere Baustelle verschiebt, ohne deren Lücke zu sehen."
+   ]
+  },
+  {
+   "id": "pm-nachtrag",
+   "profil": "projektmanager",
+   "modul": "Projekte",
+   "titel": "Einen Nachtrag stellen",
+   "minuten": 2,
+   "sicht": "projekte",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-projekte",
+   "datei": "src/lib/tutorial/kapitel/projektmanager.js",
+   "schritte": [
+    {
+     "id": "projekt",
+     "geste": "tippen",
+     "anker": "projekte.projekt"
+    },
+    {
+     "id": "kandidaten",
+     "geste": "lesen",
+     "anker": "projekte.nachtrag-kandidaten"
+    },
+    {
+     "id": "erfassen",
+     "geste": "lesen",
+     "anker": "projekte.nachtrag-erfassen"
+    },
+    {
+     "id": "nachtraege",
+     "geste": "lesen",
+     "anker": "projekte.nachtraege"
+    },
+    {
+     "id": "pdf",
+     "geste": "lesen",
+     "anker": "projekte.nachtrag-pdf"
+    },
+    {
+     "id": "status",
+     "geste": "lesen",
+     "anker": "projekte.nachtrag-status"
+    }
+   ],
+   "anker": [
+    "projekte.projekt",
+    "projekte.titel",
+    "projekte.nachtrag-kandidaten",
+    "projekte.nachtrag-erfassen",
+    "projekte.nachtraege",
+    "projekte.nachtrag-pdf",
+    "projekte.nachtrag-status"
+   ],
+   "schluessel": [
+    "Einen Nachtrag stellen",
+    "Geht die Leistung über das hinaus, was der Kunde bestellt hat, wird sie zum Nachtrag. Die Maschine erkennt, der Mensch entscheidet.",
+    "Projekte",
+    "Öffne das Projekt.",
+    "Die Kandidaten sind die Stellen, an denen die Leistung über das Soll hinausgeht. Die App schlägt vor, sie entscheidet nicht.",
+    "„Als Nachtrag erfassen“ übernimmt einen Kandidaten mit seinem Betrag.",
+    "Hier stehen die Nachträge des Projekts, jeder mit seinem Stand.",
+    "Das PDF ist die Fassung für den Kunden.",
+    "Über einen Nachtrag entscheidet die Geschäftsführung. Erst ein angenommener Nachtrag zählt zum Erlös.",
+    "Ein abgelehnter Nachtrag lässt sich später wieder zur Prüfung geben. Ein abgerechneter nicht mehr.",
+    "Einen erfassten Nachtrag schon als Erlös zählen."
+   ]
+  },
+  {
+   "id": "projektmanager-assistent",
+   "profil": "projektmanager",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "qm-abweichung",
+   "profil": "qm",
+   "modul": "Abweichungen",
+   "titel": "Eine Abweichung von der Meldung bis zum Abschluss",
+   "minuten": 3,
+   "sicht": "abweichungen",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-abweichungen",
+   "datei": "src/lib/tutorial/kapitel/qm.js",
+   "schritte": [
+    {
+     "id": "schirm",
+     "geste": "lesen",
+     "anker": "nk.schirm"
+    },
+    {
+     "id": "kopf",
+     "geste": "lesen",
+     "anker": "nk.kopf"
+    },
+    {
+     "id": "filter",
+     "geste": "lesen",
+     "anker": "nk.filter"
+    },
+    {
+     "id": "erfassen",
+     "geste": "lesen",
+     "anker": "nk.geste.erfassen"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "tippen",
+     "anker": "nk.geste.erfassen"
+    },
+    {
+     "id": "senden",
+     "geste": "lesen",
+     "anker": "nk.panel.senden"
+    }
+   ],
+   "anker": [
+    "nk.schirm",
+    "nk.kopf",
+    "nk.filter",
+    "nk.geste.erfassen",
+    "nk.panel.senden"
+   ],
+   "schluessel": [
+    "Eine Abweichung von der Meldung bis zum Abschluss",
+    "Jede Abweichung durchläuft dieselben Schritte. Das Register zeigt dir, wo ein Fall steht und was ihm noch fehlt.",
+    "Abweichungen",
+    "Das Register sammelt jede gemeldete Abweichung, ganz gleich woher sie kommt.",
+    "Der Kopf nennt den Stand des Registers: wie viele Fälle offen sind und wie viele auf ihre Wirksamkeit warten.",
+    "Die Filter zeigen dir die offenen Fälle zuerst. Eine Zahl, die nicht gelesen wurde, steht als „nicht gemessen“ da und niemals als Null.",
+    "Jeder kann eine Abweichung melden. Dieser Knopf öffnet das Formular dafür.",
+    "Ein Tipp öffnet die Erfassung. Gespeichert ist nichts, solange du nicht sendest.",
+    "Senden verlangt Ort, Titel und Beschreibung. Fehlt eines davon, nennt die Ablehnung ihren Grund.",
+    "Bewerten, Maßnahme, Wirksamkeit, Abschluss: jeder Fall geht diese Schritte, und das Register nennt bei jedem, was noch fehlt.",
+    "Eine gemeldete Korrektur schließt nichts: die Wirksamkeit wird getrennt geprüft.",
+    "Du schlägst vor und hältst fest; entscheiden über den Abschluss dürfen andere.",
+    "Einen Fall abschließen, weil die Korrektur gemeldet ist. Das Register lehnt es ab und sagt warum.",
+    "Eine Maßnahme ohne verantwortliche Person und ohne Frist: sie wird nicht nachgehalten."
+   ]
+  },
+  {
+   "id": "qm-freigabe",
+   "profil": "qm",
+   "modul": "QM-Freigabe",
+   "titel": "Eine Vorlage freigeben",
+   "minuten": 2,
+   "sicht": "postfach",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-postfach",
+   "datei": "src/lib/tutorial/kapitel/qm.js",
+   "schritte": [
+    {
+     "id": "tor",
+     "geste": "lesen",
+     "anker": "bau-postfach.kontrolle"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "tippen",
+     "anker": "bau-postfach.kontrolle"
+    },
+    {
+     "id": "kopf",
+     "geste": "lesen",
+     "anker": "kontrolle.kopf"
+    },
+    {
+     "id": "freigabe",
+     "geste": "lesen",
+     "anker": "kontrolle.freigabe"
+    },
+    {
+     "id": "freigeben",
+     "geste": "lesen",
+     "anker": "kontrolle.aktionen"
+    },
+    {
+     "id": "zurueck",
+     "geste": "lesen",
+     "anker": "kontrolle.freigabe-zurueckziehen"
+    }
+   ],
+   "anker": [
+    "bau-postfach.kontrolle",
+    "kontrolle.schirm",
+    "kontrolle.kopf",
+    "kontrolle.freigabe",
+    "kontrolle.aktionen",
+    "kontrolle.freigabe-zurueckziehen"
+   ],
+   "schluessel": [
+    "Eine Vorlage freigeben",
+    "Ein Formular der Baustellenkontrolle darf erst hinausgehen, wenn seine Vorlage freigegeben ist. Diese Freigabe gehört dir.",
+    "QM-Freigabe",
+    "Die Baustellenkontrolle öffnest du von der Karte der Baustelle aus, mit diesem Knopf.",
+    "Ein Tipp öffnet die Kontrolle dieser Baustelle.",
+    "Der Kopf nennt Baustelle und Auftragsnummer. Sie kommen aus dem Plan.",
+    "Hier steht, ob die Vorlage freigegeben ist, von wem und seit wann.",
+    "Deine Freigabe gilt für die Vorlage, nicht für eine einzelne Baustelle.",
+    "Eine Freigabe lässt sich zurückziehen. Der Grund wird festgehalten, und die Vorlage ruht, bis sie neu freigegeben ist.",
+    "Die Freigabe gilt einer Vorlage und ihrer Version, nie einem einzelnen Dokument.",
+    "Wer freigibt, steht mit Namen und Datum darunter.",
+    "Eine Vorlage freigeben, ohne ihre Version zu prüfen: Dann trägt ein altes Formular deine Freigabe."
+   ]
+  },
+  {
+   "id": "qm-audit",
+   "profil": "qm",
+   "modul": "Audit",
+   "titel": "Ein Audit vorbereiten",
+   "minuten": 3,
+   "sicht": "postfach",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-postfach",
+   "datei": "src/lib/tutorial/kapitel/qm.js",
+   "schritte": [
+    {
+     "id": "tor",
+     "geste": "lesen",
+     "anker": "bau-postfach.akte"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "tippen",
+     "anker": "bau-postfach.akte"
+    },
+    {
+     "id": "schirm",
+     "geste": "lesen",
+     "anker": "akte.audit-schirm"
+    },
+    {
+     "id": "probe",
+     "geste": "tippen",
+     "anker": "akte.audit-probe-starten"
+    },
+    {
+     "id": "zeilen",
+     "geste": "lesen",
+     "anker": "akte.audit-zeilen"
+    },
+    {
+     "id": "bilanz",
+     "geste": "lesen",
+     "anker": "akte.audit-bilanz"
+    },
+    {
+     "id": "paket",
+     "geste": "tippen",
+     "anker": "akte.audit-paket-vorbereiten"
+    }
+   ],
+   "anker": [
+    "bau-postfach.akte",
+    "akte.audit-schirm",
+    "akte.audit-probe-starten",
+    "akte.audit-zeilen",
+    "akte.audit-bilanz",
+    "akte.audit-paket-vorbereiten",
+    "akte.audit-paket-stand"
+   ],
+   "schluessel": [
+    "Ein Audit vorbereiten",
+    "Die Audit-Probe zieht eine Stichprobe aus den Akten und sagt, was gedeckt ist und was fehlt. Du prüfst, statt zu suchen.",
+    "Audit",
+    "Die Akte einer Baustelle sammelt ihre Nachweise. Dieser Knopf öffnet sie.",
+    "Ein Tipp öffnet die Akte. Der Audit-Bereich steht darin.",
+    "Der Audit-Bereich der Akte zeigt, was diese Baustelle an Nachweisen trägt.",
+    "Die Probe zieht eine Stichprobe und prüft sie Zeile für Zeile.",
+    "Jede Zeile nennt ihren Befund und ihre Quelle. Eine Zeile ohne Quelle ist kein Befund.",
+    "Die Bilanz zählt, was geprüft wurde. Was niemand gelesen hat, zählt sie nicht als in Ordnung.",
+    "Das Nachweis-Paket sammelt die Dokumente, die ein Auditor sehen will.",
+    "Eine Stichprobe ist kein Urteil über die ganze Baustelle, und sie sagt es.",
+    "Ein fehlender Nachweis ist ein Mangel; erst dein Erfassen macht daraus eine Abweichung.",
+    "Die Deckung sagt, was im Paket fehlt: ein unvollständiges Paket geht mit dieser Liste hinaus, nicht ohne sie.",
+    "Ein Paket verschicken, ohne die Deckung zu lesen: Der Auditor findet die Lücke vor dir."
+   ]
+  },
+  {
+   "id": "qm-kompass",
+   "profil": "qm",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "postfach",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-postfach",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "qm-assistent",
+   "profil": "qm",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  },
+  {
+   "id": "adm-konten-rechte",
+   "profil": "master",
+   "modul": "Konten",
+   "titel": "Konten und Rechte verwalten",
+   "minuten": 2,
+   "sicht": "stamm",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-stamm",
+   "datei": "src/lib/tutorial/kapitel/master.js",
+   "schritte": [
+    {
+     "id": "mitarbeiter",
+     "geste": "lesen",
+     "anker": "stammdaten.mitarbeiter"
+    },
+    {
+     "id": "rechte",
+     "geste": "lesen",
+     "anker": "stammdaten.schreibrechte"
+    }
+   ],
+   "anker": [
+    "stammdaten.mitarbeiter",
+    "stammdaten.schreibrechte"
+   ],
+   "schluessel": [
+    "Konten und Rechte verwalten",
+    "Jede Person hat ein Profil, jedes Profil seine Bereiche. Du legst fest, wer wo schreiben darf.",
+    "Konten",
+    "Hier steht jeder Mitarbeiter mit seinem Profil und seinem Konto.",
+    "Die Schreibrechte sagen, welches Profil in welchem Bereich schreiben darf. Ein Haken ersetzt die Standardliste dieses Bereichs.",
+    "Der Administrator bleibt in jedem Bereich dabei, ganz gleich, was angekreuzt ist.",
+    "Ein Recht zu lesen ist kein Recht zu schreiben. Die Schreibrechte regeln nur das Schreiben.",
+    "Einem ganzen Profil ein Schreibrecht geben, das nur eine Person braucht."
+   ]
+  },
+  {
+   "id": "adm-system-health",
+   "profil": "master",
+   "modul": "System-Health",
+   "titel": "System-Health lesen",
+   "minuten": 2,
+   "sicht": "diagnose",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-diagnose",
+   "datei": "src/lib/tutorial/kapitel/master.js",
+   "schritte": [
+    {
+     "id": "health",
+     "geste": "lesen",
+     "anker": "dg.system-health"
+    },
+    {
+     "id": "pruefungen",
+     "geste": "lesen",
+     "anker": "dg.pruefungen"
+    },
+    {
+     "id": "schalter",
+     "geste": "lesen",
+     "anker": "dg.master-schalter"
+    }
+   ],
+   "anker": [
+    "dg.system-health",
+    "dg.pruefungen",
+    "dg.master-schalter"
+   ],
+   "schluessel": [
+    "System-Health lesen",
+    "System-Health sagt, ob die App rund läuft: welche Prüfungen gelaufen sind, was sie gefunden haben, und was sie nicht prüfen konnten.",
+    "System-Health",
+    "Die Übersicht nennt jeden Kontrollpunkt mit seinem Stand.",
+    "Die automatischen Prüfungen laufen von selbst. Jede sagt, was sie geprüft hat, und was nicht.",
+    "Die Master-Schalter greifen tief ein. Jeder Wechsel steht im Verlauf, mit deinem Namen.",
+    "Eine Prüfung, die nicht gelaufen ist, steht als „nicht gemessen“ da. Sie gilt nicht als bestanden.",
+    "Einen Master-Schalter umlegen, um eine Warnung verschwinden zu lassen."
+   ]
+  },
+  {
+   "id": "adm-verlauf",
+   "profil": "master",
+   "modul": "Verlauf",
+   "titel": "Den Verlauf lesen",
+   "minuten": 2,
+   "sicht": "verlauf",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-verlauf",
+   "datei": "src/lib/tutorial/kapitel/master.js",
+   "schritte": [
+    {
+     "id": "liste",
+     "geste": "lesen",
+     "anker": "verlauf.liste"
+    },
+    {
+     "id": "bereich",
+     "geste": "lesen",
+     "anker": "verlauf.filter-bereich"
+    },
+    {
+     "id": "person",
+     "geste": "lesen",
+     "anker": "verlauf.filter-person"
+    },
+    {
+     "id": "zeitraum",
+     "geste": "lesen",
+     "anker": "verlauf.filter-zeitraum"
+    },
+    {
+     "id": "suche",
+     "geste": "lesen",
+     "anker": "verlauf.suche"
+    }
+   ],
+   "anker": [
+    "verlauf.liste",
+    "verlauf.filter-bereich",
+    "verlauf.filter-person",
+    "verlauf.filter-zeitraum",
+    "verlauf.suche"
+   ],
+   "schluessel": [
+    "Den Verlauf lesen",
+    "Der Verlauf sagt, wer was getan hat, wann und warum. Er ist die Erinnerung des Hauses.",
+    "Verlauf",
+    "Jede Zeile ist eine Handlung: wer, was, wann, mit welchem Grund und an welchem Objekt.",
+    "Der Bereich grenzt auf ein Modul ein: Plan, Lohn, Material, Dokumente.",
+    "Die Person zeigt nur, was sie getan hat.",
+    "Der Zeitraum wählt Tag, Woche, Monat oder Jahr.",
+    "Die Suche findet eine Aktion, einen Grund oder einen Bezug.",
+    "Der Verlauf wird nicht bearbeitet. Eine Korrektur ist ein neuer Eintrag.",
+    "Eine Entscheidung ohne Grund treffen. Der Verlauf kann nur erzählen, was jemand aufgeschrieben hat."
+   ]
+  },
+  {
+   "id": "master-kompass",
+   "profil": "master",
+   "modul": "Kompass",
+   "titel": "Dein Kompass: was heute auf dich wartet",
+   "minuten": 2,
+   "sicht": "gfcockpit",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-gfcockpit",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "kompass",
+     "geste": "lesen",
+     "anker": "kompass"
+    },
+    {
+     "id": "anzahl",
+     "geste": "lesen",
+     "anker": "kompass-anzahl"
+    },
+    {
+     "id": "aufgabe",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe"
+    },
+    {
+     "id": "verantwortlich",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-verantwortlich"
+    },
+    {
+     "id": "frist",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-frist"
+    },
+    {
+     "id": "abschluss",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-abschluss"
+    },
+    {
+     "id": "oeffnen",
+     "geste": "lesen",
+     "anker": "kompass-aufgabe-oeffnen"
+    }
+   ],
+   "anker": [
+    "kompass",
+    "kompass-anzahl",
+    "kompass-aufgabe",
+    "kompass-aufgabe-verantwortlich",
+    "kompass-aufgabe-frist",
+    "kompass-aufgabe-abschluss",
+    "kompass-aufgabe-oeffnen"
+   ],
+   "schluessel": [
+    "Dein Kompass: was heute auf dich wartet",
+    "Der Kompass steht oben auf deinem ersten Bildschirm. Er zeigt nur, was eine Entscheidung von dir braucht, und wie es sich schließt.",
+    "Kompass",
+    "Der Kompass ist dein Arbeitsvorrat. Er rechnet nichts selbst: er liest die eine Warteschlange der Entscheidungen.",
+    "Die Zahl sagt, wie viele Aufgaben warten. „Nicht gemessen“ heißt: eine Quelle hat nicht geantwortet.",
+    "Eine Aufgabe nennt den Fall, die Baustelle, den Tag und die Person, um die es geht.",
+    "Jede Aufgabe hat einen Verantwortlichen. Fehlt er, steht das da, statt einer leeren Stelle.",
+    "Die Frist sagt, bis wann. Eine unbekannte Frist wird genannt, nicht erfunden.",
+    "Die Bedingung sagt, wann die Aufgabe von selbst verschwindet: wenn der Fakt gelöst ist, nie durch einen Klick.",
+    "„Öffnen“ bringt dich genau an die Stelle, an der du handeln kannst.",
+    "Eine Aufgabe verschwindet, wenn ihr Fakt gelöst ist. Sie lässt sich verschieben, nicht wegklicken.",
+    "Ein Aufschub trägt sein Datum, ein Nein seinen Grund. Ein Nein löscht keine Pflicht.",
+    "Einen leeren Kompass als „alles erledigt“ lesen, obwohl „nicht gemessen“ dasteht."
+   ]
+  },
+  {
+   "id": "master-assistent",
+   "profil": "master",
+   "modul": "Josan-Assistent",
+   "titel": "Den Josan-Assistent fragen",
+   "minuten": 2,
+   "sicht": "assistent",
+   "sichtErlaubt": true,
+   "tor": "menue-eintrag-assistent",
+   "datei": "src/lib/tutorial/kapitel/gemeinsam.js",
+   "schritte": [
+    {
+     "id": "eingabe",
+     "geste": "lesen",
+     "anker": "assistent.eingabe"
+    },
+    {
+     "id": "beispiel",
+     "geste": "tippen",
+     "anker": "assistent.beispiel"
+    },
+    {
+     "id": "ergebnis",
+     "geste": "lesen",
+     "anker": "assistent.ergebnis"
+    },
+    {
+     "id": "quelle",
+     "geste": "lesen",
+     "anker": "assistent.quelle"
+    },
+    {
+     "id": "gesten",
+     "geste": "lesen",
+     "anker": "assistent.gesten"
+    },
+    {
+     "id": "rueckmeldung",
+     "geste": "lesen",
+     "anker": "assistent.rueckmeldung"
+    }
+   ],
+   "anker": [
+    "assistent.eingabe",
+    "assistent.beispiel",
+    "assistent.ergebnis",
+    "assistent.quelle",
+    "assistent.gesten",
+    "assistent.rueckmeldung"
+   ],
+   "schluessel": [
+    "Den Josan-Assistent fragen",
+    "Du fragst in deinen Worten. Die Antwort ist gerechnet, sie sagt, woher sie kommt, und sie öffnet den passenden Schritt.",
+    "Josan-Assistent",
+    "Hier fragst du, wie du sprichst: wer kann, was fehlt, was ist offen.",
+    "Die Beispiele zeigen, was der Assistent versteht. Ein Tipp stellt die Frage.",
+    "Die Antwort ist gerechnet, nicht erfunden. Sie stützt sich nur auf das, was du sehen darfst.",
+    "Unter jeder Zahl steht, woher sie kommt. Eine nicht gelesene Quelle wird genannt.",
+    "Die Antwort öffnet den passenden Schritt, dort, wo du handelst. Der Assistent handelt nicht für dich.",
+    "„Hilfreich“ oder „nicht hilfreich“: deine Rückmeldung zeigt, wo eine Antwort besser werden muss.",
+    "Was du nicht sehen darfst, sagt dir der Assistent auch nicht.",
+    "Eine Antwort ist ein Vorschlag mit seinen Gründen. Entschieden wird an der Stelle, die sie öffnet.",
+    "Eine Antwort ohne Quelle weitergeben. Lies zuerst, worauf sie sich stützt."
+   ]
+  }
+ ]
+}

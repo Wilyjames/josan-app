@@ -7,6 +7,37 @@
       "runtimeArgs": ["run", "dev"],
       "port": 5173,
       "autoPort": true
+    },
+    {
+      "name": "josan-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview"],
+      "port": 4173,
+      "autoPort": true
+    },
+    {
+      "name": "finanzportal-api",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\OneDrive - Josan GmbH\\Einsatzplanung\\Josan GmbH\\Dokumente\\Josan Eingang&Ausgangsrechnung'; node node_modules/wrangler/bin/wrangler.js dev --port 8787"
+      ],
+      "port": 8787
+    },
+    {
+      "name": "finanzportal",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\OneDrive - Josan GmbH\\Einsatzplanung\\Josan GmbH\\Dokumente\\Josan Eingang&Ausgangsrechnung'; node node_modules/vite/bin/vite.js --port 5178 --strictPort"
+      ],
+      "port": 5178
     }
   ]
 }

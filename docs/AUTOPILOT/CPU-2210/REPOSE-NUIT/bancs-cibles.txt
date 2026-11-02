@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 /home/user/wt-nuit
+
+
+ Test Files  22 passed (22)
+      Tests  291 passed (291)
+   Start at  17:15:49
+   Duration  35.66s (transform 14.15s, setup 19.57s, import 29.93s, tests 16.34s, environment 3ms)
+
+EXIT=0

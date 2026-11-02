@@ -1,0 +1,21 @@
+{
+  "familie": "tor-backup-backupWiederherstellen",
+  "schirm": "diagnose",
+  "braucht": [],
+  "toren": [
+    "backup.backupWiederherstellen"
+  ],
+  "anker": [
+    ".dg-tools button.btn-ghost:has-text(\"Stand vor Monats-Wiedereröffnung wiederherstellen\")"
+  ],
+  "schritte": [
+    {
+      "klick": ".dg-tools button.btn-ghost:has-text(\"Stand vor Monats-Wiedereröffnung wiederherstellen\")",
+      "nav": true
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Diagnose › DATENSICHERUNG, DiagnoseView.jsx:1294-1295 (`monatBackupLaden`, :817-836), relu sur ma tête l4c-k2 5e0884168. UNE PORTE, TROIS BOUTONS — ET CETTE FOIS LE GESTE TRANCHE LUI-MÊME. La même `.dg-tools` porte trois chemins vers `backup.backupWiederherstellen` : « Aus Datei wiederherstellen » (:1284, un fichier), « Stand vor letztem Reset wiederherstellen » (:1287 → `letztesResetBackupWiederherstellen`, qui appelle la même porte, src/lib/backup.js:1255) et celui-ci (:1294). J'AI FAILLI NE PAS POSER CE GABARIT, et c'est la vérification qui l'a sauvé : l'eingabe de la variante `ohne-m2` décrit en prose « une photo du 2026-11-30, clé backup:admin_reset:latest ou un fichier téléchargé le 30.11 », ce qui désigne les DEUX AUTRES boutons — j'y ai lu une divergence silencieuse et j'allais m'abstenir. Puis j'ai lu le `rezept.ankerVorschlag` du geste lui-même : « master-backup-mois-reouvert », LE MÊME que les cinq autres. Les six gestes nomment donc le bouton ③, et la prose de `obj` décrit l'essai de l'oracle (QUELLE photo le contrôle CLOSED MONTH imagine), pas le chemin d'écran. **La prose de l'eingabe et l'ancre du geste disaient deux choses différentes, et c'est l'ancre qui fait foi : elle est le champ que le joueur consomme.** `braucht` EST VIDE, forme ③ : `obj` est `vorMonat`, que l'écran tient de `vorMonatOeffnenBackup()` et passe lui-même (:830), et `optionen.wer` est `adminName()`. La boîte : `frage({ gefahr: true, wort: \"WIEDERHERSTELLEN\" })` (:819-827), sans champ de motif, donc `bestaetige` seul. ⚠ PRÉCONDITION DE MONDE : le bouton n'est rendu que `{vorMonat && …}` (:1294) et `monatBackupLaden` revient aussitôt si `!vorMonat` (:818). Sans photo de réouverture de mois dans le monde du jour, le pas ① ne trouvera pas le bouton — refus nommé, jamais un autre bouton cliqué à sa place. ⚙ 15.10, COHÉRENCE ET ANCRE D'ACTION, posées après coup et mesurées. ① `nav: true` sur le clic qui OUVRE la boîte : il n'écrit rien, l'écriture est le `bestaetige` (convention de la maison, tor-verwaltungRepository-psaBestellungLoeschen). J'avais annoté le MÊME cas de deux façons dans la même journée ; c'est corrigé, et le juge n'a pas bougé d'un geste — la vérité ne coûtait rien ici. ② `anker` déclare l'ancre de l'ACTION pour l'essai interdit. Elle était nécessaire parce que `ankerAusSchritten` (schritte.mjs:228-234) exige une valeur de type CHAÎNE : le pas `{bestaetige: true}` porte un booléen et n'est donc jamais vu, et un clic `nav` est écarté avant lui. Un gabarit dont le seul pas agissant est un `bestaetige` n'a AUCUNE ancre d'action, et chaque essai interdit sur sa porte est compté « sans ancre d'action » — la seule annotation vraie coûtait un rouge. `rezept.anker` du gabarit est l'échappée prévue par la maison (`aktionsAnker`, schritte.mjs:251-259) et elle le referme."
+}

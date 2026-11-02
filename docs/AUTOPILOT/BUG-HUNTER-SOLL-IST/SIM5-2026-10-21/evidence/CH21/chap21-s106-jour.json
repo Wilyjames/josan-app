@@ -1,0 +1,22 @@
+{
+  "chapitre": 21,
+  "sujet": "S106 : le choix du jour active-t-il la preparation ?",
+  "quand": "2026-10-25T08:30:20.397Z",
+  "avant": {
+    "bouton_present": true,
+    "desactive": true,
+    "manko": "Noch zu ergänzen | Ohne Tag wird keine Kontrolle vorbereitet | Feststellungen, PSA-Konformität, Mängel, Maßnahmen, Prüfdaten und Unterschriften bleiben leer — sie gehören dem Kontrolleur. | 📋 Kontrollbogen vorbereiten\n"
+  },
+  "apres_umfang": {
+    "bouton_present": true,
+    "desactive": true,
+    "manko": "Noch zu ergänzen | Ohne Tag wird keine Kontrolle vorbereitet | Feststellungen, PSA-Konformität, Mängel, Maßnahmen, Prüfdaten und Unterschriften bleiben leer — sie gehören dem Kontrolleur. | 📋 Kontrollbogen vorbereiten\n"
+  },
+  "jour_present": true,
+  "apres_jour": {
+    "bouton_present": true,
+    "desactive": false,
+    "manko": "Noch zu ergänzen · 12\nStrecke von (Abschnitt 1)\nStrecke und Kilometer stehen nirgends strukturiert in der Anwendung\nStrecke nach (Abschnitt 1)\nStrecke und Kilometer stehen nirgends strukturiert in der Anwendung\nAusfü"
+  },
+  "extrait": "Kontrolle\nEine Schicht\nBesuch über mehrere Schichten\nEine Schicht ist genau ein Tag. Das Datum des Bogens ist dann bekannt.\nMi\n23.09.2026\n08:00-16:00\nNoch zu ergänzen · 12\nStrecke von (Abschnitt 1)\nStrecke und Kilometer stehen nirgends strukturiert in der Anwendung\nStrecke nach (Abschnitt 1)\nStrecke und Kilometer stehen nirgends strukturiert in der Anwendung\nAusführende Firma (Abschnitt 1)\nWem die Maßnahme gehört, ist nicht hinterlegt — JOSAN wird nicht unterstellt\nBauüberwacher (Abschnitt 1)\nOb der Ansprechpartner des Tages der Bauüberwacher ist, ist nicht entschieden\nSicherungsaufsicht SA (Abschnitt 1)\nFür die gewählten Tage ist keine Sicherungsaufsicht eingeteilt\nKontrolleur (Abschnitt 1)\nDer Kontrolleur trägt sich selbst ein; die Anwendung unterschreibt nicht\nArt der Arbeiten (Abschnitt 2)\nDie Art der Arbeiten ist an der Schicht nicht hinterlegt\nBesonderheiten der Baustelle (Abschn"
+}

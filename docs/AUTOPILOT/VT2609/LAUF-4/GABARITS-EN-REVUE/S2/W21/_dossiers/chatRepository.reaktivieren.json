@@ -1,0 +1,119 @@
+{
+ "tor": "chatRepository.reaktivieren",
+ "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:943)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "konvId": 6,
+  "akteur": 6,
+  "drole": 5,
+  "basis": 4,
+  "automatisch": 1,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: msgs",
+  "master: verlauf",
+  "lohn: glocke",
+  "mitarbeiter: msgs",
+  "gf: msgs"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "konvId": "a_lohn_jonas-weber",
+   "akteur": "Sabine Krug",
+   "drole": "lohn",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.chat:konv:*"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : le fil d'Abteilung archivé : archiviertAm, archiviertVon et archivGrund retirés de chat:konv:a_lohn_jonas-weber, le fil revient dans le Posteingang (chatRepository.reaktivieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.reaktivieren#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|ohne-m2|chatRepository.reaktivieren#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.reaktivieren#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|gf|veraltet|chatRepository.reaktivieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "automatisch",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|ohne-r2|chatRepository.archivieren#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "drole"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

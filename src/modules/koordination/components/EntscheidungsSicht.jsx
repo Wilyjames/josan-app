@@ -1,0 +1,264 @@
+// ============================================================
+//  D4 · LA VUE PARTAGÉE DE LA FILE UNIQUE.
+//
+//  UN SEUL RENDU POUR TROIS ÉCRANS. Le radar du Teamleiter, le Morgen-Digest
+//  de la Geschäftsführung et le filtre par Abteilung de l'Überwachung
+//  montrent LE MÊME FAIT ; ils le montrent donc avec le MÊME composant. Deux
+//  rendus auraient divergé au premier correctif — c'est mot pour mot ce que
+//  `KOORD_ROLLEN` a coûté à cette maison, et ce que `BERICHT_ZIEL` évite
+//  depuis le 04.09 en vivant à un seul endroit pour deux écrans.
+//
+//  CE QUE CHAQUE LIGNE PORTE, PARCE QUE LE CONCEPT L'EXIGE (mission D4) :
+//  la cause, le chantier OU la Schicht, la date limite, le responsable, la
+//  preuve source avec sa couche (F2), l'impact, et l'action directe vers
+//  l'écran propriétaire. Pas un de ces sept ne se devine : ce qui manque
+//  s'écrit « zu ergänzen », et une source muette s'écrit « nicht gemessen ».
+//
+//  L'IDENTIFIANT DU FAIT EST POSÉ SUR LA CARTE (`data-entscheidung`). C'est
+//  lui qui permet au banc de prouver que Koordination, le Digest et le
+//  Zahlen-Cockpit montrent bien LE MÊME fait, et non trois lignes qui se
+//  ressemblent. Sans cet attribut, « une carte n'est jamais recopiée sous un
+//  autre titre » resterait une intention.
+//
+//  UN STATUT SE LIT DANS SA PASTILLE (charte 4B, point 6) : le bouton
+//  « Öffnen » est neutre, il ne porte aucune couleur de statut. Et il DIT
+//  POURQUOI il refuse (règle du 09.08) : un profil sans droit sur l'écran
+//  propriétaire lit la raison dans l'infobulle, il ne clique pas dans le vide.
+//
+//  LE RENDU (clause 228, section 4C). Sous 430 px : une colonne, l'en-tête
+//  d'une alarme reste sur une ligne (la règle `.esk-liste` de la feuille, que
+//  ce composant CITE et ne réécrit pas), la grille des sept devient deux
+//  colonnes puis une, les cibles font 44 px, aucun défilement horizontal. Au
+//  bureau : largeur de lecture bornée, grille dense, survol et focus visibles.
+//  Les styles vivent dans le bloc nommé « ANKER-D4-ENTSCHEIDUNGSSICHT » de
+//  `src/styles.js`, sur les jetons de P0 (`docs/DESIGN-PREMIUM.md`).
+// ============================================================
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { dateLabel } from "../../../lib/dates.js";
+import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
+import { NICHT_GEMESSEN, regelVon } from "../../../lib/entscheidungen.js";
+import { zielMitAnker } from "../sichten.js";
+
+/** La pastille d'une sévérité — le MOT y est écrit : une couleur seule ne se
+ *  lit ni en noir et blanc ni par qui ne distingue pas l'ambre. Les trois
+ *  classes sont celles des listes de la maison (`kf-chip rot/orange/grau`). */
+const SCHWERE_CHIP = {
+  rot: { klasse: "rot", label: "Kritisch" },
+  orange: { klasse: "orange", label: "Offen" },
+  info: { klasse: "grau", label: NICHT_GEMESSEN },
+};
+
+const IMPAKT_LABEL = { sicherheit: "Sicherheit", geld: "Geld", termin: "Termin" };
+const SCHICHT_LABEL = { plan: "Plan", befund: "Befund", beleg: "Beleg" };
+
+// BUGS-947 S140-1 — UN JOUR ECRIT N'EST PAS UN INSTANT. `new Date("2026-10-12")`
+// rend MINUIT UTC, et `dateLabel` le formate ensuite dans le fuseau du
+// LECTEUR : dans un fuseau a l'ouest de Greenwich, le jour affiche est la
+// VEILLE de celui qui est ecrit. C'est rare pour une maison de Berlin, et
+// c'est gratuit a fermer : un jour nu se construit en date LOCALE, donc il
+// ne traverse aucun fuseau. Un horodatage complet, lui, garde son instant.
+const tagText = (iso) => {
+  if (!iso) return "";
+  const nurTag = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso).trim());
+  if (nurTag) return dateLabel(new Date(+nurTag[1], +nurTag[2] - 1, +nurTag[3]));
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? String(iso) : dateLabel(d);
+};
+
+const rolleText = (r) => `${DROLE_IC[r] || ""} ${tt(DROLE_LABEL[r] || r || "")}`.trim();
+
+/** Une valeur absente s'ÉCRIT, elle ne se devine pas (n°450 : `null` ≠ `[]`). */
+function Wert({ wert }) {
+  const v = clean(wert);
+  if (v) return <span className="d4-w">{v}</span>;
+  return <span className="d4-offen">{tt("zu ergänzen")}</span>;
+}
+
+function Paar({ dt, children }) {
+  return (
+    <div className="d4-paar">
+      <dt>{tt(dt)}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  UNE LIGNE DE LA FILE.
+//
+//  LE NOMBRE ET LES NOMS VIVENT HORS DE LA PHRASE (S74, 05.09) : la phrase
+//  reste une clé de dictionnaire — « Schicht nicht bestätigt » est au
+//  dictionnaire depuis toujours, « 3 Schicht(en) nicht bestätigt » ne trouve
+//  aucune clé et sort en allemand dans les cinq autres langues. Le compte
+//  tient dans sa pastille, les noms se lisent tels quels : un chantier ne se
+//  traduit pas.
+// ------------------------------------------------------------
+export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompakt, ankerBasis }) {
+  const chip = SCHWERE_CHIP[e.schwere] || SCHWERE_CHIP.info;
+  const { view, anker } = zielMitAnker(e, profil);
+  const erreichbar = !!(view && istErreichbar(view));
+  const kannGehen = !e.nichtGemessen && erreichbar && typeof onOeffnen === "function";
+
+  return (
+    <div
+      className={`kf-item ${e.schwere}${e.nichtGemessen ? " d4-stumm" : ""}`}
+      data-entscheidung={e.id}
+      data-regel={e.regel}
+      data-anker={ankerBasis ? `${ankerBasis}-fakt` : undefined}
+    >
+      <div className="kf-item-h">
+        <b className="kf-item-t">
+          <span aria-hidden="true">{e.ic}</span> {tt(e.text)}
+          {e.anzahl > 1
+            ? <span className="d4-zahl" title={tt("Betroffene Fälle")}>{e.anzahl}</span>
+            : null}
+        </b>
+        <span className="grow" />
+        <span className={`kf-chip ${chip.klasse}`}>{tt(chip.label)}</span>
+        <button
+          type="button"
+          className="btn-ghost sm no-print"
+          disabled={!kannGehen}
+          data-anker={ankerBasis ? `${ankerBasis}-oeffnen` : undefined}
+          title={e.nichtGemessen
+            ? tt("Nicht gemessen — die Quelle hat nicht geantwortet; hier ist nichts zu öffnen.")
+            : !view
+              ? tt("Diese Regel hat keinen Schirm — es gibt nichts zu öffnen.")
+              : !erreichbar
+                ? tt("Dieser Schirm ist für dein Profil nicht freigegeben.")
+                : tt("Den Schirm öffnen, auf dem dieser Fakt bearbeitet wird.")}
+          onClick={() => { if (kannGehen) onOeffnen(view, e, anker); }}
+        >
+          {tt("Öffnen")}
+        </button>
+      </div>
+
+      {(e.objekte || []).length > 0
+        ? <div className="kf-item-g d4-objekte">{e.objekte.join(" · ")}</div>
+        : null}
+
+      <p className="d4-grund">{tt(e.ursache)}</p>
+
+      {kompakt
+        ? null
+        : (
+          <dl className="d4-gitter">
+            <Paar dt="Baustelle"><Wert wert={e.baustelle} /></Paar>
+            <Paar dt="Schicht">
+              {e.sid
+                ? <span className="d4-mono">{e.sid}{e.tag ? ` · ${tagText(e.tag)}` : ""}</span>
+                : <Wert wert={e.tag ? tagText(e.tag) : ""} />}
+            </Paar>
+            <Paar dt="Frist"><Wert wert={e.frist ? tagText(e.frist) : ""} /></Paar>
+            <Paar dt="Verantwortlich"><span className="d4-w">{rolleText(e.besitzer)}</span></Paar>
+            <Paar dt="Nachweis">
+              {e.beleg && e.beleg.schicht
+                ? (
+                  <span className="d4-w">
+                    <span className="d4-schicht">{tt(SCHICHT_LABEL[e.beleg.schicht] || e.beleg.schicht)}</span>
+                    {e.beleg.quelle ? <span className="d4-mono"> · {e.beleg.quelle}</span> : null}
+                    {e.beleg.autor ? <span> · {e.beleg.autor}</span> : null}
+                    {e.beleg.zeit ? <span> · {tagText(e.beleg.zeit)}</span> : null}
+                  </span>
+                )
+                : <Wert wert="" />}
+            </Paar>
+            <Paar dt="Auswirkung">
+              <span className="d4-w">{tt(IMPAKT_LABEL[e.impakt] || e.impakt)}</span>
+            </Paar>
+          </dl>
+        )}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  LA LISTE.
+//
+//  `gelesen` À FAUX N'EST PAS UNE LISTE VIDE. Un écran monté sans monde n'a
+//  RIEN mesuré : il l'écrit, au lieu d'afficher le calme plat. C'est le n°450
+//  pris à la racine — « une lecture REFUSÉE rendue comme aucun ».
+// ------------------------------------------------------------
+export default function EntscheidungsSicht({
+  fakten = [],
+  stumm = [],
+  gelesen = true,
+  profil = "",
+  istErreichbar = () => false,
+  onOeffnen = null,
+  listenKlasse = "kf-liste esk-liste",
+  ankerBasis = "",
+  kompakt = false,
+  leerText = "",
+  zeigeStumm = true,
+}) {
+  if (!gelesen) {
+    return (
+      <div className="warnrow d4-warn" data-anker={ankerBasis ? `${ankerBasis}-ungelesen` : undefined}>
+        {tt("Die Warteschlange wurde nicht gelesen — was hier offen ist, steht nicht fest.")}
+      </div>
+    );
+  }
+
+  const stummListe = zeigeStumm ? (stumm || []) : [];
+
+  return (
+    <>
+      {fakten.length === 0
+        ? (
+          <div className={`okrow${stummListe.length ? " d4-leer-warn" : ""}`}
+            data-anker={ankerBasis ? `${ankerBasis}-leer` : undefined}>
+            {/* UN VIDE N'A LE DROIT DE SE DIRE RASSURANT QUE SI AUCUNE SOURCE
+                NE S'EST TUE. Le premier jet du champ de décision écrivait
+                « tout va bien » sur un monde dont toutes les sources se
+                taisaient ; le banc de chaîne de D1 l'a trouvé, et la leçon
+                vaut ici mot pour mot. */}
+            {stummListe.length
+              ? tt("Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.")
+              : (clean(leerText) ? tt(leerText) : tt("Nichts wartet auf eine Entscheidung — und jede Quelle hat geantwortet."))}
+          </div>
+        )
+        : (
+          <div className={listenKlasse} data-anker={ankerBasis ? `${ankerBasis}-liste` : undefined}>
+            {fakten.map((e) => (
+              <EntscheidungsZeile
+                key={e.id}
+                e={e}
+                profil={profil}
+                istErreichbar={istErreichbar}
+                onOeffnen={onOeffnen}
+                kompakt={kompakt}
+                ankerBasis={ankerBasis}
+              />
+            ))}
+          </div>
+        )}
+
+      {stummListe.length
+        ? (
+          <div className="d4-stummzeile" data-anker={ankerBasis ? `${ankerBasis}-stumm` : undefined}>
+            <span className="d4-stumm-t">{tt("Nicht gemessen")}</span>
+            {/* LA PHRASE NUE DE LA RÈGLE, PAS LA PHRASE SUFFIXÉE. `e.text`
+                porte « … — nicht gemessen », et `tt()` traduit les DEUX
+                moitiés autour du tiret : retirer le suffixe après coup
+                marcherait en allemand et échouerait dans les cinq autres
+                langues. On cite donc la règle, qui porte sa phrase nue, et
+                le mot « nicht gemessen » est écrit UNE fois, dans l'étiquette
+                du bloc. */}
+            {stummListe.map((e) => {
+              const r = regelVon(e.regel);
+              return (
+                <span key={e.id} className="kf-chip grau d4-stumm-chip"
+                  data-entscheidung={e.id} data-regel={e.regel}
+                  title={tt("Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet.")}>
+                  {e.ic} {tt(r ? r.text : e.text)}
+                </span>
+              );
+            })}
+          </div>
+        )
+        : null}
+    </>
+  );
+}

@@ -1,0 +1,39 @@
+{
+  "joue_le": "2026-09-11T16:11:06.821Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m13",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#unterkunft · Unterkunft Problem : FAIL — AUCUN toast (ni succès ni erreur) après l'envoi, alors que le code prévoit toujours l'un ou l'autre (App.jsx problemMelden)"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-29|mitarbeiter|18#unterkunft": {
+          "statut": "FAIL",
+          "lu": {
+            "avant": {
+              "present": true,
+              "texte": "🏠 MOJE ZAKWATEROWANIE Gdzie jesteś zakwaterowany — okres i kontakt. Pytania o zakwaterowanie: do administracji. 🏠 VT2609-U03 Saarbrücken AKTUALNE 📍 Mainzer Str. 40, 66111 Saarbrücken 📆 2026-09-24 → 2026-10-07 🏗 VT2609-B04 Saarbrücken ☎ Hausverwaltung Saar",
+              "aBoutonProblem": true
+            },
+            "toasts": []
+          },
+          "grund": "AUCUN toast (ni succès ni erreur) après l'envoi, alors que le code prévoit toujours l'un ou l'autre (App.jsx problemMelden)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

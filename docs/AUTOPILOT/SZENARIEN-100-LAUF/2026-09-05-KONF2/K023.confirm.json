@@ -1,0 +1,20 @@
+{
+ "nr": "K023",
+ "lot": "K017-K024 (territoire phase1-3 · antraege & abwesenheit — decision 9 et decision 15)",
+ "role": "MESUREUR (Sonnet), voie1 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K023",
+ "verdikt": "ANNULE",
+ "motif": "kein Bildschirm — la ligne decrit l'ajout de TROIS FICHIERS DE BANC (tous verts, chacun citant sa decision ou son scenario) et affirme qu'aucun banc existant n'a ete desarme. C'est un geste de test (ecrire des fichiers .test.js et les faire passer au vert), jamais un geste d'ecran : ce qui prouve cette ligne est une EXECUTION DE SUITE DE TESTS (vitest), pas une cellule, un bouton, une cloche, un export ou une ligne de Verlauf. Verifie en source, les TROIS fichiers cites EXISTENT bien et portent un contenu substantiel : agenten-phase2-antraege-entscheidung9-ein-vorschuss-pro-tag.test.js (269 lignes), agenten-phase2-antraege-entscheidung15-rueckfrage-lebt-weiter.test.js (159 lignes, verifie explicitement `ueberschneidungVerdikt`, `antragStatusMeldung(\"rueckfrage\")` et l'ordre du groupe — le CONTENU EXACT que K017-K019 decrivent a l'ecran, vu ici sous sa forme de banc), agenten-phase2-antraege-s37-enum-sonstige.test.js (162 lignes). Le banc S25 des vagues coupees (cite comme « conserve tel quel ») existe egalement dans le meme dossier de tests. ANNULE, jamais VERT — conforme a la regle du lot : « un banc » y est cite comme exemple explicite d'une ligne sans surface d'ecran.",
+ "akte": [
+  {
+   "akt": "Lecture de la ligne K023 et verification en source de l'existence des trois fichiers de banc cites.",
+   "bildschirm": "(aucun — l'ajout et le passage au vert de fichiers de banc n'a aucune surface d'ecran propre ; leur CONTENU logique est verifie a l'ecran par K017-K019)",
+   "knopf": "n/a",
+   "gelesen": "Les trois fichiers EXISTENT : agenten-phase2-antraege-entscheidung9-ein-vorschuss-pro-tag.test.js (269 lignes), agenten-phase2-antraege-entscheidung15-rueckfrage-lebt-weiter.test.js (159 lignes), agenten-phase2-antraege-s37-enum-sonstige.test.js (162 lignes) — tous trois sous src/modules/antraege/__tests__/.",
+   "verdikt": "kein Bildschirm"
+  }
+ ],
+ "rot": [],
+ "sonde": "aucune (ligne sans surface d'ecran — voir scripts/v10/schirm/proben/k017-024-konf2-voie1.schirm.mjs pour le reste du lot, notamment K017-K019 qui mesurent a l'ecran le CONTENU que ces bancs epinglent)",
+ "joue_par": "voie1 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

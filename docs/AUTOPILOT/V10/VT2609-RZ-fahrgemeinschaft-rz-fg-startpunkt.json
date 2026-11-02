@@ -1,0 +1,137 @@
+{
+  "joue_le": "2026-09-12T14:59:55.066Z",
+  "rapport": "VT2609-RZ-fahrgemeinschaft-rz-fg-startpunkt.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft --filtre rz-fg-startpunkt",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-fg-startpunkt",
+      "origine": "VT2609 · famille fg-startpunkt (Drehbuch 25.09, profil fahrgemeinschaft)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Fahrgemeinschaft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|fahrgemeinschaft|0 · Premières Fahrten : Startpunkt = Unterkunft quand un lit est actif ; a : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "BrHHtdne",
+          "seite": "BrHHtdne",
+          "nachgeladen": 0
+        },
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 16
+        },
+        "geste:2026-09-25|fahrgemeinschaft|0": {
+          "statut": "PASS",
+          "lu": {
+            "baustellen_angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B06 Nürnberg (3 👷)",
+              "VT2609-B02 Mannheim (2 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)"
+            ],
+            "startpunkte": [
+              {
+                "baustelle": "VT2609-B06 Nürnberg (3 👷)",
+                "start": "VT2609-U04 Nürnberg"
+              }
+            ],
+            "startpunkte_unterkunft": [
+              {
+                "baustelle": "VT2609-B06 Nürnberg (3 👷)",
+                "start": "VT2609-U04 Nürnberg"
+              }
+            ],
+            "entschieden_am": "2026-09-24",
+            "entschieden": [
+              "🚗 VT2609-B01 Frankfurt BESTÄTIGT 🕓 05:44 2 👥 👤 Fahrer: M03 Camille Perrin · 🚐 F-VT 2601 📍 Treffpunkt: Sammelplatz VT2609 Frankfurt 👷 M04 Oliver Grant ERSPARNIS GESCHÄTZT 0 km · 0 L 0,00 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ än",
+              "🚗 VT2609-B02 Mannheim BESTÄTIGT 🕓 05:41 2 👥 👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602 📍 Treffpunkt: Sammelplatz VT2609 Mannheim 👷 M06 Andrei Popescu ERSPARNIS GESCHÄTZT −6,6 km · 0,4 L 0,72 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt",
+              "🚗 VT2609-B03 Karlsruhe BESTÄTIGT 🕓 05:42 2 👥 👤 Fahrer: M11 Sarah Collins · 🚐 KA-VT 2603 📍 Treffpunkt: Sammelplatz VT2609 Karlsruhe 👷 M08 Léa Martin ERSPARNIS GESCHÄTZT −5,4 km · 0,4 L 0,72 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏",
+              "🚗 VT2609-B04 Saarbrücken BESTÄTIGT 🕓 05:43 2 👥 👤 Fahrer: M13 Piotr Zieliński · 🚐 SB-VT 2604 📍 Treffpunkt: Sammelplatz VT2609 Saarbrücken 👷 M12 Ioana Dumitru ERSPARNIS GESCHÄTZT −3,6 km · 0,2 L 0,36 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durch",
+              "🚗 VT2609-B05 Darmstadt BESTÄTIGT 🕓 06:00 2 👥 👤 Fahrer: M01 Jonas Weber · 🚐 DA-VT 2605 📍 Treffpunkt: Sammelplatz VT2609 Darmstadt 👷 M02 Emre Kaya ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden",
+              "🚗 VT2609-B06 Nürnberg PROBLEM 🕓 05:44 3 👥 👤 Fahrer: M14 Stefan Huber · 🚐 N-VT 2606 📍 Treffpunkt: Sammelplatz VT2609 Nürnberg 👷 M07 Kamil Nowak 👷 M15 Burak Şahin ERSPARNIS GESCHÄTZT −4 km · 0,4 L 0,72 € ⏹ beenden"
+            ],
+            "mit_privatadresse": [],
+            "ohne_treffpunkt": []
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T15:23:07.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

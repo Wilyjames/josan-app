@@ -1,0 +1,581 @@
+{
+  "tag": "2026-12-07",
+  "quelle": "stoerung",
+  "_note": "K7 stoerung S12 : deux bureaux sur la même ligne de Kfz-Kosten (Reifenwechsel 150 € du 01.12, rattachée à B05). Le Fuhrpark précise le libellé, la Verwaltung tente de porter le montant à 165 € (refus, ce n'est pas son domaine), un double clic n'écrit rien, et le Fuhrpark rend le libellé de la facture à 16:00. Montant et rattachement inchangés : aucun argent. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+  "gesten": [
+    {
+      "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung",
+      "tag": "2026-12-07",
+      "uhr": "2026-12-07T09:00",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S12",
+      "modul": "statistik",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kosten-Zuordnung",
+            "wert": "Reifenwechsel 150,00 € → VT2609-B05 Darmstadt, manuell"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "statzuord",
+          "anker": "statistiker-vorschlag-entscheiden",
+          "wert": "Reifenwechsel · 150,00 € · B05"
+        },
+        {
+          "profil": "gf",
+          "schirm": "statzuord",
+          "anker": "chefin-kosten-zuordnung",
+          "wert": "Reifenwechsel"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:statzuord",
+        "funktion:BE|gf|chefin-kosten-zuordnung · H2|gf|chefin-kosten-zuordnung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S12",
+        "art": "Deux bureaux sur les mêmes Kfz-Kosten",
+        "titel": "Le Fuhrpark change la position Reifenwechsel de DA-VT 2605, la Verwaltung tente la même ligne, le Statistiker lit la Zuordnung",
+        "module": [
+          "fuhrpark",
+          "statistik",
+          "verlauf"
+        ]
+      },
+      "text": "Le Statistiker lit la ligne et son rattachement à B05"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|kfzkosten-bezeichnung|reifenwechsel#stoerung",
+      "tag": "2026-12-07",
+      "uhr": "2026-12-07T09:05",
+      "akteur": {
+        "profil": "fuhrpark",
+        "konto": "p-rolle-fuhrpark"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S12",
+      "modul": "fuhrpark",
+      "tor": "fuhrparkRepository.kfzKostenSpeichern",
+      "torOrt": "src/modules/fuhrpark/repository.js:1482",
+      "eingabe": {
+        "fahrzeug": "DA-VT 2605 Transporter Darmstadt",
+        "art": "sonstiges",
+        "datum": "2026-12-01",
+        "betrag": "150,00 €",
+        "zuordnung": "VT2609-B05 Darmstadt (Statistiker, 01.12)",
+        "bezeichnungAlt": "Reifenwechsel",
+        "bezeichnungNeu": "Reifenwechsel Winterreifen"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kfz-Kosten DA-VT 2605",
+            "wert": "Reifenwechsel Winterreifen · 150,00 € (même id)"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "kfz_kosten_geaendert sonstiges · 150,00 € → sonstiges · 150,00 €"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "fuhrpark",
+          "schirm": "fzkosten",
+          "anker": "fuhrpark-kfzkosten-erfassen",
+          "wert": "Reifenwechsel Winterreifen · 150,00 €"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:BE|fuhrpark|fuhrpark-kfzkosten-erfassen",
+        "tor:fuhrparkRepository.kfzKostenSpeichern"
+      ],
+      "nach": [
+        "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S12",
+        "art": "Deux bureaux sur les mêmes Kfz-Kosten",
+        "titel": "Le Fuhrpark change la position Reifenwechsel de DA-VT 2605, la Verwaltung tente la même ligne, le Statistiker lit la Zuordnung",
+        "module": [
+          "fuhrpark",
+          "statistik",
+          "verlauf"
+        ]
+      },
+      "text": "Le Fuhrpark précise le libellé de la ligne",
+      "rezept": {
+        "familie": "kfzkosten-bezeichnung",
+        "schirm": "fzkosten",
+        "schritte": [
+          {
+            "klick": "fuhrpark-kfzkosten-erfassen"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-kfzkosten-erfassen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "fuhrpark-kfzkosten-erfassen"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|verwaltung|kfzkosten-falscher-akteur|reifenwechsel#stoerung",
+      "tag": "2026-12-07",
+      "uhr": "2026-12-07T09:07",
+      "akteur": {
+        "profil": "verwaltung",
+        "konto": "p-rolle-verwaltung"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S12",
+      "modul": "fuhrpark",
+      "tor": "fuhrparkRepository.kfzKostenSpeichern",
+      "torOrt": "src/modules/fuhrpark/repository.js:1482",
+      "eingabe": {
+        "fahrzeug": "DA-VT 2605 Transporter Darmstadt",
+        "art": "sonstiges",
+        "datum": "2026-12-01",
+        "betrag": "150,00 €",
+        "zuordnung": "VT2609-B05 Darmstadt (Statistiker, 01.12)",
+        "betragNeu": "165,00 €",
+        "motif": "Altreifenentsorgung laut Rechnung",
+        "weg": "écran fzkosten en lecture, puis la base avec sa session",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:fuhrpark"
+          },
+          "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin : l'essai la vise, et la base doit refuser"
+        }
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Fuhrpark“ nicht schreiben",
+        "werte": [
+          {
+            "was": "Montant",
+            "wert": "150,00 € (inchangé)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "verwaltung",
+          "schirm": "fzkosten",
+          "anker": "fuhrpark-kfzkosten-erfassen",
+          "wert": "150,00 €"
+        }
+      ],
+      "kontrollen": [
+        "WRONG ACTOR"
+      ],
+      "deckt": [
+        "tor:fuhrparkRepository.kfzKostenSpeichern",
+        "ansicht:fzkosten"
+      ],
+      "nach": [
+        "2026-12-07|fuhrpark|kfzkosten-bezeichnung|reifenwechsel#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S12",
+        "art": "Deux bureaux sur les mêmes Kfz-Kosten",
+        "titel": "Le Fuhrpark change la position Reifenwechsel de DA-VT 2605, la Verwaltung tente la même ligne, le Statistiker lit la Zuordnung",
+        "module": [
+          "fuhrpark",
+          "statistik",
+          "verlauf"
+        ]
+      },
+      "text": "La Verwaltung, qui voit les Kfz-Kosten, veut porter la même ligne à 165 € : l'écran est en lecture et la base refuse",
+      "rezept": {
+        "familie": "kfzkosten-falscher-akteur",
+        "anker": [
+          "fuhrpark-kfzkosten-erfassen"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel-neu#stoerung",
+      "tag": "2026-12-07",
+      "uhr": "2026-12-07T09:10",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S12",
+      "modul": "statistik",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kosten-Zuordnung",
+            "wert": "une seule position, Reifenwechsel Winterreifen 150,00 € → B05, rattachement gardé"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "statzuord",
+          "anker": "statistiker-vorschlag-entscheiden",
+          "wert": "Reifenwechsel Winterreifen · B05"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-rentab-analysieren",
+          "wert": "B05 fuhrpark inchangé"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:rentab"
+      ],
+      "nach": [
+        "2026-12-07|verwaltung|kfzkosten-falscher-akteur|reifenwechsel#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S12",
+        "art": "Deux bureaux sur les mêmes Kfz-Kosten",
+        "titel": "Le Fuhrpark change la position Reifenwechsel de DA-VT 2605, la Verwaltung tente la même ligne, le Statistiker lit la Zuordnung",
+        "module": [
+          "fuhrpark",
+          "statistik",
+          "verlauf"
+        ]
+      },
+      "text": "La Statistik lit le nouveau libellé sur la même position, sans doublon ni perte de rattachement"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|kfzkosten-doppelklick|reifenwechsel#stoerung",
+      "tag": "2026-12-07",
+      "uhr": "2026-12-07T09:12",
+      "akteur": {
+        "profil": "fuhrpark",
+        "konto": "p-rolle-fuhrpark"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S12",
+      "modul": "fuhrpark",
+      "tor": "fuhrparkRepository.kfzKostenSpeichern",
+      "torOrt": "src/modules/fuhrpark/repository.js:1482",
+      "eingabe": {
+        "fahrzeug": "DA-VT 2605 Transporter Darmstadt",
+        "art": "sonstiges",
+        "datum": "2026-12-01",
+        "betrag": "150,00 €",
+        "zuordnung": "VT2609-B05 Darmstadt (Statistiker, 01.12)",
+        "bezeichnung": "Reifenwechsel Winterreifen",
+        "clics": 2
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kfz-Kosten",
+            "wert": "inchangées"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "aucune ligne nouvelle"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "fuhrpark",
+          "schirm": "fzkosten",
+          "anker": "fuhrpark-kfzkosten-erfassen",
+          "wert": "Reifenwechsel Winterreifen"
+        }
+      ],
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ],
+      "deckt": [
+        "tor:fuhrparkRepository.kfzKostenSpeichern"
+      ],
+      "nach": [
+        "2026-12-07|fuhrpark|kfzkosten-bezeichnung|reifenwechsel#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S12",
+        "art": "Deux bureaux sur les mêmes Kfz-Kosten",
+        "titel": "Le Fuhrpark change la position Reifenwechsel de DA-VT 2605, la Verwaltung tente la même ligne, le Statistiker lit la Zuordnung",
+        "module": [
+          "fuhrpark",
+          "statistik",
+          "verlauf"
+        ]
+      },
+      "text": "Un second enregistrement à l'identique n'écrit rien",
+      "rezept": {
+        "familie": "kfzkosten-doppelklick",
+        "schirm": "fzkosten",
+        "schritte": [
+          {
+            "klick": "fuhrpark-kfzkosten-erfassen"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-kfzkosten-erfassen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "fuhrpark-kfzkosten-erfassen"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|fuhrpark|kfzkosten-bezeichnung-zurueck|reifenwechsel#stoerung",
+      "tag": "2026-12-07",
+      "uhr": "2026-12-07T16:00",
+      "akteur": {
+        "profil": "fuhrpark",
+        "konto": "p-rolle-fuhrpark"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S12",
+      "modul": "fuhrpark",
+      "tor": "fuhrparkRepository.kfzKostenSpeichern",
+      "torOrt": "src/modules/fuhrpark/repository.js:1482",
+      "eingabe": {
+        "fahrzeug": "DA-VT 2605 Transporter Darmstadt",
+        "art": "sonstiges",
+        "datum": "2026-12-01",
+        "betrag": "150,00 €",
+        "zuordnung": "VT2609-B05 Darmstadt (Statistiker, 01.12)",
+        "bezeichnungAlt": "Reifenwechsel Winterreifen",
+        "bezeichnungNeu": "Reifenwechsel",
+        "motif": "Libellé de la facture gardé (demande du Statistiker)"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kfz-Kosten DA-VT 2605",
+            "wert": "Reifenwechsel · 150,00 €, comme au matin"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "statzuord",
+          "anker": "statistiker-vorschlag-entscheiden",
+          "wert": "Reifenwechsel · 150,00 € · B05"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "AUDIT",
+        "RÜCKWEG"
+      ],
+      "deckt": [
+        "tor:fuhrparkRepository.kfzKostenSpeichern"
+      ],
+      "nach": [
+        "2026-12-07|fuhrpark|kfzkosten-doppelklick|reifenwechsel#stoerung",
+        "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel-neu#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S12",
+        "art": "Deux bureaux sur les mêmes Kfz-Kosten",
+        "titel": "Le Fuhrpark change la position Reifenwechsel de DA-VT 2605, la Verwaltung tente la même ligne, le Statistiker lit la Zuordnung",
+        "module": [
+          "fuhrpark",
+          "statistik",
+          "verlauf"
+        ]
+      },
+      "text": "Rückweg : le libellé de la facture revient, la même poignée remet la valeur d'avant",
+      "rezept": {
+        "familie": "kfzkosten-bezeichnung-zurueck",
+        "schirm": "fzkosten",
+        "schritte": [
+          {
+            "klick": "fuhrpark-kfzkosten-erfassen"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-kfzkosten-erfassen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "fuhrpark-kfzkosten-erfassen"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|teamleiter|verlauf-lesen|reifenwechsel#stoerung",
+      "tag": "2026-12-07",
+      "uhr": "2026-12-07T16:05",
+      "akteur": {
+        "profil": "teamleiter",
+        "konto": "p-rolle-teamleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S12",
+      "modul": "verlauf",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Verlauf domaine fuhrpark",
+            "wert": "deux lignes kfz_kosten_geaendert (aller et retour du libellé), aucune pour la Verwaltung ni pour le double clic"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "teamleiter",
+          "schirm": "verlauf",
+          "anker": "verlauf.koerper",
+          "wert": "kfz_kosten_geaendert",
+          "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
+        },
+        {
+          "profil": "master",
+          "schirm": "verlauf",
+          "anker": "verlauf.filter-bereich",
+          "wert": "fuhrpark"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:verlauf",
+        "funktion:BE|teamleiter|teamleiter-verlauf-lire"
+      ],
+      "nach": [
+        "2026-12-07|fuhrpark|kfzkosten-bezeichnung-zurueck|reifenwechsel#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S12",
+        "art": "Deux bureaux sur les mêmes Kfz-Kosten",
+        "titel": "Le Fuhrpark change la position Reifenwechsel de DA-VT 2605, la Verwaltung tente la même ligne, le Statistiker lit la Zuordnung",
+        "module": [
+          "fuhrpark",
+          "statistik",
+          "verlauf"
+        ]
+      },
+      "text": "Le Verlauf garde l'aller et le retour, et rien de ce qui a été refusé ou répété"
+    },
+    {
+      "id": "2026-12-07|statistiker|fuhrpark-quelle-lesen|B05#stoerung",
+      "tag": "2026-12-07",
+      "uhr": "2026-12-07T16:10",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S12",
+      "modul": "statistik",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Statistik source fuhrpark B05",
+            "wert": "Leasing 300 € + Reifenwechsel 150 € + Steuern et assurances inchangés"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-rentab-analysieren",
+          "wert": "B05"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|statistiker|statistiker-rentab-analysieren"
+      ],
+      "nach": [
+        "2026-12-07|fuhrpark|kfzkosten-bezeichnung-zurueck|reifenwechsel#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S12",
+        "art": "Deux bureaux sur les mêmes Kfz-Kosten",
+        "titel": "Le Fuhrpark change la position Reifenwechsel de DA-VT 2605, la Verwaltung tente la même ligne, le Statistiker lit la Zuordnung",
+        "module": [
+          "fuhrpark",
+          "statistik",
+          "verlauf"
+        ]
+      },
+      "text": "La Statistik de B05 n'a pas bougé d'un centime"
+    }
+  ]
+}

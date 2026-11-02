@@ -1,0 +1,56 @@
+{
+  "nr": "S49",
+  "titre": "Ausfall bezahlt: die Fahrt fällt, das Bett bleibt",
+  "korrektor": "Opus, 05.09.2026 — MAISON, arbre v2-socle non commite",
+  "verdikt_mesure": "ROUGE (2026-09-05, voie3)",
+  "lecture_du_correcteur": "LE ROUGE EST VRAI, ET SA CAUSE N'EST PAS CELLE QUE LE MESUREUR A ECRITE. Il a rendu « sol absent, non seme dans le budget du lot ». En remesurant le code par ou son ecran passe, la cause est une PORTE FERMEE : la semaine KW38 etait INCREABLE dans toute l'application. Le mesureur ne pouvait donc pas semer, meme en le voulant. Un second defaut, du meme sang, fermait la cellule Lohn du meme scenario.",
+
+  "repariert": [
+    {
+      "was": "LA SEMAINE QUE PERSONNE NE POUVAIT PLUS CREER. Le mesureur a lu a l'ecran, en paginant reellement : le ruban saute de « KW 37 · 07.09-13.09.26 » a « KW 53 · 28.12-03.01.27 ». KW38 (14.09-20.09.26), la semaine du 17.09 sur laquelle S49 pose ses quatre « Ausfallschicht bezahlt », n'existe pas. Un sol manquant se seme — mais la SEULE porte de creation d'une semaine future est la Wochen-Übersicht (colonnes « ＋ KW », doctrine du n°62 : « le futur sans fin vit dans la Wochen-Übersicht », App.jsx l.1684). Or ces colonnes partaient de l'ANCRE de continuite du n°412 (`zukunftAnker` : la derniere semaine existante si elle est dans les 52 semaines) et marchaient a partir d'ELLE. Le plan de la maison porte encore `28.12-03.01.27` — le residu du TEST 22 documente au n°188 (« KW 53 · 28.12-03.01.27 », creee en aout pour le passage d'annee). L'ancre tombait donc sur le 28.12.2026 et les colonnes proposees commencaient au 04.01.2027 : les SEIZE semaines entre aujourd'hui et ce residu — KW38 comprise — n'avaient plus un seul bouton dans toute l'application. UNE ligne de plan egaree en decembre rendait septembre inplanifiable. La regle desormais : LES TROUS D'ABORD (les semaines libres a partir de celle ou l'on vit), et au moins une colonne de CONTINUITE apres l'ancre du n°412, qui reste ce qu'elle est. Une semaine deja au plan n'est jamais proposee deux fois. Mesure du geste sur le sol reel lu par le mesureur (KW32-KW37 + 28.12) : premiere colonne proposee = 14.09-20.09.26 au lieu de 04.01-10.01.27.",
+      "wo": "src/lib/dates.js — nouvelle porte pure `zukunftsWochen({vorhandeneTags, ab, anker, anzahl})` ; src/legacy/App.jsx l.6770-6781 (Wochen-Übersicht, `grid.zukunft`) qui l'appelle en gardant `const basis=zukunftAnker(letzter,today0());`. `zukunftAnker` n'est PAS touche — son banc n412 reste arme.",
+      "beweis": "src/lib/__tests__/agenten-szenario-49-die-woche-die-niemand-anlegen-konnte.test.js ① — le defaut d'origine REJOUE (l'ancienne marche depuis l'ancre rend 04.01-10.01.27 en premiere colonne et ne contient JAMAIS 14.09-20.09.26), puis le geste (KW38 premiere colonne). n412 ⑤ (KETTE) toujours vert : 4 fichiers / 64 tests verts."
+    },
+    {
+      "was": "UN LUNDI PROPOSE UN DIMANCHE. Trouve en armant le banc : l'ancienne marche avancait en MILLISECONDES (`basis.getTime()+k*7*86400000`). Une semaine ne dure pas toujours 168 h — au changement d'heure d'octobre elle en dure 169. Des que la marche traverse le 25.10, le « lundi » propose retombe le DIMANCHE 23 h, et la colonne offrait « 25.10-31.10.26 » (un dimanche presente comme lundi) : une semaine creee sur le mauvais jour, tag faux, tout le plan decale d'un jour. Invisible avant, parce que l'ancre partait toujours d'apres octobre. On avance desormais en JOURS de calendrier, comme `dayDate`.",
+      "wo": "src/lib/dates.js — `zukunftsWochen`, la marche `m.setDate(m.getDate()+k*7)`.",
+      "beweis": "meme banc, ⑥ : sur 20 colonnes traversant le 25.10.2026, chaque monday propose est un lundi a minuit, « 25.10-31.10.26 » n'apparait plus, « 26.10-01.11.26 » y est."
+    },
+    {
+      "was": "LE MOIS OU L'ON VIT NE S'OUVRAIT PAS AU LOHN. Le mesureur a lu, role Lohnbuchhaltung : « mois par defaut Februar 2027 », et a note la cellule Lohn du tableau d'impact (`lohnmonat` 09/2026, fiche Kowalski) comme non mesurable. En code : la barre de LohnMonatView se construit sur les mois QUI PORTENT DES JOURNEES (n°188) — septembre 2026 n'en porte aucune, il n'etait donc PAS DANS LA LISTE. Le mois courant etait injoignable, donc aussi inexportable (n°188 : DATEV et CSV portent sur le mois AFFICHE). C'est exactement la decision de Wilfrid du 02.09 (K-1417) — « le mois dans lequel on vit doit s'ouvrir » — deja tenue par MonatView (App.jsx l.6626-6640) et jamais recue par le Lohn-Monat. Le mois courant entre desormais TOUJOURS dans la barre ; les mois vides du PASSE restent absents ; l'ATTERRISSAGE NE BOUGE PAS (il se decide sur les mois qui portent des donnees) ; aucun montant ne change.",
+      "wo": "src/lib/dates.js — `monatsLeiste(monateMitDaten, heute)` ; src/legacy/App.jsx l.9362-9370 (LohnMonatView, `lohnMonateMitDaten` / `months` / atterrissage).",
+      "beweis": "meme banc, ⑥-⑨ : le defaut REJOUE (2026-09 absent de la liste des mois a donnees), la barre reparee (2026-08, 2026-09, 2026-12, 2027-01, 2027-02, 2027-03), aucun mois vide du passe ajoute, atterrissage inchange (2027-03). n188 (les 8 tests) toujours vert."
+    },
+    {
+      "was": "LE COEUR DE S49, TENU PAR BANC — « die Fahrt fällt, das Bett bleibt ». Les deux reponses OPPOSEES au meme statut sont tout l'objet du scenario : `statusWirkung(\"Ausfallschicht bezahlt\")` rend zaehlt/lohn VRAI (l'homme est paye sans avoir travaille, fuel faux) et `niemandVorOrt(\"Ausfallschicht bezahlt\")` rend VRAI (personne n'y est alle — donc aucun trajet ne se propose, n°186, et le lit ne se retire pas, n°185). Verifie et fige : elles ne doivent jamais se confondre.",
+      "wo": "src/lib/lohn.js `statusWirkung` et src/lib/woche.js `niemandVorOrt` — LUS, non modifies : le calcul du scenario etait juste.",
+      "beweis": "meme banc, ⑩ (3 tests)."
+    }
+  ],
+
+  "pas_un_defaut": [
+    {
+      "was": "« Le ruban du Wochenplan ne propose pas KW38 »",
+      "warum": "DOCTRINE ECRITE, App.jsx l.1682-1684 (n°60/62, capture de Wilfrid du 04.08) : « UNE seule navigation : les fleches + le selecteur KW. Le futur sans fin vit dans la Wochen-Übersicht (colonnes ＋ KW cliquables). » Le ruban dit ce que le plan PORTE ; la creation vit ailleurs. Ce qui etait casse, c'est cet ailleurs — repare ci-dessus."
+    },
+    {
+      "was": "« Fahrgemeinschaft : 0 Vorschlag lu le 05.09 » et « Unterkunft LINDEN absent »",
+      "warum": "Lectures faites hors de la date du scenario (jour par defaut 05.09) et sur un sol non seme ; le S47.fix du meme jour a deja tranche le second point. Aucun des deux ne se compte contre l'app ici."
+    }
+  ],
+
+  "chemin_du_semis_pour_le_prochain_passage": "PLANUNG > Wochen-Übersicht : la colonne « ＋ KW38 · 14.09-20.09.26 » est desormais la PREMIERE proposee. Un clic appelle `addWeek(2026-09-14)` (App.jsx l.2552 puis l.1215) qui cree la semaine, la trie a sa place, la persiste et l'OUVRE dans le Wochenplan (setWi). De la : poser le Kasten P-KETTE-S49-BAHNHOF, l'equipe, les quatre Schichten du jeudi (index 3), puis « Ausfallschicht bezahlt » sur chacune — la cascade covoiturage part a la porte (App.jsx l.4335, `fahrgemeinschaftenRepository.stornoKaskade`). Le mois 09/2026 est desormais dans la barre du Lohn-Monat, la ligne du 17.09 s'y lira.",
+
+  "offen": [],
+  "i18n_manquant": [],
+  "css_manquant": [],
+
+  "fichiers": [
+    "src/lib/dates.js",
+    "src/legacy/App.jsx",
+    "src/lib/__tests__/agenten-szenario-49-die-woche-die-niemand-anlegen-konnte.test.js"
+  ],
+
+  "tests": "npx vitest run src/lib/__tests__ --no-file-parallelism : 118 fichiers, 1489 tests, 3 echecs ETRANGERS et sans rapport (agenten-zeit-anzeige-der-zeit ② DiagnoseView/tsLabel, n136 ⑫ colonne Bezug du CSV, n303 ⑪ MaAntraege submit) — trois bancs KETTE qui lisent le TEXTE d'autres regions d'App.jsx, ecrites en meme temps par d'autres correcteurs. Mes trois regions (import l.14, Wochen-Übersicht l.6770, LohnMonatView l.9362) ne sont citees par aucun d'eux. Ciblage vert : agenten-szenario-49-*, n412-der-anker-der-zukunft, n188-drei-monate-ohne-zugang, agenten-zeit-datumsautoritaet = 4 fichiers / 64 tests verts. eslint muet sur les trois fichiers.",
+  "tests_verts": true
+}

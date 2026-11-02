@@ -1,0 +1,10 @@
+{
+  "familie": "tor-koordinationRepository-berichtAlsGelesen",
+  "schirm": "koord",
+  "braucht": ["id"],
+  "toren": ["koordinationRepository.berichtAlsGelesen"],
+  "schritte": [
+    { "klick": "[data-koordination-key=\"${eingabe.id}\"] [data-anker=\"koordination.koordination.bericht-als-gelesen\"]" }
+  ],
+  "anmerkung": "Écran koord (teamleiter), src/modules/koordination/components/TeamleiterBereich.jsx sur le socle 4f70dd84c : la carte du rapport est `:307` (et `:345` pour la seconde liste) <div key={b.id} … data-koordination-key={b.id}>, et le bouton « 📖 Lesen » est à l'intérieur, `:320` (et `:353`), avec l'ancre FIXE `koordination.koordination.bericht-als-gelesen` — la même sur chaque carte, d'où la clef de la carte en tête du sélecteur. UN SEUL PAS, ET C'EST MESURÉ : lesen (:223-230) appelle directement `tor({id: b.id, akteur: wer, rolle: drole})` sans aucune boîte de question. `akteur` et `rolle` sont dans l'eingabe mais l'écran passe ceux de la session (wer, drole) : ils ne sont pas dans braucht, seul `id` l'est — et il est réel dans chacun des 3 gestes en faute. CE QUE CE GABARIT NE SERT PAS, ET IL FAUT LE SAVOIR : la même ligne `:225` écrit `const tor = ko.berichtAlsGelesen || ko.berichtGelesen`, donc UN SEUL bouton porte DEUX portes. `koordinationRepository.berichtGelesen` (3 fautes, groupe V) n'a pas de geste propre à l'écran : ce gabarit ne la rend pas jouable et ne doit pas prétendre le faire — soit l'app lui donne un chemin, soit elle sort de la mesure, et c'est une décision de la coordination."
+}

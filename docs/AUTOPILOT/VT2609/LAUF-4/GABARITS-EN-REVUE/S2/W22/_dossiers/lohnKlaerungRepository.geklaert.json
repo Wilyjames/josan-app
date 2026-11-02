@@ -1,0 +1,189 @@
+{
+ "tor": "lohnKlaerungRepository.geklaert",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:561)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "entscheidung": 6,
+  "akteur": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: lohnauto",
+  "master: verlauf",
+  "lohn: glocke",
+  "qm: lohnauto",
+  "gf: lohnauto"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.geklaert#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "id": "<id du cas au statut « Antwort erhalten »>",
+   "entscheidung": "LAUF 4, essai : Schicht bezahlt, Bestätigung nachgetragen",
+   "akteur": "Sabine Krug",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lohnklaerung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : la décision du Lohn sur un cas : statut « geklärt » avec le texte de la décision (lohnKlaerungRepository.geklaert), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.geklaert#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.geklaert#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|lohnKlaerungRepository.geklaert#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|lohn|ohne-r2|lohnKlaerungRepository.geklaert#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.geklaert#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.geklaert#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|lohn|funktion|lohn-klaerung-geklaert#v3",
+   "rezept": {
+    "familie": "be/lohn-2.mjs",
+    "anker": [
+     "lohn-klaerung-geklaert"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "monat": "2026-11",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "text": "VT2609 · Klärung › trancher (« geklärt »)"
+   }
+  },
+  {
+   "id": "2026-12-04|lohn|klaerung-geklaert|2026-11#v3",
+   "rezept": {
+    "schirm": "lohnauto › Klärung",
+    "schritte": [
+     {
+      "geh": "lohnauto"
+     },
+     {
+      "klick": ".seg button:nth-of-type(6)",
+      "nav": true
+     },
+     {
+      "klick": ".btn-mini"
+     }
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "entscheidung": "Ist in der Durchführung korrigiert"
+   }
+  },
+  {
+   "id": "2026-12-15|lohn|klaerung-geklaert|M09-2026-12-14#woche3",
+   "rezept": {
+    "familie": "klaerung-geklaert",
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": "lohn-klaerung-geklaert"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-klaerung-geklaert de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lohn-klaerung-geklaert"
+    ]
+   },
+   "eingabe": {
+    "fall": "M09 14.12",
+    "entscheidung": "Bürotag 08:00-12:00 bleibt, 4 h; keine Baustelle, keine Zuordnung in der Statistik"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lohn",
+   "funktion": "Klärung › trancher (« geklärt »)",
+   "input": "Champ « Entscheidung » sur le cas → bouton. Porte lohnKlaerungRepository.geklaert(id, entscheidung, akteur) (klaerung.js:340-353) : statut → « geklär…",
+   "anker": "lohn-klaerung-geklaert",
+   "szenario": "BE|lohn|lohn-klaerung-geklaert"
+  }
+ ]
+}

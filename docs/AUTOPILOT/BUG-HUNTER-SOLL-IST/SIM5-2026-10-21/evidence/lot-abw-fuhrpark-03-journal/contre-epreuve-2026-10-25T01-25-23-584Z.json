@@ -1,0 +1,222 @@
+{
+  "quand": "2026-10-25T01:25:08.853Z",
+  "ecart": "ABW-FUHRPARK-03",
+  "contre_epreuve": {
+    "p-sim5-m01": {
+      "ma": "p-sim5-m01",
+      "role_fixture": "conductrice SIM5-VA (Übernahme signée, 100 km, 21.10)",
+      "dossier_vu": true,
+      "mein_konto": "p-sim5-m01",
+      "lecture_fuhrpark_vue": true,
+      "fahrzeuge": [
+        {
+          "id": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
+          "kennzeichen": "SIM5-VA",
+          "status": "verfuegbar",
+          "miroir_mitarbeiterId": null
+        },
+        {
+          "id": "dce11585-54f5-41be-b281-4b217fcf4a91",
+          "kennzeichen": "SIM5-VB",
+          "status": "verfuegbar",
+          "miroir_mitarbeiterId": null
+        },
+        {
+          "id": "92f46bb1-8db4-4b53-9aff-defa276560ad",
+          "kennzeichen": "SIM5-VC",
+          "status": "verfuegbar",
+          "miroir_mitarbeiterId": "9bbz8ab"
+        }
+      ],
+      "protokolle": [
+        {
+          "fahrzeugId": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
+          "kennzeichen": "SIM5-VA",
+          "art": "uebernahme",
+          "maId": "rv7s7x8",
+          "maName": "Alice Muster",
+          "km": 100,
+          "ts": "2026-10-21T21:28:49.928Z",
+          "widerrufen": false,
+          "mitarbeiterIdVorher": null
+        },
+        {
+          "fahrzeugId": "92f46bb1-8db4-4b53-9aff-defa276560ad",
+          "kennzeichen": "SIM5-VC",
+          "art": "uebernahme",
+          "maId": "9bbz8ab",
+          "maName": "Elena Beispiel",
+          "km": 50,
+          "ts": "2026-10-21T21:30:01.319Z",
+          "widerrufen": false,
+          "mitarbeiterIdVorher": null
+        },
+        {
+          "fahrzeugId": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
+          "kennzeichen": "SIM5-VA",
+          "art": "uebernahme",
+          "maId": "rv7s7x8",
+          "maName": "Alice Muster",
+          "km": 100,
+          "ts": "2026-10-21T21:31:24.088Z",
+          "widerrufen": false,
+          "mitarbeiterIdVorher": "rv7s7x8"
+        }
+      ],
+      "dokumente": [
+        {
+          "fahrzeugId": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
+          "art": "fahrzeugschein",
+          "maId": null,
+          "maName": null,
+          "ts": "2026-10-21T21:25:55.505Z"
+        },
+        {
+          "fahrzeugId": "dce11585-54f5-41be-b281-4b217fcf4a91",
+          "art": "uebergabeprotokoll",
+          "maId": null,
+          "maName": null,
+          "ts": "2026-10-21T21:29:56.942Z"
+        }
+      ],
+      "zuordnungen": [
+        {
+          "fahrzeugId": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
+          "mitarbeiterId": "rv7s7x8",
+          "mitarbeiterName": "Alice Muster",
+          "von": "2026-11-02T00:00:00.000Z",
+          "bis": "2026-11-02T00:00:00.000Z"
+        },
+        {
+          "fahrzeugId": "dce11585-54f5-41be-b281-4b217fcf4a91",
+          "mitarbeiterId": "8k3zlj4",
+          "mitarbeiterName": "Cem Muster",
+          "von": "2026-11-03T00:00:00.000Z",
+          "bis": "2026-11-03T00:00:00.000Z"
+        },
+        {
+          "fahrzeugId": "92f46bb1-8db4-4b53-9aff-defa276560ad",
+          "mitarbeiterId": "9bbz8ab",
+          "mitarbeiterName": "Elena Beispiel",
+          "von": "2026-11-04T00:00:00.000Z",
+          "bis": "2026-11-05T00:00:00.000Z"
+        },
+        {
+          "fahrzeugId": "92f46bb1-8db4-4b53-9aff-defa276560ad",
+          "mitarbeiterId": "9bbz8ab",
+          "mitarbeiterName": "Elena Beispiel",
+          "von": "2026-10-21T21:30:01.319Z",
+          "bis": null
+        }
+      ]
+    },
+    "p-sim5-m03": {
+      "ma": "p-sim5-m03",
+      "role_fixture": "conducteur SIM5-VB (protocole PAPIER déposé)",
+      "dossier_vu": true,
+      "mein_konto": "p-sim5-m03",
+      "lecture_fuhrpark_vue": true,
+      "fahrzeuge": [
+        {
+          "id": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
+          "kennzeichen": "SIM5-VA",
+          "status": "verfuegbar",
+          "miroir_mitarbeiterId": null
+        },
+        {
+          "id": "dce11585-54f5-41be-b281-4b217fcf4a91",
+          "kennzeichen": "SIM5-VB",
+          "status": "verfuegbar",
+          "miroir_mitarbeiterId": null
+        },
+        {
+          "id": "92f46bb1-8db4-4b53-9aff-defa276560ad",
+          "kennzeichen": "SIM5-VC",
+          "status": "verfuegbar",
+          "miroir_mitarbeiterId": "9bbz8ab"
+        }
+      ],
+      "protokolle": [
+        {
+          "fahrzeugId": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
+          "kennzeichen": "SIM5-VA",
+          "art": "uebernahme",
+          "maId": "rv7s7x8",
+          "maName": "Alice Muster",
+          "km": 100,
+          "ts": "2026-10-21T21:28:49.928Z",
+          "widerrufen": false,
+          "mitarbeiterIdVorher": null
+        },
+        {
+          "fahrzeugId": "92f46bb1-8db4-4b53-9aff-defa276560ad",
+          "kennzeichen": "SIM5-VC",
+          "art": "uebernahme",
+          "maId": "9bbz8ab",
+          "maName": "Elena Beispiel",
+          "km": 50,
+          "ts": "2026-10-21T21:30:01.319Z",
+          "widerrufen": false,
+          "mitarbeiterIdVorher": null
+        },
+        {
+          "fahrzeugId": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
+          "kennzeichen": "SIM5-VA",
+          "art": "uebernahme",
+          "maId": "rv7s7x8",
+          "maName": "Alice Muster",
+          "km": 100,
+          "ts": "2026-10-21T21:31:24.088Z",
+          "widerrufen": false,
+          "mitarbeiterIdVorher": "rv7s7x8"
+        }
+      ],
+      "dokumente": [
+        {
+          "fahrzeugId": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
+          "art": "fahrzeugschein",
+          "maId": null,
+          "maName": null,
+          "ts": "2026-10-21T21:25:55.505Z"
+        },
+        {
+          "fahrzeugId": "dce11585-54f5-41be-b281-4b217fcf4a91",
+          "art": "uebergabeprotokoll",
+          "maId": null,
+          "maName": null,
+          "ts": "2026-10-21T21:29:56.942Z"
+        }
+      ],
+      "zuordnungen": [
+        {
+          "fahrzeugId": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
+          "mitarbeiterId": "rv7s7x8",
+          "mitarbeiterName": "Alice Muster",
+          "von": "2026-11-02T00:00:00.000Z",
+          "bis": "2026-11-02T00:00:00.000Z"
+        },
+        {
+          "fahrzeugId": "dce11585-54f5-41be-b281-4b217fcf4a91",
+          "mitarbeiterId": "8k3zlj4",
+          "mitarbeiterName": "Cem Muster",
+          "von": "2026-11-03T00:00:00.000Z",
+          "bis": "2026-11-03T00:00:00.000Z"
+        },
+        {
+          "fahrzeugId": "92f46bb1-8db4-4b53-9aff-defa276560ad",
+          "mitarbeiterId": "9bbz8ab",
+          "mitarbeiterName": "Elena Beispiel",
+          "von": "2026-11-04T00:00:00.000Z",
+          "bis": "2026-11-05T00:00:00.000Z"
+        },
+        {
+          "fahrzeugId": "92f46bb1-8db4-4b53-9aff-defa276560ad",
+          "mitarbeiterId": "9bbz8ab",
+          "mitarbeiterName": "Elena Beispiel",
+          "von": "2026-10-21T21:30:01.319Z",
+          "bis": null
+        }
+      ]
+    }
+  }
+}

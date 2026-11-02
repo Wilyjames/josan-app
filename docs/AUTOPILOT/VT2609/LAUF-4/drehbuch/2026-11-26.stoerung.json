@@ -1,0 +1,669 @@
+{
+  "tag": "2026-11-26",
+  "quelle": "stoerung",
+  "_note": "K7 stoerung S01 : une Schicht refusée (✕ avec motif) puis reprise. Le refus et sa reprise se jouent avant 08:45 ; la confirmation du Drehbuch v3 (M10, B02 13:00-19:00) trouve ensuite la Schicht « offen », comme sans perturbation. Aucun argent. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+  "gesten": [
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02-1300-M10#stoerung",
+      "tag": "2026-11-26",
+      "uhr": "2026-11-26T07:05",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m10"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S01",
+      "modul": "bestaetigung",
+      "tor": "bestaetigungRepository.antwort",
+      "torOrt": "src/modules/bestaetigung/repository.js:303",
+      "eingabe": {
+        "mitarbeiter": "M10 Tobias Reim",
+        "baustelle": "VT2609-B02 Mannheim",
+        "schicht": "26.11.2026 13:00-19:00",
+        "funktion": "100 SI",
+        "woche": "KW48",
+        "antwort": "✕ abgelehnt",
+        "grund": ""
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Ablehnungsgrund ist Pflicht - ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen",
+        "werte": [
+          {
+            "was": "Schicht M10 B02 26.11",
+            "wert": "offen (rien n'est écrit)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:plan",
+          "anker": "bestaetigung.nein",
+          "zustand": "offen"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
+        "tor:bestaetigungRepository.antwort",
+        "ma-tab:plan"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S01",
+        "art": "Une Schicht refusée, puis le refus retiré",
+        "titel": "M10 refuse sa Schicht de B02 (13:00-19:00) avec son motif ; l'Einsatzleitung retire le refus, motif à l'appui",
+        "module": [
+          "bestaetigung",
+          "planung",
+          "notifications",
+          "verlauf"
+        ]
+      },
+      "text": "M10 touche ✕ sur sa Schicht de l'après-midi sans écrire de motif : la porte refuse et rien n'est écrit",
+      "rezept": {
+        "familie": "schicht-ablehnen-ohne-grund",
+        "anker": [
+          "bestaetigung.nein"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-ablehnen|B02-1300-M10#stoerung",
+      "tag": "2026-11-26",
+      "uhr": "2026-11-26T07:06",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m10"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S01",
+      "modul": "bestaetigung",
+      "tor": "bestaetigungRepository.antwort",
+      "torOrt": "src/modules/bestaetigung/repository.js:303",
+      "eingabe": {
+        "mitarbeiter": "M10 Tobias Reim",
+        "baustelle": "VT2609-B02 Mannheim",
+        "schicht": "26.11.2026 13:00-19:00",
+        "funktion": "100 SI",
+        "woche": "KW48",
+        "antwort": "✕ abgelehnt",
+        "grund": "Arzttermin am Nachmittag"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Schicht M10 B02 26.11 13:00-19:00",
+            "wert": "abgelehnt · Arzttermin am Nachmittag"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "schicht_abgelehnt, offen → abgelehnt, Grund Arzttermin am Nachmittag"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "unbest",
+          "anker": "einsatzleiter-unbest-board-lecture",
+          "wert": "Tobias Reim · abgelehnt · Arzttermin am Nachmittag",
+          "zustand": "abgelehnt"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "plan",
+          "anker": "wochenplan.zeile",
+          "wert": "M10 ✕",
+          "zustand": "abgelehnt"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
+        "tor:bestaetigungRepository.antwort"
+      ],
+      "nach": [
+        "2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02-1300-M10#stoerung"
+      ],
+      "liens": [
+        "bestaetigung › planung",
+        "bestaetigung › notifications"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S01",
+        "art": "Une Schicht refusée, puis le refus retiré",
+        "titel": "M10 refuse sa Schicht de B02 (13:00-19:00) avec son motif ; l'Einsatzleitung retire le refus, motif à l'appui",
+        "module": [
+          "bestaetigung",
+          "planung",
+          "notifications",
+          "verlauf"
+        ]
+      },
+      "text": "M10 refuse sa Schicht B02 de 13:00 avec le motif « Arzttermin am Nachmittag »",
+      "rezept": {
+        "familie": "schicht-ablehnen",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-schicht-bestaetigen"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
+        "ankerVorschlag": [
+          "mitarbeiter-schicht-bestaetigen"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|glocke-ablehnung|M10-B02#stoerung",
+      "tag": "2026-11-26",
+      "uhr": "2026-11-26T07:10",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S01",
+      "modul": "notifications",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Cloche de l'Einsatzleitung",
+            "wert": "réponse de M10 : abgelehnt, VT2609-B02 Mannheim, Grund Arzttermin am Nachmittag"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "lage",
+          "anker": "schale-glocke-panel",
+          "wert": "Tobias Reim · abgelehnt · Arzttermin am Nachmittag",
+          "zustand": "ungelesen"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "komponente:src/modules/notifications/components/NotificationBell.jsx"
+      ],
+      "nach": [
+        "2026-11-26|mitarbeiter|schicht-ablehnen|B02-1300-M10#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S01",
+        "art": "Une Schicht refusée, puis le refus retiré",
+        "titel": "M10 refuse sa Schicht de B02 (13:00-19:00) avec son motif ; l'Einsatzleitung retire le refus, motif à l'appui",
+        "module": [
+          "bestaetigung",
+          "planung",
+          "notifications",
+          "verlauf"
+        ]
+      },
+      "text": "La cloche de l'Einsatzleitung porte la réponse de M10 et son motif, en priorité"
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|wochenplan-lesen|B02-abgelehnt#stoerung",
+      "tag": "2026-11-26",
+      "uhr": "2026-11-26T07:15",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S01",
+      "modul": "planung",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kasten B02 26.11, ligne M10",
+            "wert": "✕ abgelehnt, motif lisible"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "plan",
+          "anker": "wochenplan.zeile",
+          "wert": "M10 ✕ Arzttermin am Nachmittag",
+          "zustand": "abgelehnt"
+        },
+        {
+          "profil": "teamleiter",
+          "schirm": "plan",
+          "anker": "wochenplan.karte",
+          "wert": "M10 ✕",
+          "zustand": "abgelehnt"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:plan",
+        "funktion:BE|einsatzleiter|einsatzleiter-plan-semaine-naviguer"
+      ],
+      "nach": [
+        "2026-11-26|einsatzleiter|glocke-ablehnung|M10-B02#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S01",
+        "art": "Une Schicht refusée, puis le refus retiré",
+        "titel": "M10 refuse sa Schicht de B02 (13:00-19:00) avec son motif ; l'Einsatzleitung retire le refus, motif à l'appui",
+        "module": [
+          "bestaetigung",
+          "planung",
+          "notifications",
+          "verlauf"
+        ]
+      },
+      "text": "Le Wochenplan montre la croix et le motif sur la ligne de M10 dans le Kasten B02 du 26.11"
+    },
+    {
+      "id": "2026-11-26|teamleiter|unbest-lesen|M10-B02#stoerung",
+      "tag": "2026-11-26",
+      "uhr": "2026-11-26T07:20",
+      "akteur": {
+        "profil": "teamleiter",
+        "konto": "p-rolle-teamleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S01",
+      "modul": "bestaetigung",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Unbestätigt-Board",
+            "wert": "M10 abgelehnt, Grund Arzttermin am Nachmittag"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "teamleiter",
+          "schirm": "unbest",
+          "anker": "teamleiter-unbest-board",
+          "wert": "Tobias Reim · abgelehnt",
+          "zustand": "abgelehnt"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|teamleiter|teamleiter-unbest-board",
+        "ansicht:unbest"
+      ],
+      "nach": [
+        "2026-11-26|mitarbeiter|schicht-ablehnen|B02-1300-M10#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S01",
+        "art": "Une Schicht refusée, puis le refus retiré",
+        "titel": "M10 refuse sa Schicht de B02 (13:00-19:00) avec son motif ; l'Einsatzleitung retire le refus, motif à l'appui",
+        "module": [
+          "bestaetigung",
+          "planung",
+          "notifications",
+          "verlauf"
+        ]
+      },
+      "text": "Le Teamleiter voit le refus sur le board des confirmations, sans pouvoir signer à la place de M10"
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|zuruecknehmen-ohne-grund|M10-KW48#stoerung",
+      "tag": "2026-11-26",
+      "uhr": "2026-11-26T08:40",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S01",
+      "modul": "bestaetigung",
+      "tor": "bestaetigungRepository.zuruecknehmen",
+      "torOrt": "src/modules/bestaetigung/repository.js:349",
+      "eingabe": {
+        "mitarbeiter": "M10 Tobias Reim",
+        "baustelle": "VT2609-B02 Mannheim",
+        "schicht": "26.11.2026 13:00-19:00",
+        "funktion": "100 SI",
+        "woche": "KW48",
+        "geste": "WhatsApp-Rückmeldung › Bestätigung zurücknehmen",
+        "grund": ""
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Grund ist Pflicht",
+        "werte": [
+          {
+            "was": "Schicht M10 B02 26.11",
+            "wert": "abgelehnt (inchangé)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "wa",
+          "anker": "einsatzleiter-wa-rueckmeldung",
+          "wert": "Tobias Reim",
+          "zustand": "abgelehnt"
+        }
+      ],
+      "kontrollen": [
+        "MISSING REASON"
+      ],
+      "deckt": [
+        "funktion:BE|einsatzleiter|einsatzleiter-wa-rueckmeldung",
+        "tor:bestaetigungRepository.zuruecknehmen",
+        "ansicht:wa"
+      ],
+      "nach": [
+        "2026-11-26|einsatzleiter|wochenplan-lesen|B02-abgelehnt#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S01",
+        "art": "Une Schicht refusée, puis le refus retiré",
+        "titel": "M10 refuse sa Schicht de B02 (13:00-19:00) avec son motif ; l'Einsatzleitung retire le refus, motif à l'appui",
+        "module": [
+          "bestaetigung",
+          "planung",
+          "notifications",
+          "verlauf"
+        ]
+      },
+      "text": "M10 appelle : son rendez-vous est déplacé. L'Einsatzleitung veut reprendre le refus sans motif : la porte refuse",
+      "rezept": {
+        "familie": "zuruecknehmen-ohne-grund",
+        "anker": [
+          "einsatzleiter-wa-rueckmeldung"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|zuruecknehmen|M10-KW48#stoerung",
+      "tag": "2026-11-26",
+      "uhr": "2026-11-26T08:41",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S01",
+      "modul": "bestaetigung",
+      "tor": "bestaetigungRepository.zuruecknehmen",
+      "torOrt": "src/modules/bestaetigung/repository.js:349",
+      "eingabe": {
+        "mitarbeiter": "M10 Tobias Reim",
+        "baustelle": "VT2609-B02 Mannheim",
+        "schicht": "26.11.2026 13:00-19:00",
+        "funktion": "100 SI",
+        "woche": "KW48",
+        "geste": "WhatsApp-Rückmeldung › Bestätigung zurücknehmen",
+        "grund": "Arzttermin verschoben, M10 kommt um 13:00 auf B02"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Semaine KW48 de M10",
+            "wert": "offen : le refus est retiré"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "bestaetigung_zurueckgenommen, Grund Arzttermin verschoben, M10 kommt um 13:00 auf B02"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:plan",
+          "anker": "bestaetigung.zeile",
+          "wert": "B02 13:00-19:00",
+          "zustand": "offen",
+          "konto": "p-vt2609-m10"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "unbest",
+          "anker": "einsatzleiter-unbest-board-lecture",
+          "wert": "Tobias Reim",
+          "zustand": "offen"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "MISSING REASON",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:BE|einsatzleiter|einsatzleiter-wa-rueckmeldung",
+        "tor:bestaetigungRepository.zuruecknehmen"
+      ],
+      "nach": [
+        "2026-11-26|einsatzleiter|zuruecknehmen-ohne-grund|M10-KW48#stoerung"
+      ],
+      "liens": [
+        "bestaetigung › planung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S01",
+        "art": "Une Schicht refusée, puis le refus retiré",
+        "titel": "M10 refuse sa Schicht de B02 (13:00-19:00) avec son motif ; l'Einsatzleitung retire le refus, motif à l'appui",
+        "module": [
+          "bestaetigung",
+          "planung",
+          "notifications",
+          "verlauf"
+        ]
+      },
+      "text": "Rückweg : l'Einsatzleitung reprend le refus avec son motif ; la Schicht de M10 redevient « offen » et attend sa confirmation",
+      "rezept": {
+        "familie": "zuruecknehmen",
+        "schirm": "unbest",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-wa-rueckmeldung"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-wa-rueckmeldung de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "einsatzleiter-wa-rueckmeldung"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|wochenplan-lesen|B02-offen#stoerung",
+      "tag": "2026-11-26",
+      "uhr": "2026-11-26T08:50",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S01",
+      "modul": "planung",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kasten B02 26.11, ligne M10",
+            "wert": "offen, plus de croix"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "plan",
+          "anker": "wochenplan.zeile",
+          "wert": "M10",
+          "zustand": "offen"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:plan",
+          "anker": "bestaetigung.zeile",
+          "wert": "B02 13:00-19:00",
+          "zustand": "offen",
+          "konto": "p-vt2609-m10",
+          "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:plan"
+      ],
+      "nach": [
+        "2026-11-26|einsatzleiter|zuruecknehmen|M10-KW48#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S01",
+        "art": "Une Schicht refusée, puis le refus retiré",
+        "titel": "M10 refuse sa Schicht de B02 (13:00-19:00) avec son motif ; l'Einsatzleitung retire le refus, motif à l'appui",
+        "module": [
+          "bestaetigung",
+          "planung",
+          "notifications",
+          "verlauf"
+        ]
+      },
+      "text": "Le Wochenplan relu : la ligne de M10 n'a plus de croix, la Schicht attend sa réponse"
+    },
+    {
+      "id": "2026-11-26|teamleiter|verlauf-lesen|M10-B02#stoerung",
+      "tag": "2026-11-26",
+      "uhr": "2026-11-26T09:00",
+      "akteur": {
+        "profil": "teamleiter",
+        "konto": "p-rolle-teamleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S01",
+      "modul": "verlauf",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Verlauf domaine bestaetigung",
+            "wert": "deux lignes : schicht_abgelehnt (M10) puis bestaetigung_zurueckgenommen (Einsatzleitung) avec leurs deux motifs"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "teamleiter",
+          "schirm": "verlauf",
+          "anker": "verlauf.koerper",
+          "wert": "schicht_abgelehnt · Arzttermin am Nachmittag",
+          "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
+        },
+        {
+          "profil": "master",
+          "schirm": "verlauf",
+          "anker": "verlauf.liste",
+          "wert": "bestaetigung_zurueckgenommen · Arzttermin verschoben, M10 kommt um 13:00 auf B02"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:verlauf",
+        "funktion:BE|teamleiter|teamleiter-verlauf-lire"
+      ],
+      "nach": [
+        "2026-11-26|einsatzleiter|zuruecknehmen|M10-KW48#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S01",
+        "art": "Une Schicht refusée, puis le refus retiré",
+        "titel": "M10 refuse sa Schicht de B02 (13:00-19:00) avec son motif ; l'Einsatzleitung retire le refus, motif à l'appui",
+        "module": [
+          "bestaetigung",
+          "planung",
+          "notifications",
+          "verlauf"
+        ]
+      },
+      "text": "Le Verlauf garde le refus et sa reprise, chacun avec son auteur et son motif ; la reprise doit dire « abgelehnt → offen » (le code écrit « bestaetigt »)"
+    }
+  ]
+}

@@ -1,0 +1,3119 @@
+{
+ "tag": "2026-12-12",
+ "quelle": "woche3",
+ "_note": "K7 woche3, samedi 12.12.2026 (jour 17), sans chantier ni SZ. Maillons fixes : T16 11 (Fahrgemeinschaft B08) et T9 11 (Vertrag U03 au 31.12). La panne de KA-VT 2603 (S17, 09:00) est jouée par le fichier stoerung ; les gestes qui lisent le véhicule en tiennent compte.",
+ "gesten": [
+  {
+   "id": "2026-12-12|master|diagnose|tagespruefung#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T07:30",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "diagnose",
+   "tor": null,
+   "eingabe": {
+    "ansicht": "Diagnose",
+    "abschnitte": [
+     "AUTOMATISCHE PRÜFUNGEN",
+     "WARNUNGEN ALLER BEREICHE"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Auto-contrôles",
+      "wert": "aucun fehler nouveau depuis le 11.12"
+     },
+     {
+      "was": "Bestätigungen offen",
+      "wert": "les Schichten B08 du 04.01 au 08.01.2027 de M04, M06, M09 et M10, pas encore confirmées"
+     },
+     {
+      "was": "Belege fehlen",
+      "wert": "0"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "diagnose",
+     "anker": "dg.pruefungen",
+     "zustand": "onze contrôles exécutés sur les données chargées",
+     "ankerQuelle": "src/modules/diagnose/components/DiagnoseView.jsx:227"
+    },
+    {
+     "profil": "master",
+     "schirm": "diagnose",
+     "anker": "master-warnungen-bereiche",
+     "wert": "Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10)"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "koord",
+     "anker": "teamleiter-koord-cockpit",
+     "wert": "Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10)",
+     "ankerQuelle": "src/modules/koordination/sichten.js:70 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:443)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "chefin-digest",
+     "wert": "Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10)",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|master|master-auto-pruefungen",
+    "funktion:BE|master|master-warnungen-bereiche",
+    "ansicht:diagnose",
+    "komponente:src/modules/diagnose/components/DiagnoseView.jsx"
+   ],
+   "nach": [
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3"
+   ],
+   "liens": [
+    "diagnose › bestaetigung",
+    "diagnose › koordination"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master ouvre la Diagnose du samedi : les onze auto-contrôles et les avertissements de tous les Bereiche, avant toute écriture du jour"
+  },
+  {
+   "id": "2026-12-12|master|datensicherung|vollbackup#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T07:45",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "diagnose",
+   "tor": "backupHerunterladen",
+   "torOrt": "src/lib/backup.js:858",
+   "eingabe": {
+    "knopf": "Backup herunterladen",
+    "datei": "josan-backup_2026-12-12_0745.json",
+    "quelle": "download"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Verlauf",
+      "wert": "system · backup_erstellt · Master"
+     },
+     {
+      "was": "Cloche",
+      "wert": "« Vollbackup erstellt » chez dispo:chefin, ziel verlauf"
+     },
+     {
+      "was": "Dernière photo volontaire (Diagnose)",
+      "wert": "12.12.2026 07:45"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "diagnose",
+     "anker": "dg-sicherung",
+     "wert": "12.12.2026 07:45",
+     "ankerQuelle": "src/modules/diagnose/components/DiagnoseView.jsx:1319"
+    },
+    {
+     "profil": "gf",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "zustand": "ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt »"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf.koerper",
+     "zustand": "ligne backup_erstellt du 12.12 à 07:45",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|master|master-backup-herunterladen",
+    "ansicht:diagnose",
+    "ansicht:verlauf"
+   ],
+   "nach": [
+    "2026-12-12|master|diagnose|tagespruefung#woche3"
+   ],
+   "liens": [
+    "diagnose › verlauf",
+    "diagnose › notifications"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master télécharge la sauvegarde complète du week-end ; le geste laisse sa ligne au Verlauf et sonne chez la Geschäftsführung",
+   "rezept": {
+    "familie": "datensicherung",
+    "schirm": "diagnose",
+    "schritte": [
+     {
+      "klick": "master-backup-herunterladen"
+     }
+    ],
+    "quelle": "fiche BE|master|master-backup-herunterladen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "master-backup-herunterladen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|gf|digest|morgen#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T08:00",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "koordination",
+   "tor": null,
+   "eingabe": {
+    "ansicht": "Zahlen-Cockpit",
+    "bloc": "Morgen-Digest"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Bestätigungen offen",
+      "wert": "Schichten B08 du 04.01 au 08.01.2027 (M04, M06, M09, M10)"
+     },
+     {
+      "was": "Tankbelege fehlen",
+      "wert": "0"
+     },
+     {
+      "was": "Cloche",
+      "wert": "Vollbackup erstellt (07:45)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "chefin-digest",
+     "wert": "Bestätigungen offen : B08 KW01 2027",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
+    },
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "gf.gesamtlage",
+     "zustand": "aucun chantier en cours ce samedi, B08 commence le 04.01.2027"
+    },
+    {
+     "profil": "master",
+     "schirm": "diagnose",
+     "anker": "master-warnungen-bereiche",
+     "wert": "Bestätigungen offen : B08 KW01 2027"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "unbest",
+     "anker": "teamleiter-unbest-board",
+     "zustand": "M04, M06, M09 et M10 non confirmés pour la KW01 2027"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|gf|chefin-digest",
+    "ansicht:gfcockpit",
+    "komponente:src/modules/koordination/components/GfCockpit.jsx"
+   ],
+   "nach": [
+    "2026-12-12|master|datensicherung|vollbackup#woche3"
+   ],
+   "liens": [
+    "bestaetigung › koordination",
+    "kraftstoff › koordination"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Geschäftsführung lit son Morgen-Digest du samedi : ce qui presse avant la semaine de janvier de B08, et la cloche de la sauvegarde"
+  },
+  {
+   "id": "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T08:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "planung",
+   "tor": "planungRepository.praesenzSetzen",
+   "torOrt": "src/data/repositories/planung.js:955",
+   "eingabe": {
+    "woche": "04.01-10.01.27",
+    "kasten": "VT2609-B08 Ludwigshafen",
+    "sitzung": "Einsatzleitung · Marek Wolf"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "gesetzt",
+      "wert": "true"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "plan · plan_kasten_uebernommen · 04.01-10.01.27 · VT2609-B08 Ludwigshafen"
+     },
+     {
+      "was": "battement 30 s suivant",
+      "wert": "unveraendert, aucune écriture"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "plan",
+     "anker": "plan-praesenz",
+     "zustand": "pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s)"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "wert": "plan_kasten_uebernommen · 04.01-10.01.27"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:planungRepository.praesenzSetzen",
+    "komponente:src/modules/einsatzsteuerung/components/PlanPraesenz.jsx",
+    "ansicht:plan",
+    "kontrolle:planungRepository.praesenzSetzen|IDEMPOTENCE"
+   ],
+   "nach": [
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3"
+   ],
+   "liens": [
+    "planung › verlauf"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Einsatzleitung ouvre le Kasten B08 de la semaine 04.01-10.01.27 pour préparer la semaine : sa présence se pose sur la semaine",
+   "rezept": {
+    "familie": "praesenz",
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "plan-praesenz-tuer",
+      "nav": true
+     },
+     {
+      "klick": "plan-praesenz"
+     }
+    ],
+    "quelle": "App.jsx : « plan-praesenz-tuer » (:9654) ouvre la Dispo du plan, « plan-praesenz » porte la saisie"
+   }
+  },
+  {
+   "id": "2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T08:35",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "planung",
+   "tor": null,
+   "eingabe": {
+    "woche": "04.01-10.01.27",
+    "kasten": "VT2609-B08 Ludwigshafen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "M04",
+      "wert": "250 BAE · 04.01 au 08.01.2027 · 06:00-18:00 · 11 h nettes"
+     },
+     {
+      "was": "M06",
+      "wert": "250 BAE · 04.01 au 08.01.2027 · 06:00-18:00 · 11 h nettes"
+     },
+     {
+      "was": "M09",
+      "wert": "250 BAE · 04.01 au 08.01.2027 · 06:00-18:00 · 11 h nettes"
+     },
+     {
+      "was": "M10",
+      "wert": "200 ARB · 04.01 au 08.01.2027 · 06:00-18:00 · 11 h nettes"
+     },
+     {
+      "was": "M16",
+      "wert": "aucune ligne : sa première Schicht est prévue en 2027, elle n'est pas encore au plan"
+     },
+     {
+      "was": "Bestätigung",
+      "wert": "aucune des vingt Schichten confirmée"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan.schicht-detail",
+     "wert": "M09 · 250 BAE · 06:00-18:00"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04)",
+     "konto": "p-vt2609-m04"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04)",
+     "konto": "p-vt2609-m06"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unbest",
+     "anker": "einsatzleiter-unbest-board-lecture",
+     "zustand": "M04, M06, M09, M10 non confirmés"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnauto",
+     "anker": "einsatzleiter-lohn-suivi-lecture",
+     "zustand": "aucune heure B08 en 2026"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:planungRepository.readWeek",
+    "funktion:BE|einsatzleiter|einsatzleiter-plan-semaine-naviguer",
+    "funktion:BE|einsatzleiter|einsatzleiter-unbest-board-lecture",
+    "ansicht:plan",
+    "ansicht:unbest",
+    "kette:T16"
+   ],
+   "nach": [
+    "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3"
+   ],
+   "liens": [
+    "planung › bestaetigung",
+    "planung › ma"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Einsatzleitung relit la semaine de janvier de B08 posée le 11.12 : quatre hommes du lundi au vendredi, M16 pas encore au plan"
+  },
+  {
+   "id": "2026-12-12|fuhrpark|tuev-radar|flotte#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T08:40",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fuhrpark",
+   "tor": null,
+   "eingabe": {
+    "ansicht": "TÜV & Wartung"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "KA-VT 2603",
+      "wert": "TÜV 31.01.2027 · « bald » (50 Tage, seuil 60)"
+     },
+     {
+      "was": "SB-VT 2604",
+      "wert": "TÜV abgelaufen seit 03.12.2026 (rouge, non utilisable)"
+     },
+     {
+      "was": "Ereignisse",
+      "wert": "aucune panne ouverte à 08:40"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzwartung",
+     "anker": "fp.tuev-faellig",
+     "wert": "KA-VT 2603 bald · SB-VT 2604 abgelaufen"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzwartung",
+     "anker": "fp.tuev-faellig",
+     "wert": "KA-VT 2603 bald · SB-VT 2604 abgelaufen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1444"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fzwartung",
+     "anker": "fp.fahrzeug",
+     "wert": "SB-VT 2604 abgelaufen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|fuhrpark|fuhrpark-tuev-radar",
+    "ansicht:fzwartung",
+    "tor:fuhrparkRepository.liste",
+    "komponente:src/modules/fuhrpark/components/FuhrparkBereich.jsx"
+   ],
+   "nach": [
+    "2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3"
+   ],
+   "liens": [
+    "fuhrpark › kraftstoff",
+    "fuhrpark › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Fuhrpark fait son tour du samedi au radar TÜV & Wartung, le lendemain du jour où KA-VT 2603 est rentrée de B03"
+  },
+  {
+   "id": "2026-12-12|einsatzleiter|checkliste|B08#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T08:50",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "dokument",
+   "tor": null,
+   "eingabe": {
+    "kasten": "VT2609-B08 Ludwigshafen",
+    "a_nummer": "A9001008",
+    "tuer": "Baustellen-Postfach › VT2609-B08 Ludwigshafen › Checkliste"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Auftrag",
+      "wert": "A9001008 · DB InfraGO · RB Südwest · Berliner Platz 1, 67059 Ludwigshafen am Rhein"
+     },
+     {
+      "was": "Personal",
+      "wert": "M04 250 BAE, M06 250 BAE, M09 250 BAE, M10 200 ARB · 04.01 au 08.01.2027"
+     },
+     {
+      "was": "Offen",
+      "wert": "les manques obligatoires d'abord"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan › baustellen-checkliste",
+     "anker": "checkliste.personal",
+     "wert": "M04, M06, M09, M10 · 04.01 au 08.01.2027"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan › baustellen-checkliste",
+     "anker": "checkliste.auftrag",
+     "wert": "A9001008 · DB InfraGO · RB Südwest"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "plan › baustellen-checkliste",
+     "anker": "checkliste.offen",
+     "zustand": "mêmes manques que l'Einsatzleitung"
+    },
+    {
+     "profil": "lnb",
+     "schirm": "plan › baustellen-checkliste",
+     "anker": "checkliste.auftrag",
+     "wert": "A9001008"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:U|baustellen-checkliste|baustellen-checkliste-r5",
+    "funktion:U|baustellen-checkliste|baustellen-checkliste-r6",
+    "schirm-p5:baustellen-checkliste",
+    "komponente:src/modules/projekte/components/Checkliste.jsx",
+    "klausel:246",
+    "klausel:254",
+    "kette:T16"
+   ],
+   "nach": [
+    "2026-12-11|einsatzleiter|checkliste|B08#woche3"
+   ],
+   "liens": [
+    "planung › dokument"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Einsatzleitung lit la Baustellen-Checkliste de B08 née le 11.12 : l'Auftrag, le Personal dans l'ordre du temps, ce qui reste ouvert"
+  },
+  {
+   "id": "2026-12-12|unterkunft|zahlung|U01-2026-12#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T09:15",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "unterkunft",
+   "tor": "unterkunftZahlungRepository.erfassen",
+   "torOrt": "src/modules/unterkunft/repository.js:1398",
+   "eingabe": {
+    "haus": "VT2609-U01 Mannheim",
+    "vertrag": "vt2609-l3-vertrag-01",
+    "faelligkeit": "uz:vt2609-l3-vertrag-01:2026-12",
+    "monat": "2026-12",
+    "betrag": 800,
+    "bezahltAm": "2026-12-12"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "betragIst décembre",
+      "wert": "800,00 €"
+     },
+     {
+      "was": "Status",
+      "wert": "Bezahlt"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "unterkunft · zahlung_erfasst · vorher 0 · nachher 800"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unterkunft",
+     "anker": "einsatzleiter-uk-vertraege",
+     "wert": "VT2609-U01 Mannheim · 2026-12 · bezahlt 800,00 €"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "unterkunft",
+     "anker": "verwaltung-unterkunft-vertrag",
+     "wert": "VT2609-U01 Mannheim · 2026-12 · bezahlt 800,00 €"
+    },
+    {
+     "profil": "gf",
+     "schirm": "unterkunft › unterkunft-uebersicht",
+     "anker": "unterkunft.uebersicht.verluste",
+     "zustand": "plus de loyer ouvert de décembre pour VT2609-U01 Mannheim"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft › unterkunft-haeuser",
+     "anker": "unterkunft.haeuser.karte",
+     "zustand": "la puce « Miete offen » de décembre disparaît"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:unterkunftZahlungRepository.erfassen",
+    "funktion:BE|einsatzleiter|einsatzleiter-uk-vertraege",
+    "komponente:src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "ansicht:unterkunft",
+    "kette:T9"
+   ],
+   "liens": [
+    "unterkunft › verwaltung",
+    "unterkunft › koordination"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U01 Mannheim (800,00 €)",
+   "rezept": {
+    "familie": "zahlung",
+    "schirm": "unterkunft › unterkunft-haeuser",
+    "schritte": [
+     {
+      "klick": "unterkunft.seg-haeuser",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft-zahlung-erfassen-legacy"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-zahlung-erfassen-legacy de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Unterkünfte › 💶 Zahlung erfassen (encaissement rapide) »",
+    "ankerVorschlag": [
+     "unterkunft-zahlung-erfassen-legacy"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|unterkunft|zahlung|U02-2026-12#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T09:20",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "unterkunft",
+   "tor": "unterkunftZahlungRepository.erfassen",
+   "torOrt": "src/modules/unterkunft/repository.js:1398",
+   "eingabe": {
+    "haus": "VT2609-U02 Karlsruhe",
+    "vertrag": "vt2609-l3-vertrag-02",
+    "faelligkeit": "uz:vt2609-l3-vertrag-02:2026-12",
+    "monat": "2026-12",
+    "betrag": 750,
+    "bezahltAm": "2026-12-12"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "betragIst décembre",
+      "wert": "750,00 €"
+     },
+     {
+      "was": "Status",
+      "wert": "Bezahlt"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "unterkunft · zahlung_erfasst · vorher 0 · nachher 750"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unterkunft",
+     "anker": "einsatzleiter-uk-vertraege",
+     "wert": "VT2609-U02 Karlsruhe · 2026-12 · bezahlt 750,00 €"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "unterkunft",
+     "anker": "verwaltung-unterkunft-vertrag",
+     "wert": "VT2609-U02 Karlsruhe · 2026-12 · bezahlt 750,00 €"
+    },
+    {
+     "profil": "gf",
+     "schirm": "unterkunft › unterkunft-uebersicht",
+     "anker": "unterkunft.uebersicht.verluste",
+     "zustand": "plus de loyer ouvert de décembre pour VT2609-U02 Karlsruhe"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft › unterkunft-haeuser",
+     "anker": "unterkunft.haeuser.karte",
+     "zustand": "la puce « Miete offen » de décembre disparaît"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:unterkunftZahlungRepository.erfassen",
+    "funktion:BE|einsatzleiter|einsatzleiter-uk-vertraege",
+    "komponente:src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "ansicht:unterkunft",
+    "kette:T9"
+   ],
+   "nach": [
+    "2026-12-12|unterkunft|zahlung|U01-2026-12#woche3"
+   ],
+   "liens": [
+    "unterkunft › verwaltung",
+    "unterkunft › koordination"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U02 Karlsruhe (750,00 €)",
+   "rezept": {
+    "familie": "zahlung",
+    "schirm": "unterkunft › unterkunft-haeuser",
+    "schritte": [
+     {
+      "klick": "unterkunft.seg-haeuser",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft-zahlung-erfassen-legacy"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-zahlung-erfassen-legacy de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Unterkünfte › 💶 Zahlung erfassen (encaissement rapide) »",
+    "ankerVorschlag": [
+     "unterkunft-zahlung-erfassen-legacy"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|unterkunft|zahlung|U04-2026-12#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T09:30",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "unterkunft",
+   "tor": "unterkunftZahlungRepository.erfassen",
+   "torOrt": "src/modules/unterkunft/repository.js:1398",
+   "eingabe": {
+    "haus": "VT2609-U04 Nürnberg",
+    "vertrag": "vt2609-l3-vertrag-04",
+    "faelligkeit": "uz:vt2609-l3-vertrag-04:2026-12",
+    "monat": "2026-12",
+    "betrag": 1000,
+    "bezahltAm": "2026-12-12"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "betragIst décembre",
+      "wert": "1 000,00 €"
+     },
+     {
+      "was": "Status",
+      "wert": "Bezahlt"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "unterkunft · zahlung_erfasst · vorher 0 · nachher 1000"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unterkunft",
+     "anker": "einsatzleiter-uk-vertraege",
+     "wert": "VT2609-U04 Nürnberg · 2026-12 · bezahlt 1 000,00 €"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "unterkunft",
+     "anker": "verwaltung-unterkunft-vertrag",
+     "wert": "VT2609-U04 Nürnberg · 2026-12 · bezahlt 1 000,00 €"
+    },
+    {
+     "profil": "gf",
+     "schirm": "unterkunft › unterkunft-uebersicht",
+     "anker": "unterkunft.uebersicht.verluste",
+     "zustand": "plus de loyer ouvert de décembre pour VT2609-U04 Nürnberg"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft › unterkunft-haeuser",
+     "anker": "unterkunft.haeuser.karte",
+     "zustand": "la puce « Miete offen » de décembre disparaît"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:unterkunftZahlungRepository.erfassen",
+    "funktion:BE|einsatzleiter|einsatzleiter-uk-vertraege",
+    "komponente:src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "ansicht:unterkunft",
+    "kette:T9"
+   ],
+   "nach": [],
+   "liens": [
+    "unterkunft › verwaltung",
+    "unterkunft › koordination"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U04 Nürnberg (1 000,00 €)",
+   "rezept": {
+    "familie": "zahlung",
+    "schirm": "unterkunft › unterkunft-haeuser",
+    "schritte": [
+     {
+      "klick": "unterkunft.seg-haeuser",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft-zahlung-erfassen-legacy"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-zahlung-erfassen-legacy de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Unterkünfte › 💶 Zahlung erfassen (encaissement rapide) »",
+    "ankerVorschlag": [
+     "unterkunft-zahlung-erfassen-legacy"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|kraftstoff|leitstand|belege-wochenende#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T09:40",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "kraftstoff",
+   "tor": null,
+   "eingabe": {
+    "reiter": [
+     "Belege",
+     "Verbrauch"
+    ],
+    "woche": "04.01-10.01.27"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Belege en fehlt",
+      "wert": "0, aucune relance due"
+     },
+     {
+      "was": "Verbrauch KW01 2027",
+      "wert": "lignes des Mitarbeiter de B08 qui conduisent au plan ; M09 a pour source MA-VT 2602"
+     },
+     {
+      "was": "KA-VT 2603",
+      "wert": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 04:45 (S17)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.reiter-belege",
+     "zustand": "aucun Beleg en attente"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.verbrauch-quelle",
+     "wert": "KA-VT 2603 ohne Fahrer"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fzereignis",
+     "anker": "fp.fahrzeug",
+     "zustand": "Panne KA-VT 2603 gemeldet, lecture seule",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
+    },
+    {
+     "profil": "gf",
+     "schirm": "gfcockpit",
+     "anker": "chefin-digest",
+     "wert": "Tankbelege fehlen : 0",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:kraftstoffRepository.leitstand",
+    "funktion:U|kraftstoff-verbrauch-woche|kfv-r1",
+    "funktion:BE|kraftstoff|kraftstoff-fuhrpark-lecture",
+    "schirm-p5:kraftstoff-verbrauch-woche",
+    "komponente:src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "klausel:416"
+   ],
+   "nach": [
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3"
+   ],
+   "liens": [
+    "fuhrpark › kraftstoff",
+    "planung › kraftstoff"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Kraftstoff relit les Belege du week-end et l'estimation de la semaine de janvier de B08 ; la panne de KA-VT 2603, qui ne roule plus pour aucun chantier, se lit côté Fuhrpark sans changer l'estimation"
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:00",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftRepository.anlegen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
+   "eingabe": {
+    "datum": "2027-01-04",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
+    "abfahrtZeit": "05:00",
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
+    "mehrfahrzeugGrund": "",
+    "rolle": "fahrgemeinschaft",
+    "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrt",
+      "wert": "2027-01-04 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Mehmet Yıldız · MA-VT 2602 · 3 Plätze frei"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "fahrgemeinschaft · fahrt_angelegt"
+     },
+     {
+      "was": "Panne",
+      "wert": "aucune sur MA-VT 2602 : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.03.2027)"
+     },
+     {
+      "was": "Second clic",
+      "wert": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "2027-01-04 · VT2609-B08 Ludwigshafen · 05:00 · Mehmet Yıldız · MA-VT 2602"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-fahrt-anlegen",
+     "wert": "2027-01-04 · MA-VT 2602 · Fahrer Mehmet Yıldız"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan.fg-indikator",
+     "zustand": "M09 marqué Fahrer de la Fahrgemeinschaft le 04.01"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "M09 lit sa Fahrt du 04.01 : 05:00, Treffpunkt Sammelplatz VT2609 Mannheim, MA-VT 2602",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "M09 lit sa Fahrt du 04.01 : 05:00, Treffpunkt Sammelplatz VT2609 Mannheim, MA-VT 2602",
+     "konto": "p-vt2609-m06"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "zustand": "départ du Sammelplatz Mannheim, aucune Unterkunft active pour M06 et M09"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-fahrt-anlegen",
+    "tor:fahrgemeinschaftRepository.anlegen",
+    "ansicht:fahrgemeinschaft",
+    "komponente:src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "kette:T16",
+    "kontrolle:fahrgemeinschaftRepository.anlegen|DOUBLE CLICK",
+    "kette:T16|10"
+   ],
+   "nach": [
+    "2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3",
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3"
+   ],
+   "kette": "T16",
+   "glied": 10,
+   "maillon": "fahrgemeinschaft",
+   "liens": [
+    "fahrgemeinschaft › fuhrpark",
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Fahrgemeinschaft de B08 est créée : Fahrer M09 (MA-VT 2602), Mitfahrer M06, Treffpunkt Sammelplatz VT2609 Mannheim, départ 05:00",
+   "rezept": {
+    "familie": "fg-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-04-M06#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:02",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftRepository.einsteigen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
+   "eingabe": {
+    "fahrt": "2027-01-04 · VT2609-B08 Ludwigshafen · Mehmet Yıldız",
+    "mitfahrer": "M06 Andrei Popescu",
+    "rolle": "fahrgemeinschaft"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Mitfahrer",
+      "wert": "Andrei Popescu"
+     },
+     {
+      "was": "Plätze frei",
+      "wert": "2"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "fahrgemeinschaft · eingestiegen · Andrei Popescu"
+     },
+     {
+      "was": "Second clic",
+      "wert": "refusé : « Sitzt schon in diesem Auto. »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "2027-01-04 · Mehmet Yıldız + Andrei Popescu · 2 Plätze frei"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-einsteigen",
+     "wert": "Andrei Popescu à bord de MA-VT 2602"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "M06 lit sa place dans la Fahrt de M09 du 04.01, Treffpunkt Sammelplatz VT2609 Mannheim, 05:00",
+     "konto": "p-vt2609-m06"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "M06 lit sa place dans la Fahrt de M09 du 04.01, Treffpunkt Sammelplatz VT2609 Mannheim, 05:00",
+     "konto": "p-vt2609-m09"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-einsteigen",
+    "tor:fahrgemeinschaftRepository.einsteigen",
+    "ansicht:fahrgemeinschaft",
+    "kontrolle:fahrgemeinschaftRepository.einsteigen|DOUBLE CLICK"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M06 monte dans la Fahrt B08 du 04.01 conduite par M09",
+   "rezept": {
+    "familie": "einsteigen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-einsteigen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-einsteigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-einsteigen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-05#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:05",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftRepository.anlegen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
+   "eingabe": {
+    "datum": "2027-01-05",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
+    "abfahrtZeit": "05:00",
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
+    "mehrfahrzeugGrund": "",
+    "rolle": "fahrgemeinschaft",
+    "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrt",
+      "wert": "2027-01-05 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Mehmet Yıldız · MA-VT 2602 · 3 Plätze frei"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "fahrgemeinschaft · fahrt_angelegt"
+     },
+     {
+      "was": "Panne",
+      "wert": "aucune sur MA-VT 2602 : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.03.2027)"
+     },
+     {
+      "was": "Second clic",
+      "wert": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "2027-01-05 · VT2609-B08 Ludwigshafen · 05:00 · Mehmet Yıldız · MA-VT 2602"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-fahrt-anlegen",
+     "wert": "2027-01-05 · MA-VT 2602 · Fahrer Mehmet Yıldız"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-fahrt-anlegen",
+    "tor:fahrgemeinschaftRepository.anlegen",
+    "ansicht:fahrgemeinschaft",
+    "komponente:src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "kette:T16",
+    "kontrolle:fahrgemeinschaftRepository.anlegen|DOUBLE CLICK"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-04-M06#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › fuhrpark",
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Fahrt B08 du Di 05.01 est posée comme celle du lundi : M09 au volant de MA-VT 2602, départ 05:00 du Sammelplatz VT2609 Mannheim",
+   "rezept": {
+    "familie": "fahrt-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-05-M06#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:06",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftRepository.einsteigen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
+   "eingabe": {
+    "fahrt": "2027-01-05 · VT2609-B08 Ludwigshafen · Mehmet Yıldız",
+    "mitfahrer": "M06 Andrei Popescu",
+    "rolle": "fahrgemeinschaft"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Mitfahrer",
+      "wert": "Andrei Popescu"
+     },
+     {
+      "was": "Plätze frei",
+      "wert": "2"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "fahrgemeinschaft · eingestiegen · Andrei Popescu"
+     },
+     {
+      "was": "Second clic",
+      "wert": "refusé : « Sitzt schon in diesem Auto. »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "2027-01-05 · Mehmet Yıldız + Andrei Popescu · 2 Plätze frei"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-einsteigen",
+     "wert": "Andrei Popescu à bord de MA-VT 2602"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-einsteigen",
+    "tor:fahrgemeinschaftRepository.einsteigen",
+    "ansicht:fahrgemeinschaft",
+    "kontrolle:fahrgemeinschaftRepository.einsteigen|DOUBLE CLICK"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-05#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M06 monte dans la Fahrt B08 du 05.01 conduite par M09",
+   "rezept": {
+    "familie": "einsteigen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-einsteigen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-einsteigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-einsteigen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-06#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:08",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftRepository.anlegen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
+   "eingabe": {
+    "datum": "2027-01-06",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
+    "abfahrtZeit": "05:00",
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
+    "mehrfahrzeugGrund": "",
+    "rolle": "fahrgemeinschaft",
+    "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrt",
+      "wert": "2027-01-06 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Mehmet Yıldız · MA-VT 2602 · 3 Plätze frei"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "fahrgemeinschaft · fahrt_angelegt"
+     },
+     {
+      "was": "Panne",
+      "wert": "aucune sur MA-VT 2602 : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.03.2027)"
+     },
+     {
+      "was": "Second clic",
+      "wert": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "2027-01-06 · VT2609-B08 Ludwigshafen · 05:00 · Mehmet Yıldız · MA-VT 2602"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-fahrt-anlegen",
+     "wert": "2027-01-06 · MA-VT 2602 · Fahrer Mehmet Yıldız"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-fahrt-anlegen",
+    "tor:fahrgemeinschaftRepository.anlegen",
+    "ansicht:fahrgemeinschaft",
+    "komponente:src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "kette:T16",
+    "kontrolle:fahrgemeinschaftRepository.anlegen|DOUBLE CLICK"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-05-M06#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › fuhrpark",
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Fahrt B08 du Mi 06.01 est posée comme celle du lundi : M09 au volant de MA-VT 2602, départ 05:00 du Sammelplatz VT2609 Mannheim",
+   "rezept": {
+    "familie": "fahrt-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-06-M06#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:09",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftRepository.einsteigen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
+   "eingabe": {
+    "fahrt": "2027-01-06 · VT2609-B08 Ludwigshafen · Mehmet Yıldız",
+    "mitfahrer": "M06 Andrei Popescu",
+    "rolle": "fahrgemeinschaft"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Mitfahrer",
+      "wert": "Andrei Popescu"
+     },
+     {
+      "was": "Plätze frei",
+      "wert": "2"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "fahrgemeinschaft · eingestiegen · Andrei Popescu"
+     },
+     {
+      "was": "Second clic",
+      "wert": "refusé : « Sitzt schon in diesem Auto. »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "2027-01-06 · Mehmet Yıldız + Andrei Popescu · 2 Plätze frei"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-einsteigen",
+     "wert": "Andrei Popescu à bord de MA-VT 2602"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-einsteigen",
+    "tor:fahrgemeinschaftRepository.einsteigen",
+    "ansicht:fahrgemeinschaft",
+    "kontrolle:fahrgemeinschaftRepository.einsteigen|DOUBLE CLICK"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-06#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M06 monte dans la Fahrt B08 du 06.01 conduite par M09",
+   "rezept": {
+    "familie": "einsteigen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-einsteigen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-einsteigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-einsteigen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-07#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:11",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftRepository.anlegen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
+   "eingabe": {
+    "datum": "2027-01-07",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
+    "abfahrtZeit": "05:00",
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
+    "mehrfahrzeugGrund": "",
+    "rolle": "fahrgemeinschaft",
+    "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrt",
+      "wert": "2027-01-07 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Mehmet Yıldız · MA-VT 2602 · 3 Plätze frei"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "fahrgemeinschaft · fahrt_angelegt"
+     },
+     {
+      "was": "Panne",
+      "wert": "aucune sur MA-VT 2602 : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.03.2027)"
+     },
+     {
+      "was": "Second clic",
+      "wert": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "2027-01-07 · VT2609-B08 Ludwigshafen · 05:00 · Mehmet Yıldız · MA-VT 2602"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-fahrt-anlegen",
+     "wert": "2027-01-07 · MA-VT 2602 · Fahrer Mehmet Yıldız"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-fahrt-anlegen",
+    "tor:fahrgemeinschaftRepository.anlegen",
+    "ansicht:fahrgemeinschaft",
+    "komponente:src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "kette:T16",
+    "kontrolle:fahrgemeinschaftRepository.anlegen|DOUBLE CLICK"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-06-M06#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › fuhrpark",
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Fahrt B08 du Do 07.01 est posée comme celle du lundi : M09 au volant de MA-VT 2602, départ 05:00 du Sammelplatz VT2609 Mannheim",
+   "rezept": {
+    "familie": "fahrt-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-07-M06#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:12",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftRepository.einsteigen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
+   "eingabe": {
+    "fahrt": "2027-01-07 · VT2609-B08 Ludwigshafen · Mehmet Yıldız",
+    "mitfahrer": "M06 Andrei Popescu",
+    "rolle": "fahrgemeinschaft"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Mitfahrer",
+      "wert": "Andrei Popescu"
+     },
+     {
+      "was": "Plätze frei",
+      "wert": "2"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "fahrgemeinschaft · eingestiegen · Andrei Popescu"
+     },
+     {
+      "was": "Second clic",
+      "wert": "refusé : « Sitzt schon in diesem Auto. »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "2027-01-07 · Mehmet Yıldız + Andrei Popescu · 2 Plätze frei"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-einsteigen",
+     "wert": "Andrei Popescu à bord de MA-VT 2602"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-einsteigen",
+    "tor:fahrgemeinschaftRepository.einsteigen",
+    "ansicht:fahrgemeinschaft",
+    "kontrolle:fahrgemeinschaftRepository.einsteigen|DOUBLE CLICK"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-07#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M06 monte dans la Fahrt B08 du 07.01 conduite par M09",
+   "rezept": {
+    "familie": "einsteigen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-einsteigen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-einsteigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-einsteigen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-08#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:14",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftRepository.anlegen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
+   "eingabe": {
+    "datum": "2027-01-08",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
+    "abfahrtZeit": "05:00",
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
+    "mehrfahrzeugGrund": "",
+    "rolle": "fahrgemeinschaft",
+    "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrt",
+      "wert": "2027-01-08 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Mehmet Yıldız · MA-VT 2602 · 3 Plätze frei"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "fahrgemeinschaft · fahrt_angelegt"
+     },
+     {
+      "was": "Panne",
+      "wert": "aucune sur MA-VT 2602 : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.03.2027)"
+     },
+     {
+      "was": "Second clic",
+      "wert": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "2027-01-08 · VT2609-B08 Ludwigshafen · 05:00 · Mehmet Yıldız · MA-VT 2602"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-fahrt-anlegen",
+     "wert": "2027-01-08 · MA-VT 2602 · Fahrer Mehmet Yıldız"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-fahrt-anlegen",
+    "tor:fahrgemeinschaftRepository.anlegen",
+    "ansicht:fahrgemeinschaft",
+    "komponente:src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "kette:T16",
+    "kontrolle:fahrgemeinschaftRepository.anlegen|DOUBLE CLICK"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-07-M06#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › fuhrpark",
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Fahrt B08 du Fr 08.01 est posée comme celle du lundi : M09 au volant de MA-VT 2602, départ 05:00 du Sammelplatz VT2609 Mannheim",
+   "rezept": {
+    "familie": "fahrt-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-08-M06#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:15",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftRepository.einsteigen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
+   "eingabe": {
+    "fahrt": "2027-01-08 · VT2609-B08 Ludwigshafen · Mehmet Yıldız",
+    "mitfahrer": "M06 Andrei Popescu",
+    "rolle": "fahrgemeinschaft"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Mitfahrer",
+      "wert": "Andrei Popescu"
+     },
+     {
+      "was": "Plätze frei",
+      "wert": "2"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "fahrgemeinschaft · eingestiegen · Andrei Popescu"
+     },
+     {
+      "was": "Second clic",
+      "wert": "refusé : « Sitzt schon in diesem Auto. »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "2027-01-08 · Mehmet Yıldız + Andrei Popescu · 2 Plätze frei"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg-einsteigen",
+     "wert": "Andrei Popescu à bord de MA-VT 2602"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-einsteigen",
+    "tor:fahrgemeinschaftRepository.einsteigen",
+    "ansicht:fahrgemeinschaft",
+    "kontrolle:fahrgemeinschaftRepository.einsteigen|DOUBLE CLICK"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-08#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M06 monte dans la Fahrt B08 du 08.01 conduite par M09",
+   "rezept": {
+    "familie": "einsteigen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-einsteigen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-einsteigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-einsteigen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|unterkunft|leerstand|U01-U04#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:20",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "unterkunft",
+   "tor": null,
+   "eingabe": {
+    "ansicht": "Unterkunft › Übersicht",
+    "tag": "2026-12-12"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Belegung heute",
+      "wert": "0/32 (U01 8, U02 8, U03 6, U04 10)"
+     },
+     {
+      "was": "Miete gesamt / Monat (décembre)",
+      "wert": "3 250,00 € (800 + 750 + 700 + 1 000)"
+     },
+     {
+      "was": "Zuordnungen ouvertes jusqu'au 31.12",
+      "wert": "U01 › B02 et B07, U02 › B07, U03 › B04, U04 › B06 et B04, chantiers finis le 09.12"
+     },
+     {
+      "was": "Réservation à venir",
+      "wert": "aucune Belegung : seule une Zuordnung de B08 du 04.01 au 08.01.2027"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft › unterkunft-uebersicht",
+     "anker": "unterkunft.uebersicht.kennzahl.kapazitaet",
+     "wert": "0/32"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft › unterkunft-uebersicht",
+     "anker": "unterkunft.uebersicht.kennzahl.miete",
+     "wert": "3 250,00 €"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unterkunft › unterkunft-uebersicht",
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "wert": "0/32 · 3 250,00 €",
+     "ankerQuelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:549"
+    },
+    {
+     "profil": "gf",
+     "schirm": "unterkunft › unterkunft-uebersicht",
+     "anker": "unterkunft.uebersicht.kennzahl.leerstand",
+     "zustand": "Leerstand rouge, lu avec ses Zuordnungen"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:U|unterkunft-uebersicht|uu-r1",
+    "schirm-p5:unterkunft-uebersicht",
+    "komponente:src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+    "kette:T9"
+   ],
+   "nach": [
+    "2026-12-10|unterkunft|leerstand|U01-U03-U04#woche3",
+    "2026-12-12|unterkunft|zahlung|U04-2026-12#woche3"
+   ],
+   "liens": [
+    "unterkunft › koordination",
+    "planung › unterkunft"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Unterkunft lit le Leerstand du samedi : aucun lit occupé, des Zuordnungen encore ouvertes pour des chantiers finis, et U03 sans emploi"
+  },
+  {
+   "id": "2026-12-12|unterkunft|vertrag-beenden|U03#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:30",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "unterkunft",
+   "tor": "unterkunftVertragRepository.beenden",
+   "torOrt": "src/modules/unterkunft/repository.js:1294",
+   "eingabe": {
+    "vertrag": "vt2609-l3-vertrag-03 · VT2609-U03 Saarbrücken",
+    "betrag": "700,00 €/Monat",
+    "von": "2026-11-01",
+    "bis": "2026-12-31",
+    "grund": "Kein Einsatz mehr in Saarbrücken seit Ende von B04 (09.12.2026), Wohnung zum 31.12.2026 beendet"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Status",
+      "wert": "Beendet"
+     },
+     {
+      "was": "bis",
+      "wert": "2026-12-31 (beendetVorherBis 2026-12-31)"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "unterkunft · vertrag_beendet · vorher 2026-12-31 · nachher 2026-12-31 · avec le motif"
+     },
+     {
+      "was": "Cloche",
+      "wert": "« Unterkunft-Vertrag beendet » chez dispo:unterkunft et dispo:verwaltung : VT2609-U03 Saarbrücken · VT2609 LAUF 3 · Vermieter VT2609-U03 Saarbrücken: beendet zum 2026-12-31."
+     },
+     {
+      "was": "Loyer",
+      "wert": "décembre dû en entier (700 €), aucun loyer après le 31.12"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "unterkunft",
+     "anker": "verwaltung-unterkunft-vertrag",
+     "wert": "U03 · Beendet · bis 2026-12-31"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft › unterkunft-haeuser",
+     "anker": "unterkunft.haeuser.karte",
+     "wert": "Vertrag 2026-11-01 → 2026-12-31 · 700,00 €/Monat",
+     "ankerQuelle": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:382"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unterkunft",
+     "anker": "einsatzleiter-uk-vertraege",
+     "wert": "U03 · Beendet · bis 2026-12-31"
+    },
+    {
+     "profil": "gf",
+     "schirm": "unterkunft › unterkunft-uebersicht",
+     "anker": "unterkunft.uebersicht.kennzahl.miete",
+     "wert": "3 250,00 € (décembre inchangé)"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "statkosten",
+     "anker": "statistiker-periode",
+     "wert": "U03 décembre 700 € sur B04"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|unterkunft|unterkunft-vertrag-beenden",
+    "tor:unterkunftVertragRepository.beenden",
+    "schirm-p5:unterkunft-haeuser",
+    "funktion:U|unterkunft-haeuser|uh-r1",
+    "komponente:src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "kette:T9",
+    "kontrolle:unterkunftVertragRepository.beenden|NOTIFICATION"
+   ],
+   "nach": [
+    "2026-12-12|unterkunft|leerstand|U01-U04#woche3",
+    "2026-12-10|unterkunft|leerstand|U01-U03-U04#woche3"
+   ],
+   "kette": "T9",
+   "glied": 11,
+   "liens": [
+    "unterkunft › verwaltung",
+    "unterkunft › statistik"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "l'écran Verträge passe toujours heute() comme terme (UnterkunftVertraege.jsx:64) sans champ de date : un terme au 31.12 décidé le 12.12 ne se saisit pas à l'écran, il finirait au 12.12 ; défaut rapporté"
+   },
+   "text": "T9 continue : sans chantier à Saarbrücken, le Vertrag de VT2609-U03 est terminé au 31.12 avec son motif",
+   "rezept": {
+    "familie": "vertrag-beenden",
+    "anker": [
+     "uh-r1"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|fuhrpark|zuordnung|KA-VT2603-frei#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:00",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "fuhrpark",
+   "tor": null,
+   "eingabe": {
+    "ansichten": [
+     "Auto ↔ Mitarbeiter",
+     "Ereignisse",
+     "Fahrgemeinschaft › Fahrten"
+    ],
+    "fahrzeug": "KA-VT 2603"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Zuordnung",
+      "wert": "KA-VT 2603 ohne Fahrer depuis le 10.12, inchangée par la panne"
+     },
+     {
+      "was": "Ereignis",
+      "wert": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 04:45 (S17)"
+     },
+     {
+      "was": "Fahrten",
+      "wert": "5 Fahrten B08 du 04.01 au 08.01.2027 · Fahrer Mehmet Yıldız · Mitfahrer Andrei Popescu"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzzuord",
+     "anker": "fuhrpark-zuordnen-periode",
+     "wert": "KA-VT 2603 ohne Fahrer"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzereignis",
+     "anker": "fuhrpark-panne-schaetzen",
+     "zustand": "Panne gemeldet, Kosten pas encore estimés"
+    },
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "5 Fahrten B08 avec MA-VT 2602"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzzuord",
+     "anker": "fp.fahrzeug",
+     "wert": "KA-VT 2603 ohne Fahrer",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:fzzuord",
+    "ansicht:fzereignis",
+    "tor:fahrgemeinschaftRepository.liste",
+    "tor:fuhrparkRepository.liste",
+    "funktion:BE|einsatzleiter|einsatzleiter-plan-fuhrpark-lecture"
+   ],
+   "nach": [
+    "2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3",
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-08-M06#woche3"
+   ],
+   "liens": [
+    "fahrgemeinschaft › fuhrpark",
+    "fuhrpark › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Fuhrpark relit KA-VT 2603, rendue le 10.12 et en panne depuis ce matin, et les Fahrten B08 de janvier, qui roulent sur MA-VT 2602"
+  },
+  {
+   "id": "2026-12-12|mitarbeiter|woche-lesen|M09-KW01-2027#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:30",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m09"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "planung",
+   "tor": null,
+   "eingabe": {
+    "tabs": [
+     "Plan",
+     "Profil › Meine Fahrgemeinschaft"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Nächste Schicht",
+      "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (lundi 04.01.2027)"
+     },
+     {
+      "was": "Schichten 04.01 au 08.01.2027",
+      "wert": "non confirmées"
+     },
+     {
+      "was": "Meine Fahrgemeinschaft",
+      "wert": "Fahrer · 04.01 · 05:00 · Treffpunkt Sammelplatz VT2609 Mannheim"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "Fahrer de la Fahrt du 04.01",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unbest",
+     "anker": "einsatzleiter-unbest-board-lecture",
+     "zustand": "M09 non confirmé pour la KW01 2027"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ma-tab:plan",
+    "ma-tab:profil",
+    "funktion:BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
+    "tor:planungRepository.readWeek"
+   ],
+   "nach": [
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
+    "2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3"
+   ],
+   "liens": [
+    "planung › ma",
+    "fahrgemeinschaft › ma"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M09 lit sa semaine de janvier à B08 et cherche sa Fahrgemeinschaft dans son profil ; il confirmera dimanche"
+  },
+  {
+   "id": "2026-12-12|mitarbeiter|chat|B08-M09#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:40",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m09"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "chat",
+   "tor": "chatRepository.senden",
+   "torOrt": "src/modules/chat/repository.js:560",
+   "eingabe": {
+    "fil": "VT2609-B08 Ludwigshafen (04.01 au 08.01.2027)",
+    "text": "Montag 04.01.: Abfahrt 05:00 am Sammelplatz VT2609 Mannheim, Andrei fährt mit mir. Tobias, du kommst direkt, Beginn 06:00."
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Message",
+      "wert": "dans le fil de B08, auteur Mehmet Yıldız, 11:40"
+     },
+     {
+      "was": "Cloches",
+      "wert": "profils Dispo du fil (Einsatzleitung, Teamleiter, Geschäftsführung, Administrator), pas l'émettrice"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "nachricht_gesendet"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Mehmet Yıldız (M06)",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Mehmet Yıldız (M06)",
+     "konto": "p-vt2609-m06"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Mehmet Yıldız (M10)",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Mehmet Yıldız (M10)",
+     "konto": "p-vt2609-m10"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "einsatzleiter-msgs-envoyer",
+     "zustand": "fil B08, cloche du message de M09"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-chat-schicht",
+    "tor:chatRepository.senden",
+    "ma-tab:chat",
+    "komponente:src/modules/chat/components/MaChatSchichten.jsx"
+   ],
+   "nach": [
+    "2026-12-12|mitarbeiter|woche-lesen|M09-KW01-2027#woche3",
+    "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3"
+   ],
+   "liens": [
+    "chat › ma",
+    "chat › notifications"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M09 écrit au fil de B08 le rendez-vous du lundi 04.01 pour Andrei et pour Tobias",
+   "rezept": {
+    "familie": "chat",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-schicht"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-chat-schicht de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Chat › Team-Chat par Schicht (groupe et privé) »",
+    "ankerVorschlag": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|mitarbeiter|woche-lesen|M06-KW01-2027#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T12:00",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m06"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "planung",
+   "tor": null,
+   "eingabe": {
+    "tabs": [
+     "Plan",
+     "Chat"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Nächste Schicht",
+      "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (lundi 04.01.2027)"
+     },
+     {
+      "was": "Chat",
+      "wert": "Abfahrt 05:00 am Sammelplatz VT2609 Mannheim"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE",
+     "konto": "p-vt2609-m06"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Mehmet Yıldız 11:40",
+     "konto": "p-vt2609-m06"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Mehmet Yıldız 11:40",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "Mitfahrer de la Fahrt de M09 du 04.01",
+     "konto": "p-vt2609-m06"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "Mitfahrer de la Fahrt de M09 du 04.01",
+     "konto": "p-vt2609-m09"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ma-tab:plan",
+    "ma-tab:chat",
+    "tor:chatRepository.nachrichten"
+   ],
+   "nach": [
+    "2026-12-12|mitarbeiter|chat|B08-M09#woche3"
+   ],
+   "liens": [
+    "chat › ma",
+    "planung › ma"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M06 lit sa semaine de janvier à B08 et le message de M09 sur le départ du lundi 04.01"
+  },
+  {
+   "id": "2026-12-12|mitarbeiter|woche-lesen|M10-KW01-2027#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T12:20",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m10"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "planung",
+   "tor": null,
+   "eingabe": {
+    "tabs": [
+     "Plan",
+     "Chat"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Nächste Schicht",
+      "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 200 ARB (lundi 04.01.2027)"
+     },
+     {
+      "was": "Fahrgemeinschaft",
+      "wert": "aucune"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 200 ARB",
+     "konto": "p-vt2609-m10"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 200 ARB",
+     "konto": "p-vt2609-m09"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Mehmet Yıldız 11:40",
+     "konto": "p-vt2609-m10"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Mehmet Yıldız 11:40",
+     "konto": "p-vt2609-m09"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ma-tab:plan",
+    "ma-tab:chat",
+    "tor:planungRepository.readWeek"
+   ],
+   "nach": [
+    "2026-12-12|mitarbeiter|chat|B08-M09#woche3"
+   ],
+   "liens": [
+    "planung › ma"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M10 lit sa semaine de janvier à B08 : il viendra seul de Mannheim, et lit le message de M09"
+  },
+  {
+   "id": "2026-12-12|mitarbeiter|kraftstoff-anfrage|M10-B08-vorab#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T12:30",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m10"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "kraftstoff",
+   "tor": "kraftstoffRepository.einreichen",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
+   "eingabe": {
+    "schicht": "Mo 04.01 · VT2609-B08 Ludwigshafen · 06:00-18:00 · 200 ARB",
+    "start": "Schwetzinger Str. 8, 68161 Mannheim",
+    "fahrzeug": "privat"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Erst bestätigen, dann Kraftstoff anfragen",
+    "werte": [
+     {
+      "was": "Écran",
+      "wert": "la carte de la Schicht porte « nicht bestätigt » et l'étape 1 ne laisse pas passer"
+     },
+     {
+      "was": "Anfrage écrite",
+      "wert": "aucune"
+     },
+     {
+      "was": "Cloche Kraftstoff",
+      "wert": "aucune"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.reiter-anfragen",
+     "zustand": "aucune Anfrage de M10"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "kraftstoff.meine-anfragen",
+     "zustand": "aucune Anfrage de M10",
+     "konto": "p-vt2609-m10"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage",
+    "tor:kraftstoffRepository.einreichen",
+    "schirm-p5:kraftstoff-anfrage-motiv",
+    "komponente:src/modules/kraftstoff/components/KraftstoffAnfrage.jsx"
+   ],
+   "nach": [
+    "2026-12-12|mitarbeiter|woche-lesen|M10-KW01-2027#woche3",
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3"
+   ],
+   "liens": [
+    "bestaetigung › kraftstoff"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M10 veut demander dès samedi son carburant pour le lundi 04.01 : la Schicht n'est pas confirmée, la demande est refusée",
+   "rezept": {
+    "familie": "kraftstoff-anfrage",
+    "anker": [
+     "kraftstoff.meine-anfragen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T15:00",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m04"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "antraege",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "eingabe": {
+    "typ": "urlaub",
+    "art": "Urlaub",
+    "von": "2026-12-21",
+    "bis": "2026-12-31",
+    "name": "Oliver Grant",
+    "bemerkung": "Jahresende, kein Einsatz nach B01 und B07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Status",
+      "wert": "eingereicht"
+     },
+     {
+      "was": "Jours ouvrés demandés",
+      "wert": "9 selon urlaubstage (verwaltung/logic.js:996 compte le 25.12) ; 8 jours ouvrés hors férié"
+     },
+     {
+      "was": "Cloches",
+      "wert": "dispo:verwaltung, dispo:lohn, dispo:teamleiter, dispo:chefin"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "antraege · antrag_eingereicht"
+     },
+     {
+      "was": "Urlaubskonto",
+      "wert": "inchangé jusqu'à la décision"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "antr",
+     "anker": "teamleiter-antrag-urlaub",
+     "zustand": "Urlaubsantrag M04 21.12 au 31.12 à décider"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "antr",
+     "anker": "teamleiter-antrag-urlaub",
+     "zustand": "Urlaubsantrag M04 eingereicht"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr",
+     "anker": "einsatzleiter-antr-urlaub-voir",
+     "zustand": "visible, sans décision possible"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "urlaubverw",
+     "anker": "verwaltung-urlaubskonto-bearbeiten",
+     "zustand": "Konto de M04 inchangé"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "tor:abwesenheitTor.erfassen",
+    "ma-tab:antr"
+   ],
+   "liens": [
+    "antraege › verwaltung",
+    "antraege › lohn",
+    "antraege › koordination"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M04, sans chantier depuis le 09.12, demande son Urlaub de fin d'année du 21.12 au 31.12 ; la GF décidera",
+   "rezept": {
+    "familie": "urlaub-antrag",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-urlaub de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Anträge › 🏖 Urlaub beantragen »",
+    "ankerVorschlag": [
+     "mitarbeiter-urlaub"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T15:30",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m03"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "lohn",
+   "tor": null,
+   "eingabe": {
+    "tabs": [
+     "Stunden › Monat › November 2026",
+     "Profil › Meine Lohnabrechnungen"
+    ]
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Netto-Arbeitsstunden novembre",
+      "wert": "le total du Lohn-Monat de novembre, clos"
+     },
+     {
+      "was": "Urlaubskonto 2026",
+      "wert": "Anspruch 28 · Übertrag 1"
+     },
+     {
+      "was": "Taux",
+      "wert": "45,60 € en novembre, 48,00 € depuis le 01.12"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:stunden",
+     "anker": "ma-stunden-kopf",
+     "zustand": "NETTO-ARBEITSSTUNDEN · November 2026",
+     "konto": "p-vt2609-m03"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-lohnabrechnung",
+     "zustand": "bulletins déposés par la Lohnbuchhaltung",
+     "konto": "p-vt2609-m03"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "zustand": "mêmes heures de novembre pour M03"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-stunden",
+    "funktion:BE|mitarbeiter|mitarbeiter-lohnabrechnung",
+    "ma-tab:stunden",
+    "ma-tab:profil"
+   ],
+   "liens": [
+    "lohn › ma"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M03 relit ses heures de novembre et ses Lohnabrechnungen ; novembre est clos, son nouveau taux vaut depuis le 01.12"
+  },
+  {
+   "id": "2026-12-12|gf|bilanz|2026-W50#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T16:00",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "smart",
+   "tor": null,
+   "eingabe": {
+    "ansicht": "Lage › Was hat Josan verhindert ?",
+    "woche": "2026-W50"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Semaine",
+      "wert": "2026-W50, photo prise à la première ouverture, pas de seconde"
+     },
+     {
+      "was": "Listes",
+      "wert": "angenommen, verschwunden, vertagt, abgelehnt, geschlossen : chacune un nombre ou « nicht gelesen »"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "lage › lage",
+     "anker": "bilanz.woche",
+     "wert": "2026-W50"
+    },
+    {
+     "profil": "gf",
+     "schirm": "lage › lage",
+     "anker": "bilanz-liste",
+     "zustand": "cinq listes"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "lage › lage",
+     "anker": "bilanz.woche",
+     "wert": "2026-W50"
+    },
+    {
+     "profil": "qm",
+     "schirm": "lage › lage",
+     "anker": "bilanz-liste",
+     "zustand": "mêmes cinq listes"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "schirm-p5:bilanz",
+    "schirm-p5:bilanz-listen",
+    "funktion:U|bilanz-listen|bilanz-listen-r1",
+    "tor:bilanzRepository.wochen",
+    "komponente:src/modules/smart/components/BilanzSchirm.jsx"
+   ],
+   "nach": [
+    "2026-12-12|gf|digest|morgen#woche3"
+   ],
+   "liens": [
+    "smart › koordination"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Geschäftsführung relit le bilan de la semaine qui finit : ce que Josan a empêché, en cinq listes"
+  },
+  {
+   "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T17:30",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "verlauf",
+   "tor": null,
+   "eingabe": {
+    "filter": {
+     "zeitraum": "Tag 12.12.2026"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Lignes attendues",
+      "wert": "backup_erstellt, plan_kasten_uebernommen, 3 zahlung_erfasst, 5 fahrt_angelegt, 5 eingestiegen, vertrag_beendet, nachricht_gesendet, antrag_eingereicht, et la panne de KA-VT 2603 (S17)"
+     },
+     {
+      "was": "Refus de M10",
+      "wert": "aucune ligne (la porte refuse avant d'écrire)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.filter-zeitraum",
+     "wert": "12.12.2026"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "zustand": "lignes du jour avec acteur et motif"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf.koerper",
+     "zustand": "même journal",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:verlauf",
+    "komponente:src/modules/verlauf/components/VerlaufView.jsx",
+    "funktion:BE|teamleiter|teamleiter-verlauf-lire"
+   ],
+   "nach": [
+    "2026-12-12|master|datensicherung|vollbackup#woche3",
+    "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3",
+    "2026-12-12|unterkunft|vertrag-beenden|U03#woche3",
+    "2026-12-12|mitarbeiter|chat|B08-M09#woche3",
+    "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-08-M06#woche3"
+   ],
+   "liens": [
+    "verlauf › diagnose"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master relit le Verlauf du samedi : chaque acte du jour a sa ligne, son acteur et son motif"
+  }
+ ]
+}

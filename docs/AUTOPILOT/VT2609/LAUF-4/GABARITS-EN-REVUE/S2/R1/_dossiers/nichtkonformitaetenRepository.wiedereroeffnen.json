@@ -1,0 +1,146 @@
+{
+ "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
+ "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wiedereroeffnen (src/lib/audit/nichtkonformitaeten.js:822)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "grund": 6,
+  "von": 6,
+  "drole": 6,
+  "akteur": 6,
+  "jetzt": 4,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: abweichungen",
+  "teamleiter: verlauf",
+  "gf: glocke",
+  "qm: glocke",
+  "einsatzleiter: glocke",
+  "gf: abweichungen",
+  "statistiker: abweichungen"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "NK-20261202-0001",
+   "grund": "LAUF 4, essai : Vorfall erneut aufgetreten, Dossier wird wieder geöffnet",
+   "von": null,
+   "drole": "teamleiter",
+   "akteur": "Marco Lenz",
+   "jetzt": null,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:nichtkonformitaeten"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : la réouverture motivée d'un dossier fermé, une clôture n'est pas une porte à sens unique (nichtkonformitaetenRepository.wiedereroeffnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "akteur",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "akteur",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-07|teamleiter|ohne-m2|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "akteur",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-07|teamleiter|ohne-g0|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-07|statistiker|falscher-akteur|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "akteur",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-07|gf|veraltet|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

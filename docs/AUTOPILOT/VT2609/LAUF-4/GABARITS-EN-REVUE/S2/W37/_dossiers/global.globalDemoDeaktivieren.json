@@ -1,0 +1,136 @@
+{
+ "tor": "global.globalDemoDeaktivieren",
+ "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:244)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "akteur": 6,
+  "rolle": 6,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: diagnose",
+  "master: verlauf",
+  "master: glocke",
+  "gf: diagnose"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|master|passage|global.globalDemoDeaktivieren#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "akteur": "Wilfrid Nya",
+   "rolle": "master",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.app:demoglobal"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : Débrancher la démo globale : le drapeau app:demoglobal retombe à aktiv:false et chacun retrouve aussitôt le monde RÉEL, resté intact (la démo n'a jamais écrit que des clés demo:, jamais le réel). L'espace demo: n'est PAS vidé ici : il reste en place, prêt à être rephotographié au prochain branchement (le vidage véritable vit dans demoRaumLeeren, appelé seulement par werksReset). Rien n'est supprimé par ce geste ; il arrête seulement de rediriger les lectures/écritures vers la copie. (global.globalDemoDeaktivieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|master|passage|global.globalDemoDeaktivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|falscher-akteur|global.globalDemoDeaktivieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|master|veraltet|global.globalDemoDeaktivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|master|recht-entzogen|global.globalDemoDeaktivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|master|ohne-r2|global.globalDemoDeaktivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|global.globalDemoDeaktivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|master|funktion|master-demo-globale-off#v3",
+   "rezept": {
+    "familie": "be/master-1.mjs",
+    "anker": [
+     "master-demo-globale-off"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "master",
+   "funktion": "Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN",
+   "input": "Bouton rouge « Demo AUSSCHALTEN ». Porte globalDemoDeaktivieren(wer,\"master\") : si le drapeau durable dit déjà éteint, rabaisse juste le local et ren…",
+   "anker": "master-demo-globale-off",
+   "szenario": "BE|master|master-demo-globale-off"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+ACCUEIL · mots d'inscription trouves : AUCUN
+ACCUEIL · onglets lus : Mitarbeiter, Disposition
+PORTE SIGNUP · cle sb_publishable_rNpfDvg… · https://uvtruhrykxkvjutbzkup.supabase.co · HTTP 422 · {"code":422,"error_code":"signup_disabled","msg":"Signups not allowed for this instance"}
+SESSION master · ouverte
+MENU · ancre TEAM presente
+CLIC « Mein Konto » · fait
+ECRAN TEAM & ROLLEN · rendu=true · promesse=true · bouton Einladen=true · reinitialisation=true
+PHRASE LUE · Zugang nur auf Einladung — niemand kann sich selbst registrieren.
+CONSOLE · 1 erreur(s) : Failed to load resource: the server responded with a status of 422 ()

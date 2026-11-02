@@ -1,0 +1,18 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée > ① la policy de la cloche appelle sa fonction NUE, là où ses voisines enveloppent 7ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée > ② l'inventaire : NEUF policies l'appellent, 17 fois par ligne 39ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · le mécanisme, compté > ③ le réflexe `(select f())` de la maison NE COMPILE PAS pour un tableau 6ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · le mécanisme, compté > ④ nue : UN appel par ligne. Enveloppée : un nombre CONSTANT. 42ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · le mécanisme, compté > ⑤ le plan le dit aussi : filtre par ligne d'un côté, SubPlan haché de l'autre 31ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · le correctif ne change AUCUN droit > ⑥ sur les vraies lignes et pour chaque compte, les deux prédicats disent la MÊME chose 11ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · le correctif ne change AUCUN droit > ⑦ et les canaux restent EXACTEMENT ceux de la maison — rien d'ajouté, rien d'ôté 4ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · qui paie, et qui ne paie pas > ⑧ le cron ne paie PAS cette RLS : push_uhr_ticken est security definer 2ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · qui paie, et qui ne paie pas > ⑨ la fonction coûteuse touche profiles trois fois et mitarbeiter une fois, par appel 2ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  23:16:03
+   Duration  9.52s (transform 3.25s, setup 3.62s, import 52ms, tests 5.69s, environment 0ms)
+

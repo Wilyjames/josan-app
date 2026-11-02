@@ -1,0 +1,20 @@
+{
+  "nr": "S47",
+  "titre": "Der Vorschlag, der aus dem Plan geboren wird",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les cinq ecrans du tableau d'impact existent et repondent (verifie a l'ecran, roles Einsatzleitung, Fahrgemeinschaft, Unterkunft, Fuhrpark, Administrator) : PLANUNG > Wochenplan, UNTERKUNFT & FAHRTEN > Fahrgemeinschaft (sous-onglet « Vorschläge » visible dans le texte de l'ecran), UNTERKUNFT & FAHRTEN > Unterkunft, FUHRPARK > Auto ↔ Mitarbeiter, KOMMUNIKATION > Bestätigungen. Aucun ecran/bouton manquant. Aucun Kasten P-* n'a ete seme a ce passage : le calcul reel d'une proposition de covoiturage nee du plan (Startpunkt = Unterkunft, conducteur au seul permis valable, chiffree en km/places), sa confirmation par la Fahrgemeinschaft (creation du fgId), les quatre notifications en quatre langues et l'empfangBestaetigen du lendemain n'ont pas ete rejoues au geste — d'ou le texte « vorschlag/vorgeschlagen » et le bouton « ablehnen » NON trouves sur l'ecran vide de sol (mesures false, coherentes avec l'absence de proposition a lire, pas un defaut). Verdict rendu SANS_MESURE plutot que fabrique.",
+  "akte": [
+    { "akt": "Einsatzleitung navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan", "knopf": "n/a (lecture)", "gelesen": "navigation reussie ; aucun Kasten P-S47 seme", "verdikt": "ecran atteint ; creation du Kasten non rejouee" },
+    { "akt": "Fahrgemeinschaft navigue UNTERKUNFT & FAHRTEN > Fahrgemeinschaft", "bildschirm": "Fahrgemeinschaft — sous-onglet Vorschläge", "knopf": "« ablehnen » — non trouve (aucune proposition a l'ecran, sol vide)", "gelesen": "onglet « 🎯 Vorschläge » present dans la structure de l'ecran ; texte « vorschlag/vorgeschlagen » absent des 500 premiers caracteres (aucune proposition semee)", "verdikt": "ecran atteint ; proposition non calculee (rien seme)" },
+    { "akt": "Unterkunft navigue UNTERKUNFT & FAHRTEN > Unterkunft", "bildschirm": "Unterkunft", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; preuve d'immobilite non mesuree (rien seme)" },
+    { "akt": "Fuhrpark navigue FUHRPARK > Auto ↔ Mitarbeiter", "bildschirm": "Auto ↔ Mitarbeiter (fzzuord)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; marquage « in Fahrgemeinschaft » non mesure" },
+    { "akt": "Administrator navigue KOMMUNIKATION > Bestätigungen", "bildschirm": "Board Bestätigungen (unbest)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; inchangement non demontre (rien seme)" }
+  ],
+  "rot": [
+    { "was": "Une proposition chiffree naissant du plan (4 places, km A/R, Startpunkt = Unterkunft, conducteur au seul permis valable)", "wo": "UNTERKUNFT & FAHRTEN > Fahrgemeinschaft > Vorschläge", "erwartet": "1 Vorschlag chiffre, refusable avec motif", "gelesen": "non mesure (aucun plan seme)", "ecran_manquant": false },
+    { "was": "Equipage confirme avec fgId stable, 4 notifications en 4 langues (DE/PL/TR/RO)", "wo": "Fahrgemeinschaft, ligne KW ; cloches des 4 hommes", "erwartet": "fgId ecrit, 4 notifications", "gelesen": "non rejoue", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule, aucun objet P-KETTE-S47 seme). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s47-vorschlag-plan-voie5.schirm.mjs (+ _s46-50-logistik-gemeinsam.mjs)",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-04/05 nuit"
+}

@@ -1,0 +1,60 @@
+{
+  "joue_le": "2026-09-11T01:39:27.101Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-teamleiter",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-teamleiter",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session teamleiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|teamleiter|0 · Les Ziele deviennent des Aufgaben : 14/14 comptes reçoivent une Aufgab : FAIL — seulement 1/3 assignations relues (échantillon des 14 nommés)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "geste:2026-09-24|teamleiter|0": {
+          "statut": "FAIL",
+          "lu": {
+            "aufgaben_zugewiesen": [
+              {
+                "role": "einsatzleiter",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "role": "verwaltung",
+                "ok": false,
+                "motif": "bouton « Aufgabe zuweisen » introuvable"
+              },
+              {
+                "role": "material",
+                "ok": false,
+                "motif": "bouton « Aufgabe zuweisen » introuvable"
+              }
+            ],
+            "nb_ok": 1,
+            "nb_nomme_sur_14": 14,
+            "remarque": "System-Aufgabe (quelle auto_vorschlag) et Selbst-Aufgabe (quelle selbst) ne se posent pas par le Teamleiter — elles naissent d'un déclencheur du système ou de l'Abteilung elle-même ; « Organisation vorgeschlagen → akzeptiert » suppose qu'une Abteilung ait déjà répondu à une assignation, ce qu'aucune n'a encore fait ce premier jour de campagne."
+          },
+          "grund": "seulement 1/3 assignations relues (échantillon des 14 nommés)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

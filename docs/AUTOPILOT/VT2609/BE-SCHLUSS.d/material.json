@@ -1,0 +1,40 @@
+{
+ "_lire": "Fragment material de la SEQUENCE FINALE (be-schluss.mjs, BE-SCHLUSS.md). Staging seulement, photo A exigee. Deux ancres du profil material n ont de geste honnete que dans la fenetre, parce que ce qu elles ecrivent sur un objet du monde ne se defait par aucune porte de l ecran : (1) material-mitarbeiter-entfernt lit le badge « 🚪 Empfänger entfernt » d une Ausgabe dont le Mitarbeiter a ete retire ; ses trois temps s entrelacent avec le retrait de la fiche du joueur m14 par master-mitarbeiter-crud (fragment mitarbeiter, rang 1) : l Ausgabe d essai AVANT le retrait (rang 0.9, JOSAN_BE_MAT_AUSTRITT=1), la lecture APRES (rang 1.05, JOSAN_V10_SCHLUSSSEQUENZ=spielen), et, apres la restauration, la relecture qui exige que la photo A ait repris l Ausgabe ; (2) material-vorschlaege-radar refuse une occurrence « rueckgabe_faellig » du monde, decision que la restauration reprend (state:material, vorschlagEntscheidungen). Le lien entre les temps passe par le carnet de la sequence (SEQUENZ-STAND.json, cle schluss_be.material_austritt, lie a l empreinte de la photo A). Le joueur est JOSAN_BE_SCHLUSS_SPIELER, m14 comme dans le fragment mitarbeiter.",
+ "stand": "24.09.2026, sur la tete 2a0ba178 + les diffs material-fuhrpark (01 a 05).",
+ "schritte": [
+  {
+   "profil": "material",
+   "anker": "material-vorschlaege-radar",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "warum": "Hors fenetre, BLOCKED : aucun des Vorschläge ouverts n est fabrique par le lot, et refuser une occurrence du monde ecrit une decision que l app ne retire plus (clef sans composante de temps pour nachbestellen et ausgeben_geplant, occurrence courante pour rueckgabe_faellig). Dans la fenetre (fensterPruefen : staging, photo A valide, verifie avant tout clic), le geste refuse d abord une occurrence du lot s il y en a une, sinon la PREMIERE « rueckgabe_faellig » offerte (jamais nachbestellen ni ausgeben_geplant), avec le motif du lot suffixe « SCHLUSS (photo A <sha8>) » ; PASS sur la sortie de la ligne relue apres rechargement. La restauration de la photo A reprend la decision.",
+   "schreibt": ["state:material (vorschlagEntscheidungen[<clef>] : abgelehnt, motif)", "state:eventlog (vorschlag_entschieden)"]
+  },
+  {
+   "profil": "material",
+   "anker": "material-mitarbeiter-entfernt",
+   "env": { "JOSAN_BE_MAT_AUSTRITT": "1", "JOSAN_BE_SCHLUSS_SPIELER": "m14" },
+   "vor": "restauration",
+   "rang": 0.9,
+   "warum": "Premier temps, AVANT le retrait de la fiche du joueur (master-mitarbeiter-crud, rang 1) : sous le compte material, une Ausgabe d UNE piece de l article d essai « BE-MAT4 Verlustprobe <jour> » au nom du joueur (Übergabe direkte, Notiz « BE-MAT4-AUSTRITT <jour> · <sha8> »), relue au Journal de Material-QR, notee au carnet avec la Baustelle et le nombre de lignes « ↩ » d avant. Garde : staging, photo A de moins de SICHERUNG_MAX_STUNDEN heures (austrittFensterPruefen), verifiee avant tout clic. Verdict BLOCKED « premier temps » : le PASS tombe au second temps. Aucune Schicht n est posee : la boite du retrait du master compte toujours 0 Schicht future.",
+   "schreibt": ["state:material (une Ausgabe de l article d essai au nom du joueur)", "state:eventlog"]
+  },
+  {
+   "profil": "material",
+   "anker": "material-mitarbeiter-entfernt",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen", "JOSAN_BE_SCHLUSS_SPIELER": "m14" },
+   "vor": "restauration",
+   "rang": 1.05,
+   "warum": "Second temps, APRES le retrait de la fiche du joueur et avant qu une fiche neuve ne lui soit rendue (rang 3) : « RÜCKGABEN OFFEN » (Materialverfolgung) porte la position de l article d essai sur la Baustelle du carnet avec le badge ROUGE « 🚪 Empfänger entfernt », l Ausgabe du premier temps est toujours une sortie vivante au Journal, et AUCUNE ligne « ↩ » n est nee pour cette position (S33 : « rien ne se rend tout seul »). La page est rechargee jusqu a 240 s (le retrait est ecrit par la session du master). PASS, note au carnet ; BLOCKED si le badge ne vient pas (le verdict du rang 1 dit si le retrait a eu lieu). N ecrit rien.",
+   "schreibt": ["rien : lecture de l ecran (le carnet va au fichier d etat de la sequence, hors magasin et hors depot)"]
+  },
+  {
+   "profil": "material",
+   "anker": "material-mitarbeiter-entfernt",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "nachlesen", "JOSAN_BE_SCHLUSS_SPIELER": "m14" },
+   "vor": "nachlesen",
+   "warum": "Troisieme temps, apres la restauration de A : la position d essai ne porte plus ni le badge ni le joueur comme porteur — la photo A a repris l Ausgabe de la fenetre. PASS seulement si le second temps a LU le badge dans cette fenetre (carnet) ; il excuse alors le BLOCKED « premier temps » (bilanCode).",
+   "schreibt": ["rien"]
+  }
+ ]
+}

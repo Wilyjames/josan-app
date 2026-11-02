@@ -1,0 +1,24 @@
+{
+  "familie": "tor-rueckRepository-verwerfen",
+  "schirm": "unbest",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "rueckRepository.verwerfen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"bestaetigung.rueck-verwerfen\"][data-id=\"${eingabe.id}\"]"
+    },
+    {
+      "fuelle": ".frage-box textarea.frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "JE COMPLÈTE LA RECETTE DU PAQUET, qui donnait `klick` puis `bestaetige` : la boîte de `verwerfe(r)` (l.367-379) porte `eingabe: { label: \"Grund (Pflicht)\", pflicht: true, mehrzeilig: true }`, donc son bouton OK reste ÉTEINT tant que le motif est vide — le `bestaetige` seul ne passerait pas. Le champ est `textarea.frage-voll` (src/components/Bestaetigen.jsx:111, la forme `mehrzeilig`), rempli avec `$eingabe.grund` que le geste porte. La porte reçoit ensuite `{id, entschiedenVon, grund: a.text.trim()}` (l.380). Pas de pas de semaine : cette porte ne reçoit pas de `week`, et régler l'écran sur une semaine que le geste ne nomme pas serait inventer une valeur. Ancres relues une par une sur la branche `lauf4-ancres-app` (`e8034985d`), fichier `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` : le fichier ne portait AUCUNE ancre avant le paquet « bestaetigung » de la fenêtre d'ancres — c'est un vrai (iv), sans faux-semblant — et il porte désormais `bestaetigung.rueck-validieren` (l.701), `bestaetigung.rueck-verwerfen` (l.702), `bestaetigung.rueck-zuruecknehmen` (l.673), `bestaetigung.fall-erledigt` (l.717), chacune avec son `data-id` pris sur la clef React de la rangée (`r.id`, `f.id`). L'`eingabe.id` de ces portes est un id RÉEL (« wr-vt2609-k4-erfassen-1 », « pf-vt2609-k4-01 »), pas une valeur de remplacement : il s'interpole donc directement, et c'est ce qui sépare ces quatre portes des trois du paquet « ln-postfach », dont le `sid` reste un remplacement. GABARIT PRÉPARÉ, PAS ENCORE POSÉ : ces ancres ne sont PAS au socle (`lauf4-ancres-app` est en avance de 8 commits sur `271759dd9`). Le poser aujourd'hui ferait compter JOUABLES des gestes dont l'ancre n'existe pas dans l'app du socle — un faux vert. Il entre au catalogue le jour où le paquet d'ancres est fondu, et pas avant."
+}

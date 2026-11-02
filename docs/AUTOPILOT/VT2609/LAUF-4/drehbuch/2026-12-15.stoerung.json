@@ -1,0 +1,690 @@
+{
+ "tag": "2026-12-15",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S20 (fait imposé) : M02 se déclare malade à 05:10 sans AU ; l'Einsatzleitung décide la Krankmeldung, libère sa Schicht B08 du 15.12 (non jouée), le Lohn la paie selon la Vertragsart (vollzeit_168 : Entgeltfortzahlung, 9 h, sans Zuschläge), le Kraftstoff ne touche pas la demande du 14.12, la Verwaltung lit le palier J+3 du 18.12 comme échéance à venir. M02 revient le 16.12. Argent : 9 h d'absence payée de M02 en décembre au lieu de 9 h travaillées. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-12-15|mitarbeiter|krankmeldung|1415-M02#stoerung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T05:10",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m02"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S20",
+   "modul": "antraege",
+   "tor": "abwesenheitTor.erfassen",
+   "torOrt": "src/modules/abwesenheit/repository.js:97",
+   "eingabe": {
+    "mitarbeiter": "M02 Emre Kaya",
+    "art": "Krank",
+    "von": "2026-12-14",
+    "bis": "2026-12-15",
+    "au": "keine",
+    "schicht": "keine: die sieben Baustellen endeten am 09.12",
+    "geste": "Anträge › 🤒 Krankmeldung"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Antrag",
+      "wert": "Krank · 14.12 bis 15.12.2026 · ohne AU · beantragt"
+     },
+     {
+      "was": "Cloche de l'Einsatzleitung",
+      "wert": "Krankmeldung Emre Kaya 14.12 – 15.12"
+     },
+     {
+      "was": "Schichten touchées",
+      "wert": "0 : après le 09.12 le plan ne porte plus de Schicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr",
+     "anker": "einsatzleiter-antr-krank-decider",
+     "wert": "Emre Kaya · 15.12",
+     "zustand": "beantragt"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "verwaltung-abwesenheit-telefonisch",
+     "wert": "Emre Kaya · Krank"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR"
+   ],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-krank",
+    "tor:abwesenheitTor.erfassen",
+    "ma-tab:antr"
+   ],
+   "nach": [],
+   "liens": [
+    "antraege › planung",
+    "antraege › lohn",
+    "antraege › verwaltung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S20",
+    "art": "Une Krankmeldung sans AU",
+    "titel": "M02 se déclare malade le 15.12 à 05:10 pour les 14 et 15.12, sans AU ; aucune Schicht n'est touchée, les sept chantiers ayant fini le 09.12 ; le Lohn paie selon la Vertragsart et le radar annonce le palier J+3 au 17.12",
+    "module": [
+     "antraege",
+     "verwaltung",
+     "planung",
+     "lohn",
+     "kraftstoff",
+     "notifications"
+    ]
+   },
+   "text": "M02 se déclare malade à 05:10 pour les 14 et 15.12, sans certificat",
+   "rezept": {
+    "familie": "krankmeldung",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-krank"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-krank de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Anträge › 🤒 Krankmeldung (+ AU-Bescheinigung) »",
+    "ankerVorschlag": [
+     "mitarbeiter-krank"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|glocke-lesen|krank-M02#stoerung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T05:12",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S20",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche de l'Einsatzleitung",
+      "wert": "Krankmeldung · Emre Kaya · 14.12.2026 – 15.12.2026"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr",
+     "anker": "schale-glocke-panel",
+     "wert": "Krankmeldung Emre Kaya",
+     "zustand": "wichtig"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationBell.jsx"
+   ],
+   "nach": [
+    "2026-12-15|mitarbeiter|krankmeldung|1415-M02#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S20",
+    "art": "Une Krankmeldung sans AU",
+    "titel": "M02 se déclare malade le 15.12 à 05:10 pour les 14 et 15.12, sans AU ; aucune Schicht n'est touchée, les sept chantiers ayant fini le 09.12 ; le Lohn paie selon la Vertragsart et le radar annonce le palier J+3 au 17.12",
+    "module": [
+     "antraege",
+     "verwaltung",
+     "planung",
+     "lohn",
+     "kraftstoff",
+     "notifications"
+    ]
+   },
+   "text": "L'Einsatzleitung reçoit la déclaration au matin"
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|krankmeldung-entscheiden|M02-1415#stoerung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T05:15",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S20",
+   "modul": "antraege",
+   "tor": "abwesenheitTor.entscheiden",
+   "torOrt": "src/modules/abwesenheit/repository.js:132",
+   "eingabe": {
+    "mitarbeiter": "M02 Emre Kaya",
+    "art": "Krank",
+    "von": "2026-12-14",
+    "bis": "2026-12-15",
+    "au": "keine",
+    "schicht": "keine: die sieben Baustellen endeten am 09.12",
+    "status": "genehmigt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Krankmeldung M02 14.12 – 15.12",
+      "wert": "genehmigt, AU fehlt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "antrag-krank",
+     "wert": "genehmigt",
+     "konto": "p-vt2609-m02",
+     "ankerQuelle": "src/legacy/App.jsx:21395"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "wert": "Emre Kaya · Krank 15.12"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR"
+   ],
+   "deckt": [
+    "funktion:BE|einsatzleiter|einsatzleiter-antr-krank-decider",
+    "tor:abwesenheitTor.entscheiden"
+   ],
+   "nach": [
+    "2026-12-15|einsatzleiter|glocke-lesen|krank-M02#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S20",
+    "art": "Une Krankmeldung sans AU",
+    "titel": "M02 se déclare malade le 15.12 à 05:10 pour les 14 et 15.12, sans AU ; aucune Schicht n'est touchée, les sept chantiers ayant fini le 09.12 ; le Lohn paie selon la Vertragsart et le radar annonce le palier J+3 au 17.12",
+    "module": [
+     "antraege",
+     "verwaltung",
+     "planung",
+     "lohn",
+     "kraftstoff",
+     "notifications"
+    ]
+   },
+   "text": "L'Einsatzleitung décide la Krankmeldung, la seule exception d'Anträge qu'elle tranche",
+   "rezept": {
+    "familie": "krankmeldung-entscheiden",
+    "schirm": "antr",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-antr-krank-decider"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-antr-krank-decider de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-antr-krank-decider"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|keine-schicht-betroffen|M02-1415#stoerung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T05:20",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S20",
+   "modul": "verwaltung",
+   "tor": null,
+   "torOrt": null,
+   "eingabe": {
+    "ansicht": "Anträge › Abwesenheiten",
+    "mitarbeiter": "M02 Emre Kaya",
+    "zeitraum": "14.12 bis 15.12.2026"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "geplante Schichten im Zeitraum",
+      "wert": "0 : rien à libérer, les sept chantiers ont fini le 09.12"
+     },
+     {
+      "was": "écran",
+      "wert": "l'écran dit « 0 geplante Schicht(en) betroffen » et aucun bouton de libération"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr",
+     "anker": "einsatzleiter-antr-krank-decider",
+     "wert": "0 geplante Schicht(en) betroffen"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "antr",
+     "anker": "verwaltung-abwesenheit-telefonisch",
+     "wert": "Krank 14.12 – 15.12, genehmigt"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|einsatzleiter|einsatzleiter-freigabe-decider"
+   ],
+   "nach": [
+    "2026-12-15|einsatzleiter|krankmeldung-entscheiden|M02-1415#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S20",
+    "art": "Une Krankmeldung sans AU",
+    "titel": "M02 se déclare malade le 15.12 à 05:10 pour les 14 et 15.12, sans AU ; aucune Schicht n'est touchée, les sept chantiers ayant fini le 09.12 ; le Lohn paie selon la Vertragsart et le radar annonce le palier J+3 au 17.12",
+    "module": [
+     "antraege",
+     "verwaltung",
+     "planung",
+     "lohn",
+     "kraftstoff",
+     "notifications"
+    ]
+   },
+   "text": "L'Einsatzleitung ouvre l'écran de l'Einsatz-Freigabe : il n'y a aucune Schicht à libérer, la troisième semaine n'en porte plus",
+   "rezept": {
+    "familie": "einsatz-freigabe",
+    "schirm": "abwesenheiten",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-freigabe-decider"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-freigabe-decider de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-freigabe-decider"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|wochenplan-lesen|KW51-leer#stoerung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T05:35",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S20",
+   "modul": "planung",
+   "tor": null,
+   "eingabe": {
+    "ansicht": "Wochenplan",
+    "woche": "14.12-20.12.26"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kasten de chantier",
+      "wert": "aucun : la semaine de B08 est celle du 04.01.2027"
+     },
+     {
+      "was": "le 15.12",
+      "wert": "quatre absences UP (M04, M06, M09, M10) pour la Baustelleneinweisung, et la Krankmeldung de M02"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.zeile",
+     "wert": "M02 · krank"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "wert": "B08 15.12 · 3"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "nach": [
+    "2026-12-15|einsatzleiter|keine-schicht-betroffen|M02-1415#stoerung",
+    "2026-12-15|mitarbeiter|plan-lesen|B08-M16#woche3"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S20",
+    "art": "Une Krankmeldung sans AU",
+    "titel": "M02 se déclare malade le 15.12 à 05:10 pour les 14 et 15.12, sans AU ; aucune Schicht n'est touchée, les sept chantiers ayant fini le 09.12 ; le Lohn paie selon la Vertragsart et le radar annonce le palier J+3 au 17.12",
+    "module": [
+     "antraege",
+     "verwaltung",
+     "planung",
+     "lohn",
+     "kraftstoff",
+     "notifications"
+    ]
+   },
+   "text": "Le Wochenplan de la semaine ne porte aucune Schicht : le 15.12 ne montre que la Baustelleneinweisung des quatre et l'absence de M02"
+  },
+  {
+   "id": "2026-12-15|kraftstoff|anfrage-lesen|ohne-anfrage#stoerung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T07:05",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S20",
+   "modul": "kraftstoff",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Leitstand",
+      "wert": "aucune Anfrage ouverte : la semaine de B08 est en janvier et personne n'a roulé pour un chantier depuis le 09.12"
+     },
+     {
+      "was": "effet de la maladie",
+      "wert": "aucun : rien à reprendre, aucune Rückzahlung"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.anfrage",
+     "wert": "Emre Kaya · 14.12 · B08"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "fuel",
+     "anker": "kraftstoff.reiter-anfragen",
+     "wert": "Emre Kaya"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:fuel"
+   ],
+   "nach": [
+    "2026-12-15|einsatzleiter|keine-schicht-betroffen|M02-1415#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S20",
+    "art": "Une Krankmeldung sans AU",
+    "titel": "M02 se déclare malade le 15.12 à 05:10 pour les 14 et 15.12, sans AU ; aucune Schicht n'est touchée, les sept chantiers ayant fini le 09.12 ; le Lohn paie selon la Vertragsart et le radar annonce le palier J+3 au 17.12",
+    "module": [
+     "antraege",
+     "verwaltung",
+     "planung",
+     "lohn",
+     "kraftstoff",
+     "notifications"
+    ]
+   },
+   "text": "Le Leitstand du Kraftstoff n'a aucune demande ouverte : la maladie de M02 n'en touche aucune"
+  },
+  {
+   "id": "2026-12-15|verwaltung|au-radar-lesen|M02#stoerung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S20",
+   "modul": "verwaltung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Abwesenheiten › AU fehlt",
+      "wert": "Emre Kaya · 14.12.2026 – 15.12.2026 · AU fehlt"
+     },
+     {
+      "was": "Radar",
+      "wert": "palier J+3 le 17.12.2026, annoncé comme échéance à venir, pas encore une relance"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "wert": "AU fehlt · Emre Kaya"
+    },
+    {
+     "profil": "gf",
+     "schirm": "abwesenheiten",
+     "anker": "abw-volet-uebersicht",
+     "wert": "Emre Kaya"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+    "ansicht:abwesenheiten"
+   ],
+   "nach": [
+    "2026-12-15|einsatzleiter|krankmeldung-entscheiden|M02-1415#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S20",
+    "art": "Une Krankmeldung sans AU",
+    "titel": "M02 se déclare malade le 15.12 à 05:10 pour les 14 et 15.12, sans AU ; aucune Schicht n'est touchée, les sept chantiers ayant fini le 09.12 ; le Lohn paie selon la Vertragsart et le radar annonce le palier J+3 au 17.12",
+    "module": [
+     "antraege",
+     "verwaltung",
+     "planung",
+     "lohn",
+     "kraftstoff",
+     "notifications"
+    ]
+   },
+   "text": "La Verwaltung lit le dossier sans AU et son prochain palier au 17.12"
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|glocke-lesen|krank-entschieden-M02#stoerung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:10",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m02"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S20",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche de M02",
+      "wert": "Krankmeldung 14.12 – 15.12 genehmigt ; aucune relance AU avant le 17.12"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "schale-glocke-panel",
+     "wert": "Krankmeldung genehmigt",
+     "konto": "p-vt2609-m02"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-cloche"
+   ],
+   "nach": [
+    "2026-12-15|einsatzleiter|krankmeldung-entscheiden|M02-1415#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S20",
+    "art": "Une Krankmeldung sans AU",
+    "titel": "M02 se déclare malade le 15.12 à 05:10 pour les 14 et 15.12, sans AU ; aucune Schicht n'est touchée, les sept chantiers ayant fini le 09.12 ; le Lohn paie selon la Vertragsart et le radar annonce le palier J+3 au 17.12",
+    "module": [
+     "antraege",
+     "verwaltung",
+     "planung",
+     "lohn",
+     "kraftstoff",
+     "notifications"
+    ]
+   },
+   "text": "M02 lit la décision chez lui"
+  },
+  {
+   "id": "2026-12-15|lohn|lohnmonat-lesen|M02-1415#stoerung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T09:00",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S20",
+   "modul": "lohn",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Lohn-Monat Dezember, M02, 14.12 et 15.12",
+      "wert": "Krank · Entgeltfortzahlung (vollzeit_168) · deux jours au Grundlohn · ohne Zuschläge"
+     },
+     {
+      "was": "heures de chantier en décembre après le 09.12",
+      "wert": "0"
+     },
+     {
+      "was": "Statistik",
+      "wert": "aucune ligne : une absence ne touche pas la Rentabilität d'un chantier"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lm-volet-zeit",
+     "wert": "M02 15.12 · krank bezahlt"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohn",
+     "anker": "lohn-pruef-ursachen",
+     "wert": "AU fehlt · Emre Kaya",
+     "ankerQuelle": "src/modules/lohn/components/PruefassistentPanel.jsx:191"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:lohnmonat",
+    "funktion:BE|lohn|lohn-pruefassistent"
+   ],
+   "nach": [
+    "2026-12-15|einsatzleiter|keine-schicht-betroffen|M02-1415#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S20",
+    "art": "Une Krankmeldung sans AU",
+    "titel": "M02 se déclare malade le 15.12 à 05:10 pour les 14 et 15.12, sans AU ; aucune Schicht n'est touchée, les sept chantiers ayant fini le 09.12 ; le Lohn paie selon la Vertragsart et le radar annonce le palier J+3 au 17.12",
+    "module": [
+     "antraege",
+     "verwaltung",
+     "planung",
+     "lohn",
+     "kraftstoff",
+     "notifications"
+    ]
+   },
+   "text": "Le Lohn paie les deux jours selon la Vertragsart, et la ligne dit laquelle ; la Statistik n'en voit rien"
+  }
+ ]
+}

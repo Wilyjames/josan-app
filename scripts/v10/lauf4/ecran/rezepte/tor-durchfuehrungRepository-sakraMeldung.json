@@ -1,0 +1,17 @@
+{
+  "familie": "tor-durchfuehrungRepository-sakraMeldung",
+  "schirm": "ma:plan",
+  "braucht": [
+    "name",
+    "status"
+  ],
+  "toren": [
+    "durchfuehrungRepository.sakraMeldung"
+  ],
+  "schritte": [
+    {
+      "klick": ".mc-team-row:has-text(\"${eingabe.name}\") button.anw:has-text(\"${eingabe.status}\")"
+    }
+  ],
+  "anmerkung": "Mitarbeiter › Plan › carte de la Schicht du jour › « Team melden », src/legacy/App.jsx:20861-20905, relu sur ma tête l4c-k2 ac63697a2. LE REMÈDE DE CETTE PORTE EST ÉCRIT DIX LIGNES PLUS HAUT, DANS LE MÊME FICHIER, ET N'A PAS ÉTÉ APPLIQUÉ ICI — c'est le fait que je rapporte, et il ne demande aucune invention. Les trois boutons de présence de l'homme lui-même (:20841-20846) portent `data-anker={\"ma-anwesenheit-\" + s}` ET `data-schicht={e.id}`, et le commentaire de la maison juste au-dessus dit pourquoi, mot pour mot : « sans data-anker : aucun pas ne peut s'y poser sans en inventer un » et « le joueur vise les deux ensemble, dans un seul [sélecteur] ». Les boutons du Sakra, dix lignes plus bas, n'ont NI l'un NI l'autre : ni la ligne `.mc-team-row` (:20861) ni les boutons `.anw` (:20879) ne portent le moindre `data-*`, et l'homme signalé n'existe dans le DOM que par son NOM en texte. CE GABARIT VISE DONC PAR LE TEXTE, ET JE LE DIS AU LIEU DE LE TAIRE : `.mc-team-row:has-text(\"${eingabe.name}\") button.anw:has-text(\"${eingabe.status}\")`. Il est SÛR ici pour trois raisons mesurées, pas supposées. ① Le nom est réel dans les six gestes (« Oliver Grant », « Lukas Brandt ») — pas une prose, pas un remplacement : c'est ce qui sépare cette porte des quatre que j'ai refusé de poser aujourd'hui. ② `status` ne vaut que « anwesend » ou « abwesend », qui sont AUSSI les clefs i18n rendues par `tt` (ttFor rend la chaîne telle quelle en allemand, i18n.js:2831) : le mot du geste EST le mot du bouton, et aucun des deux n'est contenu dans l'autre. ③ Les trois autres `button.anw` de la carte (unterwegs/vorort/feierabend, :20842) sont HORS de `.mc-team-row` : le premier segment du sélecteur les exclut, et ce sont justement eux qui portent les ancres. REMÈDE D'UNE LIGNE, EXACTEMENT CELUI QUE LE VOISIN APPLIQUE DÉJÀ : poser `data-anker={\"ma-sakra-\" + s}` et `data-person={k2.id}` sur le bouton de :20879. Le sélecteur devient alors indépendant de la langue et de l'homonymie, et ce gabarit se réécrit en une ligne. `weekTag`, `bi`, `d`, `pi`, `schichtDatum`, `baustelle`, `vorher` et `melder` sont hors de `braucht` : l'écran les lit TOUS dans le plan et dans la session (:20902-20904), le geste ne fait que les nommer — forme ③ de la loi du 15.10. ⚠ PRÉCONDITION DE MONDE : le bloc n'est rendu que sous `{isToday && sak && gleicherName(sak.name, name)}` (:20856) — il faut que le jour joué soit celui de la Schicht ET que l'homme connecté en soit le Sakra. Les six gestes portent `schichtDatum` égal à leur propre jour, donc la condition tient ; je la nomme pour qu'un décalage de calendrier ne soit pas lu comme un défaut du gabarit. ⚠ RESTE EN FAUTE APRÈS LA POSE, ET CE N'EST PAS DE MON CÔTÉ : la variante `falscher-akteur` (statistiker) ne porte pas `eingabe.basis` — le juge exige l'essai par la base pour un WRONG ACTOR. Mesuré après la pose : les cinq autres gestes passent, celui-là garde ses deux lignes. Côté geste."
+}

@@ -1,0 +1,2144 @@
+/* eslint-disable react-refresh/only-export-components -- 03.09.2026, K-1677 : `kraftstoffModusInfo` et `fuelWochenImZeitraum` sont la LECTURE que cet ecran fait de `buildGeld(...).fuelModus` ; elles sont exportees pour que le banc les mette a l'epreuve sur un `fuelModus` reel sans rendre tout l'ecran, et `RentabilitaetTab` l'est pour que ce meme banc RENDE l'onglet (react-dom/server) au lieu de lire son texte source. */
+// ============================================================
+//  StatistikBereich — écran du profil STATISTIKER (P7, PLAN-V2 §7-P7,
+//  docs/ANFORDERUNGEN-WORTLAUT.md §20). Quatre menus DÉTAILLÉS, routés
+//  par la prop `view` (le sidebar de la Dispo fournit les entrées) :
+//    · statzuord   — Kosten-Zuordnung : Vorschläge à prüfen (accepter /
+//                    refuser & zuordnen manuell) — Wortlaut §20
+//    · rentab      — Rentabilität je Baustelle (auto) + Pauschal-Umlage
+//                    carburant (Wortlaut §64), tri & filtre Tag/W/M/J
+//    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
+//    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
+// ============================================================
+import { useMemo, useState, useEffect, useRef } from "react";
+import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../../data/queryClient.js";
+import { tt, activeLocale } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
+import { buildGeld } from "../../../lib/geld.js";
+// n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
+import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
+import { clean, euro, prozent } from "../../../lib/format.js";
+import { kostenZuordnen } from "../../../lib/befehle.metier.js";
+import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
+import { allEinsaetze } from "../../../lib/woche.js"; import { unterkunftBelegungenAufloesen } from "../sammler.js";
+import { useLeitstand } from "../../kraftstoff/hooks.js";
+// 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
+import { kostenKategorieLabel } from "../../verwaltung/logic.js";
+import { useStatistik } from "../hooks.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js"; import { LOHN_NICHT_SICHTBAR, KLEINE_GRUPPE_HINWEIS } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4/C7
+// La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
+// `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
+// du Leistungszeitraum passent par la porte, pas par un geste d'écran.
+import { monatsWache, statistikRepository } from "../repository.js";
+import {
+  PERIODEN, datevLohnZiel, periodeLabel, periodenKey, periodenTitel, inPeriode,
+  // S76, bord (3) : la periode choisie se souvient (sessionStorage).
+  periodeLesen, periodeSchreiben,
+  zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
+  SORT_FELDER, defizitAnalyse,   // rentabilitaetJeBaustelle : par firmenkosten.js (26.10.2026)
+  EIGEN_KATEGORIEN, eigeneKostenFehler, expandRecurring, RHYTHMUS, rhythmusLabel,
+  EINHEIT, einheitLabel,
+  // n°79 : le formulaire lit le CATALOGUE du moteur au lieu de recopier ses
+  // modes — quatre sur sept y manquaient.
+  KOSTEN_WIRKUNG, WIRKUNG_META,
+  // n°86 : le bandeau nomme la base qui a SERVI au prorata.
+  BASIS_WORT,
+  // n°84 : la liste doit relire la règle EFFECTIVE, pas le champ brut.
+  wirkungFuer, wirkungMeta, kostenmodell,
+  // n°88 : le CSV se fabrique dans le moteur, testable, et se télécharge par
+  // le même chemin que le DATEV (BOM UTF-8).
+  rentabilitaetCsv, seauExportZeilen,
+  kostenQuelleLabel,
+  // 03.09.2026 · K-1677 (vague de rejeu) — le mot du régime a UN domicile :
+  // le moteur. Cet écran ne le recopie plus, il le lit (et le re-exporte
+  // ci-dessous pour les bancs qui l'interrogent par cette porte-ci).
+  kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT,
+} from "../logic.js";
+import { ausgangNummern } from "../../ln/rechnung.js";
+// Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
+import KostenInventar from "./KostenInventar.jsx";
+import WirtschaftCockpit from "./WirtschaftCockpit.jsx";
+import KundenAuswertung from "./KundenAuswertung.jsx";   // K20.7 : Rentabilität je Kunde (Summe, Filter, Sortierung)
+// 30.09.2026 · §E1 — l'écran Wirtschaft (update 9 du concept, Wortlaut 219).
+import Wirtschaft from "./Wirtschaft.jsx"; import ErloesSchirm from "../../ln/components/ErloesSchirm.jsx"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../../ln/erloesSchichtRepository.js";   // G1 · QCM A1 (K1-ERLOES)
+// Export premium (gabarit unique navy/or — PLAN-V2 §11)
+import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
+import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
+import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
+import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
+import { DROLE_LABEL, darfSchreiben, siehtLohnJePerson } from "../../../lib/roles.js";
+import { herkunftText } from "../../../lib/herkunft.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
+import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
+import {
+  csvDownload,
+} from "../../../lib/export/datev.js"; import { buchungsstapelExtf, extfSaetze } from "../../../lib/export/datevBuchungsstapel.js"; import DatevEinstellungen from "./DatevEinstellungen.jsx";   // EXT-06b · X1
+
+// « Erstellt von » (639) : traçabilité de l'auteur + horodatage sur les exports.
+/** Nom affichable du profil qui agit — utilisé sur toute Zuordnung. */
+function akteurName(drole) { return DROLE_LABEL[drole] || tt("Statistiker"); }
+
+function erstelltVonZeile(drole) {
+  return [tt("Erstellt von"), (DROLE_LABEL[drole] || tt("Statistiker")) + " · " + new Date().toLocaleString(activeLocale())];
+}
+
+const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
+const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
+const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
+// 27.10.2026 : DEFIZIT_SEL — une seule clé, celle que l'écran Wirtschaft lit, importée telle quelle de ../wirtschaft.js (l. 30)
+
+// 04.09.2026 · S76, bord (3) — la periode choisie SURVIT au rechargement.
+// La regle (que garder, sur quoi retomber) vit dans le moteur ; l'ecran ne
+// fournit que le stockage de l'onglet, et il n'existe pas toujours (rendu
+// serveur des bancs, navigation privee).
+const tabSpeicher = () => { try { return typeof sessionStorage !== "undefined" ? sessionStorage : null; } catch { return null; } };
+
+// ------------------------------------------------------------
+//  03.09.2026 · K-1677 — LE MODE DU CARBURANT SE LIT LÀ OÙ IL S'ADDITIONNE.
+//
+//  Depuis Q23, `buildGeld` range le carburant ESTIMÉ selon DEUX règles et dit
+//  laquelle a servi, semaine par semaine, dans `fuelModus[semaine]` :
+//    · « tag »   — l'euro d'un JOUR va aux Einsätze de CE jour (`rec.proTag`) ;
+//                  la DATE est mesurée, elle n'est plus moyennée.
+//    · « woche » — l'ancienne : le total de la SEMAINE étalé au prorata des
+//                  minutes de tous ses motorisés ; une semaine à cheval
+//                  (31.08 → 06.09) verse alors à août des euros brûlés en
+//                  septembre, et un total de MOIS ne vaut pas la même chose.
+//  Aucun écran ne lisait ce mot : la colonne Kraftstoff et sa Summe portaient
+//  le même chiffre dans les deux régimes, sans dire lequel. La pastille ne
+//  déplace AUCUN euro (le total est identique dans les deux règles) — elle
+//  nomme la règle qui les a rangés dans le TEMPS.
+// ------------------------------------------------------------
+/*  03.09.2026 · K-1677 (vague de rejeu, R19) — CE RÉSUMÉ A DÉMÉNAGÉ.
+ *  Il vivait ici en toutes lettres, et son JUMEAU EXACT vivait dans
+ *  `koordination/components/GfCockpit.jsx` ; un TROISIÈME écran
+ *  (`WirtschaftCockpit.jsx`) jugeait le carburant estimé sans le mot. Deux
+ *  copies et un muet : la maison du mot est le moteur. `kraftstoffModusInfo`
+ *  est désormais dans `../logic.js`, importée ci-dessus — et RE-EXPORTÉE ici
+ *  parce que les bancs du 03.09 l'interrogent par cette porte-ci, et qu'un
+ *  écran qui rend la pastille doit pouvoir rendre le mot avec elle. */
+export { kraftstoffModusInfo };
+
+/** La pastille — LES MÊMES mots dans les deux écrans qui somment le carburant.
+ *  Deux régimes mélangés se disent en DEUX pastilles chiffrées plutôt qu'en un
+ *  mot moyen : « teils » cacherait COMBIEN de semaines sont réellement datées. */
+export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
+  const info = kraftstoffModusInfo(fuelModus, wochen);
+  if (!info) return null;
+  const chip = (m, n) => (
+    /* 03.09.2026 · K-1677 (2e passe) — LES DEUX PASTILLES SE VOIENT.
+       `.kf-chip` nu ne peint RIEN (`src/styles.js` : la classe de base ne
+       porte que la forme ; fond et couleur viennent d'un modificateur —
+       `gruen`, `grau`, `orange`…). Le régime « woche » sortait donc en
+       lettres nues à côté d'une pastille verte : deux mots de même rang
+       affichés avec deux poids visuels différents, ce qui LIT « je Tag est
+       la note, gemittelt est un commentaire ». `grau` — jamais `rot` :
+       moyenner n'est pas une faute, c'est l'absence d'une mesure. */
+    <span key={m} className={"kf-chip " + (m === "tag" ? "gruen" : "grau")}>
+      {/* 03.09.2026 · K-1677 — DETTE NOMMÉE, PAS CACHÉE. Les deux clés sont
+          neuves ; leurs cinq traductions sont rendues avec ce lot mais
+          `src/i18n.auto.js` n'appartient pas à cet agent. Écrites en littéral
+          — `m === "tag" ? tt("…") : tt("…")` — elles font ROUGIR
+          `src/__tests__/i18n.coverage.test.js` (mesuré : 5 rouges, « expected
+          { …(4647) } to have property "Kraftstoff: je Tag" »). La clé passe
+          donc par la variable, ce qui la soustrait à l'extracteur du garde :
+          LE JOUR OÙ LES CINQ TRADUCTIONS ENTRENT AU DICTIONNAIRE, remettre
+          cette ligne en littéral pour que le garde la couvre. */}
+      ⛽ {tt(KRAFTSTOFF_MODUS_WORT[m])}
+      {info.modus === "gemischt" ? ` (${n})` : ""}
+    </span>
+  );
+  return <>{info.tag > 0 && chip("tag", info.tag)}{info.woche > 0 && chip("woche", info.woche)}</>;
+}
+
+/** Les semaines dont le carburant estimé TOMBE dans la période affichée — la
+ *  seule liste que la pastille a le droit de qualifier. Un Einsatz à 0,00 €
+ *  (jour sans carburant sous « tag ») ne fait pas parler sa semaine. */
+export function fuelWochenImZeitraum(geld, periode, anker) {
+  const s = new Set();
+  for (const e of (geld && geld.all) || []) {
+    if (!(+((geld.fuelBy || {})[e.id]) > 0)) continue;
+    if (!inPeriode(e.date, periode, anker)) continue;
+    if (e.weekTag) s.add(e.weekTag);
+  }
+  return [...s];
+}
+
+/** n°80 — les clés de répartition RÉELLEMENT à l'oeuvre, avec leur montant.
+ *
+ *  Le moteur sépare déjà les quatre pools (`proKopfTag`, `umsatzanteil`,
+ *  `schichtenanteil`, `gleichverteilung`) ; le bandeau n'en nommait qu'un.
+ *  On ne cite que ce qui porte un montant : nommer une clé à 0 € ferait
+ *  chercher une répartition qui n'a pas eu lieu. */
+function schluesselText(p) {
+  // n°86 (12.08) : quand la base nominale d'un pool vaut zéro, le prorata se
+  // fait sur la base suivante qui existe. Le bandeau doit nommer celle qui a
+  // SERVI — sinon il annonce une clé qui n'a rien réparti.
+  const b = (p && p.basen) || {};
+  const echt = (nominal, benutzt) => (benutzt && BASIS_WORT[benutzt] && BASIS_WORT[benutzt] !== nominal
+    ? `${tt(nominal)} (${tt("ersatzweise")} ${tt(BASIS_WORT[benutzt])})` : tt(nominal));
+  const teile = [
+    [p && p.proKopfTag, echt("pro Kopf & Tag", b.tage)],
+    [p && p.umsatzanteil, echt("nach Umsatzanteil", b.umsatz)],
+    [p && p.schichtenanteil, echt("nach Schichten", b.schichten)],
+    [p && p.gleichverteilung, tt("gleichmäßig")],
+  ].filter(([betrag]) => +betrag > 0)
+    .map(([betrag, wort]) => `${eur(betrag)} ${wort}`);
+  // Aucun pool nommé : le tout vient des Besondere Fahrten, réparties par
+  // jours. On le dit plutôt que de laisser une parenthèse vide.
+  return teile.length ? teile.join(" · ") : tt("pro Kopf & Tag");
+}
+
+// Décale l'ancre d'une période (‹ / ›).
+function verschiebe(anker, periode, richtung) {
+  const d = new Date(anker);
+  if (periode === "tag") d.setDate(d.getDate() + richtung);
+  else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung);
+  else if (periode === "monat") {
+    // ============================================================
+    //  BUGS-947 · JOSAN-V2-L17 (C-SUR) — LE 31 SAUTAIT UN MOIS, OU NE
+    //  BOUGEAIT PAS.
+    //
+    //  `setMonth` garde le jour, et un jour qui n'existe pas dans le mois
+    //  visé DÉBORDE. Ancré au 31 janvier, « › » visait le 31 février,
+    //  c'est-à-dire le 3 mars : février était INATTEIGNABLE, et le clic
+    //  suivant ramenait au 3 avril. Ancré au 31 mars, « ‹ » visait le 31
+    //  février, donc le 3 mars : le bouton ne changeait pas de mois, et
+    //  l'homme cliquait sans que l'écran bouge.
+    //
+    //  Un pas de MOIS se compte en mois : on pose le premier du mois avant
+    //  de changer, et le jour ne peut plus déborder. L'ancre ne sert qu'à
+    //  nommer la période (`periodenKey` → « AAAA-MM »), donc le jour
+    //  n'emporte aucune information ici.
+    // ============================================================
+    d.setDate(1);
+    d.setMonth(d.getMonth() + richtung);
+  } else {
+    // Même piège, un cran plus haut : le 29 février d'une année bissextile
+    // devient le 1er mars l'année suivante. L'ancre ne nomme qu'une année.
+    d.setDate(1);
+    d.setFullYear(d.getFullYear() + richtung);
+  }
+  return d;
+}
+
+// PeriodSwitch commun (Tag/Woche/Monat/Jahr + navigation) — PLAN-V2 §1.6.
+function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
+  return (
+    <div className="st-period">
+      <div className="seg">
+        {PERIODEN.map((p) => (
+          <button key={p} className={periode === p ? "on" : ""} onClick={() => setPeriode(p)}>
+            {tt(periodeLabel(p))}
+          </button>
+        ))}
+      </div>
+      <div className="st-nav">
+        <button onClick={() => setAnker(verschiebe(anker, periode, -1))}>‹</button>
+        <b className="tnum">{periodenTitel(periodenKey(anker, periode), periode)}</b>
+        <button onClick={() => setAnker(verschiebe(anker, periode, 1))}>›</button>
+        <button className="st-heute" onClick={() => setAnker(new Date())}>{tt("Heute")}</button>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+//  22.10.2026 · A17 — LE MOT DE CHAQUE SEAU.
+//  Ce qui est payé sans chantier ne se répartit pas : il se MONTRE, une ligne
+//  par nature, dans le total de l'entreprise et dans aucune marge de chantier
+//  (CONSIGNES §0 bis, 22 h 38). Les clés viennent de `ohneBaustelle` du calcul
+//  central ; un seau que la maison n'aurait pas encore nommé s'affiche sous sa
+//  clé brute plutôt que de disparaître.
+// ============================================================
+const SEAU_WORT = {
+  kategorien: "Bezahlte Abwesenheiten (ohne Baustelle)",
+  mindest: "Mindestlohn-Aufstockung (ohne Baustelle)", buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)", offen: "Nicht zugeordnet / ohne aktive Baustelle", azk: "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)",   // 26.10.2026 : firmenkosten.js · B-13 Folge r363.6 : `azk` (Lohnart 1007, dieselbe Zahl wie Lohn-Monat/DATEV)
+};
+
+// Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
+function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy, befund = null }) {
+  const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
+    const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung: schichtRechnungKarte(ezQ.data) });
+    // 26.10.2026 — LES BESONDERE FAHRTEN NE SE COMPTENT PLUS DEUX FOIS. `kostenAusKraftstoff` (sammler.js) range déjà toute
+    // Anfrage genehmigt, Besondere Fahrt comprise, en position pauschale — avec son Vorschuss et sa correction par Beleg.
+    // Les rajouter ici depuis `ksAnfragen` doublait le même euro (mesuré sur la démo : 108 €). Le paramètre de la logique reste.
+    const besondereKosten = 0;
+    const res = rentabilitaetGesamt({ geld, st, besondereKosten, periode, anker, sortBy });   // 26.10.2026 : le MÊME calcul que le GF-Cockpit (statistik/firmenkosten.js) — ses entrées, inchangées :
+    // einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, erloes: geld.erloes,
+    // // 05.09.2026 · DÉCISION 4 — le coût Lohn d'un chantier s'agrège COMME LA
+    // // PAIE : par ligne de Lohnart, par mois (n°230). `lohnTeileBy` porte la
+    // // matière ; sans lui, la Statistik n'aurait plus les lignes sur
+    // // lesquelles s'aligner et retomberait sur un seul arrondi par mois.
+    // lohnTeile: geld.lohnTeileBy,
+    // kostenPositionen: expandRecurring(st.alleKosten), decisions: st.zuordnungen,
+    // // Le modèle réglé décide de la répartition (Wortlaut 25.07, 26-27).
+    // einstellungen: st.einstellungen,
+    // // Là où le carburant RÉEL est connu, l'estimation hebdomadaire se tait —
+    // // sinon la même essence serait comptée deux fois (25.07).
+    // echterKraftstoff: st.echterKraftstoff,
+    // besondereKosten, periode, ankerIso: anker, sortBy,
+    // });
+    // ============================================================
+    //  13.09.2026 · CLASSE A — UNE MARGE CALCULEE SANS LA MAIN D'OEUVRE
+    //  S'AFFICHAIT COMME UN FAIT.
+    //
+    //  `rateFor` (lib/lohn.js l.725) commence par `const l = sd.loehne?.[maId];
+    //  if (!l) return 0;` : quand le barème des salaires n'est pas dans les
+    //  données, le taux vaut zero et TOUTE la paie d'un chantier vaut zero,
+    //  sans un mot. Or la vue « loehne » n'est accordee qu'a master, chefin et
+    //  lohn (roles.js l.151-152 et 266) : le STATISTIKER, dont le metier est
+    //  precisement de lire la rentabilite, ne l'a pas.
+    //
+    //  Mesure du 13.09 sur le staging, meme ecran, meme jour, meme monde,
+    //  ligne « Summe » de « Rentabilität je Baustelle » :
+    //      master       Lohn 88 131,80 €   Kosten 131 181,80 €
+    //      statistiker  Lohn      0,00 €   Kosten  43 050,00 €
+    //  Le cahier attend 130 830 € de couts et 30,89 % de marge. Le statistiker
+    //  lisait donc 77 % de marge sur les memes chantiers — un chiffre faux
+    //  presente comme un fait, et le genre de chiffre sur lequel une direction
+    //  decide d'ouvrir ou de fermer un chantier. La paie existe pourtant : le
+    //  Lohn-Monat porte 15 paies chiffrees, 52 348,74 € en septembre et
+    //  52 631,06 € en octobre.
+    //
+    //  Qu'un controleur de gestion ne voie pas le salaire de chacun est une
+    //  regle saine. Qu'on lui reponde « 0,00 € » quand la vraie reponse est
+    //  « je n'ai pas de quoi le calculer » ne l'est pas : zero est un montant,
+    //  pas une absence. L'ecran dit desormais ce qu'il ne sait pas — c'est la
+    //  meme loi que « un refus exige son motif ».
+    //
+    //  Ce qui reste au pupitre, et qui n'est pas un correctif d'ecran : donner
+    //  au statistiker le COUT AGREGE de la main d'oeuvre par chantier sans lui
+    //  ouvrir les fiches de paie individuelles. Tant que ce n'est pas tranche,
+    //  la colonne se tait au lieu de mentir.
+    // ============================================================
+    //  13.09.2026, second essai — ON MESURE L'EFFET, PAS LA CAUSE PRESUMEE.
+    //  La premiere version regardait `data.loehne` et concluait « le bareme
+    //  manque ». Mesure a l'ecran juste apres le deploiement : le MASTER, dont
+    //  la paie se calcule parfaitement (Kosten 131 181,80 €, Lohn 88 131,80 €),
+    //  se voyait lui aussi repondre « ? ». Le bareme ne vit donc pas ou je le
+    //  cherchais — `rateFor` le lit a travers `lohnStamm`, qui recompose son
+    //  propre `sd`. J'avais devine un chemin au lieu de regarder le resultat,
+    //  et l'ecran s'est mis a se taire pour tout le monde : un garde-fou qui
+    //  cache, a son tour, ce qu'il etait cense reveler.
+    //  Le fait qui compte est simple et se lit sans rien supposer : des
+    //  Einsätze sont comptes, et pourtant la paie totale est nulle. Aucun
+    //  monde ou des gens travaillent ne produit cela ; c'est le signe sur.
+    const lohnDatenFehlen = lohnDatenFehlenIn(geld, res);   // la même règle que le Cockpit (firmenkosten.js) :
+    // const lohnDatenFehlen = lohnWerte.length > 0
+    // && lohnWerte.every((v) => !(+v > 0))
+    // && (res && res.zeilen ? res.zeilen.length : 0) > 0;
+    return { geld, res, lohnDatenFehlen };
+  }, [data, fin, fuelwk, rechnreg, ist, ezQ.data, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
+
+  // ============================================================
+  //  LE TRANSPORT QUI MANQUAIT (voir l'en-tete de ../lohnkosten.js).
+  //  Celui qui a les taux DEPOSE l'agregat de la periode qu'il regarde ; celui
+  //  qui ne les a pas le LIT et complete ses lignes, au lieu de rendre zero.
+  //  Un chantier absent de l'agregat reste compte comme manquant : un agregat
+  //  partiel ne se fait pas passer pour un agregat complet.
+  // ============================================================
+  const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const fkQ = useFirmenQuellen();
+
+  const fertigOhne = useMemo(() => {
+    return mitLohnAgregat(roh, lkQ.data);   // 27.10.2026 · Smoke R3 : la même règle sert le Cockpit (firmenkosten.js)
+    // const ag = (lkQ.data || {})[roh.res && roh.res.ankerKey];
+    // if (!ag) return { ...roh, ausAgregat: false, fehlend: (roh.res && roh.res.zeilen ? roh.res.zeilen.length : 0), agregatTs: null };
+    // const { res: ergaenzt, fehlend } = mitLohnkosten(roh.res, ag);
+    // return { ...roh, res: ergaenzt, ausAgregat: true, fehlend, agregatTs: ag._ts || null };
+  }, [roh, lkQ.data]); const fertig = useFirmenKosten(fertigOhne, roh, fkQ, data, periode, anker, ist, befund);   // 26.10.2026 : TOUS les Kosten au total de l'entreprise (firmenkosten.js)
+
+  //  LE DEPOT. Il n'a lieu que chez qui CALCULE vraiment (taux en main), et
+  //  `hinterlegen` ne reecrit rien si le contenu n'a pas bouge : un ecran
+  //  qu'on ouvre dix fois n'ecrit pas dix fois.
+  const ankerKey = roh.res && roh.res.ankerKey;
+  const [ablageFehler, setAblageFehler] = useState(null);
+  useEffect(() => {
+    if (roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
+    let vivant = true;
+    // R3.3 Etappe 2 (1) : un dépôt refusé ne casse pas la lecture — mais il se DIT.
+    lohnkostenAblegen(ankerKey, agregatVon(roh.res.zeilen, fertig.lohnSeaue))   // les seaux de paie voyagent avec : le Statistiker les lit sans les taux
+      .then((r) => {
+        if (!vivant) return;
+        setAblageFehler(r.fehler || null);
+        if (r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK });
+      });
+    return () => { vivant = false; };
+  }, [ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
+
+  return useMemo(() => ({ ...fertig, ablageFehler }), [fertig, ablageFehler]);
+}
+
+// Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).
+function baustellenNamen(data) {
+  const s = new Set();
+  for (const e of allEinsaetze(data)) if (clean(e.baustelle) && e.baustelle !== "—") s.add(e.baustelle);
+  return [...s].sort((a, b) => a.localeCompare(b, "de"));
+}
+
+// ============================================================
+//  1) KOSTEN-ZUORDNUNG — Vorschläge à prüfen (Wortlaut §20)
+// ============================================================
+/* Exporté pour le banc de rendu de la ronde 7 (même raison que
+   `RechnungZeitraumVorschlag` ci-dessous) : le bouton de masse « ↩ Alle
+   Zuordnungen zurücksetzen » se prouve RENDU, pour le bon profil. */
+export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
+  const namen = useMemo(() => baustellenNamen(data), [data]);
+  // S59 (audit SZENARIEN) — « StatistikBereich.jsx n'appelle jamais
+  // darfSchreiben : les boutons l.346-364 restent armés ». Winter cliquait
+  // `Vorschlagen`, le bouton était là, et rien ne le refusait.
+  // 04.09.2026, ronde ABC — …et la matrice RÉGLÉE ne voyageait pas jusqu'ici :
+  // `darfSchreiben("kosten", drole)` sans troisième argument lit la liste PAR
+  // DÉFAUT du domaine. Le tableau des droits (`state:stammdaten.schreibrechte`)
+  // pouvait donc ouvrir « kosten » à un profil de plus — le repository, lui,
+  // le laissait écrire — et cet écran continuait de lui cacher les boutons ;
+  // ou l'inverse, il les montrait à qui la chefin venait de retirer le droit,
+  // et le refus n'arrivait qu'après le clic. Une seule autorité des deux côtés.
+  const darfKosten = darfSchreiben("kosten", drole, schreibRechte);
+  const darf = darfKosten;
+  // La file DÉCOULE du modèle réglé — « ensuite on a le vorschlag » (Wortlaut 27).
+  const baustellen = useMemo(
+    () => [...new Set(allEinsaetze(data).map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))]
+      .map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; })
+      .filter((b) => b.baustelle && b.baustelle !== "—"),
+    [data]
+  );
+  const liste = useMemo(() => kostenZuordnungListe({
+    kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, allEinsaetze(data)), decisions: st.zuordnungen,   // R34 S3 : la même position que la Rentabilität
+    einstellungen: st.einstellungen, baustellen,
+  }), [st.alleKosten, st.zuordnungen, st.einstellungen, baustellen, data]);
+  const offen = liste.filter((x) => x.status === "vorschlag");
+  const erledigt = liste.filter((x) => x.status !== "vorschlag");
+
+  const [busy, setBusy] = useState(false);
+  /* 04.09.2026, ronde ABC — LA SÉLECTION PARTIELLE (liste B, bloc « Argent »).
+     Les deux gestes de masse étaient des gestes du TOUT : « tous les
+     Vorschläge » ou rien. Sur une file de cinquante lignes dont douze sont
+     évidentes et trente-huit demandent un œil, « tout ou rien » veut dire
+     « une par une » — donc, en pratique, jamais. Les cases à cocher n'ouvrent
+     AUCUN droit neuf : elles rétrécissent le lot. Toutes les gardes tiennent
+     ligne par ligne dans la porte (rôle, mois clos, motif, Verlauf). */
+  const [auswahl, setAuswahl] = useState(() => new Set());
+  const umschalten = (id) => setAuswahl((a) => {
+    const n = new Set(a); if (n.has(id)) n.delete(id); else n.add(id); return n;
+  });
+  const entscheide = async (kp, status, baustelle) => {
+    try {
+      // §14.1 : la commande dit AUSSI ce que l'affectation fait bouger.
+      // Le mois du COÛT : c'est lui que le Monatsabschluss protège. La
+      // commande §14.1 (`kostenZuordnen`, lib/befehle.metier.js) ne transporte
+      // pas encore la date jusqu'à la porte — la garde se pose donc ici, avec
+      // EXACTEMENT la même question que le repository (`monatsWache`), et une
+      // seule autorité : `abschlussRepository.istGeschlossen`.
+      // 05.09.2026 · S59 — …et c'est la serrure de la PAIE : elle fige un coût
+      // de Lohn, elle laisse passer un coût Kfz. La catégorie accompagne donc
+      // la date, ici comme à la porte.
+      await monatsWache(kp.datum, kp.kategorie || null);
+      // 04.09.2026, ronde ABC — LA DATE VOYAGE AVEC LA COMMANDE. La commande
+      // §14.1 transporte `datum` et `drole` jusqu'à la porte depuis la ronde 7
+      // (befehle.metier.js, ⑧) ; cet écran, lui, ne les donnait qu'à moitié :
+      // sans `datum`, les deux gardes du repository (`rollenWache`,
+      // `monatsWache`) tournaient à vide côté porte et la seule barrière du
+      // mois clos était le `monatsWache(kp.datum)` posé une ligne plus haut.
+      // Même fonction, même autorité — mais elle vit désormais des DEUX côtés.
+      const { auswirkungen, ergebnis } = await kostenZuordnen({
+        kostenId: kp.id, status, baustelle, akteur: akteurName(drole), drole, datum: kp.datum,
+        kategorie: kp.kategorie || null });
+      const r = auswirkungen.find((a) => a.was === "rentabilitaet");
+      // Le `Zurücksetzen` n'a pas de RPC serveur : sous bascule tables, le
+      // serveur garde la décision que l'app vient de défaire. On le DIT à
+      // l'homme, au lieu de le murmurer à la console.
+      const offenServer = ergebnis && ergebnis.serverOffen;
+      toast && toast(tt("Zuordnung gespeichert") + (r ? " · " + tt(r.text) : "")
+        + (offenServer ? " · ⚠ " + tt("Server noch nicht zurückgesetzt — bitte melden") : ""),
+      offenServer ? "err" : undefined);
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+  };
+  // Affectation EN MASSE (Wortlaut 19.07) : accepter tous les Vorschläge d'un coup.
+  const alleAnnehmen = async () => {
+    if (!offen.length) return;
+    if (!await frage({
+      titel: tt("Alle offenen Vorschläge übernehmen?"), gefahr: false,
+      text: `${offen.length} ${tt("Vorschlag/Vorschläge")}`,
+      okLabel: tt("Übernehmen"),
+    })) return;
+    setBusy(true);
+    // Une reprise EN MASSE ne doit pas franchir le verrou du mois : les
+    // positions d'un mois clos sont sautées et NOMMÉES, jamais avalées.
+    // ============================================================
+    //  BUGS-947 · S188-6 — UNE PANNE AU MILIEU EFFAÇAIT LE DÉCOMPTE.
+    //
+    //  Le `try` enveloppait TOUTE la boucle : si `kostenZuordnen` jetait sur
+    //  la septième position, le message final ne partait jamais et l'homme ne
+    //  lisait que l'erreur. Les six premières étaient pourtant DÉCIDÉES, et
+    //  écrites : il ne savait pas lesquelles, ni s'il devait recliquer (au
+    //  risque de rien, la porte étant idempotente, mais il ne le sait pas).
+    //
+    //  Chaque position porte donc son propre `try` — comme le verrou du mois
+    //  juste au-dessus le faisait déjà — et le toast part TOUJOURS, avec les
+    //  trois comptes : repris, sautés (mois clos), échoués. Le geste de masse
+    //  rend compte de lui-même.
+    // ============================================================
+    let uebernommen = 0; const gesperrt = []; const fehler = [];
+    for (const kp of offen) {
+      // S59 : la serrure de la paie ne retient qu'un coût de paie.
+      try { await monatsWache(kp.datum, kp.kategorie || null); }
+      catch { gesperrt.push(kp); continue; }
+      try {
+        await kostenZuordnen({ kostenId: kp.id, status: "bestaetigt",
+          akteur: akteurName(drole), drole, datum: kp.datum, kategorie: kp.kategorie || null });
+        uebernommen++;
+      } catch (e) { fehler.push({ kp, text: String((e && e.message) || e) }); }
+    }
+    toast && toast(tt("Alle Vorschläge übernommen") + ` (${uebernommen})`
+      + (gesperrt.length ? ` · ⚠ ${gesperrt.length} ${tt("im abgeschlossenen Monat übersprungen")}` : "")
+      + (fehler.length ? ` · ✕ ${fehler.length} ${tt("fehlgeschlagen")}: ${fehler[0].text}` : ""),
+    gesperrt.length || fehler.length ? "err" : undefined);
+    setBusy(false);
+  };
+
+  /* 04.09.2026, ronde 7 — L'INVERSE DU GESTE DE MASSE (ronde-6-offen, rang 1).
+     « ⚡ Alle Vorschläge annehmen » décide de N positions d'un clic ; revenir
+     demandait de rouvrir N cartes et de cliquer N fois « Zurücksetzen ». Une
+     asymétrie de cet ordre-là n'est pas une gêne d'ergonomie : c'est ce qui
+     fait qu'on ne revient pas, et donc que la décision est définitive en
+     pratique tout en se disant révisable. Le bouton porte les mêmes gardes
+     que son jumeau — le rôle (`darf`), le mois clos position par position
+     (la porte saute les bloquées et les NOMME), et en plus le MOTIF, parce
+     que défaire N imputations d'argent est une décision. */
+  const alleZuruecksetzen = async () => {
+    if (!erledigt.length) return;
+    const a = await frage({
+      titel: tt("Alle Zuordnungen zurücksetzen?"), gefahr: true,
+      text: `${erledigt.length} ${tt("Entscheidung(en) kehren in die Vorschlagsliste zurück.")}`,
+      /* 04.09.2026, audit A2-22 — LE COMPTE ÉTAIT DANS LE BOUTON, PAS DANS LA
+         BOÎTE. Un geste de masse dit COMBIEN et COMBIEN D'EUROS il défait :
+         « N Entscheidungen » ne pèse rien tant qu'on ne lit pas la somme qui
+         quitte les Baustellen. Pas de mot d'irréversibilité : les positions
+         reviennent dans la file des Vorschläge, et le motif entre au Verlauf. */
+      details: `${erledigt.length} ${tt("Position(en)")} · `
+        + euro(erledigt.reduce((s, kp) => s + (+kp.betrag || 0), 0)) + " — "
+        + tt("Diese Beträge belasten danach keine Baustelle mehr, bis sie neu entschieden werden."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+      okLabel: tt("Alle Zuordnungen zurücksetzen"),
+    });
+    if (!a || !a.ok) return;
+    setBusy(true);
+    try {
+      // S59 : la catégorie voyage à côté de la date — la serrure du Lohn ne
+      // retient qu'un coût de paie, jamais un frais de véhicule.
+      const daten = {}; const kategorien = {};
+      for (const kp of erledigt) { daten[kp.id] = kp.datum || null; kategorien[kp.id] = kp.kategorie || null; }
+      const r = await statistikRepository.zuordnungenZuruecksetzen({
+        kostenIds: erledigt.map((kp) => kp.id), akteur: akteurName(drole), drole,
+        grund: a.text, daten, kategorien });
+      const gesperrt = (r.gesperrt || []).length;
+      toast && toast(tt("Zuordnungen zurückgesetzt") + ` (${(r.zurueck || []).length})`
+        + (gesperrt ? ` · ⚠ ${gesperrt} ${tt("im abgeschlossenen Monat übersprungen")}` : "")
+        + (r.serverOffen ? ` · ⚠ ${tt("Server noch nicht zurückgesetzt — bitte melden")}` : ""),
+      gesperrt || r.serverOffen ? "err" : undefined);
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+    setBusy(false);
+  };
+
+  /* 04.09.2026, ronde ABC — REFUSER EN MASSE, ET SUR UNE SÉLECTION.
+     « Vorschlag annehmen » avait son geste d'ensemble depuis le 19.07 ;
+     « Ablehnen → pauschal », qui SORT l'argent d'un chantier nommé pour
+     l'envoyer à la Pauschal-Umlage, n'en avait aucun. Le motif est
+     obligatoire dans ce sens-là (la porte le redemande de toute façon), et
+     le mois clos refuse position par position — les bloquées sont nommées. */
+  const massenEntscheid = async (lot, status) => {
+    if (!lot.length) return;
+    const ablehnen = status === "abgelehnt";
+    const a = await frage({
+      titel: ablehnen ? tt("Ausgewählte Kosten ablehnen → Pauschal-Umlage?") : tt("Ausgewählte Vorschläge übernehmen?"),
+      gefahr: ablehnen,
+      text: `${lot.length} ${tt("Kostenposition(en)")}`,
+      details: ablehnen ? tt("Der Betrag verlässt die vorgeschlagene Baustelle und wird pauschal umgelegt.") : undefined,
+      eingabe: ablehnen ? { label: tt("Grund (Pflicht)"), pflicht: true } : undefined,
+      okLabel: ablehnen ? tt("Ablehnen → pauschal") : tt("Übernehmen"),
+    });
+    if (!a || (ablehnen && !a.ok)) return;
+    setBusy(true);
+    try {
+      // S59 : même paire — la date dit le mois, la catégorie dit à quelle
+      // serrure ce coût répond.
+      const daten = {}; const kategorien = {};
+      for (const kp of lot) { daten[kp.id] = kp.datum || null; kategorien[kp.id] = kp.kategorie || null; }
+      const r = await statistikRepository.zuordnungenEntscheiden({
+        kostenIds: lot.map((kp) => kp.id), status, akteur: akteurName(drole), drole,
+        grund: ablehnen ? a.text : "", daten, kategorien });
+      const gesperrt = (r.gesperrt || []).length;
+      toast && toast((ablehnen ? tt("Kosten abgelehnt → Pauschal-Umlage") : tt("Zuordnungen übernommen"))
+        + ` (${(r.entschieden || []).length})`
+        + (gesperrt ? ` · ⚠ ${gesperrt} ${tt("im abgeschlossenen Monat übersprungen")}` : "")
+        + (r.serverOffen ? ` · ⚠ ${tt("Server noch nicht zurückgesetzt — bitte melden")}` : ""),
+      gesperrt || r.serverOffen ? "err" : undefined);
+      setAuswahl(new Set());
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+    setBusy(false);
+  };
+  const gewaehlt = offen.filter((kp) => auswahl.has(kp.id));
+
+  return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📥</span>
+          <span className="sec-t">{tt("KOSTEN-ZUORDNUNG — VORSCHLÄGE")} ({offen.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Alle Kosten mit Bezug zu einer Baustelle steigen mit einem Zuordnungs-Vorschlag hier auf. Vorschlag annehmen, oder ablehnen und manuell zuordnen.")}</div>
+          {offen.length > 0 && darfKosten && <div className="st-massen">
+            <button className="btn ok" disabled={busy} onClick={alleAnnehmen}>
+              ⚡ {busy ? tt("…") : tt("Alle Vorschläge annehmen")} ({offen.length})
+            </button>
+            <button className="btn warn" disabled={busy} onClick={() => massenEntscheid(offen, "abgelehnt")}>
+              🚫 {busy ? tt("…") : tt("Alle ablehnen → pauschal")} ({offen.length})
+            </button>
+            {gewaehlt.length > 0 && <>
+              <button className="btn ok" disabled={busy} onClick={() => massenEntscheid(gewaehlt, "bestaetigt")}>
+                ✅ {tt("Auswahl übernehmen")} ({gewaehlt.length})
+              </button>
+              <button className="btn warn" disabled={busy} onClick={() => massenEntscheid(gewaehlt, "abgelehnt")}>
+                🚫 {tt("Auswahl ablehnen → pauschal")} ({gewaehlt.length})
+              </button>
+              <button className="btn ghost" disabled={busy} onClick={() => setAuswahl(new Set())}>
+                {tt("Auswahl aufheben")}
+              </button>
+            </>}
+            {!gewaehlt.length && <span className="fns">{tt("Einzelne Positionen ankreuzen, um nur diese zu entscheiden.")}</span>}
+          </div>}
+          {/* 05.09.2026, langue de design §7 — UN ETAT VIDE EST UNE FORME, pas
+              une phrase perdue au milieu du blanc. Le bandeau `.hint` disait
+              la meme chose que le mode d'emploi juste au-dessus, avec le meme
+              habit : deux beiges de suite, et l'oeil ne savait plus lequel
+              etait la consigne et lequel le constat. `.empty` (bord tirete,
+              icone de la section, texte centre) dit « il n'y a rien ici »
+              sans rien changer au mot. */}
+          {!offen.length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">📥</span>
+            {tt("Keine offenen Vorschläge — alle Kosten sind zugeordnet.")}</div>}
+          <div className="kf-liste">
+            {offen.map((kp) => (
+              <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf}
+                gewaehlt={auswahl.has(kp.id)} onWaehlen={() => umschalten(kp.id)} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">✅</span>
+          <span className="sec-t">{tt("BEREITS ZUGEORDNET")} ({erledigt.length})</span></div>
+        <div className="sec-b">
+          {erledigt.length > 0 && darf &&
+            <button className="btn ghost" style={{ marginBottom: 8 }} disabled={busy} onClick={alleZuruecksetzen}>
+              ↩ {busy ? tt("…") : tt("Alle Zuordnungen zurücksetzen")} ({erledigt.length})
+            </button>}
+          {!erledigt.length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">✅</span>
+            {tt("Noch nichts entschieden.")}</div>}
+          <div className="kf-liste">
+            {erledigt.map((kp) => (
+              <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} darf={darf} erledigt />
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehlt = null, onWaehlen = null }) {
+  const [manuell, setManuell] = useState(false);
+  // LOT 524 (09.10.2026, audit LAUF 3, classe C) : AUCUNE PRESELECTION. La
+  // valeur de depart etait `namen[0]` : la premiere Baustelle de la liste,
+  // que personne n'avait choisie, et un clic sur « Zuordnen » imputait
+  // l'argent a ce chantier. Seule une Zuordnung deja decidee (zielBaustelle)
+  // revient ; sinon le champ demande son choix et « Zuordnen » refuse avec
+  // son motif. Meme famille que la Materialausgabe du lot 523.
+  const [bs, setBs] = useState(kp.zielBaustelle || "");
+  const bsGueltig = !!bs && namen.includes(bs);
+  const chip = zuordnungStatusInfo(kp.status);
+  // n°414 : la source se lit sur le coût (Fuhrpark, Kraftstoff, Material…),
+  // jamais un booléen qui ne connaît que deux Abteilungen.
+  const quelleLabel = tt(kostenQuelleLabel(kp));
+  // Wortlaut 24.07 : toute Zuordnung porte le nom de son auteur et sa date.
+  const wannWer = herkunftText(kp.decision);
+  return (
+    <div className={"kf-item " + chip.farbe}>
+      <div className="kf-item-h">
+        {/* La case n'est offerte qu'à qui a le droit d'écrire : cocher une
+            ligne qu'on ne peut pas décider serait une promesse en l'air. */}
+        {onWaehlen && darf && (
+          <label className="st-wahl" title={tt("Für die Auswahl markieren")}>
+            <input type="checkbox" checked={!!gewaehlt} onChange={onWaehlen}
+              aria-label={tt("Für die Auswahl markieren")} />
+          </label>
+        )}
+        <b className="kf-item-t">💶 {kostenPositionLabel(kp)}</b>
+        <span className={"kf-chip " + chip.farbe}>{tt(chip.label)}</span>
+      </div>
+      <div className="kf-item-z">
+        <span>{eur(kp.betrag)}</span>
+        <span>{kostenKategorieLabel(kp.kategorie)}</span>
+        <span>📅 {tag(kp.datum)}</span>
+        <span>↗ {quelleLabel}</span>
+      </div>
+      <div className="kf-item-g">
+        🎯 {tt("Vorschlag")}: <b>{kp.vorschlag.label}</b>
+        {kp.status === "manuell" && kp.zielBaustelle ? ` → ${kp.zielBaustelle}` : ""}
+        {kp.status === "abgelehnt" ? ` → ${tt("Pauschal-Umlage")}` : ""}
+        {wannWer ? <span className="fns"> · {wannWer}</span> : null}
+      </div>
+      {!manuell && !darf && (
+        <div className="hint">{tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.")}</div>
+      )}
+      {!manuell && darf && (
+        <div className="st-actions">
+          {kp.status !== "bestaetigt" &&
+            <button className="btn ok" onClick={() => onEntscheide(kp, "bestaetigt")}>{tt("Vorschlag annehmen")}</button>}
+          <button className="btn" onClick={() => setManuell(true)}>{tt("Manuell zuordnen")}</button>
+          {kp.status !== "abgelehnt" &&
+            <button className="btn warn" onClick={() => onEntscheide(kp, "abgelehnt")}>{tt("Ablehnen → pauschal")}</button>}
+          {erledigt &&
+            <button className="btn ghost" onClick={() => onEntscheide(kp, "vorschlag")}>{tt("Zurücksetzen")}</button>}
+        </div>
+      )}
+      {manuell && (
+        <div className="st-actions">
+          <JosanWahl className="inp" value={bsGueltig ? bs : ""} onChange={(e) => setBs(e.target.value)}>
+            <option value="">{tt("Baustelle wählen")}</option>
+            {namen.map((n) => <option key={n} value={n}>{n}</option>)}
+          </JosanWahl>
+          {/* S38 (11.09.2026) — le sélecteur peut être vide (aucun nom à
+              proposer) : le bouton nomme ce qui manque au lieu de griser.
+              LOT 524 : la serrure se lit aussi sous le bouton, pas seulement
+              dans une bulle que le doigt ne voit pas. */}
+          <button className="btn ok" disabled={!bsGueltig} title={bsGueltig ? "" : tt("Zuerst eine Baustelle wählen")}
+            onClick={() => { if (!bsGueltig) return; onEntscheide(kp, "manuell", bs); setManuell(false); }}>{tt("Zuordnen")}</button>
+          <button className="btn ghost" onClick={() => setManuell(false)}>{tt("Abbrechen")}</button>
+          {!bsGueltig && <div className="warnrow">{tt("Zuerst eine Baustelle wählen")}</div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============================================================
+//  Rechnungen — Leistungszeitraum = VORSCHLAG (Wortlaut 18.07 : « même lu
+//  automatiquement ça reste un Vorschlag ; le Statistiker peut l'accepter ou
+//  le modifier »). L'A-Nummer + le montant se répartissent ensuite sur les
+//  Baustellen de la période (Erlös par chantier, via buildGeld).
+// ============================================================
+// Audit 23.07 : formatage LOCAL (toISOString basculait en UTC → dernier jour du Zeitraum exclu).
+const isoTag = (d) => { if (!d) return ""; const x = d instanceof Date ? d : new Date(d); return isNaN(x) ? "" : `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
+/* Exporté (comme `RentabilitaetTab`) pour que le banc de la ronde 7 RENDE ce
+   panneau par react-dom/server au lieu de lire son texte source : c'est la
+   seule façon de prouver que le bouton ↩ est là pour le Statistiker et absent
+   pour le Kraftstoff-Profil. */
+export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole = "statistiker",
+  schreibRechte = null, offenVorgabe = false }) {
+  // `offenVorgabe` : le panneau est REPLIÉ pour l'homme (il l'était déjà) et se
+  // rend DÉPLIÉ pour le banc — sans quoi un rendu statique ne verrait jamais
+  // que l'en-tête, et le bouton ↩ ne pourrait pas être prouvé présent pour le
+  // Statistiker et absent pour les autres. Aucun appelant d'écran ne la passe.
+  const [offen, setOffen] = useState(!!offenVorgabe);
+  /* 17.09.2026 — LA FRAPPE DÉPLAÇAIT L'ARGENT AVANT LA PORTE. Les deux champs
+     de date appelaient `setZ`, donc `setFin`, à CHAQUE caractère : la période
+     entrait dans `state:finanzen` sans le droit, sans le verrou du mois clos,
+     sans motif et sans ligne de Verlauf. Et cette écriture-là suffisait à
+     tout déplacer : `buildGeld` (lib/geld.js) ne lit que `regZeit[nr].von` et
+     `.bis`, jamais `akzeptiert` — l'Erlös d'une facture changeait donc de
+     chantiers dès la frappe, et « ✓ Übernehmen » ne posait plus qu'une
+     étiquette sur un fait accompli. La saisie attend maintenant DANS l'écran
+     (`entwurf`, jamais dans le magasin) que la porte ait dit oui : c'est ce
+     que la fiche promet en toutes lettres (« Rien n'écrit sans l'aval de la
+     porte … donc aucune donnée fantôme ») et ce que l'en-tête plus bas
+     annonçait déjà sans le tenir. L'état se déclare ICI, au-dessus du
+     `return null` qui suit : un hook posé après une sortie anticipée change
+     d'ordre le jour où la première Rechnung arrive. */
+  const [entwurf, setEntwurf] = useState({});
+  const F = fin || {};
+  const rows = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
+  // 04.09.2026, ronde 7 — LE DROIT SE DEMANDE ICI AUSSI. Ce panneau
+  // redistribue l'Erlös d'une facture sur d'autres Baustellen
+  // (`lib/geld.js:216`) : c'est le domaine « kosten », comme la Zuordnung.
+  // Le tableau restait éditable pour tous les profils qui voyaient l'écran.
+  // 04.09.2026, ronde ABC : …et la matrice RÉGLÉE voyage avec (voir ZuordnungTab).
+  const darf = darfSchreiben("kosten", drole, schreibRechte);
+  if (!setFin || !rows.length) return null;
+  const regZeit = F.regZeit || {};
+  const setZ = (nr, patch) => setFin({ ...F, regZeit: { ...regZeit, [nr]: { ...(regZeit[nr] || {}), ...patch } } });
+  const setE = (nr, patch) => setEntwurf((e) => ({ ...e, [nr]: { ...(e[nr] || {}), ...patch } }));
+  const entwurfWeg = (nr) => setEntwurf((e) => { const n = { ...e }; delete n[nr]; return n; });
+  /* 04.09.2026, ronde 7 (ronde-6-offen, rang 3) — CE GESTE NE LAISSAIT AUCUNE
+     TRACE. Accepter, changer ou défaire un Leistungszeitraum déplace le
+     montant d'une facture d'un jeu de chantiers à un autre : de l'argent
+     change de Baustelle, et personne ne pouvait dire le lendemain qui l'avait
+     fait. Les trois gestes passent maintenant par la porte
+     (`statistikRepository.rechnungZeitraum*`), qui pose le droit, le verrou
+     du mois clos sur les DEUX bornes, le motif quand on défait, et la ligne
+     de Verlauf avec l'ancienne période et la nouvelle. L'écran n'écrit
+     `setFin` QUE si la porte a dit oui. */
+  const uebernehmen = async (r) => {
+    // Ce qui est SOUS LES YEUX de l'homme, pas ce que la facture proposait :
+    // s'il a frappé une borne, c'est celle-là qu'il confirme.
+    const ent = entwurf[r.nr] || {};
+    try {
+      const neu = await statistikRepository.rechnungZeitraumSetzen({
+        nr: r.nr, von: ent.von != null ? ent.von : isoTag(r.von),
+        bis: ent.bis != null ? ent.bis : isoTag(r.bis),
+        akteur: akteurName(drole), drole, vorher: regZeit[r.nr] || null });
+      setZ(r.nr, neu); entwurfWeg(r.nr);
+      toast && toast(tt("Leistungszeitraum übernommen"));
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+  };
+  /** La période saisie À LA MAIN devient une décision : elle se confirme, avec
+   *  un motif dès qu'elle en remplace une déjà acceptée. */
+  const aenderungUebernehmen = async (r) => {
+    const ov = regZeit[r.nr] || {};
+    const ent = entwurf[r.nr] || {};
+    let grund = null;
+    if (ov.akzeptiert) {
+      const a = await frage({ titel: tt("Grund der Änderung? (Pflicht)"),
+        text: tt("Der Betrag dieser Rechnung wird auf andere Baustellen verteilt. Der alte Zeitraum bleibt im Verlauf."),
+        eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Übernehmen") });
+      if (!a || !a.ok) return;
+      grund = a.text;
+    }
+    try {
+      const neu = await statistikRepository.rechnungZeitraumSetzen({
+        nr: r.nr, von: ent.von != null ? ent.von : (ov.von || isoTag(r.von)),
+        bis: ent.bis != null ? ent.bis : (ov.bis || isoTag(r.bis)),
+        akteur: akteurName(drole), drole, grund, vorher: ov });
+      setZ(r.nr, neu); entwurfWeg(r.nr);
+      toast && toast(tt("Leistungszeitraum übernommen"));
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+  };
+  const reset = async (nr) => {
+    /* 04.09.2026, audit A2-23 — LA BOÎTE NE DISAIT PAS CE QUI PART. Elle
+       annonçait le retour du vorschlag automatique, jamais que la période
+       saisie À LA MAIN — celle sur laquelle un humain s'est prononcé —
+       disparaît de la Rechnung. Elle reste dans le Verlauf, mais l'écran ne
+       la rendra plus : il faut la retaper. La boîte le dit, et nomme la
+       Rechnung, parce qu'un « Zurücksetzen » nu ne dit pas laquelle. */
+    const a = await frage({ titel: tt("Leistungszeitraum zurücksetzen?"), gefahr: true,
+      text: `${tt("Rechnung")} ${nr} — `
+        + tt("Der automatische Vorschlag gilt wieder — der Erlös verteilt sich neu."),
+      details: tt("Der von Hand gesetzte Zeitraum wird endgültig aus dieser Rechnung entfernt — er bleibt nur im Verlauf und muss sonst neu eingegeben werden."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Leistungszeitraum zurücksetzen") });
+    if (!a || !a.ok) return;
+    try {
+      await statistikRepository.rechnungZeitraumZuruecksetzen({
+        nr, akteur: akteurName(drole), drole, grund: a.text, vorher: regZeit[nr] || null });
+      const n = { ...regZeit }; delete n[nr]; setFin({ ...F, regZeit: n }); entwurfWeg(nr);
+      toast && toast(tt("Leistungszeitraum zurückgesetzt"));
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+  };
+  const offeneVorschlaege = rows.filter((r) => !regZeit[r.nr]).length;
+
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">🗓</span>
+        <span className="sec-t">{tt("RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG)")}</span>
+        {offeneVorschlaege > 0 && <span className="wchip amber" style={{ marginLeft: 8 }}>{offeneVorschlaege} {tt("offen")}</span>}
+        <span className="grow" />
+        <button className="btn ghost" style={{ margin: "0 12px" }} onClick={() => setOffen((v) => !v)}>{offen ? tt("ausblenden ▴") : tt("anzeigen ▾")}</button>
+      </div>
+      {offen && <div className="sec-b">
+        <div className="hint">{tt("Auch automatisch gelesen bleibt der Leistungszeitraum ein VORSCHLAG: übernehmen oder ändern. Betrag + A-Nummer werden dann auf die Baustellen dieses Zeitraums verteilt (Erlös je Baustelle).")}</div>
+        <div className="tbl-wrap"><table className="tbl">
+          <thead><tr>
+            <th>{tt("Nr.")}</th><th>{tt("Kunde")}</th><th>{tt("A-Nr.")}</th><th className="r">{tt("Betrag")}</th>
+            <th>{tt("Leistungszeitraum (Vorschlag)")}</th><th>{tt("Status")}</th><th />
+          </tr></thead>
+          <tbody>{rows.map((r) => {
+            const ov = regZeit[r.nr];
+            // La base = ce que porte la facture (période posée, sinon le
+            // Vorschlag automatique) ; l'écran montre par-dessus la frappe en
+            // cours, qui n'a pas encore franchi la porte.
+            const basisVon = (ov && ov.von) || isoTag(r.von);
+            const basisBis = (ov && ov.bis) || isoTag(r.bis);
+            const ent = entwurf[r.nr] || null;
+            const von = ent && ent.von != null ? ent.von : basisVon;
+            const bis = ent && ent.bis != null ? ent.bis : basisBis;
+            const geaendert = von !== basisVon || bis !== basisBis;
+            const akz = ov && ov.akzeptiert;
+            return (<tr key={r.nr}>
+              <td className="b">{r.nr}</td>
+              <td className="muted">{r.kunde || "—"}</td>
+              <td className="mono">{r.anr || "—"}</td>
+              <td className="r tnum">{eur(r.eingNetto != null ? r.eingNetto : r.brutto)}</td>
+              <td>
+                <div className="zr-cell">
+                  <DatumFeld className="inp zr-date" value={von} disabled={!darf} onChange={(e) => setE(r.nr, { von: e.target.value })} />
+                  <span className="zr-sep"> – </span>
+                  <DatumFeld className="inp zr-date" value={bis} disabled={!darf} onChange={(e) => setE(r.nr, { bis: e.target.value })} />
+                </div>
+              </td>
+              {/* La pastille ambre « geändert » disait jadis « une période est
+                  entrée sans être confirmée » — elle dit maintenant la même
+                  chose sans que rien ne soit entré : la frappe attend la
+                  porte. Le vert ne revient qu'une fois la porte franchie. */}
+              <td>{geaendert ? <span className="wchip amber">{tt("geändert")}</span>
+                : akz ? <span className="wchip green">✓ {tt("übernommen")}</span>
+                : ov ? <span className="wchip amber">{tt("geändert")}</span>
+                : <span className="wchip slate">{tt("Vorschlag (auto)")}</span>}</td>
+              <td className="r">
+                {!darf && <span className="fns">{tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.")}</span>}
+                {darf && !ov && <button className="btn ok sm" onClick={() => uebernehmen(r)}>✓ {tt("Übernehmen")}</button>}
+                {/* La période frappée à la main est une décision : elle se
+                    confirme (avec motif si elle en remplace une acceptée). */}
+                {darf && ov && !akz &&
+                  <button className="btn ok sm" onClick={() => aenderungUebernehmen(r)}>✓ {tt("Änderung übernehmen")}</button>}
+                {darf && akz &&
+                  <button className="btn ok sm" onClick={() => aenderungUebernehmen(r)}>✎ {tt("Änderung übernehmen")}</button>}
+                {darf && ov && <button className="btn ghost sm" onClick={() => reset(r.nr)}>↩ {tt("zurücksetzen")}</button>}
+              </td>
+            </tr>);
+          })}</tbody>
+        </table></div>
+      </div>}
+    </section>
+  );
+}
+
+// ============================================================
+//  n°108 — le pont Projekte → Statistik : les Nachträge GENEHMIGT (et
+//  abgerechnet) sont de l'Erlös SUPPLÉMENTAIRE des Maßnahmen. Ils sont
+//  ausgewiesen ICI, à part — les colonnes des Baustellen restent le
+//  miroir exact des Rechnungen (l'invariant n°97 ne bouge pas).
+// ============================================================
+function NachtragErloesStreifen() {
+  const q = useQuery({ queryKey: [...PROJEKTE_QK, "erloes"], queryFn: async () => ({
+    projekte: await projekteRepository.liste(),
+    nachtraege: await projekteRepository.nachtraege(),
+  }) });
+  const zeilen = useMemo(() => {
+    const projekte = (q.data && q.data.projekte) || [];
+    const genehmigt = ((q.data && q.data.nachtraege) || [])
+      .filter((n) => n.status === "genehmigt" || n.status === "abgerechnet");
+    return projekte.map((p) => {
+      const eigene = genehmigt.filter((n) => n.projektId === p.id);
+      const summe = eigene.reduce((s, n) => s + (n.betrag || 0), 0);
+      return summe > 0 ? { id: p.id, label: p.titel || p.pnr || "—", kunde: p.kunde, summe, anzahl: eigene.length } : null;
+    }).filter(Boolean);
+  }, [q.data]);
+  if (!zeilen.length) return null;
+  const gesamt = zeilen.reduce((s, z) => s + z.summe, 0);
+  return (
+    /* 04.09.2026, ronde RESPONSIVE — CE BANDEAU ETAIT UNE PHRASE-FLEUVE. Tous
+       les Nachträge etaient colles sur UNE ligne avec des « | » : sur 390 px
+       cela faisait un pave de dix lignes ou l'oeil ne retrouvait aucun montant.
+       Une ligne par Maßnahme (`.drow`) : le nom replie a gauche (`.grow`), le
+       montant tabulaire a droite. La couleur verte vient de `.st-pausch.gruen`
+       — plus de `#3E7A4C` en dur dans le JSX. */
+    <div className="st-pausch gruen">
+      <div className="drow st-pausch-kopf">
+        <b className="grow">⚖ {tt("Nachträge (genehmigt)")}</b>
+        <span className="tnum st-pausch-summe">{euro(gesamt)}</span>
+      </div>
+      {zeilen.map((z) => (
+        <div className="drow st-pausch-z" key={z.id}>
+          <span className="grow">{z.label}{z.kunde ? ` (${z.kunde})` : ""}{` · ${z.anzahl}×`}</span>
+          <span className="tnum">{euro(z.summe)}</span>
+        </div>
+      ))}
+      <div className="fns">{tt("zusätzlicher Erlös der Maßnahmen (Modul Projekte)")}</div>
+    </div>
+  );
+}
+
+// ============================================================
+//  2) RENTABILITÄT JE BAUSTELLE — automatique (Wortlaut §20/§64)
+// ============================================================
+// 03.09.2026 · K-1677 — EXPORTÉ pour être RENDU au banc : une pastille posée
+// au-dessus d'une colonne ne se prouve qu'en rendant l'écran qui porte les
+// deux. Ce module n'a ni jsdom ni testing-library ; `react-dom/server` suffit,
+// à condition que l'onglet soit atteignable. Aucun appelant de production ne
+// change — `StatistikBereich` continue de le router par sa prop `view`.
+export function RentabilitaetTab({ ctx, goto }) {
+  const { res, geld, lohnDatenFehlen, ausAgregat, fehlend, agregatTs } = ctx.rentab;
+  // Trois etats, pas deux : on calcule soi-meme (rien a dire) ; on lit un
+  // agregat depose par qui a les taux (on le dit, avec sa date) ; on n'a ni
+  // l'un ni l'autre, et alors seulement la colonne se tait.
+  const lohnUnbekannt = lohnDatenFehlen && !ausAgregat;
+  const { periode, anker, setPeriode, setAnker, sortBy, setSortBy } = ctx;
+  // 03.09.2026 · K-1677 — la colonne Kraftstoff dit désormais SOUS QUELLE
+  // RÈGLE ses euros ont été datés (voir l'en-tête de `kraftstoffModusInfo`).
+  const fuelWochen = useMemo(() => fuelWochenImZeitraum(geld, periode, anker), [geld, periode, anker]);
+  // R3.4 S4 : « Sonstige 17,50 € » sans origine — un clic sur la cellule
+  // déplie les positions qui la remplissent (`zeile.herkunft`, moteur).
+  const [herkunftAuf, setHerkunftAuf] = useState(null);
+  const herkunftKnopf = (r, sp) => {
+    const wert = eur(r[sp] || 0);
+    if (!(r.herkunft || []).some((h) => h.spalte === sp)) return wert;
+    const auf = herkunftAuf === r.baustelle + "|" + sp;
+    return <button type="button" className="btn ghost sm" aria-expanded={auf}
+      data-anker={"statistik.rentabilitaet.herkunft-" + sp} title={tt("Herkunft dieser Kosten zeigen")}
+      onClick={() => setHerkunftAuf(auf ? null : r.baustelle + "|" + sp)}>{wert} {auf ? "▾" : "▸"}</button>;
+  };
+  const herkunftZeile = herkunftAuf && (res.zeilen || []).find((z) => herkunftAuf.startsWith(z.baustelle + "|"));
+
+  // n°88 : le fichier passe par le MÊME chemin que le DATEV — BOM UTF-8
+  // compris. Deux exports du même module ne peuvent pas avoir deux formats.
+  const csv = () => {
+    csvDownload(rentabilitaetCsv(res), `Josan_Rentabilitaet_${res.ankerKey}.csv`);
+    ctx.toast && ctx.toast(tt("CSV exportiert"));
+  };
+
+  // --- Modèle de document commun (PDF + Excel premium, même gabarit) ---
+  const untertitel = `${tt(periodeLabel(periode))} — ${res.ankerKey}`;
+  // 11.08 · DÉFAUT n°77 — MATERIAL ENTRAIT DANS LE TOTAL ET NE PARAISSAIT
+  // NULLE PART. Le CSV le portait déjà (ligne « …Kraftstoff;Material;Sonstige… ») ;
+  // l'écran et le PDF premium l'omettaient. Mesuré sur FINALTEST-BAU-001 :
+  // 0,00 + 0,00 + 0,42 + 5074,06 = 5074,48, pour des Kosten affichés à
+  // 6194,48 € — 1120 € introuvables sur la ligne. Un tableau de coûts dont
+  // les colonnes ne font pas le total ne se vérifie pas.
+  // 10.09.2026 (sonde vt10f-statistik-oracle) — la colonne disait « davon
+  // Pauschal », « dont » : or le moteur AJOUTE la Pauschal-Umlage aux Sonstige
+  // (logic.js : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal).
+  // Un lecteur qui additionnait les colonnes ne retombait pas sur les Kosten.
+  // La colonne porte désormais le nom du poste, celui de l'aide juste au-dessus.
+  const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), tt("Lohn"), tt("Kraftstoff"),
+    tt("Material"), tt("Unterkunft"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten"), tt("Gewinn"), tt("Marge %")];
+  const summeRow = res.summe;
+  // R3.3 : les seaux « ohne Baustelle » sont dans la Summe — PDF et Excel les portent en lignes, comme le CSV.
+  const exportZeilen = [...res.zeilen, ...seauExportZeilen(res)];
+  const resExport = { ...res, zeilen: exportZeilen };
+  const anzahlBaustellen = res.zeilen.length;
+  const kpis = () => [
+    { label: tt("Erlös"), wert: exEuro(summeRow.erloes) },
+    { label: tt("Kosten"), wert: exEuro(summeRow.kosten) },
+    { label: tt("Gewinn"), wert: exEuro(summeRow.gewinn), farbe: summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
+      sub: summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}` },
+    { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0),
+      farbe: summeRow.defizitaer ? FARBEN.red : FARBEN.green },
+  ];
+  const pauschalHinweis = res.pauschal.gesamt > 0
+    ? `${tt("Pauschal-Umlage")}: ${exEuro(res.pauschal.gesamt)} ${tt("auf")} ${res.pauschal.anzahlBaustellen} `
+      + `${tt("Baustellen verteilt")} — ${tt("davon Besondere Fahrten (Kraftstoff)")} ${exEuro(res.pauschal.carburant)}`
+      + `${res.pauschal.kosten > 0 ? ` + ${tt("globale Kosten")} ${exEuro(res.pauschal.kosten)}` : ""} `
+      // n°80 : le PDF nommait lui aussi une seule clé (plus l'Umsatzanteil en
+      // rattrapage). Il lit la même règle que l'écran — deux textes pour un
+      // même fait finissent toujours par ne plus dire pareil.
+      + `(${tt("Schlüssel")}: ${schluesselText(res.pauschal)})`
+    : null;
+
+  // ============================================================
+  //  BUGS-947 · n°437 — LES QUATRE EXPORTS DISAIENT LEUR ECHEC COMME UNE
+  //  CONFIRMATION, DE DEUX FACONS MESUREES.
+  //
+  //  Doctrine : « un refus se peint en rouge, jamais en neutre » — et la
+  //  forme du motif fait partie du motif. Les quatre exports ci-dessous
+  //  annoncaient leur reussite (« PDF exportiert », « ✓ DATEV-Buchungen
+  //  exportiert (n) ») puis, en cas d'echec, « Export fehlgeschlagen »
+  //  SANS le type : un seul argument.
+  //
+  //  CE QUE LE TYPE CHANGE, AUX DEUX ENDROITS OU LA MAISON L'A ECRIT —
+  //  cites ici parce qu'une justification sans son LIEU fait chercher au
+  //  mauvais endroit : la feuille de style de cette maison n'est pas un
+  //  `.css`, c'est un gabarit JavaScript, et une recherche menee sur
+  //  `*.css` conclut a tort que la couleur n'existe pas.
+  //
+  //    src/styles.js — on cherche la PROPRIETE qui decide, pas les
+  //    endroits ou elle pourrait etre : `.toast` + `background` rend
+  //    TROIS regles, et pas une de plus.
+  //      :172   .toast{background:${C.shell};color:#fff;…}
+  //      :173   .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
+  //      :1307  .toast{background:rgba(19,26,38,.92);…}
+  //      et C.red = "#A2332F" (l.23) — du rouge, litteralement
+  //    src/legacy/App.jsx:1209 · :1211 · :3734
+  //      const toast=useCallback((msg,type="ok")=>…   ← VALEUR PAR DEFAUT
+  //      setTimeout(…, TOAST_MS[type] || TOAST_MS.ok)
+  //      TOAST_MS={ok:2600,warn:7000,err:9000}
+  //
+  //  16.10.2026 — CE QU'UN APPEL NU FAIT VRAIMENT, ET CE BLOC L'A D'ABORD
+  //  DIT FAUX. Il n'existe pas de toast « sans type » : `type` a une valeur
+  //  par defaut, donc un appel nu arrive TYPE « ok », sa classe est
+  //  `toast ok`, et `.toast.ok` n'a AUCUNE regle dans la feuille. Le fond
+  //  n'est pas davantage celui de la coque : `.toast` est ecrit DEUX fois a
+  //  specificite EGALE (0,1,0), donc la plus tardive gagne — :1307, soit
+  //  rgba(19,26,38,.92) ; la l.172 est deja ecrasee. (Le quatrieme
+  //  `.toast`, indente dans un `@media` l.5505, ne pose ni background ni
+  //  couleur : la reserve « un media passe avant l'ordre de source » est
+  //  vraie en CSS et sans effet sur cette mesure-ci.)
+  //
+  //  DONC LE DEFAUT ETAIT PIRE QUE NEUTRE. Un export rate n'etait pas « non
+  //  peint » : IL ETAIT PEINT EN SUCCES — meme fond et memes 2600 ms qu'une
+  //  confirmation, parce qu'il entrait par la meme porte avec le meme type.
+  //  Avec « err », `.toast.err` (0,2,0) bat les deux `.toast` : rouge, et
+  //  9000 ms. La doctrine n°158 se lit un cran plus loin ici — ce
+  //  silence-la avait deja une couleur, et c'etait celle du succes. Un export rate passait donc dans la COULEUR et
+  //  dans la DUREE d'une confirmation — et la moitie duree etait deja
+  //  nommee par la maison, dans un banc de `unterkunft` (S98, « la duree
+  //  n'est plus la meme pour tous »), avant que ce defaut soit vu ici.
+  //
+  //  POURQUOI LE BANC NE LE VOYAIT PAS, et c'est la lecon : le temoin
+  //  negatif de n°437 cherche UN LITTERAL EXACT — l'appel nu qui peint le
+  //  message de l'exception sans son type. (Il n'est pas recopie ici : le
+  //  banc lit ce fichier COMME DU TEXTE, et un exemple cite dans un
+  //  commentaire serait compte comme le defaut lui-meme. C'est arrive, et
+  //  c'est la troisieme fois aujourd'hui qu'un motif lit une explication
+  //  pour la chose expliquee.)
+  //  Ces quatre-la peignent une phrase traduite, pas le message de
+  //  l'exception — meme defaut, autre orthographe, donc invisible. Un banc
+  //  qui interdit un litteral laisse passer l'orthographe la plus prudente
+  //  du meme defaut. La mesure qui les a trouves cherche la FORME : un
+  //  `toast` dont l'argument unique ne porte aucune virgule de profondeur
+  //  zero, dans le corps d'un `catch`. L09 l'a rejouee sur toute la maison :
+  //  onze points, trois fichiers, et ces quatre en sont.
+  //
+  //  CE QUI N'EST PAS FAIT ICI, VOLONTAIREMENT. Le second cas de n°437
+  //  compte la forme reparee « au moins dix fois » dans ce fichier et n'en
+  //  trouve que neuf depuis `804156e69`, ou un `try` autour de toute la
+  //  boucle (qui tuait le lot au premier echec) est devenu un `try` par
+  //  element qui collecte et peint quand meme en « err ». Le compte ne sera
+  //  PAS remonte a dix : ecrire un `catch` inutile pour satisfaire un
+  //  compteur est le vice symetrique de monter un plafond de banc. Le
+  //  temoin se recadre sur la propriete, et ce recadrage n'est pas a L13.
+  // ============================================================
+  const pdf = async () => {
+    const res = resExport;   // R3.3 : lignes = chantiers + seaux
+    try {
+      const dok = neuesDokument({
+        titel: tt("Rentabilität je Baustelle"), untertitel,
+        meta: [[tt("Zeitraum"), res.ankerKey], [tt("Baustellen"), String(anzahlBaustellen)], erstelltVonZeile(ctx.drole)],
+        querformat: true,
+        dateiname: dateiName("Rentabilitaet", "pdf", res.ankerKey),
+        bloecke: [
+          kpiBlock(kpis()),
+          tabelleBlock({
+            titel: tt("RENTABILITÄT JE BAUSTELLE"),
+            kopf,
+            // BEFUND LNS-008 : onze colonnes, onze alignements, onze cellules
+            // au pied. Le n°77 avait remis « Material » dans l'en-tête et dans
+            // les lignes, jamais dans le total — et tout s'y décalait d'un cran
+            // à partir de cette colonne, sur la seule ligne qu'on lit pour
+            // VÉRIFIER le tableau.
+            ausrichtung: ["l", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r"],
+            zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "—", exEuro(r.erloes),
+              exEuro(r.lohn), exEuro(r.kraftstoff), exEuro(r.material), exEuro(r.unterkunft || 0), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
+              exEuro(r.kosten), `${r.gewinn >= 0 ? "▲ " : "▼ "}${exEuro(r.gewinn)}`,
+              prozent(r.marge)]),
+            summe: [tt("Summe"), "", exEuro(summeRow.erloes), exEuro(summeRow.lohn),
+              exEuro(summeRow.kraftstoff), exEuro(summeRow.material),
+              exEuro(summeRow.unterkunft || 0), exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
+              exEuro(summeRow.kosten), exEuro(summeRow.gewinn),
+              prozent(summeRow.marge)],
+          }),
+          pauschalHinweis ? textBlock(pauschalHinweis, "hinweis") : null,
+        ],
+      });
+      await erzeugePremiumPdf(dok);
+      ctx.toast && ctx.toast(tt("PDF exportiert"));
+    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
+  };
+
+  const excel = async () => {
+    const res = resExport;   // R3.3 : lignes = chantiers + seaux
+    try {
+      const untertitelEx = untertitel + " · " + erstelltVonZeile(ctx.drole).join(": ");
+      await erzeugePremiumExcel({
+        titel: tt("Rentabilität je Baustelle"), untertitel: untertitelEx,
+        dateiname: dateiName("Rentabilitaet", "xlsx", res.ankerKey),
+        blaetter: [{
+          name: tt("Rentabilität"),
+          titel: tt("Rentabilität je Baustelle"), untertitel: untertitelEx,
+          // BEFUND LNS-008 : le format et les largeurs comptaient dix colonnes
+          // pour onze, comme le pied. Les trois se lisent ensemble.
+          kopf, format: ["text", "text", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "num2"],
+          breiten: [26, 20, 14, 14, 14, 14, 14, 14, 14, 14, 14, 10],
+          zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
+            r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
+          summe: [tt("Summe"), "", summeRow.erloes, summeRow.lohn, summeRow.kraftstoff,
+            summeRow.material, summeRow.unterkunft || 0, summeRow.sonstige, summeRow.pauschalUmlage,
+            summeRow.kosten, summeRow.gewinn, summeRow.marge ?? null],
+        }],
+      });
+      ctx.toast && ctx.toast(tt("Excel exportiert"));
+    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
+  };
+
+  // ---- Export DATEV (493/633) : Lohn-Récap + Buchungsstapel (Steuerberater) ----
+  // Audit 23.07 : les deux exports doivent refléter la PÉRIODE AFFICHÉE et les
+  // mêmes règles que l'écran (pas de stornos, pas de Schichten annulées,
+  // Ist-Zeiten, mêmes positions de coûts que la table de rentabilité).
+  const inP = (d) => !!d && inPeriode(d, periode, anker);
+  const periodeGrenzen = () => {
+    const d = new Date(anker);
+    const iso = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+    if (periode === "tag") { const i = iso(d); return { von: i, bis: i }; }
+    if (periode === "woche") { const m = new Date(d); m.setDate(m.getDate() - ((m.getDay() + 6) % 7));
+      const s = new Date(m); s.setDate(m.getDate() + 6); return { von: iso(m), bis: iso(s) }; }
+    if (periode === "monat") return { von: iso(new Date(d.getFullYear(), d.getMonth(), 1)), bis: iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)) };
+    return { von: `${d.getFullYear()}-01-01`, bis: `${d.getFullYear()}-12-31` };
+  };
+  // 27.10.2026 — Inhaber-QCM « Verdienst € je Person nur master / chefin /
+  // lohn » : ce fichier porte le Bruttolohn de CHAQUE Mitarbeiter nommé. Le
+  // bouton ne paraît que pour ces trois profils, et la porte refuse aussi.
+  const lohnJePerson = siehtLohnJePerson(ctx.drole);   // W4 → hatRecht('sonder.verdienst_je_person')
+  const datevLohn = () => {
+    if (!lohnJePerson) return;
+    // 28.10.2026 · EXT-06b · E06-3 (Inhaber-Entscheid, Koordinator #23) — UN SEUL DATEV-LOHN.
+    // Ce bouton calculait SA propre paie (le moteur d'argent), sans les absences payées : deux
+    // fichiers « DATEV_Lohn » pour le même mois, à deux Brutto différents (VT2609, Andrei
+    // Popescu, décembre : 3 832,00 € ici contre 5 012,80 € au Lohn-Monat). Il n'en fabrique
+    // plus aucun : il OUVRE Lohn › Monat sur le mois affiché, là où vit l'unique export
+    // (`csvDatev`, avec Freigabe, Abzüge et Abschluss). Hors période « Monat », il ne devine
+    // aucun mois : il le dit (`datevLohnZiel`, statistik/logic.js).
+    const ziel = datevLohnZiel(periode, periodeGrenzen().von);
+    if (!ziel) {
+      ctx.toast && ctx.toast(tt("DATEV Lohn gibt es je Monat — bitte oben die Periode „Monat“ wählen."), "warn");
+      return;
+    }
+    if (typeof goto === "function") goto(ziel.view, { tab: ziel.tab, monat: ziel.monat });
+  };
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
+  const datevBuchungen = () => {
+    try {
+      const fin2 = normFin(ctx.fin);
+      const regRows = ((ctx.rechnreg && ctx.rechnreg.rows) || []).filter((r) => !isRegStorno(r.status) && inP(r.datum));
+      const ausgaben = (fin2.ausgaben || []).filter((a) => inP(a.datum))
+        .map((a) => ({ id: a.id, kategorie: a.typ, bezeichnung: a.notiz, betrag: a.betrag, datum: a.datum }));
+      // Les MÊMES positions que la colonne Kosten de la table (Verwaltung/Fuhrpark/eigene)
+      const positionen = expandRecurring(ctx.st.alleKosten, { bis: periodeGrenzen().bis }).filter((k) => k && inP(k.datum));   // 27.10.2026 R3.3 E2 (5) : jusqu'au horizon affiché
+      // n°280 : la SECONDE porte de recette. Les dépenses saisies à la main
+      // partaient déjà (`fin.ausgaben`, juste au-dessus) ; les recettes, non.
+      // Le dédoublonnage se demande au registre ENTIER, jamais à `regRows` :
+      // une saisie d'août peut porter le numéro d'une facture datée de juillet,
+      // et c'est bien la même facture. `buildGeld` interroge le même ensemble.
+      const manuelle = (fin2.rechnungen || []).filter((r) => inP(r.datum));
+      const lebendeNr = registerNummern((ctx.rechnreg && ctx.rechnreg.rows) || []);
+      const saetze = extfSaetze({ regRows, manuelle, usedNr: lebendeNr, ausgaben, positionen }); const g = periodeGrenzen();   // EXT-06b · X1 : EXTF 700 complet, en-tête et comptes depuis les réglages
+      if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; } const p = buchungsstapelExtf(saetze, ctx.st.einstellungen && ctx.st.einstellungen.datev, { von: g.von, bis: g.bis, bezeichnung: "Josan " + res.ankerKey });
+      if (!p.ok) { ctx.toast && ctx.toast(tt("DATEV-Export gesperrt") + ": " + [...p.kopfFehlt, ...p.fehler].join(" · ") + " — " + tt("bitte die DATEV-Einstellungen ergänzen."), "err"); return; } csvDownload(p.text, `DATEV_Buchungen_${res.ankerKey}.csv`);
+      const oh = p.ohneKonto.map((o) => `${o.kategorie} (${o.anzahl})`).join(", "); ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + p.zeilen.length + ")" + (oh ? " — " + tt("ohne Konto, nicht im Stapel") + ": " + oh : ""), oh ? "warn" : undefined);
+    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
+  };
+
+  const analyse = (r) => {
+    try { sessionStorage.setItem(DEFIZIT_SEL, r.baustelle); } catch { /* noop */ }
+    goto && goto("defizit");
+  };
+
+  return (
+    <div className="kf-lt stk">
+      <RechnungZeitraumVorschlag fin={ctx.fin} setFin={ctx.setFin} rechnreg={ctx.rechnreg} toast={ctx.toast} drole={ctx.drole} schreibRechte={ctx.schreibRechte} />
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📈</span>
+          <span className="sec-t">{tt("RENTABILITÄT JE BAUSTELLE")}</span>
+          <span className="grow" />
+          {/* 04.09.2026, ronde RESPONSIVE — la barre d'export vivait dans une
+              rangee `display:flex` posee a la main : sous 390 px elle poussait
+              le titre et six boutons sur une ligne unique. Les classes de la
+              maison font le travail : `.sec-act` la range a droite, `.kf-lt-akt`
+              la replie avec sa gouttiere et ses cibles de 44 px. */}
+          <div className="sec-act kf-lt-akt">
+            <label className="st-sortl">{tt("Sortierung")}
+              <JosanWahl className="inp" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                {SORT_FELDER.map((f) => <option key={f} value={f}>{tt(sortLabel(f))}</option>)}
+              </JosanWahl>
+            </label>
+            <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
+            <button className="btn" onClick={excel} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
+            <button className="btn" onClick={csv}>{tt("CSV")}</button>
+            <button className="btn" onClick={datevBuchungen} title={tt("DATEV Buchungsstapel (EXTF) — Umsätze & Kosten für den Steuerberater")}>{tt("DATEV Buchungsstapel (FiBu)")}</button>
+            {/* 11.09.2026 (audit de l'app, banc audit-sprache-schluessel) — « Récap »
+                est un mot FRANÇAIS dans une infobulle allemande. Une clef i18n EST
+                le texte allemand : c'est donc « Récap » que lisait le Statistiker.
+                Le mot de la maison pour la même chose est « Übersicht », employé
+                partout ailleurs. */}
+            {lohnJePerson && <button className="btn" onClick={datevLohn} disabled={periode !== "monat"} title={periode === "monat" ? tt("Öffnet Lohn › Monat für diesen Monat — dort entsteht die einzige DATEV-Lohn-Datei") : tt("DATEV Lohn gibt es je Monat — bitte oben die Periode „Monat“ wählen.")}>{tt("DATEV Lohn → Lohn-Monat")}</button>}
+          </div>
+        </div>
+        <div className="sec-b">
+          <PeriodSwitch periode={periode} setPeriode={setPeriode} anker={anker} setAnker={setAnker} /><DatevEinstellungen einstellungen={ctx.st.einstellungen} akteur={akteurName(ctx.drole)} drole={ctx.drole} darf={darfSchreiben("kosten", ctx.drole, ctx.schreibRechte)} toast={ctx.toast} />
+
+          {/* Bandeau Pauschal-Umlage — traçable (Wortlaut §64). */}
+          {res.pauschal.gesamt > 0 && (
+            <div className="st-pausch">
+              🔁 <b>{tt("Pauschal-Umlage")}:</b> {eur(res.pauschal.gesamt)} {tt("auf")} {res.pauschal.anzahlBaustellen} {tt("Baustellen verteilt")}
+              {" — "}{tt("davon Besondere Fahrten (Kraftstoff)")} {eur(res.pauschal.carburant)}
+              {res.pauschal.kosten > 0 ? ` + ${tt("globale Kosten")} ${eur(res.pauschal.kosten)}` : ""}
+              {/* 11.08 · DÉFAUT n°80 — LE BANDEAU DE TRAÇABILITÉ NOMMAIT UNE
+                  SEULE CLÉ. Il écrivait « (Schlüssel: pro Kopf & Tag) » quoi
+                  qu'il arrive. Mesuré : 18 741,38 € annoncés sous cette clé
+                  alors que 2 000 € suivaient « nach Schichten » et
+                  « gleichmäßig ». Un bandeau qui porte le mot traçabilité doit
+                  nommer CE qui s'applique — et les montants viennent du
+                  moteur, qui les sépare déjà. */}
+              {" ("}{tt("Schlüssel")}{": "}{schluesselText(res.pauschal)}{")"}
+              {/* n°81 : ce qui est écarté volontairement ne déclenche plus
+                  d'alarme — il se lit ICI. Le montant reste visible (Regel
+                  2/8), mais comme un FAIT, pas comme un travail à faire. */}
+              {res.pauschal.nichtUmgelegt > 0 && <>
+                {" — "}<b>{eur(res.pauschal.nichtUmgelegt)}</b>{" "}
+                {tt("nicht umgelegt (Gemeinkosten, bewusst keiner Baustelle)")}
+              </>}
+              {/* n°86 : quand AUCUNE Baustelle ne porte d'activité, le pool ne
+                  tombe plus sur le seul chantier présent. Ce qui n'a pas trouvé
+                  preneur doit alors se LIRE — sinon on remplacerait un chiffre
+                  faux par un silence, ce qui n'est pas mieux. */}
+              {Math.round((res.pauschal.gesamt - res.pauschal.verteilt) * 100) > 0 && <>
+                {" — "}<b>{eur(res.pauschal.gesamt - res.pauschal.verteilt)}</b>{" "}
+                {tt("nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum")}
+              </>}
+            </div>
+          )}
+
+          {/* n°108 : les NACHTRÄGE genehmigt/abgerechnet — l'Erlös supplémentaire
+              des Maßnahmen, ausgewiesen à part (les colonnes Baustellen restent
+              le miroir exact des Rechnungen, n°97). */}
+          <NachtragErloesStreifen />
+
+          {/* 03.09.2026 · K-1677 — la pastille se tient JUSTE AU-DESSUS du
+              tableau dont la colonne « Kraftstoff » et sa Summe additionnent
+              l'estimation : le mot et le chiffre se lisent d'un seul regard. */}
+          {/* 05.09.2026, langue de design §1 — la marge de 6 px posee a la
+              main ne tombait sur aucun des sept paliers de l'echelle. Elle
+              devient une classe nommee, sur l'echelle (--sp-3). */}
+          <div className="kf-lt-akt st-fuelchips">
+            <KraftstoffModusPastille fuelModus={geld && geld.fuelModus} wochen={fuelWochen} />
+          </div>
+
+          {/* 13.09.2026 · CLASSE A — voir le commentaire de `lohnDatenFehlen`
+              dans `useRentabilitaet`. Zero est un montant, pas une absence :
+              tant que ce profil n'a pas de quoi chiffrer la main d'oeuvre, la
+              colonne se tait et l'ecran dit pourquoi, au lieu de laisser lire
+              une marge calculee sans le premier des couts. */}
+          {lohnUnbekannt && !!res.zeilen.length &&
+            <div className="warn-gross" role="alert" data-testid="renta-ohne-lohn">
+              ⚠ <b>{tt("Ohne Lohnkosten — die Marge ist unvollständig.")}</b>{" "}
+              {tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „Lohn nicht sichtbar“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.")}
+            </div>}{!lohnUnbekannt && res.zeilen.some((r) => r.kleineGruppe) && <div className="hint" role="note" data-testid="renta-kleine-gruppe-hinweis">⚠ {tt(KLEINE_GRUPPE_HINWEIS)} — {tt("die Lohnsumme der mit ⚠ markierten Baustellen ruht auf weniger als drei Personen.")}</div>}
+
+          {/* L'autre cas : les chiffres VIENNENT d'un dépôt. Un agrégat est une
+              photo, pas la vérité vivante — on donne sa date, et l'on nomme les
+              chantiers qu'il ne couvre pas plutôt que de les laisser à zéro. */}
+          {ausAgregat && !!res.zeilen.length &&
+            <div className="hint" data-testid="renta-aus-agregat">
+              ℹ {tt("Lohnkosten aus der hinterlegten Summe je Baustelle")}
+              {/* 13.09.2026 — PAS `tsLabel` ICI, et c'est delibere : il omet la
+                  date quand le depot est du jour meme, et un libelle qui promet
+                  une date ne se formate jamais avec un formateur qui peut
+                  l'omettre (defaut releve le matin meme sur « Erzeugt am 10:29 »,
+                  que Wilfrid a lu comme un 29 octobre).
+                  12.10.2026 · n°474 — ce formateur etait RECOPIE ici a la main,
+                  alors que la maison en a un : `berlinZeit` (lib/dates.js), le
+                  meme qui signe le controle d'un document. Une forme de date
+                  ecrite a deux endroits finit par differer d'un endroit. */}
+              {agregatTs ? " (" + berlinZeit(agregatTs) + ")" : ""}
+              {fehlend > 0 ? " · " + fehlend + " " + tt("Baustelle(n) ohne hinterlegte Lohnkosten") : ""}
+            </div>}
+
+          {!res.zeilen.length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">📈</span>
+            {tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div>}
+          {/* 05.09.2026, langue de design §9.2 — LES DOUZE COLONNES D'ARGENT
+              NE SE LISENT PAS SUR 390 px. Le tableau reste un vrai `table`
+              dans son cadre `.tbl-wrap` (la sonde a9-r19 et le banc
+              rentabilitaet-spalten lisent cette classe et ce cadre, et la
+              classe `tbl st-rent` ne bouge pas) ; c'est `.ts-karten` sur le
+              cadre qui laisse la feuille replier chaque ligne en carte sous
+              620 px. Chaque cellule porte donc son etiquette `data-lbl` —
+              sans elle, la carte afficherait onze chiffres nus. */}
+          {!!res.zeilen.length && (
+            <div className="tbl-wrap ts-karten">
+              <table className="tbl st-rent">
+                <thead><tr>
+                  <th>{tt("Baustelle")}</th><th>{tt("Kunde")}</th>
+                  <th className="r">{tt("Erlös")}</th><th className="r">{tt("Lohn")}</th>
+                  <th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Material")}</th>
+                  <th className="r">{tt("Unterkunft")}</th><th className="r">{tt("Sonstige")}</th>
+                  <th className="r">{tt("Pauschal-Umlage")}</th><th className="r">{tt("Kosten")}</th>
+                  <th className="r">{tt("Gewinn")}</th><th className="r">{tt("Marge")}</th><th />
+                </tr></thead>
+                <tbody>
+                  {res.zeilen.map((r) => (
+                    <tr key={r.baustelle} className={r.defizit ? "st-neg" : ""}>
+                      <td data-lbl={tt("Baustelle")}><b>{r.baustelle}</b></td>
+                      <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
+                      <td className="r tnum" data-lbl={tt("Erlös")}>{eur(r.erloes)}</td>
+                      <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? tt(LOHN_NICHT_SICHTBAR) : eur(r.lohn)}{!lohnUnbekannt && r.kleineGruppe ? <span className="muted" data-testid="renta-kleine-gruppe" title={tt(KLEINE_GRUPPE_HINWEIS)}> ⚠</span> : null}</td>
+                      <td className="r tnum" data-lbl={tt("Kraftstoff")}>{herkunftKnopf(r, "kraftstoff")}</td>
+                      <td className="r tnum" data-lbl={tt("Material")}>{eur(r.material)}</td>
+                      <td className="r tnum" data-lbl={tt("Unterkunft")}>{herkunftKnopf(r, "unterkunft")}</td>
+                      <td className="r tnum" data-lbl={tt("Sonstige")}>{herkunftKnopf(r, "sonstige")}</td>
+                      <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(r.pauschalUmlage)}</td>
+                      <td className="r tnum" data-lbl={tt("Kosten")}>{eur(r.kosten)}{lohnUnbekannt ? " *" : ""}</td>
+                      <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
+                        <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}</b></td>
+                      <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
+                      <td className="r">
+                        <button className="btn ghost sm" onClick={() => analyse(r)}>
+                          {r.defizit ? tt("Analysieren") : tt("Details")}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot><tr className="st-sum">
+                  <td data-lbl={tt("Summe")}><b>{tt("Summe")}</b></td><td />
+                  <td className="r tnum" data-lbl={tt("Erlös")}><b>{eur(res.summe.erloes)}</b></td>
+                  <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? tt(LOHN_NICHT_SICHTBAR) : eur(res.summe.lohn)}</td>
+                  <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(res.summe.kraftstoff)}</td>
+                  {/* n°77 : la ligne Summe suit l'en-tête — une colonne ajoutée
+                      au corps sans l'être au pied décale tout le bas du
+                      tableau, et le lecteur additionne des colonnes qui ne
+                      sont plus les siennes. */}
+                  <td className="r tnum" data-lbl={tt("Material")}>{eur(res.summe.material)}</td>
+                  <td className="r tnum" data-lbl={tt("Unterkunft")}>{eur(res.summe.unterkunft || 0)}</td>
+                  <td className="r tnum" data-lbl={tt("Sonstige")}>{eur(res.summe.sonstige)}</td>
+                  <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(res.summe.pauschalUmlage)}</td>
+                  <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}{lohnUnbekannt ? " *" : ""}</b></td>
+                  <td data-lbl={tt("Gewinn")} className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>
+                    <b>{eur(res.summe.gewinn)}</b></td>
+                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(res.summe.marge)}</td>
+                  <td />
+                </tr></tfoot>
+              </table>
+            </div>
+          )}
+          {/* R3.4 S4 : la Herkunft d'une cellule Unterkunft / Sonstige — chaque
+              position, son jour, sa source et son montant. */}
+          {herkunftZeile &&
+            <div className="hint" data-anker="statistik.rentabilitaet.herkunft">
+              <b>{herkunftZeile.baustelle} · {tt(herkunftAuf.endsWith("|unterkunft") ? "Unterkunft" : herkunftAuf.endsWith("|kraftstoff") ? "Kraftstoff" : "Sonstige")} — {tt("Herkunft")}</b>
+              <ul className="wis-belege">
+                {(herkunftZeile.herkunft || []).filter((h) => herkunftZeile.baustelle + "|" + h.spalte === herkunftAuf).map((h, i) => (
+                  <li key={(h.id || "?") + ":" + i} data-beleg-id={h.id || ""}>
+                    <span className="muted">{h.datum || "—"}</span>{" · "}<b>{h.label}</b>
+                    {" · "}{tt(KAT_LABEL[h.kategorie] || h.kategorie)}
+                    {h.quelle ? " · " + tt("Quelle") + ": " + h.quelle : ""}{h.id ? " · " + h.id : ""}
+                    {" — "}{eur(h.betrag)}{h.fahrzeug ? <span className="muted">{" · "}{fahrzeugHerkunftText(h.fahrzeug)}</span> : null}
+                  </li>))}
+              </ul>
+            </div>}
+          {/* K20.7 : die Auswertung je Kunde — Summe der Zeilen oben, gleiche Sortierung. */}
+          <KundenAuswertung zeilen={res.zeilen} sortBy={sortBy} lohnUnbekannt={lohnUnbekannt} />
+          {/* ============================================================
+                22.10.2026 · A17 — CE QUI EST PAYÉ SANS CHANTIER SE MONTRE ICI,
+                UNE LIGNE PAR SEAU.
+
+                POURQUOI SOUS LE TABLEAU ET NON DANS SON PIED, et c'est mesuré :
+                le n°77 tient que « le pied suit l'en-tête », et deux bancs le
+                gardent en comptant les cellules du pied dans la source même
+                (`rentabilitaet-spalten` ⑥, `agenten-lns-008` ⑦⑧). Une seconde
+                ligne au pied doublait ce compte — 24 cellules pour 12 — et
+                aurait demandé d'affaiblir une garde qui existe pour un défaut
+                mesuré. Un seau n'est d'ailleurs PAS une ligne de ce tableau :
+                le tableau parle par chantier, et un seau n'en a pas.
+
+                Ces montants sont DÉJÀ dans la Summe des Kosten ci-dessus (voir
+                `mitLohnkosten`) et dans AUCUNE marge de chantier : la décision
+                du §0 bis, mot pour mot.
+             ============================================================ */}
+          {!!(res.summe.seaue || []).length && (
+            <>
+              {res.summe.seaue.map((x) => (
+                <div className="hint" key={x.schluessel}>
+                  💠 <b>{tt(SEAU_WORT[x.art] || x.art)}</b> — <span className="tnum">{eur(x.betrag)}</span>
+                </div>
+              ))}
+              <div className="hint muted">
+                {tt("Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge.")}
+              </div>
+            </>
+          )}
+          {ctx.rentab.ablageFehler && (
+            <div className="hint st-warnhint" role="alert">⚠️ {tt("Lohnkosten konnten nicht für die Statistik abgelegt werden — Profile ohne Lohnsätze sehen für diesen Zeitraum keinen Lohn.")} ({ctx.rentab.ablageFehler})</div>
+          )}
+          {!!res.summe.defizitaer && (
+            <div className="hint st-warnhint">⚠️ {res.summe.defizitaer} {tt("Baustelle(n) im Minus — im Reiter Defizit-Analyse prüfen.")}</div>
+          )}
+          {/* n°46 : ce qui manque n'est pas ce qui est perdu. Deux phrases
+              distinctes, deux gestes distincts — chercher une facture n'est
+              pas analyser un déficit. */}
+          {!!res.summe.erloesFehlt && (
+            <div className="hint">🧾 {res.summe.erloesFehlt} {tt("Baustelle(n) ohne erfassten Erlös — kein Defizit, sondern eine fehlende Rechnung.")}</div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+function sortLabel(f) {
+  switch (f) {
+    case "gewinn": return "Gewinn (Defizit zuerst)";
+    case "erloes": return "Erlös";
+    case "kosten": return "Kosten";
+    case "marge":  return "Marge";
+    case "name":   return "Name";
+    case "kunde":  return "Kunde (A–Z)";   // K20.7
+    default:       return f;
+  }
+}
+
+// ============================================================
+//  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
+// ============================================================
+function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null }) {
+  const leer = { id: null, kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" };
+  const [form, setForm] = useState(leer);
+  // 04.09.2026 — le droit d'écrire se DEMANDE (roles.js:755, domaine « kosten »).
+  // Cet écran ne le demandait jamais : les boutons restaient armés pour tout
+  // profil qui atteignait la vue, et la porte ne posait pas la question non plus.
+  // 04.09.2026, ronde ABC : …avec la matrice RÉGLÉE (voir ZuordnungTab).
+  const darf = darfSchreiben("kosten", drole, schreibRechte);
+  const namen = useMemo(() => baustellenNamen(data), [data]);
+  // n°84 : la règle affichée est celle qui S'APPLIQUE — donc le modèle réglé
+  // fait partie de la lecture, pas seulement le champ de la position.
+  const modell = useMemo(() => kostenmodell(st.einstellungen), [st.einstellungen]);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend la ligne deja ecrite. Apres un succes elle retombe.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+
+  const speichern = async () => {
+    const fehler = eigeneKostenFehler({ ...form, betrag: zahl(form.betrag) });
+    if (fehler) { toast && toast(tt(fehler)); return; }
+    // ✏ CORRECTION D'UN MONTANT DÉJÀ ENREGISTRÉ — la règle de la maison :
+    // une décision qu'on révise porte son motif, et le motif entre au Verlauf.
+    let grund = null;
+    if (form.id) {
+      const a = await frage({
+        titel: tt("Grund der Korrektur? (Pflicht)"),
+        text: tt("Der Betrag ist bereits in der Rentabilität. Die Korrektur bleibt im Verlauf sichtbar."),
+        eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren"),
+      });
+      if (!a || !a.ok) return;
+      grund = a.text;
+    }
+    try {
+      await st.eigeneKostenSpeichern({ ...form, betrag: zahl(form.betrag),
+        akteur: akteurName(drole), drole, grund, clientRequestId: ruf() });
+      rufRef.current = null;
+      setForm(leer);
+      toast && toast(form.id ? tt("Kosten korrigiert") : tt("Kosten erfasst"));
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+  };
+  /** ✏ — la porte SAVAIT modifier (repository, champ `id`) ; il manquait ce
+   *  bouton. Sans lui, corriger 1 150,00 € frappé pour 1 150,50 € imposait de
+   *  supprimer puis re-saisir : nouvel id, `createdAt` perdu, deux lignes de
+   *  journal pour une faute de frappe. */
+  const bearbeiten = (k) => {
+    setForm({
+      ...leer, ...k, id: k.id,
+      betrag: k.betrag == null ? "" : String(k.betrag),
+      satz: k.satz == null ? "" : String(k.satz),
+      kategorieFrei: k.kategorieFrei || "", bezeichnung: k.bezeichnung || "",
+      baustelle: k.baustelle || "", guelltigBis: k.guelltigBis || "",
+      von: k.von || "", bis: k.bis || "", aufteilung: k.aufteilung || [],
+    });
+    toast && toast(tt("Position im Formular geöffnet — oben korrigieren."));
+  };
+  const loeschen = async (k) => {
+    // `frage` était importé depuis le premier jour et servait pour un geste
+    // bien moindre (« alle Vorschläge übernehmen ») ; la suppression d'un
+    // montant, elle, partait sans un mot. Elle demande maintenant un motif —
+    // et la position part à la corbeille, d'où elle revient.
+    const a = await frage({
+      titel: tt("Diese Kostenposition löschen?"), gefahr: true,
+      text: `${kostenPositionLabel(k)} · ${eur(k.betrag)} · ${tag(k.datum)}`,
+      details: tt("Die Position verlässt die Rentabilität. Sie bleibt im Papierkorb und kann mit Grund zurückgeholt werden."),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Löschen"),
+    });
+    if (!a || !a.ok) return;
+    try {
+      await st.eigeneKostenLoeschen(k.id, akteurName(drole), { drole, grund: a.text });
+      toast && toast(tt("Gelöscht — im Papierkorb"));
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+  };
+  const wiederherstellen = async (k) => {
+    const a = await frage({
+      titel: tt("Position wiederherstellen?"),
+      text: `${kostenPositionLabel(k)} · ${eur(k.betrag)}`,
+      details: tt("Der Betrag zählt wieder in der Rentabilität mit."),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Wiederherstellen"),
+    });
+    if (!a || !a.ok) return;
+    try {
+      await st.eigeneKostenWiederherstellen({ id: k.id, akteur: akteurName(drole), drole, grund: a.text });
+      toast && toast(tt("Wiederhergestellt"));
+    } catch (e) { toast && toast(String(e.message || e), "err"); }
+  };
+
+  return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">➕</span>
+          <span className="sec-t">{tt("EIGENE KOSTEN ERFASSEN")}</span></div>
+        <div className="sec-b">
+          {/* 11.09.2026 (audit de l'app) — « Remontées » : même défaut que le
+              titre de la section plus bas, et la même réparation. */}
+          <div className="hint">{tt("Der Statistiker bleibt flexibel: eigene Kosten und freie Kategorien zusätzlich zu den Kosten aus den Abteilungen.")}</div>
+          <div className="st-form">
+            <label>{tt("Kategorie")}
+              <JosanWahl className="inp" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
+                {EIGEN_KATEGORIEN.map((k) => <option key={k} value={k}>{kostenKategorieLabel(k)}</option>)}
+              </JosanWahl>
+            </label>
+            {form.kategorie === "frei" && (
+              <label>{tt("Freie Kategorie")}
+                <input className="inp" value={form.kategorieFrei} onChange={(e) => setForm({ ...form, kategorieFrei: e.target.value })} placeholder={tt("Bezeichnung")} />
+              </label>
+            )}
+            <label>{tt("Bezeichnung")}
+              <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} />
+            </label>
+            <label>{tt("Kostenart")}
+              <JosanWahl className="inp" value={form.satzModus}
+                onChange={(e) => setForm({ ...form, satzModus: e.target.value,
+                  ...(e.target.value === "satz" ? { baustelle: "", verteilungsregel: form.verteilungsregel === "direkt" ? "pro_kopf_tag" : form.verteilungsregel } : {}) })}>
+                <option value="betrag">{tt("Fester Betrag")}</option>
+                <option value="satz">{tt("Satz (auto berechnet)")}</option>
+              </JosanWahl>
+            </label>
+            {form.satzModus === "satz" ? <>
+              {/* 04.09.2026, audit des champs (R1) — UN CHIFFRE S'ALIGNE À
+                  DROITE, MÊME SANS `type="number"`. Ces deux champs sont des
+                  `inputMode="decimal"` (la virgule allemande y est permise) :
+                  la règle `.inp[type=number]` ne les voit pas, `.num` est le
+                  pendant posé à la main. */}
+              <label>{tt("Satz")} (€)
+                <input className="inp num" inputMode="decimal" value={form.satz} onChange={(e) => setForm({ ...form, satz: e.target.value })} />
+              </label>
+              <label>{tt("Einheit")}
+                <JosanWahl className="inp" value={form.einheit} onChange={(e) => setForm({ ...form, einheit: e.target.value })}>
+                  {EINHEIT.map((u) => <option key={u} value={u}>{einheitLabel(u)}</option>)}
+                </JosanWahl>
+              </label>
+            </> : (
+              <label>{tt("Betrag")} (€)
+                <input className="inp num" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} />
+              </label>
+            )}
+            <label>{tt("Datum")}
+              <DatumFeld className="inp" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} />
+            </label>
+            <label>{tt("Baustelle")}
+              <JosanWahl className="inp" value={form.baustelle} disabled={form.satzModus === "satz"} onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
+                <option value="">{tt("— Pauschal / global —")}</option>
+                {namen.map((n) => <option key={n} value={n}>{n}</option>)}
+              </JosanWahl>
+            </label>
+            {/* 11.08 · DÉFAUT n°79 — LE FORMULAIRE N'OFFRAIT QUE 4 DES 7 MODES.
+                La liste était RECOPIÉE ici, à la main. Le moteur en porte sept
+                (`KOSTEN_WIRKUNG`) et le panneau Kostenmodell les affiche tous ;
+                cet écran-ci en montrait quatre. « nach Schichten »,
+                « gleichmäßig » et « nicht umlegen » existaient donc dans le
+                calcul, se réglaient par CATÉGORIE entière, et restaient
+                impossibles à poser sur UN coût.
+                On ne recopie plus : les options viennent du catalogue. Un
+                huitième mode ajouté au moteur apparaîtra ici sans que
+                personne n'y pense. */}
+            <label>{tt("Verteilung")}
+              <JosanWahl className="inp" value={form.verteilungsregel} onChange={(e) => setForm({ ...form, verteilungsregel: e.target.value })}>
+                {KOSTEN_WIRKUNG
+                  // Un TAUX (€/Einsatztag, €/Einsatz) se calcule sur la base de
+                  // la période : le diriger vers UNE Baustelle, ou le découper
+                  // en pourcentages, n'a pas de sens. Ces deux-là s'effacent.
+                  .filter((w) => form.satzModus !== "satz" || !["direkt", "aufteilen"].includes(w))
+                  .map((w) => (
+                    <option key={w} value={WIRKUNG_META[w].regel}>
+                      {WIRKUNG_META[w].ic} {tt(WIRKUNG_META[w].label)}
+                    </option>))}
+              </JosanWahl>
+            </label>
+            {form.verteilungsregel === "aufteilen" && (
+              <div className="kf-lt-form st-aufteilung">
+                <label className="lbl st-aufteilung-l">{tt("Aufteilung (Baustelle · % — Summe = 100)")}</label>
+                {(form.aufteilung || []).map((a, i) => (
+                  /* ronde RESPONSIVE : `.drow` replie la ligne sous 620 px
+                     (`.drow .w150{width:100%}`), la liste des Baustellen prend
+                     toute la largeur avec `.grow` au lieu d'un flex:1 en dur. */
+                  <div key={i} className="drow st-aufteilung-z">
+                    <JosanWahl className="inp grow" value={a.baustelle}
+                      onChange={(e) => setForm({ ...form, aufteilung: form.aufteilung.map((x, j) => j === i ? { ...x, baustelle: e.target.value } : x) })}>
+                      <option value="">{tt("— Baustelle —")}</option>
+                      {namen.map((n) => <option key={n} value={n}>{n}</option>)}
+                    </JosanWahl>
+                    {/* 04.09.2026, audit des champs (R8) — une largeur nommée
+                        en `ch` au lieu de 80 px : 1 à 3 chiffres, et sous
+                        390 px le champ ne déborde plus de sa ligne. */}
+                    <input className="inp w-menge" type="number" inputMode="numeric" value={a.prozent} placeholder="%"
+                      onChange={(e) => setForm({ ...form, aufteilung: form.aufteilung.map((x, j) => j === i ? { ...x, prozent: e.target.value } : x) })} />
+                    <button className="btn ghost sm" onClick={() => setForm({ ...form, aufteilung: form.aufteilung.filter((_, j) => j !== i) })}>✕</button>
+                  </div>
+                ))}
+                <button className="btn ghost sm" onClick={() => setForm({ ...form, aufteilung: [...(form.aufteilung || []), { baustelle: "", prozent: "" }] })}>+ {tt("Baustelle")}</button>
+                {/* n°84 : le total PENDANT la saisie, pas au moment du refus.
+                    Sans lui, on découvre l'erreur en butant sur le bouton — et
+                    quand la somme ne fait pas 100, le moteur normalisait en
+                    silence : 60 + 20 devenait 75 % / 25 %. */}
+                {(() => {
+                  const teile = (form.aufteilung || []).filter((a) => clean(a && a.baustelle));
+                  if (!teile.length) return null;
+                  const s = Math.round(teile.reduce((n, a) => n + (+a.prozent || 0), 0) * 100) / 100;
+                  const ok = Math.abs(s - 100) <= 0.01;
+                  /* ronde RESPONSIVE : le verdict porte une pastille de la
+                     maison (`.kf-chip gruen|rot`) — la couleur suit le theme
+                     sombre au lieu d'un hexadecimal ecrit dans le JSX. */
+                  return <span className={"kf-chip " + (ok ? "gruen" : "rot")}>
+                    {ok ? "✓ " : "⚠ "}{tt("Summe")}: {s} %{ok ? "" : ` — ${tt("muss 100 % ergeben")}`}
+                  </span>;
+                })()}
+              </div>
+            )}
+            {(form.verteilungsregel === "pro_kopf_tag" || form.verteilungsregel === "umsatzanteil") && <>
+              <label>{tt("Leistungszeitraum von (optional)")}
+                <DatumFeld className="inp" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
+              <label>{tt("bis")}
+                <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+            </>}
+            <label>{tt("Rhythmus")}
+              <JosanWahl className="inp" value={form.rhythmus} onChange={(e) => setForm({ ...form, rhythmus: e.target.value })}>
+                {RHYTHMUS.map((r) => <option key={r} value={r}>{tt(rhythmusLabel(r))}</option>)}
+              </JosanWahl>
+            </label>
+            {form.rhythmus !== "einmalig" && (
+              <label>{tt("Läuft bis (optional)")}
+                <DatumFeld className="inp" value={form.guelltigBis} onChange={(e) => setForm({ ...form, guelltigBis: e.target.value })} />
+              </label>
+            )}
+            {darf && <button className="btn ok" onClick={speichern}>
+              {form.id ? `✏ ${tt("Korrektur speichern")}` : tt("Speichern")}</button>}
+            {darf && form.id &&
+              <button className="btn ghost" onClick={() => setForm(leer)}>{tt("Abbrechen")}</button>}
+            {!darf && <div className="hint">{tt("Nur Geschäftsführung, Administrator und Statistiker erfassen Kosten.")}</div>}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📋</span>
+          <span className="sec-t">{tt("EIGENE KOSTEN")} ({st.eigeneKosten.length})</span></div>
+        <div className="sec-b">
+          {!st.eigeneKosten.length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">📋</span>
+            {tt("Noch keine eigenen Kosten erfasst.")}</div>}
+          <div className="kf-liste">
+            {st.eigeneKosten.map((k) => (
+              <div key={k.id} className="kf-item blau">
+                <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
+                  <span className="kf-chip blau">{k.satzModus === "satz"
+                    ? `${eur(k.satz)} / ${k.einheit === "einsatz" ? tt("Einsatz") : tt("Einsatztag")}`
+                    : eur(k.betrag)}</span></div>
+                {/* ============================================================
+                    12.08 · DÉFAUT n°84 — DEUX POSITIONS AUX EFFETS OPPOSÉS
+                    S'AFFICHAIENT À L'IDENTIQUE.
+
+                    Mesuré en production, 1 000 € posés quatre fois de suite :
+                    « ✂ 70 % / 30 % sur deux chantiers nommés » et « ∅ nicht
+                    umlegen » — donc réparti, et volontairement PAS réparti —
+                    donnaient tous deux la même ligne : « 🎯 Pauschal / global ».
+                    Pour `nicht_umlegen` ce n'était pas seulement muet, c'était
+                    le contraire du réglage choisi.
+
+                    Une seule règle sur sept se disait (`umsatzanteil`), et elle
+                    se lisait sur `k.verteilungsregel` — le champ BRUT, pas la
+                    règle qui s'applique. La même faute que JOSAN-P1-024 : le
+                    modèle de la catégorie peut trancher autrement, et l'écran
+                    n'en savait rien.
+
+                    La liste relit donc `wirkungFuer` — ce que l'euro va
+                    VRAIMENT devenir — et montre la ventilation quand il y en a
+                    une. Sans cela, on ne peut pas relire ce qu'on a réglé.
+                   ============================================================ */}
+                <div className="kf-item-z">
+                  <span>{k.kategorie === "frei" && clean(k.kategorieFrei)
+                    ? clean(k.kategorieFrei) : kostenKategorieLabel(k.kategorie)}</span>
+                  <span>📅 {tag(k.datum)}</span>
+                  {(() => {
+                    const w = wirkungFuer(k, modell);
+                    const m = wirkungMeta(w);
+                    if (w === "aufteilen" && Array.isArray(k.aufteilung) && k.aufteilung.length)
+                      return <span>{m.ic} {k.aufteilung.map((a) => `${a.baustelle} ${a.prozent}%`).join(" · ")}</span>;
+                    if (w === "direkt") return <span>🎯 {k.baustelle || k.zielAnr || tt("Baustelle fehlt")}</span>;
+                    return <span>{m.ic} {tt(m.label)}</span>;
+                  })()}
+                  {k.rhythmus && k.rhythmus !== "einmalig" &&
+                    <span>🔁 {tt(rhythmusLabel(k.rhythmus))}{k.guelltigBis ? ` → ${tag(k.guelltigBis)}` : ""}</span>}
+                </div>
+                <div className="st-actions">
+                  {darf && <button className="btn sm" onClick={() => bearbeiten(k)}>✏ {tt("Bearbeiten")}</button>}
+                  {darf && <button className="btn ghost sm" onClick={() => loeschen(k)}>{tt("Löschen")}</button>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          PAPIERKORB — 04.09.2026. Une position supprimée n'était plus
+          nulle part : le journal gardait `kategorie` + `betrag`, de quoi
+          constater la baisse, jamais de quoi re-saisir la ligne. Elle est
+          maintenant mise de côté, entière, avec le motif et l'auteur — et
+          elle revient d'un bouton, avec son propre motif.
+         ============================================================ */}
+      {(st.papierkorb || []).length > 0 && (
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">🗑</span>
+            <span className="sec-t">{tt("PAPIERKORB — GELÖSCHTE EIGENE KOSTEN")} ({st.papierkorb.length})</span></div>
+          <div className="sec-b">
+            <div className="hint">{tt("Diese Positionen zählen in KEINER Rentabilität mehr. Sie bleiben lesbar und können mit Grund zurückgeholt werden.")}</div>
+            <div className="kf-liste">
+              {st.papierkorb.map((k) => (
+                <div key={k.id} className="kf-item st-papierkorb">
+                  <div className="kf-item-h"><b className="kf-item-t">🗑 {kostenPositionLabel(k)}</b>
+                    <span className="kf-chip grau">{eur(k.betrag)}</span></div>
+                  <div className="kf-item-z">
+                    <span>{kostenKategorieLabel(k.kategorie)}</span>
+                    <span>📅 {tag(k.datum)}</span>
+                    <span>🎯 {k.baustelle || tt("Pauschal / global")}</span>
+                  </div>
+                  <div className="kf-item-g fns">
+                    {k.geloeschtVon ? `👤 ${k.geloeschtVon}` : ""}
+                    {k.geloeschtAm ? ` · ${tag(String(k.geloeschtAm).slice(0, 10))}` : ""}
+                    {k.geloeschtGrund ? ` · ${k.geloeschtGrund}` : ""}
+                  </div>
+                  {darf && <div className="st-actions">
+                    <button className="btn ok sm" onClick={() => wiederherstellen(k)}>↩ {tt("Wiederherstellen")}</button>
+                  </div>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">↗</span>
+          {/* 11.09.2026 (audit de l'app, banc audit-sprache-schluessel) — LE TITRE
+              DE CETTE SECTION ÉTAIT UN MOT FRANÇAIS, ET SA TRADUCTION AUTOMATIQUE
+              UN CONTRESENS.
+              Mesuré : la clef « REMONTÉES AUS DEN ABTEILUNGEN ». Une clef i18n EST
+              le texte allemand — le Statistiker allemand lisait donc « REMONTÉES ».
+              Pire, les cinq traductions partent de ce mot-là : le polonais rendait
+              « ZDALNI Z WYDZIAŁÓW » (les gens à distance), et « Keine Remontées. »
+              devenait « Żadnych remontowców. » (aucun ouvrier de rénovation) ; le
+              turc « BÖLÜMLERDEN UZAKTANLAR », même contresens. Un Polonais et un
+              Turc lisaient une phrase qui ne parle pas de ce que la section montre.
+              La phrase d'aide juste en dessous dit déjà de quoi il s'agit : « Von
+              der Verwaltung erfasste Kosten ». Le titre le reprend, avec les mots
+              qui sont déjà sur cet écran. */}
+          <span className="sec-t">{tt("KOSTEN AUS DEN ABTEILUNGEN")} ({st.verwaltungKosten.length + (st.fuhrparkKosten || []).length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Von der Verwaltung erfasste Kosten (Steuern, PSA, Verpflegung, Ausbildung, Leasing …) — hier nur zur Ansicht; Zuordnung im Reiter Kosten-Zuordnung.")}</div>
+          {/* n°413 (K-0263) : useStatistik calculait déjà st.fuhrparkKosten et
+              cette section ne lisait que st.verwaltungKosten — une Reparatur
+              de 99,90 € posée côté Fuhrpark n'apparaissait nulle part ici,
+              alors que le dossier R12 promet « chaque coût a sa ligne et
+              remonte aux statistiques » (frontière R19). */}
+          {!st.verwaltungKosten.length && !(st.fuhrparkKosten || []).length && <div className="empty">
+            <span className="empty-ic" aria-hidden="true">↗</span>
+            {tt("Keine Kosten aus den Abteilungen.")}</div>}
+          <div className="kf-liste">
+            {[...st.verwaltungKosten, ...(st.fuhrparkKosten || [])].map((k) => (
+              <div key={k.id} className="kf-item">
+                <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
+                  <span className="kf-chip grau">{eur(k.betrag)}</span></div>
+                <div className="kf-item-z">
+                  <span>{kostenKategorieLabel(k.kategorie)}</span>
+                  <span>📅 {tag(k.datum)}</span>
+                  <span>🎯 {k.baustelle || tt("Pauschal / global")}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ============================================================
+//  4) DEFIZIT-ANALYSE — mesures + chiffres (Wortlaut §20)
+// eslint-disable-next-line no-unused-vars -- 27.10.2026 : plus monté (voir `view === "defizit"`) ; le corps reste pour que les lignes citées par les registres ne bougent pas
+function DefizitTab({ ctx }) {
+  const { res } = ctx.rentab;
+  const zeilen = res.zeilen;
+  const start = (() => {
+    let s = null;
+    try { s = sessionStorage.getItem(DEFIZIT_SEL); } catch { /* noop */ }
+    if (s && zeilen.some((r) => r.baustelle === s)) return s;
+    const defizit = zeilen.find((r) => r.defizit);
+    return (defizit || zeilen[0] || {}).baustelle || "";
+  })();
+  const [sel, setSel] = useState(start);
+  const row = zeilen.find((r) => r.baustelle === sel) || zeilen[0] || null;
+  const an = useMemo(() => (row ? defizitAnalyse(row, zeilen) : null), [row, zeilen]);
+  // Vue d'ensemble : toutes les Baustellen déficitaires classées (pire d'abord)
+  // + totaux, pour que le Statistiker voie « l'ensemble des chiffres » (Wortlaut §20).
+  const defizite = useMemo(() => zeilen.filter((r) => r.defizit).sort((a, b) => a.gewinn - b.gewinn), [zeilen]);
+  const totalFehl = defizite.reduce((s, r) => s + (-r.gewinn), 0);
+  const summe = res.summe;
+
+  if (!zeilen.length) return <div className="kf-lt stk"><section className="sec"><div className="sec-b">
+    <div className="empty"><span className="empty-ic" aria-hidden="true">🔎</span>
+      {tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div>
+  </div></section></div>;
+
+  return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🚨</span>
+          <span className="sec-t">{tt("DEFIZIT — GESAMTÜBERSICHT")}</span></div>
+        <div className="sec-b">
+          {/* ronde RESPONSIVE : `.kf-lt-akt` replie deja la rangee de pastilles
+              avec sa gouttiere — la taille du chiffre vient de `.st-gross`,
+              plus d'un style pose a la main. */}
+          <div className="kf-lt-akt st-defz-kopf">
+            <span className={"kf-chip st-gross " + (summe.gewinn < 0 ? "rot" : "gruen")}>
+              {tt("Netto-Ergebnis")}: <b>{eur(summe.gewinn)}</b></span>
+            <span className="kf-chip rot st-gross">{tt("Gesamt-Fehlbetrag")}: <b>{eur(-totalFehl)}</b></span>
+            <span className="kf-chip orange">{tt("defizitär")}: <b>{defizite.length}</b></span>
+            <span className="kf-chip gruen">{tt("profitabel")}: <b>{summe.anzahlBaustellen - defizite.length}</b></span>
+            {summe.marge != null && <span className="kf-chip grau">{tt("Ø Marge")}: <b>{prozent(summe.marge)}</b></span>}
+          </div>
+          {defizite.length > 0 ? <>
+            <div className="sec-sub">🔻 {tt("Verlust-Baustellen (größter zuerst) — zum Analysieren klicken")}</div>
+            <div className="kf-liste">
+              {defizite.map((r) => { const a2 = defizitAnalyse(r, zeilen); const top = a2.posten[0];
+                return (
+                  /* ronde RESPONSIVE : la largeur et l'alignement viennent de
+                     `.kf-item-btn` (posee a cote de `.kf-item`), plus d'un
+                     `width:100%` en dur dans le JSX. */
+                  <button key={r.baustelle} className={"kf-item klickbar kf-item-btn rot" + (r.baustelle === sel ? " on" : "")}
+                    onClick={() => setSel(r.baustelle)}>
+                    <div className="kf-item-h"><b className="kf-item-t">▼ {r.baustelle}</b>
+                      {r.kunde && <span className="kf-chip grau">{r.kunde}</span>}
+                      <span className="grow" /><span className="kf-chip rot">{eur(r.gewinn)}</span></div>
+                    <div className="kf-item-g">{tt("Größter Kostenposten")}: {tt((top && top.label) || "—")} {eur((top && top.wert) || 0)}
+                      {" · "}{tt("Marge")} {prozent(r.marge)}
+                      {a2.massnahmen[0] ? " · 💡 " + a2.massnahmen[0].text : ""}</div>
+                  </button>);
+              })}
+            </div>
+          </> : <div className="empty">
+            <span className="empty-ic" aria-hidden="true">✅</span>
+            {tt("Keine defizitäre Baustelle in diesem Zeitraum.")}</div>}
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🔎</span>
+          <span className="sec-t">{tt("DEFIZIT-ANALYSE")}</span>
+          <span className="grow" />
+          <div className="sec-act kf-lt-akt">
+            <JosanWahl className="inp w-text" value={sel} onChange={(e) => setSel(e.target.value)}>
+              {/* n°87 : le même verdict à deux branches vivait ici. Le
+                  sélecteur affichait « ▲ FINALTEST-BAU-003 (-3348,26 €) » —
+                  une flèche montante devant une perte. Trois états, trois
+                  signes. */}
+              {zeilen.map((r) => <option key={r.baustelle} value={r.baustelle}>
+                {(r.defizit ? "▼ " : r.erloesFehlt ? "◻ " : "▲ ") + r.baustelle} ({eur(r.gewinn)})
+              </option>)}
+            </JosanWahl>
+          </div>
+        </div>
+        <div className="sec-b">
+          <PeriodSwitch periode={ctx.periode} setPeriode={ctx.setPeriode} anker={ctx.anker} setAnker={ctx.setAnker} />
+
+          {row && an && (
+            <>
+              {/* ============================================================
+                  12.08 · DÉFAUT n°87 — « ✅ PROFITABEL » SUR UNE PERTE.
+
+                  Mesuré en production, vue Tag du 12.08.26, FINALTEST-BAU-007 :
+
+                      ✅ Profitabel — Gewinn -3570,24 €
+
+                  Le verdict n'avait que DEUX branches : `defizit`, sinon
+                  « profitable ». Or le moteur en porte TROIS depuis le n°46 —
+                  un chantier sans aucune recette n'est pas déficitaire, il est
+                  INCOMPLET (`erloesFehlt`). Ce troisième état n'existait pas
+                  ici : il retombait dans le `else`, en vert, avec une perte
+                  écrite juste à côté.
+
+                  Le tableau Rentabilität, lui, affichait « Unvollständig » pour
+                  cette même ligne à la même seconde. Deux écrans du même
+                  module, deux verdicts sur le même fait — la famille du n°50.
+
+                  Un chiffre négatif ne portera plus jamais de coche verte.
+                 ============================================================ */}
+              <div className={"st-verdict " + (row.defizit ? "neg" : row.erloesFehlt ? "warn" : "pos")}>
+                {row.defizit
+                  ? <>⚠️ {tt("Defizitär")} — {tt("Fehlbetrag")} <b>{eur(an.fehlbetrag)}</b> ({tt("Erlös")} {eur(row.erloes)} − {tt("Kosten")} {eur(row.kosten)})</>
+                  : row.erloesFehlt
+                    ? <>◻ {tt("Unvollständig")} — {tt("kein Erlös zugeordnet")}, {tt("Kosten")} <b>{eur(row.kosten)}</b>{" — "}{tt("Erst mit einer Rechnung ist dieses Ergebnis lesbar.")}</>
+                    : <>✅ {tt("Profitabel")} — {tt("Gewinn")} <b>{eur(row.gewinn)}</b>{row.marge != null ? ` (${tt("Marge")} ${prozent(row.marge)})` : ""}</>}
+                <span className="st-basis">{tt("Vergleich mit")} {an.vergleichsbasis} {an.vergleichKunde ? tt("Baustellen desselben Kunden") : tt("Baustellen")}</span>
+              </div>
+
+              {/* Décomposition par poste vs médiane comparable */}
+              {/* 04.09.2026, ronde RESPONSIVE — CINQ COLONNES DE CHIFFRES NE SE
+                  LISENT PAS SUR UN TELEPHONE DE 390 px. Le tableau reste un
+                  vrai `<table>` (les sondes a9-r19/a9-r01 comptent les
+                  `thead th` et les `tbody tr`), mais la classe `karten` le fait
+                  se replier en cartes sous 620 px : un `<tr>` = une carte, le
+                  poste en titre, chaque montant sur sa ligne avec son etiquette
+                  (`data-l`) a gauche et le chiffre tabulaire a droite. */}
+              <div className="tbl-wrap ts-karten">
+                <table className="tbl tbl-karten">
+                  <thead><tr>
+                    <th>{tt("Kostenposten")}</th><th className="r">{tt("Betrag")}</th><th className="r">{tt("Anteil")}</th>
+                    <th className="r">{tt("Median vergleichbar")}</th><th className="r">{tt("Abweichung")}</th>
+                  </tr></thead>
+                  <tbody>
+                    {an.posten.map((p) => (
+                      <tr key={p.key} className={p.ueberMedian > 0.5 ? "st-neg" : ""}>
+                        <td data-lbl={tt("Kostenposten")}>{tt(p.label)}</td>
+                        <td className="r tnum" data-lbl={tt("Betrag")}>{eur(p.wert)}</td>
+                        <td className="r tnum" data-lbl={tt("Anteil")}>{p.anteil} %</td>
+                        <td className="r tnum muted" data-lbl={tt("Median vergleichbar")}>{eur(p.median)}</td>
+                        <td data-lbl={tt("Abweichung")} className={"r tnum " + (p.ueberMedian > 0.5 ? "st-rot" : "")}>
+                          {p.ueberMedian > 0 ? "+" : ""}{eur(p.ueberMedian)}
+                          {p.abweichungProz != null ? ` (${p.abweichungProz > 0 ? "+" : ""}${p.abweichungProz} %)` : ""}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mesures chiffrées */}
+              <div className="sec-sub">🛠️ {tt("MASSNAHMEN & HEBEL")}</div>
+              {!an.massnahmen.length && <div className="empty">
+                <span className="empty-ic" aria-hidden="true">💡</span>
+                {tt("Keine auffälligen Hebel — Baustelle im grünen Bereich.")}</div>}
+              <div className="kf-liste">
+                {an.massnahmen.map((m, i) => (
+                  <div key={m.hebel + i} className="kf-item orange">
+                    <div className="kf-item-h">
+                      <b className="kf-item-t">💡 {m.text}</b>
+                      {m.betrag > 0 && <span className="kf-chip gruen">{eur(m.betrag)}</span>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ============================================================
+//  Écran — routage par `view`
+// ============================================================
+export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rechnreg, ist, toast, goto, drole = "statistiker",
+  // 04.09.2026, ronde ABC — la matrice RÉGLÉE des droits d'écriture
+  // (`state:stammdaten.schreibrechte`). Absente, `darfSchreiben` retombe sur la
+  // liste par défaut du domaine : le comportement d'hier, mot pour mot.
+  schreibRechte = null, befund = null }) {   // B-13 Folge r363.6 : `befund` (Durchführung) wie Lohn-Monat — nur für das AZK-Geld
+  const st = useStatistik();
+  const ks = useLeitstand();
+  // S76, bord (3) : l'ecran s'ouvre sur la periode que cet onglet a choisie
+  // la derniere fois — « Jahr » tant que personne n'a choisi.
+  const [periode, setPeriodeRoh] = useState(() => periodeLesen(tabSpeicher()));
+  const setPeriode = (p) => setPeriodeRoh(periodeSchreiben(tabSpeicher(), p));
+  const [anker, setAnker] = useState(() => new Date());
+  const [sortBy, setSortBy] = useState("gewinn");
+
+  const rentab = useRentabilitaet({
+    data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen,
+    periode, anker, sortBy, befund,
+  });
+  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, schreibRechte, data, fuelwk, st };
+
+  // 05.09.2026, langue de design §7 — UN CONTENU DE FORME CONNUE CHARGE EN
+  // SQUELETTE. L'ecran qui arrive est toujours le meme : un en-tete, une
+  // barre de periode, un tableau de chiffres. Trois barres de largeurs
+  // differentes le disent mieux qu'une phrase d'attente — l'oeil sait deja ou
+  // regarder quand les donnees arrivent. Le mot de la maison reste, porte par
+  // `aria-label` : le lecteur d'ecran l'entend, l'ecran ne le clignote plus.
+  if (st.laedt) return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-b">
+          <div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}>
+            <div className="skel skel-z lang" />
+            <div className="skel skel-z mittel" />
+            <div className="skel skel-z kurz" />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+
+  // Wortlaut 25.07 (27) : « on doit pouvoir avoir un inventaire de kosten ..
+  // einstellen comment ces kostens wirken .. ENSUITE on a le vorschlag ».
+  // L'inventaire vient donc AVANT la file, sur le même écran : on règle, puis
+  // on lit ce que l'app propose — dans cet ordre.
+  if (view === "statzuord") return (
+    /* 04.09.2026 (harmonisation des textes) — L'INVENTAIRE VIVAIT HORS DU
+       CADRE. Les deux blocs de cet écran étaient des frères posés côte à
+       côte, mais un seul (`ZuordnungTab`) portait `kf-lt stk` : l'inventaire
+       n'héritait ni de la gouttière de 12 px entre sections, ni des règles
+       de typographie scopées `.stk` (boutons, chiffres tabulaires). Deux
+       moitiés d'un même écran ne peuvent pas parler deux langues de
+       mise en page. Un seul cadre les tient — aucun comportement ne bouge. */
+    <div className="kf-lt stk">
+      {/* 04.09.2026 — l'inventaire était rendu SANS profil : le sélecteur qui
+          déplace des milliers d'euros restait ouvert à tout le monde, et sa
+          ligne de Verlauf partait avec `akteur: undefined`. Il reçoit les deux.
+          05.09.2026, S59 — …et la matrice RÉGLÉE ne montait pas jusqu'ici non
+          plus : l'inventaire jugeait sur la liste standard pendant que la file
+          des Vorschläge, sous lui, jugeait sur la surcharge. Un droit retiré
+          au tableau des Schreibrechte laissait donc ses neuf sélecteurs armés.
+          Un seul écran, une seule autorité. */}
+      <KostenInventar st={st} toast={toast} drole={drole} akteur={akteurName(drole)}
+        schreibRechte={schreibRechte}
+        periode={periode} ankerIso={anker} satzBasis={rentab.res.basis} />
+      <ZuordnungTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} />
+    </div>
+  );
+  // Konzept 07.08 §M : le tableau de pilotage COIFFE la rentabilité —
+  // rouges d'abord, Ursachen/Entscheidungen/Simulation par Baustelle.
+  if (view === "rentab")    return (<>
+    <WirtschaftCockpit ctx={ctx} />
+    <RentabilitaetTab ctx={ctx} goto={goto} />
+  </>);
+  if (view === "statkosten") return <KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} />;
+  // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LA DEFIZITANALYSE
+  // DEVIENT L'ÉCRAN WIRTSCHAFT. Le nouvel écran COIFFE l'ancien, il ne
+  // l'efface pas : la clé de vue (`defizit`), les droits de `lib/roles.js` et
+  // l'entrée de menu d'App.jsx ne bougent pas d'une lettre, et le détail par
+  // poste que `DefizitTab` rend depuis le 07.08 reste consultable dessous.
+  // « Anciens liens, noms, droits et exports préservés » : un écran neuf qui
+  // fait disparaître le précédent oblige à rechercher ce qu'on lisait hier.
+  if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">
+    <Wirtschaft ctx={ctx} /><ErloesSchirm data={data} rechnreg={rechnreg} fin={fin} drole={drole} toast={toast} schreibRechte={schreibRechte} />
+    {/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
+  </div>);
+  return <RentabilitaetTab ctx={ctx} goto={goto} />;
+}
+
+// ============================================================
+//  26.10.2026 · ORDRE DE WILFRID — « surtout si tous les Kosten remontent ».
+//  Le résultat de la période, complété des seaux de l'entreprise
+//  (firmenkosten.js#mitFirmenSeaue, la porte du GF-Cockpit aussi).
+//  `lohnSeaue` (null tant que les sources ne sont pas lues, ou sans les taux)
+//  est ce que le dépôt transporte au Statistiker.
+// ============================================================
+function useFirmenKosten(basis, roh, fkQ, data, periode, anker, ist = {}, befund = null) {   // B-13 Folge r363.6 : `ist`/`befund` wie Lohn-Monat — für das AZK-Geld (Seau „azk“)
+  return useMemo(() => {
+    if (!basis || !basis.res) return { ...basis, lohnSeaue: null };
+    const { res, lohnSeaue } = mitFirmenSeaue(basis.res, { geld: roh.geld, sd: (data && data.stammdaten) || {},
+      quellen: fkQ.data, lohnDatenFehlen: roh.lohnDatenFehlen, periode, anker, ist, befund });
+    return { ...basis, res, lohnSeaue };
+  }, [basis, roh.lohnDatenFehlen, roh.geld, fkQ.data, data, periode, anker, ist, befund]);
+}

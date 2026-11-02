@@ -1,0 +1,302 @@
+// ============================================================
+//  NotificationBell — cloche unifiée (PLAN-V2 §5) : badge non-lu +
+//  panneau déroulant NotificationCenter. Un seul composant pour le
+//  header du Cockpit (Dispo) et la barre du profil Mitarbeiter.
+//
+//  `onOpen(n)` reçoit la notification cliquée : l'hôte navigue vers
+//  l'élément concerné (n.ziel = { view, wi } côté Dispo legacy,
+//  { tab } côté MA, { route } quand le module v2 existera).
+// ============================================================
+import { useState, useRef, useEffect } from "react";
+import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
+import { useNotifications } from "../hooks.js";
+import { zaehleUngelesen, tieflinkLesen } from "../logic.js";import { usePostfach } from "../postfach.js";
+import NotificationCenter from "./NotificationCenter.jsx";import PostfachWahl from "../../../components/PostfachWahl.jsx";
+import { notificationsRepository } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
+import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
+import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
+
+// Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
+const RUF_MS = 9000;
+
+const GLOCKE = (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+    <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+  </svg>
+);
+
+//  `quittiert` (n°302) — une notification « lue » est un FAIT sur la
+//  personne. La vue empruntée (Master/GF qui regarde par les yeux d'un
+//  Mitarbeiter) le passe à `false` : on navigue, on n'accuse rien.
+//  Défaut = `true` : le montage Dispo et la vraie session du salarié ne
+//  changent pas d'un iota.
+// R33 · Etappe 2 — 🧹 zieht hausweit zurück (aufraeumen.js, zweite Passe):
+//  nur ein Dispo-Profil mit Schreibrecht „meldungen“ bekommt den Besen.
+const darfAufraeumen = (who) => !!who && who.art === "dispo" && istProfil(who.drole)
+  && darfSchreiben("meldungen", who.drole, schreibRechteAktuell());
+
+export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert: quittProp = true }) {
+  //  24.09.2026 (chaîne push) — LA CLOCHE S'OUVRE DÈS LE PREMIER RENDU quand
+  //  le doigt vient du téléphone. L'état est DÉRIVÉ de l'adresse, il n'est pas
+  //  posé après coup : ouvrir dans un effet ferait un rendu fermé, puis un
+  //  second ouvert — la cloche clignerait, et React le refuse à juste titre
+  //  (react-hooks/set-state-in-effect). L'initialiseur est PUR : il lit, il ne
+  //  touche à rien. C'est l'effet plus bas qui retire le paramètre de l'adresse.
+  const [open, setOpen] = useState(() => typeof window !== "undefined" && !!window.location
+    && !!tieflinkLesen(window.location.href));
+  const wrapRef = useRef(null);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
+  const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
+    markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
+    ablehnungGrundKorrigieren, lesemarkierungOffen } =
+    useNotifications(who, { userId, lesemarkierung: open && quittiert });
+  const anzahl = zaehleUngelesen(list);
+
+  // ------------------------------------------------------------
+  //  10.10.2026 · Wortlaut 531 — LA CLOCHE BOUGE QUAND QUELQUE CHOSE ARRIVE.
+  //  « la notification es bewegung dans l app lorsque je suis dans mon
+  //  profil » (526 ②), puis « arrange la cloche interne … notification dans
+  //  l app ». Une cloche arrivée pendant le travail ne changeait que le
+  //  chiffre de la pastille. Désormais : la cloche se balance, une carte
+  //  « Neue Benachrichtigung » s'ouvre sous elle neuf secondes (un clic ouvre
+  //  le panneau), et le nombre de non lus s'écrit devant le titre de l'onglet
+  //  et sur l'icône de l'app installée. Ce qui était là au chargement n'est
+  //  pas une arrivée (ankunft.js). La vue empruntée (`quittiert === false`)
+  //  regarde par les yeux d'un autre : elle ne sonne pas pour lui.
+  //  Calculé PENDANT le rendu, pas dans un effet (react-hooks/set-state-in-
+  //  effect) : la liste est mémorisée par le hook, son identité ne change
+  //  qu'avec les données.
+  // ------------------------------------------------------------
+  const [vorListe, setVorListe] = useState(null);
+  const [gesehen, setGesehen] = useState(null);
+  const [ruf, setRuf] = useState(null);
+  if (bereit && list !== vorListe) {
+    setVorListe(list);
+    const r = neueAnkuenfte(gesehen, list);
+    setGesehen(r.gesehen);
+    if (gesehen && quittiert && !open && r.neu.length)
+      setRuf((alt) => ({ liste: r.neu, nr: (alt ? alt.nr : 0) + 1 }));
+  }
+  useEffect(() => {
+    if (!ruf) return undefined;
+    const t = setTimeout(() => setRuf(null), RUF_MS);
+    return () => clearTimeout(t);
+  }, [ruf]);
+  useEffect(() => {
+    if (!quittiert || typeof document === "undefined") return;
+    document.title = titelMitZahl(document.title, anzahl);
+    try {
+      const nav = typeof navigator !== "undefined" ? navigator : null;
+      if (nav && anzahl > 0 && nav.setAppBadge) nav.setAppBadge(anzahl).catch(() => {});
+      else if (nav && nav.clearAppBadge) nav.clearAppBadge().catch(() => {});
+    } catch { /* pas d'icône d'app ici : le titre suffit */ }
+  }, [anzahl, quittiert]);
+  useEffect(() => () => {
+    if (quittiert && typeof document !== "undefined") document.title = titelMitZahl(document.title, 0);
+  }, [quittiert]);
+
+  // Fermeture fiable : l'overlay CSS peut être confiné par un contexte
+  // d'empilement du header (backdrop-filter) — on écoute donc au niveau
+  // document : clic/touche hors du panneau ou Échap → fermé.
+  useEffect(() => {
+    if (!open) return;
+    const aufKlick = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false);
+    };
+    const aufTaste = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", aufKlick, true);
+    document.addEventListener("keydown", aufTaste);
+    return () => {
+      document.removeEventListener("pointerdown", aufKlick, true);
+      document.removeEventListener("keydown", aufTaste);
+    };
+  }, [open]);
+
+  // ============================================================
+  //  24.09.2026 — LE LIEN DU PUSH ARRIVAIT NULLE PART (chaîne push).
+  //  `public/sw.js` ouvre « /?notif=<id> » au clic sur la notification du
+  //  téléphone — et AUCUN code ne lisait ce paramètre : l'app s'ouvrait à sa
+  //  page d'accueil, comme si le doigt n'avait rien désigné. La cloche
+  //  s'ouvre donc quand le paramètre est là, et le paramètre PART de l'URL
+  //  aussitôt : sans cela il survivrait à toute la session (rechargement,
+  //  partage du lien) et rouvrirait la cloche sans raison. `replaceState`
+  //  n'ajoute pas d'entrée d'historique : le bouton « retour » du téléphone
+  //  ne ramène pas le paramètre.
+  // ============================================================
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.location || !window.history) return;
+    const lien = tieflinkLesen(window.location.href);
+    if (!lien) return;
+    try { window.history.replaceState(null, "", lien.adresse); }
+    catch { /* historique refusé (contexte restreint) : la cloche est déjà ouverte */ }
+  }, []);
+
+  const oeffne = (n) => {
+    if (quittiert && !n.gelesen_am) markGelesen(n.id);
+    setOpen(false);
+    if (onOpen) onOpen(n);
+  };
+
+  // REFINEMENT #11 — exécute une Handlung du registre :
+  //  - nav        → ferme la cloche et ouvre l'écran pré-positionné (ziel de
+  //                 l'action, sinon celui de la notif) ;
+  //  - bestaetigen/ablehnen/snooze → s'exécutent INLINE, la cloche reste ouverte
+  //    et la liste se rafraîchit (la notif passe erledigt ou est repoussée).
+  const handleAktion = async (n, aktion, opt) => {
+    if (!aktion) return;
+    if (aktion.kind === "nav") {
+      if (quittiert && !n.gelesen_am) markGelesen(n.id);
+      setOpen(false);
+      if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: aktion.ziel } : n);
+      return;
+    }if (!quittiert) return; // 24.10 : consulter n'est pas muter. `nav` est passé au-dessus — ouvrir un écran est une LECTURE ; tout ce qui suit ÉCRIT (bestaetigen, ablehnen, erinnern, antworten), et aucune de ces portes ne vérifie le destinataire : `erinnern` déplace la Frist par id SEUL et trace une ligne au nom du lecteur. Vue empruntée (n°302) et boîte étrangère : rien.
+    // Audit 23.07 : Bestätigen/Ablehnen d'une notif de SCHICHT doit écrire la
+    // VRAIE Bestätigung (tri-état) — pas seulement l'accusé de la notification.
+    // L'hôte (profil MA) fournit onEntscheidung(n, kind) ; s'il renvoie false
+    // (Einsatz introuvable…), on n'accuse PAS la notif — le MA voit l'échec.
+    // R33 · Etappe 3 — das §5-Accusé „Zur Kenntnis genommen“ (key "ack",
+    // aktionenFuer) ist KEINE Schicht-Bestätigung: nach Schichtende lehnte
+    // onEntscheidung ab, das kritische Avis blieb ewig im Zähler.
+    if ((aktion.kind === "bestaetigen" || aktion.kind === "ablehnen") && onEntscheidung && aktion.key !== "ack"
+        && (n.typ === "schicht_zuweisung" || n.typ === "schicht_aenderung")) {
+      const ok = await onEntscheidung(n, aktion.kind);
+      if (!ok) return;
+    }
+    if (aktion.kind === "bestaetigen") { if (!n.bestaetigt_am) bestaetigen(n.id); return; }
+    // 04.09.2026 — R7 : le MOTIF saisi dans le panneau descend enfin jusqu'à
+    // la porte. `ablehnen(who, id, grund)` l'attendait depuis toujours ;
+    // l'écran appelait `ablehnen(n.id)` et le troisième argument restait
+    // `undefined` (audit l.300). Et le snooze porte SES heures : 3 h par
+    // défaut, 24 h quand le bouton voisin le dit (SZENARIEN S73).
+    if (aktion.kind === "ablehnen") { ablehnen(n.id, (opt && opt.grund) || null); return; }
+    if (aktion.kind === "snooze") { erinnern(n.id, aktion.stunden || 3); return; }
+    // ------------------------------------------------------------
+    //  08.10.2026 · Wortlaut 477 — LE RELAIS DE L'ASSISTANT AVAIT UN ALLER
+    //  ET PAS DE RETOUR. `relaisAntworten` (staffelstab.js) préparait la
+    //  réponse ; aucun écran ne l'appelait. Celui qui recevait « Frage von
+    //  Josan, für eine andere Stelle » ne pouvait que l'ouvrir, et le fil du
+    //  demandeur attendait une réponse qui ne pouvait pas venir.
+    //  Ici : la question s'affiche, la réponse s'écrit (Pflicht), elle part
+    //  par la MÊME porte (`sende`), et la question se retire, parce qu'elle
+    //  est tranchée. La vue empruntée (`quittiert === false`) ne répond pas à
+    //  la place de quelqu'un.
+    // ------------------------------------------------------------
+    if (aktion.kind === "antworten") {
+      if (!quittiert) return;
+      const a = await frage({ titel: tt("Antworten"), text: n.text || "",
+        details: n.vonLabel ? tt("Die Antwort geht zurück an") + " " + tt(n.vonLabel) : "",
+        eingabe: { label: tt("Antwort"), pflicht: true, mehrzeilig: true },
+        okLabel: tt("Antwort senden") });
+      if (!a || !a.ok) return;
+      const antwort = relaisAntworten(n, a.text, { profil: who && who.drole });
+      if (!antwort) { if (toast) toast(tt("Die Nachricht konnte nicht gesendet werden."), "err"); return; }
+      try {
+        await notificationsRepository.sende(antwort);
+        await notificationsRepository.zurueckziehen(n.id);
+        refresh();
+        if (toast) toast(tt("Antwort gesendet ✓"));
+      } catch (e) {
+        console.warn("[relais] Antwort", e);
+        if (toast) toast(tt("Die Nachricht konnte nicht gesendet werden."), "err");
+      }
+    }
+  };
+
+  //  Les trois portes de correction du 04.09 (G8 : elles étaient nées la
+  //  veille sans un bouton). `quittiert === false` = vue empruntée : on ne
+  //  défait pas plus la lecture de quelqu'un qu'on ne la pose.
+  const korrigieren = quittiert ? async (n, art, grund) => {
+    try {
+      if (art === "ungelesen") await markUngelesen(n.id, grund);
+      // Le motif corrigé EST le texte saisi ; la porte demande en plus
+      // pourquoi il change, et l'ancien reste au Verlauf (vorher → nachher).
+      else if (art === "ablehnungGrund")
+        await ablehnungGrundKorrigieren(n.id, grund, tt("Grund der Ablehnung korrigieren"));
+      else await quittungZuruecknehmen(n.id, grund);
+      toast && toast("↩ " + tt("Entscheidung ändern") + " — " + tt("Erledigt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  } : null;
+
+  const lesemarkierungZurueck = quittiert ? async () => {
+    const a = await frage({ titel: tt("Alle-gelesen zurücknehmen"),
+      text: tt("Nur der letzte Klick „Alle als gelesen“ wird zurückgenommen"),
+      eingabe: { label: tt("Grund"), pflicht: true },
+      okLabel: tt("Zurücknehmen") });
+    if (!a || !a.ok) return;
+    try {
+      const r = await letzteLesemarkierungZuruecknehmen(a.text);
+      toast && toast("↩ " + (r && r.anzahl ? r.anzahl + " " : "") + tt("wieder ungelesen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  } : null;
+
+  return (
+    <div className="nbell-wrap" ref={wrapRef} data-anker="schale-glocke">
+      {/* 29.09.2026 · P3, clause 232 — LES ANCRES DE LA CLOCHE.
+          Trois ancres, et pas une quatrième : l'enveloppe, le geste qui
+          ouvre, le panneau qui s'ouvre. La PASTILLE (`i.nbell-badge`) n'en
+          porte AUCUNE, et c'est voulu : le banc `charte4b.sweep-29-09`
+          (l.617) lit cette ligne au caractère près pour prouver que le
+          « 99+ » n'est pas une valeur inventée. Un attribut de confort ne
+          casse pas une garde qui mesure. Le chiffre reste lisible par le
+          panneau, qui le porte déjà dans son `aria-label`. */}
+      <button
+        className={"nbell" + (anzahl > 0 ? " has" : "") + (ruf ? " ruft-" + (ruf.nr % 2) : "")}
+        data-anker="schale-glocke-knopf"
+        title={tt("Benachrichtigungen")}
+        aria-label={tt("Benachrichtigungen") + (anzahl ? ` (${anzahl})` : "")}
+        aria-expanded={open}
+        onClick={() => { setRuf(null); if (!open) { glockeVollFaellig(); refresh(); } setOpen((o) => !o); }}>
+        {GLOCKE}
+        {anzahl > 0 && <i className="nbell-badge">{anzahl > 99 ? "99+" : anzahl}</i>}
+      </button>
+      {/* Wortlaut 531 — la carte d'arrivée, quatrième ancre de la cloche
+          (les trois de la clause 232 ne bougent pas, la pastille reste sans). */}
+      {ruf && !open && (
+        <div className="nbell-ruf" role="status" aria-live="polite" data-anker="schale-glocke-ruf"
+          ref={(el) => {
+            // Au téléphone (styles.js), la carte se cale sous la cloche mesurée.
+            if (el && wrapRef.current)
+              el.style.setProperty("--ruf-oben", Math.round(wrapRef.current.getBoundingClientRect().bottom + 8) + "px");
+          }}>
+          <button type="button" className="nbell-ruf-b" onClick={() => { setRuf(null); setOpen(true); }}>
+            <span className="nbell-ruf-k">
+              {ruf.liste.length > 1 ? ruf.liste.length + " " + tt("neue Benachrichtigungen") : tt("Neue Benachrichtigung")}
+            </span>
+            <span className="nbell-ruf-t">{tt(ruf.liste[0].titel || "")}</span>
+          </button>
+          <button type="button" className="nbell-ruf-x" aria-label={tt("Schließen")}
+            onClick={() => setRuf(null)}>✕</button>
+        </div>
+      )}
+      {open && (
+        <>
+          {/* 12.09.2026 — LE RATTRAPE-CLIC EST PARTI, ET C'EST LUI QUI MENTAIT.
+              `.nbell-ov` était un voile `position:fixed; inset:0` censé
+              fermer le panneau au clic hors de lui. Mesuré à l'écran ce
+              jour-là : il ne couvrait PAS l'écran mais la barre seule
+              ({top:0, left:236, w:1044, h:68}) — `HEADER.mainbar` porte un
+              `backdrop-filter`, qui fait de lui le cadre de ses descendants
+              fixed. Le commentaire du `useEffect` ci-dessus le savait déjà :
+              c'est le `pointerdown` écouté sur le document qui ferme, et lui
+              seul. Le voile ne fermait donc rien qui ne fût déjà fermé, et il
+              recouvrait la barre d'un calque z-index 40 : un clic sur un autre
+              outil de la barre lui était pris. Retiré ; la fermeture reste où
+              elle a toujours été, au-dessus. */}
+          <div className="nbell-panel" data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
+            <NotificationCenter
+              list={pf.liste || list} laedt={laedt || pf.laedt}
+              onOeffnen={oeffne}
+              onAktion={handleAktion}
+              onAlleGelesen={quittiert ? markAlleGelesen : null}
+              onKorrigieren={korrigieren}
+              onLesemarkierungZurueck={lesemarkierungOffen ? lesemarkierungZurueck : null}
+              onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast}
+              onClose={() => setOpen(false)} />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

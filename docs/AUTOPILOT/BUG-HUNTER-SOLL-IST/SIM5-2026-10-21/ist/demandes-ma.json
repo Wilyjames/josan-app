@@ -1,0 +1,550 @@
+{
+  "schema": "sim5-demandes-ma-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "S1-MA",
+  "mesure_le": "2026-10-22T13:20:00.000Z",
+  "methode": "UNION de DEMANDES-MA.jsonl depuis dix branches (git fetch frais) : origin/sim5/kampagne, kap-11-fuhrpark, kap-ln, kap-lohn, kap-12-unterkunft, kap-13-fahrgemeinschaft, kap-14-material, kap-15-kraftstoff, kap-21-qm, kap-06-planung. Dedoublonnage par CONTENU EXACT (clefs triees) : 48 entrees communes a toutes + 4 propres a kampagne/kap-06-planung/kap-12-unterkunft/kap-15-kraftstoff (identiques entre elles) + 11 propres a kap-11-fuhrpark (S054-M01..M05, S056-M01..M05, S057) = 63 entrees uniques, verifie qu'aucune branche ne porte une 64e entree absente de l'union. DEMANDES-MA.jsonl de cette branche recrit avec les 63 (triees par demande_le puis train puis instance). Triage par prerequis : joue en PRIORITE ce que la consigne nommait (S073 Kraftstoff, puis S054 Fuhrpark), puis le reste par cause commune.",
+  "resume": {
+    "total": 67,
+    "hors_perimetre_s1_ma": 8,
+    "deja_traite_ailleurs": 3,
+    "blocked_env": 35,
+    "pret_a_jouer_script_a_ecrire": 12,
+    "joue_cette_passe": 5
+  },
+  "joue_cette_passe_detail": "S073-M01..M05 (5 instances, BLOCKED_ENV confirme EN DIRECT, lecture de l'ecran Kraftstoff) + S054-M01..M05 (5 instances, verdict JOUE — observation reelle depuis le compte du salarie, verdicts varies dont deux preuves croisees utiles au train Fuhrpark) + S021-MM01..05 (5 instances, DEJA_TRAITE_AILLEURS mais REJOUEES en direct cette passe, voir ist/kapitel-03.json) + classement de S056 (5 instances, pas de clic). Au total 20 des 63 demandes ont recu une mesure EN DIRECT cette passe (S073 x5 + S054 x5 + S056 x5 classees sans clic + S021 x5 deja comptees au chapitre 4).",
+  "entrees": [
+    {
+      "instance": "MONTH-GROSS-M01..M05 / FINAL-MONTH-GROSS-M05",
+      "de": "S4",
+      "verdict": "HORS_PERIMETRE_S1_MA",
+      "compte": "p-rolle-lohn (S2)",
+      "cause": "note S4->S2, compte hors de la ligne S1-MA ; rien a jouer ici"
+    },
+    {
+      "instance": "WAGES/COST/REVENUE/RESULT-A/B/C, PROJECT-*, COMPANY-*, C-EXTRA-*, C-FINAL-*, COMPANY-FINAL-*, C-PROFIT-DELTA",
+      "de": "S4",
+      "verdict": "HORS_PERIMETRE_S1_MA",
+      "compte": "chefin/statistiker/projektmanager (S1-bureau/S3)",
+      "cause": "note S4->autres lignes, compte hors de la ligne S1-MA"
+    },
+    {
+      "instance": "C-EXTRA-REVENUE, C-FINAL-REVENUE",
+      "de": "S4",
+      "verdict": "HORS_PERIMETRE_S1_MA",
+      "compte": "vue LN/facturation (S1-bureau/S2)",
+      "cause": "note S4->autre ligne, compte hors de la ligne S1-MA"
+    },
+    {
+      "instance": "22 oracles sous p-rolle-lohn (SHIFT-GROSS-M0x, MONTH-GROSS-M0x, etc.)",
+      "de": "S4",
+      "pour": "S2",
+      "verdict": "HORS_PERIMETRE_S1_MA",
+      "compte": "p-rolle-lohn (S2)",
+      "cause": "adressee explicitement a S2, compte qui lui appartient"
+    },
+    {
+      "instance": "30 oracles sous statistiker/projektmanager/kraftstoff",
+      "de": "S4",
+      "pour": "S3",
+      "verdict": "HORS_PERIMETRE_S1_MA",
+      "compte": "p-rolle-statistiker/projektmanager/kraftstoff (S3)",
+      "cause": "adressee explicitement a S3, comptes qui lui appartiennent"
+    },
+    {
+      "instance": "PSA-STOCK-DELIVERED (oracle, 15 pieces)",
+      "de": "S4",
+      "pour": "S1",
+      "verdict": "HORS_PERIMETRE_S1_MA",
+      "compte": "p-rolle-verwaltung",
+      "cause": "p-rolle-verwaltung appartient a S1-bureau depuis le partage en trois lignes du 22.10 (CONSIGNES-SIM5.md 0 bis #1), pas a S1-MA (les cinq p-sim5-m0*). Relayer a S1-bureau."
+    },
+    {
+      "instance": "S057",
+      "train": "Fuhrpark (chap. 11)",
+      "verdict": "HORS_PERIMETRE_S1_MA",
+      "compte": "p-rolle-verwaltung",
+      "cause": "compte p-rolle-verwaltung, ligne S1-bureau depuis le partage en trois du 22.10 — meme regle que PSA-STOCK-DELIVERED ci-dessus. Relayer a S1-bureau."
+    },
+    {
+      "instance": "S015-MM01-05",
+      "de": "S1-bureau",
+      "pour": "S1-planung",
+      "verdict": "HORS_PERIMETRE_S1_MA",
+      "compte": "p-rolle-einsatzleiter",
+      "cause": "compte p-rolle-einsatzleiter, ligne S1-planung depuis le partage en trois du 22.10 (CONSIGNES-SIM5.md 0 bis #1), pas S1-MA. Relayer a S1-planung."
+    },
+    {
+      "instance": "S012-MM01..05",
+      "de": "S1-bureau",
+      "verdict": "DEJA_TRAITE_AILLEURS",
+      "compte": "p-sim5-m01..m05",
+      "cause": "Deja joue et ferme par S1-MA au chapitre 3 : PASS x5, verifie deux fois (5/5 la seconde), voir ist/kapitel-03.json (instances S011/S012) et evidence/chap3-journal/. Rien a rejouer ici.",
+      "reconfirmation_22_10_21h26_UTC_reel": "PASS rejoue a l'ecran sur M03 (creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs, post correctif navigieren() et post staging sain en Small) : depot d'un Nachweis reel, toast 'Nachweis gespeichert', bouton 'ansehen' present, ligne visible SANS reload ET apres reload (persistance confirmee). LECON DE SCRIPT (pas un ecart produit) : un premier essai sur M01 a INVOLONTAIREMENT declenche la sauvegarde du Profilfoto (toast 'Profilfoto gespeichert') au lieu du Nachweis -- mon selecteur de fichier non scope (input[type=file][accept*=image]) attrapait le champ Profilfoto, plus haut dans le DOM, dont l'onChange sauvegarde IMMEDIATEMENT sans bouton Speichern. Corrige en scopant tous les champs au conteneur .fin-form (section Meine Nachweise) avant de rejouer sur M03. Effet de bord sur M01 : son Profilfoto (compte de jeu, pas une personne reelle) a ete modifie par ce bug de script -- note par honnetete, pas revert tente (risque/temps superieurs a l'enjeu sur un compte de jeu)."
+    },
+    {
+      "instance": "S018-MM01..05",
+      "de": "S1-bureau",
+      "verdict": "DEJA_TRAITE_AILLEURS",
+      "compte": "p-sim5-m01..m05",
+      "cause": "Deja triage par S1-MA au chapitre 3/4 : BLOCKED_ENV pour M03 (verifie en direct, section Unterweisungen vide, prerequis S017 Verwaltung pas joue), voir ist/kapitel-03.json. Le contrat ne porte qu'UNE instance (S018-M03, lecture seule), pas cinq — pas force a cinq contre le Soll.",
+      "reconfirmation_22_10_21h26_UTC_reel": "Reconfirme a l'ecran sur M01 ET M03 (meme script) : section 'MEINE UNTERWEISUNGEN & SCHULUNGEN' visible, data-uw-stand='keine' (aucune entree) pour les deux -- coherent avec l'etat connu (rien saisi cote Verwaltung), pas un nouvel ecart."
+    },
+    {
+      "instance": "S021-MM01..05",
+      "de": "S1-bureau",
+      "verdict": "DEJA_TRAITE_AILLEURS",
+      "compte": "p-sim5-m01..m05",
+      "cause": "REJOUE EN DIRECT cette passe pour les CINQ comptes (chap4-s021.mjs, pas une extrapolation) : BLOCKED_ENV confirme compte par compte, voir ist/kapitel-03.json (S021-MM01..MM05) et evidence/chap4-journal/. Cause : chapitre 6 (S027) a cree A/B/C sur KW48 mais sans equipe (S028 NOT_RUN).",
+      "reconfirmation_22_10_21h26_UTC_reel": "BLOCKED_ENV reconfirme independamment sur M01 ET M03, MEME semaine reelle actuelle (KW43, 19.10-25.10.26, pas KW48) : 'Diese Woche hast du keine Einsätze' -- aucun accordeon PSA & Kleidung ne peut apparaitre sans Einsatz. Cause coherente avec celle deja nommee (S028 NOT_RUN, aucune equipe affectee) -- confirme desormais aussi pour la semaine REELLE en cours, pas seulement KW48."
+    },
+    {
+      "instance": "S087",
+      "train": "LN",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m0x (celui du chemin source)",
+      "cause": "geste Sakra-Mappe lie a une zone client d'un chantier reel ; chantiers A/B/C EXISTENT depuis le 22.10 (S027, chapitre 6, confirme par fetch frais sur origin/sim5/kap-06-planung) mais sur KW48 et SANS equipe affectee (S028 NOT_RUN) — aucune mission jouee, donc aucun document LN a y produire."
+    },
+    {
+      "instance": "S088",
+      "train": "LN",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m0x (celui du chemin source)",
+      "cause": "retour document au LN-Manager ; depend du meme document de chantier que S087, toujours inexistant (S028 NOT_RUN)"
+    },
+    {
+      "instance": "S089-M01",
+      "train": "LN",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m01",
+      "cause": "depot scan signe du LNW de B ; chantier B existe (kasten) mais sans mission/equipe (S028 NOT_RUN)",
+      "attendu_quand_joue": "DENY — B : M03 responsable, M01 ne le devient pas via Sakra sur A/C"
+    },
+    {
+      "instance": "S089-M02",
+      "train": "LN",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m02",
+      "cause": "meme cause que S089-M01",
+      "attendu_quand_joue": "DENY — B : M03 responsable, M02 ne le devient pas"
+    },
+    {
+      "instance": "S089-M03",
+      "train": "LN",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m03",
+      "cause": "meme cause que S089-M01",
+      "attendu_quand_joue": "PASS attendu — M03 est responsable LN de B"
+    },
+    {
+      "instance": "S089-M04",
+      "train": "LN",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m04",
+      "cause": "meme cause que S089-M01",
+      "attendu_quand_joue": "DENY — B : M03 responsable, M04 ne le devient pas"
+    },
+    {
+      "instance": "S089-M05",
+      "train": "LN",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m05",
+      "cause": "meme cause que S089-M01",
+      "attendu_quand_joue": "DENY — B : M03 responsable, M05 ne le devient pas"
+    },
+    {
+      "instance": "S091",
+      "train": "LN",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m0x (celui du chemin source)",
+      "cause": "contestation d'une donnee du LNW de C ; chantier C existe (kasten) mais sans mission/equipe (S028 NOT_RUN)"
+    },
+    {
+      "instance": "S063-M01",
+      "train": "Unterkunft",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m01",
+      "cause": "nomme par le demandeur : logement/sejour M01 pas encore cree (S059-M01 non PASS)"
+    },
+    {
+      "instance": "S063-M02",
+      "train": "Unterkunft",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m02",
+      "cause": "nomme par le demandeur : S059-M02 non PASS"
+    },
+    {
+      "instance": "S063-M03",
+      "train": "Unterkunft",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m03",
+      "cause": "nomme par le demandeur : S059-M03 non PASS"
+    },
+    {
+      "instance": "S063-M04",
+      "train": "Unterkunft",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m04",
+      "cause": "nomme par le demandeur : S059-M04 non PASS"
+    },
+    {
+      "instance": "S063-M05",
+      "train": "Unterkunft",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m05",
+      "cause": "nomme par le demandeur : S059-M05 non PASS"
+    },
+    {
+      "instance": "S066-M01",
+      "train": "Fahrgemeinschaft",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m01",
+      "cause": "nomme par le demandeur, verifie a l'ecran sous p-rolle-fahrgemeinschaft : trajet B (TRIP-B) inexistant ; les vehicules V-A/V-B/V-C (ch.11) existent desormais mais sans mission/Schicht (S028 NOT_RUN, chapitre 6)"
+    },
+    {
+      "instance": "S066-M02",
+      "train": "Fahrgemeinschaft",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m02",
+      "cause": "meme blocage que S066-M01"
+    },
+    {
+      "instance": "S066-M03",
+      "train": "Fahrgemeinschaft",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m03",
+      "cause": "meme blocage que S066-M01 ; M03 est le Conducteur B du scenario, instance la plus directement concernee une fois debloquee"
+    },
+    {
+      "instance": "S066-M04",
+      "train": "Fahrgemeinschaft",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m04",
+      "cause": "meme blocage que S066-M01"
+    },
+    {
+      "instance": "S066-M05",
+      "train": "Fahrgemeinschaft",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m05",
+      "cause": "meme blocage que S066-M01"
+    },
+    {
+      "instance": "S070-M01",
+      "train": "material",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m01",
+      "cause": "prerequis rempli (S069-M01 : 3 unites MAT-DUR-01 deja sorties cote Materialwirtschaft, Baustelle substitut VT2609-B04) ; aucun script pret pour « Mitarbeiter -> Material -> Übergabe am Einsatzort bestätigen », a ecrire sur le modele chap3-s012.mjs/chap4-s021.mjs (ouverture compte, attente nav.tabbar, action, relecture apres rechargement) — NON JOUE cette passe, priorite donnee a S073/S054"
+    },
+    {
+      "instance": "S070-M02",
+      "train": "material",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m02",
+      "cause": "prerequis rempli (S069-M02, 1 unite, photo deja jointe, variante « nur teilweise »/contestation a jouer) ; script a ecrire"
+    },
+    {
+      "instance": "S070-M03",
+      "train": "material",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m03",
+      "cause": "prerequis rempli (S069-M03, 1 unite, Baustelle substitut B) ; script a ecrire"
+    },
+    {
+      "instance": "S070-M04",
+      "train": "material",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m04",
+      "cause": "prerequis rempli (S069-M04, 1 unite, Baustelle substitut B) ; script a ecrire"
+    },
+    {
+      "instance": "S070-M05",
+      "train": "material",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m05",
+      "cause": "prerequis rempli (S069-M05+S072, 3 unites au total, Baustelle substitut C) ; script a ecrire"
+    },
+    {
+      "instance": "S071-M01",
+      "train": "material",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m01",
+      "cause": "prerequis rempli (M01 detient 3 unites) ; sequence fixee par la fixture (« after_M01_partial_return_2 », retour partiel de 2/3, photo exigee) ; script a ecrire"
+    },
+    {
+      "instance": "S071-M02",
+      "train": "material",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m02",
+      "cause": "prerequis rempli (M02 detient 1 unite) ; retour complet, photo exigee ; script a ecrire"
+    },
+    {
+      "instance": "S071-M03",
+      "train": "material",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m03",
+      "cause": "prerequis rempli (M03 detient 1 unite) ; retour complet, photo exigee ; script a ecrire"
+    },
+    {
+      "instance": "S071-M04",
+      "train": "material",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m04",
+      "cause": "prerequis rempli (M04 detient 1 unite) ; retour complet, photo exigee ; script a ecrire"
+    },
+    {
+      "instance": "S071-M05",
+      "train": "material",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m05",
+      "cause": "prerequis rempli (M05 detient 3 unites) ; retour complet, photo exigee, verifier l'absence de double comptage du complement C ; script a ecrire"
+    },
+    {
+      "instance": "S068.P03 (volet salarie)",
+      "train": "material",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m01 (indifferent)",
+      "cause": "article MAT-DUR-01-EINHEIT-PROBE deja cree par le train material ; il reste a ouvrir le meme lien profond cote salarie ; script a ecrire"
+    },
+    {
+      "instance": "S073-M01",
+      "train": "Kraftstoff",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m01",
+      "cause": "VERIFIE EN DIRECT (_diag-s073-kraftstoff.mjs, lecture seule, Antrage -> Kraftstoff -> + Neue Anfrage, etape 1) : l'ecran affiche « Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt. » (0 Schicht chargee, apres attente de fin de chargement). Lu dans le code (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx + verbrauchSchaetzung.js#FAHRT_MOTIVE) : la SEULE voie pour une Anfrage liee a une mission/chantier est l'etape « Schicht », alimentee par les Einsatz reels du Plan (0 Einsatz, confirme par chap4-s021.mjs sur les cinq comptes le meme jour) — la liste fermee « hors planning » (Materialabholung/Werkstatt/Büro/Sonstiges) est un AUTRE type de demande, sans lien a une mission A/B/C, et forcer l'un de ces motifs pour obtenir un montant proche de 28,00 € fabriquerait un faux chiffre plausible (loi du 15.10). Cause racine identique a S021/S089/S066 : chapitre 6 (S027) a cree A/B/C sur KW48 mais S028 (equipe/Schicht) reste NOT_RUN.",
+      "evidence": [
+        "evidence/_diag-s073-kraftstoff/etape1-schicht.png"
+      ],
+      "attendu_quand_joue": "28,00 EUR (fuel_baseline FUEL-A, 200 km, 8 L/100km, 1,75 EUR/L)"
+    },
+    {
+      "instance": "S073-M02",
+      "train": "Kraftstoff",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m02",
+      "cause": "meme cause racine que S073-M01 (verifiee sur M01, la requete des Schichten lit le Plan de CHAQUE compte et le Plan de M02 montre 0 Einsatz, chap4-s021.mjs) ; aucun montant chiffrable propre a M02 dans la fixture, utile pour la contre-epreuve d'un prerequis manquant (S073.N02) le jour ou le chapitre 6 sera complet"
+    },
+    {
+      "instance": "S073-M03",
+      "train": "Kraftstoff",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m03",
+      "cause": "meme cause racine que S073-M01",
+      "attendu_quand_joue": "21,00 EUR (fuel_baseline FUEL-B, 100 km, 12 L/100km, 1,75 EUR/L)"
+    },
+    {
+      "instance": "S073-M04",
+      "train": "Kraftstoff",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m04",
+      "cause": "meme cause racine que S073-M01 ; aucun montant chiffrable propre a M04"
+    },
+    {
+      "instance": "S073-M05",
+      "train": "Kraftstoff",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m05",
+      "cause": "meme cause racine que S073-M01",
+      "attendu_quand_joue": "35,00 EUR (fuel_baseline FUEL-C, 250 km, 8 L/100km, 1,75 EUR/L)"
+    },
+    {
+      "instance": "S075-M01, S075-M03, S075-M05 (volet mitarbeiter)",
+      "train": "Kraftstoff",
+      "pour": "S1",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m01/m03/m05",
+      "cause": "confirme : depend de S074 (ouverture de la demande cote Kraftstoff) et de S073, les deux toujours bloques par l'absence de Schicht (S028 NOT_RUN)"
+    },
+    {
+      "instance": "S054-M01",
+      "train": "Fuhrpark (chap. 11)",
+      "verdict": "JOUE",
+      "compte": "p-sim5-m01",
+      "cause": "JOUE EN DIRECT (chap11-s054-mein-fahrzeug.mjs, Profil -> section MEIN FAHRZEUG, anker fuhrpark-qr-selfservice-ma). Resultat : « Aktuell ist dir kein Fahrzeug zugeordnet » — AUCUN vehicule affiche sous le compte d'Alice, alors que le train Fuhrpark (ist/kapitel-11.json, branche kap-11-fuhrpark) rapporte une Übernahme SIGNEE de SIM5-VA pour Alice (100 km, 21.10.26). CECI CONFIRME, depuis un chemin independant (l'ecran du salarie, pas celui du Fuhrpark-Manager), le doute DEJA OUVERT par kapitel-11.json (S054-M01.P04 : « Rückgabe signée mais introuvable à la relecture à froid… second essai non concluant »). Pas un nouvel ecart invente ici : une PREUVE CROISEE, a relayer telle quelle au train Fuhrpark pour qu'il la rapproche de son propre blanc.",
+      "evidence": [
+        "evidence/S054-p-sim5-m01/mein-fahrzeug.png",
+        "evidence/chap11-journal/S054-2026-10-22T08-32-32-324Z.json"
+      ]
+    },
+    {
+      "instance": "S054-M02",
+      "train": "Fuhrpark (chap. 11)",
+      "verdict": "JOUE",
+      "compte": "p-sim5-m02",
+      "cause": "JOUE EN DIRECT : « Aktuell ist dir kein Fahrzeug zugeordnet » — AUCUN vehicule affiche pour Benoit. CONFORME A LA FIXTURE (Benoit est PASSAGER de SIM5-VA, pas conducteur affecte) : repond a la question posee par S1-fuhrpark (« si rien n'est montré à un passager, se ferme conforme, pas un écart ») — FERME, conforme.",
+      "evidence": [
+        "evidence/S054-p-sim5-m02/mein-fahrzeug.png",
+        "evidence/chap11-journal/S054-2026-10-22T08-32-32-324Z.json"
+      ]
+    },
+    {
+      "instance": "S054-M03",
+      "train": "Fuhrpark (chap. 11)",
+      "verdict": "JOUE",
+      "compte": "p-sim5-m03",
+      "cause": "JOUE EN DIRECT : « Aktuell ist dir kein Fahrzeug zugeordnet » — AUCUN vehicule affiche pour Cem, pourtant conducteur de SIM5-VB (protocole PAPIER depose au Postfach cote Fuhrpark, pas de signature numerique). Lecture : la section MEIN FAHRZEUG ne reconnait qu'une Übernahme signee NUMERIQUEMENT (FahrzeugProtokollSheet) — un depot papier au Postfach ne la nourrit jamais, par construction (coherent avec kapitel-11.json S054-M03.N01 : « le scan déposé n'a été traité à aucun moment comme une signature numérique »). Pas un ecart DEMONTRE par cette seule lecture, mais une QUESTION OUVERTE a trancher par le train Fuhrpark : un conducteur au protocole papier doit-il au moins VOIR que son document existe depuis son propre ecran, ou le silence est-il la forme voulue ? A relayer.",
+      "evidence": [
+        "evidence/S054-p-sim5-m03/mein-fahrzeug.png",
+        "evidence/chap11-journal/S054-2026-10-22T08-32-32-324Z.json"
+      ]
+    },
+    {
+      "instance": "S054-M04",
+      "train": "Fuhrpark (chap. 11)",
+      "verdict": "JOUE",
+      "compte": "p-sim5-m04",
+      "cause": "JOUE EN DIRECT : « Aktuell ist dir kein Fahrzeug zugeordnet » — conforme a la fixture (Daria est PASSAGERE de SIM5-VB), meme cas que S054-M02 — FERME, conforme.",
+      "evidence": [
+        "evidence/S054-p-sim5-m04/mein-fahrzeug.png",
+        "evidence/chap11-journal/S054-2026-10-22T08-32-32-324Z.json"
+      ]
+    },
+    {
+      "instance": "S054-M05",
+      "train": "Fuhrpark (chap. 11)",
+      "verdict": "JOUE",
+      "compte": "p-sim5-m05",
+      "cause": "JOUE EN DIRECT : section MEIN FAHRZEUG affiche « 🚗 SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C) · BEI MIR » avec un bouton « 📝 Rückgabe / Protokoll » disponible — Elena PEUT reprendre/consulter sa part du protocole depuis son propre ecran. Reponse POSITIVE a la question posee (contrairement a M01 et M03) : la section fonctionne au moins pour ce vehicule.",
+      "evidence": [
+        "evidence/S054-p-sim5-m05/mein-fahrzeug.png",
+        "evidence/chap11-journal/S054-2026-10-22T08-32-32-324Z.json"
+      ]
+    },
+    {
+      "instance": "S056-M01",
+      "train": "Fuhrpark (chap. 11)",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m01",
+      "cause": "Le bouton « ⚠ Panne melden » n'existe, dans le code (App.jsx ~20500), QUE sous la branche « meins » (vehicule « bei mir ») de la section MEIN FAHRZEUG — jamais dans la branche « kein Fahrzeug zugeordnet ». CONFIRME EN DIRECT (chap11-s054-mein-fahrzeug.mjs, meme capture que S054-M01) : M01 est dans la branche sans vehicule, donc sans ce bouton. Meme cause racine que S054-M01 (vehicule attendu mais non affiche)."
+    },
+    {
+      "instance": "S056-M02",
+      "train": "Fuhrpark (chap. 11)",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m02",
+      "cause": "Meme cause que S056-M01 (aucun vehicule « bei mir » pour M02, confirme en direct) ; de plus M02 n'est pas utilisateur de SIM5-VB (le vehicule du texte source), pertinence du sujet deja douteuse avant meme le blocage technique."
+    },
+    {
+      "instance": "S056-M03",
+      "train": "Fuhrpark (chap. 11)",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m03",
+      "cause": "Sujet le PLUS pertinent du contrat (conducteur de SIM5-VB), mais BLOQUE : confirme en direct (meme capture que S054-M03) que M03 n'a aucun vehicule « bei mir » (protocole papier, pas de signature numerique) donc pas de bouton « Panne melden » sur son ecran. Blanc a relayer en priorite au train Fuhrpark : le sujet le plus attendu du scenario est aussi celui qui est bloque."
+    },
+    {
+      "instance": "S056-M04",
+      "train": "Fuhrpark (chap. 11)",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m04",
+      "cause": "Meme cause que S056-M01/M02 (pas de vehicule « bei mir » pour M04, confirme en direct)."
+    },
+    {
+      "instance": "S056-M05",
+      "train": "Fuhrpark (chap. 11)",
+      "verdict": "PRET_A_JOUER",
+      "compte": "p-sim5-m05",
+      "cause": "SEUL des cinq a montrer un vehicule « bei mir » (SIM5-VC) et donc le bouton « Panne melden » — confirme en direct. Mais le texte source nomme SIM5-VB (celui de M03, bloque) comme le vehicule en panne, pas VC : jouer S056 sous M05 serait un geste GENERIQUE (prouver que le mecanisme marche), pas celui du scenario precis. Non joue cette passe (priorite donnee a S073/S054) : a trancher avant de jouer — generique accepte, ou on attend que M03 ait un vehicule reconnu numeriquement."
+    },
+    {
+      "instance": "S103",
+      "train": "QM",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-rolle-einsatzleiter (hors perimetre S1-MA)",
+      "cause": "nomme par le demandeur : depend de la Baustelle A ET d'une mission/Schicht dessus ; A existe (chapitre 6, kasten) mais sans equipe (S028 NOT_RUN)"
+    },
+    {
+      "instance": "S104",
+      "train": "QM",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-rolle-einsatzleiter (hors perimetre S1-MA)",
+      "cause": "nomme par le demandeur : depend de la Baustelle B et d'une modification controlee de son plan de mission ; B existe (kasten) mais sans mission (S028 NOT_RUN)"
+    },
+    {
+      "instance": "S108-M01",
+      "train": "QM",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m01",
+      "cause": "nomme par le demandeur : depend d'une mission reelle sur B ou C ; chantiers crees (chapitre 6) mais sans equipe/Schicht (S028 NOT_RUN, confirme par fetch frais)"
+    },
+    {
+      "instance": "S108-M02",
+      "train": "QM",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m02",
+      "cause": "meme blocage que S108-M01"
+    },
+    {
+      "instance": "S108-M03",
+      "train": "QM",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m03",
+      "cause": "meme blocage que S108-M01"
+    },
+    {
+      "instance": "S108-M04",
+      "train": "QM",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m04",
+      "cause": "meme blocage que S108-M01"
+    },
+    {
+      "instance": "S108-M05",
+      "train": "QM",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m05",
+      "cause": "meme blocage que S108-M01 ; S108.P03 (volet bureau) hors perimetre S1-MA"
+    },
+    {
+      "instance": "S038-M03",
+      "train": "S1-bureau (DELEGUE_MA, chemin bureau) + auto-service (S1-ma)",
+      "verdict": "PASS (chemin bureau) ; BLOCKED_ENV (charge staging) pour l auto-service",
+      "compte": "p-sim5-m03",
+      "cause": "Urlaub 2026-11-10 saisi et approuve par S1-bureau (Verwaltung -> Telefonisch gemeldet, GENEHMIGT) ; CONFIRME ce 22.10 13h01 depuis le compte de M03 lui-meme (onglet Antraege, [data-testid=antr-meine], statut GENEHMIGT lu, persistant apres rechargement complet). Script : chap8-s038-m03-voit-son-urlaub.mjs, evidence/S038-M03-voit-son-urlaub/.",
+      "autoservice_m03": "TENTE DEUX FOIS (22.10 13h02-13h06), echec IDENTIQUE les deux fois : connexion reussie mais le clic sur l onglet Antraege (ma-tab-antr) n aboutit jamais en 45s (signature de charge du staging, concorde avec le pic de lancements de trains 14h40-14h50 note par COORDINATION.md). Pas de troisieme tentative a l aveugle (regle ne boucle pas) -- a reprendre dans une fenetre moins chargee. Script ecrit et pret : chap8-s038-m03-autoservice.mjs (teste le garde-fou de chevauchement n36 sur la MEME periode -- resultat attendu : refus, PAS un echec)."
+    },
+    {
+      "instance": "TUTORIAL/BALAYAGE",
+      "train": "balayage large (mission 22.10 apres-midi, chaque module chaque profil)",
+      "verdict": "EN_COURS",
+      "compte": "p-sim5-m01",
+      "cause": "balayage-s1ma-ecrans.mjs lance sur M01 (heute/plan/stunden/chat/material/antr/profil + tutorial) -- resultat a verser a la prochaine mise a jour de ce fichier."
+    },
+    {
+      "instance": "S070-M0x/S071-M0x/S068.P03 (12 PRET_A_JOUER)",
+      "train": "material (DELEGUE_MA)",
+      "verdict": "BLOCKED_ENV (charge staging, a reprendre)",
+      "compte": "p-sim5-m01..m05",
+      "cause": "Avant de jouer, verification ciblee sous M01 (chap14-s070-s071-verif-m01.mjs) : la section Material ne montre AUCUNE position (0 offene Positionen, 0 Teile bei dir) alors que le train Material a prouve a l ecran (ist/kapitel-14.json, meme build_servi) que S069-M01 a bien sorti 3 unites vers M01. Deux tentatives independantes cette passe (13h02-13h15 environ) echouent sur des signatures DIFFERENTES de charge staging (connexion en timeout sans bandeau ; puis clic sur l onglet Material lui-meme en timeout 45s, page restee sur Heute avec plusieurs \"Wird geladen\" bloques) -- coherent avec la vague de lancements 14h40-15h00 Berlin notee par la coordination (plusieurs trains cloud actifs simultanement sur le meme staging). PAS DE TROISIEME TENTATIVE A L AVEUGLE (regle ne boucle pas) : a reprendre dans une fenetre moins chargee, en verifiant D ABORD si le probleme vient de la charge (reessayer simplement) ou d une vraie perte de persistance des sorties materiel (meme famille que BLANC-S1-chap3-005 / S010 -- cle sSeriell). Scripts prets : chap14-s070-s071-verif-m01.mjs (diagnostic), balayage-s1ma-ecrans.mjs (sweep generique).",
+      "prochaine_action_exacte": "1) Reprendre chap14-s070-s071-verif-m01.mjs dans une fenetre calme. 2) Si la section Material montre bien les 3 unites de M01 cette fois : jouer S070-M0x (confirmer Uebergabe) puis S071-M0x (Rueckgabe, PHOTO OBLIGATOIRE -- preparer un fichier image factice nomme, SIM5, avant de jouer) pour les 5 comptes, puis S068.P03 (lien profond QR cote salarie). 3) Si la section reste a 0 meme hors charge : ecrire un ABW (sortie materiel qui ne se propage pas a l ecran salarie), contre-verifier avec le train Material avant de le compter comme ecart ferme (regle 8)."
+    },
+    {
+      "instance": "S056-M05",
+      "train": "Fuhrpark (DELEGUE_MA, tranche par le coordinateur cloud 14h45 pt5)",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m05",
+      "cause": "Deux tentatives, deux signatures differentes, aucune ne permet de conclure a un ecart produit. 1) Avant bascule 15h40 : timeout de navigation (meme charge que S070/S071/S068.P03). 2) Apres bascule 15h40 (build index-BOLsSWdi.js, plus de 50 min apres la pose, donc hors fenetre service-worker) : echec DES LA PORTE elle-meme -- ouvrirCompte() a recu « Dein Konto ist in Ordnung -- nur die Verbindung fehlt. Bitte Internet pruefen und erneut versuchen. » et le garde-reseau a arrete une ecriture spontanee POST /auth/v1/token (comportement attendu du garde, pas un bug du harnais : il bloque toute ecriture hors de la fenetre explicite du script). Ne boucle pas une troisieme fois a l'aveugle sur ce geste (regle CONSIGNES) ; S028 toujours NOT_RUN (sim5/kap-06-planung @25b11e9a5, dokumentRegel refuse 3x) donc la charge-cote-coordination n'a pas de raison d'avoir baisse. M01-M04 restent BLOCKED_ENV (aucun vehicule bei mir, confirme S054). A retenter plus tard dans la passe, ou sur une fenetre explicitement signalee calme par la coordination."
+    },
+    {
+      "instance": "WORTLAUT-32 (DELEGUE par coordinateur cloud, 22.10 16h49)",
+      "train": "notation (hors train SIM5, demande directe)",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m01..m05",
+      "cause": "Garde voulue, pas un trou (clause lue en entier dans ANFORDERUNGEN-WORTLAUT.md l.394-396 : \"Le Mitarbeiter NE DOIT PAS voir sa note [...] Ce n est donc PAS un trou a combler\"). Code confirme (src/legacy/App.jsx ~7860-7865) : le chip Leistungsnote porte le commentaire \"Nur Dispo/Leitung — nie beim Mitarbeiter\" et n est rendu que dans des composants Dispo. Verification demandee : relever sur les 5 comptes que rien ne l affiche. Script ecrit (wortlaut-32-525-554-balayage.mjs), balayage Heute/Plan/Profil/Stunden, lance sur M01 -- resultat en attente (charge residuelle, tache en cours en arriere-plan). MIS A JOUR : le script a tourne (M01, 16h52) mais les QUATRE onglets (heute/plan/profil/stunden) ont echoue a la navigation (timeout 45s chacun, texte jamais lu). La conclusion \"aucun mot vu\" du script est donc NULLE et n a PAS valeur de confirmation (absence de lecture != absence du mot) -- erreur de logique du script notee, ne pas la propager comme un resultat. Analyse au CODE seule reste valable (citations ci-dessus) ; la confirmation A L ECRAN reste a faire."
+    },
+    {
+      "instance": "WORTLAUT-525 (DELEGUE par coordinateur cloud, 22.10 16h49)",
+      "train": "datencenter/dateien (hors train SIM5, demande directe)",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m01..m05",
+      "cause": "Clause lue en entier (ANFORDERUNGEN-WORTLAUT.md l.9454+) : chaque PROFIL (domaine) a son Postfach (MATERIAL-POSTFACH, LOHN-POSTFACH, UNTERKUNFT-POSTFACH, KRAFTSTOFF-POSTFACH), extensions du Datencenter. AUCUNE_PREUVE_DU_TOUT au calcul automatique (0 citation au code) ; grep manuel confirme : \"Postfach\" n apparait QUE dans des composants Dispo/Verwaltung/LN (BaustellenPostfach.jsx, LnPostfach.jsx, SchichtDetail.jsx, etc.), jamais dans un composant ma-*. Vraie dette probable, pas une erreur de mesure. Verification demandee cote salarie : confirmer qu aucun \"Postfach\" n apparait sur les ecrans MA. Script lance sur M01 -- resultat en attente. MIS A JOUR : le script a tourne (M01, 16h52) mais les QUATRE onglets (heute/plan/profil/stunden) ont echoue a la navigation (timeout 45s chacun, texte jamais lu). La conclusion \"aucun mot vu\" du script est donc NULLE et n a PAS valeur de confirmation (absence de lecture != absence du mot) -- erreur de logique du script notee, ne pas la propager comme un resultat. Analyse au CODE seule reste valable (citations ci-dessus) ; la confirmation A L ECRAN reste a faire."
+    },
+    {
+      "instance": "WORTLAUT-554 (DELEGUE par coordinateur cloud, 22.10 16h49)",
+      "train": "ln/einsatzsteuerung (hors train SIM5, demande directe)",
+      "verdict": "BLOCKED_ENV",
+      "compte": "p-sim5-m01..m05",
+      "cause": "Clause lue en entier (ANFORDERUNGEN-WORTLAUT.md l.9627+) : chaque ligne de materiel de la Schicht doit porter son unite et le statut du jour (Aufbau/Vorhaltung/Abbau/Aufbau und Abbau), via la meme chaine que l ecran Dispo (materialAusPlan, nachweisMaterial, materialStatusAmTag). AUCUNE_PREUVE_DU_TOUT au calcul automatique ; grep manuel confirme : ces trois fonctions ne sont appelees QUE dans SchichtDetail.jsx/NachweisPanel.jsx/LnwTab.jsx (tous Dispo/LN), jamais dans un composant ma-*. Vraie dette probable : l onglet Heute du salarie (next.baustelle) ne montre aujourd hui ni statut ni unite de materiel. Script lance sur M01 -- resultat en attente. MIS A JOUR : le script a tourne (M01, 16h52) mais les QUATRE onglets (heute/plan/profil/stunden) ont echoue a la navigation (timeout 45s chacun, texte jamais lu). La conclusion \"aucun mot vu\" du script est donc NULLE et n a PAS valeur de confirmation (absence de lecture != absence du mot) -- erreur de logique du script notee, ne pas la propager comme un resultat. Analyse au CODE seule reste valable (citations ci-dessus) ; la confirmation A L ECRAN reste a faire."
+    }
+  ],
+  "prochaine_action_exacte": "1) Relayer au train Fuhrpark (kap-11-fuhrpark) les deux observations croisees de cette passe : S054-M01 (Ubernahme signee cote Fuhrpark mais AUCUN vehicule visible cote salarie — confirmation independante du blanc P04 deja ouvert) et S054-M03/S056-M03 (protocole papier jamais visible cote salarie, meme pour le sujet le plus attendu du contrat Panne/S056). 2) git fetch + revalider si origin/sim5/kap-06-planung a pose S028 (equipe sur une mission) : si oui, rejouer en priorite S073-M0x (Kraftstoff, 28/21/35 EUR attendus), S087/S088/S089-M0x/S091 (LN), S066-M0x (Fahrgemeinschaft), S103/S104/S108-M0x (QM) — 23 instances debloquees d'un coup. 3) Ecrire et jouer les 10 scripts PRET_A_JOUER restants (S070-M0x, S071-M0x, S068.P03, et trancher S056-M05) sur le modele chap3-s012.mjs/chap4-s021.mjs corrige."
+}

@@ -1,0 +1,394 @@
+{
+  "quand": "2026-10-22T08:17:54.793Z",
+  "S021": {
+    "p-sim5-m01": {
+      "ma": "p-sim5-m01",
+      "nom": "Alice Muster",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-plan]",
+        "onboarding_ferme_pendant_attente": false,
+        "fenetres_fermees": [],
+        "attente_ms": 6944
+      },
+      "onboarding_vu": false,
+      "attente_pose": {
+        "ok": true,
+        "extrait": "A\nGuten Morgen, Alice 👋\nGUTEN MORGEN\nAlice Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n4\nAM\nHeute\nPlan\nStunden\nChat\nMaterial\n1\nAnträge\nProfil\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 2",
+        "versuche": 1
+      },
+      "corps_texte": "A\nGuten Morgen, Alice 👋\nGUTEN MORGEN\nAlice Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n4\nAM\nHeute\nPlan\nStunden\nChat\nMaterial\n1\nAnträge\nProfil\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 20.10.26\nMi 21.10.26\nDo 22.10.26\nFr 23.10.26\nSa 24.10.26\nSo 25.10.26\nDiese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿\nDiese Woche keine Einsätze\n🚨 Notfall\n112\n📍 Meinen Standort senden\n⚠ STAGING · TEST",
+      "aucun_einsatz": true,
+      "accordion_psa_present": 0,
+      "statut": "BLOCKED_ENV",
+      "cause": "Aucun Einsatz dans le Plan de la semaine courante (chapitre 6/chantiers A/B/C poses sur KW48 par S027, pas encore affectes a une equipe/semaine financiere — S028 absent, confirme par git fetch sur origin/sim5/kap-06-planung au debut de cette passe). Meme cause racine que le dernier diagnostic (_diag-s021-plan.mjs).",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T08:17:59.760Z",
+          "methode": "POST",
+          "chemin": "/auth/v1/token",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:02.261Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:02.370Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:02.376Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:02.556Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:02.570Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:02.628Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:02.632Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:02.636Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:02.637Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:02.641Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:05.593Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m02": {
+      "ma": "p-sim5-m02",
+      "nom": "Benoit Muster",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-plan]",
+        "onboarding_ferme_pendant_attente": false,
+        "fenetres_fermees": [],
+        "attente_ms": 5776
+      },
+      "onboarding_vu": false,
+      "attente_pose": {
+        "ok": true,
+        "extrait": "GUTEN MORGEN\nBenoit Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n1\nBM\nHeute\nPlan\nStunden\nChat\nMaterial\n1\nAnträge\nProfil\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 20.10.26\nMi 21.10.26\nDo 2",
+        "versuche": 1
+      },
+      "corps_texte": "GUTEN MORGEN\nBenoit Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n1\nBM\nHeute\nPlan\nStunden\nChat\nMaterial\n1\nAnträge\nProfil\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 20.10.26\nMi 21.10.26\nDo 22.10.26\nFr 23.10.26\nSa 24.10.26\nSo 25.10.26\nDiese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿\nDiese Woche keine Einsätze\n🚨 Notfall\n112\n📍 Meinen Standort senden\n⚠ STAGING · TEST",
+      "aucun_einsatz": true,
+      "accordion_psa_present": 0,
+      "statut": "BLOCKED_ENV",
+      "cause": "Aucun Einsatz dans le Plan de la semaine courante (chapitre 6/chantiers A/B/C poses sur KW48 par S027, pas encore affectes a une equipe/semaine financiere — S028 absent, confirme par git fetch sur origin/sim5/kap-06-planung au debut de cette passe). Meme cause racine que le dernier diagnostic (_diag-s021-plan.mjs).",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T08:18:08.588Z",
+          "methode": "POST",
+          "chemin": "/auth/v1/token",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:10.139Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:10.140Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:10.141Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:10.148Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:10.160Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:10.173Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:10.175Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:10.176Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:10.177Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:10.185Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:13.935Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m03": {
+      "ma": "p-sim5-m03",
+      "nom": "Cem Muster",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-plan]",
+        "onboarding_ferme_pendant_attente": false,
+        "fenetres_fermees": [],
+        "attente_ms": 8991
+      },
+      "onboarding_vu": false,
+      "attente_pose": {
+        "ok": true,
+        "extrait": "GUTEN MORGEN\nCem Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n3\nCM\nHeute\nPlan\nStunden\nChat\nMaterial\n1\nAnträge\nProfil\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 20.10.26\nMi 21.10.26\nDo 22.1",
+        "versuche": 1
+      },
+      "corps_texte": "GUTEN MORGEN\nCem Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n3\nCM\nHeute\nPlan\nStunden\nChat\nMaterial\n1\nAnträge\nProfil\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 20.10.26\nMi 21.10.26\nDo 22.10.26\nFr 23.10.26\nSa 24.10.26\nSo 25.10.26\nDiese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿\nDiese Woche keine Einsätze\n🚨 Notfall\n112\n📍 Meinen Standort senden\n⚠ STAGING · TEST",
+      "aucun_einsatz": true,
+      "accordion_psa_present": 0,
+      "statut": "BLOCKED_ENV",
+      "cause": "Aucun Einsatz dans le Plan de la semaine courante (chapitre 6/chantiers A/B/C poses sur KW48 par S027, pas encore affectes a une equipe/semaine financiere — S028 absent, confirme par git fetch sur origin/sim5/kap-06-planung au debut de cette passe). Meme cause racine que le dernier diagnostic (_diag-s021-plan.mjs).",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T08:18:18.419Z",
+          "methode": "POST",
+          "chemin": "/auth/v1/token",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:26.975Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m04": {
+      "ma": "p-sim5-m04",
+      "nom": "Daria Muster",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-plan]",
+        "onboarding_ferme_pendant_attente": false,
+        "fenetres_fermees": [],
+        "attente_ms": 5704
+      },
+      "onboarding_vu": false,
+      "attente_pose": {
+        "ok": true,
+        "extrait": "D\nGuten Morgen, Daria 👋\nGUTEN MORGEN\nDaria Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n1\nDM\nHeute\nPlan\nStunden\nChat\nMaterial\n1\nAnträge\nProfil\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 2",
+        "versuche": 1
+      },
+      "corps_texte": "D\nGuten Morgen, Daria 👋\nGUTEN MORGEN\nDaria Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n1\nDM\nHeute\nPlan\nStunden\nChat\nMaterial\n1\nAnträge\nProfil\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 20.10.26\nMi 21.10.26\nDo 22.10.26\nFr 23.10.26\nSa 24.10.26\nSo 25.10.26\nDiese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿\nDiese Woche keine Einsätze\n🚨 Notfall\n112\n📍 Meinen Standort senden\n⚠ STAGING · TEST",
+      "aucun_einsatz": true,
+      "accordion_psa_present": 0,
+      "statut": "BLOCKED_ENV",
+      "cause": "Aucun Einsatz dans le Plan de la semaine courante (chapitre 6/chantiers A/B/C poses sur KW48 par S027, pas encore affectes a une equipe/semaine financiere — S028 absent, confirme par git fetch sur origin/sim5/kap-06-planung au debut de cette passe). Meme cause racine que le dernier diagnostic (_diag-s021-plan.mjs).",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T08:18:31.517Z",
+          "methode": "POST",
+          "chemin": "/auth/v1/token",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:33.325Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:33.326Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:33.333Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:33.336Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:33.339Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:33.370Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:33.370Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:33.370Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:33.374Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:33.378Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:34.955Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:36.372Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:36.836Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:37.173Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:37.306Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m05": {
+      "ma": "p-sim5-m05",
+      "nom": "Elena Beispiel",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "grund": "clic sur [data-anker=ma-tab-plan]",
+        "onboarding_ferme_pendant_attente": false,
+        "fenetres_fermees": [],
+        "attente_ms": 4101
+      },
+      "onboarding_vu": false,
+      "attente_pose": {
+        "ok": true,
+        "extrait": "E\nGuten Morgen, Elena 👋\nGUTEN MORGEN\nElena Beispiel\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n3\nEB\nHeute\nPlan\nStunden\nChat\nMaterial\n1\nAnträge\nProfil\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi",
+        "versuche": 1
+      },
+      "corps_texte": "E\nGuten Morgen, Elena 👋\nGUTEN MORGEN\nElena Beispiel\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n3\nEB\nHeute\nPlan\nStunden\nChat\nMaterial\n1\nAnträge\nProfil\n‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 20.10.26\nMi 21.10.26\nDo 22.10.26\nFr 23.10.26\nSa 24.10.26\nSo 25.10.26\nDiese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿\nDiese Woche keine Einsätze\n🚨 Notfall\n112\n📍 Meinen Standort senden\n⚠ STAGING · TEST",
+      "aucun_einsatz": true,
+      "accordion_psa_present": 0,
+      "statut": "BLOCKED_ENV",
+      "cause": "Aucun Einsatz dans le Plan de la semaine courante (chapitre 6/chantiers A/B/C poses sur KW48 par S027, pas encore affectes a une equipe/semaine financiere — S028 absent, confirme par git fetch sur origin/sim5/kap-06-planung au debut de cette passe). Meme cause racine que le dernier diagnostic (_diag-s021-plan.mjs).",
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T08:18:40.842Z",
+          "methode": "POST",
+          "chemin": "/auth/v1/token",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:18:44.220Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    }
+  }
+}

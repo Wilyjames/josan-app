@@ -1,0 +1,38 @@
+{
+  "familie": "tor-funktionenRepository-funktionenBestaetigen",
+  "schirm": "stamm",
+  "braucht": [
+    "maId",
+    "codes"
+  ],
+  "toren": [
+    "funktionenRepository.funktionenBestaetigen"
+  ],
+  "schritte": [
+    {
+      "warte": "funktionsliste.liste"
+    },
+    {
+      "klick": "[data-testid=\"fnl-wahl-${eingabe.maId}-${eingabe.codes.0}\"]"
+    },
+    {
+      "klick": "[data-testid=\"fnl-wahl-${eingabe.maId}-${eingabe.codes.1}\"]"
+    },
+    {
+      "klick": "[data-testid=\"fnl-wahl-${eingabe.maId}-${eingabe.codes.2}\"]"
+    },
+    {
+      "klick": "[data-testid=\"fnl-wahl-${eingabe.maId}-${eingabe.codes.3}\"]"
+    },
+    {
+      "klick": "[data-testid=\"fnl-wahl-${eingabe.maId}-${eingabe.codes.4}\"]"
+    },
+    {
+      "klick": "[data-testid=\"fnl-wahl-${eingabe.maId}-${eingabe.codes.5}\"]"
+    },
+    {
+      "klick": "[data-testid=\"fnl-zuordnen-${eingabe.maId}\"]"
+    }
+  ],
+  "anmerkung": "Vue « stamm », carte « Mitarbeiter nach Funktion einordnen » (src/legacy/App.jsx:19334, `<Sec anker=\"stammdaten.funktionen\">`), qui monte `FunktionsListe` (:19336) et lui passe `onUebernehmen` → `funktionenRepository.funktionenBestaetigen` (:19339). Tête de relevé l4c-k2 911c3fdf4. CETTE PORTE EST LA PREMIÈRE DE MON LOT QUI VISE UNE LIGNE EXISTANTE ET QUI SOIT POURTANT JOUABLE, et la raison mérite d'être écrite, parce qu'elle est le remède de toutes les autres : L'APP COMPOSE L'ID DANS SES `data-testid`. `src/modules/verwaltung/components/FunktionsListe.jsx` pose `data-testid={\"fnl-zeile-\" + (z.maId || z.name)}` sur la ligne (:286), `data-testid={\"fnl-wahl-\" + z.maId + \"-\" + f}` sur CHAQUE case (:377) et `data-testid={\"fnl-zuordnen-\" + z.maId}` sur le bouton (:396). Le geste porte `maId: \"m03\"` et `codes: [\"100 SI\", …]` : les deux se posent TELS QUELS dans le sélecteur, sans chercher la ligne par une valeur rendue. Partout ailleurs dans ce lot (lehren, anschlaege, dokumentregisterZeiger, ketten, entscheidung, klaerung, fgProblem, befund) l'écran ne rend AUCUN id et la porte est bloquée — ici elle ne l'est pas, et c'est la seule différence. **Ce que FunktionsListe fait, les autres écrans ne le font pas**, et c'est le remède côté APP à la loi que j'ai écrite ce jour (K2-LA-LOI-DE-LID-ENTIER.md) : un `data-testid` composé de l'id coûte une ligne et ouvre la porte. LES CASES PARTENT DÉCOCHÉES, ET C'EST MESURÉ : `gewaehlte(z)` lit l'état `wahl`, qui naît vide (:174) ; un clic COCHE, il ne bascule pas une case déjà posée. Et `wahlListe(z)` n'offre que les fonctions que la personne N'A PAS encore (:192-195) : une case absente de la liste est une fonction déjà au dossier, pas une faute du gabarit. `vonHand(z)` (:180) envoie exactement `gewaehlte(z)` — donc exactement ce que les pas ont coché. SIX PAS DE CASE, ET PAS CINQ : le langage des pas n'itère pas sur un tableau. Six est le maximum porté par les gestes de cette porte. Un geste à cinq codes — `2026-…|verwaltung|ohne-r2|…` est le seul — est donc REFUSÉ par le juge, qui nomme le pas et le chemin manquant (`${eingabe.codes.5}`). C'est voulu : écrire cinq pas ferait passer les gestes à six codes en en posant CINQ, sans que rien ne le dise, et la porte écrirait une liste que le geste n'a pas demandée. Un refus nommé vaut mieux qu'une divergence muette — même arbitrage que pour `aktion: null` de lehreSchreiben. `von` et `grund` restent hors de `braucht` : l'écran prend le nom de `werKlassiert()` (:19340) et ne demande aucun motif à cette carte-ci."
+}

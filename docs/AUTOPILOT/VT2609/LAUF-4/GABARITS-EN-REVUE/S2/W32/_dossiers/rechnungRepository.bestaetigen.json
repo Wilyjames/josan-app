@@ -1,0 +1,287 @@
+{
+ "tor": "rechnungRepository.bestaetigen",
+ "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:102)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "key": 6,
+  "nr": 6,
+  "betrag": 6,
+  "akteur": 6,
+  "baustelle": 7,
+  "manuell": 7,
+  "zrVon": 6,
+  "zrBis": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1,
+  "nummer": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "gf: glocke",
+  "projektmanager: glocke",
+  "qm: ln",
+  "gf: ln",
+  "statistiker: rentab"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|lnb|passage|rechnungRepository.bestaetigen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "key": "23.11-29.11.26|0",
+   "nr": "RE-VT2609-9001",
+   "betrag": 34400,
+   "akteur": "Carla Ihde",
+   "baustelle": "VT2609-B01 Frankfurt",
+   "manuell": false,
+   "zrVon": "2026-11-26",
+   "zrBis": "2026-12-09",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:rechnungzuordnung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : la Zuordnung confirmée d'une Rechnung à un Kasten de Baustelle (audit rechnungzuordnung avec son Leistungszeitraum) ; le hook pose en plus rechnr et RE sur la semaine (rechnungRepository.bestaetigen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|lnb|passage|rechnungRepository.bestaetigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "manuell",
+    "zrVon",
+    "zrBis",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.bestaetigen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "manuell",
+    "zrVon",
+    "zrBis",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|rechnungRepository.bestaetigen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "manuell",
+    "zrVon",
+    "zrBis",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|lnb|ohne-r2|rechnungRepository.bestaetigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "manuell",
+    "zrVon",
+    "zrBis"
+   ]
+  },
+  {
+   "id": "2026-11-30|lnb|recht-entzogen|rechnungRepository.bestaetigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "manuell",
+    "zrVon",
+    "zrBis",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|lnb|monat-zu|rechnungRepository.bestaetigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "manuell",
+    "zrVon",
+    "zrBis"
+   ]
+  },
+  {
+   "id": "2026-12-07|lnb|rechnung-9007s-refus|RE-VT2609-9007-S#v3",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "nummer",
+    "baustelle",
+    "manuell"
+   ],
+   "rezeptAnker": [
+    "statistik.wirtschaft"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|lnb|funktion|lnb-rechnung-abgleich#v3",
+   "rezept": {
+    "familie": "be/lnb-3.mjs",
+    "anker": [
+     "lnb-rechnung-abgleich"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "monat": "2026-11",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "text": "VT2609 · Rechnung › Bestätigen & RE setzen / Ablehnen / Wiederherstellen"
+   }
+  },
+  {
+   "id": "2026-11-26|lnb|funktion|lnb-rechnung-manuel-zeitraum-anr#v3",
+   "rezept": {
+    "familie": "be/lnb-3.mjs",
+    "anker": [
+     "lnb-rechnung-manuel-zeitraum-anr"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "monat": "2026-11",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "text": "VT2609 · Rechnung › Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben"
+   }
+  },
+  {
+   "id": "2026-11-28|statistiker|funktion|statistiker-finanzen-rechnung#v3",
+   "rezept": {
+    "familie": "be/statistiker-3.mjs",
+    "anker": [
+     "statistiker-finanzen-rechnung"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "monat": "2026-11",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "text": "VT2609 · Kosten & Erlöse (Finanzen) › Rechnungs-Nr. am Kasten setzen / manuelle Rechnung erfassen"
+   }
+  },
+  {
+   "id": "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9005#v3",
+   "rezept": {
+    "familie": "rz-lnb-rechnung",
+    "anker": [
+     "lnb-rechnung-abgleich",
+     "statistik.wirtschaft",
+     "chefin-rentab-defizit",
+     "statistiker-finanzen-rechnung"
+    ],
+    "schirm": "ln",
+    "schritte": [
+     {
+      "waehle": ".ln-panel .jw-knopf",
+      "text": "$eingabe.nummer"
+     },
+     {
+      "klick": ".rowbtns .btn-mini",
+      "nav": true
+     },
+     {
+      "waehle": ".ln-panel .rowbtns ~ .inp",
+      "text": "VT2609-B05 Darmstadt"
+     },
+     {
+      "klick": ".ln-panel .rowbtns ~ .rowbtns .btn-mini.green"
+     }
+    ],
+    "notiz": "Le mode Manuell est le premier bouton de la rangée des modes (RechnungAbgleich.jsx:196) ; la liste de la Baustelle et le bouton d'envoi se lisent par leur place après cette rangée, faute d'ancre posée."
+   },
+   "eingabe": {
+    "nummer": "RE-VT2609-9005",
+    "betrag": 21000,
+    "baustelle": "B05",
+    "manuell": true,
+    "zrVon": "2026-11-26",
+    "zrBis": "2026-12-09"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "statistiker",
+   "funktion": "Kosten & Erlöse (Finanzen) › Rechnungs-Nr. am Kasten setzen / manuelle Rechnung erfassen",
+   "input": "Onglet « Baustellen » de Finanzen (App.jsx:9940, TABS ligne 10189) → ligne d'un Kasten (semaine × chantier) → champ « Rechnungs-Nr. (Kasten) » ou for…",
+   "anker": "statistiker-finanzen-rechnung",
+   "szenario": "BE|statistiker|statistiker-finanzen-rechnung"
+  },
+  {
+   "profil": "lnb",
+   "funktion": "Rechnung › Bestätigen & RE setzen / Ablehnen / Wiederherstellen",
+   "input": "Écran RechnungAbgleich → « ✓ Bestätigen & RE setzen » (RechnungAbgleich.jsx:319). Porte rechnungRepository.bestaetigen({key, nr, betrag, akteur, baus…",
+   "anker": "lnb-rechnung-abgleich",
+   "szenario": "BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich"
+  },
+  {
+   "profil": "lnb",
+   "funktion": "Rechnung › Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben",
+   "input": "Écran → « € Rechnung zuordnen … » ouvre le sélecteur (RechnungAbgleich.jsx:372, 394, 439), avec 3 modes (manuel / Zeitraum / A-Nummer). Zeitraum (§88…",
+   "anker": "lnb-rechnung-manuel-zeitraum-anr",
+   "szenario": "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
+  }
+ ]
+}

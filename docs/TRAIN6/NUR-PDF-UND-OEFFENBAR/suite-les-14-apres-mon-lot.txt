@@ -1,0 +1,669 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/josan-app/.claude/worktrees/pensive-austin-52b19f
+
+ ❯ src/__tests__/lauf4/liens.test.js (11 tests | 1 failed) 110660ms
+     × ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui 128ms
+ ❯ src/__tests__/lauf4/leser-anker-poser.test.js (21 tests | 1 failed) 3877ms
+     × ⑬ l'artefact sur disque est au niveau de son générateur 940ms
+ ❯ src/__tests__/lauf4/kontrollen.test.js (9 tests | 1 failed) 3973ms
+     × ① les fichiers de jour sont exactement ce que le générateur rend 124ms
+ ❯ src/__tests__/n486-der-waechter-der-nur-beim-deployen-scharf-war.test.js (9 tests | 1 failed) 2294ms
+     × ⑨ ce dépôt-ci est armé — le cas ⑪ du banc n°298 a maintenant de quoi se fermer 46ms
+ ❯ src/__tests__/design.klassen-existieren.test.js (1 test | 1 failed) 1150ms
+     × aucun écran n'utilise une classe qui n'a jamais été définie 1149ms
+ ❯ src/__tests__/aucune-source-ne-porte-un-octet-de-commande.test.js (6 tests | 1 failed) 13ms
+     × ④ chaque source de `src/` finit ses lignes en LF, jamais en CRLF 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/aucune-source-ne-porte-un-octet-de-commande.test.js > SOURCES · les fins de ligne, comme Wilfrid les a décidées > ④ chaque source de `src/` finit ses lignes en LF, jamais en CRLF
+AssertionError: fin(s) de ligne CRLF : App.css — 184 fin(s) de ligne en CRLF | index.css — 111 fin(s) de ligne en CRLF | sharepoint.js — 73 fin(s) de ligne en CRLF: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "App.css — 184 fin(s) de ligne en CRLF",
++   "index.css — 111 fin(s) de ligne en CRLF",
++   "sharepoint.js — 73 fin(s) de ligne en CRLF",
++ ]
+
+ ❯ src/__tests__/aucune-source-ne-porte-un-octet-de-commande.test.js:125:66
+    123|     const sales = RAPPORT.filter((r) => r.crlf > 0 && !CRLF_TOLERE.has…
+    124|       .map((r) => `${r.nom} — ${r.crlf} fin(s) de ligne en CRLF`);
+    125|     expect(sales, "fin(s) de ligne CRLF : " + sales.join(" | ")).toEqu…
+       |                                                                  ^
+    126|   });
+    127|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/__tests__/design.klassen-existieren.test.js > chaque classe écrite en clair existe dans la feuille de style > aucun écran n'utilise une classe qui n'a jamais été définie
+AssertionError: ces classes n'existent pas : le texte s'affiche sans mise en forme, sans erreur: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "components/OfflineLeiste.jsx: .off-halt",
++ ]
+
+ ❯ src/__tests__/design.klassen-existieren.test.js:70:8
+     68|     expect([...new Set(fehlend)],
+     69|       "ces classes n'existent pas : le texte s'affiche sans mise en fo…
+     70|       .toEqual([]);
+       |        ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/__tests__/n486-der-waechter-der-nur-beim-deployen-scharf-war.test.js > n°486 · l'armage vit DANS le dépôt, plus seulement dans la chaîne de déploiement > ⑨ ce dépôt-ci est armé — le cas ⑪ du banc n°298 a maintenant de quoi se fermer
+AssertionError: expected 'C:\Users\wilfr\josan-app\scripts\gith…' to be 'scripts/githooks' // Object.is equality
+
+Expected: "scripts/githooks"
+Received: "C:\Users\wilfr\josan-app\scripts\githooks"
+
+ ❯ src/__tests__/n486-der-waechter-der-nur-beim-deployen-scharf-war.test.js:168:31
+    166|
+    167|   it("⑨ ce dépôt-ci est armé — le cas ⑪ du banc n°298 a maintenant de …
+    168|     expect(hooksPath(RACINE)).toBe("scripts/githooks");
+       |                               ^
+    169|     expect(existsSync(join(RACINE, "scripts", "githooks", "pre-commit"…
+    170|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/__tests__/lauf4/kontrollen.test.js > LAUF 4 · les essais du Gate Sweep (Wortlaut 541) > ① les fichiers de jour sont exactement ce que le générateur rend
+AssertionError: 2026-11-26: expected '{\n "tag": "2026-11-26",\n "quelle": …' to be '{\n "tag": "2026-11-26",\n "quelle": …' // Object.is equality
+
+- Expected
++ Received
+
+@@ -11023,11 +11023,11 @@
+     "rezept": {
+      "schirm": "fzfuehrerschein",
+      "anker": [
+       "fuhrpark-fuehrerschein-datenbank"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:996 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fuehrerscheinSetzen : ansicht « fzfuehrerschein », chemin « Zuordnung › FÜHRERSCHEIN-DATENBANK »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:992 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fuehrerscheinSetzen : ansicht « fzfuehrerschein », chemin « Zuordnung › FÜHRERSCHEIN-DATENBANK »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-fuehrerschein-datenbank"
+     ]
+    },
+@@ -11103,11 +11103,11 @@
+     "rezept": {
+      "schirm": "fzfuehrerschein",
+      "anker": [
+       "fuhrpark-fuehrerschein-datenbank"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:996 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fuehrerscheinSetzen : ansicht « fzfuehrerschein », chemin « Zuordnung › FÜHRERSCHEIN-DATENBANK »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:992 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fuehrerscheinSetzen : ansicht « fzfuehrerschein », chemin « Zuordnung › FÜHRERSCHEIN-DATENBANK »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-fuehrerschein-datenbank"
+     ],
+     "nach": [
+@@ -11207,11 +11207,11 @@
+     "rezept": {
+      "schirm": "fzfuehrerschein",
+      "anker": [
+       "fuhrpark-fuehrerschein-datenbank"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:996 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fuehrerscheinSetzen : ansicht « fzfuehrerschein », chemin « Zuordnung › FÜHRERSCHEIN-DATENBANK »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:992 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fuehrerscheinSetzen : ansicht « fzfuehrerschein », chemin « Zuordnung › FÜHRERSCHEIN-DATENBANK »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-fuehrerschein-datenbank"
+     ],
+     "nach": [
+@@ -11383,11 +11383,11 @@
+     "rezept": {
+      "schirm": "fzprotokoll",
+      "anker": [
+       "fuhrpark-protokoll-unterschreiben"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollAnlegen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollAnlegen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-protokoll-unterschreiben",
+      "BE|fuhrpark|fuhrpark-qr-selfservice-ma"
+     ]
+@@ -11473,11 +11473,11 @@
+     "rezept": {
+      "schirm": "fzprotokoll",
+      "anker": [
+       "fuhrpark-protokoll-unterschreiben"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollAnlegen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollAnlegen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-protokoll-unterschreiben",
+      "BE|fuhrpark|fuhrpark-qr-selfservice-ma"
+     ],
+@@ -11587,11 +11587,11 @@
+     "rezept": {
+      "schirm": "fzprotokoll",
+      "anker": [
+       "fuhrpark-protokoll-unterschreiben"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollAnlegen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollAnlegen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-protokoll-unterschreiben",
+      "BE|fuhrpark|fuhrpark-qr-selfservice-ma"
+     ],
+@@ -11744,11 +11744,11 @@
+     "rezept": {
+      "schirm": "fzzuord",
+      "anker": [
+       "fuhrpark-zuordnen-sofort"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:873 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnen : ansicht « fzzuord », chemin « Zuordnung › Aktueller Fahrer (sofort) »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:869 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnen : ansicht « fzzuord », chemin « Zuordnung › Aktueller Fahrer (sofort) »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-zuordnen-sofort"
+     ]
+    },
+@@ -11823,11 +11823,11 @@
+     "rezept": {
+      "schirm": "fzzuord",
+      "anker": [
+       "fuhrpark-zuordnen-sofort"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:873 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnen : ansicht « fzzuord », chemin « Zuordnung › Aktueller Fahrer (sofort) »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:869 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnen : ansicht « fzzuord », chemin « Zuordnung › Aktueller Fahrer (sofort) »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-zuordnen-sofort"
+     ],
+     "nach": [
+@@ -11930,11 +11930,11 @@
+     "rezept": {
+      "schirm": "fzzuord",
+      "anker": [
+       "fuhrpark-zuordnen-sofort"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:873 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnen : ansicht « fzzuord », chemin « Zuordnung › Aktueller Fahrer (sofort) »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:869 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnen : ansicht « fzzuord », chemin « Zuordnung › Aktueller Fahrer (sofort) »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-zuordnen-sofort"
+     ],
+     "nach": [
+@@ -16178,11 +16178,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "teamleiter-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+     },
+     "funktion": [
+      "BE|teamleiter|teamleiter-sakra-kanal"
+     ]
+    },
+@@ -16253,11 +16253,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "teamleiter-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+     },
+     "funktion": [
+      "BE|teamleiter|teamleiter-sakra-kanal"
+     ],
+     "nach": [
+@@ -16352,11 +16352,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "teamleiter-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+     },
+     "funktion": [
+      "BE|teamleiter|teamleiter-sakra-kanal"
+     ],
+     "nach": [
+@@ -16505,11 +16505,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-sakra-kanal",
+      "BE|teamleiter|teamleiter-sakra-kanal"
+     ],
+@@ -16585,11 +16585,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-sakra-kanal",
+      "BE|teamleiter|teamleiter-sakra-kanal"
+     ],
+@@ -16687,11 +16687,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-sakra-kanal",
+      "BE|teamleiter|teamleiter-sakra-kanal"
+     ],
+@@ -16847,11 +16847,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "teamleiter-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+     },
+     "funktion": [
+      "BE|teamleiter|teamleiter-sakra-kanal",
+      "BE|lnb|lnb-sakra-kanal"
+     ]
+@@ -16930,11 +16930,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "teamleiter-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+     },
+     "funktion": [
+      "BE|teamleiter|teamleiter-sakra-kanal",
+      "BE|lnb|lnb-sakra-kanal"
+     ],
+@@ -17037,11 +17037,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "teamleiter-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+     },
+     "funktion": [
+      "BE|teamleiter|teamleiter-sakra-kanal",
+      "BE|lnb|lnb-sakra-kanal"
+     ],
+@@ -17189,11 +17189,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-klaerung-reponse-cloture"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-klaerung-reponse-cloture"
+     ],
+     "nach": [
+@@ -17269,11 +17269,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-klaerung-reponse-cloture"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-klaerung-reponse-cloture"
+     ],
+     "nach": [
+@@ -17371,11 +17371,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-klaerung-reponse-cloture"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-klaerung-reponse-cloture"
+     ],
+     "nach": [
+@@ -17533,11 +17533,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-klaerung-fragen"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-klaerung-fragen"
+     ]
+    },
+@@ -17616,11 +17616,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-klaerung-fragen"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-klaerung-fragen"
+     ],
+     "nach": [
+@@ -17723,11 +17723,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-klaerung-fragen"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-klaerung-fragen"
+     ],
+     "nach": [
+@@ -38545,11 +38545,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "teamleiter-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+     },
+     "funktion": [
+      "BE|teamleiter|teamleiter-sakra-kanal"
+     ],
+     "nach": [
+@@ -38629,11 +38629,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-sakra-kanal",
+      "BE|teamleiter|teamleiter-sakra-kanal"
+     ],
+@@ -38721,11 +38721,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "teamleiter-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+     },
+     "funktion": [
+      "BE|teamleiter|teamleiter-sakra-kanal",
+      "BE|lnb|lnb-sakra-kanal"
+     ],
+@@ -56270,11 +56270,11 @@
+     "text": "Wilfrid Nya : déménagement idempotent des parts sensibles (fichiers, noms de fichier, notes, accès médicaux) de state:verwaltung vers state:personalakte (verwaltungRepository.personalakteTrennen), passage du geste",
+     "rezept": {
+      "anker": [
+       "master-personalakte-trennen"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) »"
++     "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2626 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) »"
+     },
+     "funktion": [
+      "BE|master|master-personalakte-trennen"
+     ],
+     "nach": [
+@@ -57662,11 +57662,11 @@
+     "rezept": {
+      "schirm": "urlaubverw",
+      "anker": [
+       "verwaltung-verfall-aufheben"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2149 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
++     "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
+     },
+     "funktion": [
+      "BE|verwaltung|verwaltung-verfall-aufheben"
+     ]
+    },
+@@ -64125,11 +64125,11 @@
+     "rezept": {
+      "schirm": "fzfuehrerschein",
+      "anker": [
+       "fuhrpark-fuehrerschein-datenbank"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:996 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fuehrerscheinSetzen : ansicht « fzfuehrerschein », chemin « Zuordnung › FÜHRERSCHEIN-DATENBANK »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:992 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fuehrerscheinSetzen : ansicht « fzfuehrerschein », chemin « Zuordnung › FÜHRERSCHEIN-DATENBANK »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-fuehrerschein-datenbank"
+     ],
+     "nach": [
+@@ -64207,11 +64207,11 @@
+     "rezept": {
+      "schirm": "fzprotokoll",
+      "anker": [
+       "fuhrpark-protokoll-unterschreiben"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollAnlegen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollAnlegen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-protokoll-unterschreiben",
+      "BE|fuhrpark|fuhrpark-qr-selfservice-ma"
+     ],
+@@ -64288,11 +64288,11 @@
+     "rezept": {
+      "schirm": "fzzuord",
+      "anker": [
+       "fuhrpark-zuordnen-sofort"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:873 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnen : ansicht « fzzuord », chemin « Zuordnung › Aktueller Fahrer (sofort) »"
++     "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:869 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnen : ansicht « fzzuord », chemin « Zuordnung › Aktueller Fahrer (sofort) »"
+     },
+     "funktion": [
+      "BE|fuhrpark|fuhrpark-zuordnen-sofort"
+     ],
+     "nach": [
+@@ -64598,11 +64598,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-sakra-kanal",
+      "BE|teamleiter|teamleiter-sakra-kanal"
+     ],
+@@ -64689,11 +64689,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "teamleiter-sakra-kanal"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1391 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1380 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+     },
+     "funktion": [
+      "BE|teamleiter|teamleiter-sakra-kanal",
+      "BE|lnb|lnb-sakra-kanal"
+     ],
+@@ -64762,11 +64762,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-klaerung-reponse-cloture"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:765 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-klaerung-reponse-cloture"
+     ],
+     "nach": [
+@@ -66476,11 +66476,11 @@
+     "text": "RÜCKWEG (R0) de verwaltungRepository.personalakteTrennen : R0 : la source ne dit aucun retour ; après le déménagement, l'écran Verwaltung relit les documents sans leur part sensible (publics) et la Personalakte porte fichiers, notes et accès médicaux",
+     "rezept": {
+      "anker": [
+       "master-personalakte-trennen"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) »"
++     "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2626 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) »"
+     },
+     "funktion": [
+      "BE|master|master-personalakte-trennen"
+     ],
+     "kontrollParameter": {
+@@ -66799,11 +66799,11 @@
+     "rezept": {
+      "schirm": "urlaubverw",
+      "anker": [
+       "verwaltung-verfall-aufheben"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2149 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
++     "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
+     },
+     "funktion": [
+      "BE|verwaltung|verwaltung-verfall-aufheben"
+     ],
+     "kontrollParameter": {
+@@ -67460,11 +67460,11 @@
+     "rezept": {
+      "schirm": "ln",
+      "anker": [
+       "lnb-klaerung-fragen"
+      ],
+-     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
++     "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+     },
+     "funktion": [
+      "BE|lnb|lnb-klaerung-fragen"
+     ],
+     "nach": [
+
+ ❯ src/__tests__/lauf4/kontrollen.test.js:73:86
+     71|     expect(DATEIEN).toEqual(soll);
+     72|     for (const [tag, gesten] of Object.entries(ERZ.tage))
+     73|       expect(readFileSync(join(DREHBUCH_DIR, `${tag}.${QUELLE}.json`),…
+       |                                                                                      ^
+     74|   });
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/__tests__/lauf4/leser-anker-poser.test.js > LAUF 4 · l'extraction par fichier, les trois lots > ⑬ l'artefact sur disque est au niveau de son générateur
+AssertionError: l'extraction a bougé sans être régénérée: expected '# LAUF 4 · LES ANCRES D’APP À POSER —…' to be '# LAUF 4 · LES ANCRES D’APP À POSER —…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -31,14 +31,14 @@
+
+  **L’existant gagne là où il est, il ne s’étend pas.** Mesuré sur `src/` hors bancs, à la tête ci-dessus :
+
+  | forme | lignes |
+  |---|---|
+- | `data-anker="…"` littéral | 2 381 |
++ | `data-anker="…"` littéral | 2 364 |
+  | dont au schéma K16 (`data-id` à côté) | 110 |
+  | `data-anker={… + …}` **cuite** | 203 |
+- | `data-testid={… + …}` **cuite** | 52 |
++ | `data-testid={… + …}` **cuite** | 51 |
+
+  La forme cuite existe donc déjà — `SonstigeAntraegeBereich.jsx:164` en est l’exemple cité par la
+  coordination. Elle n’est pas à défaire dans cette fenêtre ; elle n’est pas non plus à recopier
+  dans une pose neuve.
+
+
+ ❯ src/__tests__/lauf4/leser-anker-poser.test.js:198:84
+    196|     const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.par…
+    197|     const r = extraktion(tabellen, quellenBaum());
+    198|     expect(readFileSync(ZIEL, "utf8"), "l'extraction a bougé sans être…
+       |                                                                                    ^
+    199|   });
+    200|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui
+AssertionError: registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs: expected [ …(20) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "abschlussRepository.oeffnen>kv:state:eventlog : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "abschlussRepository.oeffnen>kv:state:monatsabschluss : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "abschlussRepository.schliessen>kv:state:eventlog : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "abschlussRepository.schliessen>kv:state:monatsabschluss : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "aktenRepository.konsolidieren>kv:state:akten : la ligne src/modules/ln/components/LnManagementView.jsx:254 ne lit pas",
++   "aktenRepository.konsolidieren>kv:state:dokumentationen : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:224 ne lit pas",
++   "aktenRepository.konsolidieren>kv:state:dokumentationen : la ligne src/modules/ln/components/LnManagementView.jsx:255 ne lit pas",
++   "aktenRepository.konsolidieren>kv:state:eventlog : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "aktenRepository.punktGeprueft>kv:state:akten : la ligne src/modules/ln/components/LnManagementView.jsx:254 ne lit pas",
++   "aktenRepository.punktGeprueft>kv:state:eventlog : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "aktenRepository.setzen>kv:state:akten : la ligne src/modules/ln/components/LnManagementView.jsx:254 ne lit pas",
++   "aktenRepository.setzen>kv:state:dokumentationen : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:224 ne lit pas",
++   "aktenRepository.setzen>kv:state:dokumentationen : la ligne src/modules/ln/components/LnManagementView.jsx:255 ne lit pas",
++   "aktenRepository.setzen>kv:state:eventlog : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "anschlaegeRepository.aendern>kv:state:eventlog : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "anschlaegeRepository.erstellen>kv:state:eventlog : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "anschlaegeRepository.lesungZuruecknehmen>kv:state:eventlog : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "anschlaegeRepository.loeschen>kv:state:eventlog : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "anschlaegeRepository.migriereVomLegacy>kv:state:eventlog : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++   "auditMappeRepository.anlegen>kv:state:eventlog : la ligne src/modules/dokumentation/components/DokumentationBereich.jsx:108 ne lit pas",
++ ]
+
+ ❯ src/__tests__/lauf4/liens.test.js:332:126
+    330|     ];
+    331|     expect(manque.slice(0, 20)).toEqual([]);
+    332|     expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur…
+       |                                                                                                                              ^
+    333|   });
+    334|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  6 failed | 8 passed (14)
+      Tests  6 failed | 184 passed (190)
+   Start at  18:02:41
+   Duration  175.50s (transform 7.59s, setup 6.70s, import 10.16s, tests 155.49s, environment 2ms)
+

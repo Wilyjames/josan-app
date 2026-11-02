@@ -1,0 +1,10 @@
+83. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A01.03-07.03.27 => [200] 
+230. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A01.03-07.03.27 => [200] 
+318. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A01.03-07.03.27 => [200] 
+393. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A01.03-07.03.27 => [200] 
+467. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A01.03-07.03.27 => [200] 
+542. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A01.03-07.03.27 => [200] 
+616. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A01.03-07.03.27 => [200] 
+688. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A01.03-07.03.27 => [200] 
+
+Note: 65 static requests not shown, run with "static" option to see them.

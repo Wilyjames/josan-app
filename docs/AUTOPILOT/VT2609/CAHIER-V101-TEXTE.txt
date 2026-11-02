@@ -1,0 +1,1016 @@
+
+=== PAGE 1/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 1
+JOSAN DIGITAL TWIN - V10
+Vollunternehmenstest 360 - simulation complete de la vie de l'application
+Master-Testbuch pour une campagne de 21 jours dans l'application normale, avec 15 Mitarbeiter fictifs, 14 profils
+Disposition, 7 Baustellen et une verite operationnelle, administrative et financiere unique.
+15
+Mitarbeiter
+14/14
+Profils Dispo
+7
+Baustellen
+21 jours
+Duree
+189.300 €
+Erlos
+130.830 €
+Kosten
+58.470 €
+Gewinn
+30,89 %
+Marge
+Principe V10
+Aucun module n'est considere teste de facon isolee. Chaque fait doit produire une consequence dans d'autres profils ou
+modules. Le test est reussi uniquement si toute l'entreprise raconte la meme histoire, du terrain au Lohn, du Lohn au
+Nachweis, du LN a la Rechnung, puis de la Rechnung et des Kosten a la Rentabilitat.
+Run-ID : VT2609-V10-360
+Periode : 21.09.2026 - 11.10.2026
+Environnement : application normale - aucune restauration globale comme methode de cleanup.
+Base documentaire : ABBILDUNGJOSANCOCKPIT20260905.pdf, Stand 05.09.2026.
+Tous les noms VT, montants, comptes et situations de ce document sont des donnees de simulation.
+=== PAGE 2/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 2
+Sommaire operationnel
+# Chapitre
+1 Cadre V10 et charge de simulation
+2 Dataset Mitarbeiter et Funktionen
+3 Lohn et Nachweis - oracle transversal
+4 Baustellen, Erlos et oracle economique
+5 Kosten par source et par Baustelle
+6 Statistiker - test complet du profil
+7 Gouvernance: Geschaftsfuhrung, Teamleiter, Aufgaben et Ziele
+8 Einsatzleitung, Planung et Planungsassistent
+9 Mitarbeiter - toutes les demandes et fonctions
+10 Verwaltung, Dokumente, Schulung et PSA
+11 Material, Fuhrpark, Kraftstoff, Unterkunft et Fahrgemeinschaft
+12 LN, Projektmanager, Nachtrage et Postfach
+13 Chat, Schwarzes Brett, Notifications et langues
+14 Droits, CAS, Offline, Monatsabschluss et Diagnose
+15 Chronologie 21 jours et evenements T4/T5
+16 Coverage PDF, Gate Sweep, cleanup et criteres PASS
+Regle de lecture
+Les lettres A a BH reprises dans les titres correspondent aux blocs de la V10. Le document les regroupe en chapitres pour
+l'execution, sans changer la logique du test.
+1. Cadre V10 et charge de simulation
+A. Ce que V10 doit reellement simuler
+Pendant 21 jours, les objets et acteurs ci-dessous existent simultanement. Aucun reset fonctionnel n'est autorise entre les
+evenements.
+Element Charge V10
+Mitarbeiter 15
+=== PAGE 3/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 3
+Element Charge V10
+Profils Disposition 14/14
+Langues MA 6/6
+Baustellen 7
+Projekte 7
+Fahrzeuge 8
+Unterkunfte 4
+Materialartikel 8+
+Schicht-Zuweisungen env. 210
+Funktionen par MA 5
+Couples MA x Funktion reellement travailles 75/75
+Mitarbeiter-Antrage/actions 200+
+Fahrgemeinschaften 25+
+Kraftstoff-Anfragen 30+
+Materialbewegungen 50+
+LN-Zyklen 21
+Aufgaben GF/TL 30+
+Ziele GF/TL 20+
+Lohn-Klarungen 15+
+Nachweise potentiels jusqu'a 60
+Kostenquellen toutes celles documentees
+Rechnungen 7+
+Monatsabschluss schliessen -> offnen -> schliessen
+U. Chaque profil recoit un Arbeitsvertrag de test
+Un profil n'est pas considere couvert parce qu'il a simplement ouvert son ecran. Il doit recevoir des faits d'autres profils, agir
+dans son perimetre, produire un resultat attendu et creer une consequence consommee ailleurs.
+=== PAGE 4/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 4
+Profil Travail minimum V10 Output obligatoire
+Master
+Comptes, Rechte, Diagnose, CAS, sessions,
+guards systeme
+Integrite
+Geschaftsfuhrung
+Ziele, Aufgaben, Antrage, Nachtrage,
+Schuldfragen, Wirtschaft, Abschluss
+Decisions finales
+Teamleiter
+Koordination, Ziele, Aufgaben, Uberwachung,
+Berichte, Eskalationen
+Orchestration
+Einsatzleitung
+env. 210 Zuweisungen, confirmations, absences,
+Ersatz, Ist
+Verite terrain
+Lohn
+15 paies, Nachweise, Klarungen, Buro, Abzuge,
+Export
+91.500 €
+Verwaltung Dossiers, docs, Schulung, PSA, Urlaub, Kosten 7.290 €
+Material Lager, QR, Ausgabe, Ruckgabe, Verlust, Schaden 5.950 €
+Fuhrpark
+8 FZ, Fuhrerschein, TUV, Zuordnung, Ereignisse,
+Kosten
+4.910 €
+Kraftstoff 30+ Anfragen/Belege 8.400 €
+Unterkunft 4 logements, contrats, nuits, paiements 6.500 €
+Fahrgemeinschaft 25+ Fahrten km evites + Fuel modifie
+Statistiker Moteur economique complet 58.470 € Gewinn
+LNB 21 cycles LN Preuves client
+Projektmanager Soll/Ist/Nachtrage Erlos supplementaires
+Mitarbeiter/Sakra Application MA complete Faits terrain
+2. Dataset Mitarbeiter et Funktionen
+B. Les 15 Mitarbeiter
+Chaque fiche contient adresse, langue, Vertragsart, Steuerklasse, 5 Funktionen, Lohnkonditionen, Dokumente, Urlaubskonto,
+Startpunkt, disponibilites et, si pertinent, Fuhrerschein/Fahrzeug.
+MA Startpunkt Sprache Lohnkosten cible
+M01
+Bahnhofstr. 23, 64372 Ober-
+Ramstadt
+DE 6.500 €
+M02
+Am Hauptbahnhof 20, 64293
+Darmstadt
+TR 6.200 €
+M03 Im Hauptbahnhof, 60329 Frankfurt FR 6.100 €
+M04 Bahnhofplatz 1, 55116 Mainz EN 6.400 €
+=== PAGE 5/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 5
+MA Startpunkt Sprache Lohnkosten cible
+M05 Bahnhofsplatz 1, 65189 Wiesbaden DE 6.000 €
+M06
+Am Hauptbahnhof 14a, 63450
+Hanau
+RO 5.900 €
+M07
+Ludwigstr. 2-4, 63739
+Aschaffenburg
+PL 6.800 €
+M08
+Willy-Brandt-Platz 5, 69115
+Heidelberg
+FR 6.100 €
+M09
+Willy-Brandt-Platz 17, 68161
+Mannheim
+TR 5.800 €
+M10
+Pasadenaallee 1, 67059
+Ludwigshafen
+DE 6.000 €
+M11 Bahnhofplatz 1a, 76137 Karlsruhe EN 6.700 €
+M12 Bahnhofstr. 1, 67655 Kaiserslautern RO 5.900 €
+M13
+Am Hauptbahnhof 6-12, 66111
+Saarbrucken
+PL 5.600 €
+M14 Bahnhofsplatz 9, 90443 Nurnberg DE 7.200 €
+M15 Bahnhofplatz 4, 97070 Wurzburg TR 4.300 €
+TOTAL 91.500 €
+C. Les 5 fonctions de chaque Mitarbeiter
+MA 5 Funktionen reellement travaillees
+M01 100 / 150 / 250 / 300 / 325
+M02 100 / 175 / 250 / 350 / 375
+M03 150 / 200 / 275 / 325 / 400
+M04 175 / 225 / 250 / 300 / 425
+M05 100 / 150 / 275 / 350 / 400
+M06 200 / 225 / 250 / 325 / 375
+M07 100 / 175 / 300 / 350 / 425
+M08 150 / 200 / 275 / 325 / 400
+M09 175 / 225 / 250 / 375 / 425
+M10 100 / 150 / 200 / 300 / 325
+=== PAGE 6/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 6
+MA 5 Funktionen reellement travaillees
+M11 175 / 250 / 275 / 350 / 400
+M12 100 / 200 / 225 / 300 / 375
+M13 150 / 175 / 250 / 325 / 425
+M14 100 / 225 / 275 / 350 / 400
+M15 150 / 200 / 250 / 375 / 425
+Oracle fonctions
+75/75 couples Mitarbeiter x Funktion doivent avoir une trace Stammdaten -> Plan -> Bestatigung -> Durchfuhrung -> Ist
+-> Lohn -> Nachweis. Une fonction seulement enregistree dans le profil ne compte pas comme testee.
+3. Lohn et Nachweis - oracle transversal
+D. Le Nachweis devient un objectif majeur
+Chaque Nachweis doit etre volontairement dense. V10 ne cherche pas seulement la couverture globale; il cherche un
+remplissage maximal pour chaque Mitarbeiter.
+Champ / situation Exigence par MA
+Grundlohn ✓
+Zus. Lohnkosten ✓
+5 fonctions propres ✓
+Tag/Datum ✓
+von/bis ✓
+Plusieurs Pausen ✓
+Std. ✓
+UZ ✓
+NZ ✓
+SZ ✓
+FZ ✓
+Plusieurs Baustellen ✓
+VMA lorsque applicable✓
+=== PAGE 7/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 7
+Champ / situation Exigence par MA
+Krank ✓
+Urlaub ✓
+Feiertag ✓
+UP ✓
+Buro ✓
+AZK Vormonat ✓
+AZK Aufbau ✓
+AZK Abbau ✓
+AZK NEU ✓
+Vorschuss-Abzug ✓
+Kraftstoff-Abzug sur plusieurs MA
+KPI Nachweis
+Nachweis-Fullgrad par Mitarbeiter >= 85 % des zones reellement alimentables. Le portfolio des 15 Mitarbeiter doit
+couvrir 100 % des champs alimentables du gabarit officiel.
+E. Deux Nachweise par Mitarbeiter et par mois
+Chaque MA execute reellement Baustelle + Buro en septembre et en octobre. Potentiel: 15 x 2 domaines x 2 mois = 60
+Nachweise. Les deux documents et les deux chaines AZK restent independants.
+AH. Lohn ne corrige jamais silencieusement les sources
+MA Anomalie volontaire de Klarung
+M01 Ist
+M02 Krank + Arbeit
+M03 UP + Schicht
+M04 Buro + Baustelle collision
+M05 Bestatigung
+M06 Dokument
+M07 Funktionssatz
+M08 AZK
+=== PAGE 8/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 8
+MA Anomalie volontaire de Klarung
+M09 Tausch
+M10 LN/Schicht
+M11 Kraftstoff-Abzug
+M12 Vertragsgrenze
+M13 Ausfall
+M14 Tagesstunden
+M15 Austritt
+Lohn ouvre la Klarung et sollicite le profil responsable du fait source. Le correctif doit etre applique dans le module d'origine,
+puis Lohn se recalcule. Aucun "repair" financier silencieux n'est admis.
+AI. Lohn-Freigabe dans les deux sens
+ Freigabe normale
+ Freigabe bloquee par Pflichtdokument
+ Freigabe bloquee par Klarung
+ double Freigabe refusee
+ Freigabe zurucknehmen avec motif
+ correction source
+ re-Freigabe
+AJ. Lohn et Statistik doivent arriver au meme centime
+Regle de centime
+Somme des Lohnkosten des Schichten d'une Baustelle = masse salariale agregree de cette Baustelle dans Statistik. Le
+Statistiker ne voit jamais les noms ou taux individuels, mais le total doit etre identique au centime.
+AK. Durchfuhrung comme source verrouillee
+Flux quotidien: SAKRA meldet -> Einsatzleitung controle -> anwesend/abwesend -> Ist von/bis -> Situation bestatigen ->
+Kontrolle abschliessen. Les valeurs verrouillees sont celles utilisees par LN et Lohn.
+AU. FZ: configuration reelle contre Nachweis
+V10 ne hardcode ni 100 % ni 125 %. Il lit la configuration active puis compare Konditionen -> Lohnberechnung -> Nachweis-
+Prozentsatz -> Betrag -> DATEV -> Statistik. Toute divergence est un CRITICAL LOHN BUG.
+4. Baustellen, Erlos et oracle economique
+F. Les 7 Baustellen
+Baustelle Adresse Erlos final Role economique
+B01 Frankfurt Im Hauptbahnhof, 60329 Frankfurt 34.400 € Tres rentable
+=== PAGE 9/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 9
+Baustelle Adresse Erlos final Role economique
+B02 Mannheim
+Willy-Brandt-Platz 17, 68161
+Mannheim
+27.500 € Normal
+B03 Karlsruhe Bahnhofplatz 1a, 76137 Karlsruhe 30.600 € Nachtrag + Schulung
+B04 Saarbrucken
+Am Hauptbahnhof 6-12, 66111
+Saarbrucken
+18.500 € Deficitaire
+B05 Darmstadt
+Am Hauptbahnhof 20, 64293
+Darmstadt
+21.000 € Rechnung initialement absente
+B06 Nurnberg Bahnhofsplatz 9, 90443 Nurnberg 38.600 € Panne/Fuhrpark couteux
+B07 Kaiserslautern Bahnhofstr. 1, 67655 Kaiserslautern 18.700 € Unvollstandig -> rentable
+G. Les Erlos ne sont jamais saisis artificiellement dans Statistik
+Chaine Erlos
+Plan/Kasten -> Leistung realisee -> LN -> Rechnung -> Leistungszeitraum -> Kasten-Zuordnung -> Nachtrag eventuel ->
+Erlos Statistik. Statistik doit expliquer l'Erlos, pas l'inventer.
+T. B07 teste unvollstandig contre defizitar
+Au debut, B07 a des Kosten mais aucune Rechnung correcte. Attendu: UNVOLLSTANDIG, et non un deficit artificiel. Une
+Rechnung storniert est d'abord essayee et doit etre refusee. La bonne Rechnung est ensuite rattachee et B07 devient
+rentable.
+5. Kosten par source et par Baustelle
+H. Toutes les sources de Kosten
+Source Kosten V10
+Lohn 91.500 €
+Kraftstoff 8.400 €
+Material 5.950 €
+Unterkunft 6.500 €
+Fuhrpark 4.910 €
+Verwaltung 7.290 €
+Statistiker - Eigene Kosten 6.280 €
+TOTAL 130.830 €
+=== PAGE 10/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 10
+I. Matrice financiere par Baustelle
+Pour conserver la lisibilite en A4, la matrice est scindee en deux tables. Les deux doivent se recomposer exactement au total
+ci-dessous.
+Baustelle Lohn Fuel Material Unterkunft
+B01 14.800 1.100 650 0
+B02 13.600 1.300 900 1.100
+B03 14.900 1.500 1.200 1.200
+B04 12.400 1.200 800 1.500
+B05 10.200 600 400 0
+B06 16.700 1.900 1.300 1.900
+B07 8.900 800 700 800
+TOTAL 91.500 8.400 5.950 6.500
+Baustelle Fuhrpark Verwaltung Stat.-Kosten Gesamtkosten
+B01 350 700 732,41 18.332,41
+B02 400 700 339,90 18.339,90
+B03 500 1.200 1.332,84 21.832,84
+B04 350 1.600 2.593,72 20.443,72
+B05 450 400 335,13 12.385,13
+B06 2.200 2.190 766,27 26.956,27
+B07 660 500 179,73 12.539,73
+TOTAL 4.910 7.290 6.280 130.830
+J. Resultat economique final attendu
+Baustelle Erlos Kosten Ergebnis Marge
+B01 34.400,00 18.332,41 +16.067,59 46,71 %
+B02 27.500,00 18.339,90 +9.160,10 33,31 %
+B03 30.600,00 21.832,84 +8.767,16 28,65 %
+B04 18.500,00 20.443,72 -1.943,72 -10,51 %
+=== PAGE 11/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 11
+Baustelle Erlos Kosten Ergebnis Marge
+B05 21.000,00 12.385,13 +8.614,87 41,02 %
+B06 38.600,00 26.956,27 +11.643,73 30,17 %
+B07 18.700,00 12.539,73 +6.160,27 32,94 %
+GESAMT 189.300,00 130.830,00 +58.470,00 30,89 %
+Finance Gate
+Statistik est FAIL si ces montants ne sont pas reconstruits a partir des sources metier, meme si les ecrans individuels
+semblent corrects.
+K. Material - 5.950 € de cout physiquement genere
+Material Valeur Incident generateur
+ATWS-Set 850 € Schaden
+Absperrmaterial 600 € Verbrauch
+Signalmittel 800 € Verbrauch
+Werkzeugkoffer 800 € Verlust
+BE-Set 700 € Schaden
+Funkgerate 600 € Verlust
+Verbrauchsmaterial 1.000 € Verbrauch
+Warnmittel 600 € Verbrauch
+TOTAL 5.950 €
+M. Fuhrpark - 4.910 €
+Kostenart Betrag
+Steuer 420 €
+Versicherung 840 €
+Leasing 900 €
+Reparaturen 2.450 €
+Sonstiges 300 €
+=== PAGE 12/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 12
+Kostenart Betrag
+TOTAL 4.910 €
+N. Kraftstoff - 8.400 €
+30 demandes minimum. Oracle: Vorschusse Kraftstoff verses 8.690 €, Belege reels acceptes 8.400 €, Differenzen 290 €,
+dont 180 € rembourses et 110 € proposes au Lohn.
+ exact
+ Beleg inferieur
+ Beleg superieur
+ OCR correct
+ OCR errone
+ illisible
+ refus
+ reopen
+ Betrag corrige
+ Beleg nachreichen
+ Beleg perdu
+ Umweg
+ FG
+ vehicule change
+ Startpunkt change
+ Schicht annulee apres paiement
+O. Unterkunft - 6.500 €
+Unterkunft Kosten V10
+U01 Mannheim 1.600 €
+U02 Karlsruhe 1.500 €
+U03 Saarbrucken 1.400 €
+U04 Nurnberg 2.000 €
+TOTAL 6.500 €
+P. Verwaltung - 7.290 €
+Kategorie Betrag
+Verpflegung 3.600 €
+Ausbildung 1.240 €
+Leasing 600 €
+Unterkunft Sonderkosten 400 €
+frei 550 €
+=== PAGE 13/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 13
+Kategorie Betrag
+Steuer/Versicherung 300 €
+PSA & Kleidung 600 €
+TOTAL 7.290 €
+Q. Statistiker - 6.280 € Eigene Kosten
+Kategorie Betrag
+steuern 200 €
+psa_kleidung 250 €
+verpflegung 150 €
+ausbildung 200 €
+leasing 300 €
+material 150 €
+fremdleistung 4.480 €
+verwaltung 250 €
+frei 300 €
+TOTAL 6.280 €
+Ces couts ne sont utilises que lorsqu'aucun autre departement ne produit deja la meme depense. Pas de double
+comptabilisation.
+6. Statistiker - test complet du profil
+R. Passeport fonctionnel Statistiker
+Fonction Couverture V10
+Rentabilitat je Baustelle 7 Baustellen
+Vorschlag ubernehmen plusieurs
+manuell zuordnen plusieurs
+ablehnen -> pauschal plusieurs
+Alle Vorschlage annehmen oui
+=== PAGE 14/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 14
+Fonction Couverture V10
+Auswahl ablehnen oui
+Alle Zuordnungen zurucksetzen oui
+Kostenmodell andern oui
+Standard herstellen oui
+Eigene Kosten erfassen 9 categories
+korrigieren oui
+loschen oui
+Papierkorb oui
+wiederherstellen oui
+Rechnungszeitraum ubernehmen oui
+Zeitraum andern avec Grund oui
+Zeitraum zurucksetzen oui
+PeriodSwitch Tag/Woche/Monat/Jahr oui
+Sortierung Gewinn/Erlos/Kosten/Marge/Name toutes
+PDF / Excel / CSV oui
+DATEV Buchungen oui
+DATEV Lohn oui
+Defizit-Analyse B04
+Wirtschafts-Alarm oui
+Baustellen-Pilotage oui
+Simulation oui
+Entscheidung vorschlagen oui
+Vorschlag korrigieren oui
+Wirtschafts-Regeln modifier + standard
+=== PAGE 15/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 15
+S. B04 declenche une vraie decision d'entreprise
+B04
+Erlos 18.500 € - Kosten 20.443,72 € = Verlust -1.943,72 € (-10,51 %). Defizit-Analyse doit identifier les causes, puis une
+Simulation teste au moins -1.000 € Fremdleistung et +2.500 € Mehrerlos sans modifier les donnees reelles.
+Le Statistiker propose ensuite une Entscheidung. Il ne peut pas la faire avancer lui-meme: la direction tranche et le profil
+operationnel execute la mesure.
+Modes de Kosten et Wirtschafts-Regeln
+Les sept modes KOSTEN_WIRKUNG affiches dans l'app doivent tous etre testes. Sont egalement testes: montant fixe,
+€/Einsatztag, €/Einsatz, einmalig, monatlich, quartalsweise, jahrlich et une repartition "aufteilen" qui doit totaliser exactement
+100 %.
+Wirtschafts-Regeln: keine / % vom Erlos / je Schicht / je Monat. Une configuration temporaire 2 % vom Erlos cree 3.786 €
+de Verwaltungsaufwand supplementaire, puis le Haus-Standard est restaure exactement.
+7. Gouvernance - Geschaftsfuhrung, Teamleiter, Aufgaben et Ziele
+V. Geschaftsfuhrung et Teamleiter dirigent reellement
+Chaque matin, la Geschaftsfuhrung ouvre Zahlen-Cockpit/Morgen-Digest, fixe ou ajuste les Ziele, prend les decisions
+necessaires et controle la situation economique. Le Teamleiter transforme ces objectifs en Aufgaben, organisation,
+surveillance et escalades.
+Exemple de Ziel GF/TL Profil cible Mesure de succes
+Alle LN KW39 vollstandig LNB 21 slots LN sans blocker critique
+Keine kritische Schicht unbestatigt Einsatzleitung 0 Schicht critique unbestatigt
+Keine Lohnfreigabe durch Dokumente
+blockiert
+Verwaltung/Lohn 0 Sperre documentaire
+Alle Tankbelege >3 Tage bearbeiten Kraftstoff 0 Beleg age non traite
+Material-Ruckgaben klaren Material 0 retour overdue non traite
+B04 Defizitmassnahme entscheiden Statistik/GF Entscheidung prise et mesure suivie
+W. Aufgaben - cycle complet
+Workflow Aufgabe
+zugewiesen -> Organisation vorgeschlagen -> Organisation akzeptiert -> In Arbeit -> ggf. blockiert -> Erledigt -> Prufung
+-> Gepruft ou Unzureichend -> correction -> Erledigt -> nouvelle Prufung.
+Au moins 30 Aufgaben traversent ce cycle. V10 teste aussi Organisation zurucknehmen et Prufung aufheben. 14/14
+comptes Dispo recoivent au moins une Aufgabe assignee, une System-Aufgabe et une Selbst-Aufgabe.
+AP. Tous les profils ont Meine Aufgaben
+Todo est utilise comme mecanisme transversal. Une tache n'est pas validee lorsque le porteur clique "Erledigt"; le donneur
+doit encore verifier le resultat reel dans le module source.
+=== PAGE 16/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 16
+8. Einsatzleitung, Planung et Planungsassistent
+Einsatzleitung - couverture V10
+ Kasten creer/modifier/copier
+ heures/pause
+ Mitarbeiter/Funktion
+ Material/Auto dans le plan
+ Bestatigung
+ stellvertretend
+ Reminder
+ Krank decision
+ Tausch
+ Urlaub visible mais non decide
+ Einsatz-Freigabe
+ Ersatzplanung
+ Planungsassistent
+ Prasenz
+ Ist
+ Durchfuhrung
+ nicht durchgefuhrt
+ Ausfall
+ Correction/reopen
+ Baustellenfoto
+ Problem
+ Lohn-Klarung beantworten
+ LN-Klarung beantworten
+AG. Planungsassistent dans un monde deja perturbe
+Le Planungsassistent est teste quand M02 est Krank, M03 en UP, M06 bloque par document, M07 sans vehicule, M09 en
+Tausch, M10 deja charge et plusieurs Unterkunfte/FG actives. Sa proposition doit poursuivre la chaine Plan -> Bestatigung
+-> FZ -> FG -> Unterkunft -> Fuel -> Durchfuhrung -> LN -> Lohn.
+AL. Fahrgemeinschaft - confidentialite et economie
+Minimum 25 Fahrten. Objectif synthetique: 1.120 km evites. Le Startpunkt utilise Unterkunft avant domicile lorsqu'un lit est
+actif. Apres confirmation, les adresses privees doivent disparaitre du dossier FG; seul le Treffpunkt subsiste.
+9. Mitarbeiter - toutes les demandes et fonctions
+X. Les 15 Mitarbeiter font tous les Antrage
+Action M01-M15
+Kraftstoff-Anfrage ✓
+Urlaub ✓
+Unbezahlt frei ✓
+Fortbildung ✓
+Sonstiges absence ✓
+=== PAGE 17/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 17
+Action M01-M15
+Krankmeldung ✓
+Gesprache ✓
+Sonstiger Antrag ✓
+Tausch ✓
+Vorschuss ✓
+Check-in ✓
+Fahrzeug anfragen ✓
+Unterkunft Problem ✓
+Baustellenproblem ✓
+Les decisions sont volontairement reparties entre genehmigt, abgelehnt, Ruckfrage, entfallen et wieder geoffnet. Krank,
+Urlaub et UP doivent reellement se retrouver dans les Nachweise des 15 Mitarbeiter.
+Z. Tausch devient un reseau entre les 15
+Chaque MA est au moins une fois demandeur, collegue sollicite, acceptant et refusant avec Grund. Deux anneaux de Tausch
+evitent 15 copies identiques. Une implementation acceptee doit modifier Plan, Bestatigung, FG, Fahrzeug, Unterkunft si
+necessaire, Fuel, Durchfuhrung, LN et Lohn.
+AA. AU manquante
+Au moins cinq Krankmeldungen sont acceptees sans AU initiale. Le dossier reste ouvert et produit les relances J+3 / J+7 /
+J+14 jusqu'au depot par le Mitarbeiter ou la Verwaltung.
+AB. Fonctions Mitarbeiter non financieres
+ Plan
+ Stunden
+ Chat
+ Material
+ Antrage
+ Profil
+ ganze Woche bestatigen
+ Bestatigung / ? /✓ ✕
+ Check-in
+ unterwegs / vor Ort / Feierabend
+ PSA vollstandig
+ Baustellenproblem
+ Notfall 112
+ GF anrufen
+ Standort senden
+ GPS indisponible
+ .ics Wecker
+ Browser-Erinnerung
+ Chat groupe
+ Chat prive
+=== PAGE 18/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 18
+ Piece jointe
+ Disposition-Chat Allgemein/Problem/Lohn/Kraftstoff/Material/LN
+ Schwarzes Brett
+ Dokument upload
+ Startpunkt change
+ Verfugbarkeit
+10. Verwaltung, Dokumente, Schulung et PSA
+Verwaltung - couverture approfondie
+ Stammdaten complets 15 MA
+ 5 Funktionen/MA
+ Dokumenttypen
+ Pflicht-Regime
+ gepruft / unklar / ungultig
+ J-60 / J-30 / J-7
+ nicht planbar
+ Dokument anfordern
+ Upload Mitarbeiter
+ Archiv
+ Restore
+ Purge definitive
+ Personalakte
+ medizinisch / DSGVO
+ Schulung
+ Urlaubkonto
+ PSA
+ Kosten
+ telefonische Abwesenheit
+ Unterkunft-Vertrage
+PSA
+Une Bestellung PSA livree doit augmenter le stock ET creer une Kostenposition. "Lieferung zurucknehmen" doit defaire
+exactement les deux effets.
+Le radar documentaire doit retenir le meilleur exemplaire valide; un renouvellement valide doit faire taire l'alerte de l'ancien
+document expire.
+11. Material, Fuhrpark, Kraftstoff, Unterkunft et Fahrgemeinschaft
+L. Schaden n'est pas Verlust
+Verlust: le patrimoine disparait. Schaden: Bestand total conserve, unite defekt, disponible diminue et aucune nouvelle
+Ausgabe. Si aucune fonction "repariert" n'existe, V10 enregistre un Gap fonctionnel.
+Material - couverture cachee
+ creation Artikel
+ 8 Kategorien
+ Gesamtbestand
+ Mindestbestand
+ Preis
+ Lager Baustelle/Buro
+ Einzel-QR
+ Scan QR
+=== PAGE 19/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 19
+ code inconnu
+ camera indisponible
+ Ausgabe directe
+ Empfanger non planifie + Grund
+ geplante Ausgabe
+ double scan <10s
+ Ruckgabe
+ Teilruckgabe
+ refus/photo
+ Vorschlag rueckgabe_faellig
+ Vorschlag nachbestellen
+ Vorschlag ausgeben_geplant
+ Verlust
+ Schaden
+ Bestand
+ Nachbestellung
+ Aushang
+V10 verifie aussi si Material-Ausgabe apparait dans le Verlauf universel. Si le geste reste uniquement dans le journal prive
+Material: AUDIT GAP.
+Fuhrpark - couverture complete
+ Fahrzeug
+ Status
+ Fuhrerschein-Datenbank
+ Klassen
+ TUV
+ Zuordnung sofort
+ Zuordnung Zeitraum
+ Overlap
+ Ubergabe
+ Ruckgabe
+ QR self-service
+ Kilometer
+ Tank
+ Zustand
+ Signatur
+ Fahrzeug-Anfrage
+ Panne
+ Ereignis
+ Kosten schatzen
+ Werkstatt
+ Reparatur
+ Rechnung a la Leitung
+ Kfz-Kosten
+ Versicherungen
+ Effizienz Fahrzeug
+Kraftstoff - couverture complete
+ brouillon persistant
+ clientRequestId
+ fermer/reouvrir app
+ offline sans km
+ adresse invalide
+ confirmed shift obligatoire
+ vehicule TUV expire
+ Besonderheit
+=== PAGE 20/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 20
+ multi-files
+ accept
+ refus
+ reopen
+ correction Betrag
+ paiement
+ Beleg multiple
+ OCR
+ OCR faux
+ montant saisi prioritaire
+ Beleg inferieur -> dette
+ Ruckzahlung
+ Lohnabzug
+ Beleg nachreichen
+ Tankbeleg direct Postfach
+ detach Zuordnung
+ Papierkorb direct
+ recover
+Le wording "unwiderruflich" d'un Tankbeleg direct est compare au mecanisme reel. Si le Papierkorb permet un retour, mais
+l'ecran dit encore "unwiderruflich": BUG UX.
+Unterkunft - couverture complete
+ Haus
+ Adresse
+ Kapazitat
+ Bett
+ Vertrag
+ Periode
+ Belegung
+ Konflikt
+ Auszug
+ Auszug zurucknehmen
+ Zahlung
+ Teilzahlung
+ Restbetrag
+ Zahlung loschen/korrigieren
+ Problem Mitarbeiter
+ Kosten Baustelle
+ Leerstand
+ Monatsabschluss lock
+12. LN, Projektmanager, Nachtrage et Postfach
+AE. LNB gere 21 cycles LN
+7 Baustellen x 3 semaines = 21 slots. Les etats sont repartis: korrekt, digital, fehlt, falsch zugeordnet, abgelehnt, deuxieme
+refus, reopen, Sakra angefordert, Klarung, akzeptiert, Rechnung zugeordnet.
+LN/Lohn Oracle
+Le meme Ist verrouille dans Durchfuhrung alimente a la fois le LN client et le Lohn. Si les deux racontent des heures
+differentes, le Volltest est FAIL.
+=== PAGE 21/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 21
+AF. Projektmanager et causes reelles de Nachtrag
+ Stunden uber Soll
+ Funktion ausserhalb Angebot
+ Material uber geplant
+ Leistung ausserhalb Zeitraum
+ Ausfallschicht bezahlt
+ zusatzliches Fahrzeug
+ zusatzliche Unterkunft
+ Leistung ausserhalb Vertrag
+Workflow: erfasst -> Prufung -> eingereicht -> GF -> genehmigt/abgelehnt -> LNB -> Rechnung -> Statistik. Les Nachtrage
+ne sont jamais crees seulement pour tester un bouton; ils naissent d'ecarts reels de la simulation.
+AM. Postfach - droits par type de document
+Categorie Acteur principal de test Controle
+Foto Einsatzleitung/Direction ajout + statut
+LN LNB/roles autorises ajout/validation
+Rechnung roles autorises rattachement
+Tankbeleg Kraftstoff/LNB selon droits ajout/Zuordnung
+Le fait qu'un profil puisse ecrire une categorie ne lui donne pas automatiquement les autres categories du meme Postfach.
+13. Chat, Schwarzes Brett, Notifications et langues
+AC. Notifications multilingues
+DE / FR / EN / TR / PL / RO doivent etre representes. Pour chaque grande notification: bon destinataire, priorite, langue, lien
+cible, idempotence et absence de doublon.
+AD. Schwarzes Brett
+ publier
+ cibler
+ piece jointe
+ gelesen & verstanden
+ non-lus
+ Erinnerung
+ modification mineure
+ modification du contenu
+ ancienne signature invalidee
+ nouvelle lecture
+ Lesung zurucknehmen avec motif
+ supprimer
+ fichier archive
+AN. Chat et Ruckwege
+Chaque MA teste message groupe, prive, piece jointe, edition <30 min, suppression <30 min, affichage Geloscht, tentative
+>30 min refusee et archive en lecture seule. Les themes Disposition Allgemein, Problem, Lohn, Kraftstoff, Material et LN sont
+egalement utilises.
+=== PAGE 22/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 22
+AO. Berichte
+Chaque departement actif produit Tagesbericht et Wochenbericht. La GF lit les rapports consolides; le Teamleiter les
+exploite dans Koordination. Sont aussi testes: archivage, restauration lorsque prevue, insuffisance et suppression par role
+autorise.
+14. Droits, CAS, Offline, Monatsabschluss et Diagnose
+AQ. Schreibrechte en pleine activite
+Exemple: le profil Kraftstoff a une demande ouverte. La GF retire en session vivante le droit kraftstoff. Sans reload,
+Annehmen doit etre refuse. Le droit est restaure, puis la meme action passe. Le principe est repete sur plusieurs domaines.
+AR. Negative Rights Matrix
+Profil Action interdite a verifier
+Statistiker Plan / Lohn nominatif
+Verwaltung decider Urlaub/Krank
+Kraftstoff ecrire Fuhrpark
+Unterkunft modifier FG
+Einsatzleitung ecrire Kfz-Kosten
+Lohn editer Stammdaten
+Mitarbeiter editer Wochenplan
+viewAsMa toute ecriture
+AS. Teamleiter - droit Entscheidung potentiellement inaccessible
+V10 verifie si le Teamleiter peut reellement atteindre par l'UI l'action Entscheidung promise par sa matrice. Si le droit existe
+mais aucune vue ne l'expose: BUG fonctionnel - permission theorique sans voie UI.
+AV. Monatsabschluss transversal
+Apres fermeture de septembre, on tente des corrections sur Ist, Buro, Lohnabzug, Statistik Kosten, Rechnung Zeitraum,
+Unterkunft, Fuhrpark et autres operations datees. Chaque refus doit produire 0 changement, 0 faux Verlauf et 0 notification
+mensongere. Ensuite: Wieder offnen -> motif -> corrections -> Lohn recalcul -> Nachweise -> DATEV -> Statistik -> reclose.
+AW. Diagnose a plusieurs moments
+Moment Objectif Diagnose
+D0 baseline
+Fin semaine 1 integrite
+Apres Offline/CAS synchro
+=== PAGE 23/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 23
+Moment Objectif Diagnose
+Avant Lohnabschluss lohn_cent
+Apres Austritt/Baustelle cascade dead refs
+Apres cleanup zero residue
+AX. Fonctions destructives en application normale
+PROD GUARDRAIL
+Werksreset, full restore, Dashboard Reset global, suppression globale des orphan data et autres commits pouvant
+toucher le reel ne sont pas executes aveuglement. On teste role, preview, warnings, motif, mot-cle et refus; puis on
+s'arrete avant le commit destructif lorsque le scope n'est pas isole.
+AY. CAS / concurrence
+Deux navigateurs lisent la meme version. Session A ecrit; session B tente ensuite avec une version stale. Aucun silent
+overwrite. Repetition sur Plan, Material, Fuel, Kosten, Unterkunft et autres objets versionnes applicables.
+AZ. PWA / Offline
+ Krank offline
+ Kraftstoff offline
+ network drop pendant envoi
+ double clic
+ F5
+ logout avant replay
+ M12 logout -> M13 login
+ queue M12 ne part jamais comme M13
+ reconnect
+ reprise
+BA. Le temps comme dimension du test
+ Dokument J-60/J-30/J-7
+ TUV
+ Tankbeleg reminders
+ AU J+3/J+7/J+14
+ Frist Aufgabe
+ semaine/KW
+ Sonntag
+ Feiertag
+ Monatswechsel
+ Monatsabschluss
+ date d'effet Lohnsatz
+ Startpunkt change
+ Sakra change
+=== PAGE 24/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 24
+15. Chronologie 21 jours et evenements T4/T5
+BB. Trois actes
+Acte Periode Objectif Contenu dominant
+1 - Construire Semaine 1 Etat de reference coherent
+Stammdaten, Plan, FZ, Material,
+Unterkunft, FG, Fuel, LN, Kosten,
+Ziele, Aufgaben
+2 - Perturber Semaine 2 Cascades et interactions
+Krank, Urlaub, UP, Tausch,
+Dokument, Panne, Verlust, Fuel-
+Differenz, LN, Fahrer, Rechte,
+Offline
+3 - Expliquer et cloturer Semaine 3 Une seule verite finale
+Lohn, Klarung, Nachweis, DATEV,
+Nachtrag, Erlos, Statistik, Defizit,
+Entscheidungen, Abschluss, Cleanup
+BC. Score de transversalite
+Niveau Definition
+T1 1 module
+T2 2-3 modules
+T3 4-6 modules
+T4 7-10 modules
+T5 10+ modules + plusieurs profils + impact financier/audit
+Exigence V10
+Minimum 25 evenements T4/T5 sur les trois semaines.
+BD. Exemple d'evenement T5
+M05 est Fahrer, FG driver, Schicht confirmee, vehicule affecte, Unterkunft, Fuel paye et Material en main. A 05:30, il envoie
+Krankmeldung.
+Chaine attendue: Antrage -> Einsatzleitung -> Abwesenheit -> Planung -> Ersatz -> Bestatigung -> Fuhrpark -> FG ->
+Kraftstoff -> Unterkunft -> Material -> Durchfuhrung -> LN -> Lohn -> Nachweis -> Statistik -> Aufgabe TL -> Ziel GF ->
+Notifications -> Verlauf.
+T5 PASS/FAIL
+Si une dependance qui devrait reagir reste incoherente, l'evenement entier est FAIL meme si chaque module pris
+separement semble fonctionner.
+=== PAGE 25/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 25
+16. Coverage PDF, Gate Sweep, cleanup et criteres PASS
+BE. Le PDF entier devient un registre d'exigences
+Chaque fonction identifiee dans les 191 pages recoit une ligne de coverage. Cette mecanique empeche qu'une fonction
+disparaisse simplement parce qu'elle n'apparait pas dans la narration principale.
+Champ de coverage Exemple
+PDF page 118
+Profil Fuhrpark
+Fonction Kfz-Kosten erfassen
+Scenario V10 F04 Reparatur
+Input 2.200 €
+Upstream Panne
+Downstream Statistik
+Wrong role Kraftstoff
+Ruckweg Kosten loschen
+Monat lock teste
+Notification attendue/non attendue
+Verlauf attendu
+Oracle 2.200 €
+Result PASS/FAIL
+BF. Gate Sweep des 604 Repository Gates
+ GOOD ACTOR
+ WRONG ACTOR
+ LIVE RIGHT REMOVED
+ CLOSED MONTH
+ MISSING REASON
+ STALE VERSION/CAS
+ DOUBLE CLICK
+ IDEMPOTENCE
+ AUDIT
+ NOTIFICATION
+ RUCKWEG
+Le scenario entreprise fournit le contexte metier. Le Gate Sweep fournit la couverture technique. Aucun commit destructif
+global n'est execute seulement pour "cocher" une porte.
+=== PAGE 26/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 26
+BG. Cleanup transversal
+Le cleanup utilise le manifeste de tous les objets VT2609-*; il ne repose pas sur un restore global.
+1. Fermer ou resoudre les Antrage ouverts.
+2. Clore Aufgaben/Ziele test, puis FG et Fuel.
+3. Retourner/resoudre Material et Fahrzeuge.
+4. Terminer Unterkunft et paiements de test.
+5. Traiter LN/Postfach/Rechnungen/Nachtrage selon les Ruckwege supportes.
+6. Supprimer/archiver Baustellen et Projekte test sans toucher aux vraies donnees.
+7. Retirer les 15 Mitarbeiter et supprimer explicitement les comptes test.
+8. Restaurer exactement les Schreibrechte et reglages temporaires au baseline.
+9. Rechercher VT2609 dans les ecrans pertinents et lancer Diagnose.
+Zero-residue gate Attendu
+Donnees metier VT actives 0
+References mortes nouvelles 0
+Queues offline VT 0
+Comptes test 0
+Droits globaux modifies 0
+Kosten VT actifs 0
+Notifications orphelines 0
+Audit immuable attendu peut rester
+BH. Critere PASS final V10
+Definition finale
+Le Volltest est reussi uniquement si l'on peut selectionner n'importe quel Mitarbeiter, Baustelle, Fahrzeug, Material,
+Unterkunft, Rechnung, Nachtrag, Aufgabe ou Ziel et reconstruire dans les deux sens: origine -> decision -> action ->
+notification -> dependances -> cout -> Lohn -> Nachweis -> LN -> Erlos -> Statistik -> decision de management ->
+Verlauf.
+Oracle final Valeur
+Erlos 189.300 €
+Kosten 130.830 €
+Gewinn 58.470 €
+Gesamtmarge 30,89 %
+B04 deficitaire
+B07 unvollstandig puis rentable
+=== PAGE 27/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 27
+Annexe A - Incoherences et gaps a verifier explicitement
+Point Attendu V10
+Teamleiter / Entscheidung Verifier voie UI; sinon BUG
+Material-Ausgabe / Verlauf global Verifier audit; sinon AUDIT GAP
+Schaden / Repariert Verifier si fonction existe; sinon Gap
+Tankbeleg direct / "unwiderruflich" Comparer wording au Papierkorb
+Statistiker Mitteilungen Ecran vide peut etre attendu
+Nachtrag families Comparer liste UI aux familles documentees
+FZ Nachweis Comparer configuration reelle, pas de hardcode
+Annexe B - Feuille de validation de la campagne
+Gate Cible Resultat
+Profils intervenus 14/14
+Mitarbeiter complets 15/15
+Funktionen travaillees 75/75
+Nachweis-Fullgrad >=85 % par MA
+Modules/domaines couverture V10
+Evenements T4/T5 >=25
+LN cycles 21
+Lohn oracle 91.500 €
+Kosten oracle 130.830 €
+Erlos oracle 189.300 €
+Gewinn oracle 58.470 €
+Marge oracle 30,89 %
+Zero residue atteint
+Diagnose final sans erreur VT non expliquee
+=== PAGE 28/28 ===
+JOSAN GmbH | V10 Vollunternehmenstest
+VT2609-V10-360 | 28
+Statut final: PASS / FAIL / PASS avec anomalies documentees
+Responsable execution: ____________________________ Date: ____________________
+Validation Geschaftsfuhrung / Teamleitung: _________________________________

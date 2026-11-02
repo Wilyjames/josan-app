@@ -1,0 +1,6 @@
+# LN garder — voisins rejoues (src/modules/ln au complet + n°337)
+
+ Test Files  65 passed (65)
+      Tests  1033 passed (1033)
+   Start at  05:19:50
+   Duration  62.58s (transform 10.28s, setup 23.38s, import 17.83s, tests 11.93s, environment 6ms)

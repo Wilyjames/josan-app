@@ -1,0 +1,494 @@
+{
+  "tag": "2026-12-08",
+  "quelle": "stoerung",
+  "_note": "K7 stoerung S13 : à 16:30 le LN-Management double-clique « Zeitraum zuordnen » sur RE-VT2609-9003-N1 (Nachtrag B03, 2 600 €, 01.12 au 09.12). Une seule Zuordnung existe au soir, quel que soit l'ordre avec le rattachement du Drehbuch v3 du même jour (la porte est idempotente). Puis un re-clic sur RE-VT2609-9003 (Leistungszeitraum dès le 26.11) est refusé par le mois clos avant même le contrôle d'idempotence. Erlös B03 : 30 600 €, pas 33 200 €. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+  "gesten": [
+    {
+      "id": "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung",
+      "tag": "2026-12-08",
+      "uhr": "2026-12-08T16:30",
+      "akteur": {
+        "profil": "lnb",
+        "konto": "p-rolle-lnb"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S13",
+      "modul": "ln",
+      "tor": "rechnungRepository.zeitraumZuordnen",
+      "torOrt": "src/modules/ln/rechnungRepository.js:149",
+      "eingabe": {
+        "nr": "RE-VT2609-9003-N1",
+        "betrag": "2 600,00 €",
+        "von": "2026-12-01",
+        "bis": "2026-12-09",
+        "baustellen": [
+          "VT2609-B03 Karlsruhe"
+        ],
+        "clics": 2,
+        "abstand": "250 ms"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Zuordnung RE-VT2609-9003-N1",
+            "wert": "une seule, B03, 2 600,00 €"
+          },
+          {
+            "was": "Cloche rechnung_zugeordnet",
+            "wert": "une seule par destinataire"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "au plus une ligne rechnung_zeitraum_zugeordnet pour RE-VT2609-9003-N1"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lnb",
+          "schirm": "postfach",
+          "anker": "lnb-rechnung-abgleich",
+          "wert": "RE-VT2609-9003-N1 · 2 600,00 €"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "finanzen",
+          "anker": "statistiker-finanzen-rechnung",
+          "wert": "RE-VT2609-9003-N1"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:BE|lnb|lnb-rechnung-manuel-zeitraum-anr",
+        "tor:rechnungRepository.zeitraumZuordnen"
+      ],
+      "liens": [
+        "ln › statistik",
+        "ln › notifications"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S13",
+        "art": "Une Rechnung rattachée deux fois",
+        "titel": "Double clic sur la Zuordnung de RE-VT2609-9003-N1 ; l'Erlös de B03 ne la compte qu'une fois ; l'essai sur RE-VT2609-9003 (depuis le 26.11) tombe sur novembre clos",
+        "module": [
+          "ln",
+          "statistik",
+          "notifications"
+        ]
+      },
+      "text": "Le LN-Management double-clique sur le rattachement du Nachtrag de B03",
+      "rezept": {
+        "familie": "rechnung-doppelklick",
+        "schirm": "postfach",
+        "schritte": [
+          {
+            "klick": "lnb-rechnung-manuel-zeitraum-anr"
+          }
+        ],
+        "quelle": "fiche BE|lnb|lnb-rechnung-manuel-zeitraum-anr de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "lnb-rechnung-manuel-zeitraum-anr"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-08|lnb|rechnung-abgleich-lesen|B03#stoerung",
+      "tag": "2026-12-08",
+      "uhr": "2026-12-08T16:32",
+      "akteur": {
+        "profil": "lnb",
+        "konto": "p-rolle-lnb"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S13",
+      "modul": "ln",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Rechnung-Abgleich B03",
+            "wert": "RE-VT2609-9003 (28 000 €) et RE-VT2609-9003-N1 (2 600 €), chacune une fois"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lnb",
+          "schirm": "ln",
+          "anker": "lnb-rechnung-abgleich",
+          "wert": "2 Rechnungen B03"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich",
+        "komponente:src/modules/ln/components/RechnungAbgleich.jsx"
+      ],
+      "nach": [
+        "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S13",
+        "art": "Une Rechnung rattachée deux fois",
+        "titel": "Double clic sur la Zuordnung de RE-VT2609-9003-N1 ; l'Erlös de B03 ne la compte qu'une fois ; l'essai sur RE-VT2609-9003 (depuis le 26.11) tombe sur novembre clos",
+        "module": [
+          "ln",
+          "statistik",
+          "notifications"
+        ]
+      },
+      "text": "Le Rechnung-Abgleich porte chaque facture de B03 une fois"
+    },
+    {
+      "id": "2026-12-08|gf|glocke-lesen|RE-9003-N1#stoerung",
+      "tag": "2026-12-08",
+      "uhr": "2026-12-08T16:35",
+      "akteur": {
+        "profil": "gf",
+        "konto": "p-rolle-chefin"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S13",
+      "modul": "notifications",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Cloche dispo:chefin",
+            "wert": "une seule « Rechnung einer Baustelle zugeordnet » pour RE-VT2609-9003-N1"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "gf",
+          "schirm": "postfach",
+          "anker": "schale-glocke-panel",
+          "wert": "Rechnung einer Baustelle zugeordnet · RE-VT2609-9003-N1",
+          "zustand": "info"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "komponente:src/modules/notifications/components/NotificationBell.jsx"
+      ],
+      "nach": [
+        "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S13",
+        "art": "Une Rechnung rattachée deux fois",
+        "titel": "Double clic sur la Zuordnung de RE-VT2609-9003-N1 ; l'Erlös de B03 ne la compte qu'une fois ; l'essai sur RE-VT2609-9003 (depuis le 26.11) tombe sur novembre clos",
+        "module": [
+          "ln",
+          "statistik",
+          "notifications"
+        ]
+      },
+      "text": "La Geschäftsführung n'a qu'une cloche pour un seul acte"
+    },
+    {
+      "id": "2026-12-08|projektmanager|glocke-lesen|RE-9003-N1#stoerung",
+      "tag": "2026-12-08",
+      "uhr": "2026-12-08T16:36",
+      "akteur": {
+        "profil": "projektmanager",
+        "konto": "p-rolle-projektmanager"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S13",
+      "modul": "notifications",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Cloche dispo:projektmanager",
+            "wert": "une seule pour RE-VT2609-9003-N1"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "projektmanager",
+          "schirm": "postfach",
+          "anker": "schale-glocke-panel",
+          "wert": "RE-VT2609-9003-N1",
+          "zustand": "info"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|projektmanager|pm-postfach-lecture"
+      ],
+      "nach": [
+        "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S13",
+        "art": "Une Rechnung rattachée deux fois",
+        "titel": "Double clic sur la Zuordnung de RE-VT2609-9003-N1 ; l'Erlös de B03 ne la compte qu'une fois ; l'essai sur RE-VT2609-9003 (depuis le 26.11) tombe sur novembre clos",
+        "module": [
+          "ln",
+          "statistik",
+          "notifications"
+        ]
+      },
+      "text": "Le Projektmanager aussi"
+    },
+    {
+      "id": "2026-12-08|statistiker|erloes-lesen|B03#stoerung",
+      "tag": "2026-12-08",
+      "uhr": "2026-12-08T16:40",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S13",
+      "modul": "statistik",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Erlös B03",
+            "wert": "30 600,00 € (28 000 + 2 600)"
+          },
+          {
+            "was": "Erlös total au 08.12",
+            "wert": "inchangé par le double clic"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-rentab-analysieren",
+          "wert": "B03 · Erlös 30 600,00 €"
+        },
+        {
+          "profil": "projektmanager",
+          "schirm": "rentab",
+          "anker": "pm-rentabilitaet",
+          "wert": "B03 · 30 600,00 €"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:rentab",
+        "funktion:BE|projektmanager|pm-rentabilitaet"
+      ],
+      "nach": [
+        "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S13",
+        "art": "Une Rechnung rattachée deux fois",
+        "titel": "Double clic sur la Zuordnung de RE-VT2609-9003-N1 ; l'Erlös de B03 ne la compte qu'une fois ; l'essai sur RE-VT2609-9003 (depuis le 26.11) tombe sur novembre clos",
+        "module": [
+          "ln",
+          "statistik",
+          "notifications"
+        ]
+      },
+      "text": "La Rentabilität de B03 compte le Nachtrag une fois"
+    },
+    {
+      "id": "2026-12-08|lnb|rechnung-november-reklick|RE-9003#stoerung",
+      "tag": "2026-12-08",
+      "uhr": "2026-12-08T16:45",
+      "akteur": {
+        "profil": "lnb",
+        "konto": "p-rolle-lnb"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S13",
+      "modul": "ln",
+      "tor": "rechnungRepository.zeitraumZuordnen",
+      "torOrt": "src/modules/ln/rechnungRepository.js:149",
+      "eingabe": {
+        "nr": "RE-VT2609-9003",
+        "betrag": "28 000,00 €",
+        "von": "2026-11-26",
+        "bis": "2026-12-09",
+        "baustellen": [
+          "VT2609-B03 Karlsruhe"
+        ]
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Zuordnung RE-VT2609-9003",
+            "wert": "inchangée, une seule, B03, 28 000,00 €"
+          },
+          {
+            "was": "Écriture",
+            "wert": "aucune : le lot est déjà posé à l'identique, la porte rend l'état sans rien geler (n°465)"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "aucune seconde ligne rechnung_zeitraum_zugeordnet"
+          },
+          {
+            "was": "Cloche",
+            "wert": "aucune seconde cloche rechnung_zugeordnet"
+          },
+          {
+            "was": "Mois clos",
+            "wert": "novembre reste clos ; une écriture réelle datée du 26.11 serait toujours refusée, motif « Monat 2026-11 ist geschlossen - die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen. »"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lnb",
+          "schirm": "ln",
+          "anker": "lnb-rechnung-abgleich",
+          "wert": "RE-VT2609-9003 · 28 000,00 €"
+        }
+      ],
+      "kontrollen": [
+        "CLOSED MONTH",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ],
+      "deckt": [
+        "tor:rechnungRepository.zeitraumZuordnen"
+      ],
+      "nach": [
+        "2026-12-08|lnb|rechnung-abgleich-lesen|B03#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S13",
+        "art": "Une Rechnung rattachée deux fois",
+        "titel": "Double clic sur la Zuordnung de RE-VT2609-9003-N1 ; l'Erlös de B03 ne la compte qu'une fois ; l'essai sur RE-VT2609-9003 (depuis le 26.11) tombe sur novembre clos",
+        "module": [
+          "ln",
+          "statistik",
+          "notifications"
+        ]
+      },
+      "text": "Un re-clic sur la facture de base de B03 (Leistungszeitraum dès le 26.11) rend le lot déjà posé sans rien réécrire : depuis le correctif n°465, la répétition est jugée avant le verrou du mois, et novembre clos ne refuse plus une lecture",
+      "rezept": {
+        "familie": "rechnung-november-reklick",
+        "schirm": "ln",
+        "schritte": [
+          {
+            "klick": "lnb-rechnung-manuel-zeitraum-anr"
+          }
+        ],
+        "quelle": "fiche BE|lnb|lnb-rechnung-manuel-zeitraum-anr de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "lnb-rechnung-manuel-zeitraum-anr"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-08|gf|erloes-lesen|B03#stoerung",
+      "tag": "2026-12-08",
+      "uhr": "2026-12-08T16:50",
+      "akteur": {
+        "profil": "gf",
+        "konto": "p-rolle-chefin"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S13",
+      "modul": "statistik",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kosten & Erlöse B03",
+            "wert": "Erlös 30 600,00 €"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "gf",
+          "schirm": "finanzen",
+          "anker": "statistik.wirtschaft",
+          "wert": "B03 · 30 600,00 €"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:finanzen"
+      ],
+      "nach": [
+        "2026-12-08|lnb|rechnung-november-reklick|RE-9003#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S13",
+        "art": "Une Rechnung rattachée deux fois",
+        "titel": "Double clic sur la Zuordnung de RE-VT2609-9003-N1 ; l'Erlös de B03 ne la compte qu'une fois ; l'essai sur RE-VT2609-9003 (depuis le 26.11) tombe sur novembre clos",
+        "module": [
+          "ln",
+          "statistik",
+          "notifications"
+        ]
+      },
+      "text": "La Geschäftsführung lit le même Erlös de B03"
+    }
+  ]
+}

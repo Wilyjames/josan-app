@@ -1,0 +1,1482 @@
+{
+ "schema": "sim5-korrektur-lohn-re-mesure-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-24T18:18:23.816Z",
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "ecran_pose": {
+  "pose": true,
+  "apres_ms": 73,
+  "chemin": "/loehne",
+  "tables": 3,
+  "sujets": 5
+ },
+ "depliage_zusaetze": {
+  "deplie": true,
+  "lignes_det_avant": 1,
+  "lignes_det_apres": 126
+ },
+ "soll_source": "paket/03-FIXTURE-5-MA.json#payment_parameters.function_bonus_sources",
+ "soll": {
+  "catalogue_global": {
+   "100 SI": 1,
+   "150 SA": 2
+  },
+  "par_sujet": {
+   "Alice Muster": {
+    "grundlohn": 20,
+    "fonction": "150 SA",
+    "zusatz": 2,
+    "zusatz_source": "global",
+    "total": 22,
+    "art": "zusammengesetzt"
+   },
+   "Benoit Muster": {
+    "grundlohn": 18,
+    "fonction": "100 SI",
+    "zusatz": 1,
+    "zusatz_source": "global",
+    "total": 19,
+    "art": "zusammengesetzt"
+   },
+   "Cem Muster": {
+    "grundlohn": 19,
+    "fonction": "150 SA",
+    "zusatz": 2,
+    "zusatz_source": "global",
+    "total": 21,
+    "art": "zusammengesetzt"
+   },
+   "Daria Muster": {
+    "grundlohn": 17,
+    "fonction": "100 SI",
+    "zusatz": 1,
+    "zusatz_source": "global",
+    "total": 18,
+    "art": "zusammengesetzt"
+   },
+   "Elena Beispiel": {
+    "grundlohn": 20,
+    "fonction": "150 SA",
+    "zusatz": 3,
+    "zusatz_source": "eigen",
+    "total": 23,
+    "art": "zusammengesetzt"
+   }
+  }
+ },
+ "lecture": {
+  "etiquette": "re-mesure après le geste correctif",
+  "t": "2026-10-24T18:18:23.785Z",
+  "chemin": "/loehne",
+  "build_servi": "index-Cj1OXjO1.js",
+  "verrou_lecture_seule": null,
+  "nb_tables_tbl_loehne": 3,
+  "entetes_catalogue": [
+   "100 SI",
+   "150 SA",
+   "175 SA W",
+   "200 HELFER",
+   "225 ARB W",
+   "250 BAE",
+   "275 MO LF",
+   "300 SAS",
+   "325 BÜP",
+   "350 HBÜP",
+   "375 HIB",
+   "400 ATWS BED",
+   "425 WS HFE"
+  ],
+  "entetes_table_ma": [
+   "Mitarbeiter",
+   "Vertragsart — Monatsstunden; Überschuss/Fehl geht in das AZK",
+   "Lohnsteuerklasse 1–6",
+   "Std.",
+   "100 SI",
+   "150 SA",
+   "175 SA W",
+   "200 HELFER",
+   "225 ARB W",
+   "250 BAE",
+   "275 MO LF",
+   "300 SAS",
+   "325 BÜP",
+   "350 HBÜP",
+   "375 HIB",
+   "400 ATWS BED",
+   "425 WS HFE"
+  ],
+  "catalogue_global_lu": [
+   {
+    "fonction": "100 SI",
+    "valeur": "1",
+    "desactive": false
+   },
+   {
+    "fonction": "150 SA",
+    "valeur": "2",
+    "desactive": false
+   },
+   {
+    "fonction": "175 SA W",
+    "valeur": "1.2",
+    "desactive": false
+   },
+   {
+    "fonction": "200 HELFER",
+    "valeur": "0",
+    "desactive": false
+   },
+   {
+    "fonction": "225 ARB W",
+    "valeur": "0.8",
+    "desactive": false
+   },
+   {
+    "fonction": "250 BAE",
+    "valeur": "1.2",
+    "desactive": false
+   },
+   {
+    "fonction": "275 MO LF",
+    "valeur": "2.4",
+    "desactive": false
+   },
+   {
+    "fonction": "300 SAS",
+    "valeur": "2.4",
+    "desactive": false
+   },
+   {
+    "fonction": "325 BÜP",
+    "valeur": "1.2",
+    "desactive": false
+   },
+   {
+    "fonction": "350 HBÜP",
+    "valeur": "2.4",
+    "desactive": false
+   },
+   {
+    "fonction": "375 HIB",
+    "valeur": "1.2",
+    "desactive": false
+   },
+   {
+    "fonction": "400 ATWS BED",
+    "valeur": "2.4",
+    "desactive": false
+   },
+   {
+    "fonction": "425 WS HFE",
+    "valeur": "1.2",
+    "desactive": false
+   }
+  ],
+  "catalogue_combien_eigen": [
+   {
+    "fonction": "100 SI",
+    "texte": "—"
+   },
+   {
+    "fonction": "150 SA",
+    "texte": "1× eigen"
+   },
+   {
+    "fonction": "175 SA W",
+    "texte": "—"
+   },
+   {
+    "fonction": "200 HELFER",
+    "texte": "—"
+   },
+   {
+    "fonction": "225 ARB W",
+    "texte": "—"
+   },
+   {
+    "fonction": "250 BAE",
+    "texte": "—"
+   },
+   {
+    "fonction": "275 MO LF",
+    "texte": "1× eigen"
+   },
+   {
+    "fonction": "300 SAS",
+    "texte": "—"
+   },
+   {
+    "fonction": "325 BÜP",
+    "texte": "—"
+   },
+   {
+    "fonction": "350 HBÜP",
+    "texte": "—"
+   },
+   {
+    "fonction": "375 HIB",
+    "texte": "—"
+   },
+   {
+    "fonction": "400 ATWS BED",
+    "texte": "—"
+   },
+   {
+    "fonction": "425 WS HFE",
+    "texte": "2× eigen"
+   }
+  ],
+  "par_sujet_lu": {
+   "Alice Muster": {
+    "chip_eigen": null,
+    "fonctions_hinterlegt": null,
+    "vertrag": "— kein Vertrag —▾",
+    "grundlohn_std": "20",
+    "cellules_fonction": [
+     {
+      "colonne": 4,
+      "fonction_entete": "100 SI",
+      "valeur": "",
+      "title": "21 €/h · 20 € geerbt + 1 € Ausgangswert",
+      "placeholder": "21",
+      "desactive": false
+     },
+     {
+      "colonne": 5,
+      "fonction_entete": "150 SA",
+      "valeur": "",
+      "title": "22 €/h · 20 € geerbt + 2 € Ausgangswert",
+      "placeholder": "22",
+      "desactive": false
+     },
+     {
+      "colonne": 6,
+      "fonction_entete": "175 SA W",
+      "valeur": "",
+      "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "21,2",
+      "desactive": false
+     },
+     {
+      "colonne": 7,
+      "fonction_entete": "200 HELFER",
+      "valeur": "",
+      "title": "20 €/h · 20 € geerbt",
+      "placeholder": "20",
+      "desactive": false
+     },
+     {
+      "colonne": 8,
+      "fonction_entete": "225 ARB W",
+      "valeur": "",
+      "title": "20,8 €/h · 20 € geerbt + 0,8 € Ausgangswert",
+      "placeholder": "20,8",
+      "desactive": false
+     },
+     {
+      "colonne": 9,
+      "fonction_entete": "250 BAE",
+      "valeur": "",
+      "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "21,2",
+      "desactive": false
+     },
+     {
+      "colonne": 10,
+      "fonction_entete": "275 MO LF",
+      "valeur": "",
+      "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "22,4",
+      "desactive": false
+     },
+     {
+      "colonne": 11,
+      "fonction_entete": "300 SAS",
+      "valeur": "",
+      "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "22,4",
+      "desactive": false
+     },
+     {
+      "colonne": 12,
+      "fonction_entete": "325 BÜP",
+      "valeur": "",
+      "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "21,2",
+      "desactive": false
+     },
+     {
+      "colonne": 13,
+      "fonction_entete": "350 HBÜP",
+      "valeur": "",
+      "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "22,4",
+      "desactive": false
+     },
+     {
+      "colonne": 14,
+      "fonction_entete": "375 HIB",
+      "valeur": "",
+      "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "21,2",
+      "desactive": false
+     },
+     {
+      "colonne": 15,
+      "fonction_entete": "400 ATWS BED",
+      "valeur": "",
+      "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "22,4",
+      "desactive": false
+     },
+     {
+      "colonne": 16,
+      "fonction_entete": "425 WS HFE",
+      "valeur": "",
+      "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "21,2",
+      "desactive": false
+     }
+    ],
+    "ligne_zusaetze_depliee": [
+     {
+      "fonction_entete": "100 SI",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "150 SA",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "175 SA W",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "200 HELFER",
+      "valeur": "",
+      "title": null,
+      "placeholder": "0",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "225 ARB W",
+      "valeur": "",
+      "title": null,
+      "placeholder": "0.8",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "250 BAE",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "275 MO LF",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "300 SAS",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "325 BÜP",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "350 HBÜP",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "375 HIB",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "400 ATWS BED",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "425 WS HFE",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     }
+    ]
+   },
+   "Benoit Muster": {
+    "chip_eigen": null,
+    "fonctions_hinterlegt": null,
+    "vertrag": "— kein Vertrag —▾",
+    "grundlohn_std": "18",
+    "cellules_fonction": [
+     {
+      "colonne": 4,
+      "fonction_entete": "100 SI",
+      "valeur": "",
+      "title": "19 €/h · 18 € geerbt + 1 € Ausgangswert",
+      "placeholder": "19",
+      "desactive": false
+     },
+     {
+      "colonne": 5,
+      "fonction_entete": "150 SA",
+      "valeur": "",
+      "title": "20 €/h · 18 € geerbt + 2 € Ausgangswert",
+      "placeholder": "20",
+      "desactive": false
+     },
+     {
+      "colonne": 6,
+      "fonction_entete": "175 SA W",
+      "valeur": "",
+      "title": "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "19,2",
+      "desactive": false
+     },
+     {
+      "colonne": 7,
+      "fonction_entete": "200 HELFER",
+      "valeur": "",
+      "title": "18 €/h · 18 € geerbt",
+      "placeholder": "18",
+      "desactive": false
+     },
+     {
+      "colonne": 8,
+      "fonction_entete": "225 ARB W",
+      "valeur": "",
+      "title": "18,8 €/h · 18 € geerbt + 0,8 € Ausgangswert",
+      "placeholder": "18,8",
+      "desactive": false
+     },
+     {
+      "colonne": 9,
+      "fonction_entete": "250 BAE",
+      "valeur": "",
+      "title": "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "19,2",
+      "desactive": false
+     },
+     {
+      "colonne": 10,
+      "fonction_entete": "275 MO LF",
+      "valeur": "",
+      "title": "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "20,4",
+      "desactive": false
+     },
+     {
+      "colonne": 11,
+      "fonction_entete": "300 SAS",
+      "valeur": "",
+      "title": "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "20,4",
+      "desactive": false
+     },
+     {
+      "colonne": 12,
+      "fonction_entete": "325 BÜP",
+      "valeur": "",
+      "title": "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "19,2",
+      "desactive": false
+     },
+     {
+      "colonne": 13,
+      "fonction_entete": "350 HBÜP",
+      "valeur": "",
+      "title": "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "20,4",
+      "desactive": false
+     },
+     {
+      "colonne": 14,
+      "fonction_entete": "375 HIB",
+      "valeur": "",
+      "title": "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "19,2",
+      "desactive": false
+     },
+     {
+      "colonne": 15,
+      "fonction_entete": "400 ATWS BED",
+      "valeur": "",
+      "title": "20,4 €/h · 18 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "20,4",
+      "desactive": false
+     },
+     {
+      "colonne": 16,
+      "fonction_entete": "425 WS HFE",
+      "valeur": "",
+      "title": "19,2 €/h · 18 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "19,2",
+      "desactive": false
+     }
+    ],
+    "ligne_zusaetze_depliee": [
+     {
+      "fonction_entete": "100 SI",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "150 SA",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "175 SA W",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "200 HELFER",
+      "valeur": "",
+      "title": null,
+      "placeholder": "0",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "225 ARB W",
+      "valeur": "",
+      "title": null,
+      "placeholder": "0.8",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "250 BAE",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "275 MO LF",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "300 SAS",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "325 BÜP",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "350 HBÜP",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "375 HIB",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "400 ATWS BED",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "425 WS HFE",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     }
+    ]
+   },
+   "Cem Muster": {
+    "chip_eigen": null,
+    "fonctions_hinterlegt": null,
+    "vertrag": "— kein Vertrag —▾",
+    "grundlohn_std": "19",
+    "cellules_fonction": [
+     {
+      "colonne": 4,
+      "fonction_entete": "100 SI",
+      "valeur": "",
+      "title": "20 €/h · 19 € geerbt + 1 € Ausgangswert",
+      "placeholder": "20",
+      "desactive": false
+     },
+     {
+      "colonne": 5,
+      "fonction_entete": "150 SA",
+      "valeur": "",
+      "title": "21 €/h · 19 € geerbt + 2 € Ausgangswert",
+      "placeholder": "21",
+      "desactive": false
+     },
+     {
+      "colonne": 6,
+      "fonction_entete": "175 SA W",
+      "valeur": "",
+      "title": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "20,2",
+      "desactive": false
+     },
+     {
+      "colonne": 7,
+      "fonction_entete": "200 HELFER",
+      "valeur": "",
+      "title": "19 €/h · 19 € geerbt",
+      "placeholder": "19",
+      "desactive": false
+     },
+     {
+      "colonne": 8,
+      "fonction_entete": "225 ARB W",
+      "valeur": "",
+      "title": "19,8 €/h · 19 € geerbt + 0,8 € Ausgangswert",
+      "placeholder": "19,8",
+      "desactive": false
+     },
+     {
+      "colonne": 9,
+      "fonction_entete": "250 BAE",
+      "valeur": "",
+      "title": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "20,2",
+      "desactive": false
+     },
+     {
+      "colonne": 10,
+      "fonction_entete": "275 MO LF",
+      "valeur": "",
+      "title": "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "21,4",
+      "desactive": false
+     },
+     {
+      "colonne": 11,
+      "fonction_entete": "300 SAS",
+      "valeur": "",
+      "title": "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "21,4",
+      "desactive": false
+     },
+     {
+      "colonne": 12,
+      "fonction_entete": "325 BÜP",
+      "valeur": "",
+      "title": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "20,2",
+      "desactive": false
+     },
+     {
+      "colonne": 13,
+      "fonction_entete": "350 HBÜP",
+      "valeur": "",
+      "title": "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "21,4",
+      "desactive": false
+     },
+     {
+      "colonne": 14,
+      "fonction_entete": "375 HIB",
+      "valeur": "",
+      "title": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "20,2",
+      "desactive": false
+     },
+     {
+      "colonne": 15,
+      "fonction_entete": "400 ATWS BED",
+      "valeur": "",
+      "title": "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "21,4",
+      "desactive": false
+     },
+     {
+      "colonne": 16,
+      "fonction_entete": "425 WS HFE",
+      "valeur": "",
+      "title": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "20,2",
+      "desactive": false
+     }
+    ],
+    "ligne_zusaetze_depliee": [
+     {
+      "fonction_entete": "100 SI",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "150 SA",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "175 SA W",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "200 HELFER",
+      "valeur": "",
+      "title": null,
+      "placeholder": "0",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "225 ARB W",
+      "valeur": "",
+      "title": null,
+      "placeholder": "0.8",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "250 BAE",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "275 MO LF",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "300 SAS",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "325 BÜP",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "350 HBÜP",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "375 HIB",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "400 ATWS BED",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "425 WS HFE",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     }
+    ]
+   },
+   "Daria Muster": {
+    "chip_eigen": null,
+    "fonctions_hinterlegt": null,
+    "vertrag": "— kein Vertrag —▾",
+    "grundlohn_std": "17",
+    "cellules_fonction": [
+     {
+      "colonne": 4,
+      "fonction_entete": "100 SI",
+      "valeur": "",
+      "title": "18 €/h · 17 € geerbt + 1 € Ausgangswert",
+      "placeholder": "18",
+      "desactive": false
+     },
+     {
+      "colonne": 5,
+      "fonction_entete": "150 SA",
+      "valeur": "",
+      "title": "19 €/h · 17 € geerbt + 2 € Ausgangswert",
+      "placeholder": "19",
+      "desactive": false
+     },
+     {
+      "colonne": 6,
+      "fonction_entete": "175 SA W",
+      "valeur": "",
+      "title": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "18,2",
+      "desactive": false
+     },
+     {
+      "colonne": 7,
+      "fonction_entete": "200 HELFER",
+      "valeur": "",
+      "title": "17 €/h · 17 € geerbt",
+      "placeholder": "17",
+      "desactive": false
+     },
+     {
+      "colonne": 8,
+      "fonction_entete": "225 ARB W",
+      "valeur": "",
+      "title": "17,8 €/h · 17 € geerbt + 0,8 € Ausgangswert",
+      "placeholder": "17,8",
+      "desactive": false
+     },
+     {
+      "colonne": 9,
+      "fonction_entete": "250 BAE",
+      "valeur": "",
+      "title": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "18,2",
+      "desactive": false
+     },
+     {
+      "colonne": 10,
+      "fonction_entete": "275 MO LF",
+      "valeur": "",
+      "title": "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "19,4",
+      "desactive": false
+     },
+     {
+      "colonne": 11,
+      "fonction_entete": "300 SAS",
+      "valeur": "",
+      "title": "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "19,4",
+      "desactive": false
+     },
+     {
+      "colonne": 12,
+      "fonction_entete": "325 BÜP",
+      "valeur": "",
+      "title": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "18,2",
+      "desactive": false
+     },
+     {
+      "colonne": 13,
+      "fonction_entete": "350 HBÜP",
+      "valeur": "",
+      "title": "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "19,4",
+      "desactive": false
+     },
+     {
+      "colonne": 14,
+      "fonction_entete": "375 HIB",
+      "valeur": "",
+      "title": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "18,2",
+      "desactive": false
+     },
+     {
+      "colonne": 15,
+      "fonction_entete": "400 ATWS BED",
+      "valeur": "",
+      "title": "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "19,4",
+      "desactive": false
+     },
+     {
+      "colonne": 16,
+      "fonction_entete": "425 WS HFE",
+      "valeur": "",
+      "title": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "18,2",
+      "desactive": false
+     }
+    ],
+    "ligne_zusaetze_depliee": [
+     {
+      "fonction_entete": "100 SI",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "150 SA",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "175 SA W",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "200 HELFER",
+      "valeur": "",
+      "title": null,
+      "placeholder": "0",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "225 ARB W",
+      "valeur": "",
+      "title": null,
+      "placeholder": "0.8",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "250 BAE",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "275 MO LF",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "300 SAS",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "325 BÜP",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "350 HBÜP",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "375 HIB",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "400 ATWS BED",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "425 WS HFE",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     }
+    ]
+   },
+   "Elena Beispiel": {
+    "chip_eigen": "±1",
+    "fonctions_hinterlegt": null,
+    "vertrag": "— kein Vertrag —▾",
+    "grundlohn_std": "20",
+    "cellules_fonction": [
+     {
+      "colonne": 4,
+      "fonction_entete": "100 SI",
+      "valeur": "",
+      "title": "21 €/h · 20 € geerbt + 1 € Ausgangswert",
+      "placeholder": "21",
+      "desactive": false
+     },
+     {
+      "colonne": 5,
+      "fonction_entete": "150 SA",
+      "valeur": "",
+      "title": "23 €/h · 20 € geerbt + 3 € eigen",
+      "placeholder": "23",
+      "desactive": false
+     },
+     {
+      "colonne": 6,
+      "fonction_entete": "175 SA W",
+      "valeur": "",
+      "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "21,2",
+      "desactive": false
+     },
+     {
+      "colonne": 7,
+      "fonction_entete": "200 HELFER",
+      "valeur": "",
+      "title": "20 €/h · 20 € geerbt",
+      "placeholder": "20",
+      "desactive": false
+     },
+     {
+      "colonne": 8,
+      "fonction_entete": "225 ARB W",
+      "valeur": "",
+      "title": "20,8 €/h · 20 € geerbt + 0,8 € Ausgangswert",
+      "placeholder": "20,8",
+      "desactive": false
+     },
+     {
+      "colonne": 9,
+      "fonction_entete": "250 BAE",
+      "valeur": "",
+      "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "21,2",
+      "desactive": false
+     },
+     {
+      "colonne": 10,
+      "fonction_entete": "275 MO LF",
+      "valeur": "",
+      "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "22,4",
+      "desactive": false
+     },
+     {
+      "colonne": 11,
+      "fonction_entete": "300 SAS",
+      "valeur": "",
+      "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "22,4",
+      "desactive": false
+     },
+     {
+      "colonne": 12,
+      "fonction_entete": "325 BÜP",
+      "valeur": "",
+      "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "21,2",
+      "desactive": false
+     },
+     {
+      "colonne": 13,
+      "fonction_entete": "350 HBÜP",
+      "valeur": "",
+      "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "22,4",
+      "desactive": false
+     },
+     {
+      "colonne": 14,
+      "fonction_entete": "375 HIB",
+      "valeur": "",
+      "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "21,2",
+      "desactive": false
+     },
+     {
+      "colonne": 15,
+      "fonction_entete": "400 ATWS BED",
+      "valeur": "",
+      "title": "22,4 €/h · 20 € geerbt + 2,4 € Ausgangswert",
+      "placeholder": "22,4",
+      "desactive": false
+     },
+     {
+      "colonne": 16,
+      "fonction_entete": "425 WS HFE",
+      "valeur": "",
+      "title": "21,2 €/h · 20 € geerbt + 1,2 € Ausgangswert",
+      "placeholder": "21,2",
+      "desactive": false
+     }
+    ],
+    "ligne_zusaetze_depliee": [
+     {
+      "fonction_entete": "100 SI",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "150 SA",
+      "valeur": "3",
+      "title": null,
+      "placeholder": "2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "175 SA W",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "200 HELFER",
+      "valeur": "",
+      "title": null,
+      "placeholder": "0",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "225 ARB W",
+      "valeur": "",
+      "title": null,
+      "placeholder": "0.8",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "250 BAE",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "275 MO LF",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "300 SAS",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "325 BÜP",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "350 HBÜP",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "375 HIB",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "400 ATWS BED",
+      "valeur": "",
+      "title": null,
+      "placeholder": "2.4",
+      "desactive": false
+     },
+     {
+      "fonction_entete": "425 WS HFE",
+      "valeur": "",
+      "title": null,
+      "placeholder": "1.2",
+      "desactive": false
+     }
+    ]
+   }
+  },
+  "toasts": []
+ },
+ "verdict": {
+  "catalogue": {
+   "100 SI": {
+    "attendu": 1,
+    "lu": 1,
+    "verdict": "PASS"
+   },
+   "150 SA": {
+    "attendu": 2,
+    "lu": 2,
+    "verdict": "PASS"
+   }
+  },
+  "sujets": {
+   "Alice Muster": {
+    "attendu": {
+     "grundlohn": 20,
+     "fonction": "150 SA",
+     "zusatz": 2,
+     "zusatz_source": "global",
+     "total": 22,
+     "art": "zusammengesetzt"
+    },
+    "grundlohn_lu": 20,
+    "cellule_valeur_explicite": "",
+    "cellule_title": "22 €/h · 20 € geerbt + 2 € Ausgangswert",
+    "zusatz_individuel_lu": "",
+    "zusatz_individuel_placeholder": "2",
+    "taux_total_lu": 22,
+    "composition_lue": "zusammengesetzt",
+    "source_zusatz_lue": "global",
+    "verdict": "PASS",
+    "ecarts": []
+   },
+   "Benoit Muster": {
+    "attendu": {
+     "grundlohn": 18,
+     "fonction": "100 SI",
+     "zusatz": 1,
+     "zusatz_source": "global",
+     "total": 19,
+     "art": "zusammengesetzt"
+    },
+    "grundlohn_lu": 18,
+    "cellule_valeur_explicite": "",
+    "cellule_title": "19 €/h · 18 € geerbt + 1 € Ausgangswert",
+    "zusatz_individuel_lu": "",
+    "zusatz_individuel_placeholder": "1",
+    "taux_total_lu": 19,
+    "composition_lue": "zusammengesetzt",
+    "source_zusatz_lue": "global",
+    "verdict": "PASS",
+    "ecarts": []
+   },
+   "Cem Muster": {
+    "attendu": {
+     "grundlohn": 19,
+     "fonction": "150 SA",
+     "zusatz": 2,
+     "zusatz_source": "global",
+     "total": 21,
+     "art": "zusammengesetzt"
+    },
+    "grundlohn_lu": 19,
+    "cellule_valeur_explicite": "",
+    "cellule_title": "21 €/h · 19 € geerbt + 2 € Ausgangswert",
+    "zusatz_individuel_lu": "",
+    "zusatz_individuel_placeholder": "2",
+    "taux_total_lu": 21,
+    "composition_lue": "zusammengesetzt",
+    "source_zusatz_lue": "global",
+    "verdict": "PASS",
+    "ecarts": []
+   },
+   "Daria Muster": {
+    "attendu": {
+     "grundlohn": 17,
+     "fonction": "100 SI",
+     "zusatz": 1,
+     "zusatz_source": "global",
+     "total": 18,
+     "art": "zusammengesetzt"
+    },
+    "grundlohn_lu": 17,
+    "cellule_valeur_explicite": "",
+    "cellule_title": "18 €/h · 17 € geerbt + 1 € Ausgangswert",
+    "zusatz_individuel_lu": "",
+    "zusatz_individuel_placeholder": "1",
+    "taux_total_lu": 18,
+    "composition_lue": "zusammengesetzt",
+    "source_zusatz_lue": "global",
+    "verdict": "PASS",
+    "ecarts": []
+   },
+   "Elena Beispiel": {
+    "attendu": {
+     "grundlohn": 20,
+     "fonction": "150 SA",
+     "zusatz": 3,
+     "zusatz_source": "eigen",
+     "total": 23,
+     "art": "zusammengesetzt"
+    },
+    "grundlohn_lu": 20,
+    "cellule_valeur_explicite": "",
+    "cellule_title": "23 €/h · 20 € geerbt + 3 € eigen",
+    "zusatz_individuel_lu": "3",
+    "zusatz_individuel_placeholder": "2",
+    "taux_total_lu": 23,
+    "composition_lue": "zusammengesetzt",
+    "source_zusatz_lue": "eigen",
+    "verdict": "PASS",
+    "ecarts": []
+   }
+  }
+ },
+ "avant_apres_catalogue": {
+  "100 SI": {
+   "avant": {
+    "attendu": 1,
+    "lu": 0,
+    "verdict": "FAILED"
+   },
+   "apres": {
+    "attendu": 1,
+    "lu": 1,
+    "verdict": "PASS"
+   }
+  },
+  "150 SA": {
+   "avant": {
+    "attendu": 2,
+    "lu": 2,
+    "verdict": "PASS"
+   },
+   "apres": {
+    "attendu": 2,
+    "lu": 2,
+    "verdict": "PASS"
+   }
+  }
+ },
+ "avant_apres_sujets": {
+  "Alice Muster": {
+   "avant": {
+    "title": "22 €/h · 20 € geerbt + 2 € Ausgangswert",
+    "verdict": "PASS",
+    "ecarts": []
+   },
+   "apres": {
+    "title": "22 €/h · 20 € geerbt + 2 € Ausgangswert",
+    "verdict": "PASS",
+    "ecarts": []
+   }
+  },
+  "Benoit Muster": {
+   "avant": {
+    "title": "18 €/h · 18 € geerbt",
+    "verdict": "FAILED",
+    "ecarts": [
+     "taux total 18 ≠ 19",
+     "source du Zusatz « null » ≠ « global »"
+    ]
+   },
+   "apres": {
+    "title": "19 €/h · 18 € geerbt + 1 € Ausgangswert",
+    "verdict": "PASS",
+    "ecarts": []
+   }
+  },
+  "Cem Muster": {
+   "avant": {
+    "title": "21 €/h · 19 € geerbt + 2 € Ausgangswert",
+    "verdict": "PASS",
+    "ecarts": []
+   },
+   "apres": {
+    "title": "21 €/h · 19 € geerbt + 2 € Ausgangswert",
+    "verdict": "PASS",
+    "ecarts": []
+   }
+  },
+  "Daria Muster": {
+   "avant": {
+    "title": "17 €/h · 17 € geerbt",
+    "verdict": "FAILED",
+    "ecarts": [
+     "taux total 17 ≠ 18",
+     "source du Zusatz « null » ≠ « global »"
+    ]
+   },
+   "apres": {
+    "title": "18 €/h · 17 € geerbt + 1 € Ausgangswert",
+    "verdict": "PASS",
+    "ecarts": []
+   }
+  },
+  "Elena Beispiel": {
+   "avant": {
+    "title": "3 €/h · fest",
+    "verdict": "FAILED",
+    "ecarts": [
+     "composition « fest » ≠ « zusammengesetzt »",
+     "taux total 3 ≠ 23",
+     "source du Zusatz « null » ≠ « eigen »",
+     "un taux EXPLICITE (3) masque la composition"
+    ]
+   },
+   "apres": {
+    "title": "23 €/h · 20 € geerbt + 3 € eigen",
+    "verdict": "PASS",
+    "ecarts": []
+   }
+  }
+ },
+ "verdict_global": "PASS — les 5 sujets et les 2 colonnes du SOLL sont conformes à l'écran",
+ "abandons_garde_reseau": [],
+ "ecritures_de_ce_run": 0
+}

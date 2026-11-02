@@ -1,0 +1,444 @@
+{
+  "joue_le": "2026-09-06T03:04:29.650Z",
+  "rapport": "SCHIRM-KONF2-VOIE4.json",
+  "aufruf": "--serveur --url http://localhost:4197 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie4 --filtre k052-063-konf2",
+  "base": "http://localhost:4197",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "k052-063-konf2-voie4",
+      "origine": "KORREKTUREN-REGISTER.json K052..K063 — territoire verwaltung/documents/berichte (ordre de Wilfrid 05.09 09h05 : boite des Berichte recus, piece jointe, gelesen von, droit berichte_lesen ; ordre du 05.09 19h30 : retester a l'ecran, meme les correctifs deja verts)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "lot K052-063 : la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "lot K052-063 : le role Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "k053/k057 : role « Fuhrpark » actif (auteur, sans droit berichte_lesen par defaut)"
+        },
+        {
+          "ok": true,
+          "phrase": "k053 : ecran MEINE AUFGABEN > Meine Aufgaben atteint sous Fuhrpark"
+        },
+        {
+          "ok": true,
+          "phrase": "k053 : le bouton « ＋ Bericht » ouvre le formulaire « BERICHT AN DIE LEITUNG »"
+        },
+        {
+          "ok": true,
+          "phrase": "k053 : le champ Titel du formulaire est rempli"
+        },
+        {
+          "ok": true,
+          "phrase": "k057 : apres upload (prepFile→saveFile), le formulaire affiche la piece « P-KETTE-K057-Anlage.txt » comme chip (« 📎 P-KETTE-K057-Anlage.txt ✕ »)"
+        },
+        {
+          "ok": true,
+          "phrase": "k053 : le Bericht temoin « P-KETTE-K052-BERICHT-VOIE4 » est depose et visible (section « Meine Berichte », Todo-Ecke)"
+        },
+        {
+          "ok": true,
+          "phrase": "k053 : statut de depart « Neu » (la porte ecrit status:\"neu\" a la naissance) — lu « ● Neu »"
+        },
+        {
+          "ok": true,
+          "phrase": "k054 : aucune ligne « gelesen von » avant toute lecture — on n'invente pas un accuse"
+        },
+        {
+          "ok": true,
+          "phrase": "k057 : la piece jointe « P-KETTE-K057-Anlage.txt » est visible sur le rapport, avec son poids — lu « 📎 P-KETTE-K057-Anlage.txt · 435 B ✕ »"
+        },
+        {
+          "ok": true,
+          "phrase": "k053/k056 : ecran GESCHÄFTSFÜHRUNG > Berichte atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "k056 : la boite GF porte le classement complet (statut/Abteilung/tri/recherche){\"filtreStatus\":true,\"filtreAbteilung\":true,\"filtreSort\":true,\"filtreSuche\":true,\"compte\":\"1 Neu \"}"
+        },
+        {
+          "ok": true,
+          "phrase": "k053 : le Bericht depose par « Fuhrpark » (sans droit berichte_lesen) est VISIBLE ici — la porte GF applique sichtbareBerichte, pas un filtre par auteur"
+        },
+        {
+          "ok": true,
+          "phrase": "k053 : statut encore « Neu » avant toute ouverture cote GF — lu « ● Neu »"
+        },
+        {
+          "ok": true,
+          "phrase": "k054 : « gelesen von » encore absent juste avant l'ouverture GF"
+        },
+        {
+          "ok": true,
+          "phrase": "k057 : la piece jointe suit le rapport jusqu'a la boite GF — lu « 📎 P-KETTE-K057-Anlage.txt · 435 B »"
+        },
+        {
+          "ok": true,
+          "phrase": "k054 : la lecture ouvre une boite qui montre le texte du rapport, puis se ferme"
+        },
+        {
+          "ok": true,
+          "phrase": "k054 : « gelesen von <profil> am <date> » apparait apres la 1ere ouverture — lu « 👁 gelesen von master am 06.09.2026 »"
+        },
+        {
+          "ok": true,
+          "phrase": "k053/k054 : le statut passe a « Gelesen » (👁) apres la 1ere ouverture — lu « 👁 Gelesen »"
+        },
+        {
+          "ok": true,
+          "phrase": "k054/k056 : role « Teamleiter » actif (2e lecteur standard)"
+        },
+        {
+          "ok": true,
+          "phrase": "k056 : ecran KOORDINATION > Koordination atteint sous Teamleiter"
+        },
+        {
+          "ok": true,
+          "phrase": "k056 : le MEME Bericht (meme id, meme titre) est visible dans la boite du Teamleiter — un seul composant partage, pas une seconde boite"
+        },
+        {
+          "ok": true,
+          "phrase": "k054 : « gelesen von » lu cote Teamleiter est EXACTEMENT le meme texte que celui lu cote GF (« 👁 gelesen von master am 06.09.2026 ») — le premier lecteur n'est pas efface — lu ici « 👁 gelesen von master am 06.09.2026 »"
+        },
+        {
+          "ok": true,
+          "phrase": "k054 : apres un SECOND \"Lesen\" (Teamleiter), le « gelesen von » reste EXACTEMENT celui du premier lecteur (Q20 — un no-op ne trace rien, ne re-sonne rien) — lu « 👁 gelesen von master am 06.09.2026 », attendu « 👁 gelesen von master am 06.09.2026 »"
+        },
+        {
+          "ok": true,
+          "phrase": "k055 : ecran VERWALTUNG > Stammdaten atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "k055 : la ligne SCHREIBRECHTE « Berichte lesen » existe aux Stammdaten — le droit vit dans LA matrice, pas dans une copie gravee"
+        },
+        {
+          "ok": true,
+          "phrase": "k055 : les profils coches sont EXACTEMENT Administrator/Geschäftsführung/Teamleiter — soit master/chefin/teamleiter par leur libelle DROLE_LABEL (standard de la decision du 05.09 09h05)"
+        },
+        {
+          "ok": true,
+          "phrase": "k055 : les trois lecteurs standard sont proteges (case desactivee — unentziehbar, Q9) — une GF ne peut pas se retirer elle-meme le droit de lire les Berichte"
+        },
+        {
+          "ok": true,
+          "phrase": "k057 : ecran PLANUNG > Datencenter atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "k057 : la piece jointe du Bericht entre au Datencenter (recherche « P-KETTE-K057-Anlage.txt ») — lu « 📥 BerichteP-KETTE-K057-Anlage.txt P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)06.09.26wilfried_r@yahoo.fr● Neu◐ In Bearbeitung✓ Bearbeitet📦 Archiviert👁 Ansehen 🔍 Prüfen ✎ Bearbeiten 🗑 ✕ Stand entfernen »"
+        },
+        {
+          "ok": true,
+          "phrase": "k057 : sa categorie/origine porte le mot « Bericht » — lu « 📥 BerichteP-KETTE-K057-Anlage.txt P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)06.09.26wilfried_r@yahoo.fr● Neu◐ In Bearbeitung✓ Bearbeitet📦 Archiviert👁 Ansehen 🔍 Prüfen ✎ Bearbeiten 🗑 ✕ Stand entfernen »"
+        },
+        {
+          "ok": true,
+          "phrase": "k054 : ecran PROTOKOLL > Verlauf atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "k054 : aucun jeton brut (« bericht_erstellt »/« bericht_status ») lisible tel quel dans le Verlauf — AKTION_LABEL le traduit"
+        },
+        {
+          "ok": true,
+          "phrase": "sol rendu : le Bericht temoin « P-KETTE-K052-BERICHT-VOIE4 » a disparu"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_gesch_ftsf_hrung_berichte": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 61
+        },
+        "pre_nettoyage_0_boite_texte": "🗑 Bericht wirklich löschen? × P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) Dieser Schritt ist unwiderruflich. Abbrechen Ja, löschen",
+        "pre_nettoyage_0_boite_attente_ms": 1,
+        "pre_nettoyage_fait": true,
+        "navi_wahl_meine_aufgaben_meine_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 22
+        },
+        "k053_bericht_deja_present_avant": false,
+        "k053_formulaire_bericht_ouvert_clic": true,
+        "k053_formulaire_titel_text_rempli": {
+          "ok": true,
+          "titel": true,
+          "text": true
+        },
+        "k057_input_fichier_trouve": true,
+        "k057_chip_anlage_dans_formulaire": "📎 P-KETTE-K057-Anlage.txt ✕",
+        "k053_avant_envoi_diagnostic": {
+          "titelValue": "P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)",
+          "nbInputsInp": 1,
+          "nbCartesBlau": 1
+        },
+        "k053_senden_clic": true,
+        "k053_attente_fermeture": {
+          "ferme": false,
+          "attenteMs": 10000
+        },
+        "k053_senden_toast": [
+          "✓ Bericht an die Leitung gesendet"
+        ],
+        "k053_apres_envoi_diagnostic": {
+          "formToujoursOuvert": false,
+          "toasts": [
+            "✓ Bericht an die Leitung gesendet"
+          ],
+          "nbBlau": 0,
+          "blauHtml": [],
+          "toastsContainerHtml": "<div class=\"toasts\"><div class=\"toast ok\">✓ Bericht an die Leitung gesendet</div></div>",
+          "toastsGuettes": [
+            "✓ Bericht an die Leitung gesendet"
+          ]
+        },
+        "k053_carte_todo_ecke_juste_apres_depot": {
+          "html_debut": "<div class=\"kf-item\"><div class=\"kf-item-h\"><b class=\"kf-item-t\">📄 P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)</b><span class=\"grow\"></span><span class=\"kf-chip blau\" data-testid=\"bericht-status\">● Neu</span><span class=",
+          "statusTexte": "● Neu",
+          "gelesenTexte": null,
+          "anlagenTexte": "📎 P-KETTE-K057-Anlage.txt · 435 B ✕",
+          "aBoutonLesen": false,
+          "aBoutonArchivieren": false
+        },
+        "k056_barre_filtre_gf": {
+          "filtreStatus": true,
+          "filtreAbteilung": true,
+          "filtreSort": true,
+          "filtreSuche": true,
+          "compte": "1 Neu "
+        },
+        "k053_carte_gf_avant_lecture": {
+          "html_debut": "<div class=\"kf-item klickbar\" role=\"button\" tabindex=\"0\"><div class=\"kf-item-h\"><b class=\"kf-item-t\">📄 P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)</b><span class=\"grow\"></span><span class=\"kf-chip grau\">Fuhrpark</span><s",
+          "statusTexte": "● Neu",
+          "gelesenTexte": null,
+          "anlagenTexte": "📎 P-KETTE-K057-Anlage.txt · 435 B",
+          "aBoutonLesen": true,
+          "aBoutonArchivieren": true
+        },
+        "k054_gf_clic_lesen": true,
+        "k054_gf_lecture_boite_texte": "🗑 P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) × Fuhrpark · Tagesbericht · 06.09.2026 Mesure K052-K063 (voie4, 06.09.2026) — objet jetable, sans portee metier. Abbrechen Schließen",
+        "k054_gf_lecture_boite_attente_ms": 4320,
+        "k054_carte_gf_apres_lecture": {
+          "html_debut": "<div class=\"kf-item klickbar\" role=\"button\" tabindex=\"0\"><div class=\"kf-item-h\"><b class=\"kf-item-t\">📄 P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)</b><span class=\"grow\"></span><span class=\"kf-chip grau\">Fuhrpark</span><s",
+          "statusTexte": "👁 Gelesen",
+          "gelesenTexte": "👁 gelesen von master am 06.09.2026",
+          "anlagenTexte": "📎 P-KETTE-K057-Anlage.txt · 435 B",
+          "aBoutonLesen": true,
+          "aBoutonArchivieren": true
+        },
+        "navi_wahl_koordination_koordination": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "k056_carte_teamleiter": {
+          "html_debut": "<div class=\"kf-item klickbar\" role=\"button\" tabindex=\"0\"><div class=\"kf-item-h\"><b class=\"kf-item-t\">📄 P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)</b><span class=\"grow\"></span><span class=\"kf-chip grau\">Fuhrpark</span><s",
+          "statusTexte": "👁 Gelesen",
+          "gelesenTexte": "👁 gelesen von master am 06.09.2026",
+          "anlagenTexte": "📎 P-KETTE-K057-Anlage.txt · 435 B",
+          "aBoutonLesen": true,
+          "aBoutonArchivieren": true
+        },
+        "k054_teamleiter_clic_lesen": true,
+        "k054_teamleiter_lecture_boite_texte": "🗑 P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) × Fuhrpark · Tagesbericht · 06.09.2026 Mesure K052-K063 (voie4, 06.09.2026) — objet jetable, sans portee metier. Abbrechen Schließen",
+        "k054_teamleiter_lecture_boite_attente_ms": 1,
+        "k054_carte_teamleiter_apres_second_lesen": {
+          "html_debut": "<div class=\"kf-item klickbar\" role=\"button\" tabindex=\"0\"><div class=\"kf-item-h\"><b class=\"kf-item-t\">📄 P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)</b><span class=\"grow\"></span><span class=\"kf-chip grau\">Fuhrpark</span><s",
+          "statusTexte": "👁 Gelesen",
+          "gelesenTexte": "👁 gelesen von master am 06.09.2026",
+          "anlagenTexte": "📎 P-KETTE-K057-Anlage.txt · 435 B",
+          "aBoutonLesen": true,
+          "aBoutonArchivieren": true
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "k055_ligne_berichte_lesen": {
+          "checkboxes": [
+            {
+              "role": "ADMINISTRATOR",
+              "checked": true,
+              "disabled": true
+            },
+            {
+              "role": "GESCHÄFTSFÜHRUNG",
+              "checked": true,
+              "disabled": true
+            },
+            {
+              "role": "TEAMLEITER",
+              "checked": true,
+              "disabled": true
+            },
+            {
+              "role": "EINSATZLEITUNG",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "UNTERKUNFT",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "FAHRGEMEINSCHAFT",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "STATISTIKER",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "PROJEKTMANAGER",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "LOHNBUCHHALTUNG",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "KRAFTSTOFF",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "FUHRPARK",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "VERWALTUNG",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "MATERIALWIRTSCHAFT",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "LN-MANAGEMENT",
+              "checked": false,
+              "disabled": false
+            }
+          ]
+        },
+        "k055_protection_unentziehbar": [
+          {
+            "role": "ADMINISTRATOR",
+            "checked": true,
+            "disabled": true
+          },
+          {
+            "role": "GESCHÄFTSFÜHRUNG",
+            "checked": true,
+            "disabled": true
+          },
+          {
+            "role": "TEAMLEITER",
+            "checked": true,
+            "disabled": true
+          }
+        ],
+        "navi_wahl_planung_datencenter": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "k057_datencenter_ligne": "📥 BerichteP-KETTE-K057-Anlage.txt P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure)06.09.26wilfried_r@yahoo.fr● Neu◐ In Bearbeitung✓ Bearbeitet📦 Archiviert👁 Ansehen 🔍 Prüfen ✎ Bearbeiten 🗑 ✕ Stand entfernen",
+        "k052_s48_date_datencenter_vue": null,
+        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 61
+        },
+        "k054_verlauf_porte_marque": true,
+        "k054_verlauf_jeton_brut_visible": false,
+        "sol_suppression_clic": true,
+        "sol_suppression_boite_texte": "🗑 Bericht wirklich löschen? × P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) Dieser Schritt ist unwiderruflich. Abbrechen Ja, löschen",
+        "sol_suppression_boite_attente_ms": 6,
+        "sol_suppression_boite": "🗑 Bericht wirklich löschen? × P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) Dieser Schritt ist unwiderruflich. Abbrechen Ja, löschen",
+        "sol_attente_disparition": {
+          "disparu": true,
+          "attenteMs": 581
+        },
+        "k052_063_bilan": {
+          "berichtSeme": true,
+          "gelesenParGf": "👁 gelesen von master am 06.09.2026"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie4",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-06T03:39:40.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie4 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T02:29:52.399Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

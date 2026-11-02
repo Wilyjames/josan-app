@@ -1,0 +1,223 @@
+// ============================================================
+//  P15 (audit Welle 2, 26.10.2026) — LE JOURNAL DANS SA TABLE.
+//
+//  POURQUOI. Mesuré en Production (lecture seule, pg_stat depuis le 22.10) :
+//  `state:eventlog` réécrit 66 951 fois, `state:eventlog_stand` 55 898 fois,
+//  des tranches d'archive de 5 Mo réécrites des centaines de fois ; les
+//  lectures de app_state par clé = 53 % du temps de la base. Chaque geste
+//  relisait et réécrivait la ligne ENTIÈRE.
+//
+//  CE QUE CE MODULE FAIT. Une entrée = une ligne de public.event_log, par deux
+//  portes serveur (migration 20261026200700) :
+//   · `verlauf_anhaengen` — append-only, idempotent par l'id de l'entrée (un
+//     rejeu de la file hors ligne ne double jamais), auteur posé par le
+//     serveur ;
+//   · `verlauf_seite` — lecture paginée (keyset), même règle de lecture que
+//     le KV du journal.
+//
+//  LE CHEMIN SE CHOISIT PAR `app_config.read_from.verlauf` (backendFlag.js,
+//  `modusFuer`) : 'kv' (rien ne change), 'dual' (KV + table, lecture unie),
+//  'tables' (la table seule). r35 (27.10.2026, Entscheid a) : en 'tables' le
+//  KV du journal n'est plus LU — ni à la lecture, ni pour un doublon ; une
+//  écriture refusée reste dans la file hors ligne, et seule une porte ABSENTE
+//  (client plus neuf que la base) retombe au KV. L'ordre d'exploitation
+//  (reprise du KV, drapeau, armement de la lecture) : docs/BETRIEB-VERLAUF-TABELLE.md.
+//  Le retour en arrière = remettre le drapeau ; le KV n'est jamais vidé ici.
+// ============================================================
+import { istTeamModus, DEMO } from "./storage.js";
+import { modusFuer, verlaufKvAus, schreibZeile } from "../data/backendFlag.js";
+
+export const VERLAUF_DOMAENE = "verlauf";
+/** Plafond d'une lecture entière (pages de 500) : au-delà, on le DIT. */
+export const TABELLE_LESE_MAX = 5000;
+/** La fenêtre vive (verlaufListe) couvre ces jours ; plus vieux = archive. */
+export const LIVE_TAGE = 14;
+
+async function sb() {
+  const m = await import("../supabase.js");
+  return m.supabase;
+}
+
+/** Le mode du journal pour CE poste : la table n'existe qu'en équipe. */
+export function verlaufModus() {
+  if (DEMO || !istTeamModus()) return "kv";
+  try { return modusFuer(VERLAUF_DOMAENE); } catch { return "kv"; }
+}
+
+/** Ce que la table reçoit d'une entrée du client (mêmes champs, rien de plus). */
+export function zeileAusEintrag(ev) {
+  return {
+    id: ev.id, ts: ev.ts, domaene: ev.domaene, aktion: ev.aktion,
+    akteur: ev.akteur ?? null, rolle: ev.rolle ?? null, ref: ev.ref ?? null,
+    vorher: ev.vorher ?? null, nachher: ev.nachher ?? null, grund: ev.grund ?? null,
+    details: ev.details ?? null, dateien: ev.dateien ?? null, demo: !!ev.demo,
+    ...(ev.wiederhergestellt === true ? { wiederhergestellt: true } : {}),   // K1-UMZUG-U1 v2 ⑤ : Rückspiel (nur die Tür setzt es, nur bei EIN)
+  };
+}
+
+/** Une ligne de `verlauf_seite` redevient une entrée telle que les vingt
+ *  lecteurs la connaissent (forme du KV). `_server` garde le curseur. */
+export function eintragAusZeile(z) {
+  const e = {
+    id: z.id, ts: typeof z.ts === "string" ? new Date(z.ts).toISOString() : z.ts,
+    domaene: z.domaene, aktion: z.aktion, akteur: z.akteur, rolle: z.rolle ?? null,
+    ref: refAusText(z.ref), details: z.details ?? null, demo: !!z.demo,
+  };
+  if (z.vorher != null || z.nachher != null) { e.vorher = z.vorher; e.nachher = z.nachher; }
+  if (z.grund) e.grund = z.grund;
+  if (Array.isArray(z.dateien) && z.dateien.length) e.dateien = z.dateien;
+  Object.defineProperty(e, "_server", { value: { id: z.server_id, ts: z.ts }, enumerable: false });
+  return e;
+}
+
+/** r3638 TEMPO Folge (01.11.2026) — LA RÉFÉRENCE REDEVIENT UN OBJET.
+ *  `verlauf_anhaengen` range `ref` en TEXTE (`ref_text` = e ->> 'ref') : un
+ *  objet ({ korrigiert }, { weekTag, bi, tag }) revenait donc en chaîne JSON,
+ *  et la marque de rectification (`richtigstellungenZu` : `ref.korrigiert`,
+ *  `passt(quelle.ref)`) ne trouvait plus rien dès que l'entrée n'existait que
+ *  dans la table — c'est-à-dire pour TOUTE entrée écrite sous
+ *  read_from["verlauf:kv"] = "aus" (Prod depuis le 31.10, 23:50Z). La forme du
+ *  KV est un objet : un texte qui EST un objet JSON redevient cet objet ; tout
+ *  autre texte (une id, un libellé) reste tel quel. */
+export function refAusText(r) {
+  if (typeof r !== "string") return r ?? null;
+  const t = r.trim();
+  if (t.length < 2 || t[0] !== "{" || t[t.length - 1] !== "}") return r;
+  try { const o = JSON.parse(t); return o && typeof o === "object" && !Array.isArray(o) ? o : r; } catch { return r; }
+}
+
+/** r3638 TEMPO Folge — qui veut savoir qu'une entrée vient de partir à la table
+ *  (la marque de rectification jette ses caches : sous verlauf:kv = aus, aucune
+ *  clé `state:eventlog*` n'est plus écrite, le bus `aufSchreiben` restait muet). */
+const TABELLE_HORCHER = new Set();
+export function aufTabellenEintrag(fn) {
+  if (typeof fn !== "function") return () => {};
+  TABELLE_HORCHER.add(fn);
+  return () => TABELLE_HORCHER.delete(fn);
+}
+
+/** r3638 TEMPO Folge — les rectifications et les entrées qu'elles visent, de
+ *  tout âge, par la porte `verlauf_richtigstellungen` (migration 20261101572000,
+ *  même règle de lecture que verlauf_seite). Lève sur refus. */
+export async function tabelleRichtigstellungen(ziele = []) {
+  const supabase = await sb();
+  const z = Array.isArray(ziele) ? [...new Set(ziele.filter((x) => typeof x === "string" && x))].slice(0, 500) : [];
+  const { data, error } = await supabase.rpc("verlauf_richtigstellungen", z.length ? { p_ziele: z } : {});
+  if (error) throw Object.assign(new Error("verlauf_richtigstellungen : " + (error.message || error.code)), { cause: error });
+  return (Array.isArray(data) ? data : []).map(eintragAusZeile);
+}
+
+/** r3638 Folge · Lage-Bilanz : die Zeilen zu genau diesen Bezügen (ref oder ref.entscheidung), Leseregel wie verlauf_seite. */
+export async function tabelleZuRefs(refs = []) {
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("verlauf_zu_refs", { p_refs: refs });
+  if (error) throw Object.assign(new Error("verlauf_zu_refs : " + (error.message || error.code)), { cause: error });
+  return (Array.isArray(data) ? data : []).map(eintragAusZeile);
+}
+
+/** Écrit des entrées dans la table. Lève sur refus : l'appelant décide du repli. */
+export async function tabelleAnhaengen(eintraege) {
+  const liste = (Array.isArray(eintraege) ? eintraege : [eintraege]).map(zeileAusEintrag);
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("verlauf_anhaengen", { p_eintraege: liste });
+  if (error) throw Object.assign(new Error("verlauf_anhaengen : " + (error.message || error.code)), { cause: error });
+  for (const fn of TABELLE_HORCHER) { try { fn(liste); } catch { /* un lecteur ne bloque pas l'écriture */ } }
+  if (data && Number(data.konflikt) > 0) console.warn("[verlauf] " + data.konflikt + " Eintrag/Einträge mit schon vergebener id und anderem Inhalt : als Konflikt abgelegt, nichts verworfen (K1-UMZUG-U1)");
+  return data || { neu: 0, bereits: 0 };
+}
+
+/** Lit la table, page après page, jusqu'à `max` entrées. Rend
+ *  `{ eintraege, abgeschnitten }`, le plus récent d'abord. */
+export async function tabelleLesen({ domaene = null, von = null, bis = null, ref = null, max = TABELLE_LESE_MAX } = {}) {
+  const supabase = await sb();
+  const out = [];
+  let vorAm = null, vorId = null;
+  for (;;) {
+    const limit = Math.min(500, max - out.length);
+    if (limit <= 0) return { eintraege: out, abgeschnitten: true };
+    const { data, error } = await supabase.rpc("verlauf_seite", {
+      p_domaene: domaene, p_von: von, p_bis: bis, p_ref: ref, p_vor_am: vorAm, p_vor_id: vorId, p_limit: limit,
+    });
+    if (error) throw Object.assign(new Error("verlauf_seite : " + (error.message || error.code)), { cause: error });
+    const zeilen = Array.isArray(data) ? data : [];
+    for (const z of zeilen) out.push(eintragAusZeile(z));
+    if (zeilen.length < limit) return { eintraege: out, abgeschnitten: false };
+    const letzte = zeilen[zeilen.length - 1];
+    vorAm = letzte.ts; vorId = letzte.server_id;
+  }
+}
+
+/** L'UNION des deux formes, sans doublon (l'id de l'entrée), le plus récent
+ *  d'abord. À égalité d'horodatage, l'ordre du KV est gardé (il dit l'ordre
+ *  d'écriture ; voir verlaufListe). */
+export function vereinigen(ausKv, ausTabelle) {
+  const gesehen = new Set();
+  const kv = [];
+  for (const e of ausKv || []) {
+    if (!e) continue;
+    if (e.id != null) gesehen.add(String(e.id));
+    kv.push(e);
+  }
+  const neu = (ausTabelle || []).filter((e) => e && !gesehen.has(String(e.id)));
+  if (!neu.length) return kv;
+  const out = [];
+  let i = 0, j = 0;
+  const ts = (e) => String((e && e.ts) || "");
+  while (i < kv.length || j < neu.length) {
+    if (j >= neu.length || (i < kv.length && ts(kv[i]) >= ts(neu[j]))) out.push(kv[i++]);
+    else out.push(neu[j++]);
+  }
+  return out;
+}
+
+/** La borne entre fenêtre vive et archive, côté table (ISO). */
+export function liveGrenze(jetzt = Date.now()) {
+  return new Date(jetzt - LIVE_TAGE * 86400000).toISOString();
+}
+
+/** r35 : la porte du journal MANQUE (client plus neuf que la base) — le seul
+ *  cas où une écriture en 'tables' retombe encore au KV. Un refus de droit
+ *  (42501) ou de forme (22023) n'en est pas un. */
+export function tabelleFehlt(err) {
+  const c = String((err && err.cause && err.cause.code) || (err && err.code) || "");
+  return c === "PGRST202" || c === "42883";
+}
+
+/** r35 : l'id d'un refus d'accès, tirée de sa clé (zugriffSchluessel). Même
+ *  refus, même minute → même id : `verlauf_anhaengen` (idempotent par l'id) ne
+ *  l'écrit qu'une fois, sans relire le journal. Forme admise par la porte :
+ *  [A-Za-z0-9_-]{4,64}. */
+export function zugriffId(schluessel) {
+  const s = String(schluessel || "");
+  let a = 0x811c9dc5, b = 0x01000193 ^ s.length;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    a = Math.imul(a ^ c, 0x01000193) >>> 0;
+    b = Math.imul(b ^ c, 0x5bd1e995) >>> 0;
+  }
+  return "zv-" + a.toString(36) + "-" + b.toString(36);
+}
+
+/** K4-KOLL-EVENTLOG (30.10.2026, #43 6521833843) — LE JOURNAL EN INSERT SEUL.
+ *  Vrai en 'dual' quand `read_from["verlauf:kv"] = "aus"` : la ligne part à la
+ *  table seule (`verlauf_anhaengen`), plus jamais en réécrivant `state:eventlog`
+ *  (et ses archives, et son compteur) — la tranche que TOUS les postes
+ *  réécrivaient entière à chaque acte, d'où les collisions. Absent : 'dual'
+ *  inchangé. Runbook : docs/schalter/verlauf-nur-insert.md. */
+export function verlaufNurEinfuegen() {
+  if (verlaufModus() !== "dual") return false;
+  try { return verlaufKvAus() || schreibZeile("eventlog"); } catch { return false; }
+}
+
+/** K1-UMZUG-U1 (31.10.2026, #43 6541726201) — `read_from["schreib_zeile.eventlog"] = "ein"`
+ *  (Schalter des KERNS, Standard AUS), nur in 'dual' wie `verlauf:kv`. Dazu
+ *  das Insert seul ci-dessus : JEDE Schreibung der Familie state:eventlog*
+ *  (Kaskade, Backup, Warteschlange) geht durch die Tür `verlauf_anhaengen`
+ *  (storage.js zeilenTuerSetzen, lib/verlauf.js), und der Server zieht die
+ *  KV-Kopie nach (trg_u1_eventlog_kv_satz, 20261031161400). v2 : EIN verlangt
+ *  zusätzlich `read_from["verlauf:kv"] = "aus"` — dann schreibt kein Client mehr
+ *  den KV, der Server ist sein einziger Schreiber. */
+export function verlaufZeileSchreiben() {
+  if (verlaufModus() !== "dual") return false;
+  try { return schreibZeile("eventlog") && verlaufKvAus(); } catch { return false; }   // v2 (Deploy-Review ③) : wie der Server (eventlog_schreib_zeile_an) — auch verlauf:kv = aus
+}

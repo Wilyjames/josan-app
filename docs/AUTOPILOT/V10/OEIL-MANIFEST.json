@@ -1,0 +1,32 @@
+{
+  "approuve_le": "2026-09-04T01:03:39.491Z",
+  "cellules": {
+    "anmeldung.handy.hell": {
+      "empreinte": "1b0c8ff1d77abbef",
+      "basis": {
+        "L2": [],
+        "L3": [],
+        "L5": [],
+        "L6": []
+      }
+    },
+    "anmeldung.tablette.hell": {
+      "empreinte": "88c92bc75e6e1efa",
+      "basis": {
+        "L2": [],
+        "L3": [],
+        "L5": [],
+        "L6": []
+      }
+    },
+    "anmeldung.arbeitsplatz.hell": {
+      "empreinte": "f461ccc631556c4c",
+      "basis": {
+        "L2": [],
+        "L3": [],
+        "L5": [],
+        "L6": []
+      }
+    }
+  }
+}

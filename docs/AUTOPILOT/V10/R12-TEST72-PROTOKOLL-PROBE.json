@@ -1,0 +1,106 @@
+{
+ "am": "2026-08-29T12:25:50.351Z",
+ "fehler": null,
+ "vehiculeDejaExistant": true,
+ "fuehrerscheinAvant": {
+  "trouve": true,
+  "nr": "P-R12-FS-0001",
+  "statut": "GÜLTIG"
+ },
+ "artAvantHygiene": "➡ Übernahme",
+ "artInitiale": "➡ Übernahme",
+ "okrowGueltig": {
+  "texte": "🪪\nFührerschein: gültig",
+  "warte": false
+ },
+ "signatureGueltigTexte": "✓ unterschrieben",
+ "boutonUebernahmeGueltig": {
+  "trouve": true,
+  "disabled": false,
+  "texte": "✓ Übernahme verbindlich unterschreiben"
+ },
+ "signaturePadEtatAvantClic": "✓ unterschrieben",
+ "toastUebernahme": "✓ Fahrzeug übernommen — Protokoll unterschrieben",
+ "artApresUebernahme": "↩ Rückgabe",
+ "signatureRueckgabeTexte": "✓ unterschrieben",
+ "boutonRueckgabe": {
+  "trouve": true,
+  "disabled": false,
+  "texte": "✓ Rückgabe verbindlich unterschreiben"
+ },
+ "toastRueckgabe": "✓ Fahrzeug zurückgegeben — Protokoll unterschrieben",
+ "artAvantRefus": "➡ Übernahme",
+ "okrowSansPermis": {
+  "texte": "🪪\nFührerschein: Kein Führerschein erfasst — Übernahme nicht möglich · Lücke in der Akte — im Fuhrpark unter „Führerscheine“ eintragen, dann erneut zuordnen.",
+  "warte": true
+ },
+ "boutonUebernahmeSansPermis": {
+  "trouve": true,
+  "disabled": true,
+  "texte": "✓ Übernahme verbindlich unterschreiben"
+ },
+ "ecrituresApresTentativeRefus": 0,
+ "categoriePreselectionnee": "uebergabeprotokoll",
+ "documentsApresUploadPapier": [
+  "📄 r12-uebergabeprotokoll.pdf ÜBERGABEPROTOKOLL (UNTERSCHRIEBEN) 29.08.26 👁 Öffnen 🗑 👤 Fuhrpark-Manager",
+  "📄 r12-uebergabeprotokoll.pdf ÜBERGABEPROTOKOLL (UNTERSCHRIEBEN) 28.08.26 👁 Öffnen 🗑 👤 Fuhrpark-Manager"
+ ],
+ "etatFinalVehicule": {
+  "id": "c4bc5434-c839-4c95-a98f-b26ebaa0e245",
+  "mitarbeiterId": null
+ },
+ "protokolleDuVehicule": [
+  {
+   "art": "uebernahme",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "rueckgabe",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "uebernahme",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "rueckgabe",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "uebernahme",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "rueckgabe",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "uebernahme",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "rueckgabe",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "uebernahme",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  },
+  {
+   "art": "rueckgabe",
+   "maName": "P-R01-VOLLZEIT",
+   "selbstAbholung": false
+  }
+ ],
+ "erreursConsole": [],
+ "verdict": "VERT — TEST 72 : cycle Übernahme→Rückgabe signé (P-R01-VOLLZEIT, permis valable), refus tenu au bouton DISABLED (P-R01-TEILZEIT80, sans permis, zéro écriture même en forçant le clic), upload Übergabeprotokoll papier à la Zuordnung (entrée 6) — tous confirmés à l'écran sur P-R12-PROTOKOLL, véhicule rendu libre."
+}

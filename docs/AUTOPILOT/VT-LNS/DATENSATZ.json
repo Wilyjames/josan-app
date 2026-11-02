@@ -1,0 +1,144 @@
+{
+  "_": "VT-LNS · le SOL du test allégé (cahier §2, §3, §7, §9, §14). Écrit le 05.09.2026 par l'Architecte du Monde et de l'Oracle, À BLANC : aucune sonde, aucun navigateur, aucune base. Le monde se bâtit dans MEM par les PORTES (src/__tests__/vt-lns/welt/welt.js). Les taux restent dans la bande de la maison (src/lib/demoData.js : std 16,50–18,00 ; taux explicites 19,00–21,00).",
+  "monate": ["2026-09", "2026-10"],
+  "regeln": {
+    "arrondi_lohnkonfig": "none",
+    "_arrondi": "Rundung « none » : l'Auszahlung n'est PAS arrondie à l'euro. Motif — le cahier §9 veut lire « Brutto − Abzüge = Auszahlung » sans la Lohnart 2001 (Rundung) qui s'intercale ; le régime « euro » est déjà épinglé ailleurs (agenten-szenario-S09).",
+    "nurBestaetigt": true,
+    "_nurBestaetigt": "La porte de confirmation est BRANCHÉE (BESTAETIGUNG_PFLICHT_AB = 2026-08-04) : chaque Schicht de septembre et d'octobre doit être confirmée par son homme, sinon elle ne paie rien. C'est le monde réel, pas un raccourci.",
+    "taux_multiples_de": 0.4,
+    "_taux": "Tous les taux (std + Funktionszusatz) sont des multiples de 0,40 €. MOTIF, et il est structurel : une ligne de Zuschlag de nuit sur une Schicht 22:00-06:00 vaut 1,875 × taux (8 h brutes, 7,5 h nettes, prorata net/brut) ; un dimanche plein vaut 3,75 × taux. Avec un pas de 0,40 € ces deux lignes tombent JUSTE au centime, donc l'arrondi de la ligne de Lohnart (n°230) ne mord pas — et l'agrégat par BAUSTELLE (décision 4) rend exactement le même euro que l'agrégat par HOMME. Sans ce pas, les deux surfaces se sépareraient d'un centime par ligne."
+  },
+  "mitarbeiter": [
+    {
+      "id": "nw01",
+      "name": "NW01 Adrian Kessler",
+      "personalnr": "P-NW01",
+      "sprache": "de",
+      "vertrag": "vollzeit_168",
+      "steuerklasse": "3",
+      "funktionen": ["100 SI", "150 SA", "250 BE", "300 SAS", "325 BÜP"],
+      "grundlohn": 20.0,
+      "zusaetze": {},
+      "_zusaetze": "aucun barème individuel : les cinq codes prennent le Funktionszusatz GLOBAL (satzHerkunft → zusatzQuelle « global »).",
+      "urlaubKonto": { "jahr": 2026, "anspruch": 24, "uebertrag": 2, "genommen": 6 },
+      "azkVormonat": { "2026-09": 4.0 },
+      "abzuege": [
+        { "art": "vorschuss", "betrag": 300, "monat": "2026-09", "grund": "Vorschuss August" },
+        { "art": "kraftstoff", "betrag": 25, "monat": "2026-09", "grund": "Tankbeleg-Differenz KW37", "baustelle": "NW-B01" }
+      ]
+    },
+    {
+      "id": "nw02",
+      "name": "NW02 Bogdan Ilie",
+      "personalnr": "P-NW02",
+      "sprache": "ro",
+      "vertrag": "vollzeit_168",
+      "steuerklasse": "1",
+      "funktionen": ["175 SA W", "200 ARB", "225 ARB W", "275 MO LF", "350 HBÜP"],
+      "grundlohn": 16.0,
+      "zusaetze": {},
+      "urlaubKonto": { "jahr": 2026, "anspruch": 24, "uebertrag": 0, "genommen": 4 },
+      "azkVormonat": { "2026-09": -2.0 },
+      "abzuege": [
+        { "art": "vorschuss", "betrag": 200, "monat": "2026-09", "grund": "Vorschuss August" }
+      ]
+    },
+    {
+      "id": "nw03",
+      "name": "NW03 Cezary Nowak",
+      "personalnr": "P-NW03",
+      "sprache": "pl",
+      "vertrag": "teilzeit_100",
+      "steuerklasse": "5",
+      "funktionen": ["375 HIB", "400 ATWS B", "425 WS HFE", "100 SI", "250 BE"],
+      "grundlohn": 15.2,
+      "zusaetze": { "425": 1.2 },
+      "saetze": { "400 ATWS B": 0 },
+      "_saetze": "CAHIER §10, l'anomalie de NW03 : le taux de la fonction 400 ATWS B n'a jamais été saisi — il vaut 0. `rateFor` rend donc 0 (un taux EXPLICITE prime sur Grundlohn + Zusatz), la Schicht paie 0,00 €, `berechneLohnMonat` la compte en `ohneSatz`, l'écran écrit « kein Satz » et le Prüfassistent BLOQUE la Freigabe du mois. Les heures, elles, restent documentées au damier du Nachweis.",
+      "_zusaetze": "425 WS HFE porte un barème INDIVIDUEL (1,20 € au lieu du 0,80 € global) : c'est le seul cas du monde où satzHerkunft doit répondre « eigen ». Teilzeit → le Krank de NW03 est DOCUMENTÉ mais NON payé (n°64), Urlaub et UP restent payés.",
+      "urlaubKonto": { "jahr": 2026, "anspruch": 12, "uebertrag": 1, "genommen": 3 },
+      "azkVormonat": { "2026-09": 6.0 },
+      "abzuege": [
+        { "art": "kraftstoff", "betrag": 40, "monat": "2026-09", "grund": "Rückzahlung Kraftstoff KW38", "baustelle": "NW-B03" }
+      ]
+    }
+  ],
+  "funktionsZusaetze": {
+    "100": 0,
+    "150": 1.2,
+    "175": 1.2,
+    "200": 0,
+    "225": 0.8,
+    "250": 0.8,
+    "275": 2.0,
+    "300": 2.0,
+    "325": 0.4,
+    "350": 0.4,
+    "375": 0.4,
+    "400": 1.6,
+    "425": 0.8
+  },
+  "_funktionsZusaetze": "Les 13 codes du catalogue officiel (src/lib/funktionen.js) portent tous leur Zusatz : le damier du Nachweis a donc treize colonnes vivantes.",
+  "zuschlaege": {
+    "regeln": [
+      { "id": "z-nacht", "name": "Nachtzuschlag", "proz": 25, "typ": "nacht", "von": "22:00", "bis": "06:00", "tage": [], "aktiv": true, "lohnart": 8100 },
+      { "id": "z-so", "name": "Sonntagszuschlag", "proz": 50, "typ": "tag", "von": "", "bis": "", "tage": [6], "aktiv": true, "lohnart": 8101 },
+      { "id": "z-fei", "name": "Feiertagszuschlag", "proz": 125, "typ": "feiertag", "von": "", "bis": "", "tage": [], "aktiv": true, "lohnart": 8102 },
+      { "id": "z-sa", "name": "Samstagszuschlag", "proz": 20, "typ": "tag", "von": "", "bis": "", "tage": [5], "aktiv": false, "lohnart": 8103 }
+    ],
+    "feiertage": ["2026-10-03"],
+    "_feiertage": "Le seul férié des deux mois : 03.10.2026 (Tag der Deutschen Einheit), un SAMEDI. Le Samstagszuschlag est INACTIF — le FZ ne se cumule donc pas avec un SZ de samedi, et le 03.10 est un cas propre.",
+    "_fz": "AUCUN pourcentage FZ n'est écrit dans un banc : le test lit nachweisSaetze(sd).fz, qui DÉRIVE de cette règle (JOSAN-P0-005). La valeur de la maison est 125 %, pas les 100 % du gabarit."
+  },
+  "vma": { "satz": 14, "abStunden": 8 },
+  "_vma": "VMA dû à partir de 8 h NETTES. Les Schichten de 7,5 h n'en ouvrent donc aucun ; celles de 9 h (06:00-16:00, pause 60) en ouvrent un. C'est le discriminant du long trajet du cahier §4.",
+  "nachweisSaetze": { "uez": 25 },
+  "baustellen": [
+    {
+      "key": "NW-B01",
+      "name": "NW-B01 Frankfurt",
+      "anr": "A-NW-6001",
+      "kunde": "DB Netz AG · RB Mitte",
+      "adresse": "Hanauer Landstraße 200, 60314 Frankfurt am Main",
+      "erloes": 18000,
+      "rechnung": { "nr": "RE-NW-6001", "von": "2026-09-01", "bis": "2026-10-31", "bezahlt": true }
+    },
+    {
+      "key": "NW-B02",
+      "name": "NW-B02 Mannheim",
+      "anr": "A-NW-6002",
+      "kunde": "DB Netz AG · RB Südwest",
+      "adresse": "Am Hauptbahnhof 5, 68161 Mannheim",
+      "erloes": 14000,
+      "rechnung": { "nr": "RE-NW-6002", "von": "2026-09-01", "bis": "2026-10-31", "bezahlt": true }
+    },
+    {
+      "key": "NW-B03",
+      "name": "NW-B03 Karlsruhe",
+      "anr": "A-NW-6003",
+      "kunde": "AVG Karlsruhe",
+      "adresse": "Tullastraße 71, 76131 Karlsruhe",
+      "erloes": 9000,
+      "rechnung": { "nr": "RE-NW-6003", "von": "2026-09-01", "bis": "2026-10-31", "bezahlt": true }
+    }
+  ],
+  "_erloes": "L'Erlös n'est JAMAIS saisi dans Statistik : chaque chantier porte UNE Rechnung (state:finanzen, `bezahlt: true`) dont le Leistungszeitraum couvre les deux mois. `lib/geld.js#buildGeld` la répartit au prorata des minutes des Einsätze du chantier — c'est la chaîne LN → Rechnung → Leistungszeitraum → Zuordnung. Le Leistungszeitraum passe par la GARDE `statistikRepository.rechnungZeitraumSetzen` (droit + mois clos + journal).",
+  "kosten": [
+    { "baustelle": "NW-B01", "kategorie": "kraftstoff", "bezeichnung": "Kraftstoff NW-B01 Sept/Okt", "betrag": 500, "abzugAnteil": 100, "datum": "2026-09-30", "quelle": "kraftstoff" },
+    { "baustelle": "NW-B01", "kategorie": "material", "bezeichnung": "Material NW-B01 Sept/Okt", "betrag": 300, "datum": "2026-09-30", "quelle": "statistik", "eigenKategorie": "material" },
+    { "baustelle": "NW-B01", "kategorie": "sonstige", "bezeichnung": "Fremdleistung NW-B01 (Taxi/Technik)", "betrag": 200, "datum": "2026-09-30", "quelle": "statistik", "eigenKategorie": "fremdleistung" },
+    { "baustelle": "NW-B02", "kategorie": "kraftstoff", "bezeichnung": "Kraftstoff NW-B02 Sept/Okt", "betrag": 700, "abzugAnteil": 0, "datum": "2026-09-30", "quelle": "kraftstoff" },
+    { "baustelle": "NW-B02", "kategorie": "material", "bezeichnung": "Material NW-B02 Sept/Okt", "betrag": 500, "datum": "2026-09-30", "quelle": "statistik", "eigenKategorie": "material" },
+    { "baustelle": "NW-B02", "kategorie": "unterkunft", "bezeichnung": "Unterkunft NW-B02 Sept/Okt", "betrag": 700, "datum": "2026-09-30", "quelle": "verwaltung" },
+    { "baustelle": "NW-B02", "kategorie": "sonstige", "bezeichnung": "Fremdleistung NW-B02 (Taxi/Technik)", "betrag": 300, "datum": "2026-09-30", "quelle": "statistik", "eigenKategorie": "fremdleistung" },
+    { "baustelle": "NW-B03", "kategorie": "kraftstoff", "bezeichnung": "Kraftstoff NW-B03 Sept/Okt", "betrag": 600, "abzugAnteil": 100, "datum": "2026-09-30", "quelle": "kraftstoff" },
+    { "baustelle": "NW-B03", "kategorie": "material", "bezeichnung": "Material NW-B03 Sept/Okt", "betrag": 800, "datum": "2026-09-30", "quelle": "statistik", "eigenKategorie": "material" },
+    { "baustelle": "NW-B03", "kategorie": "unterkunft", "bezeichnung": "Unterkunft NW-B03 Sept/Okt", "betrag": 1000, "datum": "2026-09-30", "quelle": "verwaltung" },
+    { "baustelle": "NW-B03", "kategorie": "sonstige", "bezeichnung": "Fremdleistung NW-B03 (Taxi/Technik)", "betrag": 500, "datum": "2026-09-30", "quelle": "statistik", "eigenKategorie": "fremdleistung" }
+  ],
+  "_kosten": "Cahier §14 : Kraftstoff 1.800 · Material 1.600 · Unterkunft 1.700 · Autres 1.000 = 6.100 €. QUATRE PORTES, choisies sur ce que la maison sait faire — `statistik/sammler.js` dit d'où chaque famille remonte : (1) KRAFTSTOFF par son module (Anfrage → Freigabe : `kostenAusKraftstoff` lit `betragFreigegeben` et range l'euro sous `schichtInfo.baustelle`) — `abzugAnteil` est la part déjà libérée par la chaîne du Tankbeleg du §9, elle n'est donc pas demandée deux fois ; (2) UNTERKUNFT par la porte des Kosten de la Verwaltung (`kostenSpeichern`, catégorie « unterkunft » — c'est SA catégorie, KOSTEN_KATEGORIEN), verteilungsregel « direkt » ; (3) MATERIAL et (4) « Autres » par les Eigene Kosten du Statistiker (§16 : « les coûts qui ne proviennent pas d'un autre département »), catégories « material » et « fremdleistung » — la catégorie décide de la colonne (`kostenSpalte`) et du poste du déficit (`defizitPosten`).",
+  "_kosten_offen": "Le Material NE traverse PAS le module Material (inventaire valorisé → Ausgabe-Bewegung → `kostenAusMaterial`) : il entre en Eigene Kosten sous la catégorie « material », donc dans la MÊME colonne `materialCt` et le MÊME poste de déficit. Ce que cela ne mesure pas : la valorisation d'une sortie de stock. C'est dit en `offen`.",
+  "fremdleistung_test": { "baustelle": "NW-B03", "betrag": 3000, "kategorie": "fremdleistung", "bezeichnung": "Fremdleistung NW-B03 (Defizit-Test)" },
+  "_fremdleistung": "Cahier §16 : la position TEMPORAIRE qui fait basculer B03 de rentable à déficitaire. Elle n'est PAS dans le monde de base — le banc la pose, mesure, puis la retire."
+}

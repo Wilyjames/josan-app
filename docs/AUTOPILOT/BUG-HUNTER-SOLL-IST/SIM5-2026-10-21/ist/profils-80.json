@@ -1,0 +1,1274 @@
+{
+  "schema": "sim5-department-checks-ist-v2",
+  "maj_le": "2026-10-25T06:01:48.046Z",
+  "consolide_par": "T15 (mesure du 25.10, branche t15-mesure-controles-80)",
+  "soll_ref": "DROITS-ATTENDUS.md § 4 ; paket/02-SOLL-144-ETAPES.json#departments[].employee_checks",
+  "arbitrage": "coordination du 25.10 (brief d2) : la preuve « porte » (menu conforme + écrans interdits rabattus) seule NE FERME PAS une cellule DEP-<role>-M0x — le contrat l'exige PAR SALARIÉ (objet de CE salarié retrouvé). Les 20 cellules jadis comptées PASS par S2/S5 sur la seule preuve porte (DEP-lohn, DEP-lnb, DEP-unterkunft) sont donc re-mesurées ici avec la dimension objet ; DEP-fahrgemeinschaft avait déjà cette dimension (S5B, 24-25.10), reprise telle quelle.",
+  "environment": "staging (https://josan-app-staging.josan-cockpit.workers.dev)",
+  "executed_by": "T15",
+  "total": 80,
+  "totaux_par_statut": {
+    "PASS": 44,
+    "BLOCKED_ENV": 34,
+    "FAILED": 2
+  },
+  "department_checks": [
+    {
+      "id": "DEP-master-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M01",
+        "role": "master",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/master.json) ; fiche Stammdaten de M01 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-master, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/master.json",
+        "evidence/T15-objet/master.json"
+      ]
+    },
+    {
+      "id": "DEP-master-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M02",
+        "role": "master",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/master.json) ; fiche Stammdaten de M02 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-master, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/master.json",
+        "evidence/T15-objet/master.json"
+      ]
+    },
+    {
+      "id": "DEP-master-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M03",
+        "role": "master",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/master.json) ; fiche Stammdaten de M03 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-master, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/master.json",
+        "evidence/T15-objet/master.json"
+      ]
+    },
+    {
+      "id": "DEP-master-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M04",
+        "role": "master",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/master.json) ; fiche Stammdaten de M04 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-master, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/master.json",
+        "evidence/T15-objet/master.json"
+      ]
+    },
+    {
+      "id": "DEP-master-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M05",
+        "role": "master",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/master.json) ; fiche Stammdaten de M05 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-master, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/master.json",
+        "evidence/T15-objet/master.json"
+      ]
+    },
+    {
+      "id": "DEP-chefin-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M01",
+        "role": "chefin",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/chefin.json) ; fiche Stammdaten de M01 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-chefin, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/chefin.json",
+        "evidence/T15-objet/chefin.json"
+      ]
+    },
+    {
+      "id": "DEP-chefin-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M02",
+        "role": "chefin",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/chefin.json) ; fiche Stammdaten de M02 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-chefin, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/chefin.json",
+        "evidence/T15-objet/chefin.json"
+      ]
+    },
+    {
+      "id": "DEP-chefin-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M03",
+        "role": "chefin",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/chefin.json) ; fiche Stammdaten de M03 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-chefin, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/chefin.json",
+        "evidence/T15-objet/chefin.json"
+      ]
+    },
+    {
+      "id": "DEP-chefin-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M04",
+        "role": "chefin",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/chefin.json) ; fiche Stammdaten de M04 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-chefin, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/chefin.json",
+        "evidence/T15-objet/chefin.json"
+      ]
+    },
+    {
+      "id": "DEP-chefin-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M05",
+        "role": "chefin",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/chefin.json) ; fiche Stammdaten de M05 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-chefin, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/chefin.json",
+        "evidence/T15-objet/chefin.json"
+      ]
+    },
+    {
+      "id": "DEP-teamleiter-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M01",
+        "role": "teamleiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/teamleiter.json) ; fiche Stammdaten de M01 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-teamleiter, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/teamleiter.json",
+        "evidence/T15-objet/teamleiter.json"
+      ]
+    },
+    {
+      "id": "DEP-teamleiter-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M02",
+        "role": "teamleiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/teamleiter.json) ; fiche Stammdaten de M02 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-teamleiter, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/teamleiter.json",
+        "evidence/T15-objet/teamleiter.json"
+      ]
+    },
+    {
+      "id": "DEP-teamleiter-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M03",
+        "role": "teamleiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/teamleiter.json) ; fiche Stammdaten de M03 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-teamleiter, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/teamleiter.json",
+        "evidence/T15-objet/teamleiter.json"
+      ]
+    },
+    {
+      "id": "DEP-teamleiter-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M04",
+        "role": "teamleiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/teamleiter.json) ; fiche Stammdaten de M04 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-teamleiter, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/teamleiter.json",
+        "evidence/T15-objet/teamleiter.json"
+      ]
+    },
+    {
+      "id": "DEP-teamleiter-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M05",
+        "role": "teamleiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/teamleiter.json) ; fiche Stammdaten de M05 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-teamleiter, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/teamleiter.json",
+        "evidence/T15-objet/teamleiter.json"
+      ]
+    },
+    {
+      "id": "DEP-einsatzleiter-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M01",
+        "role": "einsatzleiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/einsatzleiter.json) ; fiche Stammdaten de M01 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-einsatzleiter, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/einsatzleiter.json",
+        "evidence/T15-objet/einsatzleiter.json"
+      ]
+    },
+    {
+      "id": "DEP-einsatzleiter-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M02",
+        "role": "einsatzleiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/einsatzleiter.json) ; fiche Stammdaten de M02 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-einsatzleiter, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/einsatzleiter.json",
+        "evidence/T15-objet/einsatzleiter.json"
+      ]
+    },
+    {
+      "id": "DEP-einsatzleiter-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M03",
+        "role": "einsatzleiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/einsatzleiter.json) ; fiche Stammdaten de M03 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-einsatzleiter, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/einsatzleiter.json",
+        "evidence/T15-objet/einsatzleiter.json"
+      ]
+    },
+    {
+      "id": "DEP-einsatzleiter-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M04",
+        "role": "einsatzleiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/einsatzleiter.json) ; fiche Stammdaten de M04 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-einsatzleiter, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/einsatzleiter.json",
+        "evidence/T15-objet/einsatzleiter.json"
+      ]
+    },
+    {
+      "id": "DEP-einsatzleiter-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M05",
+        "role": "einsatzleiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/einsatzleiter.json) ; fiche Stammdaten de M05 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-einsatzleiter, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/einsatzleiter.json",
+        "evidence/T15-objet/einsatzleiter.json"
+      ]
+    },
+    {
+      "id": "DEP-verwaltung-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M01",
+        "role": "verwaltung",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/verwaltung.json) ; fiche Stammdaten de M01 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-verwaltung, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/verwaltung.json",
+        "evidence/T15-objet/verwaltung.json"
+      ]
+    },
+    {
+      "id": "DEP-verwaltung-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M02",
+        "role": "verwaltung",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/verwaltung.json) ; fiche Stammdaten de M02 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-verwaltung, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/verwaltung.json",
+        "evidence/T15-objet/verwaltung.json"
+      ]
+    },
+    {
+      "id": "DEP-verwaltung-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M03",
+        "role": "verwaltung",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/verwaltung.json) ; fiche Stammdaten de M03 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-verwaltung, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/verwaltung.json",
+        "evidence/T15-objet/verwaltung.json"
+      ]
+    },
+    {
+      "id": "DEP-verwaltung-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M04",
+        "role": "verwaltung",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/verwaltung.json) ; fiche Stammdaten de M04 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-verwaltung, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/verwaltung.json",
+        "evidence/T15-objet/verwaltung.json"
+      ]
+    },
+    {
+      "id": "DEP-verwaltung-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M05",
+        "role": "verwaltung",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/verwaltung.json) ; fiche Stammdaten de M05 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-verwaltung, build CYSAOpSH, 25.10"
+      },
+      "evidence": [
+        "evidence/S1-profils/verwaltung.json",
+        "evidence/T15-objet/verwaltung.json"
+      ]
+    },
+    {
+      "id": "DEP-lohn-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M01",
+        "role": "lohn",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S2-profils/lohn.json) ; ligne de paie (Löhne) montre les cinq salariés par leur nom exact, écran « loehne » sous p-rolle-lohn, build CYSAOpSH, 25.10 — re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S2 ne fermait pas la cellule à elle seule)"
+      },
+      "evidence": [
+        "evidence/S2-profils/lohn.json",
+        "evidence/T15-objet/lohn.json"
+      ]
+    },
+    {
+      "id": "DEP-lohn-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M02",
+        "role": "lohn",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S2-profils/lohn.json) ; ligne de paie (Löhne) montre les cinq salariés par leur nom exact, écran « loehne » sous p-rolle-lohn, build CYSAOpSH, 25.10 — re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S2 ne fermait pas la cellule à elle seule)"
+      },
+      "evidence": [
+        "evidence/S2-profils/lohn.json",
+        "evidence/T15-objet/lohn.json"
+      ]
+    },
+    {
+      "id": "DEP-lohn-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M03",
+        "role": "lohn",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S2-profils/lohn.json) ; ligne de paie (Löhne) montre les cinq salariés par leur nom exact, écran « loehne » sous p-rolle-lohn, build CYSAOpSH, 25.10 — re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S2 ne fermait pas la cellule à elle seule)"
+      },
+      "evidence": [
+        "evidence/S2-profils/lohn.json",
+        "evidence/T15-objet/lohn.json"
+      ]
+    },
+    {
+      "id": "DEP-lohn-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M04",
+        "role": "lohn",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S2-profils/lohn.json) ; ligne de paie (Löhne) montre les cinq salariés par leur nom exact, écran « loehne » sous p-rolle-lohn, build CYSAOpSH, 25.10 — re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S2 ne fermait pas la cellule à elle seule)"
+      },
+      "evidence": [
+        "evidence/S2-profils/lohn.json",
+        "evidence/T15-objet/lohn.json"
+      ]
+    },
+    {
+      "id": "DEP-lohn-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M05",
+        "role": "lohn",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S2-profils/lohn.json) ; ligne de paie (Löhne) montre les cinq salariés par leur nom exact, écran « loehne » sous p-rolle-lohn, build CYSAOpSH, 25.10 — re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S2 ne fermait pas la cellule à elle seule)"
+      },
+      "evidence": [
+        "evidence/S2-profils/lohn.json",
+        "evidence/T15-objet/lohn.json"
+      ]
+    },
+    {
+      "id": "DEP-projektmanager-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M01",
+        "role": "projektmanager",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/projektmanager-25-10.json) ; l'écran « projekte » (Projekte & Nachträge, domaine propre) liste 16 projets/Baustellen (VT2609-B0x, BE-PM-*) mais aucun objet lié nommément à M01-M05 — le domaine est structuré par Baustelle, pas par salarié, et aucun Nachtrag-candidat n'est encore rattaché à l'un des cinq. Reconduit depuis le 21.10, re-vérifié aujourd'hui build CYSAOpSH"
+      },
+      "evidence": [
+        "evidence/S3-profils/projektmanager-25-10.json",
+        "evidence/T15-objet/projektmanager.json"
+      ]
+    },
+    {
+      "id": "DEP-projektmanager-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M02",
+        "role": "projektmanager",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/projektmanager-25-10.json) ; l'écran « projekte » (Projekte & Nachträge, domaine propre) liste 16 projets/Baustellen (VT2609-B0x, BE-PM-*) mais aucun objet lié nommément à M01-M05 — le domaine est structuré par Baustelle, pas par salarié, et aucun Nachtrag-candidat n'est encore rattaché à l'un des cinq. Reconduit depuis le 21.10, re-vérifié aujourd'hui build CYSAOpSH"
+      },
+      "evidence": [
+        "evidence/S3-profils/projektmanager-25-10.json",
+        "evidence/T15-objet/projektmanager.json"
+      ]
+    },
+    {
+      "id": "DEP-projektmanager-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M03",
+        "role": "projektmanager",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/projektmanager-25-10.json) ; l'écran « projekte » (Projekte & Nachträge, domaine propre) liste 16 projets/Baustellen (VT2609-B0x, BE-PM-*) mais aucun objet lié nommément à M01-M05 — le domaine est structuré par Baustelle, pas par salarié, et aucun Nachtrag-candidat n'est encore rattaché à l'un des cinq. Reconduit depuis le 21.10, re-vérifié aujourd'hui build CYSAOpSH"
+      },
+      "evidence": [
+        "evidence/S3-profils/projektmanager-25-10.json",
+        "evidence/T15-objet/projektmanager.json"
+      ]
+    },
+    {
+      "id": "DEP-projektmanager-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M04",
+        "role": "projektmanager",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/projektmanager-25-10.json) ; l'écran « projekte » (Projekte & Nachträge, domaine propre) liste 16 projets/Baustellen (VT2609-B0x, BE-PM-*) mais aucun objet lié nommément à M01-M05 — le domaine est structuré par Baustelle, pas par salarié, et aucun Nachtrag-candidat n'est encore rattaché à l'un des cinq. Reconduit depuis le 21.10, re-vérifié aujourd'hui build CYSAOpSH"
+      },
+      "evidence": [
+        "evidence/S3-profils/projektmanager-25-10.json",
+        "evidence/T15-objet/projektmanager.json"
+      ]
+    },
+    {
+      "id": "DEP-projektmanager-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M05",
+        "role": "projektmanager",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/projektmanager-25-10.json) ; l'écran « projekte » (Projekte & Nachträge, domaine propre) liste 16 projets/Baustellen (VT2609-B0x, BE-PM-*) mais aucun objet lié nommément à M01-M05 — le domaine est structuré par Baustelle, pas par salarié, et aucun Nachtrag-candidat n'est encore rattaché à l'un des cinq. Reconduit depuis le 21.10, re-vérifié aujourd'hui build CYSAOpSH"
+      },
+      "evidence": [
+        "evidence/S3-profils/projektmanager-25-10.json",
+        "evidence/T15-objet/projektmanager.json"
+      ]
+    },
+    {
+      "id": "DEP-statistiker-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M01",
+        "role": "statistiker",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/statistiker-25-10.json) ; les écrans « statzuord » et « statkosten » (Kosten-Zuordnung, domaine propre) ne montrent aucun des cinq salariés de la fixture — aucune Kosten-Zuordnung posée pour M01-M05 au 25.10, build CYSAOpSH"
+      },
+      "evidence": [
+        "evidence/S3-profils/statistiker-25-10.json",
+        "evidence/T15-objet/statistiker.json"
+      ]
+    },
+    {
+      "id": "DEP-statistiker-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M02",
+        "role": "statistiker",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/statistiker-25-10.json) ; les écrans « statzuord » et « statkosten » (Kosten-Zuordnung, domaine propre) ne montrent aucun des cinq salariés de la fixture — aucune Kosten-Zuordnung posée pour M01-M05 au 25.10, build CYSAOpSH"
+      },
+      "evidence": [
+        "evidence/S3-profils/statistiker-25-10.json",
+        "evidence/T15-objet/statistiker.json"
+      ]
+    },
+    {
+      "id": "DEP-statistiker-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M03",
+        "role": "statistiker",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/statistiker-25-10.json) ; les écrans « statzuord » et « statkosten » (Kosten-Zuordnung, domaine propre) ne montrent aucun des cinq salariés de la fixture — aucune Kosten-Zuordnung posée pour M01-M05 au 25.10, build CYSAOpSH"
+      },
+      "evidence": [
+        "evidence/S3-profils/statistiker-25-10.json",
+        "evidence/T15-objet/statistiker.json"
+      ]
+    },
+    {
+      "id": "DEP-statistiker-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M04",
+        "role": "statistiker",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/statistiker-25-10.json) ; les écrans « statzuord » et « statkosten » (Kosten-Zuordnung, domaine propre) ne montrent aucun des cinq salariés de la fixture — aucune Kosten-Zuordnung posée pour M01-M05 au 25.10, build CYSAOpSH"
+      },
+      "evidence": [
+        "evidence/S3-profils/statistiker-25-10.json",
+        "evidence/T15-objet/statistiker.json"
+      ]
+    },
+    {
+      "id": "DEP-statistiker-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M05",
+        "role": "statistiker",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/statistiker-25-10.json) ; les écrans « statzuord » et « statkosten » (Kosten-Zuordnung, domaine propre) ne montrent aucun des cinq salariés de la fixture — aucune Kosten-Zuordnung posée pour M01-M05 au 25.10, build CYSAOpSH"
+      },
+      "evidence": [
+        "evidence/S3-profils/statistiker-25-10.json",
+        "evidence/T15-objet/statistiker.json"
+      ]
+    },
+    {
+      "id": "DEP-lnb-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M01",
+        "role": "lnb",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S2-profils/lnb.json), mais l'écran « ln » (Leistungsnachweis, le domaine propre de ce profil) ne montre aucun des cinq salariés de la fixture — aucun LN déposé pour M01-M05 sur ce monde au 25.10, build CYSAOpSH ; absence d'objet nommée, pas un refus"
+      },
+      "evidence": [
+        "evidence/S2-profils/lnb.json",
+        "evidence/T15-objet/lnb.json"
+      ]
+    },
+    {
+      "id": "DEP-lnb-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M02",
+        "role": "lnb",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S2-profils/lnb.json), mais l'écran « ln » (Leistungsnachweis, le domaine propre de ce profil) ne montre aucun des cinq salariés de la fixture — aucun LN déposé pour M01-M05 sur ce monde au 25.10, build CYSAOpSH ; absence d'objet nommée, pas un refus"
+      },
+      "evidence": [
+        "evidence/S2-profils/lnb.json",
+        "evidence/T15-objet/lnb.json"
+      ]
+    },
+    {
+      "id": "DEP-lnb-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M03",
+        "role": "lnb",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S2-profils/lnb.json), mais l'écran « ln » (Leistungsnachweis, le domaine propre de ce profil) ne montre aucun des cinq salariés de la fixture — aucun LN déposé pour M01-M05 sur ce monde au 25.10, build CYSAOpSH ; absence d'objet nommée, pas un refus"
+      },
+      "evidence": [
+        "evidence/S2-profils/lnb.json",
+        "evidence/T15-objet/lnb.json"
+      ]
+    },
+    {
+      "id": "DEP-lnb-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M04",
+        "role": "lnb",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S2-profils/lnb.json), mais l'écran « ln » (Leistungsnachweis, le domaine propre de ce profil) ne montre aucun des cinq salariés de la fixture — aucun LN déposé pour M01-M05 sur ce monde au 25.10, build CYSAOpSH ; absence d'objet nommée, pas un refus"
+      },
+      "evidence": [
+        "evidence/S2-profils/lnb.json",
+        "evidence/T15-objet/lnb.json"
+      ]
+    },
+    {
+      "id": "DEP-lnb-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M05",
+        "role": "lnb",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S2-profils/lnb.json), mais l'écran « ln » (Leistungsnachweis, le domaine propre de ce profil) ne montre aucun des cinq salariés de la fixture — aucun LN déposé pour M01-M05 sur ce monde au 25.10, build CYSAOpSH ; absence d'objet nommée, pas un refus"
+      },
+      "evidence": [
+        "evidence/S2-profils/lnb.json",
+        "evidence/T15-objet/lnb.json"
+      ]
+    },
+    {
+      "id": "DEP-qm-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M01",
+        "role": "qm",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05 (sim5-remesure-s2b@3f37a44a3, 24.10 ; cause d'environnement, non re-vérifiée le 25.10 par T15 — reconduite)"
+      },
+      "evidence": [
+        "evidence/S2B"
+      ]
+    },
+    {
+      "id": "DEP-qm-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M02",
+        "role": "qm",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05 (sim5-remesure-s2b@3f37a44a3, 24.10 ; cause d'environnement, non re-vérifiée le 25.10 par T15 — reconduite)"
+      },
+      "evidence": [
+        "evidence/S2B"
+      ]
+    },
+    {
+      "id": "DEP-qm-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M03",
+        "role": "qm",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05 (sim5-remesure-s2b@3f37a44a3, 24.10 ; cause d'environnement, non re-vérifiée le 25.10 par T15 — reconduite)"
+      },
+      "evidence": [
+        "evidence/S2B"
+      ]
+    },
+    {
+      "id": "DEP-qm-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M04",
+        "role": "qm",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05 (sim5-remesure-s2b@3f37a44a3, 24.10 ; cause d'environnement, non re-vérifiée le 25.10 par T15 — reconduite)"
+      },
+      "evidence": [
+        "evidence/S2B"
+      ]
+    },
+    {
+      "id": "DEP-qm-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M05",
+        "role": "qm",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05 (sim5-remesure-s2b@3f37a44a3, 24.10 ; cause d'environnement, non re-vérifiée le 25.10 par T15 — reconduite)"
+      },
+      "evidence": [
+        "evidence/S2B"
+      ]
+    },
+    {
+      "id": "DEP-kraftstoff-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M01",
+        "role": "kraftstoff",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/kraftstoff-25-10.json) ; l'écran « fuel » (Kraftstoff-Anfragen, domaine propre) porte de nombreuses demandes réelles mais aucune des cinq salariés de la fixture SIM5 — ce sont des objets d'une autre campagne (VT2609) qui partage ce staging ; aucune Kraftstoff-Anfrage pour M01-M05 au 25.10, build CYSAOpSH. Reconduit depuis le 21.10 (sim5-remesure-s3, même cause), re-vérifié aujourd'hui"
+      },
+      "evidence": [
+        "evidence/S3-profils/kraftstoff-25-10.json",
+        "evidence/T15-objet/kraftstoff.json"
+      ]
+    },
+    {
+      "id": "DEP-kraftstoff-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M02",
+        "role": "kraftstoff",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/kraftstoff-25-10.json) ; l'écran « fuel » (Kraftstoff-Anfragen, domaine propre) porte de nombreuses demandes réelles mais aucune des cinq salariés de la fixture SIM5 — ce sont des objets d'une autre campagne (VT2609) qui partage ce staging ; aucune Kraftstoff-Anfrage pour M01-M05 au 25.10, build CYSAOpSH. Reconduit depuis le 21.10 (sim5-remesure-s3, même cause), re-vérifié aujourd'hui"
+      },
+      "evidence": [
+        "evidence/S3-profils/kraftstoff-25-10.json",
+        "evidence/T15-objet/kraftstoff.json"
+      ]
+    },
+    {
+      "id": "DEP-kraftstoff-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M03",
+        "role": "kraftstoff",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/kraftstoff-25-10.json) ; l'écran « fuel » (Kraftstoff-Anfragen, domaine propre) porte de nombreuses demandes réelles mais aucune des cinq salariés de la fixture SIM5 — ce sont des objets d'une autre campagne (VT2609) qui partage ce staging ; aucune Kraftstoff-Anfrage pour M01-M05 au 25.10, build CYSAOpSH. Reconduit depuis le 21.10 (sim5-remesure-s3, même cause), re-vérifié aujourd'hui"
+      },
+      "evidence": [
+        "evidence/S3-profils/kraftstoff-25-10.json",
+        "evidence/T15-objet/kraftstoff.json"
+      ]
+    },
+    {
+      "id": "DEP-kraftstoff-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M04",
+        "role": "kraftstoff",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/kraftstoff-25-10.json) ; l'écran « fuel » (Kraftstoff-Anfragen, domaine propre) porte de nombreuses demandes réelles mais aucune des cinq salariés de la fixture SIM5 — ce sont des objets d'une autre campagne (VT2609) qui partage ce staging ; aucune Kraftstoff-Anfrage pour M01-M05 au 25.10, build CYSAOpSH. Reconduit depuis le 21.10 (sim5-remesure-s3, même cause), re-vérifié aujourd'hui"
+      },
+      "evidence": [
+        "evidence/S3-profils/kraftstoff-25-10.json",
+        "evidence/T15-objet/kraftstoff.json"
+      ]
+    },
+    {
+      "id": "DEP-kraftstoff-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M05",
+        "role": "kraftstoff",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S3-profils/kraftstoff-25-10.json) ; l'écran « fuel » (Kraftstoff-Anfragen, domaine propre) porte de nombreuses demandes réelles mais aucune des cinq salariés de la fixture SIM5 — ce sont des objets d'une autre campagne (VT2609) qui partage ce staging ; aucune Kraftstoff-Anfrage pour M01-M05 au 25.10, build CYSAOpSH. Reconduit depuis le 21.10 (sim5-remesure-s3, même cause), re-vérifié aujourd'hui"
+      },
+      "evidence": [
+        "evidence/S3-profils/kraftstoff-25-10.json",
+        "evidence/T15-objet/kraftstoff.json"
+      ]
+    },
+    {
+      "id": "DEP-fuhrpark-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "FAILED",
+      "ist": {
+        "employee": "M01",
+        "role": "fuhrpark",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "ABW-FUHRPARK-03 reconfirmé une 3e fois (sim5-remesure-s1b@0d2ae156f, 25.10, build index-BofGVxvM.js) : Übernahme signée (Alice/SIM5-VA, 100km, 21.10) mais Fahrzeugliste affiche « niemand zugeordnet »"
+      },
+      "evidence": [
+        "evidence/lot-abw-fuhrpark-03-journal"
+      ]
+    },
+    {
+      "id": "DEP-fuhrpark-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M02",
+        "role": "fuhrpark",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "permis non saisi (FÜHRERSCHEIN FEHLT) pour Benoit/M02, aucune Übernahme tentée en son nom sur SIM5-VA — état attendu par la fixture (driver:false), pas un écart (RUN/REMESURE-24-10/S4/RENDU.md#BLANC-S4-REMESURE-05, 24.10)"
+      },
+      "evidence": [
+        "RUN/REMESURE-24-10/S4/RENDU.md"
+      ]
+    },
+    {
+      "id": "DEP-fuhrpark-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M03",
+        "role": "fuhrpark",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "SIM5-VB « niemand zugeordnet » mais aucune Übernahme n'a jamais été tentée pour VB (un seul document photo au Datencenter, pas de protocole) — le prérequis manque, pas un écart (RUN/REMESURE-24-10/S4/RENDU.md#BLANC-S4-REMESURE-06, 24.10)"
+      },
+      "evidence": [
+        "RUN/REMESURE-24-10/S4/RENDU.md"
+      ]
+    },
+    {
+      "id": "DEP-fuhrpark-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M04",
+        "role": "fuhrpark",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "même cause que M03 : SIM5-VB sans Übernahme jamais tentée (RUN/REMESURE-24-10/S4/RENDU.md#BLANC-S4-REMESURE-06, 24.10)"
+      },
+      "evidence": [
+        "RUN/REMESURE-24-10/S4/RENDU.md"
+      ]
+    },
+    {
+      "id": "DEP-fuhrpark-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M05",
+        "role": "fuhrpark",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "Fahrzeugliste montre bien SIM5-VC assigné à Elena/M05 (sim5-remesure-s4@c72f5137d, 24.10)"
+      },
+      "evidence": [
+        "RUN/REMESURE-24-10/S4/RENDU.md"
+      ]
+    },
+    {
+      "id": "DEP-material-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M01",
+        "role": "material",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets (reconduit tel quel, cause toujours valide le 25.10)"
+      },
+      "evidence": [
+        "evidence/remesure-24-10-s4b-material"
+      ]
+    },
+    {
+      "id": "DEP-material-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M02",
+        "role": "material",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets (reconduit tel quel, cause toujours valide le 25.10)"
+      },
+      "evidence": [
+        "evidence/remesure-24-10-s4b-material"
+      ]
+    },
+    {
+      "id": "DEP-material-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M03",
+        "role": "material",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets (reconduit tel quel, cause toujours valide le 25.10)"
+      },
+      "evidence": [
+        "evidence/remesure-24-10-s4b-material"
+      ]
+    },
+    {
+      "id": "DEP-material-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M04",
+        "role": "material",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets (reconduit tel quel, cause toujours valide le 25.10)"
+      },
+      "evidence": [
+        "evidence/remesure-24-10-s4b-material"
+      ]
+    },
+    {
+      "id": "DEP-material-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M05",
+        "role": "material",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets (reconduit tel quel, cause toujours valide le 25.10)"
+      },
+      "evidence": [
+        "evidence/remesure-24-10-s4b-material"
+      ]
+    },
+    {
+      "id": "DEP-unterkunft-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M01",
+        "role": "unterkunft",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S5-profils/unterkunft-25-10.json) ; l'écran « unterkunft » (Entscheidung/Übersicht, domaine propre, 90 cas) ne montre aucun des cinq salariés de la fixture dans son texte intégral (21838 caractères) — aucune décision Unterkunft encore posée pour M01-M05 au 25.10, build CYSAOpSH ; re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S5 ne fermait pas la cellule à elle seule)"
+      },
+      "evidence": [
+        "evidence/S5-profils/unterkunft-25-10.json",
+        "evidence/T15-objet/unterkunft.json"
+      ]
+    },
+    {
+      "id": "DEP-unterkunft-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M02",
+        "role": "unterkunft",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S5-profils/unterkunft-25-10.json) ; l'écran « unterkunft » (Entscheidung/Übersicht, domaine propre, 90 cas) ne montre aucun des cinq salariés de la fixture dans son texte intégral (21838 caractères) — aucune décision Unterkunft encore posée pour M01-M05 au 25.10, build CYSAOpSH ; re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S5 ne fermait pas la cellule à elle seule)"
+      },
+      "evidence": [
+        "evidence/S5-profils/unterkunft-25-10.json",
+        "evidence/T15-objet/unterkunft.json"
+      ]
+    },
+    {
+      "id": "DEP-unterkunft-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M03",
+        "role": "unterkunft",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S5-profils/unterkunft-25-10.json) ; l'écran « unterkunft » (Entscheidung/Übersicht, domaine propre, 90 cas) ne montre aucun des cinq salariés de la fixture dans son texte intégral (21838 caractères) — aucune décision Unterkunft encore posée pour M01-M05 au 25.10, build CYSAOpSH ; re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S5 ne fermait pas la cellule à elle seule)"
+      },
+      "evidence": [
+        "evidence/S5-profils/unterkunft-25-10.json",
+        "evidence/T15-objet/unterkunft.json"
+      ]
+    },
+    {
+      "id": "DEP-unterkunft-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M04",
+        "role": "unterkunft",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S5-profils/unterkunft-25-10.json) ; l'écran « unterkunft » (Entscheidung/Übersicht, domaine propre, 90 cas) ne montre aucun des cinq salariés de la fixture dans son texte intégral (21838 caractères) — aucune décision Unterkunft encore posée pour M01-M05 au 25.10, build CYSAOpSH ; re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S5 ne fermait pas la cellule à elle seule)"
+      },
+      "evidence": [
+        "evidence/S5-profils/unterkunft-25-10.json",
+        "evidence/T15-objet/unterkunft.json"
+      ]
+    },
+    {
+      "id": "DEP-unterkunft-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "BLOCKED_ENV",
+      "ist": {
+        "employee": "M05",
+        "role": "unterkunft",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "menu+interdits PASS niveau porte (evidence/S5-profils/unterkunft-25-10.json) ; l'écran « unterkunft » (Entscheidung/Übersicht, domaine propre, 90 cas) ne montre aucun des cinq salariés de la fixture dans son texte intégral (21838 caractères) — aucune décision Unterkunft encore posée pour M01-M05 au 25.10, build CYSAOpSH ; re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S5 ne fermait pas la cellule à elle seule)"
+      },
+      "evidence": [
+        "evidence/S5-profils/unterkunft-25-10.json",
+        "evidence/T15-objet/unterkunft.json"
+      ]
+    },
+    {
+      "id": "DEP-fahrgemeinschaft-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "FAILED",
+      "ist": {
+        "employee": "M01",
+        "role": "fahrgemeinschaft",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "TRIP-A existe (Alice/M01 conductrice) mais sans le passager M02 attendu par la fixture — candidat signalé à la coordination, non arbitré (sim5-remesure-s5b@d0cc145e4, 24-25.10)"
+      },
+      "evidence": [
+        "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"
+      ]
+    },
+    {
+      "id": "DEP-fahrgemeinschaft-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "FAILED",
+      "ist": {
+        "employee": "M02",
+        "role": "fahrgemeinschaft",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "re-mesuré en direct le 25.10 (build CYSAOpSH) sous p-rolle-fahrgemeinschaft : l'écran « fahrgemeinschaft » (0 suggestion ouverte, 9 problèmes signalés) ne nomme nulle part Benoit/M02 ; confirme sim5-remesure-s5b@d0cc145e4 (24-25.10) qui disait déjà TRIP-A sans ce passager. Objet absent, nommé comme tel — PAS arbitré comme FAILED (contrairement à M01, même cause) : la coordination n'a pas encore tranché si l'absence du passager M02 est un écart produit (alors M02 deviendrait FAILED comme M01) ou une variante de fixture acceptée ; cette cellule reste donc BLOCKED_ENV jusqu'à cet arbitrage, plutôt que de trancher à sa place"
+      },
+      "evidence": [
+        "evidence/S5-profils/fahrgemeinschaft-25-10.json",
+        "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"
+      ],
+      "arbitrage_d2": "25.10.2026, fonte train 17 — FAILED, aligné sur DEP-fahrgemeinschaft-M01 : même cause vue des deux bouts (TRIP-A existe sans ce passager, confirmé S5B 24-25.10). La mesure a joué (0 suggestion ouverte, 9 problèmes lus) : l'environnement n'était pas bloqué, l'objet prescrit par la source manque — un seul écart produit, deux témoins (M01+M02). Ne redevient « variante de fixture acceptée » que sur le mot de Wilfrid."
+    },
+    {
+      "id": "DEP-fahrgemeinschaft-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M03",
+        "role": "fahrgemeinschaft",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "TRIP-B créé et corrigé (conducteur Cem/M03), relu identique après rechargement (S065-M03, sim5-remesure-s5b@d0cc145e4)"
+      },
+      "evidence": [
+        "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"
+      ]
+    },
+    {
+      "id": "DEP-fahrgemeinschaft-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M04",
+        "role": "fahrgemeinschaft",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "passagère Daria/M04 ajoutée à TRIP-B, relue après rechargement (S065-M04, sim5-remesure-s5b@d0cc145e4)"
+      },
+      "evidence": [
+        "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"
+      ]
+    },
+    {
+      "id": "DEP-fahrgemeinschaft-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M05",
+        "role": "fahrgemeinschaft",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "TRIP-C créé (conducteur Elena/M05), relu identique (S065-M05, sim5-remesure-s5b@d0cc145e4)"
+      },
+      "evidence": [
+        "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"
+      ]
+    },
+    {
+      "id": "DEP-mitarbeiter-M01",
+      "employee": "M01",
+      "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M01",
+        "role": "mitarbeiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "connexion réelle aboutie sous p-sim5-m01 le 25.10 : « Guten Morgen, Alice » / « GUTEN MORGEN Alice ... » affiché à l'écran — objet retrouvé est sa PROPRE session, avec la bonne identité (scripts/sim5/fumee.mjs --konten p-sim5-m01,...,p-sim5-m05 ; mieux que l'état du 21.10 où seuls M01/M05 réussissaient)"
+      },
+      "evidence": [
+        "evidence/fumee/RESULTATS-2026-10-25T06-00-02-096Z.json"
+      ]
+    },
+    {
+      "id": "DEP-mitarbeiter-M02",
+      "employee": "M02",
+      "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M02",
+        "role": "mitarbeiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "connexion réelle aboutie sous p-sim5-m02 le 25.10 : « Guten Morgen, Benoit » / « GUTEN MORGEN Benoit ... » affiché à l'écran — objet retrouvé est sa PROPRE session, avec la bonne identité (scripts/sim5/fumee.mjs --konten p-sim5-m01,...,p-sim5-m05 ; mieux que l'état du 21.10 où seuls M01/M05 réussissaient)"
+      },
+      "evidence": [
+        "evidence/fumee/RESULTATS-2026-10-25T06-00-02-096Z.json"
+      ]
+    },
+    {
+      "id": "DEP-mitarbeiter-M03",
+      "employee": "M03",
+      "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M03",
+        "role": "mitarbeiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "connexion réelle aboutie sous p-sim5-m03 le 25.10 : « Guten Morgen, Cem » / « GUTEN MORGEN Cem ... » affiché à l'écran — objet retrouvé est sa PROPRE session, avec la bonne identité (scripts/sim5/fumee.mjs --konten p-sim5-m01,...,p-sim5-m05 ; mieux que l'état du 21.10 où seuls M01/M05 réussissaient)"
+      },
+      "evidence": [
+        "evidence/fumee/RESULTATS-2026-10-25T06-00-02-096Z.json"
+      ]
+    },
+    {
+      "id": "DEP-mitarbeiter-M04",
+      "employee": "M04",
+      "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M04",
+        "role": "mitarbeiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "connexion réelle aboutie sous p-sim5-m04 le 25.10 : « Guten Morgen, Daria » / « GUTEN MORGEN Daria ... » affiché à l'écran — objet retrouvé est sa PROPRE session, avec la bonne identité (scripts/sim5/fumee.mjs --konten p-sim5-m01,...,p-sim5-m05 ; mieux que l'état du 21.10 où seuls M01/M05 réussissaient)"
+      },
+      "evidence": [
+        "evidence/fumee/RESULTATS-2026-10-25T06-00-02-096Z.json"
+      ]
+    },
+    {
+      "id": "DEP-mitarbeiter-M05",
+      "employee": "M05",
+      "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+      "status": "PASS",
+      "ist": {
+        "employee": "M05",
+        "role": "mitarbeiter",
+        "proof_level": "BROWSER_STAGING",
+        "resume": "connexion réelle aboutie sous p-sim5-m05 le 25.10 : « Guten Morgen, Elena » / « GUTEN MORGEN Elena ... » affiché à l'écran — objet retrouvé est sa PROPRE session, avec la bonne identité (scripts/sim5/fumee.mjs --konten p-sim5-m01,...,p-sim5-m05 ; mieux que l'état du 21.10 où seuls M01/M05 réussissaient)"
+      },
+      "evidence": [
+        "evidence/fumee/RESULTATS-2026-10-25T06-00-02-096Z.json"
+      ]
+    }
+  ]
+}

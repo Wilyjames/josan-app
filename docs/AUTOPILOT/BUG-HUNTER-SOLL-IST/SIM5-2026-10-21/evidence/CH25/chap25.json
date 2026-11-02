@@ -1,0 +1,314 @@
+{
+  "chapitre": 25,
+  "quand": "2026-10-25T08:49:42.095Z",
+  "lot": "T15-B",
+  "ecrans": {
+    "vw-kosten": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/kosten",
+      "mots": {
+        "Kostenposition": 5,
+        "Kosten": 15,
+        "Verpflegung": 17,
+        "Eigene Kosten": 0,
+        "Kostenmodell": 0,
+        "Zuordnung": 1,
+        "Vorschlag": 0,
+        "Entscheidung": 0,
+        "entschieden": 0,
+        "Pauschal": 1,
+        "Zurücksetzen": 0,
+        "Inventar": 0,
+        "geladen": 0,
+        "nicht geladen": 0,
+        "Quelle": 2,
+        "Rentabilität": 1,
+        "Wirtschaft": 0,
+        "DATEV": 0,
+        "Export": 0,
+        "Erlös": 0,
+        "Ergebnis": 0,
+        "Muster A": 1,
+        "Muster B": 0,
+        "Muster C": 0,
+        "SIM-A": 0,
+        "SIM-B": 0,
+        "SIM-C": 0,
+        "Keine": 0,
+        "nicht gemessen": 0
+      },
+      "ancres": [
+        "menue-eintrag-fzkosten",
+        "menue-gruppe-PERSONAL & KOSTEN",
+        "menue-gruppe-kopf-PERSONAL & KOSTEN",
+        "menue-gruppe-pin-PERSONAL & KOSTEN",
+        "menue-eintrag-kosten",
+        "kosten",
+        "verwaltung.verwaltung.kosten-loeschen",
+        "verwaltung-kosten-loeschen-retour",
+        "mobbar-kosten"
+      ],
+      "boutons": [],
+      "extrait": "\n▾\nAbmelden\nKosten\n99+\n🔎\n🌙\nDeutsch\n▾\n🔑\nPERSONAL & KOSTEN\n›\nKosten\n☆\n🔗\nLink kopieren\n💶\nKOSTEN (22)\n＋ Kostenposition\nDiese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasing-Fahrzeuge kommen aus dem Fuhrpark.\nGESAMT\n7322,32 €\n22 Einträge\nVERPFLEGUNG\n3600,00 €\n49,2 % vom Gesamt\nAUSBILDUNG\n1272,32 €\n17,4 % vom Gesamt\nLEASING (FAHRZEUGE)\n600,00 €\n8,2 % vom Gesamt\nSONSTIGES\n550,00 €\n7,5 % vom Gesamt\nUNTERKUNFT\n400,00 €\n5,5 % vom Gesamt\nPSA & KLEIDUNG\n600,00 €\n8,2 % vom Gesamt\nSTEUERN & VERSICHERUNG (KFZ)\n300,00 €\n4,1 % vom Gesamt\n🍽 VERPFLEGUNG JE BAUSTELLE\ndirekt der Baustelle zugeordnet\n( FSG ) Mannheim Bf\n＋\n(FSG) ESTW Kaiseslautern\n＋\nAnsbach\n＋\nBalingen\n＋\nBE-EL2 Anforderungskasten 2026-10-07\n＋\nBE-EL2 LNB-Akzeptieren 2026-10-07\n＋\nBE-EL2 LNB-Aufheben 2026-10-07\n＋\nBE-EL2 LNB-Box-Quelle 2026-10-07\n＋\nBE-EL2 LNB-Erhalten 2026-10-07\n＋\nBE-EL2 LNB-Hochladen 2026-10-07\n＋\nBE-EL2 LNB-Postfach 2026-10-07\n＋\nBE-EL2 LNB-Rechnung 2026-10-07\n＋\nBE-EL2 LNB-Tag-Quelle 2026-10-07\n＋\nBE-EL2 LNB-Tag-Ziel 2026-10-07\n＋\nBE-EL2 LNB-Zuruecknehmen 2026-10-07\n＋\nBE-EL2 Probekasten 2026-10-07\n＋\nBE-EL2 Zielkasten 2026-10-07\n＋\nBE-S63-TL Probe-Kasten\n＋\nBf Bad Friedrichshall\n＋\nBhf.Kitzingen\n＋\nButzbach-Langgöns\n＋\nFFM\n＋\nKaiserslautern\n＋\nKarlsruhe West\n＋\nLohr Am Main\n＋\nLudwigsburg\n＋\nMain KORIDOR\n＋\nMusterstadt A - déroulement nominal\n＋\nMusterstadt B - imprévus\n＋\nMusterstadt C - évolution de commande\n＋\nMusterstadt D - essai reseau\n＋\nMusterstadt E - essai materiel\n＋\nMusterstadt F - essai qm\n＋\nMusterstadt G - essai fuhrpark\n＋\nRegensburg (Kib)\n＋\nSchwäbisch Gmünd\n＋\nU310 Baustelle Beispiel B\n＋\nU310 Baustelle Muster A\n＋\nVT2609-B01 Frankfurt\n400,00 €\n＋\nVT2609-B02 Mannheim\n400,00 €\n＋\nVT2609-B03 Karlsruhe\n600,00 €\n＋\nVT2609-B04 Saarbrücken\n600,00 €\n＋\nVT2609-B05 Darmstadt\n200,00 €\n＋\nVT2609-B06 Nürnberg\n1200,00 €\n＋\nVT2609-B07 Kaiserslautern\n200,00 €\n＋\nDiese Verpflegungskosten sind der Baustelle DIREKT zugeordnet (nicht geteil"
+    },
+    "st-kostenmodell": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/statkosten",
+      "mots": {
+        "Kostenposition": 3,
+        "Kosten": 21,
+        "Verpflegung": 17,
+        "Eigene Kosten": 5,
+        "Kostenmodell": 3,
+        "Zuordnung": 4,
+        "Vorschlag": 0,
+        "Entscheidung": 0,
+        "entschieden": 0,
+        "Pauschal": 66,
+        "Zurücksetzen": 0,
+        "Inventar": 0,
+        "geladen": 0,
+        "nicht geladen": 0,
+        "Quelle": 0,
+        "Rentabilität": 2,
+        "Wirtschaft": 1,
+        "DATEV": 0,
+        "Export": 0,
+        "Erlös": 1,
+        "Ergebnis": 0,
+        "Muster A": 0,
+        "Muster B": 0,
+        "Muster C": 0,
+        "SIM-A": 0,
+        "SIM-B": 0,
+        "SIM-C": 0,
+        "Keine": 2,
+        "nicht gemessen": 1
+      },
+      "ancres": [
+        "menue-eintrag-statkosten",
+        "mobbar-statkosten"
+      ],
+      "boutons": [
+        {
+          "t": "Kosten-Zuordnung",
+          "off": false
+        },
+        {
+          "t": "— Pauschal / global —\n▾",
+          "off": false
+        },
+        {
+          "t": "↩ Wiederherstellen",
+          "off": false
+        }
+      ],
+      "extrait": "0 %\n🔑\nStandard\n▾\nAbmelden\nKostenmodell\n59\n🔎\n🌙\nDeutsch\n▾\n🔑\nSTATISTIK\n›\nKostenmodell\n☆\n🔗\nLink kopieren\n➕\nEIGENE KOSTEN ERFASSEN\nDer Statistiker bleibt flexibel: eigene Kosten und freie Kategorien zusätzlich zu den Kosten aus den Abteilungen.\nKATEGORIE\nFreie Kategorie\n▾\nFREIE KATEGORIE\nBEZEICHNUNG\nKOSTENART\nFester Betrag\n▾\nBETRAG (€)\nDATUM\nSo., 25.10.2026\n📅\nBAUSTELLE\n— Pauschal / global —\n▾\nVERTEILUNG\n🎯 Direkt auf EINE Baustelle (A-Nr. oder Name)\n▾\nRHYTHMUS\neinmalig\n▾\nSpeichern\n📋\nEIGENE KOSTEN (16)\n💶 Fremdleistung Technik B04\n2400,00 €\nFremdleistung\n📅 05.10.26\n🎯 VT2609-B04 Saarbrücken\n✏ Bearbeiten\nLöschen\n💶 Fremdleistung Technik B03\n1100,00 €\nFremdleistung\n📅 05.10.26\n🎯 VT2609-B03 Karlsruhe\n✏ Bearbeiten\nLöschen\n💶 Fremdleistung Technik B06\n500,00 €\nFremdleistung\n📅 05.10.26\n🎯 VT2609-B06 Nürnberg\n✏ Bearbeiten\nLöschen\n💶 Fremdleistung Technik B01\n480,00 €\nFremdleistung\n📅 05.10.26\n🎯 VT2609-B01 Frankfurt\n✏ Bearbeiten\nLöschen\n💶 Steuern (Umlage)\n200,00 €\nSteuern & Versicherung (Kfz)\n📅 01.10.26\n✂ VT2609-B01 Frankfurt 14.025% · VT2609-B02 Mannheim 18.885% · VT2609-B03 Karlsruhe 12.935% · VT2609-B04 Saarbrücken 10.76% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.795% · VT2609-B07 Kaiserslautern 9.98%\n✏ Bearbeiten\nLöschen\n💶 PSA & Kleidung (Umlage)\n250,00 €\nPSA & Kleidung\n📅 01.10.26\n✂ VT2609-B01 Frankfurt 14.024% · VT2609-B02 Mannheim 18.884% · VT2609-B03 Karlsruhe 12.936% · VT2609-B04 Saarbrücken 10.764% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.792% · VT2609-B07 Kaiserslautern 9.98%\n✏ Bearbeiten\nLöschen\n💶 Verpflegung (Umlage)\n150,00 €\nVerpflegung\n📅 01.10.26\n✂ VT2609-B01 Frankfurt 14.02% · VT2609-B02 Mannheim 18.8867% · VT2609-B03 Karlsruhe 12.9333% · VT2609-B04 Saarbrücken 10.76% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.7933% · VT2609-B07 Kaiserslautern 9.9867%\n✏ Bearbeiten\nLöschen\n💶 Ausbildung (Umlage)\n200,00 €\nAusbildung\n📅 01.10.26\n✂ VT2609-B01 Frankfurt 14.025% · VT2609-B02 M"
+    },
+    "st-zuordnung": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/statzuord",
+      "mots": {
+        "Kostenposition": 3,
+        "Kosten": 16,
+        "Verpflegung": 17,
+        "Eigene Kosten": 0,
+        "Kostenmodell": 1,
+        "Zuordnung": 7,
+        "Vorschlag": 510,
+        "Entscheidung": 0,
+        "entschieden": 0,
+        "Pauschal": 269,
+        "Zurücksetzen": 29,
+        "Inventar": 1,
+        "geladen": 0,
+        "nicht geladen": 0,
+        "Quelle": 0,
+        "Rentabilität": 1,
+        "Wirtschaft": 1,
+        "DATEV": 0,
+        "Export": 0,
+        "Erlös": 1,
+        "Ergebnis": 1,
+        "Muster A": 0,
+        "Muster B": 0,
+        "Muster C": 0,
+        "SIM-A": 0,
+        "SIM-B": 0,
+        "SIM-C": 0,
+        "Keine": 1,
+        "nicht gemessen": 1
+      },
+      "ancres": [],
+      "boutons": [
+        {
+          "t": "Kosten-Zuordnung",
+          "off": false
+        },
+        {
+          "t": "⚖ Pauschal auf alle Baustellen (nach Einsatz",
+          "off": false
+        },
+        {
+          "t": "⚖ Pauschal auf alle Baustellen (nach Einsatz",
+          "off": false
+        },
+        {
+          "t": "⚖ Pauschal auf alle Baustellen (nach Einsatz",
+          "off": false
+        },
+        {
+          "t": "⚖ Pauschal auf alle Baustellen (nach Einsatz",
+          "off": false
+        },
+        {
+          "t": "⚖ Pauschal auf alle Baustellen (nach Einsatz",
+          "off": false
+        },
+        {
+          "t": "⚖ Pauschal auf alle Baustellen (nach Einsatz",
+          "off": false
+        },
+        {
+          "t": "⚖ Pauschal auf alle Baustellen (nach Einsatz",
+          "off": false
+        },
+        {
+          "t": "⚖ Pauschal auf alle Baustellen (nach Einsatz",
+          "off": false
+        },
+        {
+          "t": "⚖ Pauschal auf alle Baustellen (nach Einsatz",
+          "off": false
+        },
+        {
+          "t": "⚖ Pauschal auf alle Baustellen (nach Einsatz",
+          "off": false
+        },
+        {
+          "t": "🚫 Alle ablehnen → pauschal (153)",
+          "off": false
+        },
+        {
+          "t": "Manuell zuordnen",
+          "off": false
+        },
+        {
+          "t": "Ablehnen → pauschal",
+          "off": false
+        },
+        {
+          "t": "Manuell zuordnen",
+          "off": false
+        },
+        {
+          "t": "Ablehnen → pauschal",
+          "off": false
+        },
+        {
+          "t": "Manuell zuordnen",
+          "off": false
+        },
+        {
+          "t": "Ablehnen → pauschal",
+          "off": false
+        },
+        {
+          "t": "Manuell zuordnen",
+          "off": false
+        },
+        {
+          "t": "Ablehnen → pauschal",
+          "off": false
+        },
+        {
+          "t": "Manuell zuordnen",
+          "off": false
+        },
+        {
+          "t": "Ablehnen → pauschal",
+          "off": false
+        }
+      ],
+      "extrait": "0 %\n🔑\nStandard\n▾\n1 Änderung wartet\nAbmelden\nKosten-Zuordnung\n59\n🔎\n🌙\nDeutsch\n▾\n🔑\nSTATISTIK\n›\nKosten-Zuordnung\n☆\n🔗\nLink kopieren\n🧮\nKOSTEN-INVENTAR (11)\n2026\n48358,22 €\nWie wirken diese Kosten auf die Baustellen? Hier wird es eingestellt.\nKOSTENART\nWIRKUNG\nSTATUS\nERGEBNIS\nBETRAG\nUnterkunft & Miete\n19 Position(en)\n⚖ Pauschal auf alle Baustellen (nach Einsatztagen)\n▾\n17× eigene Regel\n⚖\nPauschal auf alle Baustellen (nach Einsatztagen)\n8833,00 €\nKraftstoff (tatsächlich ausgezahlt)\n33 Position(en)\n⚖ Pauschal auf alle Baustellen (nach Einsatztagen)\n▾\n33× eigene Regel\n🎯\nDirekt auf EINE Baustelle (A-Nr. oder Name)\n8400,00 €\nMaterial\n29 Position(en)\n🎯 Direkt auf EINE Baustelle (A-Nr. oder Name)\n▾\n1× eigene Regel\n🎯\nDirekt auf EINE Baustelle (A-Nr. oder Name)\n8025,00 €\nSteuern & Versicherungen (Kfz)\n27 Position(en)\n⚖ Pauschal auf alle Baustellen (nach Einsatztagen)\n▾\n2× eigene Regel\n⚖\nPauschal auf alle Baustellen (nach Einsatztagen)\n6710,00 €\nFremdleistung\n5 Position(en)\n⚖ Pauschal auf alle Baustellen (nach Einsatztagen)\n▾\n5× eigene Regel\n🎯\nDirekt auf EINE Baustelle (A-Nr. oder Name)\n4481,50 €\nFreie Kategorien\n9 Position(en)\n⚖ Pauschal auf alle Baustellen (nach Einsatztagen)\n▾\n3× eigene Regel\n⚖\nPauschal auf alle Baustellen (nach Einsatztagen)\n3783,40 €\nVerpflegung\n8 Position(en)\n⚖ Pauschal auf alle Baustellen (nach Einsatztagen)\n▾\n8× eigene Regel\n⚖\nPauschal auf alle Baustellen (nach Einsatztagen)\n3750,00 €\nLeasing & Miete\n6 Position(en)\n⚖ Pauschal auf alle Baustellen (nach Einsatztagen)\n▾\n3× eigene Regel\n⚖\nPauschal auf alle Baustellen (nach Einsatztagen)\n1800,00 €\nAusbildung & Schulungen\n7 Position(en)\n⚖ Pauschal auf alle Baustellen (nach Einsatztagen)\n▾\n4× eigene Regel\n⚖\nPauschal auf alle Baustellen (nach Einsatztagen)\n1472,32 €\nPSA & Kleidung\n4 Position(en)\n⚖ Pauschal auf alle Baustellen (nach Einsatztagen)\n▾\n4× eigene Regel\n⚖\nPauschal auf alle Baustellen (nach Einsatztagen)\n850,00 €\nVerwaltung\n4 Position(en)\n⚖ Pauschal auf alle"
+    },
+    "st-rentab": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/rentab",
+      "mots": {
+        "Kostenposition": 0,
+        "Kosten": 11,
+        "Verpflegung": 4,
+        "Eigene Kosten": 0,
+        "Kostenmodell": 1,
+        "Zuordnung": 1,
+        "Vorschlag": 1,
+        "Entscheidung": 2,
+        "entschieden": 0,
+        "Pauschal": 2,
+        "Zurücksetzen": 1,
+        "Inventar": 0,
+        "geladen": 0,
+        "nicht geladen": 0,
+        "Quelle": 0,
+        "Rentabilität": 4,
+        "Wirtschaft": 3,
+        "DATEV": 2,
+        "Export": 0,
+        "Erlös": 6,
+        "Ergebnis": 1,
+        "Muster A": 2,
+        "Muster B": 0,
+        "Muster C": 0,
+        "SIM-A": 0,
+        "SIM-B": 0,
+        "SIM-C": 0,
+        "Keine": 1,
+        "nicht gemessen": 1
+      },
+      "ancres": [
+        "menue-eintrag-rentab",
+        "statistiker-wirtschaftsregeln-aendern",
+        "statistiker-wirtschaftsregeln-reset",
+        "mobbar-rentab"
+      ],
+      "boutons": [
+        {
+          "t": "Kosten-Zuordnung",
+          "off": false
+        },
+        {
+          "t": "↺ Auf Standard zurücksetzen",
+          "off": false
+        },
+        {
+          "t": "DATEV Buchungen",
+          "off": false
+        },
+        {
+          "t": "DATEV Lohn",
+          "off": false
+        }
+      ],
+      "extrait": "0 %\n🔑\nStandard\n▾\nAbmelden\nRentabilität je Baustelle\n59\n🔎\n🌙\nDeutsch\n▾\n🔑\nSTATISTIK\n›\nRentabilität je Baustelle\n☆\n🔗\nLink kopieren\n🚨\nWIRTSCHAFTS-ALARME (15)\nDOPPELT?\nfrei/kraftstoff · 250,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nverpflegung/material · 600,00 € zweimal im selben Monat auf VT2609-B04 Saarbrücken ( + material_ausgabe) — doppelt?\nDOPPELT?\nverpflegung/unterkunft · 600,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe ( + unterkunft) — doppelt?\nDOPPELT?\nleasing/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B01 Frankfurt ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nverpflegung/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nsteuern/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nverpflegung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\npsa_kleidung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nfrei/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nfremdleistung/kraftstoff · 500,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nmaterial/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe (material_ausgabe + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nmaterial/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg (material_ausgabe + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nmaterial/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern (material_ausgabe + kraftstoff_anfrage) — doppelt?\nDOPPELT?\nmaterial/unterkunft · 250,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern (material_ausgabe + unterkunft) — doppelt"
+    }
+  },
+  "menu_statistiker": [
+    "menue-eintrag-lage",
+    "menue-eintrag-assistent",
+    "menue-eintrag-monat",
+    "menue-eintrag-finanzen",
+    "menue-eintrag-rentab",
+    "menue-eintrag-statzuord",
+    "menue-eintrag-statkosten",
+    "menue-eintrag-defizit",
+    "menue-eintrag-plan",
+    "menue-eintrag-quartal",
+    "menue-eintrag-bilanz",
+    "menue-eintrag-postfach",
+    "menue-eintrag-datencenter",
+    "menue-eintrag-msgs",
+    "menue-eintrag-todos",
+    "menue-eintrag-projekte",
+    "menue-eintrag-abweichungen",
+    "menue-eintrag-dokumentation",
+    "menue-eintrag-konto",
+    "menue-eintrag-showroom"
+  ]
+}

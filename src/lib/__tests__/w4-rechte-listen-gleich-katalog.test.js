@@ -1,0 +1,62 @@
+// W4 · 27.10.2026 — CHAQUE LISTE DE REPLI DU CODE = LE STANDARD DU CATALOGUE.
+// `rechtOderStandard("<droit>", d, <liste>)` retombe sur <liste> tant que la
+// table n'est pas lue ; la migration W4 sème le standard du catalogue. Si les
+// deux divergent, l'écran sans table et le serveur ne diraient pas la même
+// chose : ce banc lit chaque appel dans src et compare.
+/* global process */
+import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { rechteKatalog } from "../rechteKatalog.js";
+
+const SRC = path.resolve(process.cwd(), "src");
+const dateien = [];
+(function lauf(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "diagnose") lauf(p); }
+    else if (/\.(js|jsx)$/.test(e.name)) dateien.push(p);
+  }
+})(SRC);
+const QUELLE = dateien.map((p) => [p, fs.readFileSync(p, "utf8")]);
+
+/** La valeur d'une liste nommée, lue dans le code (spreads et freeze compris). */
+function aufloesen(name, tiefe = 0) {
+  if (tiefe > 5) throw new Error("zu tief: " + name);
+  for (const [, s] of QUELLE) {
+    const m = s.match(new RegExp(`(?:const|let)\\s+${name}\\s*=\\s*(?:Object\\.freeze\\()?\\[([^\\]]*)\\]`))
+      || s.match(new RegExp(`\\b${name}\\s*=\\s*\\[([^\\]]*)\\]\\s*\\}\\s*=\\s*\\{\\}`));
+    if (m) return teile(m[1], tiefe);
+    const str = s.match(new RegExp(`const\\s+${name}\\s*=\\s*"([^"]+)"`));
+    if (str) return [str[1]];
+  }
+  throw new Error("Liste nicht gefunden: " + name);
+}
+function teile(innen, tiefe) {
+  const out = [];
+  for (const t of innen.split(",").map((x) => x.trim()).filter(Boolean)) {
+    if (t.startsWith("...")) out.push(...aufloesen(t.slice(3), tiefe + 1));
+    else if (/^"[^"]*"$/.test(t)) out.push(t.slice(1, -1));
+    else out.push(...aufloesen(t, tiefe + 1));
+  }
+  return out;
+}
+
+const AUFRUFE = [];
+for (const [p, s] of QUELLE)
+  for (const m of s.matchAll(/rechtOderStandard\("([a-z_.]+)",\s*[^,]+,\s*(\[[^\]]*\]|[A-Za-z_]+)\)/g))
+    AUFRUFE.push({ datei: path.relative(SRC, p), recht: m[1], liste: m[2] });
+
+describe("W4 — die Rückfall-Listen des Codes sind der Standard des Katalogs", () => {
+  it("es gibt die Aufrufe", () => { expect(AUFRUFE.length).toBeGreaterThan(30); });
+  const KAT = new Map(rechteKatalog().map((e) => [e.recht, e.standard]));
+  const SERVER = { "lohn.saetze_lesen": ["master", "chefin", "lohn"] /* QCM R1 (30.10.2026) : Saat 20261027040600 nach 20261028030300 (ohne EL, ohne QM) */, "anzeige.write": ["master"], "kraftstoff.bearbeiten": ["master", "chefin", "kraftstoff"], "nachtrag.entscheiden": ["master", "chefin"], "funktionen.write": ["master", "chefin", "verwaltung"], "antraege.vorschuss_entscheiden": ["master", "chefin", "lohn"], "sonder.antrag_tausch": ["einsatzleiter", "teamleiter", "chefin", "master"], "sonder.pruefung_aufheben": ["teamleiter", "master"] };   // droit serveur (20260913110000) : administrator seul · 29.10.2026 K3-FIX-BEISEITE (Koordinator #36 6493013719, Regel ③) : weitere reine Server-Rechte, Rollen = Prod-Abzug 85caef48e
+  for (const a of AUFRUFE) {
+    it(`${a.recht} in ${a.datei}`, () => {
+      const code = a.liste.startsWith("[") ? teile(a.liste.slice(1, -1), 0) : aufloesen(a.liste);
+      const std = KAT.get(a.recht) || SERVER[a.recht];
+      expect(std, "le droit est au catalogue").toBeTruthy();
+      expect([...code].sort()).toEqual([...std].sort());
+    });
+  }
+});

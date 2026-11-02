@@ -1,0 +1,140 @@
+// ============================================================
+//  « Was kann ich dich fragen ? » — L'ÉCRAN DU CATALOGUE (SMART lot C).
+//
+//  07.10.2026, concept V2 §4.1 : le catalogue n'est pas seulement dans un
+//  document, il est un ÉCRAN, ouvert depuis le tiroir et depuis la Lage, qui
+//  montre pour le profil connecté toutes ses phrases, groupées par domaine,
+//  chacune cliquable, chacune marquée « Frage » ou « Auftrag ».
+//
+//  CE QU'IL NE FAIT PAS, ET POURQUOI.
+//   · Il n'invente aucune phrase : tout vient de `lib/smart/katalog.js`, qui
+//     est la source unique. Un écran qui écrirait ses propres phrases dirait
+//     un jour autre chose que le code (« un verdict ne parle pas au nom de
+//     l'app »).
+//   · Il ne juge aucun droit lui-même : `katalogFuer(profil)` le fait, sur
+//     `roles.js`. Ici on AFFICHE le jugement, on ne le refait pas.
+//   · Il ne cache pas ce qui est interdit : une phrase hors droit reste
+//     visible, grisée, AVEC le ou les profils qui la peuvent, parce que
+//     « savoir tout ce qu'on peut demander » vaut aussi pour ce qu'un autre
+//     peut demander à votre place.
+//   · Il ne promet rien : une phrase que le code ne sait pas encore lire porte
+//     « noch nicht lesbar ». Le catalogue est complet, la lecture ne l'est pas,
+//     et l'écran dit lequel des deux il montre.
+//
+//  SANS `onFrage`, AUCUN BOUTON. L'hôte décide si une phrase est cliquable ;
+//  tant qu'il ne donne pas la porte, le catalogue est une LISTE et le dit par
+//  sa forme, jamais un bouton qui ne ferait rien.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { SMART_DOMAENEN, ART, STAND, MA_PROFIL, katalogFuer } from "../../../lib/smart/katalog.js";
+
+/** Le nom lisible d'un profil. Le Mitarbeiter n'est pas dans `DROLE_LABEL`
+ *  (il n'est pas un profil de bureau) : il a son mot à lui. */
+const profilWort = (p) => (p === MA_PROFIL ? tt("Mitarbeiter") : (DROLE_LABEL[p] || p));
+
+/** La comparaison d'une phrase à ce qui est tapé : sans casse, sans accent,
+ *  pour qu'on retrouve « Ruhezeit » en tapant « ruhe ». */
+const passt = (satz, suche) => {
+  if (!suche) return true;
+  const n = (s) => String(s || "").toLocaleLowerCase("de").normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return n(satz).includes(n(suche));
+};
+
+export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
+  const [suche, setSuche] = useState("");
+  const [zeigeGesperrt, setZeigeGesperrt] = useState(true);
+
+  const { erlaubt, gesperrt } = useMemo(() => katalogFuer(profil), [profil]);
+
+  /** Une seule liste, chaque phrase portant son droit, pour que l'ordre du
+   *  concept (domaine par domaine, questions puis ordres) reste visible et que
+   *  l'interdit ne soit pas rejeté en bas de l'écran. */
+  const zeilen = useMemo(() => {
+    const alles = [
+      ...erlaubt.map((e) => ({ ...e, darf: true })),
+      ...gesperrt.map((e) => ({ ...e, darf: false })),
+    ];
+    return alles.filter((e) => (e.darf || zeigeGesperrt) && passt(e.satz, suche));
+  }, [erlaubt, gesperrt, zeigeGesperrt, suche]);
+
+  const gruppen = useMemo(() => SMART_DOMAENEN
+    .map((d) => ({ ...d, saetze: zeilen.filter((e) => e.domaene === d.id) }))
+    .filter((g) => g.saetze.length > 0), [zeilen]);
+
+  const zahlErlaubt = erlaubt.length;
+  const zahlLesbar = erlaubt.filter((e) => e.stand === STAND.LESBAR).length;
+
+  return (
+    <section className="kat-wrap" data-anker="katalog">
+      <header className="kat-kopf">
+        <h2 className="kat-titel">{tt("Was kann ich dich fragen?")}</h2>
+        <p className="kat-sub">
+          {zahlErlaubt} {tt("Sätze für dein Profil")} · {zahlLesbar} {tt("davon schon lesbar")}
+        </p>
+      </header>
+
+      <div className="kat-leiste">
+        <input
+          className="kat-suche"
+          type="search"
+          value={suche}
+          onChange={(e) => setSuche(e.target.value)}
+          placeholder={tt("Suchen …")}
+          aria-label={tt("Im Katalog suchen")}
+          data-anker="katalog-suche"
+        />
+        <label className="kat-schalter" data-anker="katalog-gesperrt">
+          <input
+            type="checkbox"
+            checked={zeigeGesperrt}
+            onChange={(e) => setZeigeGesperrt(e.target.checked)}
+          />
+          <span>{tt("Auch zeigen, was mein Profil nicht darf")}</span>
+        </label>
+      </div>
+
+      {gruppen.length === 0 && (
+        <p className="kat-leer" data-anker="katalog-leer">{tt("Kein Satz passt zu dieser Suche.")}</p>
+      )}
+
+      {gruppen.map((g) => (
+        <section className="kat-gruppe" key={g.id} data-anker={`katalog-domaene-${g.id}`}>
+          <h3 className="kat-gruppe-titel">{tt(g.titel)}</h3>
+          <ul className="kat-liste">
+            {g.saetze.map((e) => {
+              const klickbar = e.darf && typeof onFrage === "function";
+              const klassen = ["kat-zeile", e.darf ? "" : "kat-gesperrt",
+                e.stand === STAND.GEPLANT ? "kat-geplant" : ""].filter(Boolean).join(" ");
+              const marke = e.art === ART.AUFTRAG ? tt("Auftrag") : tt("Frage");
+              return (
+                <li className={klassen} key={e.id} data-anker={`katalog-satz-${e.id}`}>
+                  <span className={`kat-marke kat-marke-${e.art}`}>{marke}</span>
+                  {klickbar
+                    ? <button type="button" className="kat-satz kat-klick" onClick={() => onFrage(e.satz)}>{tt(e.satz)}</button>
+                    : <span className="kat-satz">{tt(e.satz)}</span>}
+                  {/* Wortlaut 455, lot C : une phrase qu'un écran répond l'ouvre. */}
+                  {e.darf && e.zeigt && e.zeigt.anker && typeof onOeffnen === "function" ? (
+                    <button type="button" className="jd-g kat-oeffnen" data-anker="katalog-oeffnen"
+                      onClick={() => onOeffnen({ view: e.ansicht, anker: e.zeigt.anker })}>{tt("Öffnen")}</button>
+                  ) : null}
+                  {e.stand === STAND.GEPLANT && !(e.zeigt && e.zeigt.anker) && (
+                    <span className="kat-hinweis" title={tt("Der Satz steht im Katalog, Josan kann ihn noch nicht lesen.")}>
+                      {tt("noch nicht lesbar")}
+                    </span>
+                  )}
+                  {!e.darf && (
+                    <span className="kat-traeger">
+                      {tt("Das kann:")} {(e.profile || []).map(profilWort).join(", ") || tt("niemand")}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </section>
+  );
+}

@@ -1,0 +1,43 @@
+{
+  "nr": "S29",
+  "titre": "Der Tausch, der entfällt : die Schicht wird storniert, während man prüft — CONFIRMATION KONF2 (voie5), NACHMESSUNG COMPLETE",
+  "verdikt": "VERT",
+  "motif": "Le passage precedent (20h27) avait rendu S29 ROUGE sur sa ligne repariert (2), faute d'un Antrag Tausch reel constructible a l'ecran (admin-accounts refusait l'invitation du temoin dedie). Un correcteur a relu la sonde et le code dans l'intervalle (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S29.fix.json) et a demontre que le ROUGE etait un FAUX ROUGE D'INSTRUMENT : trois causes instrumentales (invitation jamais necessaire — une fiche P-KETTE liee par e-mail suffit ; la case du Tausch jamais choisie dans le <select> ; le Kasten seme hors de la semaine que l'ecran du Mitarbeiter connait), et a livre une sonde corrigee (scripts/v10/schirm/proben/s29-kaskade-konf2-nachmessung.schirm.mjs) en demandant explicitement qu'elle soit rejouee par une main qui a Chrome. Ce soir, JE L'AI REJOUEE (telle qu'elle est au depot, aucune ligne executable modifiee) : elle a reellement depose un Tausch a l'etat « beantragt », portant une vraie schichtRef choisie dans le <select> « Welche Schicht » (« 31.08.26 · P-R01-A12-MITTERNACHT · 23:00 », semaine courante KW36), pour le compte de role p-rolle-mitarbeiter relie par e-mail au temoin de mesure P-R01-VOLLZEIT (un des 9 temoins P-R01-* qui restent en base — jamais un des 66 reels). La reconnexion Administrator apres l'Abmelden du temoin a echoue au sein de CE lauf (flottement d'infrastructure deja documente par la sonde elle-meme comme possible) ; j'ai donc fini la lecture sur ce MEME Tausch reel avec une seconde sonde (s29-cascade-finir-konf2-voie5.schirm.mjs, la mienne) qui repart d'un login Administrator frais : la Chefin storne la case avec motif, et la cascade entfallen+motif est LUE, deux fois, sur deux surfaces independantes (Verlauf, cloche Einsatzleitung). Les DEUX lignes repariert[] de 29.fix.json (2026-09-04) sont donc VRAIES A L'ECRAN.",
+  "sonde": "scripts/v10/schirm/proben/s29-kaskade-konf2-nachmessung.schirm.mjs (sonde corrigee du correcteur, jouee TELLE QUELLE — rapports SCHIRM-KONF2-S29N.json 9/9, -D SANS MESURE precondition, -B/-C SANS MESURE infra) + scripts/v10/schirm/proben/s29-cascade-finir-konf2-voie5.schirm.mjs (ma sonde, suite sur le meme objet reel — rapport SCHIRM-KONF2-S29N2-B.json, 10/12 assertions)",
+  "akte": [
+    {
+      "akt": "Chefin ouvre la case reelle du Tausch (Kasten « P-R01-A12-MITTERNACHT », 31.08.26, semaine courante) et pose le statut Storniert via le select — d'abord la boite Bestaetigen laissee VIDE (essai OK), puis remplie d'un texte de motif.",
+      "bildschirm": "PLANUNG > Wochenplan — Kasten, boite Bestaetigen (« Grund für diesen Status? »)",
+      "knopf": "Speichern (bouton OK de la boite Bestaetigen)",
+      "gelesen": "label du champ lu mot pour mot « Grund (Pflicht) » ; essai a vide → bouton Speichern disabled=true (2 boutons) ; apres saisie du motif « Kundenabsage Fwd — Nachmessung S29 (fin de cascade, konf2 voie5) » → disabled=false, clic aboutit, la boite se ferme et le statut Storniert est ecrit",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Sonde korrigiert — wieder gespielt : s29-kaskade-konf2-nachmessung.schirm.mjs deroule integralement la route reparee (fiche P-KETTE-S29-K2 liee par e-mail — zero appel admin-accounts ; Kasten construit/reutilise dans LA SEMAINE COURANTE ; session du temoin ; case REELLEMENT CHOISIE dans « Welche Schicht » ; Tausch envoye et lu « beantragt »). La cascade (storno Chefin ci-dessus + lecture) est finie sur ce MEME Tausch reel par la sonde compagnon s29-cascade-finir-konf2-voie5.schirm.mjs, qui repart d'un login Administrator frais.",
+      "bildschirm": "MA > Anträge > Schicht-Tausch (depot) ; KOMMUNIKATION > Anträge ; PROTOKOLL > Verlauf ; cloche du profil Einsatzleitung (.nbell-panel)",
+      "knopf": "Antrag senden (depot) ; n/a en lecture apres le Speichern du storno",
+      "gelesen": "select « Welche Schicht » : option reelle « 31.08.26 · P-R01-A12-MITTERNACHT · 23:00 » choisie et confirmee (lu=0:0:0) — plus aucun select vide, plus de schichtRef null ; Tausch envoye, aucune absage, statut lu « beantragt ». Apres le storno : Verlauf — trace confirmee (nom du temoin + « entfallen » lus ensemble). Cloche Einsatzleitung, texte INTEGRAL lu : « … INFOS Schichttausch-Antrag entfallen P-R01-VOLLZEIT · Kundenabsage Fwd — Nachmessung S29 (fin de cascade, konf2 voie5) Jetzt Öffnen … » — le statut « entfallen » ET le motif exact de la Chefin sont TOUS DEUX portes sur cette meme ligne de cloche, exactement ce que la ligne repariert promet. Le sous-controle direct sur l'ecran Anträge (recherche du mot dans les 1400 premiers caracteres du corps de page) a echoue par TRONCATURE DE LECTURE — la colonne « MITARBEITER-ANSICHT » (liste des 66 noms) precede la carte dans le DOM et consomme la tranche lue avant d'atteindre l'Antrag ; ceci est un defaut de MON instrument (fenetre de lecture trop courte), pas un ecran absent — le meme fait (entfallen + motif) est confirme deux fois ailleurs par des lectures qui ne partagent pas ce defaut (Verlauf, cloche).",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s29-kaskade-konf2-nachmessung.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s29-cascade-finir-konf2-voie5.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/zz-voie5-konf2-sol-final.schirm.mjs",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-S29N.json",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-S29N2-B.json"
+  ],
+  "gesaet": [
+    "Aucun objet NEUF laisse en base par ce passage : le Tausch depose sur le temoin de mesure P-R01-VOLLZEIT (Kasten « P-R01-A12-MITTERNACHT », 31.08.26) est desormais TERMINAL (« entfallen », ANTRAG_UEBERGANG.entfallen=[]) — il ne reste pas ouvert, il ne collisionne avec rien. La fiche P-KETTE-S29-K2 (creee/reutilisee par la sonde correctrice) et P-KETTE-MA2-V5 ont chacune porte, un temps, l'e-mail partage p-rolle-mitarbeiter@josan-test.invalid — RENDU par une sonde de nettoyage dediee (zz-voie5-konf2-sol-final.schirm.mjs, 4/4, confirme : plus aucune fiche ne porte cette adresse) : p-rolle-mitarbeiter redevient orphelin, l'etat que S26/S28 attendent comme temoin."
+  ],
+  "tests_verts": null,
+  "captures": [
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/s29n-01-kasten-woche-courante.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/s29n-02-tausch-beantragt.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/s29n2-01-storno-mit-grund.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/s29n2-03-glocke-einsatzleitung.jpeg"
+  ],
+  "joue_par": "voie5 (Sonnet, mesureur — confirmation), 2026-09-05 soir — passage KONF2, NACHMESSUNG apres correction d'instrument",
+  "notes": "Ordre de Wilfrid (19h50) tenu : je n'ai pas rejoue le scenario S29 dans son ensemble, seules les deux lignes repariert[] ont ete construites au geste minimal necessaire — mais cette fois jusqu'au bout, y compris le chainon que le premier passage n'avait pas pu atteindre. Doctrine tenue : aucun des 66/44/24 reels touche (le temoin est P-R01-VOLLZEIT, un des 9 P-R01-* qui restent explicitement pour la mesure) ; aucune Globale Demo, aucun Werksreset ; le seul objet cree (l'Antrag Tausch) est desormais terminal ; le sol des deux fiches temoins est rendu. J'ai du regenerer le couloir voie5 a plusieurs reprises (node scripts/v10/oeil/profil-couloir.mjs s100k2-voie5 --ohne-sitzung) : la reconnexion Administrator EN COURS DE LAUF, apres un Abmelden explicite du temoin, s'est montree non fiable ce soir (deux echecs sur trois tentatives, plus deux SANS MESURE « ecran indecis » sur des couloirs herites d'un lauf precedent) — un fait d'infrastructure a signaler, distinct de tout defaut de S29. Repere corrige, confirme : il lit desormais la BONNE cellule (une vraie schichtRef, dans la bonne semaine, sans jamais appeler admin-accounts)."
+}

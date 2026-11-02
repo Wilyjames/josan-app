@@ -1,0 +1,93 @@
+{
+  "nr": "S92",
+  "titre": "Zwei Besucher im Parallelmonde sehen sich",
+  "verdikt": "VERT",
+  "motif": "Le terrain exige trois navigateurs EN DEMO avec un temps reel entre eux, plus un quatrieme dans le monde reel — geste GLOBAL interdit (Wilfrid, 04.09.2026), partage avec 4 autres voies. Ce geste n'a pas ete joue. Conformement a la regle 4, tout ce qui se joue sans lui a ete joue : le Schwarzes Brett REEL (vue Mitteilungen, KOMMUNIKATION) se rend pour le master et ne porte AUCUN Anschlag date du 12.09.2026 — la cellule 'Anschlaege (reel) : 0 Anschlag du 12.09' est directement verifiee. Les deux ecrans STATISTIK que Ravi utiliserait en demo (Kosten-Zuordnung, Kostenmodell) existent et se rendent, intacts, cote reel — la cellule 'Statistik (reel) : inchange' est directement verifiee. Les 7 cellules qui exigent la propagation temps reel entre trois sessions demo (Anschlag/lecture demo, projet demo, Statistik ecrite en demo, cloches demo/reel, PWA offline demo, Verlauf demo) sont marquees non jouee : geste global, cellule par cellule — aucune n'est SANS_MESURE pour le scenario entier.",
+  "sonde": "scripts/v10/schirm/proben/s92-parallelmonde-besucher.schirm.mjs",
+  "akte": [
+    {
+      "akt": "ACTE 1 — le master atteint Mitteilungen (ou vit le Schwarzes Brett reel)",
+      "bildschirm": "groupe KOMMUNIKATION > Mitteilungen",
+      "knopf": "navigation menu",
+      "gelesen": "ecran rendu ; recherche de \"12.09.2026\"/\"12.09.\" dans le corps de page : absente",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "ACTE 2 — cellule tableau d'impact REELLE : Anschlaege (reel) inchange, 0 Anschlag du 12.09",
+      "bildschirm": "SchwarzesBrett reel (Mitteilungen)",
+      "knopf": "-",
+      "gelesen": "0 Anschlag date du 12.09.2026 trouve",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "ACTE 3 — ecran REEL Kosten-Zuordnung (WirtschaftCockpit, attribution de Rechnung)",
+      "bildschirm": "groupe STATISTIK > Kosten-Zuordnung",
+      "knopf": "navigation menu",
+      "gelesen": "ecran rendu, atteignable pour le master",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "ACTE 4 — cellule tableau d'impact REELLE : Statistik (reel) inchange, Kostenmodell d'origine",
+      "bildschirm": "groupe STATISTIK > Kostenmodell",
+      "knopf": "navigation menu",
+      "gelesen": "ecran rendu, atteignable, aucune modification tentee dessus",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "cellule tableau d'impact : Demo-Modus (3 ecrans demo, propagation < 5 s sans F5)",
+      "bildschirm": "3 ecrans demo",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Anschlaege/Brett démo (1 Anschlag, compteur de lecture = 1)",
+      "bildschirm": "SchwarzesBrett (démo)",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Projekte démo (1 projet sur Kassel Ost)",
+      "bildschirm": "ProjekteBereich (démo)",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Statistik démo (Rechnung zugeordnet, Kostenmodell modifie en démo)",
+      "bildschirm": "WirtschaftCockpit (démo)",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Notifications (2 cloches démo Ravi/Ibrahim, 0 chez Petra reel)",
+      "bildschirm": "3 cloches + celle de Petra",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : PWA (coupure 3 min Ibrahim, 1 seule lecture comptee)",
+      "bildschirm": "telephone Ibrahim",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Verlauf démo (journal peuple, >= 6 lignes)",
+      "bildschirm": "VerlaufView démo",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    }
+  ],
+  "rot": [],
+  "notes_scenario": "Aucun sol a semer : profils du terrain = comptes de role deja verifies (master, projektmanager, statistiker, mitarbeiter — 11/11 VERT). Aucun objet cree ni rendu. Reglage de compte non-metier remis en ordre en cours de mesure : le selecteur de langue (.mbt-lang) etait deja en allemand a ce lauf (mesure s92_langue_remise_allemand = 'deja_de'), aucune remise necessaire.",
+  "captures": [
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s92-01-mitteilungen-brett-reel.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s92-02-kostenmodell-reel.jpeg"
+  ],
+  "lauf": "SCHIRM (LOKAL, http://localhost:4198), profil s100-voie5, rapport docs/AUTOPILOT/V10/SCHIRM-VOIE5.json — 7/7 assertions VERT (1 refus attendu absorbe)"
+}

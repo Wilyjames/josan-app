@@ -1,0 +1,13 @@
+{
+  "familie": "tor-lohnRepository-nachweisErzeugt",
+  "schirm": "loehne",
+  "braucht": ["name", "monat"],
+  "toren": ["lohnRepository.nachweisErzeugt"],
+  "schritte": [
+    { "klick": ".seg2 button:has-text(\"Nachweis\")", "nav": true },
+    { "waehle": ".kf-lt-akt .jw.w-text .jw-knopf", "wert": "$eingabe.name" },
+    { "waehle": ".kf-lt-akt .jw.inp:not(.w-text) .jw-knopf", "wert": "$eingabe.monat" },
+    { "klick": "button:has-text(\"PDF (Vorlage)\")" }
+  ],
+  "anmerkung": "src/modules/lohn/components/NachweisTab.jsx:37-39 : CONTRAIREMENT à LohnBereich (mk, flèches ‹/› SEULES, pas de saut direct — c'est le blocage de lohnRepository.freigeben) ce sous-onglet tient son PROPRE état monat (useState(monthKey(new Date()))), choisi par une VRAIE JosanWahl (:302-304, value=m, pas de flèches) : aucun obstacle d'arithmétique ici. Onglet « Nachweis » (LohnBereich.jsx:2308, .seg2 button, nav car pur changement de segment) → deux JosanWahl sans ancre dans .kf-lt-akt (:295-304) : Mitarbeiter (className=\"inp w-text\" → .jw.w-text, option value=m.name, :298-300) et Monat (className=\"inp\" seul → .jw.inp sans w-text, option value=m où m vient de `monate` = l'ensemble des mois des Einsätze + le mois courant, :247-251, donc \"2026-11\" s'y trouve). Bouton ⬇ « PDF (Vorlage) » (:259,279, rendu seulement si `n` — le Nachweis existe pour ce Mitarbeiter/mois — appelle nachweisPdfErzeugen PUIS lohnRepository.nachweisErzeugt({monat,mitarbeiterId:ma.id,name:ma.name,bereich:marke.bereich,datei}) en best-effort (:271-276). `bereich` et `datei` ne sont pas des champs d'écran : bereich vient de `marke` (calculé depuis hatBeides/nurBuero/aktiv, pas du choix de l'eingabe), datei est le PDF généré côté client — monat a sa valeur par défaut déjà « 2026-11 » dans tous les exemples du dossier mais réglé explicitement par précision. braucht += 'monat' (note de CET, 13.10) : le pas cite $eingabe.monat en forme entière, que ni fehlendeWerte (rezepte.mjs) ni pruefeSchritte (schritte.mjs:96-107, qui ne lit que \\${eingabe.x}) ne vérifient automatiquement — sans l'ajout explicite, une variante sans monat serait comptée jouable puis lèverait au jeu."
+}

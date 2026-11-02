@@ -1,0 +1,640 @@
+// ============================================================
+//  MA · Chat par SCHICHT (mobile-first) — PLAN-V2 §7-P6, Wortlaut §4.
+//
+//  Remplace le regroupement par KALENDERWOCHE (« ne fait pas sens ») par un
+//  regroupement par SCHICHT : l'onglet Chat liste les SCHICHTEN du Mitarbeiter ;
+//  chaque Schicht ouvre un chat de GROUPE avec l'équipe planifiée sur CE Schicht,
+//  et chaque coéquipier peut être écrit en PRIVÉ (« Nachricht »). Un Schicht
+//  clôturé (passé) est archivé → lecture seule.
+// ============================================================
+import { useState, useCallback, useEffect, useRef, useMemo } from "react";
+import { useMaBaustellen, useMaSchichten, useKonversation, useSchichtUnread, useMeineAbteilungsFaeden } from "../hooks.js";
+import { chatRepository } from "../repository.js";
+// 03.09.2026 — R16, vague de rejeu : la clé d'envoi (garde morte de Q31) et
+// la lecture du verdict rendu par le repository (Q30) vivent en PUR, l.264 sq.
+import { partnerAus, neuerSendeSchluessel, sendeGelungen,
+  // 04.09.2026 — R6 : la fenetre des 30 minutes que l ecran PROMET.
+  darfBearbeiten,
+  // 13.09.2026 — ce qui reste du brouillon quand l envoi aboutit (l.366).
+  brouillonNachSenden } from "../logic.js";
+import ContactActions from "../../../components/ContactActions.jsx";
+// n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
+// du verrou — roles.js l. 400-402.
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import { prepFile, saveFile } from "../../../lib/files.js";
+import ChatAnhang from "./ChatAnhang.jsx";
+
+import { activeLocale } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
+function Initialen({ name, size = 24 }) {
+  const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
+  return (
+    /* 05.09.2026 — `--c-line` / `--c-ink` n'ont JAMAIS existé dans la feuille :
+       la pastille tombait sur ses valeurs de secours, un gris froid (#E3E7EC)
+       étranger à l'ivoire de la maison — et, de nuit, un disque clair sur du
+       charbon, sans pendant sombre. Les couleurs passent par `.csk-ini`
+       (styles.js, bloc kommunikation), qui les tire de la palette et porte sa
+       version [data-theme=dark]. Seule la GÉOMÉTRIE reste en ligne : elle
+       dépend de `size` (20 / 22 / 24 selon l'endroit). */
+    <span aria-hidden className="csk-ini"
+      style={{ width: size, height: size, fontSize: Math.round(size * 0.42) }}>{ini || "?"}</span>
+  );
+}
+
+//  `nurLesen` (n°303 · Wortlaut 162) — dans la vue empruntée, personne n'écrit
+//  au nom du salarié : ni message de groupe, ni message privé, ni pièce jointe.
+//  ⚠ ET UNE QUITTANCE DE PLUS, DE LA FAMILLE DU n°302 : ouvrir un fil appelait
+//  `chatRepository.alsGelesen` — le n°302 n'avait désarmé que le segment
+//  « Disposition », la cloche et le Schwarzes Brett. Ici la lecture était
+//  signée par des yeux étrangers, un fil par clic. Même règle, même remède.
+//  Ouvrir un fil PRIVÉ écrivait pire : `direktOeffnen` CRÉE la conversation.
+export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLesen = false }) {
+  const schichten = useMaBaustellen(data, name);
+  // ============================================================
+  //  04.09.2026 — ronde ABC · `useMaSchichten` AVAIT UNE PORTE ET AUCUN
+  //  APPELANT (liste B : « brancher ou retirer — décide et prouve »).
+  //
+  //  DÉCISION : ON LA BRANCHE. Le fil est groupé PAR BAUSTELLE depuis le
+  //  19.07 (« un chat par Baustelle », toutes les journées ensemble) et la
+  //  carte ne disait plus QUELS JOURS il couvre : « 07.09. – 11.09. · 3 Tage »
+  //  laisse deviner lesquels des cinq — et c'est précisément la question d'un
+  //  homme qui regarde son téléphone la veille. `maSchichten` rend exactement
+  //  cette liste plate (un objet par semaine × block × jour, avec son
+  //  Wochentag, son horaire et sa fonction) ; la retirer aurait coûté cette
+  //  information, la brancher ne coûte rien — c'est un `useMemo` sur `data`,
+  //  déjà calculé, et elle n'ouvre AUCUNE porte d'écriture.
+  // ============================================================
+  const alleSchichten = useMaSchichten(data, name);
+  const tageJeFaden = useMemo(() => {
+    const m = new Map();
+    for (const s of alleSchichten) {
+      const k = `${s.weekTag}|${s.block}`;
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(s);
+    }
+    return m;
+  }, [alleSchichten]);
+  const michId = (me && me.id) || null;
+  const konvIds = useMemo(() => schichten.map((s) => s.id), [schichten]);
+  const unread = useSchichtUnread(konvIds, michId);
+
+  // Vue active : la liste, ou un fil (groupe de Schicht / privé / Abteilung).
+  const [aktiv, setAktiv] = useState(null); // { art, konvId, schicht, partner?, archiviert }
+
+  // ============================================================
+  //  12.09.2026 — ÉCRIRE À UNE ABTEILUNG (ordre de Wilfrid).
+  //  Un fil par Abteilung, toujours ouvert : l'homme n'a rien à créer, il
+  //  choisit à qui il parle. Le fil vide se montre quand même — c'est
+  //  l'adresse qui compte, pas l'historique.
+  // ============================================================
+  // `aktiv` sert de marque : en refermant un fil, la liste se relit (les non
+  // lus viennent de tomber à zéro). Le chemin est celui de la maison, pas un
+  // `setState` dans un effet.
+  const abtFaeden = useMeineAbteilungsFaeden(name, michId, aktiv ? 1 : 0);
+
+  // ============================================================
+  //  04.09.2026 — R7 · LA PORTE MORTE `schichtKonvId` EST BRANCHÉE.
+  //  (garde G8, ROUGE : chat/chatRepository.schichtKonvId — écriture d'un fil
+  //  sans aucun appelant d'écran ; SZENARIEN l.65, l.73, l.172, l.180.)
+  //
+  //  DÉCISION : on la BRANCHE, on ne la retire pas — et ce n'est pas un choix
+  //  de confort. L'écran ouvrait le fil sur `s.id`, l'id LOGIQUE du Schicht.
+  //  C'est juste en mode KV (le backend rend exactement `schicht.id`, l.232),
+  //  et c'est FAUX en mode équipe : là, la konversation est une ligne de table
+  //  avec son propre uuid, créée par trigger, et `schichtKonvId` est la seule
+  //  fonction qui sache la retrouver (`typ='schicht'`, `ref_id=dbId`, l.405).
+  //  Le fil s'ouvrait donc sur une clé qui ne désigne aucune conversation :
+  //  une équipe entière aurait écrit dans le vide, chacun dans le sien.
+  //
+  //  Même filet que `direktOeffnen` juste en dessous (R16, 03.09) : en mode
+  //  tables c'est un appel réseau, il peut LEVER — un rejet non capturé
+  //  laisserait le fil fermé sans un mot. Et un `null` (conversation
+  //  introuvable) ne se rattrape PAS en repliant sur `s.id` : écrire dans un
+  //  fil fantôme est pire que ne pas l'ouvrir.
+  // ============================================================
+  // ============================================================
+  //  12.10.2026 · n°479 (constat VT2609 n°30) — LA PASTILLE N'OUVRAIT PAS
+  //  TOUJOURS LE FIL, ET NE DISAIT RIEN.
+  //
+  //  Les deux gestes d'ouverture absorbent bien leur rejet (c'est la
+  //  réparation du 03.09, sans elle le fil restait fermé sur une promesse non
+  //  tenue), mais ils le confient au JOURNAL TECHNIQUE et rendent la main en
+  //  silence : `console.warn` puis `return`. Personne ne lit la console d'un
+  //  téléphone en chantier. L'homme appuie sur le nom de son collègue, rien
+  //  ne bouge, il appuie encore — et il finit par croire que son téléphone est
+  //  cassé, ou que le collègue l'a bloqué.
+  //
+  //  Le journal technique GARDE sa ligne (elle sert au dépannage) ; ce qui
+  //  s'ajoute est la phrase à l'écran, là où le doigt vient d'appuyer. Elle
+  //  s'effeace à l'essai suivant : un message d'erreur qui survit à sa cause
+  //  devient un mensonge.
+  // ============================================================
+  const [oeffnenFehler, setOeffnenFehler] = useState("");
+  const oeffneGruppe = useCallback(async (s) => {
+    setOeffnenFehler("");
+    let konvId;
+    try { konvId = await chatRepository.schichtKonvId(s); }
+    catch (e) {
+      console.warn("[chat] schichtKonvId", e);
+      setOeffnenFehler((e && e.message) || "schichtKonvId");
+      return;
+    }
+    if (!konvId) {
+      console.warn("[chat] keine Konversation für Schicht", s && s.id);
+      setOeffnenFehler("Dieser Faden ist noch nicht angelegt");
+      return;
+    }
+    setAktiv({ art: "gruppe", konvId, schicht: s, archiviert: s.archiviert });
+  }, []);
+  const oeffneDirekt = useCallback(async (s, partnerName) => {
+    if (nurLesen) return;
+    setOeffnenFehler("");
+    const partner = partnerAus(data, partnerName);
+    // 03.09.2026 — R16 : en mode `tables`, `direktOeffnen` est un RPC serveur
+    // qui LEVE (repository.js l.309-311). L'appel partait sans filet depuis un
+    // onClick : hors ligne ou en 401, le rejet n'etait capture par personne et
+    // le fil ne s'ouvrait pas, sans un mot. On absorbe et on le dit au journal
+    // technique, comme l'effet de lecture voisin (l.139).
+    let konvId;
+    try {
+      konvId = await chatRepository.direktOeffnen({
+        schichtId: s.id, michName: name, partnerName,
+        partnerProfilId: partner.id,
+      });
+    } catch (e) {
+      console.warn("[chat] direktOeffnen", e);
+      // n°479 : la même phrase que le fil de groupe, au même endroit.
+      setOeffnenFehler((e && e.message) || "direktOeffnen");
+      return;
+    }
+    if (!konvId) { setOeffnenFehler("Dieser Faden ist noch nicht angelegt"); return; }
+    setAktiv({ art: "direkt", konvId, schicht: s, partner, archiviert: s.archiviert });
+  }, [data, name, nurLesen]);
+
+  if (aktiv) {
+    return (
+      <ChatFil
+        key={aktiv.konvId}
+        aktiv={aktiv}
+        data={data}
+        name={name}
+        michId={michId}
+        tt={tt}
+        nurLesen={nurLesen}
+        onZurueck={() => setAktiv(null)}
+        onDirekt={oeffneDirekt}
+      />
+    );
+  }
+
+  const abtOffen = abtFaeden.filter((f) => f.anzahl > 0);
+  // Un fil classé par le bureau se relit, replié. S'il y réécrit, il rouvre.
+  const abtAktiv = abtFaeden.filter((f) => !f.archiviert);
+  const abtArchiv = abtFaeden.filter((f) => f.archiviert);
+  return (
+    <div className="chatwrap">
+      {/* n°479 : le geste qui n'a pas abouti le DIT, là où le doigt a appuyé.
+          Le motif technique voyage dans le `title` — il sert au dépannage, il
+          n'est pas une phrase pour un homme en chantier. */}
+      {!!oeffnenFehler &&
+        <div className="warnrow" data-anker="ma-chat-oeffnen-fehler" title={oeffnenFehler}>
+          ⚠ {tt("Der Faden konnte nicht geöffnet werden — bitte erneut versuchen.")}</div>}
+      {/* ⬇ 12.09.2026 — le courrier aux Abteilungen, en tête : c'est la porte
+          qu'un homme cherche quand sa question ne regarde pas son chantier. */}
+      <div className="chat-abt">
+        <div className="chat-abt-h">
+          <b>{tt("An eine Abteilung schreiben")}</b>
+          <span className="fns">{tt("Deine Frage geht direkt an die zuständigen Kolleg:innen im Büro.")}</span>
+        </div>
+        <div className="chat-abt-gitter">
+          {abtAktiv.map((f) => (
+            <button key={f.konvId} data-anker={"ma-chat.fil." + f.konvId} className={"chat-abt-karte" + (f.ungelesen ? " neu" : "")}
+              onClick={() => setAktiv({ art: "abteilung", konvId: f.konvId, abteilung: f.abteilung, archiviert: false })}>
+              <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
+              <span className="cak-txt">
+                <b>{tt(f.abteilung.label)}</b>
+                {/* Lot H3 (hoch474-ma-chat) : l aperçu s ellipse au téléphone ; son title le dit en entier. */}
+                <small title={f.anzahl ? (f.vomBuero ? tt("Antwort") + " · " : "") + (f.letzterText || tt("Datei")) : tt("Noch keine Nachricht")}>{f.anzahl
+                  ? (f.vomBuero ? tt("Antwort") + " · " : "") + (f.letzterText || tt("Datei"))
+                  : tt("Noch keine Nachricht")}</small>
+              </span>
+              {f.ungelesen > 0 && <span className="csk-badge">{f.ungelesen}</span>}
+            </button>
+          ))}
+        </div>
+        {abtOffen.length === 0 &&
+          <div className="fns" style={{ marginTop: 6 }}>{tt("Schreib einfach los — du musst nichts eröffnen.")}</div>}
+        {abtArchiv.length > 0 && (
+          <details className="chat-abt-archiv">
+            <summary>🗃 {tt("Frühere Unterhaltungen")} <span className="fns">{abtArchiv.length}</span></summary>
+            <div className="chat-abt-gitter">
+              {abtArchiv.map((f) => (
+                <button key={f.konvId} data-anker={"ma-chat.fil." + f.konvId} className="chat-abt-karte archiv"
+                  onClick={() => setAktiv({ art: "abteilung", konvId: f.konvId, abteilung: f.abteilung, archiviert: false })}>
+                  <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
+                  <span className="cak-txt">
+                    <b>{tt(f.abteilung.label)}</b>
+                    <small title={f.letzterText || tt("Datei")}>{f.letzterText || tt("Datei")}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="fns">{tt("Schreibst du wieder, öffnet sich die Unterhaltung von selbst.")}</div>
+          </details>
+        )}
+      </div>
+      {schichten.length === 0 ? (
+        <div className="hint" style={{ marginTop: 12 }}>
+          {tt("Du bist derzeit auf keinem Schicht eingeplant — sobald du im Plan stehst, öffnet sich hier automatisch der Chat deines Schichts.")}
+        </div>
+      ) : (
+        <>
+          <div className="hint" style={{ marginBottom: 8 }}>
+            {tt("Ein Chat pro Baustelle — mit allen Kolleg:innen, die mit dir auf dieser Baustelle geplant sind (alle Tage zusammen).")}
+          </div>
+          <div className="chat-schichtliste">
+            {schichten.map((s) => {
+              const u = unread[s.id] || 0;
+              return (
+                <button key={s.id} data-anker={"ma-chat.fil." + s.id} className="chat-schicht-karte" onClick={() => oeffneGruppe(s)}>
+                  <div className="csk-head">
+                    <span className="csk-bst" title={s.baustelle}>{s.baustelle}</span>
+                    {s.archiviert
+                      ? <span className="csk-tag archiv">{tt("archiviert")}</span>
+                      : <span className="csk-tag aktiv">{tt("aktiv")}</span>}
+                    {u > 0 && <span className="csk-badge">{u}</span>}
+                  </div>
+                  <div className="csk-meta">
+                    {s.zeitraumLabel}{s.anzahlTage > 1 ? " · " + s.anzahlTage + " " + tt("Tage") : ""}{s.uhrzeit ? " · " + s.uhrzeit : ""}
+                  </div>
+                  {/* 04.09.2026 — ronde ABC : QUELS jours, nommément
+                      (`useMaSchichten`, branchée plus haut). */}
+                  <div className="chat-tage-liste">
+                    {/* R33 : le fil porte le block du PLUS PETIT Kasten (n°485) ;
+                        les jours se lisent sous CHAQUE Kasten où l'homme est
+                        planifié (`s.blocks`), pas sous le block du fil. */}
+                    {(s.blocks || [s.block]).flatMap((b) => tageJeFaden.get(`${s.weekTag}|${b}`) || [])
+                      .sort((a, b) => a.tag - b.tag).map((t) => (
+                      <span key={t.id} className="wchip" title={t.funktion || ""}>
+                        {t.wochentag}{t.uhrzeit ? " · " + t.uhrzeit : ""}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="csk-team">
+                    {s.teamOhneMich.length
+                      ? s.teamOhneMich.map((mmb) => (
+                          <span key={mmb.name} className="csk-pill"><Initialen name={mmb.name} size={20} />{mmb.name.split(" ")[0]}</span>
+                        ))
+                      : <span className="fns">{tt("Nur du auf dieser Baustelle.")}</span>}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  Un fil ouvert (groupe de Schicht ou privé)
+// ------------------------------------------------------------
+export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen = false }) {
+  const { schicht, art, partner, archiviert, abteilung } = aktiv;
+  const konv = useKonversation(aktiv.konvId, michId, { michName: name });
+  const [txt, setTxt] = useState("");
+  const [anhang, setAnhang] = useState(null);   // File en attente d'envoi
+  const [busy, setBusy] = useState(false);
+  const [vorschau, setVorschau] = useState(null); // pièce jointe ouverte (DateiVorschau)
+  // 03.09.2026 — R16 ② : le motif d'un envoi refusé ('nurLesen' | 'archiviert'),
+  // jamais une phrase : l'écran choisit le mot qu'il porte DÉJÀ pour ce motif.
+  const [hinweis, setHinweis] = useState(null);
+  // 04.09.2026 — R6 : la rédaction en cours de correction (id du message) et
+  // son brouillon. Une seule bulle à la fois : deux champs ouverts feraient
+  // deux vérités pour un même fil.
+  const [bearbeite, setBearbeite] = useState(null);
+  const [entwurf, setEntwurf] = useState("");
+  // 03.09.2026 — R16 ① : la clé d'envoi de la rédaction en cours (voir senden).
+  const schluesselRef = useRef(null);
+  // 03.09.2026 — R16 ① (second bord) : la piece jointe deja enregistree pour
+  // CETTE redaction — un rejeu ne la re-enregistre pas sous un id neuf.
+  const anhangRef = useRef(null);
+  const dateiRef = useRef(null);
+  const endRef = useRef(null);
+  const anzahl = konv.list.length;
+
+  // Marquer lu à l'ouverture / à l'arrivée de nouveaux messages.
+  // 02.09.2026 (agents) : `alsGelesen` en mode tables LÈVE désormais quand le
+  // serveur refuse la quittance (hors ligne, 401) — cet effet n'attend rien,
+  // il doit donc absorber le rejet plutôt que de le laisser filer.
+  useEffect(() => { if (nurLesen) return; chatRepository.alsGelesen(aktiv.konvId, michId).catch((e) => console.warn("[chat] alsGelesen", e)); }, [aktiv.konvId, michId, anzahl, nurLesen]);
+  useEffect(() => { endRef.current?.scrollIntoView?.({ block: "end" }); }, [anzahl]);
+
+  // 04.09.2026 — R6 · LES DEUX GESTES QUE LA PHRASE PROMETTAIT.
+  // Le verdict du repository est LU (R16 ② : « ce retour n'était lu par
+  // personne ») : un refus se DIT avec un mot que l'écran porte déjà, et le
+  // brouillon reste. La confirmation du retrait passe par `frage` quand
+  // l'écran en a une ; à défaut, la bulle retirée reste visible et se
+  // ré-écrit — le geste n'est donc pas terminal, ce que la règle du 04.09
+  // exige de toute décision.
+  const sageRefus = (grund) => setHinweis(grund === "archiviert" ? "archiviert" : "nurLesen");
+  const speichereKorrektur = async (nachrichtId) => {
+    const t = String(entwurf || "").trim();
+    if (!t) return;
+    const r = await konv.bearbeiten(nachrichtId, t, { nurLesen });
+    if (r && r.verboten) { sageRefus(r.verboten); return; }
+    setBearbeite(null); setEntwurf(""); setHinweis(null);
+  };
+  // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-29). Le 🗑 d'une bulle partait
+  // sans un mot. Le geste est ATTÉNUÉ — le message reste visible, marqué
+  // « Gelöscht », c'est le bon patron cité en §D de l'audit — donc pas de mot
+  // d'irréversible ici : ce serait mentir dans l'autre sens. Mais un pouce
+  // distrait sur un téléphone ne doit pas retirer la parole de quelqu'un.
+  const zieheZurueck = async (nachricht) => {
+    const nachrichtId = nachricht && nachricht.id;
+    // 23.09.2026 (Gate Sweep ⑤) — et le MOTIF, que la règle du 04.09 exige et
+    // que la porte refuse désormais d'omettre. Avec `eingabe`, la boîte
+    // répond `{ ok, text }`.
+    const a = await frage({
+      titel: tt("Nachricht zurückziehen?"),
+      text: (nachricht && nachricht.text) || "",
+      details: tt("Die Nachricht bleibt für alle sichtbar, aber nur noch als „Gelöscht“ — der Text ist dann weg."),
+      okLabel: tt("Ja, zurückziehen"),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+    });
+    if (!a || !a.ok) return;
+    const r = await konv.zuruecknehmen(nachrichtId, a.text, { nurLesen });
+    if (r && r.verboten) { sageRefus(r.verboten); return; }
+    setBearbeite(null); setHinweis(null);
+  };
+
+  const senden = async () => {
+    const t = txt.trim();
+    if (nurLesen || (!t && !anhang) || archiviert || busy) return;
+    setBusy(true);
+    // 03.09.2026 — R16 ① : la clé d'envoi de Q31 était une GARDE MORTE, aucun
+    // appelant n'en fabriquait. Elle naît ici, une fois par RÉDACTION, et elle
+    // survit à l'échec : rappuyer après une coupure rejoue la MÊME clé, donc
+    // retombe sur le message déjà posé au lieu d'en écrire un second.
+    if (!schluesselRef.current) schluesselRef.current = neuerSendeSchluessel(aktiv.konvId, michId);
+    try {
+      let dateiId = null, dateiName = null;
+      if (anhang) {
+        // Photo d'accès, LN, défaut matériel … — même pipeline que le reste de l'app.
+        // 03.09.2026 — R16 ① (second bord) : la pièce jointe était RE-ENREGISTRÉE
+        // à chaque tentative, sous un id neuf. Un envoi rejoué après coupure
+        // laissait donc autant de fichiers orphelins que d'appuis, sans un mot.
+        // Elle suit désormais la clé d'envoi : une rédaction, un fichier.
+        if (!anhangRef.current) {
+          const pf = await prepFile(anhang, 1600);
+          const neuId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "chat-" + Date.now();
+          await saveFile(neuId, pf);
+          anhangRef.current = { dateiId: neuId, dateiName: pf.name };
+        }
+        dateiId = anhangRef.current.dateiId;
+        dateiName = anhangRef.current.dateiName;
+      }
+      // Q30 (02.09.2026, agents) : la même règle est portée par le repository ;
+      // on la lui redit, pour que la vue empruntée reste refusée des deux côtés.
+      // 04.09.2026 (20 h 05) — `baustelle` VOYAGE AVEC LE MESSAGE : c'est le
+      // titre de la cloche qui part au bureau (« Neue Nachricht: <Baustelle> »).
+      // Sans lui, le profil Dispo lirait « Neue Nachricht: Baustelle » et
+      // devrait ouvrir pour savoir de quel chantier on lui parle. Le champ
+      // n'entre PAS dans le message stocké (`baueChatNachricht` ne le connaît
+      // pas) : le fil reste ce qu'il était.
+      const r = await konv.senden({ text: t, dateiId, dateiName,
+        // Un fil d'Abteilung n'a pas de chantier : le titre de la cloche porte
+        // le nom de l'Abteilung, pour que le bureau sache de quoi on lui parle.
+        baustelle: art === "abteilung" ? (abteilung && abteilung.label) || "" : schicht.baustelle,
+        sendeSchluessel: schluesselRef.current }, { nurLesen });
+      // 03.09.2026 — R16 ② : ce retour n'était lu par PERSONNE. Un envoi REFUSÉ
+      // par le repository (`{ verboten }`) ou jugé vide effaçait quand même le
+      // texte et la pièce jointe — la perte était silencieuse. Le brouillon ne
+      // se vide plus que sur un envoi RÉELLEMENT posé, et un refus se DIT, avec
+      // le mot que l'écran porte déjà pour ce motif.
+      const verdikt = sendeGelungen(r);
+      if (verdikt.gesendet) {
+        // 13.09.2026 — CE VIDAGE EMPORTAIT CE QUE L'ON VENAIT D'ECRIRE.
+        // Le champ n'est pas desactive pendant l'envoi, et c'est voulu : un
+        // homme sur un chantier ne doit pas attendre que sa photo monte pour
+        // taper la phrase suivante. Mais `setTxt("")` s'executait A LA
+        // RESOLUTION de l'envoi, avec la valeur d'alors : tout ce qui avait ete
+        // tape pendant le vol partait sans un mot. Le chemin avec piece jointe
+        // est le seul assez long pour que cela arrive (prepFile puis saveFile
+        // AVANT senden), et c'est exactement la qu'on l'a mesure.
+        // On ne vide donc plus que ce que l'on a REELLEMENT envoye : la forme
+        // fonctionnelle lit la valeur au moment ou React l'applique, et laisse
+        // intact un brouillon qui a change entre-temps.
+        setTxt((jetzt) => brouillonNachSenden(t, jetzt));
+        setAnhang((jetzt) => (jetzt === anhang ? null : jetzt));
+        setHinweis(null);
+        schluesselRef.current = null; anhangRef.current = null;
+      } else {
+        setHinweis(verdikt.grund === "archiviert" ? "archiviert" : "nurLesen");
+        console.warn("[chat] senden abgelehnt", verdikt.grund);
+      }
+    } catch (e) { console.warn("[chat] senden", e); }
+    setBusy(false);
+  };
+
+  const titel = art === "abteilung"
+    ? `${(abteilung && abteilung.ikone) || "✉"} ${tt((abteilung && abteilung.label) || "Abteilung")}`
+    : art === "direkt"
+      ? (partner && partner.name) || tt("Privat")
+      : schicht.baustelle;
+  const untertitel = art === "abteilung"
+    ? tt("Direkt an die Abteilung — nur sie und die Geschäftsführung lesen mit.")
+    : art === "direkt"
+      ? tt("Privatnachricht") + (schicht ? " · " + schicht.baustelle : "")
+      : `${schicht.zeitraumLabel || ""}${schicht.anzahlTage > 1 ? " · " + schicht.anzahlTage + " " + tt("Tage") : ""}${schicht.uhrzeit ? " · " + schicht.uhrzeit : ""}`;
+
+  return (
+    /* 14.10.2026, ANC3 — LE FIL PORTE LE NOM QUE LE LECTEUR LIT. Les bulles
+       portaient déjà `ma-chat.nachricht.<id>` : une ancre CUITE, que rien ne
+       cite au Drehbuch et que le schéma K16 écarte. Elle reste où elle est
+       (l'existant gagne là où il est, il ne s'étend pas) ; ce qui manquait
+       est le nom du FIL, celui que 120 citations lisent — et il n'est pas
+       le même selon l'art du fil : la Dispo (`abteilung`) et le Schicht
+       (groupe ou privé) sont deux lectures distinctes du Drehbuch. Deux
+       littéraux dans l'expression, la forme de `TutorialStart.jsx` : jamais
+       une concaténation, donc jamais une ancre cuite. L'identité du fil
+       voyage à côté, en `data-id`. */
+    <div className="chatwrap" data-anker={art === "abteilung" ? "mitarbeiter-chat-dispo" : "mitarbeiter-chat-schicht"} data-id={aktiv.konvId}>
+      <div className="chat-fil-head">
+        <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück")}</button>
+        <div className="cfh-titel">
+          <b>{titel}</b>
+          <span className="fns">{untertitel}</span>
+        </div>
+        {/* §16 : appel direct du destinataire d'une conversation privée. */}
+        {art === "direkt" && partner && (partner.tel || partner.mail) && (
+          <ContactActions name={partner.name} tel={partner.tel} mail={partner.mail} size="sm" showLabel={false}
+            waMsg={tt("Hallo, kurze Frage zur Schicht:")} className="cfh-contact" />
+        )}
+        {archiviert && <span className="csk-tag archiv">{tt("archiviert")}</span>}
+        {/* 04.09.2026 — R6 (audit l.266) : l'ouverture du fil signe TOUS les
+            messages (l.158, effet automatique). Ce bouton rend le fil non-lu
+            pour CE lecteur, et pour lui seul — le badge repart. */}
+        {!nurLesen && michId && (
+          <button className="linkbtn no-print" data-anker="ma-chat.lesung-zuruecknehmen" title={tt("Zurücknehmen")}
+            onClick={() => konv.alsUngelesen()}>↩ {tt("gelesen")}</button>
+        )}
+      </div>
+
+      {/* Équipe du Schicht — chaque coéquipier peut être écrit en PRIVÉ (§4)
+          ou appelé directement (tel:/WhatsApp, §16). */}
+      {art === "gruppe" && (
+        <div className="chat-team-liste">
+          {schicht.teamOhneMich.length
+            ? schicht.teamOhneMich.map((mmb) => {
+                const p = partnerAus(data, mmb.name);
+                return (
+                  <div key={mmb.name} className="chat-team-zeile">
+                    <button className="team-pill chat-team-pill" disabled={nurLesen}
+                      title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Privat schreiben")}
+                      onClick={() => onDirekt(schicht, mmb.name)}>
+                      <Initialen name={mmb.name} size={22} /><em>{mmb.name.split(" ")[0]}</em>
+                      <span className="ctp-msg">✉</span>
+                    </button>
+                    <span className="chat-team-aktionen">{(p.tel || p.mail) && (
+                      <ContactActions name={p.name} tel={p.tel} mail={p.mail} size="sm" showLabel={false}
+                        waMsg={tt("Hallo, kurze Frage zur Schicht:")} />
+                    )}</span>
+                  </div>
+                );
+              })
+            : <span className="fns">{tt("Auf dieser Baustelle bist nur du eingeplant.")}</span>}
+        </div>
+      )}
+
+      <div className="bubbles">
+        {konv.list.length ? konv.list.map((m) => {
+          // A13 (02.09.2026, agents) : `m.vonName === name` rendait TOUS les
+          // messages « miens » quand les deux côtés étaient nuls/vides — le
+          // repli par le nom n'a de sens que si le nom du lecteur existe.
+          // BUGS-947 S099-4 — ET LE NOM N'EST UN REPLI QUE QUAND L'IDENTITE
+          // MANQUE. Le `||` faisait des deux lectures des EGALES : un message
+          // portant un `vonId` d'une AUTRE personne mais le meme nom (deux
+          // homonymes, ce que la maison a deja paye au n°175 et au n°189)
+          // etait dessine comme la bulle du lecteur. Quand le message NOMME
+          // son auteur par son id, cet id tranche seul ; le nom ne sert que
+          // s'il n'y a pas d'id a lire.
+          const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);
+          // 04.09.2026 — R6 : la promesse « 30 Minuten bearbeiten oder
+          // löschen » (App.jsx l.11220) était FAUSSE ici — la bulle n'avait
+          // ni ✎ ni 🗑, et le repository aucune porte. La règle pure décide,
+          // pour que l'écran et le réseau refusent la même chose (Q30/A1).
+          const korrigierbar = darfBearbeiten(m,
+            { michId, archiviert, nurLesen }).ok;
+          return (
+            <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")}>
+              {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}</div>}
+              <div className="bub-t">
+                {m.dateiId
+                  ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
+                  : (m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>)}
+                {/* Une bulle retirée ne DISPARAÎT pas : elle le dit. Sinon un
+                    homme se souviendrait d'une consigne que plus personne ne
+                    retrouve, et le doute retomberait sur lui. */}
+                {m.zurueckgezogen ? <em className="fns">{tt("Gelöscht")}</em> : m.text}
+              </div>
+              <div className="bub-m">
+                {fmtZeit(m.ts)}
+                {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
+                {korrigierbar && bearbeite !== m.id && (
+                  <span className="bub-akt no-print">
+                    <button className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten." + m.id} title={tt("Bearbeiten")}
+                      onClick={() => { setBearbeite(m.id); setEntwurf(m.text || ""); }}>✎</button>
+                    <button className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen." + m.id} title={tt("Löschen")}
+                      onClick={() => zieheZurueck(m)}>🗑</button>
+                  </span>
+                )}
+              </div>
+              {korrigierbar && bearbeite === m.id && (
+                <div className="bub-edit no-print">
+                  {/* 04.09.2026 — AUDIT DES CHAMPS, faute (d). Le message
+                      d'origine s'écrit sur trois lignes (`chat-ta`, rows=3) et
+                      accepte les retours à la ligne ; sa CORRECTION tenait sur
+                      une ligne d'`input`, où un message de trois lignes se lit
+                      par la fenêtre. `.chat-ta-ed` (styles.js:1479) existe déjà
+                      pour ce cas exact. Shift+Entrée garde le retour à la
+                      ligne, comme dans le compose. */}
+                  <textarea className="inp cell chat-ta-ed" rows={2} data-anker={"ma-chat.nachricht-text." + m.id} value={entwurf} autoFocus
+                    aria-label={tt("Nachricht bearbeiten")}
+                    onChange={(e) => setEntwurf(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); speichereKorrektur(m.id); } }} />
+                  <button className="btn-ghost sm" data-anker={"ma-chat.nachricht-speichern." + m.id} onClick={() => speichereKorrektur(m.id)}>{tt("Speichern")}</button>
+                  <button className="linkbtn" onClick={() => setBearbeite(null)}>{tt("Abbrechen")}</button>
+                </div>
+              )}
+            </div>
+          );
+        }) : (
+          <div className="hint" style={{ marginTop: 12 }}>
+            {art === "direkt"
+              ? tt("Noch keine Privatnachrichten — schreib die erste! 👋")
+              : art === "abteilung"
+                ? tt("Noch keine Nachricht")
+                : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}
+          </div>
+        )}
+        <div ref={endRef} />
+      </div>
+
+      {archiviert ? (
+        <div className="chat-note">{tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")}</div>
+      ) : nurLesen ? (
+        <div className="chat-note">{tt(MA_ANSICHT_SPERRWORT)}</div>
+      ) : (
+        <div className="chat-input big">
+          {/* 03.09.2026 — R16 ② : un envoi refusé se DIT, et le brouillon reste.
+              Les deux mots existent déjà à l'écran (l.243, l.247) : aucun texte
+              neuf n'entre ici, donc aucune phrase allemande sans ses cinq
+              traductions. */}
+          {hinweis && <div className="chat-note" role="alert">
+            {hinweis === "archiviert"
+              ? tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")
+              : tt(MA_ANSICHT_SPERRWORT)}
+          </div>}
+          <textarea className="inp chat-ta" rows={3}
+            placeholder={art === "direkt"
+              ? tt("Privatnachricht schreiben …")
+              : art === "abteilung"
+                ? tt("Nachricht an die Abteilung …")
+                : tt("Nachricht an dein Schicht-Team …")}
+            value={txt} onChange={(e) => setTxt(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
+          {anhang && <div className="chat-anhang-chip">
+            📎 <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{anhang.name}</span>
+            <button className="linkbtn" onClick={() => { setAnhang(null); anhangRef.current = null; }} aria-label={tt("Anhang entfernen")}>{tt("×")}</button>
+          </div>}
+          <div className="chat-send-row">
+            {/* Photo d'accès, LN, défaut matériel … directement depuis le chantier. */}
+            <input ref={dateiRef} type="file" accept="image/*,application/pdf" capture="environment" style={{ display: "none" }}
+              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
+            <button className="btn-ghost sm" title={tt("Foto / Datei anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}>📎</button>
+            <span className="grow" />
+            <button className="btn-prim sendbtn" disabled={busy || (!txt.trim() && !anhang)} onClick={senden}>{busy ? "…" : "➤"}</button></div>
+        </div>
+      )}
+      {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
+      <div className="hint">
+        {/* R33 : un fil d'Abteilung n'est lu ni par l'équipe ni par le
+            chantier — le dire autrement serait mentir sur QUI lit. */}
+        {art === "direkt"
+          ? tt("Privat — nur du und diese Person seht diese Nachrichten.")
+          : art === "abteilung"
+            ? tt("Direkt an die Abteilung — nur sie und die Geschäftsführung lesen mit.")
+            : tt("Sichtbar für alle, die auf dieser Baustelle geplant sind. Nach Abschluss der Baustelle wird der Chat archiviert.")}
+      </div>
+    </div>
+  );
+}
+
+function fmtZeit(ts) {
+  try {
+    return new Date(ts).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" });
+  } catch { return ""; }
+}

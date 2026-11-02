@@ -1,0 +1,44 @@
+{
+  "schema": "sim5-state-korrektur-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "O2 — src/lib/*.js à la racine (lohn.js, lohnsaetze.js, geld.js, roles.js, torwache.js, storage.js, lnw.js, funktionen.js, arbzg.js, dates.js, et voisins)",
+  "branche": "sim5/korrektur",
+  "base": "fusionnée (merge, plus de rebase) avec origin/sim5/kampagne = eec3621ad",
+  "avertissement_modele": "RÉSOLU le 21.10 vers 12 h 05 : la session tournait sur claude-sonnet-5 alors que la campagne assigne les corrections à Opus 5 ; signalé, puis le modèle a été basculé sur claude-opus-5. Conforme désormais. Laissé écrit pour que la trace reste lisible.",
+  "npm_ci": {
+    "statut": "OK",
+    "xlsx": "le tarball cdn.sheetjs.com a été atteint dans cette session (node_modules/xlsx présent, require('xlsx') fonctionne, version 0.20.3) — pas de blocage réseau constaté."
+  },
+  "chronologie": [
+    {
+      "quand": "lot 0, avant l'ordre du jour",
+      "fait": "RUN/SOLL-ABGLEICH-CODE.md écrit et poussé (rapprochement taux de mission, UP, Büro, pause, Rentabilität, refus de date future), sur instruction explicite du brief de départ ('ta première tâche, disponible tout de suite')."
+    },
+    {
+      "quand": "775f1d707 (sim5/kampagne)",
+      "fait": "Wilfrid tranche l'ordre du jour : preuve d'écran avant correction, blanc traité avec l'écart, les Opus n'avancent rien avant un écart prouvé — aucune relecture adverse, aucune liste de candidats, aucun correctif d'avance."
+    },
+    {
+      "quand": "8430e14ac (sim5/kampagne)",
+      "fait": "Wilfrid retire NOMMÉMENT le brief de rapprochement des règles donné à O2 (et la relecture adverse donnée à O1/O3/O4) : 'il n'appartient à aucun correcteur', il reste porté par S1 (SOLL-ABGLEICH.md, PARAMETRES-GELES.json). SOLL-ABGLEICH-CODE.md annoté en conséquence (retiré du périmètre, gardé comme trace technique, non autoritaire) ; je n'en écris plus et n'en tire aucun correctif."
+    },
+    {
+      "quand": "après 8430e14ac",
+      "fait": "Me suis posé conformément à la nouvelle instruction : capacités vérifiées (test vitest ciblé, Gate Sweep d'une porte --tor), consignées dans RUN/etat/o2.json. Rien d'autre."
+    },
+    {
+      "quand": "d295bf471 (sim5/kampagne), 21.10 ~12 h 15",
+      "fait": "La coordination recale la campagne sur le code que les deux mondes servent vraiment (clause 553) : src/lib/funktionen.js (+32 lignes en l.320, funktionsSchluessel) et src/lib/woche.js (normFeld, sans insertion de ligne) changent sous moi. Contrôle de base fait : Gate Sweep rot:0 inchangé, banc des citations LAUF-4 12/12 vert. Une dérive de citation ANTÉRIEURE notée dans etat/o2.json, non corrigée (hors périmètre, pas un rouge)."
+    },
+    {
+      "quand": "4978778f9 → eec3621ad (sim5/kampagne), 21.10 ~12 h 20-12 h 35",
+      "fait": "Trois consignes nouvelles lues et appliquées : (1) ne jamais forcer sa branche — je passe du rebase au merge ; (2) Wilfrid tranche le modèle LNW en lecture (b), un seul client et le scan de B en refus manuel à l'envoi ; (3) journal des bascules — la bascule annoncée ~12 h 40 (clause 554, 95034b32a) touche la forme de la ligne Material, les Sollbesetzungen sous ancien sigle, et le Gewinn par Baustelle si une Pauschale porte un ancien sigle. Consigne retenue : un montant de rentabilité qui bouge sans geste s'explique d'abord par le build_servi, pas par un écart. Aucun de ces commits ne touche src/lib."
+    }
+  ],
+  "etape": "posé, en attente d'un écart prouvé",
+  "en_attente": "aucun écart encore poussé par la session de mesure sur sim5/kampagne dans mon périmètre (src/lib/*.js) au moment de ce commit.",
+  "prochaine_action_exacte": "git fetch origin && git merge --no-edit origin/sim5/kampagne, puis git push origin sim5/korrektur SANS forcer. Dès qu'un écart BROWSER_STAGING contre-vérifié tombe dans src/lib/*.js (ou qu'un RUN/ROUTAGE.jsonl me désigne) : le reproduire moi-même sans lire le raisonnement du découvreur, puis seulement s'il est CONFIRMÉ : test rouge, cause, correctif minimal, test vert, Gate Sweep des portes touchées, RUN/fix/<abw>.md. Si une bascule de build retouche src/lib/* : refaire le contrôle de base (gate-sweep rot:0, banc heritage vert) avant toute conclusion.",
+  "mis_a_jour": "2026-10-21T12:22:00+02:00",
+  "contexte_mesure": "Blocage du mot de passe levé ; S1 joue l'essai de fumée par ligne puis les chapitres. Aucun écart dans mon périmètre à ce jour.",
+  "methode_de_branche": "MERGE, jamais rebase ; push SANS forcer. CONSIGNES-SIM5.md §10 (4978778f9) : « une branche de jumelle ne se force pas ». J'avais forcé trois fois avant que la règle n'existe ; contrôlé après coup, origin/sim5/korrektur ne portait que mes propres commits et rien d'autrui n'a été écrasé (détail dans etat/o2.json). ⚠ Une reprise de cette session ne doit JAMAIS utiliser --force ni --force-with-lease sur sim5/korrektur."
+}

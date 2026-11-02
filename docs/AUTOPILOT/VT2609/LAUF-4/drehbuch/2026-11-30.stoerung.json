@@ -1,0 +1,485 @@
+{
+  "tag": "2026-11-30",
+  "quelle": "stoerung",
+  "_note": "K7 stoerung S05 : la Führerscheinkontrolle de M13 (conducteur SB-VT 2604) saisit par erreur « gültig bis 01.12.2026 ». Le permis passe à « läuft ab », la Vorschau nomme les jours de conduite après le 01.12, la Fahrgemeinschaft refuse M13 conducteur pour le 05.12. À 10:30 la carte est relue et la date du dossier rendue (31.12.2029 au banc). Joué après les trajets du matin. Aucun argent. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+  "gesten": [
+    {
+      "id": "2026-11-30|fuhrpark|fuehrerschein-kontrolle|M13#stoerung",
+      "tag": "2026-11-30",
+      "uhr": "2026-11-30T10:00",
+      "akteur": {
+        "profil": "fuhrpark",
+        "konto": "p-rolle-fuhrpark"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S05",
+      "modul": "fuhrpark",
+      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+      "torOrt": "src/modules/fuhrpark/repository.js:1488",
+      "eingabe": {
+        "mitarbeiter": "M13 Piotr Zieliński",
+        "nummer": "FS-VT2609-M13",
+        "klasse": "B",
+        "gueltigBis": "2026-12-01",
+        "geprueftVon": "Fuhrpark"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Führerschein M13",
+            "wert": "läuft in 1 Tagen ab (laeuft_ab), geprüft am 30.11.2026"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "fuhrpark",
+          "schirm": "fzfuehrerschein",
+          "anker": "fuhrpark-fuehrerschein-datenbank",
+          "wert": "Piotr Zieliński · läuft in 1 Tagen ab",
+          "zustand": "laeuft_ab"
+        },
+        {
+          "profil": "kraftstoff",
+          "schirm": "fzfuehrerschein",
+          "anker": "fuhrpark-fuehrerschein-datenbank",
+          "wert": "läuft in 1 Tagen ab"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:BE|fuhrpark|fuhrpark-fuehrerschein-datenbank",
+        "tor:fuhrparkRepository.fuehrerscheinSetzen",
+        "ansicht:fzfuehrerschein"
+      ],
+      "liens": [
+        "fuhrpark › smart",
+        "fuhrpark › fahrgemeinschaft"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S05",
+        "art": "Une Führerscheinkontrolle qui arrive à échéance",
+        "titel": "La Führerscheinkontrolle de M13 reçoit une échéance au 01.12.2026 ; l'aperçu et la Fahrgemeinschaft se ferment, la carte est relue et corrigée",
+        "module": [
+          "fuhrpark",
+          "fahrgemeinschaft",
+          "smart"
+        ]
+      },
+      "text": "Le Fuhrpark contrôle le permis de M13 et saisit une fin de validité au 01.12.2026",
+      "rezept": {
+        "familie": "fuehrerschein-kontrolle",
+        "schirm": "fzfuehrerschein",
+        "schritte": [
+          {
+            "klick": "fuhrpark-fuehrerschein-datenbank"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-fuehrerschein-datenbank de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "fuhrpark-fuehrerschein-datenbank"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-30|fuhrpark|vorschau-lesen|M13-fuehrerschein#stoerung",
+      "tag": "2026-11-30",
+      "uhr": "2026-11-30T10:05",
+      "akteur": {
+        "profil": "fuhrpark",
+        "konto": "p-rolle-fuhrpark"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S05",
+      "modul": "smart",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Vorschau (règle fuehrerschein_laeuft_ab)",
+            "wert": "Führerschein eines eingeplanten Fahrers ist nicht gültig · M13 · jours de conduite après le 01.12"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "fuhrpark",
+          "schirm": "lage",
+          "anker": "josan-satz",
+          "wert": "Führerschein eines eingeplanten Fahrers ist nicht gültig",
+          "zustand": "rot"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "lage",
+          "anker": "lage.dimension",
+          "wert": "Vorschau"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:lage",
+        "schirm-p5:lage"
+      ],
+      "nach": [
+        "2026-11-30|fuhrpark|fuehrerschein-kontrolle|M13#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S05",
+        "art": "Une Führerscheinkontrolle qui arrive à échéance",
+        "titel": "La Führerscheinkontrolle de M13 reçoit une échéance au 01.12.2026 ; l'aperçu et la Fahrgemeinschaft se ferment, la carte est relue et corrigée",
+        "module": [
+          "fuhrpark",
+          "fahrgemeinschaft",
+          "smart"
+        ]
+      },
+      "text": "La Lage et la bande Josan nomment le conducteur dont le permis ne couvre plus ses jours planifiés"
+    },
+    {
+      "id": "2026-11-30|gf|entscheidungen-lesen|M13-fuehrerschein#stoerung",
+      "tag": "2026-11-30",
+      "uhr": "2026-11-30T10:10",
+      "akteur": {
+        "profil": "gf",
+        "konto": "p-rolle-chefin"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S05",
+      "modul": "smart",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "File des Entscheidungen",
+            "wert": "Führerschein eines eingeplanten Fahrers ist nicht gültig, Besitzer Fuhrpark"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "gf",
+          "schirm": "entscheidungen",
+          "anker": "josan-warum",
+          "wert": "Führerschein abgelaufen ab 02.12.2026"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:entscheidungen"
+      ],
+      "nach": [
+        "2026-11-30|fuhrpark|vorschau-lesen|M13-fuehrerschein#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S05",
+        "art": "Une Führerscheinkontrolle qui arrive à échéance",
+        "titel": "La Führerscheinkontrolle de M13 reçoit une échéance au 01.12.2026 ; l'aperçu et la Fahrgemeinschaft se ferment, la carte est relue et corrigée",
+        "module": [
+          "fuhrpark",
+          "fahrgemeinschaft",
+          "smart"
+        ]
+      },
+      "text": "La Geschäftsführung lit le même fait dans la file des décisions, avec son propriétaire"
+    },
+    {
+      "id": "2026-11-30|fahrgemeinschaft|fahrt-anlegen-refus|B04-0512#stoerung",
+      "tag": "2026-11-30",
+      "uhr": "2026-11-30T10:15",
+      "akteur": {
+        "profil": "fahrgemeinschaft",
+        "konto": "p-rolle-fahrgemeinschaft"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S05",
+      "modul": "fahrgemeinschaft",
+      "tor": "fahrgemeinschaftRepository.anlegen",
+      "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
+      "eingabe": {
+        "baustelle": "VT2609-B04 Saarbrücken",
+        "datum": "2026-12-05",
+        "uhrzeit": "06:00",
+        "fahrer": "M13 (SB-VT 2604)",
+        "mitfahrer": "M12"
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Kein Fahrer mit abgelaufenem Führerschein - Führerschein abgelaufen"
+      },
+      "lesen": [
+        {
+          "profil": "fahrgemeinschaft",
+          "schirm": "fahrgemeinschaft",
+          "anker": "fg.reiter-fahrten",
+          "wert": "aucune Fahrt B04 05.12"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR"
+      ],
+      "deckt": [
+        "funktion:BE|fahrgemeinschaft|fg-fahrt-anlegen",
+        "tor:fahrgemeinschaftRepository.anlegen"
+      ],
+      "nach": [
+        "2026-11-30|fuhrpark|fuehrerschein-kontrolle|M13#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S05",
+        "art": "Une Führerscheinkontrolle qui arrive à échéance",
+        "titel": "La Führerscheinkontrolle de M13 reçoit une échéance au 01.12.2026 ; l'aperçu et la Fahrgemeinschaft se ferment, la carte est relue et corrigée",
+        "module": [
+          "fuhrpark",
+          "fahrgemeinschaft",
+          "smart"
+        ]
+      },
+      "text": "Le profil Fahrgemeinschaft prépare le trajet du samedi 05.12 avec M13 au volant : refus nommé",
+      "rezept": {
+        "familie": "fahrt-anlegen-refus",
+        "anker": [
+          "fg.reiter-fahrten"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-30|fuhrpark|fuehrerschein-korrigieren|M13#stoerung",
+      "tag": "2026-11-30",
+      "uhr": "2026-11-30T10:30",
+      "akteur": {
+        "profil": "fuhrpark",
+        "konto": "p-rolle-fuhrpark"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S05",
+      "modul": "fuhrpark",
+      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+      "torOrt": "src/modules/fuhrpark/repository.js:1488",
+      "eingabe": {
+        "mitarbeiter": "M13 Piotr Zieliński",
+        "nummer": "FS-VT2609-M13",
+        "klasse": "B",
+        "gueltigBis": "2029-12-31",
+        "motif": "Karte nachgelesen, Feld 4b"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Führerschein M13",
+            "wert": "gültig bis 31.12.2029"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fuehrerschein_gesetzt 2026-12-01 → 2029-12-31"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "fuhrpark",
+          "schirm": "fzfuehrerschein",
+          "anker": "fuhrpark-fuehrerschein-datenbank",
+          "wert": "gültig",
+          "zustand": "gueltig"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "fzfuehrerschein",
+          "anker": "fuhrpark-fuehrerschein-datenbank",
+          "wert": "gültig"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "AUDIT"
+      ],
+      "deckt": [
+        "tor:fuhrparkRepository.fuehrerscheinSetzen"
+      ],
+      "nach": [
+        "2026-11-30|fahrgemeinschaft|fahrt-anlegen-refus|B04-0512#stoerung",
+        "2026-11-30|gf|entscheidungen-lesen|M13-fuehrerschein#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S05",
+        "art": "Une Führerscheinkontrolle qui arrive à échéance",
+        "titel": "La Führerscheinkontrolle de M13 reçoit une échéance au 01.12.2026 ; l'aperçu et la Fahrgemeinschaft se ferment, la carte est relue et corrigée",
+        "module": [
+          "fuhrpark",
+          "fahrgemeinschaft",
+          "smart"
+        ]
+      },
+      "text": "Rückweg : la carte relue, le Fuhrpark rend la date réelle ; M13 redevient conducteur sans réserve",
+      "rezept": {
+        "familie": "fuehrerschein-korrigieren",
+        "schirm": "fzfuehrerschein",
+        "schritte": [
+          {
+            "klick": "fuhrpark-fuehrerschein-datenbank"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-fuehrerschein-datenbank de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "fuhrpark-fuehrerschein-datenbank"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-30|fuhrpark|vorschau-zurueck-lesen|M13-fuehrerschein#stoerung",
+      "tag": "2026-11-30",
+      "uhr": "2026-11-30T10:35",
+      "akteur": {
+        "profil": "fuhrpark",
+        "konto": "p-rolle-fuhrpark"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S05",
+      "modul": "smart",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Vorschau",
+            "wert": "plus aucune ligne Führerschein pour M13"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "fuhrpark",
+          "schirm": "lage",
+          "anker": "josan-band",
+          "zustand": "ohne Führerschein-Meldung"
+        },
+        {
+          "profil": "gf",
+          "schirm": "entscheidungen",
+          "anker": "josan-satz",
+          "zustand": "ohne Führerschein-Meldung"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "schirm-p5:lage"
+      ],
+      "nach": [
+        "2026-11-30|fuhrpark|fuehrerschein-korrigieren|M13#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S05",
+        "art": "Une Führerscheinkontrolle qui arrive à échéance",
+        "titel": "La Führerscheinkontrolle de M13 reçoit une échéance au 01.12.2026 ; l'aperçu et la Fahrgemeinschaft se ferment, la carte est relue et corrigée",
+        "module": [
+          "fuhrpark",
+          "fahrgemeinschaft",
+          "smart"
+        ]
+      },
+      "text": "La Vorschau se tait : le fait a disparu avec sa cause"
+    },
+    {
+      "id": "2026-11-30|fahrgemeinschaft|fahrer-wieder-lesen|B04#stoerung",
+      "tag": "2026-11-30",
+      "uhr": "2026-11-30T10:40",
+      "akteur": {
+        "profil": "fahrgemeinschaft",
+        "konto": "p-rolle-fahrgemeinschaft"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S05",
+      "modul": "fahrgemeinschaft",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fahrgemeinschaft B04",
+            "wert": "M13 proposé comme conducteur (fahrbereit)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "fahrgemeinschaft",
+          "schirm": "fahrgemeinschaft",
+          "anker": "fg.vorschlaege",
+          "wert": "Fahrer Piotr Zieliński"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|fahrgemeinschaft|fg-analyse"
+      ],
+      "nach": [
+        "2026-11-30|fuhrpark|fuehrerschein-korrigieren|M13#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S05",
+        "art": "Une Führerscheinkontrolle qui arrive à échéance",
+        "titel": "La Führerscheinkontrolle de M13 reçoit une échéance au 01.12.2026 ; l'aperçu et la Fahrgemeinschaft se ferment, la carte est relue et corrigée",
+        "module": [
+          "fuhrpark",
+          "fahrgemeinschaft",
+          "smart"
+        ]
+      },
+      "text": "La Fahrgemeinschaft propose de nouveau M13 au volant ; aucun trajet n'a été écrit"
+    }
+  ]
+}

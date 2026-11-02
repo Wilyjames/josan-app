@@ -1,0 +1,105 @@
+{
+ "tag": "2026-11-26",
+ "debut": {
+  "octets_total": 35487744,
+  "par_prefixe": [
+   {
+    "prefixe": "backup",
+    "octets": 64428561,
+    "lignes": 325
+   },
+   {
+    "prefixe": "file",
+    "octets": 32523192,
+    "lignes": 184
+   },
+   {
+    "prefixe": "state",
+    "octets": 7365676,
+    "lignes": 101
+   },
+   {
+    "prefixe": "plan",
+    "octets": 143942,
+    "lignes": 14
+   },
+   {
+    "prefixe": "chat",
+    "octets": 42078,
+    "lignes": 19
+   },
+   {
+    "prefixe": "app",
+    "octets": 10611,
+    "lignes": 3
+   },
+   {
+    "prefixe": "geo",
+    "octets": 2785,
+    "lignes": 82
+   },
+   {
+    "prefixe": "demo",
+    "octets": 1156,
+    "lignes": 289
+   },
+   {
+    "prefixe": "route",
+    "octets": 100,
+    "lignes": 34
+   },
+   {
+    "prefixe": "foto",
+    "octets": 4,
+    "lignes": 1
+   }
+  ],
+  "dix_plus_lourdes": [
+   {
+    "key": "backup:admin_reset:latest",
+    "octets": 33435321
+   },
+   {
+    "key": "backup:vor_monat_oeffnen:latest",
+    "octets": 8638461
+   },
+   {
+    "key": "state:eventlog_archiv",
+    "octets": 3592596
+   },
+   {
+    "key": "backup:vor_wiederherstellung:t:state:eventlog_archiv",
+    "octets": 3291920
+   },
+   {
+    "key": "file:doku-4b930qb",
+    "octets": 2620304
+   },
+   {
+    "key": "file:doku-3cd4odp",
+    "octets": 2582409
+   },
+   {
+    "key": "file:doku-l72m9vr",
+    "octets": 2014012
+   },
+   {
+    "key": "file:doku-yyyrj3g",
+    "octets": 2013783
+   },
+   {
+    "key": "file:doku-er3hw2d",
+    "octets": 1968721
+   },
+   {
+    "key": "file:doku-jvdsw44",
+    "octets": 1367932
+   }
+  ],
+  "documents_derives": {
+   "clef": "state:dokumente",
+   "octets": 926130
+  },
+  "zeit": "2026-10-08T22:24:23.005Z"
+ }
+}

@@ -1,0 +1,14 @@
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-4-le-retour-du-sejour.test.js (7 tests | 4 failed) 3444ms
+     × ① la fonction pure nomme TOUS les mois où les nuits reviennent, pas seulement la fin effacée 4ms
+     × ② LE TERME RENDU : quand le retour repose une fin connue, l'étendue s'arrête à ELLE 1ms
+     × ③ un AOÛT clos refuse le retour, et le refus nomme août 2794ms
+     × ④ et RIEN n'est écrit quand le verrou refuse : la fin est toujours là 216ms
+TypeError: wiederOeffnenMonate is not a function
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-4-le-retour-du-sejour.test.js:89:20
+TypeError: wiederOeffnenMonate is not a function
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-4-le-retour-du-sejour.test.js:101:20
+AssertionError: les nuits d'aout renaissaient : le retour doit etre refuse: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-4-le-retour-du-sejour.test.js:112:77
+AssertionError: la fin n'a pas ete effacee: expected '' to be '2026-07-10' // Object.is equality
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-4-le-retour-du-sejour.test.js:122:75
+      Tests  4 failed | 3 passed (7)

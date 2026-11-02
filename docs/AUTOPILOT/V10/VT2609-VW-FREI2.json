@@ -1,0 +1,210 @@
+{
+  "joue_le": "2026-09-11T01:06:15.919Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-vw-frei",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-vw-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Verwaltung connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|verwaltung|3 · Dokument M06 a J-7 : BLOCKED — l'écran ne rend pas : la relance J+3 POUR M02 (sa Krankmeldung sans AU du 24.09 n'a jamais été posée : geste libre de la voie « mitarbeiter » du 24.09)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|verwaltung|6 · Dokument M06 EXPIRE : BLOCKED — l'écran du profil verwaltung ne rend pas : le blocage de M06 au jour même du 30.09 (le radar écrit « LÄUFT AB · 0 TAGE » : l'échéance compte comme encore valable ; le blocage tombe le 01.10, mesuré ce jour-là) ; la Lohnfreigabe (aucune entrée Lohn au menu du profil verwaltung : elle se lit sous le profil lohn)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-05|verwaltung|0 · Austritt M15 : BLOCKED — geste composite non jouable en entier — l'écran fuhrpark (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; l'écran material (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; l'écran fahrgemeinschaft (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; la purge définitive, qui est SANS RETOUR : elle n'est pas jouée sur le monde de la campagne"
+        }
+      ],
+      "mesures": {
+        "uhr:2026-09-29|verwaltung|3": "2026-09-29T04:00:03.483Z",
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "navi_wahl_kommunikation_abwesenheiten": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 23
+        },
+        "geste:2026-09-29|verwaltung|3": {
+          "statut": "BLOCKED",
+          "lu": {
+            "uhr": "2026-09-29T04:00:08.717Z",
+            "radar": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 2,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 1 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 5 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "glocke": {
+              "cloche": true,
+              "panneau": true,
+              "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× Dokument ABGELAUFEN 18 Tage alt · wichtig deklariert ZU ERLEDIGEN 25 einzeln zeigen 6× Dokument ABGELAUFEN 18 Tage alt · wichtig deklariert ▸ 19× Neu: Urlaubsantrag wichtig deklariert ▸ INFOS PSA-Lieferung zurückgenommen VT2609 Warnweste · VT2609 — essai du retour de livraison (contrat §8) Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h"
+            },
+            "au": "📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (15) Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M06 Andrei Popescu · 28.09.26 – 28.09.26 · 1 Tage ohne AU 📎 AU nachreichen 🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M15 Burak Şahin · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M12 Ioana Dumitru · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 0 Tage ohne AU 📎 AU nachreichen",
+            "au_erinnert_3": true,
+            "au_m02": "M02 Emre Kaya · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen ",
+            "au_ecran": true,
+            "au_j3_fuer_m02": false,
+            "nicht_planbar_am_j7": 0
+          },
+          "grund": "l'écran ne rend pas : la relance J+3 POUR M02 (sa Krankmeldung sans AU du 24.09 n'a jamais été posée : geste libre de la voie « mitarbeiter » du 24.09)"
+        },
+        "uhr:2026-09-30|verwaltung|6": "2026-09-30T04:00:03.544Z",
+        "navi_wahl_personal_kosten_kosten": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "geste:2026-09-30|verwaltung|6": {
+          "statut": "BLOCKED",
+          "lu": {
+            "uhr": "2026-09-30T04:00:08.767Z",
+            "radar_am_30_09": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 2,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 0 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 4 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "glocke": {
+              "cloche": true,
+              "panneau": true,
+              "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× Dokument ABGELAUFEN 19 Tage alt · wichtig deklariert ZU ERLEDIGEN 25 einzeln zeigen 6× Dokument ABGELAUFEN 19 Tage alt · wichtig deklariert ▸ 19× Neu: Urlaubsantrag wichtig deklariert ▸ INFOS PSA-Lieferung zurückgenommen VT2609 Warnweste · VT2609 — essai du retour de livraison (contrat §8) Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h"
+            },
+            "kosten_psa": "PSA & KLEIDUNG 600,00 € 8,2 %",
+            "kosten_gesamt": "GESAMT 7290,00 €",
+            "kosten_psa_zeilen": [
+              "PSA & KLEIDUNG PSA & Kleidung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+              "PSA & KLEIDUNG PSA & Kleidung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+              "PSA & KLEIDUNG PSA & Kleidung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑"
+            ],
+            "menue": [
+              "Monat & Statistik",
+              "Wochenplan",
+              "Wochen-Übersicht",
+              "Wochenbilanz",
+              "Baustellen-Postfach",
+              "Datencenter",
+              "Mitteilungen",
+              "Anträge 4",
+              "Abwesenheiten",
+              "Meine Aufgaben",
+              "Unterkunft",
+              "Versicherung",
+              "Kfz-Kosten",
+              "Dokumente & Scheine",
+              "Schulungen",
+              "Urlaub",
+              "Bestätigungen",
+              "Kosten",
+              "PSA & Kleidung",
+              "Medizin. Unterlagen",
+              "Stammdaten",
+              "Mein Konto",
+              "Showroom"
+            ],
+            "lohnfreigabe_im_menue": false
+          },
+          "grund": "l'écran du profil verwaltung ne rend pas : le blocage de M06 au jour même du 30.09 (le radar écrit « LÄUFT AB · 0 TAGE » : l'échéance compte comme encore valable ; le blocage tombe le 01.10, mesuré ce jour-là) ; la Lohnfreigabe (aucune entrée Lohn au menu du profil verwaltung : elle se lit sous le profil lohn)"
+        },
+        "uhr:2026-10-05|verwaltung|0": "2026-10-05T04:00:04.133Z",
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 23
+        },
+        "navi_wahl_personal_kosten_medizin_unterlagen": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 23
+        },
+        "geste:2026-10-05|verwaltung|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "uhr": "2026-10-05T04:00:04.134Z",
+            "vorher": {
+              "fuhrpark": {
+                "ecran": false,
+                "nennt_m15": null
+              },
+              "unterkunft": {
+                "ecran": true,
+                "nennt_m15": false
+              },
+              "material": {
+                "ecran": false,
+                "nennt_m15": null
+              },
+              "fahrgemeinschaft": {
+                "ecran": false,
+                "nennt_m15": null
+              }
+            },
+            "personalakte_vorher": [
+              "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizin",
+              "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „M"
+            ],
+            "medizinisch_vorher": "MEDIZINISCHE UNTERLAGEN (32)",
+            "archiv_klick": {
+              "ok": true
+            },
+            "archiv_dialog": {
+              "da": true,
+              "titel": "🗑 Dokument wirklich entfernen? ×",
+              "corps": "🗑 Dokument wirklich entfernen? × Prüfungsschein · M15 Burak Şahin · bis 31.12.27 Abbrechen OK, löschen",
+              "geklickt": "ok"
+            },
+            "archiv_liste": "🗃 Archivierte Dokumente (1)",
+            "restore_klick": {
+              "ok": true
+            },
+            "restore_dialog": {
+              "da": true,
+              "titel": "? Dokument wiederherstellen — Grund ist Pflicht ×",
+              "corps": "? Dokument wiederherstellen — Grund ist Pflicht × Prüfungsschein · M15 Burak Şahin Das Dokument zählt wieder für die Planbarkeit des Mitarbeiters. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und die Verwaltung wird benachrichtigt. Grund (Pflicht) Abbrechen Wiederherstellen",
+              "geklickt": "ok"
+            },
+            "personalakte_nachher": [
+              "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizin",
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „M",
+              ""
+            ],
+            "restore_gelesen": false,
+            "dsgvo_satz": "Art. 9 DSGVO — besondere Kategorie. Jeder Zugriff auf den Inhalt wird protokolliert. Der Inhalt erscheint nirgendwo sonst in der App. ",
+            "austritt_knopf": {
+              "ligne": true,
+              "boutons": [
+                "×"
+              ],
+              "texte": "Datum wählen 📅 DE FR EN TR PL RO ×"
+            },
+            "austritt_angeboten": true
+          },
+          "grund": "geste composite non jouable en entier — l'écran fuhrpark (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; l'écran material (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; l'écran fahrgemeinschaft (hors du menu du profil verwaltung : la cascade ne s'y relit pas) ; la purge définitive, qui est SANS RETOUR : elle n'est pas jouée sur le monde de la campagne"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

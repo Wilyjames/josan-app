@@ -1,0 +1,87 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "Integration lot B — travail (A) : le harnais de navigation",
+  "role": "correction d'un defaut de l'ATELIER (pas de Josan), confiee par le coordinateur cloud",
+  "branche": "sim5/korrektur-harnais-navigieren",
+  "base": "origin/sim5/kampagne (42e5667c0)",
+  "maj": "2026-10-22T20:45:00+02:00",
+  "tz": "Europe/Berlin",
+  "statut": "(A) RENDU ET VERT. BLANC-S1-chap3-001 ferme a la cause. Rouge d'abord, banc unitaire sur la doublure, aucun navigateur, aucun compte ouvert. Voisins : 145 fichiers / 1621 verts / 0 rouge.",
+
+  "le_defaut": {
+    "blanc": "BLANC-S1-chap3-001, qui bloquait BLANC-S1-chap3-002 (S012, S018, S021 arretees)",
+    "symptome_releve_par_S1": "navigieren(page, \"/profil\") rend { ok: true } pour un compte p-sim5-m0X alors que la page reste sur l'onglet d'accueil : la section « Meine Nachweise » ne se pose jamais, et les quinze lectures qui suivent echouent (15/15).",
+    "cause_lue_dans_la_coque": "La coque du Mitarbeiter (src/legacy/App.jsx:19837, <div className=\"maapp\">) ne navigue PAS par l'adresse : ses sept onglets — heute, plan, stunden, chat, material, antr, profil — sont commutes par l'etat de React (App.jsx:19978, onClick={()=>setTab(id)}) et portent chacun l'ancre ma-tab-<id>. Aucune route n'y participe.",
+    "pourquoi_le_vert_etait_FAUX": "navigieren ne jugeait QUE l'adresse : pushState(\"/profil\"), attente de 2 s, relecture de location.pathname — qui vaut bien \"/profil\" puisque le pushState a reussi — donc succes. L'ADRESSE AVAIT BOUGE, L'ECRAN NON. Et comme rien dans cette coque ne reecrit l'adresse, il n'y avait meme pas de refus a lire : le faux succes etait SILENCIEUX. Un refus aurait arrete la mesure ; un faux vert l'a laissee courir quinze fois.",
+    "ce_n_est_pas_un_defaut_de_Josan": "L'application se comporte correctement : une coque a onglets n'a pas a suivre l'adresse. C'est l'instrument qui lisait la mauvaise chose."
+  },
+
+  "le_correctif": {
+    "fichiers": [
+      "scripts/v10/lauf4/ecran/seite.mjs — navigieren demande la coque AVANT l'adresse ; deux fonctions neuves ajoutees apres elle",
+      "scripts/v10/lauf4/ecran/spielen.mjs — UNE ligne pour une ligne : le drapeau du passage a blanc descend jusqu'a la navigation",
+      "src/__tests__/lauf4/ecran-navigieren-ma-coque.test.js — le banc (neuf)",
+      "src/__tests__/lauf4/ecran-spieler.test.js — une attente recalee, voir « le vert voisin recale »"
+    ],
+    "maReiterInDerSeite": "Autonome, dans la page : elle MESURE et ne decide rien. La coque est-elle la (.maapp ET au moins une ancre ma-tab-*) ? l'onglet vise existe-t-il ? est-il l'actif ? et — ce qui a fait toute la difference — la page MARQUE-T-ELLE seulement un onglet actif ?",
+    "maReiterOeffnen": "Elle clique l'onglet par l'ancre de la maison, puis RELIT. Un onglet que la coque n'offre pas est un refus NOMME, jamais un repli silencieux sur l'adresse — c'est precisement ce repli qui fabriquait le faux vert.",
+    "les_deux_moities_de_la_consigne": {
+      "(a) le bon chemin": "dans la coque du Mitarbeiter, l'ecran se prend par SON ONGLET, jamais par l'adresse.",
+      "(b) aucun succes sans l'ancre lue": "la preuve se prend a ce que la page SAIT dire. Quand la barre marque son onglet ouvert — c'est le cas de l'app (className={tab===id?\"on\":\"\"}) — l'actif EST la preuve, et ne pas l'avoir est un refus. Quand aucun onglet n'est marque, la preuve est l'ancre cliquee, et le motif le DIT en toutes lettres, pour qu'une lecture ne prenne jamais l'une pour l'autre."
+    },
+    "les_deux_graphies": "L'identifiant se prend au chemin sous les deux formes que la campagne ecrit deja — « /profil » et « ma/profil » (la seconde est celle de menueHatInDerSeite et de schirmForm, seite.mjs:84). Rien n'est code en dur : l'onglet existe si la page porte son ancre.",
+    "a_blanc_rien_n_est_presse": "Le passage a blanc du joueur interdit TOUT clic (spielen.mjs, en-tete : « aucun clic qui agit » ; son banc le verifie au journal). A blanc, lire l'ancre EST la reponse a la seule question posee — cet ecran est-il atteignable pour ce profil ? — et c'est deja ce que le joueur fait un cran plus haut avec menueHatInDerSeite, qui connait « ma/<x> ».",
+    "ce_qui_NE_change_PAS": "Hors de la coque du Mitarbeiter, pas une ligne de comportement ne bouge : une route ordinaire s'ouvre comme avant, un refus de route reste un refus avec son mot. C'etait la reserve posee AVANT d'ecrire — navigieren est PARTAGE par toute la campagne, et durcir la verification d'ancre pour TOUS les chemins ferait rougir d'un coup les scripts des autres lignes. Les clauses ③ et ④ du banc sont les temoins de cette retenue."
+  },
+
+  "deux_verts_casses_puis_RENDUS_et_c_est_la_partie_utile": {
+    "pourquoi_c_est_ecrit_ici": "Ma premiere version a fait rougir SEPT bancs verts d'ecran-spieler. Mesure sur les deux tetes avant de toucher quoi que ce soit : 18/18 verts sur la base, 7 rouges avec mon correctif — c'etait bien moi. Les deux causes sont nommees ci-dessous, et chacune a laisse un TEMOIN dans le banc pour que personne ne les recasse.",
+    "faux_pas_1_une_marque_que_la_page_n_ecrit_pas": {
+      "ce_que_j_avais_ecrit": "exiger que l'onglet vise porte la classe `on` APRES le clic.",
+      "pourquoi_c_etait_faux": "L'app la pose, mais les scenes du joueur montent une coque dont AUCUN onglet n'est marque. J'exigeais une marque que la page n'ecrit nulle part, et je refusais des ecrans parfaitement ouverts.",
+      "la_regle_corrigee": "elle se MESURE au lieu de se supposer : la page marque-t-elle un actif ? Si oui, l'actif est la preuve. Sinon, l'ancre cliquee l'est, et le motif le dit.",
+      "temoin": "clause ⑤ du banc"
+    },
+    "faux_pas_2_un_clic_dans_un_passage_a_blanc": {
+      "ce_que_j_avais_ecrit": "cliquer l'onglet, y compris a blanc.",
+      "pourquoi_c_etait_faux": "La loi du joueur interdit tout clic a blanc, et son banc l'epingle au journal (expect(taten).not.toContain(\"click\")).",
+      "la_regle_corrigee": "le drapeau `trocken` descend de spielen.mjs jusqu'a navigieren ; a blanc l'ancre se LIT et ne se presse pas.",
+      "temoin": "clause ⑥ du banc"
+    }
+  },
+
+  "le_vert_voisin_RECALE_et_il_est_a_relire": {
+    "banc": "src/__tests__/lauf4/ecran-spieler.test.js, cas ② « le jeu reel »",
+    "ce_qui_change": "Son assertion epingle la liste EXACTE des clics du joueur. Elle attendait un seul clic ([p-vt2609-m03, bestaetigung.ja]) ; elle en attend desormais trois, les deux `ma-tab-plan` encadrant le geste.",
+    "pourquoi_ce_n_est_PAS_un_rouge_masque": "Ces deux clics SONT le correctif vu d'ici. Avant lui le joueur ne cliquait rien pour atteindre l'ecran du salarie et se jouait sur l'accueil : le compte d'UN seul clic etait le portrait fidele du faux vert. La liste n'est pas relachee — elle reste exacte, chaque clic avec son compte, et elle epingle toujours que le seul geste qui AGIT est bestaetigung.ja.",
+    "le_second_ma_tab_plan": "C'est la relecture sous le compte du lecteur. Dans l'app il n'aurait pas lieu : la barre y marque son onglet ouvert, et un onglet deja actif ne se re-clique pas (maReiterOeffnen rend « deja sur l'onglet »). La scene de la doublure, elle, ne marque aucun actif — l'arrivee s'y garantit donc par le clic.",
+    "a_l_attention_du_coordinateur": "C'est le seul banc d'une autre famille que ce lot touche. Il est signale ici expressement pour relecture : si tu preferes une autre forme (par exemple que la doublure marque son onglet actif, ce qui rendrait la liste a deux clics), dis-le et je la pose."
+  },
+
+  "rouge_puis_vert": {
+    "banc": "src/__tests__/lauf4/ecran-navigieren-ma-coque.test.js — unitaire, sur la doublure de la maison (scripts/v10/lauf4/ecran/doublure.mjs, qui porte location, history et un document). Le temps d'attente est injecte : ce banc ne dort pas.",
+    "rouge_sur_le_code_d_avant": "2 rouges / 2 verts. ① « l'onglet du profil doit etre celui qui est affiche » : attendu 'profil', obtenu 'heute' — l'ecran n'avait pas bouge, le defaut mesure mot pour mot. ② « une ancre jamais lue ne peut pas valoir un succes » : attendu false, obtenu true — le faux succes dans sa forme la plus pure. ③ et ④, les temoins, VERTS d'emblee : ils prouvent que le banc mord la ou il doit et nulle part ailleurs.",
+    "vert": "6/6, apres l'ajout des temoins ⑤ et ⑥ nes des deux faux pas."
+  },
+
+  "remplacer_jamais_inserer": {
+    "pourquoi_la_question_se_pose": "seite.mjs EST cite par numero de ligne par les artefacts du LAUF 4 : vingt-quatre citations distinctes relevees par balayage, de seite.mjs:5 a seite.mjs:842-859.",
+    "comment_elle_est_tenue": "Tout ce que ce lot ecrit dans seite.mjs est APRES la derniere citation : le diff commence a la ligne 888. Aucune citation n'est decalee. Dans spielen.mjs, UNE ligne remplacee par UNE ligne : le fichier garde son compte.",
+    "verifie_et_non_suppose": "Les lignes citees ont ete relues APRES l'ecriture et portent toujours leur contenu (52, 84, 646, 686, et le bloc 842-859 mot pour mot). ecran-spieler.test.js n'est cite par ligne nulle part (balaye avant de le toucher)."
+  },
+
+  "voisins": "npx vitest run src/__tests__/lauf4 src/__tests__/gate-sweep --maxWorkers=1 → 145 fichiers, 1621 verts, 2 skipped (preexistants, presents aussi sur la base), 0 rouge.",
+
+  "interdits_respectes": [
+    "aucun rouge masque : les deux verts que j'ai casses sont nommes ici avec leur mesure sur les deux tetes, corriges a la cause, et chacun a son temoin",
+    "aucune assertion retiree ni affaiblie ; l'attente recalee d'ecran-spieler reste exacte et est signalee pour relecture",
+    "aucun skip/todo/it.fails ajoute, aucun timeout hausse",
+    "aucun navigateur, aucun compte ouvert, aucune connexion : la doublure de la maison suffit",
+    "aucun compte staging, aucun deploiement, jamais la production, jamais le coffre",
+    "aucune dependance ajoutee",
+    "src/diagnose/*.json jamais edite",
+    "rouge pousse AVANT que le correctif existe"
+  ],
+
+  "prochaine_action_exacte": "Pour S1-ma : rejouer S012, puis S018 et S021, avec cette branche — navigieren(page,\"/profil\") pose desormais vraiment l'onglet, ou refuse en le nommant. Pour le coordinateur : relire l'attente recalee d'ecran-spieler ② (section dediee ci-dessus). Les travaux (B) audit-schirm-rendu ⑨ et (C) ABW-PROD-BAUSTELLE-LOESCHEN-FK-01 ne sont PAS commences : ma fenetre n'a autorise que (A), et je ne prends pas un mandat neuf sur la seule parole d'une session sœur."
+}

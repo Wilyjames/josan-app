@@ -1,0 +1,721 @@
+{
+  "joue_le": "2026-10-01T16:08:52.122Z",
+  "rapport": "VT2609-RZ-einsatzleiter-rz-be-einsatzleiter.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-be-einsatzleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-einsatzleiter",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil einsatzleiter)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|einsatzleiter|einsatzleiter-plan-material-auto · Wochenplan › Kasten — Material posé et colonne « mit Auto » : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen · Unterkunft — assigner un lit pour une période (belegen) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|einsatzleiter|einsatzleiter-uk-vertraege · Unterkunft › Verträge & Zahlungen — suivre l'échéancier : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "KhYyBfGT",
+          "seite": "KhYyBfGT",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.5,
+          "stand": {
+            "seite": "KhYyBfGT",
+            "marke": "muxti2wj40fz4",
+            "servi": "KhYyBfGT",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "KhYyBfGT",
+            "kontrolliert": true
+          },
+          "servi": "KhYyBfGT",
+          "wie": "service worker au build de la page (KhYyBfGT)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 13120,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "bloc-be": {
+          "profil": "einsatzleiter",
+          "gefragt": 3,
+          "bekannt": 44
+        },
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "data-view",
+          "imGruppe": 2,
+          "imMenu": 32
+        },
+        "be_el2_hub": {
+          "titel": [
+            "BE-EL2 Probekasten 2026-10-07",
+            "BE-EL2 Zielkasten 2026-10-07",
+            "BE-EL2 Anforderungskasten 2026-10-07"
+          ],
+          "spalten": [
+            3,
+            4
+          ],
+          "schritte": {
+            "probekasten": {
+              "ok": true,
+              "grund": "",
+              "namen": [
+                "M01 Jonas Weber",
+                "M02 Emre Kaya",
+                "M03 Camille Perrin",
+                "M04 Oliver Grant",
+                "M05 Lukas Brandt"
+              ]
+            },
+            "m01_do": {
+              "ok": true,
+              "schon": true,
+              "name": "M01 Jonas Weber"
+            },
+            "m02_do": {
+              "ok": true,
+              "schon": true,
+              "name": "M02 Emre Kaya"
+            },
+            "m01_sakra": {
+              "ok": true,
+              "schon": true,
+              "funktion": "150 SA"
+            },
+            "anr": {
+              "schon": true
+            },
+            "freitag_puce": {
+              "ok": true,
+              "an": true
+            },
+            "freitag_anr": {
+              "schon": true
+            },
+            "m01_fr": {
+              "ok": true,
+              "schon": true,
+              "name": "M01 Jonas Weber"
+            },
+            "samstag_puce": {
+              "ok": true,
+              "an": true
+            },
+            "m01_sa": {
+              "ok": true,
+              "schon": true,
+              "name": "M01 Jonas Weber"
+            },
+            "zielkasten": {
+              "ok": true,
+              "neu": false,
+              "karte": {
+                "d": 4,
+                "i": 1,
+                "titel": "BE-EL2 Zielkasten 2026-10-07",
+                "uhrzeit": "08:00-16:00",
+                "namen": [],
+                "reihen": 0,
+                "bestaetigt": 0,
+                "benannt": 0,
+                "offen": 0
+              }
+            },
+            "anforderungskasten": {
+              "ok": true,
+              "neu": false,
+              "karte": {
+                "d": 4,
+                "i": 2,
+                "titel": "BE-EL2 Anforderungskasten 2026-10-07",
+                "uhrzeit": "08:00-16:00",
+                "namen": [
+                  "M02 Emre Kaya"
+                ],
+                "reihen": 1,
+                "bestaetigt": 1,
+                "benannt": 1,
+                "offen": 0
+              }
+            },
+            "anf_mann": {
+              "ok": true,
+              "schon": true,
+              "name": "M02 Emre Kaya"
+            },
+            "fg_unterkunft": {
+              "praefix": "BE-UK be-hub-fg 2026-10-07",
+              "tag": "2026-10-08",
+              "gaeste": {
+                "M01 Jonas Weber": {
+                  "schon": true,
+                  "von": "2026-10-08",
+                  "bis": "2026-10-08"
+                },
+                "M02 Emre Kaya": {
+                  "schon": true,
+                  "von": "2026-10-08",
+                  "bis": "2026-10-08"
+                }
+              },
+              "haus": "BE-UK be-hub-fg 2026-10-07 #1",
+              "relu_s": 0,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 3.1,
+                "inFlight": 0
+              },
+              "ok": true
+            }
+          },
+          "kunde": "deja pose",
+          "bestaetigung": {
+            "M01 Jonas Weber": {
+              "ok": true,
+              "schon": true,
+              "schritte": [
+                {
+                  "plaetze_vorher": [
+                    {
+                      "titel": "BE-EL2 Probekasten 2026-10-07",
+                      "d": 3,
+                      "tag": "Do",
+                      "farbe": "gruen",
+                      "samstag": false
+                    },
+                    {
+                      "titel": "BE-EL2 Probekasten 2026-10-07",
+                      "d": 4,
+                      "tag": "Fr",
+                      "farbe": "gruen",
+                      "samstag": false
+                    },
+                    {
+                      "titel": "BE-EL2 Probekasten 2026-10-07",
+                      "d": 5,
+                      "tag": "Sa",
+                      "farbe": "orange",
+                      "samstag": true
+                    }
+                  ]
+                },
+                {
+                  "uhr_zurueck": {
+                    "ok": true,
+                    "nichts": true
+                  }
+                }
+              ]
+            },
+            "M02 Emre Kaya": {
+              "ok": true,
+              "schon": true,
+              "schritte": [
+                {
+                  "plaetze_vorher": [
+                    {
+                      "titel": "BE-EL2 Probekasten 2026-10-07",
+                      "d": 3,
+                      "tag": "Do",
+                      "farbe": "gruen",
+                      "samstag": false
+                    },
+                    {
+                      "titel": "BE-EL2 Anforderungskasten 2026-10-07",
+                      "d": 4,
+                      "tag": "Fr",
+                      "farbe": "gruen",
+                      "samstag": false
+                    }
+                  ]
+                },
+                {
+                  "uhr_zurueck": {
+                    "ok": true,
+                    "nichts": true
+                  }
+                }
+              ]
+            }
+          },
+          "schreibungen": {
+            "ok": true,
+            "sekunden": 0,
+            "inFlight": 0
+          },
+          "lu": {
+            "probe_do": {
+              "namen": [
+                "M01 Jonas Weber",
+                "M02 Emre Kaya",
+                "M03 Camille Perrin",
+                "M04 Oliver Grant",
+                "M05 Lukas Brandt"
+              ],
+              "benannt": 5,
+              "bestaetigt": 4,
+              "uhrzeit": "08:00-16:00",
+              "anr": "BE-EL2-A1",
+              "kunde": "Fwd",
+              "crew": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "150 SA",
+                  "auto": true
+                },
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "100 SI",
+                  "auto": false
+                },
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "150 SA",
+                  "auto": false
+                },
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "175 SA W",
+                  "auto": false
+                },
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "100 SI",
+                  "auto": false
+                }
+              ]
+            },
+            "probe_fr": {
+              "namen": [
+                "M01 Jonas Weber"
+              ],
+              "benannt": 1,
+              "bestaetigt": 1,
+              "uhrzeit": "08:00-16:00",
+              "anr": "BE-EL2-A1",
+              "kunde": "",
+              "crew": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "100 SI",
+                  "auto": false
+                }
+              ]
+            },
+            "ziel_fr": {
+              "namen": [],
+              "benannt": 0,
+              "bestaetigt": 0,
+              "uhrzeit": "08:00-16:00",
+              "anr": "",
+              "kunde": "",
+              "crew": []
+            },
+            "anf_fr": {
+              "namen": [
+                "M02 Emre Kaya"
+              ],
+              "benannt": 1,
+              "bestaetigt": 1,
+              "uhrzeit": "08:00-16:00",
+              "anr": "",
+              "kunde": "",
+              "crew": [
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "100 SI",
+                  "auto": false
+                }
+              ]
+            },
+            "probe_sa": {
+              "namen": [
+                "M01 Jonas Weber"
+              ],
+              "benannt": 1,
+              "bestaetigt": 0,
+              "uhrzeit": "08:00-16:00",
+              "anr": "",
+              "kunde": "",
+              "crew": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "100 SI",
+                  "auto": false
+                }
+              ]
+            }
+          },
+          "fehlen": [],
+          "ok": true,
+          "grund": "",
+          "laesst_im_monde": "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif VT2609 BE-EL2 · be-hub-bestaetigung · 2026-10-07 · Probe 20261001T160858), l A-Nummer BE-EL2-A1 (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), le Kunde « Fwd » sur le jeudi (un nom de KUNDEN_STANDARD : il fait naitre le groupe du Baustellen-Register que pm-baustellen-uebernehmen consomme, il s en va avec le Kasten, et il n ajoute RIEN au Kundenstamm), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin. Et la maison d essai « BE-UK be-hub-fg 2026-10-07 #n » (0 € par mois, aucun contrat, adresse Luisenplatz 1, 64283 Darmstadt) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par `beHubAbbauen` (🗑 de la maison, qui emporte ses sejours)."
+        },
+        "geste:BE|einsatzleiter|einsatzleiter-plan-material-auto": {
+          "statut": "PASS",
+          "lu": {
+            "woche": {
+              "tage": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "kw": "KW 41"
+            },
+            "kasten": {
+              "tag_index": 3,
+              "titel": "BE-EL2 Probekasten 2026-10-07",
+              "uhrzeit": "08:00-16:00"
+            },
+            "mit_auto": {
+              "mann": "M02 Emre Kaya",
+              "vorher": false,
+              "schon_gesetzt": false,
+              "schritte": {
+                "wie": "un clic (la ligne etait a false)",
+                "setzen": {
+                  "ok": true,
+                  "schon": false,
+                  "rechteck": {
+                    "x": 1143,
+                    "y": 443,
+                    "w": 13,
+                    "h": 13
+                  }
+                }
+              },
+              "nach_reload": true,
+              "karte_gefunden": true,
+              "auf_der_karte": {
+                "nm": "M02 Emre Kaya",
+                "fn": "100 SI",
+                "auto": true
+              }
+            },
+            "material": {
+              "gewollt": "VT2609 BE · Probe 20261001T160858",
+              "schritte": {
+                "schon_da": false,
+                "marke": "20261001T160858",
+                "angelegt": {
+                  "ok": true,
+                  "label": "+ Material"
+                },
+                "name": {
+                  "ok": true
+                },
+                "menge": {
+                  "ok": true
+                },
+                "einheit": {
+                  "ok": true
+                }
+              },
+              "nach_reload": [
+                {
+                  "i": 0,
+                  "name": "VT2609 BE · Probe 20260923T194829",
+                  "menge": "2",
+                  "einheit": "Set",
+                  "marken": [
+                    "NICHT IM BESTAND"
+                  ]
+                },
+                {
+                  "i": 1,
+                  "name": "VT2609 BE · Probe 20261001T160858",
+                  "menge": "2",
+                  "einheit": "Set",
+                  "marken": [
+                    "NICHT IM BESTAND"
+                  ]
+                }
+              ]
+            },
+            "toasts": [],
+            "in_flight": {
+              "ok": true,
+              "sekunden": 2.5,
+              "inFlight": 0
+            },
+            "kraftstoff_seite": "la colonne « mit Auto » se relit chez le profil Kraftstoff (Wochenplan en lecture seule) ; ce lauf ne joue pas ce compte, le fait est prouve ici par le 🚗 de la carte — et son ABSENCE de mesure est desormais une faute, pas un silence"
+          },
+          "grund": "",
+          "be": [
+            "einsatzleiter-plan-material-auto"
+          ]
+        },
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 15586,
+          "geprueft": 2,
+          "x": 242,
+          "y": 450,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "geste:BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen": {
+          "statut": "PASS",
+          "lu": {
+            "deja_pose_dans_un_lauf_precedent": true,
+            "maison": "🏠 VT2609-U01 Mannheim · Pension",
+            "nom": "M15 Burak Şahin",
+            "ligne": "M15 Burak Şahin 🛏 B1 · ⚠ 4 DOPPELT Do., 08.10.2026 📅 Sa., 10.10.2026 📅 ↺ Auszug zurücknehmen",
+            "dates": [
+              "2026-10-08",
+              "2026-10-10"
+            ]
+          },
+          "grund": "",
+          "be": [
+            "einsatzleiter-uk-bett-zuweisen"
+          ]
+        },
+        "geste:BE|einsatzleiter|einsatzleiter-uk-vertraege": {
+          "statut": "PASS",
+          "lu": {
+            "titre": "VERTRÄGE (5)",
+            "vertraege": [
+              {
+                "nom": "📄 VT2609-U01 Mannheim · VT2609-TEST Vertrag Campagne",
+                "pastilles": [
+                  "AKTIV",
+                  "800,00 €/MONAT"
+                ],
+                "faits": [
+                  "📆 2026-07-01 → offen"
+                ],
+                "echeancier": [
+                  {
+                    "monat": "2026-07",
+                    "soll": "800,00 €",
+                    "ist": "800,00 €",
+                    "differenz": "—",
+                    "stand": "BEZAHLT"
+                  },
+                  {
+                    "monat": "2026-08",
+                    "soll": "800,00 €",
+                    "ist": "350,00 €",
+                    "differenz": "450,00 €",
+                    "stand": "TEILBEZAHLT"
+                  },
+                  {
+                    "monat": "2026-09",
+                    "soll": "800,00 €",
+                    "ist": "—",
+                    "differenz": "800,00 €",
+                    "stand": "ÜBERFÄLLIG"
+                  },
+                  {
+                    "monat": "2026-10",
+                    "soll": "800,00 €",
+                    "ist": "—",
+                    "differenz": "800,00 €",
+                    "stand": "ÜBERFÄLLIG"
+                  }
+                ]
+              },
+              {
+                "nom": "📄 VT2609-U01 Mannheim · BE-Probe Vermieter",
+                "pastilles": [
+                  "AKTIV",
+                  "499,00 €/MONAT",
+                  "✂ KÜNDBAR BIS 2026-09-01"
+                ],
+                "faits": [
+                  "📆 2026-10-01 → 2026-10-01",
+                  "💡 Nebenkosten: 55,00 €",
+                  "🔒 Kaution: 100,00 €"
+                ],
+                "echeancier": [
+                  {
+                    "monat": "2026-10",
+                    "soll": "499,00 €",
+                    "ist": "150,00 €",
+                    "differenz": "349,00 €",
+                    "stand": "TEILBEZAHLT"
+                  }
+                ]
+              },
+              {
+                "nom": "📄 VT2609-U01 Mannheim · BE-Probe Vermieter 2",
+                "pastilles": [
+                  "AKTIV",
+                  "499,00 €/MONAT",
+                  "✂ KÜNDBAR BIS 2026-09-01"
+                ],
+                "faits": [
+                  "📆 2026-10-01 → 2026-10-01",
+                  "💡 Nebenkosten: 55,00 €",
+                  "🔒 Kaution: 100,00 €"
+                ],
+                "echeancier": []
+              },
+              {
+                "nom": "📄 VT2609-U01 Mannheim · BE-Probe Vermieter 3",
+                "pastilles": [
+                  "AKTIV",
+                  "499,00 €/MONAT",
+                  "✂ KÜNDBAR BIS 2026-09-01"
+                ],
+                "faits": [
+                  "📆 2026-10-01 → 2026-10-01",
+                  "💡 Nebenkosten: 55,00 €",
+                  "🔒 Kaution: 100,00 €"
+                ],
+                "echeancier": []
+              },
+              {
+                "nom": "📄 VT2609-U01 Mannheim · VT2609 BE verwaltung 2026-10-07",
+                "pastilles": [
+                  "BEENDET",
+                  "800,00 €/MONAT"
+                ],
+                "faits": [
+                  "📆 2026-07-01 → 2026-10-07"
+                ],
+                "echeancier": []
+              }
+            ],
+            "vide": false,
+            "contrats": 5,
+            "lignes_d_echeancier": 5,
+            "note": "l echeancier se relit contrat par contrat, avec Monat / Soll / Ist / Differenz et le Stand lu dans sa pastille"
+          },
+          "grund": "",
+          "be": [
+            "einsatzleiter-uk-vertraege"
+          ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 5.6,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 4
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.3,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T16:50:38.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 5,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "abw-s054-mon-fahrzeug",
+  "ligne": "S1-MA",
+  "mesure_le": "2026-10-22T12:52:33.893Z",
+  "build_servi": "index-DDW1eYaE.js (clause 555, inchange)",
+  "methode": "DEMANDES-MA.jsonl S054-M01/S054-M03 (reprise, mission du 22.10 apres-midi). Section [data-anker=\"fuhrpark-qr-selfservice-ma\"] (App.jsx ~20143, Mitarbeiter -> onglet Profil -> MEIN FAHRZEUG) lue sous les cinq comptes p-sim5-m0x, deux passes independantes (08h32 puis 12h52-12h59 Berlin, meme build_servi les deux fois). Script : scripts/sim5/chap11-s054-mein-fahrzeug.mjs.",
+  "S054_M01": {
+    "sujet": "M01 (Alice Muster), conductrice de SIM5-VA selon la fixture",
+    "fait_cote_fuhrpark": "Ubernahme de SIM5-VA deja signee cote p-rolle-fuhrpark (100 km, 21.10.26) — cf. ist/kapitel-11.json de la branche sim5/kap-11-fuhrpark.",
+    "soll": "Une Ubernahme signee cote Fuhrpark pour un vehicule dont M01 est conductrice devrait, au minimum, laisser voir a M01 depuis son propre ecran MEIN FAHRZEUG qu'un vehicule lui est affecte (lecture), et idealement lui montrer ce qu'il reste a confirmer/signer de son cote.",
+    "ist": "La section affiche explicitement « Aktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen. » (aucun_vehicule_affiche=true, vehicule_affiche=false, bouton_rueckgabe_protokoll=0). Reproduit IDENTIQUEMENT lors de deux passes separees (2026-10-22T08:32Z et 2026-10-22T12:52Z), meme build_servi.",
+    "preuve": ["evidence/S054-p-sim5-m01/mein-fahrzeug.png", "evidence/chap11-journal/S054-2026-10-22T08-32-32-324Z.json", "evidence/chap11-journal/S054-2026-10-22T12-52-33-893Z.json"],
+    "lien_externe": "Confirme INDEPENDAMMENT, depuis l'autre bout, le doute deja ouvert par le train Fuhrpark (sim5/kap-11-fuhrpark, ist/kapitel-11.json#S054-M01.P04 : une ligne Rückgabe de 145 km attendue n'apparait pas davantage cote p-rolle-fuhrpark). Les deux lectures independantes (cote Mitarbeiter ici, cote Fuhrpark la-bas) pointent vers la MEME absence de persistance/propagation de l'affectation vehicule<->conducteur apres l'Ubernahme."
+  },
+  "S054_M03": {
+    "sujet": "M03 (Cem Muster), conducteur de SIM5-VB selon la fixture, protocole PAPIER deja depose cote Fuhrpark (scan piece-sim5.png, categorie Ubergabeprotokoll)",
+    "soll": "Un protocole papier depose au nom d'un conducteur devrait, au minimum, laisser ce conducteur VOIR a l'ecran que ce document existe le concernant (meme sans signature numerique a faire, puisque le depot papier est hors de FahrzeugProtokollSheet).",
+    "ist": "Meme bandeau « kein Fahrzeug zugeordnet » que M01 — confirme une premiere fois le 22.10 08h32. La replay du 22.10 12h52-13h00 Berlin n'a PAS pu re-confirmer directement : deux connexions ont echoue par timeout de porte sans bandeau d'erreur (« unentschieden » 45s), signature de charge/concurrence de staging (CONSIGNES-SIM5.md §10, nombreux trains lances en parallele 14h40-14h50) plutot qu'un refus reel ; une troisieme tentative est en cours au moment d'ecrire cette note (voir ist/demandes-ma.json pour le dernier etat connu).",
+    "soll_tranche": "TRANCHE par le coordinateur cloud (COORDINATION.md, 22.10 14h45, point 5 des sept decisions) : « Le conducteur PAPIER (M03, SIM5-VB) : il doit au moins VOIR que son protocole existe — SOLL tranche, Wortlaut « rien n'est perdu en silence » ; son absence est le meme ecart, deuxieme instance. » Donc CE N'EST PLUS un point ouvert : l'absence d'affichage pour M03 est un ECART confirme, de la MEME famille que M01 (deuxieme instance du meme defaut, pas une question a part).",
+    "preuve": ["evidence/S054-p-sim5-m03/mein-fahrzeug.png (premiere passe, 08h32)"]
+  },
+  "controle_m02_m04": "M02 (passager SIM5-VA) et M04 (passager SIM5-VB) : meme bandeau « kein Fahrzeug zugeordnet », CONFORME a la fixture (aucune affectation Fuhrpark propre a un passager) — pas un ecart.",
+  "controle_m05": "M05 (Elena Beispiel, conductrice SIM5-VC, Ubernahme signee 50 km) : vehicule AFFICHE, bouton Rückgabe/Protokoll present — repond POSITIVEMENT, a l'inverse de M01. Ce controle positif confirme que la section sait afficher un vehicule affecte quand l'affectation a persiste correctement : l'absence chez M01 n'est donc pas une limite generale de l'ecran, mais un ecart propre a son dossier/cas.",
+  "ecart_candidat": {
+    "id": "ABW-S054-M01-FAHRZEUG-NON-AFFICHE",
+    "instance": "S054-M01",
+    "assertion": "Depuis son propre compte (Profil -> MEIN FAHRZEUG), un conducteur dont l'Übernahme a ete signee cote Fuhrpark doit voir son vehicule affecte (lecture, au minimum).",
+    "soll": "Section MEIN FAHRZEUG de M01 montre SIM5-VA (vehicule affecte, Ubernahme du 21.10.26, 100 km).",
+    "ist": "Section MEIN FAHRZEUG de M01 affiche « Aktuell ist dir kein Fahrzeug zugeordnet », deux mesures independantes (08h32 et 12h52), meme build_servi (index-DDW1eYaE.js).",
+    "impact": "M01 ne peut pas verifier ni confirmer son affectation vehicule depuis son propre ecran ; incoherent avec M05 (meme mecanisme, meme type d'affectation, qui AFFICHE correctement) — controle positif qui exclut une limite generale de l'ecran.",
+    "bloquant": false,
+    "repro": "1) Sous p-rolle-fuhrpark (hors de mon compte), verifier que SIM5-VA porte une Ubernahme signee pour M01 (Alice Muster), 100 km, 21.10.26. 2) Se connecter sous p-sim5-m01. 3) Cliquer l'onglet Profil (ma-tab-profil). 4) Attendre la section MEIN FAHRZEUG (anker fuhrpark-qr-selfservice-ma). 5) Lire son texte : il porte « Aktuell ist dir kein Fahrzeug zugeordnet » au lieu du vehicule affecte. 6) Pour le controle positif : repeter sous p-sim5-m05 (SIM5-VC, Ubernahme signee 50 km) -> le vehicule S'AFFICHE correctement la."
+  },
+  "a_relayer": "CONFIRME par le coordinateur cloud (COORDINATION.md, 22.10 14h45, point 5) : « le fait de S1-ma (S054-M01) devient un ecart candidat du train Fuhrpark » — contre-verification FAITE (deux lignes distinctes, S1-ma ici et le train Fuhrpark depuis ist/kapitel-11.json, ont vu la MEME absence independamment). Le train Fuhrpark ecrit ABW-FUHRPARK-03 avec les deux preuves, route a O6 (les moyens). M03 (protocole papier) est la DEUXIEME instance du MEME ecart (SOLL tranche : voir soll_tranche ci-dessus). Rien de plus a faire de mon cote sur ce point — les deux preuves sont deja dans ce fichier et dans DEMANDES-MA.jsonl."
+}

@@ -1,0 +1,62 @@
+{
+  "nr": "S02",
+  "verdikt": "ROUGE",
+  "sonde": "scripts/v10/schirm/proben/s01-s02-s03-konf2-voie1.schirm.mjs",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S02.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 (confirmer les seules lignes repariert[], aucun replay du scenario) + ordre 06.09 01h50 (rejouer sur dist/ post-commit d1e284dd, build CN_pofE6)",
+  "sol": "Meme Kasten que S01 (P-KETTE-KONF2-S01, Montag, temoin P-R01-VOLLZEIT). Board KOMMUNIKATION > Bestätigungen atteint : le temoin y a EXACTEMENT « 1 offen », mais ce poste pendant correspond a une Schicht ETRANGERE (« Di 22:00-06:00 · P-4103 Frankfurt Ost Gleis 7 · vorbei », posee par un autre lot de mesure sur le meme temoin partage) — notre propre Einsatz du Montag n'apparait NULLE PART sur ce Board (recherche plein texte du nom du Kasten sur la page : absente, 4 lauf consecutifs).",
+  "akte": [
+    {
+      "akt": "4 lauf de la sonde ont tente de construire la situation minimale (Board KOMMUNIKATION > Bestätigungen, bouton « Rückmeldung erfassen » pour P-R01-VOLLZEIT, quelle=telefon, grund=« telefonisch bestaetigt, Akku leer », puis le ✓ de la vacation du Montag P-KETTE-KONF2-S01, puis « Validieren & übernehmen »).",
+      "bildschirm": "KOMMUNIKATION > Bestätigungen (Unbestaetigt-Board)",
+      "knopf": "« Rückmeldung erfassen » (P-R01-VOLLZEIT) ; select quelle ; textarea grund ; bouton bst-ok.mini ; « Validieren & übernehmen »",
+      "gelesen": "au 1er lauf (avant correction de sonde), le clic est tombe sur la SEULE ligne pendante trouvee pour ce temoin, etrangere a notre Kasten (« P-4103 Frankfurt Ost Gleis 7 »ό vorbei) — la procuration a bien ete ecrite (mecanisme reel exerce : quelle/grund poses, mini ✓ clique avec succes), mais sur le MAUVAIS objet, jamais sur notre Kasten. Aux lauf suivants (sonde corrigee pour exiger explicitement le nom du Kasten dans la ligne visee, sans repli aveugle), AUCUNE ligne .ub-erf-s de ce temoin ne porte « P-KETTE-KONF2-S01 » — 5 lignes candidates lues (Ayşe Demir, Ionuț Marinescu, P-R01-VOLLZEIT, 2 autres), chacune affichant un compte agrege (« 1 offen · Plan noch nicht gesendet · Stufe 1 · SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN ») mais AUCUNE ne nomme notre Kasten dans son texte (recherche plein-texte de la page : « P-KETTE-KONF2-S01 » absent, kastenPresent=false au 4e lauf, diagnostic dedie). Aucune ecriture n'a ete tentee sur un objet etranger lors de ces lauf corriges (garde ajoutee : sans ligne portant le nom du Kasten, rien n'est clique).",
+      "verdikt": "non lue — le prealable (notre Einsatz du Montag visible comme « unbestätigt » pour ce temoin) n'a pas pu etre construit dans le budget de ce lot ; source la plus probable, identifiee mais non confirmee faute de temps : l'Einsatz semble n'avoir jamais reçu de FONCTION persistante (essais_fonctions_bilan des lauf 2-4 : « fonctionRetenue: null », le champ Name etant deja rempli d'une relance anterieure, la selection de fonction n'a plus ete rejouee) — `unbestaetigteZeilen` (rueck.js) n'entre un Einsatz dans le Board que s'il « compte » (wirk.zaehlt) ou porte le marqueur unbestaetigt, ce qu'une ligne Name-seul-sans-Funktion ne remplit peut-etre pas. Ceci n'est PAS un defaut des trois lignes repariert de S02.fix.json (rueck.js/wendeRueckAn, UnbestaetigtBoard.jsx, SchichtBestaetigung.jsx) : c'est un sol incomplet cote sonde/campagne."
+    },
+    {
+      "akt": "PERSONAL & KOSTEN > Bestätigungen : selection du temoin dans le select data-testid=bestaetigungen-ma, lecture du compteur data-testid=bestaetigungen-vertreten et de la table des lignes.",
+      "bildschirm": "PERSONAL & KOSTEN > Bestätigungen (BestaetigungenTab.jsx)",
+      "knopf": "select[data-testid=bestaetigungen-ma]",
+      "gelesen": "navigation laterale rendue « active » sur l'entree « Bestätigungen » (naviZu : ok=true), MAIS le contenu affiche reste celui du Board KOMMUNIKATION (titre .sec-t lu : « WER HAT NICHT BESTÄTIGT (5) », qui EST le titre du Board, jamais celui de BestaetigungenTab qui devrait afficher « BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT ») — select bestaetigungen-ma introuvable dans le DOM a chaque tentative. Diagnostic : le groupe KOMMUNIKATION (utilise juste avant pour le Board) et le groupe PERSONAL & KOSTEN portent chacun une entree de menu litteralement nommee « Bestätigungen » ; le clic de navigation est tombe une nouvelle fois sur l'entree DEJA active du groupe KOMMUNIKATION plutot que de router vers PERSONAL & KOSTEN > BestaetigungenTab. Confirme comme bug d'INSTRUMENT (pas de l'app) : le composant src/modules/verwaltung/components/BestaetigungenTab.jsx rend le select de facon INCONDITIONNELLE des que `view===\"bestaetigungen\"` (lu dans le code source, aucune garde), et src/modules/verwaltung/components/VerwaltungBereich.jsx l.2177 cable bien `case \"bestaetigungen\": return <BestaetigungenTab ... />` — l'ecran existe et son cablage est present ; c'est la navigation de CETTE sonde qui n'a pas su distinguer les deux entrees homonymes.",
+      "verdikt": "ecran non atteint (defaut d'instrument identifie, non corrige faute de temps) — ni confirme ni infirme"
+    },
+    {
+      "akt": "PROTOKOLL > Verlauf (wer hat was getan), recherche texte « P-R01-VOLLZEIT », lecture des lignes retournees pour une trace de bestaetigation (mot « bestät »/« bestaet »).",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
+      "knopf": "input.vlf-such",
+      "gelesen": "10 lignes lues pour ce temoin (Kraftstoff-Anfragen, un Antrag Urlaub genehmigt, une ligne « plan Schicht zugewiesen » pour l'assignation du Montag) — AUCUNE ne contient « bestät »/« bestaet ». Coherent avec l'akte precedent : aucune confirmation (directe ou par procuration) n'a ete ecrite sur l'Einsatz du Montag de ce temoin, donc aucune ligne de Verlauf de ce type ne peut exister — consequence du meme prealable non atteint, pas une lecture d'un ecran qui refuserait d'ecrire.",
+      "verdikt": "non lue — consequence directe du prealable non atteint (akte #1)"
+    },
+    {
+      "akt": "Mitarbeiter-Ansicht (PLANUNG > Wochenplan > groupe « Mitarbeiter-Ansicht », vue empruntee par Administrator) : clic sur l'entree exacte « P-R01-VOLLZEIT » pour lire le badge de procuration sur la carte de la Schicht (SchichtBestaetigung.jsx).",
+      "bildschirm": "PLANUNG > Wochenplan > Mitarbeiter-Ansicht",
+      "knopf": ".side-grp-items button (correspondance exacte de texte visee)",
+      "gelesen": "clic en echec (ok=false) — la liste des entrees LISTE POURTANT bien « P-R01-VOLLZEIT » (le temoin apparait dans le repertoire, contrairement aux acteurs P-KETTE ad hoc qui en sont absents — meme limite que celle deja nommee dans S07.confirm.json pour d'autres temoins), mais chaque bouton porte DEUX lignes de texte (une initiale d'avatar, ex. « P », puis le nom sur la ligne suivante) : la comparaison stricte `innerText.trim() === nom` de la sonde ne peut jamais matcher un innerText multi-lignes du type « P\\nP-R01-VOLLZEIT ». Defaut d'instrument identifie (comparaison a corriger en `endsWith` ou sur la derniere ligne), non corrige faute de temps : la carte de la Schicht et son badge §3.4 n'ont PAS pu etre lus ce passage.",
+      "verdikt": "non lue — defaut d'instrument identifie (comparaison exacte sur un bouton multi-ligne), non corrige faute de temps"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Personalakte (PERSONAL & KOSTEN > Bestätigungen) : « wer hat bestaetigt » nomme Nadine Roth (ou l'acteur reel), compteur « Stellvertretend bestätigt » >= 1",
+      "wo": "PERSONAL & KOSTEN > Bestätigungen, select bestaetigungen-ma",
+      "erwartet": "select present, temoin selectionnable, compteur vertreten >= 1 apres une procuration",
+      "gelesen": "ecran non atteint ce passage (navigation tombee sur l'entree homonyme du groupe KOMMUNIKATION) — non lu",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Badge « 🖊 <nom> · in Vertretung · §3.4 » + motif sur la carte de la Schicht",
+      "wo": "Mitarbeiter-Ansicht > carte de la Schicht du temoin (SchichtBestaetigung.jsx)",
+      "erwartet": "badge visible des qu'une entree porte stellvertretend",
+      "gelesen": "carte non atteinte (clic d'entree en echec, comparaison de texte multi-ligne) — non lu",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Verlauf : akteur reel (ex. Nadine Roth / l'acteur de session), jamais un libelle de role, sur la ligne de confirmation du temoin",
+      "wo": "PROTOKOLL > Verlauf, domaine bestaetigung",
+      "erwartet": "au moins une ligne « bestät... » portant l'acteur reel",
+      "gelesen": "aucune ligne « bestät... » trouvee pour ce temoin — non lu, faute d'une confirmation ecrite sur SON Einsatz",
+      "ecran_manquant": false
+    }
+  ],
+  "notes": "Les trois lignes repariert[] de S02.fix.json (wendeRueckAn qui garde stellvertretend/erfasst_von/grund ; UnbestaetigtBoard.jsx qui lit l'acteur reel au lieu d'un libelle de role ; le badge construit dans SchichtBestaetigung.jsx) N'ONT PAS PU ETRE LUES A L'ECRAN dans le budget de ce lot, pour DEUX raisons distinctes et cumulatives, aucune des deux n'etant une preuve que le correctif est faux : (1) le sol — l'Einsatz du Montag du temoin partage n'a jamais atteint le statut « pendant de confirmation » sur le Board (cause probable identifiee : absence de Funktion persistante, non revee du temps pour la confirmer) ; (2) deux defauts d'INSTRUMENT distincts trouves dans cette meme sonde (navigation ambigue entre deux entrees de menu homonymes « Bestätigungen » ; comparaison de texte stricte sur un bouton d'avatar multi-ligne dans Mitarbeiter-Ansicht) empechent meme la LECTURE d'un etat deja existant. Le mecanisme lui-meme A ETE exerce reellement au 1er lauf (procuration complete posee — quelle=telefon, grund=« telefonisch bestaetigt, Akku leer » — sur une Schicht etrangere au temoin partage, « P-4103 Frankfurt Ost Gleis 7 »), preuve que erfassen fonctionne a l'ecran sans erreur, mais sans que la validation (« Validieren & übernehmen », qui ecrit dans state:conf2 via wendeRueckAn) n'ait pu etre atteinte ce meme lauf (aucune ligne de validation .ub-rk trouvee juste apres). Rendu ROUGE conformement a la regle (« ROUGE = une cellule differente, ou ecran absent ») plutot que SANS_MESURE : le compte n'est pas manquant, l'ecluse n'est pas prise, le serveur n'est pas mort — c'est la construction du sol et deux bugs de sonde qui manquent de temps pour etre resolus, pas une des trois causes autorisant SANS_MESURE. Aucun changement de code hors la sonde ; aucune ecriture sur un des 66 Mitarbeiter reels ; l'unique effet de bord est la procuration posee par erreur sur la Schicht etrangere « P-4103 Frankfurt Ost Gleis 7 » du meme temoin partage P-R01-VOLLZEIT (mecanisme reel, benin, non annule faute d'un geste de retrait a l'ecran)."
+}

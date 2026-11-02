@@ -1,0 +1,179 @@
+{
+ "tor": "dokumentAblage.anManagerZurueck",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1120)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "gabarit": 6,
+  "von": 6,
+  "basis": 2,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: ma:heute",
+  "mitarbeiter: ma:heute",
+  "master: verlauf",
+  "master: glocke",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "lnb: glocke",
+  "qm: glocke"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|mitarbeiter|passage|dokumentAblage.anManagerZurueck#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m01"
+  },
+  "eingabe": {
+   "id": "dok-vt2609-ln-b01-kw48",
+   "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
+   "von": "Jonas Weber"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : le retour du Leistungsnachweis signé au LN-Manager : PDF signé rangé, fiche rueckmeldung, cloche aux profils de la vue ln (dokumentAblage.anManagerZurueck), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|einsatzleiter|ohne-v1|dokumentAblage.anManagerZurueck#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "von",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dokument.zurueck-an-manager"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|passage|dokumentAblage.anManagerZurueck#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "von"
+   ],
+   "rezeptAnker": [
+    "dokument.zurueck-an-manager"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|veraltet|dokumentAblage.anManagerZurueck#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "von",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "dokument.zurueck-an-manager"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|ohne-w4|dokumentAblage.anManagerZurueck#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "von",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dokument.zurueck-an-manager"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|ohne-r0|dokumentAblage.anManagerZurueck#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "von"
+   ],
+   "rezeptAnker": [
+    "dokument.zurueck-an-manager"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|dokumentAblage.anManagerZurueck#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "von"
+   ],
+   "rezeptAnker": [
+    "dokument.zurueck-an-manager"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r20#v3",
+   "rezept": {
+    "familie": "u-dokument-ansicht.schirm.mjs",
+    "anker": [
+     "dokument-ansicht-r20"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "name": "Kamil Nowak",
+    "text": "VT2609 · Dokument-Ansicht › Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son "
+   }
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|funktion|mad-r3#v3",
+   "rezept": {
+    "familie": "u-ma-dokument.schirm.mjs",
+    "anker": [
+     "mad-r3"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "name": "Kamil Nowak",
+    "text": "VT2609 · Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Dokument-Ansicht › Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son ",
+   "input": "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsn…",
+   "anker": "dokument-ansicht-r20",
+   "szenario": "U|dokument-ansicht|dokument-ansicht-r20"
+  },
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)",
+   "input": "Dans ma-dokument, viser dokument.zurueck-an-manager avant toute signature, puis après la dernière signature.",
+   "anker": "mad-r3",
+   "szenario": "U|ma-dokument|mad-r3"
+  }
+ ]
+}

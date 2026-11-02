@@ -1,0 +1,85 @@
+{
+  "joue_le": "2026-09-13T09:12:42.970Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-verwaltung",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T09:00:00.000Z",
+  "sondes": [
+    {
+      "nom": "rz-frei-verwaltung",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Verwaltung connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|verwaltung|0 · AU J+14 mesurée par le temps piloté : BLOCKED — la matrice des dossiers ne relit que 10 des 15 Mitarbeiter"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "navi_wahl_personal_kosten_schulungen": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "navi_wahl_personal_kosten_urlaub": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "geste:2026-10-07|verwaltung|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "dossiers": {
+              "gelesen": 10,
+              "erwartet": 15,
+              "fehlende": [
+                "M11 Sarah Collins",
+                "M12 Ioana Dumitru",
+                "M13 Piotr Zieliński",
+                "M14 Stefan Huber",
+                "M15 Burak Şahin"
+              ]
+            },
+            "radar": {
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (0) ⏳ Kein Dokument in der Warnfenster-Zone (J-30/J-7)."
+            },
+            "warnstufen": {
+              "typ": "🔒 Psychologische Untersuchung",
+              "vorher": "J-30J-7",
+              "nachher": "J-60J-30J-7"
+            },
+            "schulung_felder": {
+              "Thema": true,
+              "Mitarbeiter": true,
+              "Von": true,
+              "Bis": true
+            },
+            "schulung": {
+              "mitarbeiter": "M02 Emre Kaya",
+              "thema": "VT2609 Jahresunterweisung (geplant)",
+              "von": "2026-11-10",
+              "zeile": "🎓 VT2609 Jahresunterweisung (geplant) M02 Emre Kaya 10.11.26 – 10.11.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑"
+            },
+            "urlaubskonto": {
+              "gelesen": 15,
+              "erwartet": 15,
+              "auszug": "🏖 URLAUB-VERWALTUNG 📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert. Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M0"
+            }
+          },
+          "grund": "la matrice des dossiers ne relit que 10 des 15 Mitarbeiter"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

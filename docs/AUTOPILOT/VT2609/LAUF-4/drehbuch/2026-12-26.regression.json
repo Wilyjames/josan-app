@@ -1,0 +1,77 @@
+{
+  "tag": "2026-12-26",
+  "quelle": "regression",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
+  "gesten": [
+    {
+      "quelle": "regression",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "kontrollen": [],
+      "id": "2026-12-26|lohn|feiertage-weihnachten|2026-12#regression",
+      "tag": "2026-12-26",
+      "uhr": "2026-12-26T11:00",
+      "herkunft": "DEF:n272",
+      "tor": null,
+      "nach": [
+        "2026-12-25|mitarbeiter|feiertag-lesen|M01#regression"
+      ],
+      "rezept": {
+        "schirm": "lohnauto",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "warte": "lohn-monat-ouvrir"
+          }
+        ]
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Feiertage payés de décembre, par Mitarbeiter",
+            "regel": "payés selon le contrat (kategorienLohn) ; le Feiertag qui tombe un samedi ne paie pas deux catégories",
+            "code": "src/lib/lohn.js:941"
+          },
+          {
+            "was": "Brutto de décembre de M01",
+            "regel": "Nachweis = Lohn-Monat, au centime (une seule autorité d'arrondi, geldLinie)",
+            "code": "src/lib/lohn.js:507"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-monat-ouvrir",
+          "ankerArt": "data-anker",
+          "zustand": "décembre ouvert, Feiertage 25.12 et 26.12 comptés"
+        },
+        {
+          "profil": "mitarbeiter",
+          "konto": "p-vt2609-m01",
+          "schirm": "ma/stunden",
+          "anker": "ma-stunden-kopf",
+          "ankerArt": "data-anker",
+          "zustand": "le même Feiertag, la même catégorie"
+        }
+      ],
+      "deckt": [
+        "funktion:BE|lohn|lohn-monat-ouvrir"
+      ],
+      "text": "Le lendemain de Noël (un samedi, aussi Feiertag), la Lohn relit décembre : les Feiertage payés selon le contrat, une catégorie par jour, Nachweis égal au Lohn-Monat"
+    }
+  ]
+}

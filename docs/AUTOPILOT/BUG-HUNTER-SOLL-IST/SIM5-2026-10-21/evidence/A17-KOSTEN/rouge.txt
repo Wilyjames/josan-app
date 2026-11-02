@@ -1,0 +1,10 @@
+# ROUGE D'ABORD — le rapprochement des couts A17, sur la fixture et les oracles.
+# Quatre clauses passent, UNE rougit : c'est le trou.
+
+ ✓ src/modules/statistik/__tests__/sim5-a17-kosten-rapprochement.test.js > A17 · ⓿ les oracles ferment d'eux-memes, avant qu'on s'en serve > WAGES + frais = COST, par site et en somme ; et COMPANY − PROJECT = le BUERO 2ms
+ ✓ src/modules/statistik/__tests__/sim5-a17-kosten-rapprochement.test.js > A17 · ① la paie par Baustelle est LUE au calcul central, et elle tombe sur l'oracle > chaque site sur son oracle, les seaux nommes, et la cloture Σ = GROSS-ALL 0ms
+ ✓ src/modules/statistik/__tests__/sim5-a17-kosten-rapprochement.test.js > A17 · ② LE RAPPROCHEMENT — Σ couts lus par le statistiker = Σ paies + frais > la paie monte par le transport, et la somme des couts tombe sur PROJECT-COST 3ms
+ × src/modules/statistik/__tests__/sim5-a17-kosten-rapprochement.test.js > A17 · ② LE RAPPROCHEMENT — Σ couts lus par le statistiker = Σ paies + frais > LE TROU, CHIFFRE : ce qui n'a pas de chantier ne monte pas — le transport le JETTE 6ms
+ ✓ src/modules/statistik/__tests__/sim5-a17-kosten-rapprochement.test.js > A17 · ② LE RAPPROCHEMENT — Σ couts lus par le statistiker = Σ paies + frais > LA CLOTURE DE L'ENTREPRISE : Σ couts par chantier + les seaux = COMPANY-COST 1ms
+AssertionError: AVANT 48400 ct presentes — APRES 32800 ct arrives : le seau est perdu en route: expected 32800 to be 48400 // Object.is equality
+      Tests  1 failed | 4 passed (5)

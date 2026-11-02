@@ -1,0 +1,100 @@
+# SCHULUNG COTE VERWALTUNG — MESURE, origin/sim5/kampagne — les pieces brutes
+
+## SUITE DE REFERENCE (src/modules/verwaltung, sur kampagne, AVANT toute pose)
+ Test Files  75 passed (75)
+      Tests  946 passed (946)
+-> aucun des cinq trous ne rougit : ce sont des trous d'EXIGENCE, pas des regressions.
+
+## LES TROIS PORTES D'UNE SCHULUNG (il y en a TROIS, pas une)
+  repository.js:1763  async schulungSpeichern(s)              creation + MODIFICATION
+  repository.js:1907  async schulungLoeschen(id, {grund, akteur})       ANNULATION
+  repository.js:1940  async schulungWiederherstellen({id, grund, akteur, drole})  RETOUR
+
+## ① LA MODIFICATION EST TRAITEE
+  repository.js:1833  const alt = s.id && S.schulungen.find((x) => x.id === s.id)
+  repository.js:1850  const neu = alt ? { ...alt, ...felder } : { id: s.id || uid(), ... }
+  repository.js:1851-1853  schulungen: alt ? S.schulungen.map(...) : [...S.schulungen, neu]
+  repository.js:1884  await melde(schulungAngekuendigtNotif(neu));   <- SANS condition sur `alt`
+
+## ② L'ANNULATION N'ENVOIE AUCUN AVIS
+  repository.js:1926-1930  spure({ aktion: "schulung_geloescht", ... })  <- et RIEN d'autre
+  (aucun melde, aucun notificationsRepository.sende dans toute la fonction)
+
+## ③ LE RETOUR PREVIENT LE BUREAU, PAS L'HOMME
+  repository.js:1968  notificationsRepository.sende({ an: "dispo:verwaltung",
+                        typ: "schulung_wiederhergestellt", ... })
+  et son propre commentaire, repository.js:1935-1938 :
+    « ④ cloche a la Verwaltung (le cout revient au recapitulatif, ET L'HOMME
+      REDEVIENT « in Schulung » SUR LA PERIODE) »
+
+## ④ NI LIEU NI HEURE DANS LE MODELE
+  repository.js:1770-1804, les champs ECRITS :
+    mitarbeiterId, thema, von, bis, datum, bisDatum, ablaufAm, baustelle,
+    stundenProTag, kosten, bezahlt, notiz
+  -> AUCUN `ort`, AUCUN `uhrzeit`.
+  ereignisse.js:1935  text: `${thema} · ${von}${bis && bis !== von ? `–${bis}` : ""}`
+  -> le lieu ne peut pas etre annonce : il n'existe pas.
+  (`baustelle` est l'IMPUTATION DU COUT — S23, « vide = cout general » — pas un lieu.)
+
+## ⑤ L'EMETTEUR NE VOIT JAMAIS SI L'AVIS EST PARTI
+  repository.js:55-59
+    async function melde(n) {
+      if (!n) return;
+      try { await notificationsRepository.sende(n); }
+      catch (e) { console.warn("[verwaltung] notification", e); }
+    }
+  -> erreur avalee, AUCUN retour. repository.js:1884 `await melde(...)` sans affectation.
+  VerwaltungBereich.jsx:1529  toast("✓ " + tt("Schulung gespeichert"))  <- rien sur l'avis.
+
+## ⑥ UNE SCHULUNG SANS DATE PASSE, ET EST DOUBLEMENT MUETTE
+  logic.js:694-714  schulungFehler : SEUL `thema` est obligatoire
+  VerwaltungBereich.jsx:1596  <DatumFeld value={form.von || form.datum || ""} ... />  (aucune contrainte)
+  consequences, mesurees :
+    logic.js:744       if (!s || !s.datum) continue;              -> AUCUNE cle de verrou
+    logic.js:825       ... && s.datum ...                          -> absente des « a venir »
+    ereignisse.js:1920 if (!id || !thema || !von) return null;     -> melde(null) -> AUCUN avis, AUCUN push
+  mais elle s'affiche, et son `kosten` entre au recapitulatif.
+
+## LA GRUPPENSCHULUNG « * » : COUVERTE, DANS QUATRE LECTEURS
+  logic.js:740  export const ALLE = "*";
+  logic.js:745  const wer = s.mitarbeiterId || ALLE;                  -> pose `*|<jour>`
+  logic.js:801  sperren.get(`${maId}|${tag}`) || sperren.get(`${ALLE}|${tag}`) || null
+                -> la NOMINATIVE d'abord (ordre du n°425, pour que le motif soit le bon)
+  logic.js:825  (s.mitarbeiterId ? s.mitarbeiterId === maId : !!maId)  -> decision 19, « par tete »
+  ereignisse.js:1925,1927  an: maId ? "ma:" + maId : "ma:*"  +  teile.push({ t: "alle" })
+  et einsatzsteuerung/logic.js:402-411 consomme deja la MEME paire, en respectant cet ordre.
+
+## CE QUI EST DEJA LA (et que je ne compte pas comme trou)
+  l'avis au MA pour creation ET modification, avec garde de repetition,
+    prioritaet "wichtig", textTeile traduisibles, ziel { tab: "profil" } (n°33)
+  le PUSH : notifications/repository.js:1615 et :1640  pushSpiegeln(r)
+            et l.933 « seuls les ecrits partent au miroir push »
+            gardes de lecture : hatPushSubscription, istPushKetteBereit
+  l'ecran annonce deja la regle :
+    « Waehrend der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die
+      Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zaehlen
+      als UP im Nachweis. »
+
+## TROIS HYPOTHESES A MOI, REFUTEES (chacune aurait fait un FAUX trou)
+  (a) « un Mitarbeiter oublie verrouille toute la maison » — REFUTE :
+      VerwaltungBereich.jsx:1590-1592  label « Mitarbeiter (leer = alle) »
+      et option vide « — alle / Gruppenschulung — ». Choix ETIQUETE, pas un oubli.
+  (b) « le push manque » — REFUTE : pushSpiegeln, ci-dessus.
+  (c) « la demi-journee est mal geree » — REFUTE : la maison porte une DUREE
+      (stundenProTag, n°469, 0-24 h) et AUCUNE heure de debut, donc le repli
+      ecrit dans l'ordre (« sinon la journee ») est exactement ce que le code fait.
+
+## NOTE DE CONTEXTE, PAS UN TROU
+  la porte n'a aucune garde sur `mitarbeiterId` : un appelant PROGRAMMATIQUE qui
+  omet le champ poserait un verrou maison-entiere sans un mot. L'ecran est clair,
+  la porte non. Aucun appelant de ce genre n'existe aujourd'hui.
+
+## LA LIMITE DE CETTE MESURE, DITE
+  Perimetre demande : modules/verwaltung (repository.js, VerwaltungBereich.jsx).
+  L'exigence (2) de l'ordre — LA SERRURE DU PLAN — ne vit PAS ici : elle vit dans
+  darfEingeplantWerden / la chaine abwesenheit, App.jsx pour le motif, et
+  einsatzsteuerung. Tout ce que ma mesure permet d'affirmer de ce cote : la
+  Verwaltung FOURNIT la bonne paire, et einsatzsteuerung/logic.js:402-411 la
+  CONSOMME en respectant l'ordre nominative-puis-groupe. Savoir si TOUTES les
+  portes d'ecriture du plan passent par la n'est PAS dans mon perimetre, et je ne
+  l'affirme pas.

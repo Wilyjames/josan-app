@@ -1,0 +1,12 @@
+# PREUVE DE SENTINELLE — CONSIGNES §0 bis (22.10, 20 h 30).
+#
+# Le cas ① a ete INVERSE : il ne constate plus la perte, il monte la garde devant la
+# ligne qui l'empeche (src/lib/storage.js l.711, le depot de la doctrine B).
+# Une garde ne vaut que si elle TOMBE quand ce qu'elle garde disparait.
+#
+# Worktree jetable sur HEAD, banc INVERSE en place, et SEULE la ligne du depot defaite :
+
+     × LE DÉFAUT D'ORIGINE, DEVENU IMPOSSIBLE — file d'avant (sans notaire) : après le rechargement la cellule porte QUAND MÊME le nom, parce que `sSet` dépose avant d'attendre 1714ms
+AssertionError: LA GARDE : sans notaire, le dépôt de `sSet` suffit — le nom est là dès le rechargement: expected '' to be 'P-R01-VOLLZEIT' // Object.is equality
+    214|       "LA GARDE : sans notaire, le dépôt de `sSet` suffit — le nom est…
+      Tests  1 failed | 6 passed (7)

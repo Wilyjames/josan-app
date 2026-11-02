@@ -1,0 +1,20 @@
+{
+  "quand": "2026-10-22T19:16:28.118Z",
+  "build_servi": "index-Bm9QYjqY.js",
+  "requetes_en_cours": [
+    "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=key%2Cversion%2Cupdated_at&updated_at=gt.2026-10-22T19%3A06%3A56.958Z&order=updated_at.asc&limit=1000",
+    "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal"
+  ],
+  "requetes_finies": [
+    "fini 503 https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.542df477-6d8b-4fbc-a4e9-24f23a45568b",
+    "fini 503 https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+    "fini 503 https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=key%2Cversion%2Cupdated_at&updated_at=gt.2026-10-22T19%3A06%3A56.958Z&order=updated_at.asc&limit=1000",
+    "fini 503 https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.app%3Ademoglobal",
+    "fini 503 https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.542df477-6d8b-4fbc-a4e9-24f23a45568b",
+    "fini 503 https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.542df477-6d8b-4fbc-a4e9-24f23a45568b"
+  ],
+  "accueil_texte": "JOSAN\nCOCKPIT\nWIRD GELADEN\n⚠ STAGING · TEST",
+  "menu_plan_direct_visible": false,
+  "menu_groupe_planung_visible": false,
+  "erreur": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"menue-eintrag-plan\"]')\u001b[22m\n"
+}

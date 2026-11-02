@@ -1,0 +1,21 @@
+{
+  "familie": "tor-global-globalDemoAktivieren",
+  "schirm": "diagnose",
+  "braucht": [],
+  "toren": [
+    "global.globalDemoAktivieren"
+  ],
+  "anker": [
+    "[data-anker=\"dg.master-schalter\"] button.btn-mini:has-text(\"Demo einschalten\")"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"dg.master-schalter\"] button.btn-mini:has-text(\"Demo einschalten\")",
+      "nav": true
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Vue « diagnose » (DiagnoseView.jsx). Ancres relues à la tête l4c-k2 ca8ba175d. AUCUN DES QUATRE BOUTONS DE CE GROUPE NE PORTE D'ANCRE : DiagnoseView.jsx n'en pose que sept (dg.pruefungen :227, dg.reparieren :274, dg.master-schalter :1006, dg.system-health :1055, diagnose.fehler.zahl :1088, diagnose.fehler.liste :1089, diagnose.echtzeit.kanal :1149), et pas une sur les boutons d'action. Les noms que la carte de CET donne pour ces portes (master-protokolle-leeren, master-dashboards-zuruecksetzen, master-backup-mois-reouvert, master-demo-globale-on/off) sont des FICHES de src/diagnose/seiten-abdeckung.json, pas des ancres du DOM : ankerPruefen les refuse tous les cinq. Les pas visent donc la classe et le libellé allemand, comme la maison le fait ailleurs. SEUL GROUPE DE CE LOT DONT LE BOUTON VIT SOUS UNE ANCRE RÉELLE : `dg.master-schalter` (:1006), résolue par ankerPruefen. Le bouton lui-même n'en a pas : c'est `button.btn-mini` de la `.drow` « Globale Demo » (:1013-1014). UN SEUL BOUTON POUR DEUX PORTES, ET C'EST SON LIBELLÉ QUI DIT LAQUELLE : `{demoAn ? tt(\"Demo AUSSCHALTEN\") : tt(\"Demo einschalten\")}`. Le pas vise donc le libellé d'ALLUMAGE, et cela lui donne une garde gratuite : si la démo est déjà en marche, le bouton porte l'autre libellé, le pas ne trouve rien et le geste échoue EN DISANT POURQUOI — au lieu de cliquer et d'ÉTEINDRE la démo, c'est-à-dire de jouer la porte opposée. Les deux libellés ne sont préfixe ni l'un de l'autre, même en ignorant la casse comme le fait `:has-text`. LE `bestaetige` EST ASYMÉTRIQUE, ET C'EST L'APP QUI LE VEUT : `demoSchalten` (:924-933) n'ouvre une `frage` QUE dans la branche d'allumage (« Globale Demo EINSCHALTEN? », okLabel « Einschalten ») ; l'extinction appelle la porte directement. C'est pourquoi ce gabarit porte le pas et celui de `globalDemoDeaktivieren` ne le porte pas. Cette boîte n'a ni `eingabe` ni `wort` : rien à remplir, seulement à confirmer. `braucht` EST VIDE, ET C'EST MESURÉ : les gestes portent `akteur` et `rolle`, et L'ÉCRAN NE PASSE NI L'UN NI L'AUTRE depuis le geste — `wer` vient de `adminName() || \"Administrator\"` (:924) et `rolle` est la constante \"master\" écrite dans l'appel (:931). Exiger ces clefs ferait refuser des gestes pour des valeurs que la vue n'utilise pas. ⚙ 15.10, COHÉRENCE ET ANCRE D'ACTION, posées après coup et mesurées. ① `nav: true` sur le clic qui OUVRE la boîte : il n'écrit rien, l'écriture est le `bestaetige` (convention de la maison, tor-verwaltungRepository-psaBestellungLoeschen). J'avais annoté le MÊME cas de deux façons dans la même journée ; c'est corrigé, et le juge n'a pas bougé d'un geste — la vérité ne coûtait rien ici. ② `anker` déclare l'ancre de l'ACTION pour l'essai interdit. Elle était nécessaire parce que `ankerAusSchritten` (schritte.mjs:228-234) exige une valeur de type CHAÎNE : le pas `{bestaetige: true}` porte un booléen et n'est donc jamais vu, et un clic `nav` est écarté avant lui. Un gabarit dont le seul pas agissant est un `bestaetige` n'a AUCUNE ancre d'action, et chaque essai interdit sur sa porte est compté « sans ancre d'action » — la seule annotation vraie coûtait un rouge. `rezept.anker` du gabarit est l'échappée prévue par la maison (`aktionsAnker`, schritte.mjs:251-259) et elle le referme."
+}

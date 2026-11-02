@@ -1,0 +1,56 @@
+{
+  "nr": "S15",
+  "rolle": "korrektor",
+  "datum": "2026-09-05",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/15.json (ROUGE — « cellules non lues »)",
+  "repariert": [
+    {
+      "was": "L'ARGENT D'UN HOMME PARTI TOMBAIT A ZERO — et le fichier remis au Steuerberater versait un NEGATIF. Trois portes se tenaient par la main : (1) `mitarbeiterEntfernen` supprime `sd.loehne[id]` (n°168, voulu) ; (2) `lohnVoll` cherchait le taux par `maByName`, qui ne connait que `sd.mitarbeiter` — plus de fiche, donc `rate = 0` ; (3) `datevZeilen` n'ecarte une ligne que si le mois est VIDE, or le compteur d'Einsaetze reste. Le 2e tirage DATEV portait donc bien Elena Marin (S34 avait raison sur la LIGNE) et lui versait « 0,00 € brut · −14,00 € » : le Vorschuss se retenait toujours sur un salaire disparu. Reparation : le registre `sd.austritte` — deja tenu A PART de `loehne` depuis S34, pour que `verwaisteLohnsaetze` ne compte pas un depart comme un salaire orphelin — garde desormais ce sans quoi on ne sait pas payer : Personalnummer, Steuerklasse, contrat et taux. Une seule autorite le relit (`ausgeschiedenerStamm`), une seule porte la consulte au moment de payer (`lohnStamm`), et la garde de S34 tient mot pour mot : QUI REVIENT N'EST PLUS PARTI (une fiche vivante du meme nom fait taire le registre).",
+      "wo": "src/lib/stammdaten.js (`mitarbeiterEntfernen`, `ausgeschiedenerStamm`) · src/lib/lohn.js (`lohnStamm`, `lohnVoll` l.244)",
+      "beweis": "Banc S15 ③ « LE DEFAUT : apres le retrait, le mois d'Elena valait ZERO ». Mesure AVANT reparation, sortie vitest verbatim du CSV du mois : `\"Elena Marin\";;10;80.00;0.00;0.00;0.00;0.00;14.49;-14.00;0.49` — Steuerklasse vide, Grundlohn 0,00, Auszahlung −14,00 €. APRES : `\"Elena Marin\";1;10;80.00;1000.00;50.00;0.00;1050.00;14.49;1036.00;0.49`, identique au 1er tirage."
+    },
+    {
+      "was": "LE 2e TIRAGE CHANGEAIT LA CLE SOUS LAQUELLE LE STEUERBERATER RANGE L'HOMME. `datevZeilen` faisait `pnr = ma.personalnr || ma.id || A.name` : sans fiche, la Personalnummer basculait sur le NOM (colonne 1) et la Steuerklasse tombait a vide (colonne 3). Un comptable qui reçoit deux fichiers du meme mois avec deux cles differentes ouvre un second salarie. Le CSV du mois perdait la meme Steuerklasse par la meme cause (`stkl()`). Les deux portes lisent maintenant `lohnStamm` : fiche vivante d'abord, registre des departs ensuite.",
+      "wo": "src/modules/lohn/logic.js (`datevZeilen` l.894, `csvMonat.stkl` l.829)",
+      "beweis": "Banc S15 ③ « les DEUX tirages DATEV sont identiques — au centime, colonne par colonne, ligne par ligne » : `expect(zweite).toBe(erste)` sur le fichier entier, plus la ligne nommee `P-KETTE-S15-EL;Elena Marin;1;2026-09;1000;` et l'ordre des noms compare colonne par colonne. Et « les Lohnarten d'Elena sont les memes des deux cotes du geste » : `toEqual` sur les lignes 1000 / 8100+ / 2000 / 2001, avec `2001;Rundung (Auszahlung);0.00;0.49` — la valeur que le tableau d'impact de S15 nomme."
+    },
+    {
+      "was": "UN CONTRAT « OHNE ZUSCHLAEGE » SE REMETTAIT A MAJORER LE JOUR OU LA FICHE DISPARAISSAIT. Le recalcul Ausfall-bezahlt de `berechneLohnMonat` demandait `zuschlaegeErlaubt(maByName(sd, e.name))` : plus de fiche → plus de clause de contrat → `true` par defaut. Un Minijob/Teilzeit retire recevait donc au 2e tirage des majorations que le 1er ne lui avait jamais versees — un ecart d'euros entre deux fichiers du meme mois, exactement la signature d'echec de S15. La question passe par la MEME porte que la paie (`lohnStamm`), qui rend le contrat garde au registre.",
+      "wo": "src/modules/lohn/logic.js l.194",
+      "beweis": "Banc S15 ④ « un contrat « ohne Zuschlaege » le reste apres le depart » : `lohnStamm(nach, ELENA).ma.vertrag === \"minijob\"` et `ausgeschieden === true`."
+    },
+    {
+      "was": "LES BORDS QUE LA REPARATION NE DOIT PAS OUVRIR, tenus par le banc : le registre ne devient PAS un salaire orphelin (`verwaisteLohnsaetze` rend toujours `[]` apres un retrait — la doctrine S34 des deux tables separees tient) ; un retrait SANS taux enregistre ne fabrique pas d'argent (`satz: null` → brutto 0) ; un nom que personne ne porte, ni vivant ni parti, ne paie rien (`lohnStamm` rend `null`) ; un homme reembauche est lu sur sa fiche NEUVE ; et `mitarbeiterEntfernen` reste PURE — les Stammdaten qu'on lui donne ne bougent pas.",
+      "wo": "src/__tests__/agenten-szenario-s15-export-unter-beschuss.test.js (blocs ② et ④)",
+      "beweis": "14 tests, 14 verts. `npx vitest run src/__tests__/agenten-szenario-s15-export-unter-beschuss.test.js --no-file-parallelism` → « Tests 14 passed (14) »."
+    }
+  ],
+  "offen": [
+    {
+      "was": "L'ARGENT DEJA DECLARE. Avant cette reparation, TOUT mois recalcule APRES le depart d'un homme valait 0,00 € pour lui — et versait un NEGATIF si une retenue (Vorschuss, Kraftstoff) restait a son nom. La production ne porte que 66 Mitarbeiter reels depuis le reset du 04.09, mais le registre `sd.austritte` n'existe que depuis S34 (04.09) : tout depart ANTERIEUR n'a ni taux ni Personalnummer conserves, et son mois se recalculera toujours a zero. Question de fond pour Wilfrid, pas une decision d'agent : faut-il rejouer les tirages DATEV des mois ou un homme est parti, et sur quelle source de taux pour les departs d'avant le registre ?",
+      "zahlen": "mesure sur le mois de S15 : 1 050,00 € bruts / 1 036,00 € verses deviennent 0,00 € / −14,00 € — un ecart de 1 050,00 € par homme et par mois, du mauvais cote du zero."
+    },
+    {
+      "was": "LE TABLEAU D'IMPACT DE S15 NE S'ADDITIONNE PAS. Il annonce « Elena presente · 985,50 € · 2001;0.49 ». Un arrondi de 0,49 € au regime « euro » suppose un net de 985,51 € (arrondi a 986,00), pas 985,50 € (qui donnerait 0,50). Le banc joue donc le MECANISME avec ses propres chiffres (1 050,00 € bruts, Vorschuss 14,49 €, net 1 035,51 €, verse 1 036,00 €, Rundung 0,49 €) et la cellule « 2001 = 0,49 » est tenue. Le couple exact du document reste a trancher par Wilfrid.",
+      "zahlen": "985,50 € + 0,49 € ≠ 986,00 € ; 985,51 € + 0,49 € = 986,00 €."
+    },
+    {
+      "was": "CELLULE DEMO-MODUS — non jouee, non reparee : geste GLOBAL, interdit par Wilfrid le 04.09. Ni le mesureur ni le correcteur n'ont bascule la Demo. L'etancheite du monde parallele (« le fichier de demonstration ne porte jamais les vrais noms ni les vrais euros, le fichier reel n'est pas ecrase ») reste NON MESUREE.",
+      "zahlen": "—"
+    },
+    {
+      "was": "ROUGES ETRANGERS RENCONTRES, NON REPARES (ils ne touchent aucun fichier de ce lot). (a) `src/modules/lohn/__tests__/n231-die-exporttuer-liest-den-abschluss.test.js` et `n238-die-fuenfte-tuer-schwieg-ueber-den-monat.test.js` meurent tous deux dans `abschluss/repository.js#oeffnen` → `lib/backup.js:196 aktuelleWelt` : « No \"istGlobalDemo\" export is defined on the \"../../../lib/storage.js\" mock ». `lib/backup.js` importe desormais `istGlobalDemo` (travail Demo-globale de la nuit) et le `vi.mock` de ces deux bancs ne le declare pas. (b) `src/__tests__/n133-satz-zeigt-was-er-erbt.test.js` ⑤ est un banc KETTE qui lit le TEXTE de `src/legacy/App.jsx` : le title des Stundenloehne porte maintenant `${tt(\"geerbt\")}` et `${tt(satzHerkunft(...))}`, que la regexp du banc ne prevoit pas. Deux bancs voisins a remettre au vert par qui a fait ces gestes — je ne desarme pas un banc voisin.",
+      "zahlen": "3 bancs rouges, 0 dans mon perimetre ; 1116 + 136 verts a cote."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/lib/stammdaten.js",
+    "C:/Users/wilfr/josan-app/src/lib/lohn.js",
+    "C:/Users/wilfr/josan-app/src/modules/lohn/logic.js",
+    "C:/Users/wilfr/josan-app/src/__tests__/agenten-szenario-s15-export-unter-beschuss.test.js"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "Aucun ecran construit : les quatre cellules que le mesureur n'a pas lues avaient toutes une porte, et c'est le CALCUL derriere qui etait faux, pas l'ecran qui manquait — `ecran_manquant` reste false. Verifie a la lecture, sans rien toucher : le droit `lohn_export` EXISTE bien (src/lib/roles.js:882, standard master/chefin/lohn) et le bouton DATEV est bien garde par lui (LohnBereich.jsx:347 `darfExport`, refus nomme l.549) — la cellule « Roles & droits » du tableau d'impact a donc son mecanisme, et le banc S31 prouve deja le retrait en session vivante ; le mesureur ne l'a pas jouee parce que le compte `p-rolle-lohn` est partage entre quatre voies, pas parce qu'il manquait quelque chose. Les cellules Wochenplan / Abschluss / Statistik sont tenues par construction apres cette reparation : les Schichten passees portent le nom et non la fiche, `mitarbeiterEntfernen` ne touche pas `state:abschluss`, et la Statistik lit les memes Einsaetze — c'est l'argent, et lui seul, qui manquait. Aucun texte visible ajoute (i18n vide), aucune forme nouvelle (css vide). Rien ecrit dans App.jsx, ni dans styles.js, ni dans i18n*.js. CRLF non touche (aucune reecriture de fichier entier ; Edit cibles). npx eslint sur les quatre fichiers : exit 0."
+}

@@ -1,0 +1,54 @@
+{
+  "quand_reel_utc": "2026-10-22T18:43:07.889Z",
+  "compte": "p-sim5-m01",
+  "etapes": {
+    "plan": {
+      "nav": {
+        "ok": false,
+        "attente_ms": 40378
+      },
+      "heure_reelle": "2026-10-22T18:43:51.610Z",
+      "erreur": "navigation Plan refusee (timeout)"
+    },
+    "heute": {
+      "nav": {
+        "ok": false,
+        "attente_ms": 40664
+      },
+      "heure_reelle": "2026-10-22T18:44:32.274Z",
+      "erreur": "navigation refusee (timeout)"
+    },
+    "stunden": {
+      "nav": {
+        "ok": false,
+        "attente_ms": 40787
+      },
+      "heure_reelle": "2026-10-22T18:45:13.061Z",
+      "erreur": "navigation refusee (timeout)"
+    },
+    "profil": {
+      "nav": {
+        "ok": false,
+        "attente_ms": 40889
+      },
+      "heure_reelle": "2026-10-22T18:45:53.950Z",
+      "erreur": "navigation Profil refusee (timeout)"
+    }
+  },
+  "build_servi": "index-Bm9QYjqY.js",
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T18:44:00.970Z",
+      "methode": "POST",
+      "chemin": "/auth/v1/token",
+      "statut": 504
+    },
+    {
+      "horodatage": "2026-10-22T18:45:44.525Z",
+      "methode": "POST",
+      "chemin": "/auth/v1/token",
+      "statut": 504
+    }
+  ],
+  "conclusion": "Passe de RECONNAISSANCE (lecture seule) -- aucune ecriture tentee (S012 depot / S021 case a cocher) cette fois, prudence sur la stabilite. A completer par une 2e connexion si cette reconnaissance tient."
+}

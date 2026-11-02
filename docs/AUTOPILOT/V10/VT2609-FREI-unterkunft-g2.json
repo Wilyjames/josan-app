@@ -1,0 +1,56 @@
+{
+  "joue_le": "2026-09-11T02:24:13.880Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-unterkunft",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-06T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-unterkunft",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|unterkunft|0 · Zahlung, Teilzahlung, Restbetrag, Zahlung löschen/korrigieren ; Leerst : BLOCKED — Teilzahlung aucune échéance à saisir trouvée ; verrou Monatsabschluss aucune échéance de septembre à corriger trouvée (le mois n'est peut-être pas encore fermé — voir le geste Lohn du 04.10)"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 13
+        },
+        "geste:2026-10-06|unterkunft|0:leerstand": "LEERSTAND (BEZAHLT, UNBEWOHNT)",
+        "geste:2026-10-06|unterkunft|0:zahlungen_offen": [],
+        "geste:2026-10-06|unterkunft|0:erfasse_cible": null,
+        "geste:2026-10-06|unterkunft|0:teilzahlung": null,
+        "geste:2026-10-06|unterkunft|0:sperre_septembre": null,
+        "geste:2026-10-06|unterkunft|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "leerstand": "LEERSTAND (BEZAHLT, UNBEWOHNT)",
+            "zahlungen_offen": 0,
+            "teilzahlung": null,
+            "sperre_septembre": null
+          },
+          "grund": "Teilzahlung aucune échéance à saisir trouvée ; verrou Monatsabschluss aucune échéance de septembre à corriger trouvée (le mois n'est peut-être pas encore fermé — voir le geste Lohn du 04.10)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

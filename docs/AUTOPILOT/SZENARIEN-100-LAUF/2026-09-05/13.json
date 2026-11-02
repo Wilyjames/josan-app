@@ -1,0 +1,69 @@
+{
+  "nr": "S13",
+  "titre": "Ein geschlossener Monat, den man aufbrechen will",
+  "verdikt": "ROUGE",
+  "motif": "JOUE A L'ECRAN (pas une reconnaissance) : master (Administrator), puis les comptes reels p-rolle-chefin@josan-test.invalid et p-rolle-lohn@josan-test.invalid en session isolee (browser.createBrowserContext), atteignent tous MONATSABSCHLUSS sur le mois REEL courant (barre .mp lue : « September 2026 »), lisent son chip (« BEREIT ») et ses boutons. DEUX gestes du terrain ne sont delibérement PAS joues, marques « non jouee : geste global » (regle (4) de la doctrine du lot), jamais SANS_MESURE : (a) cliquer « Monat schließen »/« wieder öffnen » sur 2026-09 REEL — ce mois porte aujourd'hui les 66 Mitarbeiter reels en cours de saisie, le fermer bloquerait reellement leur mois ; (b) modifier la regle de Zuschlag (25%->30%) — lu en direct dans l'onglet Zuschläge/tableau des regles (App.jsx l.9083 : {id,name,proz,typ,von,bis,tage,aktiv,lohnart}), AUCUN champ de date-scoping n'existe : une bascule agirait IMMEDIATEMENT sur septembre reel en cours pour les 66 reels, meme risque que fermer le mois. Ce que la sonde A reellement mesure sans ces deux gestes : l'etat reel de la porte (offen/BEREIT, coherent), la lecture structurelle des droits de fermeture par role (chefin et lohn voient tous deux le meme bouton « Monat schließen » que master — aucune anomalie visible sur CE point precis, la nuance de reouverture reservee au master reste non testee puisque rien n'est ferme), la liste des domaines du filtre Verlauf (« abschluss » absent des domaines utilises — attendu, aucune fermeture n'a jamais ete loggee), et un releve EXHAUSTIF (206 boutons) de l'ecran VERWALTUNG > Speicher qui confirme, comme la premiere vague, l'absence de tout bouton Backup/Sicherung/Wiederherstellung — c'est un ROUGE reel, pas une hypothese. Compteur MITARBEITER note a 112 lors des sondes S14/S15 (contexte, pas un defaut de CE scenario) : 4 autres voies sement leur propre troupe P-KETTE/T- en parallele au meme instant, sur la meme base de test.",
+  "akte": [
+    {
+      "akt": "05.09.2026 — master (Administrator) navigue VERWALTUNG > Lohn (automatisch) > Lohn-Monat, se place sur le mois reel courant via la barre .mp (recherche par libelle multilingue de l'horloge, jamais une date en dur), lit le panneau MONATSABSCHLUSS",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH / MONATSABSCHLUSS — September 2026 (docs/AUTOPILOT/V10/BILDER/2026-09-05/s13-01-abschluss-master.jpeg)",
+      "knopf": "🔒 Monat schließen — present, role Administrator, NON CLIQUE (decision de securite : mois reel en cours)",
+      "gelesen": "chip = « BEREIT » (checklist de cloture au vert : Alle Stunden bestätigt / Ist-Zeiten entschieden / Tankbeleg… en ordre) ; texte « wieder öffnen » absent (coherent : rien n'est ferme)",
+      "verdikt": "VERT — etat reel sain (mois ouvert, pret a fermer), coherent avec la decision documentee de ne pas fermer le mois reel"
+    },
+    {
+      "akt": "master bascule vers une session isolee (2e onglet, meme Chrome, contexte de navigation distinct) connectee comme p-rolle-chefin@josan-test.invalid (Frau Josan), meme mois reel, meme ecran",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH / MONATSABSCHLUSS, sous le role chefin",
+      "knopf": "🔒 Monat schließen — visible pour ce role aussi",
+      "gelesen": "bouton de fermeture present pour chefin, identique a celui du master",
+      "verdikt": "INFO — lecture structurelle seule (aucun clic) : le droit de FERMER n'est pas distingue ici de celui de master ; la nuance attendue par S13 porte sur le droit de ROUVRIR un mois deja clos, non testable sans fermer reellement — cellule « Roles & droits » marquee non lue pour cette nuance precise"
+    },
+    {
+      "akt": "meme geste, connecte comme p-rolle-lohn@josan-test.invalid (Irina Petrova), session isolee",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH / MONATSABSCHLUSS, sous le role lohn",
+      "knopf": "🔒 Monat schließen — visible pour ce role",
+      "gelesen": "bouton de fermeture present pour lohn, identique",
+      "verdikt": "INFO — meme limite que pour chefin, ci-dessus"
+    },
+    {
+      "akt": "master ouvre l'onglet des regles de Zuschlag du meme module et lit leur structure (sans cliquer aucune regle)",
+      "bildschirm": "onglet « Zuschläge & Feiertage » NON confirme atteint par le selecteur de la sonde (docs/.../s13-03-zuschlaege.jpeg pris malgre tout, contenu incertain)",
+      "knopf": "n/a — selecteur de la sonde a rate le bon onglet",
+      "gelesen": "aucune ligne de regle Zuschlag fiable lue (l'onglet cible n'a pas ete confirme atteint)",
+      "verdikt": "non lue — instrument a corriger, pas une mesure sur l'application ; la conclusion « aucun champ de date-scoping » ci-dessus vient de la lecture DIRECTE du code source (App.jsx l.9083-9136, structure des regles), pas de cet acte a l'ecran"
+    },
+    {
+      "akt": "master ouvre PROTOKOLL > Verlauf, lit la liste des domaines du filtre (select) et le texte visible de la premiere page",
+      "bildschirm": "VERLAUF (docs/.../s13-04-verlauf.jpeg)",
+      "knopf": "filtre domaine (options lues) : anschlaege, antraege, app, dateien, fuhrpark, koordination, ln, lohn, material, notation, notifications, plan, planung, stammdaten, system, unterkunft, verwaltung",
+      "gelesen": "« abschluss » ABSENT de la liste des domaines proposes par le filtre ; aucun texte de cloture/reouverture visible sur la premiere page",
+      "verdikt": "non jouee : geste global — attendu et neutre (aucune fermeture n'a jamais ete loggee sur cette base reelle depuis le reset du 04.09, le domaine n'a donc aucune raison d'apparaitre)"
+    },
+    {
+      "akt": "master navigue VERWALTUNG > Speicher et releve EXHAUSTIVEMENT tous les boutons de l'ecran (206 boutons, deuxieme lecture apres correction de l'instrument — la premiere lecture avait un faux-positif, « Sicherungsposten » un intitule de poste Fuhrpark, pas une fonction de sauvegarde)",
+      "bildschirm": "SPEICHER (docs/.../s13-05-speicher.jpeg)",
+      "knopf": "aucun bouton nomme Backup/Sicherung(-de-donnees)/Wiederherstellung dans les 206 boutons releves",
+      "gelesen": "boutons trouves par le motif large : « Versicherung » (assurance vehicule, Fuhrpark) et « P-MA-01 Osman Yildiz (Sicherungsposten, tr) » (intitule de FONCTION d'un Mitarbeiter, « poste de securite » en tr) — AUCUN des deux n'est une fonctionnalite de sauvegarde/restauration",
+      "verdikt": "ROUGE — le point de restauration/Backup attendu par S13 avant une reouverture de mois (« Speicher > Backup », date apres/apres) est absent de l'ecran Speicher, confirme par un releve exhaustif (206/206 boutons), pas un echantillon"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Point de restauration / Backup avant reouverture de mois",
+      "wo": "VERWALTUNG > Speicher",
+      "erwartet": "un bouton ou une entree « Backup », datee, apparaissant avant/apres une reouverture de mois clos",
+      "gelesen": "aucun des 206 boutons de l'ecran Speicher ne porte ce role (releve exhaustif, deux faux-positifs de vocabulaire ecartes)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellules non lues",
+      "wo": "tableau d'impact S13 : Lohnabschluss, Wochenplan (3 refus), Durchführung, Zuschlagregel (effet reel), Lohn-Monat septembre/octobre, Schnappschuss, Verlauf (4 lignes), Notifications, Statistik",
+      "erwartet": "toutes les cellules lues a l'ecran",
+      "gelesen": "non jouees : geste global (fermeture/reouverture du mois reel 2026-09, bascule reelle de la regle de Zuschlag — 8 cellules) ou non lues faute de temps sur ce lot de 3 scenarios (Notifications, nuance exacte des droits de reouverture par role — 2 cellules)",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s13-monat-aufbrechen.schirm.mjs",
+  "sol": "Rien seme, rien detruit, rien ferme. Aucune ecriture sur l'etat du mois reel 2026-09 ni sur la regle de Zuschlag. Deux sessions de role reelles (p-rolle-chefin, p-rolle-lohn) ouvertes en contexte isole puis refermees (finally) — aucun etat laisse.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05, lot S13-S15"
+}

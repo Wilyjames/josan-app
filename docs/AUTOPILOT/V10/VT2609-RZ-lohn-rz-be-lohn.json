@@ -1,0 +1,357 @@
+{
+  "joue_le": "2026-10-01T13:55:24.832Z",
+  "rapport": "VT2609-RZ-lohn-rz-be-lohn.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-be-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-lohn",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil lohn)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|lohn|lohn-abzuege-kraftstoff-decide · Abzüge › décider une retenue carburant (bestätigen/ablehnen) : BLOCKED — les 6 retenue(s) de la section sont deja tranchees (pastilles : kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen) : aucune proposition « vorgeschlagen » a decider. A jouer d abord : kraftstoff-lohnabzug-vorschlagen (BE-PLAN p126, profil kraftstoff)."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|lohn|lohn-abschluss-schliessen · Monatsabschluss › fermer le mois (photo) : BLOCKED — aucun mois ouvert n est PRET : l ecran n offre nulle part « 🔒 Monat schließen » (.kf-beleg-row button.btn-prim). 2026-10 : 4 point(s) ouvert(s) [Alle Stunden bestätigt, Leistungsnachweise vollständig, Lohn ohne schwere Auffälligkeit, Lohn-Klärungen erledigt] — seul « Trotzdem schließen » est offert (ancre lohn-abschluss-erzwungen, meme politique de non-clôture). Les points ouverts se traitent hors du Lohn (Bestätigungen, Cockpit Ist-Zeiten, Kraftstoff, Leistungsnachweise, Kosten-Zuordnung) : le pupitre fabrique la precondition. ET MEME UN MOIS PRET NE SERAIT PAS FERME PAR CETTE ANCRE : voir le motif rendu quand un mois « bereit » existe (archivage « endgueltig » de la Dokumentation, irreversible)."
+        },
+        {
+          "ok": false,
+          "phrase": "8 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "FVMdxoLn",
+          "seite": "FVMdxoLn",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.6,
+          "stand": {
+            "seite": "FVMdxoLn",
+            "marke": "muxthvb2h1s3e",
+            "servi": "FVMdxoLn",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "FVMdxoLn",
+            "kontrolliert": true
+          },
+          "servi": "FVMdxoLn",
+          "wie": "service worker au build de la page (FVMdxoLn)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 5109,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "bloc-be": {
+          "profil": "lohn",
+          "gefragt": 2,
+          "bekannt": 39
+        },
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "geste:BE|lohn|lohn-abzuege-kraftstoff-decide": {
+          "statut": "BLOCKED",
+          "lu": {
+            "nav": "data-view",
+            "onglet": "Abzüge",
+            "anfang": {
+              "kopf": "KRAFTSTOFF-ABZÜGE (6)",
+              "chips": [
+                {
+                  "text": "✓ ABGEZOGEN: 290,00 €",
+                  "klasse": "kf-chip blau"
+                }
+              ],
+              "laedt": false,
+              "leer": null,
+              "zeilen": [
+                {
+                  "i": 0,
+                  "name": "M02 Emre Kaya",
+                  "betrag": "30,00 €",
+                  "monat": "2026-10",
+                  "grund": "Tankbeleg-Differenz",
+                  "status_text": "✓ ABGEZOGEN",
+                  "status_klasse": "kf-chip gruen",
+                  "bestaetigen": false,
+                  "ghost_knoepfe": 1,
+                  "formular": false,
+                  "notizen": [],
+                  "spuren": [
+                    "vorgeschlagen von Kraftstoff · 01.10.2026 06:00",
+                    "✓ Lohnbuchhaltung · 01.10.2026 06:00"
+                  ],
+                  "recht_hinweis": null
+                },
+                {
+                  "i": 1,
+                  "name": "M11 Sarah Collins",
+                  "betrag": "35,00 €",
+                  "monat": "2026-09",
+                  "grund": "Tankbeleg-Differenz",
+                  "status_text": "✓ ABGEZOGEN",
+                  "status_klasse": "kf-chip gruen",
+                  "bestaetigen": false,
+                  "ghost_knoepfe": 1,
+                  "formular": false,
+                  "notizen": [],
+                  "spuren": [
+                    "vorgeschlagen von Kraftstoff · 29.09.2026 06:00",
+                    "✓ Lohnbuchhaltung · 29.09.2026 06:00"
+                  ],
+                  "recht_hinweis": null
+                },
+                {
+                  "i": 2,
+                  "name": "M05 Lukas Brandt",
+                  "betrag": "25,00 €",
+                  "monat": "2026-09",
+                  "grund": "Tankbeleg-Differenz",
+                  "status_text": "✓ ABGEZOGEN",
+                  "status_klasse": "kf-chip gruen",
+                  "bestaetigen": false,
+                  "ghost_knoepfe": 1,
+                  "formular": false,
+                  "notizen": [],
+                  "spuren": [
+                    "vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
+                    "✓ Lohnbuchhaltung · 28.09.2026 06:00"
+                  ],
+                  "recht_hinweis": null
+                },
+                {
+                  "i": 3,
+                  "name": "M13 Piotr Zieliński",
+                  "betrag": "50,00 €",
+                  "monat": "2026-09",
+                  "grund": "Tankbeleg-Differenz",
+                  "status_text": "✓ ABGEZOGEN",
+                  "status_klasse": "kf-chip gruen",
+                  "bestaetigen": false,
+                  "ghost_knoepfe": 1,
+                  "formular": false,
+                  "notizen": [],
+                  "spuren": [
+                    "vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
+                    "✓ Lohnbuchhaltung · 28.09.2026 06:00"
+                  ],
+                  "recht_hinweis": null
+                },
+                {
+                  "i": 4,
+                  "name": "M09 Mehmet Yıldız",
+                  "betrag": "100,00 €",
+                  "monat": "2026-09",
+                  "grund": "Tankbeleg-Differenz",
+                  "status_text": "✓ ABGEZOGEN",
+                  "status_klasse": "kf-chip gruen",
+                  "bestaetigen": false,
+                  "ghost_knoepfe": 1,
+                  "formular": false,
+                  "notizen": [],
+                  "spuren": [
+                    "vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
+                    "✓ Lohnbuchhaltung · 28.09.2026 06:00"
+                  ],
+                  "recht_hinweis": null
+                },
+                {
+                  "i": 5,
+                  "name": "M03 Camille Perrin",
+                  "betrag": "50,00 €",
+                  "monat": "2026-09",
+                  "grund": "Tankbeleg-Differenz",
+                  "status_text": "✓ ABGEZOGEN",
+                  "status_klasse": "kf-chip gruen",
+                  "bestaetigen": false,
+                  "ghost_knoepfe": 1,
+                  "formular": false,
+                  "notizen": [],
+                  "spuren": [
+                    "vorgeschlagen von Kraftstoff · 27.09.2026 06:00",
+                    "✓ Lohnbuchhaltung · 27.09.2026 06:00"
+                  ],
+                  "recht_hinweis": null
+                }
+              ]
+            },
+            "entscheidungen": []
+          },
+          "grund": "les 6 retenue(s) de la section sont deja tranchees (pastilles : kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen) : aucune proposition « vorgeschlagen » a decider. A jouer d abord : kraftstoff-lohnabzug-vorschlagen (BE-PLAN p126, profil kraftstoff).",
+          "be": [
+            "lohn-abzuege-kraftstoff-decide"
+          ]
+        },
+        "geste:BE|lohn|lohn-abschluss-schliessen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "nav": "data-view",
+            "onglet": "Lohn-Monat",
+            "monate": [
+              {
+                "monat": "2026-09",
+                "label": "September 2026",
+                "panel": {
+                  "geschlossen": true,
+                  "offen_gesamt": 0,
+                  "offen_summe": 0,
+                  "offen_app": null,
+                  "bereit": false,
+                  "trotzdem": false,
+                  "kopf_chip": "✓ GESCHLOSSEN · LOHNBUCHHALTUNG",
+                  "offene_punkte": []
+                },
+                "ohne_panel": null
+              },
+              {
+                "monat": "2026-10",
+                "label": "Oktober 2026",
+                "panel": {
+                  "geschlossen": false,
+                  "offen_gesamt": 4,
+                  "offen_summe": 171,
+                  "offen_app": 171,
+                  "bereit": false,
+                  "trotzdem": true,
+                  "kopf_chip": "171 OFFEN",
+                  "offene_punkte": [
+                    "Alle Stunden bestätigt",
+                    "Leistungsnachweise vollständig",
+                    "Lohn ohne schwere Auffälligkeit",
+                    "Lohn-Klärungen erledigt"
+                  ]
+                },
+                "ohne_panel": null
+              },
+              {
+                "monat": "2026-11",
+                "label": "November 2026",
+                "panel": null,
+                "ohne_panel": {
+                  "grund": "aucune section 🔒/📋 sur ce mois apres 12 s d attente",
+                  "hinweise": [
+                    "🔒 Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.",
+                    "🔒 Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt."
+                  ]
+                }
+              }
+            ]
+          },
+          "grund": "aucun mois ouvert n est PRET : l ecran n offre nulle part « 🔒 Monat schließen » (.kf-beleg-row button.btn-prim). 2026-10 : 4 point(s) ouvert(s) [Alle Stunden bestätigt, Leistungsnachweise vollständig, Lohn ohne schwere Auffälligkeit, Lohn-Klärungen erledigt] — seul « Trotzdem schließen » est offert (ancre lohn-abschluss-erzwungen, meme politique de non-clôture). Les points ouverts se traitent hors du Lohn (Bestätigungen, Cockpit Ist-Zeiten, Kraftstoff, Leistungsnachweise, Kosten-Zuordnung) : le pupitre fabrique la precondition. ET MEME UN MOIS PRET NE SERAIT PAS FERME PAR CETTE ANCRE : voir le motif rendu quand un mois « bereit » existe (archivage « endgueltig » de la Dokumentation, irreversible).",
+          "be": [
+            "lohn-abschluss-schliessen"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.3,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T14:55:27.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

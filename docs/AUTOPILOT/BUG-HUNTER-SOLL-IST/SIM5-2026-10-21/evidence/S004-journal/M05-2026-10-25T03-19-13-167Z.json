@@ -1,0 +1,44 @@
+{
+  "konto": "p-sim5-m05",
+  "m": "M05",
+  "id": "S004-M05",
+  "connexion": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "formular": false,
+    "versuche": 5
+  },
+  "texte_maison": "SCHÖNE NACHT Elena Beispiel Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 4 EB Heute Plan Stunden Chat 3 Material 2 Anträge Profil DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen 🔭 Vorschau 0 💬 Assistent 0 🧭 Kompass 0 Heute 25.10.2026 Elena Beispiel UNTERWEGS MIT NETZ",
+  "onglets": {
+    "heute": {
+      "pfad": "/ma/heute",
+      "vide": false
+    },
+    "plan": {
+      "pfad": "/ma/plan",
+      "vide": false
+    },
+    "stunden": {
+      "pfad": "/ma/stunden",
+      "vide": false
+    },
+    "chat": {
+      "pfad": "/ma/chat",
+      "vide": false
+    },
+    "material": {
+      "pfad": "/ma/material",
+      "vide": false
+    },
+    "antr": {
+      "pfad": "/ma/antr",
+      "vide": false
+    },
+    "profil": {
+      "pfad": "/ma/profil",
+      "vide": false
+    }
+  },
+  "profil_texte": "SCHÖNE NACHT Elena Beispiel Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 4 EB Heute Plan Stunden Chat 3 Material 2 Anträge Profil ☺ PROFILFOTO EB Foto ändern Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition. ≡ MEINE LOHNABRECHNUNGEN Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit. ☰ MEINE DATEN Startpunkt/Adresse und Telefon kannst du selbst pfle"
+}

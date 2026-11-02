@@ -1,0 +1,285 @@
+// ============================================================
+//  M4 · LE REJEU DES VERDICTS PRÉSUMÉS (15.10.2026, ordre de Wilfrid).
+//
+//  POURQUOI CE BANC EXISTE. `FILE-DES-DEFAUTS.md` marque 55 causes PRÉSUMÉES :
+//  49 sous `D-IDEM-CREATION` (la queue des portes de création sans clef) et 6
+//  sous `D-AVIS-SANS-IDENTITE-AUTRES` (trois portes dont l'avis ne naît pas
+//  d'un constructeur d'`ereignisse.js`). Elles étaient classées PAR LECTURE DE
+//  SOURCE, jamais rejouées une à une — et ma propre file le disait à chaque
+//  ligne. Un verdict présumé n'est pas un verdict : ce banc les REJOUE.
+//
+//  COMMENT, ET POURQUOI AINSI. Chaque cas est rejoué avec SON geste réel du
+//  Drehbuch (même `eingabe`, même acteur, même heure) et dans LE MONDE DE SON
+//  JOUR — le `SCHNAPPSCHUSS-BANC-<veille>.json` que la course des 28 jours a
+//  posé. Rien n'est reconstruit à la main : `tagSpielen` est la même machinerie
+//  qui a rendu les 6 783 lignes de preuve, et ce sont donc les MÊMES contrôles
+//  DOUBLE CLICK et IDEMPOTENCE qui tranchent. Un rejeu dans un monde approché
+//  n'aurait rien prouvé.
+//
+//  CE BANC NE CORRIGE RIEN. M4 juge et trie ; les portes appartiennent à
+//  D-IDEM et aux lots de domaine. Il écrit ce qui EST, et il tombera le jour
+//  où la maison ferme l'une de ces portes — c'est alors qu'il faudra le relire.
+//
+//  À blanc : MEM, horloge pilotée, aucun réseau, aucune base.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { tagSpielen, schnappschussLesen, ordnen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
+import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { ecartLave } from "../../../docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/ecart.mjs";
+
+const LAUF4 = join(RACINE, "docs/AUTOPILOT/VT2609/LAUF-4");
+const SORTIE = globalThis.process?.env?.M4_REJEU_SORTIE || null;
+
+/** Les 34 gestes qui portent les 55 causes présumées (un geste porte souvent
+ *  DOUBLE CLICK **et** IDEMPOTENCE : 55 causes, 34 gestes, 26 portes). */
+export const CAS = JSON.parse(readFileSync(join(LAUF4, "outils/M4/cas-presumes.json"), "utf8")).cas;
+
+/** CE QUE LE REJEU A MESURÉ, et que ce banc AFFIRME désormais : une ligne par
+ *  cause (geste × famille de contrôle), avec son verdict et son écart.
+ *  `BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl` est le rendu de M4 ; ce banc est son
+ *  gardien. Le jour où D-IDEM ferme une de ces portes, c'est ICI que ça
+ *  tombera — et c'est voulu : la file devra alors être relue, pas le banc
+ *  rafistolé. La première ligne du fichier porte `_entete` : ce n'est pas une
+ *  cause, on la saute. */
+const TOUTES = readFileSync(join(LAUF4, "BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl"), "utf8")
+  .trim().split("\n").map((l) => JSON.parse(l));
+const ENTETE = TOUTES.find((x) => x._entete);
+const ATTENDU = TOUTES.filter((x) => !x._entete);
+const attenduDe = (id) => ATTENDU.filter((x) => x.id === id);
+
+/** CE QUE CE BANC AFFIRME D'UN ÉCART, ET POURQUOI PAS PLUS.
+ *
+ *  Le VERDICT est stable dans toutes les courses : le second appel écrit de
+ *  nouveau. La LISTE DES CLEFS, elle, ne l'est pas pour les sept cas qui
+ *  touchent le magasin de fichiers — **mesuré** : `state:fileindex` apparaît
+ *  sur `dokumentAblage.papierLnAnlegen` quand un autre jour a tourné d'abord
+ *  dans le même processus, et pas quand ce jour tourne seul ;
+ *  `state:dokumentationen` apparaît sur `dokumentationRepository.erstellen`
+ *  quand il tourne seul, et pas dans la suite entière. La maison l'explique
+ *  elle-même pour la première : `state:fileindex` n'a qu'UN écrivain, en
+ *  best-effort dans un `try/catch`, et AUCUN effaceur (`src/lib/fileindex.js`
+ *  l.8-13) — l'index ne peut que grossir.
+ *
+ *  Et la liste bouge DANS LES DEUX SENS : sur
+ *  `dokumentationRepository.senden`, `<meldungen>` est dans l'écart du 15.10 et
+ *  pas dans celui de la course suivante — l'avis porte un `id` déterministe et
+ *  `sende` ne réécrit pas une réémission à l'identique
+ *  (`notifications/repository.js:277-281`), donc qu'un avis DOUBLE dépend des
+ *  avis déjà là. Une liste qui dépend de ce qui a tourné avant n'est pas
+ *  affirmable : ce serait affirmer un artefact.
+ *
+ *  Pour ces sept (`ecartStable: false`), le banc affirme donc ce qui s'est
+ *  reproduit à chaque course — LE VERDICT, et qu'il reste quelque chose
+ *  d'écrit deux fois — et RIEN DE PLUS. Pour les 48 autres, il affirme l'écart
+ *  entier. On n'affirme jamais plus que ce qui se reproduit. */
+function ecartTient(mesure, att) {
+  const m = ecartLave(mesure);
+  if (att.ecartStable === false) return m.length ? att.ecart : null;
+  return m;
+}
+
+const gesteDe = (id) => {
+  const tag = id.split("|")[0];
+  const quelle = id.includes("#") ? id.split("#").pop() : "v3";
+  const o = JSON.parse(readFileSync(join(LAUF4, "drehbuch", `${tag}.${quelle}.json`), "utf8"));
+  const g = (o.gesten || []).find((x) => x.id === id);
+  if (!g) throw new Error(`geste introuvable au Drehbuch : ${id}`);
+  return g;
+};
+
+const RESULTATS = [];
+
+/** LES TROIS CAS QU'UN REJEU ISOLÉ N'ATTEINT PAS — leur donnée naît d'un geste
+ *  ANTÉRIEUR DU MÊME JOUR. Le bloc isolé les joue quand même (c'est ainsi qu'on
+ *  l'a su), mais il n'AFFIRME rien sur eux : c'est le bloc de la chaîne du jour
+ *  qui les tranche. Affirmer ici que leur contrôle est FAIL reviendrait à
+ *  affirmer un `NICHT_SPIELBAR` de mon propre banc. */
+const CHAINE = ["2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle",
+  "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle",
+  "2026-12-06|master|t8-9-monat-schliessen|2026-11#v3"];
+
+/** Le dernier instantané de banc STRICTEMENT antérieur à ce jour, ou null quand
+ *  la veille calendaire existe (`tagSpielen` la trouve seul). */
+function veilleDeLaCampagne(tag) {
+  const d = new Date(`${tag}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - 1);
+  const veille = d.toISOString().slice(0, 10);
+  if (existsSync(join(LAUF4, `SCHNAPPSCHUSS-BANC-${veille}.json`))) return null;
+  const jours = readdirSync(LAUF4)
+    .map((f) => /^SCHNAPPSCHUSS-BANC-(\d{4}-\d{2}-\d{2})\.json$/.exec(f))
+    .filter(Boolean).map((m) => m[1]).filter((j) => j < tag).sort();
+  const dernier = jours[jours.length - 1];
+  return dernier ? join(LAUF4, `SCHNAPPSCHUSS-BANC-${dernier}.json`) : null;
+}
+
+beforeAll(() => { vi.useFakeTimers({ now: new Date(2026, 10, 25, 6), toFake: ["Date"] }); });
+afterAll(() => {
+  vi.useRealTimers();
+  if (SORTIE) writeFileSync(SORTIE, RESULTATS.map((x) => JSON.stringify(x)).join("\n") + "\n");
+});
+
+describe("M4 · le rendu du rejeu", () => {
+  //  15.10.2026, TRAIN 98 — UNE CAUSE INFIRMÉE RESTE DANS LA FILE, ELLE
+  //  N'EN SORT PAS. Les deux familles du geste
+  //  `2026-11-26|einsatzleiter|passage|notificationsRepository.sende#kontrolle`
+  //  retombent PASS après le lot K2. L'auteur avait écrit quoi faire ce jour-là
+  //  — « la file devra alors être relue, PAS LE BANC RAFISTOLÉ ».
+  //
+  //  J'AI D'ABORD RETIRÉ LA LIGNE, ET C'ÉTAIT LA MAUVAISE MAIN : ce geste est
+  //  dans `CAS`, donc l'ôter en faisait une CAUSE ORPHELINE et cassait la garde
+  //  trois lignes plus bas. Le mot juste était déjà dans la maison — l'en-tête
+  //  portait `infirmees: 0` depuis le premier jour. Une cause infirmée se
+  //  CLASSE, elle ne se supprime pas : son avant/après et son motif restent
+  //  lisibles à l'endroit même où elle avait été accusée.
+  //
+  //  ET IL Y EN AVAIT DEUX, PAS UNE. A2 n'avait compté qu'un DOUBLE CLICK :
+  //  l'IDEMPOTENCE du même geste était MASQUÉE, les assertions tombant dans
+  //  l'ordre et la première arrêtant le cas. Un échec en cache un autre, et
+  //  seul le second tour le montre.
+  //
+  //  LE COMPTE NE SE FIGE PLUS ICI : il se lit dans l'en-tête, qui est la
+  //  seule source. Un littéral recopié dans le banc serait un second endroit
+  //  où vit le même chiffre, et les deux finiraient par diverger.
+  it("les causes présumées, leurs gestes et leurs portes — et pas une cause orpheline", () => {
+    expect(ATTENDU).toHaveLength(ENTETE.causes);
+    expect(new Set(ATTENDU.map((x) => x.id)).size).toBe(ENTETE.gestes);
+    expect(new Set(ATTENDU.map((x) => x.tor)).size).toBe(ENTETE.portes);
+    // Le vocabulaire est fermé, et l'en-tête compte ce que la file porte.
+    // 18.10.2026 (train 4) : « RÉPARÉ » est le troisième état — la cause était
+    // CONFIRMÉE au 15.10 et la maison a fermé la porte depuis ; le rejeu
+    // mesure PASS. La cause se classe, elle ne se supprime pas (son histoire
+    // reste dans `origine`), et elle dit sa réparation comme une infirmée dit
+    // son motif.
+    expect(ATTENDU.filter((x) => !["CONFIRMÉ", "INFIRMÉ", "RÉPARÉ"].includes(x.etat))).toEqual([]);
+    expect(ATTENDU.filter((x) => x.etat === "CONFIRMÉ")).toHaveLength(ENTETE.confirmees);
+    expect(ATTENDU.filter((x) => x.etat === "INFIRMÉ")).toHaveLength(ENTETE.infirmees);
+    expect(ATTENDU.filter((x) => x.etat === "RÉPARÉ")).toHaveLength(ENTETE.reparees || 0);
+    // Une infirmée dit POURQUOI et depuis quand, sinon c'est un défaut effacé.
+    for (const x of ATTENDU.filter((y) => y.etat === "INFIRMÉ")) {
+      expect(x.rejeu, `${x.famille} sur ${x.id}`).toBe("PASS");
+      expect(String((x.infirmee || {}).motif || "").length, `motif de ${x.id}`).toBeGreaterThan(60);
+    }
+    // Et une réparée pareil : rejouée PASS, sans écart, la réparation nommée.
+    for (const x of ATTENDU.filter((y) => y.etat === "RÉPARÉ")) {
+      expect(x.rejeu, `${x.famille} sur ${x.id}`).toBe("PASS");
+      expect(x.ecart, `écart de ${x.id}`).toEqual([]);
+      expect(String(x.repariert || "").length, `réparation de ${x.id}`).toBeGreaterThan(60);
+    }
+    // chaque cause attendue appartient à un cas rejoué, et chaque cas porte au
+    // moins une cause : sans cela, le banc affirmerait moins qu'il ne prétend.
+    const ids = new Set(CAS.map((c) => c.id));
+    expect(ATTENDU.filter((x) => !ids.has(x.id))).toEqual([]);
+    expect(CAS.filter((c) => !attenduDe(c.id).length)).toEqual([]);
+  });
+});
+
+// Les cas, groupés par jour : un seul SCHNAPPSCHUSS chargé par jour.
+const PAR_JOUR = CAS.reduce((m, c) => { (m[c.id.split("|")[0]] ||= []).push(c); return m; }, {});
+
+describe("M4 · rejeu des verdicts présumés, geste réel et monde du jour", () => {
+  for (const [tag, cas] of Object.entries(PAR_JOUR)) {
+    it(`${tag} — ${cas.length} cas rejoués dans le monde de la veille`, async () => {
+      // LES 28 JOURS NE SE SUIVENT PAS. La campagne saute (…12-26, 12-31,
+      // 01-04, 01-06, 01-07), donc l'instantané de la VEILLE CALENDAIRE manque
+      // pour certains jours. Le rejeu doit partir du monde que la course avait
+      // VRAIMENT ce jour-là : le dernier instantané STRICTEMENT ANTÉRIEUR, qui
+      // est le jour précédent de la campagne. Deviner J0 à la place aurait
+      // rejoué dans un monde vide, et n'aurait rien prouvé.
+      const start = veilleDeLaCampagne(tag);
+      const r = await tagSpielen({ tag, aus: LAUF4, schreiben: false,
+        ...(start ? { start: schnappschussLesen(start).zustand } : {}),
+        gesten: cas.map((c) => gesteDe(c.id)) });
+      expect(r.zeilen).toHaveLength(cas.length);
+      // APPARIER PAR `id`, JAMAIS PAR INDICE. `tagSpielen` passe les gestes par
+      // `ordnen()` : l'ordre de sortie n'est pas l'ordre d'entrée. Une première
+      // version de ce banc lisait `r.zeilen[i]` pour `cas[i]` et rendait des
+      // écarts appartenant à une AUTRE porte — un rapport faux et sûr de lui.
+      const parId = new Map(r.zeilen.map((z) => [z.id, z]));
+      for (const c of cas) {
+        const z = parId.get(c.id);
+        expect(z, `ligne de preuve absente pour ${c.id}`).toBeTruthy();
+        const k = (nom) => (z.kontrollen || []).find((x) => x.kontrolle === nom) || null;
+        const dit = (nom) => { const x = k(nom); return x ? { verdict: x.verdict, stand: x.stand, motif: x.motif,
+          ecart: ecartLave((x.mesure || {}).abweichung), abweichung: (x.mesure || {}).abweichung || null } : null; };
+        // L'AFFIRMATION. Chaque cause présumée doit retomber telle que le rejeu
+        // du 15.10 l'a mesurée : même verdict de contrôle, même écart LAVÉ.
+        for (const att of CHAINE.includes(c.id) ? [] : attenduDe(c.id)) {
+          //  16.10.2026 · UNE FAMILLE PARTIE SE VÉRIFIE, ELLE NE S'AFFIRME PAS.
+          //  Quand D-IDEM a fermé la porte, le Drehbuch a cessé de déclarer la
+          //  famille sur ce geste (train 1) : le rejeu n'a plus d'instrument.
+          //  Le banc mesure alors l'ABSENCE (la famille a bien quitté le
+          //  Drehbuch ET le rejeu) et montre le gardien qui tient désormais la
+          //  loi — jamais un contrôle fantôme.
+          if (att.famille_partie) {
+            expect((gesteDe(c.id).kontrollen || []).includes(att.famille),
+              `${att.famille} est revenu au Drehbuch de ${c.id} — relire la file`).toBe(false);
+            expect(k(att.famille), `le rejeu mesure encore ${att.famille} sur ${c.id}`).toBeNull();
+            expect(existsSync(join(RACINE, att.famille_partie.gardien)),
+              `le gardien a disparu : ${att.famille_partie.gardien}`).toBe(true);
+            continue;
+          }
+          const x = k(att.famille);
+          expect(x, `contrôle ${att.famille} absent sur ${c.id}`).toBeTruthy();
+          expect(x.verdict, `${att.famille} sur ${c.id}`).toBe(att.rejeu);
+          expect(ecartTient((x.mesure || {}).abweichung, att),
+            `écart ${att.famille} sur ${c.id} — mesuré ${JSON.stringify(ecartLave((x.mesure || {}).abweichung))}`)
+            .toEqual(att.ecart || []);
+        }
+        RESULTATS.push({ id: c.id, tor: c.tor, defaut: c.defaut, verdict: z.verdict,
+          motif: z.motif, modus: (z.aufruf || {}).modus || null,
+          ergebnis: { erwartet: (z.ergebnis || {}).erwartet, erhalten: (z.ergebnis || {}).erhalten, motif: (z.ergebnis || {}).motif },
+          "DOUBLE CLICK": dit("DOUBLE CLICK"), IDEMPOTENCE: dit("IDEMPOTENCE"), NOTIFICATION: dit("NOTIFICATION") });
+      }
+    }, 600000);
+  }
+});
+
+// ------------------------------------------------------------
+//  LES CAS QU'UN REJEU ISOLÉ NE PEUT PAS ATTEINDRE
+// ------------------------------------------------------------
+//  Trois gestes DÉCRIVENT leur donnée au lieu de la porter — « fgId = {id de la
+//  Fahrgemeinschaft … du 2026-11-26} » — et cette donnée naît d'un geste
+//  ANTÉRIEUR DU MÊME JOUR. Joués seuls, ils rendent NICHT_SPIELBAR (« le
+//  magasin de la porte ne la rend pas ») ou tombent sur un verrou que la
+//  chaîne du jour aurait ouvert. Ce n'est pas un verdict : c'est mon rejeu qui
+//  ne les atteint pas. On leur rend donc la CHAÎNE DU JOUR : tous les gestes du
+//  jour, dans l'ordre de `ordnen`, jusqu'au leur inclus — pas un de plus, pour
+//  que ce qui suit ne vienne pas brouiller la mesure.
+// ------------------------------------------------------------
+const jourEntier = (tag) => readdirSync(join(LAUF4, "drehbuch"))
+  .filter((f) => f.startsWith(`${tag}.`) && f.endsWith(".json"))
+  .flatMap((f) => JSON.parse(readFileSync(join(LAUF4, "drehbuch", f), "utf8")).gesten || []);
+
+describe("M4 · les trois cas rejoués avec la chaîne du jour jusqu'à eux", () => {
+  for (const id of CHAINE) {
+    const tag = id.split("|")[0];
+    it(`${id.split("|").slice(1).join("|")} — chaîne du ${tag}`, async () => {
+      const tous = ordnen(jourEntier(tag).filter((g) => g.tag === tag));
+      const i = tous.findIndex((g) => g.id === id);
+      expect(i, `geste absent du jour ${tag}`).toBeGreaterThanOrEqual(0);
+      const start = veilleDeLaCampagne(tag);
+      const r = await tagSpielen({ tag, aus: LAUF4, schreiben: false,
+        ...(start ? { start: schnappschussLesen(start).zustand } : {}),
+        gesten: tous.slice(0, i + 1) });
+      const z = r.zeilen.find((x) => x.id === id);
+      expect(z, "ligne de preuve absente").toBeTruthy();
+      const k = (nom) => (z.kontrollen || []).find((x) => x.kontrolle === nom) || null;
+      const dit = (nom) => { const x = k(nom); return x ? { verdict: x.verdict, stand: x.stand, motif: x.motif,
+          ecart: ecartLave((x.mesure || {}).abweichung), abweichung: (x.mesure || {}).abweichung || null } : null; };
+      for (const att of attenduDe(id)) {
+        const x = k(att.famille);
+        expect(x, `contrôle ${att.famille} absent sur ${id}`).toBeTruthy();
+        expect(x.verdict, `${att.famille} sur ${id}`).toBe(att.rejeu);
+        expect(ecartTient((x.mesure || {}).abweichung, att),
+          `écart ${att.famille} sur ${id} — mesuré ${JSON.stringify(ecartLave((x.mesure || {}).abweichung))}`)
+          .toEqual(att.ecart || []);
+        expect(att.chaine, `la chaîne du jour tient ${id}`).toBe(i + 1);
+      }
+      RESULTATS.push({ id, tor: z.tor, defaut: "chaîne du jour", chaine: i + 1, verdict: z.verdict,
+        motif: z.motif, modus: (z.aufruf || {}).modus || null,
+        ergebnis: { erwartet: (z.ergebnis || {}).erwartet, erhalten: (z.ergebnis || {}).erhalten, motif: (z.ergebnis || {}).motif },
+        "DOUBLE CLICK": dit("DOUBLE CLICK"), IDEMPOTENCE: dit("IDEMPOTENCE"), NOTIFICATION: dit("NOTIFICATION") });
+    }, 1800000);
+  }
+});

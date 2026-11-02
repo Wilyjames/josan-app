@@ -1,0 +1,3289 @@
+{
+  "joue_le": "2026-10-08T22:27:14.139Z",
+  "rapport": "VT2609-RZ-einsatzleiter-rz-el-schicht.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-el-schicht",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-el-schicht",
+      "origine": "VT2609 · famille schicht (DREHBUCH-14-TAGE.json, profil einsatzleiter) — les Schichten du jour posées au Wochenplan, une ligne par homme dans le Kasten de son équipe, relues après rechargement",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session de l'Einsatzleitung est vivante"
+        },
+        {
+          "ok": true,
+          "phrase": "le Wochenplan de la semaine du 2026-11-26 est ouvert (déjà affichée)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne du 2026-11-26 porte au moins 12 carte(s) après rechargement (lu 13)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B05 Darmstadt » 13:00-19:00 du 2026-11-26 porte ses 1 ligne(s) d'équipe après rechargement (lu 1 : Jonas Weber)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|0 · Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 13:00-19:00 · Büro am Vo : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B05 Darmstadt » 06:00-18:00 du 2026-11-26 porte ses 1 ligne(s) d'équipe après rechargement (lu 2 : Jonas Weber, Emre Kaya)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|1 · Schicht M02 · VT2609-B05 Darmstadt · 100 SI · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B01 Frankfurt » 13:00-19:00 du 2026-11-26 porte ses 2 ligne(s) d'équipe après rechargement (lu 2 : Camille Perrin, Lukas Brandt)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|2 · Schicht M03 · VT2609-B01 Frankfurt · 150 SA · 13:00-19:00 · Büro am Vo : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|5 · Schicht M05 · VT2609-B01 Frankfurt · 100 SI · 13:00-19:00 · Büro am Vo : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B01 Frankfurt » 06:00-12:00 du 2026-11-26 porte ses 1 ligne(s) d'équipe après rechargement (lu 3 : Camille Perrin, Lukas Brandt, Oliver Grant)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|3 · Schicht M04 · VT2609-B01 Frankfurt · 175 SA W · 06:00-12:00 · double j : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B07 Kaiserslautern » 13:00-19:00 du 2026-11-26 porte ses 1 ligne(s) d'équipe après rechargement (lu 1 : Oliver Grant)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|4 · Schicht M04 · VT2609-B07 Kaiserslautern · 225 ARB W · 13:00-19:00 · do : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B02 Mannheim » 06:00-18:00 du 2026-11-26 porte ses 1 ligne(s) d'équipe après rechargement (lu 1 : Andrei Popescu)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|6 · Schicht M06 · VT2609-B02 Mannheim · 200 ARB · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B06 Nürnberg » 06:00-18:00 du 2026-11-26 porte ses 2 ligne(s) d'équipe après rechargement (lu 2 : Kamil Nowak, Stefan Huber)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|7 · Schicht M07 · VT2609-B06 Nürnberg · 100 SI · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|14 · Schicht M14 · VT2609-B06 Nürnberg · 100 SI · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B03 Karlsruhe » 06:00-18:00 du 2026-11-26 porte ses 2 ligne(s) d'équipe après rechargement (lu 2 : Léa Martin, Sarah Collins)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|8 · Schicht M08 · VT2609-B03 Karlsruhe · 150 SA · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|11 · Schicht M11 · VT2609-B03 Karlsruhe · 175 SA W · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B02 Mannheim » 06:00-18:08 du 2026-11-26 porte ses 1 ligne(s) d'équipe après rechargement (lu 1 : Mehmet Yıldız)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|9 · Schicht M09 · VT2609-B02 Mannheim · 425 WS HFE · 06:00-18:08 · (Schich : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B02 Mannheim » 13:00-19:00 du 2026-11-26 porte ses 1 ligne(s) d'équipe après rechargement (lu 1 : Tobias Reim)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|10 · Schicht M10 · VT2609-B02 Mannheim · 100 SI · 13:00-19:00 · Büro am Vor : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B04 Saarbrücken » 06:00-18:00 du 2026-11-26 porte ses 2 ligne(s) d'équipe après rechargement (lu 2 : Ioana Dumitru, Piotr Zieliński)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|12 · Schicht M12 · VT2609-B04 Saarbrücken · 100 SI · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|13 · Schicht M13 · VT2609-B04 Saarbrücken · 150 SA · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B06 Nürnberg » 06:00-17:58 du 2026-11-26 porte ses 1 ligne(s) d'équipe après rechargement (lu 1 : Burak Şahin)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|einsatzleiter|15 · Schicht M15 · VT2609-B06 Nürnberg · 200 ARB · 06:00-17:58 · (Schicht j : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "BTfDUD1j",
+          "seite": "BTfDUD1j",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "rz_gesten": [
+          {
+            "id": "2026-11-26|einsatzleiter|0",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m01",
+              "baustelle": "B05",
+              "code": "100 SI",
+              "von": "13:00",
+              "bis": "19:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": true,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|1",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m02",
+              "baustelle": "B05",
+              "code": "100 SI",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|2",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m03",
+              "baustelle": "B01",
+              "code": "150 SA",
+              "von": "13:00",
+              "bis": "19:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": true,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|3",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m04",
+              "baustelle": "B01",
+              "code": "175 SA W",
+              "von": "06:00",
+              "bis": "12:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|4",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m04",
+              "baustelle": "B07",
+              "code": "225 ARB W",
+              "von": "13:00",
+              "bis": "19:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|5",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m05",
+              "baustelle": "B01",
+              "code": "100 SI",
+              "von": "13:00",
+              "bis": "19:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": true,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|6",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m06",
+              "baustelle": "B02",
+              "code": "200 ARB",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|7",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m07",
+              "baustelle": "B06",
+              "code": "100 SI",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|8",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m08",
+              "baustelle": "B03",
+              "code": "150 SA",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|9",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m09",
+              "baustelle": "B02",
+              "code": "425 WS HFE",
+              "von": "06:00",
+              "bis": "18:08",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|10",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m10",
+              "baustelle": "B02",
+              "code": "100 SI",
+              "von": "13:00",
+              "bis": "19:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": true,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|11",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m11",
+              "baustelle": "B03",
+              "code": "175 SA W",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|12",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m12",
+              "baustelle": "B04",
+              "code": "100 SI",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|13",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m13",
+              "baustelle": "B04",
+              "code": "150 SA",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|14",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m14",
+              "baustelle": "B06",
+              "code": "100 SI",
+              "von": "06:00",
+              "bis": "18:00",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          },
+          {
+            "id": "2026-11-26|einsatzleiter|15",
+            "tag": "2026-11-26",
+            "params": {
+              "maId": "m15",
+              "baustelle": "B06",
+              "code": "200 ARB",
+              "von": "06:00",
+              "bis": "17:58",
+              "sonntag": false,
+              "samstag": false,
+              "buero": false,
+              "nacht": false
+            }
+          }
+        ],
+        "rz_anfang": {
+          "ok": true,
+          "gruppen": [
+            "PLANUNG 99 ›",
+            "SMART ›",
+            "STEUERUNG ›",
+            "KOMMUNIKATION 21 ›",
+            "MEINE AUFGABEN ›",
+            "UNTERKUNFT & FAHRTEN ›",
+            "FUHRPARK 2 ›",
+            "VERWALTUNG ›",
+            "QUALITÄT ›",
+            "PROTOKOLL ›",
+            "TEAM ›"
+          ],
+          "eintraege": [
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach 78",
+            "Datencenter",
+            "Material 1",
+            "Material-QR 20",
+            "Notation & Stellungnahme",
+            "Lage",
+            "Josan-Assistent",
+            "Cockpit",
+            "Monat & Statistik",
+            "WhatsApp",
+            "Bestätigungen 15",
+            "Durchführung",
+            "Mitteilungen 1",
+            "Anträge 5",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung 2",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Lohn",
+            "Abweichungen & Maßnahmen",
+            "Dokumentation",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "rz_kaesten_soll": [
+          {
+            "baustelle": "VT2609-B05 Darmstadt",
+            "zeit": "13:00-19:00",
+            "gesten": 1,
+            "team": [
+              "Jonas Weber · 100 SI"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B05 Darmstadt",
+            "zeit": "06:00-18:00",
+            "gesten": 1,
+            "team": [
+              "Emre Kaya · 100 SI"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B01 Frankfurt",
+            "zeit": "13:00-19:00",
+            "gesten": 2,
+            "team": [
+              "Camille Perrin · 150 SA",
+              "Lukas Brandt · 100 SI"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B01 Frankfurt",
+            "zeit": "06:00-12:00",
+            "gesten": 1,
+            "team": [
+              "Oliver Grant · 175 SA W"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B07 Kaiserslautern",
+            "zeit": "13:00-19:00",
+            "gesten": 1,
+            "team": [
+              "Oliver Grant · 225 ARB W"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B02 Mannheim",
+            "zeit": "06:00-18:00",
+            "gesten": 1,
+            "team": [
+              "Andrei Popescu · 200 ARB"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B06 Nürnberg",
+            "zeit": "06:00-18:00",
+            "gesten": 2,
+            "team": [
+              "Kamil Nowak · 100 SI",
+              "Stefan Huber · 100 SI"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B03 Karlsruhe",
+            "zeit": "06:00-18:00",
+            "gesten": 2,
+            "team": [
+              "Léa Martin · 150 SA",
+              "Sarah Collins · 175 SA W"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B02 Mannheim",
+            "zeit": "06:00-18:08",
+            "gesten": 1,
+            "team": [
+              "Mehmet Yıldız · 425 WS HFE"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B02 Mannheim",
+            "zeit": "13:00-19:00",
+            "gesten": 1,
+            "team": [
+              "Tobias Reim · 100 SI"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B04 Saarbrücken",
+            "zeit": "06:00-18:00",
+            "gesten": 2,
+            "team": [
+              "Ioana Dumitru · 100 SI",
+              "Piotr Zieliński · 150 SA"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B06 Nürnberg",
+            "zeit": "06:00-17:58",
+            "gesten": 1,
+            "team": [
+              "Burak Şahin · 200 ARB"
+            ]
+          }
+        ],
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 5048,
+          "geprueft": 1,
+          "x": 286,
+          "y": 106,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 8,
+          "imMenu": 35
+        },
+        "rz_ankunft": {
+          "ok": true,
+          "nav": {
+            "ok": true,
+            "aktiv": "Wochenplan",
+            "gewollt": "Wochenplan"
+          },
+          "woche": {
+            "ok": true,
+            "wie": "déjà affichée",
+            "kopf": {
+              "da": true,
+              "kw": "KW 48",
+              "spanne": "Montag 23.11 – Sonntag 29.11.2026",
+              "tage": [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+              ],
+              "wochen": [
+                "KW 37 · 07.09-13.09.26",
+                "KW 38 · 14.09-20.09.26",
+                "KW 39 · 21.09-27.09.26",
+                "KW 40 · 28.09-04.10.26",
+                "KW 41 · 05.10-11.10.26",
+                "KW 42 · 12.10-18.10.26",
+                "KW 43 · 19.10-25.10.26",
+                "KW 48 · 23.11-29.11.26",
+                "KW 49 · 30.11-06.12.26"
+              ],
+              "gewaehlt": 7,
+              "gewaehltText": "KW 48 · 23.11-29.11.26",
+              "wahlArt": "josanwahl",
+              "leer": false,
+              "wochenArt": "hauswahl",
+              "wochenGrund": null
+            }
+          }
+        },
+        "rz_karten_vorher": {
+          "spalten": 7,
+          "kopf": "26DoHeute",
+          "karten": [
+            {
+              "i": 0,
+              "bi": 0,
+              "titel": "VT2609-B05 Darmstadt",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001005",
+              "anr": "",
+              "meta": "A9001005",
+              "team": [
+                {
+                  "nm": "Jonas Weber",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Emre Kaya",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "bi": 1,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-12:00",
+              "kunde": "A9001001",
+              "anr": "",
+              "meta": "A9001001",
+              "team": [
+                {
+                  "nm": "Camille Perrin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "Lukas Brandt",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Oliver Grant",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "bi": 2,
+              "titel": "VT2609-B07 Kaiserslautern",
+              "zustand": "Erfolg",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "A9001007",
+              "anr": "",
+              "meta": "A9001007",
+              "team": [
+                {
+                  "nm": "Oliver Grant",
+                  "fn": "225 ARB W"
+                }
+              ]
+            },
+            {
+              "i": 3,
+              "bi": 3,
+              "titel": "VT2609-B05 Darmstadt",
+              "zustand": "Erfolg",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A9001005",
+              "meta": "HEAG mobilo · A9001005",
+              "team": [
+                {
+                  "nm": "Jonas Weber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 4,
+              "bi": 4,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "Erfolg",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A9001001",
+              "meta": "DB InfraGO · RB Mitte · A9001001",
+              "team": [
+                {
+                  "nm": "Camille Perrin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "Lukas Brandt",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 5,
+              "bi": 5,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "Erfolg",
+              "uhrzeit": "",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A9001002",
+              "meta": "DB InfraGO · RB Südwest · A9001002",
+              "team": [
+                {
+                  "nm": "Andrei Popescu",
+                  "fn": "—"
+                }
+              ]
+            },
+            {
+              "i": 6,
+              "bi": 6,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A9001006",
+              "meta": "DB InfraGO · RB Süd · A9001006",
+              "team": [
+                {
+                  "nm": "Kamil Nowak",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Stefan Huber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 7,
+              "bi": 7,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001002",
+              "anr": "",
+              "meta": "A9001002",
+              "team": [
+                {
+                  "nm": "Andrei Popescu",
+                  "fn": "200 ARB"
+                }
+              ]
+            },
+            {
+              "i": 8,
+              "bi": 8,
+              "titel": "VT2609-B03 Karlsruhe",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001003",
+              "anr": "",
+              "meta": "A9001003",
+              "team": [
+                {
+                  "nm": "Léa Martin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "Sarah Collins",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            {
+              "i": 9,
+              "bi": 9,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:08",
+              "kunde": "A9001002",
+              "anr": "",
+              "meta": "A9001002",
+              "team": [
+                {
+                  "nm": "Mehmet Yıldız",
+                  "fn": "425 WS HFE"
+                }
+              ]
+            },
+            {
+              "i": 10,
+              "bi": 10,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "Erfolg",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "A9001002",
+              "anr": "",
+              "meta": "A9001002",
+              "team": [
+                {
+                  "nm": "Tobias Reim",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 11,
+              "bi": 11,
+              "titel": "VT2609-B04 Saarbrücken",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001004",
+              "anr": "",
+              "meta": "A9001004",
+              "team": [
+                {
+                  "nm": "Ioana Dumitru",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Piotr Zieliński",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            {
+              "i": 12,
+              "bi": 12,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-17:58",
+              "kunde": "A9001006",
+              "anr": "",
+              "meta": "A9001006",
+              "team": [
+                {
+                  "nm": "Burak Şahin",
+                  "fn": "200 ARB"
+                }
+              ]
+            }
+          ]
+        },
+        "rz_posen": {
+          "VT2609-B05 Darmstadt|13:00-19:00": {
+            "ok": true,
+            "beansprucht": [
+              3
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "zeit": "13:00-19:00",
+              "team": [
+                "Jonas Weber · 100 SI"
+              ],
+              "kasten_da": {
+                "i": 3,
+                "titel": "VT2609-B05 Darmstadt",
+                "uhrzeit": "13:00-19:00",
+                "team": [
+                  {
+                    "nm": "Jonas Weber",
+                    "fn": "100 SI"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Jonas Weber",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-3",
+                "abschnitt": 0,
+                "titel": "VT2609-B05 Darmstadt",
+                "uhrzeit": "13:00-19:00",
+                "kunde": "HEAG mobilo",
+                "anr": "A9001005",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "100 SI",
+                    "gemeldet": "Jonas Weber",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 16:30 H/W",
+                      "DOPPEL: 2×",
+                      "⚠ >10H"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B05 Darmstadt|06:00-18:00": {
+            "ok": true,
+            "beansprucht": [
+              0
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B05 Darmstadt",
+              "zeit": "06:00-18:00",
+              "team": [
+                "Emre Kaya · 100 SI"
+              ],
+              "kasten_da": {
+                "i": 0,
+                "titel": "VT2609-B05 Darmstadt",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "Jonas Weber",
+                    "fn": "100 SI"
+                  },
+                  {
+                    "nm": "Emre Kaya",
+                    "fn": "100 SI"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Emre Kaya",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-0",
+                "abschnitt": 0,
+                "titel": "VT2609-B05 Darmstadt",
+                "uhrzeit": "06:00-18:00",
+                "kunde": "",
+                "anr": "A9001005",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "100 SI",
+                    "gemeldet": "Jonas Weber",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 16:30 H/W",
+                      "DOPPEL: 2×",
+                      "⚠ >10H"
+                    ]
+                  },
+                  {
+                    "funktion": "100 SI",
+                    "gemeldet": "Emre Kaya",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⚠ >10H"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B01 Frankfurt|13:00-19:00": {
+            "ok": true,
+            "beansprucht": [
+              4
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B01 Frankfurt",
+              "zeit": "13:00-19:00",
+              "team": [
+                "Camille Perrin · 150 SA",
+                "Lukas Brandt · 100 SI"
+              ],
+              "kasten_da": {
+                "i": 4,
+                "titel": "VT2609-B01 Frankfurt",
+                "uhrzeit": "13:00-19:00",
+                "team": [
+                  {
+                    "nm": "Camille Perrin",
+                    "fn": "150 SA"
+                  },
+                  {
+                    "nm": "Lukas Brandt",
+                    "fn": "100 SI"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Camille Perrin",
+                  "schon_da": true
+                },
+                {
+                  "nom": "Lukas Brandt",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-4",
+                "abschnitt": 0,
+                "titel": "VT2609-B01 Frankfurt",
+                "uhrzeit": "13:00-19:00",
+                "kunde": "DB InfraGO · RB Mitte",
+                "anr": "A9001001",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "150 SA",
+                    "gemeldet": "Camille Perrin",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⏱ 1.0 H",
+                      "DOPPEL: 2×",
+                      "⚠ >10H",
+                      "⚠ <11H RUHE"
+                    ]
+                  },
+                  {
+                    "funktion": "100 SI",
+                    "gemeldet": "Lukas Brandt",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⏱ 1.0 H",
+                      "DOPPEL: 2×",
+                      "⚠ >10H",
+                      "⚠ <11H RUHE"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B01 Frankfurt|06:00-12:00": {
+            "ok": true,
+            "beansprucht": [
+              1
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B01 Frankfurt",
+              "zeit": "06:00-12:00",
+              "team": [
+                "Oliver Grant · 175 SA W"
+              ],
+              "kasten_da": {
+                "i": 1,
+                "titel": "VT2609-B01 Frankfurt",
+                "uhrzeit": "06:00-12:00",
+                "team": [
+                  {
+                    "nm": "Camille Perrin",
+                    "fn": "150 SA"
+                  },
+                  {
+                    "nm": "Lukas Brandt",
+                    "fn": "100 SI"
+                  },
+                  {
+                    "nm": "Oliver Grant",
+                    "fn": "175 SA W"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Oliver Grant",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-1",
+                "abschnitt": 0,
+                "titel": "VT2609-B01 Frankfurt",
+                "uhrzeit": "06:00-12:00",
+                "kunde": "",
+                "anr": "A9001001",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "150 SA",
+                    "gemeldet": "Camille Perrin",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⏱ 1.0 H",
+                      "DOPPEL: 2×",
+                      "⚠ >10H",
+                      "⚠ <11H RUHE"
+                    ]
+                  },
+                  {
+                    "funktion": "100 SI",
+                    "gemeldet": "Lukas Brandt",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⏱ 1.0 H",
+                      "DOPPEL: 2×",
+                      "⚠ >10H",
+                      "⚠ <11H RUHE"
+                    ]
+                  },
+                  {
+                    "funktion": "175 SA W",
+                    "gemeldet": "Oliver Grant",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⏱ 1.0 H",
+                      "DOPPEL: 2×",
+                      "⚠ >10H",
+                      "⚠ <11H RUHE"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B07 Kaiserslautern|13:00-19:00": {
+            "ok": true,
+            "beansprucht": [
+              2
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B07 Kaiserslautern",
+              "zeit": "13:00-19:00",
+              "team": [
+                "Oliver Grant · 225 ARB W"
+              ],
+              "kasten_da": {
+                "i": 2,
+                "titel": "VT2609-B07 Kaiserslautern",
+                "uhrzeit": "13:00-19:00",
+                "team": [
+                  {
+                    "nm": "Oliver Grant",
+                    "fn": "225 ARB W"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Oliver Grant",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-2",
+                "abschnitt": 0,
+                "titel": "VT2609-B07 Kaiserslautern",
+                "uhrzeit": "13:00-19:00",
+                "kunde": "",
+                "anr": "A9001007",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "225 ARB W",
+                    "gemeldet": "Oliver Grant",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⏱ 1.0 H",
+                      "DOPPEL: 2×",
+                      "⚠ >10H",
+                      "⚠ <11H RUHE"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B02 Mannheim|06:00-18:00": {
+            "ok": true,
+            "beansprucht": [
+              7
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B02 Mannheim",
+              "zeit": "06:00-18:00",
+              "team": [
+                "Andrei Popescu · 200 ARB"
+              ],
+              "kasten_da": {
+                "i": 7,
+                "titel": "VT2609-B02 Mannheim",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "Andrei Popescu",
+                    "fn": "200 ARB"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Andrei Popescu",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-7",
+                "abschnitt": 0,
+                "titel": "VT2609-B02 Mannheim",
+                "uhrzeit": "06:00-18:00",
+                "kunde": "",
+                "anr": "A9001002",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "200 ARB",
+                    "gemeldet": "Andrei Popescu",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "DOPPEL: 2×",
+                      "⚠ >10H"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B06 Nürnberg|06:00-18:00": {
+            "ok": true,
+            "beansprucht": [
+              6
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B06 Nürnberg",
+              "zeit": "06:00-18:00",
+              "team": [
+                "Kamil Nowak · 100 SI",
+                "Stefan Huber · 100 SI"
+              ],
+              "kasten_da": {
+                "i": 6,
+                "titel": "VT2609-B06 Nürnberg",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "Kamil Nowak",
+                    "fn": "100 SI"
+                  },
+                  {
+                    "nm": "Stefan Huber",
+                    "fn": "100 SI"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Kamil Nowak",
+                  "schon_da": true
+                },
+                {
+                  "nom": "Stefan Huber",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-6",
+                "abschnitt": 0,
+                "titel": "VT2609-B06 Nürnberg",
+                "uhrzeit": "06:00-18:00",
+                "kunde": "DB InfraGO · RB Süd",
+                "anr": "A9001006",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "100 SI",
+                    "gemeldet": "Kamil Nowak",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⚠ >10H"
+                    ]
+                  },
+                  {
+                    "funktion": "100 SI",
+                    "gemeldet": "Stefan Huber",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⚠ >10H"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B03 Karlsruhe|06:00-18:00": {
+            "ok": true,
+            "beansprucht": [
+              8
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B03 Karlsruhe",
+              "zeit": "06:00-18:00",
+              "team": [
+                "Léa Martin · 150 SA",
+                "Sarah Collins · 175 SA W"
+              ],
+              "kasten_da": {
+                "i": 8,
+                "titel": "VT2609-B03 Karlsruhe",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "Léa Martin",
+                    "fn": "150 SA"
+                  },
+                  {
+                    "nm": "Sarah Collins",
+                    "fn": "175 SA W"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Léa Martin",
+                  "schon_da": true
+                },
+                {
+                  "nom": "Sarah Collins",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-8",
+                "abschnitt": 0,
+                "titel": "VT2609-B03 Karlsruhe",
+                "uhrzeit": "06:00-18:00",
+                "kunde": "",
+                "anr": "A9001003",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "150 SA",
+                    "gemeldet": "Léa Martin",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⚠ >10H"
+                    ]
+                  },
+                  {
+                    "funktion": "175 SA W",
+                    "gemeldet": "Sarah Collins",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⚠ >10H"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B02 Mannheim|06:00-18:08": {
+            "ok": true,
+            "beansprucht": [
+              9
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B02 Mannheim",
+              "zeit": "06:00-18:08",
+              "team": [
+                "Mehmet Yıldız · 425 WS HFE"
+              ],
+              "kasten_da": {
+                "i": 9,
+                "titel": "VT2609-B02 Mannheim",
+                "uhrzeit": "06:00-18:08",
+                "team": [
+                  {
+                    "nm": "Mehmet Yıldız",
+                    "fn": "425 WS HFE"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Mehmet Yıldız",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-9",
+                "abschnitt": 0,
+                "titel": "VT2609-B02 Mannheim",
+                "uhrzeit": "06:00-18:08",
+                "kunde": "",
+                "anr": "A9001002",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "425 WS HFE",
+                    "gemeldet": "Mehmet Yıldız",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:08 H/W",
+                      "⚠ >10H"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B02 Mannheim|13:00-19:00": {
+            "ok": true,
+            "beansprucht": [
+              10
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B02 Mannheim",
+              "zeit": "13:00-19:00",
+              "team": [
+                "Tobias Reim · 100 SI"
+              ],
+              "kasten_da": {
+                "i": 10,
+                "titel": "VT2609-B02 Mannheim",
+                "uhrzeit": "13:00-19:00",
+                "team": [
+                  {
+                    "nm": "Tobias Reim",
+                    "fn": "100 SI"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Tobias Reim",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-10",
+                "abschnitt": 0,
+                "titel": "VT2609-B02 Mannheim",
+                "uhrzeit": "13:00-19:00",
+                "kunde": "",
+                "anr": "A9001002",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "100 SI",
+                    "gemeldet": "Tobias Reim",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 5:30 H/W"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B04 Saarbrücken|06:00-18:00": {
+            "ok": true,
+            "beansprucht": [
+              11
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B04 Saarbrücken",
+              "zeit": "06:00-18:00",
+              "team": [
+                "Ioana Dumitru · 100 SI",
+                "Piotr Zieliński · 150 SA"
+              ],
+              "kasten_da": {
+                "i": 11,
+                "titel": "VT2609-B04 Saarbrücken",
+                "uhrzeit": "06:00-18:00",
+                "team": [
+                  {
+                    "nm": "Ioana Dumitru",
+                    "fn": "100 SI"
+                  },
+                  {
+                    "nm": "Piotr Zieliński",
+                    "fn": "150 SA"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Ioana Dumitru",
+                  "schon_da": true
+                },
+                {
+                  "nom": "Piotr Zieliński",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-11",
+                "abschnitt": 0,
+                "titel": "VT2609-B04 Saarbrücken",
+                "uhrzeit": "06:00-18:00",
+                "kunde": "",
+                "anr": "A9001004",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "100 SI",
+                    "gemeldet": "Ioana Dumitru",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⚠ >10H"
+                    ]
+                  },
+                  {
+                    "funktion": "150 SA",
+                    "gemeldet": "Piotr Zieliński",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⚠ >10H"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B06 Nürnberg|06:00-17:58": {
+            "ok": true,
+            "beansprucht": [
+              12
+            ],
+            "schritte": {
+              "baustelle": "VT2609-B06 Nürnberg",
+              "zeit": "06:00-17:58",
+              "team": [
+                "Burak Şahin · 200 ARB"
+              ],
+              "kasten_da": {
+                "i": 12,
+                "titel": "VT2609-B06 Nürnberg",
+                "uhrzeit": "06:00-17:58",
+                "team": [
+                  {
+                    "nm": "Burak Şahin",
+                    "fn": "200 ARB"
+                  }
+                ]
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  3
+                ],
+                "nurTag": true
+              },
+              "zeilen": [
+                {
+                  "nom": "Burak Şahin",
+                  "schon_da": true
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-7-12",
+                "abschnitt": 0,
+                "titel": "VT2609-B06 Nürnberg",
+                "uhrzeit": "06:00-17:58",
+                "kunde": "",
+                "anr": "A9001006",
+                "status": "Erfolgreich",
+                "tageAn": [
+                  "Do"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "200 ARB",
+                    "gemeldet": "Burak Şahin",
+                    "abgerechnet": "",
+                    "refus": "",
+                    "marken": [
+                      "Σ 10:58 H/W",
+                      "⚠ >10H"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          }
+        },
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 18826,
+          "geprueft": 1,
+          "x": 286,
+          "y": 112,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "rz_ankunft_nach_reload": {
+          "ok": true,
+          "nav": {
+            "ok": true,
+            "aktiv": "Wochenplan",
+            "gewollt": "Wochenplan"
+          },
+          "woche": {
+            "ok": true,
+            "wie": "déjà affichée",
+            "kopf": {
+              "da": true,
+              "kw": "KW 48",
+              "spanne": "Montag 23.11 – Sonntag 29.11.2026",
+              "tage": [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+              ],
+              "wochen": [
+                "KW 37 · 07.09-13.09.26",
+                "KW 38 · 14.09-20.09.26",
+                "KW 39 · 21.09-27.09.26",
+                "KW 40 · 28.09-04.10.26",
+                "KW 41 · 05.10-11.10.26",
+                "KW 42 · 12.10-18.10.26",
+                "KW 43 · 19.10-25.10.26",
+                "KW 48 · 23.11-29.11.26",
+                "KW 49 · 30.11-06.12.26"
+              ],
+              "gewaehlt": 7,
+              "gewaehltText": "KW 48 · 23.11-29.11.26",
+              "wahlArt": "josanwahl",
+              "leer": false,
+              "wochenArt": "hauswahl",
+              "wochenGrund": null
+            }
+          }
+        },
+        "rz_karten_nachher": {
+          "spalten": 7,
+          "kopf": "26DoHeute",
+          "karten": [
+            {
+              "i": 0,
+              "bi": 0,
+              "titel": "VT2609-B05 Darmstadt",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001005",
+              "anr": "",
+              "meta": "A9001005",
+              "team": [
+                {
+                  "nm": "Jonas Weber",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Emre Kaya",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "bi": 1,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-12:00",
+              "kunde": "A9001001",
+              "anr": "",
+              "meta": "A9001001",
+              "team": [
+                {
+                  "nm": "Camille Perrin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "Lukas Brandt",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Oliver Grant",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "bi": 2,
+              "titel": "VT2609-B07 Kaiserslautern",
+              "zustand": "Erfolg",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "A9001007",
+              "anr": "",
+              "meta": "A9001007",
+              "team": [
+                {
+                  "nm": "Oliver Grant",
+                  "fn": "225 ARB W"
+                }
+              ]
+            },
+            {
+              "i": 3,
+              "bi": 3,
+              "titel": "VT2609-B05 Darmstadt",
+              "zustand": "Erfolg",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A9001005",
+              "meta": "HEAG mobilo · A9001005",
+              "team": [
+                {
+                  "nm": "Jonas Weber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 4,
+              "bi": 4,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "Erfolg",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A9001001",
+              "meta": "DB InfraGO · RB Mitte · A9001001",
+              "team": [
+                {
+                  "nm": "Camille Perrin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "Lukas Brandt",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 5,
+              "bi": 5,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "Erfolg",
+              "uhrzeit": "",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A9001002",
+              "meta": "DB InfraGO · RB Südwest · A9001002",
+              "team": [
+                {
+                  "nm": "Andrei Popescu",
+                  "fn": "—"
+                }
+              ]
+            },
+            {
+              "i": 6,
+              "bi": 6,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A9001006",
+              "meta": "DB InfraGO · RB Süd · A9001006",
+              "team": [
+                {
+                  "nm": "Kamil Nowak",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Stefan Huber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 7,
+              "bi": 7,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001002",
+              "anr": "",
+              "meta": "A9001002",
+              "team": [
+                {
+                  "nm": "Andrei Popescu",
+                  "fn": "200 ARB"
+                }
+              ]
+            },
+            {
+              "i": 8,
+              "bi": 8,
+              "titel": "VT2609-B03 Karlsruhe",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001003",
+              "anr": "",
+              "meta": "A9001003",
+              "team": [
+                {
+                  "nm": "Léa Martin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "Sarah Collins",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            {
+              "i": 9,
+              "bi": 9,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:08",
+              "kunde": "A9001002",
+              "anr": "",
+              "meta": "A9001002",
+              "team": [
+                {
+                  "nm": "Mehmet Yıldız",
+                  "fn": "425 WS HFE"
+                }
+              ]
+            },
+            {
+              "i": 10,
+              "bi": 10,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "Erfolg",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "A9001002",
+              "anr": "",
+              "meta": "A9001002",
+              "team": [
+                {
+                  "nm": "Tobias Reim",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 11,
+              "bi": 11,
+              "titel": "VT2609-B04 Saarbrücken",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001004",
+              "anr": "",
+              "meta": "A9001004",
+              "team": [
+                {
+                  "nm": "Ioana Dumitru",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Piotr Zieliński",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            {
+              "i": 12,
+              "bi": 12,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "Erfolg",
+              "uhrzeit": "06:00-17:58",
+              "kunde": "A9001006",
+              "anr": "",
+              "meta": "A9001006",
+              "team": [
+                {
+                  "nm": "Burak Şahin",
+                  "fn": "200 ARB"
+                }
+              ]
+            }
+          ]
+        },
+        "statut:2026-11-26|VT2609-B05 Darmstadt|13:00-19:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|0": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B05 Darmstadt",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A9001005",
+              "team": [
+                {
+                  "nm": "Jonas Weber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-3",
+              "titel": "VT2609-B05 Darmstadt",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A9001005",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Jonas Weber",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 16:30 H/W",
+                    "DOPPEL: 2×",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "100 SI",
+              "gemeldet": "Jonas Weber",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 16:30 H/W",
+                "DOPPEL: 2×",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "statut:2026-11-26|VT2609-B05 Darmstadt|06:00-18:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|1": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B05 Darmstadt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001005",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "Jonas Weber",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Emre Kaya",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-0",
+              "titel": "VT2609-B05 Darmstadt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "",
+              "anr": "A9001005",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Jonas Weber",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 16:30 H/W",
+                    "DOPPEL: 2×",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Emre Kaya",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "100 SI",
+              "gemeldet": "Emre Kaya",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "statut:2026-11-26|VT2609-B01 Frankfurt|13:00-19:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|2": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A9001001",
+              "team": [
+                {
+                  "nm": "Camille Perrin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "Lukas Brandt",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-4",
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A9001001",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "150 SA",
+                  "gemeldet": "Camille Perrin",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⏱ 1.0 H",
+                    "DOPPEL: 2×",
+                    "⚠ >10H",
+                    "⚠ <11H RUHE"
+                  ]
+                },
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Lukas Brandt",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⏱ 1.0 H",
+                    "DOPPEL: 2×",
+                    "⚠ >10H",
+                    "⚠ <11H RUHE"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "150 SA",
+              "gemeldet": "Camille Perrin",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⏱ 1.0 H",
+                "DOPPEL: 2×",
+                "⚠ >10H",
+                "⚠ <11H RUHE"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "geste:2026-11-26|einsatzleiter|5": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A9001001",
+              "team": [
+                {
+                  "nm": "Camille Perrin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "Lukas Brandt",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-4",
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A9001001",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "150 SA",
+                  "gemeldet": "Camille Perrin",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⏱ 1.0 H",
+                    "DOPPEL: 2×",
+                    "⚠ >10H",
+                    "⚠ <11H RUHE"
+                  ]
+                },
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Lukas Brandt",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⏱ 1.0 H",
+                    "DOPPEL: 2×",
+                    "⚠ >10H",
+                    "⚠ <11H RUHE"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "100 SI",
+              "gemeldet": "Lukas Brandt",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⏱ 1.0 H",
+                "DOPPEL: 2×",
+                "⚠ >10H",
+                "⚠ <11H RUHE"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "statut:2026-11-26|VT2609-B01 Frankfurt|06:00-12:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|3": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-12:00",
+              "kunde": "A9001001",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "Camille Perrin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "Lukas Brandt",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Oliver Grant",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-1",
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-12:00",
+              "kunde": "",
+              "anr": "A9001001",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "150 SA",
+                  "gemeldet": "Camille Perrin",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⏱ 1.0 H",
+                    "DOPPEL: 2×",
+                    "⚠ >10H",
+                    "⚠ <11H RUHE"
+                  ]
+                },
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Lukas Brandt",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⏱ 1.0 H",
+                    "DOPPEL: 2×",
+                    "⚠ >10H",
+                    "⚠ <11H RUHE"
+                  ]
+                },
+                {
+                  "funktion": "175 SA W",
+                  "gemeldet": "Oliver Grant",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⏱ 1.0 H",
+                    "DOPPEL: 2×",
+                    "⚠ >10H",
+                    "⚠ <11H RUHE"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "175 SA W",
+              "gemeldet": "Oliver Grant",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⏱ 1.0 H",
+                "DOPPEL: 2×",
+                "⚠ >10H",
+                "⚠ <11H RUHE"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "statut:2026-11-26|VT2609-B07 Kaiserslautern|13:00-19:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|4": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B07 Kaiserslautern",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "A9001007",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "Oliver Grant",
+                  "fn": "225 ARB W"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-2",
+              "titel": "VT2609-B07 Kaiserslautern",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "",
+              "anr": "A9001007",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "225 ARB W",
+                  "gemeldet": "Oliver Grant",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⏱ 1.0 H",
+                    "DOPPEL: 2×",
+                    "⚠ >10H",
+                    "⚠ <11H RUHE"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "225 ARB W",
+              "gemeldet": "Oliver Grant",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⏱ 1.0 H",
+                "DOPPEL: 2×",
+                "⚠ >10H",
+                "⚠ <11H RUHE"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "statut:2026-11-26|VT2609-B02 Mannheim|06:00-18:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|6": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001002",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "Andrei Popescu",
+                  "fn": "200 ARB"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-7",
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "",
+              "anr": "A9001002",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "200 ARB",
+                  "gemeldet": "Andrei Popescu",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "DOPPEL: 2×",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "200 ARB",
+              "gemeldet": "Andrei Popescu",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "DOPPEL: 2×",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "statut:2026-11-26|VT2609-B06 Nürnberg|06:00-18:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|7": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A9001006",
+              "team": [
+                {
+                  "nm": "Kamil Nowak",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Stefan Huber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-6",
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A9001006",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Kamil Nowak",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Stefan Huber",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "100 SI",
+              "gemeldet": "Kamil Nowak",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "geste:2026-11-26|einsatzleiter|14": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A9001006",
+              "team": [
+                {
+                  "nm": "Kamil Nowak",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Stefan Huber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-6",
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A9001006",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Kamil Nowak",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Stefan Huber",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "100 SI",
+              "gemeldet": "Stefan Huber",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "statut:2026-11-26|VT2609-B03 Karlsruhe|06:00-18:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|8": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B03 Karlsruhe",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001003",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "Léa Martin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "Sarah Collins",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-8",
+              "titel": "VT2609-B03 Karlsruhe",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "",
+              "anr": "A9001003",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "150 SA",
+                  "gemeldet": "Léa Martin",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "175 SA W",
+                  "gemeldet": "Sarah Collins",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "150 SA",
+              "gemeldet": "Léa Martin",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "geste:2026-11-26|einsatzleiter|11": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B03 Karlsruhe",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001003",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "Léa Martin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "Sarah Collins",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-8",
+              "titel": "VT2609-B03 Karlsruhe",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "",
+              "anr": "A9001003",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "150 SA",
+                  "gemeldet": "Léa Martin",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "175 SA W",
+                  "gemeldet": "Sarah Collins",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "175 SA W",
+              "gemeldet": "Sarah Collins",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "statut:2026-11-26|VT2609-B02 Mannheim|06:00-18:08": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|9": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "06:00-18:08",
+              "kunde": "A9001002",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "Mehmet Yıldız",
+                  "fn": "425 WS HFE"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-9",
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "06:00-18:08",
+              "kunde": "",
+              "anr": "A9001002",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "425 WS HFE",
+                  "gemeldet": "Mehmet Yıldız",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:08 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "425 WS HFE",
+              "gemeldet": "Mehmet Yıldız",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:08 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "statut:2026-11-26|VT2609-B02 Mannheim|13:00-19:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|10": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "A9001002",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "Tobias Reim",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-10",
+              "titel": "VT2609-B02 Mannheim",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "",
+              "anr": "A9001002",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Tobias Reim",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 5:30 H/W"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "100 SI",
+              "gemeldet": "Tobias Reim",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 5:30 H/W"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "statut:2026-11-26|VT2609-B04 Saarbrücken|06:00-18:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|12": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B04 Saarbrücken",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001004",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "Ioana Dumitru",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Piotr Zieliński",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-11",
+              "titel": "VT2609-B04 Saarbrücken",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "",
+              "anr": "A9001004",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Ioana Dumitru",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "150 SA",
+                  "gemeldet": "Piotr Zieliński",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "100 SI",
+              "gemeldet": "Ioana Dumitru",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "geste:2026-11-26|einsatzleiter|13": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B04 Saarbrücken",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "A9001004",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "Ioana Dumitru",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "Piotr Zieliński",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-11",
+              "titel": "VT2609-B04 Saarbrücken",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "",
+              "anr": "A9001004",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "Ioana Dumitru",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "150 SA",
+                  "gemeldet": "Piotr Zieliński",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "150 SA",
+              "gemeldet": "Piotr Zieliński",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "statut:2026-11-26|VT2609-B06 Nürnberg|06:00-17:58": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              3
+            ],
+            "nurTag": true
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": null
+        },
+        "geste:2026-11-26|einsatzleiter|15": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-17:58",
+              "kunde": "A9001006",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "Burak Şahin",
+                  "fn": "200 ARB"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-7-12",
+              "titel": "VT2609-B06 Nürnberg",
+              "uhrzeit": "06:00-17:58",
+              "kunde": "",
+              "anr": "A9001006",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "200 ARB",
+                  "gemeldet": "Burak Şahin",
+                  "abgerechnet": "",
+                  "refus": "",
+                  "marken": [
+                    "Σ 10:58 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "200 ARB",
+              "gemeldet": "Burak Şahin",
+              "abgerechnet": "",
+              "refus": "",
+              "marken": [
+                "Σ 10:58 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": "",
+          "be": []
+        },
+        "rz_verlauf_am_schirm": null,
+        "rz_seitentext": "JOSAN DENKT MIT +32 🧭 KOMPASS Mehr als zehn Stunden an einem Tag VT2609-B05 Darmstadt · 2026-11-26 · Jonas Weber Warum? Erledigen Später 🧭 KOMPASS Mehr als zehn Stunden an einem Tag VT2609-B05 Darmstadt · 2026-11-26 · Emre Kaya Warum? Erledigen Später 🧭 KOMPASS Weniger als elf Stunden Ruhe zwischen zwei Schichten VT2609-B01 Frankfurt · 2026-11-26 · Camille Perrin Warum? Erledigen Später Baustelle Woche kopieren → +7 Tage Drucken 📄 Plan als PDF 📊 Excel (Baukasten) ✓ 0/15 bestätigt · 0:00 h Datum wählen 📅 + Woche 🕒 165:06 h geplant · Lohn ≈ 1003,20 € · Rechnungen (A-Nr. der Woche) 147000,",
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1.5,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 6.5,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-08T22:57:03.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 5,
+    "garde": 2,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 40,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

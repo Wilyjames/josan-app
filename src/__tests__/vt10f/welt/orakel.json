@@ -1,0 +1,366 @@
+{
+  "_": "VT10F · L'ORACLE — DÉRIVÉ, jamais posé. Chaque nombre de ce fichier a été LU dans les moteurs de l'application après avoir bâti le monde (welt.js) et rejoué le calendrier des 14 jours (kalender.js), par _orakel-ableiten.test.js (mode « orakel ») et les lecteurs partagés de messung.js ; les heures des Schichten et les Lohnsätze du DATENSATZ ont été ajustés jusqu'à ce que les MOTEURS rendent les cibles du CONTRAT.md §2. Rien ici n'est un attendu écrit à la main : les cibles du contrat, elles, sont dans `ziel`, et `ziel` et `statistik` disent le même euro — c'est cela, la dérivation réussie.",
+  "erzeugt": "2026-10-31",
+  "lauf": "VT10F",
+  "periode": {
+    "von": "2026-09-24",
+    "bis": "2026-10-07",
+    "monate": [
+      "2026-09",
+      "2026-10"
+    ],
+    "tage": 14
+  },
+  "_periode": "Sauf mention contraire, tout total « cumul » couvre les 14 jours (2026-09-24 → 2026-10-07), donc SEPTEMBRE + OCTOBRE 2026. Les valeurs par mois sont données à côté : la fenêtre coupe les deux mois, et c'est voulu (Monatsabschluss, AZK Vormonat → NEU).",
+  "ziel": {
+    "_": "Les cibles du CONTRAT.md §2, recopiées ici POUR ÊTRE COMPARÉES — jamais pour être crues. Le banc les redemande aux moteurs.",
+    "lohnBaustelle": {
+      "B01": 8000,
+      "B02": 7000,
+      "B03": 5000,
+      "B04": 4000
+    },
+    "lohnTotal": 24000,
+    "kostenQuellen": {
+      "lohn": 24000,
+      "kraftstoff": 2000,
+      "material": 2000,
+      "unterkunft": 2400,
+      "fuhrpark": 1600,
+      "verwaltung": 2000,
+      "statistiker": 2000
+    },
+    "kostenTotal": 36000,
+    "erloes": {
+      "B01": 20000,
+      "B02": 15000,
+      "B03": 9000,
+      "B04": 8000
+    },
+    "erloesTotal": 52000,
+    "ergebnis": {
+      "B01": 10000,
+      "B02": 5000,
+      "B03": -1000,
+      "B04": 2000
+    },
+    "ergebnisTotal": 16000,
+    "marge": 30.77,
+    "nachweisDelta": 0
+  },
+  "lohnBaustelle": {
+    "B01": 8000,
+    "B02": 7000,
+    "B03": 5000,
+    "B04": 4000
+  },
+  "lohnTotal": 24000,
+  "_lohnBaustelle": "Le LOHN DE CHANTIER agrégé par `statistik/logic.js#baustellenBasis` — Grundlohn + Zuschläge des seules SCHICHTEN (Lohnarten 1000 · 8100 · 8101 · 8102), une ligne par (mois, Lohnart), l'arrondi une seule fois par ligne (décision 4). Il ne contient NI les absences payées NI le Büro : décision 29, « Baustelle (leer = allgemeine Kosten) ».",
+  "lohnEinsatzJeMitarbeiter": {
+    "_": "Le MÊME argent, tranché par homme au lieu de par chantier. Les deux lectures tombent sur le total du contrat sans un centime d'écart.",
+    "t01": 4898.3,
+    "t02": 4639.5,
+    "t03": 3059.8,
+    "t04": 4596.48,
+    "t05": 4771.52,
+    "t06": 2034.4,
+    "summe": 24000
+  },
+  "transport": {
+    "_": "Qui a gagné quoi, où. C'est la matrice qui réconcilie la lecture par homme et la lecture par chantier ; le calendrier a été construit pour la réaliser.",
+    "t01": {
+      "B01": 4898.3
+    },
+    "t02": {
+      "B01": 1570.5,
+      "B02": 3069
+    },
+    "t03": {
+      "B01": 818.4,
+      "B02": 2241.4
+    },
+    "t04": {
+      "B02": 1689.6,
+      "B03": 2906.88
+    },
+    "t05": {
+      "B03": 2093.12,
+      "B04": 2678.4
+    },
+    "t06": {
+      "B01": 712.8,
+      "B04": 1321.6
+    }
+  },
+  "bruttoJeMitarbeiter": {
+    "_": "Le BRUTTO de la surface CHANTIER (`berechneLohnMonat`) : Schichten + absences PAYÉES au Grundlohn nu. Le Büro a sa propre paie (décision 29) et n'y entre pas.",
+    "t01": {
+      "2026-09": 3629.2,
+      "2026-10": 1979.5,
+      "kumuliert": 5608.7
+    },
+    "t02": {
+      "2026-09": 2428.8,
+      "2026-10": 2210.7,
+      "kumuliert": 4639.5
+    },
+    "t03": {
+      "2026-09": 1676.4,
+      "2026-10": 1383.4,
+      "kumuliert": 3059.8
+    },
+    "t04": {
+      "2026-09": 3033.6,
+      "2026-10": 1850.88,
+      "kumuliert": 4884.48
+    },
+    "t05": {
+      "2026-09": 2428.8,
+      "2026-10": 2342.72,
+      "kumuliert": 4771.52
+    },
+    "t06": {
+      "2026-09": 1627.2,
+      "2026-10": 1444,
+      "kumuliert": 3071.2
+    },
+    "summeKumuliert": 26035.2
+  },
+  "absenzenBezahlt": {
+    "_": "La part du Brutto qui n'a AUCUN chantier : Krank / Urlaub / UP au Grundlohn nu (`katBetrag`). C'est exactement l'écart entre `bruttoJeMitarbeiter` et `lohnEinsatzJeMitarbeiter`.",
+    "t01": {
+      "2026-09": 0,
+      "2026-10": 710.4
+    },
+    "t02": {
+      "2026-09": 0,
+      "2026-10": 0
+    },
+    "t03": {
+      "2026-09": 0,
+      "2026-10": 0
+    },
+    "t04": {
+      "2026-09": 288,
+      "2026-10": 0
+    },
+    "t05": {
+      "2026-09": 0,
+      "2026-10": 0
+    },
+    "t06": {
+      "2026-09": 518.4,
+      "2026-10": 518.4
+    },
+    "summe": 2035.2
+  },
+  "zuschlaege": {
+    "_": "Les lignes de Lohnart de majoration, telles que la paie les arrondit (n°230). Le pourcentage n'est écrit NULLE PART dans un banc : il se lit dans `sd.zuschlaege.regeln`. Quatre faits nommés du calendrier — le dimanche 27.09 (T01 · 150 SA, T04 · 350 HBÜP), la nuit du 01.10 (T02 · 250 BE, 22:00-06:00), le dimanche 04.10 (T02 · 275 MO LF) et le Feiertag du 03.10 (T05 · 375 HIB) — les mêmes dates que sur 21 jours.",
+    "2026-09": {
+      "t01": {
+        "Sonntagszuschlag": 250.8
+      },
+      "t04": {
+        "Sonntagszuschlag": 211.2
+      }
+    },
+    "2026-10": {
+      "t02": {
+        "Nachtzuschlag": 67.5,
+        "Sonntagszuschlag": 204.6
+      },
+      "t05": {
+        "Feiertagszuschlag": 495
+      }
+    },
+    "summe": 1229.1
+  },
+  "auszahlung": {
+    "_": "Brutto − Abzüge, régime d'arrondi « none » : la ligne se referme sans Lohnart 2001.",
+    "t01": {
+      "2026-09": 3629.2,
+      "2026-10": 1679.5
+    },
+    "t02": {
+      "2026-09": 2403.8,
+      "2026-10": 2210.7
+    },
+    "t03": {
+      "2026-09": 1676.4,
+      "2026-10": 1383.4
+    },
+    "t04": {
+      "2026-09": 3033.6,
+      "2026-10": 1850.88
+    },
+    "t05": {
+      "2026-09": 2428.8,
+      "2026-10": 2342.72
+    },
+    "t06": {
+      "2026-09": 1627.2,
+      "2026-10": 1444
+    }
+  },
+  "abzuege": {
+    "_": "DEUX portes différentes, donc deux motifs distincts sur la même Lohnart 2000 (décision S52). Le Vorschuss de T01, demandé le 24.09, tombe sur la paie d'OCTOBRE : n°115, « accordé après le 15, au 15 du mois suivant ». La différence de Tankbeleg de T02 (100,00 € libérés, 75,00 € dépensés) est reprise sur septembre.",
+    "t01": {
+      "vorschuss": 300,
+      "monat": "2026-10"
+    },
+    "t02": {
+      "kraftstoff": 25,
+      "monat": "2026-09"
+    },
+    "summe": 325
+  },
+  "nachweis": {
+    "_": "Ce que le Stundenzettel IMPRIME (`lohnkosten.stdUndZulagen`) contre le Brutto du Lohn-Monat, document par document. DOUZE documents (6 hommes × 2 mois), DOUZE deltas à 0,00 € : c'est la mesure du contrat « Nachweis ↔ Lohn delta 0,00 ».",
+    "delta": 0,
+    "stdUndZulagen": {
+      "t01": {
+        "2026-09": 3629.2,
+        "2026-10": 1979.5
+      },
+      "t02": {
+        "2026-09": 2428.8,
+        "2026-10": 2210.7
+      },
+      "t03": {
+        "2026-09": 1676.4,
+        "2026-10": 1383.4
+      },
+      "t04": {
+        "2026-09": 3033.6,
+        "2026-10": 1850.88
+      },
+      "t05": {
+        "2026-09": 2428.8,
+        "2026-10": 2342.72
+      },
+      "t06": {
+        "2026-09": 1627.2,
+        "2026-10": 1444
+      }
+    }
+  },
+  "kosten": {
+    "_": "36 000,00 € par SEPT sources, chacune entrée par la porte de SON domaine. Aucun euro ne part en Pauschal-Umlage : `rentabilitaet.pauschal.gesamt` vaut 0,00 €.",
+    "lohn": 24000,
+    "kraftstoff": 2000,
+    "material": 2000,
+    "unterkunft": 2400,
+    "fuhrpark": 1600,
+    "verwaltung": 2000,
+    "statistiker": 2000,
+    "summe": 36000,
+    "jeKategorie": {
+      "material": 2000,
+      "kraftstoff": 2000,
+      "steuern": 1600,
+      "unterkunft": 2400,
+      "psa_kleidung": 2000,
+      "fremdleistung": 2000
+    },
+    "_jeKategorie": "La CATÉGORIE que porte chaque position dans le moteur : « steuern » est la famille des coûts de parc (`kostenAusEreignissen`), « psa_kleidung » celle de la Verwaltung, « fremdleistung » celle des Eigene Kosten du Statistiker."
+  },
+  "statistik": {
+    "_": "La Rentabilität telle que `rentabilitaetJeBaustelle` la rend, période « jahr », ancre 15.10.2026. Colonnes : `sonstige` = tout ce qui n'est ni Lohn, ni Kraftstoff, ni Material (donc Unterkunft + Fuhrpark + Verwaltung + Statistiker) ; `unterkunft` et `kfz` en sont deux sous-totaux nommés (poste S59 / BEFUND LNS-007).",
+    "B01": {
+      "erloes": 20000,
+      "kosten": 10000,
+      "lohn": 8000,
+      "kraftstoff": 400,
+      "material": 400,
+      "sonstige": 200,
+      "unterkunft": 1000,
+      "kfz": 0,
+      "gewinn": 10000,
+      "marge": 50,
+      "defizit": false
+    },
+    "B02": {
+      "erloes": 15000,
+      "kosten": 10000,
+      "lohn": 7000,
+      "kraftstoff": 700,
+      "material": 600,
+      "sonstige": 1700,
+      "unterkunft": 0,
+      "kfz": 600,
+      "gewinn": 5000,
+      "marge": 33.3,
+      "defizit": false
+    },
+    "B03": {
+      "erloes": 9000,
+      "kosten": 10000,
+      "lohn": 5000,
+      "kraftstoff": 600,
+      "material": 800,
+      "sonstige": 2200,
+      "unterkunft": 1400,
+      "kfz": 700,
+      "gewinn": -1000,
+      "marge": -11.1,
+      "defizit": true
+    },
+    "B04": {
+      "erloes": 8000,
+      "kosten": 6000,
+      "lohn": 4000,
+      "kraftstoff": 300,
+      "material": 200,
+      "sonstige": 1500,
+      "unterkunft": 0,
+      "kfz": 300,
+      "gewinn": 2000,
+      "marge": 25,
+      "defizit": false
+    },
+    "summe": {
+      "lohn": 24000,
+      "kraftstoff": 2000,
+      "material": 2000,
+      "sonstige": 5600,
+      "unterkunft": 2400,
+      "kfz": 1600,
+      "sonstigeRest": 4000,
+      "pauschalUmlage": 0,
+      "kosten": 36000,
+      "erloes": 52000,
+      "gewinn": 16000,
+      "marge": 30.8,
+      "margeGenau": 30.77,
+      "defizitaer": 1,
+      "erloesFehlt": 0
+    }
+  },
+  "b04VorRechnung": {
+    "_": "Le même chantier, DEUX INSTANTS. `kalenderSpielen(phaseBis(\"P3\"))` arrête le monde au 2026-10-03 : B04 a des Kosten mais aucune Rechnung — `erloesFehlt` est VRAI et `defizit` est FAUX (S-116/S-120 : une Baustelle sans Erlös enregistré n'est pas condamnée à tort). La Rechnung tombe le 2026-10-07 (phase P5) et rend son Ergebnis.",
+    "bis": "2026-10-03",
+    "erloes": 0,
+    "erloesFehlt": true,
+    "defizit": false,
+    "lohn": 3564,
+    "kosten": 5264
+  },
+  "welt": {
+    "_": "Ce que le monde porte, en nombres — la forme du sol, pas son argent.",
+    "mitarbeiter": 6,
+    "baustellen": 4,
+    "fahrzeuge": 3,
+    "unterkuenfte": 2,
+    "profile": 15,
+    "funktionsCodes": 13,
+    "schichten": 59,
+    "bueroTage": 3,
+    "abwesenheiten": {
+      "krank": 2,
+      "urlaub": 1,
+      "up": 2
+    },
+    "phasen": 5,
+    "tage": 14
+  }
+}

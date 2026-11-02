@@ -1,0 +1,125 @@
+{
+ "tor": "dateienRepository.fotoHinzufuegen",
+ "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoHinzufuegen (src/modules/dateien/repository.js:350)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "baustelleKey": 5,
+  "foto": 5,
+  "drole": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: Baustellen-Postfach › Foto hinzufügen",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Baustellen-Postfach › Foto hinzufügen",
+  "gf: Baustellen-Postfach › Foto hinzufügen",
+  "lnb: Baustellen-Postfach › Foto hinzufügen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|dateienRepository.fotoHinzufuegen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "baustelleKey": "23.11-29.11.26|0",
+   "foto": {
+    "fileId": "{fileId du fichier téléversé}",
+    "name": "Absperrung_montiert.jpg",
+    "note": "Sicherung Ostseite",
+    "von": "Marek Wolf"
+   },
+   "drole": "einsatzleiter"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : une photo de chantier dans le dossier (Postfach) d'un Kasten : entrée dans state:baustellenfotos (dateienRepository.fotoHinzufuegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|einsatzleiter|passage|dateienRepository.fotoHinzufuegen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "baustelleKey",
+    "foto",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|dateienRepository.fotoHinzufuegen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "baustelleKey",
+    "foto",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|dateienRepository.fotoHinzufuegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "baustelleKey",
+    "foto",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.fotoHinzufuegen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "baustelleKey",
+    "foto",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|dateienRepository.fotoHinzufuegen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "baustelleKey",
+    "foto",
+    "drole"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-postfach-foto#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-5.mjs",
+    "anker": [
+     "einsatzleiter-postfach-foto"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "name": "Kamil Nowak",
+    "text": "VT2609 · Baustellen-Postfach — ajouter/valider une photo de chantier"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Baustellen-Postfach — ajouter/valider une photo de chantier",
+   "input": "Depuis un Kasten → « Baustellen-Postfach » → panneau « Dokument hinzufügen » → onglet Photo, Einsatzzeitraum pré-rempli par les jours actifs du Kaste…",
+   "anker": "einsatzleiter-postfach-foto",
+   "szenario": "BE|einsatzleiter|einsatzleiter-postfach-foto"
+  }
+ ]
+}

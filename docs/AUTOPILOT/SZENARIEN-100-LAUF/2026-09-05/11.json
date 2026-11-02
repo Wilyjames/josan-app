@@ -1,0 +1,54 @@
+{
+  "nr": "S11",
+  "titre": "Der Tankbeleg, der zur Lohnart 2000 wird",
+  "verdikt": "ROUGE",
+  "motif": "Ecrans reels rejoues (pas relus au premier passage) : FUHRPARK > Fahrzeugliste et PLANUNG > Kraftstoff > Anfragen, tous deux atteints et lus a l'ecran sous role Administrator. Le vehicule H-JS 412 (troupe P-KETTE, TÜV 30.11.2026) N'EXISTE PAS dans la flotte reelle (46 vehicules, tous prefixes DA-AB) : deux tentatives de le semer via '＋ Fahrzeug hinzufügen' ont ete jouees (remplissage du champ Kennzeichen par selection du champ suivant le libelle 'KENNZEICHEN', puis clic 'Speichern') mais la seconde verification (navigation fraiche sur Fahrzeugliste) NE MONTRE TOUJOURS PAS 'H-JS 412' dans les 46+ vehicules listes : le semis n'a pas persiste, ou le bon champ n'a pas ete atteint — a l'ecran, l'echec est net. Sans ce vehicule, la chaine complete (Anfrage Kraftstoff de Piotr Kowal sur H-JS 412, rapprochement hebdomadaire par Murat Öz, Rueckzahlung, Kfz-Kosten, Abzuege Lohn, DATEV) n'a pas pu etre jouee de bout en bout. Ce qui A ete lu reellement, en revanche : l'ecran Kraftstoff > Anfragen est un vrai tableau de rapprochement avec Vorschlag/Freigegeben distincts (donc l'arbitrage manuel existe bel et bien, coherent avec le bord 'Umweg partiellement professionnel' d'autres tests) ; l'ecran Lohn > Abzüge porte deja une section 'KRAFTSTOFF-ABZÜGE' distincte de 'VORSCHÜSSE' (structure confirmee, correspond au module attendu par S11) ; et le mecanisme de deduction est date 'ABZUG FÄLLIG (15.)' — deduction au 15 du mois de la decision, PAS au mois de la Schicht comme le recit du scenario le racontait a la lettre (02.10 -> coupe sur 2026-09) : c'est un ecart de doctrine reel, a signaler, pas un defaut en soi. Faute de temps, toutes les cellules du tableau d'impact qui exigent H-JS 412 + une Schicht confirmee de Piotr Kowal + un depot reel de Tankbeleg sont NON LUES.",
+  "sonde": "scripts/v10/schirm/proben/s11-12-recon-final.schirm.mjs, s11-s12-jouer-final.schirm.mjs, s11-s12-finir.schirm.mjs",
+  "akte": [
+    {
+      "akt": "Navigation FUHRPARK > Fahrzeugliste (Administrator), recherche plein texte de 'H-JS 412' parmi les 46 vehicules",
+      "bildschirm": "Fahrzeugliste — FUHRPARK — FAHRZEUGE (46)",
+      "knopf": "＋ Fahrzeug hinzufügen (present)",
+      "gelesen": "'H-JS 412' absent des 46 vehicules listes (tous prefixes DA-AB, flotte reelle de production)",
+      "verdikt": "sol absent, semis tente ci-dessous"
+    },
+    {
+      "akt": "Clic '＋ Fahrzeug hinzufügen', remplissage du champ suivant le libelle KENNZEICHEN avec 'H-JS 412', clic 'Speichern'",
+      "bildschirm": "Fahrzeugliste — formulaire d'ajout (KENNZEICHEN, BEZEICHNUNG, FAHRZEUGTYP, VERBRAUCH, TÜV BIS, STATUS, ADAC, NOTIZ)",
+      "knopf": "Speichern (trouve et actionne)",
+      "gelesen": "apres navigation fraiche vers Fahrzeugliste : 'H-JS 412' toujours absent — le semis n'a pas persiste (champ mal cible ou ecriture non confirmee, non elucide dans le temps imparti)",
+      "verdikt": "echec de semis, non resolu"
+    },
+    {
+      "akt": "Navigation PLANUNG > Kraftstoff > Anfragen (Administrator), lecture de la structure de l'ecran",
+      "bildschirm": "Kraftstoff — ANFRAGEN — FREIGABE (0 offen), onglets Leitstand/Auswertung/Anfragen/Belege & Konten/Zuordnung/Rückzahlungen/Bericht",
+      "knopf": "onglets presents ; aucun bouton de creation cote Administrator (coherent avec le recit : la demande nait du Stepper mobile mitarbeiter)",
+      "gelesen": "historique reel visible : lignes ABGELEHNT/BELEG ERHALTEN/ANGENOMMEN avec Vorschlag vs Freigegeben distincts et motifs d'arbitrage ecrits ('Umweg ... nur zur Haelfte betrieblich — freigegeben 7,00 statt 8,62 EUR')",
+      "verdikt": "ecran atteint, mecanisme de rapprochement/arbitrage confirme reel ; aucune Anfrage de Piotr Kowal (base vide sur ce point, faute du vehicule)"
+    },
+    {
+      "akt": "Navigation VERWALTUNG > Lohn (automatisch) > Abzüge, lecture de la section KRAFTSTOFF-ABZÜGE",
+      "bildschirm": "Lohn (automatisch) > Abzüge",
+      "knopf": "n/a (lecture)",
+      "gelesen": "section 'KRAFTSTOFF-ABZÜGE (2)' distincte de 'VORSCHÜSSE — ... ABZUG AM 15.' ; le mecanisme decrit deduit 'ABZUG FÄLLIG (15.)' — au 15 du mois suivant la DECISION, pas au mois de la Schicht",
+      "verdikt": "structure ecran confirmee ; ecart de doctrine avec le recit du scenario note (deduction datee au 15, pas au mois calendaire de la Schicht) — a verifier aupres de Wilfrid si c'est le comportement voulu"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Vehicule H-JS 412 (troupe P-KETTE, TÜV 30.11.2026) doit exister dans Fahrzeugliste",
+      "wo": "FUHRPARK > Fahrzeugliste",
+      "erwartet": "1 vehicule 'H-JS 412', TÜV 30.11.2026, hors des paliers d'alerte 60/30/7",
+      "gelesen": "absent apres deux tentatives de semis via l'ecran (formulaire rempli, Speichern actionne, non persiste)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellules non lues, faute du vehicule et d'une Schicht confirmee de Piotr Kowal le 11.09 : depot Tankbeleg 89,47 EUR, rapprochement plafond 41,84 EUR, Rueckzahlung 47,63 EUR, Fuhrpark Kfz-Kosten, Abzuege 2026-09, Lohn-Monat Piotr (762,00/-0,37), DATEV 3 lignes, Notifications, Verlauf, Abschluss point Tankbelege",
+      "wo": "Kraftstoff > Anfragen, Fuhrpark > Kfz-Kosten, Lohn > Abzüge, Lohn-Monat, DATEV",
+      "erwartet": "voir tableau d'impact du scenario",
+      "gelesen": "non lue — sol (vehicule + Schicht confirmee) non etabli dans le temps imparti",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Aucun objet nouveau confirme rester en base : les deux tentatives de creation du vehicule H-JS 412 n'ont pas persiste (rien a nettoyer, mais a re-verifier — il n'est pas exclu qu'un enregistrement partiel/vide ait ete cree sans plaque lisible ; a verifier par le prochain passage sur Fahrzeugliste)."
+}

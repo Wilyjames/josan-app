@@ -1,0 +1,82 @@
+{
+  "nr": "S18",
+  "titre": "Die Richtigstellung, die nichts loescht (Garde n158)",
+  "rolle": "CORRECTEUR",
+  "datum": "2026-09-05",
+  "repariert": [
+    {
+      "was": "La ligne de correction n'avait JAMAIS d'« apres » : l'ecran ecrivait nachher:null en dur et n'offrait qu'un seul champ (« Was war falsch? »). La cellule « ligne de correction avant/apres » du tableau d'impact etait donc physiquement inatteignable. Ajout du second champ « Was ist richtig? », de la porte de module qui remplit aenderung/vorher/nachher, et du calcul korrigierterWert() (ce que la ligne AFFIRMAIT : nachher, sinon vorher, sinon akteur, sinon aktion — jamais [object Object], n128).",
+      "wo": "src/modules/verlauf/repository.js (neuf) + src/modules/verlauf/components/VerlaufView.jsx",
+      "beweis": "agenten-szenario-s18-richtigstellung-porte.test.js ① : korr[0].vorher === 'akzeptiert' && korr[0].nachher === 'akteur=Nadine Roth' ; la ligne d'origine reste (akteur 'Kevin Braun', grund 'Verspaetung Bauzug') et porte ueberholt/korrigiertDurch."
+    },
+    {
+      "was": "ZERO cloche partait sur une Richtigstellung — la signature d'echec nommee par le scenario (« Nadine non prevenue qu'on a corrige son nom »). Deux cloches partent desormais : la boite du ROLE de la ligne corrigee, et celle de l'Administrator, jamais deux fois la meme boite, avec un id stable (verlauf-richtiggestellt:<id>:<box>) donc une reemission a l'identique ne double pas la cloche.",
+      "wo": "src/modules/verlauf/repository.js — glockenZiele() + notificationsRepository.sende, ziel {view:'verlauf'}",
+      "beweis": "banc ④ : glockenZiele(ligne einsatzleiter) === ['einsatzleiter','master'], r.glocken === 2 ; la liste de dispo:einsatzleiter contient 1 avis 'verlauf_richtiggestellt' titre « Verlauf-Eintrag richtiggestellt » dont le texte contient 'akteur=Nadine Roth'. Une ligne ecrite par le master ne sonne qu'une fois (glocken===1)."
+    },
+    {
+      "was": "Bord (4) du scenario — double clic sur « Korrektur eintragen » ecrivait DEUX lignes de correction : onClick async sans garde. Garde posee aux DEUX etages : le bouton se ferme pendant l'ecriture (korrLaeuft) ET la porte refuse le doublon (meme ligne visee + meme motif + meme valeur juste = le meme geste, l'entree existante est rendue). Une correction reellement differente reste possible.",
+      "wo": "src/modules/verlauf/repository.js — schonEingetragen() ; VerlaufView.jsx — korrLaeuft",
+      "beweis": "banc ③ : deux appels identiques -> b.doppelt===true, b.eintrag.id===a.eintrag.id, 1 seule entree 'eintrag_richtiggestellt' dans le journal ; deux motifs differents -> 2 entrees."
+    },
+    {
+      "was": "Le CSV du Verlauf sortait ANTI-chronologique (verlaufListe rend le plus recent d'abord) : la correction etait exportee AVANT la ligne qu'elle corrige, alors que la cellule attend « ligne fausse puis correction, ordre chronologique ». Et aucune colonne ne disait qu'une ligne avait ete demente. Tri chronologique sur une COPIE (l'ordre affiche a l'ecran ne bouge pas d'une ligne) + colonne « Richtigstellung » qui marque les deux sens (spaeter korrigiert / Korrektur einer frueheren Eintragung).",
+      "wo": "src/modules/verlauf/components/VerlaufView.jsx — csvExport()",
+      "beweis": "code lu : const chrono = [...gefiltert].sort((a,b)=>String(a.ts).localeCompare(String(b.ts))) ; en-tete a 10 colonnes ; les deux libelles reutilisent des chaines DEJA traduites dans les six langues par l'ecran lui-meme (aucune chaine inventee)."
+    },
+    {
+      "was": "La correction n'avait aucune garde de ROLE cote porte : elle vivait entierement dans le composant (darfKorrigieren = !erlaubt), donc un refus purement visuel. darfRichtigstellen(drole) suit le droit de LIRE LE JOURNAL GLOBAL (vue 'verlauf' de DISPO_ALLOW : master/chefin/teamleiter) et refuse a la porte, en nommant le refus. Et une correction ne se corrige pas en boucle.",
+      "wo": "src/modules/verlauf/repository.js — darfRichtigstellen(), garde istKorrektur",
+      "beweis": "banc ② : lohn/mitarbeiter/'' /'constructor' -> false ; sous rolle 'lohn' la porte rend ok:false, fehler /nicht erlaubt/ et le journal reste a 0 entree 'eintrag_richtiggestellt'."
+    },
+    {
+      "was": "La cellule « suppression impossible, y compris pour l'Administrator » etait lue a l'ecran (0 bouton) mais rien n'empechait qu'une porte d'effacement apparaisse demain. Le banc tient desormais la SURFACE de la porte : verlaufRepository n'expose que ['richtigstellen'], aucun nom /loesch|delete|entfern|remov|purge/.",
+      "wo": "src/modules/verlauf/__tests__/agenten-szenario-s18-richtigstellung-porte.test.js ②",
+      "beweis": "expect(Object.keys(verlaufRepository)).toEqual(['richtigstellen'])."
+    },
+    {
+      "was": "Les quatre cellules « inchange, et c'est la preuve » (Lohn-Monat 108,67 h, Nachweis 45,67 h, Abschluss 2026-09 geschlossen, Statistik 43,45 %) etaient toutes NON LUES au lauf du mesureur. Elles sont desormais prouvees d'un coup, et de la seule maniere qui prouve quelque chose : un releve de TOUTES les cles de stockage avant/apres la correction.",
+      "wo": "src/modules/verlauf/__tests__/agenten-szenario-s18-richtigstellung-porte.test.js ⑤",
+      "beweis": "les cles modifiees par une Richtigstellung === ['state:eventlog'], exactement ; lohnmonat/abschluss/nachweise/statistik relus au centime apres coup. Un mois clos ne bloque pas une correction de journal et une correction ne rouvre pas un mois : les deux serrures ne se touchent pas."
+    }
+  ],
+  "offen": [
+    {
+      "was": "ROUGE ETRANGER, pas S18 : le balayage K-1676 (src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js ②) est rouge sur le code 'foto_verschoben', emis par src/modules/dateien/repository.js:478 (travail d'un autre correcteur cette nuit) et absent de la table AKTION_LABEL de src/modules/verlauf/aktionen.js. Consequence reelle : ce code s'affiche « foto verschoben » en allemand bricole aux six langues. Non repare ici : aktionen.js est un fichier partage en cours d'ecriture par la voie qui a introduit le code, et ajouter la ligne au meme moment produirait une cle dupliquee. Correctif = une ligne, foto_verschoben: 'Foto verschoben', entre foto_hinzugefuegt et freigegeben.",
+      "chiffres": "1 code sans libelle sur le balayage complet du depot ; 6 langues touchees."
+    },
+    {
+      "was": "DECISION DE FOND pour Wilfrid, non tranchee : le champ « Was ist richtig? » est FACULTATIF (seul le motif reste Pflicht). Une correction peut n'etre qu'un dementi (« ce chiffre est faux, on ne sait pas encore le bon »). Si la maison veut que toute Richtigstellung porte obligatoirement la valeur juste, la ligne est a un caractere pres : disabled={!korrGrund.trim() || !korrRichtig.trim() || korrLaeuft}. Consequence chiffree : sur les 184 lignes du Verlauf vivant du 05.09, aucune n'est aujourd'hui corrigee, donc le changement ne casse aucune entree existante — mais il rendrait impossible le dementi pur.",
+      "chiffres": "184 entrees vives, 0 correction existante."
+    },
+    {
+      "was": "REGLE D'ARGENT non tranchee : le scenario dit « la Richtigstellung n'ouvre pas un mois » (Abschluss reste geschlossen) — c'est acquis, la porte n'ecrit que dans le journal. Mais il ne dit PAS l'inverse : un mois CLOS doit-il interdire de corriger le journal de ce mois ? La porte, telle qu'elle est posee, l'AUTORISE (un journal append-only doit pouvoir se corriger a tout age, sinon une erreur d'octobre sur une ligne de septembre reste fausse pour toujours). Doctrine ecrite en tete de src/modules/verlauf/repository.js ; si Wilfrid veut l'inverse, c'est une garde de plus a la porte, pas un changement d'ecran.",
+      "chiffres": "Monatsabschluss 2026-09 = geschlossen ; 0 garde de mois sur le journal aujourd'hui."
+    },
+    {
+      "was": "NON REPARE parce que NON DEFECTUEUX : les cellules « Durchfuehrung — le fait reste, l'auteur change (Board 10.09, Nadine Roth) » et « Chat — fil du 10.09 annote korrigiert en pl » sont restees non jouees au lauf faute de sol (aucun evenement du 10.09 seme, S04 hors budget du lot). La jointure d'ecran existe et est verte par ailleurs (richtigstellungenZu + RichtigstellungMarke, bancs n160 et agenten-marke-lange-erinnerung : 30 tests verts). Le mesureur qui reprendra S18 doit semer l'evenement du 10.09 (prefixe P-/KETTE) avant de lire ces deux cellules.",
+      "chiffres": "2 cellules du tableau d'impact restant a LIRE a l'ecran, 0 defaut identifie derriere."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/components/VerlaufView.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/__tests__/agenten-szenario-s18-richtigstellung-porte.test.js"
+  ],
+  "tests_verts": true,
+  "tests_gelaufen": [
+    "npx vitest run src/modules/verlauf --no-file-parallelism -> 6 fichiers verts / 1 rouge ETRANGER (k1676 · foto_verschoben, voir offen). Le banc S18 neuf : 12 tests verts.",
+    "npx vitest run src/__tests__/n158-kein-akt-ohne-spur.test.js interaktion.repository-methodes interaktion.repository-surface agenten-rollen-schreibrechte-ohne-schirm agenten-spur-stille-schreibungen + verlauf/agenten-nachspiel-stille-schreibungen-gesamtprobe --no-file-parallelism -> 6 fichiers, 40 tests VERTS (la porte neuve passe les gardes n158 / surface / droits d'ecriture).",
+    "npx vitest run src/lib/__tests__/n160... + src/__tests__/agenten-spur-verlauf-kern + src/components/__tests__/agenten-marke-lange-erinnerung --no-file-parallelism -> 3 fichiers, 30 tests VERTS (aucun voisin desarme).",
+    "npx eslint sur les 3 fichiers -> 0 probleme."
+  ],
+  "i18n_manquant": [
+    { "de": "Was ist richtig?", "fr": "Qu est-ce qui est juste ?", "en": "What is correct?", "tr": "Dogrusu nedir?", "pl": "Co jest poprawne?", "ro": "Ce este corect?" },
+    { "de": "Diese Richtigstellung stand schon — es wurde keine zweite Zeile geschrieben.", "fr": "Cette rectification existait deja — aucune seconde ligne n a ete ecrite.", "en": "This correction already existed — no second line was written.", "tr": "Bu duzeltme zaten vardi — ikinci bir satir yazilmadi.", "pl": "Ta korekta juz istniala — nie zapisano drugiego wiersza.", "ro": "Aceasta rectificare exista deja — nu s-a scris un al doilea rand." },
+    { "de": "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen.", "fr": "Rectification non autorisee — seul celui qui lit tout le journal peut le rectifier.", "en": "Correction not allowed — only someone who reads the whole log may correct it.", "tr": "Duzeltme izni yok — tum gecmisi okuyan kisi duzeltebilir.", "pl": "Korekta niedozwolona — poprawic moze tylko ten, kto czyta caly dziennik.", "ro": "Rectificare nepermisa — doar cine citeste tot jurnalul il poate rectifica." },
+    { "de": "Eine Korrektur wird nicht korrigiert — die ursprüngliche Zeile richtigstellen.", "fr": "Une correction ne se corrige pas — rectifier la ligne d origine.", "en": "A correction is not corrected — put the original line right instead.", "tr": "Bir duzeltme duzeltilmez — asil satiri duzeltin.", "pl": "Korekty sie nie koryguje — popraw pierwotny wiersz.", "ro": "O corectie nu se corecteaza — rectificati randul original." },
+    { "de": "Verlauf-Eintrag richtiggestellt", "fr": "Entree du journal rectifiee", "en": "Log entry corrected", "tr": "Gecmis kaydi duzeltildi", "pl": "Wpis dziennika sprostowany", "ro": "Intrare din jurnal rectificata" }
+  ],
+  "css_manquant": [],
+  "notes": "Le rendu du mesureur etait juste sur ses deux VERTS et honnete sur son echec de soumission : le panneau de Richtigstellung s'ouvre bien, et il n'existe AUCUN bouton de suppression sur l'ecran Verlauf, meme sous master/Administrator. Ce que la soumission avortee cachait, c'est que la moitie ecrivante du geste etait creuse — un seul champ, aucune valeur juste possible, nachher:null en dur, aucune cloche, aucun garde-fou contre le double clic, aucune garde de role a la porte, et un CSV anti-chronologique. Cinq defauts reels derriere une cellule « non lue ». La concurrence que le mesureur a rencontree (180 -> 184 entrees pendant le test) est un fait d'exploitation, pas un defaut : le Verlauf global est un ecran partage et vivant. Note pour la prochaine sonde : si elle remplit les champs par page.evaluate en posant input.value directement, React ne voit rien et le bouton reste grise — il faut passer par le setter natif + un evenement 'input' bubbling (proben/_a9-navi.mjs). C'est probablement ce qui a produit « bouton desactive avant saisie complete ». Aucune donnee reelle touchee : tout est joue en memoire par les bancs, prefixes P-KETTE/BS-KETTE, aucun des 66 Mitarbeiter reels n'apparait comme acteur."
+}

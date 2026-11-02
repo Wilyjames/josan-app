@@ -1,0 +1,22 @@
+# MANIFESTE DES MIGRATIONS O4 — chacune DEUX FOIS, et les droits releves avant/apres
+# 2026-10-22T22:36:30Z · npx vitest run src/__tests__/sim5-o4-migrationen-zweimal-pglite.test.js --maxWorkers=1
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ✓ src/__tests__/sim5-o4-migrationen-zweimal-pglite.test.js > MANIFESTE O4 · chacune se rejoue > ① les cinq s'appliquent une première fois sans erreur 3ms
+ ✓ src/__tests__/sim5-o4-migrationen-zweimal-pglite.test.js > MANIFESTE O4 · chacune se rejoue > ② et une SECONDE FOIS DE SUITE, sans erreur 0ms
+ ✓ src/__tests__/sim5-o4-migrationen-zweimal-pglite.test.js > MANIFESTE O4 · chacune se rejoue > ③ et le second passage ne change RIEN à ce qu'elles ont posé 4ms
+ ✓ src/__tests__/sim5-o4-migrationen-zweimal-pglite.test.js > MANIFESTE O4 · aucune n’OCTROIE un droit, et la seule qui en retire un le retirait déjà > ④ les droits des fonctions sont identiques avant et après 1ms
+ ✓ src/__tests__/sim5-o4-migrationen-zweimal-pglite.test.js > MANIFESTE O4 · aucune n’OCTROIE un droit, et la seule qui en retire un le retirait déjà > ⑤ les droits des tables, et le drapeau RLS, sont identiques 1ms
+ ✓ src/__tests__/sim5-o4-migrationen-zweimal-pglite.test.js > MANIFESTE O4 · aucune n’OCTROIE un droit, et la seule qui en retire un le retirait déjà > ⑥ aucune policy n'est ajoutée, retirée ni modifiée 1ms
+ ✓ src/__tests__/sim5-o4-migrationen-zweimal-pglite.test.js > MANIFESTE O4 · aucune n’OCTROIE un droit, et la seule qui en retire un le retirait déjà > ⑦ aucun rôle n'est créé ni modifié 0ms
+ ✓ src/__tests__/sim5-o4-migrationen-zweimal-pglite.test.js > MANIFESTE O4 · aucune n’OCTROIE un droit, et la seule qui en retire un le retirait déjà > ⑧ QUATRE des cinq ne contiennent aucun verbe de droit — et la cinquième en a UN, un REVOKE 2ms
+ ✓ src/__tests__/sim5-o4-migrationen-zweimal-pglite.test.js > MANIFESTE O4 · ce que le manifeste doit dire > ⑨ les cinq sont bien CINQ, et 20261022223000 n'est pas oubliée 2ms
+ ✓ src/__tests__/sim5-o4-migrationen-zweimal-pglite.test.js > MANIFESTE O4 · ce que le manifeste doit dire > ⑩ et l'ordre des noms est l'ordre d'application 0ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  00:36:31
+   Duration  11.79s (transform 3.16s, setup 3.51s, import 69ms, tests 8.02s, environment 0ms)
+

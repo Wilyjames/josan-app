@@ -1,0 +1,52 @@
+{
+  "joue_le": "2026-09-11T16:45:26.198Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m05",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T05:30:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|mitarbeiter|15#observation · M05 le 02.10 : ce que son écran porte (Schicht du jour et Anträge) : BLOCKED — aucune ligne Krankmeldung ne couvre ce jour dans les Anträge ; "
+        }
+      ],
+      "mesures": {
+        "geste:2026-10-02|mitarbeiter|15#observation": {
+          "statut": "BLOCKED",
+          "lu": {
+            "antrage": {
+              "lignes": [
+                "🏖 Urlaub / Abwesenheit Urlaub · 2026-10-06→2026-10-06 GENEHMIGT",
+                "🤒 Krankmeldung (AU) Krank 2026-09-29 · 2026-09-29→2026-09-29 GENEHMIGT"
+              ]
+            },
+            "carte": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B01 Frankfurt",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ bestätigt",
+              "psa_acc_present": true,
+              "psa_ouvert": false,
+              "psa_checked": null,
+              "boutons_problem": [
+                "⚠ Problem auf dieser Baustelle melden",
+                "✋ Kann nicht — Einsatzleitung informieren"
+              ]
+            }
+          },
+          "grund": "aucune ligne Krankmeldung ne couvre ce jour dans les Anträge ; "
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

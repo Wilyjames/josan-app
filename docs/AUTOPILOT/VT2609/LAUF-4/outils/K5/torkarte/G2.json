@@ -1,0 +1,3332 @@
+[
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-msgs-envoyer",
+    "herkunft": "2026-11-28/einsatzleiter/22",
+    "art": "schreiben",
+    "tor": "App.setMsgs",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:1928",
+    "aufruf": "src/legacy/App.jsx:13204",
+    "weitereTore": [
+      "notificationsRepository.sendeAlle"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "chat",
+        "anker": "mitarbeiter-chat-dispo"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      }
+    ],
+    "sicher": true,
+    "notiz": "send() l.13204 écrit state:msgs par App.setMsgs (spiegelSchreiben, sans porte) puis sonne via laeute → notificationsRepository.sendeAlle l.13205 ; le broadcast « An ALLE » suit la même voie l.13217."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-brett-publier",
+    "herkunft": "2026-11-28/einsatzleiter/22",
+    "art": "schreiben",
+    "tor": "anschlaegeRepository.erstellen",
+    "torImSweep": true,
+    "torOrt": "src/modules/anschlaege/repository.js:72",
+    "aufruf": "src/modules/anschlaege/hooks.js:119",
+    "weitereTore": [
+      "notificationsRepository.sendeAlle"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "chat",
+        "anker": "mitarbeiter-schwarzes-brett"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "msgs",
+        "anker": "teamleiter-schwarzes-brett"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onClick Veröffentlichen SchwarzesBrett.jsx:266 → erstellen l.118 → hook anschlaegeRepository.erstellen l.119, puis cloche par sendeAlle (best-effort) l.134."
+  },
+  {
+    "deckt": "funktion:U|nav-favoriten|fav-r1",
+    "herkunft": "2026-11-28/einsatzleiter/23",
+    "art": "schreiben",
+    "tor": "merkliste.merkSchreiben",
+    "torImSweep": false,
+    "torOrt": "src/lib/navigation/merkliste.js:87",
+    "aufruf": "src/legacy/App.jsx:4979",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nav-favoriten",
+        "anker": "fav-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "menue",
+        "anker": "menue-favoriten"
+      }
+    ],
+    "sicher": true,
+    "notiz": "nav.favorit → onFavorit = favoritGeste l.4979 → merkSetzen → merkSchreiben écrit le localStorage du navigateur (préférence d'écran, aucune donnée métier, pas de porte)."
+  },
+  {
+    "deckt": "funktion:U|nav-favoriten|fav-r2",
+    "herkunft": "2026-11-28/einsatzleiter/23",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:5232",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nav-favoriten",
+        "anker": "fav-r2"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "menue",
+        "anker": "menue-favoriten"
+      }
+    ],
+    "sicher": true,
+    "notiz": "clic menue-favorit-i → ortOeffnen l.4954 relit l'adresse ; le huitième favori est refusé par favoritGeste l.4980 (toast) sans rien écrire."
+  },
+  {
+    "deckt": "funktion:U|nav-tasten|tasten-r1",
+    "herkunft": "2026-11-28/einsatzleiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:4973",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nav-tasten",
+        "anker": "tasten-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "touche « ? » hors champ → tasteDeuten → setTastenBlatt(true) l.4973, Tastenblatt.jsx ne fait que lister les écrans du profil."
+  },
+  {
+    "deckt": "funktion:U|nav-tasten|tasten-r2",
+    "herkunft": "2026-11-28/einsatzleiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:4974",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nav-tasten",
+        "anker": "tasten-r2"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-semaine-naviguer"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« g » puis « w » → tastenGo.current(r.view) = go(\"plan\") l.4974 ; dans un champ de saisie tasteDeuten ne rend aucune action, donc rien ne s'ouvre."
+  },
+  {
+    "deckt": "funktion:U|schicht-detail|sd-r1",
+    "herkunft": "2026-11-28/einsatzleiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:11862",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "schicht-detail",
+        "anker": "sd-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "wochenplan-zelle-zusatz",
+        "anker": "wp-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "wochenplan.zelle.zusatz.detail ouvre SchichtDetail (App.jsx:11862) qui lit le Zusatz de la cellule ; le composant n'importe aucun repository."
+  },
+  {
+    "deckt": "funktion:U|schicht-detail|sd-r2",
+    "herkunft": "2026-11-28/einsatzleiter/25",
+    "art": "schreiben",
+    "tor": "planungRepository.writeWeekZusammengefuehrt",
+    "torImSweep": true,
+    "torOrt": "src/data/repositories/planung.js:812",
+    "aufruf": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:462",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "schicht-detail",
+        "anker": "sd-r2"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "wochenplan-zelle-zusatz",
+        "anker": "wp-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onClick Hinzufügen l.462 → aendern → onAendern → setZusatz App.jsx:8925 → mut l.8930 → updateWeek → saveWeekDebounced → writeWeekZusammengefuehrt (App.jsx:2329), plus ligne Verlauf."
+  },
+  {
+    "deckt": "funktion:U|schicht-detail|sd-r3",
+    "herkunft": "2026-11-28/einsatzleiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:278",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "schicht-detail",
+        "anker": "sd-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "les deux boutons phasec.checkliste et phasec.kontrolle sont désactivés sans Baustelle, avec title explicite ; rendu pur, aucune écriture."
+  },
+  {
+    "deckt": "funktion:U|schicht-detail|sd-r4",
+    "herkunft": "2026-11-28/einsatzleiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx:639",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "schicht-detail",
+        "anker": "sd-r4"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nachweis-panel",
+        "anker": "nw-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "la section sd-nachweis (SchichtDetail.jsx:639) ne se monte que si l'hôte câble onNachweisAendern et qu'une personne est posée ; lecture seule."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-wa-rueckmeldung",
+    "herkunft": "2026-11-28/einsatzleiter/26",
+    "art": "schreiben",
+    "tor": "App.setMsgs",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:1928",
+    "aufruf": "src/legacy/App.jsx:12465",
+    "weitereTore": [
+      "bestaetigungRepository.zuruecknehmen",
+      "bestaetigungRepository.antwort"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "chat",
+        "anker": "mitarbeiter-chat-dispo"
+      }
+    ],
+    "sicher": true,
+    "notiz": "sendAll l.12452 écrit state:msgs (setMsgs l.12465) et state:wa (setWaState) sans porte ; la reprise de confirmation passe par bestaetigungRepository.zuruecknehmen l.12434 et antwort l.12529 (retrait d'un jour)."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-semaine-naviguer",
+    "herkunft": "2026-11-28/einsatzleiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:3369",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-semaine-naviguer"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "WeekPicker l.3369 ne fait que setWi(index) sur data.weeks déjà chargées, aucune écriture ; la semaine choisie pilote tous les écrans de semaine."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-kasten-poser",
+    "herkunft": "2026-11-28/einsatzleiter/27",
+    "art": "schreiben",
+    "tor": "planungRepository.writeWeekZusammengefuehrt",
+    "torImSweep": true,
+    "torOrt": "src/data/repositories/planung.js:812",
+    "aufruf": "src/legacy/App.jsx:8014",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "plan",
+        "anker": "teamleiter-plan-kasten"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "addB l.8010 (ou addForDay l.8152) → mut → updateWeek l.2372 → saveWeekDebounced → writeWeekZusammengefuehrt l.2329 (file de 400 ms), trace Verlauf kasten_angelegt, pas d'autre porte."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-kasten-nommer",
+    "herkunft": "2026-11-28/einsatzleiter/27",
+    "art": "schreiben",
+    "tor": "planungRepository.writeWeekZusammengefuehrt",
+    "torImSweep": true,
+    "torOrt": "src/data/repositories/planung.js:812",
+    "aufruf": "src/legacy/App.jsx:8555",
+    "weitereTore": [
+      "notificationsRepository.sende",
+      "distanzRepository.adresseGeaendert"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "kraftstoff-annehmen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "setTitle l.8529 : cloche de changement (meldeAenderung → sende) puis mut l.8555 ; setAddr l.8575 écrit par mut puis distanzRepository.adresseGeaendert l.8581 ; le renommage déplace l'adresse via setStammdaten sans porte."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
+    "herkunft": "2026-11-28/einsatzleiter/27",
+    "art": "schreiben",
+    "tor": "planungRepository.writeWeekZusammengefuehrt",
+    "torImSweep": true,
+    "torOrt": "src/data/repositories/planung.js:812",
+    "aufruf": "src/legacy/App.jsx:9532",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-schicht-bestaetigen"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "einsatzleiter-durch-alle-bestaetigen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "setP l.9410 : refus de mois clos, zellenEntscheidung, cloches melde(...) l.9505 (sende) puis mut l.9532 → writeWeekZusammengefuehrt ; la chaîne Bestätigung → Durchführung démarre de là."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-jour-desactiver",
+    "herkunft": "2026-11-28/einsatzleiter/27",
+    "art": "schreiben",
+    "tor": "planungRepository.writeWeekZusammengefuehrt",
+    "torImSweep": true,
+    "torOrt": "src/data/repositories/planung.js:812",
+    "aufruf": "src/legacy/App.jsx:8635",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-schicht-bestaetigen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "toggleDay l.8585 : frage() qui nomme les personnes, meldeEntfernt ou melde(schichtAenderungNotif) (sende), puis mut l.8635 qui vide ou réactive le jour."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer",
+    "herkunft": "2026-11-28/einsatzleiter/27",
+    "art": "schreiben",
+    "tor": "planungRepository.writeWeekZusammengefuehrt",
+    "torImSweep": true,
+    "torOrt": "src/data/repositories/planung.js:812",
+    "aufruf": "src/legacy/App.jsx:8221",
+    "weitereTore": [
+      "notificationsRepository.sende",
+      "notificationsRepository.zurueckziehenAlle"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-schicht-bestaetigen"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "delSchicht l.8224 ouvre la boîte (setLoeschFrage), onOk l.11768 → delSchichtAusfuehren l.8179 : meldeEntfernt (sende, schichtGlockenErledigen → zurueckziehenAlle) puis mut l.8221 ; le dernier jour actif bascule vers delB."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer",
+    "herkunft": "2026-11-28/einsatzleiter/27",
+    "art": "schreiben",
+    "tor": "planungRepository.writeWeekZusammengefuehrt",
+    "torImSweep": true,
+    "torOrt": "src/data/repositories/planung.js:812",
+    "aufruf": "src/legacy/App.jsx:8319",
+    "weitereTore": [
+      "chatRepository.bloeckeVerschieben",
+      "bestaetigungRepository.bloeckeVerschieben"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "einsatzleiter-durch-alle-bestaetigen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dupB l.8289 : frage() puis mut l.8319 (copie du Kasten), puis décalage des index de blocs côté chat l.8358 et côté Bestätigung l.8370."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer",
+    "herkunft": "2026-11-28/einsatzleiter/27",
+    "art": "schreiben",
+    "tor": "planungRepository.writeWeekZusammengefuehrt",
+    "torImSweep": true,
+    "torOrt": "src/data/repositories/planung.js:812",
+    "aufruf": "src/legacy/App.jsx:8503",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "material",
+        "schirm": "material",
+        "anker": "material-rueckgabe-radar"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "verlauf",
+        "anker": "teamleiter-verlauf-lire"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "postfach",
+        "anker": "teamleiter-postfach"
+      }
+    ],
+    "sicher": false,
+    "notiz": "delB l.8430 lance d'abord baustelleSidecarsLoeschen (src/lib/baustelleCascade.js:525, mélange d'écritures directes et de portes notifications/dateien) puis updateWeek l.8503 → writeWeekZusammengefuehrt ; je retiens la porte du plan mais l'ordre exact des portes de la cascade n'est pas tranché."
+  },
+  {
+    "deckt": "funktion:U|wochenplan-material|ma-r1",
+    "herkunft": "2026-11-28/einsatzleiter/28",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:10698",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "wochenplan-material",
+        "anker": "ma-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "le tableau wochenplan.material (App.jsx:10698) range Menge, Einheit et Box à droite et ne rend la colonne Box que pour un ATWS ; affichage pur de week.blocks[].mat."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-09",
+    "herkunft": "2026-11-28/einsatzleiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:820",
+    "weitereTore": [],
+    "lesePorte": "zeitbefundRepository.list",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "zeiterfassung",
+        "anker": "U-ZE-09"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "ln-volet-praesenz"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ze-leer-sicht l.815, ze-leer-ungemessen l.820 et ze-leer-filter l.827 sont trois rendus distincts ; seule zeitbefundRepository.list l.171 alimente, rien ne s'écrit."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-10",
+    "herkunft": "2026-11-28/einsatzleiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1143",
+    "weitereTore": [],
+    "lesePorte": "zeitbefundRepository.list",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "zeiterfassung",
+        "anker": "U-ZE-10"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "ln-volet-praesenz"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ze-historie ouvre ze-detail (Zeiterfassung.jsx:1171), quatre sections de lecture ; aucun appel d'écriture."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-11",
+    "herkunft": "2026-11-28/einsatzleiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:687",
+    "weitereTore": [],
+    "lesePorte": "zeitbefundRepository.list",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "zeiterfassung",
+        "anker": "U-ZE-11"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "ln-volet-praesenz"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de mise en page à 375 px sur ze-schirm (Zeiterfassung.jsx:687) : une carte par personne, aucun appel de porte d'écriture."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-12",
+    "herkunft": "2026-11-28/einsatzleiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:607",
+    "weitereTore": [],
+    "lesePorte": "zeitbefundRepository.list",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "zeiterfassung",
+        "anker": "U-ZE-12"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "lnw-vorbereitung",
+        "anker": "lnw-vorbereitung-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ze-export-* appellent onExport l.607 : l'hôte LN (LnManagementView.jsx:1274) ouvre l'onglet lnw sans écrire, la porte Durchführung n'a pas d'hôte et refuse en nommant l'écran."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-13",
+    "herkunft": "2026-11-28/einsatzleiter/29",
+    "art": "schreiben",
+    "tor": "zeitbefundRepository.istSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/zeitbefund/repository.js:368",
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:310",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "ln-volet-praesenz"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "ma-sakra-zeit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ze-ist-speichern → istSetzen l.309-310 → zeitbefundRepository.istSetzen ; la recette U-ZE-13 compare ensuite la même ligne sur les cinq portes (df, ln, lm, sakra, Durchführung)."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-freigabe-decider",
+    "herkunft": "2026-11-29/einsatzleiter/17",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3095",
+    "aufruf": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:140",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "gf",
+        "schirm": "urlaubverw",
+        "anker": "chefin-einsatzfreigabe-zurueck"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "heute",
+        "anker": "mitarbeiter-cloche"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "verlauf",
+        "anker": "teamleiter-verlauf-lire"
+      }
+    ],
+    "sicher": true,
+    "notiz": "entscheiden l.116 : frage() puis verwaltungRepository.einsatzFreigabeEntscheiden l.140 (garde einsatz_freigabe), cloche et Verlauf écrits dans la porte."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen",
+    "herkunft": "2026-11-29/einsatzleiter/17",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3097",
+    "aufruf": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:169",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "gf",
+        "schirm": "urlaubverw",
+        "anker": "chefin-einsatzfreigabe-zurueck"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "abwesenheiten",
+        "anker": "einsatzleiter-freigabe-decider"
+      }
+    ],
+    "sicher": true,
+    "notiz": "zuruecknehmen l.158 exige un motif (frage) puis appelle einsatzFreigabeZurueckziehen l.169 qui rouvre le cas en « offen »."
+  },
+  {
+    "deckt": "funktion:U|akte|akte-r1",
+    "herkunft": "2026-11-29/einsatzleiter/18",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/AkteAnsicht.jsx:503",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "akte.kopf (AkteAnsicht.jsx:503) lit le numéro de l'Akte dans le registre ou dit « zu ergänzen » ; l'écran n'écrit rien."
+  },
+  {
+    "deckt": "funktion:U|akte|akte-r2",
+    "herkunft": "2026-11-29/einsatzleiter/18",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/AkteAnsicht.jsx:520",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "akte.identitaet l.520 rend six paires et « zu ergänzen » pour une valeur absente, lecture pure."
+  },
+  {
+    "deckt": "funktion:U|akte|akte-r3",
+    "herkunft": "2026-11-29/einsatzleiter/18",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/AkteAnsicht.jsx:544",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "akte.schichten l.544 liste date, semaine, horaire, statut d'après le plan ; aucune écriture."
+  },
+  {
+    "deckt": "funktion:U|akte|akte-r4",
+    "herkunft": "2026-11-29/einsatzleiter/18",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/AkteAnsicht.jsx:582",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r4"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "akte.dokument-oeffnen l.582 ouvre la Dokument-Ansicht par phaseCOeffnen, simple navigation."
+  },
+  {
+    "deckt": "funktion:U|akte|akte-r5",
+    "herkunft": "2026-11-29/einsatzleiter/18",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/AkteAnsicht.jsx:849",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r5"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "baustellen-checkliste",
+        "anker": "baustellen-checkliste-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "akte.checkliste-oeffnen l.849 et akte.kontrolle-vorbereiten ouvrent les écrans phasec, navigation sans écriture."
+  },
+  {
+    "deckt": "funktion:U|akte|akte-r6",
+    "herkunft": "2026-11-29/einsatzleiter/18",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/AkteAnsicht.jsx:660",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r6"
+      }
+    ],
+    "sicher": true,
+    "notiz": "akte.entscheidungen l.660 : liste ou phrase « Nichts offen », calcul pur."
+  },
+  {
+    "deckt": "funktion:U|akte|akte-r7",
+    "herkunft": "2026-11-29/einsatzleiter/18",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/AkteAnsicht.jsx:847",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r7"
+      }
+    ],
+    "sicher": true,
+    "notiz": "akte.aktionen l.847 : contrôle de mise en page à 375 px, aucun appel de porte."
+  },
+  {
+    "deckt": "funktion:U|akte|akte-r8",
+    "herkunft": "2026-11-29/einsatzleiter/18",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/AkteAnsicht.jsx:701",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r8"
+      }
+    ],
+    "sicher": true,
+    "notiz": "akte.audit-noch-nicht l.701 s'affiche tant que probe est nul : rien n'est lu avant le geste."
+  },
+  {
+    "deckt": "funktion:U|akte|akte-r9",
+    "herkunft": "2026-11-29/einsatzleiter/19",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/AkteAnsicht.jsx:683",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r9"
+      }
+    ],
+    "sicher": true,
+    "notiz": "akte.audit-probe-starten → probeLaufen l.429 → auditProbe, calcul local de six lignes sans écriture."
+  },
+  {
+    "deckt": "funktion:U|akte|akte-r10",
+    "herkunft": "2026-11-29/einsatzleiter/19",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/AkteAnsicht.jsx:748",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r10"
+      }
+    ],
+    "sicher": true,
+    "notiz": "akte.audit-maengel l.748 distingue point ouvert et point non évalué, rendu pur."
+  },
+  {
+    "deckt": "funktion:U|akte|akte-r11",
+    "herkunft": "2026-11-29/einsatzleiter/19",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/AkteAnsicht.jsx:688",
+    "weitereTore": [
+      "dokumentkatalogRepository.katalogBeobachten"
+    ],
+    "lesePorte": "datencenterRepository.quellen",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r11"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r10"
+      }
+    ],
+    "sicher": true,
+    "notiz": "paketVorbereiten l.437 → nachweisPaketVorbereiten lit quellen/registre puis note le catalogue par katalogBeobachten (mémo), et fait descendre PDF et JSON en local ; pas d'écriture métier."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-antr-krank-decider",
+    "herkunft": "2026-11-29/einsatzleiter/20",
+    "art": "schreiben",
+    "tor": "abwesenheitTor.entscheiden",
+    "torImSweep": true,
+    "torOrt": "src/modules/abwesenheit/repository.js:132",
+    "aufruf": "src/legacy/App.jsx:12914",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "antr",
+        "anker": "mitarbeiter-krank"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "abwesenheiten",
+        "anker": "einsatzleiter-antr-au-fehlt"
+      }
+    ],
+    "sicher": true,
+    "notiz": "boutons Bestätigen et Ablehnen l.13098-13099 → setStatus l.12875 → abwesenheitTor.entscheiden l.12914 (porte listée R au tore.tsv mais elle relit puis écrit via schreibe=setAntraege) ; krankImUrlaubWirkung sonne par sende."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-antr-urlaub-voir",
+    "herkunft": "2026-11-29/einsatzleiter/20",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:12675",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "antr",
+        "anker": "einsatzleiter-antr-urlaub-voir"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "abwesenheiten",
+        "anker": "einsatzleiter-freigabe-decider"
+      }
+    ],
+    "sicher": true,
+    "notiz": "darfEntscheiden l.12675 rend faux pour l'Einsatzleiter hors krank : la liste Urlaub et Tausch se voit mais aucun bouton de décision ne se monte."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-antr-telephonique",
+    "herkunft": "2026-11-29/einsatzleiter/20",
+    "art": "schreiben",
+    "tor": "abwesenheitTor.erfassen",
+    "torImSweep": true,
+    "torOrt": "src/modules/abwesenheit/repository.js:97",
+    "aufruf": "src/legacy/App.jsx:12820",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "antr",
+        "anker": "verwaltung-abwesenheit-telefonisch"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "antr",
+        "anker": "mitarbeiter-krank"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« ☎ Erfassen » l.13033 → telErfassen l.12787 → abwesenheitTor.erfassen l.12820 (relit puis écrit via setAntraege, refus si chevauchement) ; un krank immédiat appelle krankImUrlaubWirkung (sende) et le message part par setMsgs sans porte."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-antr-au-fehlt",
+    "herkunft": "2026-11-29/einsatzleiter/20",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:463",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "abwesenheiten",
+        "anker": "einsatzleiter-antr-au-fehlt"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "antr",
+        "anker": "mitarbeiter-krank"
+      }
+    ],
+    "sicher": true,
+    "notiz": "AuFehlt (AbwesenheitenView.jsx:303) filtre krankOhneAU(antraege) sans le filtre des dates ; la liste se lit, le dépôt de l'AU est un autre geste (setAntraege)."
+  },
+  {
+    "deckt": "funktion:U|baustellen-checkliste|baustellen-checkliste-r1",
+    "herkunft": "2026-11-29/einsatzleiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/Checkliste.jsx:244",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "baustellen-checkliste",
+        "anker": "baustellen-checkliste-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r5"
+      }
+    ],
+    "sicher": true,
+    "notiz": "checkliste.abgleich l.244 lit l'état et le numéro d'AKTE via checklisteAbgleich(aktenRegister) ; lecture seule."
+  },
+  {
+    "deckt": "funktion:U|baustellen-checkliste|baustellen-checkliste-r2",
+    "herkunft": "2026-11-29/einsatzleiter/21",
+    "art": "schreiben",
+    "tor": "aktenRepository.konsolidieren",
+    "torImSweep": true,
+    "torOrt": "src/modules/projekte/repository.js:139",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:275",
+    "weitereTore": [
+      "dokumentAblage.nachfuehren"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "baustellen-checkliste",
+        "anker": "baustellen-checkliste-r2"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r1"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "lnw-vorbereitung",
+        "anker": "lnw-vorbereitung-r4"
+      }
+    ],
+    "sicher": true,
+    "notiz": "checkliste.akte-anlegen → akteAnlegen l.271 → aktenRepository.konsolidieren l.275 (numéro tiré), puis checklisteMitAkte l.319 → dokumentAblage.nachfuehren."
+  },
+  {
+    "deckt": "funktion:U|baustellen-checkliste|baustellen-checkliste-r3",
+    "herkunft": "2026-11-29/einsatzleiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/Checkliste.jsx:300",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "baustellen-checkliste",
+        "anker": "baustellen-checkliste-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "checkliste.auftrag l.300 remplit teil-a ou teil-b selon JOSAN/Fremdfirma, rendu pur."
+  },
+  {
+    "deckt": "funktion:U|baustellen-checkliste|baustellen-checkliste-r4",
+    "herkunft": "2026-11-29/einsatzleiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/Checkliste.jsx:509",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "baustellen-checkliste",
+        "anker": "baustellen-checkliste-r4"
+      }
+    ],
+    "sicher": true,
+    "notiz": "checkliste.aktionen l.509 n'est monté que si le rapprochement est sûr ; en cas d'ambiguïté aucun geste d'écriture n'est offert."
+  },
+  {
+    "deckt": "funktion:U|baustellen-checkliste|baustellen-checkliste-r5",
+    "herkunft": "2026-11-29/einsatzleiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/Checkliste.jsx:386",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "baustellen-checkliste",
+        "anker": "baustellen-checkliste-r5"
+      }
+    ],
+    "sicher": true,
+    "notiz": "checkliste.personal l.386 marque « Kürzel roh » une fonction non reconnue, lecture seule."
+  },
+  {
+    "deckt": "funktion:U|baustellen-checkliste|baustellen-checkliste-r6",
+    "herkunft": "2026-11-29/einsatzleiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/Checkliste.jsx:460",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "baustellen-checkliste",
+        "anker": "baustellen-checkliste-r6"
+      }
+    ],
+    "sicher": true,
+    "notiz": "checkliste.alle-anzeigen l.460 ne bascule qu'un état local d'affichage, rien ne s'écrit."
+  },
+  {
+    "deckt": "funktion:U|baustellen-checkliste|baustellen-checkliste-r7",
+    "herkunft": "2026-11-29/einsatzleiter/21",
+    "art": "schreiben",
+    "tor": "dokumentAblage.nachfuehren",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:516",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:374",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "baustellen-checkliste",
+        "anker": "baustellen-checkliste-r7"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r16"
+      }
+    ],
+    "sicher": true,
+    "notiz": "checkliste.entwurf-speichern → onEntwurfSpeichern = entwurfLegen l.370 → dokumentAblage.nachfuehren l.374 (nouvelle version, une signée n'est jamais réécrite)."
+  },
+  {
+    "deckt": "funktion:U|baustellen-checkliste|baustellen-checkliste-r8",
+    "herkunft": "2026-11-29/einsatzleiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/Checkliste.jsx:509",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "baustellen-checkliste",
+        "anker": "baustellen-checkliste-r8"
+      }
+    ],
+    "sicher": true,
+    "notiz": "checkliste.aktionen l.509 collé au bas à 375 px : règle de mise en page, aucune porte appelée."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-postfach-foto",
+    "herkunft": "2026-11-29/einsatzleiter/22",
+    "art": "schreiben",
+    "tor": "dateienRepository.fotoHinzufuegen",
+    "torImSweep": true,
+    "torOrt": "src/modules/dateien/repository.js:350",
+    "aufruf": "src/modules/dateien/components/BaustellenPostfach.jsx:381",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "postfach",
+        "anker": "teamleiter-postfach"
+      },
+      {
+        "profil": "projektmanager",
+        "schirm": "postfach",
+        "anker": "pm-postfach-lecture"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "postfach",
+        "anker": "statistiker-socle-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "addFoto l.370 : prepFile et saveFile du blob puis dateienRepository.fotoHinzufuegen l.381 (sidecar indexé par Kasten, droit DARF_FOTO)."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-unbest-board-lecture",
+    "herkunft": "2026-11-29/einsatzleiter/23",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/bestaetigung/hooks.js:115",
+    "weitereTore": [],
+    "lesePorte": "rueckRepository.uebersicht",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      }
+    ],
+    "sicher": true,
+    "notiz": "useUnbestaetigt lit rueckRepository.uebersicht (hooks.js:115) et le tri-état de bestaetigung ; le board ne fait que projeter, lecture pure."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-unbest-erinnern",
+    "herkunft": "2026-11-29/einsatzleiter/23",
+    "art": "schreiben",
+    "tor": "rueckRepository.erinnern",
+    "torImSweep": true,
+    "torOrt": "src/modules/bestaetigung/repository.js:546",
+    "aufruf": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:253",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-erinnern"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "chat",
+        "anker": "mitarbeiter-chat-dispo"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      }
+    ],
+    "sicher": true,
+    "notiz": "alleErinnern l.196 : frage nominative, setMsgs (App, sans porte) puis rueckRepository.erinnern l.253 qui monte la stufe, et ouverture des liens wa.me."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen",
+    "herkunft": "2026-11-29/einsatzleiter/23",
+    "art": "schreiben",
+    "tor": "rueckRepository.erfassen",
+    "torImSweep": true,
+    "torOrt": "src/modules/bestaetigung/repository.js:487",
+    "aufruf": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:269",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-valider"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "wa",
+        "anker": "einsatzleiter-wa-rueckmeldung"
+      }
+    ],
+    "sicher": true,
+    "notiz": "rueckmeldungErfassen (befehle.js:261) → rueckRepository.erfassen l.487 ; rien n'est appliqué au tri-état avant la validation de la file."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-unbest-valider",
+    "herkunft": "2026-11-29/einsatzleiter/23",
+    "art": "schreiben",
+    "tor": "rueckRepository.validieren",
+    "torImSweep": true,
+    "torOrt": "src/modules/bestaetigung/repository.js:575",
+    "aufruf": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:307",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-schicht-bestaetigen"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "einsatzleiter-durch-alle-bestaetigen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "rueckmeldungValidieren (befehle.js:280) → rueckRepository.validieren l.575 applique la réponse au tri-état de la semaine, avec ses Schichten ignorées si une décision plus récente existe."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-unbest-verwerfen",
+    "herkunft": "2026-11-29/einsatzleiter/23",
+    "art": "schreiben",
+    "tor": "rueckRepository.verwerfen",
+    "torImSweep": true,
+    "torOrt": "src/modules/bestaetigung/repository.js:633",
+    "aufruf": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:341",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      }
+    ],
+    "sicher": true,
+    "notiz": "verwerfen : frage() exige un motif puis rueckRepository.verwerfen l.341 ; la personne redevient « en attente »."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt",
+    "herkunft": "2026-11-29/einsatzleiter/23",
+    "art": "schreiben",
+    "tor": "rueckRepository.fallErledigt",
+    "torImSweep": true,
+    "torOrt": "src/modules/bestaetigung/repository.js:661",
+    "aufruf": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:574",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton « Als entschieden markieren » l.574 → rueckRepository.fallErledigt(f.id, wer) puis refresh du board."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-cockpit-accueil",
+    "herkunft": "2026-11-29/einsatzleiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:6148",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "antr",
+        "anker": "einsatzleiter-antr-krank-decider"
+      }
+    ],
+    "sicher": true,
+    "notiz": "Cockpit (App.jsx:6148) calcule la semaine du jour depuis data.weeks et renvoie par goto vers antr, msgs, unbest ; lecture seule."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · H2|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
+    "herkunft": "2026-11-29/einsatzleiter/24",
+    "art": "schreiben",
+    "tor": "zeitbefundRepository.istSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/zeitbefund/repository.js:368",
+    "aufruf": "src/legacy/App.jsx:6359",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "ln-volet-praesenz"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton « bestätigen ✓ » l.6359 : frage puis setIst (l.2013) → istDurchZeitbefund → zeitbefundRepository.istSetzen, avec repli sur spiegelSchreiben state:ist si la case n'est pas résolue ; le refus passe aussi par setIst."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r1",
+    "herkunft": "2026-11-29/einsatzleiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:796",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "akte",
+        "anker": "akte-r4"
+      }
+    ],
+    "sicher": true,
+    "notiz": "PhaseCSchirme monte DokumentAnsicht l.796 sur la liste lue par dokumentAblage.liste ; dokument.kopf DokumentAnsicht.jsx:839 ne fait que lire."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r2",
+    "herkunft": "2026-11-29/einsatzleiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1286",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.offen l.1286 liste les manques et la pastille Pflicht, lecture pure."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r3",
+    "herkunft": "2026-11-29/einsatzleiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1305",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.vorschau l.1305 : cases vides et aucune signature dessinée, aperçu calculé sans écriture."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r4",
+    "herkunft": "2026-11-29/einsatzleiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:966",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r4"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.pdf → herunterladenGeste (PhaseCSchirme.jsx:540) fabrique le PDF et le fait descendre en local, aucun appel de porte d'écriture."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r5",
+    "herkunft": "2026-11-29/einsatzleiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1213",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r5"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-dokument",
+        "anker": "mad-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.empfaenger l.1213 liste les personnes des Schichten sous leur nom « abgerechnet als » ; lecture pure."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r6",
+    "herkunft": "2026-11-29/einsatzleiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1055",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r6"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.synthese l.1055 : quatre lignes calculées avant l'aperçu, aucune écriture."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r7",
+    "herkunft": "2026-11-29/einsatzleiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1034",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r7"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.dimensionen l.1034 résume les cinq dimensions en une phrase, calcul pur."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r8",
+    "herkunft": "2026-11-29/einsatzleiter/25",
+    "art": "schreiben",
+    "tor": "dokumentAblage.freigeben",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:805",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:657",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "lnb-liste-travail"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-dokument",
+        "anker": "mad-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r8"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.freigeben → lnwFreigebenGeste l.655 → dokumentAblage.freigeben (garde « dateien », mesure du PDF d'abord) qui pose « Bereit zur Unterschrift » ; une Pflichtangabe ouverte ne bloque pas."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r9",
+    "herkunft": "2026-11-29/einsatzleiter/26",
+    "art": "schreiben",
+    "tor": "dokumentAblage.korrigieren",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:635",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:626",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "lnw-bearbeiten",
+        "anker": "lnwb-r1"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-dokument",
+        "anker": "mad-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r9"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton de correction → korrigierenGeste l.622 → dokumentAblage.korrigieren (garde « dateien ») ; la porte retire la pastille « Bereit zur Unterschrift » et trace au Verlauf."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r10",
+    "herkunft": "2026-11-29/einsatzleiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1112",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r10"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-dokument",
+        "anker": "mad-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.umlauf l.1112 sépare quatre faits (nicht beobachtet, angefragt), rendu pur."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r11",
+    "herkunft": "2026-11-29/einsatzleiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1255",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r11"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.sammelverantwortlicher l.1255 propose la Sakra de chaque Schicht sans présélection, lecture seule."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r12",
+    "herkunft": "2026-11-29/einsatzleiter/26",
+    "art": "schreiben",
+    "tor": "dokumentAblage.korrekturAnfordern",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:932",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:666",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "lnw-bearbeiten",
+        "anker": "lnwb-r1"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "lnb-liste-travail"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r12"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.korrektur-anfordern → lnwKorrekturAnfordernGeste l.665 → dokumentAblage.korrekturAnfordern (porte sans domaine, motif obligatoire) ; aucune cellule du document ne change."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r13",
+    "herkunft": "2026-11-29/einsatzleiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:979",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r13"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.whatsapp et dokument.app-senden sont désactivés avec title quand une case obligatoire est ouverte (versandSperre) ; dokument.pdf reste offert."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r14",
+    "herkunft": "2026-11-29/einsatzleiter/26",
+    "art": "schreiben",
+    "tor": "dokumentAblage.versenden",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:1608",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:614",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "heute",
+        "anker": "mitarbeiter-cloche"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-dokument",
+        "anker": "mad-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r14"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.app-senden → appSendenGeste l.600 → dokumentAblage.versenden (garde de droit, trace et cloche dans la porte) qui passe l'état à « gesendet »."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r15",
+    "herkunft": "2026-11-29/einsatzleiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1010",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r15"
+      }
+    ],
+    "sicher": true,
+    "notiz": "sur un document figé dokument.versenden n'est pas monté et dokument.neue-version l'est ; décision de rendu, aucune porte appelée."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r16",
+    "herkunft": "2026-11-29/einsatzleiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1592",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r16"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.version-oeffnen l.1592 bascule le panneau sur une version déjà écrite, navigation locale."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r17",
+    "herkunft": "2026-11-29/einsatzleiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:920",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r17"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.aktionen l.920 passe en colonne à 375 px avec cibles de 44 px, règle de mise en page."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r18",
+    "herkunft": "2026-11-29/einsatzleiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:961",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r18"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.pdf-ansehen → ansehenGeste (PhaseCSchirme.jsx:562) fabrique la pièce et la montre sans rien écrire (pdfAnsehen)."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r19",
+    "herkunft": "2026-11-29/einsatzleiter/27",
+    "art": "schreiben",
+    "tor": "dokumentAblage.unterschreiben",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:1824",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:719",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-dokument",
+        "anker": "mad-r3"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "lnb-liste-travail"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r19"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.unterschrift-speichern → onUnterschreiben l.713 → dokumentAblage.unterschreiben ; la zone SAKRA est nominative (RECHT_ART.ZEILE), une autre personne reçoit un refus nommé."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r20",
+    "herkunft": "2026-11-29/einsatzleiter/27",
+    "art": "schreiben",
+    "tor": "dokumentAblage.anManagerZurueck",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:1120",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:648",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "lnb-liste-travail"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln-postfach",
+        "anker": "lnp-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r20"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.zurueck-an-manager → zurueckAnManagerGeste l.644 → dokumentAblage.anManagerZurueck ; la porte refuse sans signature (le title le dit) et sonne chez chaque profil de la vue ln."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r21",
+    "herkunft": "2026-11-29/einsatzleiter/27",
+    "art": "schreiben",
+    "tor": "dokumentAblage.freigeben",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:805",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:657",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "lnb-liste-travail"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-dokument",
+        "anker": "mad-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r21"
+      }
+    ],
+    "sicher": true,
+    "notiz": "même geste que dokument-ansicht-r8 : lnwFreigebenGeste l.655 → dokumentAblage.freigeben, concept LN digital §3.3, la libération du LN-Manager vaut complétude."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r22",
+    "herkunft": "2026-11-29/einsatzleiter/27",
+    "art": "schreiben",
+    "tor": "dokumentAblage.korrigieren",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:635",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:626",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "lnw-bearbeiten",
+        "anker": "lnwb-r1"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-dokument",
+        "anker": "mad-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r22"
+      }
+    ],
+    "sicher": true,
+    "notiz": "même geste que dokument-ansicht-r9 : korrigierenGeste l.622 → dokumentAblage.korrigieren qui retire « Bereit zur Unterschrift » et écrit la ligne de Verlauf."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r23",
+    "herkunft": "2026-11-29/einsatzleiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1055",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r23"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.synthese l.1055 et dokument.dimensionen l.1034 : quatre lignes et cinq dimensions calculées, lecture pure."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r24",
+    "herkunft": "2026-11-29/einsatzleiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1112",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r24"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.umlauf l.1112 montre quatre faits séparés (§3.4), rendu pur sans écriture."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r25",
+    "herkunft": "2026-11-29/einsatzleiter/28",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/dateien/components/DokumentAnsicht.jsx:1255",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r25"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.sammelverantwortlicher dans la rangée d'envoi : candidats listés sans présélection, lecture seule."
+  },
+  {
+    "deckt": "funktion:U|dokument-ansicht|dokument-ansicht-r26",
+    "herkunft": "2026-11-29/einsatzleiter/28",
+    "art": "schreiben",
+    "tor": "dokumentAblage.korrekturAnfordern",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:932",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:666",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "lnw-bearbeiten",
+        "anker": "lnwb-r1"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "lnb-liste-travail"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r26"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.korrektur-anfordern → lnwKorrekturAnfordernGeste l.665 → dokumentAblage.korrekturAnfordern ; motif obligatoire, la demande se lit dans dokument.korrekturanfragen."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen",
+    "herkunft": "2026-11-29/einsatzleiter/29",
+    "art": "schreiben",
+    "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+    "torImSweep": true,
+    "torOrt": "src/modules/durchfuehrung/repository.js:484",
+    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:291",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      },
+      {
+        "profil": "gf",
+        "schirm": "durchfuehrung",
+        "anker": "chefin-durchfuehrung"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "stunden",
+        "anker": "mitarbeiter-stunden"
+      }
+    ],
+    "sicher": true,
+    "notiz": "alleBestaetigen l.274 : frage nominative puis df.alleDurchgefuehrt l.291 (hook hooks.js:36) → durchfuehrungRepository.alleDurchgefuehrt ; les mois clos sont exclus de la liste."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt",
+    "herkunft": "2026-11-29/einsatzleiter/29",
+    "art": "schreiben",
+    "tor": "durchfuehrungRepository.setzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/durchfuehrung/repository.js:232",
+    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:211",
+    "weitereTore": [
+      "fahrgemeinschaftRepository.fahrerAusgefallen",
+      "fahrgemeinschaftenRepository.fahrerAusgefallen"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      },
+      {
+        "profil": "fahrgemeinschaft",
+        "schirm": "fahrgemeinschaft",
+        "anker": "fg-nicht-optimiert"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-fahrgemeinschaft"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ausfallSpeichern l.230 → setze l.210 → commande durchfuehrungAbschliessen (befehle.metier.js:71) → durchfuehrungRepository.setzen l.232, qui retire le conducteur des Fahrgemeinschaften (fahrerAusfall l.413)."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-durch-zuruecknehmen",
+    "herkunft": "2026-11-29/einsatzleiter/29",
+    "art": "schreiben",
+    "tor": "durchfuehrungRepository.setzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/durchfuehrung/repository.js:232",
+    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:271",
+    "weitereTore": [
+      "fahrgemeinschaftRepository.fahrerZurueck",
+      "fahrgemeinschaftenRepository.fahrerZurueck"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "einsatzleiter-durch-zuruecknehmen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "feststellungZuruecknehmen l.261 : motif obligatoire puis setze(z, \"offen\") l.271 → durchfuehrungAbschliessen → durchfuehrungRepository.setzen ; le retour de « nicht durchgeführt » rappelle fahrerWiederDa l.474."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-praesenz-kontrolle",
+    "herkunft": "2026-11-29/einsatzleiter/29",
+    "art": "schreiben",
+    "tor": "zeitbefundRepository.qualifizieren",
+    "torImSweep": true,
+    "torOrt": "src/modules/zeitbefund/repository.js:317",
+    "aufruf": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:528",
+    "weitereTore": [
+      "kontrolleRepository.setzen"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "ln-volet-praesenz"
+      }
+    ],
+    "sicher": true,
+    "notiz": "anwesenSetzen l.458 (motif obligatoire pour abwesend) → anwesenSchreiben → App.mutiereAnwesen l.2105 → zeitbefundRepository.qualifizieren, repli sSeriell state:anwesen si la case n'est pas résolue ; la clôture du contrôle passe par kontrolleRepository.setzen l.229."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-durch-klaerung-ln",
+    "herkunft": "2026-11-29/einsatzleiter/29",
+    "art": "schreiben",
+    "tor": "klaerungRepository.antworten",
+    "torImSweep": true,
+    "torOrt": "src/modules/ln/klaerung.js:106",
+    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:410",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "lnb-klaerung-reponse-cloture"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "einsatzleiter-praesenz-kontrolle"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton Antworten l.410 → klaerungRepository.antworten(k.id, texte, akteur) ; la réponse reste attachée à la Schicht et prévient le LN-Management."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn",
+    "herkunft": "2026-11-29/einsatzleiter/29",
+    "art": "schreiben",
+    "tor": "lohnKlaerungRepository.antworten",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/klaerung.js:541",
+    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:440",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-klaerung-geklaert"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton Antworten l.440 → lohnKlaerungRepository.antworten(f.id, texte, akteur) sur un cas « Frage gesendet » ; le Lohnbüro est prévenu."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider",
+    "herkunft": "2026-11-29/einsatzleiter/30",
+    "art": "schreiben",
+    "tor": "fahrgemeinschaftenRepository.bestaetigen",
+    "torImSweep": true,
+    "torOrt": "src/modules/fahrgemeinschaft/repository.js:721",
+    "aufruf": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:157",
+    "weitereTore": [
+      "fahrgemeinschaftenRepository.ablehnen"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "kraftstoff-annehmen"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-fahrgemeinschaft"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bestaetigen l.155 → commande fahrgemeinschaftBestaetigen (befehle.metier.js) → fahrgemeinschaftenRepository.bestaetigen l.721 ; le refus passe par fahrgemeinschaftAblehnen → ablehnen l.777 avec motif."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt",
+    "herkunft": "2026-11-29/einsatzleiter/30",
+    "art": "schreiben",
+    "tor": "fahrgemeinschaftRepository.fahrerAusgefallen",
+    "torImSweep": true,
+    "torOrt": "src/modules/fahrgemeinschaft/repository.js:447",
+    "aufruf": "src/modules/durchfuehrung/repository.js:413",
+    "weitereTore": [
+      "fahrgemeinschaftenRepository.fahrerAusgefallen"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "fahrgemeinschaft",
+        "schirm": "fahrgemeinschaft",
+        "anker": "fg-nicht-optimiert"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-fahrgemeinschaft"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      }
+    ],
+    "sicher": true,
+    "notiz": "cascade de « Nicht durchgeführt » : durchfuehrungRepository.setzen appelle fahrerAusfall l.413 → fahrerAusgefallen (fahrgemeinschaft/repository.js:1369) qui écrit les deux registres l.1370-1371, sans geste propre."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-fuhrpark-lecture",
+    "herkunft": "2026-11-29/einsatzleiter/31",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:7115",
+    "weitereTore": [],
+    "lesePorte": "fuhrparkRepository.uebersicht",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-fuhrpark-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "useFuhrpark() l.7115 charge le parc avec le plan (fuhrparkRepository.uebersicht, fuhrpark/hooks.js:19) ; l'Einsatzleiter n'a aucun geste d'écriture dans ces vues."
+  },
+  {
+    "deckt": "funktion:U|import-vorschau|iv-r1",
+    "herkunft": "2026-11-29/einsatzleiter/32",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx:177",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "import-vorschau",
+        "anker": "iv-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ImportVorschau (monté App.jsx:3191) rend fehler, laedt, ungelesen et leer depuis ses props ; onBestaetigen rend la sélection à l'appelant, le composant n'écrit rien."
+  },
+  {
+    "deckt": "funktion:U|import-vorschau|iv-r2",
+    "herkunft": "2026-11-29/einsatzleiter/32",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx:353",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "import-vorschau",
+        "anker": "iv-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "import-vorschau.fuss.bestaetigen l.353 est désactivé avec le même motif que fuss.warnung dans les trois premiers états ; rendu pur."
+  },
+  {
+    "deckt": "funktion:U|import-vorschau|iv-r3",
+    "herkunft": "2026-11-29/einsatzleiter/32",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx:219",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "import-vorschau",
+        "anker": "iv-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "import-vorschau.summe l.219 aligne les comptes à droite en chiffres tabulaires ; règle de mise en page, aucune porte."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-lohn-suivi-lecture",
+    "herkunft": "2026-11-29/einsatzleiter/33",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:2171",
+    "weitereTore": [],
+    "lesePorte": "bueroRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "lohnauto",
+        "anker": "einsatzleiter-lohn-suivi-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "nurSuivi (LohnBereich.jsx:2170) ouvre l'onglet Büro en lecture (bueroRepository.liste, BueroTab.jsx:294) ; aucun bouton d'écriture ni taux pour l'Einsatzleiter."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben",
+    "herkunft": "2026-11-29/einsatzleiter/34",
+    "art": "schreiben",
+    "tor": "koordinationRepository.todoOrganisation",
+    "torImSweep": true,
+    "torOrt": "src/modules/koordination/repository.js:1745",
+    "aufruf": "src/modules/todo/components/TodoEcke.jsx:592",
+    "weitereTore": [
+      "koordinationRepository.todoStatus",
+      "koordinationRepository.todoSpeichern",
+      "koordinationRepository.todoNachricht"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "todosall",
+        "anker": "teamleiter-aufgabe-pruefung"
+      },
+      {
+        "profil": "gf",
+        "schirm": "todosall",
+        "anker": "chefin-aufgabe-pruefen"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "ueberwachung",
+        "anker": "teamleiter-aufgabe-organisation"
+      }
+    ],
+    "sicher": true,
+    "notiz": "tâche assignée : td.todoOrganisation l.592 → todoRepository.todoOrganisation (passe-plat listé R) → koordinationRepository.todoOrganisation ; In Arbeit et Erledigt passent par todoStatus l.599-607, la tâche propre par todoSpeichern l.724."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
+    "herkunft": "2026-11-29/einsatzleiter/34",
+    "art": "schreiben",
+    "tor": "koordinationRepository.zielRueckmelden",
+    "torImSweep": true,
+    "torOrt": "src/modules/koordination/repository.js:1754",
+    "aufruf": "src/modules/koordination/components/MeineZiele.jsx:246",
+    "weitereTore": [
+      "koordinationRepository.berichtSpeichern"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "ziele",
+        "anker": "teamleiter-ziel-pruefung"
+      },
+      {
+        "profil": "gf",
+        "schirm": "ziele",
+        "anker": "chefin-ziel-pruefen"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "koord",
+        "anker": "teamleiter-berichte-lesen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "MeineZiele.jsx:246 ko.zielRueckmelden (koordination/hooks.js:88) pour le fait accompli ; le rapport à la Leitung passe par ko.berichtSpeichern (TodoEcke.jsx:115)."
+  },
+  {
+    "deckt": "funktion:U|nachweis-panel|nw-r1",
+    "herkunft": "2026-11-29/einsatzleiter/35",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:289",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nachweis-panel",
+        "anker": "nw-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "nw-material-tbl l.289 lit les positions du Kasten et pose la pastille Vorhaltung, Aufbau ou Abbau selon le jour ; le panneau n'écrit rien lui-même."
+  },
+  {
+    "deckt": "funktion:U|nachweis-panel|nw-r2",
+    "herkunft": "2026-11-29/einsatzleiter/35",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:608",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nachweis-panel",
+        "anker": "nw-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "nw-vorschau-tbl l.608 limite les colonnes à GSM-R, EG, Sh2 pour le Kunde InfraGO et la remarque exclut GSM-R ; calcul d'affichage pur."
+  },
+  {
+    "deckt": "funktion:U|nachweis-panel|nw-r3",
+    "herkunft": "2026-11-29/einsatzleiter/35",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:259",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nachweis-panel",
+        "anker": "nw-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "nw-kasten l.259 relit le Kunde, l'A-Nummer et le matériel du Kasten, rien ne se ressaisit ; les champs saisissables remontent par onNachweisAendern (setNachweis App.jsx:8986)."
+  },
+  {
+    "deckt": "funktion:U|nachweis-panel|nw-r4",
+    "herkunft": "2026-11-29/einsatzleiter/35",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:644",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nachweis-panel",
+        "anker": "nw-r4"
+      }
+    ],
+    "sicher": true,
+    "notiz": "nw-vorschau-hinweis l.644 liste les manques avec leur phrase, « nicht gemessen » pour la Pause ; rendu pur."
+  },
+  {
+    "deckt": "funktion:U|nav-lupe|lupe-r1",
+    "herkunft": "2026-11-29/einsatzleiter/36",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/components/GlobalSearch.jsx:101",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nav-lupe",
+        "anker": "lupe-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "schale-suche-oeffnen (App.jsx:5524) ouvre GlobalSearch qui filtre les écrans du profil par nom ou groupe ; navigation seule."
+  },
+  {
+    "deckt": "funktion:U|nav-lupe|lupe-r2",
+    "herkunft": "2026-11-29/einsatzleiter/36",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/components/GlobalSearch.jsx:60",
+    "weitereTore": [],
+    "lesePorte": "aktenRepository.lesen",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nav-lupe",
+        "anker": "lupe-r2"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "GlobalSearch lit aktenRepository.lesen l.60 et le personnel des Stammdaten ; la ligne Mitarbeiter ouvre Bestätigungen via setPersonZiel (App.jsx:4766 ortAnwenden) avec une adresse sans nom."
+  },
+  {
+    "deckt": "funktion:U|nav-lupe|lupe-r3",
+    "herkunft": "2026-11-29/einsatzleiter/36",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/components/GlobalSearch.jsx:110",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nav-lupe",
+        "anker": "lupe-r3"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "assistent",
+        "anker": "assistent-eingabe"
+      }
+    ],
+    "sicher": true,
+    "notiz": "schale-suche-josan l.110 appelle fragen : la phrase tapée est passée à l'assistant, qui s'ouvre avec le champ prérempli ; aucune porte."
+  },
+  {
+    "deckt": "funktion:U|navigation|nav-r1",
+    "herkunft": "2026-11-29/einsatzleiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/navigation/NavFaden.jsx:22",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "navigation",
+        "anker": "nav-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "chaque endroit a une adresse (adresseBauen) et le bouton Retour relit popstate (App.jsx:4900) ; navigation pure."
+  },
+  {
+    "deckt": "funktion:U|navigation|nav-r2",
+    "herkunft": "2026-11-29/einsatzleiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:4894",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "navigation",
+        "anker": "nav-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "au rechargement ortAnwenden l.4766 relit l'adresse ; une adresse hors profil est refusée par go() avec un avis (et une ligne de Verlauf), sans porte de dépôt."
+  },
+  {
+    "deckt": "funktion:U|navigation|nav-r3",
+    "herkunft": "2026-11-29/einsatzleiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:4907",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "navigation",
+        "anker": "nav-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "nav.link-kopieren → linkKopieren l.4907 écrit l'adresse dans le presse-papiers (clipboard local), aucune porte."
+  },
+  {
+    "deckt": "funktion:U|navigation|faden-r1",
+    "herkunft": "2026-11-29/einsatzleiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/navigation/NavFaden.jsx:22",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "navigation",
+        "anker": "faden-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "nav.faden (NavFaden.jsx:22) dérive Gruppe › Schirm › Woche › Sache du fil d'Ariane ; lecture pure."
+  },
+  {
+    "deckt": "funktion:U|navigation|faden-r2",
+    "herkunft": "2026-11-29/einsatzleiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/navigation/NavFaden.jsx:24",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "navigation",
+        "anker": "faden-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "toucher le parent appelle fadenGeste (App.jsx:4935) qui referme la chose ouverte ; état d'écran seul."
+  },
+  {
+    "deckt": "funktion:U|navigation|faden-r3",
+    "herkunft": "2026-11-29/einsatzleiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/navigation/NavFaden.jsx:24",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "navigation",
+        "anker": "faden-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "nav.faden-zurueck l.24 n'affiche que le parent immédiat à 375 px et le referme au toucher ; navigation locale."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen",
+    "herkunft": "2026-11-29/einsatzleiter/38",
+    "art": "schreiben",
+    "tor": "unterkunftRepository.belegen",
+    "torImSweep": true,
+    "torOrt": "src/modules/unterkunft/repository.js:253",
+    "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:238",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "unterkunft",
+        "schirm": "unterkunft",
+        "anker": "unterkunft-einquartieren"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-unterkunft"
+      }
+    ],
+    "sicher": true,
+    "notiz": "UnterkunftHaeuser.jsx:238 → commande unterkunftZuordnen (befehle.metier.js:165) → unterkunftRepository.belegen l.253 ; un lit en double est un avertissement, le séjour est écrit."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-uk-vertraege",
+    "herkunft": "2026-11-29/einsatzleiter/38",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:37",
+    "weitereTore": [],
+    "lesePorte": "unterkunftVertragRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unterkunft",
+        "anker": "einsatzleiter-uk-vertraege"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "l'onglet Verträge reçoit contrats, échéances et paiements (liste l.1202 et l.1337) ; je le lis comme consultation, ses gestes d'écriture sont gardés par darfSchreiben(\"unterkunft\")."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-quartal-bilanz-lecture",
+    "herkunft": "2026-11-29/einsatzleiter/39",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:5674",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "quartal",
+        "anker": "einsatzleiter-quartal-bilanz-lecture"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      }
+    ],
+    "sicher": true,
+    "notiz": "QuartalView l.5674 et Bilanz l.5676 lisent data.weeks sans écrire ; bilanzAbschnitte(\"einsatzleiter\") filtre huit blocs sur neuf."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-semaine-copier",
+    "herkunft": "2026-11-29/einsatzleiter/40",
+    "art": "schreiben",
+    "tor": "planungRepository.writeIndex",
+    "torImSweep": true,
+    "torOrt": "src/data/repositories/planung.js:1033",
+    "aufruf": "src/legacy/App.jsx:2676",
+    "weitereTore": [
+      "planungRepository.writeWeek"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-schicht-bestaetigen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton l.10833 → copyWeek l.2629 → persistAll l.2676 : writeIndex puis writeWeek de chaque semaine (App.jsx:2249-2252), chaque nom repasse par kopieDurchDieTuer."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-material-auto",
+    "herkunft": "2026-11-29/einsatzleiter/40",
+    "art": "schreiben",
+    "tor": "planungRepository.writeWeekZusammengefuehrt",
+    "torImSweep": true,
+    "torOrt": "src/data/repositories/planung.js:812",
+    "aufruf": "src/legacy/App.jsx:9532",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "kraftstoff-annehmen"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "material",
+        "schirm": "material",
+        "anker": "material-rueckgabe-radar"
+      }
+    ],
+    "sicher": true,
+    "notiz": "case auto l.10638 → setP → mutAuto l.9532 (branche séparée de mut) ; une ligne de matériel passe par setMat l.9597 → meldeMaterial (sende) puis mutMat l.9602, tout finit dans writeWeekZusammengefuehrt."
+  },
+  {
+    "deckt": "funktion:BE|einsatzleiter|einsatzleiter-plan-stellungnahme-banner",
+    "herkunft": "2026-11-29/einsatzleiter/40",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:9664",
+    "weitereTore": [],
+    "lesePorte": "notationRepository.uebersicht",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-stellungnahme-banner"
+      },
+      {
+        "profil": "gf",
+        "schirm": "notation",
+        "anker": "chefin-schuldfrage"
+      }
+    ],
+    "sicher": true,
+    "notiz": "hatOffeneStellungnahme(notation.stellungnahmen, title) l.9664 montre le jeton ambre ; useNotation lit notationRepository.uebersicht (notation/hooks.js:22), jamais bloquant."
+  },
+  {
+    "deckt": "funktion:U|wochenplan-zelle-zusatz|wp-r1",
+    "herkunft": "2026-11-29/einsatzleiter/41",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:10043",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "wochenplan-zelle-zusatz",
+        "anker": "wp-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "schicht-detail",
+        "anker": "sd-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "la bande wochenplan.zelle.zusatz (App.jsx:10043) replie ses pastilles et le lien detail prend la largeur à 375 px ; affichage pur."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-01",
+    "herkunft": "2026-11-30/einsatzleiter/16",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:171",
+    "weitereTore": [],
+    "lesePorte": "zeitbefundRepository.list",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "zeiterfassung",
+        "anker": "U-ZE-01"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "ln-volet-praesenz"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "df-volet-zeit monte Zeiterfassung sicht=durchfuehrung (App.jsx:5714) ; la grille par chantier est lue par zeitbefundRepository.list l.171."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-02",
+    "herkunft": "2026-11-30/einsatzleiter/16",
+    "art": "schreiben",
+    "tor": "zeitbefundRepository.qualifizieren",
+    "torImSweep": true,
+    "torOrt": "src/modules/zeitbefund/repository.js:317",
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:301",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "ln-volet-praesenz"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "df-volet-zeit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ze-praesenz-wahl → praesenzSetzen l.295 → zeitbefundRepository.qualifizieren l.301 (en vue sakra c'est melden l.297), motif obligatoire pour abwesend."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-03",
+    "herkunft": "2026-11-30/einsatzleiter/16",
+    "art": "schreiben",
+    "tor": "zeitbefundRepository.qualifizieren",
+    "torImSweep": true,
+    "torOrt": "src/modules/zeitbefund/repository.js:317",
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:473",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "ln-volet-praesenz"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "df-volet-zeit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ze-alle-anwesend → kastenAnwesend l.463 : confirmation nominative puis boucle zeitbefundRepository.qualifizieren l.473, lignes déjà qualifiées sautées et nommées."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-04",
+    "herkunft": "2026-11-30/einsatzleiter/16",
+    "art": "schreiben",
+    "tor": "zeitbefundRepository.kastenNachPlan",
+    "torImSweep": true,
+    "torOrt": "src/modules/zeitbefund/repository.js:878",
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:493",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "ln-volet-praesenz"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "df-volet-zeit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ze-nach-plan → kastenNachPlan l.481 : confirmation « Entscheidung, source nach Plan » puis zeitbefundRepository.kastenNachPlan l.493, lignes déjà saisies sautées."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-05",
+    "herkunft": "2026-11-30/einsatzleiter/16",
+    "art": "schreiben",
+    "tor": "zeitbefundRepository.kastenNachPlanZuruecknehmen",
+    "torImSweep": true,
+    "torOrt": "src/modules/zeitbefund/repository.js:1008",
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:567",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "ln-volet-praesenz"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "df-volet-zeit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ze-ruecknahme → zurueck l.552 : motif vide refusé (« Eine Rücknahme braucht einen Grund. ») puis kastenNachPlanZuruecknehmen l.567 qui n'enlève que les heures posées nach Plan."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-06",
+    "herkunft": "2026-11-30/einsatzleiter/16",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:704",
+    "weitereTore": [],
+    "lesePorte": "zeitbefundRepository.list",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "zeiterfassung",
+        "anker": "U-ZE-06"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lm-volet-zeit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ze-abschluss l.704 est désactivé avec title « Noch offen: <noms> » au Lohn-Monat et nomme l'écran de clôture à la porte Durchführung ; refus de rendu, aucune écriture."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-07",
+    "herkunft": "2026-11-30/einsatzleiter/16",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:661",
+    "weitereTore": [],
+    "lesePorte": "zeitbefundRepository.list",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "zeiterfassung",
+        "anker": "U-ZE-07"
+      }
+    ],
+    "sicher": true,
+    "notiz": "aufTaste l.661 déplace le focus (flèches, Entrée ouvre ze-detail, Échap ferme) ; navigation clavier locale."
+  },
+  {
+    "deckt": "funktion:U|zeiterfassung|U-ZE-08",
+    "herkunft": "2026-11-30/einsatzleiter/16",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:20213",
+    "weitereTore": [],
+    "lesePorte": "zeitbefundRepository.list",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "zeiterfassung",
+        "anker": "U-ZE-08"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "ma-sakra-zeit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "MaPlan monte Zeiterfassung sicht=\"sakra\" (App.jsx:20213) : seules les lignes de son chantier et du jour, sans champ de motif ; le profil qui joue est la Sakra (Mitarbeiter), pas l'Einsatzleiter."
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "familie": "tor-kanalRepository-alsGelesen",
+  "schirm": "ln",
+  "braucht": [],
+  "toren": ["kanalRepository.alsGelesen"],
+  "schritte": [
+    { "klick": "button:has-text(\"Sakra-Kanal\")", "nav": true }
+  ],
+  "anmerkung": "src/modules/ln/components/SakraKanal.jsx:30 : useEffect(() => { kanal.alsGelesen(); }, []) — la porte s'écrit TOUTE SEULE à l'ouverture de l'onglet « Sakra-Kanal » (LnManagementView.jsx:1142, seg=\"kanal\"), sans clic ni saisie supplémentaire : hooks.js:1211-1216 lit michId depuis l'acteur courant de la session (ref.current.michId), jamais un champ d'écran — eingabe.michId décrit l'acteur, il n'est ni cité ni dans braucht. Le pas de navigation est marqué nav:true par convention (c'est un clic d'onglet), bien que l'écriture réelle se produise au montage du composant plutôt qu'au clic lui-même — aucun autre pas de ce geste n'écrit quoi que ce soit de plus. Catalogue vérifié sans doublon."
+}

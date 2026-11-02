@@ -1,0 +1,104 @@
+{
+ "tor": "lnManagementRepository.tankbelegZuordnungFreigeben",
+ "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungFreigeben (src/modules/ln/managementRepository.js:952)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "belegId": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "kraftstoff: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|lnb|passage|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "belegId": "tankbeleg-anfrage-nr-5",
+   "akteur": "Carla Ihde",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:tankbelegzuordnung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : la libération d'une attribution proposée par la machine (status vorschlag devient freigegeben, note Freigegeben) dans state:tankbelegzuordnung (lnManagementRepository.tankbelegZuordnungFreigeben), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|lnb|passage|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "belegId",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "belegId",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "belegId",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "belegId",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "belegId",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

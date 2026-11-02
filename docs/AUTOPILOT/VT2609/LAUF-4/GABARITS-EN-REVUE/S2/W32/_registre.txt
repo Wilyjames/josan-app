@@ -1,0 +1,56 @@
+{
+  "bestaetigungRepository.antwort": {
+    "etat": "ecrit"
+  },
+  "bestaetigungRepository.wocheBestaetigen": {
+    "etat": "ecrit"
+  },
+  "bestaetigungRepository.zuruecknehmen": {
+    "etat": "ecrit"
+  },
+  "bestaetigungRepository.bloeckeVerschieben": {
+    "etat": "non",
+    "cause": "v",
+    "dessein": "Le seul chemin qui l'atteint est la duplication d'un Kasten entier (dupB, src/legacy/App.jsx:8395-8417) : bestaetigungRepository.bloeckeVerschieben(week.tag, bi+1) n'est qu'une cascade de CET acte (au même titre que chatRepository.bloeckeVerschieben juste au-dessus). Dupliquer un Kasten écrit bien plus que ce que ce geste demande (toute une Baustelle-bloc : affectations, fils de chat, etc.) — non jouable par dessein (règle 5 ter). En plus, eingabe.abBi (3) est un INDEX de bloc sans aucun champ lisible (ni Baustelle ni nom) pour savoir QUEL Kasten dupliquer afin de produire exactement cet index."
+  },
+  "bestaetigungRepository.zeileEntfernt": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/legacy/App.jsx:9240-9275 (delPersonenZeile(bi,pi), bouton réel 🗑 data-anker=\"kasten.person-loeschen\") — l'écriture correspond exactement au geste (pas de dessein), mais eingabe={tag,bi,pi,grund} ne porte NI le nom de la Baustelle NI celui du Mitarbeiter de cette Personenzeile : bi/pi sont des index de position sans aucun attribut DOM qui les porte (rien d'équivalent au data-tag/data-baustelle des cellules NamensWahl, qui exigent eux un nom ou une date, absents ici aussi)."
+  },
+  "projekteRepository.nachtragErfassen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.projektId = « <id du projet VT2609-B03 Karlsruhe> » — valeur de remplacement (règle 4). Le texte narratif nomme une Baustelle, mais ce n'est pas un champ exploitable (ni le titre ni le pnr affichés par l'écran, src/modules/projekte/components/ProjekteBereich.jsx:510, ne sont garantis identiques à ce texte de remplacement) — pas de constante devinée."
+  },
+  "projekteRepository.nachtragStatus": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id du Nachtrag N-001 de VT2609-B03> » — valeur de remplacement."
+  },
+  "projekteRepository.varianteAnnehmen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.projektId et varianteId = valeurs de remplacement (« <id du projet...> », « <id de la variante enregistrée> »)."
+  },
+  "projekteRepository.varianteSpeichern": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.projektId = « <id du projet VT2609-B03 Karlsruhe> » — valeur de remplacement, même obstacle que nachtragErfassen malgré l'absence d'un second id (porte de création mais sur un projet déjà existant, pas retrouvable)."
+  },
+  "projekteRepository.varianteVerwerfen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.projektId et varianteId = valeurs de remplacement."
+  },
+  "rechnungRepository.aufheben": {
+    "etat": "non",
+    "cause": "i",
+    "note": "src/legacy/App.jsx:16754,16805 (auditZuordnung/auditManuellWeg) : le SEUL chemin vers cette porte écrit TOUJOURS grund=\"In der Statistik manuell entfernt\" (littéral fixe côté écran, jamais lu d'un champ) — ne peut jamais écrire le texte du geste (\"Falsche Rechnung zugeordnet : Zuordnung aufgehoben\"). Même famille que kettenRepository.schrittZurueckziehen (W28)."
+  },
+  "rechnungRepository.bestaetigen": {
+    "etat": "non",
+    "cause": "iii",
+    "note": "src/legacy/App.jsx:16796,16832,17036 : au moins deux chemins mesurés pour auditZuordnung/propagateNr — la saisie manuelle par ligne (BstManuell, Baustelle trouvée par r.title en clair) ET la PROPAGATION automatique du même numéro de facture à d'AUTRES Kästen partageant la même Auftragsnummer (propagateNr, qui écrit potentiellement plusieurs entrées rechnungRepository.bestaetigen au-delà de la seule clef key visée par le geste). Risque d'écrire davantage que ce que le geste demande (parenté avec la règle 5 ter) : pas assez mesuré pour garantir qu'un seul clic ne produirait QUE l'écriture exacte de key=\"23.11-29.11.26|0\"."
+  }
+}

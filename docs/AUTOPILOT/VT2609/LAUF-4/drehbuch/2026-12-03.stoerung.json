@@ -1,0 +1,495 @@
+{
+ "tag": "2026-12-03",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S08 : joué à 18:30, après la clôture de novembre du même jour (Drehbuch v3, T8 ③). Le Fuhrpark veut corriger la Kfz-Steuer de novembre de SB-VT 2604 (50 € → 55 €), puis l'effacer : deux refus du mois clos. Rien ne bouge : 50 € sur B04 en novembre. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-12-03|fuhrpark|kfzkosten-korrigieren-refus|SB-VT2604-steuer#stoerung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T18:30",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S08",
+   "modul": "fuhrpark",
+   "tor": "fuhrparkRepository.kfzKostenSpeichern",
+   "torOrt": "src/modules/fuhrpark/repository.js:1482",
+   "eingabe": {
+    "fahrzeug": "SB-VT 2604 Kombi Saarbrücken",
+    "position": "Kfz-Steuer",
+    "datum": "2026-11-30",
+    "betrag": "50,00 €",
+    "neuerBetrag": "55,00 €",
+    "grund": "Bescheid Nachzahlung 5 €"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Monat 2026-11 ist geschlossen — Kfz-Kosten erfassen nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
+    "werte": [
+     {
+      "was": "Kfz-Steuer SB-VT 2604 30.11",
+      "wert": "50,00 € (inchangée)"
+     }
+    ],
+    "motifQuelle": "src/modules/fuhrpark/repository.js:148, mot pour mot : le gabarit de la source porte le tiret long, et ecrit « moeglich » et « oeffnen » sans trema"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-kfzkosten-erfassen",
+     "wert": "Kfz-Steuer · 50,00 €"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "deckt": [
+    "funktion:BE|fuhrpark|fuhrpark-kfzkosten-erfassen",
+    "tor:fuhrparkRepository.kfzKostenSpeichern",
+    "ansicht:fzkosten"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S08",
+    "art": "Une correction refusée après la clôture du mois",
+    "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
+    "module": [
+     "fuhrpark",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "Le Fuhrpark corrige après coup la Kfz-Steuer de novembre : le mois est clos, refus",
+   "rezept": {
+    "familie": "kfzkosten-korrigieren-refus",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-03|fuhrpark|kfzkosten-loeschen-refus|SB-VT2604-steuer#stoerung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T18:32",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S08",
+   "modul": "fuhrpark",
+   "tor": "fuhrparkRepository.kfzKostenLoeschen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1483",
+   "eingabe": {
+    "fahrzeug": "SB-VT 2604 Kombi Saarbrücken",
+    "position": "Kfz-Steuer",
+    "datum": "2026-11-30",
+    "betrag": "50,00 €",
+    "grund": "durch korrigierten Bescheid ersetzen"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Monat 2026-11 ist geschlossen - Kfz-Kosten loeschen nicht mehr moeglich. Erst den Monatsabschluss oeffnen."
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-kfzkosten-loeschen",
+     "wert": "Kfz-Steuer · 50,00 €"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH",
+    "MISSING REASON"
+   ],
+   "deckt": [
+    "funktion:BE|fuhrpark|fuhrpark-kfzkosten-loeschen",
+    "tor:fuhrparkRepository.kfzKostenLoeschen"
+   ],
+   "nach": [
+    "2026-12-03|fuhrpark|kfzkosten-korrigieren-refus|SB-VT2604-steuer#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S08",
+    "art": "Une correction refusée après la clôture du mois",
+    "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
+    "module": [
+     "fuhrpark",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "Il tente alors d'effacer la ligne pour la ressaisir : même refus",
+   "rezept": {
+    "familie": "kfzkosten-loeschen-refus",
+    "anker": [
+     "fuhrpark-kfzkosten-loeschen"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-03|fuhrpark|kfzkosten-lesen|SB-VT2604#stoerung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T18:35",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S08",
+   "modul": "fuhrpark",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kfz-Kosten SB-VT 2604",
+      "wert": "Kfz-Steuer 50,00 € (30.11), Versicherung Q4 100,00 € (01.12)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-kfzkosten-erfassen",
+     "wert": "SB-VT 2604 · 150,00 €"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-kfzkosten-erfassen",
+     "wert": "SB-VT 2604"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:fzkosten"
+   ],
+   "nach": [
+    "2026-12-03|fuhrpark|kfzkosten-loeschen-refus|SB-VT2604-steuer#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S08",
+    "art": "Une correction refusée après la clôture du mois",
+    "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
+    "module": [
+     "fuhrpark",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "Le Fuhrpark et la Verwaltung relisent les coûts du véhicule, intacts"
+  },
+  {
+   "id": "2026-12-03|gf|abschluss-lesen|2026-11#stoerung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T18:40",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S08",
+   "modul": "abschluss",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Monatsabschluss 2026-11",
+      "wert": "geschlossen le 03.12.2026 ; seul le Master le rouvre, avec motif"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "lohnmonat",
+     "anker": "master-mois-reouvrir",
+     "wert": "2026-11 geschlossen"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "wert": "2026-11 geschlossen"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/abschluss/components/MonatsAbschluss.jsx",
+    "ansicht:lohnmonat"
+   ],
+   "nach": [
+    "2026-12-03|fuhrpark|kfzkosten-loeschen-refus|SB-VT2604-steuer#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S08",
+    "art": "Une correction refusée après la clôture du mois",
+    "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
+    "module": [
+     "fuhrpark",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "La Geschäftsführung lit la clôture qui a fait refuser : la seule sortie nommée est la réouverture"
+  },
+  {
+   "id": "2026-12-03|statistiker|fuhrpark-quelle-lesen|B04-november#stoerung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T18:45",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S08",
+   "modul": "statistik",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Statistik source fuhrpark, B04",
+      "wert": "Kfz-Steuer SB-VT 2604 50,00 € (novembre) inchangée"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "statzuord",
+     "anker": "statistiker-vorschlag-entscheiden",
+     "wert": "Kfz-Steuer 50,00 € → VT2609-B04 Saarbrücken"
+    },
+    {
+     "profil": "gf",
+     "schirm": "rentab",
+     "anker": "statistiker-rentab-analysieren",
+     "wert": "B04"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:statzuord"
+   ],
+   "nach": [
+    "2026-12-03|fuhrpark|kfzkosten-lesen|SB-VT2604#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S08",
+    "art": "Une correction refusée après la clôture du mois",
+    "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
+    "module": [
+     "fuhrpark",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "La Statistik lit la même ligne, au même montant, sur B04"
+  },
+  {
+   "id": "2026-12-03|kraftstoff|kfzkosten-lesen|SB-VT2604#stoerung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T18:50",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S08",
+   "modul": "fuhrpark",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kfz-Kosten SB-VT 2604 (vue Kraftstoff)",
+      "wert": "Kfz-Steuer 50,00 € au 30.11"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fzkosten",
+     "anker": "fuhrpark-kfzkosten-erfassen",
+     "wert": "Kfz-Steuer · 50,00 €"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:fzkosten"
+   ],
+   "nach": [
+    "2026-12-03|fuhrpark|kfzkosten-lesen|SB-VT2604#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S08",
+    "art": "Une correction refusée après la clôture du mois",
+    "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
+    "module": [
+     "fuhrpark",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "Le Kraftstoff, qui voit le parc sans y écrire, lit le même montant"
+  },
+  {
+   "id": "2026-12-03|projektmanager|rentab-lesen|B04#stoerung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T18:55",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S08",
+   "modul": "statistik",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Rentabilität B04",
+      "wert": "inchangée par les deux refus"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "rentab",
+     "anker": "pm-rentabilitaet",
+     "wert": "B04"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|projektmanager|pm-rentabilitaet"
+   ],
+   "nach": [
+    "2026-12-03|statistiker|fuhrpark-quelle-lesen|B04-november#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S08",
+    "art": "Une correction refusée après la clôture du mois",
+    "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
+    "module": [
+     "fuhrpark",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "Le Projektmanager lit la Rentabilität de B04 : aucun écart"
+  },
+  {
+   "id": "2026-12-03|master|abschluss-lesen|2026-11#stoerung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T19:00",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S08",
+   "modul": "abschluss",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Monatsabschluss 2026-11",
+      "wert": "geschlossen ; aucune réouverture demandée (la Nachzahlung de 5 € entrera en décembre par sa propre pièce)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "lohnmonat",
+     "anker": "master-mois-reouvrir",
+     "wert": "2026-11 geschlossen"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|master|master-mois-reouvrir · H2|master|master-mois-reouvrir"
+   ],
+   "nach": [
+    "2026-12-03|gf|abschluss-lesen|2026-11#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S08",
+    "art": "Une correction refusée après la clôture du mois",
+    "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
+    "module": [
+     "fuhrpark",
+     "abschluss",
+     "statistik"
+    ]
+   },
+   "text": "Le Master, seul à pouvoir rouvrir, ne rouvre pas : la clôture tient"
+  }
+ ]
+}

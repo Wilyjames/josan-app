@@ -1,0 +1,12 @@
+       |   ^
+    102|     expect(lecteursDe(ORPHELINE)).toEqual([]);
+    103|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 26 passed (27)
+   Start at  11:23:13
+   Duration  354.40s (transform 13.13s, setup 15.01s, import 1.86s, tests 334.59s, environment 1ms)
+

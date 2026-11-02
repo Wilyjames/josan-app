@@ -1,0 +1,257 @@
+{
+  "joue_le": "2026-09-11T01:01:20.361Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-vw-frei",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-vw-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Verwaltung connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|verwaltung|0 · Dossiers des quinze relus ; radar J-60 / J-30 / J-7 ; Schulung planifi : PASS"
+        }
+      ],
+      "mesures": {
+        "uhr:2026-09-24|verwaltung|0": "2026-09-24T04:00:03.966Z",
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "navi_wahl_personal_kosten_schulungen": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "navi_wahl_personal_kosten_urlaub": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "geste:2026-09-24|verwaltung|0": {
+          "statut": "PASS",
+          "lu": {
+            "radar_vorher": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 2,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 6 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 10 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "dossiers": {
+              "m01": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m02": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m03": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m04": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m05": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m06": {
+                "n": 5,
+                "pieces": [
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG LÄUFT AB ",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m07": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m08": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m09": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m10": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m11": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m12": {
+                "n": 5,
+                "pieces": [
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG LÄUFT AB ",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m13": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m14": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m15": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              }
+            },
+            "dossiers_gelesen": 15,
+            "typen_vorher": [
+              "🔒 Psychologische Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑",
+              "🔒 Bahnarzt-Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis AUFENTHALT & ARBEITSERLAUBNIS J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Prüfungsschein PRÜFUNGSNACHWEIS J-30J-7 ⚠ Pflicht ✎🗑"
+            ],
+            "j60": [
+              {
+                "typ": "Psychologische Untersuchung",
+                "ouvert": true,
+                "pose": {
+                  "ok": true
+                },
+                "boite": {
+                  "texte": "NAME * KATEGORIE Schein Prüfungsnachweis Medizinisch Vertrag Aufenthalt & Arbeitserlaubnis PSA-Quittung Sonstiges WARNUNG (TAGE VOR ABLAUF) Pflicht — fehlt/abgelaufen sperrt ALLE Funktionen Eine Stufe = eine Meldung, einmalig. Mehrere Tage mit Komma trennen — z. B. 60, 30, 7 warnt zwei Monate, einen Monat und eine Woch",
+                  "champ": "60, 30, 7",
+                  "knoepfe": [
+                    "Speichern",
+                    "Abbrechen"
+                  ]
+                },
+                "geklickt": {
+                  "ok": true
+                },
+                "toast": [
+                  "✓ Dokumenttyp gespeichert",
+                  "✓ Dokumenttyp gespeichert"
+                ]
+              },
+              {
+                "typ": "Bahnarzt-Untersuchung",
+                "ouvert": true,
+                "pose": {
+                  "ok": true
+                },
+                "boite": {
+                  "texte": "NAME * KATEGORIE Schein Prüfungsnachweis Medizinisch Vertrag Aufenthalt & Arbeitserlaubnis PSA-Quittung Sonstiges WARNUNG (TAGE VOR ABLAUF) Pflicht — fehlt/abgelaufen sperrt ALLE Funktionen Eine Stufe = eine Meldung, einmalig. Mehrere Tage mit Komma trennen — z. B. 60, 30, 7 warnt zwei Monate, einen Monat und eine Woch",
+                  "champ": "60, 30, 7",
+                  "knoepfe": [
+                    "Speichern",
+                    "Abbrechen"
+                  ]
+                },
+                "geklickt": {
+                  "ok": true
+                },
+                "toast": [
+                  "✓ Dokumenttyp gespeichert",
+                  "✓ Dokumenttyp gespeichert"
+                ]
+              }
+            ],
+            "typen_nachher": [
+              "🔒 Psychologische Untersuchung MEDIZINISCH J-60J-30J-7 ⚠ Pflicht ✎🗑",
+              "🔒 Bahnarzt-Untersuchung MEDIZINISCH J-60J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis AUFENTHALT & ARBEITSERLAUBNIS J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Prüfungsschein PRÜFUNGSNACHWEIS J-30J-7 ⚠ Pflicht ✎🗑"
+            ],
+            "j60_gelesen": 2,
+            "schulungen": "🎓 AUSBILDUNG & SCHULUNGEN (15) 15 KOMMEND ＋ Schulung Kosten gesamt: 0,00 € · fließt in die Statistik (Statistiker, Gewinn je Baustelle)davon allgemein: 0,00 € · davon Baustellen: 0,00 € Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis. THEMA MITARBEITER ZEITRAUM (VON – BIS) STATUS KOSTEN BEZAHLT 🎓 Sicherheitsunterweisung (UP) · 8 h M04 Oliver Grant 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M05 Lukas Brandt 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M07 Kamil Nowak 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M08 Léa Martin 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M10 Tobias Reim 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M09 Mehmet Yıldız 01.10.26 – 01.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h ",
+            "urlaubskonto": "🏖 URLAUB-VERWALTUNG 📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert. Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliver Grant M05 Lukas Brandt M06 Andrei Popescu M07 Kamil Nowak M08 Léa Martin M09 Mehmet Yıldız M10 Tobias Reim M11 Sarah Collins M12 Ioana Dumitru M13 Piotr Zieliński M14 Stefan Huber M15 Burak Şahin Anspruch: 28 Genommen: 7 Übertrag: 1 Rest: 21 🏖 05.10.26 – 05.10.26 GENEHMIGT (kein Formular beigefügt) eingereicht: 05.10.2026, 06:00 ✅ entschieden am 05.10.2026, 06:00 — Details im Verlauf (antrag_genehmigt) MITARBEITER ANSPRUCH GENOMMEN ÜBERTRAG REST ÜBERTRAG VERFÄLLT 🏖 M01 Jonas Weber 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M02 Emre Kaya 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M03 Camille Perrin 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M04 Oliver Grant 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M05 Lukas Brandt 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 M06 Andrei Popescu 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M07 Kamil Nowak 28 7 1VERFALLEN 21 30.03.",
+            "urlaub_zeilen": 15
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

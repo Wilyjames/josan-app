@@ -1,0 +1,63 @@
+{
+  "am": "2026-09-03T09:39:00.840Z",
+  "console": [],
+  "reseau_echecs": [],
+  "avant": {
+    "state:lohn": {
+      "da": true,
+      "version": 32,
+      "octets": 2
+    },
+    "state:material": {
+      "da": true,
+      "version": 235,
+      "octets": 254844
+    },
+    "state:eventlog": {
+      "da": true,
+      "version": 2214,
+      "octets": 152851
+    }
+  },
+  "clique": "OK, löschen",
+  "toasts": [
+    {
+      "cls": "toasts",
+      "txt": "⏳ P-K28-OK-WEG wird gelöscht …"
+    },
+    {
+      "cls": "toasts",
+      "txt": "⏳ P-K28-OK-WEG wird gelöscht … Kollision: state:lohn"
+    },
+    {
+      "cls": "toast err",
+      "txt": "Kollision: state:lohn"
+    }
+  ],
+  "apres": {
+    "state:lohn": {
+      "da": true,
+      "version": 32,
+      "octets": 2
+    },
+    "state:material": {
+      "da": true,
+      "version": 236,
+      "octets": 254844
+    },
+    "state:eventlog": {
+      "da": true,
+      "version": 2215,
+      "octets": 152851
+    }
+  },
+  "carte_survit": 1,
+  "verdict": {
+    "lohn_version_avant": 32,
+    "lohn_version_apres": 32,
+    "lohn_a_bouge": false,
+    "material_a_bouge": true,
+    "eventlog_a_bouge": true,
+    "baustelle_survit": true
+  }
+}

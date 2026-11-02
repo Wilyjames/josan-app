@@ -1,0 +1,16 @@
+{
+  "quand": "2026-10-25T08:49:10.721Z",
+  "ligne_trouvee_avant": true,
+  "nb_inputs_file_sur_la_ligne": 1,
+  "resultat_apres_longue_attente": {
+    "ok": true,
+    "toast": "📎 AU-Bescheinigung nachgereicht — Daria Muster",
+    "disparue_sans_reload": true,
+    "versuche": 1
+  },
+  "nb_lignes_ohne_au_apres_reload": 0,
+  "avis_au_eingegangen_visible": true,
+  "avis_nomme_daria": true,
+  "panneau_ferme": true,
+  "dossier_daria_texte": "Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung\nDaria Muster\n▾\nAnspruch: —\nGenommen: 0\nÜbertrag: —\nRest: —\n🏖 15.12.26 – 15.12.26\nGENEHMIGT\n(kein Formular beigefügt)\neingereicht: 25.10.2026, 09:39\n✅ entschieden am 25.10.2026, 09:39 — Details im Verlauf (antrag_genehmigt)\n🏖 26.11.26 – 26.11.26\nEINGEREICHT\n(kein Formular beigefügt)\neingereicht: 25.10.2026, 09:19"
+}

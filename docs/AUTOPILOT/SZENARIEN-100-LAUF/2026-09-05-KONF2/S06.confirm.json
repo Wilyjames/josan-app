@@ -1,0 +1,45 @@
+{
+  "nr": "S06",
+  "voie": 2,
+  "verdikt": "ROUGE",
+  "motif": "Les 3 lignes repariert de S06 vivent TOUTES sur UNE seule surface : une ligne du tableau 'Leistungsnachweise' (ecran PLANUNG > Leistungsnachweise, onglet Woche), qui n'existe QUE si un jour de Kasten porte au moins un Einsatz (un poste avec un nom 'Gemeldet als' ou 'Abgerechnet als' resolu). Pour la MEME raison que S04/S05 (porte documentaire de planification, decision 13 de Wilfrid — 'auch_fehlend RESTE'), aucun acteur P-KETTE n'a pu etre valablement affecte au Kasten P-KETTE-V2-S0456 : la table Leistungsnachweise reste a 0 ligne (verifie apres avoir aligne son selecteur de semaine sur KW 36, la semaine du Kasten). Le bouton <select> de refus, le dialogue avec chantier/date reels, et l'escalade (2 cloches + Koordination) n'ont donc jamais pu etre atteints ni lus. Le code des trois corrections est verifie par ailleurs en lecture directe de src/legacy/App.jsx (LNView.setStatus route bien 'abgelehnt' vers ablehnen(), qui construit desormais son texte de dialogue sur r.title/dateLabel(r.dd) et appelle lnAblehnungZaehlen -> lnAblehnungEskalieren) et de src/modules/ln/managementRepository.js (lnAblehnungEskalieren envoie bien 2 notificationsRepository.sende vers dispo:einsatzleiter/dispo:projektmanager + koordinationRepository.todoSpeichern) — mais aucune de ces trois lignes n'a ete VUE a l'ecran.",
+  "akte": [
+    {
+      "akt": "Administrator navigue PLANUNG > Leistungsnachweise, aligne son selecteur de semaine sur 'KW 36' (celle du Kasten P-KETTE-V2-S0456), cherche une ligne portant ce chantier dans le tableau 'Woche'.",
+      "bildschirm": "Leistungsnachweise (onglet Woche)",
+      "knopf": "select de semaine (WeekPicker de cet ecran, deja present avant S04 — 'ln' figurait deja dans la liste des vues avec selecteur)",
+      "gelesen": "Selecteur present, semaine alignee avec succes sur 'KW 36 · 31.08-06.09.26' (identique avant/apres, deja la bonne semaine). Table 'table.tbl tbody tr' : 0 ligne — recherche du texte 'P-KETTE-V2-S0456' dans le tableau : absent. Coherent avec S04/S05 : weekEinsaetze() n'a jamais recu de poste dont le nom (gemeldet/abgerechnet) a pu s'ecrire (porte documentaire).",
+      "verdikt": "non lue — ecran atteint, aucune ligne pour notre Kasten (aucun Einsatz n'a jamais pu s'ecrire)"
+    },
+    {
+      "akt": "Sur la ligne (jamais atteinte) de notre Baustelle, choisir 'abgelehnt' dans le <select className=\"ln-st\"> et lire le dialogue de refus (titre, texte = chantier+date, motif Pflicht).",
+      "bildschirm": "Leistungsnachweise (onglet Woche), ligne P-KETTE-V2-S0456 (jamais formee)",
+      "knopf": "select.ln-st",
+      "gelesen": "non lue — aucune ligne, donc aucun <select> a manipuler. Lecture DIRECTE de la source (contexte, non substitut d'ecran) : App.jsx l.8354 route bien 'abgelehnt' vers ablehnen(r) ; ablehnen() (l.8372) construit desormais text:`${r.title||'—'}${r.dd?' · '+dateLabel(r.dd):''}` — r.title et r.dd existent bel et bien sur les rows construites l.8212 (rows.push({bi,d,title,dd,...})), la ou l'ancien code lisait r.baustelle/r.datum, inexistants sur AUCUNE ligne.",
+      "verdikt": "non lue — ecran/ligne jamais formes ; correction verifiee en source uniquement"
+    },
+    {
+      "akt": "Apres refus avec motif, verifier 2 cloches (dispo:einsatzleiter, dispo:projektmanager) + 1 entree Koordination ouverte, besitzerRolle einsatzleiter, quelle auto_vorschlag.",
+      "bildschirm": "Koordination ; cloches des profils Einsatzleitung et Projektmanager (bascule de profil)",
+      "knopf": "bouton .nbell (cloche) des profils Einsatzleitung / Projektmanager",
+      "gelesen": "Koordination : dump complet lu, aucune entree contenant 'P-KETTE-V2-S0456' ni 'LN abgelehnt'. Cloche Einsatzleitung : panneau lu integralement (INFOS/ZU ERLEDIGEN), rien concernant notre chantier — entrees presentes toutes anterieures/etrangeres (ex. 'K-2026-09-012 · Lohn-Klärung: P-KETTE-S55-NOWAK', 'Fall verworfen — P-KETTE-S55-NOWAK'). Cloche Projektmanager : idem, rien concernant notre chantier (entrees lues : Aushang, Aufgabe zugewiesen, factures P-KETTE-S16-CONFIRM/P-4101). Coherent : aucun refus n'a jamais ete ecrit puisque la ligne LN elle-meme n'existe pas.",
+      "verdikt": "non lue — aucune trace de l'escalade, coherent avec l'absence de la ligne LN source"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Leistungsnachweise (Woche) : une ligne pour P-KETTE-V2-S0456, passee 'abgelehnt' avec motif, dialogue nommant le vrai chantier/date",
+      "wo": "PLANUNG > Leistungsnachweise, onglet Woche, semaine KW 36",
+      "erwartet": "1 ligne pour le Kasten, <select> menant a un dialogue 'Leistungsnachweis ablehnen?' avec texte 'P-KETTE-V2-S0456 · <date>', motif Pflicht",
+      "gelesen": "0 ligne dans le tableau — aucun Einsatz n'a jamais pu etre ecrit sur ce Kasten (porte documentaire de planification, cf. S04 rot#1)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Koordination + cloches einsatzleiter/projektmanager : escalade du refus LN",
+      "wo": "Koordination ; cloches des profils Einsatzleitung et Projektmanager",
+      "erwartet": "1 entree Koordination 'LN abgelehnt: P-KETTE-V2-S0456 · <date>' + 2 cloches ciblees",
+      "gelesen": "aucune entree/cloche relative a notre chantier — consequence directe de l'absence de ligne LN (rien n'a jamais ete refuse)",
+      "ecran_manquant": false
+    }
+  ]
+}

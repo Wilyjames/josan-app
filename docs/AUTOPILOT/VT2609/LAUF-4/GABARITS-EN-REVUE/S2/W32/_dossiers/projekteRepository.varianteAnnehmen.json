@@ -1,0 +1,210 @@
+{
+ "tor": "projekteRepository.varianteAnnehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteAnnehmen (src/modules/projekte/repository.js:349)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "projektId": 6,
+  "varianteId": 6,
+  "felder": 6,
+  "akteur": 6,
+  "optionen": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "gf: projekte",
+  "gf: verlauf",
+  "teamleiter: glocke",
+  "projektmanager: projekte"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+   "varianteId": "<id de la variante enregistrée>",
+   "felder": {
+    "bedingungen": [
+     "Zusatzfahrzeug ab 07.12. bestätigt",
+     "Nachtunterkunft Karlsruhe gebucht"
+    ],
+    "grund": "LAUF 4, essai : Kunde akzeptiert den Plan unter Bedingungen"
+   },
+   "akteur": "Bettina Rau",
+   "optionen": {
+    "drole": "chefin"
+   },
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:projekte"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : l'acceptation de l'Auftrag sous conditions explicites : la variante passe « angenommen » avec ses conditions, son motif et sa main ; le plan n'est pas écrit, la cloche part au Teamleiter (projekteRepository.varianteAnnehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "felder",
+    "akteur",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "felder",
+    "akteur",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|projektmanager|falscher-akteur|projekteRepository.varianteAnnehmen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "felder",
+    "akteur",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|projekteRepository.varianteAnnehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "felder",
+    "akteur",
+    "optionen",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteAnnehmen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "felder",
+    "akteur",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|ohne-m2|projekteRepository.varianteAnnehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "felder",
+    "akteur",
+    "optionen",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-10|projektmanager|variante-annehmen-refus|B08#woche3",
+   "rezept": {
+    "familie": "variante-annehmen-refus",
+    "schirm": "projekte",
+    "anker": [
+     "machbarkeit.annehmen-0"
+    ],
+    "ankerQuelle": "MachbarkeitPanel.jsx:425"
+   },
+   "eingabe": {
+    "projekt": "VT2609-B08 Ludwigshafen",
+    "variante": "Variante ohne Option (09:30)",
+    "bedingungen": [
+     "Einstellung einer zweiten Person 200 ARB zum 14.12"
+    ],
+    "grund": "Kunde wartet auf Zusage",
+    "drole": "projektmanager",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:projekte"
+     },
+     "hinweis": "la porte écrit la clef « state:projekte » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   }
+  },
+  {
+   "id": "2026-12-10|gf|variante-annehmen|B08#woche3",
+   "rezept": {
+    "familie": "variante-annehmen",
+    "schirm": "projekte › machbarkeit",
+    "schritte": [
+     {
+      "klick": "machbarkeit.varianten",
+      "nav": true
+     },
+     {
+      "klick": "machbarkeit.annehmen-0"
+     }
+    ],
+    "quelle": "MachbarkeitPanel.jsx:406 et :425 (une ancre par variante, la premiere ici)"
+   },
+   "eingabe": {
+    "projekt": "VT2609-B08 Ludwigshafen",
+    "variante": "Variante ohne Option (09:30)",
+    "bedingungen": [
+     "Einstellung einer Person (200 ARB) zum 14.12.2026",
+     "MA-VT 2602 bleibt bei M09 und fährt das Team von B08"
+    ],
+    "grund": "Auftrag DB InfraGO · RB Südwest, Ludwigshafen 04.01 bis 08.01.2027, Budget 14 500 €",
+    "drole": "chefin"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "projektmanager",
+   "funktion": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas",
+   "input": "Choisir une option dans machbarkeit.variante, écrire le motif, presser machbarkeit.variante.speichern ; puis, sous la Geschäftsführung, écrire au moi…",
+   "anker": "mb-r3",
+   "szenario": "U|machbarkeit|mb-r3"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+{
+  "quand": "2026-10-25T09:46:59.895Z",
+  "erreur": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"fuhrpark-qr-selfservice-ma\"]').getByRole('button', { name: /Panne melden/ })\u001b[22m\n"
+}

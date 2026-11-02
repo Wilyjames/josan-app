@@ -1,0 +1,127 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o2
+
+ ❯ src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js (14 tests | 5 failed) 94ms
+     × ⑦ LE FAIT MESURÉ PAR S5 : le compte SUIVANT n'hérite de rien 36ms
+     × ⑧ et le choix de A ne lui est pas repris : il le retrouve en revenant 12ms
+     × ⑩ le repli du menu voyage avec le compte, et rien de réservé n'entre dans `ui` 6ms
+     × ⑪ avec une session vivante : la valeur en place est ADOPTÉE par celui qui l'a choisie 3ms
+     × ⑫ sans session : la valeur est ABANDONNÉE, le compte suivant part du défaut de la maison 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js > X14 · deux personnes, un poste : chacune son réglage > ⑦ LE FAIT MESURÉ PAR S5 : le compte SUIVANT n'hérite de rien
+AssertionError: B n'a rien choisi ici : il ne récupère ni la langue ni le thème de A: expected { theme: 'dark', lang: 'ro' } to deeply equal {}
+
+- Expected
++ Received
+
+- {}
++ {
++   "lang": "ro",
++   "theme": "dark",
++ }
+
+ ❯ src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js:177:79
+    175|     p.anmelden("konto-B");              // B arrive sur le MÊME naviga…
+    176|     expect(lokaleAnzeige(),
+    177|       "B n'a rien choisi ici : il ne récupère ni la langue ni le thème…
+       |                                                                               ^
+    178|     expect(mitLokalerAnzeige({}).lang,
+    179|       "B part du défaut de la maison, pas du choix du précédent").toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js > X14 · deux personnes, un poste : chacune son réglage > ⑧ et le choix de A ne lui est pas repris : il le retrouve en revenant
+AssertionError: A retrouve SON choix sur CE poste: expected { lang: 'pl' } to deeply equal { lang: 'ro', theme: 'dark' }
+
+- Expected
++ Received
+
+  {
+-   "lang": "ro",
+-   "theme": "dark",
++   "lang": "pl",
+  }
+
+ ❯ src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js:193:8
+    191|     p.anmelden("konto-A");
+    192|     expect(lokaleAnzeige(), "A retrouve SON choix sur CE poste")
+    193|       .toEqual({ lang: "ro", theme: "dark" });
+       |        ^
+    194|
+    195|     p.anmelden("konto-B");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js > X14 · deux personnes, un poste : chacune son réglage > ⑩ le repli du menu voyage avec le compte, et rien de réservé n'entre dans `ui`
+AssertionError: B n'a replié aucun groupe : `null`, pas le repli de A: expected { zu: [ 'lohn' ], reihung: 'nutzung' } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "reihung": "nutzung",
+  "zu": [
+    "lohn",
+  ],
+}
+
+ ❯ src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js:229:85
+    227|
+    228|     p.anmelden("konto-B");
+    229|     expect(lokalesMenue(), "B n'a replié aucun groupe : `null`, pas le…
+       |                                                                                     ^
+    230|
+    231|     p.anmelden("konto-A");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js > X12 · ce que devient le réglage déjà posé le jour de la mise à jour > ⑪ avec une session vivante : la valeur en place est ADOPTÉE par celui qui l'a choisie
+AssertionError: et la valeur porte désormais son nom: expected undefined to be 'konto-A' // Object.is equality
+
+- Expected:
+"konto-A"
+
++ Received:
+undefined
+
+ ❯ src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js:257:47
+    255|     expect(lokaleAnzeige(), "rien ne lui est repris").toEqual({ lang: …
+    256|     expect(p.speicher.brut(UI_LOKAL_KEY)[INHABER_FELD],
+    257|       "et la valeur porte désormais son nom").toBe("konto-A");
+       |                                               ^
+    258|
+    259|     p.anmelden("konto-B");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js > X12 · ce que devient le réglage déjà posé le jour de la mise à jour > ⑫ sans session : la valeur est ABANDONNÉE, le compte suivant part du défaut de la maison
+AssertionError: B n'a pas choisi cette langue, et personne ne la lui prête: expected { theme: 'dark', lang: 'ro' } to deeply equal {}
+
+- Expected
++ Received
+
+- {}
++ {
++   "lang": "ro",
++   "theme": "dark",
++ }
+
+ ❯ src/__tests__/sim5-x12-die-sprache-eines-bueroprofils-wohnt-am-geraet.test.js:271:69
+    269|     p.anmelden("konto-B");
+    270|     expect(lokaleAnzeige(),
+    271|       "B n'a pas choisi cette langue, et personne ne la lui prête").to…
+       |                                                                     ^
+    272|     expect(p.speicher.brut(UI_LOKAL_KEY)[KONTEN_FELD],
+    273|       "la valeur abandonnée n'est garée pour personne").toEqual({});
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 9 passed (14)
+   Start at  06:32:00
+   Duration  16.85s (transform 11.38s, setup 13.12s, import 3.04s, tests 94ms, environment 0ms)
+

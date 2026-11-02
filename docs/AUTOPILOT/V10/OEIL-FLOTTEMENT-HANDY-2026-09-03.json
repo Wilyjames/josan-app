@@ -1,0 +1,59 @@
+{
+  "piece": "COULOIR B (Oeil et mobile), 03.09.2026 au soir — LA CELLULE handy EST BISTABLE SUR UN BUILD QUI N'A PAS BOUGE.",
+  "pourquoi_ce_fichier": "OEIL-LETZTER-LAUF.json est REECRIT a chaque lauf : les empreintes des laufs precedents ne survivent nulle part. Trois laufs successifs sur le MEME dist sont la seule preuve possible d'un flottement, et il fallait donc les fixer sur le disque avant que le quatrieme lauf ne les efface. Ce fichier n'est pas un jugement : c'est le releve.",
+  "sol": "build local, vite preview lance par l'instrument lui-meme (aucune sonde vers la production)",
+  "dist_mesure": {
+    "chemin": "dist/index.html",
+    "mtime": "2026-09-03T22:33:34.085+02:00",
+    "inchange_pendant_les_trois_laufs": true,
+    "commentaire": "les trois laufs sont posterieurs a ce mtime et aucun npm run build n'a tourne entre eux (ecluse MESS libre ou tenue par la Porte, jamais par un build)"
+  },
+  "laufs": [
+    {
+      "joue_le": "2026-09-03T20:33:36.860Z",
+      "par": "couloir Porte, marche P4",
+      "base": "http://localhost:4344",
+      "empreintes": {
+        "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+        "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+        "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+      },
+      "source": "empreintes citees mot pour mot par K-1857 au registre, le rapport ayant depuis ete reecrit"
+    },
+    {
+      "joue_le": "2026-09-03T21:06:15.069Z",
+      "par": "couloir B",
+      "base": "http://localhost:4173",
+      "empreintes": {
+        "anmeldung.handy.hell": "4647ce2f6f5cc7db",
+        "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+        "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+      }
+    },
+    {
+      "joue_le": "2026-09-03T21:22:01.282Z",
+      "par": "couloir B",
+      "base": "http://localhost:4173",
+      "empreintes": {
+        "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+        "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+        "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+      }
+    }
+  ],
+  "ce_que_les_trois_laufs_etablissent": {
+    "handy": "DEUX valeurs, et deux seulement, sur trois laufs : 1b0c8ff1d77abbef (laufs 1 et 3), 4647ce2f6f5cc7db (lauf 2). La cellule est BISTABLE.",
+    "tablette": "88c92bc75e6e1efa aux TROIS laufs — octet pour octet stable.",
+    "arbeitsplatz": "f461ccc631556c4c aux TROIS laufs — octet pour octet stable.",
+    "conclusion": "le flottement n'est pas general : il est LOCALISE sur la seule cellule mobile (375x812, isMobile, hasTouch)."
+  },
+  "ce_qui_ecarte_les_causes_deja_connues": {
+    "gel_de_la_video_K-1755": "ECARTEE. Aux trois laufs : gel = readyState 4, currentTime 0, paused true, peint 'frame', gele true ; gel_am_klick = derive_seit_dem_gel false, gele true ; gel_derive false ; cellules_non_gelees 0. La garde K-1755 aurait rendu un TROU (GEL_IMPOSSIBLE), pas un ECART — elle n'a rien vu.",
+    "changement_de_code_K-1828": "ECARTEE POUR CE FLOTTEMENT-CI. La reparation d'AuthGate.jsx (mtime 22:11) est ANTERIEURE au build de 22:33:34, donc anterieure aux trois laufs : elle explique l'ecart contre le referentiel du 27.08 (c'est K-1857), elle n'explique pas que deux laufs du meme build divergent entre eux.",
+    "changement_de_DOM_ou_de_typographie": "ECARTEE PAR MESURE. Les listes L6_sans_fond_liste des laufs 2 et 3 sont identiques element par element : memes onze textes, memes tailles (40, 40, 15, 12.5, 13, 13, 15, 12, 12, 11, 11) et memes couleurs rendues. L2_nombre_roh = 0 aux deux. Le DOM et la typographie sont les memes ; seul le RASTER change.",
+    "le_port": "ECARTEE. Le lauf 1 a mesure sur 4344 et le lauf 3 sur 4173 avec la MEME empreinte 1b0c8ff1d77abbef ; l'adresse ne peint rien."
+  },
+  "ce_que_cela_coute": "K-1857 prescrit comme preuve de cloture `oeil.mjs --serveur --referenz` puis un lauf de Porte ou P4 redit IDENTIQUES. Tant que handy est bistable, cette approbation grave UNE des deux valeurs et la Porte redeviendra ROUGE sur handy environ un lauf sur trois, sans qu'aucun code n'ait bouge. Re-approuver maintenant ne fermerait pas la Porte : cela rendrait sa couleur ALEATOIRE, ce qui est pire qu'un rouge franc.",
+  "ce_que_ce_releve_ne_prouve_pas": "la CAUSE du basculement. Les deux images ne sont plus comparables : ~/JosanV10/aktuell/anmeldung.handy.hell.png est ecrase a chaque lauf et ne porte que la derniere. Nommer la cause demande de garder les deux PNG et de les diffuser pixel a pixel — un tour de navigateur de plus, hors du budget de ce couloir.",
+  "piste_non_prouvee_a_verifier_par_le_prochain_qui_joue": "handy est la seule cellule ou isMobile/hasTouch sont vrais et ou la video de fond est mise a l'echelle le plus fort (375 de large pour une source paysage, object-fit cover). Une difference de decodage ou de composition d'un seul plan y serait amplifiee. A CONFIRMER PAR DIFF DES DEUX PNG, jamais a supposer."
+}

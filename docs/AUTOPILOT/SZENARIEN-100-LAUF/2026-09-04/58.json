@@ -1,0 +1,23 @@
+{
+  "nr": "S58",
+  "titre": "Eine Rechnung, eine Baustelle",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les sept ecrans du tableau d'impact existent et repondent (verifie a l'ecran) : STATISTIK > Rentabilität je Baustelle, Kostenmodell et Kosten-Zuordnung sous Statistiker (substitution — tuile absente des onze comptes), PROJEKTMANAGEMENT > Projekte & Nachträge sous Projektmanager (compte reel, texte « Nachtrag » present), PLANUNG > Leistungsnachweise sous LN-Management (substitution), GESCHÄFTSFÜHRUNG > Zahlen-Cockpit sous Geschäftsführung (compte reel), UNTERKUNFT & FAHRTEN > Unterkunft sous Unterkunft (compte reel, texte « Leerstand » present dans le corps de l'ecran). Aucune facture P-* n'a ete semee a ce passage (narration sur plusieurs jours, 50 min de mesureur pour cinq scenarios) : le bouton « vorschlagen » n'a pas ete trouve sur l'ecran Kosten-Zuordnung, mais l'ecran est VIDE (aucun poste de cout a proposer) — etat vide attendu, pas une preuve d'absence. Le refus reel de repartir RE-2026-0917 sur deux Baustellen, le calcul reel du Kostenmodell (11 348,53 EUR / marge 38,4 %), les liens cliquables vers chaque justificatif et la decision Chefin sur la Zuordnung proposee n'ont pas ete rejoues au geste. Verdict rendu SANS_MESURE plutot que fabrique.",
+  "akte": [
+    { "akt": "Statistiker (substitue Administrator) navigue STATISTIK > Rentabilität je Baustelle", "bildschirm": "Rentabilität je Baustelle", "knopf": "n/a", "gelesen": "ecran atteint, aucune facture P-* seme", "verdikt": "ecran atteint ; refus de repartition non rejoue" },
+    { "akt": "meme role navigue STATISTIK > Kostenmodell", "bildschirm": "Kostenmodell", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; calcul reel non rejoue" },
+    { "akt": "meme role navigue STATISTIK > Kosten-Zuordnung", "bildschirm": "Kosten-Zuordnung", "knopf": "vorschlagen/annehmen — NON TROUVES (liste vide)", "gelesen": "ecran atteint, aucun poste a proposer", "verdikt": "ecran atteint ; boutons non mesurables sans facture" },
+    { "akt": "Projektmanager navigue PROJEKTMANAGEMENT > Projekte & Nachträge", "bildschirm": "Projekte & Nachträge", "knopf": "n/a", "gelesen": "0 projet, texte « Nachtrag » present dans le vocabulaire de l'ecran", "verdikt": "ecran atteint ; Nachtrag reel non detecte (rien seme)" },
+    { "akt": "LN-Management (substitue Administrator) navigue PLANUNG > Leistungsnachweise", "bildschirm": "Leistungsnachweise", "knopf": "n/a", "gelesen": "0/0, aucun LN a lire", "verdikt": "ecran atteint ; caractere inchange du LN non mesurable (rien seme)" },
+    { "akt": "Geschäftsführung navigue GESCHÄFTSFÜHRUNG > Zahlen-Cockpit", "bildschirm": "Zahlen-Cockpit", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint" },
+    { "akt": "Unterkunft navigue UNTERKUNFT & FAHRTEN > Unterkunft", "bildschirm": "Unterkunft", "knopf": "n/a", "gelesen": "texte « Leerstand » present dans le vocabulaire de l'ecran", "verdikt": "ecran atteint ; separation genutzt/leerstand non mesuree sur un chiffre reel" }
+  ],
+  "rot": [
+    { "was": "Une facture, un chantier — refus nomme de la repartir sur deux Baustellen", "wo": "rentab, ligne RE-2026-0917", "erwartet": "18 420,00 EUR sur P-S58-BAHNHOF ; refus de la repartition", "gelesen": "non mesure (aucune facture seme)", "ecran_manquant": false },
+    { "was": "Cinq postes agreges, total 11 348,53 EUR, marge 7 071,47 EUR (38,4%)", "wo": "statkosten -> Kostenmodell", "erwartet": "total et marge calcules", "gelesen": "non mesure", "ecran_manquant": false },
+    { "was": "Seule la part genutzt (1 000,00 EUR) entre au chantier, jamais le leerstand (1 600,00 EUR entiers)", "wo": "statkosten -> poste Unterkunft", "erwartet": "1 000,00 EUR, jamais 1 600,00 EUR", "gelesen": "non mesure (aucun chiffre reel a comparer)", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule, aucun objet P-KETTE-S58/P-S58-* seme). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s58-rechnung-baustelle-mv2.schirm.mjs (+ _s56-60-logistik-gemeinsam.mjs)",
+  "joue_par": "voie2 (Sonnet, mesureur), 2026-09-04/05 nuit"
+}

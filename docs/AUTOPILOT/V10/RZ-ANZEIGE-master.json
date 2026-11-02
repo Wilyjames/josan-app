@@ -1,0 +1,216 @@
+{
+  "joue_le": "2026-09-12T07:01:08.487Z",
+  "rapport": "RZ-ANZEIGE-master.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --profilname anzeige-master --filtre rz-anzeige-lokal",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-anzeige-lokal",
+      "origine": "Wortlaut 207 et 207 bis (12.09.2026) · le réglage d'affichage reste sur le poste, le standard n'est posé que par le master",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre montre la taille d'écriture (lu : « 100 % »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Master voit « Standard für alle » dans Mein Konto"
+        },
+        {
+          "ok": true,
+          "phrase": "le Master pose aussi la langue standard (« Standard-Sprache », n°208)"
+        },
+        {
+          "ok": true,
+          "phrase": "chez Administrator, la taille est celle de la maison — le réglage d'un AUTRE profil n'est pas descendu (lu : 100 %)"
+        },
+        {
+          "ok": true,
+          "phrase": "le poste de Administrator ne porte pas le choix d'autrui (josan:anzeige.fsProzent = null)"
+        },
+        {
+          "ok": true,
+          "phrase": "chez Administrator, la langue d'un AUTRE profil n'est pas descendue (josan:anzeige.lang = null)"
+        },
+        {
+          "ok": true,
+          "phrase": "le sélecteur de langue est resté sur l'allemand (lu : de)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CIr6hrDI",
+          "seite": "CIr6hrDI",
+          "nachgeladen": 0
+        },
+        "anfang": {
+          "ok": true,
+          "gruppen": [
+            "GESCHÄFTSFÜHRUNG",
+            "KOORDINATION",
+            "STEUERUNG",
+            "STATISTIK",
+            "PLANUNG 26",
+            "KOMMUNIKATION 11",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "PERSONAL & KOSTEN",
+            "VERWALTUNG",
+            "PROJEKTMANAGEMENT",
+            "PROTOKOLL",
+            "SYSTEM",
+            "TEAM",
+            "MITARBEITER-ANSICHT ›"
+          ],
+          "eintraege": [
+            "Zahlen-Cockpit",
+            "Berichte",
+            "Koordination",
+            "Alle Aufgaben",
+            "Ziele",
+            "Überwachung",
+            "Cockpit",
+            "Monat & Statistik",
+            "Kosten & Erlöse",
+            "Rentabilität je Baustelle",
+            "Kosten-Zuordnung",
+            "Kostenmodell",
+            "Defizit-Analyse",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Kraftstoff 2",
+            "Material",
+            "Material-QR",
+            "Leistungsnachweise 24",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen 2",
+            "Anträge 9",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse"
+          ]
+        },
+        "modus": "pruefen",
+        "vorher": {
+          "prozentText": "100 %",
+          "prozent": 100,
+          "fsWurzel": "16px",
+          "fsMd": "13px",
+          "fsLg": "15px",
+          "datenProzent": "100",
+          "datenSchrift": "standard",
+          "schriftWurzel": "'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
+          "lokalerSchluessel": "",
+          "lokalFsProzent": null,
+          "lokalSchrift": null,
+          "lokalLang": null,
+          "sprachWahl": "de",
+          "htmlLang": "de-DE",
+          "knoepfe": {
+            "groesser": true,
+            "kleiner": true
+          }
+        },
+        "navi_wahl_team_mein_konto": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "navigation_mein_konto": {
+          "ok": true,
+          "aktiv": "Mein Konto",
+          "gewollt": "Mein Konto"
+        },
+        "standard_abschnitt": {
+          "da": true,
+          "umgebung": "TOR p-rolle-master@josan-test.invalid Speichern 🔑 Passwort ändern 🔤 ANZEIGE — STANDARD FÜR ALLE Sprache, Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Nur der Administrator ändert das für die ganze App. Jede Person"
+        },
+        "standard_sprache": true,
+        "lokaler_schluessel": ""
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T07:21:14.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "anzeige-master",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

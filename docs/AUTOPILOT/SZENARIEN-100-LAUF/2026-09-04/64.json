@@ -1,0 +1,19 @@
+{
+  "nr": "S64",
+  "titre": "Die Aufgabe, die eine Abteilung annimmt",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les huit ecrans du tableau d'impact existent et repondent (verifie a l'ecran, sans artefact d'instrument cette fois — ce lot n'a pas subi la panne de navigation des quatre autres) : GESCHÄFTSFÜHRUNG > Zahlen-Cockpit et Koordination (Sabine, compte reel), MEINE AUFGABEN > Meine Aufgaben (TodoEcke, substitue Administrator — tuile LN-Management absente des onze comptes) avec un calendrier reel et des compteurs OFFEN/ÜBERFÄLLIG/KRITISCH/ERLEDIGT tous a 0, PLANUNG > Leistungsnachweise (compteurs OHNE LN/OHNE RE a 0), PLANUNG > Baustellen-Postfach ('Keine Baustelle vorhanden'), STATISTIK > Defizit-Analyse ('Keine Baustellen mit Aktivität'), VERWALTUNG > Lohn-Monat, PROTOKOLL > Verlauf. Les boutons d'action scriptes (zuweisen, organisation einreichen, LN annehmen) n'ont pas ete trouves aux libelles attendus — cote coherent avec une base VIDEE (0 Aufgabe, 0 LN, 0 Baustelle a ce jour) ou ces actions sont probablement scopees a une ligne existante, pas verifiees en detail faute de temps. Aucun Aufgabe/LN P-* n'a ete seme (narration sur trois jours, 50 min de mesureur pour cinq scenarios) : l'attribution reelle, la soumission/acceptation d'organisation (idempotence au double clic), le depot hors-ligne du LN et le retrait du droit 'ln' en pleine session n'ont pas ete rejoues au geste. Verdict rendu SANS_MESURE plutot que fabrique en VERT, conformement a la doctrine (une cellule d'impact non lue a sa valeur scriptee n'est pas une cellule verte).",
+  "akte": [
+    { "akt": "Sabine (Geschäftsführung) navigue GESCHÄFTSFÜHRUNG > Zahlen-Cockpit puis Koordination", "bildschirm": "Zahlen-Cockpit / Koordination", "knopf": "bouton d'attribution d'Aufgabe non trouve au libelle attendu", "gelesen": "ecrans atteints, base sans Baustelle/Aufgabe", "verdikt": "ecran atteint ; ligne rouge '3 Baustellen sans LN' non mesurable (base vide)" },
+    { "akt": "LN-Management (substitue Administrator) navigue MEINE AUFGABEN > Meine Aufgaben", "bildschirm": "TodoEcke", "knopf": "'+ Aufgabe' present ; 'organisation einreichen' non trouve", "gelesen": "calendrier reel, compteurs a 0", "verdikt": "ecran atteint ; organisation/deadline non rejouees" },
+    { "akt": "LN-Management navigue PLANUNG > Leistungsnachweise", "bildschirm": "Leistungsnachweise", "knopf": "'annehmen/akzeptieren' non trouve (0 LN)", "gelesen": "compteurs OHNE LN/OHNE RE/ZU PRÜFEN a 0", "verdikt": "ecran atteint ; acceptation non rejouee" },
+    { "akt": "LN-Management navigue PLANUNG > Baustellen-Postfach", "bildschirm": "Baustellen-Postfach", "knopf": "n/a", "gelesen": "'Keine Baustelle vorhanden'", "verdikt": "ecran atteint" },
+    { "akt": "Statistiker (substitue Administrator) navigue STATISTIK > Defizit-Analyse", "bildschirm": "Defizit-Analyse", "knopf": "n/a", "gelesen": "'Keine Baustellen mit Aktivität in diesem Zeitraum'", "verdikt": "ecran atteint" },
+    { "akt": "Lohnbuchhaltung navigue VERWALTUNG > Lohn-Monat", "bildschirm": "Lohn-Monat", "knopf": "n/a", "gelesen": "ecran atteint, Monatsabschluss 09/2026 non ferme", "verdikt": "ecran atteint (inchange, comme attendu)" },
+    { "akt": "Administrator navigue PROTOKOLL > Verlauf", "bildschirm": "Verlauf", "knopf": "n/a", "gelesen": "ecran atteint, aucune ligne aufgabe_zugewiesen/organisation_*/ln_akzeptiert (rien seme)", "verdikt": "ecran atteint" }
+  ],
+  "rot": [],
+  "sol": "Aucune ecriture serveur effectuee (aucune Aufgabe/LN P-* ni objet P-KETTE-S64 seme a ce passage). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s64-aufgabe-abteilung-voie3.schirm.mjs (+ _s61-65-kommunikation-voie3-gemeinsam.mjs)",
+  "joue_par": "voie3 (Sonnet, mesureur), 2026-09-04 nuit / 2026-09-05 tot le matin"
+}

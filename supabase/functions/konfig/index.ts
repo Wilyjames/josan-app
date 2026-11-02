@@ -1,0 +1,173 @@
+// Edge Function "konfig" — levier de bascule LECTURE par domaine (24.07).
+// app_config.read_from est protégée par la RLS `config.write`, qui exige le
+// claim JWT user_role ∈ {administrator, geschaeftsfuehrung} (hook d'accès).
+// Les comptes de production portent les rôles v1 (disposition/master) : le
+// claim n'est pas posé et l'écriture directe est refusée. Cette fonction
+// applique donc le MÊME contrôle que `backfill` (Disposition master/chefin)
+// et écrit avec service_role — aucun droit élargi côté client.
+//
+// body : { action:"lesen" } | { action:"setzen", domain:"planung", wert:"tables"|"kv" }
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (obj: unknown, status = 200) =>
+  new Response(JSON.stringify(obj), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+
+// Domaines basculables — liste blanche : une clé inconnue ne doit pas polluer
+// la config runtime (elle serait invisible et impossible à annuler depuis l'UI).
+const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn", "material", "verwaltung",
+  // W2 Stufe D (27.10.2026) : où vivent les binaires file:/foto: (lib/dateienSpeicher.js).
+  "dateien"];
+// EXT-28 (28.10.2026) : un schalter par famille de fichiers, prime sur « dateien »
+// pour sa famille (lib/dateienSpeicher.js dateienModusAus ; #36, Variante a).
+const DATEI_SCHALTER = ["dateien_file", "dateien_foto"];
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+  try {
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      { auth: { persistSession: false } });
+
+    const jwt = (req.headers.get("Authorization") || "").replace("Bearer ", "");
+    if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
+    const { data: u, error: uErr } = await admin.auth.getUser(jwt);
+    if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
+    // A02 (26.10.2026) : meme garde qu'admin-accounts — un compte EXPLICITEMENT
+    // desactive (aktiv = false) perd la main ; NULL (comptes anciens) passe.
+    const { data: prof } = await admin.from("profiles").select("role,drole,droles,aktiv").eq("id", u.user.id).maybeSingle();
+    const rollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
+    // W4 · 27.10.2026 : droit nommé `sonder.vollzugriff` (role_permissions) ; la liste = repli sans migration W4.
+    const { data: recht, error: rechtFehler } = await admin.rpc("hat_recht_fuer", { p_uid: u.user.id, p_recht: "sonder.vollzugriff" });
+    const vollzugriff = rechtFehler ? rollen.some((r) => r === "master" || r === "chefin") : recht === true;
+    if (!(prof?.aktiv !== false && prof?.role === "disposition" && vollzugriff))
+      return json({ error: "Keine Berechtigung" }, 403);
+
+    const body = await req.json().catch(() => ({}));
+    const { data: row } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+    const karte: Record<string, string> = (row?.value as Record<string, string>) || {};
+
+    // --- Contrôle de PRÉPARATION avant une bascule d'équipe -----------------
+    // En lecture tables, la RLS décide de tout : un compte sans rôle v2
+    // (claim user_role absent → authorize() faux) ou un Mitarbeiter sans
+    // mitarbeiter_uuid verrait un écran VIDE. On le détecte AVANT le flip.
+    if (body?.action === "pruefen") {
+      const { data: alle } = await admin.from("profiles")
+        .select("id,email,role,drole,rolle,mitarbeiter_id,mitarbeiter_uuid,aktiv");
+      const aktiv = (alle || []).filter((p: any) => p.aktiv !== false);
+      const { data: perms } = await admin.from("role_permissions").select("rolle,permission");
+      const mitPerm = (r: string, p: string) => (perms || []).some((x: any) => x.rolle === r && x.permission === p);
+
+      const ohneRolle = aktiv.filter((p: any) => !p.rolle);
+      const maOhneLink = aktiv.filter((p: any) => p.role === "mitarbeiter" && !p.mitarbeiter_uuid);
+      // MULTI-PROFILS (Wortlaut 24.07) : depuis P9g le jeton porte TOUS les
+      // rôles du compte et authorize() accorde si l'UN d'eux suffit. Le
+      // contrôle doit raisonner pareil, sinon il déclare « non prêt » un
+      // compte qui a le droit via son second profil.
+      const V1_V2: Record<string, string> = {
+        master: "administrator", chefin: "geschaeftsfuehrung", teamleiter: "teamleiter",
+        einsatzleiter: "einsatzleiter", statistiker: "statistiker", kraftstoff: "kraftstoff",
+        fuhrpark: "fuhrpark", verwaltung: "verwaltung", lohn: "lohn",
+        material: "materialwirtschaft", lnb: "ln_manager",
+        // A03 (26.10.2026) : la même table que public.rolle_aus_drole — sans
+        // ces quatre, la vérification de bascule ne voyait pas leurs rôles.
+        unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft",
+        projektmanager: "projektmanager", qm: "qualitaetsmanagement",
+      };
+      const alleRollen = (p: any): string[] => {
+        if (p.role === "mitarbeiter") return ["mitarbeiter"];
+        const v1 = [p.drole, ...(Array.isArray(p.droles) ? p.droles : [])].filter(Boolean);
+        const v2 = v1.map((d: string) => V1_V2[d]).filter(Boolean);
+        // A03 : comme aktuelle_rollen() — principal (rolle) ET profils v1, unis.
+        return [...new Set([...(p.rolle ? [p.rolle] : []), ...v2])];
+      };
+      const dispoOhnePlanSelect = aktiv.filter((p: any) =>
+        p.role === "disposition" && p.rolle
+        && !alleRollen(p).some((r) => mitPerm(r, "plan.select")));
+      const rollenZaehlung: Record<string, number> = {};
+      for (const p of aktiv) rollenZaehlung[String(p.rolle || "—")] = (rollenZaehlung[String(p.rolle || "—")] || 0) + 1;
+
+      return json({ ok: true, pruefung: {
+        konten: aktiv.length,
+        rollen: rollenZaehlung,
+        ohneRolleV2: ohneRolle.length,
+        ohneRolleV2Beispiele: ohneRolle.slice(0, 5).map((p: any) => p.email || p.id),
+        maOhneMitarbeiterLink: maOhneLink.length,
+        maOhneLinkBeispiele: maOhneLink.slice(0, 5).map((p: any) => p.email || p.id),
+        dispoOhnePlanSelect: dispoOhnePlanSelect.length,
+        // Combien de comptes portent plusieurs profils (contrôle du claim
+        // user_roles côté client : « alle Profile: … »).
+        multiProfil: aktiv.filter((p: any) => alleRollen(p).length > 1).length,
+        // Verdict par domaine : ce qui casserait si on basculait maintenant.
+        bereit: {
+          notifications: true, // empfaenger_id = auth.uid() — aucun rôle requis
+          planung: ohneRolle.length === 0 && maOhneLink.length === 0 && dispoOhnePlanSelect.length === 0,
+          chat: maOhneLink.length === 0,
+          kraftstoff: ohneRolle.length === 0 && maOhneLink.length === 0,
+        },
+      } });
+    }
+
+    // --- Attribution des rôles v2 (profiles.rolle) depuis les rôles v1 ------
+    // Le hook custom_access_token copie profiles.rolle dans le claim JWT
+    // user_role, seule source des RLS. Les comptes créés avant P1 ont la
+    // colonne à null → authorize() faux → écrans vides en lecture tables.
+    // N'AFFECTE PAS l'app (qui lit role/drole/droles) : uniquement les droits
+    // serveur. Réversible (remettre à null). `trocken` = simulation.
+    if (body?.action === "rollen_setzen") {
+      const KARTE_V1_V2: Record<string, string> = {
+        master: "administrator", chefin: "geschaeftsfuehrung", teamleiter: "teamleiter",
+        einsatzleiter: "einsatzleiter", statistiker: "statistiker", kraftstoff: "kraftstoff",
+        fuhrpark: "fuhrpark", verwaltung: "verwaltung", lohn: "lohn",
+        material: "materialwirtschaft", lnb: "ln_manager",
+        // A03 (26.10.2026) : la même table que public.rolle_aus_drole — sans
+        // ces quatre, la vérification de bascule ne voyait pas leurs rôles.
+        unterkunft: "unterkunft", fahrgemeinschaft: "fahrgemeinschaft",
+        projektmanager: "projektmanager", qm: "qualitaetsmanagement",
+      };
+      const { data: alle } = await admin.from("profiles")
+        .select("id,email,role,drole,droles,rolle,aktiv");
+      const plan: Array<Record<string, unknown>> = [];
+      for (const p of alle || []) {
+        if (p.aktiv === false) continue;
+        // Multi-profils : le JWT ne porte qu'UN rôle → drole (le principal) prime.
+        const ziel = p.role === "mitarbeiter" ? "mitarbeiter" : KARTE_V1_V2[String(p.drole || "")];
+        if (!ziel || p.rolle === ziel) continue;
+        plan.push({ id: p.id, email: p.email, von: p.rolle || null, nach: ziel });
+      }
+      if (!body?.trocken) {
+        for (const z of plan) {
+          const { error } = await admin.from("profiles").update({ rolle: z.nach }).eq("id", z.id);
+          if (error) return json({ error: "profiles.rolle: " + error.message, plan }, 500);
+        }
+      }
+      return json({ ok: true, simulation: !!body?.trocken, geaendert: plan.length, plan });
+    }
+
+    if (body?.action === "setzen") {
+      const domain = String(body.domain || "");
+      const wert = String(body.wert || "");
+      if (!DOMAENEN.includes(domain) && !DATEI_SCHALTER.includes(domain)) return json({ error: "Unbekannte Domäne: " + domain }, 400);
+      // P15 (26.10.2026) : le journal passe par un état intermédiaire « dual »
+      // (KV + table, lecture unie) avant « tables ». Les autres domaines n'en
+      // ont pas de branche : pour eux, « dual » reste refusé.
+      const erlaubt = domain === "verlauf" ? ["kv", "dual", "tables"]
+        : domain === "dateien" ? ["kv", "dual", "storage"]
+        : DATEI_SCHALTER.includes(domain) ? ["kv", "dual", "storage"] : ["kv", "tables"];
+      if (!erlaubt.includes(wert)) return json({ error: `wert muss ${erlaubt.join("|")} sein` }, 400);
+      const neu = { ...karte, [domain]: wert };
+      const { error } = await admin.from("app_config")
+        .upsert({ key: "read_from", value: neu, geaendert_von: u.user.id, geaendert_am: new Date().toISOString() },
+          { onConflict: "key" });
+      if (error) return json({ error: "app_config: " + error.message }, 500);
+      return json({ ok: true, read_from: neu });
+    }
+    return json({ ok: true, read_from: karte });
+  } catch (e) {
+    return json({ error: String((e as Error)?.message || e) }, 500);
+  }
+});

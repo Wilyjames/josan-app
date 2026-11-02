@@ -1,0 +1,24 @@
+{
+  "chapitre": 3,
+  "partiel": true,
+  "source": "T15, 25.10.2026, script existant chap3-s010-s011.mjs rejoué tel quel sous p-rolle-verwaltung",
+  "build_servi": "index-CYSAOpSH.js",
+  "instances": [
+    {
+      "id": "S010", "statut": "CONTRE_EPREUVE_NECESSAIRE",
+      "note": "Lecture d'un type existant confirmée (« Prüfungsschein 150 SA Sakra », capture s010-type-existant.png). La création d'un type neuf réservé au jeu n'a PAS abouti à l'écran (type_cree_visible=false) après remplissage + coche d'une fonction + clic sur le bouton de confirmation. Pas de refus lu (refus_lu=null, pas de toast d'erreur), mais le journal réseau de cette passe montre une écriture PATCH /rest/v1/app_state à 200 dans la fenêtre du geste — compatible avec une écriture reçue côté serveur sans reflet à l'écran, OU avec un clic qui a atteint un autre bouton que prévu (le sélecteur du script date d'avant le 25.10, à vérifier contre le DOM actuel). CONSIGNES-SIM5.md §0 : la preuve d'écran vient avant tout verdict, et un écart ne se retient qu'après contre-épreuve — ni PASS ni FAILED ici, pas assez pour trancher seul.",
+      "preuve": "evidence/S010-S011/s010-type-existant.png ; evidence/chap3-journal/S010-S011-2026-10-25T03-33-19-424Z.json",
+      "a_faire": "Relire le DOM du formulaire « + Typ » sur le build actuel (le bouton de confirmation visé est '.kf-item.blau .kf-lt-akt button.btn-prim', possiblement périmé), rejouer en --visible si possible, ou ajouter une capture juste après le clic de confirmation pour voir l'état exact avant de conclure."
+    },
+    {
+      "id": "S011-M01", "statut": "PASS_PARTIEL",
+      "note": "Sélection Alice Muster réussie, radar GESPERRT trouvé (15 motifs lus, comme la mesure du 21.10), motif « Prüfungsschein 150 SA Sakra (fehlt) » correctement identifié pour sa fonction 150 SA (bon index parmi 15 boutons). Dialogue de demande ouvert, message saisi, bouton « Anforderung senden » cliqué sans erreur JS. Le journal réseau de la passe complète montre un appel POST /rest/v1/rpc/glocke_senden à 200 dans la fenêtre du geste (la notification de la demande) : forte présomption que l'écriture a réellement eu lieu. Pas de toast capturé à 900 ms après le clic (probable fenêtre de lecture trop courte, pas nécessairement un défaut) : actual=null sur ce sous-point seul, le reste vrai.",
+      "preuve": "evidence/chap3-journal/S010-S011-2026-10-25T03-33-19-424Z.json (clé S011.p-sim5-m01)"
+    },
+    { "id": "S011-M02", "statut": "PASS_PARTIEL", "note": "même mesure que S011-M01 — Benoit Muster, motif « Prüfungsschein 100 SI Sicherungsposten (fehlt) » correctement identifié pour 100 SI.", "preuve": "idem, clé S011.p-sim5-m02" },
+    { "id": "S011-M03", "statut": "PASS_PARTIEL", "note": "même mesure que S011-M01 — Cem Muster, 150 SA.", "preuve": "idem, clé S011.p-sim5-m03" },
+    { "id": "S011-M04", "statut": "PASS_PARTIEL", "note": "même mesure que S011-M01 — Daria Muster, 100 SI.", "preuve": "idem, clé S011.p-sim5-m04" },
+    { "id": "S011-M05", "statut": "PASS_PARTIEL", "note": "même mesure que S011-M01 — Elena Beispiel, 150 SA.", "preuve": "idem, clé S011.p-sim5-m05" }
+  ],
+  "reste_a_mesurer_ce_chapitre": "S012-M01..M05, S013-M03..M05, S014-M01..M05, S015-M01..M05, S016-M01..M05 (scripts chap3-s012.mjs et chap3-s013-s022.mjs déjà écrits, pas encore rejoués dans cette passe)."
+}

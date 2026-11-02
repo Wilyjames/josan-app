@@ -1,0 +1,214 @@
+{
+ "tor": "dokumentationRepository.archivieren",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1031)",
+ "gestenSansRecette": 9,
+ "eingabeKeysFrequence": {
+  "abteilungId": 8,
+  "spanne": 7,
+  "dok": 6,
+  "fokus": 5,
+  "variante": 6,
+  "akteur": 9,
+  "drole": 9,
+  "stand": 6,
+  "basis": 5,
+  "_zweitesOnglet": 1,
+  "art": 1,
+  "datum": 1,
+  "monat": 1,
+  "an": 1,
+  "datei": 1,
+  "clientRequestId": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: dokumentation",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "mitarbeiter: dokumentation",
+  "gf: dokumentation",
+  "master: dokumentation",
+  "kraftstoff: dokumentation"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "abteilungId": "einsatzleitung",
+   "spanne": {
+    "art": "woche",
+    "schluessel": "2026-W49",
+    "label": "KW49 2026"
+   },
+   "dok": {
+    "titel": "Bautagebuch — Einsatzleitung — KW49 2026",
+    "dateiname": "Josan_Dokumentation_Einsatzleitung_Woche_2026-W49.pdf",
+    "bloecke": []
+   },
+   "fokus": "",
+   "variante": "kunde",
+   "akteur": "Marek Wolf",
+   "drole": "einsatzleiter",
+   "stand": "vorlaeufig",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumentationen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : le dépôt numéroté et versionné d'une pièce déjà assemblée (PDF déposé, registre state:dokumentationen mis à jour) (dokumentationRepository.archivieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "dok",
+    "fokus",
+    "variante",
+    "akteur",
+    "drole",
+    "stand",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.archivieren#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "dok",
+    "fokus",
+    "variante",
+    "akteur",
+    "drole",
+    "stand",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-06|gf|veraltet|dokumentationRepository.archivieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "dok",
+    "akteur",
+    "drole",
+    "stand",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|ohne-s3|dokumentationRepository.erstellen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "abteilungId",
+    "art",
+    "datum",
+    "drole",
+    "akteur",
+    "variante"
+   ]
+  },
+  {
+   "id": "2026-12-06|master|ohne-s3|dokumentationRepository.monatArchivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|kraftstoff|ohne-s3|dokumentationRepository.senden#kontrolle",
+   "profil": "kraftstoff",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "an",
+    "datei",
+    "akteur",
+    "drole",
+    "clientRequestId"
+   ]
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.archivieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "dok",
+    "fokus",
+    "variante",
+    "akteur",
+    "drole",
+    "stand",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|ohne-m2|dokumentationRepository.archivieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "dok",
+    "fokus",
+    "variante",
+    "akteur",
+    "drole",
+    "stand",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|ohne-r2|dokumentationRepository.archivieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "abteilungId",
+    "spanne",
+    "dok",
+    "fokus",
+    "variante",
+    "akteur",
+    "drole",
+    "stand",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

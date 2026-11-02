@@ -1,0 +1,112 @@
+{
+ "tor": "dossierRepository.abgleichen",
+ "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.abgleichen (src/modules/smart/dossierRepository.js:125)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "welt": 6,
+  "profil": 6,
+  "woche": 6,
+  "jetzt": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: Lage (constat automatique à l'ouverture de la Lage, sans bouton)",
+  "master: verlauf",
+  "master: glocke",
+  "mitarbeiter: Lage (constat automatique à l'ouverture de la Lage, sans bouton)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|dossierRepository.abgleichen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "welt": "<le monde mesuré de la file (menueWelt de la Lage) au 29.11>",
+   "profil": "master",
+   "woche": "2026-11-23",
+   "jetzt": "2026-11-29T09:00:00.000Z"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : le constat des dossiers non erledigt contre la file d'aujourd'hui : fait changé, fait revenu, résolution constatée, report échu, décision nommée au registre (dossierRepository.abgleichen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|passage|dossierRepository.abgleichen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "welt",
+    "profil",
+    "woche",
+    "jetzt"
+   ]
+  },
+  {
+   "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.abgleichen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "welt",
+    "profil",
+    "woche",
+    "jetzt"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|veraltet|dossierRepository.abgleichen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "welt",
+    "profil",
+    "woche",
+    "jetzt",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|recht-entzogen|dossierRepository.abgleichen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "welt",
+    "profil",
+    "woche",
+    "jetzt"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|ohne-r2|dossierRepository.abgleichen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "welt",
+    "profil",
+    "woche",
+    "jetzt"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dossierRepository.abgleichen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "welt",
+    "profil",
+    "woche",
+    "jetzt"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

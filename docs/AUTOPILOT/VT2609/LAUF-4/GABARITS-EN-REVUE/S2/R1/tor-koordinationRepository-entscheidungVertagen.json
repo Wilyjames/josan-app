@@ -1,0 +1,14 @@
+{
+  "familie": "tor-koordinationRepository-entscheidungVertagen",
+  "schirm": "entscheidungen",
+  "braucht": ["id", "bis", "grund"],
+  "toren": ["koordinationRepository.entscheidungVertagen"],
+  "schritte": [
+    { "klick": "[data-entscheidung=\"${eingabe.id}\"] [data-anker=\"entscheidungen.dossier\"]", "nav": true },
+    { "klick": "[data-anker=\"dossier.geste\"][data-geste=\"aufschieben\"]" },
+    { "fuelle": "[data-anker=\"dossier.bestaetigung\"] label:has-text(\"Bis\") input", "wert": "$eingabe.bis" },
+    { "fuelle": "[data-anker=\"dossier.bestaetigung\"] label:has-text(\"Grund\") textarea", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"dossier.ja\"]" }
+  ],
+  "anmerkung": "Entscheidungsfeld.jsx:247 (li data-entscheidung={e.id}) → bouton « entscheidungen.dossier » (:416-425, désactivé si nichtGemessen) ouvre le tiroir DossierSchirm (App.jsx:5617-5633, un calque sur l'écran « entscheidungen », pas une route séparée). DossierSchirm.jsx:208 bouton data-anker=dossier.geste/data-geste=aufschieben → panneau data-anker=dossier.bestaetigung (:216) : DatumFeld label « Bis » (:219-220, input natif ciblé par label:has-text, même convention que rechnungRepository.zeitraumZuordnen), puis label « Grund » partagé avec le geste « wieder » (:229-231) → bouton dossier.ja (:237-240, disabled tant que bis ou grund manque). ja() construit args={bis:tagAlsIso(bis), grund:text.trim()} (:191-192) → dossierGeste(\"aufschieben\",...) (App.jsx:4898) → smartDossiers.aufschieben (hooks.js:87) → dossierRepository.aufschieben → koordinationRepository.entscheidungVertagen (dossierRepository.js:158-159), avec exactement bis/grund/id/wer. Catalogue vérifié sans doublon."
+}

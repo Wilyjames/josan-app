@@ -1,0 +1,242 @@
+{
+ "tor": "zeitbefundRepository.abrechnungSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:628)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "sid": 7,
+  "tag": 7,
+  "person": 7,
+  "ort": 7,
+  "minuten": 7,
+  "kategorie": 7,
+  "text": 7,
+  "akteur": 7,
+  "rolle": 7,
+  "beleg": 6,
+  "vorschlagMinuten": 6,
+  "satzCentProStunde": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: lohnmonat",
+  "master: verlauf",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "master: glocke",
+  "statistiker: lohnmonat",
+  "gf: lohnmonat",
+  "einsatzleiter: lohnmonat"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "sid": null,
+   "tag": "2026-11-26",
+   "person": {
+    "name": "Jonas Weber",
+    "maId": "m01"
+   },
+   "ort": {
+    "weekTag": "23.11-29.11.26",
+    "bi": 0,
+    "d": "26.11",
+    "pi": 0
+   },
+   "minuten": 330,
+   "kategorie": "einsatz_nicht_erfasst",
+   "text": "Einsatz am 26.11 vollständig erfasst, Vorschlag entspricht den Ist-Zeiten",
+   "beleg": null,
+   "vorschlagMinuten": 330,
+   "satzCentProStunde": 1800,
+   "akteur": "Sabine Krug",
+   "rolle": "lohn",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:zeitbefunde"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : le décompte du Lohn-Manager (minutes, catégorie, texte, pièce facultative) ajouté à korrekturen, à côté de la proposition du système (zeitbefundRepository.abrechnungSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-03|lohn|ohne-g0|zeitbefundRepository.abrechnungSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "akteur",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "ze-abr-speichern"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "beleg",
+    "vorschlagMinuten",
+    "satzCentProStunde",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-speichern"
+   ]
+  },
+  {
+   "id": "2026-12-03|statistiker|falscher-akteur|zeitbefundRepository.abrechnungSetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "beleg",
+    "vorschlagMinuten",
+    "satzCentProStunde",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-speichern"
+   ]
+  },
+  {
+   "id": "2026-12-03|gf|veraltet|zeitbefundRepository.abrechnungSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "beleg",
+    "vorschlagMinuten",
+    "satzCentProStunde",
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "ze-abr-speichern"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|zeitbefundRepository.abrechnungSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "beleg",
+    "vorschlagMinuten",
+    "satzCentProStunde",
+    "akteur",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "ze-abr-speichern"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|ohne-r2|zeitbefundRepository.abrechnungSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "beleg",
+    "vorschlagMinuten",
+    "satzCentProStunde",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-speichern"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abrechnungSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "beleg",
+    "vorschlagMinuten",
+    "satzCentProStunde",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-speichern"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

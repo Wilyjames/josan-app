@@ -1,0 +1,49 @@
+{
+ "chapitre": 14,
+ "sous_parties": [
+  "S068"
+ ],
+ "source": "T15, 25.10.2026 — premier passage de ce lot sur le module Materialwirtschaft. Diagnostic préalable jetable (t15-chap14-diag.mjs, lecture seule) : /material redirige vers la semaine courante et porte sept volets (Woche, Verlauf, Bestand & Radar, Material-Lage mit Verbrauch, QR-Verfolgung, Lage & Analyse, Lager-Abgleich). Module très chargé en données réelles — 34 articles, 125 mouvements, 23 retours ouverts, 1 965 € dehors au Rückgabe-Radar : §7 appliqué strictement, aucune capture de liste, seulement notre propre article. Script : t15-chap14-s068.mjs. Un article d'exercice dédié (« T15 SIM5 — Artikel d'exercice », Gruppe T15-EXERCICE, 20 Stück, Mindest 2, 12,50 €/unité, Standort « Lager T15 », qrAnzahl 3) a été créé une fois et sert de support à tout le chapitre.",
+ "build_servi": {
+  "debut": "index-D4ndsxHK.js",
+  "fin": "index-D4ndsxHK.js",
+  "note": "ATTENTION — CETTE ÉTAPE A ÉTÉ REJOUÉE. Une première passe, entièrement sur index-BpVJWF4F.js au début, s'est terminée sur index-D4ndsxHK.js : le TRAIN 24 a été posé pendant la mesure. Cette passe était donc MIXTE et AUCUN de ses verdicts n'a été retenu, y compris P01 et P04 qui semblaient acquis — la règle ne fait pas d'exception pour les assertions qui « ne devraient pas bouger ». L'étape a été rejouée entièrement sur index-D4ndsxHK.js, relevé au début ET à la fin. Les verdicts ci-dessous portent uniquement sur cette seconde passe."
+ },
+ "defauts_d_instrument_trouves_et_corriges": "Trois, tous miens, aucun n'a jamais été un candidat de défaut de l'application. ① Le formulaire « + Artikel » vit dans `.kf-item.blau > .fp-form` (App.jsx:15873), pas dans un `.fgrid`, et son bouton « Speichern » est hors de ce bloc : la première tentative a échoué AVANT toute écriture, donc aucun article parasite n'a été créé. ② La grille des QR vit sous un onglet INTERNE de QR-Verfolgung (« 📦 Artikel », MaterialVerfolgung.jsx:811) alors que l'onglet par défaut est « 📊 Übersicht ». ③ Le « Öffnen » du scan doit être borné au `.modal-bg` : hors de lui, le clic tombe sur un bouton de la page qui vit derrière (mesuré : le QR-preview d'un autre article) et le fond du modal l'intercepte.",
+ "erreur_de_lecture_que_j_ai_faillie_commettre": "Mon premier relevé notait l'absence de la pastille « Einzel-QR aktiv » sur la carte, et j'allais classer P02 bloqué par un réglage de catégorie que je n'ai pas le droit de toucher (c'est un commutateur global qui porterait sur de vrais articles). `qrEinheiten` (logic.js:888) dit l'inverse : `qrAnzahl` PRIME sur le commutateur de catégorie et se plafonne au Bestand. La carte le confirmait d'ailleurs à l'écran — « 🖨 3 Etiketten auf einmal drucken (Nr. 1–3) ». C'était ma lecture qui était courte, pas la fonction qui manquait. P02 a donc été mesuré pour de bon.",
+ "instances": [
+  {
+   "id": "S068",
+   "statut": "PASS",
+   "note": "COMMUN. Les six assertions requises sont prouvées à l'écran sur un seul morceau. L'article d'exercice est créé (« ✓ Artikel gespeichert »), puis tout est relu APRÈS rechargement.",
+   "preuve": "evidence/S068/S068-ligne-article.png · evidence/S068/S068-carte-qr-bureau.png · evidence/S068/S068-code-ouvre-chez-le-salarie.png · scripts/sim5/_t15-chap14-s068-resultat.json",
+   "assertions": {
+    "S068.P01": {
+     "actual": true,
+     "note": "après rechargement, la ligne d'inventaire porte « 20 Stück · – · – · 20 · 2 · 12,50 € · Lager T15 » : unité, stock, coût, Mindestbestand et Standort tous conservés"
+    },
+    "S068.P02": {
+     "actual": true,
+     "note": "l'article est bien suivi par unité — la carte annonce « 🖨 3 Etiketten auf einmal drucken (Nr. 1–3) » — et l'unité n°2 est retrouvée par son code M-3EEDFE-002 : la fiche ouverte nomme à la fois l'unité et l'article"
+    },
+    "S068.P03": {
+     "actual": true,
+     "note": "le code court du QR (M-3EEDFE) ouvre le bon objet chez la salariée (p-sim5-m01), article nommé à l'écran. RÉSERVE EXPLICITE : la caméra n'est PAS exercée — `QrCode` n'écrit sa valeur nulle part en texte, elle n'existe que dans la matrice SVG. La porte utilisée est celle que l'app offre elle-même quand la caméra manque (« Oder Code manuell eingeben (steht unter dem QR, z. B. M-AB12CD) », MaterialScan.jsx:130), et `scanArtikel` y résout le même code que le scan optique lui remettrait. La lecture optique reste donc non mesurée"
+    },
+    "S068.P04": {
+     "actual": true,
+     "note": "la Bestandslage est lue avant toute sortie : Gesamt 20, Draußen –, Defekt –, Verfügbar 20, Mindest 2 — aucune Ausgabe n'a eu lieu dans cette étape"
+    },
+    "S068.N01": {
+     "actual": true,
+     "note": "identifier n'est pas remettre : après l'ouverture par le code chez la salariée, aucun mouvement n'est né et la ligne d'inventaire est relue IDENTIQUE MOT POUR MOT"
+    },
+    "S068.N02": {
+     "actual": true,
+     "note": "scanner seul ne sort pas le stock : il reste à 20 après l'ouverture, côté bureau comme côté salariée"
+    }
+   }
+  }
+ ],
+ "a_refaire": "Rien sur S068. La seule réserve nommée est P03 : la lecture OPTIQUE du QR n'a pas été exercée (porte manuelle utilisée, réserve écrite dans l'assertion). Elle demanderait un appareil réel ou un harnais caméra, hors de portée de ce lot. S069 à S072 restent à mesurer sur ce même article d'exercice."
+}

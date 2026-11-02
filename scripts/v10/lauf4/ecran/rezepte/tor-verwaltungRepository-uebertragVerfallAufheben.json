@@ -1,0 +1,13 @@
+{
+  "familie": "tor-verwaltungRepository-uebertragVerfallAufheben",
+  "schirm": "urlaubverw",
+  "braucht": ["jahr", "grund"],
+  "toren": ["verwaltungRepository.uebertragVerfallAufheben"],
+  "schritte": [
+    { "klick": "button[data-testid^=\"verfall-zurueck-\"]", "nav": true },
+    { "lies": ".frage-box .frage-t", "wert": "$eingabe.jahr" },
+    { "fuelle": ".frage-box textarea.frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Écran urlaubverw → UrlaubTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:2873). Le bandeau « ⚠ Der Verfall des Vorjahres-Übertrags ist für dieses Jahr gebucht » n'existe que pour l'année COURANTE (l.1982) et porte UN seul bouton « ↩ Verfall aufheben » = RueckwegKnopf testId={\"verfall-zurueck-\" + now.getFullYear()} (l.1986 ; data-testid posé par RueckwegKnopf.jsx:72 ; aucune autre ancre de src/ ne commence par « verfall-zurueck- ») : le premier visible est donc garanti être le seul. L'année du geste ne peut pas s'interpoler dans l'ancre ; elle se VÉRIFIE avant d'agir : la boîte de question écrit l'année dans .frage-t (text={String(now.getFullYear())}, l.1989 ; Bestaetigen.jsx:86), relue contre $eingabe.jahr — un geste d'une autre année (essai monat-zu, jahr 2025) s'arrête là sans rien écrire. Motif obligatoire : textarea.frage-voll (RueckwegKnopf.jsx:54 ; Bestaetigen.jsx:111), validation .m-actions .btn-prim (Bestaetigen.jsx:134, 150-151) → vw.uebertragVerfallAufheben({ jahr, grund, akteur, drole }) (l.2002). Recette de la maison : scripts/v10/schirm/proben/be/verwaltung-2.mjs:3252-3272 (verwaltung-verfall-aufheben : vise le même document.querySelector(\"[data-testid^='verfall-zurueck-']\"), l.3260, et lit l'année dans le testid, l.3272) ; le geste v3 2026-11-27|verwaltung|funktion|verwaltung-verfall-aufheben porte déjà [{klick:\"verfall-zurueck-2026\"},{bestaetige:true}]. Sélecteur exact avec interpolation (K9) : [data-testid=\"verfall-zurueck-$eingabe.jahr\"]."
+}

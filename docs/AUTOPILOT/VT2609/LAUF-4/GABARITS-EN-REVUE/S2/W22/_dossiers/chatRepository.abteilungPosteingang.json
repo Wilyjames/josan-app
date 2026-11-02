@@ -1,0 +1,104 @@
+{
+ "tor": "chatRepository.abteilungPosteingang",
+ "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:957)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "drole": 5,
+  "michId": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: msgs",
+  "master: verlauf",
+  "lohn: glocke",
+  "statistiker: msgs"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "drole": "lohn",
+   "michId": "d:vt2609.lohn@josan.de",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:chatindex"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : la boîte de réception des fils d'Abteilung (lecture) ; au passage, un fil qui porte des messages et manque à state:chatindex y est réinscrit (réparation) avec une ligne de Verlauf (chatRepository.abteilungPosteingang), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "drole",
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "drole",
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|veraltet|chatRepository.abteilungPosteingang#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "drole",
+    "michId",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "drole",
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "drole",
+    "michId",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

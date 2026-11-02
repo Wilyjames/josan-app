@@ -1,0 +1,245 @@
+{
+ "_lire": "Fragment kraftstoff de la sequence finale (24.09.2026). LA CHAINE S : une Anfrage reelle de m01 sur SA Schicht du vendredi 09.10 du Probekasten BE-EL2 (moyeu be-hub), liberee a son montant, detachee puis rattachee, privee de son jour, reclamee, soldee, rouverte, portee en fehlendes Geld, proposee a la paie, puis sa dette reprise. Le carnet de la chaine vit dans SEQUENZ-STAND.json sous schluss_be.kette_s, lie a l empreinte de la photo A (scripts/v10/schirm/proben/be/_schluss-fenster.mjs). Rangs 12 a 13 : la chaine jusqu a la proposition de retenue ; les rangs 20, 21 et 22 appartiennent au fragment du lohn (decide, storno, chefin-lohn-abzuege) ; la reprise de la dette vient apres, au rang 23. Puis le Postfach et l Auswertung, rang 24. Tout s ecrit dans le magasin et revient avec la photo A. 24.09.2026 (tour 6c) : les trois gestes du volet « 🛠 Zuordnung » (zuordnung-manuell, -aufheben, -auto, rangs 12.2 a 12.4) avaient ete retires de la fenetre (709e7dd4) : leur porte `tankbelegZuordnen` refusait le profil kraftstoff (« Keine Berechtigung: Rolle Kraftstoff darf im Bereich Leistungsnachweise nicht schreiben »), alors que le Leitstand les lui offre. Decision de Wilfrid le meme jour (ouvrir la porte, pas retirer les boutons) : la porte prend le domaine etroit `tankbeleg_zuordnung` (src/lib/roles.js : ln plus kraftstoff ; src/modules/ln/managementRepository.js), et les trois gestes reviennent a leur rang. Ils ne se jouent qu apres la bascule du paquet qui porte ce correctif (BE-BUILD.txt) : sur un paquet plus ancien, le refus revient, la recette le cite mot pour mot (kraftstoff-2.mjs, `rechtsGrund`) et le FAIL arrete la fenetre des le rang 12.2.",
+ "schritte": [
+  {
+   "profil": "mitarbeiter",
+   "anker": "mitarbeiter-kraftstoff-anfrage",
+   "spieler": "m01",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 12,
+   "warum": "Semence de la chaine S (mitarbeiter-2, ketteSSaeen) : sous m01, le stepper 🛠 choisit la SEULE Schicht du vendredi du Probekasten BE-EL2, pose un Start et un Ziel reels (Rheinstr. 5 Darmstadt vers B02 Mannheim, B01 Francfort en repli), attend un Vorschlag non nul de la route reelle (240 s), envoie, relit l Anfrage par sa marque BE-KS1-S apres rechargement et note au carnet le montant propose. Rejeu : relu, jamais double. Sans le vendredi du moyeu, BLOCKED sans rien envoyer.",
+   "schreibt": [
+    "state:fuelreq (une Anfrage eingereicht de m01, marque BE-KS1-S)",
+    "state:notifv2 (cloche au Kraftstoff)",
+    "state:eventlog",
+    "magasin: geo:<empreinte> et route:<empreinte> (cache de geocodage et de route, HORS BACKUP_KEYS : il reste apres la restauration, sans donnee lisible)"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-annehmen",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 12.1,
+   "warum": "Freigabe de la chaine S (kraftstoff-1, annehmenKetteS) : exactement une carte orange BE-KS1-S, son Vorschlag egal au montant du carnet, liberee a CE montant ; relu freigegeben et, cote Belege, la carte de m01 sur le Probekasten en Beleg fehlt. Le carnet recoit montant, nom affiche et Anfrage. Tout le reste de la chaine en depend.",
+   "schreibt": [
+    "state:fuelreq (Anfrage genehmigt, transaktion et bewegung du Vorschuss)",
+    "state:notifv2 (cloche a m01)",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-zuordnung-manuell",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 12.2,
+   "nur_offen": true,
+   "warum": "La carte auto du Beleg S (Probekasten, marque de la suite depuis le 24.09 dans MARKEN_DER_SUITE de kraftstoff-2) est la carte libre qui manquait : rattachee a la main puis detachee, elle revient auto sans enregistrement, exactement. Saute si deja PASS. Avant zuordnung-auto, qui la rendrait verte.",
+   "schreibt": [
+    "state:tankbelegzuordnung (un rattachement pose puis supprime)",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-zuordnung-aufheben",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 12.3,
+   "nur_offen": true,
+   "warum": "Meme piece que zuordnung-manuell : la carte auto S est rattachee pour offrir un rattachement a defaire, puis « ✕ Zuordnung aufheben » avec son Grund obligatoire la rend a son statut auto, relu. Saute si deja PASS. Avant zuordnung-auto.",
+   "schreibt": [
+    "state:tankbelegzuordnung (un rattachement pose puis supprime)",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-zuordnung-auto",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 12.4,
+   "warum": "« ✓ Vorschlag übernehmen » sur la carte auto S, et elle seule : exactement une carte auto de m01 sur le Probekasten (sinon BLOCKED), relue verte sur la Baustelle proposee. Le bouton de masse n est jamais clique. La restauration rend la carte auto.",
+   "schreibt": [
+    "state:tankbelegzuordnung (rattachement du Beleg S au Probekasten)",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "einsatzleiter",
+   "anker": "einsatzleiter-plan-jour-desactiver",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 12.5,
+   "warum": "Fait naitre le cas « Geld muss zurück » de la chaine S (einsatzleiter-1, jourAusKetteS) : le vendredi du Probekasten, jour de la Schicht S deja liberee, est desactive par sa puce de jour avec le motif de la maison ; relu apres rechargement, le jeudi garde. rueckzahlungsFaelle lit alors une Freigabe sans jour d Einsatz. Tout geste d un autre fragment qui a besoin du vendredi du moyeu passe avant le rang 12.5.",
+   "schreibt": [
+    "plan:week:* (le vendredi du Probekasten inactif)",
+    "state:conf2 (confirmations du jour retire, si la maison les purge)",
+    "state:notifv2",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-rueckzahlung-anfordern",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 12.6,
+   "warum": "« ↩ Rückzahlung anfordern » sur le cas 🔎 de la chaine S, reconnu par le nom affiche ET le montant du carnet (kraftstoff-2, nurKetteS lit le carnet et plus une constante). Relu en creance ouverte ⏳. Une creance de la campagne n est jamais visee.",
+   "schreibt": [
+    "state:fuelreq (creance de remboursement ouverte)",
+    "state:notifv2 (cloche a m01)",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-rueckzahlung-erledigen",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 12.7,
+   "warum": "« ✓ zurückgezahlt » sur la creance S, relue en quittance ✓. C est elle que wieder-oeffnen rouvre ensuite : une seule creance S suffit aux quatre gestes, dans cet ordre (erledigen, wieder-oeffnen, nicht-zurueckgezahlt).",
+   "schreibt": [
+    "state:fuelreq (creance soldee, bewegung de remboursement)",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-rueckzahlung-wieder-oeffnen",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 12.8,
+   "warum": "Rouvre la quittance S (motif obligatoire) et, dans la fenetre seulement, la LAISSE ouverte : relue de nouveau en ⏳, c est la creance que nicht-zurueckgezahlt porte ensuite en fehlendes Geld. Hors fenetre la recette garde son aller-retour.",
+   "schreibt": [
+    "state:fuelreq (quittance rouverte, contre-ecriture du remboursement)",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-nicht-zurueckgezahlt",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 12.9,
+   "warum": "« ✗ Nicht zurückgezahlt → fehlendes Geld » sur la creance S rouverte, motif marque BE-KS2 : deux ecritures (vorschussFehlend, la dette au compte carburant de m01, et la creance soldee). Relu : bloc ✗ sur la carte S et solde de m01 negatif du montant.",
+   "schreibt": [
+    "state:fuelreq (bewegung storno_vorschuss, creance soldee fehlendes Geld)",
+    "state:notifv2",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-lohnabzug-vorschlagen",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 13,
+   "warum": "Sur la dette S elle-meme (compte de m01 negatif, bewegung au montant S et notiz BE-KS2), « 💶 » propose la retenue sur salaire ; la puce doit valoir le solde. C est la proposition que lohn-abzuege-kraftstoff-decide (fragment lohn, rang 20) confirme ensuite, dans un AUTRE be-lauf.",
+   "schreibt": [
+    "state:fuelreq (retenue proposee a la Lohnbuchhaltung)",
+    "state:notifv2",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-buchung-zuruecknehmen",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 23,
+   "warum": "« ↩ Buchung zurücknehmen » sur le bloc ✗ de la carte S, et d elle seule (meme nom que le carnet, Probekasten, marque BE-KS2) ; relu : bloc parti et solde de m01 remonte du montant. Rang 23, APRES les rangs 20 a 22 du lohn : bewegungStornieren ne regarde pas les retenues, et reprendre la dette avant la decision de paie laisserait lohn sans objet.",
+   "schreibt": [
+    "state:fuelreq (contre-ecriture storno_vorschuss_storno)",
+    "state:notifv2 (cloche a m01)",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-postfach-hochladen",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 24,
+   "warum": "Depot REEL d un Tankbeleg direkt au dossier du Probekasten BE-EL2 (kraftstoff-3) : un PNG d un pixel fabrique par la recette dans le dossier temporaire, 12,34 euros, note marquee ; relu dans la section ⛽ du dossier apres rechargement ; marque notee au carnet ks3_postfach. La pastille 🎯 doit annoncer au moins une Baustelle, sinon rien ne part.",
+   "schreibt": [
+    "state:fuelreq (Beleg direkt)",
+    "state:tankbelegzuordnung (rattachement au Probekasten)",
+    "file:<id> et state:fileindex (le binaire)",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-postfach-entfernen",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 24.1,
+   "warum": "Le 🗑 de la ligne deposee au rang 24, et d elle seule (marque du carnet) : Grund obligatoire rempli, boite confirmee, ligne absente apres rechargement. Le Beleg part a la corbeille (geloescht, jamais efface) : c est la restauration qui l ote vraiment.",
+   "schreibt": [
+    "state:fuelreq (Beleg geloescht)",
+    "state:tankbelegzuordnung (rattachement leve, photographie a la corbeille)",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-auswertung-berechnen",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 24.2,
+   "warum": "La semaine du moyeu (lundi 05.10) calculee pour de vrai : le Probekasten recoit l adresse de B02 si la sienne est vide (📍, ecriture au blur), puis « berechnen » ou « ↻ neu » ; PASS sur des kilometres NON NULS relus. Hors fenetre, le recalcul reste refuse (pas de retour pour state:fuelwk).",
+   "schreibt": [
+    "app:stammdaten (baustellenAdr du Probekasten)",
+    "state:fuelwk (la semaine du 05.10)",
+    "magasin: geo:<empreinte> et route:<empreinte> (cache de geocodage et de route, HORS BACKUP_KEYS : il reste apres la restauration, sans donnee lisible)"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "anker": "kraftstoff-whatsapp-bericht",
+   "env": {
+    "JOSAN_V10_SCHLUSSSEQUENZ": "spielen"
+   },
+   "vor": "restauration",
+   "rang": 24.3,
+   "warum": "Le rapport WhatsApp semaine et mois vit d une semaine chiffree : apres auswertung-berechnen elle existe, et si elle manque encore la branche armee la pose par le meme geste. window.open est enregistre et jamais ouvert : aucun message ne part.",
+   "schreibt": [
+    "state:fuelwk (seulement si aucune semaine chiffree n existe encore)",
+    "magasin: geo:<empreinte> et route:<empreinte> (cache de geocodage et de route, HORS BACKUP_KEYS : il reste apres la restauration, sans donnee lisible)"
+   ]
+  }
+ ]
+}

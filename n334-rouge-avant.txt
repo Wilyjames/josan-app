@@ -1,0 +1,149 @@
+
+ RUN  v4.1.10 C:/Users/wilfr/josan-app
+
+ ❯ src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js (12 tests | 9 failed) 93ms
+     × ① la ligne parle de MITARBEITER et jamais de « Dokument(e) » 53ms
+     × ② les trois causes de la maison sont nommées, « abgelaufen » n'est jamais seule 2ms
+     × ③ le compte est porté en fin de ligne, entre parenthèses — forme traduisible 1ms
+     × ④ l'ancienne clé `dokAbgelaufen` ne produit plus aucune ligne 3ms
+     × ⑤ zéro bloqué = zéro escalade, et la gravité reste « rot » quand il y en a 1ms
+     × ⑦ verwaltung → koordination : le compte de la ligne EST `nichtPlanbar(…).length` 23ms
+     × ⑧ koordination → verwaltung : la Verwaltung ne dit « abgelaufen » pour PERSONNE 2ms
+     × ⑩ le déblocage traverse la chaîne entière : 69 → 68 → plus de ligne 1ms
+     × ⑪ un exemplaire valable mais NON contrôlé compte encore comme bloquant 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js > n°334 — l'escalade nomme des hommes, pas des papiers périmés > ① la ligne parle de MITARBEITER et jamais de « Dokument(e) »
+AssertionError: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js:79:15
+     77|   it("① la ligne parle de MITARBEITER et jamais de « Dokument(e) »", (…
+     78|     const [e] = eskalationen({ maNichtPlanbar: 69 });
+     79|     expect(e).toBeTruthy();
+       |               ^
+     80|     expect(e.text).toMatch(/Mitarbeiter/);
+     81|     expect(e.text).not.toMatch(/Dokument\(e\)/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js > n°334 — l'escalade nomme des hommes, pas des papiers périmés > ② les trois causes de la maison sont nommées, « abgelaufen » n'est jamais seule
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js:86:14
+     84|   it("② les trois causes de la maison sont nommées, « abgelaufen » n'e…
+     85|     const [e] = eskalationen({ maNichtPlanbar: 4 });
+     86|     expect(e.text).toMatch(/fehlt/);
+       |              ^
+     87|     expect(e.text).toMatch(/abgelaufen/);
+     88|     expect(e.text).toMatch(/nicht kontrolliert/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js > n°334 — l'escalade nomme des hommes, pas des papiers périmés > ③ le compte est porté en fin de ligne, entre parenthèses — forme traduisible
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js:96:14
+     94|   it("③ le compte est porté en fin de ligne, entre parenthèses — forme…
+     95|     const [e] = eskalationen({ maNichtPlanbar: 69 });
+     96|     expect(e.text).toMatch(/\(69\)$/);
+       |              ^
+     97|     // la règle de `tt` : « TITEL (n) » → on traduit « TITEL », on gar…
+     98|     const m = e.text.match(/^(.*?)(\s*\(.+\))$/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js > n°334 — l'escalade nomme des hommes, pas des papiers périmés > ④ l'ancienne clé `dokAbgelaufen` ne produit plus aucune ligne
+AssertionError: expected { schwere: 'rot', ic: '📄', …(2) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "ic": "📄",
+  "schwere": "rot",
+  "text": "69 Dokument(e) abgelaufen → nicht planbar",
+  "ziel": "dokumente",
+}
+
+ ❯ src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js:105:51
+    103|   it("④ l'ancienne clé `dokAbgelaufen` ne produit plus aucune ligne", …
+    104|     const E = eskalationen({ dokAbgelaufen: 69 });
+    105|     expect(E.find((x) => x.ziel === "dokumente")).toBeUndefined();
+       |                                                   ^
+    106|   });
+    107|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js > n°334 — l'escalade nomme des hommes, pas des papiers périmés > ⑤ zéro bloqué = zéro escalade, et la gravité reste « rot » quand il y en a
+TypeError: Cannot read properties of undefined (reading 'schwere')
+ ❯ src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js:110:50
+    108|   it("⑤ zéro bloqué = zéro escalade, et la gravité reste « rot » quand…
+    109|     expect(eskalationen({ maNichtPlanbar: 0 })).toEqual([]);
+    110|     expect(eskalationen({ maNichtPlanbar: 1 })[0].schwere).toBe("rot");
+       |                                                  ^
+    111|     expect(eskalationen({ maNichtPlanbar: 1 })[0].ziel).toBe("dokument…
+    112|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js > n°334 — l'escalade nomme des hommes, pas des papiers périmés > ⑦ verwaltung → koordination : le compte de la ligne EST `nichtPlanbar(…).length`
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js:135:14
+    133|     expect(npl.length).toBe(69); // 68 sans rien + 1 dont la pièce n'e…
+    134|     const [e] = eskalationen({ maNichtPlanbar: npl.length });
+    135|     expect(e.text).toMatch(new RegExp("\\(" + npl.length + "\\)$"));
+       |              ^
+    136|   });
+    137|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js > n°334 — l'escalade nomme des hommes, pas des papiers périmés > ⑧ koordination → verwaltung : la Verwaltung ne dit « abgelaufen » pour PERSONNE
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js:148:14
+    146|     // les DEUX mots à la fois : ni « Dokument », ni « abgelaufen ».
+    147|     const [e] = eskalationen({ maNichtPlanbar: npl.length });
+    148|     expect(e.text).not.toMatch(/\d+ Dokument/);
+       |              ^
+    149|   });
+    150|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js > n°334 — l'escalade nomme des hommes, pas des papiers périmés > ⑩ le déblocage traverse la chaîne entière : 69 → 68 → plus de ligne
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js:180:59
+    178|     expect(npl.length).toBe(68);
+    179|     expect(npl.some((x) => x.id === "ma-0")).toBe(false);
+    180|     expect(eskalationen({ maNichtPlanbar: npl.length })[0].text).toMat…
+       |                                                           ^
+    181|     // et la porte du planning laisse passer le même homme le même jour
+    182|     const urteil = darfEingeplantWerden(MITARBEITER[0], { datum: "2026…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js > n°334 — l'escalade nomme des hommes, pas des papiers périmés > ⑪ un exemplaire valable mais NON contrôlé compte encore comme bloquant
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/modules/koordination/__tests__/n334-die-eskalation-zaehlte-maenner-und-meldete-papiere.test.js:209:59
+    207|     const npl = nichtPlanbar(MITARBEITER, [...DOKUMENTE, ...docs], TYP…
+    208|     expect(npl.length).toBe(69);
+    209|     expect(eskalationen({ maNichtPlanbar: npl.length })[0].text).toMat…
+       |                                                           ^
+    210|   });
+    211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 3 passed (12)
+   Start at  09:37:39
+   Duration  2.06s (transform 1.46s, setup 0ms, import 1.65s, tests 93ms, environment 0ms)
+

@@ -1,0 +1,1783 @@
+{
+ "quoi": "LAUF 4, phase E : Diagnose D0 du staging, lecture seule (SELECT par scripts/v10/balayage/sql-mondes.mjs)",
+ "gemessen": "2026-10-11, entre 18 h 29 et 18 h 45 UTC",
+ "base": {
+  "taille": "95 MB",
+  "octets": 99290259,
+  "rappel_08_10": "85 MB"
+ },
+ "app_state": {
+  "octets_relation": 35487744,
+  "clefs": 1058,
+  "par_prefixe": [
+   {
+    "prefixe": "backup",
+    "clefs": 327,
+    "octets_texte": 64794684,
+    "octets_disque": 15625004
+   },
+   {
+    "prefixe": "file",
+    "clefs": 184,
+    "octets_texte": 32523192,
+    "octets_disque": 8115012
+   },
+   {
+    "prefixe": "state",
+    "clefs": 104,
+    "octets_texte": 7732125,
+    "octets_disque": 1619930
+   },
+   {
+    "prefixe": "plan",
+    "clefs": 15,
+    "octets_texte": 146452,
+    "octets_disque": 26309
+   },
+   {
+    "prefixe": "chat",
+    "clefs": 19,
+    "octets_texte": 42078,
+    "octets_disque": 18523
+   },
+   {
+    "prefixe": "app",
+    "clefs": 3,
+    "octets_texte": 27848,
+    "octets_disque": 9334
+   },
+   {
+    "prefixe": "geo",
+    "clefs": 82,
+    "octets_texte": 2785,
+    "octets_disque": 2867
+   },
+   {
+    "prefixe": "demo",
+    "clefs": 289,
+    "octets_texte": 1156,
+    "octets_disque": 1445
+   },
+   {
+    "prefixe": "route",
+    "clefs": 34,
+    "octets_texte": 100,
+    "octets_disque": 134
+   },
+   {
+    "prefixe": "foto",
+    "clefs": 1,
+    "octets_texte": 4,
+    "octets_disque": 5
+   }
+  ]
+ },
+ "read_from": {
+  "ln": "kv",
+  "chat": "kv",
+  "lohn": "tables",
+  "buero": "kv",
+  "kaskade": "kv",
+  "planung": "tables",
+  "verlauf": "kv",
+  "antraege": "kv",
+  "finanzen": "kv",
+  "material": "kv",
+  "notation": "kv",
+  "personal": "kv",
+  "sicherung": "kv",
+  "anschlaege": "kv",
+  "kraftstoff": "kv",
+  "unterkunft": "kv",
+  "verwaltung": "tables",
+  "notifications": "tables",
+  "fahrgemeinschaft": "kv"
+ },
+ "tables_532": [
+  {
+   "tabelle": "notifications",
+   "lignes_estimees": 7576,
+   "octets": 9076736
+  },
+  {
+   "tabelle": "schichten",
+   "lignes_estimees": 284,
+   "octets": 352256
+  },
+  {
+   "tabelle": "schicht_zeilen",
+   "lignes_estimees": 403,
+   "octets": 344064
+  },
+  {
+   "tabelle": "mitarbeiter",
+   "lignes_estimees": 193,
+   "octets": 221184
+  },
+  {
+   "tabelle": "schicht_bestaetigungen",
+   "lignes_estimees": 0,
+   "octets": 131072
+  },
+  {
+   "tabelle": "plan_bloecke",
+   "lignes_estimees": 44,
+   "octets": 131072
+  },
+  {
+   "tabelle": "lohn_stundensaetze",
+   "lignes_estimees": 18,
+   "octets": 114688
+  },
+  {
+   "tabelle": "wochen_bestaetigungen",
+   "lignes_estimees": 0,
+   "octets": 98304
+  },
+  {
+   "tabelle": "plan_wochen",
+   "lignes_estimees": 2,
+   "octets": 98304
+  },
+  {
+   "tabelle": "notification_quittungen",
+   "lignes_estimees": 0,
+   "octets": 81920
+  },
+  {
+   "tabelle": "lohn_funktionszusaetze",
+   "lignes_estimees": 13,
+   "octets": 65536
+  }
+ ],
+ "monde_vt2609": {
+  "clefs": [
+   {
+    "clef": "app:stammdaten",
+    "occurrences_vt2609": 30,
+    "octets_disque": 9228,
+    "updated_at": "2026-10-10 12:46:45.205+00"
+   },
+   {
+    "clef": "chat:konv:b_05-10-11-10-26_b10",
+    "occurrences_vt2609": 3,
+    "octets_disque": 943,
+    "updated_at": "2026-10-07 08:01:59.018+00"
+   },
+   {
+    "clef": "chat:konv:b_21-09-27-09-26_b0",
+    "occurrences_vt2609": 14,
+    "octets_disque": 1154,
+    "updated_at": "2026-10-07 08:01:57.828+00"
+   },
+   {
+    "clef": "chat:konv:b_21-09-27-09-26_b16",
+    "occurrences_vt2609": 3,
+    "octets_disque": 934,
+    "updated_at": "2026-10-07 08:01:57.985+00"
+   },
+   {
+    "clef": "chat:konv:b_21-09-27-09-26_b25",
+    "occurrences_vt2609": 3,
+    "octets_disque": 934,
+    "updated_at": "2026-10-07 08:01:58.159+00"
+   },
+   {
+    "clef": "chat:konv:b_28-09-04-10-26_b0",
+    "occurrences_vt2609": 3,
+    "octets_disque": 932,
+    "updated_at": "2026-10-07 08:01:58.341+00"
+   },
+   {
+    "clef": "chat:konv:b_28-09-04-10-26_b21",
+    "occurrences_vt2609": 3,
+    "octets_disque": 940,
+    "updated_at": "2026-10-07 08:01:58.488+00"
+   },
+   {
+    "clef": "chat:konv:b_28-09-04-10-26_b23",
+    "occurrences_vt2609": 3,
+    "octets_disque": 931,
+    "updated_at": "2026-10-07 08:01:58.624+00"
+   },
+   {
+    "clef": "chat:konv:b_28-09-04-10-26_b41",
+    "occurrences_vt2609": 4,
+    "octets_disque": 1371,
+    "updated_at": "2026-10-07 08:01:58.804+00"
+   },
+   {
+    "clef": "chat:konv:d_b_05-10-11-10-26_b10_m12-ioana-dumitru__m13-piotr-zielinski",
+    "occurrences_vt2609": 4,
+    "octets_disque": 811,
+    "updated_at": "2026-10-07 08:01:59.083+00"
+   },
+   {
+    "clef": "chat:konv:d_b_21-09-27-09-26_b0_m01-jonas-weber__m02-emre-kaya",
+    "occurrences_vt2609": 31,
+    "octets_disque": 2571,
+    "updated_at": "2026-10-07 08:01:57.906+00"
+   },
+   {
+    "clef": "chat:konv:d_b_21-09-27-09-26_b16_m07-kamil-nowak__m14-stefan-huber",
+    "occurrences_vt2609": 4,
+    "octets_disque": 795,
+    "updated_at": "2026-10-07 08:01:58.057+00"
+   },
+   {
+    "clef": "chat:konv:d_b_21-09-27-09-26_b25_m07-kamil-nowak__m14-stefan-huber",
+    "occurrences_vt2609": 4,
+    "octets_disque": 798,
+    "updated_at": "2026-10-07 08:01:58.279+00"
+   },
+   {
+    "clef": "chat:konv:d_b_28-09-04-10-26_b0_m01-jonas-weber__m03-camille-perrin",
+    "occurrences_vt2609": 4,
+    "octets_disque": 803,
+    "updated_at": "2026-10-07 08:01:58.425+00"
+   },
+   {
+    "clef": "chat:konv:d_b_28-09-04-10-26_b21_m04-oliver-grant__m05-lukas-brandt",
+    "occurrences_vt2609": 4,
+    "octets_disque": 805,
+    "updated_at": "2026-10-07 08:01:58.552+00"
+   },
+   {
+    "clef": "chat:konv:d_b_28-09-04-10-26_b23_m01-jonas-weber__m02-emre-kaya",
+    "occurrences_vt2609": 4,
+    "octets_disque": 800,
+    "updated_at": "2026-10-07 08:01:58.735+00"
+   },
+   {
+    "clef": "chat:konv:d_b_28-09-04-10-26_b41_m07-kamil-nowak__m14-stefan-huber",
+    "occurrences_vt2609": 6,
+    "octets_disque": 993,
+    "updated_at": "2026-10-07 08:01:58.911+00"
+   },
+   {
+    "clef": "plan:praesenz:23.11-29.11.26",
+    "occurrences_vt2609": 2,
+    "octets_disque": 316,
+    "updated_at": "2026-10-10 08:57:53.895+00"
+   },
+   {
+    "clef": "plan:week:05.10-11.10.26",
+    "occurrences_vt2609": 32,
+    "octets_disque": 6292,
+    "updated_at": "2026-10-07 08:01:03.292+00"
+   },
+   {
+    "clef": "plan:week:12.10-18.10.26",
+    "occurrences_vt2609": 27,
+    "octets_disque": 1800,
+    "updated_at": "2026-10-07 08:02:54.763+00"
+   },
+   {
+    "clef": "plan:week:19.10-25.10.26",
+    "occurrences_vt2609": 27,
+    "octets_disque": 3818,
+    "updated_at": "2026-10-10 00:35:09.86+00"
+   },
+   {
+    "clef": "plan:week:21.09-27.09.26",
+    "occurrences_vt2609": 38,
+    "octets_disque": 2800,
+    "updated_at": "2026-10-01 20:26:11.776667+00"
+   },
+   {
+    "clef": "plan:week:23.11-29.11.26",
+    "occurrences_vt2609": 13,
+    "octets_disque": 2920,
+    "updated_at": "2026-10-10 00:36:38.761+00"
+   },
+   {
+    "clef": "plan:week:28.09-04.10.26",
+    "occurrences_vt2609": 53,
+    "octets_disque": 7860,
+    "updated_at": "2026-10-01 20:26:12.654165+00"
+   },
+   {
+    "clef": "state:anschlaege",
+    "occurrences_vt2609": 7,
+    "octets_disque": 1276,
+    "updated_at": "2026-10-07 08:02:40.089+00"
+   },
+   {
+    "clef": "state:antraege",
+    "occurrences_vt2609": 7,
+    "octets_disque": 2947,
+    "updated_at": "2026-10-01 20:26:14.565494+00"
+   },
+   {
+    "clef": "state:buero",
+    "occurrences_vt2609": 30,
+    "octets_disque": 2442,
+    "updated_at": "2026-10-07 08:02:51.484+00"
+   },
+   {
+    "clef": "state:bueroabschluss",
+    "occurrences_vt2609": 2,
+    "octets_disque": 1016,
+    "updated_at": "2026-10-08 20:44:28.397+00"
+   },
+   {
+    "clef": "state:conf2",
+    "occurrences_vt2609": 340,
+    "octets_disque": 7546,
+    "updated_at": "2026-11-26 05:00:07.731+00"
+   },
+   {
+    "clef": "state:dateien_archiv",
+    "occurrences_vt2609": 1,
+    "octets_disque": 828,
+    "updated_at": "2026-10-07 08:01:39.777+00"
+   },
+   {
+    "clef": "state:dokumentationen",
+    "occurrences_vt2609": 109,
+    "octets_disque": 5416,
+    "updated_at": "2026-10-08 20:45:59.168+00"
+   },
+   {
+    "clef": "state:dokumente",
+    "occurrences_vt2609": 238,
+    "octets_disque": 215499,
+    "updated_at": "2026-10-10 00:36:14.082+00"
+   },
+   {
+    "clef": "state:durchfuehrung",
+    "occurrences_vt2609": 1,
+    "octets_disque": 4726,
+    "updated_at": "2026-10-07 08:02:51.024+00"
+   },
+   {
+    "clef": "state:eventlog",
+    "occurrences_vt2609": 336,
+    "octets_disque": 69422,
+    "updated_at": "2026-10-10 13:41:42.911+00"
+   },
+   {
+    "clef": "state:eventlog_archiv",
+    "occurrences_vt2609": 10211,
+    "octets_disque": 844647,
+    "updated_at": "2026-11-26 05:00:33.356+00"
+   },
+   {
+    "clef": "state:eventlog_archiv_tag_2026-10-01",
+    "occurrences_vt2609": 87,
+    "octets_disque": 4449,
+    "updated_at": "2026-11-26 04:01:33.205+00"
+   },
+   {
+    "clef": "state:eventlog_archiv_tag_2026-10-07",
+    "occurrences_vt2609": 247,
+    "octets_disque": 28772,
+    "updated_at": "2026-11-26 05:00:08.13+00"
+   },
+   {
+    "clef": "state:eventlog_archiv_tag_2026-10-08",
+    "occurrences_vt2609": 89,
+    "octets_disque": 12105,
+    "updated_at": "2026-10-10 09:00:24.661+00"
+   },
+   {
+    "clef": "state:eventlog_archiv_tag_2026-11-26",
+    "occurrences_vt2609": 163,
+    "octets_disque": 9015,
+    "updated_at": "2026-10-10 13:30:17.114+00"
+   },
+   {
+    "clef": "state:eventlog_archiv_tag_2026-11-30",
+    "occurrences_vt2609": 42,
+    "octets_disque": 2006,
+    "updated_at": "2026-10-10 00:34:50.511+00"
+   },
+   {
+    "clef": "state:fahrgemeinschaft_papierkorb",
+    "occurrences_vt2609": 14,
+    "octets_disque": 1855,
+    "updated_at": "2026-10-07 08:02:53.916+00"
+   },
+   {
+    "clef": "state:fahrgemeinschaft_probleme",
+    "occurrences_vt2609": 22,
+    "octets_disque": 1977,
+    "updated_at": "2026-10-07 08:02:53.186+00"
+   },
+   {
+    "clef": "state:fahrgemeinschaft_vorschlaege",
+    "occurrences_vt2609": 59,
+    "octets_disque": 2475,
+    "updated_at": "2026-10-07 08:02:52.81+00"
+   },
+   {
+    "clef": "state:fahrgemeinschaften",
+    "occurrences_vt2609": 281,
+    "octets_disque": 13385,
+    "updated_at": "2026-10-07 08:02:52.891+00"
+   },
+   {
+    "clef": "state:finanzen",
+    "occurrences_vt2609": 20,
+    "octets_disque": 1664,
+    "updated_at": "2026-10-07 08:02:46.348+00"
+   },
+   {
+    "clef": "state:fuelreq",
+    "occurrences_vt2609": 271,
+    "octets_disque": 23589,
+    "updated_at": "2026-10-07 08:00:13.582+00"
+   },
+   {
+    "clef": "state:fuhrpark",
+    "occurrences_vt2609": 127,
+    "octets_disque": 8079,
+    "updated_at": "2026-10-08 20:35:18.075+00"
+   },
+   {
+    "clef": "state:koordination",
+    "occurrences_vt2609": 38,
+    "octets_disque": 7983,
+    "updated_at": "2026-10-01 07:12:42.473+00"
+   },
+   {
+    "clef": "state:ln",
+    "occurrences_vt2609": 10,
+    "octets_disque": 1626,
+    "updated_at": "2026-10-07 08:04:46.02+00"
+   },
+   {
+    "clef": "state:lnanfragen",
+    "occurrences_vt2609": 1,
+    "octets_disque": 747,
+    "updated_at": "2026-10-07 08:02:51.415+00"
+   },
+   {
+    "clef": "state:lnklaerung",
+    "occurrences_vt2609": 24,
+    "octets_disque": 1309,
+    "updated_at": "2026-10-07 08:02:51.348+00"
+   },
+   {
+    "clef": "state:lohnklaerung",
+    "occurrences_vt2609": 1,
+    "octets_disque": 1661,
+    "updated_at": "2026-10-07 08:02:51.925+00"
+   },
+   {
+    "clef": "state:lohnkonditionen",
+    "occurrences_vt2609": 16,
+    "octets_disque": 1244,
+    "updated_at": "2026-10-08 20:04:50.259397+00"
+   },
+   {
+    "clef": "state:lohnkosten",
+    "occurrences_vt2609": 7,
+    "octets_disque": 370,
+    "updated_at": "2026-10-10 09:01:11.651+00"
+   },
+   {
+    "clef": "state:material",
+    "occurrences_vt2609": 861,
+    "octets_disque": 39265,
+    "updated_at": "2026-10-07 08:00:52.151+00"
+   },
+   {
+    "clef": "state:monatsabschluss",
+    "occurrences_vt2609": 3,
+    "octets_disque": 2050,
+    "updated_at": "2026-10-08 20:45:39+00"
+   },
+   {
+    "clef": "state:msgs",
+    "occurrences_vt2609": 188,
+    "octets_disque": 10780,
+    "updated_at": "2026-10-07 08:02:48.169+00"
+   },
+   {
+    "clef": "state:nachtraege",
+    "occurrences_vt2609": 2,
+    "octets_disque": 1394,
+    "updated_at": "2026-10-07 08:02:53.473+00"
+   },
+   {
+    "clef": "state:nachweis",
+    "occurrences_vt2609": 13,
+    "octets_disque": 1907,
+    "updated_at": "2026-10-07 08:02:51.574+00"
+   },
+   {
+    "clef": "state:notation",
+    "occurrences_vt2609": 6,
+    "octets_disque": 1945,
+    "updated_at": "2026-10-07 08:02:48.286+00"
+   },
+   {
+    "clef": "state:notifv2",
+    "occurrences_vt2609": 2438,
+    "octets_disque": 147842,
+    "updated_at": "2026-10-10 09:01:29.671+00"
+   },
+   {
+    "clef": "state:personalakte",
+    "occurrences_vt2609": 225,
+    "octets_disque": 10918,
+    "updated_at": "2026-10-07 08:02:39.968+00"
+   },
+   {
+    "clef": "state:planungsfaelle",
+    "occurrences_vt2609": 1,
+    "octets_disque": 1481,
+    "updated_at": "2026-10-07 08:02:49.579+00"
+   },
+   {
+    "clef": "state:projekte",
+    "occurrences_vt2609": 8,
+    "octets_disque": 1258,
+    "updated_at": "2026-10-08 20:40:01.527+00"
+   },
+   {
+    "clef": "state:qualis",
+    "occurrences_vt2609": 2,
+    "octets_disque": 407,
+    "updated_at": "2026-10-01 20:26:13.673183+00"
+   },
+   {
+    "clef": "state:rechnreg",
+    "occurrences_vt2609": 8,
+    "octets_disque": 1547,
+    "updated_at": "2026-10-07 08:02:49.774+00"
+   },
+   {
+    "clef": "state:rechnungzuordnung",
+    "occurrences_vt2609": 3,
+    "octets_disque": 442,
+    "updated_at": "2026-10-07 08:02:49.852+00"
+   },
+   {
+    "clef": "state:sakrakanal",
+    "occurrences_vt2609": 4,
+    "octets_disque": 1160,
+    "updated_at": "2026-10-07 08:02:49.962+00"
+   },
+   {
+    "clef": "state:smart-bilanz",
+    "occurrences_vt2609": 109,
+    "octets_disque": 4899,
+    "updated_at": "2026-10-08 11:41:47.498+00"
+   },
+   {
+    "clef": "state:sonstige_antraege",
+    "occurrences_vt2609": 13,
+    "octets_disque": 1902,
+    "updated_at": "2026-11-26 05:00:28.036+00"
+   },
+   {
+    "clef": "state:statistik",
+    "occurrences_vt2609": 84,
+    "octets_disque": 3769,
+    "updated_at": "2026-10-07 08:02:50.189+00"
+   },
+   {
+    "clef": "state:statistik_entscheidungen",
+    "occurrences_vt2609": 9,
+    "octets_disque": 1001,
+    "updated_at": "2026-10-07 08:02:53.252+00"
+   },
+   {
+    "clef": "state:tankbelegzuordnung",
+    "occurrences_vt2609": 32,
+    "octets_disque": 2259,
+    "updated_at": "2026-10-07 08:03:40.776+00"
+   },
+   {
+    "clef": "state:unterkunft",
+    "occurrences_vt2609": 37,
+    "octets_disque": 3848,
+    "updated_at": "2026-10-07 08:02:52.069+00"
+   },
+   {
+    "clef": "state:unterkunft_entscheidungen",
+    "occurrences_vt2609": 27,
+    "octets_disque": 3232,
+    "updated_at": "2026-10-10 00:32:58.546+00"
+   },
+   {
+    "clef": "state:unterkunft_vertraege",
+    "occurrences_vt2609": 14,
+    "octets_disque": 1273,
+    "updated_at": "2026-10-08 20:04:51.474697+00"
+   },
+   {
+    "clef": "state:unterkunft_zahlungen",
+    "occurrences_vt2609": 1,
+    "octets_disque": 682,
+    "updated_at": "2026-10-07 08:02:52.694+00"
+   },
+   {
+    "clef": "state:unterkunft_zuordnungen",
+    "occurrences_vt2609": 23,
+    "octets_disque": 1530,
+    "updated_at": "2026-10-08 20:04:52.463495+00"
+   },
+   {
+    "clef": "state:verwaltung",
+    "occurrences_vt2609": 280,
+    "octets_disque": 37525,
+    "updated_at": "2026-10-10 08:59:12.792+00"
+   },
+   {
+    "clef": "state:warueck",
+    "occurrences_vt2609": 3,
+    "octets_disque": 1096,
+    "updated_at": "2026-10-07 08:02:50.68+00"
+   }
+  ]
+ },
+ "fenetre_25_11_au_16_12": {
+  "semaines": {
+   "23.11-29.11.26": {
+    "kv": {
+     "updated_at": "2026-10-10 00:36:38.761+00",
+     "kaesten": 13
+    },
+    "tabellen": {
+     "version": 3,
+     "kopf": true,
+     "bloecke": 13,
+     "schichten": 91,
+     "zeilen": 147
+    },
+    "gleich_regel_der_app": true,
+    "gleich_mit_stand": true,
+    "ecarts": []
+   },
+   "30.11-06.12.26": {
+    "kv": {
+     "updated_at": "2026-11-30 22:59:30.885+00",
+     "kaesten": 0
+    },
+    "tabellen": null,
+    "gleich_regel_der_app": false,
+    "gleich_mit_stand": false,
+    "ecarts": []
+   },
+   "07.12-13.12.26": {
+    "kv": null,
+    "tabellen": null,
+    "gleich_regel_der_app": false,
+    "gleich_mit_stand": false,
+    "ecarts": []
+   },
+   "14.12-20.12.26": {
+    "kv": null,
+    "tabellen": null,
+    "gleich_regel_der_app": false,
+    "gleich_mit_stand": false,
+    "ecarts": []
+   },
+   "19.10-25.10.26": {
+    "kv": {
+     "updated_at": "2026-10-10 00:35:09.86+00",
+     "kaesten": 26
+    },
+    "tabellen": {
+     "version": 1,
+     "kopf": true,
+     "bloecke": 26,
+     "schichten": 182,
+     "zeilen": 238
+    },
+    "gleich_regel_der_app": true,
+    "gleich_mit_stand": true,
+    "ecarts": []
+   }
+  },
+  "le_26_11_kasten_par_kasten": [
+   {
+    "kasten": 0,
+    "baustelle": "B05",
+    "uhrzeit": "06:00-18:00",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001005",
+    "personen": [
+     {
+      "ma": "M01",
+      "funktion": "100 SI",
+      "im_drehbuch": false
+     },
+     {
+      "ma": "M02",
+      "funktion": "100 SI",
+      "im_drehbuch": true
+     }
+    ]
+   },
+   {
+    "kasten": 1,
+    "baustelle": "B01",
+    "uhrzeit": "06:00-12:00",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001001",
+    "personen": [
+     {
+      "ma": "M03",
+      "funktion": "150 SA",
+      "im_drehbuch": false
+     },
+     {
+      "ma": "M05",
+      "funktion": "100 SI",
+      "im_drehbuch": false
+     },
+     {
+      "ma": "M04",
+      "funktion": "175 SA W",
+      "im_drehbuch": true
+     }
+    ]
+   },
+   {
+    "kasten": 2,
+    "baustelle": "B07",
+    "uhrzeit": "13:00-19:00",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001007",
+    "personen": [
+     {
+      "ma": "M04",
+      "funktion": "225 ARB W",
+      "im_drehbuch": true
+     }
+    ]
+   },
+   {
+    "kasten": 3,
+    "baustelle": "B05",
+    "uhrzeit": "13:00-19:00",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001005",
+    "personen": [
+     {
+      "ma": "M01",
+      "funktion": "100 SI",
+      "im_drehbuch": true
+     }
+    ]
+   },
+   {
+    "kasten": 4,
+    "baustelle": "B01",
+    "uhrzeit": "13:00-19:00",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001001",
+    "personen": [
+     {
+      "ma": "M03",
+      "funktion": "150 SA",
+      "im_drehbuch": true
+     },
+     {
+      "ma": "M05",
+      "funktion": "100 SI",
+      "im_drehbuch": true
+     }
+    ]
+   },
+   {
+    "kasten": 5,
+    "baustelle": "B02",
+    "uhrzeit": null,
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001002",
+    "personen": [
+     {
+      "ma": "M06",
+      "funktion": null,
+      "im_drehbuch": false
+     }
+    ]
+   },
+   {
+    "kasten": 6,
+    "baustelle": "B06",
+    "uhrzeit": "06:00-18:00",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001006",
+    "personen": [
+     {
+      "ma": "M07",
+      "funktion": "100 SI",
+      "im_drehbuch": true
+     },
+     {
+      "ma": "M14",
+      "funktion": "100 SI",
+      "im_drehbuch": true
+     }
+    ]
+   },
+   {
+    "kasten": 7,
+    "baustelle": "B02",
+    "uhrzeit": "06:00-18:00",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001002",
+    "personen": [
+     {
+      "ma": "M06",
+      "funktion": "200 ARB",
+      "im_drehbuch": true
+     }
+    ]
+   },
+   {
+    "kasten": 8,
+    "baustelle": "B03",
+    "uhrzeit": "06:00-18:00",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001003",
+    "personen": [
+     {
+      "ma": "M08",
+      "funktion": "150 SA",
+      "im_drehbuch": true
+     },
+     {
+      "ma": "M11",
+      "funktion": "175 SA W",
+      "im_drehbuch": true
+     }
+    ]
+   },
+   {
+    "kasten": 9,
+    "baustelle": "B02",
+    "uhrzeit": "06:00-18:08",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001002",
+    "personen": [
+     {
+      "ma": "M09",
+      "funktion": "425 WS HFE",
+      "im_drehbuch": true
+     }
+    ]
+   },
+   {
+    "kasten": 10,
+    "baustelle": "B02",
+    "uhrzeit": "13:00-19:00",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001002",
+    "personen": [
+     {
+      "ma": "M10",
+      "funktion": "100 SI",
+      "im_drehbuch": true
+     }
+    ]
+   },
+   {
+    "kasten": 11,
+    "baustelle": "B04",
+    "uhrzeit": "06:00-18:00",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001004",
+    "personen": [
+     {
+      "ma": "M12",
+      "funktion": "100 SI",
+      "im_drehbuch": true
+     },
+     {
+      "ma": "M13",
+      "funktion": "150 SA",
+      "im_drehbuch": true
+     }
+    ]
+   },
+   {
+    "kasten": 12,
+    "baustelle": "B06",
+    "uhrzeit": "06:00-17:58",
+    "status_tabelle": "abgeschlossen",
+    "anr": "A9001006",
+    "personen": [
+     {
+      "ma": "M15",
+      "funktion": "200 ARB",
+      "im_drehbuch": true
+     }
+    ]
+   }
+  ],
+  "lignes_hors_drehbuch": [
+   {
+    "kasten": 0,
+    "baustelle": "B05",
+    "uhrzeit": "06:00-18:00",
+    "ma": "M01",
+    "funktion": "100 SI"
+   },
+   {
+    "kasten": 1,
+    "baustelle": "B01",
+    "uhrzeit": "06:00-12:00",
+    "ma": "M03",
+    "funktion": "150 SA"
+   },
+   {
+    "kasten": 1,
+    "baustelle": "B01",
+    "uhrzeit": "06:00-12:00",
+    "ma": "M05",
+    "funktion": "100 SI"
+   },
+   {
+    "kasten": 5,
+    "baustelle": "B02",
+    "uhrzeit": null,
+    "ma": "M06",
+    "funktion": null
+   }
+  ],
+  "bestaetigungen": [
+   {
+    "clef": "state:conf2",
+    "eintrag": "23.11-29.11.26_M01",
+    "schicht": "b3:t3:p0",
+    "statut": "bestaetigt",
+    "uhr": "2026-11-26T05:00:09.075Z",
+    "schnappschuss": "2026-11-26|13:00-19:00|VT2609-B05 Darmstadt||100 SI"
+   },
+   {
+    "clef": "state:conf2",
+    "eintrag": "23.11-29.11.26_M02",
+    "schicht": "b0:t3:p1",
+    "statut": "bestaetigt",
+    "uhr": "2026-11-26T05:00:12.842Z",
+    "schnappschuss": "2026-11-26|06:00-18:00|VT2609-B05 Darmstadt||100 SI"
+   },
+   {
+    "clef": "state:conf2",
+    "eintrag": "23.11-29.11.26_M03",
+    "schicht": "b4:t3:p0",
+    "statut": "bestaetigt",
+    "uhr": "2026-11-26T05:00:10.416Z",
+    "schnappschuss": "2026-11-26|13:00-19:00|VT2609-B01 Frankfurt||150 SA"
+   },
+   {
+    "clef": "state:conf2",
+    "eintrag": "23.11-29.11.26_M04",
+    "schicht": "b1:t3:p2",
+    "statut": "bestaetigt",
+    "uhr": "2026-11-26T05:00:15.136Z",
+    "schnappschuss": "2026-11-26|06:00-12:00|VT2609-B01 Frankfurt||175 SA W"
+   },
+   {
+    "clef": "state:conf2",
+    "eintrag": "23.11-29.11.26_M05",
+    "schicht": "b4:t3:p1",
+    "statut": "bestaetigt",
+    "uhr": "2026-11-26T05:00:07.726Z",
+    "schnappschuss": "2026-11-26|13:00-19:00|VT2609-B01 Frankfurt||100 SI"
+   }
+  ],
+  "wochenbestaetigung": [
+   {
+    "clef": "state:conf",
+    "eintrag": "23.11-29.11.26_M02",
+    "uhr": "2026-11-26T05:00:18.335Z"
+   }
+  ],
+  "anwesenheit": [
+   {
+    "clef": "state:anwesen",
+    "eintrag": "23.11-29.11.26_3_3_0",
+    "ma": "M01",
+    "statut": "vorort",
+    "uhr": "2026-11-26T11:00:01.478Z"
+   },
+   {
+    "clef": "state:anwesen",
+    "eintrag": "23.11-29.11.26_4_3_0",
+    "ma": "M03",
+    "statut": "unterwegs",
+    "uhr": "2026-11-26T12:00:00.415Z"
+   },
+   {
+    "clef": "state:anwesen",
+    "eintrag": "23.11-29.11.26_1_3_2",
+    "ma": "M04",
+    "statut": "feierabend",
+    "uhr": "2026-11-26T11:00:00.408Z"
+   },
+   {
+    "clef": "state:anwesen",
+    "eintrag": "23.11-29.11.26_0_3_1",
+    "ma": "M02",
+    "statut": "vorort",
+    "uhr": "2026-11-26T04:00:01.458Z"
+   }
+  ],
+  "vorschuesse": [
+   {
+    "clef": "state:sonstige_antraege",
+    "id": "i50wzu2",
+    "ma": "M01",
+    "typ": "vorschuss",
+    "betrag": 300,
+    "statut": "beantragt",
+    "uhr": "2026-11-26T05:00:28.032Z"
+   }
+  ],
+  "ln_et_checklisten_derives": {
+   "versions": 45,
+   "liste": [
+    {
+     "id": "dok-dxttmh3",
+     "version": 2,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B03 Karlsruhe",
+     "zeitraum": null,
+     "vorgaenger": "dok-6r5qkbl",
+     "uhr": "2026-11-30T17:00:07.565Z"
+    },
+    {
+     "id": "dok-eojk1a5",
+     "version": 2,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B01 Frankfurt",
+     "zeitraum": null,
+     "vorgaenger": "dok-fnyk1it",
+     "uhr": "2026-11-30T17:00:08.449Z"
+    },
+    {
+     "id": "dok-l0010dk",
+     "version": 2,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B06 Nürnberg",
+     "zeitraum": null,
+     "vorgaenger": "dok-lhwxee0",
+     "uhr": "2026-11-30T17:00:09.119Z"
+    },
+    {
+     "id": "dok-z0phj10",
+     "version": 2,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B02 Mannheim",
+     "zeitraum": null,
+     "vorgaenger": "dok-2fiyatd",
+     "uhr": "2026-11-30T17:00:19.559Z"
+    },
+    {
+     "id": "dok-8liq9th",
+     "version": 3,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B03 Karlsruhe",
+     "zeitraum": null,
+     "vorgaenger": "dok-dxttmh3",
+     "uhr": "2026-11-30T17:00:05.405Z"
+    },
+    {
+     "id": "dok-8wadxoe",
+     "version": 3,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B01 Frankfurt",
+     "zeitraum": null,
+     "vorgaenger": "dok-eojk1a5",
+     "uhr": "2026-11-30T17:00:06.605Z"
+    },
+    {
+     "id": "dok-plwu3rd",
+     "version": 3,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B06 Nürnberg",
+     "zeitraum": null,
+     "vorgaenger": "dok-l0010dk",
+     "uhr": "2026-11-30T17:00:07.893Z"
+    },
+    {
+     "id": "dok-u5whkda",
+     "version": 3,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B02 Mannheim",
+     "zeitraum": null,
+     "vorgaenger": "dok-z0phj10",
+     "uhr": "2026-11-30T17:00:09.335Z"
+    },
+    {
+     "id": "dok-po7ndj9",
+     "version": 2,
+     "vorlage": "LNW-FWD",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-9uhx20k",
+     "uhr": "2026-11-26T04:00:34.185Z"
+    },
+    {
+     "id": "dok-25xne0o",
+     "version": 3,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": null,
+     "vorgaenger": "dok-hyd294h",
+     "uhr": "2026-11-26T04:00:35.331Z"
+    },
+    {
+     "id": "dok-6gld0es",
+     "version": 4,
+     "vorlage": "LNW-INFRAGO",
+     "baustelle": "B01 Frankfurt",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-pt45fdw",
+     "uhr": "2026-11-26T04:00:49.320Z"
+    },
+    {
+     "id": "dok-69d6khk",
+     "version": 5,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B01 Frankfurt",
+     "zeitraum": null,
+     "vorgaenger": "dok-k9ckuvg",
+     "uhr": "2026-11-26T04:00:50.552Z"
+    },
+    {
+     "id": "dok-emhd4vk",
+     "version": 3,
+     "vorlage": "LNW-FWD",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-po7ndj9",
+     "uhr": "2026-11-26T04:00:54.523Z"
+    },
+    {
+     "id": "dok-5e62rb9",
+     "version": 4,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": null,
+     "vorgaenger": "dok-25xne0o",
+     "uhr": "2026-11-26T04:00:55.506Z"
+    },
+    {
+     "id": "dok-egxqg21",
+     "version": 5,
+     "vorlage": "LNW-INFRAGO",
+     "baustelle": "B01 Frankfurt",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-6gld0es",
+     "uhr": "2026-11-26T04:01:06.199Z"
+    },
+    {
+     "id": "dok-vd79gnn",
+     "version": 6,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B01 Frankfurt",
+     "zeitraum": null,
+     "vorgaenger": "dok-69d6khk",
+     "uhr": "2026-11-26T04:01:07.045Z"
+    },
+    {
+     "id": "dok-bngwevo",
+     "version": 3,
+     "vorlage": "LNW-INFRAGO",
+     "baustelle": "B07 Kaiserslautern",
+     "zeitraum": "25.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-ndvgvwl",
+     "uhr": "2026-11-26T04:01:08.948Z"
+    },
+    {
+     "id": "dok-ttzx2mk",
+     "version": 3,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B07 Kaiserslautern",
+     "zeitraum": null,
+     "vorgaenger": "dok-n14i6x3",
+     "uhr": "2026-11-26T04:01:10.231Z"
+    },
+    {
+     "id": "dok-1wpw6jh",
+     "version": 4,
+     "vorlage": "LNW-FWD",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-emhd4vk",
+     "uhr": "2026-11-26T05:00:38.212Z"
+    },
+    {
+     "id": "dok-v3h0s4m",
+     "version": 5,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": null,
+     "vorgaenger": "dok-5e62rb9",
+     "uhr": "2026-11-26T05:00:39.753Z"
+    },
+    {
+     "id": "dok-h3abopi",
+     "version": 6,
+     "vorlage": "LNW-INFRAGO",
+     "baustelle": "B01 Frankfurt",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-egxqg21",
+     "uhr": "2026-11-26T05:00:54.442Z"
+    },
+    {
+     "id": "dok-far5ky7",
+     "version": 7,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B01 Frankfurt",
+     "zeitraum": null,
+     "vorgaenger": "dok-vd79gnn",
+     "uhr": "2026-11-26T05:00:55.468Z"
+    },
+    {
+     "id": "dok-innj4ry",
+     "version": 3,
+     "vorlage": "LNW-INFRAGO",
+     "baustelle": "B06 Nürnberg",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-eksp4gg",
+     "uhr": "2026-11-26T05:01:35.864Z"
+    },
+    {
+     "id": "dok-x2vja2p",
+     "version": 5,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B06 Nürnberg",
+     "zeitraum": null,
+     "vorgaenger": "dok-jmoaqzn",
+     "uhr": "2026-11-26T05:01:37.006Z"
+    },
+    {
+     "id": "dok-m8hk4of",
+     "version": 3,
+     "vorlage": "LNW-INFRAGO",
+     "baustelle": "B02 Mannheim",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-tr67tro",
+     "uhr": "2026-11-26T05:01:38.206Z"
+    },
+    {
+     "id": "dok-96lx527",
+     "version": 5,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B02 Mannheim",
+     "zeitraum": null,
+     "vorgaenger": "dok-a9i6rum",
+     "uhr": "2026-11-26T05:01:40.748Z"
+    },
+    {
+     "id": "dok-b15q0e7",
+     "version": 2,
+     "vorlage": "LNW-INFRAGO",
+     "baustelle": "B03 Karlsruhe",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-8t8acwu",
+     "uhr": "2026-11-26T04:01:16.681Z"
+    },
+    {
+     "id": "dok-t4edq4x",
+     "version": 5,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B03 Karlsruhe",
+     "zeitraum": null,
+     "vorgaenger": "dok-oabc3uf",
+     "uhr": "2026-11-26T04:01:19.815Z"
+    },
+    {
+     "id": "dok-vr1v8cn",
+     "version": 4,
+     "vorlage": "LNW-INFRAGO",
+     "baustelle": "B06 Nürnberg",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-innj4ry",
+     "uhr": "2026-11-26T04:01:26.362Z"
+    },
+    {
+     "id": "dok-an4r0dm",
+     "version": 6,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B06 Nürnberg",
+     "zeitraum": null,
+     "vorgaenger": "dok-x2vja2p",
+     "uhr": "2026-11-26T04:01:29.014Z"
+    },
+    {
+     "id": "dok-x9b8ykp",
+     "version": 4,
+     "vorlage": "LNW-INFRAGO",
+     "baustelle": "B02 Mannheim",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-m8hk4of",
+     "uhr": "2026-11-26T04:01:31.384Z"
+    },
+    {
+     "id": "dok-6xm5pa6",
+     "version": 6,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B02 Mannheim",
+     "zeitraum": null,
+     "vorgaenger": "dok-96lx527",
+     "uhr": "2026-11-26T04:01:33.367Z"
+    },
+    {
+     "id": "dok-2t6601e",
+     "version": 6,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": null,
+     "vorgaenger": "dok-v3h0s4m",
+     "uhr": "2026-11-26T04:01:40.620Z"
+    },
+    {
+     "id": "dok-g7xj991",
+     "version": 7,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B06 Nürnberg",
+     "zeitraum": null,
+     "vorgaenger": "dok-an4r0dm",
+     "uhr": "2026-11-26T04:02:14.211Z"
+    },
+    {
+     "id": "dok-pu18f1t",
+     "version": 5,
+     "vorlage": "LNW-INFRAGO",
+     "baustelle": "B02 Mannheim",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-x9b8ykp",
+     "uhr": "2026-11-26T04:02:15.806Z"
+    },
+    {
+     "id": "dok-nwzkwyb",
+     "version": 7,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B02 Mannheim",
+     "zeitraum": null,
+     "vorgaenger": "dok-6xm5pa6",
+     "uhr": "2026-11-26T04:02:17.346Z"
+    },
+    {
+     "id": "dok-do27ebl",
+     "version": 2,
+     "vorlage": "LNW-FWD",
+     "baustelle": "B04 Saarbrücken",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-3aqmxqa",
+     "uhr": "2026-11-26T04:02:25.397Z"
+    },
+    {
+     "id": "dok-9zuoy8q",
+     "version": 3,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B04 Saarbrücken",
+     "zeitraum": null,
+     "vorgaenger": "dok-n5o62lo",
+     "uhr": "2026-11-26T04:02:27.715Z"
+    },
+    {
+     "id": "dok-6w2aaxb",
+     "version": 5,
+     "vorlage": "LNW-FWD",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-1wpw6jh",
+     "uhr": "2026-11-26T04:01:12.459Z"
+    },
+    {
+     "id": "dok-hint6bq",
+     "version": 7,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": null,
+     "vorgaenger": "dok-2t6601e",
+     "uhr": "2026-11-26T04:01:14.841Z"
+    },
+    {
+     "id": "dok-ecj825u",
+     "version": 3,
+     "vorlage": "LNW-INFRAGO",
+     "baustelle": "B03 Karlsruhe",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-b15q0e7",
+     "uhr": "2026-11-26T04:01:26.981Z"
+    },
+    {
+     "id": "dok-fr4588x",
+     "version": 6,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B03 Karlsruhe",
+     "zeitraum": null,
+     "vorgaenger": "dok-t4edq4x",
+     "uhr": "2026-11-26T04:01:29.180Z"
+    },
+    {
+     "id": "dok-o8laym4",
+     "version": 6,
+     "vorlage": "LNW-FWD",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": "24.09.2026 bis 26.11.2026",
+     "vorgaenger": "dok-6w2aaxb",
+     "uhr": "2026-11-26T04:01:52.391Z"
+    },
+    {
+     "id": "dok-6a4smum",
+     "version": 8,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": null,
+     "vorgaenger": "dok-hint6bq",
+     "uhr": "2026-11-26T04:01:54.204Z"
+    },
+    {
+     "id": "dok-vxkfcj4",
+     "version": 9,
+     "vorlage": "baustellen-checkliste",
+     "baustelle": "B05 Darmstadt",
+     "zeitraum": null,
+     "vorgaenger": "dok-6a4smum",
+     "uhr": "2026-11-26T04:00:18.792Z"
+    }
+   ]
+  },
+  "projekte": "B01 bis B07, zeitraum 26.11.2026 bis 09.12.2026, budgets 45 000, 38 000, 32 000, 29 000, 26 000, 41 000, 19 000",
+  "unterkunft_vertraege": "vt2609-l3-vertrag-01 bis 04, 01.11.2026 bis 31.12.2026",
+  "tuev": {
+   "vt2609-fz-04": "2026-12-03",
+   "vt2609-fz-07": "2026-12-07",
+   "vt2609-fz-03": "2026-12-31"
+  },
+  "monatsabschluss": {
+   "lohn": {
+    "2026-09": "geschlossen",
+    "2026-10": "geschlossen"
+   },
+   "buero": {
+    "2026-09": "geschlossen",
+    "2026-10": "geschlossen"
+   },
+   "2026-11": "offen",
+   "2026-12": "offen"
+  },
+  "journal_novembre": {
+   "entrees": 252,
+   "par_action": {
+    "plan | plan_kasten_uebernommen": 58,
+    "plan | plan_kasten_freigegeben": 49,
+    "dateien | ausgangsdokument_version": 34,
+    "plan | schicht_empfaenger_geaendert": 15,
+    "plan | schicht_zugewiesen": 15,
+    "notifications | notifications_gesendet": 14,
+    "notifications | notifications_zurueckgezogen": 14,
+    "notifications | notification_gesendet": 12,
+    "planung | schicht_status_geaendert": 12,
+    "plan | kasten_angelegt": 10,
+    "plan | baustelle_benannt": 9,
+    "bestaetigung | schicht_bestaetigt": 6,
+    "system | ausstand_nachsenden_abgebrochen": 2,
+    "zeitbefund | zugriff_verweigert": 1,
+    "statistik | lohnkosten_hinterlegt": 1
+   },
+   "par_acteur": {
+    "profil einsatzleiter": 228,
+    "profil master": 13,
+    "M02": 3,
+    "M04": 3,
+    "M01": 2,
+    "M03": 2,
+    "M05": 1
+   },
+   "par_clef": {
+    "state:eventlog": 162,
+    "state:eventlog_archiv_tag_2026-11-26": 81,
+    "state:eventlog_archiv_tag_2026-11-30": 9
+   }
+  }
+ },
+ "vergleich_532": {
+  "planung": {
+   "23.11-29.11.26": {
+    "kv": {
+     "updated_at": "2026-10-10 00:36:38.761+00",
+     "kaesten": 13
+    },
+    "tabellen": {
+     "version": 3,
+     "kopf": true,
+     "bloecke": 13,
+     "schichten": 91,
+     "zeilen": 147
+    },
+    "gleich_regel_der_app": true,
+    "gleich_mit_stand": true,
+    "ecarts": []
+   },
+   "30.11-06.12.26": {
+    "kv": {
+     "updated_at": "2026-11-30 22:59:30.885+00",
+     "kaesten": 0
+    },
+    "tabellen": null,
+    "gleich_regel_der_app": false,
+    "gleich_mit_stand": false,
+    "ecarts": []
+   },
+   "07.12-13.12.26": {
+    "kv": null,
+    "tabellen": null,
+    "gleich_regel_der_app": false,
+    "gleich_mit_stand": false,
+    "ecarts": []
+   },
+   "14.12-20.12.26": {
+    "kv": null,
+    "tabellen": null,
+    "gleich_regel_der_app": false,
+    "gleich_mit_stand": false,
+    "ecarts": []
+   },
+   "19.10-25.10.26": {
+    "kv": {
+     "updated_at": "2026-10-10 00:35:09.86+00",
+     "kaesten": 26
+    },
+    "tabellen": {
+     "version": 1,
+     "kopf": true,
+     "bloecke": 26,
+     "schichten": 182,
+     "zeilen": 238
+    },
+    "gleich_regel_der_app": true,
+    "gleich_mit_stand": true,
+    "ecarts": []
+   }
+  },
+  "glocke": {
+   "regle": "table notifications source (read_from.notifications = tables), copie KV state:notifv2",
+   "avis_kv": 2311,
+   "sources_table": 2345,
+   "lignes_table": 7576,
+   "fenetre": {
+    "avis_kv_novembre": 42,
+    "sans_ligne": 0,
+    "lignes_table_de_ces_avis": 174,
+    "par_type": {
+     "material_rueckgabe_faellig": 16,
+     "aufgabe_eskaliert": 9,
+     "schicht_zuweisung": 9,
+     "zuweisung_status": 6,
+     "unterkunft_bedarf_offen": 2
+    }
+   },
+   "hors_fenetre": {
+    "kv_sans_ligne": {
+     "2026-10 dokument_ablauf": 29,
+     "2026-10 tausch_anfrage": 1,
+     "2026-10 stellungnahme_offen": 1
+    },
+    "table_sans_kv_lignes": {
+     "2026-09 fz_tuev": 28,
+     "2026-09 dokument_ablauf": 17,
+     "2026-10 material_rueckgabe_faellig": 19,
+     "2026-09 aufgabe_eskaliert": 15,
+     "2026-10 unterkunft_pruefung_kandidat": 15,
+     "2026-09 schicht_zuweisung": 3,
+     "2026-10 au_fehlt": 3,
+     "2026-10 tankbeleg_mahnung": 2,
+     "2026-10 schicht_zuweisung": 2,
+     "2026-10 material_geplant": 6
+    }
+   }
+  },
+  "fiches": {
+   "bloc": 120,
+   "lignes_avec_cle": 193,
+   "identiques": 119,
+   "sans_ligne": [],
+   "differentes": [
+    {
+     "id": "4m474fm",
+     "champs": [
+      "tel"
+     ]
+    }
+   ],
+   "ignorees_sans_nom": 0,
+   "lignes_sans_fiche": 73,
+   "monde_vt2609": {
+    "ids": 15,
+    "avec_ligne_identique": 15
+   },
+   "austritte_registre": 9,
+   "note": "lignes sans fiche : 73, toutes inactives (aktiv faux), 9 avec austritt ; la règle de lecture ne les touche pas"
+  },
+  "loehne": {
+   "bloc_saetze": 18,
+   "bloc_zusaetze": 13,
+   "lignes_saetze": 18,
+   "lignes_zusaetze": 13,
+   "lignes_datees_hors_regle": 0,
+   "ecarts": [],
+   "taux_dates_du_bloc": [
+    "zuschlaege",
+    "vma"
+   ]
+  }
+ },
+ "monde_bouge_depuis_le_j0": {
+  "fiches_avant_import_fit_elba": 18,
+  "fiches_maintenant": 120,
+  "journal_apres_j0_par_jour_action": {
+   "2026-10-10 notifications | notification_gesendet | compte de Wilfrid": 103,
+   "2026-10-09 stammdaten | mitarbeiter_angelegt | Wilfrid": 102,
+   "2026-10-10 plan | zugriff_verweigert | compte de Wilfrid": 34,
+   "2026-10-10 notifications | notification_geaendert | compte de Wilfrid": 14,
+   "2026-10-10 plan | plan_kasten_uebernommen | compte de Wilfrid": 11,
+   "2026-10-10 notifications | notifications_zurueckgezogen | compte de Wilfrid": 11,
+   "2026-10-10 notifications | notification_bestaetigt | compte de Wilfrid": 11,
+   "2026-10-10 notifications | notifications_gesendet | compte de Wilfrid": 10,
+   "2026-10-10 plan | plan_kasten_freigegeben | compte de Wilfrid": 9,
+   "2026-10-10 stammdaten | mitarbeiter_geaendert | compte de Wilfrid": 8,
+   "2026-10-10 unterkunft | unterkunft_kandidat_angelegt | Automatische Prüfung": 7,
+   "2026-10-10 unterkunft | unterkunft_kandidat_entfernt | Automatische Prüfung": 7,
+   "2026-10-09 verwaltung | excel_importiert | Wilfrid": 2,
+   "2026-10-10 dateien | ausgangsdokument_version | compte de Wilfrid": 2,
+   "2026-10-10 notifications | notifications_alle_gelesen | compte de Wilfrid": 2,
+   "2026-10-10 system | ausstand_nachsenden_abgebrochen | compte de Wilfrid": 1,
+   "2026-10-10 verwaltung | dokumenttypen_sigle_nachgezogen | Systemmigration": 1,
+   "2026-10-10 notifications | notification_erinnerung | compte de Wilfrid": 1,
+   "2026-10-10 statistik | lohnkosten_hinterlegt | compte de Wilfrid": 1,
+   "2026-10-10 system | zugriff_verweigert | compte de Wilfrid": 1
+  }
+ },
+ "instantane_resume": {
+  "outil": "scripts/v10/tmp/_vt2609-schnappschuss.mjs (arbre de Wilfrid, ignoré par git), copie lue puis jouée en lecture",
+  "zeit": "2026-10-11T18:40:34.443Z",
+  "clefs": {
+   "state:anwesen": {
+    "updated_at": "2026-11-26 04:00:01.898+00",
+    "empreinte": "d3fe85141b8c276f"
+   },
+   "state:buero": {
+    "updated_at": "2026-10-07 08:02:51.484+00",
+    "empreinte": "cbe8bd2cb1b53cfc"
+   },
+   "state:bueroabschluss": {
+    "updated_at": "2026-10-08 20:44:28.397+00",
+    "empreinte": "6143dca974b7d936",
+    "monate": {
+     "2026-09": {
+      "status": "geschlossen",
+      "verlauf": 1,
+      "grund": null
+     },
+     "2026-10": {
+      "status": "geschlossen",
+      "verlauf": 3,
+      "grund": "BE2609 · bloc BE · lot lohn-4 · lohn-buero-abschluss · 2026-10-07 — Büro-Monat wieder geöffnet, Funktionsnachweis (VT2609)"
+     }
+    }
+   },
+   "state:durchfuehrung": {
+    "updated_at": "2026-10-07 08:02:51.024+00",
+    "empreinte": "53c85a01004f31be"
+   },
+   "state:eventlog": {
+    "updated_at": "2026-10-10 13:41:42.911+00",
+    "empreinte": "e7834872f1d4e000",
+    "eintraege": 502
+   },
+   "state:eventlog_archiv": {
+    "updated_at": "2026-11-26 05:00:33.356+00",
+    "empreinte": "287ca6b117f18382",
+    "laenge": 7349
+   },
+   "state:finanzen": {
+    "updated_at": "2026-10-07 08:02:46.348+00",
+    "empreinte": "b90f1ec3409fc331"
+   },
+   "state:fuelreq": {
+    "updated_at": "2026-10-07 08:00:13.582+00",
+    "empreinte": "01c328ddbb473422"
+   },
+   "state:fuhrpark": {
+    "updated_at": "2026-10-08 20:35:18.075+00",
+    "empreinte": "6d2bcb4d17726d55"
+   },
+   "state:ist": {
+    "updated_at": "2026-10-07 08:02:46.91+00",
+    "empreinte": "75f1ed74262f820f"
+   },
+   "state:ln": {
+    "updated_at": "2026-10-07 08:04:46.02+00",
+    "empreinte": "f1c24a4e34d292d1"
+   },
+   "state:lohnexporte": {
+    "updated_at": "2026-10-07 08:02:54.037+00",
+    "empreinte": "9609e8ea6ba1efe6",
+    "laenge": 1
+   },
+   "state:lohnfreigabe": {
+    "updated_at": "2026-10-07 08:02:53.98+00",
+    "empreinte": "d3abd889ae6cc48c"
+   },
+   "state:monatsabschluss": {
+    "updated_at": "2026-10-08 20:45:39+00",
+    "empreinte": "7dadf3ff7fce4dcb",
+    "monate": {
+     "2026-09": {
+      "status": "geschlossen",
+      "verlauf": 1,
+      "grund": null
+     },
+     "2026-10": {
+      "status": "geschlossen",
+      "verlauf": 5,
+      "grund": "BE2609 · bloc BE · lot lohn-4 · 2026-10-07 — Nachweis der Funktion an der Oberfläche (VT2609) — Monat 2026-10 wieder geöffnet"
+     }
+    }
+   },
+   "state:nachweis": {
+    "updated_at": "2026-10-07 08:02:51.574+00",
+    "empreinte": "7210c27369a6c234",
+    "laenge": 13
+   },
+   "state:notifstatus": {
+    "updated_at": "2026-10-10 12:50:51.148+00",
+    "empreinte": "2c82b75723fdd289"
+   },
+   "state:notifv2": {
+    "updated_at": "2026-10-10 09:01:29.671+00",
+    "empreinte": "6af646e931a79658",
+    "eintraege": 2311
+   },
+   "state:rechnreg": {
+    "updated_at": "2026-10-07 08:02:49.774+00",
+    "empreinte": "be39e0f18bb0253e"
+   },
+   "state:rechnungzuordnung": {
+    "updated_at": "2026-10-07 08:02:49.852+00",
+    "empreinte": "718820e1c46aa192"
+   },
+   "state:sonstige_antraege": {
+    "updated_at": "2026-11-26 05:00:28.036+00",
+    "empreinte": "248cdb26760fc62e"
+   },
+   "state:statistik": {
+    "updated_at": "2026-10-07 08:02:50.189+00",
+    "empreinte": "c75ae7bf97dc0c18"
+   },
+   "state:unterkunft_vertraege": {
+    "updated_at": "2026-10-08 20:04:51.474697+00",
+    "empreinte": "76c258caac5dd782"
+   },
+   "state:unterkunft_zahlungen": {
+    "updated_at": "2026-10-07 08:02:52.694+00",
+    "empreinte": "b739ee56fa4da2fa"
+   }
+  }
+ }
+}

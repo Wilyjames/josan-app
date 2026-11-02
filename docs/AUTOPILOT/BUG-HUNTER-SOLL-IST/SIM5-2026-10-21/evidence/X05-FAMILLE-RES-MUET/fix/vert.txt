@@ -1,0 +1,27 @@
+SIM5 · O4 · X05 FAMILLE DU RETOUR MUET — LE VERT
+====================================================================
+Les deux fonctions de message portent desormais leur vraie loi, et les
+deux ecrans les appellent (VerwaltungBereich.jsx:2500-2504 ligne pour
+ligne, le fichier etant cite par ligne ; DatencenterSituationen.jsx:75-76).
+
+Voisins, lus apres le correctif :
+  verwaltung  __tests__  79 fichiers / 1004 clauses  — tout vert
+  datencenter __tests__  32 fichiers /  360 clauses  — tout vert
+  ESLint sur les quatre fichiers touches             — propre
+  Gate Sweep  673 portes / 4206 verts / 0 rouge / 3197 sans / 69 sans tor
+              — identique a toutes les lectures de la campagne
+
+Un fichier de mesure (docs/AUTOPILOT/REPRISE-2026-10-01/mesures/
+k3-datencenter-messung.json) a ete reecrit par le passage des bancs :
+bruit de machine (win32 -> linux, des millisecondes), hors perimetre,
+RENDU tel qu il etait et non livre.
+====================================================================
+
+ RUN  v4.1.11 /home/user/josan-app
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  17:35:43
+   Duration  5.25s (transform 4.51s, setup 4.02s, import 1.05s, tests 11ms, environment 0ms)
+

@@ -1,0 +1,1501 @@
+{
+  "erzeugt": "2026-10-12T23:41:05.423Z",
+  "quoi": "LAUF 4, lot K9 : la requalification des gestes ecartes pour « lecteur sur un ecran P5 sans chemin d'ouverture confirme ». Ce motif est perime : l'app dit elle-meme ou est la porte de chaque P5 (src/diagnose/schirme-nach-abbildung.json), et ecran/p5.mjs la lit. Chaque ligne dit ce que le geste DEVIENT une fois son ecran.spielbar retire. K9 n'a PAS edite les fichiers du drehbuch : ils ne sont pas a ce lot, et un fichier partage se lit avant d'etre ecrit.",
+  "anzahl": {
+    "concernes": 182,
+    "jouable": 177,
+    "recette-a-ecrire": 0,
+    "autre-faute": 5
+  },
+  "par_profil": {
+    "mitarbeiter": 73,
+    "einsatzleiter": 71,
+    "lnb": 11,
+    "verwaltung": 8,
+    "unterkunft": 5,
+    "lohn": 5,
+    "master": 5,
+    "projektmanager": 3,
+    "teamleiter": 1
+  },
+  "par_tag": {
+    "2026-11-26": 25,
+    "2026-11-27": 33,
+    "2026-11-28": 56,
+    "2026-11-29": 68
+  },
+  "fautes_restantes": {
+    "lecteur 0 (lohn) : la porte de « buero-kalender » nomme « ka": 5,
+    "lecteur 1 (lohn) : la porte de « buero-kalender » nomme « ka": 2
+  },
+  "zeilen": [
+    {
+      "id": "2026-11-26|einsatzleiter|referenz-schicht-lesen|B01#v3",
+      "tag": "2026-11-26",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|kraftstoff-motiv-lesen|nr1#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|meine-woche-lesen|M03#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|checkliste-lesen|B01#v3",
+      "tag": "2026-11-26",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|zeiterfassung-lesen|M04#v3",
+      "tag": "2026-11-26",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|unterkunft|funktion|uh-r1#v3",
+      "tag": "2026-11-26",
+      "profil": "unterkunft",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|menue-r1#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|menue-r2#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|menue-r3#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-todosall#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-ziele#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-ueberwachung#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-cockpit#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-monat#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-finanzen#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-rentab#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-statzuord#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-dokumente#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-schulungen#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-urlaubverw#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-bestaetigungen#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-kosten#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-psakleidung#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-medizinisch#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|funktion|hoch474-lohnauto#v3",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|einsatzleiter|nachweis-panel-lesen|M04#v3",
+      "tag": "2026-11-27",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|verwaltung|pruefungsschein-lesen|funktionen#v3",
+      "tag": "2026-11-27",
+      "profil": "verwaltung",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|einsatzleiter|checkliste-neu-rechnen|B03#v3",
+      "tag": "2026-11-27",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|verwaltung|pflichten-deckung-lesen|luecke#v3",
+      "tag": "2026-11-27",
+      "profil": "verwaltung",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|lnb|baustelle-waehlen|B01#v3",
+      "tag": "2026-11-27",
+      "profil": "lnb",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|unterkunft|uebersicht-lesen|4-haeuser#v3",
+      "tag": "2026-11-27",
+      "profil": "unterkunft",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|lnb|lnw-vorbereitung-lesen|B01-M04#v3",
+      "tag": "2026-11-27",
+      "profil": "lnb",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|lohn|buero-kalender-lesen|november#v3",
+      "tag": "2026-11-27",
+      "profil": "lohn",
+      "quelle": "v3",
+      "verdikt": "autre-faute",
+      "fautes": [
+        "lecteur 0 (lohn) : la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender ») ; c'est un écran P5, et la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender »)",
+        "lecteur 1 (lohn) : la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender ») ; c'est un écran P5, et la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender »)"
+      ]
+    },
+    {
+      "id": "2026-11-27|lnb|bemerkung-lesen|B03#v3",
+      "tag": "2026-11-27",
+      "profil": "lnb",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|unterkunft|funktion|uu-r1#v3",
+      "tag": "2026-11-27",
+      "profil": "unterkunft",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|unterkunft|funktion|uu-r2#v3",
+      "tag": "2026-11-27",
+      "profil": "unterkunft",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|unterkunft|funktion|uu-r3#v3",
+      "tag": "2026-11-27",
+      "profil": "unterkunft",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|telefon-scroll|M04#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|kfa-r1#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|kfa-r2#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|mobbar-r1#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|mobbar-r2#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-statkosten#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-defizit#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-plan#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-quartal#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-bilanz#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-postfach#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-datencenter#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-fuel#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-lohn#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-lohnmonat#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-loehne#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-speicher#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-stamm#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-projekte#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-qmcockpit#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-27|mitarbeiter|funktion|hoch474-abweichungen#v3",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|projektmanager|machbarkeit-pruefen|auftrag#v3",
+      "tag": "2026-11-28",
+      "profil": "projektmanager",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|link-kopieren|kasten#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|import-vorschau|regeln-463-466#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lohn|funktion|U-BK-01#v3",
+      "tag": "2026-11-28",
+      "profil": "lohn",
+      "quelle": "v3",
+      "verdikt": "autre-faute",
+      "fautes": [
+        "lecteur 0 (lohn) : la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender ») ; c'est un écran P5, et la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender »)"
+      ]
+    },
+    {
+      "id": "2026-11-28|projektmanager|funktion|mb-r1#v3",
+      "tag": "2026-11-28",
+      "profil": "projektmanager",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|master|funktion|tiroir-r1#v3",
+      "tag": "2026-11-28",
+      "profil": "master",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lohn|funktion|U-BK-02#v3",
+      "tag": "2026-11-28",
+      "profil": "lohn",
+      "quelle": "v3",
+      "verdikt": "autre-faute",
+      "fautes": [
+        "lecteur 0 (lohn) : la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender ») ; c'est un écran P5, et la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender »)"
+      ]
+    },
+    {
+      "id": "2026-11-28|verwaltung|funktion|kunden-r1#v3",
+      "tag": "2026-11-28",
+      "profil": "verwaltung",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|projektmanager|funktion|mb-r2#v3",
+      "tag": "2026-11-28",
+      "profil": "projektmanager",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|master|funktion|tiroir-r2#v3",
+      "tag": "2026-11-28",
+      "profil": "master",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lohn|funktion|U-BK-03#v3",
+      "tag": "2026-11-28",
+      "profil": "lohn",
+      "quelle": "v3",
+      "verdikt": "autre-faute",
+      "fautes": [
+        "lecteur 0 (lohn) : la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender ») ; c'est un écran P5, et la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender »)",
+        "lecteur 1 (lohn) : la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender ») ; c'est un écran P5, et la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender »)"
+      ]
+    },
+    {
+      "id": "2026-11-28|verwaltung|funktion|kunden-r2#v3",
+      "tag": "2026-11-28",
+      "profil": "verwaltung",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|funktion|fav-r2#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|verwaltung|funktion|kunden-r3#v3",
+      "tag": "2026-11-28",
+      "profil": "verwaltung",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|funktion|tasten-r1#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lohn|funktion|U-BK-05#v3",
+      "tag": "2026-11-28",
+      "profil": "lohn",
+      "quelle": "v3",
+      "verdikt": "autre-faute",
+      "fautes": [
+        "lecteur 0 (lohn) : la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender ») ; c'est un écran P5, et la porte de « buero-kalender » nomme « kalender », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › buero-kalender »)"
+      ]
+    },
+    {
+      "id": "2026-11-28|verwaltung|funktion|kunden-r4#v3",
+      "tag": "2026-11-28",
+      "profil": "verwaltung",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|funktion|tasten-r2#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|verwaltung|funktion|kunden-r5#v3",
+      "tag": "2026-11-28",
+      "profil": "verwaltung",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|funktion|sd-r1#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|verwaltung|funktion|kunden-r7#v3",
+      "tag": "2026-11-28",
+      "profil": "verwaltung",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|funktion|sd-r3#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|funktion|sd-r4#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lnb|funktion|lnp-r2#v3",
+      "tag": "2026-11-28",
+      "profil": "lnb",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lnb|funktion|lnp-r5#v3",
+      "tag": "2026-11-28",
+      "profil": "lnb",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lnb|funktion|lnp-r6#v3",
+      "tag": "2026-11-28",
+      "profil": "lnb",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r1#v3",
+      "tag": "2026-11-28",
+      "profil": "lnb",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r2#v3",
+      "tag": "2026-11-28",
+      "profil": "lnb",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r3#v3",
+      "tag": "2026-11-28",
+      "profil": "lnb",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|funktion|ma-r1#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r4#v3",
+      "tag": "2026-11-28",
+      "profil": "lnb",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|funktion|U-ZE-09#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r5#v3",
+      "tag": "2026-11-28",
+      "profil": "lnb",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|funktion|U-ZE-10#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|funktion|U-ZE-11#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|funktion|U-ZE-12#v3",
+      "tag": "2026-11-28",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|sm-r1#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|sm-r2#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|sm-r3#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|sm-r4#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-material#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-matverfolgung#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-ln#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-notation#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-wa#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-unbest#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-durchfuehrung#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-msgs#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-auditmappe#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-dokumentation#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-verlauf#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-diagnose#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-konto#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|funktion|hoch474-showroom#v3",
+      "tag": "2026-11-28",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|nav-lupe|sahin#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|nav-favoriten|unbest#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|nav-tasten|kurz#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|master|tutorial-start|alle-profile#v3",
+      "tag": "2026-11-29",
+      "profil": "master",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|master|tutorial-null-schreiben|uebungsmodus#v3",
+      "tag": "2026-11-29",
+      "profil": "master",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|master|tutorial-telefon|375px#v3",
+      "tag": "2026-11-29",
+      "profil": "master",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|akte-r1#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|akte-r2#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|akte-r3#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|akte-r4#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|teamleiter|funktion|bl-r1#v3",
+      "tag": "2026-11-29",
+      "profil": "teamleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|akte-r5#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|akte-r6#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|akte-r7#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|akte-r8#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|akte-r9#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|akte-r10#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|akte-r11#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r1#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r3#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r4#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r5#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r6#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r8#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r1#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r2#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r3#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r4#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r6#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r7#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r11#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r13#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r15#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r16#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r17#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r18#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r23#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r24#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r25#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|iv-r1#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|iv-r2#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|iv-r3#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|nw-r1#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|nw-r2#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|nw-r3#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|nw-r4#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|lupe-r1#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|lupe-r2#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|lupe-r3#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|nav-r1#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|nav-r2#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|nav-r3#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|faden-r1#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|faden-r2#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|faden-r3#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|funktion|wp-r1#v3",
+      "tag": "2026-11-29",
+      "profil": "einsatzleiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|menue-tiroir|375px#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|mobbar|375px#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|funktion|mad-r2#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|funktion|mad-r4#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-antr#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-abwesenheiten#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-todos#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-unterkunft#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fahrgemeinschaft#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fzliste#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fzzuord#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fzprotokoll#v3",
+      "tag": "2026-11-29",
+      "profil": "mitarbeiter",
+      "quelle": "v3",
+      "verdikt": "jouable",
+      "fautes": []
+    }
+  ]
+}

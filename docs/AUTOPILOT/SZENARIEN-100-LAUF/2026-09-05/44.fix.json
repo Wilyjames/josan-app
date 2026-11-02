@@ -1,0 +1,60 @@
+{
+  "nr": "S44",
+  "titre": "Der abgelaufene TÜV sagt nein bis an die Tanksäule",
+  "rolle": "CORRECTEUR (Opus) — maison, 05.09.2026",
+  "repariert": [
+    {
+      "was": "LE REFUS DE L'ÜBERNAHME SELF-SERVICE (QR) NE DISAIT NI SON REFUS À L'ENTRÉE, NI SA DATE. Cellule « Fuhrpark (QR) » du tableau d'impact : « L'Übernahme self-service refuse AVEC LA DATE — TÜV abgelaufen seit 31.08.2026 » ; signature d'échec nommée par le scénario : « le refus s'affiche sans sa date ». MESURÉ DANS LE CODE : le QR du pare-brise mène à ?fz=<id> → MaFahrzeugPanel (src/legacy/App.jsx:11887) → FahrzeugProtokollSheet. Ce sheet affichait à l'entrée l'état du FÜHRERSCHEIN, avec sa date (n°332, l.84-92 avant correctif), et RIEN du TÜV : le protocole s'ouvrait en entier sur un véhicule interdit de route — kilométrage, réservoir, état, deux clauses cochées, signature au doigt — et le refus n'arrivait qu'au bout, levé par fuhrparkRepository.protokollAnlegen (repository.js:731-733), sans jamais nommer depuis quand. Le n°331 avait corrigé la MÊME cécité sur l'AUTRE surface (liste « ÜBERGABE / RÜCKGABE JE FAHRZEUG » du Fuhrpark-Manager, FuhrparkBereich.jsx:969-978) ; le sheet — celui que le salarié ouvre seul, sur un parking, à 05:50 — était resté muet. CORRECTIF : (1) tuevSperrGrund(fahrzeug, now) rend les pièces du refus SÉPARÉES (wort/datum/hinweis/tage), le mot passant par tt() et la date restant une date ; (2) tuevDatumLabel(iso) rend « 2026-08-31 » → « 31.08.2026 » sans Date, sans locale, sans fuseau (une échéance ne doit pas glisser d'un jour en changeant de machine) ; (3) le sheet montre la ligne « ⛔ TÜV abgelaufen seit 31.08.2026 — Übernahme nicht möglich » EN PREMIÈRE LIGNE du formulaire, avant le kilométrage, et rend le bouton « Übernahme verbindlich unterschreiben » inerte. LA RÜCKGABE N'EST PAS TOUCHÉE (doctrine n°331 ⑦ : c'est le seul geste qui sort la voiture de la circulation) ; fahrzeugNutzungssperre — la SERRURE, traduite en six langues, sur laquelle la Zuordnung et le dépôt s'assoient — n'est pas touchée non plus, et le banc n°331 qui la pointe caractère pour caractère reste vert.",
+      "wo": "src/modules/fuhrpark/logic.js (TUEV_SEIT_WORT, TUEV_SPERR_HINWEIS, tuevDatumLabel, tuevSperrGrund — ajoutés après fahrzeugAuswahlLabel) ; src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx (import, const tuevSperre, ligne de refus en tête de .fp-form, garde du bouton)",
+      "beweis": "npx vitest run src/modules/fuhrpark src/modules/fahrgemeinschaft --no-file-parallelism → 55 fichiers / 709 tests verts, dont le banc neuf agenten-szenario-s44-der-tuev-sagt-nein-mit-datum.test.js (14 tests) et n331-die-schluesseluebergabe-schwieg-ueber-den-tuev.test.js (9 tests, intact). Le banc prouve : ② « TÜV abgelaufen seit 31.08.2026 » mot pour mot sur P-FZ-HAN-JS-207 au 07.09 (tage = -7) ; ③ P-FZ-HAN-JS-412 (TÜV 30.09) ne refuse rien ; ⑤⑥ bord ④ du scénario — rien n'est figé, la même fiche donne deux verdicts sous deux horloges, le jour de l'échéance on roule encore ; ⑦ la serrure du n°331 rend toujours son motif à la lettre ; ⑨ la date ne passe JAMAIS par tt() ; ⑪ ni la ligne ni le verrou ne pèsent sur la Rückgabe ; ⑬ bord ① du scénario — double scan de -207 sur le VRAI dépôt : deux refus, zéro protocole, mitarbeiterId toujours null ; ⑭ -412 se prend, km 84 210. npx eslint sur les trois fichiers : 0 problème."
+    }
+  ],
+  "offen": [
+    {
+      "was": "LA KRAFTSTOFF-ANFRAGE CITANT UN VÉHICULE SANS TÜV : LE SCÉNARIO VEUT UN REFUS, LA DOCTRINE ÉCRITE VEUT UN AVERTISSEMENT. PORTE D'ARGENT — JE NE TRANCHE PAS.",
+      "scenario_S44": "« Lun. 07.09, 08:02 — Kowalski dépose une KraftstoffAnfrage en désignant P-FZ-HAN-JS-207 comme véhicule du trajet. LA PORTE REFUSE et nomme le manque : le véhicule n'a pas de TÜV valable. Il recommence avec -412 : accepté, KA-2026-0413. » Tableau d'impact : « refus visible avant le formulaire, motif nommé ». Signature d'échec : « la Kraftstoff-Anfrage passe sur un véhicule sans TÜV ».",
+      "doctrine_ecrite_contraire": "src/modules/fuhrpark/logic.js, en-tête de fahrzeugNutzungssperre : « Un TÜV dépassé = interdiction légale de rouler → on BLOQUE l'affectation (Zuordnung) et ON AVERTIT à la sélection dans la Kraftstoff-Anfrage. » Reprise mot pour mot dans l'en-tête du banc n°331 : « le motif s'affiche là où CHOISIR c'est UTILISER (… Kraftstoff-Anfrage …) » — s'AFFICHE, pas refuse.",
+      "etat_mesure_du_code": "src/modules/kraftstoff/repository.js:350 einreichen() n'a AUCUNE garde TÜV : ses seules gardes sont l'identité du destinataire, l'idempotence clientRequestId et torPruefen(anfrage) (la Schicht). L'écran, lui, avertit deux fois sur la même ligne : KraftstoffAnfrage.jsx:531 (« · TÜV abgelaufen — bitte melden ») et :596 (« · ⛔ TÜV abgelaufen — bitte melden »). Le véhicule reste sélectionnable et la demande part.",
+      "les_chiffres": "Le scénario chiffre la suite : KA-2026-0413 sur -412, 100,00 € accordés sur 120,00 € demandés, motif « Streckenlänge KW37 ». Un refus posé sur einreichen() changerait ce qui peut être demandé sur toute la flotte : au 05.09 la base d'exploitation porte 44 véhicules réels DA-AB-*, dont le nombre à TÜV dépassé n'a PAS été compté ce passage — c'est le chiffre qu'il faut avant de fermer la porte, et il se lit en une fois sur FUHRPARK > Fahrzeugliste (chip ABGELAUFEN).",
+      "la_question_pour_wilfrid": "Le carburant se demande-t-il POUR UN TRAJET (alors le TÜV refuse, comme la Zuordnung) ou POUR UN HOMME (alors il avertit, et c'est le Fuhrpark qui range la voiture) ? Si c'est le refus : il se pose dans kraftstoffRepository.einreichen, il doit nommer le véhicule et sa date comme le fait désormais l'Übernahme, et il rendra rouges les Anfragen déjà déposées sur des véhicules expirés.",
+      "ecran_manquant": false
+    }
+  ],
+  "faux_rouges": [
+    {
+      "was": "« aucun <select> de véhicules trouvé sur Kfz-Kosten / Versicherung au premier écran » (akte du mesureur, verdict « non concluant »)",
+      "verdict": "FAUX ROUGE — l'app est conforme, la sonde a lu trop tôt.",
+      "preuve": "Les deux <select> existent et portent DÉJÀ le marquage attendu : FuhrparkBereich.jsx:1685 (Kfz-Kosten, dans le formulaire ouvert par « ＋ Kfz-Kosten ») et :1608 (Versicherung, formulaire « ＋ Versicherung »), tous deux rendus par fahrzeugAuswahlLabel(f) — qui suffixe « — ⚠ TÜV abgelaufen » (logic.js:76-82, Q27). L'écran Ereignisse en porte DEUX (filtre en haut :1383 + formulaire :1392), et c'est celui-là que le mesureur a lu VERT : d'où l'illusion que les autres n'en avaient pas. CORRECTIF DE SONDE, pas d'app : cliquer « ＋ Kfz-Kosten » / « ＋ Versicherung » AVANT de chercher le <select>.",
+      "app_touchee": false
+    },
+    {
+      "was": "« PLANUNG > Kraftstoff > Anfragen est un écran de revue sans bouton de création » (découverte structurelle du mesureur)",
+      "verdict": "FAUX ROUGE — c'est la forme voulue, pas un écran manquant.",
+      "preuve": "LeitstandAnfragen.jsx est l'écran de CELUI QUI TRANCHE (Sabine Krug accorde 100,00 € sur 120,00 €) ; la demande naît chez le Mitarbeiter, dans KraftstoffAnfrage.jsx (le Stepper à étapes, dont l'étape véhicule porte l'avertissement TÜV lignes 531 et 596). Deux rôles, deux écrans — la porte de création côté Leitstand serait le vrai défaut. À rejouer sous le rôle p-rolle-mitarbeiter, profil Kai Braun.",
+      "app_touchee": false
+    },
+    {
+      "was": "Cellule Fahrgemeinschaft attendue « Fahrzeug nicht einsatzbereit (TÜV) » — non jouée par le mesureur (aucun équipage semé)",
+      "verdict": "NON MESURÉ, mais la porte existe et parle : src/modules/fahrgemeinschaft/logic.js:1018 pousse { typ: \"fahrzeug_problem\", text: <le motif de la serrure> } dès que fahrzeugNutzungssperre mord, jugé AU JOUR DU TRAJET (fg.datum), pas au jour où on regarde. Le texte rendu est le motif complet de la maison (« TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden … »), plus précis que la paraphrase du scénario ; le tableau d'impact exige « jamais un silence », et il n'y a pas de silence. AUCUNE CORRECTION FAITE : la cellule demande un semis d'équipage FG sur P-FZ-HAN-JS-207, pas un correctif.",
+      "app_touchee": false
+    }
+  ],
+  "fichiers": [
+    "src/modules/fuhrpark/logic.js",
+    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "src/modules/fuhrpark/__tests__/agenten-szenario-s44-der-tuev-sagt-nein-mit-datum.test.js"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [
+    {
+      "de": "TÜV abgelaufen seit",
+      "fr": "CT expiré depuis",
+      "en": "MOT expired since",
+      "tr": "Muayene süresi doldu, bitiş tarihi:",
+      "pl": "Przegląd wygasł dnia",
+      "ro": "ITP expirat din"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "UN SEUL MOT NEUF. « Übernahme nicht möglich » (le conseil du refus) existait déjà traduit en six langues — c'est le mot que le n°332 dit pour le permis à trois lignes de là, et un homme qui lit les deux refus doit lire la même langue. Seul « TÜV abgelaufen seit » est neuf : rendu ci-dessus, les six versions proposées, à verser par le responsable i18n (je n'édite pas src/i18n*.js). Sans lui, tt() rend l'allemand — le refus reste lisible et daté dans toutes les langues, seul le mot « seit » reste allemand.\n\nCE QUE JE N'AI PAS TOUCHÉ, ET POURQUOI. (1) fahrzeugNutzungssperre : c'est la serrure, traduite ×6, épinglée caractère pour caractère par le banc n°331 ; y coudre la date aurait perdu les six traductions (une chaîne composée ne retrouve plus sa clé i18n) et cassé un banc voisin. La date se dit donc là où on la LIT — à l'écran, en pièces séparées. (2) Le motif levé par protokollAnlegen : le sheet refuse désormais AVANT que la porte soit atteinte, et composer là-bas aurait produit « TÜV abgelaufen — … (erst neuen TÜV eintragen) · seit 31.08.2026 », redondant et non traduit. La porte reste la serrure ; l'écran porte la date. Si Wilfrid veut la date jusque dans l'erreur serveur, c'est le même geste que la question Kraftstoff ci-dessus et il se pose au même endroit.\n\nPOUR LE PROCHAIN MESUREUR DE S44, les cellules encore non lues et OÙ elles se jouent : scan QR self-service → ouvrir /?fz=<id du véhicule> sous le rôle p-rolle-mitarbeiter (profil Kai Braun), onglet PROFIL, section « MEIN FAHRZEUG » — le sheet s'ouvre seul et doit maintenant montrer « ⛔ TÜV abgelaufen seit 31.08.2026 — Übernahme nicht möglich » en PREMIÈRE ligne du formulaire, bouton Übernahme grisé, bascule « ↩ Rückgabe » toujours vivante ; Kfz-Kosten / Versicherung → cliquer « ＋ » d'abord, le <select> marqué est DANS le formulaire ; KraftstoffAnfrage → côté Mitarbeiter, jamais côté Leitstand ; Fahrgemeinschaft → semer un équipage P-FG-* sur P-FZ-HAN-JS-207 avant de lire la colonne Grund. Le sol du 04.09 tient : P-FZ-HAN-JS-207 (TÜV 31.08.2026), -412 (30.09.2026), -88 (sans TÜV) sont dans la Fahrzeugliste."
+}

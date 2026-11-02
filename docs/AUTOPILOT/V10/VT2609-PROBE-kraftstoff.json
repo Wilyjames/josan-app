@@ -1,0 +1,273 @@
+{
+  "joue_le": "2026-09-10T18:34:17.675Z",
+  "rapport": "VT2609-PROBE-kraftstoff.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "vt2609-kraftstoff-oracle",
+      "origine": "VT2609 · datensatz.json kosten[quelle=kraftstoff] (32 Anfragen), orakel.json kosten.kraftstoff = 8 400 €",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Kraftstoff (Leitstand) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Σ Freigegeben gesamt du Bericht = 8690,00 €, la somme des 27 Anfragen libérées du monde — lu oui"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Belege porte un Beleg par Anfrage libérée : 27 attendus, 27 lus"
+        },
+        {
+          "ok": true,
+          "phrase": "la somme des Belege lus, 8400,00 €, est le coût Kraftstoff du monde, 8400,00 € (oracle kosten.kraftstoff, ce qui arrive en Statistik)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écart Freigegeben moins Belege, 290,00 €, est la somme des Rückzahlungen et Lohnabzüge du monde"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Rückzahlungen compte 3 quittances erledigt (le monde en a 3)"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız : la Rückzahlung de 100,00 € est quittancée dans l'onglet Rückzahlungen"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński : la Rückzahlung de 50,00 € est quittancée dans l'onglet Rückzahlungen"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya : la Rückzahlung de 30,00 € est quittancée dans l'onglet Rückzahlungen"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "au moins la moitié des montants distincts acceptés (9) se lisent dans les vues du Leitstand (vus : 9)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "texte_leitstand": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen 🧾 Belege & Konten 🛠 Zuordnung27 ↩ Rückzahlungen Σ Bericht ⛽ ANFRAGEN — FREIGABE (0 offen) 6040,00 € bisher diesen Monat 18120,00 € hochgerechnet auf den Monat Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung. M11 Sarah Collins ABGESCHLOSSEN 05.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 500,00 € FREIGEGEBEN 500,00 € 📝 Umweg M07 Kamil Nowak ABGESCHLOSSEN 05.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 300,00 € FREIGEGEBEN 300,00 € 📝 Umweg M03 Camille Perrin ABGELEHNT 04.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 100,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: offline sans km → refus ↩ Entscheidung zurücknehmen M09 Mehmet Yıldız ABGELEHNT 03.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 100,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: confirmed shift obligatoire → refus ↩ Entscheidung zurücknehmen M10 Tobias Reim ABGESCHLOSSEN 02.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 300,00 € FREIGEGEBEN 300,00 € 📝 FG M10 Tobias Reim ABGESCHLOSSEN 02.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 300,00 € FREIGEGEBEN 300,00 € 📝 Startpunkt changé M15 Burak Şahin ABGESCHLOSSEN 02.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 500,00 € FREIGEGEBEN 500,00 € 📝 OCR correct M01 Jonas Weber ABGESCHLOSSEN 01.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 300,00 € FREIGEGEBEN 300,00 € 📝 Beleg multiple M01 Jonas Weber ABGESCHLOSSEN 01.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 200,00 € FREIGEGEBEN 200,00 € 📝 illisible puis Beleg nachreichen M07 Kamil Nowak ABGESCHLOSSEN 01.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 250,00 € FREIGEGEBEN 250,00 € 📝 Beleg multiple M13 Piotr Zieliński ABGELEHNT 01.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 100,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: véhicule TÜV expiré → refus ↩ Entscheidung zurücknehmen M12 Ioana Dumitru ABGESCHLOSSEN 30.09.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 300,00 € FREIGEGEBEN 300,00 € 📝 ",
+        "onglet_belege": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen 🧾 Belege & Konten 🛠 Zuordnung27 ↩ Rückzahlungen Σ Bericht ⏳ 0 Anfrage(n) warten auf Freigabe — Reiter „Anfragen“. 🧾 FREIGEGEBEN — BELEG FEHLT (0) Nichts in dieser Stufe. 🔍 BELEG ERHALTEN — PRÜFUNG (0) Nichts in dieser Stufe. ✓ ABGESCHLOSSEN (27) M11 Sarah Collins ⭐ Besonderheit 05.10.2026 00:00 Vorschlag: 500,00 € Freigegeben: 500,00 € Gesendet: 500,00 € 🧾 Beleg: 500,00 € ✓ geprüft · 07.10.2026 00:00 ↩ Prüfung wieder "
+        },
+        "onglet_zuordnung": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen 🧾 Belege & Konten 🛠 Zuordnung27 ↩ Rückzahlungen Σ Bericht Σ PAUSCHALE BESONDERE FAHRTEN 0,00 € Keine pauschalisierten Tankbelege — alles ist zugeordnet oder zuordenbar. 🔗 Alle automatischen Vorschläge übernehmen (27) Aus der Schicht-Konsum der Mitarbeiter mit Auto — jederzeit einzeln überschreibbar. 🔗 AUTOMATISCH ZUORDENBAR (SCHICHT · MITARBEITER MIT AUTO) (27) Aus der genehmigten Fahrtstrecke des Mitarbeiters vorgesch"
+        },
+        "onglet_bericht": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen 🧾 Belege & Konten 🛠 Zuordnung27 ↩ Rückzahlungen Σ Bericht Σ BERICHT — BAUSTELLEN vs BESONDERHEITEN Tag Woche Monat Jahr 0,00 € 🛠 BAUSTELLEN (MIT SCHICHT) 0 ANFRAGEN · VORSCHLAG 0,00 € 8690,00 € ⭐ BESONDERHEITEN 27 ANFRAGEN · VORSCHLAG 8690,00 € 8690,00 € Σ FREIGEGEBEN GESAMT 0 NOCH OHNE FREIGABE ZEITRAUM 🛠 BAUSTELLEN ⭐ BESONDERHEITEN Σ FREIGEGEBEN N VORSCHLAG FREIGEGEBEN N VORSCHLAG FREIGEGEBEN ▸ KW 41/2026 – – – 2 800"
+        },
+        "onglet_rckzahlungen": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen 🧾 Belege & Konten 🛠 Zuordnung27 ↩ Rückzahlungen Σ Bericht 🔎 ERKANNTE FÄLLE — GELD MUSS ZURÜCK (0) Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall, oder der Mitarbeiter ist nicht (mehr) eingeplant. ✓ Kein offener Fall — alles sauber. 🧾 BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO (3) Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als "
+        },
+        "onglet_anfragen": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen 🧾 Belege & Konten 🛠 Zuordnung27 ↩ Rückzahlungen Σ Bericht ⛽ ANFRAGEN — FREIGABE (0 offen) 6040,00 € bisher diesen Monat 18120,00 € hochgerechnet auf den Monat Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung. M11 Sarah Collins ABGESCHLOSSEN 05.10.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 500,00 € FREIGEGEBEN 500,00 € 📝 Umweg M07 Kamil Nowak "
+        },
+        "welt_freigegeben": 8690,
+        "oracle_kraftstoff": 8400,
+        "belege_gelesen": {
+          "n": 27,
+          "summe": 8400
+        },
+        "rueckzahlungen": {
+          "welt": [
+            [
+              "m09",
+              100
+            ],
+            [
+              "m13",
+              50
+            ],
+            [
+              "m02",
+              30
+            ]
+          ],
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen 🧾 Belege & Konten 🛠 Zuordnung27 ↩ Rückzahlungen Σ Bericht 🔎 ERKANNTE FÄLLE — GELD MUSS ZURÜCK (0) Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall, oder der Mitarbeiter ist nicht (mehr) eingeplant. ✓ Kein offener Fall — alles sauber. 🧾 BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO (3) Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als Schuld auf dem Kraftstoff-Konto des Mitarbeiters. Sie wird hier nur ANGEZEIGT — abgerechnet wird sie"
+        },
+        "mitarbeiter_impliques": [
+          "m03",
+          "m05",
+          "m01",
+          "m09",
+          "m06",
+          "m10",
+          "m11",
+          "m08",
+          "m13",
+          "m12",
+          "m02",
+          "m14",
+          "m07",
+          "m15",
+          "m04"
+        ],
+        "betraege_distincts": [
+          300,
+          250,
+          350,
+          400,
+          335,
+          500,
+          200,
+          230,
+          225
+        ],
+        "betraege_vus": [
+          300,
+          250,
+          350,
+          400,
+          335,
+          500,
+          200,
+          230,
+          225
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-staging",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T19:19:02.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-staging\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "familie": "tor-sonstigeAntraegeRepository-tauschUmsetzen",
+  "schirm": "antr",
+  "braucht": ["id"],
+  "toren": ["sonstigeAntraegeRepository.tauschUmsetzen"],
+  "schritte": [
+    { "klick": "[data-anker=\"antrag.${eingabe.id}\"] button:has-text(\"Tausch jetzt im Plan eintragen\")" }
+  ],
+  "anmerkung": "Même correction/ancre que genehmigungZuruecknehmen (SonstigeAntraegeBereich.jsx:164, data-anker=\"antrag.\"+a.id, réel). Bouton :297-304 (a.typ===\"tausch\" && a.status===\"genehmigt\", pas de boîte) → umsetzen() → sa.tauschUmsetzen. Catalogue vérifié sans doublon."
+}

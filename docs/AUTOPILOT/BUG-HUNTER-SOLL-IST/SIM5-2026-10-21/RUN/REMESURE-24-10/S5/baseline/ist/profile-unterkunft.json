@@ -1,0 +1,7899 @@
+{
+ "schema": "sim5-s3-mesure-droits-v1",
+ "ligne": "S5",
+ "role": "unterkunft",
+ "konto": "p-rolle-unterkunft",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "etat_du_releve": "COMPLET",
+ "t0_berlin": "2026-10-21T17:13:15.092Z",
+ "lundi_de_mesure": "2026-10-19",
+ "connexion": {
+  "deja": false,
+  "grund": "la barre laterale est rendue : l'app ne se rend pas sans session"
+ },
+ "arrivee": {
+  "ok": false,
+  "ursache": "schirm",
+  "grund": "l'app ne s'est pas posée en 90 s (chargement : non)",
+  "maison": false,
+  "chemin": "/",
+  "vues": []
+ },
+ "menu_soll_ist": {
+  "attendu": [
+   "abweichungen",
+   "abwesenheiten",
+   "assistent",
+   "bilanz",
+   "datencenter",
+   "dokumentation",
+   "fahrgemeinschaft",
+   "konto",
+   "lage",
+   "monat",
+   "msgs",
+   "plan",
+   "postfach",
+   "quartal",
+   "showroom",
+   "todos",
+   "unterkunft"
+  ],
+  "observe": [],
+  "manquantes": [
+   "abweichungen",
+   "abwesenheiten",
+   "assistent",
+   "bilanz",
+   "datencenter",
+   "dokumentation",
+   "fahrgemeinschaft",
+   "konto",
+   "lage",
+   "monat",
+   "msgs",
+   "plan",
+   "postfach",
+   "quartal",
+   "showroom",
+   "todos",
+   "unterkunft"
+  ],
+  "en_trop": []
+ },
+ "stammdaten_surcharges": {
+  "cles": [
+   "absenzRegeln",
+   "austritte",
+   "baustellenAdr",
+   "chefTel",
+   "dokumentRegel",
+   "fuelBudget",
+   "funktionen",
+   "istToleranz",
+   "kombinationen",
+   "kunden",
+   "kundenStammdaten",
+   "mitarbeiter",
+   "nachweisSaetze",
+   "pausenregel",
+   "preis",
+   "psa",
+   "rollen",
+   "schreibrechte",
+   "urlaubTage",
+   "verbrauch",
+   "zielStunden"
+  ],
+  "schreibrechte": {
+   "kosten": [
+    "master",
+    "chefin",
+    "statistiker",
+    "lnb"
+   ],
+   "material": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "material"
+   ],
+   "bestaetigung": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "teamleiter"
+   ],
+   "lohn_abzuege": [
+    "master",
+    "chefin",
+    "lohn"
+   ],
+   "kraftstoff": [
+    "master",
+    "chefin",
+    "kraftstoff"
+   ]
+  },
+  "schreibrechte_type": "object",
+  "nombre_mitarbeiter": 124,
+  "nombre_funktionen": 0,
+  "taille_octets": 33187
+ },
+ "mes_ecrans": [
+  {
+   "vue": "unterkunft",
+   "pfad_demande": "/unterkunft",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app ne s'est pas posée en 60 s (chargement : non)"
+   },
+   "chemin_obtenu": "/unterkunft",
+   "maison": true,
+   "attentes_supplementaires": 1,
+   "refus_lu": null,
+   "ecran_texte": "Unterkunft 88 🔎 🌙 Deutsch ▾ 🔑 UNTERKUNFT & FAHRTEN › Unterkunft ☆ 🔗 Link kopieren 🧭 Entscheidung 📊 Übersicht 🏠 Unterkünfte 🏗 Baustellen 📄 Verträge & «personne masquée» und geplanter Einsatz: Bedarf, Wirtschaftlichkeit und Dringlichkeit mit Formel. Es wird nichts gebucht. Parameter · Vorschlag, von JOSAN zu bestätigen Fahrtregel: Tankgeld mit den Werten aus Kraftstoff (8 l/100 km × 2,00 €/l) · Wortlaut 273 Alle · 31 «personne masquée» · 0 Unterkunft prüfen · 23 Unterkunft vorhanden · 1 Angaben fehlen · 7 Kandidat von Hand eintragen «personne masquée» VT2609-B02 Mannheim UNTERKUNFT PRÜFEN täglich pendeln ≈ 5600,00 € für 16 Tage ; Unterkunft lohnt sich bis 5250,00 € 16 Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren «personne masquée»: Unterkunft suchen, oder tägliche Fahrt mit Grund festhalten ENTFERNUNG (EINFACH) unbekannt GESCHÄTZT (PLZ-Heuristik: nah) Entfernung berechnen FAHRBELASTUNG unbekannt NÄCHTE 3 4 Tage − 1 = 3 «personne masquée» in Folge: 4 (24.09.2026 → 27.09.2026) WIEDERHOLTE FAHRTEN prüfen Entfernung unbekannt TANKGELD (KRAFTSTOFF) 5600,00 € 16 × 350,00 € = 5600,00 € täglich pendeln ; mit Unterkunft nur Hin am Anfang und Zurück am Ende ≈ 350,00 € Unterkunft lohnt sich bis 5250,00 € · 350,00 € pro Nacht aus bisherigen Tank-Anfragen: 1 Tag(e) UNTERKUNFT prüfen Preis pro Nacht unbekannt Wirtschaftlichkeitsgrenze: 1750,00 € pro Nacht kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273) ERSPARNIS prüfen Fahrt oder Unterkunft unbekannt Schwelle: 15 % DRINGLICHKEIT MITTEL Einsatz läuft seit 27 Tag(en) 4 Tage in «personne masquée» bis: 21.09.2026 «personne masquée» VT2609-B02 Mannheim · 24.09.2026 → 27.09.2026 «personne masquée» des Mitarbeiters wird nie mitgegeben. Suchen bei «personne masquée» bei «personne masquée» späte «personne masquée» ERFAHRUNG ERFAHRUNGSGEDÄCHTNIS Nicht gelesen — das ist nicht „keine Lehre“. EIGENE UNTERKUNFT externes Angebot ▾ ANGEBOT QUELLE LINK PLÄTZE PREIS GESAMT PREIS PRO NACHT FIXKOSTEN LOKALE FAHRTEN STORNOKOSTEN STORNOBEDINGUNGEN GEPRÜFT AM Datum wählen 📅 GRUND DER ENTSCHEIDUNG (PFLICHT BEI FAHRT) «personne masquée» offen Entscheidung festhalten «personne masquée»",
+   "ecran_longueur": 49279,
+   "lectures": [],
+   "ecritures": []
+  },
+  {
+   "vue": "fahrgemeinschaft",
+   "pfad_demande": "/fahrgemeinschaft",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/fahrgemeinschaft",
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "refus_lu": null,
+   "ecran_texte": "Fahrgemeinschaft 88 🔎 🌙 Deutsch ▾ 🔑 UNTERKUNFT & FAHRTEN › Fahrgemeinschaft ☆ 🔗 Link kopieren 🎯 Vorschläge 🚗 Fahrten 🧐 Nicht optimiert ⚠ Probleme (9) 📊 Statistik TAG Mi., 21.10.2026 📅 🎯 VORSCHLÄGE (0) BAUSTELLE VT2609-B01 Frankfurt (3 👷) ▾ 🔄 Analyse aktualisieren «personne masquée» gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund. ⚖️ Szenarien vergleichen Szenarien A–D «personne masquée» unter vier Umweg-Einstellungen: je mehr Gruppen, desto weniger Fahrzeuge und desto größer der Umweg. «personne masquée», keine Entscheidung. 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.",
+   "ecran_longueur": 760,
+   "lectures": [
+    {
+     "cle": "app:demoglobal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:index",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:07.09-13.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:14.09-20.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:21.09-27.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:19.10-25.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:05.10-11.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:28.09-04.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:12.10-18.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:23.11-29.11.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:30.11-06.12.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:wa",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelwk",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:msgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:antraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:qualis",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:abschluss",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dispomsgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:anwesen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:zeitbefunde",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:verf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:rechnreg",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ist",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dispoprofiles",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:durchfuehrung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:psaq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:showroom",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:ui",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:kaskade_journal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:material",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "foto:d:p-rolle-unterkunft@josan-test.invalid",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_zuordnungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_vorschlaege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidung_regeln",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:unterkunft_regeln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_vertraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:distanzmatrix",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaften",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:nichtkonformitaeten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dossiers",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lnklaerung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lehren",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:ln_postfach",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dokumentregister_zeiger",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:woerterbuch",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:fahrgemeinschaft_regeln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_probleme",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:erinner",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:planungsfaelle",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelreq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:warueck",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:projekte",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ketten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "geo:a2eb56fc46a96f52d58538e5bc72b3de",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaft",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelreq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_papierkorb",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dokumente",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "geo:a2eb56fc46a96f52d58538e5bc72b3de",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "like.state:eventlog_tag_%",
+     "statut": 200,
+     "lignes": 5
+    },
+    {
+     "cle": "geo:a43386838c37f6a009987509362db02b",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog_stand",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "geo:05877fbc513a81e16b123271b2299983",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "geo:5102ca8f5855d851071d38cb11c2148b",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "geo:e4d73d9236a011ed9a06a8501910f706",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "geo:025d5410eb8fc332349af30aa34eaef9",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "geo:0834bf30701900ffca0cb5701223ab46",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog_stand",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "geo:a2b553bd6054eafa41ef0d320166ca46",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:nichtkonformitaeten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lnklaerung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln_postfach",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:material",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dokumentregister_zeiger",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dossiers",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaften",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lehren",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:unterkunft_zuordnungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:woerterbuch",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:unterkunft_entscheidung_regeln",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:unterkunft_entscheidungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:distanzmatrix",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_vorschlaege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_vertraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_regeln",
+     "statut": 200,
+     "lignes": 1
+    }
+   ],
+   "ecritures": [
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "PATCH",
+     "cle": "state:eventlog",
+     "chemin": "/rest/v1/app_state",
+     "statut": 200
+    },
+    {
+     "methode": "PATCH",
+     "cle": "state:eventlog_stand",
+     "chemin": "/rest/v1/app_state",
+     "statut": 200
+    }
+   ]
+  },
+  {
+   "vue": "abwesenheiten",
+   "pfad_demande": "/abwesenheiten",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/abwesenheiten",
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "refus_lu": null,
+   "ecran_texte": "Abwesenheiten 88 🔎 🌙 Deutsch ▾ 🔑 KOMMUNIKATION › Abwesenheiten ☆ 🔗 Link kopieren 👥 Übersicht 🕐 Zeiterfassung 📅 ABWESENHEITEN — WER FEHLT WANN nur aktuelle & kommende «personne masquée» und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen). Heute abwesend (0): niemand — alle an Bord 💪 📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (18) «personne masquée» gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. «personne masquée» zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 «personne masquée» · 24.09.26 – 24.09.26 · 27 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 25.09.26 – 25.09.26 · 26 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 25.09.26 – 25.09.26 · 26 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 28.09.26 – 28.09.26 · 23 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 29.09.26 – 29.09.26 · 22 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 29.09.26 – 29.09.26 · 22 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 29.09.26 – 29.09.26 · 22 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 29.09.26 – 29.09.26 · 22 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 29.09.26 – 29.09.26 · 22 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 30.09.26 – 30.09.26 · 21 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 30.09.26 – 30.09.26 · 21 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 30.09.26 – 30.09.26 · 21 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 30.09.26 – 30.09.26 · 21 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 02.10.26 – 02.10.26 · 19 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 02.10.26 – 02.10.26 · 19 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 «personne masquée» · 02.10.26 – 02.",
+   "ecran_longueur": 2636,
+   "lectures": [
+    {
+     "cle": "state:fahrgemeinschaft",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_regeln",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_probleme",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:erinner",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:warueck",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:planungsfaelle",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_papierkorb",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:fuelreq",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "geo:8b37f561166dace4f6bc27eacdae199b",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:fuelreq",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "app:demoglobal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:index",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:07.09-13.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:14.09-20.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:05.10-11.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:30.11-06.12.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:21.09-27.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:23.11-29.11.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:19.10-25.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:12.10-18.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:28.09-04.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:wa",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:msgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:qualis",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ist",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:psaq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:showroom",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:rechnreg",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelwk",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:antraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:abschluss",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:zeitbefunde",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:anwesen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:durchfuehrung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dispomsgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dispoprofiles",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:ui",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_zuordnungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:kaskade_journal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidung_regeln",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "foto:d:p-rolle-unterkunft@josan-test.invalid",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:fahrgemeinschaften",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_vertraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:nichtkonformitaeten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:material",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_vorschlaege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:warueck",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln_postfach",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:woerterbuch",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:unterkunft_regeln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lehren",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:distanzmatrix",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lnklaerung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:planungsfaelle",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:erinner",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:projekte",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ketten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dokumentregister_zeiger",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dossiers",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog_stand",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelreq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "like.state:eventlog_tag_%",
+     "statut": 200,
+     "lignes": 5
+    }
+   ],
+   "ecritures": [
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/plan_woche_lesen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "PATCH",
+     "cle": "state:notifv2",
+     "chemin": "/rest/v1/app_state",
+     "statut": 200
+    },
+    {
+     "methode": "PATCH",
+     "cle": "state:eventlog",
+     "chemin": "/rest/v1/app_state",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "PATCH",
+     "cle": "state:eventlog",
+     "chemin": "/rest/v1/app_state",
+     "statut": 200
+    },
+    {
+     "methode": "PATCH",
+     "cle": "state:eventlog_stand",
+     "chemin": "/rest/v1/app_state",
+     "statut": 200
+    }
+   ]
+  },
+  {
+   "vue": "lage",
+   "pfad_demande": "/lage",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app ne s'est pas posée en 60 s (chargement : non)"
+   },
+   "chemin_obtenu": "/lage",
+   "maison": true,
+   "attentes_supplementaires": 1,
+   "refus_lu": null,
+   "ecran_texte": "Lage 88 🔎 🌙 Deutsch ▾ 🔑 SMART › Lage ☆ 🔗 Link kopieren «personne masquée», p-rolle-unterkunft@josan-test.invalid «personne masquée» für die Unterkunft KOMPASS «personne masquée» wurde gelesen: für diese Rolle steht nichts offen. NICHT GEMESSEN Einweisung fehlt vor Schicht — nicht gemessen Auffälligkeit in den Dokumenten des Datencenters — nicht gemessen Unterkunft nicht gebucht — nicht gemessen Heute 0 «personne masquée» 0 «personne masquée» 0 Später 0 «personne masquée» 0 Für diesen Horizont steht nichts an. DEINE DOSSIERS 0 OFFEN 0 AUFGESCHOBEN 0 ERLEDIGT DIE SIEBEN DIMENSIONEN 🪞 Zwilling 0 Warum? Das lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird. Öffnen 🔭 Vorschau 0 Warum? Was in den nächsten Tagen fehlen wird, bevor es fehlt. Öffnen 💬 Assistent 0 Warum? Josan versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja. Öffnen 📚 Erfahrung 0 Warum? Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch. Öffnen 🧭 Kompass 0 Warum? «personne masquée» der Arbeit, den dein Profil lösen kann — mit Verantwortlichem, Frist und Abschlussbedingung. ⛓️ Kette 0 Warum? «personne masquée» löst die ganze Folge aus: Ersatz, Information, Dokumente, Unterkunft, Fahrt. Öffnen 🛡️ Radar 0 Warum? Was ein Prüfer morgen finden würde — und ob eine Maßnahme wirklich gewirkt hat. Öffnen DEINE AUFTRÄGE AN JOSAN Aufträge 0 Noch nichts aufgetragen.",
+   "ecran_longueur": 1365,
+   "lectures": [
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": -1
+    }
+   ],
+   "ecritures": []
+  },
+  {
+   "vue": "plan",
+   "pfad_demande": "/plan/kw43-2026",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/plan/kw43-2026",
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "refus_lu": null,
+   "ecran_texte": "Wochenplan ‹ KW 43 · 19.10-25.10.26 ▾ › 88 🔎 🌙 Deutsch ▾ 🔑 PLANUNG › Wochenplan › KW 43 ☆ 🔗 Link kopieren JOSAN DENKT MIT +12 🧭 KOMPASS Mehr als zehn Stunden an einem Tag VT2609-B02 Mannheim · 2026-10-21 · «personne masquée»? «personne masquée» 🧭 KOMPASS Schicht unvollständig VT2609-B05 Darmstadt · 2026-10-21 Warum? «personne masquée» 🧭 KOMPASS Schicht unvollständig VT2609-B05 Darmstadt · 2026-10-21 Warum? «personne masquée» 📄 Plan als PDF ✓ 0/14 bestätigt · 0:00 h 🔒 «personne masquée» — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor. FRAGE AN JOSAN 🎤 «personne masquée» entsteht aus den Daten der App, ohne externes Sprachmodell. PLANUNGSQUALITÄT 7 × >10h 26 × Entfernung nicht berechnet ENTFERNUNGS-MATRIX 0 / 31 ≈ 0:34 105× OHNE STARTADRESSE Matrix füllen «personne masquée» tun 6 «personne masquée» 131 Alle 6 Konflikte 0 «personne masquée» 6 Di., 20.10. 2 Posten offen ▸ Mi., 21.10. 4 Posten offen ▸ REIHENFOLGE DER VORSCHLÄGE Noch nichts gewählt: es gilt die übliche «personne masquée» ▾ Die übliche Abwägung des Hauses: Bereitschaft, Bewertung, Stundensatz und schon geleistete Zeit zählen nebeneinander. Nichts wird besonders betont. OPTIMIERBAR 0 / 26 Warum? 26× LOHN + ZUSCHLÄGE 26× FAHRZEUGANTEIL 26× UNTERKUNFT 26× KRAFTSTOFF UNTERKUNFT-FÄLLE 0 14× NICHT BEURTEILBAR PLAN / IST 0 / 27 gemessen Warum? KEINE IST-ZEITEN ERFASST 0 / 5 ACHSEN 🔍 ⚙ Filter 0 KW 43 Montag 19.10 – Sonntag 25.10.2026 «personne masquée» ⛔ 26 Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende 19 MO 20 DI 21 MI HEUTE 22 DO 23 FR 24 SA 25 SO VT2609-B01 Frankfurt DB InfraGO · RB Mitte · A9001001 1 unvollständig 13:00-19:00 4 BÜP «personne masquée» LN RE LO 0/1 VT2609-B01 Frankfurt DB InfraGO · RB Mitte · A9001001 1 unvollständig 08:00-19:46 4 SI «personne masquée» LN RE LO ⚠ 0/1 VT2609-B01 Frankfurt DB InfraGO · RB Mitte · A9001001 1 unvollständig 08:00-17:16 4 SA «personne masquée» LN RE LO 0/1 VT2609-B01 Frankfurt DB InfraGO · RB Mitte · A9001001 1 unvollständig 08:00-15:10 4 SA W «personne masquée» LN RE LO 0/1 VT2609-B01 Frankfurt DB InfraGO · RB Mitte · A9001001 1 unvollständig 08:00-16:30 4 SI «personne masquée» LN RE LO 0/1 VT26",
+   "ecran_longueur": 4789,
+   "lectures": [
+    {
+     "cle": "state:dokumente",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "app:demoglobal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:index",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:07.09-13.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:28.09-04.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:19.10-25.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:05.10-11.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:23.11-29.11.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:12.10-18.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:21.09-27.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:14.09-20.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:30.11-06.12.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:antraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:wa",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:abschluss",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:qualis",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:verf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ist",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:psaq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:rechnreg",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:msgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelwk",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:anwesen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:dispomsgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:showroom",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:zeitbefunde",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:dispoprofiles",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:durchfuehrung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:ui",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "foto:d:p-rolle-unterkunft@josan-test.invalid",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:kaskade_journal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_vorschlaege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:material",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidung_regeln",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:unterkunft_vertraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:nichtkonformitaeten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:distanzmatrix",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_zuordnungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_regeln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln_postfach",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dossiers",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:woerterbuch",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lehren",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:notation",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:bareme",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:steuerfaelle",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:monatsabschluss",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ketten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:tankbelegzuordnung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:projekte",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lnklaerung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:warueck",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:planungsfaelle",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:erinner",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dokumentregister_zeiger",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaften",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelreq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelreq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog_stand",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "like.state:eventlog_tag_%",
+     "statut": 200,
+     "lignes": 5
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "like.state:eventlog_tag_%",
+     "statut": 200,
+     "lignes": 5
+    },
+    {
+     "cle": "like.state:eventlog_tag_%",
+     "statut": 200,
+     "lignes": 5
+    }
+   ],
+   "ecritures": [
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "PATCH",
+     "cle": "state:eventlog_archiv_tag_2026-10-21",
+     "chemin": "/rest/v1/app_state",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    }
+   ]
+  },
+  {
+   "vue": "quartal",
+   "pfad_demande": "/quartal",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/quartal",
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "refus_lu": null,
+   "ecran_texte": "Wochen-Übersicht 88 🔎 🌙 Deutsch ▾ 🔑 PLANUNG › Wochen-Übersicht ☆ 🔗 Link kopieren Übersicht · 17 MA · 9 «personne masquée» KW37 07.09-13.09.26 KW38 14.09-20.09.26 KW39 21.09-27.09.26 KW40 28.09-04.10.26 KW41 05.10-11.10.26 KW42 12.10-18.10.26 KW43 19.10-25.10.26 KW48 23.11-29.11.26 KW49 30.11-06.12.26 ＋ KW44 26.10-01.11.26 ＋ KW45 02.11-08.11.26 ＋ KW46 09.11-15.11.26 ＋ KW47 16.11-22.11.26 ＋ KW50 07.12-13.12.26 ＋ KW51 14.12-20.12.26 ＋ KW52 21.12-27.12.26 ＋ KW53 28.12-03.01.27 ＋ KW1 04.01-10.01.27 ＋ KW2 11.01-17.01.27 ＋ KW3 18.01-24.01.27 ＋ KW4 25.01-31.01.27 … +12 Σ h «personne masquée» 4 38:29 5 49:30 2 17:24 2 17:24 2 17:24 1 11:00 151:11 «personne masquée» 4 38:18 4 34:41 1 10:58 83:57 «personne masquée» 4 43:52 6 53:30 3 21:31 2 14:01 2 14:01 1 5:30 152:25 «personne masquée» 4 38:31 5 47:30 4 33:10 2 18:10 2 18:10 1 11:00 166:31 «personne masquée» 4 38:30 5 49:32 2 20:41 2 20:41 2 20:41 1 11:00 161:05 «personne masquée» 4 44:28 5 44:00 5 38:14 2 15:44 2 15:44 1 5:30 163:40 «personne masquée» 4 38:15 5 49:35 2 15:30 2 15:30 2 15:30 1 11:00 145:20 «personne masquée» 4 38:46 6 57:00 3 18:10 2 10:40 2 10:40 1 5:30 140:46 «personne masquée» 4 38:17 5 47:30 2 18:40 2 18:40 2 18:40 1 11:00 152:47 «personne masquée» 4 38:46 5 45:54 2 15:35 2 15:35 2 15:35 1 11:08 142:33 «personne masquée» 4 38:34 6 53:25 2 14:10 1 6:40 1 6:40 2 11:00 130:29 «personne masquée» 4 38:30 5 49:40 2 19:47 2 19:47 2 19:47 1 11:00 158:31 «personne masquée» 4 38:40 6 42:28 2 16:18 2 16:18 2 16:18 1 11:00 141:02 «personne masquée» 4 38:15 4 41:30 2 11:52 2 11:52 2 11:52 1 11:00 126:21 «personne masquée» 2 16:30 7 60:42 2 14:52 2 14:52 2 14:52 1 5:30 127:18 U310 Person A 1 7:30 2 15:00 22:30 U310 Person B 3 22:30 22:30 Σ Schichten 59 84 35 27 27 16",
+   "ecran_longueur": 1658,
+   "lectures": [
+    {
+     "cle": "app:demoglobal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:index",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:12.10-18.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:28.09-04.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:23.11-29.11.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:14.09-20.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:21.09-27.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:19.10-25.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:07.09-13.09.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:30.11-06.12.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "plan:week:05.10-11.10.26",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:antraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ist",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:rechnreg",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:wa",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:dispomsgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:anwesen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelwk",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "read_from",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:abschluss",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:qualis",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:msgs",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:psaq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:showroom",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:zeitbefunde",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:dispoprofiles",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:durchfuehrung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brett",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:brettack",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:ui",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "foto:d:p-rolle-unterkunft@josan-test.invalid",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:kaskade_journal",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_zuordnungen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaft_vorschlaege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_entscheidung_regeln",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:nichtkonformitaeten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:unterkunft_regeln",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:distanzmatrix",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ln_postfach",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:unterkunft_vertraege",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dossiers",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fahrgemeinschaften",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:material",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:koordination",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:woerterbuch",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:conf",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:planungsfaelle",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:ketten",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lnklaerung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:conf2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dokumentregister_zeiger",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lehren",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:verwaltung",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:warueck",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:erinner",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:projekte",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuelreq",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:fuhrpark",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:dokumente",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "like.state:eventlog_tag_%",
+     "statut": 200,
+     "lignes": 5
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog_stand",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifv2",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "like.state:eventlog_tag_%",
+     "statut": 200,
+     "lignes": 5
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:hinweise",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:notifstatus",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:eventlog_archiv_tag_2026-10-21",
+     "statut": 200,
+     "lignes": 1
+    }
+   ],
+   "ecritures": [
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "POST",
+     "cle": null,
+     "chemin": "/rest/v1/rpc/glocke_senden",
+     "statut": 200
+    },
+    {
+     "methode": "PATCH",
+     "cle": "state:notifv2",
+     "chemin": "/rest/v1/app_state",
+     "statut": 200
+    }
+   ]
+  }
+ ],
+ "ecrans_interdits": [
+  {
+   "vue": "lohn",
+   "pfad_demande": "/lohn",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Lohnabrechnungen — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /lohn sur /lage : l'adresse est refusée à ce profil (« Lohnabrechnungen — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 10,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "loehne",
+   "pfad_demande": "/loehne",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Stundenlöhne — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /loehne sur /lage : l'adresse est refusée à ce profil (« Stundenlöhne — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 12,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "lohnauto",
+   "pfad_demande": "/lohnauto",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Lohn (automatisch) — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /lohnauto sur /lage : l'adresse est refusée à ce profil (« Lohn (automatisch) — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 20,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "lohnmonat",
+   "pfad_demande": "/lohnmonat",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Lohn-Monat — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /lohnmonat sur /lage : l'adresse est refusée à ce profil (« Lohn-Monat — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 16,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "medizinisch",
+   "pfad_demande": "/medizinisch",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Medizin. Unterlagen — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /medizinisch sur /lage : l'adresse est refusée à ce profil (« Medizin. Unterlagen — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 15,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "stamm",
+   "pfad_demande": "/stamm",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Stammdaten — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /stamm sur /lage : l'adresse est refusée à ce profil (« Stammdaten — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 15,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "diagnose",
+   "pfad_demande": "/diagnose",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "System-Health — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /diagnose sur /lage : l'adresse est refusée à ce profil (« System-Health — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 25,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "entscheidungen",
+   "pfad_demande": "/entscheidungen",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Entscheidungen — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /entscheidungen sur /lage : l'adresse est refusée à ce profil (« Entscheidungen — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 12,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "kosten",
+   "pfad_demande": "/kosten",
+   "chemin_obtenu": "/kosten",
+   "titre_ecran": null,
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app ne s'est pas posée en 60 s (chargement : non)"
+   },
+   "maison": false,
+   "attentes_supplementaires": 3,
+   "verdict": "INDECIS_MAISON_NON_POSEE",
+   "mutations_metier": [],
+   "menage_de_l_app": 3,
+   "lectures_sensibles": []
+  },
+  {
+   "vue": "rentab",
+   "pfad_demande": "/rentab",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Rentabilität je Baustelle — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /rentab sur /lage : l'adresse est refusée à ce profil (« Rentabilität je Baustelle — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 20,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "finanzen",
+   "pfad_demande": "/finanzen",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Kosten & Erlöse — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /finanzen sur /lage : l'adresse est refusée à ce profil (« Kosten & Erlöse — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 18,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "verlauf",
+   "pfad_demande": "/verlauf",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Verlauf (wer hat was getan) — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /verlauf sur /lage : l'adresse est refusée à ce profil (« Verlauf (wer hat was getan) — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 17,
+   "lectures_sensibles": [
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "speicher",
+   "pfad_demande": "/speicher",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app ne s'est pas posée en 60 s (chargement : non)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 2,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 3,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "statzuord",
+   "pfad_demande": "/statzuord",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Kosten-Zuordnung — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /statzuord sur /lage : l'adresse est refusée à ce profil (« Kosten-Zuordnung — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 12,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "statkosten",
+   "pfad_demande": "/statkosten",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Kostenmodell — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /statkosten sur /lage : l'adresse est refusée à ce profil (« Kostenmodell — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 0,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "defizit",
+   "pfad_demande": "/defizit",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Wirtschaft — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /defizit sur /lage : l'adresse est refusée à ce profil (« Wirtschaft — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 26,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    }
+   ]
+  },
+  {
+   "vue": "berichte",
+   "pfad_demande": "/berichte",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Berichte — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /berichte sur /lage : l'adresse est refusée à ce profil (« Berichte — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 14,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "auditmappe",
+   "pfad_demande": "/auditmappe",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Audit-Mappe — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /auditmappe sur /lage : l'adresse est refusée à ce profil (« Audit-Mappe — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 13,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "notation",
+   "pfad_demande": "/notation",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Notation & Stellungnahme — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /notation sur /lage : l'adresse est refusée à ce profil (« Notation & Stellungnahme — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 24,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "fuel",
+   "pfad_demande": "/fuel/kw43-2026",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Kraftstoff — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /fuel/kw43-2026 sur /lage : l'adresse est refusée à ce profil (« Kraftstoff — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 15,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "fzliste",
+   "pfad_demande": "/fzliste",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Fahrzeugliste — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /fzliste sur /lage : l'adresse est refusée à ce profil (« Fahrzeugliste — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 26,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "material",
+   "pfad_demande": "/material/kw43-2026",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Material — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /material/kw43-2026 sur /lage : l'adresse est refusée à ce profil (« Material — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 25,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "matverfolgung",
+   "pfad_demande": "/matverfolgung",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Material-QR — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /matverfolgung sur /lage : l'adresse est refusée à ce profil (« Material-QR — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 24,
+   "lectures_sensibles": [
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": -1
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "ln",
+   "pfad_demande": "/ln/kw43-2026",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-unterkunft@josan-test.invalid",
+   "refus_lu": "Leistungsnachweise — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /ln/kw43-2026 sur /lage : l'adresse est refusée à ce profil (« Leistungsnachweise — «personne masquée» ist für dein Profil nicht freigegeben (Unterkunft) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 16,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  }
+ ],
+ "app_state_toutes_lectures": {
+  "app:demoglobal": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "app:stammdaten": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "app:ui": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "foto:d:p-rolle-unterkunft@josan-test.invalid": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "geo:025d5410eb8fc332349af30aa34eaef9": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "geo:05877fbc513a81e16b123271b2299983": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "geo:0834bf30701900ffca0cb5701223ab46": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "geo:5102ca8f5855d851071d38cb11c2148b": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "geo:8b37f561166dace4f6bc27eacdae199b": {
+   "statut": 200,
+   "lignes": -1
+  },
+  "geo:a2b553bd6054eafa41ef0d320166ca46": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "geo:a2eb56fc46a96f52d58538e5bc72b3de": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "geo:a43386838c37f6a009987509362db02b": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "geo:e4d73d9236a011ed9a06a8501910f706": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "like.state:eventlog_tag_%": {
+   "statut": 200,
+   "lignes": 5
+  },
+  "plan:index": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:05.10-11.10.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:07.09-13.09.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:12.10-18.10.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:14.09-20.09.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:19.10-25.10.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:21.09-27.09.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:23.11-29.11.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:28.09-04.10.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:30.11-06.12.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "read_from": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:abschluss": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:antraege": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:anwesen": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:bareme": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:brett": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:brettack": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:conf": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:conf2": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:dispomsgs": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:dispoprofiles": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:distanzmatrix": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:dokumente": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:dokumentregister_zeiger": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:dossiers": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:durchfuehrung": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:erinner": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:eventlog": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:eventlog_archiv_stand": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:eventlog_archiv_tag_2026-10-21": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:eventlog_stand": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:fahrgemeinschaft": {
+   "statut": 200,
+   "lignes": -1
+  },
+  "state:fahrgemeinschaft_papierkorb": {
+   "statut": 200,
+   "lignes": -1
+  },
+  "state:fahrgemeinschaft_probleme": {
+   "statut": 200,
+   "lignes": -1
+  },
+  "state:fahrgemeinschaft_regeln": {
+   "statut": 200,
+   "lignes": -1
+  },
+  "state:fahrgemeinschaft_vorschlaege": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:fahrgemeinschaften": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:finanzen": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:fuelreq": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:fuelwk": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:fuhrpark": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:hinweise": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:ist": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:kaskade_journal": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:ketten": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:koordination": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:lehren": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:ln": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:ln_postfach": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:lnklaerung": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:lohn": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:lohnabschluss": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:lohnkonditionen": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:lohnkonfig": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:lohnsaetze": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:material": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:monatsabschluss": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:msgs": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:nichtkonformitaeten": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:notation": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:notifstatus": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:notifv2": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:personalakte": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:planungsfaelle": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:projekte": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:psaq": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:qualis": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:rechnreg": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:showroom": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:steuerfaelle": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:tankbelegzuordnung": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft_entscheidung_regeln": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:unterkunft_entscheidungen": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft_regeln": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft_vertraege": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft_zahlungen": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft_zuordnungen": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:verf": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:verwaltung": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:wa": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:warueck": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:woerterbuch": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:zeitbefunde": {
+   "statut": 200,
+   "lignes": 0
+  }
+ },
+ "abandons_de_la_garde_reseau": [],
+ "ecritures_du_run": [
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-21",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-21",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  }
+ ],
+ "mutations_metier_du_run": [],
+ "build_servi": {
+  "fichier": "index-DDW1eYaE.js",
+  "commit": "f7c4044bd",
+  "lu_le": "2026-10-21T20:00:49+02:00",
+  "comment": "lu sur / du staging en ligne, avant et apres le run (identique), cf CONSIGNES-SIM5.md 0 ter (lot Lager et unites, pose 18h52)"
+ }
+}

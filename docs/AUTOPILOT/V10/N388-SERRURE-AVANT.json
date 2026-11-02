@@ -1,0 +1,146 @@
+{
+ "am": "2026-08-28T07:17:38.519Z",
+ "rollen": {
+  "lohn": {
+   "claims": {
+    "user_role": null,
+    "user_roles": null,
+    "role": "authenticated"
+   },
+   "lesen": {
+    "state:lohn": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:lohnabschluss": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:nachweis": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:buero": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:material": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1
+    }
+   },
+   "funktionen": {
+    "ist_lohn_state_lohnsaetze": {
+     "status": 200,
+     "wert": "true"
+    },
+    "authorize_lohn_select": {
+     "status": 200,
+     "wert": "false"
+    }
+   }
+  },
+  "einsatzleiter": {
+   "claims": {
+    "user_role": null,
+    "user_roles": null,
+    "role": "authenticated"
+   },
+   "lesen": {
+    "state:lohn": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:lohnabschluss": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:nachweis": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:buero": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:material": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1
+    }
+   },
+   "funktionen": {
+    "ist_lohn_state_lohnsaetze": {
+     "status": 200,
+     "wert": "true"
+    },
+    "authorize_lohn_select": {
+     "status": 200,
+     "wert": "false"
+    }
+   }
+  },
+  "verwaltung": {
+   "claims": {
+    "user_role": null,
+    "user_roles": null,
+    "role": "authenticated"
+   },
+   "lesen": {
+    "state:lohn": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:lohnabschluss": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:nachweis": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:buero": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "state:material": {
+     "status": 200,
+     "zeilen": 1
+    },
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1
+    }
+   },
+   "funktionen": {
+    "ist_lohn_state_lohnsaetze": {
+     "status": 200,
+     "wert": "true"
+    },
+    "authorize_lohn_select": {
+     "status": 200,
+     "wert": "false"
+    }
+   }
+  }
+ }
+}

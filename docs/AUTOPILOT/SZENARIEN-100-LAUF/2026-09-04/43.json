@@ -1,0 +1,24 @@
+{
+  "nr": "S43",
+  "titre": "Verlust, Schaden und der Abzug am 2. des Monats",
+  "verdikt": "SANS_MESURE",
+  "motif": "La sonde scripts/v10/schirm/proben/s43-verlust-schaden-abzug.schirm.mjs a ete ECRITE (recon multi-role : Material, Chefin sur le vocabulaire Rückzahlungen/Abzüge sous Kraftstoff, Lohn sur Lohn-Monat/Abzüge, Mitarbeiter sur Mein Konto, KOMMUNIKATION > Anträge, LNB sur Leistungsnachweise, Verlauf) mais le lauf SCHIRM qui devait la jouer n'a PAS pu se terminer dans le budget de temps de l'agent (meme cause que S42 : fenetre Chrome reelle, cinq scenarios enchaines). Note utile pour le correcteur : le composant src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx EXISTE dans le depot et est monte depuis KraftstoffLeitstand.jsx — ceci est une lecture de code, PAS une mesure a l'ecran, et ne vaut donc aucun verdict ; elle sert seulement a orienter le prochain lauf (l'ecran est probablement un onglet de PLANUNG > Kraftstoff, a confirmer visuellement). De meme, docs/AUTOPILOT/V10/RUNDEN/ecrans-a-construire-2026-09-04.md (section B, Argent) note que « Verlust / Schaden » ne sont PAS encore deux types de mouvement Material nommes distinctement — un ecart deja connu de la ronde ABC, a reverifier a l'ecran plutot qu'a recopier ici sans mesure.",
+  "sonde": "scripts/v10/schirm/proben/s43-verlust-schaden-abzug.schirm.mjs (ecrite, non executee a terme)",
+  "akte": [],
+  "rot": [
+    {
+      "was": "Mesure complete du scenario (remise defekt, Verlust, propositions de retenue, Lohnart 2000, verrou de mois)",
+      "wo": "Material-QR (role Material), Kraftstoff (role Chefin), Lohn-Monat (role Lohn), Mein Konto (role Mitarbeiter), Anträge",
+      "erwartet": "un lauf SCHIRM complet avec verdicts par ecran",
+      "gelesen": "lauf interrompu par le budget de temps de l'agent avant la fin — aucune donnee d'ecran recueillie",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Material — Verlust / Schaden comme deux types de mouvement nommes distinctement",
+      "wo": "PLANUNG > Material-QR (a confirmer a l'ecran)",
+      "erwartet": "deux types de mouvement nommes (defekt-retour, Verlust)",
+      "gelesen": "NON MESURE A L'ECRAN CE PASSAGE — signale ici uniquement parce que docs/AUTOPILOT/V10/RUNDEN/ecrans-a-construire-2026-09-04.md (ronde ABC, section B) le note deja comme manquant ; a verifier visuellement avant toute reparation",
+      "ecran_manquant": false
+    }
+  ]
+}

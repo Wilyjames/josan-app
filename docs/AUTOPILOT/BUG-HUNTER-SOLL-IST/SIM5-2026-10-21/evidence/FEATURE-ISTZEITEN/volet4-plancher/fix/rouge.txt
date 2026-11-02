@@ -1,0 +1,192 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js (11 tests | 10 failed) 36ms
+     × 7 h → 60 min à ajouter, au taux du jour ; 8 h et 9 h 30 → rien 9ms
+     × un jour SONDERFALL échappe au plancher ; un jour vide aussi 1ms
+     × deux Einsätze du même jour se somment AVANT le plancher (5 h + 4 h = 9 h) 1ms
+     × sans taux, pas de centime inventé — la ligne « ohne Satz » le dit déjà 0ms
+     × la ligne du mois porte l'Aufstockung : 1 jour, 60 min, 20,00 €, et le Brutto la contient 5ms
+     × le Sonderfall du jour 3 est respecté : sans lui, le mois paierait 2 h de plus 3ms
+     × la somme du mois et la Freigabe portent la même ligne 2ms
+     × DATEV : une ligne Lohnart 1006, et la somme des lignes reste le Brutto 2ms
+     × le Verlauf du mois dit le MÊME Brutto que le Lohn-Monat (promesse n°225) 5ms
+     × le Verlauf par JOUR aplanit chaque journée pour elle-même 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js > le plancher de 8 h — l'arithmétique vit dans lib/lohn.js > 7 h → 60 min à ajouter, au taux du jour ; 8 h et 9 h 30 → rien
+AssertionError: expected undefined to be 480 // Object.is equality
+
+- Expected:
+480
+
++ Received:
+undefined
+
+ ❯ src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js:68:33
+     66| describe("le plancher de 8 h — l'arithmétique vit dans lib/lohn.js", (…
+     67|   it("7 h → 60 min à ajouter, au taux du jour ; 8 h et 9 h 30 → rien",…
+     68|     expect(MINDEST_TAG_MINUTEN).toBe(480);
+       |                                 ^
+     69|     expect(mindestAufstockung([{ netMin: 420, rate: 20 }]))
+     70|       .toEqual({ minuten: 60, satz: 20, eur: 20 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js > le plancher de 8 h — l'arithmétique vit dans lib/lohn.js > un jour SONDERFALL échappe au plancher ; un jour vide aussi
+TypeError: mindestAufstockung is not a function
+ ❯ src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js:75:12
+     73|   });
+     74|   it("un jour SONDERFALL échappe au plancher ; un jour vide aussi", ()…
+     75|     expect(mindestAufstockung([{ netMin: 360, rate: 20 }], { sonderfal…
+       |            ^
+     76|     expect(mindestAufstockung([])).toBe(null);
+     77|     expect(mindestAufstockung([{ netMin: 0, rate: 20 }])).toBe(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js > le plancher de 8 h — l'arithmétique vit dans lib/lohn.js > deux Einsätze du même jour se somment AVANT le plancher (5 h + 4 h = 9 h)
+TypeError: mindestAufstockung is not a function
+ ❯ src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js:80:12
+     78|   });
+     79|   it("deux Einsätze du même jour se somment AVANT le plancher (5 h + 4…
+     80|     expect(mindestAufstockung([{ netMin: 300, rate: 20 }, { netMin: 24…
+       |            ^
+     81|     // et 3 h + 2 h = 5 h → 3 h à ajouter, au taux LE PLUS HAUT du jour
+     82|     expect(mindestAufstockung([{ netMin: 180, rate: 18 }, { netMin: 12…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js > le plancher de 8 h — l'arithmétique vit dans lib/lohn.js > sans taux, pas de centime inventé — la ligne « ohne Satz » le dit déjà
+TypeError: mindestAufstockung is not a function
+ ❯ src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js:86:12
+     84|   });
+     85|   it("sans taux, pas de centime inventé — la ligne « ohne Satz » le di…
+     86|     expect(mindestAufstockung([{ netMin: 300, rate: 0 }])).toBe(null);
+       |            ^
+     87|   });
+     88| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js > le plancher dans l'agrégat du mois (berechneLohnMonat) > la ligne du mois porte l'Aufstockung : 1 jour, 60 min, 20,00 €, et le Brutto la contient
+AssertionError: expected undefined to be 1 // Object.is equality
+
+- Expected:
+1
+
++ Received:
+undefined
+
+ ❯ src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js:93:27
+     91|   it("la ligne du mois porte l'Aufstockung : 1 jour, 60 min, 20,00 €, …
+     92|     const A = monat().rows.find((r) => r.name === NAME);
+     93|     expect(A.mindestTage).toBe(1);
+       |                           ^
+     94|     expect(A.mindestMin).toBe(60);
+     95|     expect(A.mindest).toBe(AUFSTOCKUNG);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js > le plancher dans l'agrégat du mois (berechneLohnMonat) > le Sonderfall du jour 3 est respecté : sans lui, le mois paierait 2 h de plus
+AssertionError: expected undefined to be 2 // Object.is equality
+
+- Expected:
+2
+
++ Received:
+undefined
+
+ ❯ src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js:104:27
+    102|     const ohne = berechneLohnMonat({ einsaetze: EINSAETZE, sd: SD, kon…
+    103|     const A = ohne.rows.find((r) => r.name === NAME);
+    104|     expect(A.mindestTage).toBe(2);                       // jour 0 ET …
+       |                           ^
+    105|     expect(A.mindest).toBe(geldLinie(20 + 40));          // 60 min + 1…
+    106|     expect(A.brutto).toBe(geldLinie(GRUND + 60));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js > le plancher dans l'agrégat du mois (berechneLohnMonat) > la somme du mois et la Freigabe portent la même ligne
+AssertionError: expected undefined to be 20 // Object.is equality
+
+- Expected:
+20
+
++ Received:
+undefined
+
+ ❯ src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js:110:31
+    108|   it("la somme du mois et la Freigabe portent la même ligne", () => {
+    109|     const res = monat();
+    110|     expect(res.summe.mindest).toBe(AUFSTOCKUNG);
+       |                               ^
+    111|     expect(res.summe.mindestTage).toBe(1);
+    112|     expect(res.summe.brutto).toBe(BRUTTO);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js > aucun lecteur d'argent ne diverge > DATEV : une ligne Lohnart 1006, et la somme des lignes reste le Brutto
+AssertionError: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js:124:16
+    122|     const zeilen = datevZeilen(res, SD);
+    123|     const mz = zeilen.find((z) => z.lohnart === MINDEST_LOHNART);
+    124|     expect(mz).toBeTruthy();
+       |                ^
+    125|     expect(mz.bezeichnung).toBe(MINDEST_BEZEICHNUNG);
+    126|     expect(mz.betrag).toBe(AUFSTOCKUNG);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js > aucun lecteur d'argent ne diverge > le Verlauf du mois dit le MÊME Brutto que le Lohn-Monat (promesse n°225)
+AssertionError: expected undefined to be 20 // Object.is equality
+
+- Expected:
+20
+
++ Received:
+undefined
+
+ ❯ src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js:140:25
+    138|       periode: "monat", sonderfaelle: SONDERFAELLE });
+    139|     const row = v.rows.find((r) => r.key === MONAT);
+    140|     expect(row.mindest).toBe(AUFSTOCKUNG);
+       |                         ^
+    141|     expect(row.brutto).toBe(BRUTTO);
+    142|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js > aucun lecteur d'argent ne diverge > le Verlauf par JOUR aplanit chaque journée pour elle-même
+AssertionError: expected undefined to be 20 // Object.is equality
+
+- Expected:
+20
+
++ Received:
+undefined
+
+ ❯ src/modules/lohn/__tests__/sim5-mindestlohn-8h-plancher.test.js:147:24
+    145|       periode: "tag", sonderfaelle: SONDERFAELLE });
+    146|     const j0 = v.rows.find((r) => r.key === iso(0));
+    147|     expect(j0.mindest).toBe(AUFSTOCKUNG);
+       |                        ^
+    148|     expect(j0.brutto).toBe(geldLinie(420 / 60 * 20 + 20)); // 140 + 20…
+    149|     const j3 = v.rows.find((r) => r.key === iso(3));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 1 passed (11)
+   Start at  15:51:33
+   Duration  4.46s (transform 3.69s, setup 3.40s, import 828ms, tests 36ms, environment 0ms)
+

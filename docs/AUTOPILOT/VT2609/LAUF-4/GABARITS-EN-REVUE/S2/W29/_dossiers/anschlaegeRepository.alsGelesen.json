@@ -1,0 +1,217 @@
+{
+ "tor": "anschlaegeRepository.alsGelesen",
+ "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:328)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "leserId": 5,
+  "wann": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:chat",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "statistiker: ma:chat"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m03"
+  },
+  "eingabe": {
+   "id": "<id de l'Aushang rendu par erstellen>",
+   "leserId": "m03",
+   "wann": "2026-11-29T08:10:00.000Z",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:anschlag_lesungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : la Lesebestätigung « gelesen & verstanden » d'une personne sur un Aushang (state:anschlag_lesungen, datée par personne) (anschlaegeRepository.alsGelesen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "leserId",
+    "wann",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|falscher-akteur|anschlaegeRepository.alsGelesen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "leserId",
+    "wann",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|veraltet|anschlaegeRepository.alsGelesen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "leserId",
+    "wann",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|recht-entzogen|anschlaegeRepository.alsGelesen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "leserId",
+    "wann",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|k10-mitarbeiter-refus-chat-anschlaegerepository-alsgelesen#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-schwarzes-brett"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|anschlaegeRepository.alsGelesen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "leserId",
+    "wann"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-schwarzes-brett#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Chat › Schwarzes Brett — lire et signer « gelesen & verstanden »"
+   }
+  },
+  {
+   "id": "2026-12-14|mitarbeiter|aushang-gelesen|M01#woche3",
+   "rezept": {
+    "familie": "aushang-gelesen",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schwarzes-brett"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schwarzes-brett de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   },
+   "eingabe": {
+    "aushang": "Jahresende 2026: Urlaubsplanung",
+    "leser": "Jonas Weber (M01)"
+   }
+  },
+  {
+   "id": "2026-12-14|mitarbeiter|aushang-gelesen|M03#woche3",
+   "rezept": {
+    "familie": "aushang-gelesen",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schwarzes-brett"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schwarzes-brett de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   },
+   "eingabe": {
+    "aushang": "Jahresende 2026: Urlaubsplanung",
+    "leser": "Camille Perrin (M03)"
+   }
+  },
+  {
+   "id": "2026-12-15|mitarbeiter|aushang-gelesen|jahresende-M04#woche3",
+   "rezept": {
+    "familie": "aushang-gelesen",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schwarzes-brett"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schwarzes-brett de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   },
+   "eingabe": {
+    "tab": "chat",
+    "aushang": "Aushang zum Jahresende (GF, 14.12)",
+    "knopf": "gelesen & verstanden"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Chat › Schwarzes Brett — lire et signer « gelesen & verstanden »",
+   "input": "« gelesen & verstanden ✓ » → an.alsGelesen(a.id) (l.140-ish). Retrait : « ↩ » → frage({titel:\"Lesebestätigung zurücknehmen?\",eingabe:{pflicht:true}})…",
+   "anker": "mitarbeiter-schwarzes-brett",
+   "szenario": "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
+  }
+ ]
+}

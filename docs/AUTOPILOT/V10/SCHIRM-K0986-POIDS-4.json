@@ -1,0 +1,262 @@
+{
+  "joue_le": "2026-09-01T18:21:56.060Z",
+  "rapport": "SCHIRM-K0986-POIDS-4.json",
+  "aufruf": "--produktion --profil C:\\Users\\wilfr\\JosanV10\\profil --filtre lohn-poids-population",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "sondes": [
+    {
+      "nom": "lohn-poids-population",
+      "origine": "R01 · A14 (LE POIDS)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran se pose sur un etat connu (menu ou choix de profil) — lu {\"menue\":false,\"profilwahl\":true,\"formular\":false}"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran « LOHN-MONAT — AUTOMATISCH » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le module lit un état pour le mois courant"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cellule NaN/undefined sur le mois courant — lu [\"Summe\",\"1\",\"7:30\",\"165,00 €\",\"–\",\"165,00 €\",\"–\",\"165,00 €\",\"\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "la « Summe » (total des entrées payables, PAS un effectif — n°429) égale la somme des counts par ligne (ou le mois est explicitement vide) — sommeParLigne=1 summe=1"
+        },
+        {
+          "ok": true,
+          "phrase": "le sélecteur de mois porte au moins le mois courant — lu 4"
+        },
+        {
+          "ok": true,
+          "phrase": "chaque recalcul de mois reste sous 5 s — le plus lent: 353 ms"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun mois du parcours ne porte de cellule NaN/undefined — fautifs: []"
+        },
+        {
+          "ok": true,
+          "phrase": "sur tout le parcours, la « Summe » égale la somme des counts par ligne (ou mois vide déclaré) — fautifs: []"
+        },
+        {
+          "ok": true,
+          "phrase": "au moins un mois du parcours porte une population non nulle — max mesuré: 10"
+        },
+        {
+          "ok": true,
+          "phrase": "le retour, bouton par bouton, ramène EXACTEMENT le mois de départ — parti de Februar 2027, revenu à Februar 2027"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export CSV du mois courant (population réelle) se déclenche sans erreur, en 767 ms — lu {\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export DATEV du mois courant se déclenche sans erreur, en 726 ms — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
+        }
+      ],
+      "mesures": {
+        "etat_a_l_arrivee": {
+          "menue": false,
+          "profilwahl": true,
+          "formular": false
+        },
+        "mois_courant": {
+          "monat": "Februar 2027",
+          "prevDisabled": false,
+          "lignesRendues": 1,
+          "sommeCount": 1,
+          "sommeParLigne": 1,
+          "sumTds": [
+            "Summe",
+            "1",
+            "7:30",
+            "165,00 €",
+            "–",
+            "165,00 €",
+            "–",
+            "165,00 €",
+            ""
+          ],
+          "casse": false,
+          "keinEintrag": false
+        },
+        "parcours_mois": [
+          {
+            "monat": "Februar 2027",
+            "prevDisabled": false,
+            "lignesRendues": 1,
+            "sommeCount": 1,
+            "sommeParLigne": 1,
+            "sumTds": [
+              "Summe",
+              "1",
+              "7:30",
+              "165,00 €",
+              "–",
+              "165,00 €",
+              "–",
+              "165,00 €",
+              ""
+            ],
+            "casse": false,
+            "keinEintrag": false,
+            "temps_ms": 6,
+            "sens": "depart"
+          },
+          {
+            "monat": "Januar 2027",
+            "prevDisabled": false,
+            "lignesRendues": 1,
+            "sommeCount": 1,
+            "sommeParLigne": 1,
+            "sumTds": [
+              "Summe",
+              "1",
+              "7:30",
+              "165,00 €",
+              "–",
+              "165,00 €",
+              "–",
+              "165,00 €",
+              ""
+            ],
+            "casse": false,
+            "keinEintrag": false,
+            "temps_ms": 353,
+            "sens": "prev"
+          },
+          {
+            "monat": "Dezember 2026",
+            "prevDisabled": false,
+            "lignesRendues": 1,
+            "sommeCount": 1,
+            "sommeParLigne": 1,
+            "sumTds": [
+              "Summe",
+              "1",
+              "7:30",
+              "165,00 €",
+              "–",
+              "165,00 €",
+              "–",
+              "165,00 €",
+              ""
+            ],
+            "casse": false,
+            "keinEintrag": false,
+            "temps_ms": 336,
+            "sens": "prev"
+          },
+          {
+            "monat": "August 2026",
+            "prevDisabled": true,
+            "lignesRendues": 8,
+            "sommeCount": 10,
+            "sommeParLigne": 10,
+            "sumTds": [
+              "Summe",
+              "10",
+              "71:30",
+              "823,00 €",
+              "24,61 €",
+              "1391,61 €",
+              "−6,98 €",
+              "1384,63 €",
+              ""
+            ],
+            "casse": false,
+            "keinEintrag": false,
+            "temps_ms": 335,
+            "sens": "prev"
+          }
+        ],
+        "profondeur_disponible": {
+          "mois": 4,
+          "direction": "arriere"
+        },
+        "recalcul_max_ms": 353,
+        "mois_casses": [],
+        "mois_incoherents": [],
+        "population_max_mesuree": 10,
+        "retour_mois_courant": {
+          "monat": "Februar 2027",
+          "prevDisabled": false,
+          "lignesRendues": 1,
+          "sommeCount": 1,
+          "sommeParLigne": 1,
+          "sumTds": [
+            "Summe",
+            "1",
+            "7:30",
+            "165,00 €",
+            "–",
+            "165,00 €",
+            "–",
+            "165,00 €",
+            ""
+          ],
+          "casse": false,
+          "keinEintrag": false
+        },
+        "export_csv": {
+          "declenche": true,
+          "ms": 767,
+          "toast": {
+            "texte": "Lohn-CSV exportiert",
+            "type": "toast ok"
+          }
+        },
+        "export_datev": {
+          "declenche": true,
+          "ms": 726,
+          "toast": {
+            "texte": "DATEV-Export erstellt",
+            "type": "toast ok"
+          }
+        }
+      },
+      "console_erreurs": []
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
+    "zustand": "profilwahl",
+    "sekunden": 4.1,
+    "gesehen": {
+      "seitenleiste": false,
+      "profilwahl": true,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Profil wählen · Wähle dein Profil, um fortzufahren. · 👑"
+    },
+    "profilwahlDurchschritten": false
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-01T19:00:43.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  }
+}

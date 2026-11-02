@@ -1,0 +1,20 @@
+{
+ "nr": "K015",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K015",
+ "verdikt": "VERT",
+ "motif": "La ligne promet trois clefs i18n posees dans les cinq langues (« Notenpunkt vorgeschlagen », « Notenpunkt entschieden », le texte de Rückfrage), avec l'equilibre global des cinq langues a 6299 clefs — ce dernier point est un fait de depot (i18n.doublons/coverage/logik, nommes par la ligne elle-meme comme verts), non relisible a l'ecran et pris tel quel. Ce qui EST lisible a l'ecran, et lu reellement : la premiere des trois clefs, « Notenpunkt vorgeschlagen », est le TEXTE LITTERAL exact qui coiffe la section de decision de note (PLANUNG > Notation & Stellungnahme), lu mot pour mot — « Notenpunkt vorgeschlagen (1) » — jamais un jeton brut ni un texte manquant, a la place exacte que le code cite (StellungnahmeBereich.jsx, tt(\"Notenpunkt vorgeschlagen\")). La deuxieme clef (« Notenpunkt entschieden ») n'a pas eu l'occasion de se lire a l'ecran : la decision elle-meme n'a pas abouti dans ce lauf (K003) ; la troisieme (texte de Rückfrage) n'a pas eu de situation construite pour se lire (K010, kein Bildschirm — chantier d'un autre territoire). Les deux non-lues ne sont pas contredites : simplement pas rencontrees.",
+ "akte": [
+  {
+   "akt": "Lecture litterale de l'en-tete de section, PLANUNG > Notation & Stellungnahme, apres qu'une vraie proposition de note existe (check-in tardif de P-R01-VOLLZEIT).",
+   "bildschirm": "PLANUNG > Notation & Stellungnahme",
+   "knopf": "n/a (lecture de .sec-t)",
+   "gelesen": "« Notenpunkt vorgeschlagen (1) » — texte exact, aucun jeton brut, aucun texte manquant.",
+   "verdikt": "VERT — la clef se lit, mot pour mot, a l'endroit exact que le code nomme."
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs (phase 3)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

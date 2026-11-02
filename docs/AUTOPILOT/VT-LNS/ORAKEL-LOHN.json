@@ -1,0 +1,148 @@
+{
+  "_": "VT-LNS · L'ORACLE DU TERRITOIRE « LOHN » — §7 (AZK), §9 (Abzüge), §10 (Klärungen), plus la Freigabe, le Monatsabschluss et le DATEV (décisions 1, 13, 27, 28, 29). Il COMPLÈTE docs/AUTOPILOT/VT-LNS/ORAKEL.json (qui reste l'autorité sur le Lohn de chantier et le Nachweis) : il ne recopie aucun de ses nombres, il n'ajoute que ceux que ce territoire-ci dérive. Chaque valeur a été LUE dans les moteurs après avoir bâti le monde (welt.js) et rejoué le calendrier (kalender.js) — jamais posée.",
+  "erzeugt": "2026-09-05",
+  "monate": ["2026-09", "2026-10"],
+
+  "azk_buero": {
+    "_": "n°143 — DEUX Nachweise, DEUX chaînes AZK, deux mémoires (`azkMerkKey` : `maId|monat` pour le chantier, `maId|buero|monat` pour le bureau). Le compte du bureau ne connaît AUCUN Einsatz et ne se juge que contre SON Soll (`bueroSoll.stundenMonat`), posé ici à 2 h/mois par la porte `bueroRepository.konditionSetzen` — sans lui, `ohneEigenenSollFuer` déclare le compte SANS RÉFÉRENCE et rien ne bouge (n°63/n°276). Le Vormonat de septembre est 0 : le sidecar du monde ne porte que la mémoire du CHANTIER.",
+    "sollStundenMonat": 2,
+    "NW01": { "2026-09": { "soll": 2, "ist": 4, "vormonat": 0, "aufbau": 2, "abbau": 0, "neu": 2 },
+              "2026-10": { "soll": 2, "ist": 4, "vormonat": 2, "aufbau": 2, "abbau": 0, "neu": 4 } },
+    "NW02": { "2026-09": { "soll": 2, "ist": 4, "vormonat": 0, "aufbau": 2, "abbau": 0, "neu": 2 },
+              "2026-10": { "soll": 2, "ist": 4, "vormonat": 2, "aufbau": 2, "abbau": 0, "neu": 4 } },
+    "NW03": { "2026-09": { "soll": 2, "ist": 8, "vormonat": 0, "aufbau": 6, "abbau": 0, "neu": 6 },
+              "2026-10": { "soll": 2, "ist": 4, "vormonat": 6, "aufbau": 2, "abbau": 0, "neu": 8 } }
+  },
+
+  "azk_hand": {
+    "_": "Cahier §7, la fin : sur NW02 en octobre une valeur MANUELLE est saisie et doit primer sur la chaîne ; effacée, la chaîne reprend la main (n°228 — « champ vidé = je retire ma correction », un 0 TAPÉ reste un 0 voulu). La valeur choisie (12,5 h) n'est pas un rond : elle ne peut pas se confondre avec un résultat de la chaîne.",
+    "mitarbeiter": "NW02",
+    "monat": "2026-10",
+    "wert": 12.5,
+    "auto_davor": 30,
+    "auto_danach": 30,
+    "ereignis_hin": { "vorher": "30 (automatisch)", "nachher": "12.5" },
+    "ereignis_zurueck": { "vorher": "12.5", "nachher": "automatisch (Kette)" }
+  },
+
+  "buero_datev": {
+    "_": "Décision 29 : le bureau a sa PROPRE paie et son propre fichier. Lohnart 1010 (« Bürolohn ») — 1000 est le Grundlohn du chantier. Le montant est celui d'ORAKEL.json#buero_lohn ; on ne le redit pas, on épingle la FORME du fichier.",
+    "lohnart": 1010,
+    "bezeichnung": "Bürolohn",
+    "zeilen_je_monat": 3
+  },
+
+  "buero_abschluss": {
+    "_": "Décision 29, la seconde clôture : sa photo est prise par `bueroSchnappschuss` à l'instant de fermer, avec le calcul FOI du bureau (heures VALIDÉES × Grundlohn nu).",
+    "2026-09": { "mitarbeiter": 3, "stunden": 16, "betrag": 265.6, "unlesbar": 0 },
+    "2026-10": { "mitarbeiter": 3, "stunden": 12, "betrag": 204.8, "unlesbar": 0 }
+  },
+
+  "klaerungen": {
+    "_": "Cahier §10 — trois cas, un par salarié, numérotés par la décision 26b. Le correctif s'applique dans le module d'ORIGINE ; le Lohn ne répare rien lui-même. `wirkung_eur` = ce que la correction change au Brutto du mois, mesuré des deux côtés de la porte.",
+    "nummern": ["K-2026-09-001", "K-2026-09-002", "K-2026-09-003"],
+    "frist": "2026-10-05",
+    "status_vor": "Antwort erhalten",
+    "status_nach": "für Lohn freigegeben",
+    "NW01": {
+      "ursprung": "durchfuehrung",
+      "fall": "Ist-Zeit 08:00–13:00 ≠ Durchführung (Plan 06:00–14:00) le 09.09",
+      "korrektur": "Le constat de l'Einsatzleitung est confirmé, avec sa note — la paie lisait DÉJÀ l'Ist (n°275).",
+      "brutto_vor": 3817.2, "brutto_nach": 3817.2, "wirkung_eur": 0
+    },
+    "NW02": {
+      "ursprung": "abwesenheit",
+      "fall": "Krank ET Arbeitsstunden le 17.09",
+      "korrektur": "La Krankmeldung du 17.09 est REFUSÉE par `abwesenheitTor.entscheiden` — l'AU commence le 18. La journée de Krank quitte `kategorienAusDaten`.",
+      "brutto_vor": 3428.45, "brutto_nach": 3300.45, "wirkung_eur": -128.0
+    },
+    "NW03": {
+      "ursprung": "stammdaten",
+      "fall": "400 ATWS B sans taux (satz explicite = 0)",
+      "korrektur": "Le taux EXPLICITE `l[\"400 ATWS B\"] = 0` quitte les Stammdaten par `stammdatenSchreiben` (n°370) ; `rateFor` retombe sur Grundlohn 15,20 + Funktionszusatz 1,60 = 16,80 €/h.",
+      "brutto_vor": 3003.8, "_brutto_vor": "hors correction : 2.877,80 € — voir `brutto_vor_roh`",
+      "brutto_vor_roh": 2877.8, "brutto_nach": 3003.8, "wirkung_eur": 126.0,
+      "_oktober": "MIS À JOUR le 22.10.2026, ordre de Wilfrid (plancher 8 h, Lohnart 1006, Stichtag 22.10) : les jours d'octobre sous 8 h portent +198,10 des deux côtés de la clarification — la wirkung de la clarification, elle, ne bouge pas.",
+      "oktober_vor": 3106.7, "oktober_nach": 3484.7, "oktober_wirkung_eur": 378.0,
+      "ohneSatz_vor": 1, "ohneSatz_nach": 0,
+      "satz_vor": 0, "satz_nach": 16.8
+    }
+  },
+
+  "freigabe": {
+    "_": "Cahier §10 (« libérer ») et décision 13. Les phrases sont celles des portes, mot pour mot : un refus muet ne vaut rien.",
+    "doppelt": "Der Lohn ist bereits freigegeben",
+    "rolle": "Nur Administrator, Geschäftsführung, Lohnbuchhaltung dürfen den Lohn freigeben",
+    "dokument": "Lohn-Freigabe gesperrt: NW02 Bogdan Ilie — Psychologische Untersuchung (fehlt)",
+    "monat_zu": "Der Monat 2026-09 ist geschlossen. Monat wieder öffnen",
+    "sperre": "Der Lohn ist freigegeben (2026-09) — erst Freigabe zurücknehmen (mit Grund)",
+    "glocken": {
+      "_": "La cloche part au MITARBEITER — c'est son salaire. `id` déterministe : libérer deux fois le même mois ne sonne pas deux fois.",
+      "freigabe_id": "lohn-freigabe:2026-09|nw01",
+      "zurueck_id": "lohn-freigabe-zurueck:2026-09|nw01",
+      "an": "ma:nw01"
+    }
+  },
+
+  "abschluss": {
+    "_": "Cahier §5 du bloc. `laufenderMonat()` lit `new Date()` : l'horloge pilotée est le seul moyen honnête de fermer octobre — on la pose au 02.11.2026.",
+    "zukunft": "Ein Monat in der Zukunft wird nicht geschlossen",
+    "ohne_grund": "Grund ist Pflicht",
+    "nicht_geschlossen": "Monat ist nicht geschlossen",
+    "bereits": "Monat ist bereits geschlossen",
+    "ist_korrektur_nach_abschluss": "dieses Profil darf eine abgeschlossene Schicht nicht ändern",
+    "korrektur_art": "nachtrag",
+    "korrektur_wort": "Nachtrag nötig",
+    "korrektur_wirktAuf": ["Lohn", "Statistik", "Verlauf"],
+    "korrektur_ohne_grund_zusatz": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
+    "buero_zu": "Büro-Monat 2026-09 ist geschlossen.",
+    "korrektur_nach_wiedereroeffnung": {
+      "_": "Après la réouverture, la Schicht du 09.09 de NW01 est constatée « nicht durchgeführt » avec motif : elle cesse de payer. L'euro retiré du mois EST l'euro de cette Schicht.",
+      "brutto_vor": 3817.2, "brutto_nach": 3727.2, "wirkung_eur": -90.0
+    }
+  },
+
+  "datev": {
+    "_": "Décision 1 (le DATEV ne sort que le freigegeben), décision 27 (les quatre autres portes filtrent aussi et RECALCULENT leur Summe, avec la mention), décision 28 (chaque export est une pièce du Datencenter, le second remplace le premier).",
+    "freigegeben": ["NW03 Cezary Nowak"],
+    "ohne_freigabe": ["NW01 Adrian Kessler", "NW02 Bogdan Ilie"],
+    "zeilen": 6,
+    "lohnarten": [1000, 1001, 1003, 8100, 8101, 2000],
+    "_lohnarten": "1000 Grundlohn · 1001 UP · 1003 Urlaub · 8100 Nachtzuschlag · 8101 Sonntagszuschlag · 2000 Abzug. Le Krank de NW03 (1002) n'y est PAS : Teilzeit, il est DOCUMENTÉ et non payé (n°64) — et `datevZeilen` n'écrit aucune ligne à 0,00 €.",
+    "vermerk": "teilweise — 1 von 3 freigegeben",
+    "freigabe_felder": "ja;2",
+    "summe_gefiltert": { "mitarbeiter": 1, "brutto": 2877.8, "abzuege": 40, "auszahlung": 2837.8 },
+    "abzug_zeilen": {
+      "_": "06.09.2026 — CORRIGÉ PAR LA DÉCISION 2 DE WILFRID (V10/ENTSCHEIDUNGEN-26-2026-09-05.md) : « Lohnart 2000 unique au DATEV — UNE ligne, doctrine n°113 tient ; LE CAHIER SE CORRIGE. » L'oracle portait la lecture du cahier S52 (deux lignes 2000 sur NW01, deux motifs) ; une décision prime le cahier, et c'est cette entrée-ci qui devait bouger, pas le fichier comptable. Le FICHIER garde une ligne 2000 par homme et par mois, portant la SOMME, sous le libellé stable du n°113. Le DÉTAIL des décisions n'est pas perdu : il est dans `abzug_positionen` ci-dessous et se lit à l'ÉCRAN (colonne Abzüge du Lohn-Monat, `abzugPositionen` posé par `mitAbzuegen`).",
+      "NW01": [{ "betrag": -325, "bezeichnung": "Abzuege (Vorschuss/Kraftstoff)" }],
+      "NW02": [{ "betrag": -200, "bezeichnung": "Abzuege (Vorschuss/Kraftstoff)" }],
+      "NW03": [{ "betrag": -40, "bezeichnung": "Abzuege (Vorschuss/Kraftstoff)" }]
+    },
+    "abzug_positionen": {
+      "_": "Ce que le fichier ne montre plus et que l'écran montre : les décisions une par une, chacune sous le motif écrit à la porte qui l'a prise. Montants POSITIFS (une retenue), comme les pose `abzuegeJeMitarbeiter`. C'est ici que l'homme qui conteste UNE des deux retenues lit laquelle.",
+      "NW01": [{ "betrag": 300, "bezeichnung": "Vorschuss · Vorschuss August" },
+               { "betrag": 25, "bezeichnung": "Kraftstoff · Tankbeleg-Differenz KW37" }],
+      "NW02": [{ "betrag": 200, "bezeichnung": "Vorschuss · Vorschuss August" }],
+      "NW03": [{ "betrag": 40, "bezeichnung": "Kraftstoff · Rückzahlung Kraftstoff KW38" }]
+    },
+    "depot": {
+      "typ": "DATEV", "herkunft": "Lohn-Export", "schluessel": "2026-09|DATEV|",
+      "summeQuelle": "inhalt", "gehalten_nach_zwei_exporten": 1, "ersetzt": 1,
+      "datencenter_id_praefix": "lohnexport:", "datencenter_kategorie": "lohn",
+      "stand_aktuell": "bearbeitet", "stand_ersetzt": "archiviert"
+    }
+  },
+
+  "abzuege": {
+    "_": "Cahier §9, mesuré des deux côtés de `mitAbzuegen` : la retenue réduit l'AUSZAHLUNG et ne touche NI le Grundlohn, NI les Zuschläge, NI le Brutto — donc jamais les Lohnkosten que la Statistik agrège.",
+    "monat": "2026-09",
+    "NW01": { "brutto": 3817.2, "abzuege": 325.0, "auszahlung": 3492.2, "positionen": 2 },
+    "NW02": { "brutto": 3428.45, "abzuege": 200.0, "auszahlung": 3228.45, "positionen": 1 },
+    "NW03": { "brutto": 2877.8, "abzuege": 40.0, "auszahlung": 2837.8, "positionen": 1 },
+    "_oktober_ohne_abzug": "MIS À JOUR le 22.10.2026, ordre de Wilfrid : octobre porte le plancher de 8 h depuis le Stichtag (NW02 +125,10, NW03 +198,10 ; NW01 sans jour court).",
+    "oktober_ohne_abzug": { "NW01": 4262.8, "NW02": 3492.65, "NW03": 3106.7 }
+  },
+
+  "_befunde": "Les identifiants portent le préfixe du territoire (« L » comme Lohn) : les blocs voisins écrivent dans le MÊME docs/AUTOPILOT/VT-LNS/BEFUNDE.jsonl, et une numérotation continue se serait heurtée à celle de la Statistik (LNS-007…010) et du Nachweis (LNS-N01, LNS-N02).",
+  "befunde": ["LNS-L01", "LNS-L02", "LNS-L03"]
+}

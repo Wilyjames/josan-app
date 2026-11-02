@@ -1,0 +1,1239 @@
+{
+ "konto": "p-rolle-master",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T08:00:00.337Z",
+ "build": "index-C6paDQ0l.js",
+ "ecrans": [
+  {
+   "menu": "Lohnabrechnungen",
+   "etat": {
+    "pfad": "/lohn",
+    "titre": "",
+    "texte": "Lohnabrechnungen 99+ 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Lohnabrechnungen ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen Lohnabrechnungen — Zuständig hier: Lohnzettel · Zugang für Mitarbeiter ⇧ LOHNABRECHNUNG HOCHLADEN PDF oder Foto (max. ~2,5 MB). Der Mitarbeiter sieht sie sofort in seinem Profil. MITARBEITER TIERS-001 ▾ MONAT DATEI Datei wählen Hochladen ≡ ABGELEGTE ABRECHNUNGEN (0) Noch keine Lohnabrechnungen hochgeladen.",
+    "tableaux": [],
+    "refus": [],
+    "vide": false
+   }
+  },
+  {
+   "menu": "Lohn-Monat",
+   "etat": {
+    "pfad": "/lohnmonat",
+    "titre": "",
+    "texte": "Lohn-Monat 99+ 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Lohn-Monat ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen Lohn-Monat — Zuständig hier: Unteransicht derselben Berechnung Alle Mitarbeiter Mitarbeiter-Verlauf Zuschläge & Feiertage 🕐 Zeiterfassung ‹ Oktober 2026 › nur Erfolgreich / Ausfall bezahlt CSV exportieren DATEV-Export Drucken € LOHN-GRUNDLAGE OKTOBER 2026 — ALLE MITARBEITER Kalendermonat · Grundlohn = Netto-Stunden × Stundenlohn je Funktion · Zuschläge nach den Regeln (Tab oben). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Zeile anklicken = alle Einsätze. MITARBEITER EINSÄTZE NETTO H GRUNDLOHN ZUSCHLÄGE BRUTTO € ABGERECHNET TIERS-011ABW. BEZ. 355,20 €10× NICHT BESTÄTIGT 0 0:00 0,00 € – 355,20 € ▾ TIERS-023ABW. BEZ. 691,20 €4× NICHT BESTÄTIGT 0 0:00 0,00 € – 691,20 € ▾ TIERS-025ABW. BEZ. 729,60 €10× NICHT BESTÄTIGT 0 0:00 0,00 € – 729,60 € ▾ TIERS-036ABW. BEZ. 374,40 €12× NICHT BESTÄTIGT 0 0:00 0,00 € – 374,40 € ▾ TIERS-054ABW. BEZ. 345,60 €10× NICHT BESTÄTIGT 0 0:00 0,00 € – 345,60 € ▾ TIERS-060ABW. BEZ. 787,20 €12× NICHT BESTÄTIGT 0 0:00 0,00 € – 787,20 € ▾ TIERS-064ABW. BEZ. 825,60 €9× NICHT BESTÄTIGT 0 0:00 0,00 € – 825,60 € ▾ TIERS-069ABW. BEZ. 729,60 €9× NICHT BESTÄTIGT 0 0:00 0,00 € – 729,60 € ▾ TIERS-066ABW. BEZ. 748,80 €10× NICHT BESTÄTIGT 0 0:00 0,00 € – 748,80 € ▾ TIERS-074ABW. BEZ. 710,40 €9× NICHT BESTÄTIGT 0 0:00 0,00 € – 710,40 € ▾ TIERS-088ABW. BEZ. 1238,40 €7× NICHT BESTÄTIGT 0 0:00 0,00 € – 1238,40 € ▾ TIERS-091ABW. BEZ. 652,80 €9× NICHT BESTÄTIGT 0 0:00 0,00 € – 652,80 € ▾ TIERS-101ABW. BEZ. 422,40 €10× NICHT BESTÄTIGT 0 0:00 0,00 € – 422,40 € ▾ TIERS-105ABW. BEZ. 480,00 €9× NICHT BESTÄTIGT 0 0:00 0,00 € – 480,00 € ▾ TIERS-107ABW. BEZ. 806,40 €9× NICHT BESTÄTIGT 0 0:00 0,00 € – 806,40 € ▾ TIERS-1113× NICHT BESTÄTIGT 0 0:00 0,00 € – 0,00 € ▾ Summe 0 0:00 0,00 € – 9897,60 € Schichten nicht bestätigt — Lohn vorläufig TIERS-0062× NICHT BESTÄTIGT 2 18:00 – – – TIERS-0134× NICHT BESTÄTIGT 4 39:00 – – – TIERS-0145× NICHT BESTÄTIGT 5 40:00 – – – TIERS-0184× NICHT BESTÄTIGT 4 44:00 – – – TIERS-0196× NICHT BESTÄTIGT 6 45:00 – – – Blend Lushaku4× NICHT BESTÄTIGT 4 33:00 – – – Boris Kevin Mbatchou Tchenko4× NICHT BESTÄTIGT 4 39:00 – – – TIERS-0225× NICHT BESTÄTIGT 5 24:00 – – – Dimitri Deumeni1× NICHT BESTÄTIGT 1 7:30 – – – TIERS-9016× NICHT BESTÄTIGT 6 55:00 – – – Emmanuele Waffo2× NICHT BESTÄTIGT 2 16:30 – – – TIERS-0385× NICHT BESTÄTIGT 5 48:00 – – – Franck Nami1× NICHT BESTÄTIGT 1 0:00 – – – TIERS-0465× NICHT BESTÄTIGT 5 40:00 – – – TIERS-0495× NICHT BESTÄTIGT 5 38:00 – – – TIERS-0515× NICHT BESTÄTIGT 5 0:00 – – – TIERS-9004× NICHT BESTÄTIGT 4 33:00 – – – Kein Bestellung5× NICHT BESTÄTIGT 5 37:30 – – – TIERS-0655× NICHT BESTÄTIGT 5 39:00 – – – L",
+    "tableaux": [
+     {
+      "entetes": [
+       "MITARBEITER",
+       "EINSÄTZE",
+       "NETTO H",
+       "GRUNDLOHN",
+       "ZUSCHLÄGE",
+       "BRUTTO €",
+       "ABGERECHNET",
+       ""
+      ],
+      "lignes": [
+       [
+        "TIERS-011ABW. BEZ. 355,20 €10× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "355,20 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-023ABW. BEZ. 691,20 €4× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "691,20 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-025ABW. BEZ. 729,60 €10× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "729,60 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-036ABW. BEZ. 374,40 €12× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "374,40 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-054ABW. BEZ. 345,60 €10× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "345,60 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-060ABW. BEZ. 787,20 €12× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "787,20 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-064ABW. BEZ. 825,60 €9× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "825,60 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-069ABW. BEZ. 729,60 €9× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "729,60 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-066ABW. BEZ. 748,80 €10× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "748,80 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-074ABW. BEZ. 710,40 €9× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "710,40 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-088ABW. BEZ. 1238,40 €7× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "1238,40 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-091ABW. BEZ. 652,80 €9× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "652,80 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-101ABW. BEZ. 422,40 €10× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "422,40 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-105ABW. BEZ. 480,00 €9× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "480,00 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-107ABW. BEZ. 806,40 €9× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "806,40 €",
+        "",
+        "▾"
+       ],
+       [
+        "TIERS-1113× NICHT BESTÄTIGT",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "0,00 €",
+        "",
+        "▾"
+       ],
+       [
+        "Summe",
+        "0",
+        "0:00",
+        "0,00 €",
+        "–",
+        "9897,60 €",
+        "",
+        ""
+       ],
+       [
+        "Schichten nicht bestätigt — Lohn vorläufig"
+       ],
+       [
+        "TIERS-0062× NICHT BESTÄTIGT",
+        "2",
+        "18:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0134× NICHT BESTÄTIGT",
+        "4",
+        "39:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0145× NICHT BESTÄTIGT",
+        "5",
+        "40:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0184× NICHT BESTÄTIGT",
+        "4",
+        "44:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0196× NICHT BESTÄTIGT",
+        "6",
+        "45:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "Blend Lushaku4× NICHT BESTÄTIGT",
+        "4",
+        "33:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "Boris Kevin Mbatchou Tchenko4× NICHT BESTÄTIGT",
+        "4",
+        "39:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0225× NICHT BESTÄTIGT",
+        "5",
+        "24:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "Dimitri Deumeni1× NICHT BESTÄTIGT",
+        "1",
+        "7:30",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-9016× NICHT BESTÄTIGT",
+        "6",
+        "55:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "Emmanuele Waffo2× NICHT BESTÄTIGT",
+        "2",
+        "16:30",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0385× NICHT BESTÄTIGT",
+        "5",
+        "48:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "Franck Nami1× NICHT BESTÄTIGT",
+        "1",
+        "0:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0465× NICHT BESTÄTIGT",
+        "5",
+        "40:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0495× NICHT BESTÄTIGT",
+        "5",
+        "38:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0515× NICHT BESTÄTIGT",
+        "5",
+        "0:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-9004× NICHT BESTÄTIGT",
+        "4",
+        "33:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "Kein Bestellung5× NICHT BESTÄTIGT",
+        "5",
+        "37:30",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0655× NICHT BESTÄTIGT",
+        "5",
+        "39:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0684× NICHT BESTÄTIGT",
+        "4",
+        "44:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0711× NICHT BESTÄTIGT",
+        "1",
+        "6:30",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ],
+       [
+        "TIERS-0732× NICHT BESTÄTIGT",
+        "2",
+        "14:00",
+        "–",
+        "–",
+        "–",
+        "",
+        ""
+       ]
+      ],
+      "total_lignes": 56
+     }
+    ],
+    "refus": [],
+    "vide": false
+   }
+  },
+  {
+   "menu": "Monat & Statistik",
+   "etat": {
+    "pfad": "/monat",
+    "titre": "",
+    "texte": "Monat & Statistik 99+ NEUE BENACHRICHTIGUNG Fahrgemeinschaft-Problem ✕ 🔎 🌙 Deutsch ▾ 🔑 STEUERUNG › Monat & Statistik ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen Monat Gesamt ‹ Oktober 2026 › 0 EINSÄTZE 0:00 NETTO-STUNDEN 0,00 € LOHNSUMME (BRUTTO, GESCHÄTZT) 0 AKTIVE MITARBEITER 0 ERFOLGREICH 0 KRITISCH 0 AUTO-EINSÄTZE 0 DOPPEL (GEMELDET) MA MITARBEITER (0) — STUNDEN & VERDIENST MITARBEITER EINSÄTZE NETTO H VERDIENST € Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) + Zuschläge. Brutto-Schätzung ohne Abzüge. FN FUNKTIONEN Keine Daten. BST TOP BAUSTELLEN Keine Daten. ST STATUS Keine Status gesetzt. 🔒 MONATSABSCHLUSS — Oktober 2026 ✓ GESCHLOSSEN · LOHNBUCHHALTUNG 🔒 Monat geschlossen: September 2026 MITARBEITER 16 NETTO-STUNDEN 0:00 BRUTTO 9897,60 € AUSZAHLUNG € 8430,60 € ⚠ Beim Schließen waren noch 254 Punkte offen. Monat wieder öffnen 5 Einträge im Verlauf · zuletzt geöffnet: „BE2609 · bloc BE · lot lohn-4 · 2026-10-07 — Nachweis der Funktion an der Oberfläche (VT2609) — Monat 2026-10 wieder geöffnet“ 🏭 Werksreset ausgeführt: Monat geschlossen → offen · Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.",
+    "tableaux": [
+     {
+      "entetes": [
+       "MITARBEITER",
+       "EINSÄTZE",
+       "NETTO H",
+       "VERDIENST €"
+      ],
+      "lignes": [],
+      "total_lignes": 0
+     }
+    ],
+    "refus": [],
+    "vide": true
+   }
+  },
+  {
+   "menu": "Kosten & Erlöse",
+   "etat": {
+    "pfad": "/finanzen",
+    "titre": "",
+    "texte": "Kosten & Erlöse 99+ NEUE BENACHRICHTIGUNG Fahrgemeinschaft-Problem ✕ 🔎 🌙 Deutsch ▾ 🔑 STEUERUNG › Kosten & Erlöse ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen Baustellen Überblick Zeit & Trend Rentabilität Bericht Stammdaten Woche Monat — wählen — ▾ 🏗 ERLÖS JE BAUSTELLE · OKTOBER 2026 Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten inkl. Zuschläge · Kraftstoff der Baustelle · Pauschalen · reale Ausgaben) parallel; Tag für Tag entsteht daraus Gewinn oder Verlust. Erlös zuordnen: AUTOMATISCH — Rechnungs-Nr. am Kasten (aus der Excel gelesen oder hier eingetragen) holt die Beträge aus der stillen Rechnungsausgang-Datenbank. Oder MANUELL — Nr. + Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag; was eine Baustelle verbraucht, wird für die anderen abgezogen. 0 BAUSTELLEN IN DER PERIODE 0 MIT ERLÖS 0 NOCH OHNE ERLÖS 0,00 € ERLÖS DER PERIODE 🚫 BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET (8) — diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen. Nr. RE-VT2609-9001 · 34400,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9002 · 27500,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9003 · 28000,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9003-N1 · 2600,00 € · ohne Baustelle · 29.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9004 · 18500,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9005 · 21000,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9006 · 38600,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9007 · 18700,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Keine Baustellen in dieser Periode.",
+    "tableaux": [],
+    "refus": [
+     "🚫 BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET (8) — diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.\nNr. RE-VT2609-9001 · 34400,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden\nNr. RE-VT2609-9002 · 27500,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden\nNr. RE-VT2609-9003 · 28000,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden\nNr. RE-VT2609-9003-N1 · 2600,00 € · ohne Baustelle · 29.09.26–07.10.26 — keine passende Schicht gefunden\nNr. RE-VT2609-9004 · 18500,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden\nNr. RE-VT2609-9005 · 21000,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden\nNr. RE-VT2609-9006 · 38600,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden\nNr. RE-VT2609-9007 · 18700,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden"
+    ],
+    "vide": false
+   }
+  },
+  {
+   "menu": "Rentabilität je Baustelle",
+   "etat": {
+    "pfad": "/rentab",
+    "titre": "",
+    "texte": "Rentabilität je Baustelle 99+ NEUE BENACHRICHTIGUNG Fahrgemeinschaft-Problem ✕ 🔎 🌙 Deutsch ▾ 🔑 STATISTIK › Rentabilität je Baustelle ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen 🚨 WIRTSCHAFTS-ALARME (15) DOPPELT? frei/kraftstoff · 250,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/material · 600,00 € zweimal im selben Monat auf VT2609-B04 Saarbrücken ( + material_ausgabe) — doppelt? DOPPELT? verpflegung/unterkunft · 600,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe ( + unterkunft) — doppelt? DOPPELT? leasing/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B01 Frankfurt ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt? DOPPELT? steuern/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt? DOPPELT? psa_kleidung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt? DOPPELT? frei/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern ( + kraftstoff_anfrage) — doppelt? DOPPELT? fremdleistung/kraftstoff · 500,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? DOPPELT? material/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe (material_ausgabe + kraftstoff_anfrage) — doppelt? DOPPELT? material/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg (material_ausgabe + kraftstoff_anfrage) — doppelt? DOPPELT? material/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern (material_ausgabe + kraftstoff_anfrage) — doppelt? DOPPELT? material/unterkunft · 250,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern (material_ausgabe + unterkunft) — doppelt? DOPPELT? material · 25,00 € zweimal im selben Monat auf BE-EL2 Probekasten 2026-10-07 (material_ausgabe + material_verlust) — doppelt? 🎛 BAUSTELLEN-PILOTAGE — 🔴 0 · 🟠 0 · ⚪ 25 · 🟢 0 POTENZIAL OFFEN: 10,00 € Rot zuerst, dann Orange, dann unvollständige Daten, dann Grün. Jede Zeile öffnet Ursachen, Entscheidungen und Simulation. Die Prognose kann eine heute noch rentable Baustelle rot färben — besser jetzt als bei Projektende. BAUSTELLE ERLÖSE KOSTEN ERGEBNIS MARGE PROGNOSE STATUS POTENZIAL ENTSCHEIDUNG ▸ VT2609-B06 Nürnberg 0,00 € 11599,21 € -11599,21 € — — UNVOLLSTÄNDIG — — ▸ VT2609-B04 Saarbrücken 0,00 € 8983,86 € -8983,86 € — — UNVOLLSTÄNDIG — 2 OFFEN ▸ VT2609-B03 Karlsruhe 0,00 € 7840,61 € -7840,61 € — — UNVOLLSTÄNDIG — — ▸ VT2609-B02 Mannheim 0,00 € 7170,03 € -7170,03 € — — UNVOLLSTÄNDIG — — ▸ VT2609-B01 Frankfurt 0,00 € 5765,39 € -5765,39 € — — UNVOLLSTÄNDIG — — ▸ VT2609-B07 Kaiserslautern 0,00 € 4003",
+    "tableaux": [
+     {
+      "entetes": [
+       "BAUSTELLE",
+       "ERLÖSE",
+       "KOSTEN",
+       "ERGEBNIS",
+       "MARGE",
+       "PROGNOSE",
+       "STATUS",
+       "POTENZIAL",
+       "ENTSCHEIDUNG"
+      ],
+      "lignes": [
+       [
+        "▸ VT2609-B06 Nürnberg",
+        "0,00 €",
+        "11599,21 €",
+        "-11599,21 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ VT2609-B04 Saarbrücken",
+        "0,00 €",
+        "8983,86 €",
+        "-8983,86 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "2 OFFEN"
+       ],
+       [
+        "▸ VT2609-B03 Karlsruhe",
+        "0,00 €",
+        "7840,61 €",
+        "-7840,61 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ VT2609-B02 Mannheim",
+        "0,00 €",
+        "7170,03 €",
+        "-7170,03 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ VT2609-B01 Frankfurt",
+        "0,00 €",
+        "5765,39 €",
+        "-5765,39 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ VT2609-B07 Kaiserslautern",
+        "0,00 €",
+        "4003,22 €",
+        "-4003,22 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "10,00 €",
+        "1 OFFEN"
+       ],
+       [
+        "▸ VT2609-B05 Darmstadt",
+        "0,00 €",
+        "3256,65 €",
+        "-3256,65 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ BE-EL2 Probekasten 2026-10-07",
+        "0,00 €",
+        "1328,85 €",
+        "-1328,85 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ U310 Baustelle Muster A",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ U310 Baustelle Beispiel B",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ BE-EL2 Anforderungskasten 2026-10-07",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ Butzbach-Langgöns",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ Bf Bad Friedrichshall",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ Schwäbisch Gmünd",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ Ludwigsburg",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ Ansbach",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ FFM",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ Bhf.Kitzingen",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ Balingen",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ ( FSG ) Mannheim Bf",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ Lohr Am Main",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ Karlsruhe West",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ Kaiserslautern",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ Main KORIDOR",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ],
+       [
+        "▸ (FSG) ESTW Kaiseslautern",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "—",
+        "—",
+        "UNVOLLSTÄNDIG",
+        "—",
+        "—"
+       ]
+      ],
+      "total_lignes": 25
+     },
+     {
+      "entetes": [
+       "BAUSTELLE",
+       "KUNDE",
+       "ERLÖS",
+       "LOHN",
+       "KRAFTSTOFF",
+       "MATERIAL",
+       "SONSTIGE",
+       "PAUSCHAL-UMLAGE",
+       "KOSTEN",
+       "GEWINN",
+       "MARGE",
+       ""
+      ],
+      "lignes": [
+       [
+        "VT2609-B06 Nürnberg",
+        "DB InfraGO · RB Süd",
+        "0,00 €",
+        "0,00 €",
+        "1900,00 €",
+        "1322,19 €",
+        "7034,08 €",
+        "1342,94 €",
+        "11599,21 €",
+        "▼ -11599,21 €",
+        "—",
+        "Details"
+       ],
+       [
+        "VT2609-B04 Saarbrücken",
+        "Saarbahn GmbH",
+        "0,00 €",
+        "0,00 €",
+        "1200,00 €",
+        "816,14 €",
+        "5927,58 €",
+        "1040,14 €",
+        "8983,86 €",
+        "▼ -8983,86 €",
+        "—",
+        "Details"
+       ],
+       [
+        "VT2609-B03 Karlsruhe",
+        "AVG Karlsruhe",
+        "0,00 €",
+        "0,00 €",
+        "1500,00 €",
+        "1219,40 €",
+        "4213,44 €",
+        "907,77 €",
+        "7840,61 €",
+        "▼ -7840,61 €",
+        "—",
+        "Details"
+       ],
+       [
+        "VT2609-B02 Mannheim",
+        "DB InfraGO · RB Südwest",
+        "0,00 €",
+        "0,00 €",
+        "1300,00 €",
+        "928,33 €",
+        "4111,57 €",
+        "830,13 €",
+        "7170,03 €",
+        "▼ -7170,03 €",
+        "—",
+        "Details"
+       ],
+       [
+        "VT2609-B01 Frankfurt",
+        "DB InfraGO · RB Mitte",
+        "0,00 €",
+        "805,20 €",
+        "1100,00 €",
+        "1521,03 €",
+        "1764,88 €",
+        "574,28 €",
+        "5765,39 €",
+        "▼ -5765,39 €",
+        "—",
+        "Details"
+       ],
+       [
+        "VT2609-B07 Kaiserslautern",
+        "DB InfraGO · RB Südwest",
+        "0,00 €",
+        "0,00 €",
+        "800,00 €",
+        "614,98 €",
+        "2124,75 €",
+        "463,49 €",
+        "4003,22 €",
+        "▼ -4003,22 €",
+        "—",
+        "Details"
+       ],
+       [
+        "VT2609-B05 Darmstadt",
+        "HEAG mobilo",
+        "0,00 €",
+        "785,40 €",
+        "600,00 €",
+        "427,93 €",
+        "1157,20 €",
+        "286,12 €",
+        "3256,65 €",
+        "▼ -3256,65 €",
+        "—",
+        "Details"
+       ],
+       [
+        "BE-EL2 Probekasten 2026-10-07",
+        "Fwd",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "1175,00 €",
+        "0,00 €",
+        "153,85 €",
+        "1328,85 €",
+        "▼ -1328,85 €",
+        "—",
+        "Details"
+       ],
+       [
+        "U310 Baustelle Muster A",
+        "U310 Musterkunde FWD",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "U310 Baustelle Beispiel B",
+        "U310 Musterkunde FWD",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "BE-EL2 Anforderungskasten 2026-10-07",
+        "—",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "Butzbach-Langgöns",
+        "Infrago",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "Bf Bad Friedrichshall",
+        "Infrago",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "Schwäbisch Gmünd",
+        "Infrago",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "Ludwigsburg",
+        "Infrago",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "Ansbach",
+        "Infrago",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "FFM",
+        "Infrago",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "Bhf.Kitzingen",
+        "Infrago",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "Balingen",
+        "Infrago",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "( FSG ) Mannheim Bf",
+        "FWD",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "Lohr Am Main",
+        "Infrago",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "Karlsruhe West",
+        "Infrago",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "Kaiserslautern",
+        "Infrago",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "Main KORIDOR",
+        "Arge Stölting",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ],
+       [
+        "(FSG) ESTW Kaiseslautern",
+        "Projekt",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "0,00 €",
+        "▲ 0,00 €",
+        "—",
+        "Details"
+       ]
+      ],
+      "total_lignes": 25
+     }
+    ],
+    "refus": [],
+    "vide": true
+   }
+  },
+  {
+   "menu": "Wirtschaft",
+   "etat": {
+    "pfad": "/defizit",
+    "titre": "Wirtschaft",
+    "texte": "Wirtschaft 99+ 🔎 🌙 Deutsch ▾ 🔑 STATISTIK › Wirtschaft ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen Wirtschaft Baustelle VT2609-B06 Nürnberg ▾ 58 % Datenbild unzureichend ⛔ 1× Leistung ohne Rechnung • Kein belastbarer Vergleich: Nenner unbekannt (je Einsatztag) Defizit vermutet Rechnerisch -11599,21 € — aber das Bild ist nicht vollständig. Erst wenn die oben genannten Lücken geschlossen sind, ist es ein bestätigtes Defizit. Erlöse in drei Stufen „Fakturiert“ ist, was die Rechnung sagt. „Eingegangen“ ist, was auf dem Konto steht. Beides ist selten dasselbe. Erlöse fakturiert 0,00 € ▸ 1 Belege Erlöse eingegangen 0,00 € ▸ 1 Belege Erbracht, noch nicht fakturiert nicht gemessen 1× Rechnung ausstehend ▸ 1 Belege Kosten 11599,21 € Ergebnis -11599,21 € Marge nicht berechenbar Wer trägt die Lücke BESTÄTIGTE URSACHE frei/kraftstoff · 250,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? Betrag unbekannt Betrag unbekannt — zählt nicht in die Deckung Als Befund BESTÄTIGTE URSACHE fremdleistung/kraftstoff · 500,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? Betrag unbekannt Betrag unbekannt — zählt nicht in die Deckung Als Befund BESTÄTIGTE URSACHE material/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg (material_ausgabe + kraftstoff_anfrage) — doppelt? Betrag unbekannt Betrag unbekannt — zählt nicht in die Deckung Als Befund BESTÄTIGTE URSACHE Leistung erbracht, Rechnung fehlt Betrag unbekannt Betrag unbekannt — zählt nicht in die Deckung Als Befund 11599,21 € der Lücke sind durch nichts erklärt. Vergleichbare Referenz je Einsatztag je Schicht je 100 € Erlös absolut (ohne Nenner) Nenner unbekannt (je Einsatztag) — ohne belastbare Basis wird hier nichts verglichen. Verlauf nach KW nach Monat Monat Erlöse fakturiert Kosten Ergebnis 2026-09 0,00 € 4600,00 € -4600,00 € 2026-10 0,00 € 3190,00 € -3190,00 € Budget des Projekts Budget 41000,00 € Ist 11599,21 € Abweichung -29400,79 € (-71,7 %) Szenario Szenario — es wird nichts gebucht: kein Lohn, keine Rechnung, keine Kostenposition. Hotelnächte statt Fahrten Nächte Preis je Nacht Fahrten Kosten je Fahrt Stundensatz ändert sich Stunden Satz alt Satz neu Fehlende Rechnung kommt Betrag Szenario rechnen Befunde und Aufgaben Titel Eigentümer verwaltung ▾ Frist Datum wählen 📅 Nachweis der Korrektur HYPOTHESE Kein benannter Beleg — ohne Quelle bleibt es eine Vermutung Befund anlegen Noch kein Befund auf dieser Baustelle. 🚨 DEFIZIT — GESAMTÜBERSICHT Netto-Ergebnis: -49947,82 € Gesamt-Fehlbetrag: 0,00 € defizitär: 0 profitabel: 25 ✅ Keine defizitäre Baustelle in diesem Zeitraum. 🔎 DEFIZIT-ANALYSE ◻ VT2609-B06 Nürnberg (-11599,21 €) ▾ Tag Woche Monat Jahr ‹ 2026 › Heute ◻ Unvollständig — kein Erlös zugeordnet, Kosten 11599,21 € — Erst mit einer Rechnung ist dieses Ergebnis lesbar. Vergleich mit 24 Baustellen KOSTENPOSTEN BETRAG ANTEIL MEDIAN VERGLEICHBAR",
+    "tableaux": [
+     {
+      "entetes": [
+       "Monat",
+       "Erlöse fakturiert",
+       "Kosten",
+       "Ergebnis"
+      ],
+      "lignes": [
+       [
+        "2026-09",
+        "0,00 €",
+        "4600,00 €",
+        "-4600,00 €"
+       ],
+       [
+        "2026-10",
+        "0,00 €",
+        "3190,00 €",
+        "-3190,00 €"
+       ]
+      ],
+      "total_lignes": 2
+     },
+     {
+      "entetes": [
+       "KOSTENPOSTEN",
+       "BETRAG",
+       "ANTEIL",
+       "MEDIAN VERGLEICHBAR",
+       "ABWEICHUNG"
+      ],
+      "lignes": [
+       [
+        "Sonstige",
+        "4760,11 €",
+        "41 %",
+        "0,00 €",
+        "+4760,11 €"
+       ],
+       [
+        "Unterkunft",
+        "1900,00 €",
+        "16.4 %",
+        "0,00 €",
+        "+1900,00 €"
+       ],
+       [
+        "Kraftstoff",
+        "1900,00 €",
+        "16.4 %",
+        "0,00 €",
+        "+1900,00 €"
+       ],
+       [
+        "Kfz",
+        "1716,91 €",
+        "14.8 %",
+        "0,00 €",
+        "+1716,91 €"
+       ],
+       [
+        "Material",
+        "1322,19 €",
+        "11.4 %",
+        "0,00 €",
+        "+1322,19 €"
+       ],
+       [
+        "Lohn",
+        "0,00 €",
+        "0 %",
+        "0,00 €",
+        "0,00 €"
+       ]
+      ],
+      "total_lignes": 6
+     }
+    ],
+    "refus": [],
+    "vide": false
+   }
+  }
+ ],
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ }
+}

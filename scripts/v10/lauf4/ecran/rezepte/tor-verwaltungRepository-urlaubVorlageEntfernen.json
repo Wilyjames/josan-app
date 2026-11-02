@@ -1,0 +1,12 @@
+{
+  "familie": "tor-verwaltungRepository-urlaubVorlageEntfernen",
+  "schirm": "urlaubverw",
+  "braucht": ["grund"],
+  "toren": ["verwaltungRepository.urlaubVorlageEntfernen"],
+  "schritte": [
+    { "klick": "urlaubvorlage-entfernen", "nav": true },
+    { "fuelle": ".frage-box textarea.frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Écran urlaubverw = VerwaltungBereich, case \"urlaubverw\" → UrlaubTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:2873 ; hôte src/legacy/App.jsx:6027). Ligne « 📄 Urlaubsantrag-Vorlage » : « 🗑 Vorlage entfernen » = RueckwegKnopf testId=\"urlaubvorlage-entfernen\" (VerwaltungBereich.jsx:1761), rendu seulement quand une Vorlage existe (l.1758) et pour master/chefin/verwaltung (RueckwegKnopf.jsx:46, repository.js:247) ; il pose data-testid (RueckwegKnopf.jsx:72). Il n'écrit rien : il ouvre frage() avec un motif obligatoire multiligne (RueckwegKnopf.jsx:49-56) → textarea.frage-voll (src/components/Bestaetigen.jsx:111), bouton .m-actions .btn-prim fermé tant que le motif est vide (Bestaetigen.jsx:46-47, 134, 150-151) ; la validation appelle onGrund → vw.urlaubVorlageEntfernen({ grund, akteur, drole }) (VerwaltungBereich.jsx:1769). Une seule Vorlage dans la maison : aucun objet à choisir. Recette de la maison : scripts/v10/schirm/proben/be/verwaltung-2.mjs:1738-1748 (clic [data-testid=\"urlaubvorlage-entfernen\"], puis frageBestaetigen avec le motif, l.588-640)."
+}

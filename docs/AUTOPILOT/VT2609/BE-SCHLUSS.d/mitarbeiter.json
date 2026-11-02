@@ -1,0 +1,89 @@
+{
+ "_lire": "Fragment de la SEQUENCE FINALE (be-schluss.mjs, BE-SCHLUSS.md) pour les ancres mitarbeiter-sans-fiche, mitarbeiter-erstlogin et mitarbeiter-fahrgemeinschaft, et pour master-mitarbeiter-crud qui leur fabrique leur precondition. Staging seulement. La chaine de la fiche se tient par les rangs 1 a 4 : le master RETIRE la fiche du joueur (1), le joueur lit l impasse « Kein Mitarbeiter-Datensatz » (2), le master AJOUTE une fiche neuve pour le meme compte (3), le joueur joue l assistant de bienvenue (4). Le rang 5 est reserve a l etape du profil fahrgemeinschaft qui confirme l equipage BE-EL2 du 08.10 au Treffpunkt « VT2609 BE AUSSCHUSS 2026-10-08 » (autre lot, non livree ici) ; le rang 6 joue les quatre portes de la Fahrgemeinschaft sous M02. Les seconds temps relisent, apres la restauration de A, que tout est rendu. Le joueur de la fiche est m14 (JOSAN_BE_SCHLUSS_SPIELER) : moins sollicite que m15 par les lots BE (m15 porte les pieces d essai de verwaltung-2/-3, les trois rejeux fuhrpark et l Abwesenheit d einsatzleiter-4) ; ni l un ni l autre n est sans Schicht du 24.09 au 07.10, et la boite du retrait refuse tout joueur dont le retrait toucherait une Schicht future ou non confirmee.",
+ "stand": "24.09.2026, sur la tete 6e310563 (lots master-3, mitarbeiter-4, mitarbeiter-5 tels que livres par les diffs master-1, mitarbeiter-2, mitarbeiter-3).",
+ "schritte": [
+  {
+   "profil": "master",
+   "anker": "master-mitarbeiter-crud",
+   "env": { "JOSAN_BE_SCHLUSS_FICHE_LOESCHEN": "1", "JOSAN_BE_SCHLUSS_SPIELER": "m14" },
+   "vor": "restauration",
+   "rang": 1,
+   "warum": "Premier temps de l ancre (retirer) : le master retire PAR L ECRAN la fiche Stammdaten du joueur m14 (« × », question qui nomme la fiche, mot LÖSCHEN), apres avoir lu dans la boite 0 Schicht future a liberer et 0 Schicht gardee sans confirmation (sinon il annule). La fiche est relue ABSENTE apres rechargement et le journal porte mitarbeiter_entfernt. Le compte Supabase du joueur reste : c est l orphelin de mitarbeiter-sans-fiche. Verdict BLOCKED « premier temps », le PASS de l ancre tombe au second temps.",
+   "schreibt": ["app:stammdaten (fiche retiree, taux vers sd.austritte)", "state:lohnsaetze", "state:verwaltung (Dokumente archives)", "state:qualis (Nachweise archives)", "state:antraege et state:sonstige_antraege (entfallen)", "state:fuhrpark, state:unterkunft_zuordnungen, state:fahrgemeinschaften, state:material (cascade du depart)", "plan:week:* (cases strictement apres le jour de la page : 0 lu dans la boite)", "state:notifv2 et state:eventlog"]
+  },
+  {
+   "profil": "mitarbeiter",
+   "anker": "mitarbeiter-sans-fiche",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen", "JOSAN_BE_SCHLUSS_SPIELER": "m14" },
+   "spieler": "m14",
+   "vor": "restauration",
+   "rang": 2,
+   "warum": "Premier temps : sous le compte du joueur dont la fiche vient d etre retiree, l app rend l impasse « Kein Mitarbeiter-Datensatz » (maStartZiel, sortie keine_akte) ; la recette la reconnait par la phrase (six langues) ou par sa maison (un seul bouton, l adresse du compte dans un .hint), compte ses boutons, ne clique jamais « Abmelden », et note le fait au fichier d etat de la sequence. Exige les diffs mitarbeiter-1 (la page de garde et anfang reconnaissent l impasse comme une session vivante).",
+   "schreibt": ["rien : lecture de l ecran (le carnet va au fichier d etat de la sequence, hors magasin et hors depot)"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-mitarbeiter-crud",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen", "JOSAN_BE_SCHLUSS_SPIELER": "m14" },
+   "vor": "restauration",
+   "rang": 3,
+   "warum": "Premier temps de l ancre (ajouter) : « + Mitarbeiter » pose une fiche neuve (neuerMitarbeiterMitSpur : id neuf, sans setupOk), baptisee au nom du joueur et a l adresse de son compte lue dans la carte de son profil Chrome ; relue apres rechargement avec la colonne « Konto » qui la relie au compte (accOf, par l e-mail), journal mitarbeiter_angelegt. C est la fiche neuve sur laquelle l assistant de bienvenue s ouvre. Verdict BLOCKED « premier temps ».",
+   "schreibt": ["app:stammdaten (fiche neuve du joueur)", "state:eventlog (mitarbeiter_angelegt, mitarbeiter_geaendert)"]
+  },
+  {
+   "profil": "mitarbeiter",
+   "anker": "mitarbeiter-erstlogin",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen", "JOSAN_BE_SCHLUSS_SPIELER": "m14" },
+   "spieler": "m14",
+   "vor": "restauration",
+   "rang": 4,
+   "warum": "Premier temps : sur la fiche NEUVE du joueur, l assistant de bienvenue s ouvre (me && !me.setupOk) ; la recette joue ses deux etapes et « Los geht's! » (patch avec setupOk:true), attend que les ecritures retombent, recharge, et relit que l assistant NE REVIENT PAS. La porte de retour est la photo A, qui rend la fiche d origine. Verdict BLOCKED « premier temps ».",
+   "schreibt": ["app:stammdaten (setupOk, sprache, Notfallkontakt et Geburtstag de la fiche neuve, valeurs pre-remplies)"]
+  },
+  {
+   "profil": "mitarbeiter",
+   "anker": "mitarbeiter-fahrgemeinschaft",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "spieler": "m02",
+   "vor": "restauration",
+   "rang": 6,
+   "warum": "Premier temps, sous M02, passager de l equipage BE-EL2 du 08.10 (relisible des le 07.10) : ✓ Ich komme et ↩ Doch nicht mitfahren (paire reversible), ⚠ Problem melden puis ✗ Kann nicht mitfahren, chacun pose et relu, SEULEMENT sur la carte de rebut (titre ou Treffpunkt « VT2609 BE AUSSCHUSS »), jamais sur une Fahrgemeinschaft de la campagne. Exige l etape de rang 5 du profil fahrgemeinschaft (confirmation de l equipage au Treffpunkt de rebut) ; sans elle, BLOCKED et rien n est touche. Photo A exigee.",
+   "schreibt": ["state:fahrgemeinschaften (empfangen, absagen, statut Problem du rebut)", "state:fahrgemeinschaft_probleme (deux cas ouverts)", "state:notifv2 (cloches de l equipage)", "state:eventlog"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-mitarbeiter-crud",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "nachlesen", "JOSAN_BE_SCHLUSS_SPIELER": "m14" },
+   "vor": "nachlesen",
+   "warum": "Second temps : apres la restauration de A, la table des Stammdaten porte de nouveau UNE fiche du joueur, reliee a son compte, avec le nombre de fiches d avant la sequence et la signature d origine (e-mail vide ou non, empreinte courte du Startpunkt). PASS de l ancre, qui porte retirer et ajouter relus et traces. Passe avant les seconds temps du joueur, qui l exigent.",
+   "schreibt": ["rien"]
+  },
+  {
+   "profil": "mitarbeiter",
+   "anker": "mitarbeiter-sans-fiche",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "nachlesen", "JOSAN_BE_SCHLUSS_SPIELER": "m14" },
+   "spieler": "m14",
+   "vor": "nachlesen",
+   "warum": "Second temps : le compte du joueur retrouve sa fiche d origine (tabbar du Mitarbeiter, plus d impasse). PASS avec le carnet du premier temps.",
+   "schreibt": ["rien"]
+  },
+  {
+   "profil": "mitarbeiter",
+   "anker": "mitarbeiter-erstlogin",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "nachlesen", "JOSAN_BE_SCHLUSS_SPIELER": "m14" },
+   "spieler": "m14",
+   "vor": "nachlesen",
+   "warum": "Second temps : le compte ouvre son app sur la fiche d origine et l assistant de bienvenue ne s ouvre pas (setupOk de la photo A). PASS avec le carnet du premier temps.",
+   "schreibt": ["rien"]
+  },
+  {
+   "profil": "mitarbeiter",
+   "anker": "mitarbeiter-fahrgemeinschaft",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "nachlesen" },
+   "spieler": "m02",
+   "vor": "nachlesen",
+   "warum": "Second temps : apres la restauration de A, plus aucune carte de l ecran de M02 ne porte la marque de rebut « VT2609 BE AUSSCHUSS » : le desistement, les cas ⚠ et le statut Problem sont repris par la photo. PASS avec le carnet des quatre portes.",
+   "schreibt": ["rien"]
+  }
+ ]
+}

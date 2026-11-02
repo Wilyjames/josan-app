@@ -1,0 +1,539 @@
+{
+ "tag": "2026-12-04",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S09 : à 06:30, les Belege des Anfragen libérées le 03.12 (nr 19 M01, nr 22 et 23 M07) manquent encore ; ils sont déposés plus tard dans la journée (Drehbuch v3). Le Kraftstoff relance M07 sur nr 22 (sans blocage), essaie une relance sur un Beleg déjà là (nr 7, refus), le Lohn et l'Assistant lisent. Aucun argent. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-12-04|kraftstoff|belege-lesen|fehlend#stoerung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T06:30",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S09",
+   "modul": "kraftstoff",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Leitstand › Belege",
+      "wert": "Beleg fehlt : nr 19 (M01, 200 €), nr 22 et nr 23 (M07, 250 € chacun)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.beleg",
+     "wert": "nr 22 · Kamil Nowak · 250,00 €",
+     "zustand": "fehlt"
+    },
+    {
+     "profil": "gf",
+     "schirm": "fuel",
+     "anker": "kraftstoff.reiter-belege",
+     "wert": "3 Belege fehlen"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:fuel",
+    "komponente:src/modules/kraftstoff/components/LeitstandBelege.jsx"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S09",
+    "art": "Un Tankbeleg en retard",
+    "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
+    "module": [
+     "kraftstoff",
+     "notifications",
+     "lohn",
+     "assistent"
+    ]
+   },
+   "text": "Le Leitstand ouvre la journée sur les Belege qui manquent"
+  },
+  {
+   "id": "2026-12-04|kraftstoff|beleg-erinnern|nr22-M07#stoerung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T06:35",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S09",
+   "modul": "kraftstoff",
+   "tor": "kraftstoffRepository.erinnern",
+   "torOrt": "src/modules/kraftstoff/repository.js:2561",
+   "eingabe": {
+    "anfrage": "nr 22",
+    "mitarbeiter": "M07 Kamil Nowak",
+    "betrag": "250,00 €",
+    "baustelle": "VT2609-B06 Nürnberg"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Beleg nr 22",
+      "wert": "erinnerungsStufe 1 → 2, aucun blocage des Anfragen de M07"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "tankbeleg_erinnert 1 → 2"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.beleg-erinnern",
+     "wert": "1× erinnert",
+     "ort": "Leitstand › Belege › la carte de Kamil Nowak"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "mitarbeiter-kraftstoff-beleg",
+     "wert": "Tankbeleg fehlt",
+     "konto": "p-vt2609-m07"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|kraftstoff|kraftstoff-erinnern",
+    "tor:kraftstoffRepository.erinnern"
+   ],
+   "nach": [
+    "2026-12-04|kraftstoff|belege-lesen|fehlend#stoerung"
+   ],
+   "liens": [
+    "kraftstoff › notifications"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun Beleg du semis n est au statut « fehlt » : la table KRAFTSTOFF (src/__tests__/vt2609/welt/generieren.mjs:914-940) donne un montant de Beleg a chaque Anfrage non refusee, nr 22 comprise (m07, B06, 250 euros, 03.12, cas « exact »). La porte exige b.status === « fehlt » (src/modules/kraftstoff/repository.js:2095) : le banc le dit deja par « Tankbeleg nicht gefunden » (gate-sweep, BEWEIS-BANC-2026-12-04.jsonl:25). La premisse de S09 est a trancher par la fenetre : soit le semis porte une Anfrage sans Beleg, soit S09 se recrit."
+   },
+   "stoerung": {
+    "id": "S09",
+    "art": "Un Tankbeleg en retard",
+    "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
+    "module": [
+     "kraftstoff",
+     "notifications",
+     "lohn",
+     "assistent"
+    ]
+   },
+   "text": "Le Kraftstoff relance M07 pour le Beleg de l'Anfrage nr 22",
+   "rezept": {
+    "familie": "beleg-erinnern",
+    "schirm": "fuel",
+    "schritte": [
+     {
+      "geh": "fuel"
+     },
+     {
+      "klick": "kraftstoff.leitstand",
+      "nav": true
+     },
+     {
+      "klick": "kraftstoff.reiter-belege",
+      "nav": true
+     }
+    ],
+    "quelle": "ancres relevees dans les composants : src/legacy/App.jsx:14711 (kraftstoff.leitstand), src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:97 (kraftstoff.reiter-belege ; le Leitstand s ouvre sur « anfragen », KraftstoffLeitstand.jsx:41), LeitstandBelege.jsx:239 (la carte kraftstoff.beleg), :241 (son titre b.kf-item-t porte le nom de l homme), :313 (kraftstoff.beleg-erinnern, repete sur chaque carte au statut freigegeben). LE DERNIER PAS N EST PAS ECRIT, il reste une proposition : compte mesure dans le semis (src/__tests__/vt2609/welt/generieren.mjs:936 et :937), M07 porte DEUX Anfragen sur B06 au 03.12, nr 22 et nr 23, toutes deux a 250 euros et au meme jour : la carte ne les distingue ni par le montant ni par le jour (LeitstandBelege.jsx:247) : la selection n est pas deterministe.",
+    "ankerVorschlag": [
+     "[data-anker=\"kraftstoff.beleg\"]:has(b.kf-item-t:text-is(\"Kamil Nowak\")) [data-anker=\"kraftstoff.beleg-erinnern\"]"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-04|kraftstoff|beleg-erinnern-refus|nr7-M06#stoerung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T06:37",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S09",
+   "modul": "kraftstoff",
+   "tor": "kraftstoffRepository.erinnern",
+   "torOrt": "src/modules/kraftstoff/repository.js:2561",
+   "eingabe": {
+    "anfrage": "nr 7",
+    "mitarbeiter": "M06 Andrei Popescu",
+    "betrag": "350,00 €"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Beleg liegt bereits vor"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.beleg",
+     "wert": "nr 7 · geprüft"
+    }
+   ],
+   "kontrollen": [
+    "IDEMPOTENCE"
+   ],
+   "deckt": [
+    "tor:kraftstoffRepository.erinnern"
+   ],
+   "nach": [
+    "2026-12-04|kraftstoff|beleg-erinnern|nr22-M07#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "meme cause que le geste du matin : le semis ne porte aucun Beleg manquant, et l Anfrage nr 7 (m06, B02, 350 euros, 01.12) a son Beleg. Le refus attendu « Beleg liegt bereits vor » n est donc pas celui que la porte rend : le banc obtient « Tankbeleg nicht gefunden » (BEWEIS-BANC-2026-12-04.jsonl:26)."
+   },
+   "stoerung": {
+    "id": "S09",
+    "art": "Un Tankbeleg en retard",
+    "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
+    "module": [
+     "kraftstoff",
+     "notifications",
+     "lohn",
+     "assistent"
+    ]
+   },
+   "text": "Une relance sur le Beleg de M06, déposé le 02.12, est refusée",
+   "rezept": {
+    "familie": "beleg-erinnern-refus",
+    "anker": [
+     "kraftstoff.beleg"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|glocke-lesen|beleg-nr22-M07#stoerung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T06:40",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m07"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S09",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche de M07",
+      "wert": "Tankbeleg fehlt - bitte einreichen · Für die Zahlung von 250,00 € fehlt noch der Beleg."
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "schale-glocke-panel",
+     "wert": "Tankbeleg fehlt - bitte einreichen",
+     "zustand": "wichtig"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-cloche"
+   ],
+   "nach": [
+    "2026-12-04|kraftstoff|beleg-erinnern|nr22-M07#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S09",
+    "art": "Un Tankbeleg en retard",
+    "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
+    "module": [
+     "kraftstoff",
+     "notifications",
+     "lohn",
+     "assistent"
+    ]
+   },
+   "text": "M07, en Sicherheitsunterweisung ce jour, lit la relance sur son téléphone"
+  },
+  {
+   "id": "2026-12-04|lohn|kraftstoff-blick|M07#stoerung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T06:45",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S09",
+   "modul": "lohn",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Vue Kraftstoff du Lohn",
+      "wert": "nr 22 sans Beleg : aucune retenue proposée, aucun écart encore"
+     },
+     {
+      "was": "Prüfassistent",
+      "wert": "aucune retenue à confirmer pour M07"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "fuel",
+     "anker": "kraftstoff.beleg",
+     "wert": "nr 22 fehlt"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohn",
+     "anker": "lohn-pruef-ursachen",
+     "wert": "M07 ohne Abzug",
+     "ankerQuelle": "src/modules/lohn/components/PruefassistentPanel.jsx:191"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|lohn|lohn-pruefassistent"
+   ],
+   "nach": [
+    "2026-12-04|kraftstoff|beleg-erinnern|nr22-M07#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S09",
+    "art": "Un Tankbeleg en retard",
+    "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
+    "module": [
+     "kraftstoff",
+     "notifications",
+     "lohn",
+     "assistent"
+    ]
+   },
+   "text": "Le Lohn lit le manque sans le transformer en retenue : un Beleg en retard n'est pas un écart"
+  },
+  {
+   "id": "2026-12-04|master|assistent-fragen|tankbelege#stoerung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T06:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S09",
+   "modul": "assistent",
+   "tor": null,
+   "eingabe": {
+    "frage": "Welche Tankbelege fehlen heute?"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Réponse de l'Assistant",
+      "wert": "3 : nr 19 (M01, 200 €), nr 22 et nr 23 (M07, 250 € chacun), le même compte que le Leitstand"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "assistent",
+     "anker": "assistent.ergebnis",
+     "wert": "3 Tankbelege"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "assistent",
+     "anker": "assistent.quelle",
+     "wert": "Kraftstoff"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "nach": [
+    "2026-12-04|kraftstoff|belege-lesen|fehlend#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S09",
+    "art": "Un Tankbeleg en retard",
+    "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
+    "module": [
+     "kraftstoff",
+     "notifications",
+     "lohn",
+     "assistent"
+    ]
+   },
+   "text": "L'Assistant rend le même nombre que le Leitstand"
+  },
+  {
+   "id": "2026-12-04|gf|leitstand-lesen|belege#stoerung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T06:55",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S09",
+   "modul": "kraftstoff",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Leitstand vu par la Geschäftsführung",
+      "wert": "nr 22 : Stufe 2 ; nr 19 et nr 23 : sans relance manuelle"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "fuel",
+     "anker": "kraftstoff.beleg-erinnern",
+     "wert": "nr 22 · Stufe 2"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|kraftstoff|kraftstoff-erinnern"
+   ],
+   "nach": [
+    "2026-12-04|kraftstoff|beleg-erinnern|nr22-M07#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S09",
+    "art": "Un Tankbeleg en retard",
+    "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
+    "module": [
+     "kraftstoff",
+     "notifications",
+     "lohn",
+     "assistent"
+    ]
+   },
+   "text": "La Geschäftsführung lit le cran de relance"
+  },
+  {
+   "id": "2026-12-04|teamleiter|assistent-fragen|tankbelege#stoerung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T07:00",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S09",
+   "modul": "assistent",
+   "tor": null,
+   "eingabe": {
+    "frage": "Welche Tankbelege fehlen heute?"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Réponse de l'Assistant sous le Teamleiter",
+      "wert": "le même nombre que sous le Master"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "assistent",
+     "anker": "assistent.ergebnis",
+     "wert": "3 Tankbelege"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "nach": [
+    "2026-12-04|master|assistent-fragen|tankbelege#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S09",
+    "art": "Un Tankbeleg en retard",
+    "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
+    "module": [
+     "kraftstoff",
+     "notifications",
+     "lohn",
+     "assistent"
+    ]
+   },
+   "text": "Sous un autre profil, l'Assistant rend le même nombre"
+  }
+ ]
+}

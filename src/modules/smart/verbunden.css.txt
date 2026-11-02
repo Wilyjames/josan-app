@@ -1,0 +1,128 @@
+/* ============================================================
+   SMART · LOT E, PARTIE 1 — LES CLASSES DU VOLET « VERBUNDEN ».
+
+   POURQUOI UN '.css.txt' ET PAS 'styles.js'. 'src/styles.js' est un GABARIT
+   de chaîne JavaScript : un accent grave y est interdit, et trois fenêtres y
+   écrivent en même temps cette nuit. La fenêtre qui monte le volet y versera
+   ce bloc elle-même, d'un seul geste, quand elle posera l'hôte — c'est elle
+   qui tient le style (clause 387). Ce fichier est la matière, pas la pose.
+
+   AUCUNE COULEUR EN DUR. Tout vient des variables du thème, comme la charte
+   l'exige : une couleur écrite ici serait fausse en mode sombre, et personne
+   ne s'en apercevrait avant la première capture.
+
+   LES TROIS ÉTATS SE VOIENT SANS LIRE : plein, vide-mais-mesuré, non lu. Un
+   groupe non lu est grisé ET porte sa phrase ; il n'est jamais caché, parce
+   qu'un groupe caché se lirait « rien n'est relié ».
+   ============================================================ */
+
+.vb { display: flex; flex-direction: column; gap: 8px; }
+
+.vb-stand {
+  display: flex; align-items: baseline; gap: 6px;
+  font-size:var(--fs-sm); color: var(--muted);
+  padding: 2px 2px 6px;
+}
+.vb-stand-zahl { font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+
+.vb-gruppe {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+/* La tête est un BOUTON : elle se replie au clavier comme à la souris, et la
+   loi du pouce veut 44 px de haut sur un téléphone. */
+.vb-kopf {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-height: 44px;
+  padding: 8px 12px;
+  background: none; border: 0; cursor: pointer;
+  text-align: left; color: var(--text);
+  font: inherit;
+}
+.vb-kopf:hover { background: var(--line-soft); }
+
+.vb-titel { font-weight: 700; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+
+/* La dimension qui a produit le groupe (§2.5) : un jeton, pas une phrase. */
+.vb-dim {
+  flex: 0 0 auto;
+  font-size:var(--fs-xxs); letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.vb-anzahl {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums; font-weight: 800;
+  min-width: 2ch; text-align: right;
+}
+
+/* « nicht gelesen » : un aveu, pas une alarme. Il se distingue sans crier. */
+.vb-ungelesen {
+  flex: 0 0 auto;
+  font-size:var(--fs-xs); font-style: italic; color: var(--muted);
+}
+
+.vb-liste { list-style: none; margin: 0; padding: 0 12px 10px; }
+
+.vb-zeile {
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;                      /* sur un téléphone, les noms passent dessous */
+  padding: 6px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.vb-zeile:first-child { border-top: 0; }
+
+.vb-text { flex: 1 1 auto; min-width: min(100%, 18ch); overflow-wrap: break-word; }
+.vb-zahl { font-variant-numeric: tabular-nums; font-weight: 700; flex: 0 0 auto; }
+.vb-namen { flex: 1 1 100%; font-size:var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
+
+.vb-geh {
+  flex: 0 0 auto; min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--text);
+  font: inherit; font-size:var(--fs-sm); cursor: pointer;
+}
+.vb-geh:hover { background: var(--line-soft); }
+
+/* Mesuré et vide d'un côté, non lu de l'autre : deux phrases, deux tons. */
+.vb-leer, .vb-grund {
+  padding: 8px 12px 12px;
+  font-size:var(--fs-sm); color: var(--muted);
+}
+.vb-grund { font-style: italic; }
+
+.vb-ungelesen-gruppe, .vb-gruppe.vb-ungelesen { opacity: .72; }
+
+/* ============================================================
+   LES TROIS ETATS D UN GROUPE PORTENT CHACUN SA REGLE.
+
+   Le composant ecrit vb-ungelesen, vb-voll ou vb-leer selon qu il n a pas
+   lu, qu il a trouve, ou qu il a lu et trouve vide. Les deux premiers
+   avaient leur regle, vb-voll non : l ecran le peignait et la feuille
+   l ignorait, ce qu un banc de rendu a dit. Un groupe PLEIN se tient droit,
+   et c est tout ce que la regle doit faire ici : la difference se lit dans
+   les deux autres, qui s effacent.
+   ============================================================ */
+.vb-gruppe.vb-voll { opacity: 1; }
+.vb-gruppe.vb-leer { opacity: .85; }
+
+/* Les mots autour du compte de la tete : « 7 von 15 Gruppen gelesen ». Le
+   nombre est deja gras (vb-stand-zahl) ; les mots restent discrets, sinon la
+   phrase pese autant que le chiffre qu elle explique.
+
+   ECRITE ICI TELLE QU ELLE EST DEJA DANS styles.js, avec les jetons de la
+   maison : la feuille vit la-bas, ce fichier en est la source, et deux textes
+   differents pour une meme classe se contrediraient au prochain collage. */
+.vb-stand-text { font-size: var(--t-klein); color: var(--tx-muted); overflow-wrap: break-word; }
+
+@media (max-width: 480px) {
+  .vb-dim { display: none; }            /* le jeton cède la place au titre */
+  .vb-kopf { padding: 8px 10px; }
+  .vb-liste { padding: 0 10px 10px; }
+}

@@ -1,0 +1,45 @@
+S2 · W31 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse — pas de sous-dossier destructeur/.
+
+PIÈGE ÉVITÉ (import aliasé) : un premier grep sur « dokumentregisterZeigerRepository. » ne trouvait
+AUCUN appelant UI, ce qui aurait classé tout le module en cause (v). Le module est en fait importé
+sous l'alias `registerRepository` (et `MAGASIN` pour auditMappeRepository) — j'ai repéré l'écart et
+refait la recherche sous le vrai nom avant de conclure ; deux portes (vorschlagBestaetigen,
+vorschlagVerwerfen) ont un vrai bouton, ratées par le premier grep.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W31) :
+jouables 3183 -> 3198 ; devenus jouables 15 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà
+fautifs 4 (deux variantes « ohne-r2 »/« veraltet » de gleisSetzen et umfangSetzen, détaillées dans
+leur gabarit — déjà non jouables avant, toujours non jouables après, pour une autre raison ; aucune
+régression, voir le doute signalé dans chaque gabarit).
+ancres.mjs : toutes les ancres se retrouvent dans src/.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+6 gabarits écrits (6 portes auditMappeRepository, toutes écrites) :
+- anlegen — formulaire direct (Titel), aucun id (création).
+- zurueckziehen, wiederherstellen — Mappe sélectionnée par une VRAIE JosanWahl (option value=m.id,
+  pas un id de remplacement), puis le geste propre à chaque porte.
+- befundSetzen — Mappe + Baustelle (attribut data-anummer réel) + Glied (attribut data-glied réel),
+  JosanWahl sans ancre scopée par ces deux attributs.
+- umfangSetzen — formulaire Von/Bis/Kunde/Stichprobe/Startwert, Startwert REMPLI directement (pas le
+  bouton "Neu" qui tirerait une autre graine). DOUTE : la variante ohne-r2 (zeitraum=null) reste non
+  jouable (voir ci-dessus).
+- gleisSetzen — Sicherungsplan + un Posten ajouté et rempli (Name/Funktion/Fortbildung/Nachweis),
+  les deux JosanWahl de la ligne visées par leur aria-label (JosanWahl.jsx pose aria-label sur le
+  bouton .jw-knopf lui-même). DOUTE : la variante ohne-r2 (posten=[]) reste non jouable (ci-dessus).
+
+6 portes non écrites, avec cause (détail et citations ligne-à-ligne dans _registre.txt), toutes
+dokumentregisterZeigerRepository :
+- zeigerSchliessen, zeigerWiederOeffnen, zeigerSetzenViele — (v) aucun appelant UI, confirmé sous le
+  vrai nom d'import ; zeigerSchliessen n'est qu'une délégation interne de vorschlagVerwerfen,
+  zeigerSetzenViele n'est appelée que par le semis automatique (registerSaat.js), zeigerWiederOeffnen
+  n'a aucun appelant du tout, même interne.
+- vorschlagBestaetigen, vorschlagVerwerfen — (i) bouton réel trouvé (DatencenterSituationen.jsx),
+  mais la ligne se scope par un id composite réel (wurzel>ziel>rolle fusionnés) qu'aucune primitive
+  du DSL ne sait découper ; la ligne n'affiche que le wurzel seul (ou le nom du document), pas assez
+  pour reconstituer l'id complet.
+- zeigerSetzen — (i) le seul clic qui l'atteint ("Vorschläge suchen") produit des wurzel/ziel/rolle
+  CALCULÉS par l'analyse automatique du registre, jamais ceux d'un formulaire — aucun moyen de forcer
+  ce clic à produire exactement le triplet que l'eingabe demande.

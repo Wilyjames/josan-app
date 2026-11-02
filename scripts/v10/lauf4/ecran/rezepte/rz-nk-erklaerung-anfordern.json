@@ -1,0 +1,11 @@
+{
+  "familie": "rz-nk-erklaerung-anfordern",
+  "schirm": "abweichungen",
+  "braucht": [],
+  "toren": ["nichtkonformitaetenRepository.erklaerungAnfordern"],
+  "schritte": [
+    { "warte": "nk.geste.erklaerung" },
+    { "klick": "nk.geste.erklaerung" }
+  ],
+  "anmerkung": "src/modules/audit/components/NkRegister.jsx:415, bouton « Erklärung anfordern », rendu par le composant Geste qui porte data-anker={anker} (ligne 113) ; l'écran est abweichungen (confirmé par l'inventaire des 68 vues)."
+}

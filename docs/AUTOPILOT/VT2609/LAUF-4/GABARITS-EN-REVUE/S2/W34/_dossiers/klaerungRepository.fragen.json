@@ -1,0 +1,192 @@
+{
+ "tor": "klaerungRepository.fragen",
+ "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:56)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "ref": 5,
+  "baustelle": 5,
+  "frage": 5,
+  "dateien": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "ref": {
+    "weekTag": "23.11-29.11.26",
+    "bi": 0,
+    "tag": 3
+   },
+   "baustelle": "VT2609-B01 Frankfurt",
+   "frage": "Der LN vom Donnerstag nennt vier Mann, geplant waren drei. Wer war zusätzlich da?",
+   "dateien": [],
+   "akteur": "Carla Ihde",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lnklaerung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : une Klärung ouverte (question du LN-Management à l'Einsatzleitung, rattachée à une Schicht) dans state:lnklaerung ; signature fragen({ ref, baustelle, frage, dateien }, akteur) (klaerungRepository.fragen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ref",
+    "baustelle",
+    "frage",
+    "dateien",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|klaerungRepository.fragen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ref",
+    "baustelle",
+    "frage",
+    "dateien",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|klaerungRepository.fragen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ref",
+    "baustelle",
+    "frage",
+    "dateien",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|lnb|recht-entzogen|klaerungRepository.fragen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ref",
+    "baustelle",
+    "frage",
+    "dateien",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|klaerungRepository.fragen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ref",
+    "baustelle",
+    "frage",
+    "dateien",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|lnb|funktion|lnb-klaerung-fragen#v3",
+   "rezept": {
+    "familie": "be/lnb-2.mjs",
+    "anker": [
+     "lnb-klaerung-fragen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Klärung › Poser une question à l'Einsatzleitung"
+   }
+  },
+  {
+   "id": "2026-11-30|lnb|klaerung-fragen|abschnitt1#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-3.mjs",
+    "anker": [
+     "einsatzleiter-durch-klaerung-ln"
+    ]
+   },
+   "eingabe": {
+    "an": "einsatzleiter",
+    "frage": "LN fehlt pour un Kasten de l'Abschnitt 1"
+   }
+  },
+  {
+   "id": "2026-12-11|lnb|klaerung-fragen|B03-2026-12-09#woche3",
+   "rezept": {
+    "familie": "klaerung-fragen",
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "lnb-klaerung-fragen"
+     }
+    ],
+    "quelle": "fiche BE|lnb|lnb-klaerung-fragen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "lnb-klaerung-fragen"
+    ]
+   },
+   "eingabe": {
+    "ref": {
+     "woche": "07.12-13.12.26",
+     "kasten": "VT2609-B03 Karlsruhe",
+     "tag": "Do 10.12"
+    },
+    "frage": "Letzter Einsatztag 09.12: 30 Min. Pause bestätigt, 11 h netto je Person für M08 und M11? Weitere Personen vor Ort?"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lnb",
+   "funktion": "Klärung › Poser une question à l'Einsatzleitung",
+   "input": "Écran Leistungsnachweise → « ? » lien « Frage an die Einsatzleitung » (title exact, LnManagementView.jsx:493), possibilité de joindre des fichiers (C…",
+   "anker": "lnb-klaerung-fragen",
+   "szenario": "BE|lnb|lnb-klaerung-fragen"
+  }
+ ]
+}

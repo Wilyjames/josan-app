@@ -1,0 +1,104 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "O7",
+  "role": "correction — la coordination, les avis et le serveur",
+  "modele": "claude-opus-5",
+  "branche": "sim5/korrektur-o7",
+  "base": "origin/sim5/kampagne = 574421cb8187bd69b8b5e87867cc2fb3ba69f18d",
+  "pose_le": "2026-10-21T11:27:07+02:00",
+  "statut": "POSE_ET_EN_ATTENTE",
+
+  "ordre_du_jour_lu": {
+    "consignes": "CONSIGNES-SIM5.md lu en entier, points 0 a 10",
+    "point_0": "la preuve a l ecran vient AVANT la correction ; le blanc se ferme dans le meme geste que l ecart ; les Opus ne commencent le travail que quand il faut corriger",
+    "point_9": "boucle de correction en 6 etapes sans en sauter une : reproduire soi-meme / trouver la cause / test ROUGE d abord (rouge.txt) / plus petit correctif de la CAUSE / rejouer test + voisins + Gate Sweep des portes touchees (vert.txt) / ecrire RUN/fix/<abw>.md",
+    "perimetres": "PERIMETRES-SIM5.md lu",
+    "run": "RUN.md et STATE.json lus — les 14 lots sont tous A_FAIRE, aucune mesure n est encore poussee"
+  },
+
+  "mon_perimetre_de_fichiers": [
+    "src/modules/koordination/", "src/modules/todo/", "src/modules/chat/",
+    "src/modules/anschlaege/", "src/modules/notifications/", "src/modules/verlauf/",
+    "src/modules/assistent/", "src/modules/smart/", "src/modules/ketten/",
+    "src/modules/erfahrung/", "supabase/migrations/", "supabase/functions/"
+  ],
+  "mon_terrain_de_contrat": "chapitre 23, chapitres 27 et 29 ; plus les transversaux AUDIT (X09) et NOTIFICATION (X10) quand leur cause tombe chez moi",
+  "hors_perimetre": "toute cause hors de ces fichiers part dans RUN/ROUTAGE.jsonl, elle ne se corrige pas sur place",
+
+  "verifications_de_l_instrument": {
+    "npm_ci": {
+      "fait": true,
+      "resultat": "452 paquets installes, 0 echec",
+      "xlsx": "AUCUN blocage : le tarball cdn.sheetjs.com est passe. Les fichiers de tests qui en dependent tourneront."
+    },
+    "test_cible": {
+      "commande": "npx vitest run src/modules/todo/__tests__/repository.test.js --maxWorkers=1",
+      "resultat": "1 fichier, 8 tests, 8 verts",
+      "duree": "7,49 s",
+      "conclusion": "je sais lancer un test cible dans mon perimetre"
+    },
+    "gate_sweep_cli": {
+      "en_tete_lu": "scripts/v10/gardes/gate-sweep.mjs — moteur de mesure STATIQUE, lit la source, aucune cible reseau, aucune ecriture ; --tor <porte> montre les onze verdicts du bloc BF plus le corps resolu ligne a ligne",
+      "porte_lecture_seule": {
+        "commande": "node scripts/v10/gardes/gate-sweep.mjs --tor todoRepository.todoSpeichern",
+        "resultat": "src/modules/todo/repository.js:67 [todo] nur Lesen — onze controles 'ohne', corpus d une ligne (delegation)",
+        "code_sortie": 0
+      },
+      "porte_ecrivante": {
+        "commande": "node scripts/v10/gardes/gate-sweep.mjs --tor koordinationRepository.todoSpeichern",
+        "resultat": "src/modules/koordination/repository.js:1916 [koordination] SCHREIBT — GOOD/WRONG ACTOR et LIVE RIGHT REMOVED gruen (l.1971 torWache), STALE VERSION/CAS gruen (l.357), DOUBLE CLICK gruen (l.352), IDEMPOTENCE gruen (l.249), AUDIT gruen (l.370 spure), NOTIFICATION gruen (l.381 melde), RUECKWEG gruen (todoOrganisationZurueckziehen) ; CLOSED MONTH et MISSING REASON 'ohne'",
+        "code_sortie": 0,
+        "conclusion": "l instrument resout la porte a travers les fichiers et rend AUDIT et NOTIFICATION avec la ligne qui les prouve — ce sont mes deux familles transversales"
+      },
+      "banc_gate_sweep": {
+        "commande": "npx vitest run src/__tests__/gate-sweep --maxWorkers=1",
+        "resultat": "3 fichiers, 55 tests, 55 verts",
+        "duree": "38,81 s",
+        "conclusion": "c est l etape 5 de la boucle de correction ; elle est verte AVANT que je touche quoi que ce soit — ce vert est mon point de depart, aucun ancien vert ne doit se perdre"
+      }
+    },
+    "invariants_sql": {
+      "en_tete_lu": "scripts/db-test.mjs — PGlite en memoire, SANS Docker et SANS reseau : baseline + migrations + seed appliques en RAM, blocs A a P",
+      "commande": "npm run test:db",
+      "resultat": "686 assertions, 686 vertes, 0 en echec",
+      "conclusion": "je sais valider une migration que j ecris SANS l appliquer nulle part"
+    }
+  },
+
+  "gardes_que_je_me_suis_posees": {
+    "migrations": "une migration SQL s ecrit dans supabase/migrations/ mais NE S APPLIQUE NULLE PART : c est Wilfrid qui la joue, staging puis production. Jamais db-apply, jamais de migration distante. Je le dirai explicitement chaque fois que j en ecris une.",
+    "remplacer_jamais_inserer": "VERIFIE : les DIX modules de mon perimetre sont cites par numero de ligne dans les artefacts de docs/AUTOPILOT/VT2609/LAUF-4/ (koordination 64 fichiers, todo 47, chat 97, anschlaege 63, notifications 55, verlauf 39, assistent 14, smart 46, ketten 13, erfahrung 11). La regle s applique donc a TOUS mes fichiers sans exception : je garde le meme nombre de lignes en reecrivant des lignes existantes, ou je recale les citations dans le meme geste. C est le tort du 21.10 au matin (dix lignes ajoutees dans verwaltung/repository.js, cinq rouges).",
+    "befunde_m4": "docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4.jsonl existe (6 lignes) : a relire AVANT tout correctif, certains rouges du Pruefstand sont tenus ouverts expres.",
+    "scripts_v10": "je n execute jamais un script de scripts/v10 'pour voir', ni avec --help. gate-sweep.mjs a ete lu en en-tete et dans son main() avant le premier appel : il est statique et sans cible reseau.",
+    "jamais": "ne pas masquer un rouge : aucun skip/todo/it.fails, aucune assertion affaiblie, aucun timeout hausse, aucun oracle/fixture/snapshot/registre regenere, aucun KRITERIEN ni exemption du Gate Sweep touche, aucun src/diagnose/*.json edite a la main. Les plafonds ne montent jamais.",
+    "pas_d_ecran": "je ne mesure pas a l ecran et je n ouvre aucun compte : aucun compte ne m est attribue dans PERIMETRES-SIM5.md.",
+    "suite_complete": "je ne joue jamais la suite complete ni le build ni un deploiement : c est la coordination."
+  },
+
+  "ce_qui_est_fait": [
+    "branche sim5/korrektur-o7 creee depuis origin/sim5/kampagne",
+    "npm ci passe",
+    "CONSIGNES-SIM5.md lu en entier, puis PERIMETRES-SIM5.md, puis RUN.md",
+    "les quatre instruments verifies verts : test cible, Gate Sweep CLI (--tor, porte lisante et porte ecrivante de mon perimetre), banc gate-sweep, invariants SQL",
+    "contrainte 'remplacer jamais inserer' verifiee sur mes dix modules"
+  ],
+
+  "ce_qui_est_bloque": [],
+
+  "ce_que_je_n_ai_pas_fait_et_pourquoi": "aucune relecture de code, aucune liste de candidats, aucun correctif d avance. Ordre de Wilfrid du 21.10 : « les Opus ne commencent le travail que quand il va falloir corriger ». Chercher des defauts avant que l ecran en ait montre un remplirait la campagne de suspicions que personne n a vues.",
+
+  "prochaine_action": "ATTENDRE. Je ne repars que quand un ecart CONFIRME ET PROUVE A L ECRAN (niveau BROWSER_STAGING), contre-verifie par S2, tombe dans mon perimetre — publie dans RUN/ist/*.json sur origin/sim5/kampagne ou sur sim5/mesure-s2..s5, et contre-verifie dans RUN/ist/contre-*.json. A ce moment : git fetch origin, rebase sur origin/sim5/kampagne, les bloquants d abord, puis pour chacun la boucle du point 9 sans en sauter une etape — et le blanc qui accompagne l ecart se ferme dans le meme geste, sinon il est nomme dans RUN/BLANCS.jsonl.",
+
+  "au_moment_du_reveil": {
+    "ou_regarder": [
+      "RUN/ist/*.json sur origin/sim5/kampagne (S1)",
+      "les branches sim5/mesure-s2, s3, s4, s5",
+      "RUN/ist/contre-*.json (contre-epreuve S2)"
+    ],
+    "ce_qui_est_a_moi": "un ecart dont la CAUSE tombe dans mes fichiers — chapitre 23 (chat et Mitteilungen, Schwarzes Brett, taches assignees et renvoyees, objectifs et surveillance, Showroom et WhatsApp selon leur portee), chapitres 27 et 29 (Lage et dossiers differes, Josan-Assistent, decisions de direction, cloche et reglages de notification), plus AUDIT et NOTIFICATION partout ou leur cause est chez moi",
+    "pieges_connus_de_mes_deux_familles": {
+      "AUDIT": "une trace correlee a l acte : auteur, date, objet, ancien ET nouvel etat, motif applicable. Les deux pieges : le motif exige a la porte mais absent de la ligne ECRITE ; un acteur enregistre sous un libelle de role au lieu de la personne.",
+      "NOTIFICATION": "le bon destinataire et le bon objet ; aucun envoi a un autre salarie ; et JAMAIS un avis de succes sur un echec."
+    }
+  }
+}

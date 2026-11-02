@@ -1,0 +1,90 @@
+{
+  "etape": "S068",
+  "quand": "2026-10-25T12:13:19.549Z",
+  "build_servi_debut": "index-D4ndsxHK.js",
+  "build_servi_fin": "index-D4ndsxHK.js",
+  "assertions": {
+    "ligne_relue": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t–\t–\t20\t2\t12,50 €\tLager T15\t✎ 🗑",
+    "P01": {
+      "nom": true,
+      "einheit": true,
+      "bestand": true,
+      "preis": true
+    },
+    "P04_bestand_lu_avant_sortie": true,
+    "carte_qr_texte": "📦\nT15 SIM5 — Artikel d'exercice\nM-3EEDFE · Sonstiges\nGruppe: T15-EXERCICE\n20 im Lager\nAusgeben / Zurücknehmen🖨 3 Etiketten auf einmal drucken (Nr. 1–3)",
+    "P02_unites": {
+      "chip_einzel_qr_categorie": false,
+      "nb_etiquettes_annonce": "3",
+      "mention_plage": true,
+      "code_unite_demande": "M-3EEDFE-002",
+      "champ_present": true,
+      "unite_nommee_a_l_ecran": true,
+      "article_nomme_a_l_ecran": true
+    },
+    "P03": {
+      "porte_utilisee": "saisie manuelle du code sous le QR (MaterialScan.jsx:130) — la caméra n'est PAS exercée",
+      "champ_present": true,
+      "article_nomme_a_l_ecran": true
+    },
+    "N01_N02": {
+      "ligne_apres_ouverture": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t–\t–\t20\t2\t12,50 €\tLager T15\t✎ 🗑",
+      "stock_inchange": true,
+      "identique_mot_pour_mot": true
+    }
+  },
+  "journal": [
+    {
+      "article_deja_present": true
+    },
+    {
+      "ligne_relue": "T15 SIM5 — Artikel d'exercice\tSonstiges\tT15-EXERCICE\nNicht angegeben\n▾\nZÄHLT ALS DAUERHAFT\n\t20 Stück\t–\t–\t20\t2\t12,50 €\tLager T15\t✎ 🗑"
+    },
+    {
+      "nb_cartes_apres_recherche": 1
+    },
+    {
+      "carte_qr_trouvee": true
+    },
+    {
+      "code_court_releve": "M-3EEDFE"
+    },
+    {
+      "P02_unites_annonce": {
+        "chip_einzel_qr_categorie": false,
+        "nb_etiquettes_annonce": "3",
+        "mention_plage": true,
+        "code_unite_demande": "M-3EEDFE-002",
+        "champ_present": true,
+        "unite_nommee_a_l_ecran": true,
+        "article_nomme_a_l_ecran": true
+      }
+    },
+    {
+      "P02_unite_ouverte": {
+        "code": "M-3EEDFE-002",
+        "champ": true,
+        "unite_nommee": true,
+        "article_nomme": true
+      }
+    },
+    {
+      "champ_code_manuel_present": true
+    },
+    {
+      "P03": {
+        "porte_utilisee": "saisie manuelle du code sous le QR (MaterialScan.jsx:130) — la caméra n'est PAS exercée",
+        "champ_present": true,
+        "article_nomme_a_l_ecran": true
+      }
+    },
+    {
+      "N01_N02": {
+        "stock_inchange": true,
+        "identique": true
+      }
+    }
+  ],
+  "refus": [],
+  "codeCourt": "M-3EEDFE"
+}

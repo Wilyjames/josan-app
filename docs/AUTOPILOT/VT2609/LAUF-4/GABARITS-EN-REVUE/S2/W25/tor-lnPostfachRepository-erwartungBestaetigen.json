@@ -1,0 +1,16 @@
+{
+  "familie": "tor-lnPostfachRepository-erwartungBestaetigen",
+  "schirm": "ln",
+  "braucht": ["datum", "baustelleKey", "grund"],
+  "toren": ["lnPostfachRepository.erwartungBestaetigen"],
+  "schritte": [
+    { "klick": "ln-volet-postfach", "nav": true },
+    { "warte": "ln-postfach.sichten" },
+    { "klick": "ln-postfach.sicht-deckung", "nav": true },
+    { "fuelle": "ln-postfach.filter-von", "wert": "$eingabe.datum" },
+    { "fuelle": "ln-postfach.filter-bis", "wert": "$eingabe.datum" },
+    { "fuelle": "ln-postfach.erw-grund", "wert": "$eingabe.grund" },
+    { "klick": ".lnp-erwartung:has-text(\"${eingabe.baustelleKey}\") [data-anker=\"ln-postfach.erw-bestaetigen\"]" }
+  ],
+  "anmerkung": "RESSERRÉ sur demande de CET (relecture du 13.10) : le filtre de date seul (von=bis=$eingabe.datum) ne garantissait pas la Baustelle si deux attentes tombaient le même jour. src/modules/ln/components/LnPostfach.jsx:1014 : <span className=\"fns\">{clean(e.baustelle) || e.baustelleKey || tt(\"Ohne Baustelle\")}</span> — le texte rendu dans la ligne .lnp-erwartung (ligne 1012) EST e.baustelleKey quand e.baustelle est vide ; or l'exemple du dossier porte eingabe.baustelleKey=\"VT2609-B01 Frankfurt\", exactement la forme d'un nom de Baustelle (pas une clef opaque, à la différence de dateienRepository.foto*) : ${eingabe.baustelleKey} EST donc une valeur rendue telle quelle à l'écran (règle 4), pas un id de remplacement. Le sélecteur combine la ligne filtrée par texte ET le bouton par ancre : .lnp-erwartung:has-text(\"${eingabe.baustelleKey}\") [data-anker=\"ln-postfach.erw-bestaetigen\"] (bouton ligne 1031-1034). hooks.js/LnPostfach.jsx:418-420 : bestaetigen(e) appelle lnPostfachRepository.erwartungBestaetigen({sid:e.sid, datum:e.datum, baustelleKey:e.baustelleKey, von:wer, grund}) — sid vient de la ligne cliquée, jamais de eingabe directement, d'où braucht sans sid. NOTE OUTIL : _outils/ancres.mjs ne résout pas ${eingabe.x} (voir tor-planungRepository-planKonfliktWahlSetzen.json pour le même constat) ; vérifié à la main (wertAufloesen) que le texte-${eingabe.baustelleKey} s'interpole en la vraie valeur. DOUTE RESTANT : si deux Baustellen PORTENT LE MÊME NOM à la même date exacte (improbable dans la fenêtre VT2609), le premier élément visible primerait."
+}

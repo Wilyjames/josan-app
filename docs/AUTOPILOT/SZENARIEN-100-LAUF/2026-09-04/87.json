@@ -1,0 +1,21 @@
+{
+  "nr": "S87",
+  "titre": "Die Kamera im Regen: QR, Material und Fahrzeug",
+  "verdikt": "ANNULE",
+  "motif": "L'acte central du scenario (scanner un QR sous la pluie avec un appareil photo REEL, echec puis reussite de capture, photo de l'echelle) exige une camera physique et un bridage reseau reel declenchable au milieu d'une sequence de scans — IMPOSSIBLE en machine dans ce cadre (SCHIRM = puppeteer-core sans peripherique camera ni CDP network throttling expose). Motif nomme, conformement a la doctrine ('appareil photo reel, clavier virtuel' — les deux seuls cas d'ANNULE). AUTOUR de cet acte impossible, la reconnaissance d'ecran est COMPLETE et POSITIVE : 11/12 assertions VERT — tous les ecrans nommes par le tableau d'impact existent, repondent, et portent un point d'entree de scan/camera visible (input file image / classe scan-qr) sur l'ecran Material-QR.",
+  "akte": [
+    {"akt": "Profil wechseln -> Materialwirtschaft, atteindre PLANUNG > Material-QR", "bildschirm": "MaterialVerfolgung (onglet scan)", "knopf": "menu lateral + tuile Materialwirtschaft", "gelesen": "ecran atteint ; point d'entree camera/scan present dans le DOM (input file image / video / classe scan-qr)", "verdikt": "VERT"},
+    {"akt": "Scanner un QR reel sous la pluie (echec puis reussite), taper le champ Bemerkung au clavier virtuel", "bildschirm": "MaterialScan", "knopf": "declencheur camera + champ Bemerkung", "gelesen": "NON REJOUE — appareil photo et clavier virtuel physiques absents du cadre", "verdikt": "ANNULE"},
+    {"akt": "Profil wechseln -> Fuhrpark, atteindre FUHRPARK > Fahrzeugliste", "bildschirm": "FahrzeugListe", "knopf": "menu lateral + tuile Fuhrpark", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre FUHRPARK > Auto ↔ Mitarbeiter", "bildschirm": "FahrzeugZuordnung / protocole vehicule", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre PLANUNG > Baustellen-Postfach", "bildschirm": "BaustellenPostfach", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre KOMMUNIKATION > Durchführung", "bildschirm": "DurchfuehrungBoard", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre UNTERKUNFT & FAHRTEN > Fahrgemeinschaft (verifier inchange/atteignable)", "bildschirm": "FahrgemeinschaftBereich", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre PROTOKOLL > Verlauf", "bildschirm": "VerlaufView", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"}
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/s86to90-kamera-regen-voie3.schirm.mjs",
+  "bords_non_rejoues": ["echec de capture reelle puis reussite", "hors-ligne reel au milieu d'une suite de scans", "clavier virtuel masquant le champ actif", "blob avant index au retour reseau", "126 km exacts au protocole vehicule (Rückgabe reelle)"],
+  "sol": "aucun semis pose (reconnaissance d'ecran pure, aucune ecriture) — rien a rendre",
+  "joue_par": "voie3-mesureur, lauf 2026-09-05 00:52 (SCHIRM-VOIE3.json)"
+}

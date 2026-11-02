@@ -1,0 +1,597 @@
+{
+  "tag": "2026-12-01",
+  "quelle": "stoerung",
+  "_note": "K7 stoerung S06 : le 01.12 les versions datées semées au J0 (M03 48,00 €, M08 44,40 €, gültig ab 01.12) entrent en vigueur. Lectures croisées, puis trois essais qui ne doivent rien écrire : la même version reposée (double clic), une version d'octobre (mois clos) et la version de novembre tentée par le Statistiker (mauvais acteur). M03 est en Sicherheitsunterweisung ce jour (aucune Schicht) ; M08 travaille sur B03. Aucun argent. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+  "gesten": [
+    {
+      "id": "2026-12-01|lohn|konditionen-lesen|M03-M08#stoerung",
+      "tag": "2026-12-01",
+      "uhr": "2026-12-01T07:30",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S06",
+      "modul": "lohn",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kondition M03 Grundlohn",
+            "wert": "45,60 € gültig ab 26.11.2026, 48,00 € gültig ab 01.12.2026 (aktiv)"
+          },
+          {
+            "was": "Kondition M08 Grundlohn",
+            "wert": "45,60 € gültig ab 26.11.2026, 44,40 € gültig ab 01.12.2026 (aktiv)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "loehne",
+          "anker": "kondition.version",
+          "wert": "44,40 € ab 01.12.2026",
+          "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299",
+          "ref": {
+            "maId": "m08"
+          }
+        },
+        {
+          "profil": "lohn",
+          "schirm": "loehne",
+          "anker": "kondition.version",
+          "wert": "48,00 € ab 01.12.2026",
+          "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299",
+          "ref": {
+            "maId": "m03"
+          }
+        },
+        {
+          "profil": "gf",
+          "schirm": "loehne",
+          "anker": "kondition.serien",
+          "wert": "2 Versionen je Person"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "komponente:src/modules/lohn/components/KonditionenGueltigAb.jsx",
+        "funktion:BE|lohn|lohn-stundenloehne"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S06",
+        "art": "Le taux horaire change au 01.12",
+        "titel": "Les Grundlöhne datés de M03 (48,00 €) et M08 (44,40 €) prennent effet aujourd'hui ; lectures au Lohn, à la Statistik, à la Zeiterfassung et chez l'Assistant, et essais de changer l'ancien taux",
+        "module": [
+          "lohn",
+          "statistik",
+          "zeitbefund",
+          "assistent"
+        ]
+      },
+      "text": "La Lohnbuchhaltung lit le barème daté : les deux versions du 01.12 sont celles du jour",
+      "offen": "Le taux de novembre de M03 et M08 (45,60 €) est le chiffre du STAGING et du complement du LAUF 3, pas celui du monde que le banc batit : src/__tests__/vt2609/welt/datensatz.json#stagingGrundloehne.je.m03 et .m08 donnent { staging: 45,6 ; sol: 51,6 }, et src/__tests__/vt2609/welt/welt.js:106 pose loehne[id] = { std: m.grundlohn }, donc le SOL. Le sol porte en outre woche3.satzDatiert avec spielt: false : AUCUNE condition datee n'existe au banc avant les gestes du 01.12, et sa variante REBASEE (woche3.satzDatiert.konditionen) donne m03 51,60 puis 54,00 € et m08 51,60 puis 50,40 € au 01.12, soit la meme hausse (+2,40) et la meme baisse (-1,20) a partir du Grundlohn du sol. L'oracle tient les deux lectures : orakel.json#varianteGrundlohnStagingMitErgaenzung nomme explicitement « M03 45,60 puis 48,00 € ; M08 45,60 puis 44,40 € au 01.12 », et orakel.json#varianteSatzDatiert tient la rebasee. Ces gestes sont donc ecrits dans la variante B+ et se lisent faux sur le sol. Quelle variante le LAUF 4 joue est une decision de la coordination, parce qu'elle touche quatre lots : 13 gestes distincts citent un taux de staging (woche3 5, stoerung 4, v3 3, kontrolle 1). Rien n'est rebase ici sans cette decision."
+    },
+    {
+      "id": "2026-12-01|lohn|kondition-doppelklick|M08#stoerung",
+      "tag": "2026-12-01",
+      "uhr": "2026-12-01T07:40",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S06",
+      "modul": "lohn",
+      "tor": "lohnRepository.konditionenSetzen",
+      "torOrt": "src/modules/lohn/repository.js:788",
+      "eingabe": {
+        "mitarbeiter": "M08 Léa Martin",
+        "art": "grundlohn",
+        "wert": "44,40",
+        "gueltigAb": "2026-12-01",
+        "clics": 2
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Konditionen M08",
+            "wert": "toujours une seule version au 01.12 (44,40 €)"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "aucune ligne lohn_kondition_gesetzt nouvelle"
+          },
+          {
+            "was": "Cloche « Kondition geändert »",
+            "wert": "aucune nouvelle"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "loehne",
+          "anker": "kondition.version",
+          "wert": "44,40 € ab 01.12.2026",
+          "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299",
+          "ref": {
+            "maId": "m08"
+          }
+        },
+        {
+          "profil": "gf",
+          "schirm": "lage",
+          "anker": "schale-glocke-panel",
+          "zustand": "keine neue Kondition-Meldung"
+        }
+      ],
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ],
+      "deckt": [
+        "tor:lohnRepository.konditionenSetzen"
+      ],
+      "nach": [
+        "2026-12-01|lohn|konditionen-lesen|M03-M08#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S06",
+        "art": "Le taux horaire change au 01.12",
+        "titel": "Les Grundlöhne datés de M03 (48,00 €) et M08 (44,40 €) prennent effet aujourd'hui ; lectures au Lohn, à la Statistik, à la Zeiterfassung et chez l'Assistant, et essais de changer l'ancien taux",
+        "module": [
+          "lohn",
+          "statistik",
+          "zeitbefund",
+          "assistent"
+        ]
+      },
+      "text": "La Lohnbuchhaltung repose deux fois la même version de M08 : elle n'existe qu'une fois",
+      "rezept": {
+        "familie": "kondition-doppelklick",
+        "schirm": "loehne",
+        "schritte": [
+          {
+            "klick": "lohn-stundenloehne"
+          }
+        ],
+        "quelle": "fiche BE|lohn|lohn-stundenloehne de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste"
+      }
+    },
+    {
+      "id": "2026-12-01|lohn|kondition-oktober|M03#stoerung",
+      "tag": "2026-12-01",
+      "uhr": "2026-12-01T07:50",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S06",
+      "modul": "lohn",
+      "tor": "lohnRepository.konditionenSetzen",
+      "torOrt": "src/modules/lohn/repository.js:788",
+      "eingabe": {
+        "mitarbeiter": "M03 Camille Perrin",
+        "art": "grundlohn",
+        "wert": "48,00",
+        "gueltigAb": "2026-10-01"
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Der Monat 2026-10 ist geschlossen. Monat wieder öffnen",
+        "werte": [
+          {
+            "was": "Konditionen M03",
+            "wert": "inchangées"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "loehne",
+          "anker": "kondition.serie",
+          "wert": "M03 : 45,60 € puis 48,00 €"
+        }
+      ],
+      "kontrollen": [
+        "CLOSED MONTH"
+      ],
+      "deckt": [
+        "tor:lohnRepository.konditionenSetzen"
+      ],
+      "nach": [
+        "2026-12-01|lohn|kondition-doppelklick|M08#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S06",
+        "art": "Le taux horaire change au 01.12",
+        "titel": "Les Grundlöhne datés de M03 (48,00 €) et M08 (44,40 €) prennent effet aujourd'hui ; lectures au Lohn, à la Statistik, à la Zeiterfassung et chez l'Assistant, et essais de changer l'ancien taux",
+        "module": [
+          "lohn",
+          "statistik",
+          "zeitbefund",
+          "assistent"
+        ]
+      },
+      "text": "Essai de faire remonter la hausse de M03 au 01.10 : octobre est clos, refus",
+      "rezept": {
+        "familie": "kondition-oktober",
+        "anker": [
+          "kondition.serie"
+        ]
+      },
+      "offen": "Le taux de novembre de M03 et M08 (45,60 €) est le chiffre du STAGING et du complement du LAUF 3, pas celui du monde que le banc batit : src/__tests__/vt2609/welt/datensatz.json#stagingGrundloehne.je.m03 et .m08 donnent { staging: 45,6 ; sol: 51,6 }, et src/__tests__/vt2609/welt/welt.js:106 pose loehne[id] = { std: m.grundlohn }, donc le SOL. Le sol porte en outre woche3.satzDatiert avec spielt: false : AUCUNE condition datee n'existe au banc avant les gestes du 01.12, et sa variante REBASEE (woche3.satzDatiert.konditionen) donne m03 51,60 puis 54,00 € et m08 51,60 puis 50,40 € au 01.12, soit la meme hausse (+2,40) et la meme baisse (-1,20) a partir du Grundlohn du sol. L'oracle tient les deux lectures : orakel.json#varianteGrundlohnStagingMitErgaenzung nomme explicitement « M03 45,60 puis 48,00 € ; M08 45,60 puis 44,40 € au 01.12 », et orakel.json#varianteSatzDatiert tient la rebasee. Ces gestes sont donc ecrits dans la variante B+ et se lisent faux sur le sol. Quelle variante le LAUF 4 joue est une decision de la coordination, parce qu'elle touche quatre lots : 13 gestes distincts citent un taux de staging (woche3 5, stoerung 4, v3 3, kontrolle 1). Rien n'est rebase ici sans cette decision."
+    },
+    {
+      "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",
+      "tag": "2026-12-01",
+      "uhr": "2026-12-01T08:00",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S06",
+      "modul": "lohn",
+      "tor": "lohnRepository.konditionenSetzen",
+      "torOrt": "src/modules/lohn/repository.js:788",
+      "eingabe": {
+        "mitarbeiter": "M08 Léa Martin",
+        "art": "grundlohn",
+        "wert": "44,40",
+        "gueltigAb": "2026-11-26",
+        "weg": "Basis, Sitzung des Statistikers",
+        "basis": {
+          "art": "rpc",
+          "rpc": "lohnsatz_schreiben"
+        }
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+        "werte": [
+          {
+            "was": "Taux de M08 en novembre",
+            "wert": "45,60 € (inchangé)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "loehne",
+          "anker": "kondition.version",
+          "wert": "45,60 € bis 30.11.2026",
+          "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299",
+          "ref": {
+            "maId": "m08"
+          }
+        }
+      ],
+      "kontrollen": [
+        "WRONG ACTOR"
+      ],
+      "deckt": [
+        "tor:lohnRepository.konditionenSetzen"
+      ],
+      "nach": [
+        "2026-12-01|lohn|kondition-oktober|M03#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S06",
+        "art": "Le taux horaire change au 01.12",
+        "titel": "Les Grundlöhne datés de M03 (48,00 €) et M08 (44,40 €) prennent effet aujourd'hui ; lectures au Lohn, à la Statistik, à la Zeiterfassung et chez l'Assistant, et essais de changer l'ancien taux",
+        "module": [
+          "lohn",
+          "statistik",
+          "zeitbefund",
+          "assistent"
+        ]
+      },
+      "text": "Le Statistiker, qui voit baisser le coût de M08, tente de poser 44,40 € dès le 26.11 : il n'a pas l'écran, et la base refuse",
+      "rezept": {
+        "familie": "kondition-november-falscher-akteur",
+        "schirm": "loehne",
+        "anker": [
+          "kondition.speichern"
+        ],
+        "ankerQuelle": "KonditionenGueltigAb.jsx:271"
+      },
+      "offen": "Le taux de novembre de M03 et M08 (45,60 €) est le chiffre du STAGING et du complement du LAUF 3, pas celui du monde que le banc batit : src/__tests__/vt2609/welt/datensatz.json#stagingGrundloehne.je.m03 et .m08 donnent { staging: 45,6 ; sol: 51,6 }, et src/__tests__/vt2609/welt/welt.js:106 pose loehne[id] = { std: m.grundlohn }, donc le SOL. Le sol porte en outre woche3.satzDatiert avec spielt: false : AUCUNE condition datee n'existe au banc avant les gestes du 01.12, et sa variante REBASEE (woche3.satzDatiert.konditionen) donne m03 51,60 puis 54,00 € et m08 51,60 puis 50,40 € au 01.12, soit la meme hausse (+2,40) et la meme baisse (-1,20) a partir du Grundlohn du sol. L'oracle tient les deux lectures : orakel.json#varianteGrundlohnStagingMitErgaenzung nomme explicitement « M03 45,60 puis 48,00 € ; M08 45,60 puis 44,40 € au 01.12 », et orakel.json#varianteSatzDatiert tient la rebasee. Ces gestes sont donc ecrits dans la variante B+ et se lisent faux sur le sol. Quelle variante le LAUF 4 joue est une decision de la coordination, parce qu'elle touche quatre lots : 13 gestes distincts citent un taux de staging (woche3 5, stoerung 4, v3 3, kontrolle 1). Rien n'est rebase ici sans cette decision."
+    },
+    {
+      "id": "2026-12-01|statistiker|rentabilitaet-lesen|B03-B01#stoerung",
+      "tag": "2026-12-01",
+      "uhr": "2026-12-01T08:10",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S06",
+      "modul": "statistik",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Coût de main d'œuvre B03 au 01.12",
+            "wert": "M08 à 44,40 €/h de base (11 h ce jour)"
+          },
+          {
+            "was": "Coût de main d'œuvre B01 en décembre",
+            "wert": "M03 à 48,00 €/h de base dès sa première Schicht du 02.12"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-rentab-analysieren",
+          "wert": "B03"
+        },
+        {
+          "profil": "gf",
+          "schirm": "finanzen",
+          "anker": "statistik.wirtschaft",
+          "wert": "B03 Lohn Dezember"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:rentab",
+        "funktion:BE|statistiker|statistiker-rentab-analysieren"
+      ],
+      "nach": [
+        "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S06",
+        "art": "Le taux horaire change au 01.12",
+        "titel": "Les Grundlöhne datés de M03 (48,00 €) et M08 (44,40 €) prennent effet aujourd'hui ; lectures au Lohn, à la Statistik, à la Zeiterfassung et chez l'Assistant, et essais de changer l'ancien taux",
+        "module": [
+          "lohn",
+          "statistik",
+          "zeitbefund",
+          "assistent"
+        ]
+      },
+      "text": "La Statistik compte M08 au nouveau taux dès le 01.12, sans toucher novembre"
+    },
+    {
+      "id": "2026-12-01|einsatzleiter|zeiterfassung-lesen|B03-M08#stoerung",
+      "tag": "2026-12-01",
+      "uhr": "2026-12-01T08:20",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S06",
+      "modul": "zeitbefund",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Zeiterfassung M08 01.12 B03",
+            "wert": "Soll 06:00-18:00, 11 h nettes, source de taux : Kondition gültig ab 01.12.2026"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "durchfuehrung › zeiterfassung",
+          "anker": "ze-zeile",
+          "wert": "Léa Martin · 01.12 · 11 h"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "durchfuehrung › zeiterfassung",
+          "anker": "ze-detail-quelle",
+          "wert": "Kondition ab 01.12.2026"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "schirm-p5:zeiterfassung",
+        "komponente:src/modules/zeitbefund/components/Zeiterfassung.jsx"
+      ],
+      "nach": [
+        "2026-12-01|lohn|konditionen-lesen|M03-M08#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S06",
+        "art": "Le taux horaire change au 01.12",
+        "titel": "Les Grundlöhne datés de M03 (48,00 €) et M08 (44,40 €) prennent effet aujourd'hui ; lectures au Lohn, à la Statistik, à la Zeiterfassung et chez l'Assistant, et essais de changer l'ancien taux",
+        "module": [
+          "lohn",
+          "statistik",
+          "zeitbefund",
+          "assistent"
+        ]
+      },
+      "text": "La Zeiterfassung du 01.12 lit la même Schicht de M08 que la paie, rattachée à la version du jour"
+    },
+    {
+      "id": "2026-12-01|master|assistent-fragen|stundensatz#stoerung",
+      "tag": "2026-12-01",
+      "uhr": "2026-12-01T08:30",
+      "akteur": {
+        "profil": "master",
+        "konto": "p-rolle-master"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S06",
+      "modul": "assistent",
+      "tor": null,
+      "eingabe": {
+        "frage": "Welcher Grundlohn gilt heute für Camille Perrin und Léa Martin?"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Réponse de l'Assistant",
+            "wert": "M03 48,00 €, M08 44,40 €, gültig ab 01.12.2026, source Konditionen"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "master",
+          "schirm": "assistent",
+          "anker": "assistent.ergebnis",
+          "wert": "48,00 € · 44,40 €"
+        },
+        {
+          "profil": "gf",
+          "schirm": "assistent",
+          "anker": "assistent.quelle",
+          "wert": "Konditionen"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:assistent",
+        "komponente:src/modules/assistent/components/AssistentFrage.jsx"
+      ],
+      "nach": [
+        "2026-12-01|lohn|konditionen-lesen|M03-M08#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S06",
+        "art": "Le taux horaire change au 01.12",
+        "titel": "Les Grundlöhne datés de M03 (48,00 €) et M08 (44,40 €) prennent effet aujourd'hui ; lectures au Lohn, à la Statistik, à la Zeiterfassung et chez l'Assistant, et essais de changer l'ancien taux",
+        "module": [
+          "lohn",
+          "statistik",
+          "zeitbefund",
+          "assistent"
+        ]
+      },
+      "text": "L'Assistant répond par les deux nombres de l'écran des Konditionen"
+    },
+    {
+      "id": "2026-12-01|lohn|lohnmonat-november-lesen|M03-M08#stoerung",
+      "tag": "2026-12-01",
+      "uhr": "2026-12-01T08:40",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S06",
+      "modul": "lohn",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Lohn-Monat November",
+            "wert": "M03 et M08 payés à 45,60 € du 26.11 au 30.11"
+          },
+          {
+            "was": "Lohn-Monat Dezember (partiel)",
+            "wert": "M08 01.12 à 44,40 €"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit",
+          "wert": "45,60 € (novembre)"
+        },
+        {
+          "profil": "teamleiter",
+          "schirm": "lohnauto",
+          "anker": "einsatzleiter-lohn-suivi-lecture",
+          "wert": "Léa Martin"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:lohnmonat"
+      ],
+      "nach": [
+        "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S06",
+        "art": "Le taux horaire change au 01.12",
+        "titel": "Les Grundlöhne datés de M03 (48,00 €) et M08 (44,40 €) prennent effet aujourd'hui ; lectures au Lohn, à la Statistik, à la Zeiterfassung et chez l'Assistant, et essais de changer l'ancien taux",
+        "module": [
+          "lohn",
+          "statistik",
+          "zeitbefund",
+          "assistent"
+        ]
+      },
+      "text": "Novembre garde l'ancien taux, décembre prend le nouveau : la coupe tombe au bon jour",
+      "offen": "Le taux de novembre de M03 et M08 (45,60 €) est le chiffre du STAGING et du complement du LAUF 3, pas celui du monde que le banc batit : src/__tests__/vt2609/welt/datensatz.json#stagingGrundloehne.je.m03 et .m08 donnent { staging: 45,6 ; sol: 51,6 }, et src/__tests__/vt2609/welt/welt.js:106 pose loehne[id] = { std: m.grundlohn }, donc le SOL. Le sol porte en outre woche3.satzDatiert avec spielt: false : AUCUNE condition datee n'existe au banc avant les gestes du 01.12, et sa variante REBASEE (woche3.satzDatiert.konditionen) donne m03 51,60 puis 54,00 € et m08 51,60 puis 50,40 € au 01.12, soit la meme hausse (+2,40) et la meme baisse (-1,20) a partir du Grundlohn du sol. L'oracle tient les deux lectures : orakel.json#varianteGrundlohnStagingMitErgaenzung nomme explicitement « M03 45,60 puis 48,00 € ; M08 45,60 puis 44,40 € au 01.12 », et orakel.json#varianteSatzDatiert tient la rebasee. Ces gestes sont donc ecrits dans la variante B+ et se lisent faux sur le sol. Quelle variante le LAUF 4 joue est une decision de la coordination, parce qu'elle touche quatre lots : 13 gestes distincts citent un taux de staging (woche3 5, stoerung 4, v3 3, kontrolle 1). Rien n'est rebase ici sans cette decision."
+    }
+  ]
+}

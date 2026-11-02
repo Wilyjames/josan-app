@@ -1,0 +1,21 @@
+{
+  "quand": "2026-10-22T14:35:50.668Z",
+  "compte": "p-sim5-m01",
+  "build_servi": "index-DDW1eYaE.js",
+  "nav": {
+    "ok": false,
+    "attente_ms": 45576
+  },
+  "1440px": {
+    "htmlLang": "de-DE",
+    "corps_texte": "erreur: locator.innerText: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.macontent').first()\u001b[22m\n",
+    "mots_allemands_presents": [],
+    "debordements": []
+  },
+  "375px": {
+    "htmlLang": "de-DE",
+    "corps_texte": "erreur: locator.innerText: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.macontent').first()\u001b[22m\n",
+    "mots_allemands_presents": [],
+    "debordements": []
+  }
+}

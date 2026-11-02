@@ -1,0 +1,20 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ① UNE seule convention de `konto:` — l'uuid — et le contrat le dit enfin 8ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ② le compte dit la vérité : deux écrites sur trois, et la troisième nommée 10ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ③ un avis qui ne trouve personne est NOMMÉ, et ne gonfle plus le compte 5ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ④ réémettre à l'identique n'est ni une écriture ni un refus, et se dit à part 5ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ⑤ `dispo:<drole>` : qui a le droit de LIRE un avis le REÇOIT 12ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑥ une ligne sans destinataire nommé porte son motif — et n'est toujours pas réclamée 6ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑦ passé six heures, l'avis dit « verfallen » au lieu de rester muet 5ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑧ sans appareil, le motif NOMME le bon maillon — l'inscription, pas la livraison 4ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑨ ce qui reste perdu, et que ce lot ne peut PAS réparer (BLANC-O4-PUSH-03) 5ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · le compte ferme, des deux côtés > ⑩ par l'uuid : N émises = N lignes = N réclamées = N marquées 20ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · le compte ferme, des deux côtés > ⑪ par l'EMAIL : zéro ligne — mais un refus NOMMÉ, là où il n'y en avait aucun 5ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  23:47:44
+   Duration  9.71s (transform 2.65s, setup 3.05s, import 49ms, tests 6.45s, environment 0ms)
+

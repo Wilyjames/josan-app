@@ -1,0 +1,40 @@
+{
+  "joue_le": "2026-09-04T03:59:03.852Z",
+  "base": "http://localhost:4173",
+  "lois": {
+    "M1": {
+      "verdict": true,
+      "supporte": true,
+      "actif": true,
+      "build": {
+        "sw": "kQ_w45np",
+        "cache": "josan-cockpit-v2"
+      }
+    },
+    "M2": {
+      "verdict": true,
+      "wurzel": true,
+      "boot_weg": true,
+      "kinder": 1,
+      "titre": "JOSAN Cockpit — Einsatzplanung"
+    },
+    "M3": {
+      "verdict": true,
+      "wurzel": true,
+      "boot_weg": true,
+      "kinder": 1,
+      "titre": "JOSAN Cockpit — Einsatzplanung"
+    },
+    "M4": {
+      "verdict": true,
+      "total_mo": 11.6,
+      "code_mo": 9.5,
+      "medien_mo": 2.1
+    }
+  },
+  "verdict": "VERT",
+  "portees": {
+    "gestes_vitaux": "EN ATTENTE de la session du profil v10 (pointer, scanner, confirmer, chat)",
+    "clavier_virtuel_et_camera": "APPAREIL REEL seulement (jalon)"
+  }
+}

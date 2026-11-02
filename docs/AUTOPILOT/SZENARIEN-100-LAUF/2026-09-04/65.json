@@ -1,0 +1,19 @@
+{
+  "nr": "S65",
+  "titre": "Die Note, die einer Entscheidung folgt — nie umgekehrt",
+  "verdikt": "SANS_MESURE",
+  "motif": "KOMMUNIKATION > Durchführung et PLANUNG > Notation & Stellungnahme (StellungnahmeBereich, role Teamleiter substitue Administrator — tuile absente des onze comptes) ont ete atteints ; le terme 'Stellungnahme' est confirme present sur l'ecran de Notation. Aucune Schicht/evenement de Notation P-4104 n'ayant ete seme, le bouton de decision (annehmen/ablehnen/entscheiden) n'a pas ete trouve — coherent avec une liste vide (rien a decider), pas un ecran manquant. La suite (StellungnahmeBanner cote Mitarbeiter en pl, Aufgabe vers Fahrgemeinschaft, assistant de planification, Lohn-Monat, Verlauf) a ete interrompue par le meme artefact d'instrument que S61/S62/S63 (tuile 'Mitarbeiter-Ansicht' inexistante laissant la session sur l'ecran de choix de profil) : la lecture 's65_ma_stellungnahme_texte_present=false' a ete prise sur cet ecran de choix, PAS sur une vraie session Mitarbeiter — EXCLUE du verdict. Rien des chiffres scriptes (evenement -4 puis annule -> note 100, Stellungnahme 72h en pl, Ist-Zeiten 07:38-15:00 inchange, Lohn 112,02 EUR inchange) n'a ete produit faute de semis dans le temps imparti.",
+  "akte": [
+    { "akt": "Nina (Einsatzleitung) navigue KOMMUNIKATION > Durchführung", "bildschirm": "Durchführung", "knopf": "n/a (lecture)", "gelesen": "ecran atteint, base vide", "verdikt": "ecran atteint ; Ist-Zeiten/retard non rejoues" },
+    { "akt": "Teamleiter (substitue Administrator) navigue PLANUNG > Notation & Stellungnahme", "bildschirm": "StellungnahmeBereich", "knopf": "'annehmen/ablehnen/entscheiden' non trouve (rien a decider)", "gelesen": "terme 'Stellungnahme' present sur l'ecran", "verdikt": "ecran atteint ; evenement propose/annule non rejoue" },
+    { "akt": "Bascule Mitarbeiter — lecture du StellungnahmeBanner", "bildschirm": "Profil wählen (tuile inexistante — artefact)", "knopf": "n/a", "gelesen": "lecture prise sur l'ecran de choix de profil, pas sur une vraie session Mitarbeiter — EXCLUE", "verdikt": "SANS MESURE (instrument)" },
+    { "akt": "Fahrgemeinschaft (Tobias) > MEINE AUFGABEN > Meine Aufgaben", "bildschirm": "TodoEcke", "knopf": "n/a", "gelesen": "groupe absent du menu (meme artefact)", "verdikt": "SANS MESURE (instrument)" },
+    { "akt": "PLANUNG > Wochenplan (assistant de planification)", "bildschirm": "Wochenplan", "knopf": "n/a", "gelesen": "groupe absent du menu (meme artefact)", "verdikt": "SANS MESURE (instrument)" },
+    { "akt": "Lohnbuchhaltung > VERWALTUNG > Lohn-Monat", "bildschirm": "Lohn-Monat", "knopf": "n/a", "gelesen": "groupe absent du menu (meme artefact)", "verdikt": "SANS MESURE (instrument)" },
+    { "akt": "PROTOKOLL > Verlauf", "bildschirm": "Verlauf", "knopf": "n/a", "gelesen": "groupe absent du menu (meme artefact)", "verdikt": "SANS MESURE (instrument)" }
+  ],
+  "rot": [],
+  "sol": "Aucune ecriture serveur effectuee (aucune Schicht/Notation P-4104 ni objet P-KETTE-S65 seme a ce passage). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s65-note-entscheidung-voie3.schirm.mjs (+ _s61-65-kommunikation-voie3-gemeinsam.mjs)",
+  "joue_par": "voie3 (Sonnet, mesureur), 2026-09-04 nuit / 2026-09-05 tot le matin"
+}

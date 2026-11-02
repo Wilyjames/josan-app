@@ -1,0 +1,264 @@
+{
+  "joue_le": "2026-09-03T18:27:57.647Z",
+  "base": "http://localhost:4196",
+  "largeurs": {
+    "handy": [
+      {
+        "texte": "Mitarbeiter",
+        "px": 13,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(18, 37, 61)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+        "est_degrade": true,
+        "arrets": [
+          "rgb(212, 188, 133)",
+          "rgb(185, 154, 86)"
+        ],
+        "ratios": [
+          {
+            "fond": "rgb(212, 188, 133)",
+            "ratio": 8.35
+          },
+          {
+            "fond": "rgb(185, 154, 86)",
+            "ratio": 5.76
+          }
+        ]
+      },
+      {
+        "texte": "Disposition",
+        "px": 13,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(185, 196, 210)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "none",
+        "est_degrade": false,
+        "arrets": [],
+        "ratios": []
+      },
+      {
+        "texte": "👁",
+        "px": 17,
+        "gras": false,
+        "seuil": 4.5,
+        "couleur": "rgb(0, 0, 0)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "none",
+        "est_degrade": false,
+        "arrets": [],
+        "ratios": []
+      },
+      {
+        "texte": "Anmelden",
+        "px": 15,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(18, 37, 61)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+        "est_degrade": true,
+        "arrets": [
+          "rgb(212, 188, 133)",
+          "rgb(185, 154, 86)"
+        ],
+        "ratios": [
+          {
+            "fond": "rgb(212, 188, 133)",
+            "ratio": 8.35
+          },
+          {
+            "fond": "rgb(185, 154, 86)",
+            "ratio": 5.76
+          }
+        ]
+      },
+      {
+        "texte": "Passwort vergessen?",
+        "px": 12,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(174, 185, 198)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "none",
+        "est_degrade": false,
+        "arrets": [],
+        "ratios": []
+      }
+    ],
+    "tablette": [
+      {
+        "texte": "Mitarbeiter",
+        "px": 13,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(18, 37, 61)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+        "est_degrade": true,
+        "arrets": [
+          "rgb(212, 188, 133)",
+          "rgb(185, 154, 86)"
+        ],
+        "ratios": [
+          {
+            "fond": "rgb(212, 188, 133)",
+            "ratio": 8.35
+          },
+          {
+            "fond": "rgb(185, 154, 86)",
+            "ratio": 5.76
+          }
+        ]
+      },
+      {
+        "texte": "Disposition",
+        "px": 13,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(185, 196, 210)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "none",
+        "est_degrade": false,
+        "arrets": [],
+        "ratios": []
+      },
+      {
+        "texte": "👁",
+        "px": 17,
+        "gras": false,
+        "seuil": 4.5,
+        "couleur": "rgb(0, 0, 0)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "none",
+        "est_degrade": false,
+        "arrets": [],
+        "ratios": []
+      },
+      {
+        "texte": "Anmelden",
+        "px": 15,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(18, 37, 61)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+        "est_degrade": true,
+        "arrets": [
+          "rgb(212, 188, 133)",
+          "rgb(185, 154, 86)"
+        ],
+        "ratios": [
+          {
+            "fond": "rgb(212, 188, 133)",
+            "ratio": 8.35
+          },
+          {
+            "fond": "rgb(185, 154, 86)",
+            "ratio": 5.76
+          }
+        ]
+      },
+      {
+        "texte": "Passwort vergessen?",
+        "px": 12,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(174, 185, 198)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "none",
+        "est_degrade": false,
+        "arrets": [],
+        "ratios": []
+      }
+    ],
+    "arbeitsplatz": [
+      {
+        "texte": "Mitarbeiter",
+        "px": 13,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(18, 37, 61)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+        "est_degrade": true,
+        "arrets": [
+          "rgb(212, 188, 133)",
+          "rgb(185, 154, 86)"
+        ],
+        "ratios": [
+          {
+            "fond": "rgb(212, 188, 133)",
+            "ratio": 8.35
+          },
+          {
+            "fond": "rgb(185, 154, 86)",
+            "ratio": 5.76
+          }
+        ]
+      },
+      {
+        "texte": "Disposition",
+        "px": 13,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(185, 196, 210)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "none",
+        "est_degrade": false,
+        "arrets": [],
+        "ratios": []
+      },
+      {
+        "texte": "👁",
+        "px": 17,
+        "gras": false,
+        "seuil": 4.5,
+        "couleur": "rgb(0, 0, 0)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "none",
+        "est_degrade": false,
+        "arrets": [],
+        "ratios": []
+      },
+      {
+        "texte": "Anmelden",
+        "px": 15,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(18, 37, 61)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+        "est_degrade": true,
+        "arrets": [
+          "rgb(212, 188, 133)",
+          "rgb(185, 154, 86)"
+        ],
+        "ratios": [
+          {
+            "fond": "rgb(212, 188, 133)",
+            "ratio": 8.35
+          },
+          {
+            "fond": "rgb(185, 154, 86)",
+            "ratio": 5.76
+          }
+        ]
+      },
+      {
+        "texte": "Passwort vergessen?",
+        "px": 12,
+        "gras": true,
+        "seuil": 4.5,
+        "couleur": "rgb(174, 185, 198)",
+        "background_color": "rgba(0, 0, 0, 0)",
+        "background_image": "none",
+        "est_degrade": false,
+        "arrets": [],
+        "ratios": []
+      }
+    ]
+  }
+}

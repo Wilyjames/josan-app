@@ -1,0 +1,85 @@
+{
+  "nr": "S72",
+  "rolle": "correcteur",
+  "datum": "2026-09-05",
+  "repariert": [
+    {
+      "was": "Einsatzleitung (Nina) et Materialwirtschaft (Silke) peuvent publier / corriger / retirer un Anschlag — le droit du Brett est devenu un DROIT, plus un effet de bord de `allTopics`",
+      "wo": "src/lib/roles.js (SCHREIB_BEREICHE.anschlaege, nouveau 21e domaine) + src/legacy/App.jsx (MsgsView, `darfVerwalten={darfSchreiben(\"anschlaege\",drole,brettRechte)}`) + src/modules/anschlaege/repository.js (rollenSperre sur erstellen/aendern/loeschen)",
+      "beweis": "banc agenten-szenario-s72-aushang-aendert-sich.test.jsx : « L ECRAN : le formulaire (Titel + Veröffentlichen) se monte pour l EINSATZLEITUNG » et « … et pour la MATERIALWIRTSCHAFT (Silke) » — rendu react-dom/server, les deux chaînes que le mesureur n a pas trouvées à l écran sont présentes ; « le Statistiker ne voit toujours QUE la lecture » garde l inverse ; « LA PORTE relit la MEME matrice que l ecran » prouve le refus réseau, avec magasin resté vide"
+    },
+    {
+      "was": "Le droit est LISIBLE et RÉGLABLE : `anschlaege` paraît au tableau des Schreibrechte (Stammdaten) et ses surcharges traversent la porte",
+      "wo": "src/lib/roles.js ; src/modules/anschlaege/hooks.js (schreibRechte porté par le lecteur) ; src/modules/anschlaege/repository.js",
+      "beweis": "banc : « …et la surcharge des Stammdaten traverse la porte (sinon le tableau des Schreibrechte mentirait) » — statistiker refusé par le standard, accepté avec `schreibRechte.anschlaege`"
+    },
+    {
+      "was": "Remise à zéro des accusés de lecture quand le FOND change : `lesungenBilanz` 1/6 → 0/6, l avis redevient non lu chez celui qui avait signé — SANS effacer une signature (doctrine du 02.09 / R7 du 04.09 intacte : `state:anschlag_lesungen` n est pas touché d un octet)",
+      "wo": "src/modules/anschlaege/repository.js (aendern pose `inhaltGeaendertAm` seulement si titel/text ont bougé) ; src/modules/anschlaege/logic.js (lesungGueltig, hatGueltigGelesen, lesungenBilanz 4e paramètre + champ `veraltet`, ungeleseneAnzahl, offeneLeser) ; hooks.js (bilanz/hatGelesen reçoivent l annonce)",
+      "beweis": "banc : « LE FOND CHANGE (14 h 30) : 1/6 → 0/6, et la signature RESTE au magasin » (Object.keys(les[id]).length === 1 ET bilan {gelesen:0, veraltet:1}) ; « SIGNATURE D ECHEC ECARTEE » ; « et celui qui signe APRES la correction compte, lui »"
+    },
+    {
+      "was": "La cible et la date seules ne remettent RIEN à zéro (le fond n a pas bougé) — bord 1 de S72 : enregistrer deux fois la même correction ne remet à zéro qu une fois",
+      "wo": "src/modules/anschlaege/repository.js (inhaltGeaendert)",
+      "beweis": "bancs « LA CIBLE OU LA DATE SEULES ne remettent RIEN a zero » (inhaltGeaendert=false, bilan {gelesen:1,veraltet:0}) et « BORD 1 : enregistrer DEUX FOIS … » (r2.anschlag.inhaltGeaendertAm === r1.anschlag.inhaltGeaendertAm)"
+    },
+    {
+      "was": "Bord 3 de S72 : l accusé posé à 14 h 29 s 58 pendant l enregistrement de 14 h 30 porte sur la version d avant — il est invalidé",
+      "wo": "src/modules/anschlaege/logic.js (lesungGueltig : comparaison stricte de deux ISO)",
+      "beweis": "banc « BORD 3 de S72 … » : lesungGueltig(anschlag, signature) === false, bilan {gelesen:0, veraltet:2}"
+    },
+    {
+      "was": "L écran le DIT : « ✎ Geändert am … — Bitte erneut lesen », côté Disposition (avec le nombre de signatures devenues caduques) et côté Mitarbeiter (le bouton « gelesen & verstanden ✓ » revient)",
+      "wo": "src/modules/anschlaege/components/SchwarzesBrett.jsx (chip à côté de `.an-geaendert`) ; src/modules/anschlaege/components/MaAnschlaege.jsx (`musErneutLesen`, distinct du « ✎ » de la ronde ABC qui reste pour un changement de cible)",
+      "beweis": "banc « L ECRAN le DIT … » sur le chiffre qui déclenche le chip ; les bancs voisins ABC (agenten-bauB) restent verts sur la marque « ✎ »"
+    },
+    {
+      "was": "« Wer hat nicht gelesen » renomme celui dont la signature est caduque — sinon le bouton « Erinnern » relance 5 personnes sur 6 alors que 6 doivent relire",
+      "wo": "src/modules/anschlaege/logic.js (offeneLeser)",
+      "beweis": "banc « QUI N A PAS SIGNE renomme celui dont la signature est caduque » : les deux ids reviennent"
+    },
+    {
+      "was": "Suppression : la pièce jointe ne meurt pas avec l Aushang — elle passe `archiviert` au suivi des fichiers (Datencenter), original intact",
+      "wo": "src/modules/anschlaege/repository.js (loeschen → dateienRepository.statusSetzen(dateiId, 'archiviert', …), best-effort, résultat écrit dans les détails du Verlauf)",
+      "beweis": "banc « LA PIECE JOINTE passe `archiviert` » : state:dateien_status['f-kette-s72'].status === 'archiviert' après retrait par Nina (einsatzleiter) ; « un avis SANS piece jointe ne raconte pas d anhang » garde l inverse"
+    },
+    {
+      "was": "Trace n°158 : `anschlag_geaendert` porte `inhaltGeaendert` et `entwerteteUnterschriften` (on relit « 1/6 → 0/6 » sans ouvrir l écran) ; `geloescht` porte `dateiId` + `anhangArchiviert`",
+      "wo": "src/modules/anschlaege/repository.js (logEreignis de aendern et loeschen)",
+      "beweis": "bancs « TRACE n°158 : le journal dit `inhaltGeaendert` … » et « TRACE n°158 : le retrait dit ce qu il a fait de la piece jointe »"
+    },
+    {
+      "was": "✎ joint une pièce à un avis déjà publié — « Hanna y ajoute le plan des lits » (S72, 25.09) : ce n était possible que par ✕ + republication, c est-à-dire en jetant les accusés déjà donnés pour ajouter un PDF",
+      "wo": "src/modules/anschlaege/repository.js (aendern accepte dateiName/dateiId, journalisés `anhangVorher`/`anhangNachher`) ; src/modules/anschlaege/components/SchwarzesBrett.jsx (bouton 📎 dans le panneau ✎)",
+      "beweis": "banc « le PDF s ajoute SANS invalider une signature » : dateiName posé, inhaltGeaendert=false, bilan {gelesen:1,veraltet:0}, détails anhangVorher=null → anhangNachher='Bettenplan_Mainblick.pdf'"
+    }
+  ],
+  "offen": [
+    "Le retrait d un Aushang par `material`, `unterkunft` ou `projektmanager` N ARCHIVE PAS sa pièce jointe : `dateienRepository.statusSetzen` est gardé par `SCHREIB_BEREICHE.dateien`, où ces trois profils ne figurent pas. Le Verlauf le DIT (`anhangArchiviert: false`) — rien de muet — mais dans le récit de S72 c est précisément Silke (material) qui supprime le 28.09. Décision pour Wilfrid, un mot dans la matrice : ajouter ces trois profils à `dateien`, ou accepter que seul un profil « Dateien & Postfach » archive l annexe. Je n ai pas élargi `dateien` de moi-même : cela ouvrirait tout le Postfach et le Datencenter à trois profils que rien ne nomme là-bas.",
+    "Le PDF d un Anschlag n apparaît nulle part dans l INDEX du Datencenter : aucun pont n existe entre `anschlaegeRepository` et `dateienRepository`/`datencenterRepository` (grep : le mot « anschlag » n apparaît dans aucun des deux modules). Ce que je pose est le STATUT (`archiviert`) ; la ligne « document rangé par origine Anschlag » que S62 attend (statut `neu`) et la cellule « DatencenterView » de S72 restent à construire — c est un pont de module à module, hors du périmètre des quatre rouges de ce rendu.",
+    "Non joué à l écran par moi (je suis correcteur, pas mesureur) : la relecture SCHIRM de S72 sous les profils material / einsatzleiter / unterkunft, et les vues `tr` / `pl` de MaAnschlaege. Le banc rend l écran par react-dom/server, ce qui prouve la présence des champs et boutons pour le rôle, pas la navigation ni la traduction affichée.",
+    "Deux phrases allemandes neuves attendent leurs cinq traductions (voir i18n_manquant) : sans elles, `tt()` rend l allemand chez Ayşe (tr) et Marek (pl) — exactement la signature d échec « le bouton reste en allemand chez Ionuț » de S62."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/lib/roles.js",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/anschlaege/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/anschlaege/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/anschlaege/hooks.js",
+    "C:/Users/wilfr/josan-app/src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/anschlaege/__tests__/agenten-szenario-s72-aushang-aendert-sich.test.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/anschlaege/__tests__/agenten-r16-aushang-identitaet.test.js",
+    "C:/Users/wilfr/josan-app/src/lib/__tests__/agenten-axe-r06-a1-a4-a10-a14-a15-die-matrix.test.js",
+    "C:/Users/wilfr/josan-app/src/lib/__tests__/agenten-bauB-lohn-bereiche-in-der-matrix.test.js"
+  ],
+  "tests_verts": true,
+  "test_kommando": "npx vitest run src/modules/anschlaege src/modules/dateien src/lib/__tests__ src/__tests__/n158-kein-akt-ohne-spur.test.js src/__tests__/szenario.01-mitarbeiter.test.js src/__tests__/szenario.27b-P03-mitarbeiter.test.js src/__tests__/szenario.27b-P14-alltag.test.js --no-file-parallelism",
+  "test_ergebnis": "148 fichiers, 1990 tests — 1 rouge, ETRANGER a ce rendu : n158 ⑩ « verwaltung.psaLieferungStornieren » (le module verwaltung est modifie en ce moment par un autre correcteur ; je n ai pas touche src/modules/verwaltung). Tout le reste vert, dont les 13 fichiers du module anschlaege et les deux bancs de la matrice.",
+  "i18n_manquant": [
+    { "de": "Bitte erneut lesen", "fr": "Merci de relire", "en": "Please read again", "tr": "Lütfen tekrar okuyun", "pl": "Proszę przeczytać ponownie", "ro": "Vă rugăm să citiți din nou" },
+    { "de": "Schwarzes Brett (Aushänge)", "fr": "Tableau d'affichage (avis)", "en": "Notice board (announcements)", "tr": "İlan panosu (duyurular)", "pl": "Tablica ogłoszeń (ogłoszenia)", "ro": "Avizier (anunțuri)" }
+  ],
+  "css_manquant": [],
+  "notes": "Aucun des quatre rouges n'était un faux rouge. Le 1er et le 2e avaient la même cause, et elle n'était pas « le rôle n'a pas le droit » : le droit N'EXISTAIT PAS. `darfVerwalten={allTopics}` (App.jsx) déduisait le droit de publier au Schwarzen Brett du nombre de SUJETS DE MESSAGERIE lisibles — c'est-à-dire du droit de lire le fil de PAIE de chaque salarié. Deux questions sans rapport, une seule réponse : la dette que le §14.2 refuse, sous sa pire forme (un droit déduit d'un droit voisin, donc invisible dans le tableau des Schreibrechte et irréglable). Le domaine `anschlaege` est le 21e de la matrice ; sa liste est une MESURE (les profils que S72, S62 et S92 nomment au Brett), pas un arbitrage, et six profils restent dehors. C'est le seul domaine dont l'entrée fait bouger des droits — les vingt autres n'avaient fait que rendre lisible ce qui existait ; je le dis en toutes lettres dans le banc de la matrice. Le 3e rouge semblait contredire une doctrine écrite : `aendern` (R7, 04.09) promet mot pour mot que la porte « ne touche pas d'un octet à state:anschlag_lesungen », et la décision de Wilfrid du 02.09 (les 245) dit qu'une signature date un fait. S72 exige pourtant 1/6 → 0/6. Les deux tiennent ensemble dès qu'on cesse de confondre GARDER une signature et la COMPTER pour le texte d'aujourd'hui : le magasin est intact au caractère près, `signaturenBehalten: true` reste vrai au Verlauf, et c'est le CALCUL qui écarte les signatures antérieures au dernier changement de fond (`inhaltGeaendertAm`, posé seulement si titel ou text a bougé). Rien n'est détruit, rien n'est menti — et le journal porte désormais `entwerteteUnterschriften` pour qu'on relise le passage de 1/6 à 0/6 sans ouvrir l'écran. Le 4e rouge était pour moitié déjà vrai : la boîte de suppression nomme la cible depuis le 04.09 (frage avec le titre, gefahr, motif Pflicht) et je n'y ai pas touché ; ce qui manquait était le sort du PDF, désormais `archiviert` — avec la réserve nommée dans `offen` pour trois profils. Trois bancs voisins ont été mis à jour, jamais désarmés : deux comptes de domaines (20 → 21, avec la raison écrite) et une forme d'objet (`lesungenBilanz` porte un 5e chiffre, `veraltet`) ; ce que ces bancs prouvaient — aucun domaine préexistant ne bouge d'un profil, le bilan ne descend jamais sous zéro — est vérifié tel quel."
+}

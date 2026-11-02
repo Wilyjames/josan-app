@@ -1,0 +1,36 @@
+{
+ "am": "2026-08-29T00:17:45.191Z",
+ "artikel": "P-TEST40-Kegel",
+ "fehler": null,
+ "klickMaterial": true,
+ "klickBestand": true,
+ "inventaireTitre": {
+  "trouve": true,
+  "titre": "INVENTAR — LAGERBESTAND (26)"
+ },
+ "cibleAvant": "P-TEST40-Kegel\tSonstiges\tSonstiges\t10 Stück\t1\t–\t9\t3\t–\t–\t✎ 🗑",
+ "clicCorbeille": true,
+ "modale": {
+  "texteComplet": "🗑\nArtikel wirklich aus dem Inventar entfernen?\n×\n\nP-TEST40-Kegel · Bestand 10 Stück\n\n⚠ 1 noch draußen: T12-A (1)\n76 Bewegung(en) · 0 Rückgabe(n) verschwinden mit dem Artikel\nNur über ein Backup wiederherstellbar.\nAbbrechen\nOK, löschen",
+  "inputs": [],
+  "boutons": [
+   "×",
+   "Abbrechen",
+   "OK, löschen"
+  ]
+ },
+ "verdict": {
+  "contientNomArticle": true,
+  "contientStock": true,
+  "contientBewegungen": true,
+  "contientRueckgaben": true,
+  "nenntDraussen": true,
+  "nenntBackup": true
+ },
+ "clicAbbrechen": true,
+ "cibleApres": "P-TEST40-Kegel\tSonstiges\tSonstiges\t10 Stück\t1\t–\t9\t3\t–\t–\t✎ 🗑",
+ "solRenduIntact": true,
+ "kappe": "docs/AUTOPILOT/V10/r11-n391-modale-p-test40-kegel.jpeg",
+ "erreursConsole": [],
+ "gruen": true
+}

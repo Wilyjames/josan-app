@@ -1,0 +1,63 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/__tests__/sim5-s010-eine-schreibung-die-nie-antwortet-haelt-den-schluessel.test.js (6 tests | 3 failed) 104ms
+     × ① LE GESTE MESURE — le montage ecrit, l'hote ne repond pas, et Speichern reste MUET 85ms
+     × ② `sSet` seul : un client double dont la requete reste pendante ne rend pas la seconde ecriture MUETTE 4ms
+     × ③ la clef est LIBEREE : ce qui vient apres le retour du reseau passe pour de bon 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-s010-eine-schreibung-die-nie-antwortet-haelt-den-schluessel.test.js > SIM5 · S010 — la clef tenue par une ecriture qui ne repond jamais > ① LE GESTE MESURE — le montage ecrit, l'hote ne repond pas, et Speichern reste MUET
+AssertionError: le maillon suivant de la clef finit par partir: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/__tests__/sim5-s010-eine-schreibung-die-nie-antwortet-haelt-den-schluessel.test.js:126:72
+    124|     });
+    125|     const ende = await wieEndetDas(speichern, WEIT);
+    126|     expect(gelaufen, "le maillon suivant de la clef finit par partir")…
+       |                                                                        ^
+    127|     expect(ende, "soit l'ecriture aboutit, soit l'appelant recoit une …
+    128|       .not.toBe("stumm");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/__tests__/sim5-s010-eine-schreibung-die-nie-antwortet-haelt-den-schluessel.test.js > SIM5 · S010 — la clef tenue par une ecriture qui ne repond jamais > ② `sSet` seul : un client double dont la requete reste pendante ne rend pas la seconde ecriture MUETTE
+AssertionError: la saisie de Speichern se tient, dans un sens ou dans l'autre: expected 'stumm' not to be 'stumm' // Object.is equality
+ ❯ src/__tests__/sim5-s010-eine-schreibung-die-nie-antwortet-haelt-den-schluessel.test.js:138:87
+    136|     const zweite = S.sSet(VERWALTUNG_KEY, { dokumentTypen: [{ id: "T1"…
+    137|     const ende = await wieEndetDas(zweite, WEIT);
+    138|     expect(ende, "la saisie de Speichern se tient, dans un sens ou dan…
+       |                                                                                       ^
+    139|   });
+    140|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/__tests__/sim5-s010-eine-schreibung-die-nie-antwortet-haelt-den-schluessel.test.js > SIM5 · S010 — la clef tenue par une ecriture qui ne repond jamais > ③ la clef est LIBEREE : ce qui vient apres le retour du reseau passe pour de bon
+AssertionError: la file repart : la clef n'est pas tenue pour toujours: expected 'stumm' to be 'erfuellt' // Object.is equality
+
+Expected: "erfuellt"
+Received: "stumm"
+
+ ❯ src/__tests__/sim5-s010-eine-schreibung-die-nie-antwortet-haelt-den-schluessel.test.js:150:76
+    148|     const danach = S.sSet(VERWALTUNG_KEY, { a: 3 });
+    149|     const ende = await wieEndetDas(danach, WEIT);
+    150|     expect(ende, "la file repart : la clef n'est pas tenue pour toujou…
+       |                                                                            ^
+    151|     expect(JSON.parse(U.tisch.get(VERWALTUNG_KEY).value), "et c'est bi…
+    152|       .toEqual({ a: 3 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  18:27:39
+   Duration  8.80s (transform 7.00s, setup 8.35s, import 27ms, tests 104ms, environment 0ms)
+

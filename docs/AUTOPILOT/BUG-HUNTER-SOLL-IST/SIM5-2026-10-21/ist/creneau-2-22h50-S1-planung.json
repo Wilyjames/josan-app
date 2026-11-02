@@ -1,0 +1,25 @@
+{
+  "schema": "sim5-creneau-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "S1-planung",
+  "creneau": "#2, 22h50, fenetre 10 minutes (COORDINATION.md 22h35 sim5/kampagne df123537d)",
+  "priorite_demandee": "chapitre 6 (debloque 8 et 25), puis 549/165/420",
+  "evenements_precis": [
+    {
+      "heure_UTC": "2026-10-22T18:09:57Z",
+      "compte": "p-rolle-master",
+      "url": "/plan",
+      "evenement": "build_servi lu = index-Bm9QYjqY.js (CORRECT, build attendu confirme). Mais le contexte reutilisait l'etat de session sauvegarde (storageState anterieur) -- apres chargement, la page affiche l'ECRAN DE CONNEXION (formulaire Mitarbeiter/Disposition), pas le plan. La session sauvegardee etait donc PERIMEE (expiree), pas un probleme d'environnement. Capture : evidence/S027-DEF-G-cartographie/echec.png (cette heure precise)."
+    },
+    {
+      "heure_UTC": "2026-10-22T18:10:00Z (approx, debut de la tentative suivante)",
+      "compte": "p-rolle-master",
+      "url": "porte de connexion (kontoAnmelden, avant tout /plan)",
+      "evenement": "Etat sauvegarde deplace (reversible) pour forcer une connexion FRAICHE par la porte de la maison. REFUS DE LA CONNEXION ELLE-MEME : 'p-rolle-master : 1 ecriture(s) spontanee(s) arretee(s) par la garde — POST /auth/v1/token' puis 'le formulaire a repondu : Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet pruefen und erneut versuchen.' (causes listees par le formulaire : identifiants refuses, mauvais monde, compte non active, OU TROP D'ESSAIS)."
+    }
+  ],
+  "classification": "BLOCKED_ENV (connexion refusee, candidat limiteur de connexions/trop d'essais sur p-rolle-master specifiquement) -- PAS un ecart produit Josan : aucune des deux tentatives n'a atteint un ecran applicatif a mesurer.",
+  "note_pour_la_coordination": "Deuxieme fois que je constate ce symptome precis sur p-rolle-master (premiere fois ~15h22 UTC, voir COORDINATION.md ~17h23) : une connexion A FROID (sans session sauvegardee valide) echoue au niveau du FORMULAIRE DE CONNEXION lui-meme avec ce message, alors qu'une reprise de session existante (storageState valide) n'a jamais ce probleme -- seulement le probleme DIFFERENT de l'expiration eventuelle du token. Hypothese non verifiee : le compte p-rolle-master pourrait avoir un throttle de connexion plus strict ou plus facilement atteint que les autres comptes (plusieurs connexions a froid cumulees sur cette seule ligne aujourd'hui). N'a pas pu etre testee davantage dans la fenetre de 10 minutes.",
+  "travail_chapitre_6_ce_creneau": "AUCUN geste sur le chapitre 6 n'a pu etre joue -- les deux tentatives de connexion ont echoue avant d'atteindre /plan dans un etat exploitable. G, S028, 549/165/420 restent dans l'etat documente avant ce creneau (voir etat/S1-planung.json).",
+  "etat_laisse": "p-rolle-master n'a PLUS d'etat de session sauvegarde (le fichier perime a ete deplace en sauvegarde, la tentative de reconnexion fraiche a echoue AVANT d'en ecrire un nouveau) -- le prochain tour qui ouvre ce compte fera necessairement une connexion fraiche par la porte de la maison."
+}

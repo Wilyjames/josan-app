@@ -1,0 +1,38 @@
+S2 · W37 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse rencontrée — pas de sous-dossier destructeur/.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W37) :
+jouables 3183 -> 3210 ; devenus jouables 27 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà
+fautifs 0.
+trockensplit.mjs : nurTrocken 288 -> 280, 8 quittent, les 8 DEVENUS JOUABLES (vrai progrès, 0 reclassé).
+ancres.mjs : toutes les ancres résolues se retrouvent dans src/.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+abschlussRepository.schliessen était déjà au catalogue (posée par un autre paquet avant ce lot) —
+repérée au contrôle de doublon, non retouchée.
+
+7 gabarits écrits (7 portes) :
+- global.globalDemoAktivieren/Deaktivieren — un seul bouton à deux libellés selon l'état courant.
+- qmFreigabeRepository.freigabeErteilen/freigabeZurueckziehen — QM-Freigabe globale (pas liée à une
+  Baustelle), ouverte via n'importe quel dossier postfach (rang:1).
+- baremRepository.wechseln — JosanWahl ciblée par son title réel ; poids/clientRequestId calculés.
+- fgVorschlagRepository.speichern — vorschlaege calculé par fgAnalyse() une fois Tag+Baustelle réglés.
+- bilanzRepository.wochenbildVormerken — porte qui s'écrit seule à la première ouverture de la semaine
+  de l'écran Lage.
+
+4 portes non écrites — détail ligne à ligne dans _registre.txt :
+- abschlussRepository.oeffnen (i) : le mois se choisit par un pager pas-à-pas (‹/›) aux deux écrans
+  porteurs, aucun sélecteur direct — atteindre un mois arbitraire exigerait de calculer un nombre de
+  clics, hors de portée du DSL.
+- kontrolleRepository.setzen (i, RISQUE DE FAUX VERT EXPLICITE) : même famille que
+  durchfuehrungRepository.sakraMeldung (W34) — trois boutons réels selon le statut visé, mais SANS le
+  filet de sécurité de durchfuehrungRepository.setzen (les boutons bestätigen/abschließen sont tous
+  deux disponibles simultanément) : jouer le mauvais bouton écrirait réellement le mauvais statut.
+  Décliné par prudence malgré 5/7 gestes dans la branche majoritaire.
+- fgVorschlagRepository.entfernen (i) : id déterministe construit à partir d'un slug minuscule de la
+  Baustelle — aucun champ séparé et lisible (vraie casse, ou nom du Mitarbeiter) pour cibler la bonne
+  carte sans reconstruire une chaîne.
+- lohnExportRepository.hinterlegen (vi) : exige un dépôt de fichier (même réserve `lade` que
+  lnRepository.einreichen) et un champ dérivé du contenu du fichier (pruefsumme calculée).

@@ -1,0 +1,25 @@
+{
+  "quand": "2026-10-25T09:07:58.829Z",
+  "build_servi": "index-CYE75cJk.js",
+  "texte_espace_vorschuss": "B Guten Morgen, Benoit 👋 GUTEN MORGEN Benoit Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 3 BM Heute Plan Stunden Chat 7 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen 💶 VORSCHUSS BEANTRAGEN ← Zurück Nur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung. BETRAG * GRUND / WUNSCH DOKUMENT (OPTIONAL) Antrag senden Betrag angeben ⚠ STAGING · TEST",
+  "nb_input_number": 0,
+  "nb_input_text": 0,
+  "nb_input_tout": 3,
+  "tous_inputs": [
+    {
+      "type": "text",
+      "placeholder": "z. B. 300",
+      "name": ""
+    },
+    {
+      "type": "file",
+      "placeholder": "",
+      "name": ""
+    },
+    {
+      "type": "file",
+      "placeholder": "",
+      "name": ""
+    }
+  ]
+}

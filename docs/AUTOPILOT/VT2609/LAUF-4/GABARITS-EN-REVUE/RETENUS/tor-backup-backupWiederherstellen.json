@@ -1,0 +1,11 @@
+{
+  "familie": "tor-backup-backupWiederherstellen",
+  "schirm": "diagnose",
+  "braucht": [],
+  "toren": ["backup.backupWiederherstellen"],
+  "schritte": [
+    { "klick": "button.btn-ghost:has-text(\"Stand vor Monats-Wiedereröffnung wiederherstellen\")" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Chemin Diagnose › DATENSICHERUNG & WIEDERHERSTELLUNG › ↶ Stand vor Monats-Wiedereröffnung wiederherstellen (schirmHint master). La photo du geste (eingabe.obj : la clé VOR_MONAT_OEFFNEN_KEY, anlass monat_oeffnen) est celle que ce bouton seul restaure : il n'existe qu'une photo « vor Monat » (vorMonat), aucun choix d'objet. Les deux autres appelants de la porte ne conviennent pas : « Aus Datei wiederherstellen » (DiagnoseView.jsx:1283-1286, backupLaden :672-710) exige un fichier choisi au sélecteur, hors de la langue des pas ; « Stand vor letztem Reset » passe par letztesResetBackupWiederherstellen, une autre porte. Vue « diagnose » (master seul, APP-STRUKTUR-LAUF-4.json). (1) Le bouton n'a pas d'ancre : src/modules/diagnose/components/DiagnoseView.jsx:1294-1295 (button.btn-ghost, rendu seulement si vorMonat existe, libellé tt(\"Stand vor Monats-Wiedereröffnung wiederherstellen\"), allemand source) ; la maison le vise par son rang parmi les ↶/↩ de la carte 💾 (scripts/v10/schirm/proben/be/master-2.mjs:2362-2505). Le clic n'écrit rien : il ouvre la boîte (monatBackupLaden, DiagnoseView.jsx:817-827 : frage SANS eingabe, wort « WIEDERHERSTELLEN », okLabel « Wiederherstellen »). (2) bestaetige : tape le mot lu dans .frage-lbl b (src/components/Bestaetigen.jsx:124) dans l'input placeholder=mot (:126-130) et clique .m-actions button.btn-prim (:149-157) — scripts/v10/lauf4/ecran/spielen.mjs:258-272 ; ce clic appelle backupWiederherstellen(vorMonat, { wer: adminName() }) (DiagnoseView.jsx:830), puis la page se recharge (:833). Aucun motif : l'écran n'en demande pas (G2 du dossier), braucht est donc vide."
+}

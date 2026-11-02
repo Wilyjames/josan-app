@@ -1,0 +1,132 @@
+# SIM5 · X05 MISSING REASON — ROUGE D'ABORD
+# Date : 2026-10-22T13:51:16+02:00  ·  TZ=Europe/Berlin
+# Tete : 8df04e857
+# Commande : npx vitest run src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx --maxWorkers=1
+#
+# ATTENDU DE CE ROUGE : la famille (A) — les cinq PORTES refusent a voix
+# haute — est VERTE sur le code actuel : c'est le verdict de la part (1) de
+# mon lot, prouve et non suppose. La famille (B) — l'ECRAN dit le refus A
+# DEMEURE — est ROUGE sur les QUATRE sections non encore gardees (S013,
+# S017, S019, S020), et VERTE sur S010, qui porte deja la regle depuis
+# d25887cbe : le temoin prouve que le banc mord la ou il doit.
+#
+# Le markup RECU est imprime en entier ci-dessous : « ＋ Dokument
+# hinzufügen », « ＋ Schulung », « ＋ Hochladen » et « ＋ PSA-Artikel » sont
+# offerts a un profil que la garde refuse, et « Keine Berechtigung »
+# n'apparait nulle part.
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx (24 tests | 6 failed) 182ms
+     × ④ S013 · Unterlagen eines Mitarbeiters — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture 30ms
+     × ④ S017 · Ausbildung & Schulungen — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture 10ms
+     × ④ S019 · Medizinische Unterlagen (Art. 9) — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture 8ms
+     × ④ S020 · PSA-Bestand — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture 10ms
+     × ⑥ le refus n'est pas une phrase recopiee : pour CHAQUE profil refuse, l'ecran dit le mot de la garde 12ms
+     × ⑦ la SURCHARGE des Stammdaten decide aussi de l'ecran : une liste figee se trahirait ici 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE > ④ S013 · Unterlagen eines Mitarbeiters — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture
+AssertionError: le refus s'affiche en toutes lettres: expected '<div><div class="jt-tor" data-anker="…' to contain 'Keine Berechtigung: Rolle „Qualitätsm…'
+
+Expected: "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<div><div class="jt-tor" data-anker="verwaltung-funktionen"><div class="kf-item-z" style="margin-bottom:8px"><span>🧩 Funktionen: keine</span><button class="linkbtn no-print">✎ bearbeiten</button></div></div><div data-anker="pflichten.wirt"><div class="kf-liste ganz pfl-deckung" data-anker="pflichten.deckung" data-testid="pflichten-deckung" style="margin-bottom:10px"><div class="kf-item blau" data-anker="pflichten.kopf"><div class="kf-item-h"><b class="kf-item-t">🛡 Pflichten und Deckung</b><span class="kf-chip gruen">gedeckt</span></div><div class="kf-item-g">Umfang: 0 · nicht bewertet: 0 · sperrend: 0</div></div><div class="kf-item blau" data-anker="pflichten.liste"><div class="kf-item-g">Aus den gelesenen Quellen folgt hier keine Pflicht.</div></div></div></div><div class="kf-lt-akt no-print" style="margin-bottom:8px"><button class="btn-ghost sm" data-anker="verwaltung.dokument-neu">＋ Dokument hinzufügen</button></div><div class="empty vw-leer"><span class="empty-ic">📄</span>Noch keine Dokumente für diesen Mitarbeiter.</div><div class="kf-liste"></div></div>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx:265:64
+    263|       const m = monter(c, REFUSE);
+    264|       // LE MOT DE LA GARDE, dans l'ecran, AVANT le clic.
+    265|       expect(worte(m), "le refus s'affiche en toutes lettres").toConta…
+       |                                                                ^
+    266|       // A DEMEURE veut dire deux choses, et les deux se mesurent : la…
+    267|       // porte son ancre de sonde dans le corps de la section (pas un …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE > ④ S017 · Ausbildung & Schulungen — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture
+AssertionError: le refus s'affiche en toutes lettres: expected '<section class="sec"><div class="sec-…' to contain 'Keine Berechtigung: Rolle „Qualitätsm…'
+
+Expected: "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<section class="sec"><div class="sec-h"><span class="sec-n">🎓</span><span class="sec-t">AUSBILDUNG & SCHULUNGEN (0)</span><span class="grow"></span><button class="btn-ghost sm no-print" style="margin:0 12px">＋ Schulung</button></div><div class="sec-b"><div class="conf-pill" style="display:inline-block;margin-bottom:10px">Kosten gesamt: 0,00 € · fließt in die Statistik (Statistiker, Gewinn je Baustelle)</div><div class="conf-pill" data-testid="schulung-kosten-verteilung" style="display:inline-block;margin-bottom:10px;margin-left:8px">davon allgemein: 0,00 € · davon Baustellen: 0,00 €</div><div class="hint">Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis.</div><div class="empty vw-leer"><span class="empty-ic">🎓</span>Noch keine Schulungen erfasst.</div><div class="table-scroll ts-karten"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Thema</th><th>Mitarbeiter</th><th>Zeitraum (von – bis)</th><th>Status</th><th class="r">Kosten</th><th>Bezahlt</th><th></th></tr></thead><tbody></tbody></table></div></div></section>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx:265:64
+    263|       const m = monter(c, REFUSE);
+    264|       // LE MOT DE LA GARDE, dans l'ecran, AVANT le clic.
+    265|       expect(worte(m), "le refus s'affiche en toutes lettres").toConta…
+       |                                                                ^
+    266|       // A DEMEURE veut dire deux choses, et les deux se mesurent : la…
+    267|       // porte son ancre de sonde dans le corps de la section (pas un …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE > ④ S019 · Medizinische Unterlagen (Art. 9) — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture
+AssertionError: le refus s'affiche en toutes lettres: expected '<div class="kf-lt"><section class="se…' to contain 'Keine Berechtigung: Rolle „Qualitätsm…'
+
+Expected: "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<div class="kf-lt"><section class="sec"><div class="sec-h"><span class="sec-n">🔒</span><span class="sec-t">MEDIZINISCHE UNTERLAGEN (0)</span><span class="grow"></span><button class="btn-ghost sm no-print" style="margin:0 12px" data-anker="verwaltung-medizinisch-hochladen">＋ Hochladen</button></div><div class="sec-b"><div class="hint">Art. 9 DSGVO — besondere Kategorie. Jeder Zugriff auf den Inhalt wird protokolliert. Der Inhalt erscheint nirgendwo sonst in der App.</div><div class="empty vw-leer"><span class="empty-ic">🔒</span>Keine medizinischen Dokumente.</div><div class="kf-liste" style="margin-top:10px"></div></div></section><section class="sec"><div class="sec-h"><span class="sec-n">📋</span><span class="sec-t">ZUGRIFFSPROTOKOLL (0)</span></div><div class="sec-b"><div class="empty vw-leer"><span class="empty-ic">📋</span>Noch kein protokollierter Zugriff.</div><div class="table-scroll ts-karten"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Zeitpunkt</th><th>Mitarbeiter</th><th>Zugriff durch</th></tr></thead><tbody></tbody></table></div></div></section></div>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx:265:64
+    263|       const m = monter(c, REFUSE);
+    264|       // LE MOT DE LA GARDE, dans l'ecran, AVANT le clic.
+    265|       expect(worte(m), "le refus s'affiche en toutes lettres").toConta…
+       |                                                                ^
+    266|       // A DEMEURE veut dire deux choses, et les deux se mesurent : la…
+    267|       // porte son ancre de sonde dans le corps de la section (pas un …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE > ④ S020 · PSA-Bestand — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture
+AssertionError: le refus s'affiche en toutes lettres: expected '<div class="kf-lt"><section class="se…' to contain 'Keine Berechtigung: Rolle „Qualitätsm…'
+
+Expected: "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<div class="kf-lt"><section class="sec"><div class="sec-h"><span class="sec-n">⚠</span><span class="sec-t">PSA UNTER MINDESTBESTAND (0)</span></div><div class="sec-b"><div class="okrow">✓ <span>Alle PSA-Artikel über dem Mindestbestand.</span></div><div class="kf-liste"></div></div></section><section class="sec"><div class="sec-h"><span class="sec-n">🦺</span><span class="sec-t">PSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG) (0)</span><span class="grow"></span><button class="btn-ghost sm no-print" style="margin:0 12px">＋ PSA-Artikel</button></div><div class="sec-b"><div class="hint">Ausgabe & Bestellung von PSA, Warnkleidung und Warnwesten laufen über die Verwaltung. Die Kosten einer Lieferung fließen als „PSA & Kleidung“ in die Statistik.</div><div class="empty vw-leer"><span class="empty-ic">🦺</span>Noch kein PSA-Artikel erfasst.</div><div class="table-scroll ts-karten" style="margin-top:10px"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Artikel</th><th>Größe</th><th class="r">Bestand</th><th class="r">Mindest</th><th class="no-print"></th></tr></thead><tbody></tbody></table></div></div></section><section class="sec"><div class="sec-h"><span class="sec-n">🛒</span><span class="sec-t">BESTELLUNGEN (0)</span><span class="grow"></span><button class="btn-ghost sm no-print" style="margin:0 12px" data-anker="verwaltung-psa-bestellung-anlegen">＋ Bestellung</button></div><div class="sec-b"><div class="kf-lt-betraege kos-summen"><div class="kf-lt-b"><span class="lbl">Offen/bestellt</span><b>0,00 €</b></div><div class="kf-lt-b frei"><span class="lbl">Geliefert (in Statistik)</span><b>0,00 €</b></div></div><div class="empty vw-leer"><span class="empty-ic">🛒</span>Noch keine Bestellung.</div><div class="table-scroll ts-karten" style="margin-top:10px"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Artikel</th><th class="r">Menge</th><th>Lieferant</th><th>Datum</th><th class="r">Betrag</th><th>Status</th><th class="no-print"></th></tr></thead><tbody></tbody></table></div></div></section></div>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx:265:64
+    263|       const m = monter(c, REFUSE);
+    264|       // LE MOT DE LA GARDE, dans l'ecran, AVANT le clic.
+    265|       expect(worte(m), "le refus s'affiche en toutes lettres").toConta…
+       |                                                                ^
+    266|       // A DEMEURE veut dire deux choses, et les deux se mesurent : la…
+    267|       // porte son ancre de sonde dans le corps de la section (pas un …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE > ⑥ le refus n'est pas une phrase recopiee : pour CHAQUE profil refuse, l'ecran dit le mot de la garde
+AssertionError: S013 dit le mot de la garde pour teamleiter: expected '<div><div class="jt-tor" data-anker="…' to contain 'Keine Berechtigung: Rolle „Teamleiter…'
+
+Expected: "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<div><div class="jt-tor" data-anker="verwaltung-funktionen"><div class="kf-item-z" style="margin-bottom:8px"><span>🧩 Funktionen: keine</span><button class="linkbtn no-print">✎ bearbeiten</button></div></div><div data-anker="pflichten.wirt"><div class="kf-liste ganz pfl-deckung" data-anker="pflichten.deckung" data-testid="pflichten-deckung" style="margin-bottom:10px"><div class="kf-item blau" data-anker="pflichten.kopf"><div class="kf-item-h"><b class="kf-item-t">🛡 Pflichten und Deckung</b><span class="kf-chip gruen">gedeckt</span></div><div class="kf-item-g">Umfang: 0 · nicht bewertet: 0 · sperrend: 0</div></div><div class="kf-item blau" data-anker="pflichten.liste"><div class="kf-item-g">Aus den gelesenen Quellen folgt hier keine Pflicht.</div></div></div></div><div class="kf-lt-akt no-print" style="margin-bottom:8px"><button class="btn-ghost sm" data-anker="verwaltung.dokument-neu">＋ Dokument hinzufügen</button></div><div class="empty vw-leer"><span class="empty-ic">📄</span>Noch keine Dokumente für diesen Mitarbeiter.</div><div class="kf-liste"></div></div>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx:301:70
+    299|         expect(refus, `la garde refuse ${r} a ${c.porte}`).toBeTruthy(…
+    300|         const m = monter(c, r);
+    301|         expect(worte(m), `${c.id} dit le mot de la garde pour ${r}`).t…
+       |                                                                      ^
+    302|         expect(c.ouvreur(m), `${c.id} n'offre rien a ${r}`).toBe(false…
+    303|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx > SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE > ⑦ la SURCHARGE des Stammdaten decide aussi de l'ecran : une liste figee se trahirait ici
+AssertionError: S013 suit la garde, pas la matrice figee: expected '<div><div class="jt-tor" data-anker="…' to contain 'Keine Berechtigung: Rolle „Verwaltung…'
+
+Expected: "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<div><div class="jt-tor" data-anker="verwaltung-funktionen"><div class="kf-item-z" style="margin-bottom:8px"><span>🧩 Funktionen: keine</span><button class="linkbtn no-print">✎ bearbeiten</button></div></div><div data-anker="pflichten.wirt"><div class="kf-liste ganz pfl-deckung" data-anker="pflichten.deckung" data-testid="pflichten-deckung" style="margin-bottom:10px"><div class="kf-item blau" data-anker="pflichten.kopf"><div class="kf-item-h"><b class="kf-item-t">🛡 Pflichten und Deckung</b><span class="kf-chip gruen">gedeckt</span></div><div class="kf-item-g">Umfang: 0 · nicht bewertet: 0 · sperrend: 0</div></div><div class="kf-item blau" data-anker="pflichten.liste"><div class="kf-item-g">Aus den gelesenen Quellen folgt hier keine Pflicht.</div></div></div></div><div class="kf-lt-akt no-print" style="margin-bottom:8px"><button class="btn-ghost sm" data-anker="verwaltung.dokument-neu">＋ Dokument hinzufügen</button></div><div class="empty vw-leer"><span class="empty-ic">📄</span>Noch keine Dokumente für diesen Mitarbeiter.</div><div class="kf-liste"></div></div>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-missing-reason-ein-verweigern-schweigt-nie.test.jsx:317:71
+    315|       expect(refus, `la garde suit la surcharge (${c.id})`).toBeTruthy…
+    316|       const m = monter(c, "verwaltung");
+    317|       expect(worte(m), `${c.id} suit la garde, pas la matrice figee`).…
+       |                                                                       ^
+    318|       expect(c.ouvreur(m), `${c.id} n'offre plus son geste`).toBe(fals…
+    319|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 18 passed (24)
+   Start at  13:51:17
+   Duration  14.06s (transform 11.23s, setup 7.50s, import 6.11s, tests 182ms, environment 0ms)
+

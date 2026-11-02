@@ -1,0 +1,25 @@
+{
+  "nr": "S97",
+  "titre": "Zwei Hände auf derselben Zelle",
+  "verdikt": "SANS_MESURE",
+  "motif": "Le coeur du scenario — deux mains ecrivant la meme case du Wochenplan a quelques secondes d'intervalle depuis DEUX PROFILS DISTINCTS (einsatzleiter Nadine, teamleiter Tobias) — n'a pas ete rejoue : le compte de test \"teamleiter\" N'EXISTE PAS parmi les onze p-rolle-* (seuls master/chefin/lohn/einsatzleiter/verwaltung/kraftstoff/fuhrpark/unterkunft/fahrgemeinschaft/projektmanager/mitarbeiter sont poses, verifie via rollen-konten.mjs --pruefen, VERT 11/11 mais teamleiter absent de la liste), et aucune Baustelle ni Mitarbeiter P-KETTE-S97 n'a ete semee dans ce lauf (base d'exploitation vide de saisies transactionnelles ce soir). CE QUI A ETE PROUVE EN VRAI : l'ecran Wochenplan (PLANUNG > Wochenplan, Einsatzplanung) se rend pour le master, avec sa barre de mois/selecteur presente ; la grille est lisible (0 cellule de Schicht affichee, coherent avec une base vide de plans). Non mesures : le conflit de version dit en clair, la saisie refusee gardee \"verweigert\" au compte de Tobias sans renvoi automatique, le double clic sur Storniert (1 seule annulation), le refus sur le 31.08 (mois clos), les cloches ciblees, les 4 lignes de Verlauf avec avant/apres.",
+  "sonde": "scripts/v10/schirm/proben/s96-100-terrain-voie5.schirm.mjs",
+  "akte": [
+    {
+      "akt": "Administrator navigue PLANUNG > Wochenplan",
+      "bildschirm": "Wochenplan (Einsatzplanung)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran rendu, selecteur de mois present, grille vide (0 Schicht)",
+      "verdikt": "la porte du terrain existe et se rend ; le contenu est coherent avec une base sans saisies"
+    }
+  ],
+  "rot": [
+    {
+      "was": "compte de test teamleiter",
+      "wo": "onze comptes p-rolle-* (scripts/v10/oeil/rollen-konten.mjs)",
+      "erwartet": "un compte p-rolle-teamleiter pour jouer Tobias en session reelle distincte",
+      "gelesen": "absent — seuls dix roles + mitarbeiter existent",
+      "ecran_manquant": false
+    }
+  ]
+}

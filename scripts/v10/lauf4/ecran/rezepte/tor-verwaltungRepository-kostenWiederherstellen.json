@@ -1,0 +1,28 @@
+{
+  "familie": "tor-verwaltungRepository-kostenWiederherstellen",
+  "schirm": "kosten",
+  "braucht": [
+    "bezeichnung",
+    "grund"
+  ],
+  "toren": [
+    "verwaltungRepository.kostenWiederherstellen"
+  ],
+  "schritte": [
+    {
+      "klick": "details.vw-archiv > summary:has-text(\"Papierkorb\")",
+      "nav": true
+    },
+    {
+      "klick": ".kf-item:has(.kf-item-t:has-text(\"${eingabe.bezeichnung}\")) button[data-testid^=\"kosten-zurueck-\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Les deux corbeilles sont dans un `<details>` REPLIÉ par défaut (`details.vw-archiv`) : le premier pas l'ouvre, et sans lui la ligne n'est pas visible et le clic échouerait. Ancres relues dans `src/modules/verwaltung/components/VerwaltungBereich.jsx` : la corbeille des positions de coût est `vw.kostenPapierkorb` (:2245-2250), GLOBALE elle aussi. L'élément est un `.kf-item` dont le titre est `<b className=\"kf-item-t\">{p.bezeichnung}</b>` (:2253) — `${eingabe.bezeichnung}` (« Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai ») s'y interpole ; le bouton porte `testId={\"kosten-zurueck-\" + p.id}` (:2257). Écran `kosten`, pas `dokumente` : c'est une autre vue du même composant. GABARIT PRÉPARÉ, PAS ENCORE POSÉ : la clef dont il dépend est sur `lauf4-k4-reprise` (paquets 1 et 2 du groupe II, `3a9e8b4a5` et `e6dcf7217`) et PAS au socle `271759dd9`. Il entre au catalogue au train qui suit la pose de ces paquets, après le test d'ancêtre, et pas avant — même discipline que `PRETS-ANCRES/`. POURQUOI `braucht` N'A PAS D'`id`, alors que l'eingabe en porte un : l'id RESTE une valeur de remplacement en prose, et c'est VOULU — `RueckwegKnopf` prend l'id SUR LA LIGNE (`onGrund={(g) => vw.<porte>({ id: <objet>.id, … })}`), jamais depuis l'eingabe. Le gabarit n'a donc qu'à trouver la bonne LIGNE par la valeur que l'écran REND, et l'id suit tout seul. C'est exactement le montage de `tor-lnPostfachRepository-erwartungBestaetigen`, et c'est la note de K4 avec son paquet. Le champ de motif est `.frage-voll` (src/components/Bestaetigen.jsx:111 en `textarea` quand la boîte est `mehrzeilig`, :115 en `input` sinon) : le sélecteur vise la CLASSE, qui est commune aux deux formes."
+}

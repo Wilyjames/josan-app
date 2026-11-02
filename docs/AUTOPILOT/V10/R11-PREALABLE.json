@@ -1,0 +1,74 @@
+{
+ "am": "2026-08-28T17:55:52.050Z",
+ "fehler": null,
+ "lecture": {
+  "material": {
+   "da": true,
+   "zeichen": 230260,
+   "allekeys": [
+    "inventar",
+    "bewegungen",
+    "rueckgaben",
+    "vorschlagEntscheidungen",
+    "qrEinzelKategorien",
+    "audit",
+    "geloeschteStammdaten"
+   ],
+   "inventarGesamt": 26,
+   "inventarP": [
+    {
+     "id": "8437e1c3-1789-4b3f-974c-2f37c4dafd86",
+     "name": "P-TEST40-Kegel",
+     "bestand": 10
+    },
+    {
+     "id": "600906a7-f99e-42ba-8e92-810c6a0bd8fc",
+     "name": "P-A3-ZYKLUS-KABEL",
+     "bestand": 8
+    }
+   ],
+   "bewegungenGesamt": 130,
+   "bewegungenP": 26,
+   "rueckgabenGesamt": 0
+  },
+  "baustellenP": [
+   "P-R08-BAUSTELLE"
+  ],
+  "baustellenGesamt": 2,
+  "baustellenAktifs": [
+   "P-R01-AUSFALLTEST",
+   "P-R01-AUSFALLTEST-UB",
+   "P-R08-BAUSTELLE",
+   "P-R11-BAU",
+   "P-RETEST192-SAKRA",
+   "P-TEST13-BAU",
+   "P-TEST17-STORNO",
+   "P-TEST22-JAHRESWECHSEL",
+   "P-TEST48-ZUSCHLAG",
+   "T10-BAU-CONFIRM",
+   "T11-BAU-NACHTRAG",
+   "T12-A",
+   "T12-B",
+   "T12-C",
+   "T12-D-APRES",
+   "T14-BAU-PRAESENZ",
+   "T18-BAU-KRANK",
+   "T18-BAU-NACH-KRANK",
+   "T19-BAU-URLAUB",
+   "T4-BAU-STORNO",
+   "T6-BAU-AUSFALL",
+   "T8-BAU-KASKADE"
+  ],
+  "baustellenAktifsP": [
+   "P-R01-AUSFALLTEST",
+   "P-R01-AUSFALLTEST-UB",
+   "P-R08-BAUSTELLE",
+   "P-R11-BAU",
+   "P-RETEST192-SAKRA",
+   "P-TEST13-BAU",
+   "P-TEST17-STORNO",
+   "P-TEST22-JAHRESWECHSEL",
+   "P-TEST48-ZUSCHLAG"
+  ]
+ }
+}

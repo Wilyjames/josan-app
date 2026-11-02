@@ -1,0 +1,299 @@
+{
+ "marke": "urteil2",
+ "am": "2026-08-28T12:48:59.076Z",
+ "bundle": "/assets/index-cMMAAAa4.js",
+ "schritte": [
+  {
+   "was": "AVANT",
+   "stand": {
+    "app:stammdaten": {
+     "zeilen": 1,
+     "zeichen": 12842,
+     "hatLoehne": false,
+     "loehneAnzahl": null,
+     "hatZuschlaege": false,
+     "hatFunktionsZusaetze": false,
+     "satz": null
+    },
+    "state:lohnsaetze": {
+     "zeilen": 1,
+     "zeichen": 1221,
+     "hatLoehne": true,
+     "loehneAnzahl": 12,
+     "hatZuschlaege": true,
+     "hatFunktionsZusaetze": true,
+     "satz": "15"
+    },
+    "_maId": "w3a8s42"
+   }
+  },
+  {
+   "was": "NACH-SCHREIBEN",
+   "stand": {
+    "app:stammdaten": {
+     "zeilen": 1,
+     "zeichen": 12842,
+     "hatLoehne": false,
+     "loehneAnzahl": null,
+     "hatZuschlaege": false,
+     "hatFunktionsZusaetze": false,
+     "satz": null
+    },
+    "state:lohnsaetze": {
+     "zeilen": 1,
+     "zeichen": 1223,
+     "hatLoehne": true,
+     "loehneAnzahl": 12,
+     "hatZuschlaege": true,
+     "hatFunktionsZusaetze": true,
+     "satz": "15.5"
+    },
+    "_maId": "w3a8s42"
+   }
+  },
+  {
+   "was": "SOL-RENDU",
+   "stand": {
+    "app:stammdaten": {
+     "zeilen": 1,
+     "zeichen": 12842,
+     "hatLoehne": false,
+     "loehneAnzahl": null,
+     "hatZuschlaege": false,
+     "hatFunktionsZusaetze": false,
+     "satz": null
+    },
+    "state:lohnsaetze": {
+     "zeilen": 1,
+     "zeichen": 1221,
+     "hatLoehne": true,
+     "loehneAnzahl": 12,
+     "hatZuschlaege": true,
+     "hatFunktionsZusaetze": true,
+     "satz": "15"
+    },
+    "_maId": "w3a8s42"
+   }
+  }
+ ],
+ "geld_vorher": {
+  "gefunden": true,
+  "spalten": true,
+  "gesperrt": false,
+  "monat": "August 2026",
+  "zeilen": {
+   "P-R01-BUERO": {
+    "h": "7:30",
+    "eur": "150,00 €"
+   },
+   "P-R01-GERING36": {
+    "h": "7:30",
+    "eur": "135,00 €"
+   },
+   "P-R01-VOLLZEIT": {
+    "h": "15:00",
+    "eur": "225,00 €"
+   },
+   "P-R01-WERKSTUDENT": {
+    "h": "7:30",
+    "eur": "0,00 €"
+   },
+   "T14-MA-B": {
+    "h": "15:00",
+    "eur": "0,00 €"
+   },
+   "T4-MA-STORNO": {
+    "h": "4:00",
+    "eur": "88,00 €"
+   }
+  }
+ },
+ "geld_vorher_urteil": {
+  "gleich": true,
+  "zeilen": {
+   "P-R01-BUERO": {
+    "soll": {
+     "h": "7:30",
+     "eur": "150,00 €"
+    },
+    "ist": {
+     "h": "7:30",
+     "eur": "150,00 €"
+    },
+    "gleich": true
+   },
+   "P-R01-GERING36": {
+    "soll": {
+     "h": "7:30",
+     "eur": "135,00 €"
+    },
+    "ist": {
+     "h": "7:30",
+     "eur": "135,00 €"
+    },
+    "gleich": true
+   },
+   "P-R01-VOLLZEIT": {
+    "soll": {
+     "h": "15:00",
+     "eur": "225,00 €"
+    },
+    "ist": {
+     "h": "15:00",
+     "eur": "225,00 €"
+    },
+    "gleich": true
+   },
+   "P-R01-WERKSTUDENT": {
+    "soll": {
+     "h": "7:30",
+     "eur": "0,00 €"
+    },
+    "ist": {
+     "h": "7:30",
+     "eur": "0,00 €"
+    },
+    "gleich": true
+   },
+   "T14-MA-B": {
+    "soll": {
+     "h": "15:00",
+     "eur": "0,00 €"
+    },
+    "ist": {
+     "h": "15:00",
+     "eur": "0,00 €"
+    },
+    "gleich": true
+   },
+   "T4-MA-STORNO": {
+    "soll": {
+     "h": "4:00",
+     "eur": "88,00 €"
+    },
+    "ist": {
+     "h": "4:00",
+     "eur": "88,00 €"
+    },
+    "gleich": true
+   }
+  }
+ },
+ "ziel": {
+  "gefunden": true,
+  "zeile": true,
+  "name": "P-R01-VOLLZEIT",
+  "alt": "15"
+ },
+ "gesetzt": true,
+ "urteil": {
+  "lohnsaetze_traegt_den_neuen_satz": true,
+  "app_stammdaten_ohne_loehne": true,
+  "app_stammdaten_ohne_den_neuen_satz": true
+ },
+ "sol_rendu": true,
+ "geld_nachher": {
+  "gefunden": true,
+  "spalten": true,
+  "gesperrt": false,
+  "monat": "August 2026",
+  "zeilen": {
+   "P-R01-BUERO": {
+    "h": "7:30",
+    "eur": "150,00 €"
+   },
+   "P-R01-GERING36": {
+    "h": "7:30",
+    "eur": "135,00 €"
+   },
+   "P-R01-VOLLZEIT": {
+    "h": "15:00",
+    "eur": "225,00 €"
+   },
+   "P-R01-WERKSTUDENT": {
+    "h": "7:30",
+    "eur": "0,00 €"
+   },
+   "T14-MA-B": {
+    "h": "15:00",
+    "eur": "0,00 €"
+   },
+   "T4-MA-STORNO": {
+    "h": "4:00",
+    "eur": "88,00 €"
+   }
+  }
+ },
+ "geld_nachher_urteil": {
+  "gleich": true,
+  "zeilen": {
+   "P-R01-BUERO": {
+    "soll": {
+     "h": "7:30",
+     "eur": "150,00 €"
+    },
+    "ist": {
+     "h": "7:30",
+     "eur": "150,00 €"
+    },
+    "gleich": true
+   },
+   "P-R01-GERING36": {
+    "soll": {
+     "h": "7:30",
+     "eur": "135,00 €"
+    },
+    "ist": {
+     "h": "7:30",
+     "eur": "135,00 €"
+    },
+    "gleich": true
+   },
+   "P-R01-VOLLZEIT": {
+    "soll": {
+     "h": "15:00",
+     "eur": "225,00 €"
+    },
+    "ist": {
+     "h": "15:00",
+     "eur": "225,00 €"
+    },
+    "gleich": true
+   },
+   "P-R01-WERKSTUDENT": {
+    "soll": {
+     "h": "7:30",
+     "eur": "0,00 €"
+    },
+    "ist": {
+     "h": "7:30",
+     "eur": "0,00 €"
+    },
+    "gleich": true
+   },
+   "T14-MA-B": {
+    "soll": {
+     "h": "15:00",
+     "eur": "0,00 €"
+    },
+    "ist": {
+     "h": "15:00",
+     "eur": "0,00 €"
+    },
+    "gleich": true
+   },
+   "T4-MA-STORNO": {
+    "soll": {
+     "h": "4:00",
+     "eur": "88,00 €"
+    },
+    "ist": {
+     "h": "4:00",
+     "eur": "88,00 €"
+    },
+    "gleich": true
+   }
+  }
+ },
+ "konsole": []
+}

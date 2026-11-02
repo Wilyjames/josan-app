@@ -1,0 +1,331 @@
+{
+ "_quoi": "« AUCUN AVIS N EST PARTI » — la CONDITION DE LA SOURCE, porte par porte. Le registre promet un avis ; le contrôle NOTIFICATION constate qu aucun n est parti. Entre les deux, il y a ce que la porte fait VRAIMENT, et c est ce que cette table dit : où elle sonne (fichier:ligne), sous quelle condition, et si cette condition était remplie par le geste. Instruit le 15.10.2026 par M4, chaque ligne relue dans la source.",
+ "_verdicts": "REGISTRE = la porte n avait pas à sonner, c est le registre (K4) qui le promettait · DREHBUCH = la porte sonne, mais le geste ne porte pas le champ dont l avis dépend (l écran le porte toujours) · APP = la porte devait sonner, la condition était remplie, et rien n est parti : défaut d app, il reste dans la file",
+ "_regle": "Une clef nommée, ou rien. Le même critère que pour le mois clos : on ne conclut pas d une promesse du registre à un défaut de l app.",
+ "portes": [
+  {
+   "porte": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "causes": 19,
+   "verdict": "REGISTRE",
+   "sonne": "src/modules/fahrgemeinschaft/repository.js:1161",
+   "condition": "if (fg.fahrer && fg.fahrer.maId && fg.fahrer.maId !== maId) — l avis va AU CONDUCTEUR, et seulement quand ce n est pas lui qui confirme",
+   "mesure": "19 gestes sur 19 : LE CONFIRMEUR EST LE CONDUCTEUR. Mesuré contre le monde du jour (SCHNAPPSCHUSS-BANC-<jour>.json, la Fahrgemeinschaft du jour au chantier du geste) — la veille ne suffit pas, la Fahrgemeinschaft du jour naît d un geste ANTÉRIEUR DU MÊME JOUR. L app ne sonne pas un homme pour sa propre confirmation.",
+   "preuve": [
+    {
+     "id": "2026-12-03|mitarbeiter|fg-antworten|M05#v3",
+     "baustelle": "B01",
+     "confirmeur": "m05",
+     "conducteur": "m05",
+     "fg": "119ba5d9-f29b-4eb8-afd4-51edc6c0c26c"
+    },
+    {
+     "id": "2026-12-03|mitarbeiter|fg-antworten|M11#v3",
+     "baustelle": "B03",
+     "confirmeur": "m11",
+     "conducteur": "m11",
+     "fg": "9acd9b2c-bac2-4050-ada4-4c6994710dc9"
+    },
+    {
+     "id": "2026-12-03|mitarbeiter|fg-antworten|M13#v3",
+     "baustelle": "B04",
+     "confirmeur": "m13",
+     "conducteur": "m13",
+     "fg": "6091762b-3ce8-4881-aeb3-4142f9ac5599"
+    },
+    {
+     "id": "2026-12-03|mitarbeiter|fg-antworten|M01#v3",
+     "baustelle": "B05",
+     "confirmeur": "m01",
+     "conducteur": "m01",
+     "fg": "f88548ff-afa0-4b55-a8d1-d87e7509b38e"
+    },
+    {
+     "id": "2026-12-03|mitarbeiter|fg-antworten|M07#v3",
+     "baustelle": "B06",
+     "confirmeur": "m07",
+     "conducteur": "m07",
+     "fg": "4062afec-ba19-4138-a50b-14b198275d27"
+    },
+    {
+     "id": "2026-12-05|mitarbeiter|fg-antworten|M03#v3",
+     "baustelle": "B01",
+     "confirmeur": "m03",
+     "conducteur": "m03",
+     "fg": "c3461b19-5f84-499e-bea6-11b354c64da7"
+    },
+    {
+     "id": "2026-12-05|mitarbeiter|fg-antworten|M09#v3",
+     "baustelle": "B02",
+     "confirmeur": "m09",
+     "conducteur": "m09",
+     "fg": "fb08c7e5-1a94-419f-80e2-16d8abcf1728"
+    },
+    {
+     "id": "2026-12-05|mitarbeiter|fg-antworten|M11#v3",
+     "baustelle": "B03",
+     "confirmeur": "m11",
+     "conducteur": "m11",
+     "fg": "890bed1a-8d3e-4fa6-93de-80ef239cd6aa"
+    },
+    {
+     "id": "2026-12-05|mitarbeiter|fg-antworten|M01#v3",
+     "baustelle": "B05",
+     "confirmeur": "m01",
+     "conducteur": "m01",
+     "fg": "eea75f1b-27be-4978-bc76-36988d37daf4"
+    },
+    {
+     "id": "2026-12-05|mitarbeiter|fg-antworten|M14#v3",
+     "baustelle": "B06",
+     "confirmeur": "m14",
+     "conducteur": "m14",
+     "fg": "f3fbdf4f-998d-4c62-9e3d-fcb39a32fd74"
+    },
+    {
+     "id": "2026-12-06|mitarbeiter|fg-antworten|M09#v3",
+     "baustelle": "B02",
+     "confirmeur": "m09",
+     "conducteur": "m09",
+     "fg": "697bfc01-2e25-49e8-9f67-62004b2e053c"
+    },
+    {
+     "id": "2026-12-06|mitarbeiter|fg-antworten|M11#v3",
+     "baustelle": "B03",
+     "confirmeur": "m11",
+     "conducteur": "m11",
+     "fg": "2d2a7fe9-8f83-4b02-81fd-c0d3616ee663"
+    },
+    {
+     "id": "2026-12-06|mitarbeiter|fg-antworten|M01#v3",
+     "baustelle": "B05",
+     "confirmeur": "m01",
+     "conducteur": "m01",
+     "fg": "72d8fc18-4d5d-4d5a-955c-b939fb1bb111"
+    },
+    {
+     "id": "2026-12-06|mitarbeiter|fg-antworten|M14#v3",
+     "baustelle": "B06",
+     "confirmeur": "m14",
+     "conducteur": "m14",
+     "fg": "b3aeb623-8ea3-4496-be20-ace09f156692"
+    },
+    {
+     "id": "2026-12-09|mitarbeiter|fg-antworten|M03#v3",
+     "baustelle": "B01",
+     "confirmeur": "m03",
+     "conducteur": "m03",
+     "fg": "53e9a2de-6604-4e17-bd29-164bfdd1ebbe"
+    },
+    {
+     "id": "2026-12-09|mitarbeiter|fg-antworten|M09#v3",
+     "baustelle": "B02",
+     "confirmeur": "m09",
+     "conducteur": "m09",
+     "fg": "dc9f715c-f3ee-477c-b45c-642494c879d7"
+    },
+    {
+     "id": "2026-12-09|mitarbeiter|fg-antworten|M11#v3",
+     "baustelle": "B03",
+     "confirmeur": "m11",
+     "conducteur": "m11",
+     "fg": "58f2af65-125f-4ab1-b7e4-01c627da2f59"
+    },
+    {
+     "id": "2026-12-09|mitarbeiter|fg-antworten|M01#v3",
+     "baustelle": "B05",
+     "confirmeur": "m01",
+     "conducteur": "m01",
+     "fg": "1295cd75-1ee0-4c76-aa42-80bc6d25c70f"
+    },
+    {
+     "id": "2026-12-09|mitarbeiter|fg-antworten|M14#v3",
+     "baustelle": "B06",
+     "confirmeur": "m14",
+     "conducteur": "m14",
+     "fg": "3060f624-d05a-4f2e-9cb4-d6dd2d5f5339"
+    }
+   ],
+   "defaut": "D-REGISTRE-AVIS-CONDITIONNEL",
+   "raisonEcrite": "OUI — src/modules/fahrgemeinschaft/repository.js:1156-1160, verbatim : « CELUI QUI CONDUIT DOIT L APPRENDRE. \"Je sais, je viens\" etait ecrit dans la fiche et n atteignait personne : le conducteur partait sans savoir qui l attend. »",
+   "soeursPareil": "OUI — empfangZurueckziehen sonne l equipage par meldeTeilnehmer et jamais le retirant : la meme regle, on ne se sonne pas soi-meme"
+  },
+  {
+   "porte": "chatRepository.senden",
+   "causes": 5,
+   "verdict": "REGISTRE",
+   "sonne": "src/modules/chat/repository.js:719 (laeuteAlle)",
+   "condition": "if (!istBaustellenFaden(konvId)) return r;  // « un fil privé ne sonne pas au bureau » (src/modules/chat/repository.js:737, le commentaire est de la maison)",
+   "mesure": "les 5 gestes sont des fils PRIVÉS (geste `chat-privat`, konversation « M07 ↔ M14 », « M03 ↔ M04 », …). La porte retourne avant la cloche, par décision écrite.",
+   "defaut": "D-REGISTRE-AVIS-CONDITIONNEL",
+   "raisonEcrite": "OUI — src/modules/chat/repository.js:708, verbatim : « LE FIL D UNE ABTEILUNG SONNE CHEZ ELLE, ET NULLE PART AILLEURS »",
+   "soeursPareil": "OUI — dispoSenden branche de la meme facon par type de fil (istFaktFaden, istAbteilungFaden) : le fil decide, pas le hasard"
+  },
+  {
+   "porte": "koordinationRepository.todoSpeichern",
+   "causes": 4,
+   "verdict": "DREHBUCH",
+   "sonne": "src/modules/koordination/repository.js:366",
+   "condition": "if (!alt && neu.quelle === \"zugewiesen\" && neu.besitzerRolle) — Wortlaut 18.07 : une NOUVELLE tâche ASSIGNÉE à une Abteilung sonne ce profil",
+   "mesure": "les 4 gestes portent `besitzerRolle` et `zugewiesenVon` mais PAS `quelle`. Le défaut de `quelle` est `selbst` (l.280 : `quelle: uebernehmen(\"quelle\", \"selbst\")`), et une tâche qu on se pose à soi-même ne sonne personne. L écran pose les deux ensemble (la maison les traite en paire, l.247). Le geste doit nommer `quelle: \"zugewiesen\"`.",
+   "defaut": "D-GESTE-SANS-LA-CONDITION-DE-L-AVIS"
+  },
+  {
+   "porte": "lnManagementRepository.ablehnen",
+   "causes": 1,
+   "verdict": "DREHBUCH",
+   "sonne": "src/modules/ln/managementRepository.js:487",
+   "condition": "if (maId) — l avis va à l homme dont le Leistungsnachweis est refusé",
+   "mesure": "l eingabe du geste ne porte pas `maId` (elle porte `rec.wer`, un NOM). `maId` est un paramètre que l écran passe depuis la ligne ; sans lui, il n y a personne à qui sonner.",
+   "defaut": "D-GESTE-SANS-LA-CONDITION-DE-L-AVIS"
+  },
+  {
+   "porte": "unterkunftRepository.tagSetzen",
+   "causes": 1,
+   "verdict": "REGISTRE",
+   "sonne": "aucun envoi d avis dans la porte (src/modules/unterkunft/repository.js:428-475)",
+   "condition": "—",
+   "mesure": "la porte ne contient ni `melde(`, ni `notificationsRepository.`, ni `sende(`. Elle ne peut pas sonner.",
+   "defaut": "D-REGISTRE-AVIS-SANS-PORTE"
+  },
+  {
+   "porte": "nichtkonformitaetenRepository.sofortmassnahme",
+   "causes": 1,
+   "verdict": "REGISTRE",
+   "sonne": "aucun envoi d avis dans la porte (src/lib/audit/nichtkonformitaeten.js:518-525)",
+   "condition": "—",
+   "mesure": "aucun envoi dans la porte.",
+   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
+   "raisonEcrite": "OUI — src/lib/audit/nichtkonformitaeten.js:848 : aendern() ne sonne que `if (r.meldung)`",
+   "soeursPareil": "OUI — 4 `meldung:` pour 14 portes dans ce module : 10 des 14 ne declarent AUCUN meldung, le silence est la NORME"
+  },
+  {
+   "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
+   "causes": 1,
+   "verdict": "REGISTRE",
+   "sonne": "aucun envoi d avis dans la porte (src/lib/audit/nichtkonformitaeten.js:531-544)",
+   "condition": "—",
+   "mesure": "aucun envoi dans la porte.",
+   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
+   "raisonEcrite": "OUI — nichtkonformitaeten.js:848, `if (r.meldung)`",
+   "soeursPareil": "OUI — 10 des 14 portes du module ne declarent aucun meldung"
+  },
+  {
+   "porte": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+   "causes": 1,
+   "verdict": "REGISTRE",
+   "sonne": "aucun envoi d avis dans la porte (src/lib/audit/nichtkonformitaeten.js:548-572)",
+   "condition": "—",
+   "mesure": "aucun envoi dans la porte.",
+   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
+   "raisonEcrite": "OUI — nichtkonformitaeten.js:848, `if (r.meldung)`",
+   "soeursPareil": "OUI — 10 des 14 portes du module ne declarent aucun meldung"
+  },
+  {
+   "porte": "lnDossierRepository.phaseZuruecknehmen",
+   "causes": 1,
+   "verdict": "REGISTRE",
+   "sonne": "src/modules/ln/dossierRepository.js:187 — `notificationsRepository.zurueckziehen(glockenId(k))`",
+   "condition": "—",
+   "mesure": "la porte RETIRE une cloche, elle n en envoie pas. Un retrait n est pas un envoi, et le registre a lu l un pour l autre.",
+   "defaut": "D-REGISTRE-AVIS-SANS-PORTE"
+  },
+  {
+   "porte": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
+   "causes": 1,
+   "verdict": "REGISTRE",
+   "sonne": "src/lib/audit/nichtkonformitaeten.js:771 — `notificationsRepository.zurueckziehen(\"nk-erklaerung:…\")`",
+   "condition": "if (r && !r.refus)",
+   "mesure": "même forme : un RETRAIT de cloche, pas un envoi.",
+   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
+   "raisonEcrite": "OUI — nichtkonformitaeten.js:848, `if (r.meldung)`",
+   "soeursPareil": "OUI — 10 des 14 portes du module ne declarent aucun meldung"
+  },
+  {
+   "porte": "durchfuehrungRepository.setzen",
+   "causes": 1,
+   "verdict": "APP",
+   "sonne": "src/modules/durchfuehrung/repository.js:441",
+   "condition": "if (status === \"durchgefuehrt\" && maId)",
+   "mesure": "la condition est REMPLIE : le geste porte `status: \"durchgefuehrt\"` et `maId: \"m05\"`, et `m05` existe dans le monde de la veille (`\"id\":\"m05\"` et `\"an\":\"ma:m05\"` dans SCHNAPPSCHUSS-BANC-2026-11-25.json). Aucune cloche `durchfuehrung-ok:` n y est présente pour être remplacée (0 occurrence). L avis aurait dû naître. RESTE DANS LA FILE, chez D1.",
+   "defaut": "D-AVIS-QUI-NE-PART-PAS"
+  },
+  {
+   "porte": "verwaltungRepository.urlaubStornieren",
+   "causes": 1,
+   "verdict": "APP",
+   "sonne": "src/modules/verwaltung/repository.js:2520",
+   "condition": "if (maId) await melde({ an: \"ma:\" + maId, typ: \"urlaub_storniert\", … })",
+   "mesure": "le geste porte `maId: \"m15\"` : la condition est remplie. RESTE DANS LA FILE, chez D3.",
+   "defaut": "D-AVIS-QUI-NE-PART-PAS"
+  },
+  {
+   "porte": "abschlussRepository.oeffnen",
+   "causes": 1,
+   "verdict": "APP",
+   "sonne": "src/modules/abschluss/repository.js:381",
+   "condition": "aucune : `for (const an of [\"dispo:chefin\", \"dispo:lohn\"])`, deux envois systématiques",
+   "mesure": "la porte envoie TOUJOURS, et aucun avis n est parti. RESTE DANS LA FILE, chez D2. À instruire : l envoi est dans un `try/catch` qui n écrit qu un `console.warn` (l.386), et le module des avis JETTE un message dont le destinataire lui est inconnu (« unbekannter Empfänger … erreicht NIEMANDEN », vu au banc) — si `dispo:chefin` n existe pas dans le monde du banc, l avis part et n arrive nulle part. Cela se mesure par rejeu, et je ne l ai pas fait.",
+   "defaut": "D-AVIS-QUI-NE-PART-PAS"
+  },
+  {
+   "porte": "abschlussRepository.schliessen",
+   "causes": 1,
+   "verdict": "APP",
+   "sonne": "src/modules/abschluss/repository.js:275",
+   "condition": "aucune : mêmes deux destinataires, systématiques",
+   "mesure": "même forme que `oeffnen`. RESTE DANS LA FILE, chez D2.",
+   "defaut": "D-AVIS-QUI-NE-PART-PAS"
+  },
+  {
+   "porte": "lnPostfachRepository.kwOeffnen",
+   "causes": 1,
+   "verdict": "APP",
+   "sonne": "src/modules/ln/postfachRepository.js:263",
+   "condition": "for (const drole of profileMitAnsicht(LN_ANSICHT)) — autant d avis que de profils qui ont la vue LN",
+   "mesure": "l envoi n est pas gardé par un `if`, mais par une LISTE : si aucun profil n a la vue LN dans le monde du banc, la boucle ne tourne pas. RESTE DANS LA FILE, chez D2, avec cette réserve écrite.",
+   "defaut": "D-AVIS-QUI-NE-PART-PAS"
+  },
+  {
+   "porte": "lnPostfachRepository.erwartungZuruecknehmen",
+   "causes": 1,
+   "verdict": "APP",
+   "sonne": "src/modules/ln/postfachRepository.js:355",
+   "condition": "même boucle `profileMitAnsicht(LN_ANSICHT)`",
+   "mesure": "même réserve. RESTE DANS LA FILE, chez D2.",
+   "defaut": "D-AVIS-QUI-NE-PART-PAS"
+  },
+  {
+   "porte": "durchfuehrungRepository.alleDurchgefuehrt",
+   "causes": 1,
+   "verdict": "REGISTRE",
+   "defaut": "D-REGISTRE-AVIS-REFUSE",
+   "sonne": "aucun envoi dans la porte — les deux melde() du fichier (l.359, l.441) vivent dans `setzen`",
+   "condition": "la maison a REFUSÉ cette cloche, verbatim : « le geste de MASSE (`alleDurchgefuehrt`) ne passe pas par ici et ne sonne donc pas : confirmer trente Schichten d un clic enverrait trente cloches que personne n a demandées » (src/modules/durchfuehrung/repository.js:433-436)",
+   "mesure": "relevé par D1, relu en source par M4 le 15.10.",
+   "raisonEcrite": "OUI — durchfuehrung/repository.js:433-436, verbatim, et la raison NOMME l asymetrie : « le geste de MASSE ne passe pas par ici et ne sonne donc pas : confirmer trente Schichten d un clic enverrait trente cloches que personne n a demandees »",
+   "soeursPareil": "OUI — setzen sonne ligne a ligne, et c est precisement ce que la raison ecrite distingue du geste de masse"
+  },
+  {
+   "porte": "kraftstoffRepository.belegPruefen",
+   "causes": 3,
+   "verdict": "APP",
+   "defaut": "D-AVIS-MUET-SANS-RAISON",
+   "sonne": "src/modules/kraftstoff/repository.js:1575",
+   "condition": "if (delta !== 0) await melde({ an: \"ma:\" + a.maId, typ: \"tankbeleg_korrektur\", … }) — vérifier une pièce au même montant ne sonne pas",
+   "mesure": "RETIRE DE LA CLASSE C LE 15.10 AU SOIR, ET MA CONCLUSION ETAIT FAUSSE. J avais lu le `if (delta !== 0)` comme une decision de la maison ; D1 l avait MESURE et c etait son DEFAUT n°1, aujourd hui corrige et vert. Sa demonstration, acceptee par COORD : la porte met le ticket a `geprueft`, FERME la demande, FIXE le montant qui compte et CLASSE le justificatif — il y a beaucoup a dire a l homme, meme sans correction ; et trois soeurs du meme module (annehmen, ablehnen, revisionAnfordern) sonnent SANS condition. Sa phrase : « la bonne nouvelle etait muette, seule la correction sonnait. » Mesure de D1 : correctif retire EXIT=1 (2 rouges), en place EXIT=0 (8/8) ; kraftstoff + notifications EXIT=0, 1 185 essais ; l argent mesure inchange. MA LECTURE DE LA SOURCE ETAIT JUSTE ET MA CONCLUSION FAUSSE : le `if` n etait pas une decision, c etait le defaut. C est la loi des deux colonnes qui le dit, et c est ce cas qui l a faite.",
+   "raisonEcrite": "NON — la condition `if (delta !== 0)` est ecrite (kraftstoff/repository.js:1574) mais AUCUNE raison ne l accompagne",
+   "soeursPareil": "NON — annehmen, ablehnen et revisionAnfordern sonnent SANS condition dans le meme module : l asymetrie est interne"
+  }
+ ],
+ "_total": "45 causes, 18 portes — TOUTE la famille « aucun avis n est parti » de la campagne",
+ "_partage": {
+  "D-REGISTRE-AVIS-CONDITIONNEL": 24,
+  "D-GESTE-SANS-LA-CONDITION-DE-L-AVIS": 5,
+  "D-REGISTRE-AVIS-SANS-PORTE": 6,
+  "D-AVIS-QUI-NE-PART-PAS": 6,
+  "D-REGISTRE-AVIS-REFUSE": 1,
+  "D-AVIS-MUET-SANS-RAISON": 3
+ },
+ "_critere": "LA LOI DES DEUX COLONNES (posee par COORD le 15.10 sur la forme resserree de l autre fenetre M4, apres que mon premier critere — « une condition ECRITE dans la porte est une decision » — ait classe « decision » le cas meme qu il fallait retirer) : UNE CONDITION SUR UN AVIS EST UNE DECISION QUAND DEUX CHOSES TIENNENT ENSEMBLE — LA MAISON DIT POURQUOI, ET LES PORTES SOEURS FONT PAREIL. IL EN MANQUE UNE ? C EST UN DEFAUT. Ce qui tranche n est pas la presence d un `if`, c est l ACCORD entre la porte, sa raison et ses soeurs.",
+ "_lecon": "Et « aucun avis dans le corps » n est PAS « la porte ne sonne jamais » : une porte peut deleguer (chatRepository.senden delegue a fassadeSenden des sa premiere ligne ; kraftstoffRepository.belegPruefen est citee :2534 et son corps est a :1536). La delegation se suit jusqu au corps qui sonne ou qui ne sonne pas."
+}

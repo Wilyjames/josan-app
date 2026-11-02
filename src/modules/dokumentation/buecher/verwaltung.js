@@ -1,0 +1,202 @@
+// ============================================================
+//  LE PERSONALBUCH — l'homme et son dossier (12.09.2026). Pur.
+//
+//  Concept §4.8 : Dokumente & Scheine (neu, geprüft, ablaufend, abgelaufen),
+//  Prüfungsscheine par Funktion (clause 190), Anträge (gestellt, entschieden),
+//  Abwesenheiten (Urlaub, Krank, AU), Schulungen, PSA, Kosten, Zugriffe auf
+//  medizinische Unterlagen. Les titres de séjour et les données médicales ne
+//  sortent jamais dans une pièce envoyée : ce livre nomme le TYPE du document
+//  et sa date, jamais son contenu.
+//
+//  RIEN NE SE RECALCULE : les absences viennent de `abwesenheit/logic.js`
+//  (`abwesenheitsListe`, `krankOhneAU`), les documents de `state:verwaltung`.
+// ============================================================
+import { abwesenheitsListe, krankOhneAU } from "../../abwesenheit/logic.js";
+import { typenMaskiert } from "../../verwaltung/medizinSicht.js";
+import { MEDIZIN_MASKE_TEXT } from "../../verwaltung/medizinmaske.js";
+import {
+  neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
+  stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
+  korrekturenAus, anlage, anlagenSammeln, personName, schwelle,
+} from "./_gemeinsam.js";
+
+export const VW_DOMAENEN = ["verwaltung", "antraege", "dateien", "stammdaten", "abwesenheit"];
+
+const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
+const ueberlappt = (von, bis, spanne) => (tagVon(von) || "0000") <= spanne.bis && (tagVon(bis) || tagVon(von) || "9999") >= spanne.von;
+
+/**
+ *  @param welt      { verwaltung: { maDokumente, schulungen, kostenPositionen, psaBestellungen, medizinischZugriffe, dokumenttypen },
+ *                     antraege, sonstige, verf, mitarbeiter, qualis, verlauf }
+ */
+//  r33 · Inhaber-Entscheid — `mitGesundheit: false` (Leser ohne
+//  personal.gesundheit_lesen, z. B. der Teamleiter über die Mitarbeiter-
+//  Chronik) : dieselbe Maske wie medizinSicht (typenMaskiert) für die Namen
+//  medizinischer Dokumente, keine Anlage davon, kein Krank/AU, kein Zugriff
+//  auf medizinische Unterlagen.
+export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new Date(), aktionName = (c) => c, mitGesundheit = true } = {}) {
+  const buch = neuesBuch({ abteilungId: "verwaltung", spanne });
+  const stichtag = stichtagVon(spanne, jetzt);
+  const V = welt.verwaltung || {};
+  const dokumente = (V.maDokumente || []).filter((d) => d && !d.deletedAt);
+  const schulungen = (V.schulungen || []).filter(Boolean);
+  const kosten = (V.kostenPositionen || []).filter(Boolean);
+  const psa = (V.psaBestellungen || []).filter(Boolean);
+  const zugriffe = (V.medizinischZugriffe || []).filter(Boolean);
+  const typen = (V.dokumentTypen || []).filter(Boolean);
+  const maskiert = new Set();
+  if (!mitGesundheit) typenMaskiert(typen).forEach((t, i) => { if (t && t.maskiert) { maskiert.add(clean(typen[i].name)); if (typen[i].id) maskiert.add(clean(typen[i].id)); } });
+  const typSicht = (name, typId = "") => (maskiert.has(clean(name)) || (typId && maskiert.has(clean(typId))) ? MEDIZIN_MASKE_TEXT : name);
+  const pflichtTypen = typen.filter((t) => t && t.pflicht && !/^Prüfungsschein/.test(String(t.name))).map((t) => clean(t.name));
+  const antraege = (welt.antraege || []).filter(Boolean);
+  const sonstige = (welt.sonstige || []).filter(Boolean);
+  const mitarbeiter = (welt.mitarbeiter || []).filter(Boolean);
+  const dokTage = schwelle(schwellen.dokumentTage, 30);
+  const anfrageTage = schwelle(schwellen.anfrageTage, 5);
+  const heute = new Date(stichtag + "T12:00:00");
+  const abw = abwesenheitsListe({ antraege, verf: welt.verf || {}, mitarbeiter, heute });
+  const ohneAU = krankOhneAU(antraege, heute);
+  // S114-8 : les deux compteurs que le livre remplit en montrant ses items.
+  let auFehltN = 0, antragOffenN = 0;
+
+  // ---- les hommes du livre ----
+  const namen = new Set();
+  const nameVon = (o) => personName(o) || (o && o.maId ? clean((mitarbeiter.find((m) => m.id === o.maId) || {}).name) : "");
+  // 16.10.2026 · BUGS-947 S115-3 — L'APPARTENANCE AU LIVRE LISAIT UN SEUL
+  // DES DEUX CHAMPS D'ÉCHÉANCE. Partout ailleurs dans ce fichier l'échéance
+  // d'une pièce se lit `d.ablauf || d.gueltigBis` (l.73 pour le statut, l.147
+  // pour `abgelaufenAm`) : une pièce qui n'a QUE `gueltigBis` et qui expire
+  // bientôt ne faisait donc pas entrer son porteur dans le livre du jour ou
+  // de la semaine — alors que le poste d'ouverture, lui, la comptait comme
+  // échue. Le livre se contredisait d'une ligne à l'autre.
+  const ablaufVon = (d) => tagVon((d && d.ablauf) || (d && d.gueltigBis));
+  for (const d of dokumente) {
+    const a = ablaufVon(d);
+    const bald = a && tageZwischen(stichtag, a) != null && tageZwischen(stichtag, a) <= dokTage;
+    if (imZeitraum(dat(d, "ts", "createdAt", "datum"), spanne) || bald) namen.add(nameVon(d));
+  }
+  for (const s of schulungen) if (imZeitraum(dat(s, "datum", "ts"), spanne)) namen.add(nameVon(s));
+  for (const a of antraege) if (ueberlappt(a.von, a.bis, spanne) || imZeitraum(dat(a, "createdAt", "ts"), spanne)) namen.add(clean(a.name));
+  for (const a of sonstige) if (imZeitraum(dat(a, "createdAt", "ts"), spanne)) namen.add(clean(a.name));
+  if (spanne.art === "monat" || spanne.art === "jahr") for (const m of mitarbeiter) if (m && m.name && !m.ausgeschieden && !m.inaktiv) namen.add(clean(m.name));
+  namen.delete("");
+
+  const objekte = [];
+  const auff = [];
+  const offen = [];
+  const anlagen = [];
+  let abgelaufenN = 0, faelligN = 0, pflichtFehltN = 0, urlaubTage = 0, krankTage = 0;
+
+  for (const name of [...namen].filter((n) => fokusPasst(fokus, n)).sort((a, b) => a.localeCompare(b, "de"))) {
+    const ma = mitarbeiter.find((m) => clean(m.name).toLowerCase() === name.toLowerCase()) || null;
+    const meineDok = dokumente.filter((d) => nameVon(d).toLowerCase() === name.toLowerCase());
+    const bloecke = [];
+    const dokZeilen = meineDok.map((d) => {
+      const ablauf = tagVon(d.ablauf || d.gueltigBis);
+      const rest = ablauf ? tageZwischen(stichtag, ablauf) : null;
+      const lage = !ablauf ? "ohne Ablauf" : rest < 0 ? `abgelaufen seit ${-rest} Tagen` : rest <= dokTage ? `läuft ab in ${rest} Tagen` : "gültig";
+      return { ...d, _typ: typSicht(d.typ || d.name || "", d.typId), _medizin: typSicht(d.typ || d.name || "", d.typId) !== (d.typ || d.name || ""), _ablauf: ablauf, _lage: lage, _geprueft: d.prueferName || (d.pruefung && d.pruefung.von) || "", _status: d.status || (d.pruefung && d.pruefung.status) || "" };
+    });
+    if (dokZeilen.length) bloecke.push(tabelle(buch, { titel: "Dokumente und Scheine", spalten: [["Art", "_typ"], ["Gültig bis", "_ablauf", "datum"], ["Lage", "_lage"], ["Status", "_status"], ["Geprüft von", "_geprueft"], ["Erfasst am", "ts", "datum"]], objekte: dokZeilen }));
+    for (const d of dokZeilen) {
+      const rest = d._ablauf ? tageZwischen(stichtag, d._ablauf) : null;
+      if (rest != null && rest < 0) { abgelaufenN += 1; auff.push(auffaelligkeit({ regel: "Dokument abgelaufen", objekt: `${name} · ${d._typ}`, tag: d._ablauf, seit: d._ablauf, text: `Seit ${-rest} Tagen abgelaufen.` })); offen.push({ was: "Dokument abgelaufen", objekt: `${name} · ${d._typ}`, seit: d._ablauf, wer: "Verwaltung" }); }
+      else if (rest != null && rest <= dokTage) { faelligN += 1; auff.push(auffaelligkeit({ regel: "Dokument läuft ab", objekt: `${name} · ${d._typ}`, tag: d._ablauf, seit: stichtag, text: `Läuft in ${rest} Tagen ab (Schwelle ${dokTage}).` })); }
+      if ((d.fileId || d.dateiId) && !d._medizin) anlagen.push(anlage({ name: `${d._typ} ${name}`, art: d._typ, datum: d.ts, wer: d._geprueft, dateiId: d.fileId || d.dateiId, objekt: name }));
+    }
+    const vorhandeneTypen = new Set(dokZeilen.filter((d) => !(d._ablauf && tageZwischen(stichtag, d._ablauf) < 0)).map((d) => clean(d._typ)));
+    const fehlend = pflichtTypen.filter((t) => !vorhandeneTypen.has(t)).map((t) => typSicht(t));
+    if (fehlend.length && ma) { pflichtFehltN += fehlend.length; for (const t of fehlend) { auff.push(auffaelligkeit({ regel: "Pflichtdokument fehlt", objekt: `${name} · ${t}`, tag: stichtag, seit: stichtag, text: "Pflichtdokument nicht hinterlegt oder abgelaufen." })); } }
+    const meineSchulungen = schulungen.filter((s) => nameVon(s).toLowerCase() === name.toLowerCase() && imZeitraum(dat(s, "datum", "ts"), spanne));
+    if (meineSchulungen.length) bloecke.push(tabelle(buch, { titel: "Schulungen", spalten: [["Datum", "datum", "datum"], ["Thema", "thema"], ["Anbieter", "anbieter"], ["Gültig bis", "gueltigBis", "datum"], ["Kosten", "kosten", "euro"], ["Bezahlt", "bezahlt", "jaNein"]], objekte: meineSchulungen }));
+    const meineAbw = [...(abw.urlaub || []), ...(abw.krank || []), ...(abw.nichtVerfuegbar || [])].filter((a) => clean(a.name).toLowerCase() === name.toLowerCase() && ueberlappt(a.von, a.bis, spanne))
+      .map((a) => (mitGesundheit || a.art !== "Krank" ? a : { ...a, art: "Abwesend" }));
+    if (meineAbw.length) {
+      const zeilen = meineAbw.map((a) => { const au = ohneAU.find((x) => x.id === a.id); return { ...a, _au: a.art === "Krank" ? (au ? `AU fehlt (${au.stufe ? "Mahnstufe " + (au.stufe.stufe || au.stufe.label || "") : au.tage + " Tage"})` : "AU vorhanden") : "" }; });
+      bloecke.push(tabelle(buch, { titel: "Abwesenheiten", spalten: [["Art", "art"], ["Von", "von", "datum"], ["Bis", "bis", "datum"], ["Tage", "tage", "zahl"], ["Status", "status"], ...(mitGesundheit ? [["AU", "_au"]] : [])], objekte: zeilen }));
+      for (const a of meineAbw) { if (a.art === "Urlaub") urlaubTage += Number(a.tage) || 0; if (a.art === "Krank") krankTage += Number(a.tage) || 0; }
+    }
+    for (const x of (mitGesundheit ? ohneAU : []).filter((x) => clean(x.name).toLowerCase() === name.toLowerCase() && ueberlappt(x.von, x.bis, spanne))) {
+      if (x.abgeschlossen) continue;
+      auFehltN += 1;  // S114-8 : le compte suit ce que le livre montre
+      auff.push(auffaelligkeit({ regel: "AU fehlt", objekt: `${name} · ab ${tagLabel(x.von)}`, tag: x.von, seit: x.von, text: `Krank seit ${x.tage} Tagen ohne Arbeitsunfähigkeitsbescheinigung${x.stufe ? " (Mahnstufe " + (x.stufe.stufe || x.stufe.label || "") + ")" : ""}.` }));
+      offen.push({ was: "AU fehlt", objekt: `${name} · ab ${tagLabel(x.von)}`, seit: x.von, wer: name });
+    }
+    const meineAntraege = sonstige.filter((a) => clean(a.name).toLowerCase() === name.toLowerCase() && imZeitraum(dat(a, "createdAt", "ts"), spanne));
+    if (meineAntraege.length) bloecke.push(tabelle(buch, { titel: "Anträge", spalten: [["Datum", "_datum", "datum"], ["Art", "typ"], ["Betrag", "betrag", "euro"], ["Status", "status"], ["Entschieden von", "_von"], ["Grund", "grund"]], objekte: meineAntraege.map((a) => ({ ...a, _datum: dat(a, "createdAt", "ts"), _von: a.entschiedenVon || a.akteur || "" })) }));
+    for (const a of meineAntraege) {
+      if (!/beantragt|offen|eingereicht/i.test(String(a.status))) continue;
+      const seit = dat(a, "createdAt", "ts"); const t = tageZwischen(seit, stichtag);
+      antragOffenN += 1;  // S114-8 : idem
+      if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Antrag ohne Entscheidung", objekt: `${name} · ${a.typ || "Antrag"}`, tag: seit, seit, text: `Seit ${t} Tagen ohne Entscheidung (Schwelle ${anfrageTage}).` }));
+      offen.push({ was: "Antrag ohne Entscheidung", objekt: `${name} · ${a.typ || "Antrag"}`, seit, wer: "Verwaltung" });
+    }
+    const meineZugriffe = zugriffe.filter((z) => (z.maId && ma && z.maId === ma.id) || clean(z.maName).toLowerCase() === name.toLowerCase()).filter((z) => imZeitraum(dat(z, "ts"), spanne));
+    bloecke.push(postenTabelle(`Zusammenfassung ${name}`, [
+      ["Dokumente", dokZeilen.length], ["Abgelaufen", dokZeilen.filter((d) => /abgelaufen/.test(d._lage)).length], ["Läuft ab", dokZeilen.filter((d) => /läuft ab/.test(d._lage)).length],
+      ["Pflichtdokumente fehlend", ma ? (fehlend.length ? fehlend.join(", ") : "keine") : "—"], ["Schulungen im Zeitraum", meineSchulungen.length],
+      ["Abwesenheiten im Zeitraum", meineAbw.length ? meineAbw.map((a) => `${a.art} ${tagLabel(a.von)}–${tagLabel(a.bis)}`).join("; ") : "keine"],
+      ...(mitGesundheit ? [["Zugriffe auf medizinische Unterlagen", meineZugriffe.length]] : []),
+    ]));
+    objekte.push(objekt({ art: "mitarbeiter", id: name, titel: name, untertitel: ma ? [ma.funktion || ma.hauptfunktion || "", ma.vertragsart || ""].filter(Boolean).join(" · ") : "", bloecke }));
+  }
+
+  const kostenImZ = kosten.filter((k) => imZeitraum(dat(k, "datum", "ts"), spanne) && fokusPasst(fokus, k.titel, k.baustelle, k.kategorie));
+  if (kostenImZ.length) objekte.push(objekt({ art: "kosten", id: "kosten", titel: "Kostenpositionen der Verwaltung", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "datum", "datum"], ["Bezeichnung", "titel"], ["Kategorie", "kategorie"], ["Betrag", "betrag", "euro"], ["Baustelle", "baustelle"], ["Erfasst von", "wer"]], objekte: kostenImZ,
+    summe: ["Summe", "", "", euro(summe(kostenImZ, (k) => k.betrag)), "", ""] })] }));
+  const psaImZ = psa.filter((p) => imZeitraum(dat(p, "datum", "ts"), spanne) && fokusPasst(fokus, p.artikel, personName(p)));
+  if (psaImZ.length) objekte.push(objekt({ art: "psa", id: "psa", titel: "PSA-Bestellungen", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "datum", "datum"], ["Artikel", "artikel"], ["Menge", "menge", "zahl"], ["Mitarbeiter", "maName"], ["Lieferant", "lieferant"], ["Betrag", "betrag", "euro"], ["Status", "status"]], objekte: psaImZ })] }));
+
+  buch.objekte = objekte;
+  buch.leer = !objekte.length;
+  buch.kennzahlen = [
+    { label: "Mitarbeiter im Buch", wert: namen.size },
+    { label: "Dokumente abgelaufen", wert: abgelaufenN },
+    { label: "Dokumente fällig", wert: faelligN, sub: `binnen ${dokTage} Tagen` },
+    { label: "Pflichtdokumente fehlend", wert: pflichtFehltN },
+    { label: "Urlaubstage", wert: urlaubTage },
+    ...(mitGesundheit ? [{ label: "Kranktage", wert: krankTage }] : []),
+    // 16.10.2026 · BUGS-947 S114-8 — DEUX KENNZAHLEN COMPTAIENT TOUTE LA
+    // MAISON ET TOUS LES TEMPS. « AU fehlend » balayait `ohneAU` entier et
+    // « Antraege offen » tout `sonstige` : ni fokus, ni periode. Les
+    // Auffaelligkeiten et la liste `offen`, elles, ne portent que la personne
+    // retenue et la periode documentee. Un livre tire sur un homme annoncait
+    // donc en tete les AU manquantes de tous les autres. Les deux chiffres se
+    // tiennent desormais DANS les boucles qui poussent les items.
+    ...(mitGesundheit ? [{ label: "AU fehlend", wert: auFehltN }] : []),
+    { label: "Anträge offen", wert: antragOffenN },
+  ];
+  buch.hinweise.push("Aufenthaltstitel und medizinische Unterlagen erscheinen nur als Art und Datum — nie mit Inhalt.");
+  if (!mitGesundheit) buch.hinweise.push("Fassung ohne Gesundheitsangaben: Krankheit, AU und medizinische Unterlagen sind für dieses Profil ausgeblendet.");
+  const abgelaufenAm = (tag) => dokumente.filter((d) => { const a = tagVon(d.ablauf || d.gueltigBis); return a && a < tag; }).length;
+  // S115-1 : ouvert AU JOUR dit, et non « encore ouvert aujourd'hui ».
+  const OFFEN_STATUS = /beantragt|offen|eingereicht/i;
+  const antragOffenAm = (tag) => sonstige.filter((a) => {
+    const auf = dat(a, "createdAt", "ts");
+    if (!auf || auf > tag) return false;
+    const zu = dat(a, "entschiedenAm", "bearbeitetAm");
+    if (zu) return zu > tag;
+    return OFFEN_STATUS.test(String(a.status));
+  }).length;
+  buch.eroeffnung = [
+    { posten: "Dokumente abgelaufen", anfang: abgelaufenAm(spanne.von), ende: abgelaufenAm(spanne.bis <= stichtag ? spanne.bis : stichtag) },
+    // 16.10.2026 · BUGS-947 S115-1 — « OUVERT AU DÉBUT » SE MESURAIT AVEC LE
+    // STATUT D'AUJOURD'HUI. Deux fautes dans la même ligne :
+    //  ① une demande déposée AVANT la période et décidée PENDANT disparaissait
+    //     du compte d'ouverture — elle était bien ouverte au matin du premier
+    //     jour, et le livre annonçait qu'elle ne l'était pas, donc l'écart
+    //     « anfang → ende » ne racontait plus le mouvement de la période ;
+    //  ② une demande SANS DATE comptait comme ouverte au début : `"" < von`
+    //     est vrai. Un objet qu'on ne sait pas situer n'était pas ouvert ce
+    //     jour-là, on ne sait simplement pas.
+    // « Ouvert au jour T » se mesure donc à T : déposée (et DATÉE) au plus
+    // tard T, et pas encore décidée à T — la date de décision décide, le
+    // statut n'étant que son reflet d'aujourd'hui.
+    { posten: "Anträge ohne Entscheidung", anfang: antragOffenAm(spanne.von), ende: antragOffenAm(spanne.bis) },
+  ];
+  buch.auffaelligkeiten = auff;
+  buch.offen = offen;
+  buch.korrekturen = korrekturenAus(welt.verlauf || [], spanne, { nurDomaenen: VW_DOMAENEN, aktionName });
+  buch.anlagen = anlagenSammeln(anlagen);
+  return { buch, maskieren: [] };
+}

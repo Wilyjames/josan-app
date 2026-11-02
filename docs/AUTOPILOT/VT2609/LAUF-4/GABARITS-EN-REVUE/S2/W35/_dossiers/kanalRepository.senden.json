@@ -1,0 +1,254 @@
+{
+ "tor": "kanalRepository.senden",
+ "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.senden (src/modules/ln/kanalRepository.js:34)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "text": 6,
+  "vonName": 6,
+  "vonRolle": 6,
+  "vonId": 6,
+  "an": 6,
+  "dateien": 6,
+  "schichtRef": 6,
+  "baustelleRef": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: ln",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "qm: ln",
+  "gf: ln",
+  "einsatzleiter: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "text": "Bitte alle Leistungsnachweise der Woche bis Freitag 12:00 Uhr hochladen (VT2609-B01 bis B07).",
+   "vonName": "Marco Lenz",
+   "vonRolle": "teamleiter",
+   "vonId": "drole:teamleiter",
+   "an": null,
+   "dateien": [],
+   "schichtRef": null,
+   "baustelleRef": null,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:sakrakanal"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : un message du fil Sakra-Kanal dans state:sakrakanal (annexé, borné à 300) et sa ligne de Verlauf (kanalRepository.senden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "text",
+    "vonName",
+    "vonRolle",
+    "vonId",
+    "an",
+    "dateien",
+    "schichtRef",
+    "baustelleRef",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|kanalRepository.senden#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "text",
+    "vonName",
+    "vonRolle",
+    "vonId",
+    "an",
+    "dateien",
+    "schichtRef",
+    "baustelleRef",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|kanalRepository.senden#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "text",
+    "vonName",
+    "vonRolle",
+    "vonId",
+    "an",
+    "dateien",
+    "schichtRef",
+    "baustelleRef",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.senden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "text",
+    "vonName",
+    "vonRolle",
+    "vonId",
+    "an",
+    "dateien",
+    "schichtRef",
+    "baustelleRef",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|teamleiter|ohne-r2|kanalRepository.senden#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "text",
+    "vonName",
+    "vonRolle",
+    "vonId",
+    "an",
+    "dateien",
+    "schichtRef",
+    "baustelleRef",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|kanalRepository.senden#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "text",
+    "vonName",
+    "vonRolle",
+    "vonId",
+    "an",
+    "dateien",
+    "schichtRef",
+    "baustelleRef"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|lnb|funktion|lnb-sakra-kanal#v3",
+   "rezept": {
+    "familie": "be/lnb-2.mjs",
+    "anker": [
+     "lnb-sakra-kanal"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Sakra-Kanal › Message de groupe / annonce épinglée"
+   }
+  },
+  {
+   "id": "2026-11-30|teamleiter|funktion|teamleiter-sakra-kanal#v3",
+   "rezept": {
+    "familie": "be/teamleiter-3.mjs",
+    "anker": [
+     "teamleiter-sakra-kanal"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "mitarbeiter": "M10",
+    "baustelle": "VT2609-B02 Mannheim",
+    "anr": "A9001002",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · LN-Management › Sakra-Kanal"
+   }
+  },
+  {
+   "id": "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
+   "rezept": {
+    "familie": "sakra-kanal",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-sakra-kanal"
+     }
+    ],
+    "quelle": "inventaire BE|lnb|lnb-sakra-kanal « Sakra-Kanal › Message de groupe / annonce épinglée »"
+   },
+   "eingabe": {
+    "text": "B08 Ludwigshafen (InfraGO Südwest): Leistungsnachweis je ISO-Woche nach Vorlage InfraGO 2.1. Bitte den LN KW01 am 08.01. nach Schichtende unterschreiben lassen.",
+    "an": [
+     "Oliver Grant",
+     "Andrei Popescu",
+     "Mehmet Yıldız",
+     "Tobias Reim"
+    ],
+    "baustelleRef": "VT2609-B08 Ludwigshafen"
+   }
+  },
+  {
+   "id": "2026-12-15|lnb|sakra-kanal|B08#woche3",
+   "rezept": {
+    "familie": "sakra-kanal",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-sakra-kanal"
+     }
+    ],
+    "quelle": "fiche BE|lnb|lnb-sakra-kanal de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lnb-sakra-kanal"
+    ]
+   },
+   "eingabe": {
+    "an": "Mehmet Yıldız",
+    "baustelleRef": "VT2609-B08 Ludwigshafen",
+    "text": "LN B08 KW01 2027: Vorlage InfraGO 2.1, eine Seite je Kalenderwoche, bitte am 18.12 nach Schichtende in der App unterschreiben.",
+    "vonRolle": "lnb"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "teamleiter",
+   "funktion": "LN-Management › Sakra-Kanal",
+   "input": "Écran ln › onglet Sakra-Kanal ( SakraKanal.jsx ) : un fil de groupe unique avec tous les Sakras/BÜPs, plus les cinq rôles Dispo membres. Message libr…",
+   "anker": "teamleiter-sakra-kanal",
+   "szenario": "BE|teamleiter|teamleiter-sakra-kanal"
+  },
+  {
+   "profil": "lnb",
+   "funktion": "Sakra-Kanal › Message de groupe / annonce épinglée",
+   "input": "Écran → composant SakraKanal, champ texte, Ctrl/⌘+Entrée pour envoyer (SakraKanal.jsx:44-57). Porte kanalRepository.senden({text, vonName, vonRolle, …",
+   "anker": "lnb-sakra-kanal",
+   "szenario": "BE|lnb|lnb-sakra-kanal"
+  }
+ ]
+}

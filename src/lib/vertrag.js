@@ -1,0 +1,216 @@
+// ============================================================
+//  VERTRAGSARTEN & AZK — cahier §6 (Bloc 2.2) + Lohnsteuerklasse (Bloc 2.5)
+//
+//  « Geringfügig 36 h (SAKRA) ou 40 h ; Teilzeit 80/100 h avec ou sans
+//    Zuschläge ; Werkstudent 80 h ; Vollzeit 168 h. Au-delà du contrat,
+//    l'excédent tombe dans l'AZK : Aufbau, Abbau, solde précédent,
+//    nouveau solde. »
+//
+//  Le template officiel (docs/vorlagen/Vorlage_Nachweis_leer.pdf) écrit la
+//  chaîne noir sur blanc : AZK Aufbau (−) · AZK Abbau (+) · AZK Vormonat ·
+//  AZK NEU. Le signe dit tout : ce qui dépasse le contrat QUITTE le mois payé
+//  (Aufbau, −) ; ce qui manque au contrat en REVIENT (Abbau, +) — le salaire
+//  contractuel, lui, ne bouge pas d'un mois à l'autre.
+// ============================================================
+
+/** Le catalogue des contrats de la maison — les heures sont MENSUELLES.
+ *  `zuschlaege:false` = contrat SANS Zuschläge : les majorations ÜZ/NZ/SZ/FZ
+ *  ne se calculent pas pour ce Mitarbeiter (cahier : « Teilzeit 80/100 h
+ *  avec ou sans Zuschläge »). */
+export const VERTRAGSARTEN = [
+  { id: "geringfuegig_36",  label: "Geringfügig 36 h (SAKRA)",     stunden: 36,  zuschlaege: true },
+  { id: "geringfuegig_40",  label: "Geringfügig 40 h",             stunden: 40,  zuschlaege: true },
+  { id: "teilzeit_80",      label: "Teilzeit 80 h",                stunden: 80,  zuschlaege: true },
+  { id: "teilzeit_80_oz",   label: "Teilzeit 80 h · ohne Zuschläge",  stunden: 80,  zuschlaege: false },
+  { id: "teilzeit_100",     label: "Teilzeit 100 h",               stunden: 100, zuschlaege: true },
+  { id: "teilzeit_100_oz",  label: "Teilzeit 100 h · ohne Zuschläge", stunden: 100, zuschlaege: false },
+  { id: "werkstudent_80",   label: "Werkstudent 80 h",             stunden: 80,  zuschlaege: true },
+  { id: "vollzeit_168",     label: "Vollzeit 168 h",               stunden: 168, zuschlaege: true },
+];
+
+export const vertragsart = (id) => VERTRAGSARTEN.find((v) => v.id === id) || null;
+
+// n°64 (04.08, TRÈS IMPORTANT) : « le krank est berücksichtigt (payé)
+// UNIQUEMENT pour la Vertragsart Vollzeit — pour toutes les autres, non. »
+// Et le droit aux congés découle du contrat : Teilzeit 12 jours,
+// Vollzeit 24 (défaut dérivé — la Verwaltung peut ajuster à la main).
+export const istVollzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("vollzeit");
+export const istTeilzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("teilzeit");
+export const krankBezahlt = (ma) => istVollzeit(ma);
+// r33 · 27.10.2026 — LA COLONNE « Urlaub/J. » DES STAMMDATEN N'AVAIT AUCUN
+// EFFET. Elle écrit `ma.urlaubTage` (le droit annuel saisi pour CETTE
+// personne), et plus aucun écran ne le lisait depuis l'audit du 06.08 : la
+// Verwaltung tapait 30, l'Urlaubskonto et le salarié lisaient 24. Une valeur
+// saisie à la main pour la personne est la décision humaine que ce défaut
+// attend : elle passe avant le défaut du contrat. Vide = le contrat.
+const eigenerAnspruch = (ma) => {
+  const v = ma && ma.urlaubTage;
+  if (v == null || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+};
+export const urlaubsAnspruchStandard = (ma) =>
+  eigenerAnspruch(ma) ?? (istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null);
+/** Le défaut du CONTRAT seul (sans la saisie de la personne) — le gris du champ. */
+export const vertragsAnspruch = (ma) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null });
+
+/** Le contrat d'un Mitarbeiter — `null` si rien n'est réglé : l'AZK et la
+ *  suppression de Zuschläge ne s'inventent pas sans décision humaine. */
+export const vertragVon = (ma) => vertragsart(ma && ma.vertrag);
+
+/** Bloc 12 : « Tous les volumes doivent rester configurables. » Le catalogue
+ *  ci-dessus donne les DÉFAUTS de la maison ; les Stundenlöhne peuvent régler
+ *  d'autres heures par contrat (sd.vertragStunden = { id → h/Monat }) — le
+ *  Soll de l'AZK suit alors le réglage, jamais une valeur figée au code. */
+export function vertragMitVolumen(ma, sd) {
+  const v = vertragVon(ma);
+  if (!v) return null;
+  const eigen = sd && sd.vertragStunden ? Number(sd.vertragStunden[v.id]) : NaN;
+  return Number.isFinite(eigen) && eigen > 0 ? { ...v, stunden: eigen } : v;
+}
+
+/** Ce contrat calcule-t-il des Zuschläge ? Sans contrat réglé : OUI —
+ *  le comportement historique de l'app ne change pas en douce. */
+export function zuschlaegeErlaubt(ma) {
+  const v = vertragVon(ma);
+  return v ? v.zuschlaege !== false : true;
+}
+
+// ---------- Überzeit — UNE seule règle, plus aucun réglage ----------
+//  DÉCISION DE WILFRID, 19.08.2026 (Wortlaut 154), verbatim :
+//      « les heures supplementaire vont au compteur »
+//      « et sont considerer le moi d apres »
+//
+//  La règle entière, en trois temps :
+//    ① toute heure au-delà du contrat va au COMPTE (Aufbau) — TOUJOURS ;
+//    ② elle ne se paie JAMAIS en plus le mois où elle est faite ;
+//    ③ elle est prise en compte le MOIS SUIVANT, par le report du compteur
+//       (le NEU d'un mois EST le Vormonat du suivant — `azkKette` ci-dessous).
+//
+//  Le régime « Zuschlag » du Wortlaut 46 — heures PAYÉES majorées et gardées
+//  hors du compte — N'EXISTE PLUS. Il n'y a plus rien à régler par
+//  Mitarbeiter sur ce point : `UEBERZEIT_REGELN`, `ueberzeitRegel`,
+//  `ueberzeitRegelLabel` et `lohn.js#ueberzeitZuschlagFuer` sont RETIRÉS, et
+//  avec eux la colonne ÜZ des Stundenlöhne. Le défaut n°229 (17.08), qui
+//  portait cette majoration jusqu'aux portes d'export, est RÉTRACTÉ — pas
+//  corrigé : son banc encodait un régime que le Wortlaut a supprimé.
+//
+//  Mesuré en production le 20.08 AVANT de toucher au code : 69 Mitarbeiter
+//  lus au `select` (par `input.value`), ZÉRO réglé sur « zuschlag ». Aucune
+//  paie réelle ne change. Le régime était pourtant VIVANT : sur
+//  T4-MA-STORNO (Soll ramené à 2 h, 4 h faites), il payait
+//  « UEZ – 25 % · 2 h · 7,50 € », portait le Brutto de 88,00 € à 95,50 €,
+//  et faisait DISPARAÎTRE les 2 heures du compte (Ist plafonné 4 → 2,
+//  « Noch keine AZK-Bewegung »). C'est exactement ce que la décision
+//  interdit. — défaut n°282.
+
+// ---------- B-05 · K1E-16 — LA RÈGLE UP À PARTIR D'UN STICHTAG ----------
+//  K1-Entscheide 31.10.2026, K1E-16 (b) : la règle UP de QCM B3/W1I.5
+//  (UP non payée hors Vollzeit, UP non payée hors AZK-Ist) ne vaut que pour
+//  les mois À PARTIR du Stichtag. Un mois d'avant se calcule avec l'ancienne
+//  règle (UP payée pour tous, toute UP dans l'AZK-Ist), même recalculé.
+//  Le Stichtag est un réglage des Stammdaten (`sd.upRegelAb`, "YYYY-MM-DD"),
+//  posé par le Lohn-Manager dans Lohn → Konditionen ; absent ou illisible =
+//  01.11.2026, le premier mois après la mise en service.
+//  Un mois suit la nouvelle règle si son PREMIER JOUR est au Stichtag ou
+//  après : un Stichtag en milieu de mois laisse ce mois entier à l'ancienne.
+export const UP_REGEL_AB_STANDARD = "2026-11-01";
+const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})$/;
+export function upRegelAb(sd) {
+  const v = sd && sd.upRegelAb;
+  return typeof v === "string" && ISO_TAG.test(v.trim()) ? v.trim() : UP_REGEL_AB_STANDARD;
+}
+export function upRegelNeu(sd, datum) {
+  let ym = "";
+  if (datum instanceof Date) { if (!isNaN(datum)) ym = `${datum.getFullYear()}-${String(datum.getMonth() + 1).padStart(2, "0")}`; }
+  else { const m = /^\s*(\d{4})-(\d{2})/.exec(String(datum == null ? "" : datum)); if (m) ym = `${m[1]}-${m[2]}`; }
+  if (!ym) return true;   // sans date : la règle en vigueur (grille de l'écran, standard affiché)
+  return `${ym}-01` >= upRegelAb(sd);
+}
+
+// ---------- Règles de paie des absences (n°104) ----------
+//  « on doit pouvoir einstellen flexiblement quand le urlaub est payer,
+//  quand le krankheit est payer » — une grille Vertragsart × catégorie.
+//  Le STANDARD reste le Wortlaut n°64 : Krank payé UNIQUEMENT en Vollzeit ;
+//  UP (Schulung) aussi depuis le QCM B3 ; Urlaub/Feiertag/Büro payés pour tous. sd.absenzRegeln =
+//  { [vertragsartId]: { [kategorieId]: true|false } } — une case réglée
+//  dévie du standard pour CE contrat ; case absente = standard.
+//  B-05 (K1E-16) : le standard UP de B3 ne vaut que pour les mois à partir du
+//  Stichtag `sd.upRegelAb` (`upRegelNeu`) ; un mois d'avant garde l'ancien
+//  standard (UP payée pour tous), même recalculé. `datum` = le jour de la
+//  catégorie (ISO) ; sans date, la règle en vigueur.
+export function absenzBezahlt(sd, ma, kategorieId, datum) {
+  const vertrag = String((ma && ma.vertrag) || "");
+  const regel = sd && sd.absenzRegeln && sd.absenzRegeln[vertrag];
+  if (regel && regel[kategorieId] != null) return !!regel[kategorieId];
+  if (kategorieId === "krank") return krankBezahlt(ma); if (kategorieId === "up") return upRegelNeu(sd, datum) ? istVollzeit(ma) : true;   // QCM B3 (Inhaber, 30.10.2026) : « un mitarbeiter qui va au schulung est payer que s il est vollzeit » — Standard, la grille reste réglable
+  return true;
+}
+
+// ---------- Lohnsteuerklasse 1–6 (Bloc 2.5 + n°102) ----------
+//  §38b EStG — les six classes selon la loi allemande. L'app PORTE la
+//  classe (réglage par Mitarbeiter, export au Steuerberater) ; le calcul
+//  de la retenue reste chez lui (Programmablaufplan du BMF).
+export const STEUERKLASSEN = [1, 2, 3, 4, 5, 6];
+export const STEUERKLASSE_INFO = {
+  1: "ledig / geschieden / verwitwet",
+  2: "alleinerziehend (Entlastungsbetrag)",
+  3: "verheiratet — höheres Einkommen (mit V)",
+  4: "verheiratet — beide ähnlich",
+  5: "verheiratet — geringeres Einkommen (mit III)",
+  6: "zweites Arbeitsverhältnis",
+};
+export const steuerklasseLabel = (k) =>
+  STEUERKLASSEN.includes(Number(k)) ? `${k} — ${STEUERKLASSE_INFO[Number(k)]}` : "";
+export function steuerklasseVon(ma) {
+  const k = Number(ma && ma.steuerklasse);
+  return STEUERKLASSEN.includes(k) ? k : null;
+}
+
+// ---------- La chaîne AZK ----------
+/** Un mois d'AZK. Entrées en HEURES :
+ *    soll     — les heures du contrat (vertragsart.stunden)
+ *    ist      — les heures réellement comptées du mois (porte de confirmation
+ *               déjà appliquée : rien de non confirmé n'arrive ici)
+ *    vormonat — le solde AZK du mois précédent
+ *  Sortie : { aufbau, abbau, vormonat, neu, unterdeckung } —
+ *    NEU = Vormonat + Aufbau − Abbau, la ligne du template.
+ *  L'Abbau n'est jamais inventé au-delà du manque réel ; un solde NÉGATIF
+ *  est possible (le mois a manqué d'heures ET le compte était vide) — il se
+ *  SIGNALE (unterdeckung), il ne se maquille pas. */
+/*  05.09.2026 · BEFUND LNS-003 — LE COMPTE SE JUGEAIT SUR DU BINAIRE.
+ *
+ *  Les heures d'un mois arrivent ici DÉJÀ au centième (le Nachweis les arrondit
+ *  ligne par ligne avant de les additionner) ; le compte, lui, gardait le
+ *  résultat brut du flottant. Mesuré sur le monde VT-LNS, 2026-10 : NEU
+ *  53,05000000000001 pour un Vormonat + Aufbau − Abbau qui vaut 53,05 au
+ *  centième. Le contrôle n° 3 du gabarit (docs/VORLAGE-NACHWEIS.md, « la chaîne
+ *  AZK se referme ») comparait ce brut à une somme arrondie et rendait FALSE :
+ *  deux des six documents officiels s'accusaient d'une erreur qu'ils n'avaient
+ *  pas faite, et l'écran refusait la case verte sur une paie exacte.
+ *
+ *  Un compte-temps se tient au centième d'heure — comme l'argent se tient au
+ *  centime (n°230). La borne se pose donc LÀ OÙ LES VALEURS NAISSENT, une
+ *  fois, et pas chez chacun de leurs lecteurs : le NEU d'un mois EST le
+ *  Vormonat du suivant, et la chaîne entière hérite de la même borne. */
+const H2 = (h) => Math.round((+h || 0) * 100) / 100;
+
+export function azkMonat({ soll = 0, ist = 0, vormonat = 0 } = {}) {
+  const s = Math.max(0, +soll || 0), i = Math.max(0, +ist || 0), v = +vormonat || 0;
+  const diff = i - s;
+  const aufbau = H2(Math.max(0, diff));   // au-delà du contrat → versé au compte (−)
+  const abbau = H2(Math.max(0, -diff));   // sous le contrat → repris du compte (+)
+  const neu = H2(v + aufbau - abbau);
+  return { soll: s, ist: i, vormonat: v, aufbau, abbau, neu, unterdeckung: neu < 0 };
+}
+
+/** La chaîne sur plusieurs mois : le NEU d'un mois EST le Vormonat du
+ *  suivant — c'est le contrôle n° 3 de docs/VORLAGE-NACHWEIS.md. */
+export function azkKette(monate = [], startSaldo = 0) {
+  let saldo = +startSaldo || 0;
+  return monate.map((m) => {
+    const r = azkMonat({ ...m, vormonat: saldo });
+    saldo = r.neu;
+    return r;
+  });
+}

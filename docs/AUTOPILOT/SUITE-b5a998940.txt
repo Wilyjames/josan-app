@@ -1,0 +1,26 @@
+ FAIL  src/__tests__/i18n.material-antraege.test.js > traductions de la navigation et de ses en-têtes > fr: aucun libellé de navigation ne retombe en allemand
+ FAIL  src/__tests__/i18n.material-antraege.test.js > traductions de la navigation et de ses en-têtes > en: aucun libellé de navigation ne retombe en allemand
+ FAIL  src/__tests__/i18n.material-antraege.test.js > traductions de la navigation et de ses en-têtes > tr: aucun libellé de navigation ne retombe en allemand
+ FAIL  src/__tests__/i18n.material-antraege.test.js > traductions de la navigation et de ses en-têtes > pl: aucun libellé de navigation ne retombe en allemand
+ FAIL  src/__tests__/i18n.material-antraege.test.js > traductions de la navigation et de ses en-têtes > ro: aucun libellé de navigation ne retombe en allemand
+ FAIL  src/__tests__/n162-jede-menuegruppe-spricht-sechs-sprachen.test.js > n°162 · UNIT — chaque groupe du menu parle les six langues > ③ et aucune ENTRÉE de menu ne reste en allemand — mesurée COMME À L'ÉCRAN
+ FAIL  src/__tests__/p0.design-premium.test.js > KETTE · docs/DESIGN-PREMIUM.md dit la feuille, et rien d autre > les TROIS plafonds annonces par le document sont ceux que la feuille tient
+ FAIL  src/__tests__/p2.phasec-premium.test.js > UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds > les trois plafonds du document sont EXACTEMENT ceux que la feuille tient
+ FAIL  src/__tests__/wortlaut-444-mitarbeiter.test.js > Wortlaut 444 · le compte Mitarbeiter redessine > toute regle du bloc vit sous .maapp (le compte, pas la Dispo)
+ FAIL  src/lib/__tests__/n160-die-richtigstellung-erreicht-den-schirm.test.js > n°160 · KETTE — du journal jusqu'au jour affiché > ⑧ composant → écran : la marque est posée AUX DEUX endroits qui montrent le statut
+ FAIL  src/__tests__/lauf4/banc-befunde.test.js > LAUF 4 · constat K6 ① · l'Auszug après la clôture du mois > ③ TÉMOIN CONTRAIRE : le Rückweg de la même porte, lui, refuse le mois clos
+ FAIL  src/__tests__/lauf4/joubar.test.js > LAUF 4 · F2 · le tableau des jouables > ④ le fichier écrit est le relevé du jour (le tableau se régénère, il ne se fige pas)
+ FAIL  src/__tests__/lauf4/kontrollen.test.js > LAUF 4 · les essais du Gate Sweep (Wortlaut 541) > ① les fichiers de jour sont exactement ce que le générateur rend
+ FAIL  src/__tests__/lauf4/leser-anker-poser.test.js > LAUF 4 · l'extraction par fichier, les trois lots > ⑬ l'artefact sur disque est au niveau de son générateur
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui
+ FAIL  src/modules/lohn/__tests__/agenten-konf2-S08-zwei-bildschirme-zwei-wahrheiten.test.js > KONF2 · S08 ② SOURCE — les DEUX écrans du Lohn-Monat disent la même phrase > les deux écrans emploient les MÊMES mots, dans le MÊME ordre
+ FAIL  src/lib/tutorial/__tests__/kapitel-chaque-phrase-affichee-a-ses-cinq-langues.test.js > Tutorial · chaque phrase affichée SORT du dictionnaire > aucune phrase ne reste en allemand en « fr »
+ FAIL  src/lib/tutorial/__tests__/kapitel-chaque-phrase-affichee-a-ses-cinq-langues.test.js > Tutorial · chaque phrase affichée SORT du dictionnaire > aucune phrase ne reste en allemand en « en »
+ FAIL  src/lib/tutorial/__tests__/kapitel-chaque-phrase-affichee-a-ses-cinq-langues.test.js > Tutorial · chaque phrase affichée SORT du dictionnaire > aucune phrase ne reste en allemand en « tr »
+ FAIL  src/lib/tutorial/__tests__/kapitel-chaque-phrase-affichee-a-ses-cinq-langues.test.js > Tutorial · chaque phrase affichée SORT du dictionnaire > aucune phrase ne reste en allemand en « pl »
+ FAIL  src/lib/tutorial/__tests__/kapitel-chaque-phrase-affichee-a-ses-cinq-langues.test.js > Tutorial · chaque phrase affichée SORT du dictionnaire > aucune phrase ne reste en allemand en « ro »
+ FAIL  src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js > JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur > ⑥ le semis du SQL ne peut pas deriver du code : il est recalcule et compare
+ FAIL  src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js > JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur > aucune cle de la matrice n'est ecrite par un chemin sans porte
+ FAIL  src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js > JOSAN-V2-001 — la matrice des droits d'ecriture, cote serveur > une cle dont une methode HORS PORTE ecrit reste hors matrice, et la base le montre
+ Test Files  14 failed | 2709 passed | 1 skipped (2724)

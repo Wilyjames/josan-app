@@ -1,0 +1,44 @@
+{
+  "klaerungRepository.fragen": { "etat": "ecrit" },
+  "durchfuehrungRepository.alleDurchgefuehrt": { "etat": "ecrit" },
+  "durchfuehrungRepository.sakraMeldung": {
+    "etat": "non", "cause": "i",
+    "note": "App.jsx:20666-20695 (écran ma:plan, vue team du Sakra) : DEUX boutons réels, mêmes toujours cliquables (aucun disabled lié au statut visé) — 🟢 anwesend / 🔴 abwesend, un clic écrit st=<l'un ou l'autre> sans garde. Le DSL n'a pas de branchement sur eingabe.status (même limite structurelle que durchfuehrungRepository.setzen, W33), MAIS ICI PAS DE FILET DE SÉCURITÉ : contrairement à setzen (bouton Speichern desactivé quand le mauvais chemin est pris, donc écart bruyant), les deux boutons sakraMeldung écrivent TOUJOURRS quelque chose — jouer le geste visant anwesend avec un gabarit qui clique abwesend écrirait RÉELLEMENT le mauvais statut, un vrai risque de FAUX VERT si le juge ne vérifie pas la valeur en profondeur. 5/6 gestes #kontrolle visent abwesend, 1/6 (ohne-r2) vise anwesend : refusé d'écrire par prudence plutôt que de risquer ce faux vert sur la minorité, cohérent avec la posture tenue sur entscheidungFesthalten (W29) et unterkunftZahlungRepository.erfassen (W30)."
+  },
+  "fgProblemRepository.melden": {
+    "etat": "non", "cause": "ii",
+    "note": "Appelant réel trouvé et vérifié : App.jsx:19903-19920 (panneau « MEINE FAHRGEMEINSCHAFT », écran ma:profil), melden(f,\"sonstiges\",fragetext) → fgProblemRepository.melden({fgId:f.id, typ, text:`${name} (${f.baustelle} ${f.datum}): ${text}`}, name) — motif EXACT confirmé (le texte de l'eingabe suit mot pour mot ce gabarit). Mais eingabe.fgId = « {id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (...)} » — id de remplacement (règle 4) ; le baustelle/datum qui permettraient de cibler la bonne carte .kf-item ne sont PAS des champs séparés de l'eingabe, seulement enfouis à l'intérieur de la chaîne `text` (que le DSL ne sait pas découper — cause i en renfort de la cause ii)."
+  },
+  "fgProblemRepository.geklaert": {
+    "etat": "non", "cause": "ii",
+    "note": "FgProbleme.jsx:27-36 (écran fahrgemeinschaft, rôle coordination) : bouton réel « Geklärt » sur chaque carte .drow affichant p.text en clair — MAIS p.text N'EST PAS un champ de l'eingabe de geklaert (seulement id/akteur/grund) : aucun moyen de retrouver la bonne carte sans l'id, qui est un id de remplacement (« <id du cas « sonstiges » ouvert, signalé par m15...> »)."
+  },
+  "fgProblemRepository.wiederOeffnen": {
+    "etat": "non", "cause": "ii",
+    "note": "Même écran et même obstacle que geklaert : id de remplacement, p.text (readable) absent de l'eingabe de wiederOeffnen."
+  },
+  "dokumentregisterRepository.ablegen": {
+    "etat": "non", "cause": "v",
+    "note": "Alias vérifié (registerRepository.js, même piège qu'en W31) : AUCUN appelant nulle part dans src/ (grep complet sur dokumentregisterRepository.* ET registerRepository.* hors sa propre définition) — confirme le schirmHint « porte sans bouton »."
+  },
+  "dokumentregisterRepository.ablegenViele": {
+    "etat": "non", "cause": "v",
+    "note": "Alias vérifié : SEUL appelant = registerSaat.js:188, un pipeline de semis automatique (registerSaat, relancé par registerNachfuehrung), aucun composant .jsx dans la chaîne — confirme « semis automatique »."
+  },
+  "dokumentregisterRepository.ficheZuruecknehmen": {
+    "etat": "non", "cause": "v",
+    "note": "Alias vérifié : aucun appelant nulle part (même liste complète que ablegen) — confirme « porte de retour sans bouton »."
+  },
+  "klaerungRepository.abschliessen": {
+    "etat": "non", "cause": "ii",
+    "note": "Deux écrans réels trouvés (LnManagementView.jsx:710-720 bouton « Abschließen » sur le fil de clarification ; DurchfuehrungBoard, cloche ln_klaerung avec ziel {view,weekTag,bi,tag}) mais eingabe={id,entscheidung,akteur,basis} ne porte NI weekTag/bi/tag NI le texte de la question (k.frage) qui permettrait de retrouver le bon fil dans l'un ou l'autre écran — id de remplacement."
+  },
+  "klaerungRepository.antworten": {
+    "etat": "non", "cause": "ii",
+    "note": "DurchfuehrungBoard.jsx:410 (écran durchfuehrung, rôle einsatzleiter) : bouton réel « Antworten » sur le fil ouvert par klaerungRepository.fragen, mais eingabe={id,antwort,akteur,basis} ne porte aucun champ lisible (ni la question k.frage, ni weekTag/bi/tag) pour retrouver le bon fil — id de remplacement."
+  },
+  "kanalRepository.pinnen": {
+    "etat": "non", "cause": "ii",
+    "note": "eingabe={id,on,basis} — « <id du message posté par kanalRepository.senden> » ; aucun champ ne porte le texte du message pour le retrouver dans le canal Sakra sans deviner."
+  }
+}

@@ -1,0 +1,55 @@
+// ============================================================
+//  LE FIL D'ARIANE, sous la barre du haut. (Wortlaut, clause 407, lot N2 ; clause
+//  417 : 6A, « toujours visible sous le titre ».)
+//
+//  Il ne calcule rien : les morceaux viennent de `fadenBauen`
+//  (`lib/navigation/faden.js`), qui lit le menu. Le dernier morceau est
+//  l'endroit où l'on est (`aria-current="page"`) et ne se clique pas ; les
+//  autres rendent leur niveau par `onTeil`. Au téléphone, la feuille de
+//  style replie la liste sur le seul parent, derrière « ‹ ». Au bout de la
+//  ligne, l'étoile (lot N4) retient l'endroit dans les favoris de l'appareil,
+//  et « Link kopieren » (lot N1) donne son adresse.
+// ============================================================
+import { tt } from "../../i18n.js";
+import { fadenEltern } from "../../lib/navigation/faden.js";
+
+const wort = (t) => (t.art === "gruppe" || t.art === "schirm" ? tt(t.text) : t.text);
+
+export default function NavFaden({ teile, onTeil, onLink, favorit = false, onFavorit = null }) {
+  if (!Array.isArray(teile) || teile.length < 2) return null;
+  const eltern = fadenEltern(teile);
+  return (
+    <nav className="nav-faden no-print" data-anker="nav.faden" aria-label={tt("Brotkrumen")}>
+      {teile.slice(0, -2).map((t, i) => (<button key={"ahn" + t.art + i} type="button" className="nav-faden-zurueck nav-faden-ahn" data-anker={"nav.faden-" + t.art} onClick={() => onTeil && onTeil(t)}>{i === 0 && <span aria-hidden="true">‹</span>}{wort(t)}<span className="nav-faden-sep" aria-hidden="true">›</span></button>))}
+      {eltern && (<button type="button" className="nav-faden-zurueck" data-anker="nav.faden-zurueck"
+          onClick={() => onTeil && onTeil(eltern)}>
+          {teile.length < 3 && <span aria-hidden="true">‹</span>}{wort(eltern)}
+        </button>
+      )}
+      <ol className="nav-faden-liste">
+        {teile.map((t, i) => (
+          <li key={t.art + i}>
+            {i > 0 && <span className="nav-faden-sep" aria-hidden="true">›</span>}
+            {t.hier
+              ? <span className="nav-faden-hier" aria-current="page">{wort(t)}</span>
+              : <button type="button" className="nav-faden-teil" data-anker={"nav.faden-" + t.art}
+                  onClick={() => onTeil && onTeil(t)}>{wort(t)}</button>}
+          </li>
+        ))}
+      </ol>
+      {onFavorit && (
+        <button type="button" className={"nav-faden-stern" + (favorit ? " an" : "")} data-anker="nav.favorit"
+          aria-pressed={favorit} title={favorit ? tt("Aus den Favoriten entfernen") : tt("Zu den Favoriten")}
+          aria-label={favorit ? tt("Aus den Favoriten entfernen") : tt("Zu den Favoriten")} onClick={onFavorit}>
+          <span aria-hidden="true">{favorit ? "★" : "☆"}</span>
+        </button>
+      )}
+      {onLink && (
+        <button type="button" className="nav-faden-link" data-anker="nav.link-kopieren"
+          title={tt("Link kopieren")} aria-label={tt("Link kopieren")} onClick={onLink}>
+          <span aria-hidden="true">🔗</span><span className="nav-faden-link-wort">{tt("Link kopieren")}</span>
+        </button>
+      )}
+    </nav>
+  );
+}

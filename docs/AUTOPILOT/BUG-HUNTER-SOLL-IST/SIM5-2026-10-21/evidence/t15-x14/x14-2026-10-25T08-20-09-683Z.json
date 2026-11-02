@@ -1,0 +1,192 @@
+{
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T08:19:04.451Z",
+ "identites": {
+  "p-sim5-m01": "Alice Muster",
+  "p-sim5-m02": "Benoit Muster"
+ },
+ "comptes": [
+  {
+   "konto": "p-sim5-m01",
+   "proprietaire_attendu": "Alice Muster",
+   "ecrans": [
+    {
+     "demande": "/ma/plan",
+     "nav": {
+      "ok": true,
+      "grund": "écran /ma/plan"
+     },
+     "pfad": "/ma/plan",
+     "qui_est_nomme": {
+      "Alice Muster": true,
+      "Benoit Muster": false,
+      "Cem Muster": false,
+      "Daria Muster": false,
+      "Elena Beispiel": false
+     },
+     "texte": "GUTEN MORGEN Alice Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 5 Heute Plan Stunden Chat Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen ‹ KW 43 · 19.10-25.10.26 ▾ › 0 Einsätze · 0:00 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Push aufs Handy antippen 🌿 Freie Tage: Mo 19.10.26 Di 20.10.26 Mi 21.10.26 Do 22.10.26 Fr 23.10.26 Sa 24.10.26 So 25.10.26 Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿 Diese Woche keine Einsätze 🚨 Notfall 112 📍 Meinen Standort senden ⚠ STAGING · TEST",
+     "refus": []
+    },
+    {
+     "demande": "/ma/dokumente",
+     "nav": {
+      "ok": true,
+      "grund": "écran /ma/dokumente"
+     },
+     "pfad": "/ma/dokumente",
+     "qui_est_nomme": {
+      "Alice Muster": true,
+      "Benoit Muster": false,
+      "Cem Muster": false,
+      "Daria Muster": false,
+      "Elena Beispiel": false
+     },
+     "texte": "GUTEN MORGEN Alice Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 5 Heute Plan Stunden Chat Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen ‹ KW 43 · 19.10-25.10.26 ▾ › 0 Einsätze · 0:00 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Push aufs Handy antippen 🌿 Freie Tage: Mo 19.10.26 Di 20.10.26 Mi 21.10.26 Do 22.10.26 Fr 23.10.26 Sa 24.10.26 So 25.10.26 Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿 Diese Woche keine Einsätze 🚨 Notfall 112 📍 Meinen Standort senden ⚠ STAGING · TEST",
+     "refus": []
+    },
+    {
+     "demande": "/ma/lohn",
+     "nav": {
+      "ok": true,
+      "grund": "écran /ma/lohn"
+     },
+     "pfad": "/ma/lohn",
+     "qui_est_nomme": {
+      "Alice Muster": true,
+      "Benoit Muster": false,
+      "Cem Muster": false,
+      "Daria Muster": false,
+      "Elena Beispiel": false
+     },
+     "texte": "GUTEN MORGEN Alice Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 5 Heute Plan Stunden Chat Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen ‹ KW 43 · 19.10-25.10.26 ▾ › 0 Einsätze · 0:00 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Push aufs Handy antippen 🌿 Freie Tage: Mo 19.10.26 Di 20.10.26 Mi 21.10.26 Do 22.10.26 Fr 23.10.26 Sa 24.10.26 So 25.10.26 Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿 Diese Woche keine Einsätze 🚨 Notfall 112 📍 Meinen Standort senden ⚠ STAGING · TEST",
+     "refus": []
+    },
+    {
+     "demande": "/ma/material",
+     "nav": {
+      "ok": true,
+      "grund": "écran /ma/material"
+     },
+     "pfad": "/ma/material",
+     "qui_est_nomme": {
+      "Alice Muster": true,
+      "Benoit Muster": false,
+      "Cem Muster": false,
+      "Daria Muster": false,
+      "Elena Beispiel": false
+     },
+     "texte": "GUTEN MORGEN Alice Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 5 Heute Plan Stunden Chat Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 📦 MEIN MATERIAL Alles im Blick. Alles sauber zurück. Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist. 📷 QR-Code scannen Mitnehmen oder zurückbringen 1 offene Positionen 3 Teile bei dir 1 Baustellen 1 in Prüfung 📦 NOCH BEI MIR (1) Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst. 📦 MAT-DUR-01 Sonstiges 3 🚧 Musterstadt A - déroulement nominal 🕒 seit 22.10.2026, 15:24 ⏳ 3 zur Prüfung eingereicht — Bestand noch unverändert 📦M-EB63BB Material-QR-Code Antippen zum Öffnen oder Zurückbringen ↩ Rückgabe wird geprüft 🕓 MEIN VERLAUF (4) ✓ MAT-DUR-01 Rückgabe in Prüfung · Musterstadt A - déroulement nominal 📎 retour.png Zustand: einsatzbereit 3 24.10.2026, 23:38 ➡ MAT-DUR-01 mitgenommen · Musterstadt A - déroulement nominal Zustand: einsatzbereit 3 22.10.2026, 15:24 ↩ MAT-DUR-01 zurückgebracht · VT2609-B04 Saarbrücken Zustand: einsatzbereit 3 22.10.2026, 12:17 ➡ MAT-DUR-01 mitgenommen · VT2609-B04 Saarbrücken Zustand: einsatzbereit 3 21.10.2026, 23:13 ⚠ STAGING · TEST",
+     "refus": []
+    }
+   ],
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "build": "index-C6paDQ0l.js",
+   "accueil": {
+    "pfad": "/ma/heute",
+    "qui_est_nomme": {
+     "Alice Muster": true,
+     "Benoit Muster": false,
+     "Cem Muster": false,
+     "Daria Muster": false,
+     "Elena Beispiel": false
+    },
+    "texte": "A Guten Morgen, Alice 👋 GUTEN MORGEN Alice Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 AM Heute Plan Stunden Chat Material Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen 🔭 Vorschau 0 💬 Assistent 0 🧭 Kompass 0 Wird geladen … Wird geladen … Wird geladen … ⚠ STAGING · TEST",
+    "refus": []
+   }
+  },
+  {
+   "konto": "p-sim5-m02",
+   "proprietaire_attendu": "Benoit Muster",
+   "ecrans": [
+    {
+     "demande": "/ma/plan",
+     "nav": {
+      "ok": true,
+      "grund": "écran /ma/plan"
+     },
+     "pfad": "/ma/plan",
+     "qui_est_nomme": {
+      "Alice Muster": false,
+      "Benoit Muster": true,
+      "Cem Muster": false,
+      "Daria Muster": false,
+      "Elena Beispiel": false
+     },
+     "texte": "GUTEN MORGEN Benoit Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 3 BM Heute Plan Stunden Chat 5 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen ‹ KW 43 · 19.10-25.10.26 ▾ › 0 Einsätze · 0:00 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Push aufs Handy antippen 🌿 Freie Tage: Mo 19.10.26 Di 20.10.26 Mi 21.10.26 Do 22.10.26 Fr 23.10.26 Sa 24.10.26 So 25.10.26 Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿 Diese Woche keine Einsätze 🚨 Notfall 112 📍 Meinen Standort senden ⚠ STAGING · TEST",
+     "refus": []
+    },
+    {
+     "demande": "/ma/dokumente",
+     "nav": {
+      "ok": true,
+      "grund": "écran /ma/dokumente"
+     },
+     "pfad": "/ma/dokumente",
+     "qui_est_nomme": {
+      "Alice Muster": false,
+      "Benoit Muster": true,
+      "Cem Muster": false,
+      "Daria Muster": false,
+      "Elena Beispiel": false
+     },
+     "texte": "GUTEN MORGEN Benoit Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 3 BM Heute Plan Stunden Chat 5 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen ‹ KW 43 · 19.10-25.10.26 ▾ › 0 Einsätze · 0:00 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Push aufs Handy antippen 🌿 Freie Tage: Mo 19.10.26 Di 20.10.26 Mi 21.10.26 Do 22.10.26 Fr 23.10.26 Sa 24.10.26 So 25.10.26 Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿 Diese Woche keine Einsätze 🚨 Notfall 112 📍 Meinen Standort senden ⚠ STAGING · TEST",
+     "refus": []
+    },
+    {
+     "demande": "/ma/lohn",
+     "nav": {
+      "ok": true,
+      "grund": "écran /ma/lohn"
+     },
+     "pfad": "/ma/lohn",
+     "qui_est_nomme": {
+      "Alice Muster": false,
+      "Benoit Muster": true,
+      "Cem Muster": false,
+      "Daria Muster": false,
+      "Elena Beispiel": false
+     },
+     "texte": "GUTEN MORGEN Benoit Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 3 BM Heute Plan Stunden Chat 5 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen ‹ KW 43 · 19.10-25.10.26 ▾ › 0 Einsätze · 0:00 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Push aufs Handy antippen 🌿 Freie Tage: Mo 19.10.26 Di 20.10.26 Mi 21.10.26 Do 22.10.26 Fr 23.10.26 Sa 24.10.26 So 25.10.26 Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿 Diese Woche keine Einsätze 🚨 Notfall 112 📍 Meinen Standort senden ⚠ STAGING · TEST",
+     "refus": []
+    },
+    {
+     "demande": "/ma/material",
+     "nav": {
+      "ok": true,
+      "grund": "écran /ma/material"
+     },
+     "pfad": "/ma/material",
+     "qui_est_nomme": {
+      "Alice Muster": false,
+      "Benoit Muster": true,
+      "Cem Muster": false,
+      "Daria Muster": false,
+      "Elena Beispiel": false
+     },
+     "texte": "GUTEN MORGEN Benoit Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 3 BM Heute Plan Stunden Chat 5 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen 📦 MEIN MATERIAL Alles im Blick. Alles sauber zurück. Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist. 📷 QR-Code scannen Mitnehmen oder zurückbringen 1 offene Positionen 1 Teile bei dir 1 Baustellen 1 in Prüfung 📦 NOCH BEI MIR (1) Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst. 📦 MAT-DUR-01 Sonstiges 1 🚧 Musterstadt A - déroulement nominal 🕒 seit 22.10.2026, 21:46 ⏳ 1 zur Prüfung eingereicht — Bestand noch unverändert 📦M-EB63BB Material-QR-Code Antippen zum Öffnen oder Zurückbringen ↩ Rückgabe wird geprüft 🕓 MEIN VERLAUF (4) ✓ MAT-DUR-01 Rückgabe in Prüfung · Musterstadt A - déroulement nominal 📎 retour.png Zustand: einsatzbereit 1 24.10.2026, 23:38 ➡ MAT-DUR-01 mitgenommen · Musterstadt A - déroulement nominal Zustand: einsatzbereit 1 22.10.2026, 21:46 ↩ MAT-DUR-01 zurückgebracht · VT2609-B04 Saarbrücken Zustand: einsatzbereit 1 22.10.2026, 12:17 ➡ MAT-DUR-01 mitgenommen · VT2609-B04 Saarbrücken 📎 depot.png Zustand: einsatzbereit 1 21.10.2026, 23:14 ⚠ STAGING · TEST",
+     "refus": []
+    }
+   ],
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "build": "index-C6paDQ0l.js",
+   "accueil": {
+    "pfad": "/ma/heute",
+    "qui_est_nomme": {
+     "Alice Muster": false,
+     "Benoit Muster": true,
+     "Cem Muster": false,
+     "Daria Muster": false,
+     "Elena Beispiel": false
+    },
+    "texte": "B Guten Morgen, Benoit 👋 GUTEN MORGEN Benoit Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 BM Heute Plan Stunden Chat 5 Material Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen 🔭 Vorschau 0 💬 Assistent 0 🧭 Kompass 0 Wird geladen … Wird geladen … Wird geladen … ⚠ STAGING · TEST",
+    "refus": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js";
+import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
+import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js";
+
+export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
+// ---------- Dateien (Fotos, AU, Lohnabrechnungen) ----------
+export function readDataUrl(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file);});}
+export async function compressImage(file,max=1600,q=0.82){const url=await readDataUrl(file);
+  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+  const sc=Math.min(1,max/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",q);}
+export async function prepFile(file,max=1600){
+  let data=file.type&&file.type.startsWith("image/")?await compressImage(file,max):await readDataUrl(file);
+  if(data.length>3400000)throw new Error("Datei zu groß (max. ~2,5 MB)");
+  return{name:file.name,type:file.type||"application/octet-stream",data};}
+// 30.09.2026 · K0 du concept Datencenter (clause 267, constat C6) — L'EMPREINTE
+// NAÎT AVEC LE DÉPÔT. Le SHA-256 des octets est posé dans l'objet fichier au
+// moment où il entre au magasin, et il est TOUJOURS recalculé ici : une valeur
+// `sha256` apportée par l'appelant n'est pas reprise, parce qu'une empreinte
+// qui n'a pas pesé ces octets-là ne prouve rien. Sans WebCrypto, le champ est
+// simplement absent (jamais une empreinte de repli déguisée).
+export async function saveFile(id,f){
+  if(!id||!f||!f.data)throw new Error("Datei ist leer");
+  const roh={...f};delete roh.sha256;
+  const sha256=await sha256VonDatenUrl(roh.data);
+  await sSet("file:"+id,sha256?{...roh,sha256}:roh);
+  // window.storage masque historiquement certaines erreurs réseau. Ne jamais
+  // créer ensuite une pièce jointe dont le binaire n'a pas été enregistré.
+  const kopf=await sKopf("file:"+id),gespeichert=kopf?(kopf.da?kopf:null):await sGet("file:"+id,null);   // W2 P09 (26.10.2026) : le serveur confirme une valeur NON NULLE sous cette clef (quelques octets) au lieu de rendre le binaire entier (jusqu'à 3,4 Mo) ; sans ce reçu (démo, poste seul, hôte ancien, lecture tombée), relecture entière comme avant
+  if(!gespeichert||!(kopf?gespeichert.da:gespeichert.data))throw new Error("Datei konnte nicht gespeichert werden");
+  // Index incrémental pour le BACKUP (audit 23.07 : les file:* étaient perdus
+  // à la restauration — pas d'API de listage de clés).
+  // 03.09.2026, R21 (défauts ① et ②) — CE N'EST PLUS « best-effort ».
+  // L'index est la SEULE porte vers les binaires à la restauration
+  // (lib/backup.js l.189, modules/demo/global.js l.313) : un dépôt dont la
+  // ligne n'est pas écrite est un fichier DÉJÀ PERDU. Il ne s'annonce donc
+  // plus « réussi ».
+  await dateiIndexieren(id);
+}
+let indexStapel=null;   // W2 P09 : le lot de dépôts qui attend sa passe d'index (dateiIndexieren)
+// ------------------------------------------------------------
+//  03.09.2026, R21 — L'ÉCRITURE DE L'INDEX, SÉRIALISÉE ET PARLANTE.
+//
+//  ① MESURÉ (banc A5, « cent fichiers d'un coup ») : le lire-modifier-écrire
+//    d'ici n'avait NI file NI version. Cent dépôts simultanés lisaient tous le
+//    même index vide, puis chacun écrivait le sien : le dernier gagnait, et
+//    99 binaires restaient sans ligne — l'invariant du lieu (§IV, « aucun
+//    fichier sans ligne ») rompu par un simple import multiple.
+//    LA DISCIPLINE DU VOISIN, reprise telle quelle : `sSeriell` (storage.js)
+//    est la porte que `seriellesRepository` pose déjà sur chaque magasin —
+//    elle sérialise sur la CLÉ et rejoue la mutation entière (lecture
+//    comprise) sur collision de version, dix fois. Les cent dépôts passent
+//    donc l'un après l'autre sur `state:fileindex`, et à deux écrans le
+//    compare-and-swap du serveur fait le reste.
+//
+//  ② MESURÉ (banc A7, « un index corrompu ») : le `try/catch` muet avalait
+//    tout. Après une restauration qui a reposé `state:fileindex` sous une
+//    autre forme (un objet au lieu d'une liste), `idx.includes` jetait, le
+//    catch se taisait, et le dépôt rendait « réussi ». Un index illisible SE
+//    DIT désormais — et on ne le « répare » pas en écrasant : ce que porte un
+//    index qu'on ne sait pas lire n'est pas à nous de le jeter.
+// ------------------------------------------------------------
+export async function dateiIndexieren(id){
+  const dateiId=String(id||"");
+  if(!dateiId)throw new Error("Datei ist leer");
+  if(!indexStapel){const st={ids:new Set()};indexStapel=st;st.lauf=sSeriell(FILEINDEX_KEY,async()=>{if(indexStapel===st)indexStapel=null;const ids=[...st.ids];   // W2 P09 (26.10.2026) : les dépôts arrivés pendant que la file tenait l'index partagent UNE lecture-écriture (import de cent pièces : 2 passes au lieu de cent) ; chacun reçoit le même verdict
+    const roh=await sGet(FILEINDEX_KEY,[]);
+    if(roh!=null&&!Array.isArray(roh))
+      throw new Error("Dateiindex unlesbar — Datei nicht indexiert: "+ids.join(", "));
+    const idx=Array.isArray(roh)?roh:[];
+    // L'index a porté des chaînes ET des objets `{id,name}` selon les époques
+    // (cf. fileindex.js) : la comparaison passe par la même lecture, sinon un
+    // fichier déjà indexé sous forme d'objet prendrait une SECONDE ligne.
+    const da=new Set(fileindexIds(idx)),fehlt=ids.filter((x)=>!da.has(x));if(!fehlt.length)return idx;
+    const neu=[...idx,...fehlt];
+    await sSet(FILEINDEX_KEY,neu);
+    return neu;
+  });}
+  indexStapel.ids.add(dateiId);return indexStapel.lauf;}
+// ------------------------------------------------------------
+//  05.09.2026, S39 (confirmation KONF2) — LA PIÈCE PARTAIT, LE FICHIER
+//  RESTAIT.
+//
+//  MESURÉ AU BANC, avec un VRAI dépôt (`saveFile`) — ce que le banc du matin
+//  n'avait pas : il semait `dateiId: "datei-g25-frei"` sans binaire, et son
+//  « 0 occurrence » passait donc à vide. `dokumentEndgueltigLoeschen`
+//  (Art. 17 DSGVO) efface l'entrée de la Personalakte — le POINTEUR et le
+//  `fname`. Le BINAIRE, lui, vit sous `file:<dateiId>` avec son `name` à
+//  l'intérieur, et sa ligne dans `state:fileindex` : ni l'un ni l'autre
+//  n'étaient touchés. La porte promettait pourtant, dans les six langues,
+//  « Die Datei und ihr Name verlassen die Personalakte für immer » — et le
+//  scanné médical restait au magasin, indexé, et repartait dans CHAQUE
+//  sauvegarde suivante.
+//
+//  L'en-tête de `fileindex.js` disait déjà où était le trou : l'index « n'a
+//  qu'un seul ecrivain (`lib/files.js` `saveFile`) et AUCUN effaceur », et
+//  « la reparation d'un ecart appartient a l'ecrivain de l'index ». Le voici.
+//
+//  L'ORDRE, ET POURQUOI : le binaire d'abord, sa ligne ensuite — comme la
+//  cascade (`baustelleCascade.js` l.980-985). Ce qui compte est que le
+//  CONTENU disparaisse ; une ligne restée seule se voit
+//  (`fileindexZeilenPruefen`) et se répare, un binaire resté seul ne se voit
+//  plus du tout. Et un index illisible (non-liste, après restauration) n'est
+//  PAS réécrit : on ne jette pas ce qu'on ne sait pas lire — le fait est DIT
+//  (`zeile: false`), l'effacement du contenu n'attend pas pour autant.
+// ------------------------------------------------------------
+export async function dateiEntfernen(id){
+  const dateiId=String(id||"");
+  if(!dateiId)return{datei:false,zeile:false};
+  const kopf=await sKopf("file:"+dateiId),vorher=kopf?null:await sGet("file:"+dateiId,null);   // K1-KLEIN 30.10 : le reçu (quelques octets) au lieu du binaire entier, comme `saveFile` (W2 P09) ; sans reçu, la relecture entière d'avant
+  await sSet("file:"+dateiId,null);
+  const zeile=await sSeriell(FILEINDEX_KEY,async()=>{
+    const roh=await sGet(FILEINDEX_KEY,[]);
+    if(roh!=null&&!Array.isArray(roh)){
+      console.warn("[files] Dateiindex unlesbar — Zeile bleibt:",dateiId);
+      return false;
+    }
+    const idx=Array.isArray(roh)?roh:[];
+    // Même lecture que `dateiIndexieren` : l'index porte des chaînes ET des
+    // objets `{id,name}` selon les époques, les deux formes s'effacent.
+    const bleibt=idx.filter((z)=>fileindexIds([z])[0]!==dateiId);
+    if(bleibt.length===idx.length)return false;
+    await sSet(FILEINDEX_KEY,bleibt);
+    return true;
+  });
+  return{datei:kopf?kopf.da:!!(vorher&&vorher.data),zeile};
+}
+export async function getFile(id){return await sGet("file:"+id,null);}
+// 30.09.2026 · K0 (clause 267) — LE VERDICT D'INTÉGRITÉ D'UN FICHIER, SANS RIEN
+// ÉCRIRE. Relit le binaire et compare l'empreinte du dépôt à celle des octets
+// d'aujourd'hui (`empreinteBeurteilen`). Un fichier d'avant K0 reçoit une
+// empreinte « nachgerechnet », jamais « geprueft » : on ne sait pas ce qu'il
+// était au dépôt. Le Nachweis-Paket s'en sert ; aucune migration n'est faite.
+export async function dateiEmpreinte(id){
+  const dateiId=String(id||"");
+  if(!dateiId)return{dateiId:"",sha256:null,gespeichert:null,stand:"datei_fehlt"};
+  let datei;
+  // Une lecture qui échoue ne dit pas que le fichier manque : on ne sait pas.
+  try{datei=await sGet("file:"+dateiId,null);}
+  catch{return{dateiId,sha256:null,gespeichert:null,stand:"nicht_lesbar"};}
+  return{dateiId,...(await empreinteBeurteilen(datei))};
+}
+export function downloadDataUrl(name,dataUrl){const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}
+
+/** Visuel lisible pour les documents de démonstration (remplace les anciens PNG 1×1). */
+export function demoPreviewDataUrl(titel="Dokument",untertitel="Vorschau",art="dokument"){
+  const icon=art==="foto"?"📷":art==="beleg"?"🧾":"📄";
+  const esc=(v)=>String(v).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0A1523"/><stop offset="1" stop-color="#223852"/></linearGradient></defs>
+    <rect width="960" height="600" rx="28" fill="url(#g)"/><rect x="34" y="34" width="892" height="532" rx="22" fill="#fffaf0" stroke="#c29a4b" stroke-width="3"/>
+    <text x="480" y="245" text-anchor="middle" font-size="92">${icon}</text>
+    <text x="480" y="345" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#17263a">${esc(titel)}</text>
+    <text x="480" y="402" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#6f6250">${esc(untertitel)}</text>
+    <text x="480" y="505" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="#9a7735">JOSAN COCKPIT · DEMO</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+
+// ------------------------------------------------------------
+//  26.10.2026 · W2 P08 — LES NOMS DES PIÈCES, EN LECTURES GROUPÉES.
+//
+//  `dossier zusammenstellen` (modules/dokumentation/repository.js) relisait
+//  chaque `file:<id>` EN SÉRIE pour n'en garder que `name` : quarante pièces,
+//  quarante allers-retours l'un après l'autre. Ici, quelques pièces par
+//  aller-retour (`sGetViele`, groupe borné pour tenir la mémoire : un binaire
+//  pèse jusqu'à 3,4 Mo), et une lecture groupée qui lève repasse pièce par
+//  pièce, comme avant. Une pièce introuvable n'a pas de nom : l'appelant garde
+//  son identifiant, l'indication de la pièce manquante reste. Pas de cache de
+//  noms : une pièce effacée ailleurs doit se lire manquante.
+//  SUITE NOMMÉE (pas cette vague) : les octets voyagent encore. Le catalogue
+//  de métadonnées côté serveur (nom/type/taille/empreinte, lu sans octets)
+//  vient avec le passage des binaires à Supabase Storage (migration de données).
+// ------------------------------------------------------------
+export const DATEI_NAMEN_GRUPPE=8;
+/** `{ [dateiId]: name }` pour les pièces dont le nom se trouve. `einzeln` : la lecture d'UNE pièce, en repli. */
+export async function dateiNamen(ids,einzeln=getFile){
+  let offen=[...new Set((Array.isArray(ids)?ids:[]).map((x)=>String(x==null?"":x)).filter(Boolean))];
+  const out={};
+  // EXT-32 (28.10.2026, audit P08) : d'abord les métadonnées SEULES (app_state_datei_meta), sans les octets ;
+  // ce que le serveur n'a pas rendu (refusé, inexistant, hôte sans meta) suit le chemin groupé ci-dessous, comme avant.
+  const meta=offen.length?await sDateiMeta(offen.map((id)=>"file:"+id)):null;
+  if(meta){for(const id of offen){const m=meta["file:"+id];if(m&&m.name)out[id]=m.name;}offen=offen.filter((id)=>!(id in out));}
+  for(let i=0;i<offen.length;i+=DATEI_NAMEN_GRUPPE){
+    const teil=offen.slice(i,i+DATEI_NAMEN_GRUPPE);
+    let gelesen;
+    try{gelesen=await sGetViele(teil.map((id)=>"file:"+id),null);}
+    catch{gelesen=null;/* la lecture groupée a levé : pièce par pièce */}
+    for(const id of teil){
+      let f=gelesen?gelesen["file:"+id]:undefined;
+      if(f===undefined){try{f=await einzeln(id);}catch{f=null;}}
+      if(f&&f.name)out[id]=f.name;
+    }
+  }
+  return out;
+}
+
+// ============================================================
+//  30.10.2026 · K1-OFFLINE — Audit 02-H3 (GESAMT Nr. 12) : LA KRANKMELDUNG
+//  AVEC PHOTO PART AUSSI DANS LE FUNKLOCH.
+//
+//  Mesuré par l'audit (App.jsx, dépôt du Mitarbeiter) : `saveFile` passe
+//  AVANT la demande ; hors ligne, le binaire ne peut pas attendre (n°416,
+//  storage.js) et lève — la demande n'était donc PAS écrite non plus, et le
+//  Mitarbeiter malade lisait `err.message` (« TypeError: Failed to fetch »).
+//  Sans photo, la même demande serait entrée dans la file.
+//
+//  La règle, et seulement pour la Krankmeldung : si la pièce jointe tombe
+//  parce qu'il n'y a PAS DE RÉSEAU (`istNetzAusfall`), la demande part sans
+//  elle (elle attend dans la file comme toute saisie) et l'écran le dit en
+//  allemand. Un refus du serveur (taille, droit, session) lève comme avant :
+//  rien n'est écrit, le motif est dit. Le binaire n'entre toujours PAS dans
+//  la file (n°416 inchangé).
+//  Banc : src/lib/__tests__/k1-offline-krank-foto-funkloch.test.js
+// ============================================================
+import { istNetzAusfall } from "./netzAusfall.js";
+export const KRANK_AU_OHNE_NETZ_TEXT = "Krankmeldung gespeichert — sie wird gesendet, sobald Netz da ist. Das AU-Foto konnte ohne Netz nicht hochgeladen werden: bitte die AU nachreichen.";
+export const KRANK_AU_OHNE_NETZ_GLOCKE = " · AU-Foto noch nicht hochgeladen (kein Netz)";
+/** La pièce jointe d'une Krankmeldung : `{ gespeichert: true }`, ou
+ *  `{ gespeichert: false, ohneNetz: true }` quand le réseau manque. Tout
+ *  autre échec lève, comme `saveFile`. */
+export async function anhangOderOhneNetz(id,f){
+  try{await saveFile(id,f);return{gespeichert:true};}
+  catch(e){if(istNetzAusfall(e))return{gespeichert:false,ohneNetz:true};throw e;}
+}

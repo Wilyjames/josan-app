@@ -1,0 +1,42 @@
+=== LE BANC DU BLANC, APRES LA REECRITURE DE LA BOUCLE ===
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o2
+
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  22:57:22
+   Duration  3.97s (transform 3.15s, setup 3.38s, import 326ms, tests 23ms, environment 0ms)
+
+
+=== LES VOISINS, REJOUES SUR LE MEME ARBRE (TZ=Europe/Berlin, --maxWorkers=1) ===
+lot 1 · lohn.test + wortlaut-479 (FZ 125 la nuit du ferie) + sim5-x18 (geste A)
+        + sim5-x18-zuschlag (ce geste) + g2-arbzg-mesure-et-juge (les 41)
+        + agenten-zeit-monatsgrenze-und-mitternacht
+        -> 6 fichiers, 130/130 VERT (17,37 s)
+
+lot 2 · les SIX bancs lohn du domaine qui appellent zuschlaegeFuer
+        (agenten-lns-n02, agenten-phase2-entscheidung-3, agenten-szenario-S09,
+         n230, n292, nachweis.zuschlag-rundung) + e2b-1-lohnvoll-am-tag
+        + BUGS-947 l03 : L16-A2-istEinsatz, S073-3, S073-5-S073-7
+        -> 10 fichiers, 91/91 VERT (22,27 s)
+
+lot 3 · szenario.12-administrator, szenario.27b-P12-admin, szenario200.05-monatsende
+        + src/__tests__/lauf4/heritage.test.js (le banc des CITATIONS par ligne)
+        -> 4 fichiers, 101/101 VERT (23,14 s)
+
+TOTAL VOISINS : 20 fichiers, 322 verts, 0 rouge. Aucun ancien vert perdu.
+
+=== GATE SWEEP ===
+node scripts/v10/gardes/gate-sweep.mjs
+  { portes: 673, gruen: 4206, rot: 0, ohne: 3197, ohneTor: 69 }
+Identique au compte d'avant le geste (etat/O2.json, « gate_sweep_moteur »).
+AUCUNE porte du registre ne nomme zuschlaegeFuer ni gelebteMinuten : le compte
+global est donc la mesure, et il ne bouge pas.
+
+=== LA LOI « REMPLACER, JAMAIS INSERER » (LAUF 4) ===
+src/lib/lohn.js : 1183 -> 1231 lignes, +48 TOUTES EN FIN DE FICHIER.
+git diff -U0 ne rend que des remplacements 1:1 avant la fin :
+  @@ -633 +633 @@   @@ -638 +638 @@   @@ -656,2 +656,2 @@   @@ -661,4 +661,4 @@
+  @@ -1183,0 +1184,48 @@   (le seul ajout, apres la derniere ligne)
+Aucune citation ne glisse : zuschlaegeFuer debute toujours l.612, netMinutes
+l.926, et heritage.test.js rend 12/12.

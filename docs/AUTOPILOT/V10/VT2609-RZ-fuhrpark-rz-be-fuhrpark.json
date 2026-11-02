@@ -1,0 +1,233 @@
+{
+  "joue_le": "2026-09-25T06:23:03.145Z",
+  "rapport": "VT2609-RZ-fuhrpark-rz-be-fuhrpark.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark --filtre rz-be-fuhrpark",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-fuhrpark",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil fuhrpark)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "SAAT|fuhrpark|fp-pruefwagen-rueckgabe · Semoir fp-pruefwagen-rueckgabe (hors des 469) : FAIL — apres rechargement, la derniere ligne valide de « BE-FP1 A » n est pas celle signee (attendu ↩ · M02 Emre Kaya · 10044 km ; lu 07.10.26 | BE-FP1 A | ➡ ÜbernahmeQR | M02 Emre Kaya | 10023)"
+        },
+        {
+          "ok": false,
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0,
+          "stand": {
+            "seite": "BKm7GcEu",
+            "marke": "muxthwvw4m0ah",
+            "servi": "BKm7GcEu",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "BKm7GcEu",
+            "kontrolliert": true
+          },
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 2760,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "bloc-be": {
+          "profil": "fuhrpark",
+          "gefragt": 1,
+          "bekannt": 35
+        },
+        "navi_wahl_fuhrpark_auto_mitarbeiter": {
+          "wo": "data-view",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 2701,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "navi_wahl_fuhrpark_bergabe_protokolle": {
+          "wo": "data-view",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
+        "geste:SAAT|fuhrpark|fp-pruefwagen-rueckgabe": {
+          "statut": "FAIL",
+          "lu": {
+            "saat": "fp-pruefwagen-rueckgabe",
+            "fahrzeug": "BE-FP1 A",
+            "fahrer": "M02 Emre Kaya",
+            "stempel": "KQWHC",
+            "vorher": {
+              "fahrer_id": "m02",
+              "fahrer": "M02 Emre Kaya"
+            },
+            "pv": {
+              "ok": true,
+              "art": "rueckgabe",
+              "km": 10044,
+              "km_plancher": 10037,
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Fahrzeug zurückgegeben — Protokoll unterschrieben"
+                }
+              ]
+            },
+            "relecture": {
+              "ok": false,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 1,
+                "inFlight": 0
+              },
+              "zeile": {
+                "i": 1,
+                "text": "07.10.26 BE-FP1 A ➡ ÜbernahmeQR M02 Emre Kaya 10023 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen",
+                "zellen": [
+                  "07.10.26",
+                  "BE-FP1 A",
+                  "➡ ÜbernahmeQR",
+                  "M02 Emre Kaya",
+                  "10023",
+                  "voll",
+                  "Betrieb",
+                  "✔ Schäden/Strafen übernommen",
+                  "✍ Unterschrift↩ Widerrufen"
+                ],
+                "widerrufen_chip": null,
+                "widerrufen_titel": null,
+                "knoepfe": [
+                  "✍ Unterschrift",
+                  "↩ Widerrufen"
+                ],
+                "bietet_widerruf": true
+              },
+              "halter": null,
+              "grund": "apres rechargement, la derniere ligne valide de « BE-FP1 A » n est pas celle signee (attendu ↩ · M02 Emre Kaya · 10044 km ; lu 07.10.26 | BE-FP1 A | ➡ ÜbernahmeQR | M02 Emre Kaya | 10023)"
+            }
+          },
+          "grund": "apres rechargement, la derniere ligne valide de « BE-FP1 A » n est pas celle signee (attendu ↩ · M02 Emre Kaya · 10044 km ; lu 07.10.26 | BE-FP1 A | ➡ ÜbernahmeQR | M02 Emre Kaya | 10023)",
+          "be": []
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-25T07:15:08.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "attente_contenu": {
+    "ok": false,
+    "longueur": 0,
+    "versuche": 31
+  },
+  "date_input_present": 0,
+  "baustelle_wahl_present": 0,
+  "capture_erreur": "locator.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"fg.vorschlaege\"]')\u001b[22m\n",
+  "texte_vorschlaege": null
+}

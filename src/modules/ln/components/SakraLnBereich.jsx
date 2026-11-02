@@ -1,0 +1,265 @@
+// ============================================================
+//  SakraLnBereich — Bereich « Leistungsnachweise » du Konto Sakra
+//  (P4, cahier §12). Mobile-first. Chaque Schicht du Sakra affiche
+//  son statut LN (angefordert / eingereicht / abgelehnt+Motiv /
+//  akzeptiert) ; upload photo/PDF → einreichen ; après un rejet, un
+//  bandeau rouge (motif + note du LN-Managers) et « Korrigieren &
+//  neu hochladen ». Notification récapitulative à l'ouverture.
+// ============================================================
+import { useEffect, useRef, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { dateLabel, DAYS_S } from "../../../lib/dates.js";
+// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le clic sur un
+// Nachweis deja depose TELECHARGEAIT en silence : le Sakra ne revoyait jamais
+// la piece qu il avait envoyee. Le geste est celui de la maison, une fois.
+import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
+// 23.10.2026 · Wortlaut de Wilfrid — « uniquement et exclusivement en pdf ».
+// L'autorite du format est unique ; cet ecran ne recopie pas la regle.
+import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js";
+// n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
+// autorite unique — roles.js l. 400-402.
+import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+// 04.09.2026 — « entfernen » retirait un justificatif de paie au premier clic.
+import { frage } from "../../../lib/frage.js";
+// S88 — un dépôt de Leistungsnachweis en cours interdit la bascule de build.
+import { eingabeBeginnt } from "../../pwa/neue-version.js";
+import { LN_STATUS_META, sakraZeitraum } from "../logic.js";
+import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js";
+import SakraKanal from "./SakraKanal.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx";
+
+//  `nurLesen` (n°303 · Wortlaut 162) — le bilan, les réclamations et les
+//  Nachweise déjà déposés restent LUS et ouvrables ; déposer, remplacer ou
+//  retirer un Leistungsnachweis au nom du salarié ne se fait pas ici.
+export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck, nurLesen = false }) {
+  const { laedt, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync });
+  const fileRef = useRef();
+  const [ziel, setZiel] = useState(null);   // eintrag ciblé par le sélecteur de fichier
+  const [busy, setBusy] = useState("");      // key en cours d'upload
+
+  // ---- S88 : tant qu'un Nachweis est en cours de dépôt, le sol ne bouge
+  //      pas. La bascule d'un nouveau build (Service Worker) et le
+  //      rechargement automatique d'un chunk périmé attendent tous deux
+  //      cette déclaration — voir `modules/pwa/neue-version.js`.
+  useEffect(() => {
+    if (!ziel && !busy) return undefined;
+    return eingabeBeginnt("ln:sakra:" + (name || "?"));
+  }, [ziel, busy, name]);
+
+  // ---- Notification récapitulative à l'ouverture (une fois) ----
+  const gemeldet = useRef(false);
+  useEffect(() => {
+    if (gemeldet.current || laedt) return;
+    gemeldet.current = true;
+    if (!toast) return;
+    if (bilanz.abgelehnt > 0)
+      toast(`❗ ${bilanz.abgelehnt} ${tt("Leistungsnachweis(e) abgelehnt — bitte korrigieren")}`, "warn");
+    else if (bilanz.angefordert > 0)
+      toast(`📄 ${bilanz.angefordert} ${tt("Leistungsnachweis(e) angefordert — bitte hochladen")}`);
+  }, [laedt]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Wortlaut 57 (04.08) : « le sakra doit pouvoir upload plusieus pdf pour un
+  // leistungsnachweise » — tous les fichiers choisis partent sur le MÊME rec.
+  // n°61 (04.08) : « le sakra upload un LN met le zeitraum » — la période
+  // couverte par le Nachweis, par défaut le jour de la Schicht. À
+  // l'acceptation, le LN-Management pose le haken sur TOUT ce Zeitraum.
+  const [zr, setZr] = useState({}); // { key: { von, bis } }
+  const zeitraumVon = (e) => sakraZeitraum(e, zr[e.key]);
+
+  const dateiWaehlen = async (ev) => {
+    const fs = Array.from(ev.target.files || []);
+    ev.target.value = "";
+    if (!fs.length || !ziel) { setZiel(null); return; }
+    setBusy(ziel.key);
+    try {
+      // 23.10.2026 — LE FORMAT SE JUGE AVANT QUE QUOI QUE CE SOIT PARTE.
+      // L'attribut `accept` ci-dessous n'est pas une garde : le
+      // glisser-deposer et un sélecteur de téléphone passent à côté de lui.
+      // Et le nom ne juge rien — un `.jpg` renommé `.pdf` arrive ici AVEC le
+      // type MIME d'un PDF (voir l'en-tête de `lib/dokument/nurPdf.js`).
+      await nurPdfPruefen(fs);
+      const ein = await einreichen(ziel, fs, zeitraumVon(ziel)); const zu = ein && ein.lohnMonatZu ? lnLohnWirkungText(ein.lohnMonatZu) : ""; // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → le DIRE, pas de « danke! » sans effet
+      toast && toast(zu ? `${tt("Leistungsnachweis hochgeladen")} · ${tt(zu)}` : fs.length > 1
+        ? `${fs.length} ${tt("Dateien hochgeladen — ein Leistungsnachweis")}`
+        : tt("Leistungsnachweis hochgeladen — danke!"));
+    } catch (err) {
+      // Le refus se NOMME, et dans la langue du lecteur : la phrase est une
+      // clef, le nom du fichier se dit à côté d'elle.
+      toast && toast(tt(err.message) + (err.datei ? ` · ${err.datei}` : ""), "err");
+    }
+    setBusy(""); setZiel(null);
+  };
+
+  const hochladen = (eintrag) => {
+    if (nurLesen) return toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
+    setZiel(eintrag);
+    setTimeout(() => fileRef.current && fileRef.current.click(), 0);
+  };
+
+  //  LA PIECE SE REGARDE, elle ne tombe plus dans le dossier des
+  //  telechargements : `DateiVorschau` montre les PDF dans un cadre et nomme
+  //  ce qu elle ne peut pas montrer. Le refus de lecture se dit (hook).
+  const ansicht = useDateiAnsicht({ toast });
+  const oeffnen = (eintrag) => ansicht.oeffnen(eintrag.fileId, eintrag.fname || tt("Leistungsnachweis"));
+
+  // ============================================================
+  //  04.09.2026 — CE QUI PART EST UNE PIÈCE DE PAIE.
+  //  `lnRepository.entfernen` fait `delete neu[key]` puis `sSet` (repository.js
+  //  l. 162-164) : le Nachweis ne tombe dans AUCUNE corbeille. Ce n'est pas le
+  //  🗑 du LN-Management, qui met le fichier au Papierkorb et le rend — ici,
+  //  la preuve d'une journée de travail disparaît. Le mot d'irréversibilité
+  //  est donc DÛ, et le mot à taper avec lui : taper « LÖSCHEN » est un acte
+  //  volontaire, un doigt distrait sur un téléphone ne l'est pas.
+  // ============================================================
+  const zuruecknehmen = async (eintrag) => {
+    if (nurLesen) return toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
+    const namen = (eintrag.dateien || []).map((d) => d.fname).filter(Boolean);
+    const zeit = eintrag.rec && eintrag.rec.zeitraum;
+    // La boîte rend `{ ok, text }` dès qu'elle capture un texte : c'est le
+    // contrat de `frage()` (lib/frage.js), et un objet est toujours vrai — le
+    // tester comme un booléen laisserait passer une ANNULATION.
+    const antwort = await frage({
+      gefahr: true,
+      titel: tt("Nachweis-Datei wirklich entfernen?"),
+      text: [
+        eintrag.baustelle || tt("Schicht"),
+        namen.length ? namen.join(" · ") : (eintrag.fname || tt("Datei")),
+        zeit && zeit.von
+          ? `${tt("Zeitraum")}: ${zeit.von} → ${zeit.bis || zeit.von}`
+          : (eintrag.dd ? `${tt(DAYS_S[eintrag.d])} ${dateLabel(eintrag.dd)}` : ""),
+      ].filter(Boolean).join(" · "),
+      details: tt("Dieser Schritt ist unwiderruflich."),
+      wort: tt("LÖSCHEN"),
+      okLabel: tt("Ja, entfernen"),
+      // 17.09.2026 (Gate Sweep ⑤) — LE MOTIF PART AVEC LA PIÈCE. Ce qui
+      // disparaît ici est la preuve d'une journée de travail : le journal dit
+      // déjà QUOI et QUI, il lui manquait POURQUOI — la seule chose qu'un
+      // lecteur ne peut pas reconstituer six mois plus tard.
+      eingabe: { label: tt("Grund"), pflicht: true, platzhalter: tt("z. B. falsche Datei hochgeladen") },
+    });
+    if (!antwort || !antwort.ok) return;
+    const r = await entfernen(eintrag, String(antwort.text || "").trim());
+    if (r && r.verweigert) toast && toast(tt("Bereits geprüft — kann nicht entfernt werden"), "warn");
+    else toast && toast(tt("Upload entfernt"));
+  };
+
+  return (
+    <div className="kf-bereich">
+      <div className="kf-head no-print">
+        {onZurueck && <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück zu den Anträgen")}</button>}
+      </div>
+
+      {/* ---- Récapitulatif ---- */}
+      <div className={"kf-saldo" + (bilanz.offen > 0 ? " neg" : "")}>
+        <div className="kf-saldo-l">
+          <span className="lbl" style={{ margin: 0 }}>⭐ {tt("Leistungsnachweise")}</span>
+          <b className="kf-saldo-v">{bilanz.offen > 0 ? bilanz.offen : "✓"}</b>
+          <span className="kf-saldo-h">
+            {bilanz.offen > 0
+              ? tt("offene Nachweise — bitte hochladen bzw. korrigieren")
+              : tt("Alles erledigt — keine offenen Leistungsnachweise.")}
+          </span>
+        </div>
+      </div>
+
+      <div className="kf-liste">
+        {laedt && <div className="hint">{tt("Wird geladen …")}</div>}
+        {!laedt && !eintraege.length &&
+          <div className="empty">{tt("Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.")}</div>}
+
+        {eintraege.map((e) => {
+          const meta = LN_STATUS_META[e.status] || LN_STATUS_META.angefordert;
+          const laueft = busy === e.key;
+          return (
+            <div key={e.key} className={"kf-item " + meta.farbe}>
+              <div className="kf-item-h">
+                <b className="kf-item-t">🛠 {e.baustelle || tt("Schicht")}</b>
+                <span className={"kf-chip " + meta.farbe}>{meta.ic} {tt(meta.label)}</span>
+                <span className="kf-item-d">{e.dd ? `${tt(DAYS_S[e.d])} ${dateLabel(e.dd)}` : ""}</span>
+              </div>
+              <div className="kf-item-g">
+                {e.uhrzeit || ""}{e.funktion ? ` · ${e.funktion}` : ""}{e.kunde ? ` · ${e.kunde}` : ""}
+              </div>
+
+              {/* Bandeau de rejet — motif + note du LN-Managers */}
+              {e.status === "abgelehnt" &&
+                <div className="kf-abl">
+                  ✕ {tt("Abgelehnt")}{e.motiv ? `: ${e.motiv}` : ""}
+                  {e.note && <div style={{ fontWeight: 600, marginTop: 3 }}>„{e.note}“</div>}
+                </div>}
+
+              {/* Fichiers déposés (Wortlaut 57 : un LN peut porter PLUSIEURS PDF) */}
+              {(e.dateien || []).length > 0 &&
+                <div className="kf-item-z">
+                  {(e.dateien || []).map((d, i) =>
+                    <button key={d.fileId || i} className="linkbtn"
+                      onClick={() => oeffnen(d)}>📎 {d.fname || `${tt("Nachweis")} ${i + 1}`}</button>)}
+                </div>}
+
+              {/* n°61 : le Zeitraum du Nachweis — saisi par le Sakra. */}
+              {["angefordert", "abgelehnt", "eingereicht"].includes(e.status) &&
+                <div className="kf-item-z no-print">
+                  <span className="fns">{tt("Zeitraum des Nachweises")}:</span>
+                  <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+                    value={(zr[e.key] && zr[e.key].von) || (zeitraumVon(e) || {}).von || ""}
+                    onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), von: ev.target.value } }))}/>
+                  <span className="fns">→</span>
+                  <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
+                    value={(zr[e.key] && zr[e.key].bis) || (zeitraumVon(e) || {}).bis || ""}
+                    onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), bis: ev.target.value } }))}/>
+                  {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</span>}
+                </div>}
+
+              {/* n°207 : une journée éteinte SANS qu'il y ait touché doit dire
+                  par quoi. Sinon il croit à un oubli de l'app — ou redépose. */}
+              {e.gedecktVon && e.rec && e.rec.zeitraum &&
+                <div className="fns">✓ {tt("Durch den Nachweis dieser Baustelle abgedeckt")} ({e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</div>}
+
+              {/* Actions selon statut */}
+              <div className="kf-item-z no-print">
+                {e.status === "angefordert" &&
+                  <button className="btn-prim" disabled={laueft || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => hochladen(e)}>
+                    {laueft ? tt("Wird hochgeladen …") : `📤 ${tt("Leistungsnachweis hochladen")}`}
+                  </button>}
+
+                {e.status === "abgelehnt" &&
+                  <button className="btn-prim" disabled={laueft || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => hochladen(e)}>
+                    {laueft ? tt("Wird hochgeladen …") : `🔄 ${tt("Korrigieren & neu hochladen")}`}
+                  </button>}
+
+                {e.status === "eingereicht" && <>
+                  <span className="kf-vh">⏳ {tt("Wird vom LN-Management geprüft")}</span>
+                  <button className="linkbtn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => hochladen(e)}>{tt("neu hochladen")}</button>
+                  <button className="linkbtn warn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => zuruecknehmen(e)}>{tt("entfernen")}</button>
+                </>}
+
+                {e.status === "akzeptiert" &&
+                  <span className="ln-ok">✓ {tt("Akzeptiert — LN auf der Baustelle gesetzt")}</span>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Wortlaut 57 : `multiple` — plusieurs PDF pour UN Leistungsnachweis.
+          23.10.2026 — et PLUS DE PHOTO : « uniquement et exclusivement en
+          pdf ». L'`accept` vient de l'autorité du format, il ne se réécrit
+          pas ici ; il ne garde rien non plus (`dateiWaehlen` garde). */}
+      <input ref={fileRef} type="file" accept={PDF_ACCEPT} multiple
+        style={{ display: "none" }} onChange={dateiWaehlen} />
+
+      <div className="hint">
+        {tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei hoch — nur PDF wird angenommen; das LN-Management prüft und hakt den LN auf der Baustelle ab.")}
+      </div>
+
+      {/* Canal groupe : le Sakra échange en temps réel avec le LN-Management et
+          tous les Sakras de l'entreprise (Wortlaut §14). */}
+      <SakraKanal data={data} mich={{ name, id: (me && me.id) || null, istSakra: true }} toast={toast} />
+
+      {ansicht.datei &&
+        <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
+    </div>
+  );
+}

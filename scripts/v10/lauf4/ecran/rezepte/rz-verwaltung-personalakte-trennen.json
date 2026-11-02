@@ -1,0 +1,11 @@
+{
+  "familie": "rz-verwaltung-personalakte-trennen",
+  "schirm": "dokumente",
+  "braucht": [],
+  "toren": ["verwaltungRepository.personalakteTrennen"],
+  "schritte": [
+    { "geh": "dokumente" },
+    { "warte": "verwaltung.uebersicht" }
+  ],
+  "anmerkung": "src/modules/verwaltung/components/VerwaltungBereich.jsx:148 (useEffect, appelé au montage, aucun bouton) ; App.jsx:6027 rend VerwaltungBereich pour la vue « dokumente » (parmi sept) ; « verwaltung.uebersicht » (VerwaltungBereich.jsx:465) confirme l'écran monté. Aucun clic : la porte n'en a pas."
+}

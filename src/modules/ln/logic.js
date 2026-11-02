@@ -1,0 +1,483 @@
+// ============================================================
+//  Leistungsnachweis — logique pure côté Sakra (PLAN-V2 §2.4, P4 ;
+//  cahier §12/§13/§14). Fonctions testables sans React.
+//
+//  Wortlaut (docs/ANFORDERUNGEN-WORTLAUT.md) :
+//    « dans le konto mitarbeiter il ya un nouveau bereich leistungsnachweis.
+//      a chaque schicht le Leistungsnachweis sera demander au Sakra dans son
+//      profil.. et lorsquil est envoyer le LN bearbeiter le prüfen et peut
+//      rejetter en ecrivant une note specifiant pourquoi il rejette et la le
+//      meme mitarbeter sera sommé de corriger et re-envoyer le LN. »
+//    « c est lorsqu il accepte le LN associer a un schicht precis que le Ln se
+//      coche sur le dit chantier. »
+//
+//  RÉTROCOMPATIBILITÉ (state:ln v1, INCHANGÉ) : la source reste la même map
+//    keyée `${tag}|${bi}|${d}` avec le rec v1 :
+//      { st:''|'hochgeladen'|'digital'|'whatsapp'|'geprueft'|'abgelehnt'|'excel',
+//        wer, ts, fileId?, fname?, motiv?, pruefer?, pruefTs? }
+//    Le cycle v2 (angefordert/eingereicht/abgelehnt/akzeptiert) est un simple
+//    MAPPING de lecture au-dessus de ce rec + du haken plan (schicht.ln='X').
+//    Aucun champ v1 n'est renommé : le LNView v1 et la vue MA v1 continuent de
+//    lire/écrire state:ln exactement comme avant.
+// ============================================================
+import { weekEinsaetze } from "../../lib/woche.js";
+import { isSakraFn } from "../../lib/lohn.js";
+import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
+import { isX, clean, gleicherName } from "../../lib/format.js";
+
+/** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
+export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
+
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S161-1 / S161-4 / S159-1 — LE MOIS D'UNE CLÉ LN,
+//  CALCULÉ UNE SEULE FOIS ET JUSTE.
+//
+//  Trois portes du LN lisaient le mois à la main, avec la même regex :
+//    /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/
+//  puis `20${jahr} + "-" + ${monatDesMontags}`. Deux fautes dedans.
+//
+//  ① L'ANNÉE EST CELLE DU DIMANCHE. Un weekTag s'écrit « jour.mois du LUNDI –
+//  jour.mois.ANNÉE du DIMANCHE ». Sur « 29.12-04.01.27 », cette lecture
+//  rendait « 2027-12 » : le verrou interrogeait un mois qui n'existe pas
+//  encore, répondait « ouvert », et un refus de LN passait dans un décembre
+//  2026 déjà clôturé. Une semaine par an — celle qui porte le Nouvel An.
+//
+//  ② LE MOIS EST CELUI DU JOUR, PAS DU LUNDI. La clé porte l'INDEX du jour
+//  (`${tag}|${bi}|${d}`) : dans une semaine à cheval sur deux mois, le
+//  contrôle se posait toujours sur le mois du lundi, quel que soit le jour
+//  déposé ou jugé.
+//
+//  `montagVonWeekTag` (lib/dates.js, n°191) porte déjà la règle de l'année —
+//  « si le mois du lundi est APRÈS celui du dimanche, le lundi appartient à
+//  l'année précédente ». On l'emploie, au lieu d'une troisième copie.
+//
+//  Un mois illisible rend `null` : le doute ne refuse jamais (c'est la règle
+//  déjà écrite à `lnMonatVerriegelt` et à `einreichen`).
+// ------------------------------------------------------------
+/** « AAAA-MM » du JOUR que désigne une clé LN `${tag}|${bi}|${d}`.
+ *  Pour une clé de box (`…|box`), le mois du lundi — la box porte sa période,
+ *  et ses portes reçoivent le mois exact par leur paramètre `monat`. */
+export function lnMonatAusKey(key) {
+  const teile = String(key || "").split("|");
+  if (teile.length < 3) return null;
+  const d = teile.pop(); teile.pop();           // index du jour, puis bi
+  const montag = montagVonWeekTag(teile.join("|"));
+  if (!montag) return null;
+  const i = Number(d);
+  const tagDatum = Number.isFinite(i) ? dayDate(montag, i) : montag;
+  const iso = tagDatum ? isoDay(tagDatum) : "";
+  return iso ? iso.slice(0, 7) : null;
+}
+
+/** Tous les mois « AAAA-MM » touchés par une période de jours ISO, bornes
+ *  comprises. Une période illisible rend `[]` — aucun verdict. */
+export function monateImZeitraum(von, bis) {
+  const a = String(von || "").slice(0, 10), b = String(bis || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a) || !/^\d{4}-\d{2}-\d{2}$/.test(b)) return [];
+  const [von0, bis0] = a <= b ? [a, b] : [b, a];
+  const out = [];
+  let j = Number(von0.slice(0, 4)), m = Number(von0.slice(5, 7));
+  const jEnde = Number(bis0.slice(0, 4)), mEnde = Number(bis0.slice(5, 7));
+  // Borne de sûreté : 1200 mois (100 ans) — une période absurde ne boucle pas.
+  for (let n = 0; n < 1200 && (j < jEnde || (j === jEnde && m <= mEnde)); n++) {
+    out.push(`${j}-${String(m).padStart(2, "0")}`);
+    m += 1;
+    if (m > 12) { m = 1; j += 1; }
+  }
+  return out;
+}
+
+// ============================================================
+//  n°110 — LE GROS WARNUNG : LN inexistant, tant que pas bearbeitet.
+//  Règle n°55 : seul STORNIERT est dispensé de LN — les Ausfallschichten
+//  warnen aussi. « Bearbeitet » = le haken LN du plan (D.ln = X).
+// ============================================================
+/** Le BÜP porte le LN comme le Sakra (codes 325 BÜP / 350 HBÜP). */
+export const traegtLn = (funktion) => {
+  const code = String(funktion || "").trim().split(/\s+/)[0];
+  return isSakraFn(funktion) || code === "325" || code === "350";
+};
+
+/** Les Schichten PASSÉES de CE Mitarbeiter (Sakra/BÜP) sans LN — sa bannière. */
+export function lnFehltFuerMa({ weeks = [], name, heute = new Date() } = {}) {
+  const heuteIso = isoDay(heute);
+  const out = [];
+  for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
+    if (!gleicherName(e.name, name) || !traegtLn(e.funktion)) continue;   // n°320
+    if (clean(e.status) === "Storniert") continue;   // n°55
+    if (e.ln) continue;                              // haken = bearbeitet
+    const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
+    if (!iso || iso >= heuteIso) continue;           // seul le passé warnt
+    out.push({ weekTag: w.tag, tag: e.tag, datum: iso, baustelle: e.baustelle, funktion: e.funktion });
+  }
+  return out.sort((a, b) => a.datum.localeCompare(b.datum));
+}
+
+/** Toutes les Schichten passées sans LN — la bannière du LN-Managers. */
+export function lnFehltGesamt({ weeks = [], heute = new Date() } = {}) {
+  const heuteIso = isoDay(heute);
+  const je = new Map(); // weekTag|bi|d -> {baustelle, datum, sakras[]}
+  for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
+    if (clean(e.status) === "Storniert" || e.ln) continue;
+    const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
+    if (!iso || iso >= heuteIso) continue;
+    const k = `${w.tag}|${e.block}|${e.tag}`;
+    if (!je.has(k)) je.set(k, { key: k, weekTag: w.tag, datum: iso, baustelle: e.baustelle, verantwortlich: [] });
+    if (traegtLn(e.funktion)) je.get(k).verantwortlich.push(e.name);
+  }
+  return [...je.values()].sort((a, b) => a.datum.localeCompare(b.datum));
+}
+
+/** Wortlaut 55 (04.08) : SEUL « Storniert » sort du circuit LN. Une
+ *  Ausfallschicht — bezahlt OU unbezahlt — reste LN-pflichtig : l'entreprise
+ *  reçoit les sous dans les deux cas ; « unbezahlt » ne parle que de la paie
+ *  du Mitarbeiter. statusWirkung reste intact (53/54) — ce filtre est LN-only,
+ *  aligné sur management.js (§08/§09 : « ≠ zaehlt, qui exempte à tort »). */
+//  CORRECTION 08.08 (banc transversal) : `unbestaetigt` manquait. La porte de
+//  confirmation commande la PAIE du Mitarbeiter, pas la FACTURE au client :
+//  le travail a été fait. Sans ce drapeau, un simple oubli de clic sortait la
+//  Schicht du périmètre LN — plus personne ne réclamait son justificatif, et le
+//  chantier devenait non facturable sans que rien ne l'annonce.
+export const lnRelevant = (e) =>
+  !!(e && ((e.wirk && (e.wirk.zaehlt || e.unbestaetigt))
+    || /^Ausfallschicht/i.test(clean(e.status))));
+
+// ------------------------------------------------------------
+//  Cycle v2 & mapping depuis le rec v1
+// ------------------------------------------------------------
+export const LN_STATUS = ["angefordert", "eingereicht", "abgelehnt", "akzeptiert", "abgeleitet", "unterschrieben"];
+
+// 516 : deux états neufs, lus dans la Dokumentenablage et non dans state:ln :
+// le Leistungsnachweis DÉRIVÉ du plan (507), à signer, et le même une fois
+// SIGNÉ dans l'app. Un rec de state:ln (fichier déposé, refusé, accepté)
+// garde la main ; ces deux états ne s'écrivent que là où state:ln se tait.
+export const LN_STATUS_META = {
+  angefordert: { label: "Angefordert", farbe: "orange", ic: "📄" },
+  eingereicht: { label: "Eingereicht", farbe: "blau", ic: "⏳" },
+  abgelehnt:   { label: "Abgelehnt",   farbe: "rot",   ic: "✕" },
+  akzeptiert:  { label: "Akzeptiert",  farbe: "gruen", ic: "✓" },
+  abgeleitet:  { label: "Zur Unterschrift", farbe: "blau", ic: "✍" },
+  unterschrieben: { label: "Unterschrieben", farbe: "gruen", ic: "✓" },
+};
+/** Un Leistungsnachweis EXISTE pour la Schicht (516) : accepté comme fichier,
+ *  ou dérivé du plan et rangé (signé ou à signer). « Ohne LN » ne compte
+ *  plus une Schicht dont le document est né. */
+export const lnVorhanden = (status) => status === "akzeptiert" || status === "abgeleitet" || status === "unterschrieben";
+export const lnFarbe = (status) => (LN_STATUS_META[status] || LN_STATUS_META.angefordert).farbe;
+
+// ------------------------------------------------------------
+//  3 SOURCES d'un LN (Wortlaut : « Le LN es pris soit des SAkra, des
+//  mitarbeiter, soit le LN manager peut lui meme l upload et le zuordnen a un
+//  chantier selon le einsatzzeitraum ») :
+//    (a) 'sakra'       — fourni par le Sakra du Schicht (cas historique v1),
+//    (b) 'mitarbeiter' — fourni par un Mitarbeiter (non-Sakra) sur son Schicht,
+//    (c) 'ln_manager'  — uploadé DIRECTEMENT par le LN-Manager, puis zugeordnet
+//                        par Einsatzzeitraum.
+//  Rétrocompatibilité : un rec v1 sans champ `quelle` = fourni par le Sakra.
+// ------------------------------------------------------------
+export const LN_QUELLE = ["sakra", "mitarbeiter", "ln_manager"];
+export const LN_QUELLE_META = {
+  sakra:       { label: "Sakra",         kurz: "SA",  ic: "🦺" },
+  mitarbeiter: { label: "Mitarbeiter",   kurz: "MA",  ic: "👷" },
+  ln_manager:  { label: "LN-Management", kurz: "LNM", ic: "🗂" },
+};
+/** Source d'un LN (défaut rétrocompatible : 'sakra' pour les recs v1). */
+export const quelleVon = (rec) => (rec && rec.quelle) || "sakra";
+export const quelleMeta = (q) => LN_QUELLE_META[q] || LN_QUELLE_META.sakra;
+
+/** Statut v2 dérivé du rec v1 (+ haken plan). Aucune écriture : lecture seule.
+ *    absent / st vide  → 'akzeptiert' si le Schicht porte déjà le haken (LN
+ *                        liegt vor par Excel/WhatsApp v1), sinon 'angefordert'.
+ *    'hochgeladen'/'digital'          → 'eingereicht' (attend la Prüfung)
+ *    'geprueft'/'whatsapp'/'excel'    → 'akzeptiert'
+ *    'abgelehnt'                      → 'abgelehnt'  (à corriger & renvoyer). */
+export function mapStatus(rec, planX = false) {
+  if (!rec || rec.st == null || rec.st === "") return planX ? "akzeptiert" : "angefordert";
+  switch (rec.st) {
+    case "hochgeladen":
+    case "digital": return "eingereicht";
+    case "geprueft":
+    case "whatsapp":
+    case "excel": return "akzeptiert";
+    case "abgelehnt": return "abgelehnt";
+    default: return "eingereicht";
+  }
+}
+
+/** 24.09.2026 — LES ÉTATS D'UN REC QUI SONT UNE ACCEPTATION, et eux seuls.
+ *  Une carte peut paraître « akzeptiert » sans que son rec le soit : par la
+ *  croix du plan (`planX`, ci-dessus) ou par la Zuordnung confirmée de sa
+ *  box. Mesuré sur le staging : la carte « B01 · 05.10 » affichait
+ *  « ✓ AKZEPTIERT » et offrait « ↩ Entscheidung zurücknehmen », mais son rec
+ *  était `hochgeladen` (l'acceptation avait déjà été reprise, la box restait
+ *  confirmée à la main) — et la porte refusait « Dieser LN ist nicht
+ *  akzeptiert » à chaque clic. Seuls ces trois états se reprennent par
+ *  `akzeptanzZuruecknehmen` ; managementRepository.js lit cette même liste. */
+export const LN_AKZEPTIERT_ST = ["geprueft", "whatsapp", "excel"];
+export const lnRecAkzeptiert = (rec) => !!rec && LN_AKZEPTIERT_ST.includes(rec.st);
+
+// ------------------------------------------------------------
+//  Éligibilité & Schichten du Sakra
+// ------------------------------------------------------------
+/** true si ce Mitarbeiter tient une fonction Sakra sur au moins une Schicht :
+ *  seul ce cas ouvre le Bereich Leistungsnachweis dans son Konto. */
+// n°94 : « est-il Sakra ? » sert ici à ouvrir le Bereich LN du Mitarbeiter.
+// Un BÜP porte le même Nachweis (`traegtLn`) — lui fermer l'écran revenait à
+// lui réclamer un justificatif qu'il ne pouvait pas déposer.
+export function istSakra(data, name) {
+  if (!data || !name) return false;
+  return (data.weeks || []).some((week) =>
+    weekEinsaetze(week).some((e) => gleicherName(e.name, name) && traegtLn(e.funktion)));
+}
+
+/** Wortlaut 24.07 : « c'est le Sakra qui est responsable ; s'il n'y a pas de
+ *  Sakra dans une équipe c'est TOUTE L'ÉQUIPE ; et il peut y avoir 2 Sakras,
+ *  alors les 2 sont responsables. »
+ *  Ces deux fonctions sont la SEULE définition de la responsabilité LN côté
+ *  client — miroir exact de ln_zustaendig() en base (migration P9l). */
+// n°94 : le BÜP répond du LN au même titre. « 2 Sakras → les 2 sont
+// responsables » (Wortlaut 24.07) vaut donc aussi pour Sakra + BÜP.
+export function sakrasDesTeams(team) {
+  return (team || []).filter((e) => traegtLn(e.funktion));
+}
+
+export function istLnZustaendig(team, name) {
+  if (!team || !name) return false;
+  const sakras = sakrasDesTeams(team);
+  // Un ou PLUSIEURS Sakras → eux seuls, tous.
+  // n°320 : `e.name` vient de la cellule du plan (déjà `clean`), `name` des
+  // Stammdaten (brut). Une espace surnuméraire et le Sakra n'était plus
+  // reconnu comme responsable de SON PROPRE Leistungsnachweis.
+  if (sakras.length) return sakras.some((e) => gleicherName(e.name, name));
+  // Aucun Sakra → toute l'équipe planifiée répond du LN.
+  return team.some((e) => gleicherName(e.name, name));
+}
+
+/** Le Bereich « Leistungsnachweise » du MA doit s'ouvrir dès qu'il répond
+ *  d'AU MOINS UN LN — pas seulement s'il est Sakra quelque part : une équipe
+ *  SANS Sakra n'aurait sinon personne pour déposer son LN (défaut 24.07). */
+export function istLnPflichtig(data, name) {
+  if (!data || !name) return false;
+  return (data.weeks || []).some((week) => {
+    const byBt = new Map();
+    for (const e of weekEinsaetze(week)) {
+      const k = `${e.block}:${e.tag}`;
+      if (!byBt.has(k)) byBt.set(k, []);
+      byBt.get(k).push(e);
+    }
+    for (const [, team] of byBt) {
+      if (!istLnZustaendig(team, name)) continue;
+      const mein = team.find((e) => gleicherName(e.name, name));
+      if (lnRelevant(mein)) return true;
+    }
+    return false;
+  });
+}
+
+/** Toutes les Schichten où CE Mitarbeiter est le Sakra désigné (le LN lui est
+ *  demandé). Wortlaut 55 : seul Storniert est exclu du circuit LN — les
+ *  Ausfallschichten (bezahlt/unbezahlt) restent dedans. Trié par date. */
+export function sakraSchichten(data, name) {
+  const out = [];
+  (data && data.weeks || []).forEach((week, wi) => {
+    const eins = weekEinsaetze(week);
+    const byBt = new Map();
+    for (const e of eins) {
+      const k = `${e.block}:${e.tag}`;
+      if (!byBt.has(k)) byBt.set(k, []);
+      byBt.get(k).push(e);
+    }
+    for (const [k, team] of byBt) {
+      // Wortlaut 24.07 : les Sakras (TOUS) sinon TOUTE l'équipe — avant, seul
+      // le PREMIER Sakra était retenu et une équipe sans Sakra était ignorée
+      // (le LN n'apparaissait alors chez personne).
+      if (!istLnZustaendig(team, name)) continue;
+      const sak = team.find((e) => gleicherName(e.name, name));   // n°320
+      if (!lnRelevant(sak)) continue;
+      const [bi, d] = k.split(":").map(Number);
+      const dayCell = (week.blocks && week.blocks[bi] && week.blocks[bi].days[d]) || {};
+      out.push({
+        tag: week.tag, wi, bi, d,
+        key: lnKey(week.tag, bi, d),
+        baustelle: sak.baustelle || "",
+        dd: dayDate(week.monday, d),
+        uhrzeit: sak.uhrzeit || "",
+        kunde: sak.kunde || "",
+        funktion: sak.funktion || "",
+        status: sak.status || "",
+        zaehlt: !!(sak.wirk && sak.wirk.zaehlt),
+        planX: isX(dayCell.ln || ""),
+      });
+    }
+  });
+  out.sort((a, b) => ((a.dd && a.dd.getTime()) || 0) - ((b.dd && b.dd.getTime()) || 0));
+  return out;
+}
+
+/** Source (b) — Schichten où CE Mitarbeiter participe SANS être le Sakra désigné
+ *  de la Schicht : un MA non-Sakra peut lui aussi fournir le LN de son Schicht
+ *  (les Schichten dont il EST le Sakra sont déjà couvertes par sakraSchichten).
+ *  Mêmes règles LN (Wortlaut 55 : seul Storniert exclu), triées par date. */
+export function maSchichten(data, name) {
+  if (!data || !name) return [];
+  const out = [];
+  (data.weeks || []).forEach((week, wi) => {
+    const eins = weekEinsaetze(week);
+    const byBt = new Map();
+    for (const e of eins) {
+      const k = `${e.block}:${e.tag}`;
+      if (!byBt.has(k)) byBt.set(k, []);
+      byBt.get(k).push(e);
+    }
+    for (const [k, team] of byBt) {
+      const mine = team.find((e) => gleicherName(e.name, name));   // n°320
+      if (!mine) continue;
+      const sakras = sakrasDesTeams(team);
+      // Exclusion alignée sur la responsabilité (Wortlaut 24.07) : sans ça, le
+      // 2ᵉ Sakra et les équipes SANS Sakra apparaîtraient DEUX fois (déjà
+      // listés par sakraSchichten, qui couvre désormais tous les responsables).
+      if (istLnZustaendig(team, name)) continue;
+      if (!lnRelevant(mine)) continue;
+      const [bi, d] = k.split(":").map(Number);
+      const dayCell = (week.blocks && week.blocks[bi] && week.blocks[bi].days[d]) || {};
+      out.push({
+        tag: week.tag, wi, bi, d,
+        key: lnKey(week.tag, bi, d),
+        baustelle: mine.baustelle || "",
+        dd: dayDate(week.monday, d),
+        uhrzeit: mine.uhrzeit || "",
+        kunde: mine.kunde || "",
+        funktion: mine.funktion || "",
+        status: mine.status || "",
+        zaehlt: !!(mine.wirk && mine.wirk.zaehlt),
+        planX: isX(dayCell.ln || ""),
+        // TOUS les Sakras (il peut y en avoir 2) — « — » si l'équipe n'en a pas.
+        sakra: sakras.map((e) => e.name).join(", "),
+      });
+    }
+  });
+  out.sort((a, b) => ((a.dd && a.dd.getTime()) || 0) - ((b.dd && b.dd.getTime()) || 0));
+  return out;
+}
+
+// ------------------------------------------------------------
+//  Vue : Schichten + statut LN, triées « à faire d'abord »
+// ------------------------------------------------------------
+// Ordre : ce que le Sakra doit traiter en premier (abgelehnt = urgence de
+// correction, puis angefordert), puis en attente, puis clos.
+const SORT_RANG = { abgelehnt: 0, angefordert: 1, eingereicht: 2, akzeptiert: 3 };
+
+// ============================================================
+//  n°207 — UN NACHWEIS COUVRE SA PÉRIODE, PAS SEULEMENT SON JOUR.
+//
+//  Le dépôt écrit déjà la période, et le code le dit lui-même :
+//    « le sakra upload un LN met le zeitraum » — la période couverte par CE
+//      Nachweis ; à l'acceptation, le haken couvre tout.
+//  La promesse n'était tenue NULLE PART : ni `lnEintraege` (l'écran du
+//  Sakra), ni le constructeur de journées du LN-Management, ni
+//  `akzeptieren` ne lisaient ce champ. Mesuré en production le 17.08 :
+//  `P-TEST22-JAHRESWECHSEL`, Nachweis déposé pour 30.12.26 → 01.01.27, et
+//  le vendredi 01.01 de la MÊME Baustellenbox réclamait toujours le sien.
+//
+//  LA COUVERTURE EST DÉRIVÉE, PAS RECOPIÉE. On ne duplique aucun
+//  enregistrement : une seule règle, lue par les deux écrans. Un LN déjà
+//  stocké devient donc couvrant sans migration — et retirer le Nachweis
+//  rend aussitôt leur dû aux journées qu'il couvrait.
+//
+//  PORTÉE — la BAUSTELLENBOX (`semaine|bloc`), jamais au-delà. Ce n'est pas
+//  mon choix : la maison l'écrit déjà côté Disposition, « Ein LN je
+//  Baustellenbox über den ganzen Zeitraum ». Deux chantiers distincts le
+//  même jour restent deux Nachweise.
+// ============================================================
+/** Les statuts qui VALENT couverture. Un refus ne couvre rien — sinon un
+ *  Nachweis rejeté éteindrait les journées voisines, ce qui est l'inverse
+ *  du but. Une entrée vide non plus. */
+const DECKT = ["hochgeladen", "digital", "geprueft", "whatsapp", "excel"];
+
+/** Le Nachweis d'une AUTRE journée de la même Baustellenbox dont la période
+ *  englobe ce jour — ou null. `key` est la journée examinée : son propre
+ *  enregistrement ne se couvre jamais lui-même. */
+export function deckenderLn(lnState, { tag, bi, dd, key } = {}) {
+  if (!lnState || !tag || bi == null || !dd) return null;
+  const jour = isoDay(dd);
+  if (!jour) return null;
+  const prefix = `${tag}|${bi}|`;
+  for (const k of Object.keys(lnState)) {
+    if (k === key || !k.startsWith(prefix)) continue;
+    // `<tag>|<bi>|box` est le Zeitraum de la Disposition : il a sa propre
+    // mécanique (`boxRec.tage`), on ne la double pas ici.
+    if (!/^\d+$/.test(k.slice(prefix.length))) continue;
+    const r = lnState[k];
+    if (!r || !DECKT.includes(r.st)) continue;
+    const z = r.zeitraum;
+    if (!z || !z.von || !z.bis) continue;
+    if (String(z.von) <= jour && jour <= String(z.bis)) return { key: k, rec: r };
+  }
+  return null;
+}
+
+/**
+ *  R3.3 — DER ZEITRAUM, DEN DER SAKRA HOCHLÄDT. Vorher war der Vorschlag
+ *  immer der Tag der Schicht : ein « Korrigieren & neu hochladen » auf einem
+ *  abgelehnten Mo–Fr-Nachweis schrumpfte ihn still auf Mo–Mo, Di–Fr fielen
+ *  zurück auf « angefordert ». Jetzt : die Eingabe, sonst der Zeitraum des
+ *  vorhandenen Nachweises, sonst der Tag ; « von » nach « bis » wird gedreht.
+ */
+export function sakraZeitraum(eintrag, eingabe = {}) {
+  const v = eingabe || {};
+  const z = eintrag && eintrag.rec && eintrag.rec.zeitraum;
+  const std = eintrag && eintrag.dd ? isoDay(eintrag.dd) : null;
+  let von = v.von || (z && z.von) || std;
+  let bis = v.bis || (z && z.bis) || std;
+  if (!von || !bis) return null;
+  if (String(von) > String(bis)) [von, bis] = [bis, von];
+  return { von, bis };
+}
+
+/** R3.3 — die Clé, auf der ein Sakra-Geste wirkt : die des DECKENDEN
+ *  Nachweises, wenn der Tag nur mitgedeckt ist. Sonst lief « entfernen » ins
+ *  Leere (« Upload entfernt », nichts geändert) und « neu hochladen » legte
+ *  einen zweiten Nachweis neben den ersten. */
+export const sakraZielKey = (eintrag) => (eintrag && (eintrag.gedecktVon || eintrag.key)) || null;
+
+export function lnEintraege(data, name, lnState = {}) {
+  const eintraege = sakraSchichten(data, name).map((s) => {
+    const eigen = lnState[s.key] || null;
+    // Sa propre ligne d'abord ; à défaut, celle qui le couvre déjà.
+    const deckung = eigen ? null : deckenderLn(lnState, s);
+    const rec = eigen || (deckung && deckung.rec) || null;
+    const status = mapStatus(rec, s.planX);
+    return {
+      ...s, rec, status,
+      // Ce qui distingue « j'ai déposé ce jour-là » de « un autre jour me
+      // couvre » : l'écran doit pouvoir le dire, sinon le Sakra ne comprend
+      // pas pourquoi une journée est éteinte sans qu'il y ait touché.
+      gedecktVon: deckung ? deckung.key : null,
+      quelle: quelleVon(rec),
+      motiv: rec && rec.st === "abgelehnt" ? (rec.motiv || "") : "",
+      note: (rec && rec.note) || "",
+      fileId: (rec && rec.fileId) || null,
+      fname: (rec && rec.fname) || "",
+      // Wortlaut 57 : TOUS les fichiers du LN (fileId/fname = le premier).
+      dateien: (rec && Array.isArray(rec.dateien) && rec.dateien.length)
+        ? rec.dateien
+        : (rec && rec.fileId ? [{ fileId: rec.fileId, fname: rec.fname || "" }] : []),
+      lnId: (rec && rec.lnId) || null, // pont éventuel vers l'id table (backend tables)
+    };
+  });
+  eintraege.sort((a, b) => {
+    const r = (SORT_RANG[a.status] ?? 9) - (SORT_RANG[b.status] ?? 9);
+    if (r !== 0) return r;
+    return ((a.dd && a.dd.getTime()) || 0) - ((b.dd && b.dd.getTime()) || 0);
+  });
+  return eintraege;
+}
+
+/** Compteurs par statut + `offen` = ce qui reste À FAIRE au Sakra (angefordert
+ *  + abgelehnt) → badge / notification à l'ouverture. */
+export function lnBilanz(eintraege) {
+  const z = { angefordert: 0, eingereicht: 0, abgelehnt: 0, akzeptiert: 0, gesamt: 0 };
+  for (const e of eintraege || []) { z[e.status] = (z[e.status] || 0) + 1; z.gesamt++; }
+  z.offen = z.angefordert + z.abgelehnt;
+  return z;
+}

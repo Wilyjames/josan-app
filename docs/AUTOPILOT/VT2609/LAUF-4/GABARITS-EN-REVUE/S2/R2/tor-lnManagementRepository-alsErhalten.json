@@ -1,0 +1,11 @@
+{
+  "familie": "tor-lnManagementRepository-alsErhalten",
+  "schirm": "ln",
+  "braucht": ["baustelle", "wer"],
+  "toren": ["lnManagementRepository.alsErhalten"],
+  "schritte": [
+    { "klick": "button:has-text(\"Nach Tag\")", "nav": true },
+    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")):has-text(\"${eingabe.wer}\") button.linkbtn:has-text(\"per WhatsApp erhalten\")" }
+  ],
+  "anmerkung": "LnManagementView.jsx:573-582 : bouton « 📱 per WhatsApp erhalten ✓ » direct, sans dialogue (mgmt.alsErhalten(e)), visible quand needsLn && lnStatus!==\"eingereicht\". rec vaut null pour ce geste (aucun fichier encore reçu) — scopé par le titre de Baustelle ET le nom de l'Ansprechpartner/équipe affiché sur la carte (eingabe.wer), seuls champs lisibles communs à la carte. 2 des 3 gestes #kontrolle tombent dans la semaine par défaut 23.11-29.11.26 ; la variante ohne-m2 (30.11-06.12.26) restera non jouable par cette recette, faute de champ-semaine lisible dans eingabe — accepté, pas un faux vert (le clic ne trouverait simplement aucune carte, échec visible). Catalogue vérifié sans doublon."
+}

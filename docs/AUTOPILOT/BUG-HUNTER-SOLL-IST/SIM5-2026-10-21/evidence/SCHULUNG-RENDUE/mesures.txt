@@ -1,0 +1,81 @@
+======================================================================
+ SIM5 lot A — SCHULUNG cote Verwaltung RENDUE — mesures rejouables
+ 23.10.2026 · branche sim5/provenance-1a1 · base = HEAD c042973c0
+======================================================================
+
+--- 1. LE 1:1, mesure CONTRE LA BASE et non a l'oeil -----------------
+src/modules/verwaltung/repository.js                       base  3900   maintenant  3900
+src/modules/verwaltung/logic.js                            base  1472   maintenant  1472
+src/modules/verwaltung/components/VerwaltungBereich.jsx    base  3113   maintenant  3113
+src/modules/notifications/ereignisse.js                    base  2081   maintenant  2081
+
+  (les quatre fichiers cites par numero de ligne dans docs/ :
+   repository.js 2605 citations, VerwaltungBereich.jsx 6291,
+   logic.js 85, notifications/ereignisse.js 67 — ce dernier PAS TOUCHE.)
+
+--- 2. CE QUI A CHANGE, ligne par ligne, dans les fichiers cites -----
+4	4	src/modules/verwaltung/components/VerwaltungBereich.jsx
+1	1	src/modules/verwaltung/logic.js
+10	10	src/modules/verwaltung/repository.js
+
+  autant d'ajoutees que de retirees dans chaque = remplacement sur place.
+
+--- 3. i18n : cinq libelles, cinq langues, le jour meme --------------
+base  : 69046 lignes
+apres : 69071 lignes   (+25 = 5 libelles x 5 langues)
+25	0	src/i18n.auto.js
+  5 /5  Schulung abgesagt
+  5 /5  Schulung wieder angesetzt
+  5 /5  Ort (optional)
+  5 /5  Hinweis an den Mitarbeiter ist nicht rausgegangen
+  5 /5  Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt
+  deja traduit, rien a payer :
+  5 /5  Ort (le jeton de l'avis)
+  TROU ANTERIEUR, et je ne le bouche pas ici :
+  0 /5  Thema ist Pflicht (motif voisin du mien dans logic.js)
+
+--- 4. COMBIEN DE CLES PAR LANGUE (aucune langue en retard) ----------
+  mesure par parsing : fr/en/tr/pl/ro = 13274 chacune (voir §5 du doc)
+
+--- 5. LE ROUGE D'ABORD, et ce que j'ai la pour le prouver ------------
+
+Les trois etats du banc, observes dans l'ordre :
+
+  (a) banc ecrit, modules neufs presents mais portes non branchees
+        ->  10 echecs / 3 reussites (14 cas au total apres ajout du ⑭)
+            les 3 verts etaient ⑩ ⑪ ⑫ : les ACQUIS de ma mesure
+            (l'annonce part sur une modification, la Gruppenschulung
+            reste `ma:*`, et le 1:1) — ils devaient etre verts AVANT
+            et apres, c'est toute leur raison d'etre.
+  (b) portes branchees, instrument encore fautif
+        ->  2 echecs / 12 reussites  (cas ③ : 3 annulations au lieu
+            de 1 ; cas ④ : 4 annonces au lieu de 1 — mon beforeEach
+            n'appelait pas `_resetDemo()`, cf. §6 du document)
+  (c) instrument corrige
+        ->  14 reussites / 14
+
+CE QUE JE N'AI PAS, ET JE LE DIS : la SORTIE BRUTE de l'etat (a) n'a
+pas ete capturee dans un fichier au moment ou elle est passee. Et un
+rejeu naif ne la reproduit PAS : revenir les sources a la base enleve
+`schulungAvis.js`, que `repository.js` importe -> le banc echoue au
+CHARGEMENT (« Cannot find module »), zero cas joue. C'est exactement le
+piege que j'ai deja ecrit deux fois (constat ⑤ de
+RELECTURE-TOLERANCE-KRAFTSTOFF.md, et mon propre banc LN garder) : un
+rouge de chargement ne distingue aucune implementation d'aucune autre.
+Les nombres ci-dessus sont donc un RELEVE, pas une preuve rejouable —
+je ne les presente pas autrement.
+
+Ce qui EST rejouable a toute heure, et qui porte le vrai poids :
+  - les §1 a §4 ci-dessus (le 1:1 contre la base, l'i18n) ;
+  - le cas ⑫, qui MESURE les quatre nombres de lignes et rougit a la
+    ligne pres si quelqu'un insere dans un fichier cite ;
+  - le cas ⑭, qui mesure le CABLAGE de l'ecran (champ importe, champ
+    pose, avis retenu, avis tombe DIT, niveau `warn` et non `err`) ;
+  - les cas ⑨ et ⑩, qui prouvent le refus sans date — ce que les cinq
+    fixtures datees au §5 du document ne prouvent plus.
+
+--- 6. LES VOISINS ---------------------------------------------------
+
+  src/modules/verwaltung  ->  80 fichiers, 1018 tests, TOUT VERT
+    (3 rouges d'abord, les 5 fixtures du §5 du document, toutes
+     reparees en AJOUTANT une date, jamais en retirant une assertion)

@@ -1,0 +1,57 @@
+{
+  "quand": "2026-10-22T12:52:56.583Z",
+  "S054": {
+    "p-sim5-m01": {
+      "ma": "p-sim5-m01",
+      "nom": "Alice Muster",
+      "role_fixture": "conductrice SIM5-VA",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "onboarding_ferme_pendant_attente": false,
+        "attente_ms": 35254
+      },
+      "section_posee": true,
+      "attente_section_ms": 10,
+      "section_texte": "🚗\nMEIN FAHRZEUG\nÜbernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.",
+      "vehicule_affiche": false,
+      "bouton_rueckgabe_protokoll": 0,
+      "aucun_vehicule_affiche": false,
+      "ecritures": []
+    },
+    "p-sim5-m02": {
+      "ma": "p-sim5-m02",
+      "nom": "Benoit Muster",
+      "role_fixture": "passager SIM5-VA",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": false,
+        "attente_ms": 45697
+      },
+      "section_posee": false,
+      "attente_section_ms": 45404,
+      "corps_texte": "JOSAN\nCOCKPIT\nWIRD GELADEN\n⚠ STAGING · TEST",
+      "ecritures": []
+    },
+    "p-sim5-m03": {
+      "ma": "p-sim5-m03",
+      "nom": "Cem Muster",
+      "role_fixture": "conducteur SIM5-VB",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": false,
+        "attente_ms": 45629
+      },
+      "section_posee": false,
+      "attente_section_ms": 45393,
+      "corps_texte": "GUTEN TAG\nCem Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n2\nCM\nHeute\nPlan\nStunden\nChat\n2\nMaterial\nAnträge\nProfil\nJOSAN DENKT MIT\n💬\nASSISTENT\nEin Antrag von dir wartet noch auf eine Antwort.\nurlaub\nWarum?\nErledigen\nDEINE LAGE\nHEUTE\nNichts offen\nNÄCHSTE 7 TAGE\nNichts offen\nNÄCHSTE 30 TAGE\nNichts offen\n🪞\nZwilling\nnicht gemessen\n🔭\nVorschau\n0\n💬\nAssistent\n0\n📚\nErfahrung\nnicht gemessen\n🧭\nKompass\n0\n⛓️\nKette\nnicht gemessen\n🛡️\nRadar\nnicht gemessen\n\nZwilling, Erfahrung, Kette, Radar · Für Mitarbeiter gibt es dafür noch keine Quelle.\n\nHeute\n22.10.2026\nCem Muster\nUNTERWEGS\n\nMIT NETZ Vom Server gelesen.\n\nFür unterwegs auf diesem Gerät gespeichert · 22.10.2026, 14:56\n\nJetzt übertragen\nAushänge zu bestätigen\n3\nVT2609-BE-EL4 Anschlag\n·\nnoch nicht bestätigt\nSonde VT2609 — consigne de sécurité (test campagne)\n·\nnoch nicht bestätigt\nVT2609 Sicherheitsanweisung (Kampagne, 25.09)\n·\nnoch nicht bestätigt\nLesen und bestätigen\n🛌\nFür heute steht keine Schicht in deinem Plan.\nFRAGE AN JOSAN\n🎤\nFragen\n\nDie Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.\n\nAbweichung melden\n0\n\nEtwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle bewertet, du musst nichts entscheiden.\n\nAbweichung melden\n\nDu hast noch nichts gemeldet.\n\n⚠ STAGING · TEST",
+      "ecritures": []
+    },
+    "p-sim5-m04": {
+      "erreur_fatale": "connexion refusée pour p-sim5-m04 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran)"
+    },
+    "p-sim5-m05": {
+      "erreur_fatale": "connexion refusée pour p-sim5-m05 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran)"
+    }
+  }
+}

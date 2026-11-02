@@ -1,0 +1,3 @@
+WARNING: Docker is not running
+Uploading asset (backfill): supabase/functions/backfill/index.ts
+{"project_ref":"uvtruhrykxkvjutbzkup","functions":["backfill"],"dashboard_url":"https://supabase.com/dashboard/project/uvtruhrykxkvjutbzkup/functions","message":"Deployed Functions."}

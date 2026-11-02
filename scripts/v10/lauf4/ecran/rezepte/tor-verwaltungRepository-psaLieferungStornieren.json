@@ -1,0 +1,12 @@
+{
+  "familie": "tor-verwaltungRepository-psaLieferungStornieren",
+  "schirm": "psakleidung",
+  "braucht": ["id", "grund"],
+  "toren": ["verwaltungRepository.psaLieferungStornieren"],
+  "schritte": [
+    { "klick": "[data-testid=\"psa-lieferung-zurueck-${eingabe.id}\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2690-2715 (écran psakleidung) : bouton réel, directement visible sur la ligne de la table des Bestellungen (b.status===\"geliefert\", PAS derrière un Papierkorb replié, contrairement à psaArtikelWiederherstellen/psaBestellungWiederherstellen) — RueckwegKnopf testId=\"psa-lieferung-zurueck-\"+b.id. Catalogue vérifié sans doublon."
+}

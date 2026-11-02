@@ -1,0 +1,13 @@
+{
+  "familie": "tor-planungRepository-praesenzSetzen",
+  "schirm": "plan",
+  "braucht": ["kasten"],
+  "toren": ["planungRepository.praesenzSetzen"],
+  "schritte": [
+    { "warte": "wochenplan.raster" },
+    { "fuelle": ".fsearch input", "wert": "$eingabe.kasten" },
+    { "klick": "wochenplan.zeile" },
+    { "warte": "k2-detail" }
+  ],
+  "anmerkung": "src/legacy/App.jsx:6984-7007 : l'effet du Wochenplan appelle planungRepository.praesenzSetzen(weekTag, offenerKasten) au montage, offenerKasten venant du titre du Kasten OUVERT. App.jsx:11663-11665 (.fsearch input) filtre la grille par nom de Baustelle ; App.jsx:6742 (data-anker=\"wochenplan.zeile\") ouvre le Kasten visé par $eingabe.kasten ; App.jsx:11832 (id=\"k2-detail\") confirme l'ouverture. MISE À JOUR (CET, K9 a964b4128) : braucht=[\"kasten\"] est redevenu sûr — la variante ok « ohne-r2 » (kasten='') n'est plus comptée manquante (seuls undefined/null le sont désormais, scripts/v10/lauf4/ecran/rezepte.mjs:93), et son '' remplit simplement le champ de recherche sans filtrer (toute la grille reste visible, premier Kasten cliqué)."
+}

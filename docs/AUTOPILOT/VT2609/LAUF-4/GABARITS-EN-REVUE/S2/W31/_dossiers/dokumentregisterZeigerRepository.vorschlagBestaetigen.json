@@ -1,0 +1,140 @@
+{
+ "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:452)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "von": 5,
+  "jetzt": 5,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: datencenter",
+  "master: verlauf",
+  "verwaltung: glocke",
+  "master: glocke",
+  "statistiker: datencenter",
+  "gf: datencenter",
+  "lnb: datencenter"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
+   "von": "Wilfrid Nya",
+   "jetzt": "2026-12-04T09:00:00.000Z",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumentregister_zeiger"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : confirme une proposition de rattachement (Zeiger) : bestaetigt passe à vrai dans state:dokumentregister_zeiger, la question est retirée de la file (dokumentregisterZeigerRepository.vorschlagBestaetigen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlag.bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlag.bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlag.bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlag.bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlag.bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-15|k10-material-refus-datencenter-dokumentregisterzeigerrepository-vorschl#deckung",
+   "profil": "material",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlag.bestaetigen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

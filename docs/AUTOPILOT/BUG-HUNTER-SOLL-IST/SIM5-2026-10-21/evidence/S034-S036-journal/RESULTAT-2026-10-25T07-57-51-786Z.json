@@ -1,0 +1,83 @@
+{
+  "quand": "2026-10-25T07:57:24.903Z",
+  "chapitre": 7,
+  "build_servi": "index-C6paDQ0l.js",
+  "S034": {
+    "M01": {
+      "id": "M01",
+      "ligne_offen_presente": false,
+      "note": "aucune vacation offen/pendeln/geändert pour cette personne cette semaine — rien à confirmer dans cette passe"
+    },
+    "M02": {
+      "id": "M02",
+      "ligne_offen_presente": false,
+      "note": "aucune vacation offen/pendeln/geändert pour cette personne cette semaine — rien à confirmer dans cette passe"
+    },
+    "M03": {
+      "id": "M03",
+      "ligne_offen_presente": false,
+      "note": "aucune vacation offen/pendeln/geändert pour cette personne cette semaine — rien à confirmer dans cette passe"
+    },
+    "M04": {
+      "id": "M04",
+      "ligne_offen_presente": false,
+      "note": "aucune vacation offen/pendeln/geändert pour cette personne cette semaine — rien à confirmer dans cette passe"
+    },
+    "M05": {
+      "id": "M05",
+      "ligne_offen_presente": false,
+      "note": "aucune vacation offen/pendeln/geändert pour cette personne cette semaine — rien à confirmer dans cette passe"
+    }
+  },
+  "S034_reprise_M01": {
+    "bouton_rueckgaengig_dispo": false
+  },
+  "S034_ecritures": 14,
+  "S035": {
+    "M01": {
+      "id": "M01",
+      "texte": "✍ BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT Alice Muster ▾ Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier. STELLVERTRETEND BESTÄTIGT 0 TAG BAUSTELLE STAND KANAL WER HAT BESTÄTIGT WANN Keine erfasste Bestätigung für diesen Mitarbeiter. 💬 ERFASSTE RÜCKMELDUNGEN (WHATSAPP / TELEFON) (0) Von jemand anderem transkribierte Antworten — auch die, die noch niemand validiert hat. Genau diese sind sonst nirgends im Dossier zu sehen. 💬 Keine erfasste Rückmeldung.",
+      "en_vertretung_present": false,
+      "telefon_present": false,
+      "aucune_bestaetigung": true
+    },
+    "M02": {
+      "id": "M02",
+      "texte": "✍ BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT Benoit Muster ▾ Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier. STELLVERTRETEND BESTÄTIGT 0 TAG BAUSTELLE STAND KANAL WER HAT BESTÄTIGT WANN Keine erfasste Bestätigung für diesen Mitarbeiter. 💬 ERFASSTE RÜCKMELDUNGEN (WHATSAPP / TELEFON) (0) Von jemand anderem transkribierte Antworten — auch die, die noch niemand validiert hat. Genau diese sind sonst nirgends im Dossier zu sehen. 💬 Keine erfasste Rückmeldung.",
+      "en_vertretung_present": false,
+      "telefon_present": false,
+      "aucune_bestaetigung": true
+    },
+    "M03": {
+      "id": "M03",
+      "texte": "✍ BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT Cem Muster ▾ Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier. STELLVERTRETEND BESTÄTIGT 0 TAG BAUSTELLE STAND KANAL WER HAT BESTÄTIGT WANN Keine erfasste Bestätigung für diesen Mitarbeiter. 💬 ERFASSTE RÜCKMELDUNGEN (WHATSAPP / TELEFON) (0) Von jemand anderem transkribierte Antworten — auch die, die noch niemand validiert hat. Genau diese sind sonst nirgends im Dossier zu sehen. 💬 Keine erfasste Rückmeldung.",
+      "en_vertretung_present": false,
+      "telefon_present": false,
+      "aucune_bestaetigung": true
+    },
+    "M04": {
+      "id": "M04",
+      "texte": "✍ BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT Daria Muster ▾ Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier. STELLVERTRETEND BESTÄTIGT 0 TAG BAUSTELLE STAND KANAL WER HAT BESTÄTIGT WANN Keine erfasste Bestätigung für diesen Mitarbeiter. 💬 ERFASSTE RÜCKMELDUNGEN (WHATSAPP / TELEFON) (0) Von jemand anderem transkribierte Antworten — auch die, die noch niemand validiert hat. Genau diese sind sonst nirgends im Dossier zu sehen. 💬 Keine erfasste Rückmeldung.",
+      "en_vertretung_present": false,
+      "telefon_present": false,
+      "aucune_bestaetigung": true
+    },
+    "M05": {
+      "id": "M05",
+      "texte": "✍ BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT Elena Beispiel ▾ Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier. STELLVERTRETEND BESTÄTIGT 0 TAG BAUSTELLE STAND KANAL WER HAT BESTÄTIGT WANN Keine erfasste Bestätigung für diesen Mitarbeiter. 💬 ERFASSTE RÜCKMELDUNGEN (WHATSAPP / TELEFON) (0) Von jemand anderem transkribierte Antworten — auch die, die noch niemand validiert hat. Genau diese sind sonst nirgends im Dossier zu sehen. 💬 Keine erfasste Rückmeldung.",
+      "en_vertretung_present": false,
+      "telefon_present": false,
+      "aucune_bestaetigung": true
+    }
+  },
+  "S036": {
+    "plan_semaine_texte_extrait": "GUTEN MORGEN Alice Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 AM Heute Plan Stunden Chat Material Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen ‹ KW 43 · 19.10-25.10.26 ▾ › 0 Einsätze · 0:00 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Push aufs Handy antippen 🌿 Freie Tage: Mo 19.10.26 Di 20.10.26 Mi 21.10.26 Do 22.1",
+    "plan_semble_vide": true,
+    "fichier": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/S036/josan-plan.ics",
+    "commence_par_vcalendar": true,
+    "nb_vevent": 0,
+    "contient_valarm": false,
+    "toast": [],
+    "push_texte": "🔕 Push aufs Handy\nantippen"
+  }
+}

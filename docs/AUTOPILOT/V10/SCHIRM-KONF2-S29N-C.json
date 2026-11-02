@@ -1,0 +1,86 @@
+{
+  "joue_le": "2026-09-05T21:27:12.592Z",
+  "rapport": "SCHIRM-KONF2-S29N-C.json",
+  "aufruf": "--serveur --url http://localhost:4198 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie5 --filtre s29-kaskade-konf2",
+  "base": "http://localhost:4198",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s29-kaskade-konf2-nachmessung",
+      "origine": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S29.confirm.json (ROUGE) + S29.fix.json (correcteur) — ligne repariert (2) seule",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "SANS MESURE : ecran INDECIS apres 150.5 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+      "ohne_messung": true
+    }
+  ],
+  "verdict": "OHNE MESSUNG",
+  "sitzung": "UNBEKANNT",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie5",
+  "sitzung_schirm": {
+    "gesetzt": false,
+    "lebt": false,
+    "zustand": "unentschieden",
+    "sekunden": 150.5,
+    "gesehen": {
+      "seitenleiste": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "P-R01-VOLLZEIT · Josan-Bahnbetrieb · 🇩🇪 DE"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": true,
+    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden)",
+    "sprungGrund": "SANS MESURE : ecran INDECIS apres 150.5 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T22:22:13.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « unentschieden ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T21:12:32.973Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "ohne_messung": {
+    "warum": "SANS MESURE : ecran INDECIS apres 150.5 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+    "uebersprungen": 1,
+    "ohne_objekt": 0,
+    "ohne_objekt_sondes": [],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 0,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 1,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 0,
+    "je_sonde": 0,
+    "hochrechnung_je_tag": 8,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

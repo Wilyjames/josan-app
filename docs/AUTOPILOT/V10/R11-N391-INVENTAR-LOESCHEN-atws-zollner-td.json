@@ -1,0 +1,36 @@
+{
+ "am": "2026-08-29T00:18:18.861Z",
+ "artikel": "ATWS Zollner TD",
+ "fehler": null,
+ "klickMaterial": true,
+ "klickBestand": true,
+ "inventaireTitre": {
+  "trouve": true,
+  "titre": "INVENTAR — LAGERBESTAND (26)"
+ },
+ "cibleAvant": "ATWS Zollner TD\tATWS / Warnsysteme\tATWS\t0 Stück\t–\t–\t0\t0\t–\tLager\t✎ 🗑",
+ "clicCorbeille": true,
+ "modale": {
+  "texteComplet": "🗑\nArtikel wirklich aus dem Inventar entfernen?\n×\n\nATWS Zollner TD · Bestand 0 Stück\n\n0 Bewegung(en) · 0 Rückgabe(n) verschwinden mit dem Artikel\nStammdaten-Artikel — er wird auch beim nächsten Start nicht wieder angelegt.\nNur über ein Backup wiederherstellbar.\nAbbrechen\nOK, löschen",
+  "inputs": [],
+  "boutons": [
+   "×",
+   "Abbrechen",
+   "OK, löschen"
+  ]
+ },
+ "verdict": {
+  "contientNomArticle": true,
+  "contientStock": true,
+  "contientBewegungen": true,
+  "contientRueckgaben": true,
+  "nenntDraussen": false,
+  "nenntBackup": true
+ },
+ "clicAbbrechen": true,
+ "cibleApres": "ATWS Zollner TD\tATWS / Warnsysteme\tATWS\t0 Stück\t–\t–\t0\t0\t–\tLager\t✎ 🗑",
+ "solRenduIntact": true,
+ "kappe": "docs/AUTOPILOT/V10/r11-n391-modale-atws-zollner-td.jpeg",
+ "erreursConsole": [],
+ "gruen": true
+}

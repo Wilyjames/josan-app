@@ -1,0 +1,5 @@
+{
+  "konto": "p-sim5-m01",
+  "email": "p-sim5-m01@josan-test.invalid",
+  "erreur": "connexion refusée pour p-sim5-m01 : le formulaire a repondu : « Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen. » (identifiants refuses, mauvais monde, compte non active, ou trop d'essais)"
+}

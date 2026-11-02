@@ -1,0 +1,85 @@
+{
+  "joue_le": "2026-09-11T15:48:00.054Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lohn-f1",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T18:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lohn-f1",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|lohn|1 · Klaerungen corrigees dans les modules source, Lohn recalcule ; double  : BLOCKED — la porte a refusé la Freigabe AVANT de poser sa question — message lu à l'écran : « Lohn-Freigabe gesperrt: M03 Camille Perrin — Prüfungsschein 375 HIB Hilfsbediener (fehlt) »"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|lohn|5 · Lohn octobre (partiel), 30 Nachweise, DATEV ; Nachweis-Fuellgrad >= 85 : BLOCKED — écran Lohn hors d'atteinte : entree « Lohn (automatisch) » absente du groupe « VERWALTUNG »"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "geste:2026-10-02|lohn|1": {
+          "statut": "BLOCKED",
+          "lu": {
+            "monat": {
+              "trouve": true,
+              "mois": "September 2026",
+              "zeilen": 15,
+              "visites": [
+                "Oktober 2026",
+                "September 2026"
+              ],
+              "bloque": false,
+              "budget_depasse": false,
+              "fehler": null,
+              "dauer_ms": 1134
+            },
+            "cible": {
+              "idx": 2,
+              "texte": "M03 Camille Perrin 6 60:22 2838,52 € 257,40 € 3095,92 € −50,00 € 3045,92 € 🔒 PRÜFUNGSSCHEIN 375 HIB HILFSBEDIENER💶 Lohn freigeben ▾",
+              "zeilen": 15,
+              "schon_frei": 2
+            },
+            "clic1": {
+              "ok": true
+            },
+            "frage1": null,
+            "toast_refus": [
+              "Lohn-Freigabe gesperrt: M03 Camille Perrin — Prüfungsschein 375 HIB Hilfsbediener (fehlt)"
+            ],
+            "zeile_nach_refus": {
+              "texte": "M03 Camille Perrin 6 60:22 2838,52 € 257,40 € 3095,92 € −50,00 € 3045,92 € 🔒 PRÜFUNGSSCHEIN 375 HIB HILFSBEDIENER💶 Lohn freigeben ▾",
+              "knoepfe": [
+                "💶 Lohn freigeben"
+              ],
+              "freigegeben": false
+            }
+          },
+          "grund": "la porte a refusé la Freigabe AVANT de poser sa question — message lu à l'écran : « Lohn-Freigabe gesperrt: M03 Camille Perrin — Prüfungsschein 375 HIB Hilfsbediener (fehlt) »"
+        },
+        "navi_gruppe_fehlt_verwaltung": [],
+        "geste:2026-10-07|lohn|5": {
+          "statut": "BLOCKED",
+          "lu": {},
+          "grund": "écran Lohn hors d'atteinte : entree « Lohn (automatisch) » absente du groupe « VERWALTUNG »"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "nr": "S03",
+  "verdikt": "ROUGE",
+  "sonde": "scripts/v10/schirm/proben/s01-s02-s03-konf2-voie1.schirm.mjs",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S03.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 (confirmer les seules lignes repariert[], aucun replay du scenario) + ordre 06.09 01h50 (rejouer sur dist/ post-commit d1e284dd, build CN_pofE6)",
+  "sol": "Meme Kasten que S01/S02 (P-KETTE-KONF2-S01, temoin P-R01-VOLLZEIT). L'Uhrzeit du Montag a ete changee a l'ecran (geste reellement joue, 4 lauf) ; aucune seconde identite Mitarbeiter disponible dans ce roster pour la ligne du doublon Schichttausch.",
+  "akte": [
+    {
+      "akt": "CODE RELU (ligne d'instrument, S03 n'etant pas dans la liste des scenarios a deux comptes de ce lot — S28/S29/S30/S36/S97) : src/legacy/App.jsx tauschAnwenden l.2596-2597 exige un `zielMitarbeiterId` resolu en Stammdaten ; src/modules/antraege/repository.js tauschKollegeAntwort l.393-401 n'accepte la Zusage QUE de la session du collegue nomme (`mitarbeiterId===a.zielMitarbeiterId`) ; src/modules/antraege/components/MaSonstigeAntraege.jsx expose ce geste SEULEMENT depuis l'ecran du Mitarbeiter connecte comme lui-meme — la vue empruntee Mitarbeiter-Ansicht le desactive expres (nurLesen/MA_ANSICHT_SPERRWORT, verifie a la lecture du composant). Le refus TAUSCH_REFUS.doppelt (src/legacy/App.jsx l.2650-2654 : « <wer> ist an diesem Tag bereits eingeplant (<wo>) — zweimal am selben Tag geht nicht ») ne s'atteint donc qu'avec DEUX sessions Mitarbeiter distinctes.",
+      "bildschirm": "aucun (lecture de code, aucun ecran monte pour cette ligne)",
+      "knopf": "n/a",
+      "gelesen": "le roster de ce soir ne porte qu'UNE identite Mitarbeiter connectee (p-rolle-mitarbeiter = P-R01-VOLLZEIT) ; S03 n'est pas dans la liste des scenarios a deux comptes de cette campagne pour ce lot",
+      "verdikt": "SANS_MESURE — compte manquant (deuxieme identite Mitarbeiter necessaire a la Zusage du collegue, hors peripetre des scenarios a deux comptes de ce lot) ; ne compte ni vert ni rouge"
+    },
+    {
+      "akt": "Sur le Kasten P-KETTE-KONF2-S01, changement reel de l'Uhrzeit du Montag (clic + Ctrl+A + frappe clavier « 13:00-23:00 » ou « 14:00-22:00 » en alternance selon la valeur deja en place, puis Tab), puis lecture immediate du champ.",
+      "bildschirm": "PLANUNG > Wochenplan > detail du Kasten P-KETTE-KONF2-S01, input.k2-in.t (Uhrzeit du Montag)",
+      "knopf": "input Uhrzeit (clic + Ctrl+A + frappe), touche Tab",
+      "gelesen": "le champ affiche bien la nouvelle valeur saisie apres Tab, a chaque lauf (ex. « 13:00-23:00 » -> « 14:00-22:00 », puis inversement au lauf suivant) — le geste d'ecriture lui-meme fonctionne sans erreur d'ecran.",
+      "verdikt": "vrai (geste d'ecran reussi) — mais ce point n'est pas lui-meme une des trois lignes repariert : il ne fait que construire le sol des deux lignes suivantes"
+    },
+    {
+      "akt": "Apres le changement d'Uhrzeit : ouverture de la Mitarbeiter-Ansicht (PLANUNG > Wochenplan), clic sur l'entree « P-R01-VOLLZEIT », puis clic sur la cloche pour lire le texte de la notification « Schicht geaendert ».",
+      "bildschirm": "PLANUNG > Wochenplan > Mitarbeiter-Ansicht > cloche personnelle du temoin",
+      "knopf": ".side-grp-items button (correspondance exacte de texte visee)",
+      "gelesen": "clic d'entree en echec (meme defaut d'instrument que S02 akte #4 : le bouton porte deux lignes de texte, avatar puis nom, et la comparaison stricte `innerText.trim()===nom` ne matche jamais un innerText multi-lignes) — la cloche n'a jamais pu etre ouverte, le texte de la notification n'a pas ete lu.",
+      "verdikt": "non lue — defaut d'instrument identifie (comparaison exacte sur bouton multi-ligne), non corrige faute de temps"
+    },
+    {
+      "akt": "PROTOKOLL > Verlauf (wer hat was getan), recherche texte sur la nouvelle valeur d'Uhrzeit (ex. « 14:00-22:00 »), lecture des lignes retournees pour une ligne « schicht_geaendert » avec vorher/nachher remplis.",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
+      "knopf": "input.vlf-such",
+      "gelesen": "0 ligne .vlf-e retournee par cette recherche, aux 4 lauf. Lecture du code (meldeAenderung, src/legacy/App.jsx l.4873-4912) : la fonction sort IMMEDIATEMENT (`if(!betroffen.length)return;`, l.4877-4878) si AUCUN Einsatz du jour/bloc concerne n'a un statut « bestaetigt » ou « geaendert » dans best.statusMap — ni la cloche, ni la ligne de Verlauf ne sont ecrites dans ce cas, PAR CONCEPTION (le fait notifie porte sur des gens DEJA confirmes, cf. narratif du cahier : « les quatre hommes du jeudi etaient deja confirmes »). Le meme prealable que celui documente dans S02.confirm.json (l'Einsatz du Montag du temoin n'a jamais atteint le statut confirme sur ce Board) explique donc directement cette absence : `betroffen` est vide, la fonction ne peut pas avoir ecrit.",
+      "verdikt": "non lue — consequence directe et attendue (par lecture du code) du meme prealable non atteint que S02 (aucune confirmation posee sur l'Einsatz du Montag) ; ne prouve rien contre le correctif lui-meme, qui n'est sollicite qu'APRES ce prealable"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Cloche « Schicht geaendert » qui nomme l'ancienne ET la nouvelle heure (ex. « Uhrzeit: 06:00-16:00 -> 13:00-23:00 »)",
+      "wo": "Mitarbeiter-Ansicht > cloche personnelle du temoin",
+      "erwartet": "texte de la cloche portant les deux valeurs, dans l'ordre du fait",
+      "gelesen": "cloche non atteinte (defaut d'instrument sur la selection du temoin en Mitarbeiter-Ansicht) — non lu",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Ligne Verlauf « schicht_geaendert » avec vorher/nachher remplis (ex. avant 06:00-16:00, apres 13:00-23:00)",
+      "wo": "PROTOKOLL > Verlauf, domaine planung",
+      "erwartet": "au moins une ligne portant vorher et nachher non vides, avec la nouvelle heure",
+      "gelesen": "0 ligne trouvee — meldeAenderung ne s'execute que si un Einsatz du jour est deja confirme (lu dans le code), condition non remplie par le sol de ce lauf",
+      "ecran_manquant": false
+    }
+  ],
+  "notes": "La ligne repariert #1 de S03.fix.json (doublon du Schichttausch, TAUSCH_REFUS.doppelt) est SANS_MESURE — compte manquant, exclue du compte vert/rouge : elle exige deux identites Mitarbeiter connectees simultanement, et S03 n'appartient pas a la liste des scenarios a deux comptes de cette campagne pour ce lot. Le CODE a ete relu (App.jsx, antraege/logic.js, antraege/repository.js) et confirme coherent avec ce que le fix decrit ; ce n'est pas une lecture a l'ecran et ne compte donc pas comme un vert. Les deux autres lignes (cloche horaire, Verlauf vorher/nachher) N'ONT PAS PU ETRE LUES VRAIES A L'ECRAN dans ce lauf : le geste d'ecriture (changement d'Uhrzeit) fonctionne parfaitement, mais sa CONSEQUENCE testee (meldeAenderung) ne s'ecrit QUE si au moins un homme de ce jour est deja confirme — precondition heritee du meme sol incomplet que S02 (l'Einsatz du temoin n'a jamais atteint le statut confirme sur le Board, cf. S02.confirm.json), plus le meme defaut d'instrument (comparaison de bouton multi-ligne en Mitarbeiter-Ansicht) qui a aussi empeche la lecture directe de la cloche. Aucune des deux causes ne demontre que le code corrige de meldeAenderung/schichtAenderungNotif serait faux — la lecture du code (App.jsx l.4873-4912, 4929-5024 ; modules/notifications/ereignisse.js) montre le mecanisme exactement tel que decrit par la ligne repariert, seulement jamais atteint faute du prealable. Rendu ROUGE conformement a la regle stricte (pas toutes les lignes mesurables sont vraies a l'ecran), jamais SANS_MESURE au niveau du scenario (le compte, l'ecluse et le serveur etaient tous disponibles ; seule UNE ligne sur trois est SANS_MESURE, pour un motif de compte manquant explicitement autorise). Aucun changement de code hors la sonde ; aucune ecriture sur un des 66 Mitarbeiter reels."
+}

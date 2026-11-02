@@ -1,0 +1,553 @@
+<section class="profil" id="p-kraftstoff">
+<h2>⛽ Kraftstoff</h2>
+<p class="lead">Le Kraftstoff-Manager est le profil qui tient l'argent du carburant — et lui seul en décide, avec la Geschäftsführung et l'Administrator en recours (<span class="k">SCHREIB_BEREICHE.kraftstoff</span>, standard <code>["master","chefin","kraftstoff"]</code>, src/lib/roles.js:777). Son menu exact (<span class="k">DISPO_ALLOW.kraftstoff</span>, src/lib/roles.js:226) : les onze écrans du Fuhrpark en lecture seule (<code>fzliste</code> Fahrzeugliste, <code>fzzuord</code> Auto ↔ Mitarbeiter, <code>fzprotokoll</code> Übergabe-Protokolle, <code>fzpostfach</code> Fahrzeugpostfach, <code>fzfuehrerschein</code> Führerscheine, <code>fzadac</code> ADAC, <code>fzwartung</code> TÜV &amp; Wartung, <code>fzereignis</code> Ereignisse, <code>fzfahrten</code> Fahrten je Fahrzeug, <code>fzversicherung</code> Versicherung, <code>fzkosten</code> Kfz-Kosten) + le socle commun <span class="k">STATS_BASE</span> (<code>plan</code> Wochenplan, <code>quartal</code> Wochen-Übersicht, <code>bilanz</code> Wochenbilanz, <code>postfach</code> Baustellen-Postfach, <code>datencenter</code> Datencenter, src/lib/roles.js:135) + son propre écran <code>fuel</code> « Kraftstoff » + <code>msgs</code> (Mitteilungen), <code>todos</code> (Aufgaben), <code>konto</code> (son compte), <code>showroom</code>. Sa fiche de présentation (src/lib/roles.js:60) : « <i>Kraftstoff-Anfragen · Belege &amp; Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto")</i> », son icône ⛽ (src/lib/roles.js:38). Il atterrit directement sur <code>fuel</code> — <span class="k">DROLE_START.kraftstoff="fuel"</span> (src/lib/roles.js:324) — sur l'onglet « ⛽ Leitstand (Anfragen &amp; Belege) » (src/legacy/App.jsx:8434-8506). L'écran Dispo tourne en allemand par défaut (<code>LANG="de"</code>, src/i18n.js:6) — c'est la langue de travail du poste, celle du salarié reste la sienne (de/fr/en/tr/pl/ro) sur son propre téléphone. Poste : un ordinateur de bureau (Dispo web), le Leitstand n'est pas pensé mobile-first contrairement au Stepper du Mitarbeiter.</p>
+
+<h3>Une journée ordinaire</h3>
+<p>07:05 — Silke (Kraftstoff) ouvre l'app, choisit le profil ⛽ Kraftstoff, arrive sur <code>fuel</code> → onglet « ⛽ Leitstand (Anfragen &amp; Belege) ». Un badge rouge « 1 » colore l'onglet « ⛽ Anfragen » (src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:72) : cette nuit, Ercan a soumis une Anfrage depuis son Stepper mobile pour sa Schicht du matin à « Baustelle Nord ». 07:10 — elle ouvre la carte, note le score de plausibilité (aucun soupçon ici), ouvre la pièce jointe éventuelle, tape 24,00 € dans « Freigegeben », écrit une Notiz, confirme la boîte « Anfrage freigeben? » et clique « ✓ Annehmen &amp; senden » — la transaction part, le Tankbeleg naît « fehlt », Ercan reçoit « Kraftstoff freigegeben: 24,00 €. Bitte Tankbeleg einreichen. ». 09:40 — la Disposition annule la Schicht d'Ercan (Sturm) ; l'onglet « ↩ Rückzahlungen » affiche automatiquement le cas dans « ERKANNTE FÄLLE — GELD MUSS ZURÜCK » ; Silke clique « ↩ Rückzahlung anfordern » — Ercan reçoit une cloche « kritisch ». 11:15 — un Tankbeleg arrive à 21,40 € pour une transaction de 24,00 € : la différence de 2,60 € se débite automatiquement du compte d'Ercan (bewegung <code>tankbeleg_differenz</code>), la carte glisse en « 🔍 BELEG ERHALTEN — PRÜFUNG » ; elle compare « Eingabe Mitarbeiter » et « OCR gelesen » côte à côte, clique « ✓ Eingabe behalten ». 14:00 — dans « 🛠 Zuordnung », elle clique « 🔗 Alle automatischen Vorschläge übernehmen » : sept Tankbelege de la semaine se rattachent d'un coup aux Baustellenkästen. 16:00 — elle ouvre « Σ Bericht », bascule sur « Woche », vérifie les totaux Baustellen vs Besonderheiten, puis va dans l'onglet « 📊 Auswertung (Wochen-Tabelle) », clique « berechnen » pour la semaine, puis « 📲 Bericht » pour envoyer le rapport WhatsApp à la Chefin. 17:20 — le solde de Mesut reste négatif depuis dix jours sans nouvelle Anfrage pour compenser : elle clique « 💶 Vom Lohn abziehen » — la Lohnbuchhaltung reçoit la proposition, Mesut est prévenu qu'elle est « à l'étude ». Tout du long, les onze écrans du Fuhrpark (TÜV, Führerscheine, Kfz-Kosten…) s'ouvrent normalement mais chaque champ, chaque bouton est grisé : « 👁 Nur-Lese-Zugriff : Du siehst den kompletten Fuhrpark, kannst aber nichts ändern. »</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="kraftstoff-annehmen">
+<h4>Leitstand › Anfragen › ✓ Annehmen</h4>
+<dl>
+<dt>Quand</dt><dd>Un Mitarbeiter a soumis une Kraftstoff-Anfrage (Stepper 5 étapes côté MA, <code>KraftstoffAnfrage.jsx</code>) pour une Schicht confirmée ou une Besonderheit (Material abholen, autre trajet). La carte apparaît en tête de la file « ANFRAGEN — FREIGABE », triée FIFO sur les demandes <code>eingereicht</code> (<span class="k">leitstandSortiert</span>, src/modules/kraftstoff/logic.js:483-491).</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>kraftstoff</code> (<span class="k">darfSchreiben("kraftstoff",drole,schreibRechte)</span>, standard master/chefin/kraftstoff, src/lib/roles.js:777) — sinon le bloc entier affiche « 🔒 Kein Schreibrecht „Kraftstoff" — Freigabe und Ablehnung sind entzogen. » et les boutons disparaissent (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:331-335). Il faut avoir ouvert TOUS les documents joints (<code>dateiGeprueft</code>, un compteur par pièce depuis le n°139, src/modules/kraftstoff/components/LeitstandAnfragen.jsx:69-77) : sans ça, « ✓ Annehmen » reste désactivé. Le mois de paie de la Schicht ne doit pas être clos (<span class="k">monatsTor</span>, sinon « Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen », src/modules/kraftstoff/repository.js:283-290,772). Le montant libéré doit être un vrai nombre ≥ 0 — un champ vide ne devient jamais 0 € (n°108/R15, src/modules/kraftstoff/repository.js:744-755).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Leitstand › Anfragen — Silke saisit le montant « Freigegeben » (pré-rempli au Vorschlag calculé côté MA) et une Notiz obligatoire « documentiert die Annahme » (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:369-371).</li>
+<li>Clic « ✓ Annehmen &amp; senden » → question <span class="k">frage()</span> « Anfrage freigeben? » qui nomme l'homme, la mission et le montant, avec l'écart Vorschlag→Freigegeben s'il existe, et rappelle « Die Entscheidung kann später mit einem Grund zurückgenommen werden. » (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:108-119).</li>
+<li>Porte <code>kraftstoffRepository.annehmen({anfrageId,betragFreigegeben,notiz,freigegebenFuer,rolle,schreibRechte})</code> (src/modules/kraftstoff/repository.js:733-843, façade src/modules/kraftstoff/repository.js:2086-2101).</li>
+<li>Elle vérifie : le droit (S71, refuse même en session vivante si retiré entre-temps), le statut <code>eingereicht</code>, la Notiz non vide, le mois non clos, le montant fini et ≥0.</li>
+<li>Elle écrit : <code>anfrage.status="angenommen"</code>, <code>betragFreigegeben</code>, <code>bearbeitungNotiz</code>, <code>bearbeiter</code> ; crée la <code>transaktion</code> (montant = Freigegeben − Aufrechnung éventuelle) et le <code>beleg</code> avec <code>status:"fehlt"</code> ; si le compte du MA est en négatif ET que l'Aufrechnung est déverrouillée pour lui, la dette est déduite (<code>bewegung grund:"aufrechnung"</code>).</li>
+<li>Trace : <span class="k">Verlauf</span> code <code>anfrage_angenommen</code>, libellé « Anfrage angenommen » (src/modules/verlauf/aktionen.js:39).</li>
+<li>Cloche au demandeur : <code>ma:&lt;maId&gt;</code>, typ <code>kraftstoff_anfrage_angenommen</code>, prioritaet <code>wichtig</code>, titre « Kraftstoff freigegeben: 24,00 € », qui nomme l'écart s'il y en a un et le motif saisi (src/modules/kraftstoff/repository.js:823-830). Cloche de surveillance : <code>dispo:chefin</code>, <code>dispo:teamleiter</code>, <code>dispo:statistiker</code> (<span class="k">KRAFTSTOFF_FREIGABE_UEBERWACHUNG</span>, src/modules/kraftstoff/repository.js:322-329), typ <code>kraftstoff_freigabe</code>, prioritaet <code>info</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez le Mitarbeiter : dans « Meine Anfragen », la carte passe verte, « Freigegeben: 24,00 € » apparaît, un chip rouge « 🧾 Tankbeleg fehlt » commande le widget d'upload (src/modules/kraftstoff/components/MeineAnfragen.jsx:359-397). Chez la Chefin/Teamleiter/Statistiker : une cloche discrète (info), rien à décider — de la surveillance pure.</dd>
+<dt>Et ensuite</dt><dd>Ouvre l'onglet « 🧾 Belege &amp; Konten » (le Beleg « fehlt » apparaît en tête de « FREIGEGEBEN — BELEG FEHLT ») ; réveille le <span class="k">KraftstoffWaechter</span> qui relancera automatiquement à J+3/J+7/J+14 si le Beleg ne vient pas (src/modules/kraftstoff/components/KraftstoffWaechter.jsx) ; alimente <span class="k">kraftstoffProBaustelle</span> pour la Statistik et <span class="k">mitAutoRecap</span> pour le récapitulatif « mit Auto » du Wochenplan (src/modules/kraftstoff/logic.js:816-856,927-988).</dd>
+<dt>Bords</dt><dd>Double clic : le bouton se désarme dès l'envoi (<code>busy</code>) — impossible de libérer deux fois. Hors ligne : l'action passe par la file offline commune (storage.js), rejouée au retour réseau ; le <code>clientRequestId</code> n'intervient pas ici (c'est <code>einreichen</code> côté MA qui l'utilise). Session expirée : le droit se revérifie à CHAQUE appel (pas seulement à l'affichage) — un retrait de droit en cours de journée bloque l'action au clic suivant, avec le message « Kein Schreibrecht „Kraftstoff" — die Freigabe wurde entzogen » (S71, src/modules/kraftstoff/repository.js:250-254). Mois clos : refus nommé, sans proposer d'alternative (contrairement à <code>lohnabzugVorschlagen</code> qui propose le mois suivant). Retour en arrière : voir la fonction « Freigabe korrigieren » — la décision ne s'annule jamais, elle se corrige.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:733-843 · src/modules/kraftstoff/components/LeitstandAnfragen.jsx:98-129,331-390 · src/modules/kraftstoff/hooks.js:91-129 · src/modules/verlauf/aktionen.js:39</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-ablehnen">
+<h4>Leitstand › Anfragen › ✕ Ablehnen</h4>
+<dl>
+<dt>Quand</dt><dd>La même carte, quand le motif de la demande ne tient pas — trajet privé, montant disproportionné signalé par le score, Schicht déjà financée.</dd>
+<dt>Avant</dt><dd>Même droit du domaine <code>kraftstoff</code> que « Annehmen » (S71, même garde <span class="k">entscheidungsRechtFehler</span>) ; tous les documents ouverts ; mois non clos ; un motif — <code>clean(grund)</code> — sinon « Ablehnungsgrund ist Pflicht ».</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Leitstand › Anfragen — Silke tape le motif dans le champ « Ablehnungsgrund (Pflicht — der Mitarbeiter sieht ihn) ».</li>
+<li>Clic « ✕ Ablehnen » → question <span class="k">frage()</span> « Anfrage ablehnen? » qui relit le motif saisi et rappelle « Die Entscheidung steht mit deinem Namen im Verlauf » (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:138-148).</li>
+<li>Porte <code>kraftstoffRepository.ablehnen({anfrageId,grund,rolle,schreibRechte})</code> (src/modules/kraftstoff/repository.js:1024-1060).</li>
+<li>Vérifie le droit, le statut <code>eingereicht</code>, le motif, le mois.</li>
+<li>Écrit <code>status:"abgelehnt"</code>, <code>ablehnungsgrund</code>, <code>bearbeiter</code> — aucune transaction, aucun mouvement d'argent.</li>
+<li>Trace : Verlauf <code>anfrage_abgelehnt</code>, « Anfrage abgelehnt » (src/modules/verlauf/aktionen.js:38).</li>
+<li>Cloche <code>ma:&lt;maId&gt;</code>, typ <code>kraftstoff_anfrage_abgelehnt</code>, prioritaet <code>wichtig</code>, « Grund: … » (src/modules/kraftstoff/repository.js:1046-1047).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez le Mitarbeiter : la carte tourne rouge, « ✕ Ablehnungsgrund: … » s'affiche sous la demande — plus aucun bouton d'action côté MA (MeineAnfragen.jsx:394-395).</dd>
+<dt>Et ensuite</dt><dd>La demande peut être reprise : voir « Anfrage wieder öffnen ». Aucun impact sur les autres modules — c'est la seule décision de ce module qui ne touche aucun compte.</dd>
+<dt>Bords</dt><dd>Refus de droit en session vivante : identique à Annehmen. Mois clos : identique. Suppression : impossible — un refus reste pour toujours dans la carte (jamais de bouton « supprimer une Anfrage »). Le refus PEUT être rouvert par un rôle habilité (voir la fonction suivante) — jamais par le Mitarbeiter lui-même.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1024-1060 · src/modules/kraftstoff/components/LeitstandAnfragen.jsx:131-156,379-388 · src/modules/verlauf/aktionen.js:38</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-wieder-oeffnen">
+<h4>Leitstand › Anfragen › ↩ Entscheidung zurücknehmen (rouvrir un refus)</h4>
+<dl>
+<dt>Quand</dt><dd>Une Anfrage refusée s'avère justifiée après tout — Silke a mal lu la Schicht, le motif du MA arrive après coup dans le chat, une erreur de nom. Jusqu'au 04.09.2026, une décision tranchée était définitive (« ce n'est pas possible de WIEDER BEARBEITEN quelque chose de déjà tranché », Wilfrid 02h40) — cette porte répare ce défaut nommé.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>kraftstoff</code> (<span class="k">revisionRechtFehler</span>, src/modules/kraftstoff/repository.js:218-221) ; l'Anfrage doit être au statut <code>abgelehnt</code> exactement (« Nur eine abgelehnte Anfrage wird wieder geöffnet ») ; un motif obligatoire ; le mois de paie de la Schicht non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Sur la carte tranchée (statut <code>abgelehnt</code>) : bouton « ↩ Entscheidung zurücknehmen » (composant <span class="k">RevisionKnopf</span> générique, sept fois réutilisé dans ce module — src/modules/kraftstoff/components/RevisionKnopf.jsx).</li>
+<li>Un champ « Grund (Pflicht) » s'ouvre ; « ↩ Wieder öffnen » reste désactivé sans motif.</li>
+<li>Porte <code>kraftstoffRepository.anfrageWiederOeffnen({anfrageId,grund,rolle,schreibRechte})</code> (src/modules/kraftstoff/repository.js:1091-1125).</li>
+<li>Elle écrit <code>status:"eingereicht"</code> (retour exact au chemin de <code>antraege</code> : « abgelehnt → pruefung ») et <code>ablehnungsgrund:null</code> — mais n'efface RIEN : elle ajoute une entrée dans <code>revisionen[]</code> (aktion, vorher, nachher, grund, akteur, ts) qui reste lisible sous la carte pour toujours.</li>
+<li>Trace : Verlauf <code>anfrage_wieder_geoeffnet</code>, « Anfrage wieder geöffnet » (src/modules/verlauf/aktionen.js:395).</li>
+<li>Cloche <code>ma:&lt;maId&gt;</code> — id déterministe <code>ks-anfrage-revision:&lt;id&gt;</code> (remplace l'ancienne annonce, ne la double pas), « Deine Kraftstoff-Anfrage wird erneut geprüft ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit la cloche, et sa carte redevient orange « eingereicht » — avec, sous elle, la ligne d'historique « ↩ Wieder öffnen — &lt;motif&gt; · &lt;auteur&gt; · &lt;date&gt; » (le refus n'a pas disparu, il descend juste dans l'historique, LeitstandAnfragen.jsx:282-289).</dd>
+<dt>Et ensuite</dt><dd>La carte revient exactement dans la file « ANFRAGEN — FREIGABE » et peut recevoir un nouveau « Annehmen » ou un nouveau « Ablehnen ».</dd>
+<dt>Bords</dt><dd>Une Anfrage ACCEPTÉE ne passe jamais par cette porte — son argent est déjà parti, c'est « Freigabe korrigieren » qui la reprend. Mois clos : refuse sans alternative nommée.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1087-1125 · src/modules/kraftstoff/components/LeitstandAnfragen.jsx:158-170,292-322 · src/modules/verlauf/aktionen.js:395</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-freigabe-korrigieren">
+<h4>Leitstand › Anfragen › ✎ Freigegeben — Korrigieren</h4>
+<dl>
+<dt>Quand</dt><dd>Une Anfrage acceptée porte le mauvais montant — faute de frappe, mauvaise lecture de la Schicht — et le Tankbeleg n'a pas encore été contrôlé.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>kraftstoff</code> ; statut <code>angenommen</code> exactement ; le Tankbeleg de cette Anfrage NE DOIT PAS être déjà <code>geprueft</code> (« Der Tankbeleg ist bereits geprüft — die Freigabe ist verbucht ») ; un motif ; un montant fini ≥0 ; le mois non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Sur la carte acceptée : bouton « ✎ Freigegeben — Korrigieren » → un champ montant pré-rempli au montant actuel, et le motif obligatoire.</li>
+<li>Porte <code>kraftstoffRepository.freigabeKorrigieren({anfrageId,betragNeu,grund,rolle,schreibRechte})</code> (src/modules/kraftstoff/repository.js:1131-1190).</li>
+<li>Elle recalcule : l'Aufrechnung passée reste un fait acquis (elle ne bouge pas), c'est le NOUVEAU versement qui s'ajuste — <code>auszahlungNeu = betragNeu − aufrechnung</code>, refusée si ça devient négatif.</li>
+<li>Écrit le nouveau <code>betragFreigegeben</code> sur l'Anfrage (avec une ligne dans <code>revisionen[]</code>), le nouveau montant sur la transaction, et — important — le nouveau <code>betragGesendet</code> sur le Beleg encore « fehlt » : le Mitarbeiter n'a pas à justifier un chiffre qui n'existe plus.</li>
+<li>Si le montant re-signé est identique au précédent, RIEN n'est écrit et personne ne sonne (pas de journal muet).</li>
+<li>Trace : Verlauf <code>freigabe_korrigiert</code>, « Freigabe korrigiert » (src/modules/verlauf/aktionen.js:413).</li>
+<li>Cloche <code>ma:&lt;maId&gt;</code>, « Freigegebener Betrag korrigiert », « 24,00 € → 26,50 € — &lt;motif&gt; ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit le nouveau chiffre « Freigegeben » sur sa carte et l'historique « ✎ Korrigieren: 24,00 € → 26,50 € — &lt;motif&gt; · &lt;auteur&gt; ».</dd>
+<dt>Et ensuite</dt><dd>Le Beleg qui attend toujours un justificatif est recalé sur le nouveau montant envoyé — l'écart affiché au moment du dépôt du Tankbeleg sera correct.</dd>
+<dt>Bords</dt><dd>Tankbeleg déjà contrôlé : porte fermée nommément — voir « Prüfung wieder öffnen » d'abord. Mois clos : refuse.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1127-1190 · src/modules/kraftstoff/components/LeitstandAnfragen.jsx:172-183,298-320 · src/modules/verlauf/aktionen.js:413</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-tankbeleg-pruefen">
+<h4>Leitstand › Belege &amp; Konten › Prüfung (Eingabe behalten / OCR übernehmen / Korrigieren)</h4>
+<dl>
+<dt>Quand</dt><dd>Le Mitarbeiter a envoyé son Tankbeleg (photo + montant saisi + éventuel montant lu par l'OCR) — la carte passe en « 🔍 BELEG ERHALTEN — PRÜFUNG ».</dd>
+<dt>Avant</dt><dd>Le Beleg doit être au statut <code>eingereicht</code> (« Tankbeleg nicht prüfbar (Status …) ») ; pour « OCR übernehmen », un montant OCR doit exister (« Kein OCR-Betrag vorhanden — Übernahme nicht möglich ») ; le mois de la Schicht non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran <code>LeitstandBelege</code> — composant <code>BelegPruefung</code> : deux montants côte à côte, « Eingabe Mitarbeiter » (la saisie, qui fait toujours foi par principe — cahier §15) et « OCR gelesen » (le Vorschlag, jamais appliqué seul), avec « ≠ » et un badge « ⚠ Abweichung » si l'écart dépasse 1 centime (<span class="k">ocrAbweichung</span>, src/modules/kraftstoff/logic.js:547-551).</li>
+<li>Les fichiers dont l'OCR n'a rien lu sont nommés (« ⚠️ 1 Datei(en) ohne lesbaren Betrag — Summe bitte selbst prüfen », <span class="k">ocrLuecken</span>, src/modules/kraftstoff/logic.js:553-585) — un silence de la machine se dit, il ne se cache jamais.</li>
+<li>Trois chemins : « ✓ Eingabe behalten » (le montant saisi devient définitif), « 🔍 OCR übernehmen » (le montant lu devient définitif), « ✎ Korrigieren » (Silke tape un troisième montant, celui de sa propre lecture du ticket).</li>
+<li>Porte <code>kraftstoffRepository.belegPruefen({belegId,betragFinal,ocrUebernommen,bearbeiter})</code> (src/modules/kraftstoff/repository.js:1196-1256).</li>
+<li>Elle FIXE <code>belegBetrag</code> au montant retenu, passe le Beleg à <code>status:"geprueft"</code>, l'Anfrage à <code>status:"abgeschlossen"</code>, et REBOOKE sur le compte du MA uniquement le DELTA entre l'écart déjà passé au moment du dépôt et le nouvel écart (jamais la différence entière une seconde fois).</li>
+<li>Trace : Verlauf <code>tankbeleg_geprueft</code>, « Tankbeleg geprüft » (src/modules/verlauf/aktionen.js:323).</li>
+<li>Cloche au MA si un ajustement de compte survient : « Tankbeleg korrigiert » (typ <code>tankbeleg_korrektur</code>, prioritaet <code>info</code>).</li>
+<li>Classement automatique du Beleg vers son Baustellenkasten, à partir de la Schicht de la demande — un geste humain déjà posé n'est jamais écrasé (<span class="k">belegAutoZuordnen</span>, src/modules/kraftstoff/repository.js:164-187) : la proposition attend une libération dans « Zuordnung ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit sa carte « ✓ geprüft » avec le montant retenu, et si une correction touche son compte, un message « Konto um +/− X € angepasst ».</dd>
+<dt>Et ensuite</dt><dd>Une proposition de Zuordnung « vorschlag » automatique au Baustellenkasten est créée si la Schicht le permet — à libérer dans l'onglet « 🛠 Zuordnung ». Le solde recalculé alimente « MITARBEITER-KONTEN — SALDEN &amp; AUFRECHNUNG ».</dd>
+<dt>Bords</dt><dd>Se rouvre via « Prüfung wieder öffnen ». Un fichier illisible n'empêche jamais de trancher — l'OCR aide, il n'arbitre pas.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1192-1256 · src/modules/kraftstoff/components/LeitstandBelege.jsx:34-163,300-301 · src/modules/kraftstoff/logic.js:547-585 · src/modules/verlauf/aktionen.js:323</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-pruefung-wieder-oeffnen">
+<h4>Leitstand › Belege › ↩ Prüfung wieder öffnen</h4>
+<dl>
+<dt>Quand</dt><dd>Le montant contrôlé était faux — un ticket lu 8,41 € au lieu de 84,10 €, une erreur de frappe pendant la Prüfung.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>kraftstoff</code> ; le Beleg doit être <code>geprueft</code> exactement ; motif obligatoire ; mois non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Sur la carte « ✓ geprüft » : bouton « ↩ Prüfung wieder öffnen » (RevisionKnopf), champ motif — exemple donné à l'écran « z. B. Betrag falsch gelesen — 84,10 € statt 8,41 € … ».</li>
+<li>Porte <code>kraftstoffRepository.pruefungWiederOeffnen({belegId,grund,rolle,schreibRechte})</code> (src/modules/kraftstoff/repository.js:1490-1543).</li>
+<li>Elle remet le Beleg à <code>status:"eingereicht"</code>, remet l'Anfrage <code>abgeschlossen → angenommen</code> ; N'ÉCRIT AUCUNE bewegung (l'argent ne bouge pas ici, c'est la NOUVELLE Prüfung qui rebooke exactement la différence) ; retire une éventuelle Zuordnung automatique « vorschlag » restée non libérée (un rattachement fait à la main par un humain, lui, survit).</li>
+<li>Trace : Verlauf <code>pruefung_wieder_geoeffnet</code>, « Prüfung wieder geöffnet » (src/modules/verlauf/aktionen.js:579).</li>
+<li>Cloche au MA — id déterministe <code>ks-pruefung-revision:&lt;belegId&gt;</code>, « Dein Tankbeleg wird erneut geprüft ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter revoit sa carte « BELEG ERHALTEN — PRÜFUNG », avec sous elle l'historique « ↩ Prüfung wieder geöffnet · 8,41 € — &lt;motif&gt; · &lt;auteur&gt; ».</dd>
+<dt>Et ensuite</dt><dd>Retour direct à « Tankbeleg prüfen » — Silke tranche une seconde fois, et c'est cette seconde Prüfung qui écrit la correction réelle du compte.</dd>
+<dt>Bords</dt><dd>Mois clos : refus nommé. Une Zuordnung manuelle (humaine) au Baustellenkasten n'est jamais défaite par cette porte.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1474-1543 · src/modules/kraftstoff/components/LeitstandBelege.jsx:307-326 · src/modules/verlauf/aktionen.js:579</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-erinnern">
+<h4>Leitstand › Belege › 🔔 Erinnern</h4>
+<dl>
+<dt>Quand</dt><dd>Un Tankbeleg manque encore — badge « 🧾 Beleg fehlt seit X Tagen » sur la carte, en rouge.</dd>
+<dt>Avant</dt><dd>Le Beleg doit être au statut <code>fehlt</code> (« Beleg liegt bereits vor » sinon). Aucun droit particulier au-delà de l'accès à l'écran — c'est une relance, pas une décision d'argent.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Clic « 🔔 Erinnern » (affiche le compteur « X× erinnert » si déjà relancé).</li>
+<li>Porte <code>kraftstoffRepository.erinnern({belegId})</code> (src/modules/kraftstoff/repository.js:1717-1749).</li>
+<li>Incrémente <code>erinnerungsStufe</code>, pose <code>letzteErinnerungAm</code>.</li>
+<li>Cloche au MA, id déterministe <code>beleg-fehlt:&lt;belegId&gt;</code> (une relance manuelle REMPLACE l'ancienne, elle ne s'empile pas) : « Tankbeleg fehlt — bitte einreichen ».</li>
+<li>Trace : Verlauf <code>tankbeleg_erinnert</code>, « An den Tankbeleg erinnert » (src/modules/verlauf/aktionen.js:321).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit la cloche ; le badge rouge reste jusqu'au dépôt effectif.</dd>
+<dt>Et ensuite</dt><dd>Si personne ne clique jamais, le <span class="k">KraftstoffWaechter</span> (sentinelle silencieuse, ne rend rien à l'écran) relance quand même tout seul à J+3, J+7 et J+14 — et à J+14 il prévient AUSSI le gestionnaire lui-même (« ce n'est plus un oubli du Mitarbeiter, c'est un dossier à traiter », src/modules/kraftstoff/components/KraftstoffWaechter.jsx:1-21).</dd>
+<dt>Bords</dt><dd>SANS blocage (§2.3) : le badge n'empêche jamais une nouvelle Anfrage du même Mitarbeiter.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1715-1749 · src/modules/kraftstoff/components/LeitstandBelege.jsx:199-213,277-299 · src/modules/kraftstoff/logic.js:526-543 · src/modules/verlauf/aktionen.js:321</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-belegverlust">
+<h4>Leitstand › Belege › 🚫 Beleg verloren (Belegverlust erfassen)</h4>
+<dl>
+<dt>Quand</dt><dd>Le Mitarbeiter jure avoir perdu son ticket — pluie, portefeuille, imprimante de la station en panne. Continuer à relancer n'a plus de sens.</dd>
+<dt>Avant</dt><dd>Réservé au Kraftstoff-Manager (ou au master) — <code>drole==="kraftstoff"</code> vérifié CÔTÉ ÉCRAN (<code>darfVerlust</code>) et CÔTÉ PORTE via <span class="k">belegverlustPruefung({istTankManager})</span> : « Belegverlust kann NUR der Kraftstoff-Manager erfassen » sinon. Limite : UNE fois par mois et par Mitarbeiter (§4.3) — au-delà : « bereits 1× in 2026-09 — Grenze 1/Monat » (src/modules/kraftstoff/plausibilitaet.js:213-233). Un motif obligatoire.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Sur la carte « FREIGEGEBEN — BELEG FEHLT », bouton « 🚫 Beleg verloren » → champ « Grund des Verlusts » (un vrai textarea, pas un <code>window.prompt</code> — la fenêtre système faisait croire à un bouton mort, corrigé le 04.09).</li>
+<li>Porte <code>kraftstoffRepository.belegverlustErfassen({transaktionId,grund},akteur,rolle)</code> (src/modules/kraftstoff/repository.js:969-995).</li>
+<li>Écrit une entrée dans <code>belegverluste[]</code> et pose <code>anfrage.belegVerlust=true</code>.</li>
+<li>Trace : Verlauf <code>belegverlust</code>, « Beleg verloren gemeldet » (src/modules/verlauf/aktionen.js:106).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien d'automatique — mais la carte du Mitarbeiter n'affiche plus « Tankbeleg fehlt » (<span class="k">belegFehlt</span> exclut nommément une perte reconnue, src/modules/kraftstoff/logic.js:185-192) et il n'est plus relancé.</dd>
+<dt>Et ensuite</dt><dd>Arrête le badge rouge et les <span class="k">Mahnungen</span> du Waechter. Un Belegverlust N'EST PAS une dette automatique (§4.3, garanti par le champ <code>erzeugtSchuld:false</code>) — l'argent versé reste versé, seul le justificatif manque désormais officiellement.</dd>
+<dt>Bords</dt><dd>Peut être défait par erreur — voir « Belegverlust zurücknehmen ».</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:969-995 · src/modules/kraftstoff/plausibilitaet.js:206-233 · src/modules/kraftstoff/components/LeitstandBelege.jsx:182-198,286-297 · src/modules/verlauf/aktionen.js:106</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-belegverlust-zuruecknehmen">
+<h4>Leitstand › Belege › ↩ Belegverlust zurücknehmen</h4>
+<dl>
+<dt>Quand</dt><dd>La perte a été reconnue sur la mauvaise transaction, ou le ticket a fini par réapparaître.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>kraftstoff</code> ; le Belegverlust ne doit pas déjà être repris (« Dieser Belegverlust ist bereits zurückgenommen ») ; motif obligatoire ; mois non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Sous la mention « 🚫 Belegverlust erfasst », bouton « ↩ Belegverlust zurücknehmen » (RevisionKnopf).</li>
+<li>Porte <code>kraftstoffRepository.belegverlustZuruecknehmen({verlustId,grund,rolle,schreibRechte})</code> (src/modules/kraftstoff/repository.js:1603-1634).</li>
+<li>Marque l'entrée <code>zurueckgenommenAm/zurueckgenommenVon/stornoGrund</code> (elle n'est pas effacée) et remet <code>anfrage.belegVerlust=false</code> — elle ne compte donc plus dans la limite du mois.</li>
+<li>Trace : Verlauf <code>belegverlust_zurueckgenommen</code>, « Belegverlust zurückgenommen » (src/modules/verlauf/aktionen.js:565).</li>
+<li>Cloche au MA : « Belegverlust zurückgenommen — der Tankbeleg wird wieder erwartet. »</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter revoit le badge « 🧾 Tankbeleg fehlt » — la chasse au justificatif reprend.</dd>
+<dt>Et ensuite</dt><dd>Le compteur mensuel de Belegverlust redevient disponible pour ce Mitarbeiter — Silke pourrait, si un AUTRE beleg se perd le même mois, réutiliser la porte.</dd>
+<dt>Bords</dt><dd>Mois clos : refus.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1597-1634 · src/modules/kraftstoff/components/LeitstandBelege.jsx:245-259 · src/modules/verlauf/aktionen.js:565</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-buchung-zuruecknehmen">
+<h4>Leitstand › Belege › ↩ Buchung zurücknehmen (dette « argent manquant » posée par erreur)</h4>
+<dl>
+<dt>Quand</dt><dd>Une avance a été déclarée « fehlendes Geld » (voir la fonction dans Rückzahlungen) sur la mauvaise ligne, ou l'argent est finalement rentré.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>kraftstoff</code> ; seule une bewegung de grund <code>storno_vorschuss</code> passe par ici (« Nur eine Buchung „fehlendes Geld" wird hier storniert — Tankbeleg-Differenzen über die Prüfung, Lohnabzüge über die Lohnbuchhaltung ») ; pas déjà reprise ; motif obligatoire ; mois non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Sous « ✗ Fehlendes Geld gebucht — &lt;montant&gt; », bouton « ↩ Buchung zurücknehmen ».</li>
+<li>Porte <code>kraftstoffRepository.bewegungStornieren({bewegungId,grund,rolle,schreibRechte})</code> (src/modules/kraftstoff/repository.js:1550-1595) — jamais un effacement : une CONTRE-ÉCRITURE (<code>grund:"storno_vorschuss_storno"</code>) annule exactement le montant.</li>
+<li>Remet <code>anfrage.fehlendesGeld=false</code>.</li>
+<li>Trace : Verlauf <code>bewegung_storniert</code> (⚠ libellé affiché aujourd'hui : « Materialbewegung storniert » — un texte du module Material réutilisé tel quel, jamais dédoublé pour Kraftstoff, src/modules/verlauf/aktionen.js:566).</li>
+<li>Cloche au MA : « Buchung auf deinem Kraftstoff-Konto zurückgenommen ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le solde du Mitarbeiter remonte du montant repris ; les deux lignes (dette puis contre-écriture) restent visibles l'une sous l'autre dans son Verlauf de compte.</dd>
+<dt>Et ensuite</dt><dd>Rien d'automatique — la ligne « fehlendes Geld » disparaît simplement de la carte.</dd>
+<dt>Bords</dt><dd>Une différence de Tankbeleg NE PASSE PAS par cette porte (elle se reprend via « Prüfung wieder öffnen ») ; une retenue de paie non plus (elle appartient au Lohn-Manager) — la porte le dit explicitement dans son propre refus.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1545-1595 · src/modules/kraftstoff/components/LeitstandBelege.jsx:260-276 · src/modules/verlauf/aktionen.js:566</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-aufrechnung">
+<h4>Leitstand › Belege › Aufrechnung (case à cocher par Mitarbeiter)</h4>
+<dl>
+<dt>Quand</dt><dd>Le compte d'un salarié est négatif (différence de Tankbeleg non remboursée) et Silke veut que la PROCHAINE Freigabe la compense automatiquement, plutôt que d'attendre une décision de paie.</dd>
+<dt>Avant</dt><dd>Aucune restriction de droit particulière nommée au-delà de l'accès à l'écran — c'est un réglage de compte, pas une écriture d'argent en soi.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Dans « MITARBEITER-KONTEN — SALDEN &amp; AUFRECHNUNG », case « Aufrechnung » à côté du nom.</li>
+<li>Porte <code>kraftstoffRepository.aufrechnungFreischalten({maId,an})</code> (src/modules/kraftstoff/repository.js:1690-1713).</li>
+<li>Écrit <code>konten[maId].aufrechnungFreigeschaltet</code>.</li>
+<li>Trace : Verlauf <code>aufrechnung_freigeschaltet</code>, « Aufrechnung freigeschaltet » (src/modules/verlauf/aktionen.js:86).</li>
+<li>Cloche au MA : « Verrechnung mit dem Lohn freigeschaltet » (malgré le mot « Lohn », c'est en réalité une compensation avec la PROCHAINE Freigabe carburant — le libellé de la cloche prête à confusion avec une vraie retenue de paie).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter est informé du changement ; sur son écran, la ligne « Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet » précise le mécanisme réel.</dd>
+<dt>Et ensuite</dt><dd>À la PROCHAINE fonction « Annehmen », l'Aufrechnung s'applique automatiquement (voir cette fonction).</dd>
+<dt>Bords</dt><dd>Décochée à tout moment, sans motif exigé — contrairement aux sept portes de révision.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1689-1713 · src/modules/kraftstoff/components/LeitstandBelege.jsx:462-516 · src/modules/verlauf/aktionen.js:86</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-lohnabzug-vorschlagen">
+<h4>Leitstand › Belege › 💶 Vom Lohn abziehen (proposer une retenue sur salaire)</h4>
+<dl>
+<dt>Quand</dt><dd>Un solde négatif ne s'apure pas (le Mitarbeiter ne redemande plus de carburant, l'Aufrechnung n'a rien à compenser) — Wortlaut 25.07 (24) : la dette carburant doit pouvoir « e zurucksztezen » sur le salaire.</dd>
+<dt>Avant</dt><dd>Le solde doit être négatif (« Keine offene Differenz — nichts abzuziehen ») ; aucune proposition déjà en cours pour ce Mitarbeiter (« Lohnabzug bereits vorgeschlagen ») ; le mois visé non clos (S52 : le refus PROPOSE alors le mois suivant, « oder den Abzug auf 2026-10 buchen », src/modules/kraftstoff/repository.js:270-289,1274-1277).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « 💶 Vom Lohn abziehen » à côté du solde négatif dans « MITARBEITER-KONTEN ».</li>
+<li>Porte <code>kraftstoffRepository.lohnabzugVorschlagen({maId,maName,bearbeiter})</code> (src/modules/kraftstoff/repository.js:1262-1311) — Silke ne fixe RIEN elle-même : le montant est la dette du moment.</li>
+<li>Crée une ligne <code>lohnabzuege[]</code> statut <code>vorgeschlagen</code>.</li>
+<li>Trace : Verlauf <code>lohnabzug_vorgeschlagen</code>, « Lohnabzug vorgeschlagen » (src/modules/verlauf/aktionen.js:230).</li>
+<li>Deux cloches : <code>dispo:lohn</code>, typ <code>kraftstoff_lohnabzug</code>, prioritaet <code>wichtig</code>, « Lohnabzug prüfen: 12,40 € » ; et <code>ma:&lt;maId&gt;</code> « Abzug vom Lohn vorgeschlagen … Die Lohnbuchhaltung prüft; du wirst informiert. »</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Lohnbuchhaltung reçoit la proposition dans son propre écran (LohnBereich → vue <code>lohnauto</code>, onglet Abzüge, hors du périmètre de ce fichier) ; le Mitarbeiter voit un chip ambre « ⏳ Lohnabzug vorgeschlagen: 12,40 € — Wartet auf die Lohnbuchhaltung » sur son solde.</dd>
+<dt>Et ensuite</dt><dd>Le Lohn-Manager tranche par SA porte : confirmer (le compte revient à 0, plafonné à la dette réelle du moment) ou refuser (la dette reste ouverte). Kraftstoff ne peut ni confirmer, ni refuser lui-même — c'est le seul geste de ce module qui appartient entièrement à un AUTRE profil pour sa suite.</dd>
+<dt>Bords</dt><dd>Le montant proposé N'EST PAS forcément celui retenu : la confirmation le plafonne à la dette réelle au moment où le Lohn-Manager agit (une Aufrechnung a pu passer entre-temps).</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1258-1311 · src/modules/kraftstoff/hooks.js:288-329 · src/modules/kraftstoff/components/LeitstandBelege.jsx:489-500 · src/modules/verlauf/aktionen.js:230</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-tankbeleg-papierkorb">
+<h4>Leitstand › Belege › Papierkorb — Tankbeleg wiederherstellen</h4>
+<dl>
+<dt>Quand</dt><dd>Une pièce ajoutée depuis le Baustellen-Postfach a été retirée par erreur (voir la fonction Postfach plus bas) et doit revenir.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>kraftstoff</code> ; motif obligatoire ; mois de la pièce non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Section « 🗑 PAPIERKORB — TANKBELEGE » (n'apparaît que si des pièces y sont), bouton « Tankbeleg wiederherstellen » (RevisionKnopf).</li>
+<li>Porte <code>kraftstoffRepository.tankbelegWiederherstellen({belegId,grund,rolle,schreibRechte})</code> (src/modules/kraftstoff/repository.js:659-696).</li>
+<li>Remet <code>geloescht:false</code>, ajoute une ligne dans <code>revisionen[]</code>.</li>
+<li>Trace : Verlauf <code>tankbeleg_wiederhergestellt</code>, « Tankbeleg wiederhergestellt » (src/modules/verlauf/aktionen.js:620).</li>
+<li>Cloche <code>dispo:kraftstoff</code> : « Tankbeleg wiederhergestellt » — c'est lui-même dont la file de contrôle regagne une pièce.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien côté MA — cette pièce n'est jamais rattachée à une Anfrage du Mitarbeiter (elle vient du Postfach, saisie directement par Silke).</dd>
+<dt>Et ensuite</dt><dd>La pièce redevient visible et comptée dans les Kosten du Baustellenkasten auquel elle était liée.</dd>
+<dt>Bords</dt><dd>Une pièce n'est JAMAIS détruite pour de bon par un simple clic « supprimer » — la maison a tranché le 04.09.2026 (« une suppression = corbeille + Papierkorb + wiederherstellen, jamais un filter sec sur une pièce qui porte de l'argent ou une preuve »). Le texte affiché au moment de la suppression dans le Baustellen-Postfach dit pourtant « Dieser Schritt ist unwiderruflich » (irréversible) — c'est aujourd'hui inexact pour un Beleg ajouté depuis le Postfach : il va au Papierkorb et revient ici. Le mot à l'écran n'a pas été mis à jour avec le mécanisme.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:604-696,725-727 · src/modules/kraftstoff/components/LeitstandBelege.jsx:377-417 · src/modules/dateien/components/BaustellenPostfach.jsx:827-858 · src/modules/verlauf/aktionen.js:620</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-rueckzahlung-anfordern">
+<h4>Leitstand › Rückzahlungen › ↩ Rückzahlung anfordern</h4>
+<dl>
+<dt>Quand</dt><dd>Une Anfrage était acceptée (l'argent est déjà parti) et la Schicht associée est ensuite annulée, remplacée ou n'a jamais eu lieu — le carburant avancé pour un trajet qui n'a pas existé. Wortlaut 23.07 (8).</dd>
+<dt>Avant</dt><dd>Rien à cocher : le cas est détecté AUTOMATIQUEMENT en comparant chaque Anfrage genehmigt liée à une Schicht (statuts <code>angenommen</code>+, <span class="k">GENEHMIGT_STATUS</span>) au plan RÉEL d'aujourd'hui — Storniert, Ausfallschicht, personne remplacée, Kasten supprimé, ou « nicht durchgeführt » constaté par la Durchführung (<span class="k">rueckzahlungsFaelle</span>, src/modules/kraftstoff/logic.js:1282-1317). N'apparaît qu'une fois — une Rückzahlung déjà ouverte ou déjà réglée ne redouble pas le cas.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Onglet « ↩ Rückzahlungen », section « ERKANNTE FÄLLE — GELD MUSS ZURÜCK », carte rouge avec le motif exact (« Schicht storniert », « Ausfallschicht », « nicht zum Schicht erschienen … », « Schicht gelöscht », « Schicht nicht durchgeführt » — <span class="k">RUECKZAHLUNG_GRUND</span>, src/modules/kraftstoff/logic.js:1174-1182).</li>
+<li>Clic « ↩ Rückzahlung anfordern ».</li>
+<li>Porte <code>kraftstoffRepository.rueckzahlungAnfordern({anfrageId,maId,maName,betrag,grund,bearbeiter})</code> (src/modules/kraftstoff/repository.js:2029-2052).</li>
+<li>Crée une ligne <code>rueckzahlungen[]</code> statut <code>offen</code>.</li>
+<li>Trace : Verlauf <code>rueckzahlung_angefordert</code>, « Rückzahlung angefordert » (src/modules/verlauf/aktionen.js:285).</li>
+<li>Cloche <code>ma:&lt;maId&gt;</code>, prioritaet <code>kritisch</code> : « Kraftstoff zurückzahlen — 24,00 € — Schicht storniert. Bitte zurückzahlen oder mit dem Kraftstoff-Manager klären. »</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit la cloche la plus haute priorité du module (<code>kritisch</code>) — on lui réclame de l'argent.</dd>
+<dt>Et ensuite</dt><dd>Le cas quitte « ERKANNTE FÄLLE » et rejoint « OFFENE RÜCKZAHLUNGEN », où Silke le clôt d'une des trois manières décrites ci-dessous.</dd>
+<dt>Bords</dt><dd>Une Schicht hors de la fenêtre chargée (semaine non ouverte) n'est jamais jugée « à l'aveugle » — le doute ne produit pas de cas.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:2027-2052 · src/modules/kraftstoff/logic.js:1174-1182,1282-1317 · src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:71-77,86-110</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-rueckzahlung-erledigen">
+<h4>Leitstand › Rückzahlungen › ✓ Zurückgezahlt / ⚖ Mit Lohn aufgerechnet</h4>
+<dl>
+<dt>Quand</dt><dd>Le Mitarbeiter a effectivement remboursé — en liquide, virement — ou Silke a convenu avec la Lohnbuchhaltung de compenser sur la paie.</dd>
+<dt>Avant</dt><dd>La Rückzahlung doit exister (« Rückzahlung nicht gefunden ») ; depuis le S99 du 05.09.2026, le mois de la Schicht d'origine ne doit pas être clos (« mit Lohn aufgerechnet » prend l'argent SUR la paie du mois même que la clôture vient de figer, src/modules/kraftstoff/repository.js:2053-2067).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Sur la carte « OFFENE RÜCKZAHLUNGEN », deux boutons : « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ».</li>
+<li>Porte <code>kraftstoffRepository.rueckzahlungErledigen({id,art})</code> (façade src/modules/kraftstoff/repository.js:2053-2084).</li>
+<li>Écrit <code>status:"erledigt"</code>, <code>erledigtArt</code> (le MOT exact choisi, « zurückgezahlt » ou « mit Lohn aufgerechnet » — la manière compte, six mois plus tard on ne discute pas de la même façon un remboursement en main et une paie amputée).</li>
+<li>Trace : Verlauf <code>rueckzahlung_erledigt</code>, « Rückzahlung erledigt » (src/modules/verlauf/aktionen.js:286).</li>
+<li>Cloche <code>ma:&lt;maId&gt;</code> : « Rückzahlung verbucht — 24,00 € — zurückgezahlt. Danke! »</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit la quittance et un simple merci.</dd>
+<dt>Et ensuite</dt><dd>La ligne migre vers « ERLEDIGTE RÜCKZAHLUNGEN » (les 12 plus récentes affichées) ; elle peut être rouverte par erreur — fonction suivante.</dd>
+<dt>Bords</dt><dd>Mois clos : refuse depuis le 05.09.2026 (avant cette date, la porte l'ignorait — un défaut nommé S99 : « Rückforderung 5,57 € FIGÉE » réparé le même jour que sa mesure).</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:2053-2084 · src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:78-82,112-138 · src/modules/verlauf/aktionen.js:286</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-nicht-zurueckgezahlt">
+<h4>Leitstand › Rückzahlungen › ✗ Nicht zurückgezahlt → fehlendes Geld</h4>
+<dl>
+<dt>Quand</dt><dd>Le Mitarbeiter ne rembourse pas — introuvable, refus, virement jamais arrivé. Bloc 17 : « si elle n'est pas remboursée, elle doit être enregistrée comme argent manquant ».</dd>
+<dt>Avant</dt><dd>Réservé au Kraftstoff-Manager ou au master (<code>drole==="kraftstoff"||"master"</code>) — le bouton n'apparaît nulle part ailleurs ; une transaction doit être retrouvable pour ce cas (« Keine Transaktion zu diesem Fall gefunden ») ; un motif obligatoire, saisi dans la même boîte de confirmation.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « ✗ Nicht zurückgezahlt → fehlendes Geld » sur une Rückzahlung ouverte.</li>
+<li>Question <span class="k">frage()</span> avec un champ de saisie intégré : « Als fehlendes Geld festhalten? » nomme l'homme et le montant, « Der Betrag wird als offene Schuld auf dem Kraftstoff-Konto des Mitarbeiters geführt und beim nächsten Lohn abgezogen. » — un champ « Grund (Pflicht) » directement dans la boîte (n°A1-6, avant le 04.09 ce bouton transformait une créance en dette SANS UN MOT, src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:33-49).</li>
+<li>Deux portes enchaînées : <code>kraftstoffRepository.vorschussFehlend({transaktionId,grund},akteur,rolle)</code> (src/modules/kraftstoff/repository.js:997-1022) puis <code>rueckzahlungErledigen({id,art:"fehlendes Geld gebucht"})</code>.</li>
+<li>La première écrit une bewegung négative <code>grund:"storno_vorschuss"</code> sur le compte du MA (idempotente : rejouée, elle ne double rien) et pose <code>anfrage.fehlendesGeld=true</code> ; la seconde clôt la Rückzahlung.</li>
+<li>Trace : Verlauf <code>vorschuss_fehlend</code>, « Vorschuss fehlt » (src/modules/verlauf/aktionen.js:351), puis <code>rueckzahlung_erledigt</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le compte du Mitarbeiter part en négatif de ce montant — visible sur son écran comme une dette carburant ordinaire, avec le motif saisi.</dd>
+<dt>Et ensuite</dt><dd>Cette dette rejoint exactement le même canal que toute autre différence : elle peut être proposée en retenue sur salaire via « Vom Lohn abziehen ». Elle peut être reprise si posée par erreur via « Buchung zurücknehmen » (article dédié).</dd>
+<dt>Bords</dt><dd>Réservé au Kraftstoff-Manager précisément — même le master, bien qu'aussi cité en dur dans le garde, n'est PAS le comportement standard du module (les autres portes lisent la matrice, celle-ci a une liste littérale <code>rolle!=="kraftstoff"</code> — un des rares endroits que l'audit lui-même signale comme hors de la matrice réglable).</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:996-1022 · src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:28-59,127-133 · src/modules/verlauf/aktionen.js:351</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-rueckzahlung-wieder-oeffnen">
+<h4>Leitstand › Rückzahlungen › ↩ Rückzahlung wieder öffnen</h4>
+<dl>
+<dt>Quand</dt><dd>La quittance a été cochée sur la mauvaise ligne, ou le virement annoncé n'est en réalité jamais arrivé.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>kraftstoff</code> ; la Rückzahlung doit être <code>erledigt</code> ; aucune autre Rückzahlung <code>offen</code> ne doit déjà exister pour la même Anfrage (« Rückzahlung bereits angefordert ») ; motif ; mois non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Sous une ligne « ERLEDIGTE RÜCKZAHLUNGEN », bouton « ↩ Rückzahlung wieder öffnen ».</li>
+<li>Porte <code>kraftstoffRepository.rueckzahlungWiederOeffnen({id,grund,rolle,schreibRechte})</code> (src/modules/kraftstoff/repository.js:1642-1679).</li>
+<li>Remet <code>status:"offen"</code>, <code>erledigtArt:null</code>, ajoute une entrée dans <code>revisionen[]</code>.</li>
+<li>Trace : Verlauf <code>rueckzahlung_wieder_geoeffnet</code>, « Rückzahlung wieder geöffnet » (src/modules/verlauf/aktionen.js:584).</li>
+<li>Cloche <code>ma:&lt;maId&gt;</code>, prioritaet <code>kritisch</code> : « Kraftstoff zurückzahlen — la Rückzahlung ist wieder offen. »</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter est de nouveau sollicité — une créance qu'il croyait éteinte redevient active, avec le motif.</dd>
+<dt>Et ensuite</dt><dd>La ligne retourne dans « OFFENE RÜCKZAHLUNGEN », prête pour un nouveau « erledigen » ou un nouveau « fehlendes Geld ».</dd>
+<dt>Bords</dt><dd>Mois clos : refuse.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1636-1679 · src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:150-168 · src/modules/verlauf/aktionen.js:584</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-zuordnung-manuell">
+<h4>Leitstand › Zuordnung › 🛠 Zuordnen (rattacher un Tankbeleg à un chantier)</h4>
+<dl>
+<dt>Quand</dt><dd>Un Tankbeleg approuvé n'a pas de destination reconnue automatiquement (section « OHNE ZUORDNUNG — BITTE ZUORDNEN »), ou Silke veut CORRIGER un rattachement déjà fait. Wortlaut 18.07 §111.</dd>
+<dt>Avant</dt><dd>Aucun garde de rôle spécifique dans ce composant (accessible dès qu'on atteint l'onglet) ; il faut au moins un Baustellenkasten chargé, sinon « Keine Baustelle in den geladenen Wochen. ».</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Sur une carte, bouton « 🛠 Andere Baustelle wählen » (ou « ✎ Zuordnung ändern » si déjà rattachée) → un panneau : sélecteur de Baustellenkasten + note explicative.</li>
+<li>Clic « ✓ Zuordnen » → <code>onZuordnen(belegId,baustelleKey,baustelle,note)</code>, câblé côté App.jsx à <code>lnManagementRepository.tankbelegZuordnen(...)</code> (le sidecar <span class="k">state:tankbelegzuordnung</span> est PARTAGÉ avec le LN-Management, src/legacy/App.jsx:8470-8475).</li>
+<li>Invalide les requêtes <code>["kraftstoff"]</code> et <code>["ln","fuelreq"]</code> — l'écran LN-Management et le Baustellenkasten voient le même changement.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le LN-Management voit le même rattachement dans son propre écran (même sidecar). Le dossier chantier (Baustellenkasten) affiche désormais ce Tankbeleg dans ses Kosten.</dd>
+<dt>Et ensuite</dt><dd>Le montant entre dans <span class="k">kraftstoffProBaustelle</span>, lu par le Statistiker pour la rentabilité du chantier (src/modules/kraftstoff/logic.js:927-988).</dd>
+<dt>Bords</dt><dd>Une Zuordnung manuelle prime TOUJOURS sur une proposition automatique.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/components/LeitstandZuordnung.jsx:27-114,200-206 · src/legacy/App.jsx:8470-8481 · src/modules/kraftstoff/logic.js:1066-1105</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-zuordnung-auto">
+<h4>Leitstand › Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen Vorschläge übernehmen</h4>
+<dl>
+<dt>Quand</dt><dd>La machine a déjà proposé une Baustelle — à partir de la Schicht « mit Auto » du Mitarbeiter (section « AUTOMATISCH ZUORDENBAR »).</dd>
+<dt>Avant</dt><dd>Wortlaut 25.07 (34) : « tout ce qui se fait automatiquement doit tjrs etre freigegeben par l'homme » — une proposition automatique ne pèse dans AUCUN chiffre tant qu'elle n'est pas libérée (<span class="k">istZuordnungFreigegeben</span>, src/modules/kraftstoff/logic.js:35-50).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton individuel « ✓ Vorschlag übernehmen » sur une carte, ou geste de masse « 🔗 Alle automatischen Vorschläge übernehmen (N) » en tête de l'onglet.</li>
+<li><code>onZuordnen(belegId,autoKey,autoBaustelle,"Automatisch übernommen (Schicht-Baustelle)")</code>, une fois par carte, en boucle pour le geste de masse.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Identique à la Zuordnung manuelle — le LN-Management et le Baustellenkasten voient le rattachement.</dd>
+<dt>Et ensuite</dt><dd>Compte désormais dans <span class="k">kraftstoffProBaustelle</span> ; sort du pot « Σ Pauschale Besondere Fahrten » s'il en faisait partie.</dd>
+<dt>Bords</dt><dd>Toujours réversible individuellement même après une reprise en masse — chaque carte garde son bouton « Andere Baustelle wählen ».</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/components/LeitstandZuordnung.jsx:70-87,189-198 · src/modules/kraftstoff/logic.js:35-55,1048-1064</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-zuordnung-aufheben">
+<h4>Leitstand › Zuordnung › ✕ Zuordnung aufheben</h4>
+<dl>
+<dt>Quand</dt><dd>Un rattachement manuel s'avère faux — mauvais chantier choisi.</dd>
+<dt>Avant</dt><dd>Ne s'affiche que sur une carte au statut « manuell » (une proposition automatique non libérée ne s'« aufhebt » pas, elle se remplace).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « ✕ Zuordnung aufheben » → <code>onAufheben(belegId,baustelle)</code>, câblé à <code>lnManagementRepository.tankbelegAufheben(...)</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Tankbeleg redevient « OHNE ZUORDNUNG » ou « AUTOMATISCH ZUORDENBAR » selon ce que le trajet permet encore de déduire.</dd>
+<dt>Et ensuite</dt><dd>Sort des Kosten de l'ancien Baustellenkasten ; peut rejoindre le pot pauschal si c'est une Besondere Fahrt sans autre piste.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/components/LeitstandZuordnung.jsx:89-94,151-154</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-bericht">
+<h4>Leitstand › Bericht › Σ Bericht — Baustellen vs Besonderheiten</h4>
+<dl>
+<dt>Quand</dt><dd>Silke veut la photo du carburant sur une période — pour préparer le rapport à la Chefin, ou vérifier un chantier.</dd>
+<dt>Avant</dt><dd>Lecture pure — aucun droit particulier.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>PeriodSwitch « Tag / Woche / Monat / Jahr » (<span class="k">berichtAggregat</span>, src/modules/kraftstoff/logic.js:671-703) : chaque Anfrage NON refusée entre dans le volet « 🛠 Baustellen » (liée à une Schicht) ou « ⭐ Besonderheiten », avec toujours les DEUX montants côte à côte (Vorschlag et Freigegeben, au centime).</li>
+<li>Clic sur une ligne (souris OU clavier — Entrée/Espace, correction du 05.09 « la ligne ne s'ouvrait qu'à la souris ») → détail « 🧭 FAHRTEN IM ZEITRAUM » : chaque trajet réel avec ses points de départ, ses Umwege et leurs raisons, son arrivée.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien directement — c'est un écran de consultation.</dd>
+<dt>Et ensuite</dt><dd>Sert de base au « 📲 Monats-Bericht » de l'Auswertung v1 (fonction suivante) et à la fonction « Abweichungen » juste en dessous sur le même onglet.</dd>
+<dt>Bords</dt><dd>Les Anfragen refusées ne coûtent rien et n'apparaissent JAMAIS dans les sommes.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/components/LeitstandBericht.jsx:70-157 · src/modules/kraftstoff/logic.js:611-703</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-abweichungen">
+<h4>Leitstand › Bericht › ⚖️ Kraftstoff — Abweichungen (Vorschlag ≠ gesendet)</h4>
+<dl>
+<dt>Quand</dt><dd>Silke (ou qui lit par-dessus son épaule) veut vérifier que chaque écart entre le montant calculé par l'app et celui réellement envoyé porte bien sa justification.</dd>
+<dt>Avant</dt><dd>Lecture pure.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Sous le tableau Bericht, section « ⚖️ KRAFTSTOFF — ABWEICHUNGEN (Vorschlag ≠ gesendet) » — liste triée par |écart| décroissant (<span class="k">freigabeAbweichungen</span>, src/modules/kraftstoff/logic.js:892-914).</li>
+<li>Chaque ligne montre Vorschlag / Gesendet / Différence, et la note obligatoire saisie au moment de « Annehmen » — ou, quand elle manque, un chip rouge « ⚠ Keine Begründung hinterlegt ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Wortlaut 19.07 : « visible par Teamleiter/GF/Administrator » — cet écran est destiné à eux autant qu'à Silke : c'est l'endroit où on lui demande des comptes sur ses écarts.</dd>
+<dt>Et ensuite</dt><dd>C'est le montant ENVOYÉ (jamais le Vorschlag) qui remonte dans les Kosten du Statistiker (Wortlaut 19.07).</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx · src/modules/kraftstoff/logic.js:874-914</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-auswertung-berechnen">
+<h4>Kraftstoff › Auswertung (Wochen-Tabelle) › berechnen</h4>
+<dl>
+<dt>Quand</dt><dd>Chaque semaine, pour figer la consommation « mit Auto » de la Woche — c'est le tableau HISTORIQUE (v1, <code>state:fuelwk</code>), qui coexiste avec le Leitstand v2 sans jamais s'y mélanger.</dd>
+<dt>Avant</dt><dd>Aucun garde de droit spécial cité pour « berechnen » lui-même.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Second onglet du profil : « 📊 Auswertung (Wochen-Tabelle) » (src/legacy/App.jsx:8488,8504).</li>
+<li>Segment « Woche » ou « Verlauf &amp; Bericht » → tableau « VERBRAUCHS-VERLAUF — WOCHE FÜR WOCHE », bouton « berechnen » (ou « ↻ neu ») par ligne.</li>
+<li>Appelle <code>calcFuelWeek(data,sd,semaine,fuelwk,setFuelwk,toast)</code> (src/legacy/App.jsx:8572-8573) — calcul de route réelle (Straßenroute, Hin &amp; Rück) sur toutes les Schichten « mit Auto » de la semaine, écrit <code>proTag</code> (chaque jour rangé dans SON mois).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de direct — c'est un outil interne au profil Kraftstoff.</dd>
+<dt>Et ensuite</dt><dd>Alimente <span class="k">fuelPrognose</span> (prévision de la semaine en cours) et les deux rapports WhatsApp (fonction suivante).</dd>
+<dt>Bords</dt><dd>Une semaine non recalculée depuis le contrat « proTag » retombe sur l'ancienne règle (toute la semaine comptée dans le mois du lundi) — et l'écran le DIT explicitement dans un <code>title</code>, jamais en silence.</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:8559-8731</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-whatsapp-bericht">
+<h4>Kraftstoff › Auswertung › 📲 WhatsApp-Bericht (Woche / Monat) à la Chefin</h4>
+<dl>
+<dt>Quand</dt><dd>Rendre compte à la Geschäftsführung, semaine par semaine ou mois par mois.</dd>
+<dt>Avant</dt><dd>Aucun garde particulier ; le numéro destinataire vient de <code>sd.chefTel</code> (Stammdaten → Zugriff) — sans lui, WhatsApp s'ouvre avec choix libre du destinataire.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Onglet « Verlauf &amp; Bericht », bouton « 📲 Bericht » par ligne de semaine, ou section « MONATS-BERICHT AN DIE CHEFIN » → « WhatsApp Monats-Bericht ».</li>
+<li>Le message est composé côté client (km, litres, €, comparaison à la semaine/au mois précédent, part de budget consommée) — texte traduit mot à mot par <code>tt()</code>, sauf « KW », « km », « l », « % » et le nom de la maison, qui restent internationaux (03.09.2026 : « c'est le seul texte de l'app qui SORT de l'app »).</li>
+<li><code>window.open(waLink(chefTel,msg))</code> ouvre WhatsApp Web/App avec le message pré-rempli — RIEN n'est envoyé automatiquement, Silke doit encore appuyer sur envoyer dans WhatsApp.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Geschäftsführung reçoit un message WhatsApp classique, hors de l'app.</dd>
+<dt>Et ensuite</dt><dd>Rien dans l'app — c'est une sortie, pas une écriture.</dd>
+<dt>Bords</dt><dd>Bouton « Kopieren » en repli si WhatsApp Web ne s'ouvre pas.</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:8621-8686,8732-8754</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-parametres">
+<h4>Kraftstoff › Auswertung › Adressen &amp; Budget (Parameter)</h4>
+<dl>
+<dt>Quand</dt><dd>Une adresse de chantier manque ou est fausse (fausse l'estimation km de toutes les Anfragen) ; ou le budget carburant mensuel doit être fixé.</dd>
+<dt>Avant</dt><dd><code>canParam=["master","chefin","kraftstoff"].includes(drole)</code> (src/legacy/App.jsx:8686) — Silke EST dans la liste : c'est l'un des rares réglages de paramètres que Kraftstoff peut toucher directement, sans passer par la Geschäftsführung.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Onglet « 📍 Adressen » : tableau des Baustellen connues, champ « Vollständige Adresse (Straße Nr., PLZ Ort) » par ligne, avec vérification OpenStreetMap (« ✓ Adresse geprüft » / « ⚠ nicht gefunden »).</li>
+<li>Écrit <code>sd.baustellenAdr[nom]</code>.</li>
+<li>Onglet « Verlauf &amp; Bericht » : champ « Monats-Budget € » — écrit <code>sd.fuelBudget</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien directement — mais toute future estimation de km (Stepper du Mitarbeiter, Vorschlag du Leitstand) devient plus précise.</dd>
+<dt>Et ensuite</dt><dd>Le budget saisi alimente la barre « X % verbraucht » du rapport mensuel.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:8686,8750-8767,8774-8790</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-postfach-hochladen">
+<h4>Baustellen-Postfach › 📎 Tankbeleg hochladen (dépôt direct)</h4>
+<dl>
+<dt>Quand</dt><dd>Un Tankbeleg qui n'est lié à AUCUNE Anfrage — un plein d'appoint, une facture de station reçue directement — doit quand même être rattaché aux Kosten d'un chantier. Wortlaut 18.07 : « dans le baustelle postfack on doit pouvoir ajouter … les tankbeleg le tout en parametrant le einsatzzeitraum ».</dd>
+<dt>Avant</dt><dd>Réservé aux profils <code>DARF_TANK</code> — master, chefin, teamleiter, kraftstoff, lnb (src/modules/dateien/components/BaustellenPostfach.jsx:64) — Kraftstoff est le seul, avec le LN-Management, à qui ce geste précis est ouvert alors que LN/Rechnung/Foto restent fermés (<code>DARF_LN</code>/<code>DARF_RECH</code> l'excluent, <code>DARF_FOTO</code> aussi). Il faut avoir sélectionné au moins une cible (Einsatzzeitraum ou A-Nr, sinon « Bitte einen Zeitraum wählen » / « Bitte eine A-Nr wählen »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran <code>postfach</code> (dans STATS_BASE, donc accessible à Kraftstoff) → dossier chantier → « ⛽ Tankbeleg » → « 📎 Tankbeleg hochladen », montant optionnel, note optionnelle.</li>
+<li>Deux portes en séquence : <code>kraftstoffRepository.tankbelegDirektAnlegen({dateiId,belegBetrag,note,akteur,von,bis})</code> (src/modules/kraftstoff/repository.js:569-597) crée le Beleg <code>direkt:true, quelle:"postfach"</code>, SANS transaction ni impact de compte ; puis <code>lnManagementRepository.tankbelegMehrfachZuordnen(...)</code> le rattache immédiatement au(x) chantier(s) choisis.</li>
+<li>Trace : Verlauf <code>tankbeleg_direkt_angelegt</code>, « Tankbeleg direkt angelegt » (src/modules/verlauf/aktionen.js:319).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien côté MA — cette pièce n'est jamais issue d'une Anfrage d'un salarié. Le LN-Management et le dossier chantier voient le montant apparaître dans les Kosten Kraftstoff du Kasten.</dd>
+<dt>Et ensuite</dt><dd>Compte dans <span class="k">kraftstoffProBaustelle</span> exactement comme un Beleg issu d'une Anfrage.</dd>
+<dt>Bords</dt><dd>Ce Beleg n'a AUCUN saldo, AUCUNE Prüfung MA/OCR — c'est une pièce comptable directe, pas un remboursement de frais.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:562-597 · src/modules/dateien/components/BaustellenPostfach.jsx:64,242-267 · src/modules/verlauf/aktionen.js:319</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-postfach-entfernen">
+<h4>Baustellen-Postfach › 🗑 Tankbeleg entfernen</h4>
+<dl>
+<dt>Quand</dt><dd>Une pièce déposée directement (ou une pièce issue d'une Anfrage MA, rattachée par erreur) doit sortir des Kosten du chantier.</dd>
+<dt>Avant</dt><dd>Droit du domaine <code>dateien</code> (<code>darfSchreiben("dateien",drole)</code>, standard incluant kraftstoff — src/lib/roles.js:811-812), ET <code>DARF_TANK</code> pour voir le bouton du tout.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton 🗑 à côté d'un Tankbeleg zugeordnet — la boîte de confirmation dit LEQUEL des deux gestes va avoir lieu, jamais le même mot pour les deux (correctif A2-13 du 04.09) :</li>
+<li>Si le Beleg est <code>direkt</code> (saisi ici même) : « Dieser Beleg wurde hier erfasst: er wird mit seiner Datei vollständig gelöscht. » → <code>tankbelegDirektLoeschen({belegId,grund,akteur})</code> — MARQUE la pièce <code>geloescht:true</code> avec motif et auteur (le texte de la boîte dit « unwiderruflich », mais depuis le 04.09.2026 c'est en réalité un passage au Papierkorb, récupérable via le Leitstand — voir la fonction dédiée).</li>
+<li>Si le Beleg vient d'une Anfrage MA : « nur die Zuordnung zu dieser Baustelle wird aufgehoben, der Beleg … bleibt bestehen » → seul <code>lnManagementRepository.tankbelegAufheben(...)</code> joue, la pièce elle-même n'est jamais touchée.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le chantier ne compte plus ce montant ; pour un Beleg d'Anfrage, le Mitarbeiter ne voit rien changer sur SA carte (seul le classement chantier a bougé, pas son argent).</dd>
+<dt>Et ensuite</dt><dd>Un Beleg <code>direkt</code> retiré rejoint le Papierkorb du Leitstand (article dédié plus haut) — un Beleg d'Anfrage juste détaché peut être re-zugeordnet à tout moment depuis « Zuordnung ».</dd>
+<dt>Bords</dt><dd>C'est le seul endroit où le mot affiché à l'écran (« unwiderruflich ») dit MOINS de recours que ce que la porte offre réellement depuis le 04.09.2026 — un décalage entre le texte et le mécanisme, à corriger.</dd>
+<dt>Sources</dt><dd>src/modules/dateien/components/BaustellenPostfach.jsx:463,827-858 · src/modules/kraftstoff/repository.js:604-648</dd>
+</dl>
+</article>
+
+<article class="fn" id="kraftstoff-fuhrpark-lecture">
+<h4>Fuhrpark (onze écrans, dont Kfz-Kosten) — Nur-Lesen</h4>
+<dl>
+<dt>Quand</dt><dd>Silke a besoin de connaître le parc — un TÜV qui approche, un véhicule affecté à quelqu'un, le coût cumulé d'une voiture — pour juger une Anfrage ou une Zuordnung, sans jamais rien y modifier. Wortlaut 24.07 (23) : « le kraftstoff manager doit avoir completement acces au fuhrpark en mode lesen uniquement nur ».</dd>
+<dt>Avant</dt><dd><code>darfFuhrparkSchreiben(drole,schreibRechte)</code> est faux pour <code>kraftstoff</code> — le domaine <code>fuhrpark</code> ne liste que master/chefin/fuhrpark (<span class="k">FUHRPARK_SCHREIBT</span>, src/lib/roles.js:678). Voir suffit à atteindre les onze écrans (menu <code>DISPO_ALLOW.kraftstoff</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Menu « FUHRPARK » : Fahrzeugliste, Auto ↔ Mitarbeiter, Übergabe-Protokolle, Fahrzeugpostfach, Führerscheine, ADAC, TÜV &amp; Wartung, Ereignisse, Fahrten je Fahrzeug, Versicherung, Kfz-Kosten (src/legacy/App.jsx:1730,2727-2728).</li>
+<li><code>FuhrparkBereich</code> monte l'écran normalement, puis — parce que <code>nurLesen</code> est vrai — l'enveloppe entière dans un <code>&lt;fieldset disabled&gt;</code> : chaque champ, chaque bouton, y compris ceux ajoutés plus tard, devient inerte d'un seul geste (« aucun bouton d'écriture ne peut être oublié »).</li>
+<li>Un bandeau au-dessus le dit en toutes lettres : « 👁 Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern. »</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Fuhrpark ne sait pas que Kraftstoff a regardé — aucune trace, aucune cloche, une simple lecture.</dd>
+<dt>Et ensuite</dt><dd><code>kraftstoffRepository.fahrzeuge()</code> (src/modules/kraftstoff/repository.js:1803-1808) réutilise <code>fuhrparkRepository.liste()</code> — c'est LA MÊME source qui alimente le choix « Fahrzeug » du Stepper Mitarbeiter et le label véhicule affiché sur chaque carte du Leitstand (kilométrage, TÜV, avertissement rouge « ⛔ TÜV abgelaufen »).</dd>
+<dt>Bords</dt><dd>Sur l'écran Kfz-Kosten (« 💶 KFZ-KOSTEN »), Silke voit chaque position — Kfz-Steuer, Versicherung, Leasing, Reparaturen — avec le bouton « ＋ Kfz-Kosten » bien visible mais totalement grisé par le fieldset : cliquer ne fait rien.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:671-678,943-945 · src/modules/fuhrpark/components/FuhrparkBereich.jsx:1698-1853 · src/modules/kraftstoff/repository.js:1803-1808</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Écrire dans le Fuhrpark</b> (TÜV, Führerscheine, Ereignisse, Kfz-Kosten…) — le domaine <code>fuhrpark</code> ne cite que master/chefin/fuhrpark (<span class="k">FUHRPARK_SCHREIBT</span>, roles.js:678). Le mot exact à l'écran : « 👁 Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern. »</li>
+<li><b>Confirmer, refuser ou annuler une retenue sur salaire</b> — il PROPOSE seulement (<code>lohnabzugVorschlagen</code>) ; le domaine <code>lohn_abzuege</code> ne cite que master/chefin/lohn (roles.js:881). La confirmation appartient exclusivement à la Lohnbuchhaltung.</li>
+<li><b>Modifier le Wochenplan</b> — n'est pas dans <span class="k">DISPO_PLAN_SCHREIBT</span> (roles.js:546) ; il voit le plan par le socle commun <span class="k">STATS_BASE</span>, en pure lecture (« colonne « mit Auto » uniquement », roles.js:127).</li>
+<li><b>Rouvrir un mois de paie clos</b> — <code>monatsTor</code> refuse « Monat … ist abgeschlossen — zuerst den Monat wieder öffnen », et seul le domaine <code>abschluss</code> (master/chefin/lohn) rouvre un mois.</li>
+<li><b>Lire les fils de messagerie « allgemein », « problem », « lohn », « material », « ln »</b> — <span class="k">ROLE_TOPICS.kraftstoff</span> ne contient que <code>["kraftstoff"]</code> (roles.js:645).</li>
+<li><b>Publier au Schwarzes Brett</b> — le domaine <code>anschlaege</code> ne le liste pas (roles.js:845-846).</li>
+<li><b>Voir les blocs Material (06) et Leistungsnachweise (07/08) de la Wochenbilanz</b> — <span class="k">BILANZ_SECS.kraftstoff</span> ne porte que le socle + le bloc 04 (argent, roles.js:609).</li>
+<li><b>Joindre un Leistungsnachweis, une Rechnung ou une photo depuis le Baustellen-Postfach</b> — <code>DARF_LN</code>/<code>DARF_RECH</code>/<code>DARF_FOTO</code> ne le citent pas ; seul <code>DARF_TANK</code> l'inclut (BaustellenPostfach.jsx:62-70).</li>
+<li><b>Ouvrir Diagnose ou les réglages Demo/App-Datei/Zugänge</b> — réservés à l'Administrator (<span class="k">istAdmin</span>, roles.js:497-498).</li>
+<li><b>Décider seul une retenue sur salaire qui prend l'argent sur un mois déjà clos</b> — même quand la dette est légitime, la porte de confirmation appartient à la Lohnbuchhaltung ET refuse sur mois clos.</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<table>
+<tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Mitarbeiter</td><td>Freigabe/Ablehnung d'une Anfrage, relance de Tankbeleg, réponses dans le fil de discussion, proposition de retenue, demande de remboursement</td><td>Kraftstoff-Anfrage (Stepper), photo + montant du Tankbeleg, réponse dans le fil, ticket retrouvé (nachreichen)</td><td>Notifications <code>typ:"kraftstoff_*"</code>/<code>"tankbeleg_*"</code> (ziel <code>{tab:"antr",bereich:"kraftstoff"}</code>) · écran <code>KraftstoffBereich</code>/<code>MeineAnfragen</code> côté MA, Leitstand côté Kraftstoff</td></tr>
+<tr><td>Lohnbuchhaltung</td><td>Proposition de retenue sur salaire (<code>lohnabzugVorschlagen</code>)</td><td>Confirmation, refus ou storno de la retenue</td><td>Cloche <code>dispo:lohn</code> typ <code>kraftstoff_lohnabzug</code> · écran LohnBereich (vue <code>lohnauto</code>, onglet Abzüge)</td></tr>
+<tr><td>Geschäftsführung (chefin)</td><td>rien directement — elle peut aussi TRANCHER à sa place (dans le domaine <code>kraftstoff</code>)</td><td>Surveillance de chaque Freigabe (<span class="k">KRAFTSTOFF_FREIGABE_UEBERWACHUNG</span>)</td><td>Cloche <code>dispo:chefin</code> typ <code>kraftstoff_freigabe</code></td></tr>
+<tr><td>Teamleiter</td><td>rien</td><td>Surveillance de chaque Freigabe ; peut régler QUI a le droit d'écrire (<span class="k">DARF_RECHTE_AENDERN</span>, Stammdaten → Schreibrechte)</td><td>Cloche <code>dispo:teamleiter</code> typ <code>kraftstoff_freigabe</code></td></tr>
+<tr><td>Statistiker</td><td>rien</td><td>Surveillance de chaque Freigabe ; les Kosten Kraftstoff par Baustelle (<span class="k">kraftstoffProBaustelle</span>) nourrissent sa Rentabilität</td><td>Cloche <code>dispo:statistiker</code> · module <code>statistik</code></td></tr>
+<tr><td>LN-Management</td><td>Rattachements de Tankbelege aux Baustellenkästen</td><td>Les mêmes rattachements, faits depuis SON écran</td><td>Sidecar partagé <code>state:tankbelegzuordnung</code> (aucune cloche directe)</td></tr>
+<tr><td>Fuhrpark</td><td>rien</td><td>Le parc complet en lecture (véhicules, TÜV, Kfz-Kosten)</td><td>Onze écrans <code>fz*</code> partagés, en <code>&lt;fieldset disabled&gt;</code></td></tr>
+<tr><td>Einsatzleitung</td><td>rien</td><td>La Schicht confirmée qui ouvre le droit à une Anfrage (Bloc 17)</td><td>Sidecar <code>state:conf</code>/<code>state:conf2</code> lu via <span class="k">wochenStatus</span> (module <code>bestaetigung</code>)</td></tr>
+<tr><td>Fahrgemeinschaft</td><td>rien</td><td>Ses équipes validées à N véhicules, comparées aux Anfragen déposées — bandeau d'alerte « FAHRGEMEINSCHAFT WIDERSPRICHT ANFRAGEN » si trop de demandes pour trop peu de voitures</td><td>Lecture croisée <span class="k">kraftstoffKonflikte</span> (module <code>fahrgemeinschaft</code>), affichage seul, pas de cloche</td></tr>
+<tr><td>Verwaltung</td><td>rien</td><td>rien</td><td>Voit en parallèle les mêmes écrans <code>fzversicherung</code>/<code>fzkosten</code> (source commune, pas d'échange direct)</td></tr>
+</table>
+</section>

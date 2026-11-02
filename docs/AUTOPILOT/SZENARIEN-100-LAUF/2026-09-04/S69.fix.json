@@ -1,0 +1,51 @@
+{
+  "nr": "S69",
+  "rolle": "korrektor",
+  "datum": "2026-09-05",
+  "ausgang": "ROUGE du mesureur — filtre de periode du Verlauf global (ZEITRAUM) : fenetres glissantes au lieu d'unites de calendrier",
+  "repariert": [
+    {
+      "was": "Le filtre ZEITRAUM du Verlauf global compte desormais en CALENDRIER : Tag / Woche (KW) / Monat / Jahr / alles. L'unite choisie ouvre un champ qui dit LAQUELLE (DatumFeld pour le jour, input type=week pour la KW, type=month pour le mois, type=number pour l'annee), et l'ecran en tire deux bornes von/bis passees telles quelles a verlaufSuchen — la seule recherche de la maison (§12.3). Les fenetres glissantes heute / 7 Tage / 31 Tage ont disparu, avec leur ancrage sur l'instant d'ouverture de l'ecran.",
+      "wo": "src/modules/verlauf/zeitraum.js (neuf) + src/modules/verlauf/components/VerlaufView.jsx (etat fTag/fWoche/fMonat/fJahr, memo gefiltert, barre .vlf-filter)",
+      "beweis": "src/modules/verlauf/__tests__/agenten-szenario-s69-verlauf-zeitraum.test.js — 22 it verts : KW40/2026 = 28.09 → 04.10 ; 09/2026 = 01.09 → 30.09 ; KW40 ⊇ 30.09 ; 2026 ⊇ 09/2026 ; le mois ne compte PAS deux fois la ligne du 30.09 (la signature d'echec nommee par le scenario) ; montagDerKW verifie lundi + isoWeek sur 2020→2030 x KW1..52 ; l'annee ISO d'une semaine est celle de son jeudi (31.12.2029 → 2030-W01) ; l'ecran n'ecrit plus tt(\"7 Tage\") ni tt(\"31 Tage\")."
+    },
+    {
+      "was": "Une periode nommee ne depend plus de l'heure a laquelle l'ecran a ete ouvert : deux lectures de 09/2026 a deux instants rendent le meme ensemble. C'etait la raison de fond du rouge — « 31 Tage » lu le 04.11 ne contient plus le 30.09, et aucune fenetre glissante ne permet de DESIGNER la KW40.",
+      "wo": "src/modules/verlauf/components/VerlaufView.jsx — le memo gefiltert ne depend plus de jetzt",
+      "beweis": "banc S69 ③ « une periode nommee ne depend pas de l'instant ou l'ecran est ouvert »"
+    },
+    {
+      "was": "Un champ de periode vide (l'ouvrier efface la date) ne pose AUCUNE borne : le journal reste entier au lieu de se vider sans dire pourquoi. Idem pour une KW hors 1..53 ou un mois hors 1..12.",
+      "wo": "src/modules/verlauf/zeitraum.js — verlaufSpanne rend {}",
+      "beweis": "banc S69 ① « un champ vide ne cache rien plutot que de montrer un ecran vide »"
+    }
+  ],
+  "offen": [
+    "La bascule de langue directe sur le Verlauf reste SANS_MESURE : defaut d'instrument (l'icone 🔠 n'etait pas ouverte avant le clic), pas un defaut de l'app. La sonde doit ouvrir le menu de langue avant de cliquer ; le banc k1676-aktionen-sprechen-sechs-sprachen couvre deja le fait mesure (chaque code d'action a un libelle traduisible).",
+    "Les 3 lignes append-only, la Richtigstellung, Lohn inchange : non rejoues faute de sol (aucun Vorschuss/Abzug pose apres le reset). Ils demandent un semis P-/KETTE au mesureur, pas une reparation.",
+    "\"Woche (KW)\" n'existe dans aucun des cinq dictionnaires — voir i18n_manquant. En attendant, tt() rend l'allemand, ce qui est le repli normal de la maison.",
+    "Deux bancs voisins du module rougissent pour des raisons ETRANGERES a S69, posees par d'autres correcteurs en vol ce soir — je n'y ai pas touche : k1676-aktionen-sprechen-sechs-sprachen (codes dokumentregel_geaendert et unterlage_angefordert emis sans libelle dans AKTION_LABEL — aktionen.js est modifie par un voisin, 9 lignes) et src/__tests__/n158-kein-akt-ohne-spur.test.js (dispense perimee)."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/zeitraum.js",
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/components/VerlaufView.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/__tests__/agenten-szenario-s69-verlauf-zeitraum.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/verlauf/__tests__/agenten-szenario-s69-verlauf-zeitraum.test.js src/modules/verlauf/__tests__/agenten-format-verlauf-view.test.js --no-file-parallelism → 2 fichiers, 47 tests verts. npx eslint sur les 3 fichiers → 0 probleme.",
+  "i18n_manquant": [
+    {
+      "de": "Woche (KW)",
+      "fr": "Semaine (KW)",
+      "en": "Week (CW)",
+      "tr": "Hafta (KW)",
+      "pl": "Tydzien (KW)",
+      "ro": "Saptamana (KW)"
+    }
+  ],
+  "css_manquant": [
+    ".vlf-wann{justify-content:flex-end;flex:0 1 190px;min-width:150px} — le champ de periode se pose a cote du selecteur d'unite sans s'etirer plus que lui. Sans cette regle l'ecran est correct (il herite de .vlf-f : colonne, flex:1 1 170px, aligne en bas par .vlf-filter{align-items:flex-end}), la regle n'est qu'un reglage de largeur.",
+    ".vlf-einheit{} — crochet nomme pour le selecteur d'unite, si la maison veut le distinguer plus tard du selecteur de domaine. Aucun style requis aujourd'hui."
+  ],
+  "notes": "Le rouge etait un VRAI defaut de ce qui existe (ecran_manquant=false, ecran atteint, valeur lue differente de l'attendue) : le tableau d'impact du scenario porte mot pour mot « filtre jour / woche / monat / jahr » et « KW40 ⊇ 30.09 ; 09/2026 ⊇ KW40, sans doublon », et la signature d'echec « le filtre monat compte deux fois la ligne du 30.09 ». Aucune de ces trois lectures n'est exprimable avec des fenetres glissantes ancrees sur l'ouverture de l'ecran. Reparation, pas construction. Les fonctions pures vivent dans un fichier a part (src/modules/verlauf/zeitraum.js) et non dans VerlaufView.jsx : un fichier de composant qui exporte aussi des fonctions perd le rechargement a chaud (react-refresh) et la maison le refuse au lint — meme raison que DatumFeld.jsx l'ecrit dans son en-tete. Le contrat d'ecran que lisent les sondes est intact : .vlf-such, .vlf-liste .vlf-e, .vlf-akt, .vlf-e-m, .vlf-zeit, .vlf-ref, premier <select> = domaines, et la barre garde EXACTEMENT quatre .lbl (le champ de periode n'en ajoute pas — le selecteur qui le precede le nomme deja, et il porte un aria-label). Aucune ecriture en base, aucun semis : la reparation est un filtre de lecture."
+}

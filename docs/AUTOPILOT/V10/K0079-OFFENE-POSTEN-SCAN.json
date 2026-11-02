@@ -1,0 +1,294 @@
+{
+  "am": "2026-08-29T04:53:46.146Z",
+  "wochen": [
+    {
+      "i": 0,
+      "label": "KW 32 · 03.08-09.08.26",
+      "kw": "KW 32",
+      "spanne": "Montag 03.08 – Sonntag 09.08.2026",
+      "karten": 2,
+      "zeilen_gesamt": 4,
+      "offene_posten": 0,
+      "offene": []
+    },
+    {
+      "i": 1,
+      "label": "KW 33 · 10.08-16.08.26",
+      "kw": "KW 33",
+      "spanne": "Montag 10.08 – Sonntag 16.08.2026",
+      "karten": 5,
+      "zeilen_gesamt": 7,
+      "offene_posten": 2,
+      "offene": [
+        {
+          "karte": "T6-BAU-AUSFALL",
+          "meta": "22:00-06:00",
+          "conf": "0/1",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "T10-BAU-CONFIRM",
+          "meta": "08:00-16:00",
+          "conf": "0/2",
+          "funktion": "100 SI"
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "label": "KW 34 · 17.08-23.08.26",
+      "kw": "KW 34",
+      "spanne": "Montag 17.08 – Sonntag 23.08.2026",
+      "karten": 8,
+      "zeilen_gesamt": 13,
+      "offene_posten": 5,
+      "offene": [
+        {
+          "karte": "T18-BAU-KRANK",
+          "meta": "08:00-16:00",
+          "conf": "0/0",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "T18-BAU-KRANK",
+          "meta": "08:00-16:00",
+          "conf": "0/0",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "T18-BAU-KRANK",
+          "meta": "08:00-16:00",
+          "conf": "0/0",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "T18-BAU-KRANK",
+          "meta": "07:00-15:00",
+          "conf": "0/0",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "T18-BAU-KRANK",
+          "meta": "07:00-15:00",
+          "conf": "0/0",
+          "funktion": "100 SI"
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "label": "KW 35 · 24.08-30.08.26",
+      "kw": "KW 35",
+      "spanne": "Montag 24.08 – Sonntag 30.08.2026",
+      "karten": 18,
+      "zeilen_gesamt": 18,
+      "offene_posten": 8,
+      "offene": [
+        {
+          "karte": "—",
+          "meta": "07:00-15:00",
+          "conf": "0/0",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "—",
+          "meta": "07:00-15:00",
+          "conf": "0/0",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "—",
+          "meta": "07:00-15:00",
+          "conf": "0/0",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "—",
+          "meta": "07:00-15:00",
+          "conf": "0/0",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "—",
+          "meta": "07:00-15:00",
+          "conf": "0/0",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "P-R08-A6",
+          "meta": "07:00-15:00",
+          "conf": "0/2",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "P-R08-A6",
+          "meta": "07:00-15:00",
+          "conf": "0/2",
+          "funktion": "100 SI"
+        },
+        {
+          "karte": "P-R08-BAUSTELLE",
+          "meta": "07:00-15:00",
+          "conf": "0/0",
+          "funktion": "100 SI"
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "label": "KW 36 · 31.08-06.09.26",
+      "kw": "KW 36",
+      "spanne": "Montag 31.08 – Sonntag 06.09.2026",
+      "karten": 1,
+      "zeilen_gesamt": 1,
+      "offene_posten": 0,
+      "offene": []
+    },
+    {
+      "i": 5,
+      "label": "KW 53 · 28.12-03.01.27",
+      "kw": "KW 53",
+      "spanne": "Montag 28.12 – Sonntag 03.01.2027",
+      "karten": 2,
+      "zeilen_gesamt": 2,
+      "offene_posten": 0,
+      "offene": []
+    },
+    {
+      "i": 6,
+      "label": "KW 07 · 15.02-21.02.27",
+      "kw": "KW 7",
+      "spanne": "Montag 15.02 – Sonntag 21.02.2027",
+      "karten": 4,
+      "zeilen_gesamt": 4,
+      "offene_posten": 0,
+      "offene": []
+    },
+    {
+      "i": 7,
+      "label": "KW 09 · 01.03-07.03.27",
+      "kw": "KW 9",
+      "spanne": "Montag 01.03 – Sonntag 07.03.2027",
+      "karten": 1,
+      "zeilen_gesamt": 1,
+      "offene_posten": 1,
+      "offene": [
+        {
+          "karte": "P-TEST13-BAU",
+          "meta": "07:00-15:00",
+          "conf": "0/0",
+          "funktion": "150 SA"
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "label": "KW 10 · 08.03-14.03.27",
+      "kw": "KW 10",
+      "spanne": "Montag 08.03 – Sonntag 14.03.2027",
+      "karten": 3,
+      "zeilen_gesamt": 1,
+      "offene_posten": 1,
+      "offene": [
+        {
+          "karte": "P-TEST13-BAU",
+          "meta": "07:00-15:00",
+          "conf": "0/0",
+          "funktion": "150 SA"
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "label": "KW 33 · 14.08-20.08.28",
+      "kw": "KW 33",
+      "spanne": "Montag 14.08 – Sonntag 20.08.2028",
+      "karten": 0,
+      "zeilen_gesamt": 0,
+      "offene_posten": 0,
+      "offene": []
+    },
+    {
+      "i": 10,
+      "label": "KW 33 · 11.08-17.08.36",
+      "kw": "KW 33",
+      "spanne": "Montag 11.08 – Sonntag 17.08.2036",
+      "karten": 0,
+      "zeilen_gesamt": 0,
+      "offene_posten": 0,
+      "offene": []
+    },
+    {
+      "i": 11,
+      "label": "KW 33 · 10.08-16.08.76",
+      "kw": "KW 33",
+      "spanne": "Montag 10.08 – Sonntag 16.08.2076",
+      "karten": 0,
+      "zeilen_gesamt": 0,
+      "offene_posten": 0,
+      "offene": []
+    },
+    {
+      "i": 12,
+      "label": "KW 30 · 26.07-01.08.77",
+      "kw": "KW 30",
+      "spanne": "Montag 26.07 – Sonntag 01.08.2077",
+      "karten": 0,
+      "zeilen_gesamt": 0,
+      "offene_posten": 0,
+      "offene": []
+    },
+    {
+      "i": 13,
+      "label": "KW 31 · 02.08-08.08.77",
+      "kw": "KW 31",
+      "spanne": "Montag 02.08 – Sonntag 08.08.2077",
+      "karten": 0,
+      "zeilen_gesamt": 0,
+      "offene_posten": 0,
+      "offene": []
+    },
+    {
+      "i": 14,
+      "label": "KW 51 · 26.12-01.01.78",
+      "kw": "KW 51",
+      "spanne": "Montag 26.12 – Sonntag 01.01.2078",
+      "karten": 0,
+      "zeilen_gesamt": 0,
+      "offene_posten": 0,
+      "offene": []
+    },
+    {
+      "i": 15,
+      "label": "KW 52 · 02.01-08.01.78",
+      "kw": "KW 52",
+      "spanne": "Montag 02.01 – Sonntag 08.01.2078",
+      "karten": 0,
+      "zeilen_gesamt": 0,
+      "offene_posten": 0,
+      "offene": []
+    },
+    {
+      "i": 16,
+      "label": "KW 04 · 30.01-05.02.78",
+      "kw": "KW 4",
+      "spanne": "Montag 30.01 – Sonntag 05.02.2078",
+      "karten": 0,
+      "zeilen_gesamt": 0,
+      "offene_posten": 0,
+      "offene": []
+    }
+  ],
+  "erreurs_console": [],
+  "zusammen": {
+    "wochen_gesamt": 17,
+    "woche_beim_start": "KW 35 · 24.08-30.08.26",
+    "wochen_mit_offenem_posten": 5,
+    "offene_posten_gesamt": 17,
+    "zeilen_gesamt": 51,
+    "funktionen_der_offenen": [
+      "100 SI",
+      "150 SA"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+PREMIÈRE FORME DU CORRECTIF — TROIS VOISINS ROUGES, ET POURQUOI.
+Gardé comme preuve du §4 du fix : ces trois bancs CITENT le texte de
+VerlaufView.jsx mot pour mot, et ma première forme réécrivait les lignes citées
+(l.21 `import { verlaufListe, verlaufArchiv, gedeckteTage }`, l.285
+`setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);`, l.284 et l.336
+`setVoll(fensterVoll(...))`). Le correctif a été RESHAPÉ pour laisser les quatre
+citations intactes — forme finale : `vert.txt`, zéro rouge.
+
+=== VOISINS — tout ce qui LIT le texte de VerlaufView.jsx, un fichier à la fois ===
+agenten-11-09-rezepte-dokumentation.test.js                                         Tests 90 passed (90)
+agenten-bau-app-ronde6.test.js                                                      Tests 1 failed | 11 passed (12)
+agenten-n158-die-sechs-die-spure-tragen.test.js                                     Tests 14 passed (14)
+agenten-spur-verlauf-kern.test.js                                                   Tests 13 passed (13)
+n192-die-woche-nannte-ihre-tage-nicht.test.js                                       Tests 1 failed | 13 passed (14)
+wortlaut-442-scroll-ueberall.test.js                                                Tests 53 passed (53)
+n136-bezug-nennt-son-sujet.test.js                                                  Tests 12 passed (12)
+agenten-konf2-S45-die-tuer-des-rueckwegs.test.js                                    Tests 11 passed (11)
+n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js                         Tests 25 passed (25)
+agenten-konf2-S43-der-radar-und-die-spur.test.js                                    Tests 7 passed (7)
+
+=== VOISINS — le module Verlauf en entier (le propriétaire du fichier, O7) ===
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 12 passed (13)
+      Tests  2 failed | 185 passed (187)

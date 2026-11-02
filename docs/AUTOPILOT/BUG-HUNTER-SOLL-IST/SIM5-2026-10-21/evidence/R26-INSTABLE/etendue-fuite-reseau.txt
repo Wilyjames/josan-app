@@ -1,0 +1,9 @@
+# ETENDUE — les 30 bancs qui appellent backupWiederherstellen/sammleBackup,
+# joues en une passe avec une sonde qui COMPTE les vraies requetes par fichier.
+# r26 n'y figure plus : son bouchon les intercepte avant la sonde.
+
+requetes  fichier
+    20    /home/user/josan-app/src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js
+     5    /home/user/josan-app/src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js
+
+# total : 25 requetes reelles, depuis DEUX fichiers.

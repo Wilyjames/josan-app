@@ -1,0 +1,157 @@
+{
+ "tor": "lohnKlaerungRepository.antworten",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:541)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "antwort": 5,
+  "akteur": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: durchfuehrung",
+  "master: verlauf",
+  "lohn: glocke",
+  "qm: durchfuehrung",
+  "gf: durchfuehrung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|lohnKlaerungRepository.antworten#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "id": "<id du cas au statut « Frage gesendet »>",
+   "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
+   "akteur": "Marek Wolf",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lohnklaerung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la réponse de l'Einsatzleitung sur un cas : statut « Antwort erhalten » (lohnKlaerungRepository.antworten), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|einsatzleiter|passage|lohnKlaerungRepository.antworten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "antwort",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.antworten#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "antwort",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|lohnKlaerungRepository.antworten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "antwort",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|lohnKlaerungRepository.antworten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "antwort",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|lohnKlaerungRepository.antworten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "antwort",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-durch-klaerung-lohn#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-3.mjs",
+    "anker": [
+     "einsatzleiter-durch-klaerung-lohn"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "monat": "2026-11",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "text": "VT2609 · Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13)"
+   }
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|klaerung-antworten|M09-2026-12-14#woche3",
+   "rezept": {
+    "familie": "klaerung-antworten",
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-durch-klaerung-lohn"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-durch-klaerung-lohn"
+    ]
+   },
+   "eingabe": {
+    "fall": "M09 14.12",
+    "antwort": "Bürotag 08:00-12:00 nach Plan, keine Baustelle läuft: die vier Stunden zählen auf die Verwaltung, nicht auf eine Baustelle."
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13)",
+   "input": "Section « KLÄRUNGEN DES LOHNBÜROS » — une carte par cas au statut « Frage gesendet » ( DurchfuehrungBoard.jsx:403-432 ). La cloche qui a amené l'Eins…",
+   "anker": "einsatzleiter-durch-klaerung-lohn",
+   "szenario": "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn"
+  }
+ ]
+}

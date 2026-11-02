@@ -1,0 +1,17 @@
+{
+  "familie": "tor-unterkunftZuordnungRepository-anlegen",
+  "schirm": "unterkunft",
+  "braucht": ["daten"],
+  "toren": ["unterkunftZuordnungRepository.anlegen"],
+  "schritte": [
+    { "klick": "[data-anker=\"unterkunft.seg-zuordnungen\"]", "nav": true },
+    { "waehle": "label:has-text(\"Unterkunft\") .jw-knopf", "wert": "$eingabe.daten.unterkunftId" },
+    { "fuelle": "label:has-text(\"Baustelle\") input", "wert": "$eingabe.daten.baustelle" },
+    { "fuelle": "label:has-text(\"von\") input", "wert": "$eingabe.daten.von" },
+    { "fuelle": "label:has-text(\"bis (leer = offen)\") input", "wert": "$eingabe.daten.bis" },
+    { "fuelle": "label:has-text(\"geplante Mitarbeiter\") input", "wert": "$eingabe.daten.geplant" },
+    { "fuelle": "label:has-text(\"tatsächlich untergebracht\") input", "wert": "$eingabe.daten.tatsaechlich" },
+    { "klick": "button:has-text(\"Anlegen\")" }
+  ],
+  "anmerkung": "src/modules/unterkunft/components/UnterkunftBereich.jsx:300 : onglet « 🏗 Baustellen » (ancre réelle data-anker=\"unterkunft.seg-zuordnungen\") → UnterkunftZuordnungen.jsx:273-299, carte « + Neue Zuordnung », même famille de formulaire plat que UnterkunftVertraege (W33, posé juste avant). Unterkunft par id réel (option value={u.id}) ; Baustelle = <input list=\"ukz-baustellen\"> (datalist de suggestions, texte libre accepté tel quel, pas une liste fermée). anlegen(form, akteur) → unterkunftZuordnungRepository.anlegen(form, akteur), form = eingabe.daten tel quel. beenden/wiederOeffnen/aendern du même module : cause (ii), eingabe ne cite que des id de remplacement (« <id de la Zuordnung B07 de vt2609-uk-01> ») — à verser au registre. Catalogue vérifié sans doublon."
+}

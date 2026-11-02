@@ -1,0 +1,303 @@
+{
+  "am": "2026-09-03T20:19:43.426Z",
+  "url": "http://localhost:4192/",
+  "largeurs": {
+    "handy": {
+      "L6_sans_fond": 11,
+      "L6_sans_fond_liste": [
+        {
+          "balise": "h1",
+          "texte": "Josan Cockpit",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "span",
+          "texte": "Josan",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "p",
+          "texte": "Willkommen zurück.",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "p",
+          "texte": "Planung · Sicherheit · Team — alles im B",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "button",
+          "texte": "Mitarbeiter",
+          "cause": "image_ou_video",
+          "sur": "button"
+        },
+        {
+          "balise": "button",
+          "texte": "Disposition",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "button",
+          "texte": "Anmelden",
+          "cause": "image_ou_video",
+          "sur": "button"
+        },
+        {
+          "balise": "button",
+          "texte": "Passwort vergessen?",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "div",
+          "texte": "Anmeldung mit E-Mail und Passwort.",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "div",
+          "texte": "© 2026 · Entwickelt von Romuald Wilfrid ",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "b",
+          "texte": "Romuald Wilfrid Nya",
+          "cause": "image_ou_video",
+          "sur": "div"
+        }
+      ],
+      "L6_fautifs": [],
+      "textes_k1828": [
+        {
+          "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+          "couleur": "rgb(0, 0, 0)",
+          "px": "16px"
+        },
+        {
+          "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+          "couleur": "rgb(0, 0, 0)",
+          "px": "16px"
+        },
+        {
+          "texte": "Josan Cockpit\n\nWillkommen zurück.\n\nPlanu",
+          "couleur": "rgb(0, 0, 0)",
+          "px": "16px"
+        },
+        {
+          "texte": "Planung · Sicherheit · Team — alles im B",
+          "couleur": "rgb(174, 186, 200)",
+          "px": "12.5px"
+        },
+        {
+          "texte": "Anmeldung mit E-Mail und Passwort.",
+          "couleur": "rgb(199, 208, 219)",
+          "px": "12px"
+        }
+      ]
+    },
+    "tablette": {
+      "L6_sans_fond": 11,
+      "L6_sans_fond_liste": [
+        {
+          "balise": "h1",
+          "texte": "Josan Cockpit",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "span",
+          "texte": "Josan",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "p",
+          "texte": "Willkommen zurück.",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "p",
+          "texte": "Planung · Sicherheit · Team — alles im B",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "button",
+          "texte": "Mitarbeiter",
+          "cause": "image_ou_video",
+          "sur": "button"
+        },
+        {
+          "balise": "button",
+          "texte": "Disposition",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "button",
+          "texte": "Anmelden",
+          "cause": "image_ou_video",
+          "sur": "button"
+        },
+        {
+          "balise": "button",
+          "texte": "Passwort vergessen?",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "div",
+          "texte": "Anmeldung mit E-Mail und Passwort.",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "div",
+          "texte": "© 2026 · Entwickelt von Romuald Wilfrid ",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "span",
+          "texte": "Romuald Wilfrid Nya",
+          "cause": "image_ou_video",
+          "sur": "div"
+        }
+      ],
+      "L6_fautifs": [],
+      "textes_k1828": [
+        {
+          "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+          "couleur": "rgb(0, 0, 0)",
+          "px": "16px"
+        },
+        {
+          "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+          "couleur": "rgb(0, 0, 0)",
+          "px": "16px"
+        },
+        {
+          "texte": "Josan Cockpit\n\nWillkommen zurück.\n\nPlanu",
+          "couleur": "rgb(0, 0, 0)",
+          "px": "16px"
+        },
+        {
+          "texte": "Planung · Sicherheit · Team — alles im B",
+          "couleur": "rgb(174, 186, 200)",
+          "px": "14.5px"
+        },
+        {
+          "texte": "Anmeldung mit E-Mail und Passwort.",
+          "couleur": "rgb(199, 208, 219)",
+          "px": "12px"
+        }
+      ]
+    },
+    "arbeitsplatz": {
+      "L6_sans_fond": 11,
+      "L6_sans_fond_liste": [
+        {
+          "balise": "h1",
+          "texte": "Josan Cockpit",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "span",
+          "texte": "Josan",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "p",
+          "texte": "Willkommen zurück.",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "p",
+          "texte": "Planung · Sicherheit · Team — alles im B",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "button",
+          "texte": "Mitarbeiter",
+          "cause": "image_ou_video",
+          "sur": "button"
+        },
+        {
+          "balise": "button",
+          "texte": "Disposition",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "button",
+          "texte": "Anmelden",
+          "cause": "image_ou_video",
+          "sur": "button"
+        },
+        {
+          "balise": "button",
+          "texte": "Passwort vergessen?",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "div",
+          "texte": "Anmeldung mit E-Mail und Passwort.",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "div",
+          "texte": "© 2026 · Entwickelt von Romuald Wilfrid ",
+          "cause": "image_ou_video",
+          "sur": "div"
+        },
+        {
+          "balise": "span",
+          "texte": "Romuald Wilfrid Nya",
+          "cause": "image_ou_video",
+          "sur": "div"
+        }
+      ],
+      "L6_fautifs": [],
+      "textes_k1828": [
+        {
+          "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+          "couleur": "rgb(0, 0, 0)",
+          "px": "16px"
+        },
+        {
+          "texte": "Deutsch\nFrançais\nEnglish\nTürkçe\nPolski\nR",
+          "couleur": "rgb(0, 0, 0)",
+          "px": "16px"
+        },
+        {
+          "texte": "Josan Cockpit\n\nWillkommen zurück.\n\nPlanu",
+          "couleur": "rgb(0, 0, 0)",
+          "px": "16px"
+        },
+        {
+          "texte": "Planung · Sicherheit · Team — alles im B",
+          "couleur": "rgb(174, 186, 200)",
+          "px": "14.5px"
+        },
+        {
+          "texte": "Anmeldung mit E-Mail und Passwort.",
+          "couleur": "rgb(199, 208, 219)",
+          "px": "12px"
+        }
+      ]
+    }
+  }
+}

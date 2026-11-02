@@ -1,0 +1,18 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ✓ src/__tests__/sim5-abw-push-uhr-cron-dauer-pglite.test.js > ABW-PUSH-UHR-CRON-DAUER-01 · l'ordre des instructions > ① l'origine prend le verrou AVANT sa garde ; le correctif garde d'abord 3ms
+ ✓ src/__tests__/sim5-abw-push-uhr-cron-dauer-pglite.test.js > ABW-PUSH-UHR-CRON-DAUER-01 · l'ordre des instructions > ② le correctif ne change QUE cela : le reste du corps est celui d'origine 1ms
+ ✓ src/__tests__/sim5-abw-push-uhr-cron-dauer-pglite.test.js > ABW-PUSH-UHR-CRON-DAUER-01 · l'ordre des instructions > ③ le verrou est DE TRANSACTION, donc il ne peut pas fuir 1ms
+ ✓ src/__tests__/sim5-abw-push-uhr-cron-dauer-pglite.test.js > ABW-PUSH-UHR-CRON-DAUER-01 · l'ordre des instructions > ④ la sonde manuelle garde son exemption 0ms
+ ✓ src/__tests__/sim5-abw-push-uhr-cron-dauer-pglite.test.js > ABW-PUSH-UHR-CRON-DAUER-01 · le tic rend les mêmes verdicts > ⑤ l'horloge éteinte rend « aus », et n'appelle personne 5ms
+ ✓ src/__tests__/sim5-abw-push-uhr-cron-dauer-pglite.test.js > ABW-PUSH-UHR-CRON-DAUER-01 · le tic rend les mêmes verdicts > ⑥ allumée mais sans adresse : « url_fehlt », et toujours aucun appel 5ms
+ ✓ src/__tests__/sim5-abw-push-uhr-cron-dauer-pglite.test.js > ABW-PUSH-UHR-CRON-DAUER-01 · le tic rend les mêmes verdicts > ⑦ avec une adresse et un secret, la sonde appelle — une fois 16ms
+ ✓ src/__tests__/sim5-abw-push-uhr-cron-dauer-pglite.test.js > ABW-PUSH-UHR-CRON-DAUER-01 · le tic rend les mêmes verdicts > ⑧ et le verrou n'a rien laissé derrière lui 1ms
+ ✓ src/__tests__/sim5-abw-push-uhr-cron-dauer-pglite.test.js > ABW-PUSH-UHR-CRON-DAUER-01 · le tic rend les mêmes verdicts > ⑨ la garde des 55 secondes, elle, est toujours là et mord 3ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  22:57:09
+   Duration  8.60s (transform 2.43s, setup 2.80s, import 44ms, tests 5.57s, environment 0ms)
+

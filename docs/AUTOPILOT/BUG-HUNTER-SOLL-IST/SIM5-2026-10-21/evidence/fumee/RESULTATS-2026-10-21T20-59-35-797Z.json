@@ -1,0 +1,78 @@
+{
+  "quand": "2026-10-21T20:59:35.798Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-rolle-qm",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k21\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\evidence\\fumee-p-rolle-qm\\en-tete.png",
+      "texte_releve": "? Guten Abend 👋 🎓 Tutorial SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Berichte STEUERUNG › ▾ Monat & Statistik PLANUNG 149 › ▾ Wochenplan 14 Wochen-Übersicht Wochenbilanz Baustellen-Postfach 112 Datencenter Kraftstoff 11 Material 1 Leistungsnachweise 11 KOMMUNIKATION 1 › ▾ ",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-21T20:59:34.240Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T20:59:34.459Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T20:59:34.460Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T20:59:34.460Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T20:59:34.461Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T20:59:34.462Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T20:59:34.546Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T20:59:34.682Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T20:59:34.755Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-21T20:59:34.756Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/glocke_senden",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    }
+  ]
+}

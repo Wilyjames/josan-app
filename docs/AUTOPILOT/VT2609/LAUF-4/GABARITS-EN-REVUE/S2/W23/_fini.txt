@@ -1,0 +1,27 @@
+S2 · W23 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot.
+
+fahrgemeinschaftRepository.mitarbeiterEntfernt : NON TOUCHÉE, comme demandé (Austritt complet et
+irréversible des Stammdaten) — non générée en dossier, non investiguée, notée au registre.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W23) :
+jouables 3001 -> 3008 ; devenus jouables 7 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+ancres.mjs : toutes les ancres se retrouvent dans src/.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé », aucune faute restante pour les 2 portes écrites.
+
+2 gabarits écrits (11 portes investiguées + 1 non touchée = 12 au registre, _registre.txt) :
+- fahrgemeinschaftRepository.anlegen — écran fahrgemeinschaft, carte "Neue Fahrt" (formulaire pur, sélecteurs scopés par label exact :text-is pour distinguer "Abfahrt" de "Abfahrtsort").
+- notificationsRepository.letzteLesemarkierungZuruecknehmen — même panneau que markAlleGelesen (déjà au catalogue), bouton .nc-alle-zurueck, boîte frage à motif obligatoire.
+
+9 portes non écrites, avec cause (détail dans _registre.txt) :
+- fahrgemeinschaftRepository.aussteigen, loeschen, wiederherstellen, einsteigen — (ii) eingabe.id est littéralement une valeur de remplacement dans les quatre cas.
+- fahrgemeinschaftRepository.fahrerZurueck — (iv) même cascade que fahrerAusgefallen (W22), id interne sans nom lisible.
+- notificationsRepository.sende — (iii) au moins cinq chemins RÜCKWEG mesurés (dokumentAblaufMelden, unterlageAnfordern, nachweisErzeugt, tuevAbweisen, plus le relais "antworten" de la cloche) partageant tor=sende avec des formes d'eingabe incompatibles.
+- notificationsRepository.zurueckziehen — (v) aucun écran propre, appelée par les modules émetteurs quand le fait est réglé.
+- notificationsRepository.ablehnungGrundKorrigieren, erinnern — (iv) id de notification composite sans texte affiché correspondant dans eingabe.
+
+Doute principal :
+- fahrgemeinschaftRepository.anlegen : `datum` (la date de la Fahrt) vient d'un état d'écran séparé affiché dans l'en-tête de la carte, jamais d'un champ du formulaire — aucun pas ne le pose explicitement.
+
+Avec ce lot, les trois lots W21, W22, W23 de la réattribution du 13.10 sont rendus.

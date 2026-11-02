@@ -1,0 +1,18 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ① le contrat écrit dit `konto:<email>` — et l'émetteur, lui, résout un UUID 11ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ② la perte ne lève pas, et le retour est un AGRÉGAT : l'émetteur ne peut pas la rattraper 11ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ③ `dispo:<drole>` : un compte peut LIRE l'avis sans jamais en recevoir 4ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : du tic, deux portes muettes > ④ une ligne déversée en `konto:<uuid>` est invisible à son destinataire ET jamais poussée 6ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : du tic, deux portes muettes > ⑤ une ligne adressée par `an` seul n'est JAMAIS réclamée, et rien ne la marque 3ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : du tic, deux portes muettes > ⑥ passé six heures, l'avis n'est plus réclamé — et reste « à pousser » pour toujours 5ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : du tic, deux portes muettes > ⑦ sans abonnement, l'avis n'est pas réclamé non plus — même silence 3ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · le compte, des deux côtés > ⑧ sur le chemin SAIN, le compte ferme : N émises = N réclamées = N marquées 22ms
+ ✓ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · le compte, des deux côtés > ⑨ et sur le chemin du CONTRAT, le même compte donne N émises, ZÉRO arrivée, ZÉRO refus 5ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  23:27:09
+   Duration  9.83s (transform 3.57s, setup 3.99s, import 49ms, tests 5.61s, environment 0ms)
+

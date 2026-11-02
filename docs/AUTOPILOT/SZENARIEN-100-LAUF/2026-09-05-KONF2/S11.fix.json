@@ -1,0 +1,134 @@
+{
+  "nr": "S11",
+  "korrektor": "Opus · MAISON · 05.09.2026 — DEUX PASSAGES au banc sur la meme confirmation ROUGE. Passage 1 (20 h 13/20 h 20) : le sheet qui ne disait pas ce qu'il refusait. Passage 2 (23 h 00, ce fichier) : les deux lectures contradictoires de « le dernier protocole ». Aucune sonde, aucun navigateur, aucun serveur.",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S11.confirm.json (verdikt ROUGE) + docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE4.json (mesures brutes du lauf 17h56) + le `offen` du passage 1, mesure a l'appui",
+  "rot_des_messers": [
+    "repariert[1] du scenario (motif de refus au formulaire vehicule) : VERT sans ambiguite, deux lauf — RIEN A REPARER, et rien n'a ete touche de ce cote.",
+    "repariert[0] du scenario (protokollWiderrufen) : JAMAIS TESTE. Precondition non atteinte sur 3 tentatives, « cause non elucidee » : le bouton « ✓ Übernahme verbindlich unterschreiben » est clique et n'est pas disabled, mais aucune ligne fraiche km=12345 n'apparait ensuite dans le tableau ÜBERGABE/RÜCKGABE — PROTOKOLLE.",
+    "mesure brute decisive (SCHIRM-KONF2-VOIE4.json, konf2_protokoll_cree) : { clicSpeichern: true, contient12345: FALSE, contientTemoin: true, longueur: 7390 } — le clic part, rien n'entre."
+  ],
+  "diagnose": {
+    "passage_1": {
+      "was": "LA PORTE REFUSAIT — CORRECTEMENT — ET L'ECRAN AVALAIT LE MOTIF.",
+      "chemin": "`FahrzeugProtokollSheet.speichern` envoyait TOUS ses refus dans `toast(tt(e.message), \"err\")` — un mot qui s'efface — et rien ne restait au formulaire. C'est MOT POUR MOT la faute reparee le meme jour sur FahrzeugFormular (repariert[1], confirmee VERTE a l'ecran) : elle vivait aussi ici, sur le geste le plus lourd du module. Les trois lauf du mesureur SONT la preuve du defaut : il a lu juste (il n'y avait aucun protocole), il ne pouvait pas lire pourquoi.",
+      "quel_refus_exactement": "Le passage 1 a nomme le plancher du compteur (vehicule REEL DA-AB 1070, deja conduit, donc compteur reel superieur a 12345). Le passage 2 releve un candidat AU MOINS AUSSI PROBABLE, et il explique en plus pourquoi le bouton n'etait PAS disabled : si le champ « Mitarbeiter » est reste vide (input a datalist — une sonde qui pose `.value` sans emettre l'evenement input ne change pas l'etat React), alors `maName === \"\"`, `ma === null`, la garde du permis du bouton `(art===\"uebernahme\" && (ma||maName) && !fs.fahrbereit)` SE COURT-CIRCUITE sur une chaine vide et n'arme rien : bouton actif, ligne 🪪 Führerschein masquee, aucun avertissement — et la porte refuse « Mitarbeiter ist Pflicht » (logic.js#protokollFehler). Les deux hypotheses tombent sous le meme correctif : depuis 20 h 13, QUEL QUE SOIT le refus, il s'ECRIT dans `.fp-form-fehler` et le prochain lauf le lit. Je ne tranche donc pas entre elles — je note que le verdikt « cause non elucidee » ne peut plus se reproduire."
+    },
+    "passage_2": {
+      "was": "DEUX LECTURES DE « LE DERNIER PROTOCOLE », ET ELLES SE CONTREDISAIENT — sur la question la plus simple du module : chez qui est cette voiture, et a quel compteur ?",
+      "chemin": "`letztesProtokoll` (logic.js) lisait « plus recent » A L'HORLOGE : `.sort((a,b) => String(b.ts).localeCompare(String(a.ts)))[0]`. `protokollWiderrufen` (repository.js) a du apprendre le 04.09 a le lire dans l'ORDRE DE CREATION — « deux PV du meme vehicule nes dans la meme milliseconde etaient chacun plus recent que l'autre, et aucun ne se revoquait plus ». Or `Array.prototype.sort` est STABLE depuis ES2019 : sur deux `ts` EGAUX il rend le PREMIER du tableau, c'est-a-dire LE PLUS ANCIEN — l'exact contraire de ce que le retrait appelle « le plus recent ».",
+      "pourquoi_c_est_S11_et_pas_ailleurs": "Le passage 1 a lui-meme fait entrer `letztesProtokoll` dans le perimetre de S11 (repariert[2] : filtre `!p.widerrufen`) ET a branche cette fonction sur DEUX surfaces neuves que lit un homme — le chiffre ecrit sous le champ (`.fz-prot-kmvor`) et, via `protokollFehler`, le plancher du compteur a la porte ; `startArt` en depend depuis toujours. Le passage 1 avait porte le defaut dans son propre `offen` avec la mention « aucun cas mesure ». EN VOICI UN, et il est chiffre.",
+      "le_chiffre": "Deux PV du meme vehicule, meme milliseconde : Übernahme a 120 000 km puis Rückgabe a 180 000 km. L'ancienne lecture designait le PV a 120 000. `protokollFehler` acceptait alors un nouveau proces-verbal SIGNE a 130 000 km sur une voiture rentree a 180 000 : LE COMPTEUR RECULAIT DE 60 000 KM. C'est la famille exacte du defaut du 02.09 (« il pouvait RECULER de 162 000 km »), rouverte par le bas — et l'ecran, pendant ce temps, ecrivait 120 000 sous le champ, un chiffre FAUX que l'homme lit avant de signer au doigt."
+    },
+    "grenze_der_behauptung": "Je ne PROUVE pas sur la base de production laquelle des deux causes a arrete les trois lauf (je suis au banc, sans navigateur) : ni le compteur reel de DA-AB 1070 ni l'etat du champ Mitarbeiter de la sonde ne sont lisibles d'ici. Ce qui est PROUVE au banc : (a) chacune de ces charges est refusee par la porte avec son motif, (b) tous ces refus partaient dans le meme silence, (c) desormais ils s'ecrivent au sheet, (d) la divergence des deux lectures du « dernier PV » est reproduite ET contre-mesuree."
+  },
+  "repariert": [
+    {
+      "was": "PASSAGE 2 — UNE SEULE LECTURE DE « LE DERNIER PROTOCOLE », CELLE DU RETRAIT. `letztesProtokoll` ne trie plus a l'horloge : elle rend le DERNIER PV NON REVOQUE du vehicule DANS L'ORDRE DU DOSSIER (parcours de la queue vers la tete). C'est mot pour mot la lecture que `protokollWiderrufen` a adoptee le 04.09, et l'invariant qui les reconcilie tient en une phrase : `letztesProtokoll` designe EXACTEMENT le PV pour lequel `protokollWiderrufen` ne trouve « aucun plus recent ». L'ordre du tableau EST l'ordre de creation, verifie sur les trois seules ecritures du dossier : `protokollAnlegen` ajoute en queue (repository.js:942), `protokollWiderrufen` marque SUR PLACE par `map` (repository.js:1037), la suppression d'un vehicule ne fait que `filter` le sien (repository.js:677) — rien ne reordonne jamais.",
+      "wo": "src/modules/fuhrpark/logic.js — letztesProtokoll (lignes 999-1006, corps remplace ; le bloc de commentaire dit le pourquoi et l'invariant)",
+      "beweis": "src/modules/fuhrpark/__tests__/agenten-konf2-s11-zwei-lesarten-des-letzten-protokolls.test.js — 10 cellules, 4 sections. CONTRE-MESURE JOUEE : l'ancienne lecture a ete remise en place et le banc rejoue — 5 cellules sur 10 passent au ROUGE, dont « le tri a l'horloge rendait le PLUS ANCIEN : expected 'ccdbf46e…' to be '9fa9b62a…' », « aucun plus recent et c'est le dernier doivent coincider : expected false to be true », « l'homme lisait 120 000 et se faisait refuser a 180 000 : expected '<div class=\"modal-bg\">…' to contain '180000' » et l'assertion de la ligne 189 (`protokollFehler` ne rendait AUCUN refus la ou il doit dire « zuletzt 180000 km »). Les 5 autres cellules restent VERTES sur l'ancien code : ce sont les cellules de non-regression."
+    },
+    {
+      "was": "PASSAGE 2 — LE COMPTEUR NE PEUT PLUS RECULER PAR CETTE PORTE. Consequence directe et mesuree de la ligne precedente : `protokollFehler` (logic.js:953) tire son plancher de `letztesProtokoll` ; il refuse desormais « Kilometerstand kann nicht zurückgehen (zuletzt 180000 km) » la ou il laissait passer 130 000 km sur un proces-verbal SIGNE. Et l'ecran ecrit le meme chiffre sous le champ (`.fz-prot-kmvor`) : la porte et l'ecran disent enfin le meme nombre.",
+      "wo": "aucune ligne de code propre : c'est l'effet de la lecture unique sur src/modules/fuhrpark/logic.js#protokollFehler et sur src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx (label Kilometerstand)",
+      "beweis": "meme banc, ③ — deux cellules : la porte pour de vrai (`protokollAnlegen` rejette 130 000 avec le motif chiffre, et 180 012 passe : la porte n'est pas devenue muette) ; puis le sheet RENDU par react-dom/server porte `fz-prot-kmvor` avec 180000 et PAS 120000 dans les 200 caracteres qui suivent le repere."
+    },
+    {
+      "was": "PASSAGE 2 — `startArt` SUIT LA MEME LECTURE. Apres la Rückgabe la plus recente, le sheet propose de nouveau « ➡ Übernahme » (classe `on`) : il proposait la RESTITUTION d'une voiture deja rentree.",
+      "wo": "aucune ligne de code propre : effet de la lecture unique sur src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:25 (`startArt`)",
+      "beweis": "meme banc, ④ derniere cellule — sheet rendu, la bande `seg2` porte `class=\"on\"` sur le bouton ➡. ROUGE sur l'ancienne lecture (contre-mesure)."
+    },
+    {
+      "was": "PASSAGE 1 (20 h 13, non touche par le passage 2, re-atteste vert) — LE SHEET DU PROTOCOLE NE DISAIT PAS CE QU'IL REFUSAIT. `FahrzeugProtokollSheet` (le formulaire d'Übernahme/Rückgabe, celui du Fuhrpark ET celui du QR sur le pare-brise) jetait dans un toast qui s'efface les motifs que la porte nomme pourtant : « Mitarbeiter ist Pflicht », « Kilometerstand ist Pflicht », « Kilometerstand kann nicht zurückgehen (zuletzt N km) », « Zustand des Fahrzeugs ist Pflicht (zustimmen) », « Die Übernahme von Schäden/Strafen muss bestätigt werden », « Unterschrift auf dem Telefon ist Pflicht ». Le motif s'ecrit DESORMAIS au formulaire (.hint.rot.fp-form-fehler, la meme classe que le formulaire vehicule deja confirme VERT), le sheet ne se ferme pas et ne perd ni la saisie ni la signature, le toast demeure, et corriger un champ — ou changer d'art — efface le motif.",
+      "wo": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx (etat `fehler` l.48, setFehler dans le catch l.81, rendu l.172 avant `.kf-lt-akt`, effacement sur onInput/onChange de `.fp-form` l.102-103 et sur les deux boutons `seg2` l.98-99)",
+      "beweis": "src/modules/fuhrpark/__tests__/agenten-konf2-s11-das-protokoll-das-nicht-sagte-warum.test.js — ② cinq cellules ; rejoue VERT avec le passage 2 (24 mesures sur les deux bancs S11 reunis)."
+    },
+    {
+      "was": "PASSAGE 1 (non touche, re-atteste vert) — LE PLANCHER DU COMPTEUR EST VISIBLE AVANT LA SIGNATURE : « 📍 Zuletzt eingetragen: <km> km · ➡ Übernahme|↩ Rückgabe · <date> » (classe `.fz-prot-kmvor`), sous le champ Kilometerstand, pris du dernier protocole NON REVOQUE. Aucune voiture sans protocole n'affiche quoi que ce soit.",
+      "wo": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:140-144",
+      "beweis": "banc du passage 1, ③ ; et le passage 2 y ajoute la preuve que le chiffre affiche est le BON (banc du passage 2, ③ seconde cellule)."
+    },
+    {
+      "was": "PASSAGE 1 (non touche, re-atteste vert) — UN PV REVOQUE NE FAIT PLUS L'ETAT. `letztesProtokoll` filtre `widerrufen` : un PV signe par erreur a 999 999 km puis REVOQUE ne verrouille plus la voiture POUR TOUJOURS, et le sheet ne propose plus la Rückgabe d'une voiture que plus personne n'a. Le PV revoque reste au dossier et a l'ecran (chip « widerrufen ») ; il ne fait simplement plus l'etat.",
+      "wo": "src/modules/fuhrpark/logic.js — letztesProtokoll (filtre `!p.widerrufen`, conserve tel quel par le passage 2)",
+      "beweis": "banc du passage 1, ④ ; re-mesure dans le banc du passage 2, ④ (« un PV REVOQUE reste hors de l'etat — repariert du meme jour, intact ») et ② (l'invariant tient ENCORE apres un retrait : l'etat retombe sur le PV d'avant, puis la voiture devient nue)."
+    },
+    {
+      "was": "PASSAGE 1 (non touche, re-atteste vert) — repariert[0] DU SCENARIO, joue de bout en bout AU BANC a defaut de l'ecran : sous le role fuhrpark, un PV d'Übernahme signe avec la charge exacte du sheet est revoque par la forme neuve du hook (les QUATRE arguments : id, grund, wer, { rolle, schreibRechte }), la voiture retourne dans la main d'avant (`mitarbeiterIdVorher`), aucun « Nur der Fuhrpark darf » n'est oppose au Fuhrpark, et la voiture se REPREND immediatement apres.",
+      "wo": "aucune ligne de code : mesure de ce qui existe (src/modules/fuhrpark/hooks.js#protokollWiderrufen, repare le 05.09 au matin ; chemin d'ecran verifie ce soir de bout en bout — FuhrparkBereich.jsx:1942 `ProtokollTab` recoit `drole`/`schreibRechte`/`akteur`, les passe a `ProtokollListe` (l.1145 et l.1276), qui arme « ↩ Widerrufen » par `darfFuhrparkSchreiben(drole, schreibRechte)` (l.1006/1058) et appelle la porte avec les quatre arguments (l.1022). Les deux sheets du Fuhrpark passent bien `rolle=\"fuhrpark\"` (l.1151 et l.1281) ; seul le flux QR de App.jsx:12808 ne le passe pas, et c'est la regle Q58.)",
+      "beweis": "banc du passage 1, ⑤ — deux cellules : la chaine signer · revoquer · reprendre, et la garde qui tient toujours (un role sans droit — statistiker — se voit refuser le retrait, « Nur der Fuhrpark darf … »)."
+    }
+  ],
+  "kein_falsches_rot": {
+    "was": "LE ROUGE DE LA SONDE N'EST PAS UN FAUX ROUGE — je n'ai touche AUCUNE sonde, aux deux passages.",
+    "warum": "La sonde a lu JUSTE : elle cherchait « 12345 » a cote du temoin dans le corps de page non plafonne, et le tableau ÜBERGABE/RÜCKGABE — PROTOKOLLE rend bien `{p.km}` en chiffres nus (FuhrparkBereich.jsx). Si un protocole avait ete cree, elle l'aurait vu. Il n'y en avait aucun : le refus etait reel. Ce qui manquait n'etait pas le repere, c'etait la PAROLE de l'ecran. (Et je suis au banc : je ne reecris pas l'instrument d'un mesureur que je ne peux pas rejouer.)",
+    "was_die_naechste_sonde_tun_muss": [
+      "① NE PAS signer sur un vehicule REEL de la flotte : creer d'abord son propre vehicule P-KETTE par FUHRPARK > Fahrzeugliste > « ＋ Fahrzeug hinzufügen » (TÜV dans le futur, sinon la porte S44/decision 11 refuse l'Übernahme a l'entree) — ce formulaire est confirme VERT le 05.09. Un vehicule neuf n'a aucun compteur : 12345 y passe.",
+      "② REMPLIR LE CHAMP « Mitarbeiter » PAR UNE VRAIE FRAPPE (l'input porte un `datalist` et un `onChange` React : poser `.value` sans emettre l'evenement laisse l'etat vide). Verifier apres coup que la ligne « 🪪 Führerschein: … » est APPARUE — elle ne s'affiche que si le champ a mordu. Sans elle, le bouton reste actif et la porte refusera « Mitarbeiter ist Pflicht ».",
+      "③ SI l'on signe malgre tout sur un vehicule existant : lire d'abord `.fz-prot-kmvor` dans le sheet (« 📍 Zuletzt eingetragen: N km ») et taper N+1 au minimum. Ce chiffre est desormais le BON (passage 2).",
+      "④ APRES le clic sur « ✓ … verbindlich unterschreiben », lire `.fp-form-fehler` DANS LE SHEET avant de conclure : si le geste echoue, le motif y est ecrit en clair et le verdikt ne peut plus etre « cause non elucidee ».",
+      "⑤ Le temoin doit avoir un Führerschein valide au dossier pour une Übernahme, sinon le bouton est disabled (`!fs.fahrbereit`) — la Rückgabe, elle, ne le demande pas.",
+      "⑥ Le bouton « ↩ Widerrufen » n'apparait dans le tableau des protocoles QUE pour un role qui ecrit en Fuhrpark (`darfFuhrparkSchreiben`) et QUE sur une ligne non encore revoquee : p-rolle-fuhrpark le voit, p-rolle-statistiker ne le voit pas. Apres le clic, le chip rouge « widerrufen » se pose dans la colonne Hinweis de la MEME ligne."
+    ]
+  },
+  "offen": [
+    {
+      "was": "LE WIDERRUF RESTE NON CONFIRME A L'ECRAN — c'est une mesure qui manque, pas une regle a trancher. S11 reste ROUGE a la confirmation.",
+      "chiffres": "repariert[0] du scenario est prouve au banc de bout en bout (banc du passage 1, ⑤) et son chemin d'ecran est verifie ligne par ligne ce soir (FuhrparkBereich.jsx 1006/1022/1058/1145/1276/1942), mais AUCUN lauf n'a encore vu le chip « widerrufen » apparaitre a l'ecran sous p-rolle-fuhrpark. Il faut un lauf de plus, avec les six points de `was_die_naechste_sonde_tun_muss`.",
+      "fuer": "prochain mesureur S11 (KONF3)"
+    },
+    {
+      "was": "LA SIGNATURE EST ECRITE AVANT QUE LA PORTE JUGE — chaque refus laisse un fichier PNG ORPHELIN dans le magasin de fichiers. NON REPARE : hors du perimetre de S11, et cela touche l'index des Dateien et le Datencenter.",
+      "chiffres": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:70-72 — `saveFile(unterschriftId, …)` s'execute AVANT `fp.protokollAnlegen`, et le `catch` ne rend rien. Les TROIS tentatives refusees de la sonde KONF2 ont donc depose trois signatures que plus aucun protocole ne reference ; en production, chaque km mal tape en depose une. `dateiEntfernen(id)` existe deja (src/lib/files.js:100) : deux lignes dans le `catch` suffiraient, mais elles ecrivent dans l'index — a mesurer, pas a poser a l'aveugle.",
+      "fuer": "Wilfrid / prochaine vague Fuhrpark"
+    },
+    {
+      "was": "LE BOUTON DE SIGNATURE EST ARME QUAND LE CHAMP « Mitarbeiter » EST VIDE, ET LA LIGNE DU PERMIS DISPARAIT AVEC LUI. NON REPARE : c'est un durcissement d'ecran, pas un defaut de porte, et le motif est desormais LU (passage 1).",
+      "chiffres": "FahrzeugProtokollSheet.jsx:174 — `disabled={busy || !!(art===\"uebernahme\" && tuevSperre) || (art===\"uebernahme\" && (ma||maName) && !fs.fahrbereit)}` : sur `maName===\"\"` la chaine vide court-circuite le `&&`, la garde du permis ne s'evalue jamais, et la ligne « 🪪 Führerschein » (l.124, meme condition `(ma||maName)`) ne s'affiche pas non plus. L'homme voit un bouton actif, aucun avertissement, et recoit « Mitarbeiter ist Pflicht » APRES avoir signe au doigt. C'est le candidat le plus probable pour les trois lauf de la sonde.",
+      "fuer": "Wilfrid / prochaine vague Fuhrpark"
+    },
+    {
+      "was": "LE TABLEAU DES PROTOCOLES ANNONCE UN NOMBRE QU'IL NE MONTRE PAS. NON REPARE : sans effet sur S11 (le PV frais est en tete du tri), mais c'est un chiffre qui ment a l'ecran.",
+      "chiffres": "FuhrparkBereich.jsx#ProtokollListe — l'en-tete rend « ÜBERGABE / RÜCKGABE — PROTOKOLLE ({fp.protokolle.length}) » tandis que la liste est `.slice(0, 60)`. Au-dela de 60 protocoles, l'en-tete annonce N et la table en montre 60, sans un mot ni une pagination.",
+      "fuer": "Wilfrid / prochaine vague Fuhrpark"
+    },
+    {
+      "was": "LES DEUX REGLES D'ARGENT DE S11 RESTENT ENTIERES — je ne les rouvre pas, et aucune des 30 decisions ne les tranche.",
+      "chiffres": "(a) le PLAFOND DE SEMAINE qui fait naitre les 47,63 EUR n'existe nulle part dans la maison (fuelModus = repartition, « LE TOTAL NE BOUGE PAS D'UN CENTIME ») ; (b) le cout carburant du chantier n'est PAS net du remboursement — BS-KETTE-NORD porte 89,47 EUR quand l'homme en a rendu 47,63. Voir 2026-09-05/11.fix.json, section offen : rien n'a change depuis.",
+      "fuer": "Wilfrid"
+    }
+  ],
+  "geschlossen": [
+    {
+      "was": "L'`offen` que le passage 1 avait laisse — « `letztesProtokoll` trie encore a l'HORLOGE quand `protokollWiderrufen` lit l'ORDRE DE CREATION ; aucun cas mesure » — EST FERME.",
+      "wie": "Le cas est mesure (deux PV de la meme milliseconde, 120 000 puis 180 000 km), chiffre (le compteur reculait de 60 000 km sur un PV signe), repare a la porte (lecture unique) et contre-mesure (5 cellules sur 10 rouges sur l'ancienne lecture). Le passage 1 disait « je ne l'ai PAS fait : hors du perimetre de S11 » — il l'y avait pourtant fait entrer lui-meme en branchant cette fonction sur le plancher du compteur et sur le chiffre ecrit a l'ecran."
+    }
+  ],
+  "fichiers": [
+    "src/modules/fuhrpark/logic.js",
+    "src/modules/fuhrpark/__tests__/agenten-konf2-s11-zwei-lesarten-des-letzten-protokolls.test.js",
+    "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+    "src/modules/fuhrpark/__tests__/agenten-konf2-s11-das-protokoll-das-nicht-sagte-warum.test.js"
+  ],
+  "fichiers_du_passage_2": [
+    "src/modules/fuhrpark/logic.js (letztesProtokoll — corps + bloc de commentaire)",
+    "src/modules/fuhrpark/__tests__/agenten-konf2-s11-zwei-lesarten-des-letzten-protokolls.test.js (NOUVEAU)"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/fuhrpark/__tests__/agenten-konf2-s11-zwei-lesarten-des-letzten-protokolls.test.js --no-file-parallelism -> 1 fichier, 10 tests, 0 rouge. Les deux bancs S11 ensemble -> 2 fichiers, 24 tests, 0 rouge. npx vitest run src/modules/fuhrpark --no-file-parallelism -> 44 fichiers, 521 tests, 0 rouge (le module entier, aucune regression des bancs du 02->05.09 : bauB widerruf, r12-protokoll-kilometer, s44/s48 TÜV et permis, n331/n332, S45/S46 KONF2). Les trois seuls bancs hors module qui touchent protokollAnlegen/protokollWiderrufen/letztesProtokoll (szenario.04-fuhrpark, szenario.27b-P05-fuhrpark, szenario.27b-P14-alltag) -> 3 fichiers, 152 tests, 0 rouge. CONTRE-MESURE : l'ancienne lecture remise en place, le banc neuf rejoue -> 5 tests sur 10 ROUGES, les 5 autres (non-regression) verts ; le code repare a ete restaure et re-mesure vert ensuite. npx eslint sur les deux fichiers du passage 2 -> muet. Aucune suite complete jouee.",
+  "i18n_manquant": [
+    {
+      "de": "Zuletzt eingetragen",
+      "fr": "Dernier relevé enregistré",
+      "en": "Last recorded",
+      "tr": "Son kaydedilen",
+      "pl": "Ostatni zapisany stan",
+      "ro": "Ultima valoare înregistrată"
+    }
+  ],
+  "i18n_vermieden": "Le passage 2 n'introduit AUCUN mot neuf : il ne change qu'une lecture, jamais un libelle. Le seul mot du dossier S11 reste celui du passage 1 (« Zuletzt eingetragen ») ; les motifs affiches viennent de la porte et existent depuis longtemps en six langues, et le repli du refus reutilise « Nicht gespeichert », deja traduit.",
+  "css_manquant": [
+    ".fz-prot-kmvor — le dernier releve, sous le champ Kilometerstand du sheet. Il porte deja `.fns` (la petite ligne grise de la maison) et est donc LISIBLE sans rien ajouter ; la classe propre n'est qu'un repere stable pour les sondes et n'attend qu'un `display:block;margin-top:4px` pour se poser sous le champ au lieu de le suivre en ligne.",
+    ".fp-form-fehler dans le sheet — meme classe que le formulaire vehicule (deja `.hint.rot`, styles.js, clair et sombre). Rien de neuf."
+  ],
+  "notes": "Le ROUGE de S11 n'accusait pas la porte : il accusait le SILENCE. Le passage 1 l'a fait parler — quel que soit le refus, il s'ecrit maintenant dans le sheet, et le plancher du compteur se lit AVANT la signature. Le passage 2 a demande a ce chiffre neuf s'il etait VRAI, et il ne l'etait pas toujours. En branchant `letztesProtokoll` sur le plancher du compteur et sur l'ecran, le passage 1 avait fait entrer dans le champ de vision d'un homme une fonction qui repondait a la question « quel est le dernier proces-verbal ? » AUTREMENT que la porte du retrait : l'une lisait l'horloge, l'autre l'ordre de creation, et sur l'egalite exacte que le superviseur du 04.09 avait mesuree en production, elles designaient des PV OPPOSES. La consequence n'est pas theorique : le compteur pouvait RECULER de 60 000 km sur un proces-verbal signe, et l'ecran ecrivait sous le champ un chiffre que la porte allait refuser. Les deux fonctions lisent desormais la meme phrase, et l'invariant est ecrit dans le code comme au banc : `letztesProtokoll` designe exactement le PV pour lequel le retrait ne trouve « aucun plus recent ». Ce que je NE dis PAS : que le widerruf est confirme a l'ecran. Il ne l'est pas — aucun navigateur n'a ete ouvert ici — et S11 reste ROUGE jusqu'au prochain lauf. Ce fix rend ce lauf possible, lui donne six points d'appui au lieu de quatre (le champ Mitarbeiter et le bouton Widerrufen en plus), ses deux reperes d'ecran (.fp-form-fehler dans le sheet, .fz-prot-kmvor) — et la certitude que le chiffre qu'il y lira sera le bon."
+}

@@ -1,0 +1,25 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/zeitbefund/__tests__/sim5-istzeiten-spiegel-mitarbeiter.test.js (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/zeitbefund/__tests__/sim5-istzeiten-spiegel-mitarbeiter.test.js [ src/modules/zeitbefund/__tests__/sim5-istzeiten-spiegel-mitarbeiter.test.js ]
+Error: Cannot find module '../spiegel.js' imported from /home/user/josan-app/src/modules/zeitbefund/__tests__/sim5-istzeiten-spiegel-mitarbeiter.test.js
+ ❯ src/modules/zeitbefund/__tests__/sim5-istzeiten-spiegel-mitarbeiter.test.js:35:1
+     33| import { befundKarte } from "../leser.js";
+     34| import { zeitbefundRepository } from "../repository.js";
+     35| import { spiegelFuer } from "../spiegel.js";
+       | ^
+     36|
+     37| const TAG = "02.11-08.11.26";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  16:49:19
+   Duration  5.61s (transform 4.65s, setup 3.07s, import 0ms, tests 0ms, environment 0ms)
+

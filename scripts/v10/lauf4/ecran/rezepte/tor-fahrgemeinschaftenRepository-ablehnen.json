@@ -1,0 +1,14 @@
+{
+  "familie": "tor-fahrgemeinschaftenRepository-ablehnen",
+  "schirm": "fahrgemeinschaft",
+  "braucht": ["daten", "grund"],
+  "toren": ["fahrgemeinschaftenRepository.ablehnen"],
+  "schritte": [
+    { "klick": "[data-anker=\"fg.reiter-vorschlaege\"]", "nav": true },
+    { "fuelle": ".fg-bereich > .kf-lt-akt input[type=date]", "wert": "$eingabe.daten.datum" },
+    { "klick": "[data-anker=\"fg.vorschlag\"]:has(.uk-name:has-text(\"${eingabe.daten.baustelle}\")):has(.uk-fakten b:has-text(\"${eingabe.daten.fahrer.name}\")) [data-anker=\"fg.vorschlag-ablehnen\"]" },
+    { "fuelle": ".frage-box input.frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "FgVorschlaege.jsx:202 (tagesVorschlaege filtré par datum) : la barre d'onglets+date vit dans FahrgemeinschaftBereich.jsx:262-279 (.fg-bereich > .kf-lt-akt, DatumFeld→input natif type=date). Les cartes .uk-karte data-anker=fg.vorschlag (:242) listent TOUS les Vorschläge du jour, sans data-id (:244 nom, :272 fahrer.name) — scopées par has-text() sur les deux, seule paire qui distingue une carte. Bouton fg.vorschlag-ablehnen (:348) → ablehnen(v) ouvre frage() titre « Grund der Ablehnung? (Pflicht) » (:166-168, .frage-box input.frage-voll) → fahrgemeinschaftAblehnen → fahrgemeinschaftenRepository.ablehnen({vorschlag:v, grund, akteur}). braucht=[daten,grund] exclut correctement les 7 gestes #deckung (eingabe=basis seule, aucune régression). Catalogue vérifié sans doublon."
+}

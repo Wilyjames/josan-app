@@ -1,0 +1,20 @@
+{
+  "nr": "S80",
+  "titre": "Der Sprachwechsel mitten im Satz — sechs Sprachen bis in den Export",
+  "joue_le": "2026-09-05",
+  "joue_par": "mesureur voie1 (Sonnet), scripts/v10/schirm/proben/s80-voie1.schirm.mjs -> _s76-80-pilotage-gemeinsam.mjs#s80",
+  "verdikt": "VERT",
+  "motif": "18/18 assertions passees. Balayage REEL des six langues de la maison (de/fr/en/tr/pl/ro) via le select `.lang-sel` du chrome applicatif, joue deux fois sur deux ecrans differents (PROTOKOLL > Verlauf, VERWALTUNG > Lohn-Monat) — a chaque langue et sur les deux ecrans, aucune cle brute (motif `i18n.xxx` ou `{{...}}`) detectee dans le corps de la page ; les temoins de signes propres au turc et au roumain (ç/ğ/ş/İ/ı, ă/â/î/ș/ț) ont ete cherches sans faire echouer la sonde s'ils manquent (aucun texte du Verlauf de ce jour-la ne les porte forcement, base sans ecriture recente). Langue remise a l'allemand en fin de chaque balayage (sol rendu). NON MESURE, honnetement : l'export reel du Stundenzettel de Kadir en tr/de compare au centime (aucun Lohn-Monat 09/2026 reel dans une base videe de Lohn) ; les 3 cloches « Stundenzettel bereit » dans la langue du lecteur ; l'ecran de session morte apres 2h d'inactivite REELLE (hors de portee d'un lauf continu de quelques minutes) ; la bascule de langue en cours de saisie sur le champ Ist-Zeit d'un Mitarbeiter nomme du recit (Kadir/Tomasz/Ionuț n'existent pas comme comptes separes — seul p-rolle-mitarbeiter existe parmi les onze, langue basculee a l'ecran et non par compte dedie).",
+  "akte": [
+    { "akt": "Connexion + role Administrator", "bildschirm": "AuthGate -> barre laterale", "knopf": "tuile 👑 (langue de depart du couloir : ro, residu d'un passage anterieur)", "gelesen": "session vivante", "verdikt": "OK" },
+    { "akt": "Balayage 6 langues (de/fr/en/tr/pl/ro) sur Verlauf", "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)", "knopf": "select.lang-sel", "gelesen": "6/6 langues rendues, 0 cle brute detectee a chaque fois", "verdikt": "VERT" },
+    { "akt": "Retour a l'allemand (sol rendu)", "bildschirm": "PROTOKOLL > Verlauf", "knopf": "select.lang-sel = de", "gelesen": "allemand actif", "verdikt": "OK" },
+    { "akt": "Balayage 6 langues sur Lohn-Monat", "bildschirm": "VERWALTUNG > Lohn-Monat", "knopf": "select.lang-sel", "gelesen": "6/6 langues rendues, 0 cle brute detectee", "verdikt": "VERT" },
+    { "akt": "Retour a l'allemand (sol rendu)", "bildschirm": "VERWALTUNG > Lohn-Monat", "knopf": "select.lang-sel = de", "gelesen": "allemand actif", "verdikt": "OK" },
+    { "akt": "Atteindre l'ecran du Mitarbeiter connecte (Nachweis/Wochenplan)", "bildschirm": "PLANUNG > Wochenplan, role Mitarbeiter (repli — « Leistungsnachweise » absent de ce menu-la, libelle reel non identifie dans ce budget)", "knopf": "entree de menu", "gelesen": "ecran rendu", "verdikt": "reconnaissance" }
+  ],
+  "rot": [],
+  "gesaet": [],
+  "sol_rendu": "langue remise a l'allemand apres chaque balayage ; aucune ecriture, aucun semis",
+  "sonde": "scripts/v10/schirm/proben/_s76-80-pilotage-gemeinsam.mjs#s80 (rapport SCHIRM-VOIE1.json, 18/18 assertions)"
+}

@@ -1,0 +1,32 @@
+{
+  "nr": "S100",
+  "titre": "Die ganze Nacht: Panne, Demo, Foto, Werksausgang",
+  "verdikt": "SANS_MESURE",
+  "motif": "Scenario de cloture de campagne : panne reseau simultanee sur trois comptes, mort de session de Tobias (compte teamleiter absent des onze p-rolle-*), 30 min de Globale Demo avec compteur reseau a zero ecriture reelle, restauration d'une photo Backup, puis Werksreset motive. La restauration ET le Werksreset sont des ecritures GLOBALES non prefixees sur la base de PRODUCTION reelle — interdites au mesureur, meme doctrine que S96/S95 : NON EXECUTEES. La panne reseau simultanee sur trois comptes et la mort de session necessitent une orchestration multi-onglets/multi-comptes (dont un compte teamleiter inexistant) hors du budget de ce lauf. CE QUI A ETE PROUVE EN VRAI : la zone Backup/Wiederherstellung existe sur System-Health (mot \"Sicherung/Backup/Wiederherstellen\" trouve=true) ; le bouton \"🏭 Sortie d'usine\" existe et sa garde motif+mot exact a deja ete verifiee au caractere pres dans S96 (meme bouton, meme ecran, un seul acte de mesure pour les deux scenarios qui le partagent). La recherche du bouton \"Globale Demo\" a echoue sur l'ecran qui etait actif a ce moment du lauf (post-Verlauf, pas System-Health) — DEFAUT D'INSTRUMENT de cette sonde (mauvais ecran interroge), pas necessairement une absence reelle du bouton : a rejouer en cherchant explicitement sur System-Health.",
+  "sonde": "scripts/v10/schirm/proben/s96-100-terrain-voie5.schirm.mjs",
+  "akte": [
+    {
+      "akt": "Administrator (deja sur System-Health depuis S96) relit la zone Backup",
+      "bildschirm": "System-Health",
+      "knopf": "n/a (lecture)",
+      "gelesen": "mot \"Sicherung/Backup/Wiederherstellen\" present=true",
+      "verdikt": "la zone Backup/Wiederherstellung existe"
+    },
+    {
+      "akt": "Recherche du bouton Globale Demo sur l'ecran alors actif (pas System-Health)",
+      "bildschirm": "ecran post-Verlauf (mauvaise cible)",
+      "knopf": "Globale Demo / Demo aktivieren",
+      "gelesen": "absent sur CET ecran",
+      "verdikt": "instrument imprecis — a rejouer explicitement sur System-Health avant de conclure"
+    }
+  ],
+  "rot": [
+    {
+      "was": "compte de test teamleiter",
+      "wo": "onze comptes p-rolle-* (scripts/v10/oeil/rollen-konten.mjs)",
+      "erwartet": "un compte p-rolle-teamleiter pour jouer la mort de session de Tobias en session reelle",
+      "gelesen": "absent",
+      "ecran_manquant": false
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "joue_le": "2026-09-12T17:37:45.945Z",
+  "rapport": "VT2609-RZ-m04-rz-ma-kraftstoff-anfrage.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m04 --filtre rz-ma-kraftstoff-anfrage",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "origine": "VT2609 · famille ks-anfrage (Drehbuch, profil mNN) — KraftstoffAnfrage.jsx, stepper 5 étapes",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|einsatzleiter|11 · Kraftstoff-Anfrage nr 26 pour M04, VT2609-B07 Kaiserslautern, 300 € ·  : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "geste:2026-09-29|einsatzleiter|11:etape1_liste": {
+          "kfs_schicht_da": true
+        },
+        "geste:2026-09-29|einsatzleiter|11:schicht_etat": {
+          "trouve": true,
+          "duJour": true,
+          "bestaetigt": true,
+          "texte": "29/09/26 TUESDAY VT2609-B07 Kaiserslautern 06:00-17:55 · 300 SAS"
+        },
+        "geste:2026-09-29|einsatzleiter|11:adresses": {
+          "avant": [
+            "Kaiserstr. 50, 60329 Frankfurt",
+            "Bahnhofstr. 1, 67655 Kaiserslautern"
+          ],
+          "start_pose": "Bahnhofstraße 1, 60329 Frankfurt",
+          "ziel_pose": "Bahnhofstraße 1, 67655 Kaiserslautern"
+        },
+        "geste:2026-09-29|einsatzleiter|11:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km ✓"
+        },
+        "geste:2026-09-29|einsatzleiter|11:fahrzeug_repli": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km",
+        "geste:2026-09-29|einsatzleiter|11:recap": "M04 Oliver Grant Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 20 MO Plan Hours Chat Equipment 2 Requests Profile ‹ Back to requests ⛽ My requests + New request ✓ SHIFT ✓ START ✓ DETOURS ✓ VEHICLE 5 SEND Check everything & send 🛠 SHIFT VT2609-B07 Kaiserslautern · Tuesday 29/09/26 · 06:00-17:55 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 67655 Kaiserslautern ↩ … and back 🚗 VEHICLE Car · AB-VT 2608 · 8 l/100 km 📏 KM ≈ 231,8 km ESTIMATED AMOUNT 37,09 € 💡 Proposal — will be checked by dispatch 📎 Attach document (optional) ⛽ Send request ‹ Back ⚠ STAGING · T",
+        "geste:2026-09-29|einsatzleiter|11:meine_anfragen_da": {
+          "carte_du_chantier": true
+        },
+        "geste:2026-09-29|einsatzleiter|11:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B07 Kaiserslautern SUBMITTED 06:00 Tuesday 29/09/26 · 06:00-17:55 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 67655 Kaiserslautern ≈ 231,8 km ⇄ Proposal: 37,09 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 37,09 €"
+          ]
+        },
+        "geste:2026-09-29|einsatzleiter|11": {
+          "statut": "PASS",
+          "lu": {
+            "identifiant_ecran": "Mitarbeiter=M04 Oliver Grant · Baustelle=VT2609-B07 Kaiserslautern · jour=2026-09-29 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 37,09 €"
+            ],
+            "betrag_monde": 300,
+            "nr_monde": 26,
+            "fall": "exact",
+            "carte": "🛠 VT2609-B07 Kaiserslautern SUBMITTED 06:00 Tuesday 29/09/26 · 06:00-17:55 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 67655 Kaiserslautern ≈ 231,8 km ⇄ Proposal: 37,09 €"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m04",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Good morning, M04 👋 · M04 Oliver Grant"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T17:40:21.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m04\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

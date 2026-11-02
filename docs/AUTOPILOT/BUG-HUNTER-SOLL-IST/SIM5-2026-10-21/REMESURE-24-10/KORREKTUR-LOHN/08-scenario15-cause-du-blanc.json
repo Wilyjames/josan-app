@@ -1,0 +1,121 @@
+{
+ "schema": "sim5-korrektur-lohn-scenario15-cause-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T00:47:05.404Z",
+ "question": "pourquoi mes cinq sujets n'ont-ils AUCUNE ligne de Lohn en octobre 2026 ? (a) aucune Schicht du tout, ou (b) des Schichten que le Lohn ne ramasse pas",
+ "onglet_verlauf_atteint": true,
+ "mitarbeiter_verlauf": {
+  "Alice Muster": {
+   "nomme_a_lecran": true,
+   "nb_lignes_tbody": 0,
+   "lignes_le_nommant": []
+  },
+  "Benoit Muster": {
+   "nomme_a_lecran": true,
+   "nb_lignes_tbody": 0,
+   "lignes_le_nommant": []
+  },
+  "Cem Muster": {
+   "nomme_a_lecran": true,
+   "nb_lignes_tbody": 2,
+   "lignes_le_nommant": []
+  },
+  "Daria Muster": {
+   "nomme_a_lecran": true,
+   "nb_lignes_tbody": 2,
+   "lignes_le_nommant": []
+  },
+  "Elena Beispiel": {
+   "nomme_a_lecran": true,
+   "nb_lignes_tbody": 0,
+   "lignes_le_nommant": []
+  }
+ },
+ "sondes_ecrans_de_mon_menu": [
+  {
+   "vue": "durchfuehrung",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin": "/durchfuehrung/kw43-2026",
+   "sections": [
+    "DURCHFÜHRUNG DER SCHICHTEN",
+    "BEENDETE SCHICHTEN (27)",
+    "PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT"
+   ],
+   "periodes_vues": [
+    "Oktober 2026",
+    "Oktober 2026",
+    "KW 43",
+    "KW 43"
+   ],
+   "nb_lignes_tbody": 0,
+   "mes_sujets_cites": [],
+   "phrases_de_vide": []
+  },
+  {
+   "vue": "unbest",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin": "/unbest/kw43-2026",
+   "sections": [
+    "Stand der ganzen Woche",
+    "WER HAT NICHT BESTÄTIGT (14)",
+    "ENTSCHIEDEN (1)",
+    "WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG (0)",
+    "PLANUNGS-FÄLLE (0)"
+   ],
+   "periodes_vues": [
+    "KW 43",
+    "KW 43"
+   ],
+   "nb_lignes_tbody": 0,
+   "mes_sujets_cites": [],
+   "phrases_de_vide": [
+    "Keine offenen Rückmeldungen.",
+    "Keine offenen Planungs-Fälle."
+   ]
+  },
+  {
+   "vue": "monat",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin": "/monat",
+   "sections": [
+    "MITARBEITER (0) — STUNDEN & VERDIENST",
+    "FUNKTIONEN",
+    "TOP BAUSTELLEN",
+    "STATUS",
+    "MONATSABSCHLUSS — Oktober 2026"
+   ],
+   "periodes_vues": [
+    "Oktober 2026",
+    "Oktober 2026",
+    "September 2026"
+   ],
+   "nb_lignes_tbody": 0,
+   "mes_sujets_cites": [],
+   "phrases_de_vide": [
+    "Keine Daten.",
+    "Keine Daten.",
+    "Keine Status gesetzt."
+   ]
+  }
+ ],
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [
+   "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec."
+  ],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

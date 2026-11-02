@@ -1,0 +1,121 @@
+{
+ "tor": "kettenRepository.freigeben",
+ "gestenSansRecette": 0,
+ "eingabeKeysFrequence": {},
+ "schirmHints": [],
+ "varianten": [],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle",
+   "rezept": {
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "kette.schritt-bestaetigung_anfordern"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
+   "eingabeSchritte": [
+    "bestaetigung_anfordern"
+   ],
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritte": [
+     "bestaetigung_anfordern"
+    ],
+    "von": null,
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.freigeben#kontrolle",
+   "rezept": {
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "kette.schritt-bestaetigung_anfordern"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
+   "eingabeSchritte": [
+    "bestaetigung_anfordern"
+   ],
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritte": [
+     "bestaetigung_anfordern"
+    ],
+    "von": null,
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.freigeben#kontrolle",
+   "rezept": {
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "kette.schritt-bestaetigung_anfordern"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
+   "eingabeSchritte": [
+    "bestaetigung_anfordern"
+   ],
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritte": [
+     "bestaetigung_anfordern"
+    ],
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
+    }
+   }
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.freigeben#kontrolle",
+   "rezept": {
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "kette.schritt-bestaetigung_anfordern"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
+   "eingabeSchritte": [
+    "bestaetigung_anfordern"
+   ],
+   "eingabe": {
+    "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+    "schritte": [
+     "bestaetigung_anfordern"
+    ],
+    "von": null,
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
+   }
+  }
+ ],
+ "registre": []
+}

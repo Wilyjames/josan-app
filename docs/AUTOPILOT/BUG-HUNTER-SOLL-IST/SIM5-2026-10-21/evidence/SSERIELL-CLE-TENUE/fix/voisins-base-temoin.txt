@@ -1,0 +1,32 @@
+
+ RUN  v4.1.11 /tmp/claude-0/wt-base
+
+ ❯ src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js (7 tests | 1 failed) 2469ms
+     × LE DÉFAUT — file d'avant (sans notaire) : après le rechargement, la cellule est VIDE (`present=false`) 1446ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js > S10-KONF2 · la cellule du Kasten après un rechargement immédiat (chaîne complète) > LE DÉFAUT — file d'avant (sans notaire) : après le rechargement, la cellule est VIDE (`present=false`)
+AssertionError: c'est le ROUGE de la sonde : le nom n'est nulle part: expected 'P-R01-VOLLZEIT' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ P-R01-VOLLZEIT
+
+ ❯ src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js:178:63
+    176|     const p2 = await seiteOeffnen(ls, lebt);
+    177|     expect(zelleGelesen(await p2.P.planungRepository.readWeek(TAG)),
+    178|       "c'est le ROUGE de la sonde : le nom n'est nulle part").toBe("");
+       |                                                               ^
+    179|     expect(p2.S.ausstehendeSchreibungen(), "et rien n'attend : la frap…
+    180|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  19:00:37
+   Duration  8.28s (transform 5.10s, setup 4.77s, import 876ms, tests 2.47s, environment 0ms)
+

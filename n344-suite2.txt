@@ -1,0 +1,35 @@
+
+ RUN  v4.1.10 C:/Users/wilfr/josan-app
+
+ ❯ src/__tests__/n298-registre-ausloeser.test.js (14 tests | 1 failed) 7464ms
+     × ⑭ le motif du registre n'est écrit qu'à UN endroit (scripts/ + src/__tests__/) 964ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/n298-registre-ausloeser.test.js > n°298 · KETTE — armé ici, et une seule implémentation pour deux appelants > ⑭ le motif du registre n'est écrit qu'à UN endroit (scripts/ + src/__tests__/)
+AssertionError: expected [ 'vollstaendigkeit.mjs', …(1) ] to deeply equal [ 'wortlaut-registre.mjs' ]
+
+- Expected
++ Received
+
+  [
++   "vollstaendigkeit.mjs",
+    "wortlaut-registre.mjs",
+  ]
+
+ ❯ src/__tests__/n298-registre-ausloeser.test.js:268:21
+    266|     lauf(join(RACINE, "scripts"));
+    267|     lauf(join(RACINE, "src", "__tests__"));
+    268|     expect(traeger).toEqual(["wortlaut-registre.mjs"]);
+       |                     ^
+    269|   }, 60000);
+    270| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 599 passed (600)
+      Tests  1 failed | 9199 passed (9200)
+   Start at  01:17:28
+   Duration  98.98s (transform 26.55s, setup 0ms, import 199.36s, tests 47.96s, environment 90ms)
+

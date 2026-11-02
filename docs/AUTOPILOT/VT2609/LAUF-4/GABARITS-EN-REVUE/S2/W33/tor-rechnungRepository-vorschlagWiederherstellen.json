@@ -1,0 +1,11 @@
+{
+  "familie": "tor-rechnungRepository-vorschlagWiederherstellen",
+  "schirm": "ln",
+  "braucht": ["baustelle"],
+  "toren": ["rechnungRepository.vorschlagWiederherstellen"],
+  "schritte": [
+    { "klick": "button:has-text(\"Rechnungen\")", "nav": true },
+    { "klick": ".rg-card.abgelehnt:has-text(\"${eingabe.baustelle}\") button:has-text(\"Wieder als Vorschlag\")" }
+  ],
+  "anmerkung": "RechnungAbgleich.jsx:379-401 : liste des Vorschläge abgelehnt (.rg-card.abgelehnt), chacune affichant e.title (Baustelle) en clair ; bouton ↩ « Wieder als Vorschlag » (:396, pas de boîte frage, clic direct) → hooks.js:1013-1019 rechnungVorschlagWiederherstellen(e) → rechnungRepository.vorschlagWiederherstellen({key:e.key, akteur, baustelle:e.title}). eingabe ne porte pas de nr (la carte abgelehnt n'affiche le sien que si e.vorschlag.nr existe, ligne 387, non garanti) : baustelle seul suffit à cibler la carte, une Baustelle n'ayant qu'une entrée abgelehnt à la fois dans cette liste. Même famille de chemins de navigation alternatifs (glocke/verlauf) que rechnungRepository.ablehnen, posé juste avant — aucune autre écriture. Catalogue vérifié sans doublon."
+}

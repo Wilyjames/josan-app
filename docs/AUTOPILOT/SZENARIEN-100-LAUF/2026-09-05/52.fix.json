@@ -1,0 +1,82 @@
+{
+  "nr": "S52",
+  "titre": "Rückzahlung, Lohnart 2000 und der geschlossene Monat",
+  "rolle": "correcteur (Opus), 2026-09-05",
+  "diagnostic": "Le rendu du mesureur portait UN rouge marqué ecran_manquant=true (« aucune entrée Kraftstoff sous rôle Mitarbeiter, carte complète du menu ») et huit cellules « non jouées » derrière cette prétendue précondition bloquée. Le rouge ecran_manquant est un FAUX ROUGE — un rouge d'INSTRUMENT : « Mitarbeiter » n'est pas un profil de la matrice (DISPO_ALLOW, src/lib/roles.js, ne connaît que les treize métiers + master ; istProfil/ansichtenVon, Q06/Q41 du 02.09, le disent en toutes lettres), le sélecteur de profil n'a donc aucune tuile « Mitarbeiter », le clic n'a changé aucun rôle, et la carte de menu relevée ensuite était celle du rôle précédent. Le compte p-rolle-mitarbeiter@josan-test.invalid porte role=\"mitarbeiter\", drole=null (scripts/v10/oeil/rollen-konten.mjs l.159/190) : App.jsx l.608-616 le route vers screen===\"ma\", l'écran du téléphone, qui n'a pas de .side-nav du tout. La porte existe et elle est nommée : App.jsx l.~12894 (MaAntraege) rend <button className=\"kf-entry\">⛽ Kraftstoff</button> → KraftstoffBereich → MeineAnfragen / KraftstoffAnfrage (le Stepper). Chercher cette porte dans la barre latérale d'un RÔLE, c'est chercher la maison du Mitarbeiter chez quelqu'un d'autre. L'app n'a donc PAS été touchée de ce côté ; la sonde l'a été. MAIS la relecture des portes que le scénario nomme a trouvé DEUX défauts réels, tous deux inscrits en toutes lettres au tableau d'impact et aux signatures d'échec de S52, et tous deux invisibles à une reconnaissance d'écran : (a) deux retenues du même mois se fondaient en UNE ligne Lohnart 2000 sans motif distinguable — exactement la signature d'échec « les deux retenues se fondent en une ligne 2000 sans motif distinguable » ; (b) le refus du mois clos ne connaissait qu'une sortie — rouvrir la clôture — alors que le scénario exige « refus, mois clos, AVEC la proposition de la porter en 10/2026 ».",
+  "repariert": [
+    {
+      "was": "DEUX RETENUES FONT DEUX LIGNES 2000, AVEC DEUX MOTIFS. abzuegeJeMitarbeiter ne rendait qu'un Map<nom, euros> — la SOMME. Le détail des décisions (deux retenues, deux montants, deux motifs signés à leur porte) mourait là, et datevZeilen ne pouvait plus écrire qu'une ligne « 2000 · Abzuege (Vorschuss/Kraftstoff) · −28,37 € ». Le total était juste, et l'homme qui conteste UNE des deux retenues n'avait rien à montrer au Steuerberater. Un troisième index voyage désormais avec l'euro, sur le modèle exact de nachId (propriété NON ÉNUMÉRABLE : le contrat Map<nom, euros> ne bouge pas d'un centime, aucun lecteur ne bouge) : le détail des coupes, avec le motif écrit à la porte qui les a décidées — lohnabzuege[].grund côté Kraftstoff (« Rückzahlung Kraftstoff KW37 »), le motif de l'Antrag côté Vorschuss. mitAbzuegen le replie sous la même clé de nom (namensSchluessel, n°321) et le pose sur la ligne du mois (abzugPositionen), lignes « ohneEinsatz » (Q11) comprises. LA SOMME RESTE L'AUTORITÉ : datevZeilen ne publie le détail que s'il retrouve A.abzuege AU CENTIME et qu'il y a au moins DEUX positions — sinon la ligne unique et son libellé historique (n°113) sont rendus tels quels. Un appelant qui passe une Map nue retrouve exactement le fichier d'avant.",
+      "wo": "src/modules/lohn/logic.js — abzuegeJeMitarbeiter (index `positionen` non énumérable + `zu(name, betrag, maId, bezeichnung)`), mitAbzuegen (jePosSchluessel, abzugFuer rend {betrag, positionen}, abzugPositionen sur chaque ligne), datevZeilen (branche multi-positions AVANT la branche historique, gardée par l'égalité au centime)",
+      "beweis": "src/modules/lohn/__tests__/agenten-szenario-s52-zwei-abzuege-zwei-zeilen.test.js — 9 bancs : ① la somme retenue est intacte (28,37 € ; Auszahlung 971,63 €) ② deux retenues font DEUX lignes 2000, −12,57 € et −15,80 € ③ chaque ligne porte son motif (« Rückzahlung Kraftstoff KW37 » / « Beleg Shell »), et les deux diffèrent ④ la somme des lignes 2000 vaut exactement la retenue du mois ⑤ une seule retenue garde sa ligne unique ET le libellé historique « Abzuege (Vorschuss/Kraftstoff) » (n°113) ⑥ une Map NUE rend exactement le fichier d'avant ⑦ Vorschuss + Kraftstoff du même mois se distinguent aussi ⑧ le CSV DATEV porte -12.57 et -15.80, et plus de ligne -28.37 ⑨ le détail voyage sur la ligne du mois. 222 fichiers / 2487 tests verts sur lohn+kraftstoff+abschluss+antraege."
+    },
+    {
+      "was": "L'ÉCRAN DU LOHN-MONAT LIT LA MÊME CHOSE. La colonne Abzüge de lohnmonat n'affichait que le total fondu. Elle garde ce total en tête — c'est lui qui descend l'Auszahlung — et nomme dessous chaque décision avec son montant et son motif, uniquement quand il y en a plus d'une (une seule coupe n'affiche rien de plus : on n'ajoute pas de bruit sous un chiffre qui se suffit). Formes de la maison : classe .hint existante, eur()/minus() du module, tt() sur le repli.",
+      "wo": "src/modules/lohn/components/LohnBereich.jsx — cellule Abzüge de la ligne du Lohn-Monat (lecture de A.abzugPositionen)",
+      "beweis": "Le champ vient de la même porte que le DATEV (mitAbzuegen), épinglé par le banc ⑨ ci-dessus : res.rows[0].abzugPositionen === [12,57 · 15,80]. eslint propre sur le fichier."
+    },
+    {
+      "was": "LE REFUS DU MOIS CLOS DIT PAR OÙ PASSER. Le bord ① de S52 : « Krug tente une troisième retenue sur 09/2026 : refus, mois clos, AVEC la proposition de la porter en 10/2026 ». monatsTor refusait bien, mais ne connaissait qu'une sortie — « zuerst den Monat wieder öffnen » : pour une retenue de 15,80 € qui pouvait attendre le mois suivant, le seul chemin proposé était de DÉFAIRE une clôture. monatsTor reçoit un paramètre `ausweg` OPTIONNEL, et lohnabzugVorschlagen le remplit avec le mois suivant (nouvelle porte pure exportée folgeMonat, passage d'année compris). Les six autres appels de monatsTor dans ce module (Rückgabe, Storno, Beleg, annehmen, ablehnen, belegPruefen) gardent MOT POUR MOT leur refus : ils n'ont pas de mois suivant où se poser, on ne leur invente pas d'issue.",
+      "wo": "src/modules/kraftstoff/repository.js — folgeMonat (export), monatsTor(monat, ausweg), lohnabzugVorschlagen",
+      "beweis": "src/modules/kraftstoff/__tests__/agenten-szenario-s52-abzug-im-geschlossenen-monat.test.js — ① folgeMonat (2026-09→2026-10, 2026-12→2027-01, \"\"/null/2026-13/« Oktober » → \"\") ② le refus sur mois clos contient le mois, « abgeschlossen », « wieder öffnen » ET le mois suivant ③ portée sur le mois suivant la même retenue PASSE, monat = mois suivant, betrag 10,00 €, statut vorgeschlagen ④ annehmen sur mois clos rend EXACTEMENT « Monat AAAA-MM ist abgeschlossen — zuerst den Monat wieder öffnen », sans « oder ». 47 fichiers / 590 tests verts sur kraftstoff."
+    },
+    {
+      "was": "L'INSTRUMENT CORRIGÉ (faux rouge). La section (3) de la sonde faisait « Profil wechseln » → « Mitarbeiter » puis cherchait « Kraftstoff » dans la barre latérale, et concluait ecran_manquant. Elle emprunte désormais la porte qui existe : depuis l'Administrator, le groupe « Mitarbeiter-Ansicht » de la barre (App.jsx l.1802-1809, MaViewSwitch) → onglet Anträge au téléphone → bouton « ⛽ Kraftstoff » → KraftstoffBereich, et elle DIT que le dépôt réel exige le compte p-rolle-mitarbeiter parce que la vue empruntée est nurLesen par doctrine n°303 (« Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert »). Le rot correspondant ne prétend plus à un blocage : il nomme le chemin de semis.",
+      "wo": "scripts/v10/schirm/proben/s52-rueckzahlung-lohnart2000-voie3.schirm.mjs — section (3) réécrite, premier noterRot reformulé",
+      "beweis": "eslint propre. Aucune ligne de src/ touchée pour ce point : l'app n'avait pas de défaut là."
+    }
+  ],
+  "offen": [
+    {
+      "was": "LE FICHIER DATEV CHANGE DE FORME (pas de montant). Un mois où un homme porte plusieurs retenues sortait UNE ligne 2000 ; il en sort désormais une PAR retenue, avec son motif. La somme est identique au centime (garde d'égalité dans datevZeilen), l'Auszahlung ne bouge pas, la sentinelle Brutto (ABZUG_LOHNARTEN) exclut toujours 2000 et 2001. Cas mesuré du n°113 (13.08, josan-cockpit.de) : 450,12 € sortaient en « 2000 · −450.12 » ; ils sortent en « 2000 · Vorschuss · −150.00 », « 2000 · Vorschuss · −300.00 », « 2000 · Kraftstoff · −0.12 ». Le banc n113 ⑪ a été relu en conséquence : il mesure désormais que TOUT l'argent retenu part en négatif sous la Lohnart 2000 (somme = −450,12 €, chaque ligne < 0) au lieu de la forme incidente qu'avait le fichier ce jour-là — plus fort, pas plus faible. À VALIDER PAR WILFRID auprès du Steuerberater : accepte-t-il plusieurs postes 2000 par homme et par mois ? Si non, un repli d'une ligne est un seul `if` à retourner."
+    },
+    {
+      "was": "S52 EXIGE DEUX PROPOSITIONS DE RETENUE SUR UNE MÊME DETTE — L'APP N'EN CONNAÎT QU'UNE. Le scénario propose 28,37 €, en fait suspendre 15,80 € par un Antrag et confirmer 12,57 €, puis confirme les 15,80 € trois jours plus tard. Or lohnabzugVorschlagen (kraftstoff/repository.js l.~1196) prend `betrag: schuld` — la dette ENTIÈRE, jamais un montant d'opérateur — et refuse toute seconde proposition tant qu'une est « vorgeschlagen ». lohnabzugBestaetigen plafonne à la dette du moment. Il n'existe donc AUCUNE porte pour retenir une PARTIE de la dette, ni pour mettre une part en Klärung pendant qu'on confirme l'autre. C'est une règle d'ARGENT : je ne tranche pas. Les chiffres : dette 28,37 € (12,57 € KA-2026-0413 + 15,80 € KA-2026-0431), contestation portant sur 15,80 €. DEUX chemins possibles — (a) `betrag` optionnel à lohnabzugVorschlagen, plafonné à la dette, plusieurs propositions ouvertes tolérées tant que leur somme ≤ dette ; (b) une retenue par Rückzahlung d'origine (refId), proposée automatiquement une par une. (b) donne les deux motifs distincts que S52 attend sans jamais laisser un opérateur écrire un montant. Décision de Wilfrid attendue."
+    },
+    {
+      "was": "CELLULES DU TABLEAU D'IMPACT NON RELUES À L'ÉCRAN PAR CE CORRECTEUR. Les réparations ci-dessus sont épinglées par bancs sur les portes réelles (magasin MEM/DEMO), pas par une relecture d'écran : la remesure de S52 sur la base d'exploitation appartient au mesureur. Restent donc à LIRE à l'écran, une fois le sol semé sous p-rolle-mitarbeiter : Kraftstoff (soldes) 12,57 + 15,80 = 28,37 € statut erledigt ; Antraege (1 Antrag, 1 retenue en Klärung, 1 confirmée — bloqué par l'`offen` précédent) ; Statistik/Kosten 151,63 € avant = après ; Dateien 2 fichiers ; Notifications 2 cloches en PL chez P-MA-KOWALSKI ; Verlauf 6+ lignes avec décideur nommé."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/lohn/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/lohn/components/LohnBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/lohn/__tests__/agenten-szenario-s52-zwei-abzuege-zwei-zeilen.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/lohn/__tests__/n113-abzuege-lohn-monat.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/kraftstoff/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/kraftstoff/__tests__/agenten-szenario-s52-abzug-im-geschlossenen-monat.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s52-rueckzahlung-lohnart2000-voie3.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/lohn src/modules/kraftstoff src/modules/abschluss src/modules/antraege --no-file-parallelism → 222 fichiers / 2487 tests, 0 rouge. npx vitest run src/lib/__tests__/agenten-sentinelle-brutto-tuer.test.js → vert (le littéral « lohnart: 2000, bezeichnung: \"Abzuege (Vorschuss/Kraftstoff)\" » que ce banc lit dans la SOURCE est intact). eslint propre sur les 7 fichiers.",
+  "rouges_etrangers": [
+    "src/lib/__tests__/n303-die-geliehene-ansicht-handelte-im-namen-des-mitarbeiters.test.js ⑪ · src/lib/__tests__/agenten-zeit-anzeige-der-zeit.test.js · src/lib/__tests__/agenten-szenario-s34-die-waisenzeile-behaelt-ihren-namen.test.js · src/lib/__tests__/n136-bezug-nennt-son-sujet.test.js — quatre bancs qui lisent le TEXTE SOURCE de src/legacy/App.jsx, du registre Stammdaten et de la vue Verlauf. Aucun de ces fichiers n'a été touché ici (les modifications de ce correcteur sont dans lohn/, kraftstoff/ et une sonde). Travail concurrent d'autres correcteurs sur l'arbre partagé — signalé, pas réparé.",
+    "src/__tests__/n158-kein-akt-ohne-spur.test.js ⑩ (verwaltung.psaLieferungStornieren) — BEKANNT, à nettoyer par la session, non joué ici."
+  ],
+  "i18n_manquant": [
+    {
+      "de": "oder den Abzug auf {monat} buchen",
+      "fr": "ou porter la retenue sur {monat}",
+      "en": "or book the deduction on {monat}",
+      "tr": "veya kesintiyi {monat} ayına aktarın",
+      "pl": "albo zaksięgować potrącenie na {monat}",
+      "ro": "sau înregistrați reținerea pe {monat}"
+    },
+    {
+      "de": "Abzug",
+      "fr": "Retenue",
+      "en": "Deduction",
+      "tr": "Kesinti",
+      "pl": "Potrącenie",
+      "ro": "Reținere"
+    },
+    {
+      "de": "Vorschuss",
+      "fr": "Avance",
+      "en": "Advance",
+      "tr": "Avans",
+      "pl": "Zaliczka",
+      "ro": "Avans"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Le rouge ecran_manquant de S52 est un FAUX ROUGE, et il vaut pour toute la famille S49-S52 qui l'a répété quatre fois : « Mitarbeiter » n'est pas un drole, il n'a pas de barre latérale, et sa porte Kraftstoff vit dans l'onglet Anträge de l'écran du téléphone (App.jsx MaAntraege, bouton ⛽ Kraftstoff → KraftstoffBereich → le Stepper). Le semis de S52 se fait sous p-rolle-mitarbeiter@josan-test.invalid, pas depuis le coffre Administrator : la Mitarbeiter-Ansicht empruntée est nurLesen par doctrine n°303 et ses portes de dépôt sont inertes exprès. L'app n'a donc rien perdu de ce côté — c'est l'instrument qui cherchait au mauvais étage. En revanche, la relecture des portes que S52 nomme a rendu deux défauts réels que la reconnaissance d'écran ne pouvait pas voir, tous deux inscrits mot pour mot dans le scénario : les deux retenues fondues en une ligne 2000 sans motif, et le mois clos qui ne proposait que de se rouvrir. Les deux sont réparés, avec bancs, sans qu'un seul centime change de place — la somme reste l'autorité et le détail n'est publié que s'il la retrouve au centime. Le troisième point (deux propositions de retenue sur une même dette) est une règle d'argent : rendu en offen avec les deux chemins chiffrés, sans être tranché."
+}

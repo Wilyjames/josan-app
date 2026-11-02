@@ -1,0 +1,113 @@
+{
+ "tor": "dokumentationRepository.archivMitBelegen",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1286)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "dok": 5,
+  "anlagen": 5,
+  "akteur": 5,
+  "drole": 5
+ },
+ "schirmHints": [
+  "material: dokumentation",
+  "master: verlauf",
+  "material: glocke",
+  "mitarbeiter: dokumentation",
+  "einsatzleiter: dokumentation"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle",
+  "akteur": {
+   "profil": "material",
+   "konto": "p-rolle-material"
+  },
+  "eingabe": {
+   "dok": {
+    "titel": "Materialwirtschaft — Woche KW49 2026",
+    "dateiname": "Josan_Dokumentation_Material_Woche_2026-W49.pdf",
+    "bloecke": []
+   },
+   "anlagen": [
+    {
+     "dateiId": "file-mat-001",
+     "name": "Lieferschein_VT2609-ART-07.pdf",
+     "art": "beleg",
+     "datum": "2026-12-06",
+     "wer": "Tim Reuter",
+     "objekt": "VT2609-B01"
+    }
+   ],
+   "akteur": "Tim Reuter",
+   "drole": "material"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Tim Reuter : une archive ZIP d'une pièce déjà numérotée PLUS les pièces jointes (Belege) nommées, avec son inventaire PDF (dokumentationRepository.archivMitBelegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle",
+   "profil": "material",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dok",
+    "anlagen",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.archivMitBelegen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "dok",
+    "anlagen",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|material|ohne-s3|dokumentationRepository.archivMitBelegen#kontrolle",
+   "profil": "material",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dok",
+    "anlagen",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.archivMitBelegen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "dok",
+    "anlagen",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|material|ohne-m2|dokumentationRepository.archivMitBelegen#kontrolle",
+   "profil": "material",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dok",
+    "anlagen",
+    "akteur",
+    "drole"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

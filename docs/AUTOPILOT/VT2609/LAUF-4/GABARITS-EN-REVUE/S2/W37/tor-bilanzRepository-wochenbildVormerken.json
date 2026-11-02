@@ -1,0 +1,10 @@
+{
+  "familie": "tor-bilanzRepository-wochenbildVormerken",
+  "schirm": "lage",
+  "braucht": [],
+  "toren": ["bilanzRepository.wochenbildVormerken"],
+  "schritte": [
+    { "geh": "lage" }
+  ],
+  "anmerkung": "App.jsx:4569-4582 : « LA PHOTO DE LA SEMAINE » — useEffect automatique qui se déclenche à la PREMIÈRE ouverture de l'écran Lage dans la semaine par un des quatre profils éligibles, sans aucun bouton. file est CALCULÉ par entscheidungenAlle(...) sur l'état réel du moment (jamais saisi) ; wochenbildFaellig garde contre une seconde photo. La simple arrivée sur l'écran lage suffit — même famille que kanalRepository.alsGelesen (porte qui s'écrit seule au montage), sans même un clic d'onglet puisque lage est l'écran de premier niveau lui-même. Catalogue vérifié sans doublon."
+}

@@ -1,0 +1,2617 @@
+{
+  "quand": "2026-10-24T18:03:28.069Z",
+  "ligne": "S4B",
+  "compte": "p-rolle-material",
+  "navigation": {
+    "ok": true,
+    "grund": "déjà sur /material"
+  },
+  "charge_dans_les_temps": true,
+  "build_servi": "index-Cj1OXjO1.js",
+  "inventaire": [
+    [
+      "MAT-DUR-01NACHBESTELLEN",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "10 Stück",
+      "10",
+      "–",
+      "0",
+      "2",
+      "–",
+      "Lager (SIM5 ch.14)",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Aktenschrank",
+      "Büromöbel & Ausstattung",
+      "Möbel Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "ATWS SE",
+      "ATWS / Warnsysteme",
+      "ATWS Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "ATWS SE TD",
+      "ATWS / Warnsysteme",
+      "ATWS Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "ATWS Zollner",
+      "ATWS / Warnsysteme",
+      "ATWS Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "ATWS Zollner TD",
+      "ATWS / Warnsysteme",
+      "ATWS Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "BE-MAT4 Verlustprobe 2026-10-07",
+      "Sonstiges",
+      "BE-MAT4-Prüfung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "7 Stück",
+      "3",
+      "1",
+      "3",
+      "0",
+      "25,00 €",
+      "Lager BE-MAT4",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Besprechungstisch",
+      "Büromöbel & Ausstattung",
+      "Möbel Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "Box",
+      "Sonstiges",
+      "Boxen Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Bürostuhl",
+      "Büromöbel & Ausstattung",
+      "Möbel Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Computer / Laptop",
+      "IT & Technik",
+      "IT Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Diensthandy",
+      "IT & Technik",
+      "IT Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Drucker",
+      "IT & Technik",
+      "IT Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "EL6 Signal",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "Erdungsgarnitur",
+      "Signalmittel",
+      "Erdung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "FA Magnet",
+      "Absperrung",
+      "FA Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "FA Normal",
+      "Absperrung",
+      "FA Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "FA Weiche",
+      "Absperrung",
+      "FA Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "Gleismagnet bis 1000 Hz",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "GMSR",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "MAT-DUR-01-EINHEIT-PROBE",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "1 Stück",
+      "–",
+      "–",
+      "1",
+      "0",
+      "–",
+      "Lager (SIM5 ch.14, sonde unité)",
+      "✎ 🗑"
+    ],
+    [
+      "Mehrklangsignalhorn",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Monitor",
+      "IT & Technik",
+      "IT Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "🏢 Schreibtisch",
+      "Büromöbel & Ausstattung",
+      "Möbel Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Büro",
+      "✎ 🗑"
+    ],
+    [
+      "Set Lf-Signalisierung",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "SH2 Scheibe",
+      "Signalmittel",
+      "Signalisierung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "0 Stück",
+      "–",
+      "–",
+      "0",
+      "0",
+      "–",
+      "Lager",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Absperrmaterial",
+      "Absperrung",
+      "Absperrung Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "30 Paket",
+      "7",
+      "–",
+      "23",
+      "5",
+      "100,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 ATWS-Set",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "4 Set",
+      "1",
+      "1",
+      "2",
+      "1",
+      "850,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 BE-Set",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "3 Set",
+      "–",
+      "1",
+      "2",
+      "1",
+      "700,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Funkgerät",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "16 Stück",
+      "–",
+      "–",
+      "16",
+      "4",
+      "150,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Signalmittel",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "40 Satz",
+      "10",
+      "–",
+      "30",
+      "5",
+      "80,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Verbrauchsmaterial",
+      "Verbrauchsmaterial",
+      "Verbrauch Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT ⓘ",
+      "60 Karton",
+      "20",
+      "–",
+      "40",
+      "10",
+      "50,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Warnmittel",
+      "Sonstiges",
+      "Sonstiges Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "30 Satz",
+      "10",
+      "–",
+      "20",
+      "5",
+      "60,00 €",
+      "–",
+      "✎ 🗑"
+    ],
+    [
+      "VT2609 Werkzeugkoffer",
+      "Werkzeug & Geräte",
+      "Werkzeug Nicht angegeben ▾ ZÄHLT ALS DAUERHAFT",
+      "5 Stück",
+      "1",
+      "–",
+      "4",
+      "1",
+      "800,00 €",
+      "–",
+      "✎ 🗑"
+    ]
+  ],
+  "conservation": [
+    {
+      "artikel": "MAT-DUR-01NACHBESTELLEN",
+      "gesamt": 10,
+      "draussen": 10,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 10,
+      "conforme": true
+    },
+    {
+      "artikel": "🏢 Aktenschrank",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "ATWS SE",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "ATWS SE TD",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "ATWS Zollner",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "ATWS Zollner TD",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
+      "gesamt": 7,
+      "draussen": 3,
+      "defekt": 1,
+      "verfuegbar": 3,
+      "somme": 7,
+      "conforme": true
+    },
+    {
+      "artikel": "🏢 Besprechungstisch",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "Box",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "🏢 Bürostuhl",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "🏢 Computer / Laptop",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "🏢 Diensthandy",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "🏢 Drucker",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "EL6 Signal",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "Erdungsgarnitur",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "FA Magnet",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "FA Normal",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "FA Weiche",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "Gleismagnet bis 1000 Hz",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "GMSR",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "MAT-DUR-01-EINHEIT-PROBE",
+      "gesamt": 1,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 1,
+      "somme": 1,
+      "conforme": true
+    },
+    {
+      "artikel": "Mehrklangsignalhorn",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "🏢 Monitor",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "🏢 Schreibtisch",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "Set Lf-Signalisierung",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "SH2 Scheibe",
+      "gesamt": 0,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 0,
+      "somme": 0,
+      "conforme": true
+    },
+    {
+      "artikel": "VT2609 Absperrmaterial",
+      "gesamt": 30,
+      "draussen": 7,
+      "defekt": 0,
+      "verfuegbar": 23,
+      "somme": 30,
+      "conforme": true
+    },
+    {
+      "artikel": "VT2609 ATWS-Set",
+      "gesamt": 4,
+      "draussen": 1,
+      "defekt": 1,
+      "verfuegbar": 2,
+      "somme": 4,
+      "conforme": true
+    },
+    {
+      "artikel": "VT2609 BE-Set",
+      "gesamt": 3,
+      "draussen": 0,
+      "defekt": 1,
+      "verfuegbar": 2,
+      "somme": 3,
+      "conforme": true
+    },
+    {
+      "artikel": "VT2609 Funkgerät",
+      "gesamt": 16,
+      "draussen": 0,
+      "defekt": 0,
+      "verfuegbar": 16,
+      "somme": 16,
+      "conforme": true
+    },
+    {
+      "artikel": "VT2609 Signalmittel",
+      "gesamt": 40,
+      "draussen": 10,
+      "defekt": 0,
+      "verfuegbar": 30,
+      "somme": 40,
+      "conforme": true
+    },
+    {
+      "artikel": "VT2609 Verbrauchsmaterial",
+      "gesamt": 60,
+      "draussen": 20,
+      "defekt": 0,
+      "verfuegbar": 40,
+      "somme": 60,
+      "conforme": true
+    },
+    {
+      "artikel": "VT2609 Warnmittel",
+      "gesamt": 30,
+      "draussen": 10,
+      "defekt": 0,
+      "verfuegbar": 20,
+      "somme": 30,
+      "conforme": true
+    },
+    {
+      "artikel": "VT2609 Werkzeugkoffer",
+      "gesamt": 5,
+      "draussen": 1,
+      "defekt": 0,
+      "verfuegbar": 4,
+      "somme": 5,
+      "conforme": true
+    }
+  ],
+  "conservation_cassee": [],
+  "psa_lignes": [],
+  "mat_dur_01": null,
+  "radar_engpass": [],
+  "semaine_choisie": "KW 45",
+  "woche_baustellen": [
+    {
+      "titre": "01\nMUSTERSTADT A - DÉROULEMENT NOMINAL",
+      "positions": 2,
+      "lignes": [
+        [
+          "Mo ▾ 02.11.26",
+          "",
+          "",
+          "",
+          "Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant",
+          "",
+          "×"
+        ],
+        [
+          "Di ▾ 03.11.26",
+          "",
+          "",
+          "",
+          "Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant",
+          "",
+          "×"
+        ]
+      ]
+    },
+    {
+      "titre": "02\nMUSTERSTADT B - IMPRÉVUS",
+      "positions": 2,
+      "lignes": [
+        [
+          "Mi ▾ 04.11.26",
+          "",
+          "",
+          "",
+          "Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant",
+          "",
+          "×"
+        ],
+        [
+          "Do ▾ 05.11.26",
+          "",
+          "1",
+          "",
+          "Automatisch: nicht im Bestand ▾ QR · nicht im Bestand",
+          "",
+          "×"
+        ]
+      ]
+    },
+    {
+      "titre": "03\nMUSTERSTADT C - ÉVOLUTION DE COMMANDE",
+      "positions": 2,
+      "lignes": [
+        [
+          "Fr ▾ 06.11.26",
+          "",
+          "",
+          "",
+          "Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant",
+          "",
+          "×"
+        ],
+        [
+          "Mo ▾ 02.11.26",
+          "",
+          "",
+          "",
+          "Automatisch: nicht im Bestand ▾ QR · nicht im Bestand",
+          "",
+          "×"
+        ]
+      ]
+    },
+    {
+      "titre": "04\nBAUSTELLE 4",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "05\nMUSTERSTADT D - ESSAI RESEAU",
+      "positions": 2,
+      "lignes": [
+        [
+          "Mo ▾ 02.11.26",
+          "",
+          "",
+          "",
+          "Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant",
+          "",
+          "×"
+        ],
+        [
+          "Di ▾ 03.11.26",
+          "",
+          "",
+          "",
+          "Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant",
+          "",
+          "×"
+        ]
+      ]
+    },
+    {
+      "titre": "06\nMUSTERSTADT E - ESSAI MATERIEL",
+      "positions": 2,
+      "lignes": [
+        [
+          "Mi ▾ 04.11.26",
+          "",
+          "",
+          "",
+          "Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant",
+          "",
+          "×"
+        ],
+        [
+          "Do ▾ 05.11.26",
+          "",
+          "",
+          "",
+          "Automatisch: Ausgabe geplant ▾ QR · Ausgabe geplant",
+          "",
+          "×"
+        ]
+      ]
+    },
+    {
+      "titre": "07\nMUSTERSTADT G - ESSAI FUHRPARK",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "08\nMUSTERSTADT A - DÉROULEMENT NOMINAL",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "09\nMUSTERSTADT B - IMPRÉVUS",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "10\nMUSTERSTADT C - ÉVOLUTION DE COMMANDE",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "11\nMUSTERSTADT D - ESSAI RESEAU",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "12\nMUSTERSTADT E - ESSAI MATERIEL",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "13\nMUSTERSTADT F - ESSAI QM",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "14\nMUSTERSTADT G - ESSAI FUHRPARK",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "15\nMUSTERSTADT A - DÉROULEMENT NOMINAL",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "16\nMUSTERSTADT B - IMPRÉVUS",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "17\nMUSTERSTADT C - ÉVOLUTION DE COMMANDE",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "18\nBAUSTELLE 18",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "19\nMUSTERSTADT D - ESSAI RESEAU",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "20\nBAUSTELLE 20",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "21\nMUSTERSTADT E - ESSAI MATERIEL",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "22\nMUSTERSTADT G - ESSAI FUHRPARK",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "23\nMUSTERSTADT A - DÉROULEMENT NOMINAL",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "24\nMUSTERSTADT B - IMPRÉVUS",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "25\nMUSTERSTADT C - ÉVOLUTION DE COMMANDE",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "26\nBAUSTELLE 26",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "27\nBAUSTELLE 27",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "28\nMUSTERSTADT D - ESSAI RESEAU",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "29\nMUSTERSTADT E - ESSAI MATERIEL",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "30\nMUSTERSTADT F - ESSAI QM",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "31\nMUSTERSTADT G - ESSAI FUHRPARK",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "32\nMUSTERSTADT G - ESSAI FUHRPARK",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "33\nMUSTERSTADT A - DÉROULEMENT NOMINAL",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "34\nMUSTERSTADT B - IMPRÉVUS",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "35\nMUSTERSTADT C - ÉVOLUTION DE COMMANDE",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "36\nMUSTERSTADT D - ESSAI RESEAU",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "37\nMUSTERSTADT E - ESSAI MATERIEL",
+      "positions": 0,
+      "lignes": []
+    },
+    {
+      "titre": "38\nMUSTERSTADT G - ESSAI FUHRPARK",
+      "positions": 0,
+      "lignes": []
+    }
+  ],
+  "verlauf_total_entries": 165,
+  "verlauf_echantillon": [
+    [
+      "23.11-29.11.26",
+      "Do 26.11.26",
+      "Planung",
+      "VT2609-B07 Kaiserslautern",
+      "SH2 Scheibe",
+      "–",
+      "Ausgabe geplant",
+      "VT2609-B07 Kaiserslautern",
+      ""
+    ],
+    [
+      "02.11-08.11.26",
+      "Fr 06.11.26",
+      "Planung",
+      "Musterstadt C - évolution de commande",
+      "Erdungsgarnitur",
+      "3",
+      "Ausgabe geplant",
+      "Musterstadt C - évolution de commande",
+      ""
+    ],
+    [
+      "02.11-08.11.26",
+      "Do 05.11.26",
+      "Planung",
+      "Musterstadt E - essai materiel",
+      "SH2 Scheibe",
+      "4",
+      "Ausgabe geplant",
+      "Musterstadt E - essai materiel",
+      ""
+    ],
+    [
+      "02.11-08.11.26",
+      "Do 05.11.26",
+      "Planung",
+      "Musterstadt B - imprévus",
+      "ATWS Zollner Tandem",
+      "1",
+      "nicht im Bestand",
+      "—",
+      ""
+    ],
+    [
+      "02.11-08.11.26",
+      "Mi 04.11.26",
+      "Planung",
+      "Musterstadt E - essai materiel",
+      "SH2 Scheibe",
+      "4",
+      "Ausgabe geplant",
+      "Musterstadt E - essai materiel",
+      ""
+    ],
+    [
+      "02.11-08.11.26",
+      "Mi 04.11.26",
+      "Planung",
+      "Musterstadt B - imprévus",
+      "FA Normal",
+      "2",
+      "Ausgabe geplant",
+      "Musterstadt B - imprévus",
+      ""
+    ],
+    [
+      "02.11-08.11.26",
+      "Di 03.11.26",
+      "Planung",
+      "Musterstadt A - déroulement nominal",
+      "FA Normal",
+      "6",
+      "Ausgabe geplant",
+      "Musterstadt A - déroulement nominal",
+      ""
+    ],
+    [
+      "02.11-08.11.26",
+      "Di 03.11.26",
+      "Planung",
+      "Musterstadt D - essai reseau",
+      "GMSR",
+      "5",
+      "Ausgabe geplant",
+      "Musterstadt D - essai reseau",
+      ""
+    ],
+    [
+      "02.11-08.11.26",
+      "Mo 02.11.26",
+      "Planung",
+      "Musterstadt A - déroulement nominal",
+      "FA Normal",
+      "4",
+      "Ausgabe geplant",
+      "Musterstadt A - déroulement nominal",
+      ""
+    ],
+    [
+      "02.11-08.11.26",
+      "Mo 02.11.26",
+      "Planung",
+      "Musterstadt C - évolution de commande",
+      "FA",
+      "2",
+      "nicht im Bestand",
+      "—",
+      ""
+    ],
+    [
+      "02.11-08.11.26",
+      "Mo 02.11.26",
+      "Planung",
+      "Musterstadt D - essai reseau",
+      "GMSR",
+      "5",
+      "Ausgabe geplant",
+      "Musterstadt D - essai reseau",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "So 01.11.26",
+      "Planung",
+      "( FSG ) Mannheim Bf",
+      "FA",
+      "100 m",
+      "nicht im Bestand",
+      "—",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "So 01.11.26",
+      "Planung",
+      "Karlsruhe West",
+      "Erdungsgarniture + 2 Seilen",
+      "1",
+      "nicht im Bestand",
+      "—",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "So 01.11.26",
+      "Planung",
+      "Karlsruhe West",
+      "SH2 Scheibe",
+      "8",
+      "Ausgabe geplant",
+      "Karlsruhe West",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Sa 31.10.26",
+      "Planung",
+      "Butzbach-Langgöns",
+      "Erdungsgarnitur",
+      "1",
+      "Ausgabe geplant",
+      "Butzbach-Langgöns",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Sa 31.10.26",
+      "Planung",
+      "( FSG ) Mannheim Bf",
+      "FA",
+      "100 m",
+      "nicht im Bestand",
+      "—",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Sa 31.10.26",
+      "Planung",
+      "Karlsruhe West",
+      "Erdungsgarniture + 2 Seilen",
+      "1",
+      "nicht im Bestand",
+      "—",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Sa 31.10.26",
+      "Planung",
+      "Karlsruhe West",
+      "SH2 Scheibe",
+      "8",
+      "Ausgabe geplant",
+      "Karlsruhe West",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Fr 30.10.26",
+      "Planung",
+      "( FSG ) Mannheim Bf",
+      "FA",
+      "100 m",
+      "nicht im Bestand",
+      "—",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Fr 30.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "SH2 Scheibe",
+      "18",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Fr 30.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "Erdungsgarnitur",
+      "2",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Fr 30.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "EL6 Signal",
+      "10",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Fr 30.10.26",
+      "Planung",
+      "FFM",
+      "Erdungsgarnitur",
+      "1",
+      "Ausgabe geplant",
+      "FFM",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Fr 30.10.26",
+      "Planung",
+      "FFM",
+      "SH2 Scheibe",
+      "4",
+      "Ausgabe geplant",
+      "FFM",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Fr 30.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "Erdungsgarnitur",
+      "2",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Fr 30.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "EL6 Signal",
+      "10",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Fr 30.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "SH2 Scheibe",
+      "18",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Do 29.10.26",
+      "Planung",
+      "Bf Bad Friedrichshall",
+      "Erdungsgarnitur",
+      "1",
+      "Ausgabe geplant",
+      "Bf Bad Friedrichshall",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Do 29.10.26",
+      "Planung",
+      "( FSG ) Mannheim Bf",
+      "FA",
+      "100 m",
+      "nicht im Bestand",
+      "—",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Do 29.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "SH2 Scheibe",
+      "18",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Do 29.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "Erdungsgarnitur",
+      "2",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Do 29.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "EL6 Signal",
+      "10",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Do 29.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "SH2 Scheibe",
+      "18",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Do 29.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "Erdungsgarnitur",
+      "2",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Do 29.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "EL6 Signal",
+      "10",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mi 28.10.26",
+      "Planung",
+      "( FSG ) Mannheim Bf",
+      "FA",
+      "100 m",
+      "nicht im Bestand",
+      "—",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mi 28.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "SH2 Scheibe",
+      "18",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mi 28.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "Erdungsgarnitur",
+      "2",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mi 28.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "EL6 Signal",
+      "10",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mi 28.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "SH2 Scheibe",
+      "18",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mi 28.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "Erdungsgarnitur",
+      "2",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mi 28.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "EL6 Signal",
+      "10",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Di 27.10.26",
+      "Planung",
+      "( FSG ) Mannheim Bf",
+      "FA",
+      "100 m",
+      "nicht im Bestand",
+      "—",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Di 27.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "Erdungsgarnitur",
+      "2",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Di 27.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "SH2 Scheibe",
+      "18",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Di 27.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "EL6 Signal",
+      "10",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Di 27.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "Erdungsgarnitur",
+      "2",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Di 27.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "EL6 Signal",
+      "10",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Di 27.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "SH2 Scheibe",
+      "18",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mo 26.10.26",
+      "Planung",
+      "( FSG ) Mannheim Bf",
+      "FA",
+      "100 m",
+      "nicht im Bestand",
+      "—",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mo 26.10.26",
+      "Planung",
+      "( FSG ) Mannheim Bf",
+      "Erdungsgarnitur",
+      "1",
+      "Ausgabe geplant",
+      "( FSG ) Mannheim Bf",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mo 26.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "Erdungsgarnitur",
+      "2",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mo 26.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "SH2 Scheibe",
+      "18",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mo 26.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "EL6 Signal",
+      "10",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mo 26.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "Erdungsgarnitur",
+      "2",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mo 26.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "EL6 Signal",
+      "10",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "26.10-01.11.26",
+      "Mo 26.10.26",
+      "Planung",
+      "Ludwigsburg",
+      "SH2 Scheibe",
+      "18",
+      "Ausgabe geplant",
+      "Ludwigsburg",
+      ""
+    ],
+    [
+      "QR",
+      "QR 23.10.26 04:20",
+      "Ausgabe p-rolle-material@josan-test.invalid",
+      "Musterstadt C - évolution de commande",
+      "MAT-DUR-01",
+      "1",
+      "bei Mitarbeiter",
+      "Elena Beispiel",
+      "einsatzbereit"
+    ],
+    [
+      "QR",
+      "QR 22.10.26 23:51",
+      "Ausgabe p-rolle-material@josan-test.invalid",
+      "Musterstadt B - imprévus",
+      "MAT-DUR-01",
+      "1",
+      "bei Mitarbeiter",
+      "Daria Muster",
+      "einsatzbereit"
+    ],
+    [
+      "QR",
+      "QR 22.10.26 23:50",
+      "Ausgabe p-rolle-material@josan-test.invalid",
+      "Musterstadt B - imprévus",
+      "MAT-DUR-01",
+      "1",
+      "bei Mitarbeiter",
+      "Cem Muster",
+      "einsatzbereit"
+    ]
+  ],
+  "verlauf_par_sujet": {
+    "Alice Muster": 0,
+    "Benoit Muster": 0,
+    "Cem Muster": 1,
+    "Daria Muster": 1,
+    "Elena Beispiel": 1
+  },
+  "verbrauch_texte": "🎓\nTutorial\nPLANUNG\n213\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n175\nDatencenter\nMaterial\n19\nMaterial-QR\n19\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nKOMMUNIKATION\n1\n›\n▾\nMitteilungen\n1\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\n🌙\n100 %\n🔑\nStandar",
+  "qr_carte_mat_dur_01_presente": 1,
+  "qr_mat_dur_01_actions": [
+    "Ausgeben / Zurücknehmen",
+    "🖨 Einzeletikett"
+  ],
+  "qr_journal_total": 86,
+  "qr_journal_echantillon": [
+    [
+      "23.10.2026, 04:20",
+      "➡ Ausgabe",
+      "MAT-DUR-01",
+      "1",
+      "Musterstadt C - évolution de commande",
+      "Elena Beispiel",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "22.10.2026, 23:51",
+      "➡ Ausgabe",
+      "MAT-DUR-01",
+      "1",
+      "Musterstadt B - imprévus",
+      "Daria Muster",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "22.10.2026, 23:50",
+      "➡ Ausgabe",
+      "MAT-DUR-01",
+      "1",
+      "Musterstadt B - imprévus",
+      "Cem Muster",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "22.10.2026, 21:46",
+      "➡ Ausgabe",
+      "MAT-DUR-01",
+      "1",
+      "Musterstadt A - déroulement nominal",
+      "Benoit Muster",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "22.10.2026, 15:24",
+      "➡ Ausgabe",
+      "MAT-DUR-01",
+      "3",
+      "Musterstadt A - déroulement nominal",
+      "Alice Muster",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "22.10.2026, 12:20",
+      "↩ Rückgabe",
+      "MAT-DUR-01",
+      "2",
+      "VT2609-B05 Darmstadt",
+      "Lager",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "✎ Menge 🗑"
+    ],
+    [
+      "22.10.2026, 12:17",
+      "↩ Rückgabe",
+      "MAT-DUR-01",
+      "4",
+      "VT2609-B04 Saarbrücken",
+      "Lager",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "✎ Menge 🗑"
+    ],
+    [
+      "21.10.2026, 23:16",
+      "➡ Ausgabe",
+      "MAT-DUR-01",
+      "2",
+      "VT2609-B06 Nürnberg",
+      "Elena Beispiel",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "21.10.2026, 23:16",
+      "➡ Ausgabe",
+      "MAT-DUR-01",
+      "1",
+      "VT2609-B06 Nürnberg",
+      "Elena Beispiel",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "21.10.2026, 23:15",
+      "➡ Ausgabe",
+      "MAT-DUR-01",
+      "1",
+      "VT2609-B05 Darmstadt",
+      "Daria Muster",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "21.10.2026, 23:14",
+      "➡ Ausgabe",
+      "MAT-DUR-01",
+      "1",
+      "VT2609-B05 Darmstadt",
+      "Cem Muster",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "21.10.2026, 23:14",
+      "➡ Ausgabe",
+      "MAT-DUR-01",
+      "1",
+      "VT2609-B04 Saarbrücken",
+      "Benoit Muster",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid 📎 Foto öffnen",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "21.10.2026, 23:13",
+      "➡ Ausgabe",
+      "MAT-DUR-01",
+      "3",
+      "VT2609-B04 Saarbrücken",
+      "Alice Muster",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "21.10.2026, 23:05",
+      "↩ Rückgabe",
+      "BE-MAT4 Verlustprobe 2026-10-07",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Lager",
+      "einsatzbereit · Ausgabe fehlgeschlagen — Übergabe seit 14 Tagen nicht bestätigt — automatisch zurück ins Lager erfasst von System (automatisch) FEHLSCHLAG-RÜCKBUCHUNG",
+      "✎ Menge 🗑"
+    ],
+    [
+      "21.10.2026, 12:21",
+      "↩ Rückgabe",
+      "VT2609 Verbrauchsmaterial",
+      "1",
+      "BE-EL2 Anforderungskasten 2026-10-07",
+      "Lager",
+      "einsatzbereit · Ausgabe fehlgeschlagen — Übergabe seit 14 Tagen nicht bestätigt — automatisch als fehlgeschlagen verbucht (strittig zurück auf VT2609-B07 Kaiserslautern, nicht ins Lager) erfasst von System (automatisch) FEHLSCHLAG-RÜCKBUCHUNG",
+      "✎ Menge 🗑"
+    ],
+    [
+      "21.10.2026, 12:21",
+      "➡ Ausgabe",
+      "VT2609 Verbrauchsmaterial",
+      "1",
+      "VT2609-B07 Kaiserslautern",
+      "Lukas Brandt",
+      "einsatzbereit · Nicht angekommen aus Transfer VT2609-B07 Kaiserslautern → BE-EL2 Anforderungskasten 2026-10-07 — Übergabe seit 14 Tagen nicht bestätigt — automatisch als fehlgeschlagen verbucht erfasst von System (automatisch)",
+      "⚠ Nicht angekommen ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "07.10.2026, 10:08",
+      "➡ Ausgabe",
+      "VT2609 ATWS-Set",
+      "1",
+      "VT2609-B01 Frankfurt",
+      "Jonas Weber",
+      "einsatzbereit erfasst von Jonas Weber ↺ STORNO AUFGEHOBEN",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "07.10.2026, 10:06",
+      "➡ Ausgabe",
+      "BE-MAT4 Verlustprobe 2026-10-07",
+      "4",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "07.10.2026, 10:05",
+      "↩ Rückgabe",
+      "VT2609 Absperrmaterial",
+      "1",
+      "VT2609-B01 Frankfurt",
+      "Lager",
+      "einsatzbereit erfasst von Jonas Weber ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 07.10.2026, 10:05 📎 Foto öffnen",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 10:05",
+      "↩ Rückgabe",
+      "VT2609 Verbrauchsmaterial",
+      "2",
+      "VT2609-B07 Kaiserslautern",
+      "Lager",
+      "einsatzbereit · Transfer VT2609-B07 Kaiserslautern → BE-EL2 Probekasten 2026-10-07 — BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07 erfasst von p-rolle-material@josan-test.invalid ⇄ TRANSFER",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 10:05",
+      "➡ AusgabeSTORNIERT",
+      "VT2609 Verbrauchsmaterial",
+      "2",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit · Transfer VT2609-B07 Kaiserslautern → BE-EL2 Probekasten 2026-10-07 — BE-MAT3 Transfer Nr. 1790199846655 · Materialpruefung 2026-10-07 erfasst von p-rolle-material@josan-test.invalid ⇄ TRANSFER",
+      "↺ Storno aufheben 🗑"
+    ],
+    [
+      "07.10.2026, 10:05",
+      "💥 Schaden",
+      "BE-MAT4 Verlustprobe 2026-10-07",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "defekt · Schaden — BE-MAT4-SCHADEN-MUEY8FX9 erfasst von p-rolle-material@josan-test.invalid",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 10:04",
+      "✖ Verlust",
+      "BE-MAT4 Verlustprobe 2026-10-07",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "verloren · Verlust — BE-MAT4-VERLUST-MUEY7XMN erfasst von p-rolle-material@josan-test.invalid",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 10:04",
+      "↩ Rückgabe",
+      "VT2609 Verbrauchsmaterial",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Lager",
+      "einsatzbereit · BE-MAT2 2026-10-07 erfasst von p-rolle-material@josan-test.invalid",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 10:04",
+      "➡ Ausgabe",
+      "VT2609 Verbrauchsmaterial",
+      "2",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit · BE-MAT2 2026-10-07 erfasst von p-rolle-material@josan-test.invalid ↺ STORNO AUFGEHOBEN 📎 Foto öffnen",
+      "↩ Storno ✎ Menge ✎ Doch abgelehnt ✎ Teilannahme ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "07.10.2026, 10:04",
+      "➡ AusgabeSTORNIERT",
+      "VT2609 Verbrauchsmaterial",
+      "3",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit · BE-MAT2 2026-10-07 erfasst von p-rolle-material@josan-test.invalid",
+      "↺ Storno aufheben 🗑"
+    ],
+    [
+      "07.10.2026, 10:03",
+      "↩ Rückgabe",
+      "VT2609 Verbrauchsmaterial",
+      "1",
+      "VT2609-B07 Kaiserslautern",
+      "Lager",
+      "einsatzbereit · Transfer VT2609-B07 Kaiserslautern → BE-EL2 Anforderungskasten 2026-10-07 — BE-MAT3 Transfer Nr. 1790219030736 · Materialpruefung 2026-10-07 erfasst von p-rolle-material@josan-test.invalid ⇄ TRANSFER ✎ MENGE KORRIGIERT (2 → 1)",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 10:03",
+      "➡ AusgabeFEHLGESCHLAGEN",
+      "VT2609 Verbrauchsmaterial",
+      "1",
+      "BE-EL2 Anforderungskasten 2026-10-07",
+      "Emre Kaya",
+      "einsatzbereit · Transfer VT2609-B07 Kaiserslautern → BE-EL2 Anforderungskasten 2026-10-07 — BE-MAT3 Transfer Nr. 1790219030736 · Materialpruefung 2026-10-07 erfasst von p-rolle-material@josan-test.invalid ⇄ TRANSFER ✎ MENGE KORRIGIERT (2 → 1)",
+      "↺ Fehlschlag aufheben ↩ Storno 🗑"
+    ],
+    [
+      "07.10.2026, 10:03",
+      "➡ Ausgabe",
+      "VT2609 Absperrmaterial",
+      "1",
+      "VT2609-B01 Frankfurt",
+      "Jonas Weber",
+      "einsatzbereit erfasst von Jonas Weber ↺ STORNO AUFGEHOBEN",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "07.10.2026, 10:02",
+      "↩ Rückgabe",
+      "VT2609 Verbrauchsmaterial",
+      "2",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Lager",
+      "einsatzbereit · Storno der Ausgabe — BE-MAT2 Storno der Position 2026-10-07 erfasst von p-rolle-material@josan-test.invalid STORNO-RÜCKBUCHUNG",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 10:02",
+      "➡ Ausgabe",
+      "VT2609 Verbrauchsmaterial",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit · BE-MAT2 2026-10-07 erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "07.10.2026, 10:02",
+      "↩ Rückgabe",
+      "VT2609 Verbrauchsmaterial",
+      "3",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Lager",
+      "einsatzbereit · Storno der Ausgabe — BE-MAT2 Storno der Position 2026-10-07 erfasst von p-rolle-material@josan-test.invalid STORNO-RÜCKBUCHUNG",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 10:02",
+      "↩ Rückgabe",
+      "VT2609 Verbrauchsmaterial",
+      "2",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Lager",
+      "einsatzbereit · Storno der Ausgabe — BE-MAT2 Storno der Position 2026-10-07 erfasst von p-rolle-material@josan-test.invalid STORNO-RÜCKBUCHUNG",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 10:02",
+      "➡ AusgabeSTORNIERT",
+      "VT2609 Verbrauchsmaterial",
+      "2",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit · BE-MAT2 2026-10-07 erfasst von p-rolle-material@josan-test.invalid 📎 Foto öffnen",
+      "↺ Storno aufheben 🗑"
+    ],
+    [
+      "07.10.2026, 10:01",
+      "↩ Rückgabe",
+      "VT2609 Verbrauchsmaterial",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Lager",
+      "einsatzbereit · Storno der Ausgabe — BE-MAT2 Storno der Zeile 2026-10-07 erfasst von p-rolle-material@josan-test.invalid STORNO-RÜCKBUCHUNG",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 10:00",
+      "➡ Ausgabe",
+      "VT2609 Absperrmaterial",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit erfasst von Jonas Weber",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "07.10.2026, 10:00",
+      "➡ Ausgabe",
+      "VT2609 Werkzeugkoffer",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit erfasst von Jonas Weber",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "07.10.2026, 10:00",
+      "➡ Ausgabe",
+      "BE-MAT4 Verlustprobe 2026-10-07",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit · BE-MAT4-UEB 2026-10-07 erfasst von p-rolle-material@josan-test.invalid ANNAHME ABGELEHNT ✎ ANNAHME KORRIGIERT (VOLL → ABGELEHNT) 📎 Foto öffnen",
+      "↩ Storno ✎ Menge ✎ Doch voll erhalten ✎ Teilannahme ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "07.10.2026, 10:00",
+      "➡ AusgabeSTORNIERT",
+      "VT2609 Verbrauchsmaterial",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit · BE-MAT2 2026-10-07 erfasst von p-rolle-material@josan-test.invalid",
+      "↺ Storno aufheben 🗑"
+    ],
+    [
+      "07.10.2026, 10:00",
+      "➡ AusgabeFEHLGESCHLAGEN",
+      "BE-MAT4 Verlustprobe 2026-10-07",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit · BE-MAT4-UEB 2026-10-07 erfasst von p-rolle-material@josan-test.invalid 📎 Foto öffnen",
+      "↺ Fehlschlag aufheben ↩ Storno 🗑"
+    ],
+    [
+      "07.10.2026, 10:00",
+      "↩ Rückgabe",
+      "BE-MAT4 Verlustprobe 2026-10-07",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Lager",
+      "einsatzbereit · Annahme korrigiert — BE-MAT3 · Ursprüngliche Antwort wiederhergestellt (2026-10-07) erfasst von p-rolle-material@josan-test.invalid",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 10:00",
+      "➡ Ausgabe",
+      "BE-MAT4 Verlustprobe 2026-10-07",
+      "1",
+      "BE-EL2 Probekasten 2026-10-07",
+      "Jonas Weber",
+      "einsatzbereit · BE-MAT4-MITNEHMEN-MUFBUQB1 erfasst von Jonas Weber",
+      "↩ Storno ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "07.10.2026, 06:00",
+      "↩ Rückgabe",
+      "VT2609 Signalmittel",
+      "2",
+      "VT2609-B07 Kaiserslautern",
+      "Lager",
+      "einsatzbereit erfasst von Tobias Reim ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 07.10.2026, 06:00 📎 Foto öffnen",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 06:00",
+      "↩ Rückgabe",
+      "VT2609 Absperrmaterial",
+      "2",
+      "VT2609-B05 Darmstadt",
+      "Lager",
+      "einsatzbereit erfasst von Emre Kaya ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 07.10.2026, 06:00 📎 Foto öffnen",
+      "✎ Menge 🗑"
+    ],
+    [
+      "07.10.2026, 06:00",
+      "↩ Rückgabe",
+      "VT2609 Werkzeugkoffer",
+      "1",
+      "VT2609-B03 Karlsruhe",
+      "Lager",
+      "einsatzbereit erfasst von Sarah Collins ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 07.10.2026, 06:00 📎 Foto öffnen",
+      "✎ Menge 🗑"
+    ],
+    [
+      "06.10.2026, 06:00",
+      "↩ Rückgabe",
+      "VT2609 Funkgerät",
+      "2",
+      "VT2609-B02 Mannheim",
+      "Lager",
+      "einsatzbereit erfasst von Mehmet Yıldız ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 06.10.2026, 06:00 📎 Foto öffnen",
+      "✎ Menge 🗑"
+    ],
+    [
+      "06.10.2026, 06:00",
+      "↩ Rückgabe",
+      "VT2609 Funkgerät",
+      "2",
+      "VT2609-B02 Mannheim",
+      "Lager",
+      "einsatzbereit erfasst von Mehmet Yıldız ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 06.10.2026, 06:00 📎 Foto öffnen",
+      "✎ Menge 🗑"
+    ],
+    [
+      "06.10.2026, 06:00",
+      "↩ Rückgabe",
+      "VT2609 Warnmittel",
+      "2",
+      "VT2609-B06 Nürnberg",
+      "Lager",
+      "einsatzbereit erfasst von Stefan Huber ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 06.10.2026, 06:00 📎 Foto öffnen",
+      "✎ Menge 🗑"
+    ],
+    [
+      "06.10.2026, 06:00",
+      "↩ Rückgabe",
+      "VT2609 Funkgerät",
+      "2",
+      "VT2609-B01 Frankfurt",
+      "Lager",
+      "einsatzbereit erfasst von Camille Perrin ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 06.10.2026, 06:00 📎 Foto öffnen",
+      "✎ Menge 🗑"
+    ],
+    [
+      "06.10.2026, 06:00",
+      "↩ Rückgabe",
+      "VT2609 Warnmittel",
+      "2",
+      "VT2609-B06 Nürnberg",
+      "Lager",
+      "einsatzbereit erfasst von Stefan Huber ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 06.10.2026, 06:00 📎 Foto öffnen",
+      "✎ Menge 🗑"
+    ],
+    [
+      "01.10.2026, 06:00",
+      "➡ Ausgabe",
+      "VT2609 Warnmittel",
+      "2",
+      "VT2609-B06 Nürnberg",
+      "Stefan Huber",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "01.10.2026, 06:00",
+      "↩ Rückgabe",
+      "VT2609 BE-Set",
+      "1",
+      "VT2609-B02 Mannheim",
+      "Lager",
+      "defekt erfasst von Andrei Popescu ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 01.10.2026, 06:00 📎 Foto öffnen",
+      "✎ Menge 🗑"
+    ],
+    [
+      "30.09.2026, 06:00",
+      "✖ Verlust",
+      "VT2609 Werkzeugkoffer",
+      "1",
+      "VT2609-B06 Nürnberg",
+      "Stefan Huber",
+      "verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Werkzeugkoffer · VT2609-B06 Nürnberg · porteur Stefan Huber) erfasst von p-rolle-material@josan-test.invalid",
+      "✎ Menge 🗑"
+    ],
+    [
+      "30.09.2026, 06:00",
+      "✖ Verlust",
+      "VT2609 Funkgerät",
+      "4",
+      "VT2609-B04 Saarbrücken",
+      "Piotr Zieliński",
+      "verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Funkgerät · VT2609-B04 Saarbrücken · porteur Piotr Zieliński) erfasst von p-rolle-material@josan-test.invalid",
+      "✎ Menge 🗑"
+    ],
+    [
+      "30.09.2026, 06:00",
+      "↩ Rückgabe",
+      "VT2609 ATWS-Set",
+      "1",
+      "VT2609-B03 Karlsruhe",
+      "Lager",
+      "defekt erfasst von Sarah Collins ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 30.09.2026, 06:00 📎 Foto öffnen",
+      "✎ Menge 🗑"
+    ],
+    [
+      "29.09.2026, 06:00",
+      "➡ Ausgabe",
+      "VT2609 Signalmittel",
+      "2",
+      "VT2609-B07 Kaiserslautern",
+      "Tobias Reim",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "29.09.2026, 06:00",
+      "➡ Ausgabe",
+      "VT2609 Absperrmaterial",
+      "2",
+      "VT2609-B05 Darmstadt",
+      "Emre Kaya",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "28.09.2026, 06:00",
+      "➡ Ausgabe",
+      "VT2609 Verbrauchsmaterial",
+      "8",
+      "VT2609-B07 Kaiserslautern",
+      "Lukas Brandt",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ],
+    [
+      "28.09.2026, 06:00",
+      "➡ AusgabeSTORNIERT",
+      "VT2609 Verbrauchsmaterial",
+      "8",
+      "VT2609-B07 Kaiserslautern",
+      "Lukas Brandt",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↺ Storno aufheben 🗑"
+    ],
+    [
+      "28.09.2026, 06:00",
+      "➡ Ausgabe",
+      "VT2609 Verbrauchsmaterial",
+      "2",
+      "VT2609-B06 Nürnberg",
+      "Burak Şahin",
+      "einsatzbereit erfasst von p-rolle-material@josan-test.invalid",
+      "↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+    ]
+  ],
+  "lage_analyse_texte": "🎓\nTutorial\nPLANUNG\n213\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n175\nDatencenter\nMaterial\n19\nMaterial-QR\n19\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nKOMMUNIKATION\n1\n›\n▾\nMitteilungen\n1\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nDokumentation\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nMaterial\n‹\nKW 45 · 02.11-08.11.26\n▾\n›\n92\n🔎\n🌙\nDeutsch\n▾\n🔑\nPLANUNG\n›\nMaterial\n›\nKW 45\n",
+  "abgleich_zeilesLength": 5,
+  "abgleich_zeiles": [
+    "EL6 | Signal | FEHLT | 20 | STÜCK | Im | Lager | 0 | Stück | · | Schon | auf | der | Baustelle | 0 | Stück | · | Noch | auszugeben | 20 | Stück | BAUSTELLE | AB | REGEL | GEPLANT | SCHON | AUF | DER | BAUSTELLE | NOCH | AUSZUGEBEN | FEHLT | Ludwigsburg | 26.10. | bleibt | (Woche) | 20 | Stück | 0 | Stück | 20 | Stück | 20 | Stück",
+    "Erdungsgarnitur | FEHLT | 11 | STÜCK | Im | Lager | 0 | Stück | · | Schon | auf | der | Baustelle | 0 | Stück | · | Noch | auszugeben | 11 | Stück | BAUSTELLE | AB | REGEL | GEPLANT | SCHON | AUF | DER | BAUSTELLE | NOCH | AUSZUGEBEN | FEHLT | Ludwigsburg | 26.10. | bleibt | (Woche) | 4 | Stück | 0 | Stück | 4 | Stück | 4 | Stück | ( | FSG | ) | Mannheim | Bf | 26.10. | bleibt | (Woche) | 1 | Stück | 0 | Stück | 1 | Stück | 1 | Stück | Bf | Bad | Friedrichshall | 29.10. | bleibt | (Woche) | 1 | Stück | 0 | Stück | 1 | Stück | 1 | Stück | FFM | 30.10. | bleibt | (Woche) | 1 | Stück | 0 | Stück | 1 | Stück | 1 | Stück | Butzbach-Langgöns | 31.10. | bleibt | (Woche) | 1 | Stück | 0 | Stück | 1 | Stück | 1 | Stück | Musterstadt | C | - | évolution | de | commande | 06.11. | bleibt | (Woche) | 3 | Stück | 0 | Stück | 3 | Stück | 3 | Stück",
+    "FA | Normal | FEHLT | 8 | STÜCK | Im | Lager | 0 | Stück | · | Schon | auf | der | Baustelle | 0 | Stück | · | Noch | auszugeben | 8 | Stück | BAUSTELLE | AB | REGEL | GEPLANT | SCHON | AUF | DER | BAUSTELLE | NOCH | AUSZUGEBEN | FEHLT | Musterstadt | A | - | déroulement | nominal | 02.11. | bleibt | (Woche) | 6 | Stück | 0 | Stück | 6 | Stück | 6 | Stück | Musterstadt | B | - | imprévus | 04.11. | bleibt | (Woche) | 2 | Stück | 0 | Stück | 2 | Stück | 2 | Stück",
+    "GMSR | FEHLT | 5 | STÜCK | Im | Lager | 0 | Stück | · | Schon | auf | der | Baustelle | 0 | Stück | · | Noch | auszugeben | 5 | Stück | BAUSTELLE | AB | REGEL | GEPLANT | SCHON | AUF | DER | BAUSTELLE | NOCH | AUSZUGEBEN | FEHLT | Musterstadt | D | - | essai | reseau | 02.11. | bleibt | (Woche) | 5 | Stück | 0 | Stück | 5 | Stück | 5 | Stück",
+    "SH2 | Scheibe | FEHLT | 52 | STÜCK | Im | Lager | 0 | Stück | · | Schon | auf | der | Baustelle | 0 | Stück | · | Noch | auszugeben | 52 | Stück | BAUSTELLE | AB | REGEL | GEPLANT | SCHON | AUF | DER | BAUSTELLE | NOCH | AUSZUGEBEN | FEHLT | Ludwigsburg | 26.10. | bleibt | (Woche) | 36 | Stück | 0 | Stück | 36 | Stück | 36 | Stück | FFM | 30.10. | bleibt | (Woche) | 4 | Stück | 0 | Stück | 4 | Stück | 4 | Stück | Karlsruhe | West | 31.10. | bleibt | (Woche) | 8 | Stück | 0 | Stück | 8 | Stück | 8 | Stück | Musterstadt | E | - | essai | materiel | 04.11. | bleibt | (Woche) | 4 | Stück | 0 | Stück | 4 | Stück | 4 | Stück | VT2609-B07 | Kaiserslautern | 26.11. | bleibt | (Woche) | 0 | Stück | 0 | Stück | 0 | Stück | —"
+  ],
+  "abgleich_gmsr": [
+    "GMSR | FEHLT | 5 | STÜCK | Im | Lager | 0 | Stück | · | Schon | auf | der | Baustelle | 0 | Stück | · | Noch | auszugeben | 5 | Stück | BAUSTELLE | AB | REGEL | GEPLANT | SCHON | AUF | DER | BAUSTELLE | NOCH | AUSZUGEBEN | FEHLT | Musterstadt | D | - | essai | reseau | 02.11. | bleibt | (Woche) | 5 | Stück | 0 | Stück | 5 | Stück | 5 | Stück"
+  ],
+  "abgleich_sans_article": [
+    "VT2609 BE · Probe 20260917T060623\n2 SET\n🚧 VT2609-B04 Saarbrücken",
+    "FA\n100 M\n🚧 ( FSG ) Mannheim Bf · Welcher Artikel? FA Normal / FA Magnet / FA Weiche",
+    "Erdungsgarniture + 2 Seilen\n1\n🚧 Karlsruhe West",
+    "FA\n2\n🚧 Musterstadt C - évolution de commande · Welcher Artikel? FA Normal / FA Magnet / FA Weiche",
+    "ATWS Zollner Tandem\n1\n🚧 Musterstadt B - imprévus"
+  ],
+  "abgleich_groupes_unification": [
+    "FA Normal → FA Normal\n1 ZEILEN · 1 WOCHEN\nVereinheitlichen"
+  ],
+  "ecritures": [
+    {
+      "horodatage": "2026-10-24T18:03:31.921Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:31.921Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:31.928Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:31.964Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:31.975Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:31.991Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:32.026Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:32.036Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:32.045Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:32.055Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:32.055Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:32.064Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:32.090Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:35.110Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:35.607Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:36.417Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:36.417Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:36.422Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:36.433Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:36.434Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:36.639Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:36.689Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:37.866Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:38.646Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:40.329Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:43.887Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:44.117Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:45.590Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:46.567Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:48.058Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:48.836Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:49.246Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:49.483Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:49.705Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:49.861Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:49.882Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:50.592Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:50.825Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:53.292Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:56.725Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:56.983Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:03:57.171Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-24T18:04:00.667Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,22 @@
+{
+  "familie": "rz-abschluss-schliessen",
+  "schirm": "lohnmonat",
+  "braucht": [
+    "monat"
+  ],
+  "toren": [
+    "abschlussRepository.schliessen"
+  ],
+  "schritte": [
+    {
+      "lies": ".mp .mp-l[title=\"${eingabe.monat}\"]"
+    },
+    {
+      "warte": "lohn-abschluss-schliessen"
+    },
+    {
+      "klick": "lohn-abschluss-schliessen"
+    }
+  ],
+  "anmerkung": "Ancres relues sur la tête `560baa328` (train 63) : `lohn-abschluss-schliessen` est le bouton « 🔒 Monat schließen » de `src/modules/abschluss/components/MonatsAbschluss.jsx:313`, rendu seulement quand `pruefung.bereit` — sinon c'est `lohn-abschluss-erzwungen` (:315), qui est une AUTRE porte et que ce gabarit ne vise pas. CORRECTION DE FAMILLE, PRISE EN UN MOUVEMENT (CET, 14.10, sur décision de la coordination). `rz-abschluss-oeffnen` et `rz-abschluss-schliessen` sont une famille, la règle 5 quater vaut pour les deux, et les deux avaient le MÊME manque : l'écran `lohnmonat` porte un mois, les gestes portent `eingabe.monat`, et aucun des deux gabarits ne s'en occupait — un geste de novembre pouvait fermer ou rouvrir octobre. `rz-abschluss-schliessen` est au catalogue depuis le 12.10 et n'est PAS de K6A : le manque n'était donc pas importé avec les gabarits adoptés, il était déjà chez nous. **CE QUE JE NE PEUX PAS FAIRE, ET JE LE DIS AU LIEU DE L'INVENTER : RÉGLER LE MOIS.** Le sélecteur de `lohnmonat` est un PAGER — deux boutons `‹` et `›` qui avancent d'un mois (`src/legacy/App.jsx:16537-16540`), sans champ, sans saut direct. L'atteindre demanderait de COMPTER des clics, et le DSL interpole, il ne transforme pas : c'est la définition même de la cause (i) du registre. Aucun pas de la langue ne règle ce mois, et en écrire un serait mentir. **CE QUE JE PEUX FAIRE, ET QUI VAUT MIEUX QUE RIEN : REFUSER LE MAUVAIS MOIS.** Le pager rend `<span className=\"mp-l\" title={mk}>` (`:16538`) où `mk` est la clef brute au format « YYYY-MM » (`monthKey(new Date())`, `:16167`) — exactement la forme d'`eingabe.monat`. Le premier pas est donc une LECTURE de présence sur un sélecteur qui porte le mois du geste : si l'écran est sur un autre mois, l'élément n'existe pas et le geste échoue FRANCHEMENT, au lieu d'écrire en silence sur le mauvais mois. Ce n'est pas la règle 5 quater satisfaite, c'est son garde-fou : un rouge honnête à la place d'un faux vert. La levée complète reste une demande à l'app — un sélecteur de mois à SAUT DIRECT, qui est déjà le levier le moins cher du groupe IV et qui débloquerait aussi `lohnRepository.freigeben`, `befundRepository.befundAnlegen` et `lohnExportRepository.hinterlegen`."
+}

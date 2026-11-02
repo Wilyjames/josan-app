@@ -1,0 +1,586 @@
+{
+ "tag": "2026-12-06",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S11 : dimanche, M02 se désiste à 05:20 du trajet B05 de 06:00 (il dort chez sa famille à Frankfurt et vient en S-Bahn). La Fahrgemeinschaft passe « Problem », l'équipage est prévenu, puis le profil Fahrgemeinschaft la remet « Bestätigt » avec M01 seul au volant. La Schicht de M02 ne bouge pas, aucune Kraftstoff-Anfrage n'est posée. Suppose le trajet B05 du 06.12 créé avant 05:20 (Drehbuch v3). Aucun argent. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-12-06|mitarbeiter|mitfahrt-absagen-ohne-grund|B05-M02#stoerung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T05:20",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m02"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S11",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1225",
+   "eingabe": {
+    "fahrgemeinschaft": "VT2609-B05 Darmstadt · 06.12.2026 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02",
+    "treffpunkt": "Sammelplatz VT2609 Darmstadt",
+    "geste": "✗ Kann nicht mitfahren",
+    "grund": ""
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Grund ist Pflicht — eine Absage wird nie stumm ausgesprochen.",
+    "motifQuelle": "src/modules/fahrgemeinschaft/repository.js:1226, mot pour mot : le tiret long est celui de la source"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "plan.fg-indikator",
+     "wert": "Mitfahrer bei Jonas Weber"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "deckt": [
+    "tor:fahrgemeinschaftenRepository.mitfahrtAbsagen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "le bouton « ✗ Kann nicht mitfahren » (src/legacy/App.jsx:19769) ne porte ni data-anker ni data-testid ni id : aucune ancre ne le presse. Le banc le joue, l écran non. Défaut relevé au compte rendu."
+   },
+   "stoerung": {
+    "id": "S11",
+    "art": "Un passager se désiste un dimanche",
+    "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
+    "module": [
+     "fahrgemeinschaft",
+     "notifications",
+     "planung"
+    ]
+   },
+   "text": "M02 veut se désister sans dire pourquoi : refus"
+  },
+  {
+   "id": "2026-12-06|mitarbeiter|mitfahrt-absagen|B05-M02#stoerung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T05:21",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m02"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S11",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1225",
+   "eingabe": {
+    "fahrgemeinschaft": "VT2609-B05 Darmstadt · 06.12.2026 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02",
+    "treffpunkt": "Sammelplatz VT2609 Darmstadt",
+    "geste": "✗ Kann nicht mitfahren",
+    "grund": "Übernachte bei Familie in Frankfurt, komme mit der S-Bahn direkt zur Baustelle"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrgemeinschaft B05 06.12",
+      "wert": "Problem ; Absage M02 avec son motif"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "mitfahrt_abgesagt, Bestätigt → Problem"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-probleme",
+     "wert": "VT2609-B05 Darmstadt · Problem"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "plan.fg-indikator",
+     "wert": "abgesagt"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "MISSING REASON",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:fahrgemeinschaftenRepository.mitfahrtAbsagen"
+   ],
+   "nach": [
+    "2026-12-06|mitarbeiter|mitfahrt-absagen-ohne-grund|B05-M02#stoerung"
+   ],
+   "liens": [
+    "fahrgemeinschaft › notifications",
+    "fahrgemeinschaft › planung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S11",
+    "art": "Un passager se désiste un dimanche",
+    "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
+    "module": [
+     "fahrgemeinschaft",
+     "notifications",
+     "planung"
+    ]
+   },
+   "text": "M02 se désiste avec son motif ; la Fahrgemeinschaft passe « Problem »",
+   "rezept": {
+    "familie": "mitfahrt-absagen",
+    "schirm": "ma:profil",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-fahrgemeinschaft"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-fahrgemeinschaft de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-fahrgemeinschaft"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-06|mitarbeiter|glocke-lesen|absage-M02-M01#stoerung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T05:23",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S11",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche du conducteur M01",
+      "wert": "Absage - Fahrgemeinschaft zu überarbeiten - du fährst · Emre Kaya kann nicht mitfahren"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "schale-glocke-panel",
+     "wert": "Absage - Fahrgemeinschaft zu überarbeiten - du fährst",
+     "zustand": "wichtig"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-cloche"
+   ],
+   "nach": [
+    "2026-12-06|mitarbeiter|mitfahrt-absagen|B05-M02#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S11",
+    "art": "Un passager se désiste un dimanche",
+    "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
+    "module": [
+     "fahrgemeinschaft",
+     "notifications",
+     "planung"
+    ]
+   },
+   "text": "Le conducteur apprend à 05:23 qu'il n'attend plus personne au Treffpunkt"
+  },
+  {
+   "id": "2026-12-06|fuhrpark|glocke-lesen|absage-M02#stoerung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T05:25",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S11",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche info dispo:fuhrpark",
+      "wert": "Absage - Fahrgemeinschaft zu überarbeiten · Fahrzeug DA-VT 2605"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzliste",
+     "anker": "schale-glocke-panel",
+     "wert": "Fahrzeug DA-VT 2605",
+     "zustand": "info"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationCenter.jsx"
+   ],
+   "nach": [
+    "2026-12-06|mitarbeiter|mitfahrt-absagen|B05-M02#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S11",
+    "art": "Un passager se désiste un dimanche",
+    "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
+    "module": [
+     "fahrgemeinschaft",
+     "notifications",
+     "planung"
+    ]
+   },
+   "text": "Le Fuhrpark reçoit l'avis, le véhicule restant engagé"
+  },
+  {
+   "id": "2026-12-06|fahrgemeinschaft|problem-lesen|B05#stoerung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T05:27",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S11",
+   "modul": "fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Probleme",
+      "wert": "B05 06.12 : Emre Kaya kann nicht mitfahren - Übernachte bei Familie in Frankfurt, komme mit der S-Bahn direkt zur Baustelle"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-probleme",
+     "wert": "Emre Kaya",
+     "zustand": "Problem"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-probleme",
+     "wert": "B05"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:fahrgemeinschaft",
+    "funktion:BE|fahrgemeinschaft|fg-problem-klaeren"
+   ],
+   "nach": [
+    "2026-12-06|mitarbeiter|mitfahrt-absagen|B05-M02#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S11",
+    "art": "Un passager se désiste un dimanche",
+    "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
+    "module": [
+     "fahrgemeinschaft",
+     "notifications",
+     "planung"
+    ]
+   },
+   "text": "Le profil Fahrgemeinschaft lit le problème et son motif"
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|wochenplan-lesen|B05-fg#stoerung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T05:28",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S11",
+   "modul": "planung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kasten B05 06.12",
+      "wert": "Schicht de M02 inchangée (06:00-18:00), indicateur Fahrgemeinschaft en Problem"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan.fg-indikator",
+     "wert": "Problem"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.zeile",
+     "wert": "M02 06:00-18:00"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:plan",
+    "komponente:src/modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx"
+   ],
+   "nach": [
+    "2026-12-06|mitarbeiter|mitfahrt-absagen|B05-M02#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S11",
+    "art": "Un passager se désiste un dimanche",
+    "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
+    "module": [
+     "fahrgemeinschaft",
+     "notifications",
+     "planung"
+    ]
+   },
+   "text": "Le Wochenplan montre le trajet à revoir, la Schicht ne bouge pas"
+  },
+  {
+   "id": "2026-12-06|fahrgemeinschaft|status-bestaetigt|B05#stoerung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T05:32",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S11",
+   "modul": "fahrgemeinschaft",
+   "tor": "fahrgemeinschaftenRepository.statusSetzen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1104",
+   "eingabe": {
+    "fahrgemeinschaft": "VT2609-B05 Darmstadt · 06.12.2026 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02",
+    "treffpunkt": "Sammelplatz VT2609 Darmstadt",
+    "status": "Bestätigt",
+    "grund": "M01 fährt allein, M02 kommt mit der S-Bahn"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Fahrgemeinschaft B05 06.12",
+      "wert": "Bestätigt ; l'Absage de M02 reste lisible"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "status_gesetzt Problem → Bestätigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-fahrten",
+     "wert": "B05 · Bestätigt"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "plan.fg-indikator",
+     "wert": "Fahrer Jonas Weber",
+     "konto": "p-vt2609-m01"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:fahrgemeinschaftenRepository.statusSetzen"
+   ],
+   "nach": [
+    "2026-12-06|fahrgemeinschaft|problem-lesen|B05#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "meme raison : FahrgemeinschaftBereich.jsx n a d ancre que sur ses onglets ; le statut d une Fahrt se change sans ancre"
+   },
+   "stoerung": {
+    "id": "S11",
+    "art": "Un passager se désiste un dimanche",
+    "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
+    "module": [
+     "fahrgemeinschaft",
+     "notifications",
+     "planung"
+    ]
+   },
+   "text": "La Fahrgemeinschaft remet le trajet « Bestätigt », conducteur seul"
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|wochenplan-lesen|B05-fg-bestaetigt#stoerung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T05:35",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S11",
+   "modul": "planung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kasten B05 06.12",
+      "wert": "indicateur Fahrgemeinschaft Bestätigt"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan.fg-indikator",
+     "wert": "Bestätigt"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "nach": [
+    "2026-12-06|fahrgemeinschaft|status-bestaetigt|B05#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S11",
+    "art": "Un passager se désiste un dimanche",
+    "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
+    "module": [
+     "fahrgemeinschaft",
+     "notifications",
+     "planung"
+    ]
+   },
+   "text": "Le Wochenplan relu : le trajet est de nouveau confirmé"
+  },
+  {
+   "id": "2026-12-06|kraftstoff|fg-konflikt-lesen|M02#stoerung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T05:40",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S11",
+   "modul": "fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Nicht optimiert / Kraftstoff",
+      "wert": "aucune Anfrage de M02 pour le 06.12 : rien à compenser"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fg.reiter-nichtoptimiert",
+     "wert": "B05 06.12"
+    },
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "kraftstoff.reiter-anfragen",
+     "wert": "aucune Anfrage M02 06.12"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|fahrgemeinschaft|fg-nicht-optimiert"
+   ],
+   "nach": [
+    "2026-12-06|fahrgemeinschaft|status-bestaetigt|B05#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S11",
+    "art": "Un passager se désiste un dimanche",
+    "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
+    "module": [
+     "fahrgemeinschaft",
+     "notifications",
+     "planung"
+    ]
+   },
+   "text": "Aucune demande de carburant ne naît du désistement"
+  }
+ ]
+}

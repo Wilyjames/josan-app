@@ -1,0 +1,46 @@
+==============================================================
+ REPRISE KRAFTSTOFF 4743e0e79 — mes 7 points, mesures brutes
+ 23.10.2026 · lot A · LECTURE SEULE (git show, branche non sortie)
+==============================================================
+
+--- longueurs : avant bcdf94f76 / a bcdf94f76 / a 4743e0e79 ---
+VerbrauchWoche.jsx                                        246 /  223 /  246
+KraftstoffLeitstand.jsx                                   126 /  138 /  139
+KraftstoffAnfrage.jsx                                     925 /  925 /  967
+
+--- LA MESURE QUI TRANCHE : ou sont les ancres CITEES ---
+  verbrauch-schwelle           citee l.89   est a l.97          131 citations
+  verbrauch-schwelle-speichern citee l.96   est a DISPARUE      131 citations
+  reiter-anfragen              citee l.95   est a l.102         125 citations
+  reiter-belege                citee l.97   est a l.104         125 citations
+  reiter-rueck                 citee l.102  est a l.109         125 citations
+  reiter-verbrauch             citee l.104  est a l.111         125 citations
+  => 5 entrees decalees (631 citations) + 1 ancre disparue (131) = 762
+
+--- KraftstoffAnfrage.jsx : leur commit ecrit « 910 -> 959 » ---
+  62fa92ce2 (avant bcdf94f76)     925 lignes
+  bcdf94f76 (relu par moi)        925 lignes
+  cec5c1e15                       959 lignes
+  1118f8284                       959 lignes
+  4743e0e79 (1:1 rendue)          967 lignes
+  AUCUNE paire ne donne 910 -> 959. Et bcdf94f76 NE TOUCHAIT PAS ce fichier
+  (925 avant, 925 apres) : il etait donc CORRECTEMENT hors de mes 7 points.
+  Mais le commit « 1:1 rendue » lui ajoute 8 lignes (959 -> 967), sur le
+  fichier le PLUS cite des trois (1117 citations, l.471 x164).
+
+--- les 7 points ---
+  ① 1:1 .................. NON TENU   (ci-dessus ; et KraftstoffAnfrage.jsx, 1117 citations, non releve par moi a l'origine)
+  ② promesse au present ... TENU      korrekturBrauchtHand logic.js:920, LeitstandAnfragen.jsx:209
+  ③ phrase vraie .......... TENU      VerbrauchWoche.jsx:104, commentaire l.89-91
+  ④ scenario enregistre ... NON TENU  verbrauch-schwelle-speichern dans 0 composant ; schirme-nach-abbildung.json:2081 et :2109 ; seiten-abdeckung.json:581 (datei pointe encore VerbrauchWoche.jsx) ; les 2 ancres neuves dans 0 registre
+  ⑤ banc verrouillait ..... RESOLU par ② (la phrase n'est plus fausse)
+  ⑥ motif de refus 0/5 .... NON TENU  (prexistant, pas une regression — imputation inchangee)
+  ⑦ Verlauf best-effort ... TENU      repository.js:1120, try/catch + reference ln/repository.js:34
+
+--- ⑥ : ma premiere requete etait FAUTIVE (point final de trop) ---
+  0/5  avec le point final que la source NE PORTE PAS
+  0/5  chaine EXACTE de la source (repository.js:264)
+  5/5  son frere, pour comparaison
+  les deux comptes coincident ici, mais ils n'ont pas la meme valeur de preuve :
+  le premier etait vrai PAR HASARD. C'est la 2e fois que je me trompe de chaine
+  dans ce dossier ; la 1re (« Einstellungen ») etait une FAUSSE trouvaille.

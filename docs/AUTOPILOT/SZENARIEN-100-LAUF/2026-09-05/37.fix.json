@@ -1,0 +1,81 @@
+{
+  "nr": "S37",
+  "titre": "Sonstiger Antrag : sechs Sprachen, ein Funkloch, eine Antwort",
+  "rolle": "CORRECTEUR",
+  "datum": "2026-09-05",
+  "repariert": [
+    {
+      "was": "ECRAN/BOUTON MANQUANT — le type « Sonstiger Antrag » n'existait pas. La sonde a lu SEPT entrees a l'ecran (Kraftstoff, Urlaub, Krankmeldung, Gespraech, Schicht-Tausch, Vorschuss, Check-in) et AUCUNE ne porte la demande libre du scenario (« Arbeitshose Groesse 52 fehlt seit zwei Wochen » + photo). L'homme devait detourner « Gespraech » : sa demande de pantalon arrivait chez la Chefin deguisee en entretien d'evaluation. Le TYPE manquait, pas le circuit.",
+      "wo": "src/legacy/App.jsx — ANTRAG_META (l. 6974), bouton du portail MA (l. ~12853), AntragModal branche typ==='sonstige' (l. ~13245), ANTRAG_ZIELE / ANTRAG_WORT (l. ~11642)",
+      "beweis": "src/lib/__tests__/agenten-szenario-s37-der-antrag-ohne-schublade.test.js ①②③④⑤ — 13/13 verts. Le bouton porte {...gesperrt} (verrou n°303 : la vue empruntee REGARDE, elle ne depose pas — bord n°4 du scenario) ; le texte est OBLIGATOIRE ; la photo passe par le meme prepFile(f,1400) que l'AU ; la cloche part chez dispo:teamleiter ET CHEZ LUI SEUL (un seul destinataire, verifie par le banc)."
+    },
+    {
+      "was": "DEFAUT — l'identite d'un Antrag naissait de l'HORLOGE (`antragId=\"a\"+Date.now()`), jamais du brouillon. Un second clic, ou le rejeu de la file hors ligne (`ausstand:schreiben`, src/lib/storage.js:431), fabriquait DEUX identites donc DEUX lignes chez le decideur. C'est la faute S10 deja reparee le matin cote module (`entwurfRef` dans MaSonstigeAntraege.jsx) et jamais portee dans le modal legacy — celui qui porte justement Urlaub, Krank, Gespraech et desormais Sonstige.",
+      "wo": "src/legacy/App.jsx — AntragModal (entwurfRef/sendetRef, l. ~13186) et submit() du portail MA (l. ~11636)",
+      "beweis": "banc S37 ⑪⑬ : le brouillon porte son id des sa naissance, l'ecran l'envoie (`entwurfId`), le depot le REPREND au lieu d'en forger un neuf, et un id deja depose ferme le modal sans ecrire de seconde ligne. Le verrou est un REF (deux clics dans le meme tick lisent le meme `busy`) et il SE ROUVRE apres un refus (chevauchement S25, vue empruntee) — un verrou qui ne se rouvre jamais est une seconde panne."
+    },
+    {
+      "was": "DEFAUT — l'heure d'un Antrag naissait de l'ECRITURE, pas du GESTE : `erstellt:new Date().toISOString()` s'executait au moment ou la ligne partait au magasin, c'est-a-dire AU RETOUR DU RESEAU. Cellule du scenario : « horodatee 06:05, pas 08:12 ». Depose hors ligne sur le quai a 06 h 05 et flushee a 08 h 12, la demande portait 08:12 — l'heure du reseau, pas celle de l'homme.",
+      "wo": "src/legacy/App.jsx — AntragModal.ok() (`const erstellt=new Date().toISOString()` pris AVANT prepFile et avant l'aller-retour) et submit() (`erstelltIso=payload.erstellt||…`)",
+      "beweis": "banc S37 ⑫. Le banc verifie aussi que `...payload` ne peut pas rendre `erstellt` a `undefined` : les deux champs de transport (`entwurfId`, `erstellt`) sortent du payload AVANT l'etalement."
+    },
+    {
+      "was": "DEFAUT (etiquette) — la piece jointe d'un Antrag se presentait TOUJOURS comme « 📎 AU-Bescheinigung herunterladen ». Le Teamleiter qui ouvre la photo du pantalon dechire croyait telecharger un certificat medical ; et cette meme etiquette garde le bouton de decision (`locked = a.fileId && !seenAU`), donc elle est LUE avant chaque decision.",
+      "wo": "src/legacy/App.jsx l. ~7317 — Antraege, ligne du document",
+      "beweis": "banc S37 ⑦ : l'etiquette est un ternaire sur `a.typ===\"krank\"` ; toute autre piece se nomme « 📎 Dokument herunterladen »."
+    },
+    {
+      "was": "VERIFIE, RIEN A REPARER — les cellules « inchange, et c'est la preuve ». Un « sonstiger Antrag » n'est PAS une absence (ABWESENHEIT_TYPEN ne le contient pas, donc `abwesenheitUeberschneidung` rend null : ni blocage ni ligne au module Abwesenheit) ; le depot sonne une CLOCHE (`typ:\"antrag_neu\"`) et n'ecrit AUCUN message de chat ; l'Einsatzleiter ne le voit pas (`sees` : lui n'a que urlaub/krank) — il est au Teamleiter. Le refus sans motif reste impossible : `antragAblehnen` ouvre frage() avec `pflicht:true` (n°214) et AUCUN bouton n'appelle setStatus(id,'abgelehnt') a deux arguments.",
+      "wo": "src/modules/abwesenheit/logic.js (ABWESENHEIT_TYPEN, abwesenheitUeberschneidung) · src/legacy/App.jsx (antragAblehnen, sees, boucle des cloches)",
+      "beweis": "banc S37 ⑥⑧⑨⑩ — quatre cellules du tableau d'impact tenues par la chaine, pas par un commentaire."
+    }
+  ],
+  "offen": [
+    {
+      "was": "OU VIT LE « SONSTIGER ANTRAG » : le scenario le nomme sur `state:sonstige_antraege` / `sonstigeAntraegeRepository`. Or l'enum SQL `public.sonstiger_antrag_typ` (supabase/APPLY-ALL-v2.sql:6667) ne porte QUE ('tausch','vorschuss'), la table `public.sonstige_antraege` s'y contraint (l. 7135), et une migration m'est interdite. J'ai donc bati le type dans la famille legacy `data.antraege` — celle qui porte deja Urlaub / Krankmeldung / Gespraech, dont le destinataire est le Teamleiter, dont le refus exige son motif, et dont le message revient au demandeur dans SA langue (`ttFor(m.sprache)`). Le circuit du scenario est tenu ; le magasin n'est pas celui que le texte nomme.",
+      "chiffres": "1 enum SQL · 2 valeurs actuelles ('tausch','vorschuss') · 3 valeurs si l'on ouvre · 1 banc miroir a etendre (src/modules/verwaltung/__tests__/n324 est le modele du miroir JS/SQL ; cote antraege c'est src/modules/antraege/__tests__/logic.test.js:13 qui fige `ANTRAG_TYP=['tausch','vorschuss']`) · 0 ligne de production a migrer (aucun antrag 'sonstige' n'existe encore).",
+      "frage_an_wilfrid": "On garde le legacy (aucune migration, circuit deja complet, l'homme a son bouton des maintenant), ou on ouvre l'enum (`alter type public.sonstiger_antrag_typ add value 'sonstige'`) pour que la demande vive dans la table que le scenario nomme ? Je n'ai pas tranche : c'est une decision de fond sur le schema, et les migrations me sont interdites."
+    },
+    {
+      "was": "LA CELLULE « Coquille mobile — la file d'attente est liee AU COMPTE, 1 entree, videe au retour du reseau » n'a PAS ete rejouee a l'ecran (aucun harnais de reseau pilote dans le cadre SCHIRM, aucune session employe propre : le compte p-rolle-mitarbeiter est rattache a un temoin absent depuis le reset). La file existe pourtant et elle EST liee au compte : `AUSSTAND_KEY=\"ausstand:schreiben\"` avec `kontoId()` (src/lib/storage.js:431, reparation R24/A10⑧, banc src/lib/__tests__/agenten-reparatur-r24-warteschlange-konto.test.js). Mes deux serrures completent la chaine du scenario ; la MESURE a l'ecran, elle, reste due.",
+      "chiffres": "1 file · 1 clef de disque · 3 ouvertures/fermetures d'app dans le scenario · 1 ligne attendue au retour du reseau.",
+      "frage_an_wilfrid": "Faut-il un harnais de coupure reseau dans SCHIRM (Service Worker + `page.context().setOffline`) pour que les cellules « hors ligne » des scenarios cessent d'etre non lisibles ? Sans lui, S37 et ses voisins garderont toujours une cellule non lue."
+    }
+  ],
+  "faux_rouges": [
+    {
+      "was": "« Verwaltung (classement psa_quittung) et Dateien/Postfach (1 exemplaire) — non lue »",
+      "urteil": "PAS UN DEFAUT DE L'APP. La categorie `psa_quittung` existe et est nommee : src/modules/verwaltung/logic.js:31 (DOKUMENT_KATEGORIEN) et :75 (kategorieLabel → « PSA-Quittung »), avec son miroir SQL tenu par le banc n324. Rien a construire ; la cellule est simplement restee non jouee faute de demande reelle a classer cette session."
+    },
+    {
+      "was": "« Rôles & droits — un Mitarbeiter ne depose que pour lui-meme » et « la vue empruntee qui signerait au nom de l'homme »",
+      "urteil": "PAS UN DEFAUT : la sonde a elle-meme LU le bandeau n°303 mot pour mot a l'ecran. Le nouveau bouton porte le meme verrou `{...gesperrt}` que ses sept voisins (banc S37 ②) : en vue empruntee il est `disabled` et dit pourquoi (MA_ANSICHT_SPERRWORT). Le depot ne nomme jamais un autre homme que `name` (la session), il n'y a aucun champ « au nom de »."
+    },
+    {
+      "was": "« Chat/Wochenplan/Abwesenheit — non lue : navigation echouee apres sortie de la vue empruntee »",
+      "urteil": "DEFAUT DE SONDE, pas d'app. La cellule est tenue par la chaine (banc S37 ⑧⑨) : le depot n'emet qu'une cloche `antrag_neu`, `setMsgs` n'est appele nulle part au depot, et `ABWESENHEIT_TYPEN` ignore `sonstige`. La sonde doit renaviguer par naviZu(groupe, entree) apres « Profil wechseln » au lieu de tenter le menu reduit."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/lib/__tests__/agenten-szenario-s37-der-antrag-ohne-schublade.test.js",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/37.fix.json"
+  ],
+  "tests_verts": true,
+  "tests": {
+    "befehl": "npx vitest run src/lib/__tests__ src/modules/abwesenheit src/modules/antraege --no-file-parallelism",
+    "ergebnis": "2181 verts · 4 rouges — TOUS ETRANGERS ET ANTERIEURS a mes Edit (aucun ne touche une ligne que j'ai ecrite) : n303:159 (casse par le bloc S25 `konflikt` insere entre `sperrHinweis()` et `try{` dans submit — la fenetre bornee [\\s\\S]{0,600} du banc ne l'enjambe plus), agenten-szenario-s34:55 (mitarbeiterEntfernen/austritte), agenten-zeit-anzeige-der-zeit:223 (module diagnose, tsOderStrich), n136:98 (vue Verlauf, bezugText). Mon banc : 13/13 verts. eslint sur mes deux fichiers : 0 erreur.",
+    "mein_banc": "npx vitest run src/lib/__tests__/agenten-szenario-s37-der-antrag-ohne-schublade.test.js --no-file-parallelism → 13/13"
+  },
+  "i18n_manquant": [
+    { "de": "Sonstiger Antrag", "fr": "Autre demande", "en": "Other request", "tr": "Diğer talep", "pl": "Inny wniosek", "ro": "Altă cerere" },
+    { "de": "Dein Anliegen", "fr": "Ta demande", "en": "Your request", "tr": "Talebin", "pl": "Twoja sprawa", "ro": "Cererea ta" },
+    { "de": "Bitte dein Anliegen beschreiben.", "fr": "Merci de décrire ta demande.", "en": "Please describe your request.", "tr": "Lütfen talebini açıkla.", "pl": "Opisz swoją sprawę.", "ro": "Te rugăm să descrii cererea ta." },
+    { "de": "z. B. Arbeitshose Größe 52 fehlt seit zwei Wochen", "fr": "p. ex. pantalon de travail taille 52 manquant depuis deux semaines", "en": "e.g. work trousers size 52 missing for two weeks", "tr": "ör. 52 beden iş pantolonu iki haftadır eksik", "pl": "np. spodnie robocze rozmiar 52 brakuje od dwóch tygodni", "ro": "de ex. pantaloni de lucru mărimea 52 lipsesc de două săptămâni" },
+    { "de": "Foto / Dokument (optional)", "fr": "Photo / document (facultatif)", "en": "Photo / document (optional)", "tr": "Fotoğraf / belge (isteğe bağlı)", "pl": "Zdjęcie / dokument (opcjonalnie)", "ro": "Fotografie / document (opțional)" },
+    { "de": "Geht an deinen Teamleiter. Die Antwort — auch eine Ablehnung mit Begründung — liest du hier unter „Anträge“.", "fr": "Part chez ton chef d'équipe. La réponse — y compris un refus motivé — se lit ici sous « Anträge ».", "en": "Goes to your team leader. The answer — including a refusal with its reason — appears here under “Anträge”.", "tr": "Takım liderine gider. Cevabı — gerekçeli ret dahil — burada „Anträge“ altında okursun.", "pl": "Trafia do twojego kierownika zespołu. Odpowiedź — także odmowę z uzasadnieniem — przeczytasz tutaj w „Anträge“.", "ro": "Ajunge la șeful tău de echipă. Răspunsul — inclusiv un refuz motivat — îl citești aici la „Anträge“." },
+    { "de": "📎 Dokument herunterladen", "fr": "📎 Télécharger le document", "en": "📎 Download document", "tr": "📎 Belgeyi indir", "pl": "📎 Pobierz dokument", "ro": "📎 Descarcă documentul" }
+  ],
+  "css_manquant": [],
+  "notes": "Le rendu du mesureur ne portait AUCUNE valeur lue differente d'un attendu : ses six rouges sont des cellules NON LUES. J'ai donc traite le seul fait que l'ecran a reellement MONTRE — sept entrees et aucune « Sonstiger Antrag » — comme ce qu'il est : un BOUTON MANQUANT (ecran_manquant, meme si la sonde avait mis le drapeau a false), et je l'ai construit. Le circuit, lui, existait deja tout entier dans cette famille d'Antraege — c'est pourquoi la reparation est courte : le type entre dans ANTRAG_META, un huitieme bouton l'ouvre, le modal lui donne son texte obligatoire et sa piece, ANTRAG_ZIELE l'adresse au Teamleiter. Deux DEFAUTS reels ont ete trouves en chemin, tous deux nommes par le tableau d'impact du scenario (« une seule demande » et « horodatee 06:05, pas 08:12 ») : l'identite qui naissait de l'horloge et l'heure qui naissait de l'ecriture. La doctrine etait deja ecrite dans la maison — S10 l'avait posee le matin meme cote module (MaSonstigeAntraege.jsx, entwurfRef/sendetRef) ; elle manquait dans le modal legacy, qui porte pourtant Urlaub, Krankmeldung et Gespraech. Je ne l'ai pas inventee, je l'ai portee. Rien n'a ete ecrit dans src/styles.js ni src/i18n*.js (interdit) : les sept chaines neuves sont rendues ci-dessus dans les six langues. App.jsx est partage : uniquement des Edit courts, relus juste avant, aucune seconde declaration d'un nom deja declare. AVERTISSEMENT DE METHODE pour les autres correcteurs et pour les bancs qui lisent App.jsx : le balayage `/\\/\\*[\\s\\S]*?\\*\\//g` sur ce fichier N'EST PAS SUR — les `*/` qui vivent dans ses chaines cassent l'appariement et emportent des centaines de lignes de VRAI code ; un banc ainsi ecrit passe en ne regardant plus rien. Mesure faite ici meme : ma premiere ecriture du banc S37 a rendu un faux vert avant que je ne le voie. Mon banc n'efface que les deux formes non ambigues (`//` en ligne et `{/* … */}` JSX)."
+}

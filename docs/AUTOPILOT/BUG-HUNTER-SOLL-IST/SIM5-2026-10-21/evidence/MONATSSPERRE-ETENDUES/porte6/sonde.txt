@@ -1,0 +1,14 @@
+=== SONDE A : le terme REPOSE retire (le demi-correctif TROP strict) ===
+sonde A appliquee
+     × ③ L'AUTRE BORD : AUCUN SUR-APPEL au-delà du terme reposé — septembre clos n'empêche rien 236ms
+      Tests  1 failed | 6 passed (7)
+
+=== SONDE B : l'ETENDUE elle-meme retiree ===
+sonde B appliquee
+     × ① LE MOIS DU MILIEU : un AOÛT clos refuse le retour, et le refus nomme août 3073ms
+     × ② et RIEN n'est écrit quand le verrou refuse : le bail reste clos 230ms
+     × ④ LE TERME RENDU VIDE : le loyer se rallume jusqu'à MAINTENANT, et un AOÛT clos refuse 211ms
+      Tests  3 failed | 4 passed (7)
+
+=== RENDU A SON ETAT ===
+      Tests  7 passed (7)

@@ -1,0 +1,30 @@
+{
+  "familie": "rz-abschluss-oeffnen",
+  "schirm": "lohnmonat",
+  "braucht": [
+    "monat",
+    "grund"
+  ],
+  "toren": [
+    "abschlussRepository.oeffnen"
+  ],
+  "schritte": [
+    {
+      "lies": ".mp .mp-l[title=\"${eingabe.monat}\"]"
+    },
+    {
+      "warte": "button:has-text(\"Monat wieder öffnen\")"
+    },
+    {
+      "klick": "button:has-text(\"Monat wieder öffnen\")"
+    },
+    {
+      "fuelle": ".kf-beleg-row textarea.inp.ta",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": ".kf-beleg-row button.btn-ghost.sm:has-text(\"Öffnen\")"
+    }
+  ],
+  "anmerkung": "ADOPTÉ DE K6A (`435f7c13f`, train 56) ET DURCI DEUX FOIS PAR CET. ① Le premier pas attendait `lohn-abschluss-schliessen`, le bouton qui FERME le mois et n'est rendu que si `pruefung.bereit` (`MonatsAbschluss.jsx:313`) — or on ne rouvre que ce qui est CLOS ; l'attente porte désormais sur « Monat wieder öffnen » (:420-421). ② Le mois, ci-dessous. Ancres relues sur `560baa328` : le bouton de réouverture (:420-421, sans `data-anker`, visé par son texte — l'ancre FAKTEN « master-mois-reouvrir » reste confirmée FAUSSE) ouvre le `.kf-beleg-row` de :423 ; le motif est l'UNIQUE `textarea.inp.ta` du fichier (:429) ; le bouton « Öffnen » est à :432-433, visé avec `button.btn-ghost.sm` parce que `:has-text(\"Öffnen\")` est une sous-chaîne INSENSIBLE À LA CASSE qui attraperait aussi « Monat wieder öffnen ». DOUTE NOMMÉ : le bouton « Öffnen » est `disabled={busy || !grund.trim()}` (:432), donc la variante qui attend un refus avec `grund: \"\"` l'obtiendrait par le bouton ÉTEINT — par l'ÉCRAN et non par la garde de la porte. CORRECTION DE FAMILLE, PRISE EN UN MOUVEMENT (CET, 14.10, sur décision de la coordination). `rz-abschluss-oeffnen` et `rz-abschluss-schliessen` sont une famille, la règle 5 quater vaut pour les deux, et les deux avaient le MÊME manque : l'écran `lohnmonat` porte un mois, les gestes portent `eingabe.monat`, et aucun des deux gabarits ne s'en occupait — un geste de novembre pouvait fermer ou rouvrir octobre. `rz-abschluss-schliessen` est au catalogue depuis le 12.10 et n'est PAS de K6A : le manque n'était donc pas importé avec les gabarits adoptés, il était déjà chez nous. **CE QUE JE NE PEUX PAS FAIRE, ET JE LE DIS AU LIEU DE L'INVENTER : RÉGLER LE MOIS.** Le sélecteur de `lohnmonat` est un PAGER — deux boutons `‹` et `›` qui avancent d'un mois (`src/legacy/App.jsx:16537-16540`), sans champ, sans saut direct. L'atteindre demanderait de COMPTER des clics, et le DSL interpole, il ne transforme pas : c'est la définition même de la cause (i) du registre. Aucun pas de la langue ne règle ce mois, et en écrire un serait mentir. **CE QUE JE PEUX FAIRE, ET QUI VAUT MIEUX QUE RIEN : REFUSER LE MAUVAIS MOIS.** Le pager rend `<span className=\"mp-l\" title={mk}>` (`:16538`) où `mk` est la clef brute au format « YYYY-MM » (`monthKey(new Date())`, `:16167`) — exactement la forme d'`eingabe.monat`. Le premier pas est donc une LECTURE de présence sur un sélecteur qui porte le mois du geste : si l'écran est sur un autre mois, l'élément n'existe pas et le geste échoue FRANCHEMENT, au lieu d'écrire en silence sur le mauvais mois. Ce n'est pas la règle 5 quater satisfaite, c'est son garde-fou : un rouge honnête à la place d'un faux vert. La levée complète reste une demande à l'app — un sélecteur de mois à SAUT DIRECT, qui est déjà le levier le moins cher du groupe IV et qui débloquerait aussi `lohnRepository.freigeben`, `befundRepository.befundAnlegen` et `lohnExportRepository.hinterlegen`."
+}

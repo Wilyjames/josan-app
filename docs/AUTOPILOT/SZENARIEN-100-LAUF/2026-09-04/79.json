@@ -1,0 +1,29 @@
+{
+  "nr": "S79",
+  "titre": "Der Verlauf, der nichts vergisst — auch nicht den Irrtum",
+  "joue_le": "2026-09-05",
+  "joue_par": "mesureur voie1 (Sonnet), scripts/v10/schirm/proben/s79-voie1.schirm.mjs -> _s76-80-pilotage-gemeinsam.mjs#s79",
+  "verdikt": "ROUGE",
+  "motif": "Reconnaissance DELIBEREMENT stricte (Monatsabschluss est un verrou PARTAGE sur les 66 Mitarbeiter reels et leur paie reelle : ce lauf ne l'ouvre ni ne le ferme, ne corrige aucune Durchführung reelle, ne declenche aucun Backup/Wiederherstellung reel — ces gestes agiraient sur l'instance d'exploitation elle-meme). Un fait CONTREDIT le mecanisme central du recit, mesure a l'ecran par comparaison directe entre deux roles reels : le role Teamleiter (celui de Jörg dans le recit, cense rouvrir le mois par le droit `abschluss`) N'A AUCUNE ENTREE DE MENU portant Lohn-Monat/Monatsabschluss — naviZu renvoie explicitement « entree « Lohn-Monat » absente du groupe « VERWALTUNG » » pour ce role, alors que le MEME ecran, sous le role Lohn (Petra), est atteint sans probleme dans la MEME sonde juste apres. Lu en code (roles.js) apres-coup pour comprendre, jamais pour juger : la liste standard des roles pouvant ecrire `abschluss` est [master, chefin, lohn] — teamleiter n'y figure pas par defaut, et surtout la visibilite MENU (DISPO_ALLOW, statique) ne suit pas un octroi de droit d'ecriture (SCHREIBRECHTE, dynamique) : meme si Jörg recevait le droit `abschluss`, aucun ecran de menu ne le mene a la porte de reouverture. C'est une porte fonctionnellement inatteignable pour le role que le recit met en scene.",
+  "akte": [
+    { "akt": "Connexion + role Administrator", "bildschirm": "AuthGate -> barre laterale", "knopf": "tuile 👑", "gelesen": "session vivante", "verdikt": "OK" },
+    { "akt": "Bascule role Teamleiter, lecture Lohn-Monat/Monatsabschluss", "bildschirm": "VERWALTUNG > Lohn-Monat, role Teamleiter", "knopf": "entree de menu « Lohn-Monat »", "gelesen": "ENTREE ABSENTE du groupe VERWALTUNG pour ce role", "verdikt": "ROUGE — porte inatteignable pour Teamleiter" },
+    { "akt": "Atteindre Wochenplan (Durchführung), lecture seule", "bildschirm": "PLANUNG > Wochenplan, role Einsatzleitung", "knopf": "entree de menu", "gelesen": "ecran rendu, aucune correction reelle tentee", "verdikt": "reconnaissance" },
+    { "akt": "Meme ecran, sous role Lohn (temoin de comparaison)", "bildschirm": "VERWALTUNG > Lohn-Monat, role Lohn", "knopf": "entree de menu « Lohn-Monat »", "gelesen": "ecran atteint SANS probleme — confirme que le defaut est bien specifique au role Teamleiter", "verdikt": "OK (temoin)" },
+    { "akt": "Atteindre Notation & Stellungnahme", "bildschirm": "PLANUNG > Notation & Stellungnahme, role Teamleiter", "knopf": "entree de menu", "gelesen": "ecran rendu (ce groupe-ci EST visible a Teamleiter)", "verdikt": "reconnaissance" },
+    { "akt": "Atteindre System-Health (Backup)", "bildschirm": "SYSTEM > System-Health, role Administrator", "knopf": "entree de menu", "gelesen": "ecran rendu ; aucun backup/restauration reel declenche", "verdikt": "reconnaissance" },
+    { "akt": "Atteindre Verlauf", "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)", "knopf": "entree de menu", "gelesen": "ecran rendu ; presence d'un champ de filtre par date verifiee", "verdikt": "reconnaissance" }
+  ],
+  "rot": [
+    {
+      "was": "Rôles & droits — « seul abschluss permet la réouverture » du mois",
+      "wo": "VERWALTUNG > Lohn-Monat, groupe de menu, role Teamleiter (Jörg dans le recit)",
+      "erwartet": "Jörg (teamleiter), porteur du droit abschluss, atteint l'ecran de reouverture du Monatsabschluss",
+      "gelesen": "l'entree « Lohn-Monat » est absente du groupe VERWALTUNG pour le role Teamleiter — aucune porte de menu ne mene a la reouverture, quel que soit le droit d'ecriture accorde",
+      "ecran_manquant": true
+    }
+  ],
+  "gesaet": [],
+  "sol_rendu": "aucun semis — reconnaissance stricte, aucune ecriture sur le mois/la paie/les Mitarbeiter reels",
+  "sonde": "scripts/v10/schirm/proben/_s76-80-pilotage-gemeinsam.mjs#s79 (rapport SCHIRM-VOIE1.json, 11/12 assertions — le seul echec est le rouge ci-dessus)"
+}

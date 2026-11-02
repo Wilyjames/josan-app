@@ -1,0 +1,34 @@
+# ROUGE D'ABORD — 23.10.2026, branche sim5/korrektur-o4
+# banc écrit AVANT les cinq traductions
+
+$ npx vitest run src/lib/__tests__/sim5-x05-refus-der-paie-fuenf-sprachen.test.js --maxWorkers=1
+
+ ❯ src/lib/__tests__/sim5-x05-refus-der-paie-fuenf-sprachen.test.js (9 tests | 6 failed)
+     × fr : la phrase ne retombe pas en allemand
+     × en : la phrase ne retombe pas en allemand
+     × tr : la phrase ne retombe pas en allemand
+     × pl : la phrase ne retombe pas en allemand
+     × ro : la phrase ne retombe pas en allemand
+     × aucune des deux moities n'est au dictionnaire : seule la clef entiere repare
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 3 passed (9)
+
+# SIX ROUGES SUR NEUF. Les trois vertes dès le rouge sont des MESURES, pas des
+# gardes : ① la phrase vient du vrai chemin (stammdatenSchreiben ->
+# schreibFehlerText, le même appel qu'App.jsx:2441), et ③ L'ARGUMENT CENTRAL —
+# les deux AUTRES sorties de schreibFehlerText parlent déjà les cinq langues.
+
+# ------------------------------------------------------------------
+# LA MESURE QUI TRANCHE (sonde, avant correctif) :
+#   KOLLISION fr : "Les données ont été modifiées entre-temps. Vérifiez la nouvelle version."
+#   Speichern fr : "Échec de l enregistrement"
+#   ma phrase fr : "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen."
+#   (témoin manuel) "Mein Material" -> "Mon matériel"
+# Même fonction, même tt. Deux sœurs traduites, une muette.
+#
+# ET DANS i18n.auto.js, comptés :
+#   "Daten wurden zwischenzeitlich geändert"  -> 5 occurrences (les 5 langues)
+#   "Speichern fehlgeschlagen"                -> 5 occurrences
+#   "Lohnsätze nicht gespeichert"             -> 0
+#   "Stammdaten unverändert"                  -> 0

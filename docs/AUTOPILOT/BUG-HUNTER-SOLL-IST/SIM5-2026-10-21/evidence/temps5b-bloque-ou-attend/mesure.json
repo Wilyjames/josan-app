@@ -1,0 +1,74 @@
+{
+  "quand": "2026-10-25T10:10:48.994Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "geste": "S022 aller-retour (retrait motivé puis Wiederherstellen) — l'état revient comme il était",
+  "exemplaires_avant": 1,
+  "aller": {
+    "nom": "aller-retrait",
+    "attente_s": 127.2,
+    "battement": {
+      "battements": 1190,
+      "derive_mediane_ms": 0,
+      "derive_p95_ms": 65,
+      "derive_max_ms": 417,
+      "battements_au_dela_de_500ms": 0
+    },
+    "en_vol": {
+      "max": 0,
+      "moyenne": -1.4,
+      "echantillons": 127
+    },
+    "nb_ecritures": 278,
+    "state_verwaltung": [
+      {
+        "t_depart": 126.2,
+        "duree_s": 0.5999999999999943,
+        "octets": 219610,
+        "statut": 200
+      }
+    ],
+    "octets_total": 133032980,
+    "octets_par_clef": {
+      "state:eventlog_archiv_tag_2026-10-25": 129167950,
+      "state:notifv2": 3544284,
+      "state:verwaltung": 219610,
+      "state:eventlog": 50674,
+      "/rest/v1/rpc/glocke_senden": 39269,
+      "state:eventlog_stand": 7011,
+      "state:eventlog_archiv_stand": 3844,
+      "/rest/v1/rpc/plan_woche_lesen": 338
+    }
+  },
+  "archiv_trouve": true,
+  "ligne_archivee": true,
+  "retour": {
+    "nom": "retour-restauration",
+    "attente_s": null,
+    "battement": {
+      "battements": 1967,
+      "derive_mediane_ms": 0,
+      "derive_p95_ms": 60,
+      "derive_max_ms": 429,
+      "battements_au_dela_de_500ms": 0
+    },
+    "en_vol": {
+      "max": 1,
+      "moyenne": -1.5,
+      "echantillons": 208
+    },
+    "nb_ecritures": 330,
+    "state_verwaltung": [],
+    "octets_total": 187118673,
+    "octets_par_clef": {
+      "state:eventlog_archiv_tag_2026-10-25": 183366860,
+      "state:notifv2": 3548848,
+      "state:eventlog": 165715,
+      "/rest/v1/rpc/glocke_senden": 23229,
+      "state:eventlog_stand": 9963,
+      "state:eventlog_archiv_stand": 3720,
+      "/rest/v1/rpc/plan_woche_lesen": 338
+    }
+  },
+  "exemplaires_apres": 0,
+  "verdict": "À VÉRIFIER — 0"
+}

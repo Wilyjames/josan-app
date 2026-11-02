@@ -1,0 +1,163 @@
+{
+  "joue_le": "2026-09-11T09:01:42.319Z",
+  "rapport": "VT2609-RZ-m07.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m07 --filtre rz-ma-fahrgemeinschaft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-fahrgemeinschaft",
+      "origine": "VT2609 · famille fg-team, pas du Mitarbeiter (App.jsx MaFahrgemeinschaftPanel)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|fahrgemeinschaft|5 · Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606)  : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-24|fahrgemeinschaft|5": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B06 Nürnberg · 2026-09-24",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "JEDZIESZ Z INNYMI"
+              },
+              "fakten": [
+                "🕓 Wyjazd: 05:42",
+                "📍 Punkt zbiórki: Sammelplatz VT2609 Nürnberg",
+                "🚙 N-VT 2606",
+                "👤 Kierowca: M14 Stefan Huber"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "✓",
+                  "text": "✓ Przyjdę",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Zgłoś problem",
+                  "aus": false
+                },
+                {
+                  "picto": "✗",
+                  "text": "✗ Nie mogę jechać",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B06 Nürnberg · 2026-09-24 JEDZIESZ Z INNYMI 🕓 Wyjazd: 05:42 📍 Punkt zbiórki: Sammelplatz VT2609 Nürnberg 🚙 N-VT 2606 👤 Kierowca: M14 Stefan Huber ✓ Przyjdę ⚠ Zgłoś problem ✗ Nie mogę jechać"
+            },
+            "treffpunkt_gelesen": true,
+            "clic": {
+              "ok": true
+            },
+            "apres": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B06 Nürnberg · 2026-09-24",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "JEDZIESZ Z INNYMI"
+              },
+              "fakten": [
+                "🕓 Wyjazd: 05:42",
+                "📍 Punkt zbiórki: Sammelplatz VT2609 Nürnberg",
+                "🚙 N-VT 2606",
+                "👤 Kierowca: M14 Stefan Huber"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "↩",
+                  "text": "↩ Jednak nie jadę",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Zgłoś problem",
+                  "aus": false
+                },
+                {
+                  "picto": "✗",
+                  "text": "✗ Nie mogę jechać",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B06 Nürnberg · 2026-09-24 JEDZIESZ Z INNYMI 🕓 Wyjazd: 05:42 📍 Punkt zbiórki: Sammelplatz VT2609 Nürnberg 🚙 N-VT 2606 👤 Kierowca: M14 Stefan Huber ↩ Jednak nie jadę ⚠ Zgłoś problem ✗ Nie mogę jechać"
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m07",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 1.2,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Dzień dobry, M07 👋 · M07 Kamil Nowak"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T09:43:26.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m07\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

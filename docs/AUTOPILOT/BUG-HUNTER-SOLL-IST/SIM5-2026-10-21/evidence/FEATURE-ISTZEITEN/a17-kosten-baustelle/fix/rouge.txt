@@ -1,0 +1,122 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js (10 tests | 8 failed) 15ms
+     × SIM-A : M01 (22,00) + M02 (19,00) × 8 h = WAGES-A 4ms
+     × SIM-C : M05 à sa surcharge INDIVIDUELLE (23,00) = WAGES-C 1ms
+     × SIM-B (Einsätze) + UP du site B (fixture) = WAGES-B, sans trou ni doublon 1ms
+     × une journée courte après le Stichtag : l'Aufstockung est au seau, pas sur un chantier 1ms
+     × la même somme que berechneLohnMonat, au centime — aucun trou, aucun doublon 1ms
+     × une Schicht hors période ne compte pas ; un statut qui ne compte pas non plus 1ms
+     × les heures CONSTATÉES commandent : un Ist plus court paie moins, ici aussi 1ms
+     × au centime et au dixième de centime, dans les deux sens 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js > A17 · ① les sites A et C tombent sur l'oracle, au centime > SIM-A : M01 (22,00) + M02 (19,00) × 8 h = WAGES-A
+TypeError: lohnkostenJeBaustelle is not a function
+ ❯ kosten src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:73:33
+     71| const EINSAETZE = FIXTURE.financial_shifts.map(schicht);
+     72| const MONAT = "2026-11";
+     73| const kosten = (zusatz = {}) => lohnkostenJeBaustelle({
+       |                                 ^
+     74|   einsaetze: EINSAETZE, sd: SD, konfig: KONFIG,
+     75|   vonMonat: MONAT, bisMonat: MONAT, ...zusatz });
+ ❯ src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:89:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js > A17 · ① les sites A et C tombent sur l'oracle, au centime > SIM-C : M05 à sa surcharge INDIVIDUELLE (23,00) = WAGES-C
+TypeError: lohnkostenJeBaustelle is not a function
+ ❯ kosten src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:73:33
+     71| const EINSAETZE = FIXTURE.financial_shifts.map(schicht);
+     72| const MONAT = "2026-11";
+     73| const kosten = (zusatz = {}) => lohnkostenJeBaustelle({
+       |                                 ^
+     74|   einsaetze: EINSAETZE, sd: SD, konfig: KONFIG,
+     75|   vonMonat: MONAT, bisMonat: MONAT, ...zusatz });
+ ❯ src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:94:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js > A17 · ② le site B et la formation UP — l'attribution est NOMMÉE > SIM-B (Einsätze) + UP du site B (fixture) = WAGES-B, sans trou ni doublon
+TypeError: lohnkostenJeBaustelle is not a function
+ ❯ kosten src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:73:33
+     71| const EINSAETZE = FIXTURE.financial_shifts.map(schicht);
+     72| const MONAT = "2026-11";
+     73| const kosten = (zusatz = {}) => lohnkostenJeBaustelle({
+       |                                 ^
+     74|   einsaetze: EINSAETZE, sd: SD, konfig: KONFIG,
+     75|   vonMonat: MONAT, bisMonat: MONAT, ...zusatz });
+ ❯ src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:111:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js > A17 · ③ le plancher 8 h sort dans son seau — jamais réparti en silence > une journée courte après le Stichtag : l'Aufstockung est au seau, pas sur un chantier
+TypeError: lohnkostenJeBaustelle is not a function
+ ❯ src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:130:15
+    128|       von: "08:00", bis: "13:30", net: netMinutes("08:00", "13:30"),
+    129|       uhrzeit: "08:00-13:30", date: new Date("2026-11-09T00:00:00.000Z…
+    130|     const r = lohnkostenJeBaustelle({ einsaetze: [kurz], sd: SD, konfi…
+       |               ^
+    131|       vonMonat: MONAT, bisMonat: MONAT });
+    132|     // 300 min payées à 22,00 €/h sur le chantier ; (480−300) min au s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js > A17 · ④ LA CLÔTURE : Σ Baustellen + seaux = le Brutto de la paie > la même somme que berechneLohnMonat, au centime — aucun trou, aucun doublon
+TypeError: lohnkostenJeBaustelle is not a function
+ ❯ kosten src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:73:33
+     71| const EINSAETZE = FIXTURE.financial_shifts.map(schicht);
+     72| const MONAT = "2026-11";
+     73| const kosten = (zusatz = {}) => lohnkostenJeBaustelle({
+       |                                 ^
+     74|   einsaetze: EINSAETZE, sd: SD, konfig: KONFIG,
+     75|   vonMonat: MONAT, bisMonat: MONAT, ...zusatz });
+ ❯ src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:144:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js > A17 · ⑤ la PÉRIODE coupe, les arbitres de la paie arbitrent > une Schicht hors période ne compte pas ; un statut qui ne compte pas non plus
+TypeError: lohnkostenJeBaustelle is not a function
+ ❯ src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:162:15
+    160|     const storniert = { ...EINSAETZE[1], id: "a17k-storno",
+    161|       status: "Storniert", wirk: statusWirkung("Storniert") };
+    162|     const r = lohnkostenJeBaustelle({ einsaetze: [...EINSAETZE, dezemb…
+       |               ^
+    163|       sd: SD, konfig: KONFIG, vonMonat: MONAT, bisMonat: MONAT });
+    164|     // même totaux que sans les deux intrus : décembre coupé, storno a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js > A17 · ⑤ la PÉRIODE coupe, les arbitres de la paie arbitrent > les heures CONSTATÉES commandent : un Ist plus court paie moins, ici aussi
+TypeError: lohnkostenJeBaustelle is not a function
+ ❯ src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:173:15
+    171|     // constaté « ok » → 270 min (< 5 h : pas de pause retranchée).
+    172|     const e = EINSAETZE[4]; // SIM-C, M05, 23,00 €/h
+    173|     const r = lohnkostenJeBaustelle({ einsaetze: [e], sd: SD, konfig: …
+       |               ^
+    174|       vonMonat: MONAT, bisMonat: MONAT,
+    175|       ist: { [e.id]: { st: "ok", von: "08:00", bis: "12:30" } } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js > A17 · ⑧ un centime est un écart — la comparaison mord > au centime et au dixième de centime, dans les deux sens
+TypeError: lohnkostenJeBaustelle is not a function
+ ❯ kosten src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:73:33
+     71| const EINSAETZE = FIXTURE.financial_shifts.map(schicht);
+     72| const MONAT = "2026-11";
+     73| const kosten = (zusatz = {}) => lohnkostenJeBaustelle({
+       |                                 ^
+     74|   einsaetze: EINSAETZE, sd: SD, konfig: KONFIG,
+     75|   vonMonat: MONAT, bisMonat: MONAT, ...zusatz });
+ ❯ src/modules/lohn/__tests__/sim5-a17-lohnkosten-je-baustelle.test.js:184:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 2 passed (10)
+   Start at  22:08:57
+   Duration  3.80s (transform 3.19s, setup 2.90s, import 725ms, tests 15ms, environment 0ms)
+

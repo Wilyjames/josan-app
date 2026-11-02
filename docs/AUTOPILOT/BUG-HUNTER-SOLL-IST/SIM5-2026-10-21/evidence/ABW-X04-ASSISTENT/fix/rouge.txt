@@ -1,0 +1,92 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/lib/assistent/__tests__/sim5-x04-die-tuer-des-assistenten-nimmt-keinen-geschlossenen-monat.test.js (4 tests | 2 failed) 345ms
+     × refuse avec le mot du Wochenplan, AVANT toute écriture, sans trace ni cloche 15ms
+     × refuse avec le mot du Wochenplan, AVANT toute écriture, sans trace ni cloche 324ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/assistent/__tests__/sim5-x04-die-tuer-des-assistenten-nimmt-keinen-geschlossenen-monat.test.js > ① planSchreiben — un jour d'un mois clos ne reçoit personne > refuse avec le mot du Wochenplan, AVANT toute écriture, sans trace ni cloche
+AssertionError: promise resolved "{ ok: true, …(9) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "baustelle": "Kandel",
++   "funktion": "150 SA",
++   "geschrieben": {
++     "block": 0,
++     "tag": 1,
++     "woche": "2026-KW41",
++     "zeile": 0,
++   },
++   "glocke": true,
++   "maId": "m1",
++   "ok": true,
++   "patch": {
++     "abMaId": "m1",
++     "abgerechnet": "Alain Nguemnang",
++     "gemeldet": "Alain Nguemnang",
++     "maId": "m1",
++   },
++   "person": "Alain Nguemnang",
++   "spur": true,
++   "vorherFelder": {
++     "abMaId": "",
++     "abgerechnet": "",
++     "gemeldet": "",
++     "maId": "",
++   },
+  }
+
+ ❯ src/lib/assistent/__tests__/sim5-x04-die-tuer-des-assistenten-nimmt-keinen-geschlossenen-monat.test.js:61:48
+     59|   it("refuse avec le mot du Wochenplan, AVANT toute écriture, sans tra…
+     60|     const { w, spuren, host } = welt({ zu: ["2026-10"] });
+     61|     await expect(planSchreibenTuer(host)(ARGS)).rejects.toMatchObject(…
+       |                                                ^
+     62|     expect(spuren.gefragt).toEqual(["2026-10"]);
+     63|     expect(spuren.update).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/assistent/__tests__/sim5-x04-die-tuer-des-assistenten-nimmt-keinen-geschlossenen-monat.test.js > ② planZuruecknehmen — la cellule d'un mois clos ne se vide pas > refuse avec le mot du Wochenplan, AVANT toute écriture, sans trace ni cloche
+AssertionError: promise resolved "{ ok: true, …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "glocke": true,
++   "ok": true,
++   "person": "Alain Nguemnang",
++   "spur": true,
++   "zurueckgenommen": {
++     "block": 0,
++     "tag": 1,
++     "woche": "2026-KW41",
++     "zeile": 0,
++   },
+  }
+
+ ❯ src/lib/assistent/__tests__/sim5-x04-die-tuer-des-assistenten-nimmt-keinen-geschlossenen-monat.test.js:82:83
+     80|   it("refuse avec le mot du Wochenplan, AVANT toute écriture, sans tra…
+     81|     const { w, spuren, host } = welt({ gemeldet: "Alain Nguemnang", zu…
+     82|     await expect(planZuruecknehmenTuer(host)({ von: "chef", ergebnis: …
+       |                                                                                   ^
+     83|       .rejects.toMatchObject({ code: "monat_geschlossen", message: MOT…
+     84|     expect(spuren.gefragt).toEqual(["2026-10"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  14:58:20
+   Duration  6.21s (transform 5.21s, setup 4.00s, import 1.61s, tests 345ms, environment 0ms)
+

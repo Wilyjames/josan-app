@@ -1,0 +1,16 @@
+{
+  "am": "2026-09-02T09:15:00.000Z",
+  "nature": "comparaison textuelle a la source, PAS une mesure d'ecran -- A15 ne porte pas sur l'application, il porte sur la fidelite du dossier au Wortlaut",
+  "source": "docs/ANFORDERUNGEN-WORTLAUT.md",
+  "methode": "chaque clause revendiquee par le dossier INSTRUIT/R07.md relue a la source par numero de ligne, comparee caractere pour caractere au texte reproduit dans le dossier compile",
+  "clauses": [
+    { "numero": 27, "ligne_source": 350, "verbatim_conforme": true },
+    { "numero": 70, "ligne_source": 1090, "verbatim_conforme": true },
+    { "numero": 72, "ligne_source": 1101, "verbatim_conforme": true },
+    { "numero": 74, "ligne_source": 1378, "verbatim_conforme": true },
+    { "numero": 75, "ligne_source": 1126, "verbatim_conforme": true },
+    { "numero": 165, "ligne_source": 3639, "verbatim_conforme": true }
+  ],
+  "constat_annexe": "ce fichier etait absent avant ce tick alors qu'au moins quinze berichte R07 anterieurs (depuis K-1252 jusqu'a K-1266) affirmaient 'R07-A1 a R07-A15' comme couverts par un artefact depose -- l'affirmation etait fausse pour A15 specifiquement, jamais verifiee filesystem par les ticks qui l'ont repetee. La substance (fidelite verbatim des six clauses) est neuve verifiee VRAIE par ce tick ; c'est la GARDE de l'artefact qui manquait, pas la conformite du Wortlaut.",
+  "verdict": "VERT"
+}

@@ -1,0 +1,68 @@
+{
+  "joue_le": "2026-09-10T20:11:50.162Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-kraftstoff-anfrage",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m13",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "j1|m13|0 · Kraftstoff-Anfrage nr 13 pour M13, VT2609-B04 Saarbruecken, 300 € : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:j1|m13|0:schicht_etat": {
+          "trouve": true,
+          "bestaetigt": true,
+          "texte": "24.09.26 CZWARTEK VT2609-B04 Saarbrücken 06:00-18:00 · 150 SA"
+        },
+        "geste:j1|m13|0:adresses": {
+          "avant": [
+            "",
+            "Am Hauptbahnhof 6-12, 66111 Saarbrücken"
+          ],
+          "start_pose": "Bahnhofstraße 1, 66111 Saarbrücken",
+          "ziel_pose": "Bahnhofstraße 1, 66111 Saarbrücken"
+        },
+        "geste:j1|m13|0:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "SB-VT 2604 · Kombi Saarbrücken 6,5 l/100 km · ⭐ Przypisany tobie ✓"
+        },
+        "geste:j1|m13|0:recap": "M13 Piotr Zieliński Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 3 MP Planuj Godziny Czat Sprzęt 1 Wnioski Profil ‹ Powrót do wniosków ⛽ Moje wnioski + Nowy wniosek ✓ ZMIANA ✓ ZACZNIJ ✓ OBJAZDY ✓ POJAZD 5 WYŚLIJ Sprawdź wszystko i wyślij 🛠 ZMIANA VT2609-B04 Saarbrücken · Czwartek 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ↩ … i z powrotem 🚗 POJAZD Samochód · SB-VT 2604 · 6,5 l/100 km 📏KM ≈ 0 km SZACOWANA KWOTA 0,00 € 💡 Propozycja — zostanie sprawdzona przez dyspozycję 📎 Załącz dokument (opcjonalnie) ⛽ Wyślij ",
+        "geste:j1|m13|0:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B04 Saarbrücken ZŁOŻONO 06:00 Czwartek 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ≈ 0 km ⇄ Propozycja: 0,00 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 0,00 €"
+          ]
+        },
+        "geste:j1|m13|0": {
+          "statut": "PASS",
+          "lu": {
+            "identifiant_ecran": "Mitarbeiter=M13 Piotr Zieliński · Baustelle=VT2609-B04 Saarbrücken · jour=2026-09-24 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 0,00 €"
+            ],
+            "betrag_monde": 300,
+            "nr_monde": 13,
+            "fall": "exact",
+            "carte": "🛠 VT2609-B04 Saarbrücken ZŁOŻONO 06:00 Czwartek 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ≈ 0 km ⇄ Propozycja: 0,00 €"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

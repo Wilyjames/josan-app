@@ -1,0 +1,7 @@
+  profil : C:\Users\wilfr/JosanV10/profil
+  profil : session VIVANTE a l'ECRAN (etat « profilwahl » apres 3.3 s) — l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir
+  profil : le jeton du disque dit « vivant » (jusqu'au 2026-08-28T03:46:38.000Z) — jeton encore valide [n°379 : il ne decide rien]
+  vert  chrome-handy-daumen  27/27 assertions
+
+SCHIRM: VERT (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json
+EXIT=0

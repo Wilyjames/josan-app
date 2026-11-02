@@ -1,0 +1,59 @@
+{
+  "nr": "S19",
+  "titre": "Das entzogene Recht mitten in der Lohnwoche — CONFIRMATION KONF2 (voie2, second passage du soir)",
+  "verdikt": "VERT",
+  "motif": "AUCUN S19.fix.json neuf n'a ete depose depuis le passage precedent de cette meme voie ce soir (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S19.confirm.json, ecrit ~20h55) : les SIX lignes repariert[] de S19.fix.json (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S19.fix.json) y avaient deja ete confirmees VRAIES a l'ecran (cinq VERT + une kein Bildschirm), au geste reel, avec deux sondes (s19-recht-entzogen-lohnwoche.schirm.mjs + un complement de delai/retry). Conformement a l'ordre explicite de Wilfrid (19h50 : « je ne veux absolument pas que tu rejoues les tests »), ce second passage NE REJOUE PAS le geste au navigateur pour S19 : il verifie seulement, au depot, que rien n'a change depuis. Verification faite : `grep` sur src/modules/antraege/repository.js (l.686, l.910 : `darfLohn(\"lohn_abzuege\", rolle, schreibRechte)`, `rechtEntzogenText(\"lohn_abzuege\", …)`) et src/modules/lohn/components/LohnabzuegeTab.jsx (l.138, l.150, l.210, l.456-458 : `darfAbzug = darfLohn(\"lohn_abzuege\", …)`, `data-recht=\"lohn_abzuege\"`) montre les TROIS defauts ⑦⑧⑨ toujours reparés a l'identique. Ces deux fichiers portent par ailleurs une modification EN COURS, non commitee, mais elle ne touche QUE `abzugStornieren` (le bouton ↩ de reprise) et est datee « S30 (confirmation KONF2) » — un chantier d'une AUTRE voie, sur un AUTRE scenario, qui ne recouvre aucune des six lignes repariert de S19 (verifie ligne a ligne, aucune collision). rechteSpur/App.jsx (defaut ② du Verlauf) n'apparait dans aucun diff en cours. Le verdict VERT du passage precedent est donc CONFIRME STABLE, sans reconnaissance ni supposition : source relue, aucune regression, rien de neuf a mesurer.",
+  "sonde": "scripts/v10/schirm/proben/s19-recht-entzogen-lohnwoche.schirm.mjs — DEJA rejouee au geste ce soir par cette meme voie (docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2.json + SCHIRM-KONF2-VOIE2-SUPP.json) ; NON rejouee une seconde fois ce passage (ordre de Wilfrid 19h50 + aucun fix.json neuf ne concerne S19) — seule une relecture du depot (grep cible) a ete faite ce passage.",
+  "akte": [
+    {
+      "akt": "DEFAUT ⑦ — la porte doit juger le domaine `lohn_abzuege` (case Lohnbuchhaltung), pas `abschluss`. Mesure au geste faite plus tot ce soir : Vorschuss P-KETTE genehmigt pour P-R01-VOLLZEIT (p-rolle-mitarbeiter) ; Administrator decoche Lohnbuchhaltung/Lohnabzuege dans SCHREIBRECHTE ; p-rolle-lohn (session vivante, sans F5) tente la coupe pendant le retrait. Ce passage : relecture du code source seule (aucun geste au navigateur).",
+      "bildschirm": "VERWALTUNG > Lohn (automatisch) > Abzuege (p-rolle-lohn) + VERWALTUNG > Stammdaten > SCHREIBRECHTE (Administrator)",
+      "knopf": "✂ am 15. abgezogen (3 boutons de Vorschuss pleine somme)",
+      "gelesen": "Mesure du soir (reprise) : retrait pose (avant:true → apres:false) ; tentative de coupe pendant le retrait REFUSEE, message nommant a la fois « Lohnabzuege » et « lohn_abzuege » ; comportement suit l'etat de la case Lohnabzuege, jamais celui d'Abschluss. Ce passage : src/modules/antraege/repository.js l.686 relu — `darfLohn(\"lohn_abzuege\", rolle, schreibRechte)` toujours en place, inchange.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "DEFAUT ⑧ — `schreibRechte` (la matrice VIVANTE) doit atteindre la porte comme parametre, pas seulement la liste gravee. Meme situation minimale que ⑦.",
+      "bildschirm": "idem ⑦",
+      "knopf": "idem ⑦",
+      "gelesen": "Mesure du soir : decocher la case CHANGE reellement l'issue de l'ecriture cote porte (refus pendant le retrait, succes redevenu possible apres restitution, sans reconnexion) — preuve boite noire qu'un parametre VIVANT atteint `vorschussAbziehen`. Ce passage : signature `vorschussAbziehen({…, schreibRechte})` relue a l'identique dans le fichier (l.679), et l'appel `abziehen` de LohnabzuegeTab.jsx passe toujours `schreibRechte`.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "DEFAUT ⑨ — les trois boutons de Vorschuss (pleine somme + Teilbetrag) doivent etre gardes par `darfAbzug`, comme les Kraftstoff-Abzuege.",
+      "bildschirm": "VERWALTUNG > Lohn (automatisch) > Abzuege, session p-rolle-lohn",
+      "knopf": "✂ am 15. abgezogen",
+      "gelesen": "Mesure du soir : 3 boutons presents avec le droit ; la porte refuse le clic+confirmation pendant le retrait — protection fonctionnelle confirmee (reactivite VISUELLE mesuree a ~8-11s, hors perimetre de cette ligne, deja consigne comme ecart au bord (2) du scenario, pas au defaut ⑨). Ce passage : `LohnabzuegeTab.jsx` l.138 (`darfAbzug &&`) et l.456-458 (`!darfAbzug &&` / `darfAbzug &&`) relus a l'identique.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Message unifie `rechtEntzogenText(bereich, schreibRechte)` — une seule phrase, partagee ecran+porte, nommant le libelle traduit ET la cle technique.",
+      "bildschirm": "idem ⑦, toast/texte au refus",
+      "knopf": "n/a (lecture)",
+      "gelesen": "Mesure du soir : texte capture contenant a la fois « Lohnabzuege » et « lohn_abzuege ». Ce passage : `rechtEntzogenText` toujours importee et consommee aux deux memes points (repository.js l.20, LohnabzuegeTab.jsx).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "ROUGE ② du mesureur d'origine — la ligne de Verlauf doit porter `ref:{bereich,feld}` (la cle ET le libelle traduit), pas la seule cle nue.",
+      "bildschirm": "PROTOKOLL > Verlauf, session Administrator",
+      "knopf": "n/a (lecture de liste)",
+      "gelesen": "Mesure du soir : deux lignes verbatim lues, portant a la fois « bereich: lohn_abzuege » et « feld: Lohnabzuege » SUR LA MEME LIGNE (retrait puis restitution, dans l'ordre). Ce passage : `rechteSpur` dans src/legacy/App.jsx absente de tout diff en cours — non touchee depuis.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Dette de traduction S30 sortie de la liste `OHNE_UEBERSETZUNG` (banc de langues) — le litteral allemand n'existe plus dans le depot.",
+      "bildschirm": "aucun — liste fixe interne a un fichier de test (banc), jamais rendue a un ecran",
+      "knopf": "n/a",
+      "gelesen": "n/a — non joue par doctrine (une ligne qui ne decrit qu'un banc n'a pas de surface d'ecran)",
+      "verdikt": "kein Bildschirm"
+    }
+  ],
+  "rot": [],
+  "sol": "Rien de neuf seme ce passage (aucun geste au navigateur pour S19). Le sol du passage precedent (Vorschuss P-KETTE pour P-R01-VOLLZEIT, plusieurs occurrences accumulees, NON rendu par doctrine — troupe/sol partage S01-S20) reste tel quel. La case Lohnbuchhaltung/Lohnabzuege de SCHREIBRECHTE a ete verifiee restauree (checked:true) par le passage precedent ; non re-basculee ce passage.",
+  "hors_lot_pour_information": "Un chantier D'UNE AUTRE VOIE, EN COURS et non commite ce soir sur les MEMES fichiers (src/modules/antraege/repository.js, src/modules/lohn/components/LohnabzuegeTab.jsx), etiquete « 05.09.2026 · S30 (CONFIRMATION KONF2) », ajoute le meme couple de gardes (`darfLohn(\"lohn_abzuege\", …)` + `rechtEntzogenText`) a `abzugStornieren` (le bouton ↩ de reprise d'une retenue) — jusqu'ici cette porte-la jugeait encore `abschluss`, une asymetrie signalee par S19.fix.json comme relevant de S30, pas de S19. Verifie : aucune des six lignes repariert de S19 ne porte sur `abzugStornieren` ; ce chantier ne recouvre donc pas mon lot et n'a pas ete evalue ici — a confirmer par la voie qui tient S30.",
+  "joue_par": "voie2 (Sonnet, mesureur), 2026-09-05 nuit — second passage de confirmation KONF2 : relecture de depot uniquement, aucun geste au navigateur (ordre de Wilfrid, 19h50)",
+  "rapports_json": [
+    "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2.json (passage precedent, meme voie, ~20h — retrait S19 non concluant au premier essai)",
+    "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-SUPP.json (complement du passage precedent — retrait, refus, restitution, Verlauf, tous lus VERT)"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "quand": "2026-10-21T19:47:20.965Z",
+  "nav": {
+    "ok": true,
+    "grund": "déjà sur /dokumente"
+  },
+  "body_text_sample": "Wird geladen …\n⚠ STAGING · TEST",
+  "anfordern_anywhere": 0,
+  "radar_gesperrt_count": 0,
+  "radar_baldab_count": 0,
+  "select_m01": {
+    "ok": false,
+    "art": null,
+    "grund": "liste verwaltung.ma-wahl absente ou invisible"
+  },
+  "docs_empty_m01": 1,
+  "doc_rows_m01": 0,
+  "anfordern_after_select_m01": 1478,
+  "types_count": 23,
+  "page_url": "https://josan-app-staging.josan-cockpit.workers.dev/dokumente"
+}

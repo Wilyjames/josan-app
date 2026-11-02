@@ -1,0 +1,399 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "passe": "patience",
+  "erzeugtAm": "2026-10-25T09:45:43.211Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "geduld_sekunden": 150,
+  "build_servi": "index-BpVJWF4F",
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 36 s)",
+    "sekunden": 35.9
+  },
+  "geduldige_schirme": [
+    {
+      "view": "ln",
+      "pfad": "/ln",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /ln"
+      },
+      "pose_apres_sekunden": null,
+      "verdict": "JAMAIS POSÉ en 150 s",
+      "refus": null,
+      "takte": [
+        {
+          "s": 0,
+          "laedt": true,
+          "zeichen": 13575,
+          "schirm_anker": 27
+        },
+        {
+          "s": 5.1,
+          "laedt": true,
+          "zeichen": 13594,
+          "schirm_anker": 27
+        },
+        {
+          "s": 10.1,
+          "laedt": true,
+          "zeichen": 13594,
+          "schirm_anker": 27
+        },
+        {
+          "s": 15.1,
+          "laedt": true,
+          "zeichen": 13594,
+          "schirm_anker": 27
+        },
+        {
+          "s": 20.1,
+          "laedt": true,
+          "zeichen": 13594,
+          "schirm_anker": 27
+        },
+        {
+          "s": 25.1,
+          "laedt": true,
+          "zeichen": 13594,
+          "schirm_anker": 27
+        },
+        {
+          "s": 30.1,
+          "laedt": true,
+          "zeichen": 13594,
+          "schirm_anker": 27
+        },
+        {
+          "s": 35.2,
+          "laedt": true,
+          "zeichen": 13594,
+          "schirm_anker": 27
+        },
+        {
+          "s": 40.2,
+          "laedt": true,
+          "zeichen": 13594,
+          "schirm_anker": 27
+        },
+        {
+          "s": 45.2,
+          "laedt": true,
+          "zeichen": 13594,
+          "schirm_anker": 27
+        },
+        {
+          "s": 50.2,
+          "laedt": true,
+          "zeichen": 13594,
+          "schirm_anker": 27
+        },
+        {
+          "s": 55.2,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 60.2,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 65.2,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 70.2,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 75.2,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 80.5,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 85.5,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 90.5,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 95.5,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 100.5,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 105.6,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 110.6,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 115.6,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 120.7,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 125.7,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 130.7,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 135.7,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 140.7,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        },
+        {
+          "s": 145.7,
+          "laedt": true,
+          "zeichen": 13579,
+          "schirm_anker": 27
+        }
+      ],
+      "final": {
+        "s": 150.7,
+        "pfad": "/ln/kw43-2026",
+        "laedt": true,
+        "zeichen": 13579,
+        "schirm_anker_anzahl": 27,
+        "schirm_ankren": [
+          "schale-schirm-titel",
+          "schale-glocke",
+          "schale-glocke-knopf",
+          "schale-suche-oeffnen",
+          "nav.faden",
+          "nav.faden-gruppe",
+          "nav.faden-schirm",
+          "nav.favorit",
+          "nav.link-kopieren",
+          "josan-band",
+          "josan-band-kopf",
+          "josan-band-weitere",
+          "josan-satz",
+          "josan-dimension",
+          "josan-warum",
+          "josan-erledigen",
+          "josan-spaeter",
+          "ln",
+          "ln-volet-praesenz",
+          "ln-volet-postfach",
+          "ln-volet-dossier",
+          "lnb-ln-anfordern",
+          "lnb-ln-hochladen",
+          "ln.kasten.abgeleitet",
+          "ln.kasten.abgeleitet-oeffnen",
+          "josan-knopf",
+          "josan-knopf-zahl"
+        ],
+        "titres": [
+          "🎯WOMIT ANFANGEN",
+          "06BAUSTELLEN­BOXEN OHNE LN · 19.10-25.10.26"
+        ]
+      }
+    },
+    {
+      "view": "verlauf",
+      "pfad": "/verlauf",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /verlauf"
+      },
+      "pose_apres_sekunden": 25.1,
+      "verdict": "POSÉ (écran LENT, pas mort)",
+      "refus": null,
+      "takte": [
+        {
+          "s": 0,
+          "laedt": true,
+          "zeichen": 1023,
+          "schirm_anker": 13
+        },
+        {
+          "s": 5,
+          "laedt": true,
+          "zeichen": 1023,
+          "schirm_anker": 13
+        },
+        {
+          "s": 10,
+          "laedt": true,
+          "zeichen": 1023,
+          "schirm_anker": 13
+        },
+        {
+          "s": 15,
+          "laedt": true,
+          "zeichen": 1023,
+          "schirm_anker": 13
+        },
+        {
+          "s": 20.1,
+          "laedt": true,
+          "zeichen": 1023,
+          "schirm_anker": 13
+        },
+        {
+          "s": 25.1,
+          "laedt": false,
+          "zeichen": 31317,
+          "schirm_anker": 22
+        }
+      ],
+      "final": {
+        "s": 25.1,
+        "pfad": "/verlauf",
+        "laedt": false,
+        "zeichen": 31317,
+        "schirm_anker_anzahl": 22,
+        "schirm_ankren": [
+          "schale-schirm-titel",
+          "schale-glocke",
+          "schale-glocke-knopf",
+          "schale-suche-oeffnen",
+          "nav.faden",
+          "nav.faden-gruppe",
+          "nav.favorit",
+          "nav.link-kopieren",
+          "josan-band",
+          "josan-band-kopf",
+          "josan-anderswo",
+          "josan-anderswo-zahl",
+          "verlauf",
+          "verlauf.liste",
+          "verlauf.filter-bereich",
+          "verlauf.filter-person",
+          "verlauf.filter-zeitraum",
+          "verlauf.suche",
+          "verlauf.koerper",
+          "verlauf-zeile",
+          "teamleiter-verlauf-richtigstellen",
+          "josan-knopf"
+        ],
+        "titres": [
+          "🧾VERLAUF — WER HAT WAS GETAN⬇ CSV"
+        ]
+      }
+    }
+  ],
+  "checkliste_knoepfe": {
+    "erreicht": true,
+    "anker_vorhanden": [
+      "checkliste.abgleich",
+      "checkliste.akte-anlegen",
+      "checkliste.alle-anzeigen",
+      "checkliste.auftrag",
+      "checkliste.kopf",
+      "checkliste.listenkopf",
+      "checkliste.offen",
+      "checkliste.personal",
+      "checkliste.schirm",
+      "checkliste.schliessen",
+      "checkliste.teil-a",
+      "checkliste.teil-b",
+      "checkliste.version-oeffnen",
+      "checkliste.versionen"
+    ],
+    "knoepfe": [
+      {
+        "anker": "checkliste.schliessen",
+        "text": "✕",
+        "aus": false,
+        "sichtbar": true,
+        "titel": "Schließen"
+      },
+      {
+        "anker": "checkliste.akte-anlegen",
+        "text": "Akte anlegen und Entwurf erzeugen",
+        "aus": false,
+        "sichtbar": true,
+        "titel": "Akte anlegen und Entwurf erzeugen"
+      },
+      {
+        "anker": "checkliste.alle-anzeigen",
+        "text": "Alle anzeigen (6)",
+        "aus": false,
+        "sichtbar": true,
+        "titel": "Alle anzeigen"
+      },
+      {
+        "anker": "checkliste.version-oeffnen",
+        "text": "Version 1zu ergänzen2026-10-08",
+        "aus": false,
+        "sichtbar": true,
+        "titel": "Diese Version öffnen"
+      }
+    ],
+    "ckl_box": 18,
+    "ckl_box_btn": 0
+  },
+  "abgewiesen": [
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden",
+      "mal": 132
+    },
+    {
+      "anfrage": "PATCH sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+      "mal": 91
+    },
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_zurueckziehen",
+      "mal": 1
+    }
+  ],
+  "fehler": [],
+  "schreibversuche_arretees": 224
+}

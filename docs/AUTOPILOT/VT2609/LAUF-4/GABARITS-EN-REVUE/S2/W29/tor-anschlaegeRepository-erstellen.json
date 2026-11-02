@@ -1,0 +1,14 @@
+{
+  "familie": "tor-anschlaegeRepository-erstellen",
+  "schirm": "msgs",
+  "braucht": ["titel", "text", "zielgruppe", "gueltigBis"],
+  "toren": ["anschlaegeRepository.erstellen"],
+  "schritte": [
+    { "fuelle": ".an-form > input.inp", "wert": "$eingabe.titel" },
+    { "fuelle": ".an-form > textarea.inp", "wert": "$eingabe.text" },
+    { "waehle": ".an-form label:has-text(\"Zielgruppe\") .jw-knopf", "wert": "$eingabe.zielgruppe" },
+    { "fuelle": ".an-form label:has-text(\"Gültig bis\") input", "wert": "$eingabe.gueltigBis" },
+    { "klick": ".an-form-row button:has-text(\"Veröffentlichen\")" }
+  ],
+  "anmerkung": "src/modules/anschlaege/components/SchwarzesBrett.jsx:118-132 (erstellen) → anschlaegeRepository.erstellen({titel,text,zielgruppe,gueltigBis:gueltigBis||null,dateiName:dateiName||null,dateiId:dateiIdRef.current||null}). Formulaire .an-form (:248-268, rendu seulement si darfVerwalten), sans ancre propre : titel = premier enfant DIRECT .an-form > input.inp (:250, avant .an-form-row, pas de confusion possible avec un autre .inp de la page) ; text = .an-form > textarea.inp (:251, seul textarea direct de ce formulaire) ; Zielgruppe = JosanWahl scopée par son label exact (:253-257, ZIELGRUPPEN options, value=z.id) ; Gültig bis = DatumFeld (:258-259, span sans classe propre autour d'un <input type=\"date\"> sans classe non plus, cf. DatumFeld — scopé par le label). Bouton .btn-prim \"Veröffentlichen\" (:266). dateiName/dateiId non remplis : les 5 variantes du dossier les portent toutes null (aucun upload exercé). braucht += gueltigBis (toutes les 5 variantes du dossier le portent, mais le pas le cite en forme $eingabe entière — invisible à pruefeSchritte, note de CET du 13.10 — donc ajouté explicitement par précaution)."
+}

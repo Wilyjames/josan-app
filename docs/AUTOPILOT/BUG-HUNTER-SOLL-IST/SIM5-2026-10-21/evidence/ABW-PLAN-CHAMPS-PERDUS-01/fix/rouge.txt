@@ -1,0 +1,62 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3
+
+stderr | src/data/repositories/__tests__/abw-plan-champs-perdus-01.test.js > ABW-PLAN-CHAMPS-PERDUS-01 ① la moitie muette de l'ecriture de la semaine > la copie KV refusee par le serveur n'atteint PAS l'appelant : l'ecriture se declare reussie
+[storage] hors ligne — mis en attente: plan:week:2026-KW45
+
+stderr | src/data/repositories/__tests__/abw-plan-champs-perdus-01.test.js > ABW-PLAN-CHAMPS-PERDUS-01 ⑥ « unveraendert » conclu sur une lecture non rapprochee > la saisie ne part JAMAIS aux tables, et la porte repond « rien n'a change »
+[planung] Double-écriture tables échouée pour 2026-KW45 Error: plan_woche_schreiben: canceling statement due to statement timeout
+    at wurf (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3/src/data/repositories/planung.js:403:48)
+    at tabellenSchreiben (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3/src/data/repositories/planung.js:463:3)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at tabellenAbgleichen (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3/src/data/repositories/planung.js:513:17)
+    at Object.readWeek (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3/src/data/repositories/planung.js:804:22)
+    at C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3/src/data/repositories/__tests__/abw-plan-champs-perdus-01.test.js:379:18
+    at file:///C:/Users/wilfr/josan-pose/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | src/data/repositories/__tests__/abw-plan-champs-perdus-01.test.js > ABW-PLAN-CHAMPS-PERDUS-01 ⑥ « unveraendert » conclu sur une lecture non rapprochee > la saisie ne part JAMAIS aux tables, et la porte repond « rien n'a change »
+[planung] Double-écriture tables échouée pour 2026-KW45 Error: plan_woche_schreiben: canceling statement due to statement timeout
+    at wurf (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3/src/data/repositories/planung.js:403:48)
+    at tabellenSchreiben (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3/src/data/repositories/planung.js:463:3)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at tabellenAbgleichen (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3/src/data/repositories/planung.js:513:17)
+    at Object.readWeek (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3/src/data/repositories/planung.js:804:22)
+    at C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3/src/data/repositories/planung.js:855:22
+    at mitWiederholung (C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3/src/lib/storage.js:1540:16)
+
+ ❯ src/data/repositories/__tests__/abw-plan-champs-perdus-01.test.js (6 tests | 2 failed) 4843ms
+     × la copie KV refusee par le serveur n'atteint PAS l'appelant : l'ecriture se declare reussie 3231ms
+     × la saisie ne part JAMAIS aux tables, et la porte repond « rien n'a change » 294ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/data/repositories/__tests__/abw-plan-champs-perdus-01.test.js > ABW-PLAN-CHAMPS-PERDUS-01 ① la moitie muette de l'ecriture de la semaine > la copie KV refusee par le serveur n'atteint PAS l'appelant : l'ecriture se declare reussie
+AssertionError: la copie KV manquee doit etre NOMMEE a l'appelant: expected [] to include 'kv_kopie_misslungen'
+ ❯ src/data/repositories/__tests__/abw-plan-champs-perdus-01.test.js:239:8
+    237|     expect(Array.isArray(r.hinweise), "la porte rend toujours ses hinw…
+    238|     expect(r.hinweise, "la copie KV manquee doit etre NOMMEE a l'appel…
+    239|       .toContain("kv_kopie_misslungen");
+       |        ^
+    240|   });
+    241| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/data/repositories/__tests__/abw-plan-champs-perdus-01.test.js > ABW-PLAN-CHAMPS-PERDUS-01 ⑥ « unveraendert » conclu sur une lecture non rapprochee > la saisie ne part JAMAIS aux tables, et la porte repond « rien n'a change »
+AssertionError: une lecture qui n'a PAS pu etre rapprochee ne prouve pas que rien n'a change: expected true not to be true // Object.is equality
+ ❯ src/data/repositories/__tests__/abw-plan-champs-perdus-01.test.js:387:12
+    385|     expect(r.unveraendert,
+    386|       "une lecture qui n'a PAS pu etre rapprochee ne prouve pas que ri…
+    387|       .not.toBe(true);
+       |            ^
+    388|     expect(t.lies().blocks[0].d[1][10] || "",
+    389|       "la verite de ce backend — les tables — doit finir par porter la…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  13:15:30
+   Duration  9.93s (transform 6.13s, setup 4.66s, import 129ms, tests 4.84s, environment 0ms)
+

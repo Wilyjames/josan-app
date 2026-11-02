@@ -1,0 +1,51 @@
+# S118-2 — VERT (les DEUX sites convertis)
+# 2026-10-23T00:13:04Z
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S110-4 — l'heure est celle de Berlin, nommee > 22:30 UTC en octobre est 00:30 du lendemain a Berlin 3ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S110-4 — l'heure est celle de Berlin, nommee > l'heure d'hiver se deplace toute seule (Intl, pas un decalage ecrit) 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S110-4 — l'heure est celle de Berlin, nommee > minuit se dit 00:00, jamais 24:00 0ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S110-4 — l'heure est celle de Berlin, nommee > une valeur vide reste vide 0ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S110-4 — l'heure est celle de Berlin, nommee > les trois formateurs du module passent par le MEME 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S110-5 — ce qui reecrit le passe, et ce qui ne le fait pas > OUVRIR quelque chose n'est pas une correction 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S110-5 — ce qui reecrit le passe, et ce qui ne le fait pas > les REouvertures restent des corrections 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S110-5 — ce qui reecrit le passe, et ce qui ne le fait pas > deux retraits ordinaires sont nommement exclus 0ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S110-5 — ce qui reecrit le passe, et ce qui ne le fait pas > les vrais retraits et reprises restent dedans 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S112-7 / S117-3 — zero est un reglage > le magasin des seuils garde un zero regle 0ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S112-7 / S117-3 — zero est un reglage > les livres l'honorent desormais 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S112-7 / S117-3 — zero est un reglage > le lecteur des livres s'accorde avec l'AUTORITE du magasin 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S112-7 / S117-3 — zero est un reglage > plus une seule lecture de seuil ne passe par le || en JavaScript 2ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S111-7 / S111-8 / S112-2 — le parc > l'ADAC se mesure a SON seuil, pas a celui du TUEV (S111-7) 6ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S111-7 / S111-8 / S112-2 — le parc > un protocole de remise qui n'a que `datum` compte (S111-8) 3ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S111-7 / S111-8 / S112-2 — le parc > l'ouverture ne compte que les vehicules MONTRES (S112-2) 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S112-4 — un todo sans date n'appartient a aucune periode > il n'entre plus dans tous les livres 3ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S112-4 — un todo sans date n'appartient a aucune periode > un todo DATE et encore ouvert est toujours porte 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S112-5 — le second versement ne disparait plus en silence > un seul versement : rien de neuf 3ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S112-5 — le second versement ne disparait plus en silence > deux versements : le livre porte le dernier et NOMME l'autre 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S115-1 / S115-3 — le livre du personnel > une demande decidee PENDANT la periode etait bien ouverte au debut (S115-1) 2ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S115-1 / S115-3 — le livre du personnel > une demande SANS DATE n'etait pas ouverte au debut (S115-1) 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S115-1 / S115-3 — le livre du personnel > une demande ouverte et datee compte aux deux bouts (temoin) 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S115-1 / S115-3 — le livre du personnel > une piece qui n'a que `gueltigBis` fait entrer son porteur (S115-3) 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S115-1 / S115-3 — le livre du personnel > une piece dont l'echeance est LOIN ne fait entrer personne (temoin) 0ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S114-5 — un compte tronque s'annonce > une annee ordinaire ne dit rien 5ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S114-5 — un compte tronque s'annonce > une periode de plus de onze ans dit que le compte est coupe 16ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S114-5 — un compte tronque s'annonce > une periode de deux ans n'est plus tronquee du tout (ancien plafond 400) 3ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S115-8 — un mois hors 1..12 n'est pas un mois > « 2026-13 » retombe sur le mois d'aujourd'hui 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S115-8 — un mois hors 1..12 n'est pas un mois > « 2026-00 » aussi 0ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S115-8 — un mois hors 1..12 n'est pas un mois > les douze vrais mois passent inchanges 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S117-1 — le troisieme appelant a son nom > art « dokumentation » ne s'appelle plus « Baustellen-Postfach » 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S117-1 — le troisieme appelant a son nom > les deux postfaecher gardent les leurs 0ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S117-8 / S118-2 / S118-4 / S117-5 > les deux archivages ont chacun leur try et leur motif (S117-8) 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S117-8 / S118-2 / S118-4 / S117-5 > l'inventaire du ZIP passe par archivName avec `gesehen` (S118-2) 0ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S117-8 / S118-2 / S118-4 / S117-5 > le reglage des seuils lit et ecrit DANS la file (S118-4) 0ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S117-8 / S118-2 / S118-4 / S117-5 > le reglage des seuils fonctionne toujours, et fond sur le relu (S118-4) 9ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S117-8 / S118-2 / S118-4 / S117-5 > deux reglages simultanes ne se perdent plus (S118-4) 1ms
+ ✓ src/__tests__/bugs947/l08/LOW-dokumentation.test.js > S117-8 / S118-2 / S118-4 / S117-5 > l'ecran distingue le depot ECHOUE du fichier DISPARU (S117-5) 0ms
+
+ Test Files  1 passed (1)
+      Tests  39 passed (39)
+   Start at  02:13:05
+   Duration  5.49s (transform 4.47s, setup 2.86s, import 2.37s, tests 80ms, environment 0ms)
+

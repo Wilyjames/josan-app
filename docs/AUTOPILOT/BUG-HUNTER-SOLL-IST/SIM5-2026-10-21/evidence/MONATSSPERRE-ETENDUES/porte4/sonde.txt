@@ -1,0 +1,15 @@
+=== SONDE : l'ETENDUE du retour retiree, la fin effacee seule ===
+sonde appliquee
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-4-le-retour-du-sejour.test.js (7 tests | 4 failed) 3510ms
+     × ① la fonction pure nomme TOUS les mois où les nuits reviennent, pas seulement la fin effacée 13ms
+     × ② LE TERME RENDU : quand le retour repose une fin connue, l'étendue s'arrête à ELLE 2ms
+     × ③ un AOÛT clos refuse le retour, et le refus nomme août 2849ms
+     × ④ et RIEN n'est écrit quand le verrou refuse : la fin est toujours là 217ms
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-4-le-retour-du-sejour.test.js:91:8
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-4-le-retour-du-sejour.test.js:103:8
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-4-le-retour-du-sejour.test.js:112:77
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-4-le-retour-du-sejour.test.js:122:75
+      Tests  4 failed | 3 passed (7)
+
+=== RENDU A SON ETAT ===
+      Tests  7 passed (7)

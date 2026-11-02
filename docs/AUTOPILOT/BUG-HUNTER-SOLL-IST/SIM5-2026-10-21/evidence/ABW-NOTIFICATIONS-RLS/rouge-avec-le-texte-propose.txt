@@ -1,0 +1,41 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ × src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée > ① la policy de la cloche appelle sa fonction NUE, là où ses voisines enveloppent 12ms
+   → l'appel est nu: expected '((an IS NOT NULL) AND (an IN ( SELECT…' not to match /\(\s*SELECT[\s\S]*eigene_meldungs_ka…/i
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée > ② l'inventaire : NEUF policies l'appellent, 17 fois par ligne 39ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · le mécanisme, compté > ③ le réflexe `(select f())` de la maison NE COMPILE PAS pour un tableau 7ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · le mécanisme, compté > ④ nue : UN appel par ligne. Enveloppée : un nombre CONSTANT. 35ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · le mécanisme, compté > ⑤ le plan le dit aussi : filtre par ligne d'un côté, SubPlan haché de l'autre 21ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · le correctif ne change AUCUN droit > ⑥ sur les vraies lignes et pour chaque compte, les deux prédicats disent la MÊME chose 8ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · le correctif ne change AUCUN droit > ⑦ et les canaux restent EXACTEMENT ceux de la maison — rien d'ajouté, rien d'ôté 3ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · qui paie, et qui ne paie pas > ⑧ le cron ne paie PAS cette RLS : push_uhr_ticken est security definer 1ms
+ ✓ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · qui paie, et qui ne paie pas > ⑨ la fonction coûteuse touche profiles trois fois et mitarbeiter une fois, par appel 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js > ABW-STAGING-NOTIFICATIONS-LANGSAM-01 · la policy installée > ① la policy de la cloche appelle sa fonction NUE, là où ses voisines enveloppent
+AssertionError: l'appel est nu: expected '((an IS NOT NULL) AND (an IN ( SELECT…' not to match /\(\s*SELECT[\s\S]*eigene_meldungs_ka…/i
+
+- Expected:
+/\(\s*SELECT[\s\S]*eigene_meldungs_kanaele/i
+
++ Received:
+"((an IS NOT NULL) AND (an IN ( SELECT unnest(eigene_meldungs_kanaele()) AS unnest)))"
+
+ ❯ src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js:173:43
+    171|     expect(an.qual).toContain("eigene_meldungs_kanaele()");
+    172|     // NUE : l'appel n'est pas dans un sous-select.
+    173|     expect(an.qual, "l'appel est nu").not.toMatch(/\(\s*SELECT[\s\S]*e…
+       |                                           ^
+    174|
+    175|     // sa voisine sur la MÊME table enveloppe, elle.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  23:16:13
+   Duration  9.15s (transform 2.72s, setup 3.13s, import 56ms, tests 5.80s, environment 0ms)
+

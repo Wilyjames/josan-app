@@ -1,0 +1,237 @@
+// ============================================================
+//  MaterialLage — Konzept Optimierung 08.08 §6, l'écran.
+//    6.3 l'état RÉEL du stock, lu à travers les neuf états du concept
+//    6.2 ce qui est réutilisable avant de sortir du neuf
+//    6.6 ce que le matériel coûte pour rien
+//
+//  Les trois volets qui font gagner de l'argent tout de suite. La
+//  prévision (6.1), le retour par exception (6.4) et la cascade Storniert
+//  (6.5) se jouent dans les écrans où le geste a lieu — pas ici.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { clean, euro } from "../../../lib/format.js";
+import { frage } from "../../../lib/frage.js";
+import {
+  MAT_LAGE, LAGE_WORT, lageVon, bestandsLage, wiederverwendung, materialAnalyse,
+} from "../bestandslage.js";
+
+const LAGE_FARBE = {
+  verfuegbar: "green", reserviert: "amber", vorbereitet: "amber", unterwegs: "blue",
+  geliefert: "blue", benutzt: "slate", zurueck: "green", defekt: "red", verloren: "red",
+};
+
+/**
+ * `positionen` : ce qui est actuellement dehors ou promis, une ligne par
+ * article et par endroit — [{ artikelId, name, menge, status, baustelle,
+ * preisCt?, seitTagen?, benutzt? }].
+ * `bestand` : le stock du Lager — [{ artikelId, name, menge, minMenge?,
+ * verbrauch30? }].
+ */
+export default function MaterialLage({ positionen = [], bestand = [] }) {
+  const [suche, setSuche] = useState("");
+
+  const lage = useMemo(() => bestandsLage([
+    ...bestand.map((a) => ({ menge: a.menge, status: "im Lager" })),
+    ...positionen,
+  ]), [positionen, bestand]);
+
+  const analyse = useMemo(() => materialAnalyse(positionen, bestand), [positionen, bestand]);
+
+  // ------------------------------------------------------------
+  //  04.09.2026 (règle 2 de Wilfrid) — audit C-6 / C-7 : les tuiles de « CE QUE
+  //  LE MATÉRIEL COÛTE POUR RIEN » nommaient une perte en euros et ne
+  //  s'ouvraient sur rien. Cet écran est monté par le legacy avec DEUX props
+  //  seulement (`positionen`, `bestand`) : aucun `goto` n'arrive ici, et le
+  //  fabriquer demanderait de toucher un fichier qui ne m'appartient pas.
+  //  La tuile ouvre donc la BOÎTE DE LECTURE de la maison : elle détaille ce
+  //  que la ligne agrège et NOMME l'écran où les mouvements se corrigent.
+  // ------------------------------------------------------------
+  const verlustLesen = (v) => frage({
+    titel: `🚧 ${v.baustelle}`,
+    text: [v.verloren > 0 ? `${v.verloren} ${tt("verloren")}` : null,
+      v.defekt > 0 ? `${v.defekt} ${tt("defekt")}` : null,
+      euro(v.wertCt / 100)].filter(Boolean).join(" · "),
+    details: tt("Jede einzelne Meldung steht im Verlauf des Material-Journals — dort wird sie auch korrigiert."),
+    gefahr: false, okLabel: tt("Schließen"),
+  });
+  const immobilLesen = (x) => frage({
+    titel: `${x.menge}× ${clean(x.name)}`,
+    text: `🚧 ${x.baustelle} · ${x.tage} ${tt("Tage")} · ${euro(x.wertCt / 100)}`,
+    details: tt("Diese Menge liegt draußen, ohne gebraucht zu werden.") + " "
+      + tt("In der Echtzeit-Übersicht des Material-Journals lässt sie sich zurückholen oder umbuchen."),
+    gefahr: false, okLabel: tt("Schließen"),
+  });
+  /** Enter/Espace = clic : ce qui s'ouvre à la souris s'ouvre au clavier. */
+  const tasteOeffnen = (fn) => (ev) => {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    ev.preventDefault(); fn();
+  };
+
+  // 6.2 — pour l'article cherché : qu'est-ce qui traîne déjà dehors ?
+  const wieder = useMemo(() => {
+    const n = clean(suche);
+    if (!n) return null;
+    const treffer = [...bestand, ...positionen]
+      .find((a) => clean(a.name).toLowerCase().includes(n.toLowerCase()));
+    if (!treffer) return null;
+    return { name: treffer.name, ...wiederverwendung(
+      { artikelId: treffer.artikelId, name: treffer.name, menge: 9999 },
+      { vorhanden: positionen.map((p) => ({ ...p, lage: p.lage || lageVon(p.status) })) }) };
+  }, [suche, positionen, bestand]);
+
+  return (
+    // 05.09.2026, ronde PREMIUM — `mat-lage` n'ajoute aucun texte et ne
+    // déplace rien : c'est l'ancre qui permet à la feuille de donner à CET
+    // écran la matière du territoire (cartes, chiffres tabulaires, anneau
+    // de focus sur les tuiles cliquables) sans toucher au `.kf-lt` que onze
+    // autres écrans partagent.
+    <div className="kf-lt mat-lage">
+      {/* ---------- 6.3 ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📦</span>
+          <span className="sec-t">{tt("BESTANDSLAGE")}</span>
+          <span className="sec-act fns">{lage.gesamt} {tt("Einheiten")}</span>
+        </div>
+        <div className="sec-b">
+          <div className="hint">{tt("Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht.")}</div>
+          <div className="kf-zahlen" style={{ marginTop: 10 }}>
+            {MAT_LAGE.filter((l) => lage[l] > 0).map((l) => (
+              <div key={l} className="kf-zahl">
+                <b className={"tnum " + (LAGE_FARBE[l] || "")}>{lage[l]}</b>
+                <span>{tt(LAGE_WORT[l])}</span>
+              </div>
+            ))}
+            <div className="kf-zahl"><b className="tnum green">{lage.frei}</b>
+              <span>{tt("frei verfügbar")}</span></div>
+            <div className="kf-zahl"><b className="tnum amber">{lage.gebunden}</b>
+              <span>{tt("gebunden")}</span></div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 6.2 ---------- */}
+      <section className="sec" data-anker="material-lage-reutilisation">
+        <div className="sec-h"><span className="sec-n">♻</span>
+          <span className="sec-t">{tt("VOR DEM NEU-AUSGEBEN")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nachweislich unbenutzt, oder auf einer Baustelle nebenan — in dieser Reihenfolge.")}</div>
+          {/* 04.09.2026, audit des champs (R7) : la maison a déjà `.inp.search`
+              (max-width 280) — 320 px réinventait la largeur pour rien. */}
+          <label className="lbl" style={{ marginTop: 8 }}>{tt("Artikel suchen")}
+            <input className="inp search" value={suche}
+              placeholder={tt("Artikel suchen …")} onChange={(e) => setSuche(e.target.value)} /></label>
+          {wieder && (
+            <div className="kf-liste" style={{ marginTop: 10 }}>
+              {!wieder.quellen.length && (
+                <div className="hint">{clean(wieder.name)}: {tt("nichts wiederverwendbar — neu ausgeben")}</div>
+              )}
+              {wieder.quellen.map((q, i) => (
+                <div key={i} className="kf-item gruen">
+                  <div className="kf-item-h">
+                    <b className="kf-item-t">{`${q.nutzbar}× ${clean(wieder.name)}`}</b>
+                    <span className="grow" />
+                    <span className="kf-chip gruen">{tt(q.grund)}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ---------- 6.6 ---------- */}
+      <section className="sec" data-anker="material-lage-cout-pour-rien">
+        <div className="sec-h"><span className="sec-n">📉</span>
+          <span className="sec-t">{tt("WAS DAS MATERIAL UMSONST KOSTET")}</span>
+          <span className="sec-act fns">{tt(analyse.text)}</span>
+        </div>
+        <div className="sec-b">
+          {analyse.verlusteJeBaustelle.length > 0 && (
+            <>
+              <div className="lbl">{tt("Verluste & Schäden je Baustelle")}</div>
+              <div className="kf-liste">
+                {analyse.verlusteJeBaustelle.map((v) => (
+                  <div key={v.baustelle} className="kf-item rot klickbar"
+                    role="button" tabIndex={0} title={tt("Öffnen")}
+                    onClick={() => verlustLesen(v)} onKeyDown={tasteOeffnen(() => verlustLesen(v))}>
+                    <div className="kf-item-h"><b className="kf-item-t">{v.baustelle}</b>
+                      <span className="grow" />
+                      {v.verloren > 0 && <span className="kf-chip rot">{v.verloren} {tt("verloren")}</span>}
+                      {v.defekt > 0 && <span className="kf-chip orange">{v.defekt} {tt("defekt")}</span>}
+                      <b className="tnum">{euro(v.wertCt / 100)}</b>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {analyse.immobil.length > 0 && (
+            <>
+              <div className="lbl" style={{ marginTop: 10 }}>{tt("Liegt draußen und wird nicht gebraucht")}</div>
+              <div className="kf-liste">
+                {analyse.immobil.slice(0, 8).map((x, i) => (
+                  <div key={i} className="kf-item orange klickbar"
+                    role="button" tabIndex={0} title={tt("Öffnen")}
+                    onClick={() => immobilLesen(x)} onKeyDown={tasteOeffnen(() => immobilLesen(x))}>
+                    <div className="kf-item-h"><b className="kf-item-t">{`${x.menge}× ${x.name}`}</b>
+                      <span className="grow" />
+                      <span className="kf-chip grau">{x.baustelle}</span>
+                      <span className="kf-chip orange">{x.tage} {tt("Tage")}</span>
+                      <b className="tnum">{euro(x.wertCt / 100)}</b>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {analyse.knapp.length > 0 && (
+            <>
+              <div className="lbl" style={{ marginTop: 10 }}>{tt("Unter Mindestbestand")}</div>
+              <div className="kf-liste">
+                {/* BUGS-947 · S170-7 — DEUX ARTICLES DU MEME NOM NE PARTAGENT
+                    PAS UNE CLE. Le nom NU, pose en cle, fabriquait des doublons
+                    des que le catalogue porte deux homonymes (le meme doublon
+                    qui causait S175-8) : React avertit, et il peut reutiliser
+                    la mauvaise ligne au re-rendu — un chiffre de stock sous le
+                    mauvais nom. L'id quand il existe, sinon le nom ET le rang,
+                    qui est unique par construction. */}
+                {analyse.knapp.map((k, i) => (
+                  <div key={k.id ?? `${k.name}|${i}`} className="kf-item rot">
+                    <div className="kf-item-h"><b className="kf-item-t">{k.name}</b>
+                      <span className="grow" />
+                      <span className="fns">{k.menge} / {k.minMenge}</span>
+                      <span className="kf-chip rot">−{k.fehlt}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {analyse.ueberbestand.length > 0 && (
+            <>
+              <div className="lbl" style={{ marginTop: 10 }}>{tt("Überbestand — Geld, das im Regal liegt")}</div>
+              <div className="kf-liste">
+                {/* BUGS-947 · S170-7 — meme regle pour la liste du surstock. */}
+                {analyse.ueberbestand.slice(0, 8).map((u, i) => (
+                  <div key={u.id ?? `${u.name}|${i}`} className="kf-item">
+                    <div className="kf-item-h"><b className="kf-item-t">{u.name}</b>
+                      <span className="grow" />
+                      <span className="fns">{u.menge} {tt("auf Lager")}</span>
+                      <span className="kf-chip grau">
+                        {u.monate == null ? tt("nie verbraucht") : `${u.monate} ${tt("Monate Vorrat")}`}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {analyse.text === "nichts Auffälliges" && (
+            <div className="hint">{tt("Nichts Auffälliges — kein Verlust, nichts Liegengebliebenes.")}</div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,258 @@
+{
+ "tor": "fahrgemeinschaftenRepository.bestaetigen",
+ "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.bestaetigen (src/modules/fahrgemeinschaft/repository.js:721)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "daten": 5,
+  "akteur": 5,
+  "basis": 2,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "fahrgemeinschaft: fahrgemeinschaft",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "fahrgemeinschaft: glocke",
+  "einsatzleiter: glocke",
+  "fuhrpark: glocke",
+  "qm: fahrgemeinschaft",
+  "gf: fahrgemeinschaft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
+  "akteur": {
+   "profil": "fahrgemeinschaft",
+   "konto": "p-rolle-fahrgemeinschaft"
+  },
+  "eingabe": {
+   "daten": {
+    "id": "fgv:2026-11-26:vt2609-b01-frankfurt:m03",
+    "datum": "2026-11-26",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "uhrzeit": "13:00",
+    "fahrer": {
+     "maId": "m03",
+     "name": "Camille Perrin",
+     "start": "Im Hauptbahnhof, 60329 Frankfurt",
+     "startQuelle": "wohnort"
+    },
+    "fahrzeugId": "vt2609-fz-01",
+    "fahrzeugArt": "dienst",
+    "kennzeichen": "F-VT 2601",
+    "plaetze": 8,
+    "mitfahrer": [
+     {
+      "maId": "m05",
+      "name": "Lukas Brandt",
+      "start": "Mainzer Landstr. 10, 60329 Frankfurt",
+      "startQuelle": "wohnort"
+     }
+    ],
+    "treffpunkt": "Sammelplatz VT2609 Frankfurt",
+    "abfahrtZeit": "13:00",
+    "simulation": false,
+    "fahrzeuge": "{liste du Fuhrpark VT2609}",
+    "pruefung": "{plan du jour, Fuhrpark, Führerscheine}"
+   },
+   "akteur": "Nils Broder"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Nils Broder : une Fahrgemeinschaft Bestätigt (pièce neuve) posée à partir d'un Vorschlag ; le Vorschlag source quitte la file (fahrgemeinschaftenRepository.bestaetigen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|fahrgemeinschaft|fg-bestaetigen|B01-M03#v3",
+   "rezept": {
+    "anker": [
+     "fg.vorschlag"
+    ],
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg.vorschlag-bestaetigen",
+      "nav": true
+     },
+     {
+      "klick": "fg.bestaetigen"
+     }
+    ]
+   },
+   "eingabe": {
+    "baustelle": "VT2609-B01 Frankfurt",
+    "datum": "2026-11-26",
+    "abfahrtZeit": "13:00",
+    "fahrer": "M03",
+    "kennzeichen": "F-VT 2601",
+    "mitfahrer": [
+     "M05"
+    ],
+    "treffpunkt": "Sammelplatz VT2609 Frankfurt"
+   }
+  },
+  {
+   "id": "2026-11-26|fahrgemeinschaft|fg-bestaetigen|B02-M09#v3",
+   "rezept": {
+    "anker": [
+     "fg.vorschlag"
+    ],
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg.vorschlag-bestaetigen",
+      "nav": true
+     },
+     {
+      "klick": "fg.bestaetigen"
+     }
+    ]
+   },
+   "eingabe": {
+    "baustelle": "VT2609-B02 Mannheim",
+    "datum": "2026-11-26",
+    "abfahrtZeit": "06:00",
+    "fahrer": "M09",
+    "kennzeichen": "MA-VT 2602",
+    "mitfahrer": [
+     "M06"
+    ],
+    "treffpunkt": "Sammelplatz VT2609 Mannheim"
+   }
+  },
+  {
+   "id": "2026-11-26|fahrgemeinschaft|fg-bestaetigen|B03-M11#v3",
+   "rezept": {
+    "anker": [
+     "fg.vorschlag"
+    ],
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg.vorschlag-bestaetigen",
+      "nav": true
+     },
+     {
+      "klick": "fg.bestaetigen"
+     }
+    ]
+   },
+   "eingabe": {
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "datum": "2026-11-26",
+    "abfahrtZeit": "06:00",
+    "fahrer": "M11",
+    "kennzeichen": "KA-VT 2603",
+    "mitfahrer": [
+     "M08"
+    ],
+    "treffpunkt": "Sammelplatz VT2609 Karlsruhe"
+   }
+  },
+  {
+   "id": "2026-11-26|fahrgemeinschaft|fg-bestaetigen|B04-M13#v3",
+   "rezept": {
+    "anker": [
+     "fg.vorschlag"
+    ],
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg.vorschlag-bestaetigen",
+      "nav": true
+     },
+     {
+      "klick": "fg.bestaetigen"
+     }
+    ]
+   },
+   "eingabe": {
+    "baustelle": "VT2609-B04 Saarbrücken",
+    "datum": "2026-11-26",
+    "abfahrtZeit": "06:00",
+    "fahrer": "M13",
+    "kennzeichen": "SB-VT 2604",
+    "mitfahrer": [
+     "M12"
+    ],
+    "treffpunkt": "Sammelplatz VT2609 Saarbrücken"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage",
+   "input": "« Bestätigen » → fahrgemeinschaftBestaetigen (commande, lib/befehle.metier.js:96-113 ) ou directement fahrgemeinschaftenRepository.bestaetigen(daten,…",
+   "anker": "einsatzleiter-fg-vorschlag-valider",
+   "szenario": "BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider"
+  },
+  {
+   "profil": "fahrgemeinschaft",
+   "funktion": "Vorschläge › ✓ Bestätigen",
+   "input": "Écran Vorschläge, carte de la proposition, ✓ Bestätigen — un mini-formulaire demande Treffpunkt et heure de départ. Commande fahrgemeinschaftBestaeti…",
+   "anker": "fg-bestaetigen",
+   "szenario": "BE|fahrgemeinschaft|fg-bestaetigen"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+=== ROUGE D'ABORD — les deux correctifs MIS DE CÔTÉ (verlauf.js et VerlaufView.jsx remis à HEAD), les deux bancs du lot ===
+--- banc OPT-02 (8 clauses)
+     × il rend le nombre du compteur, sans lire une seule tranche 380ms
+     × et SURTOUT il NE SÈME PAS : compteur absent → `null`, pas une lecture entière 109ms
+     × la lecture des entrées est CONDITIONNÉE, et `mitArchiv` est aux dépendances 6ms
+     × la tuile et le bouton passent par le compteur, et nomment l'inconnu 5ms
+     × l'écran corrige ses DEUX drapeaux par le compte — au chargement et après une Richtigstellung 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 3 passed (8)
+--- banc OPT-01 ⑦, branche « compteur » (il MESURE l'autre forme, donc il reste vert : c'est voulu)
+      Tests  9 passed (9)

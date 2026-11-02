@@ -1,0 +1,141 @@
+{
+ "tor": "rueckRepository.fallErledigt",
+ "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:706)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "entschiedenVon": 6,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: unbest",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "lohn: unbest",
+  "gf: unbest"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|rueckRepository.fallErledigt#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "id": "pf-vt2609-k4-01",
+   "entschiedenVon": "Marek Wolf",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:planungsfaelle"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : un planungs_fall (conflit d'absence) clos : status entschieden, auteur et heure (state:planungsfaelle) (rueckRepository.fallErledigt), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|einsatzleiter|passage|rueckRepository.fallErledigt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|lohn|falscher-akteur|rueckRepository.fallErledigt#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|rueckRepository.fallErledigt#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.fallErledigt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|ohne-r2|rueckRepository.fallErledigt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.fallErledigt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-unbest-fall-erledigt#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-3.mjs",
+    "anker": [
+     "einsatzleiter-unbest-fall-erledigt"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Bestätigungen — marquer un Planungs-Fall comme résolu"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Bestätigungen — marquer un Planungs-Fall comme résolu",
+   "input": "« ✓ Als entschieden markieren » → rueckRepository.fallErledigt(f.id, wer) ( UnbestaetigtBoard.jsx:492-493 ). Trace planungs_fall_entschieden (libellé…",
+   "anker": "einsatzleiter-unbest-fall-erledigt",
+   "szenario": "BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt"
+  }
+ ]
+}

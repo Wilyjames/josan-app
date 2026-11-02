@@ -1,0 +1,310 @@
+{
+ "schema": "sim5-korrektur-lohn-scenario15-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T00:39:28.145Z",
+ "ordre": "d2 (25.10) sur ordre de Wilfrid : mesurer le module Lohn contre le Grand scénario n°15 « Lohn complet », docs/ANFORDERUNGEN-WORTLAUT.md:3178",
+ "tete_annoncee_par_la_coordination": "5dacd70bd (train 12 + hotfix)",
+ "build_servi_lu_sur_la_page": "index-BmqQyz9R.js",
+ "soll_source": "docs/ANFORDERUNGEN-WORTLAUT.md:3178 (item 20, dictée du 09.08.2026) ; règles de chaque ligne : src/lib/lohn.js:89-98 et :141, src/modules/lohn/logic.js:64 et :186-190, src/lib/funktionen.js:192-203, src/lib/lohn.js:1097-1115 ; ligne ② appuyée par le Wortlaut daté du 18.07.2026 « s'il ne confirme pas, il reste au rouge »",
+ "cartes_des_ecrans": [
+  {
+   "vue": "lohnmonat",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin": "/lohnmonat",
+   "build_servi": "index-BmqQyz9R.js",
+   "sections": [
+    "LOHN-GRUNDLAGE OKTOBER 2026 — ALLE MITARBEITER",
+    "LOHN-FREIGABE (LO) — OFFEN IM OKTOBER 2026"
+   ],
+   "nb_tables": 1,
+   "ancres": [
+    "menue-tutorial",
+    "menue-gruppe-SMART",
+    "menue-gruppe-kopf-SMART",
+    "menue-gruppe-pin-SMART",
+    "menue-eintrag-lage",
+    "menue-eintrag-assistent",
+    "menue-gruppe-STEUERUNG",
+    "menue-gruppe-kopf-STEUERUNG",
+    "menue-gruppe-pin-STEUERUNG",
+    "menue-eintrag-monat",
+    "menue-gruppe-PLANUNG",
+    "menue-gruppe-kopf-PLANUNG",
+    "menue-gruppe-pin-PLANUNG",
+    "menue-eintrag-plan",
+    "menue-eintrag-quartal",
+    "menue-eintrag-bilanz",
+    "menue-eintrag-postfach",
+    "menue-eintrag-datencenter",
+    "menue-eintrag-fuel",
+    "menue-gruppe-KOMMUNIKATION",
+    "menue-gruppe-kopf-KOMMUNIKATION",
+    "menue-gruppe-pin-KOMMUNIKATION",
+    "menue-eintrag-unbest",
+    "menue-eintrag-durchfuehrung",
+    "menue-eintrag-msgs",
+    "menue-eintrag-antr",
+    "menue-eintrag-abwesenheiten",
+    "menue-gruppe-MEINE AUFGABEN",
+    "menue-gruppe-kopf-MEINE AUFGABEN",
+    "menue-gruppe-pin-MEINE AUFGABEN",
+    "menue-eintrag-todos",
+    "menue-gruppe-VERWALTUNG",
+    "menue-gruppe-kopf-VERWALTUNG",
+    "menue-gruppe-pin-VERWALTUNG",
+    "menue-eintrag-lohnauto",
+    "menue-eintrag-lohn",
+    "menue-eintrag-lohnmonat",
+    "menue-eintrag-loehne",
+    "menue-gruppe-QUALITÄT",
+    "menue-gruppe-kopf-QUALITÄT"
+   ],
+   "konditionen": {
+    "nurBestaetigt": null,
+    "ausfallBezahltZuschlaege": null,
+    "rundung": null
+   },
+   "zuschlag_saetze": null,
+   "mois": [],
+   "bandeaux": []
+  },
+  {
+   "vue": "lohnauto",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin": "/lohnauto",
+   "build_servi": "index-BmqQyz9R.js",
+   "sections": [
+    "PRÜFASSISTENT · 2026-10",
+    "LOHN-MONAT — AUTOMATISCH",
+    "MONATSABSCHLUSS — Oktober 2026"
+   ],
+   "nb_tables": 1,
+   "ancres": [
+    "menue-tutorial",
+    "menue-gruppe-SMART",
+    "menue-gruppe-kopf-SMART",
+    "menue-gruppe-pin-SMART",
+    "menue-eintrag-lage",
+    "menue-eintrag-assistent",
+    "menue-gruppe-STEUERUNG",
+    "menue-gruppe-kopf-STEUERUNG",
+    "menue-gruppe-pin-STEUERUNG",
+    "menue-eintrag-monat",
+    "menue-gruppe-PLANUNG",
+    "menue-gruppe-kopf-PLANUNG",
+    "menue-gruppe-pin-PLANUNG",
+    "menue-eintrag-plan",
+    "menue-eintrag-quartal",
+    "menue-eintrag-bilanz",
+    "menue-eintrag-postfach",
+    "menue-eintrag-datencenter",
+    "menue-eintrag-fuel",
+    "menue-gruppe-KOMMUNIKATION",
+    "menue-gruppe-kopf-KOMMUNIKATION",
+    "menue-gruppe-pin-KOMMUNIKATION",
+    "menue-eintrag-unbest",
+    "menue-eintrag-durchfuehrung",
+    "menue-eintrag-msgs",
+    "menue-eintrag-antr",
+    "menue-eintrag-abwesenheiten",
+    "menue-gruppe-MEINE AUFGABEN",
+    "menue-gruppe-kopf-MEINE AUFGABEN",
+    "menue-gruppe-pin-MEINE AUFGABEN",
+    "menue-eintrag-todos",
+    "menue-gruppe-VERWALTUNG",
+    "menue-gruppe-kopf-VERWALTUNG",
+    "menue-gruppe-pin-VERWALTUNG",
+    "menue-eintrag-lohnauto",
+    "menue-eintrag-lohn",
+    "menue-eintrag-lohnmonat",
+    "menue-eintrag-loehne",
+    "menue-gruppe-QUALITÄT",
+    "menue-gruppe-kopf-QUALITÄT"
+   ],
+   "konditionen": {
+    "nurBestaetigt": null,
+    "ausfallBezahltZuschlaege": null,
+    "rundung": null
+   },
+   "zuschlag_saetze": null,
+   "mois": [],
+   "bandeaux": []
+  },
+  {
+   "vue": "lohn",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin": "/lohn",
+   "build_servi": "index-BmqQyz9R.js",
+   "sections": [
+    "LOHNABRECHNUNG HOCHLADEN",
+    "ABGELEGTE ABRECHNUNGEN (0)"
+   ],
+   "nb_tables": 0,
+   "ancres": [
+    "menue-tutorial",
+    "menue-gruppe-SMART",
+    "menue-gruppe-kopf-SMART",
+    "menue-gruppe-pin-SMART",
+    "menue-eintrag-lage",
+    "menue-eintrag-assistent",
+    "menue-gruppe-STEUERUNG",
+    "menue-gruppe-kopf-STEUERUNG",
+    "menue-gruppe-pin-STEUERUNG",
+    "menue-eintrag-monat",
+    "menue-gruppe-PLANUNG",
+    "menue-gruppe-kopf-PLANUNG",
+    "menue-gruppe-pin-PLANUNG",
+    "menue-eintrag-plan",
+    "menue-eintrag-quartal",
+    "menue-eintrag-bilanz",
+    "menue-eintrag-postfach",
+    "menue-eintrag-datencenter",
+    "menue-eintrag-fuel",
+    "menue-gruppe-KOMMUNIKATION",
+    "menue-gruppe-kopf-KOMMUNIKATION",
+    "menue-gruppe-pin-KOMMUNIKATION",
+    "menue-eintrag-unbest",
+    "menue-eintrag-durchfuehrung",
+    "menue-eintrag-msgs",
+    "menue-eintrag-antr",
+    "menue-eintrag-abwesenheiten",
+    "menue-gruppe-MEINE AUFGABEN",
+    "menue-gruppe-kopf-MEINE AUFGABEN",
+    "menue-gruppe-pin-MEINE AUFGABEN",
+    "menue-eintrag-todos",
+    "menue-gruppe-VERWALTUNG",
+    "menue-gruppe-kopf-VERWALTUNG",
+    "menue-gruppe-pin-VERWALTUNG",
+    "menue-eintrag-lohnauto",
+    "menue-eintrag-lohn",
+    "menue-eintrag-lohnmonat",
+    "menue-eintrag-loehne",
+    "menue-gruppe-QUALITÄT",
+    "menue-gruppe-kopf-QUALITÄT"
+   ],
+   "konditionen": {
+    "nurBestaetigt": null,
+    "ausfallBezahltZuschlaege": null,
+    "rundung": null
+   },
+   "zuschlag_saetze": null,
+   "mois": [
+    {
+     "type": "input:month",
+     "valeur": "2026-10"
+    }
+   ],
+   "bandeaux": []
+  },
+  {
+   "vue": "loehne",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin": "/loehne",
+   "build_servi": "index-BmqQyz9R.js",
+   "sections": [
+    "FUNKTIONSZUSATZ (€/H) — AUSGANGSWERT, KEIN ALLGEMEINER FALL",
+    "VERTRAGSVOLUMEN (STD./MONAT) — JE VERTRAGSART",
+    "STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
+   ],
+   "nb_tables": 3,
+   "ancres": [
+    "menue-tutorial",
+    "menue-gruppe-SMART",
+    "menue-gruppe-kopf-SMART",
+    "menue-gruppe-pin-SMART",
+    "menue-eintrag-lage",
+    "menue-eintrag-assistent",
+    "menue-gruppe-STEUERUNG",
+    "menue-gruppe-kopf-STEUERUNG",
+    "menue-gruppe-pin-STEUERUNG",
+    "menue-eintrag-monat",
+    "menue-gruppe-PLANUNG",
+    "menue-gruppe-kopf-PLANUNG",
+    "menue-gruppe-pin-PLANUNG",
+    "menue-eintrag-plan",
+    "menue-eintrag-quartal",
+    "menue-eintrag-bilanz",
+    "menue-eintrag-postfach",
+    "menue-eintrag-datencenter",
+    "menue-eintrag-fuel",
+    "menue-gruppe-KOMMUNIKATION",
+    "menue-gruppe-kopf-KOMMUNIKATION",
+    "menue-gruppe-pin-KOMMUNIKATION",
+    "menue-eintrag-unbest",
+    "menue-eintrag-durchfuehrung",
+    "menue-eintrag-msgs",
+    "menue-eintrag-antr",
+    "menue-eintrag-abwesenheiten",
+    "menue-gruppe-MEINE AUFGABEN",
+    "menue-gruppe-kopf-MEINE AUFGABEN",
+    "menue-gruppe-pin-MEINE AUFGABEN",
+    "menue-eintrag-todos",
+    "menue-gruppe-VERWALTUNG",
+    "menue-gruppe-kopf-VERWALTUNG",
+    "menue-gruppe-pin-VERWALTUNG",
+    "menue-eintrag-lohnauto",
+    "menue-eintrag-lohn",
+    "menue-eintrag-lohnmonat",
+    "menue-eintrag-loehne",
+    "menue-gruppe-QUALITÄT",
+    "menue-gruppe-kopf-QUALITÄT"
+   ],
+   "konditionen": {
+    "nurBestaetigt": null,
+    "ausfallBezahltZuschlaege": null,
+    "rundung": null
+   },
+   "zuschlag_saetze": null,
+   "mois": [],
+   "bandeaux": []
+  }
+ ],
+ "lignes_par_sujet": {
+  "Alice Muster": {
+   "ok": false,
+   "grund": "aucune ligne d'agrégat ne nomme « Alice Muster »",
+   "lignes": null
+  },
+  "Benoit Muster": {
+   "ok": false,
+   "grund": "aucune ligne d'agrégat ne nomme « Benoit Muster »",
+   "lignes": null
+  },
+  "Cem Muster": {
+   "ok": false,
+   "grund": "aucune ligne d'agrégat ne nomme « Cem Muster »",
+   "lignes": null
+  },
+  "Daria Muster": {
+   "ok": false,
+   "grund": "aucune ligne d'agrégat ne nomme « Daria Muster »",
+   "lignes": null
+  },
+  "Elena Beispiel": {
+   "ok": false,
+   "grund": "aucune ligne d'agrégat ne nomme « Elena Beispiel »",
+   "lignes": null
+  }
+ },
+ "ecritures_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

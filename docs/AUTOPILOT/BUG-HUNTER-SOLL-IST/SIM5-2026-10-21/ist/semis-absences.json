@@ -1,0 +1,71 @@
+{
+  "quand": "2026-10-22T12:30:06.638Z",
+  "mission": "S1-bureau — nouvelle priorite du 22.10 14h30 (ordre de Wilfrid relaye par la coordination) : semis Urlaub/Krankmeldung pour tester leur impact dans le Lohn",
+  "methode": "Chemin bureau (S043-equivalent, chapitre 9) : Verwaltung -> Antraege -> Telefonisch gemeldet -> Abwesenheit erfassen, PUIS decision chefin (Genehmigen/Bestaetigen). Les DEUX gestes sont dans mes trois comptes (verwaltung, chefin) — aucun compte p-sim5-m0X requis pour CE chemin. La part auto-service du salarie (S038, M03 depose SA PROPRE demande par son compte) reste DELEGUEE a S1-ma (DEMANDES-MA.jsonl, meme periode) : c est un AUTRE chemin d entree, qui teste un AUTRE Soll ; si S1-ma la joue sur la MEME periode, le garde-fou n36 (un jour ne compte jamais deux fois) refusera l un des deux — resultat attendu et informatif, pas un echec.",
+  "semis": {
+    "INC-B-LEAVE": {
+      "sujet": "Cem Muster (M03)",
+      "type": "Urlaub",
+      "periode": "2026-11-10 -> 2026-11-10",
+      "fixture": "paket/03-FIXTURE-5-MA.json#incident_objects (INC-B-LEAVE) : site B, Urlaub accorde, remplacant M01 (chauffeur et poste)",
+      "geste_1_verwaltung": {
+        "ecran": "/antr -> Telefonisch gemeldet",
+        "resultat": {
+          "choix_nom": {
+            "ok": true
+          },
+          "choix_art": {
+            "ok": true
+          },
+          "toast": "Erfasst — wartet auf Entscheidung (GF / Teamleiter)"
+        },
+        "statut_apres": "eingereicht (wartet auf Entscheidung GF/Teamleiter) — Verwaltung seule ne decide jamais un Urlaub (darfEntscheiden, App.jsx:13202-13206)"
+      },
+      "geste_2_chefin": {
+        "ecran": "/antr, bouton Genehmigen",
+        "toast": "Antrag genehmigt",
+        "statut_apres_reload": "🏖\nCem Muster · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (semis Lohn) — Urlaub accordé selon fixture INC-B-LEAVE\n22.10.2026 · 2026-11-10 → 2026-11-10\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen"
+      },
+      "verdict": "PERSISTE — confirme par rechargement complet, statut GENEHMIGT.",
+      "impact_lohn_attendu": "Jour de conge PAYE (Urlaub) : M03 ne travaille pas ce jour-la, AUCUNE deduction de salaire — le droit allemand (BUrlG) maintient la retribution habituelle pendant le conge. Pas de majoration de fonction (150 SA) pour ce jour puisqu aucune Schicht n est effectuee par M03 (remplacement par M01, qui lui touche sa propre retribution sur SA Schicht). Le solde Urlaubskonto de M03 doit se decompter d un jour (urlaubGenehmigtWirkung, App.jsx l.13208+) — a verifier sous /urlaubverw apres la pose, et par le train Lohn sur son propre compte.",
+      "a_verifier_par_le_train_lohn": [
+        "Le jour 2026-11-10 de M03 napparait PAS en heures travaillees dans le decompte de paie.",
+        "Le solde Urlaubskonto de M03 affiche un jour de moins (Genommen).",
+        "Aucune ligne de Lohn ne porte de montant NEGATIF pour M03 ce jour-la (un conge ne retire pas d argent, il retire des jours de droit)."
+      ]
+    },
+    "INC-B-SICK": {
+      "sujet": "Daria Muster (M04)",
+      "type": "Krankmeldung",
+      "periode": "2026-11-11 -> 2026-11-11",
+      "fixture": "paket/03-FIXTURE-5-MA.json#incident_objects (INC-B-SICK) : site B, Krankmeldung puis decision habilitee ; M02 ne remplace M04 quapres un acte de planification AUTORISE ; AUCUNE somme ajoutee a BASE",
+      "geste_1_verwaltung": {
+        "ecran": "/antr -> Telefonisch gemeldet",
+        "resultat": {
+          "choix_nom": {
+            "ok": true
+          },
+          "choix_art": {
+            "ok": true
+          },
+          "toast": "Erfasst — wartet auf Entscheidung (GF / Teamleiter)"
+        },
+        "statut_apres": "eingereicht (wartet auf Entscheidung GF/Teamleiter) — Verwaltung seule ne decide jamais une Krankmeldung non plus par CE chemin (le telephone reste en attente ; seule leinsatzleiter/chefin/teamleiter/master decident immediatement, App.jsx:13202-13203)"
+      },
+      "geste_2_chefin": {
+        "ecran": "/antr, bouton Bestaetigen",
+        "toast": "Antrag genehmigt",
+        "statut_apres_reload": "🤒\nDaria Muster · Krankmeldung (AU)\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 9 (semis Lohn) — Krankmeldung selon fixture INC-B-SICK\n22.10.2026 · 2026-11-11 → 2026-11-11\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen"
+      },
+      "verdict": "PERSISTE — confirme par rechargement complet, statut GENEHMIGT.",
+      "impact_lohn_attendu": "Lohnfortzahlung im Krankheitsfall : M04 ne travaille pas ce jour-la, retribution maintenue (continuation legale de salaire pendant la maladie), AUCUNE somme ajoutee a BASE (la fixture le dit explicitement — BASE designe probablement les sommes liees aux Schichten reellement effectuees/fonctions). Le remplacement par M02 nest PAS automatique : il exige un GESTE DE PLANIFICATION explicite et autorise (Einsatzleitung, hors de mon perimetre de comptes) — tant que ce geste nest pas joue, aucune Schicht de M02 ne doit apparaitre pour ce jour, et cest un fait a verifier, pas a forcer.",
+      "blanc_nomme": "Le remplacement effectif de M02 sur la mission de M04 (acte de planification) reste NOT_RUN de mon cote : einsatzleiter appartient a S1-planung. A demander par DEMANDES-MA.jsonl ou a laisser a S1-planung qui en a deja connaissance (COORDINATION.md, S028 leve).",
+      "a_verifier_par_le_train_lohn": [
+        "Le jour 2026-11-11 de M04 napparait PAS en heures travaillees normales.",
+        "Aucun montant nest ajoute a BASE pour ce jour (conforme a la fixture).",
+        "Si Lohnfortzahlung est modelisee explicitement dans le moteur (src/lib/lohn.js), elle doit apparaitre pour M04 ce jour-la."
+      ]
+    }
+  },
+  "preuve": "evidence/chap3-journal/chap8-9-semis-absences-2026-10-22T12-29-08-482Z.json (releve reseau complet des deux gestes + decision), evidence/chap8-9-semis-absences/*.png"
+}

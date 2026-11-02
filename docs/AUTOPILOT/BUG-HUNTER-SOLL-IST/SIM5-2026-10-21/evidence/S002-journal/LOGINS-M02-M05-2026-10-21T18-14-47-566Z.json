@@ -1,0 +1,24 @@
+[
+  {
+    "konto": "p-sim5-m02",
+    "erreur": "connexion refusée pour p-sim5-m02 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran)"
+  },
+  {
+    "konto": "p-sim5-m03",
+    "erreur": "connexion refusée pour p-sim5-m03 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran)"
+  },
+  {
+    "konto": "p-sim5-m04",
+    "erreur": "connexion refusée pour p-sim5-m04 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran)"
+  },
+  {
+    "konto": "p-sim5-m05",
+    "connexion": {
+      "ok": true,
+      "haus": true,
+      "profilwahl": false,
+      "versuche": 16
+    },
+    "texte_maison": "GUTEN ABEND Elena Beispiel Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 EB Heute Plan Stunden Chat Material Anträge Profil DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen 🪞 Zwilling nicht gemessen 🔭 Vorschau 0 💬 Assiste"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "familie": "rz-dok-lohn-senden",
+  "schirm": "dokumentation",
+  "braucht": [],
+  "toren": ["dokumentationRepository.erstellen"],
+  "schritte": [
+    { "klick": "dokumentation.anzeigen" },
+    { "warte": "dokumentation.vorschau" },
+    { "klick": ".dok-ausgabe button:last-of-type" }
+  ],
+  "anmerkung": "src/modules/dokumentation/components/DokumentationBereich.jsx:333-397 : le bouton Senden (📨) n'a pas de data-anker propre, mais il est le dernier <button> de .dok-ausgabe (ligne 394-397), désactivé tant que « Inhalt anzeigen » (dokumentation.anzeigen, ligne 334) n'a pas ouvert l'aperçu (dokumentation.vorschau, ligne 341) — la garde freigegeben, ligne 380/395. La sonde scripts/v10/schirm/proben/rz-dok-lohn-senden.schirm.mjs clique par texte/pictogramme (📨), hors du vocabulaire data-anker du DSL de ce juge."
+}

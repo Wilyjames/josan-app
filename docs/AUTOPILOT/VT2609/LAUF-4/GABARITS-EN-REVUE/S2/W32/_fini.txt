@@ -1,0 +1,40 @@
+S2 · W32 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse rencontrée — pas de sous-dossier destructeur/.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W32) :
+jouables 3183 -> 3200 ; devenus jouables 17 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+ancres.mjs : toutes les ancres se retrouvent dans src/.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+3 gabarits écrits (3 portes bestaetigungRepository) :
+- antwort — VÉRIFIÉ que les 14 variantes réelles du dossier (5 #kontrolle + 9 #deckung) partagent
+  toutes la même forme (stellvertretend:false, quelle:"app"), malgré trois appelants de production
+  possibles pour cette porte (CONSTAT App.jsx:3614) — pas de RÜCKWEG pour ce lot. Carte .mcard ciblée
+  par Baustelle + Uhrzeit affichés en clair, bouton "Bestätigen".
+- wocheBestaetigen — DURCI après pose (demande de CET, 13.10) : ajout du réglage de semaine (.wp,
+  même WeekPicker global) en premier pas, braucht += tag ; tenait déjà par coïncidence (coque + jours
+  de jeu alignés) mais pas par garantie — bouton "Wochenplan bestätigen (N)" de l'écran ma:plan (même écran qu'antwort,
+  le Mitarbeiter voit sa propre semaine) ; faellige est calculé par l'app, pas un champ (braucht vide,
+  même famille que "Alle erinnern" W28).
+- zuruecknehmen — écran wa, personne choisie dans la liste par son nom affiché, puis boîte de motif ;
+  AJOUT (pas repéré au premier passage) : réglage de la semaine via le même WeekPicker global que
+  rueckRepository.erinnern (règle 5 quater).
+
+9 portes non écrites, avec cause (détail et citations ligne-à-ligne dans _registre.txt) :
+- bestaetigungRepository.bloeckeVerschieben — (v + dessein) le seul chemin UI (duplication d'un
+  Kasten entier) écrit bien plus que ce que le geste demande ; en plus aucun champ lisible ne dit
+  quel Kasten dupliquer pour produire l'index exact demandé.
+- bestaetigungRepository.zeileEntfernt — (iv) bouton réel et écriture conforme au geste, mais
+  eingabe ne porte que des index de position (bi/pi) sans Baustelle ni nom pour viser la bonne ligne.
+- projekteRepository.nachtragErfassen/nachtragStatus/varianteAnnehmen/varianteSpeichern/
+  varianteVerwerfen — (ii) id(s) de remplacement entre < > dans les cinq cas (projektId et/ou
+  varianteId et/ou id), malgré un texte narratif qui nomme parfois une Baustelle — jamais une clef
+  exploitable sans deviner.
+- rechnungRepository.aufheben — (i) le seul chemin UI écrit TOUJOURS un grund littéral fixe
+  ("In der Statistik manuell entfernt"), jamais le texte du geste — même famille que
+  kettenRepository.schrittZurueckziehen (W28).
+- rechnungRepository.bestaetigen — (iii) au moins deux chemins mesurés (saisie manuelle par ligne,
+  propagation automatique à d'autres Kästen partageant la même Auftragsnummer) ; risque d'écrire plus
+  que la seule clef visée par le geste, pas assez mesuré pour l'écarter avec certitude.

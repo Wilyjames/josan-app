@@ -1,0 +1,61 @@
+{
+  "nr": "S26",
+  "korrektor": "Opus · 05.09.2026",
+  "rendu_du_mesureur": "ROUGE — 1 rouge ecran_manquant=true (ecran de travail du Mitarbeiter bloque sur « Lädt … » apres connexion reussie), 1 rouge ecran_manquant=false (paliers J+3/J+7/J+14 hors de portee d'une session reelle).",
+  "repariert": [
+    {
+      "was": "L'ecran de travail du Mitarbeiter apres connexion Supabase reussie restait sur « Lädt … » INDEFINIMENT quand le compte porte un mitarbeiter_id ORPHELIN (fiche emportee par le reset du 04.09). Cause famille (ii) : le routeur d'App.jsx ne posait de session que `if(m)` — pas de fiche, pas de session ; pas de session, le garde suivant rendait le sablier, sans fin et sans un mot. Le silence prenait la forme du chargement, c'est-a-dire d'un mensonge.",
+      "wo": "src/lib/profil-laden.js (nouvelle regle maStartZiel, a cote de ses soeurs n°57 / n°165) + src/legacy/App.jsx (routeur ligne ~589 et ecran de repli maOhneAkte ligne ~1366 : les deux surfaces appellent la meme regle au lieu de recopier chacune son find)",
+      "beweis": "src/lib/__tests__/agenten-szenario-s26-die-tuer-oeffnete-ins-leere.test.js — 19 it verts. ① rejoue le defaut (id w3a8s42 orphelin, fiches chargees) : « keine_akte », plus jamais l'attente ; ② « warten » n'est vrai que si les donnees ne sont pas la ; ③ une liste VIDE est une reponse (le cas du reset pousse a l'extreme) ; ⑥ une fiche sans nom n'ouvre pas une session anonyme ; ⑧ aucune entree ne produit un quatrieme silence ; ⑩–⑬ la chaine : App.jsx importe la regle, l'appelle aux DEUX surfaces, l'ancien find recopie a disparu, l'ecran nomme passe AVANT le sablier et porte sa porte de sortie ; ⑭ routedRef ne se referme QUE sur une fiche trouvee."
+    },
+    {
+      "was": "DOUBLE DECLARATION MORTELLE dans src/legacy/App.jsx : `maOhneAkte` etait declare DEUX fois dans la meme portee (useState l.489 + const derive l.1368), par deux correcteurs voisins qui reparaient le meme defaut en parallele. Le module ne parsait plus (redeclaration de const). Reconcilie en UNE seule mecanique (le const derive au rendu, alimente par la regle partagee) ; l'etat et sa branche d'effet ont ete retires du cote du voisin avant mon passage, je n'ai laisse qu'un seul chemin.",
+      "wo": "src/legacy/App.jsx",
+      "beweis": "Le banc S26 importe App.jsx et ses 19 it passent ; `grep -n maOhneAkte src/legacy/App.jsx` ne rend plus qu'une declaration (l.~1366) et son lecteur (l.~1369)."
+    },
+    {
+      "was": "Le routage du Mitarbeiter se refermait (routedRef) meme sans fiche : le jour ou la Verwaltung rattache une fiche au compte, rien ne l'aurait rattrape sans rechargement de page. Corrige : routedRef ne se ferme que sur `ziel === \"ma\"`.",
+      "wo": "src/legacy/App.jsx, effet de routage, branche account.role===\"mitarbeiter\"",
+      "beweis": "it ⑭ du banc S26 : `routedRef.current=true` n'apparait qu'APRES le `if(ziel.ziel!==\"ma\")return;`, jamais avant."
+    }
+  ],
+  "faux_rouge": [
+    {
+      "was": "Paliers de Mahnung J+3/J+7/J+14 et escalade a J+14 — rouge du mesureur avec ecran_manquant=false",
+      "verdict": "FAUX ROUGE cote application. Le motif du mesureur est exact et honnete (« aucune horloge pilotee exposee a l'ecran ») : une session reelle ne peut pas franchir quatorze jours. Ce n'est pas un defaut : la machine PREND un `now` (krankOhneAU(antraege, heute)) et rend exactement ce que le tableau d'impact de S26 attend. Rien n'est touche dans l'app.",
+      "beweis": "it ⑮–⑲ du banc S26 : J+3 normal, J+7 wichtig, J+14 kritisch, AU_MAHN_STUFEN.length === 3 (jamais un quatrieme etage) ; la veille de chaque etage l'etage n'est pas encore la ; un seul etage a la fois, le plus haut ; AU_ESKALATION_EMPFAENGER === [\"verwaltung\",\"lohn\"] — deux destinataires, pas un, pas cinq ; l'AU deposee eteint la relance."
+    }
+  ],
+  "offen": [
+    "L'acte d'origine de S26 (Krankmeldung a 05h12 par le Mitarbeiter lui-meme, en turc, hors ligne puis retour de reseau) reste NON JOUE a l'ecran : cette phase n'a plus de temoin Mitarbeiter reel a semer derriere le compte p-rolle-mitarbeiter. La porte est reparee (l'ecran ne ment plus), mais tant qu'aucune fiche P-KETTE n'est rattachee a ce compte le mesureur lira desormais « Kein Mitarbeiter-Datensatz » au lieu du sablier — c'est le bon ecran, ce n'est pas encore le scenario. Semis a prevoir : une fiche P-KETTE-S26 rattachee a p-rolle-mitarbeiter (mitarbeiter_id), rendue dans le finally.",
+    "Les bords (1) hors ligne puis retour — une seule declaration, horodatage 05:12 conserve — et (3) la machine a annees J+3/J+7/J+14 restent hors de portee d'une session reelle : ni file d'attente pilotable ni horloge pilotee ne sont exposees a l'ecran. Machine verte (banc S26 ⑮–⑲) ; ecran ANNULE pour impossibilite de mise en scene, pas pour defaut.",
+    "Un compte dont `profiles.role` ne nomme AUCUN metier connu (ni disposition ni mitarbeiter) tombe encore dans le meme trou de sablier eternel : le routeur n'a pas de branche pour lui. `maStartZiel` nomme deja ce fait (\"rolle_unbekannt\", banc it ⑦), mais App.jsx ne l'ecoute pas encore — aucun ecran de la maison ne peut produire un tel role aujourd'hui (les roles viennent de l'Edge Function admin-accounts), donc hors du perimetre mesure de S26.",
+    "NON MIEN, constate en passant : `npx vitest run src/__tests__/n158-kein-akt-ohne-spur.test.js` echoue sur ⑩ — « verwaltung.psaLieferungStornieren » trace desormais et son nom doit sortir de la liste BEKANNT. C'est le chantier d'un correcteur voisin (src/modules/verwaltung/repository.js modifie, bancs S33/S35 non commites). Je n'y ai pas touche."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/lib/profil-laden.js",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/lib/__tests__/agenten-szenario-s26-die-tuer-oeffnete-ins-leere.test.js"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [
+    {
+      "de": "Kein Mitarbeiter-Datensatz",
+      "fr": "Aucune fiche salarié",
+      "en": "No employee record",
+      "tr": "Personel kaydı yok",
+      "pl": "Brak karty pracownika",
+      "ro": "Nicio fișă de angajat"
+    },
+    {
+      "de": "Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.",
+      "fr": "Ce compte n'est lié à aucun salarié. Merci de t'adresser à la Disposition.",
+      "en": "This account is not linked to any employee. Please contact Disposition.",
+      "tr": "Bu hesap hiçbir personele bağlı değil. Lütfen Disposition ile iletişime geç.",
+      "pl": "To konto nie jest powiązane z żadnym pracownikiem. Zwróć się do Dyspozycji.",
+      "ro": "Acest cont nu este legat de niciun angajat. Te rugăm să te adresezi Dispoziției."
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Les deux phrases de l'ecran de repli n'existent dans AUCUN catalogue (i18n.js et i18n.auto.js : 0 occurrence). S26 est precisement le scenario d'un Mitarbeiter qui lit son app en TURC a 5 h du matin : cet ecran lui parlerait allemand. Je ne touche pas aux fichiers i18n (interdit au correcteur) — les six langues sont rendues ci-dessus, pretes a poser."
+}

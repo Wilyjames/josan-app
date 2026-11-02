@@ -1,0 +1,142 @@
+{
+ "tor": "faelleRepository.entfernenWo",
+ "herkunft": "src/diagnose/gate-sweep.json#faelleRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:185)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "pruefer": 6,
+  "akteur": 7,
+  "grund": 6,
+  "basis": 5,
+  "_zweitesOnglet": 1,
+  "fall": 1,
+  "bereich": 1,
+  "wer": 1,
+  "text": 1,
+  "am": 1
+ },
+ "schirmHints": [
+  "master: plan",
+  "master: verlauf",
+  "master: glocke",
+  "statistiker: plan",
+  "gf: plan",
+  "einsatzleiter: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|master|passage|faelleRepository.entfernenWo#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "pruefer": "fonction : la clé du fil contient l'identifiant du semis (P-)",
+   "akteur": "saat-panel",
+   "grund": "Prüfdaten (Saat) purgiert",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:steuerfaelle"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : les fils de réponse des Planungs-Fälle dont la clé satisfait le prédicat, retirés avec leur motif (purge du semis) ; `pruefer` est une fonction, non reproduite en JSON (faelleRepository.entfernenWo), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|master|ohne-grund|faelleRepository.entfernenWo#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "pruefer",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|master|passage|faelleRepository.entfernenWo#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "pruefer",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|faelleRepository.entfernenWo#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "pruefer",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|faelleRepository.entfernenWo#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "pruefer",
+    "akteur",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|ohne-r2|faelleRepository.antworten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fall",
+    "bereich",
+    "wer",
+    "text",
+    "am",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.entfernenWo#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "pruefer",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|faelleRepository.entfernenWo#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "pruefer",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

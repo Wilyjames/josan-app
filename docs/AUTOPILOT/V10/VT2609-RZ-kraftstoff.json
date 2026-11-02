@@ -1,0 +1,177 @@
+{
+  "joue_le": "2026-09-11T09:06:08.100Z",
+  "rapport": "VT2609-RZ-kraftstoff.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-ks-freigabe",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ks-freigabe",
+      "origine": "VT2609 · famille ks-freigabe (Drehbuch, profil kraftstoff) — LeitstandAnfragen.jsx",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Kraftstoff (Leitstand) atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|kraftstoff|0 · Anfrage nr 1 libérée : 300 € : FAIL — Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|kraftstoff|1 · Anfrage nr 5 libérée : 350 € : FAIL — Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|kraftstoff|2 · Anfrage nr 9 libérée : 300 € : FAIL — Execution context was destroyed, most likely because of a navigation."
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|kraftstoff|3 · Anfrage nr 13 libérée : 300 € : BLOCKED — aucune carte « M13 Piotr Zieliński · VT2609-B04 Saarbrücken » dans l'onglet Anfragen (0 carte(s) au total) — l'Anfrage n'a pas été déposée, ou déjà traitée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|kraftstoff|4 · Anfrage nr 17 libérée : 200 € : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|kraftstoff|5 · Anfrage nr 20 libérée : 500 € : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 22
+        },
+        "geste:2026-09-24|kraftstoff|0": {
+          "statut": "FAIL",
+          "lu": null,
+          "grund": "Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
+        },
+        "geste:2026-09-24|kraftstoff|1": {
+          "statut": "FAIL",
+          "lu": null,
+          "grund": "Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed."
+        },
+        "geste:2026-09-24|kraftstoff|2": {
+          "statut": "FAIL",
+          "lu": null,
+          "grund": "Execution context was destroyed, most likely because of a navigation."
+        },
+        "geste:2026-09-24|kraftstoff|3": {
+          "statut": "BLOCKED",
+          "lu": {
+            "idx": -1,
+            "texte": null,
+            "total": 0,
+            "anzahl": 0
+          },
+          "grund": "aucune carte « M13 Piotr Zieliński · VT2609-B04 Saarbrücken » dans l'onglet Anfragen (0 carte(s) au total) — l'Anfrage n'a pas été déposée, ou déjà traitée"
+        },
+        "geste:2026-09-24|kraftstoff|4:carte_apres": {
+          "texte": "M01 Jonas Weber ANGENOMMEN 06:00 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 200,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
+          "formOffen": false,
+          "offen": false,
+          "toasts": [
+            "✓ Angenommen — 200,00 €"
+          ],
+          "dauer_s": 8.6
+        },
+        "geste:2026-09-24|kraftstoff|4": {
+          "statut": "PASS",
+          "lu": {
+            "carte": "M01 Jonas Weber ANGENOMMEN 06:00 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 200,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
+            "montant_freigegeben": "200,00 €",
+            "identifiant_ecran": "Mitarbeiter=M01 Jonas Weber · Baustelle=VT2609-B05 Darmstadt"
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|kraftstoff|5:carte_apres": {
+          "texte": "M14 Stefan Huber ANGENOMMEN 06:00 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ↩ … und zurück 🚐 Bus · N-VT 2606 · Sprinter Nürnberg ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 500,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
+          "formOffen": false,
+          "offen": false,
+          "toasts": [
+            "✓ Angenommen — 500,00 €"
+          ],
+          "dauer_s": 7.6
+        },
+        "geste:2026-09-24|kraftstoff|5": {
+          "statut": "PASS",
+          "lu": {
+            "carte": "M14 Stefan Huber ANGENOMMEN 06:00 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ↩ … und zurück 🚐 Bus · N-VT 2606 · Sprinter Nürnberg ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 500,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). ✎ Freigegeben — Korrigieren",
+            "montant_freigegeben": "500,00 €",
+            "identifiant_ecran": "Mitarbeiter=M14 Stefan Huber · Baustelle=VT2609-B06 Nürnberg"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T10:06:10.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

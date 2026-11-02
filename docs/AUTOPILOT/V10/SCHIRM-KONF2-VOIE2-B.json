@@ -1,0 +1,231 @@
+{
+  "joue_le": "2026-09-05T19:28:18.124Z",
+  "rapport": "SCHIRM-KONF2-VOIE2-B.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2 --filtre s35-s36-s37-konf2-voie2b",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s35-s36-s37-konf2-voie2b",
+      "origine": "KONF2 voie2 — PASSAGE B : reprise des lectures ratees au premier passage (bug de sonde, jamais un defaut d'app etabli au premier passage) — S35#L1/L2/L6/L7, S36#L0, S37 complet",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "role Verwaltung actif"
+        },
+        {
+          "ok": true,
+          "phrase": "Dokumente & Scheine (Verwaltung) atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "S35#L2 — sur « VERWALTUNG > Dokumente & Scheine », la Verwaltung ATTEINT le reglage du regime documentaire (droit « verwaltung » desormais accorde) : controles lus = {\"radios\":[],\"boutonsRegel\":[],\"aTexteRegel\":false}"
+        },
+        {
+          "ok": true,
+          "phrase": "role Einsatzleitung actif"
+        },
+        {
+          "ok": true,
+          "phrase": "S35#L1 (moitie ecran) — sous Einsatzleitung, « VERWALTUNG > Dokumente & Scheine » (ou la Verwaltung a lu le reglage) N'EST PAS atteignable : entree « Dokumente & Scheine » absente du groupe « VERWALTUNG ». Le volet RESEAU (darfDokumentRegel('einsatzleiter')===false, throw Keine Berechtigung) reste prouve par le banc cite dans 35.fix.json : aucun controle ne se rend sous ce profil pour le solliciter depuis l'ecran."
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif (retour)"
+        },
+        {
+          "ok": true,
+          "phrase": "Wochenplan atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S35#L6 — sur Wochenplan, le motif lu pour Daniel Frei (« non trouve ») est compare a celui de la matrice documentaire (« abgelaufen · bis 06.08.26 ») : non retrouve sur cet ecran — voir mesure pour le detail"
+        },
+        {
+          "ok": true,
+          "phrase": "role Verwaltung actif (S36)"
+        },
+        {
+          "ok": true,
+          "phrase": "Anträge atteint (S36 reprise)"
+        },
+        {
+          "ok": true,
+          "phrase": "S36#L0 — la saisie bureau d'une SECONDE absence urlaub sur 05.10-09.10 (deja genehmigt) est lue a l'ecran : toast=\"05.10.26–09.10.26 — bereits erfasst — ein Tag zählt nie zweimal\""
+        },
+        {
+          "ok": true,
+          "phrase": "role Mitarbeiter (temoin P-R01-VOLLZEIT) actif"
+        },
+        {
+          "ok": false,
+          "phrase": "S37#L0 — le formulaire Antrag du Mitarbeiter porte un type « Sonstiger Antrag » — 0 bouton(s) : []"
+        },
+        {
+          "ok": true,
+          "phrase": "role Teamleiter actif"
+        },
+        {
+          "ok": true,
+          "phrase": "Anträge (Teamleiter) atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "S37#L4 (partiel) — le Teamleiter VOIT la ligne du Sonstiger Antrag"
+        },
+        {
+          "ok": true,
+          "phrase": "S37#L4 — le Sonstiger Antrag ne cree AUCUNE ligne dans Abwesenheiten"
+        },
+        {
+          "ok": true,
+          "phrase": "S37#L4 — l'Einsatzleitung ne voit PAS le Sonstiger Antrag"
+        }
+      ],
+      "mesures": {
+        "s35b_L2_controles_regime": {
+          "radios": [],
+          "boutonsRegel": [],
+          "aTexteRegel": false
+        },
+        "s35b_L7_aucun_controle_cliquable_trouve": true,
+        "s35b_L1_groupes_einsatzleiter": [
+          "STEUERUNG",
+          "PLANUNG",
+          "KOMMUNIKATION 6",
+          "MEINE AUFGABEN",
+          "UNTERKUNFT & FAHRTEN",
+          "FUHRPARK",
+          "VERWALTUNG",
+          "TEAM"
+        ],
+        "s35b_L1_atteint": {
+          "ok": false,
+          "grund": "entree « Dokumente & Scheine » absente du groupe « VERWALTUNG »",
+          "eintraege": [
+            "Cockpit",
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Material-QR",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen 3",
+            "Durchführung",
+            "Mitteilungen",
+            "Anträge 3",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Lohn (automatisch)",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "s35b_L6_wochenplan_corps_extrait": "Wochenplan ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Baustelle Woche kopieren → +7 Tage Drucken 📄 Plan als PDF 📊 Excel (Baukasten) ✓ 1/4 bestätigt · 7:30 h Datum wählen 📅 + Woche 🔍 ⚙ Filter 0",
+        "s35b_L6_wochenplan_contient_daniel_frei": false,
+        "s35b_L6_motif_wochenplan_daniel_frei": null,
+        "s36b_L0_ouvre_form": true,
+        "s36b_L0_option_adem": {
+          "i": 92,
+          "t": "P-A2-MA1 (Adem Kılıç)"
+        },
+        "s36b_L0_type_par_defaut_avant_pose": "krank",
+        "s36b_L0_type_apres_pose": "urlaub",
+        "s36b_L0_dates_posees": [
+          "2026-10-05",
+          "2026-10-09"
+        ],
+        "s36b_L0_clic_erfassen": true,
+        "s36b_L0_toast_poll": "05.10.26–09.10.26 — bereits erfasst — ein Tag zählt nie zweimal",
+        "s36b_L0_corps_apres": "Anträge 84 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ☎ TELEFONISCH GEMELDET — ABSENZ ERFASSEN Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert. MITARBEITER — Mitarbeiter —",
+        "s36b_L0_refus_nomme_periode": true,
+        "s37b_L0_types_antrag_disponibles": [],
+        "s37b_L4_ligne_chez_teamleiter": null,
+        "s37b_L4_abwesenheit_0_ligne": false,
+        "s37b_L4_einsatzleiter_voit": false
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.6,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T20:18:33.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T19:08:01.317Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

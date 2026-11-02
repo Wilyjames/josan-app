@@ -1,0 +1,11 @@
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-6-le-retour-du-vertrag.test.js (7 tests | 3 failed) 4158ms
+     × ① LE MOIS DU MILIEU : un AOÛT clos refuse le retour, et le refus nomme août 3095ms
+     × ② et RIEN n'est écrit quand le verrou refuse : le bail reste clos 226ms
+     × ④ LE TERME RENDU VIDE : le loyer se rallume jusqu'à MAINTENANT, et un AOÛT clos refuse 204ms
+AssertionError: le loyer d'aout se rallumait : le retour doit etre refuse: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-6-le-retour-du-vertrag.test.js:100:76
+AssertionError: il est toujours clos: expected 'Aktiv' to be 'Beendet' // Object.is equality
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-6-le-retour-du-vertrag.test.js:111:49
+AssertionError: un bail sans terme se rallume jusqu'a aujourd'hui: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-6-le-retour-du-vertrag.test.js:136:68
+      Tests  3 failed | 4 passed (7)

@@ -1,0 +1,42 @@
+{
+  "joue_le": "2026-09-11T01:03:52.389Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-diag-pm-cleanup",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-diag-pm-cleanup",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Projekte atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "le Projekt de diagnostic ne se relit plus après nettoyage"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 12
+        },
+        "avant": "📁 PROJEKTE & NACHTRÄGE (2) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingeste",
+        "ouvert_1": true,
+        "bouton_loeschen_clique_1": true,
+        "confirm_clique_1": true,
+        "ouvert_2": false,
+        "apres_reload": "📁 PROJEKTE & NACHTRÄGE (1) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingeste"
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+ "am": "2026-08-29T06:40:50.569Z",
+ "etapes": [
+  {
+   "pas": "deux_sessions_ouvertes",
+   "ok": true
+  },
+  {
+   "pas": "depot_document_jetable",
+   "ok": true
+  },
+  {
+   "pas": "session_b_voit_le_document",
+   "ok": true
+  },
+  {
+   "pas": "clics_simultanes",
+   "ok": true,
+   "detail": {
+    "clic_geprueft_a": true,
+    "clic_supprimer_b": true
+   }
+  },
+  {
+   "pas": "lecture_finale_coherente_entre_sessions",
+   "ok": true
+  },
+  {
+   "pas": "au_moins_un_effet_honore_sans_perte_silencieuse",
+   "ok": true
+  },
+  {
+   "pas": "aucune_perte_ni_doublon_sur_le_reste",
+   "ok": true
+  },
+  {
+   "pas": "nettoyage_final",
+   "ok": true
+  },
+  {
+   "pas": "retour_a_la_baseline_maDokumenteGesamt",
+   "ok": false
+  }
+ ],
+ "erreurs_console_b": [],
+ "session_a_ok": true,
+ "session_b_ok": true,
+ "avant_depot": {
+  "maId": "855x5ng",
+  "typId": "d59c5b45-1cf3-4a93-a100-c93ebdf8fa5c",
+  "doc": null,
+  "maDokumenteGesamt": 73
+ },
+ "apres_depot": {
+  "maId": "855x5ng",
+  "typId": "d59c5b45-1cf3-4a93-a100-c93ebdf8fa5c",
+  "doc": {
+   "id": "99a7926c-7dd6-4840-92e8-4b6f5f35b5b6",
+   "deletedAt": null,
+   "pruefung": null
+  },
+  "maDokumenteGesamt": 74
+ },
+ "final_lu_par_a": {
+  "maId": "855x5ng",
+  "typId": "d59c5b45-1cf3-4a93-a100-c93ebdf8fa5c",
+  "doc": {
+   "id": "99a7926c-7dd6-4840-92e8-4b6f5f35b5b6",
+   "deletedAt": "2026-08-29T06:42:00.235Z",
+   "pruefung": {
+    "status": "geprueft",
+    "wer": "wilfried_r@yahoo.fr",
+    "am": "2026-08-29T06:41:59.759Z",
+    "notiz": null
+   }
+  },
+  "maDokumenteGesamt": 74
+ },
+ "final_lu_par_b": {
+  "maId": "855x5ng",
+  "typId": "d59c5b45-1cf3-4a93-a100-c93ebdf8fa5c",
+  "doc": {
+   "id": "99a7926c-7dd6-4840-92e8-4b6f5f35b5b6",
+   "deletedAt": "2026-08-29T06:42:00.235Z",
+   "pruefung": {
+    "status": "geprueft",
+    "wer": "wilfried_r@yahoo.fr",
+    "am": "2026-08-29T06:41:59.759Z",
+    "notiz": null
+   }
+  },
+  "maDokumenteGesamt": 74
+ },
+ "verlauf_pour_ce_document": [
+  {
+   "aktion": "dokument_erfasst",
+   "akteur": "wilfried_r@yahoo.fr"
+  },
+  {
+   "aktion": "dokument_geprueft",
+   "akteur": "wilfried_r@yahoo.fr"
+  },
+  {
+   "aktion": "dokument_geloescht",
+   "akteur": "p-rolle-verwaltung@josan-test.invalid"
+  }
+ ],
+ "diagnostic": {
+  "supprime": true,
+  "geprueft_applique": true,
+  "au_moins_un_effet_trace": true
+ },
+ "autres_documents_intacts": false,
+ "apres_nettoyage": {
+  "maId": "855x5ng",
+  "typId": "d59c5b45-1cf3-4a93-a100-c93ebdf8fa5c",
+  "doc": {
+   "id": "99a7926c-7dd6-4840-92e8-4b6f5f35b5b6",
+   "deletedAt": "2026-08-29T06:42:00.235Z",
+   "pruefung": {
+    "status": "geprueft",
+    "wer": "wilfried_r@yahoo.fr",
+    "am": "2026-08-29T06:41:59.759Z",
+    "notiz": null
+   }
+  },
+  "maDokumenteGesamt": 74
+ },
+ "retour_baseline_maDokumenteGesamt": false,
+ "erreurs_console_a": [],
+ "verdict": "A_EXAMINER"
+}

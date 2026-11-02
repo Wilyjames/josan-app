@@ -1,0 +1,15 @@
+=== SONDE A : le verrou entier retire (l'etat d'avant) ===
+sonde A appliquee
+     × ① RACCOURCIR : un AOÛT clos refuse la clôture, et le refus nomme août 3029ms
+     × ② et RIEN n'est écrit : l'affectation n'est pas close et son terme n'a pas bougé 264ms
+     × ③ ALLONGER : un AOÛT clos refuse aussi — la clôture peut faire NAÎTRE des nuits 255ms
+     × ④ LA FIN OUVERTE : les nuits perdues vont jusqu'à MAINTENANT, et un AOÛT clos refuse 270ms
+      Tests  4 failed | 2 passed (6)
+
+=== SONDE B : le verrou place AVANT le garde de forme (le mauvais ordre) ===
+sonde B appliquee : le verrou passe devant
+     × ⑥ L'AUTRE BORD : L'ORDRE DES REFUS — une fin avant le début dit sa propre faute, pas celle du mois 217ms
+      Tests  1 failed | 5 passed (6)
+
+=== RENDU A SON ETAT ===
+      Tests  6 passed (6)

@@ -1,0 +1,89 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js (7 tests | 5 failed) 5848ms
+     × ① la fonction pure nomme TOUS les mois que la troncature vide, pas seulement les bornes 11ms
+     × ② un AOÛT clos refuse la troncature, et le refus nomme août 5306ms
+     × ③ rien n'est ecrit quand le verrou refuse : le sejour garde son ancienne borne 277ms
+     × ④ DEUX mois du milieu, pas un : c'est une etendue, pas un mois de plus 1ms
+     × ⑦ un sejour A FIN OUVERTE perd aussi toutes les nuits jusqu'a aujourd'hui 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js > SIM5 O6 — étendues : tout mois dont une nuit change se demande au verrou > ① la fonction pure nomme TOUS les mois que la troncature vide, pas seulement les bornes
+AssertionError: aout se vide et doit etre demande au verrou: expected [ '2026-06', '2026-07', '2026-09' ] to include '2026-08'
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js:112:67
+    110|     for (const m of BORNES) expect(monate, "les bornes restent nommees…
+    111|     // ET LE MOIS DU MILIEU, que les bornes ne voient pas : tout aout …
+    112|     expect(monate, "aout se vide et doit etre demande au verrou").toCo…
+       |                                                                   ^
+    113|   });
+    114|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js > SIM5 O6 — étendues : tout mois dont une nuit change se demande au verrou > ② un AOÛT clos refuse la troncature, et le refus nomme août
+AssertionError: la troncature videait aout : elle doit etre refusee: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js:127:75
+    125|     try { await U.tagSetzen({ maId: MA.id, name: MA.name, datum: JOUR,…
+    126|     catch (e) { fehler = e; }
+    127|     expect(fehler, "la troncature videait aout : elle doit etre refuse…
+       |                                                                           ^
+    128|     expect(String(fehler && fehler.message)).toContain(MILIEU);
+    129|     expect(String(fehler && fehler.message)).toContain("Tag im Plan se…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js > SIM5 O6 — étendues : tout mois dont une nuit change se demande au verrou > ③ rien n'est ecrit quand le verrou refuse : le sejour garde son ancienne borne
+AssertionError: la borne n'a pas bouge: expected '2026-07-14' to be '2026-09-10' // Object.is equality
+
+Expected: "2026-09-10"
+Received: "2026-07-14"
+
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js:141:50
+    139|     const bel = await belegungen(a.id);
+    140|     expect(bel.length, "aucune periode n'est apparue ni disparue").toB…
+    141|     expect(bel[0].bis, "la borne n'a pas bouge").toBe(BIS);
+       |                                                  ^
+    142|     expect((await belegungen(b.id)).length, "le logement cible n'a rie…
+    143|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js > SIM5 O6 — étendues : tout mois dont une nuit change se demande au verrou > ④ DEUX mois du milieu, pas un : c'est une etendue, pas un mois de plus
+AssertionError: le mois du milieu 2026-07 se vide entierement: expected [ '2026-05', '2026-06', '2026-09' ] to include '2026-07'
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js:156:73
+    154|       expect(monate, "les bornes restent nommees : " + m).toContain(m);
+    155|     for (const m of ["2026-07", "2026-08"])
+    156|       expect(monate, "le mois du milieu " + m + " se vide entierement"…
+       |                                                                         ^
+    157|   });
+    158|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js > SIM5 O6 — étendues : tout mois dont une nuit change se demande au verrou > ⑦ un sejour A FIN OUVERTE perd aussi toutes les nuits jusqu'a aujourd'hui
+AssertionError: le mois 2026-08 perd des nuits et doit etre demande: expected [ '2026-06', '2026-07' ] to include '2026-08'
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js:184:79
+    182|     expect(monate, "le mois du jour clique").toContain("2026-07");
+    183|     for (const m of ["2026-08", "2026-09", "2026-10"])
+    184|       expect(monate, "le mois " + m + " perd des nuits et doit etre de…
+       |                                                                               ^
+    185|   });
+    186|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+   Start at  04:32:09
+   Duration  15.88s (transform 19.64s, setup 6.25s, import 3.63s, tests 5.85s, environment 0ms)
+

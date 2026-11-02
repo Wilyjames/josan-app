@@ -1,0 +1,14 @@
+{
+  "familie": "tor-zeitbefundRepository-abwesenheitEintragen",
+  "schirm": "abwesenheiten",
+  "braucht": ["person", "art", "von", "bis"],
+  "toren": ["zeitbefundRepository.abwesenheitEintragen"],
+  "schritte": [
+    { "klick": "abw-volet-zeit", "nav": true },
+    { "warte": "ze-schirm" },
+    { "klick": "ze-abwesenheit" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "${eingabe.person.name};${eingabe.art};${eingabe.von};${eingabe.bis}" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "src/legacy/App.jsx:5804-5833 : écran abwesenheiten, deux volets (data-anker=\"abw-volet-uebersicht\"/\"abw-volet-zeit\") — abw-volet-zeit monte <Zeiterfassung sicht=\"lohn\" .../>. src/modules/zeitbefund/components/Zeiterfassung.jsx:926-929 : <button data-anker=\"ze-abwesenheit\" onClick={abwesenheitEintragen}>Abwesenheit über einen Zeitraum</button> (barre ze-unten, rendue sans condition de sicht). Lignes 519-534 : abwesenheitEintragen() ouvre frage({titel:\"Abwesenheit über einen Zeitraum\", eingabe:{label:\"Name; Urlaub|Krank; von; bis\", pflicht:true}}) — UN SEUL champ texte, la ligne entière découpée par ';' côté app (const [name,art,von,bis] = p.text.split(';').map(clean)) ; d'où l'interpolation de QUATRE valeurs dans UNE chaîne (K9 24b210fd1). src/components/Bestaetigen.jsx:108-114 : eingabe.mehrzeilig absent ici → <input className=\"inp frage-voll\"> (pas la textarea) ; sélecteur générique .frage-box .frage-voll couvrant les deux formes, comme tor-fuhrparkRepository-panneMelden.json (exemple du catalogue). DOUTE : l'ordre et la ponctuation exacts (espaces autour des ';') doivent survivre à clean() côté app — si eingabe.art porte autre chose que 'Urlaub' ou 'Krank' littéralement, la porte pourrait refuser ; non vérifiable statiquement par le juge."
+}

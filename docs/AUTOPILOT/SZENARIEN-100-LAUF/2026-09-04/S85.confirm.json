@@ -1,0 +1,22 @@
+{
+  "nr": "S85",
+  "rolle": "mesureur voie4 — passage de confirmation",
+  "date": "2026-09-05",
+  "rouge_confirme_ou_non": "REPARE — VERT",
+  "ancien_rouge": {
+    "was": "aucun bandeau (offline/hors ligne/kein netz/keine verbindung) trouve dans le corps de la page pendant page.setOfflineMode(true) + reload — seul « Profil wird geladen … » etait lu",
+    "ecran_manquant": false,
+    "source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/85.json"
+  },
+  "fix_relu": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/85.fix.json — src/components/NetzBand.jsx (neuf), monte par src/AuthGate.jsx sur l'ecran d'attente et l'accueil de connexion ; lit navigator.onLine au premier rendu (regle du S57 : false seul accuse)",
+  "rejoue": "sonde neuve scripts/v10/schirm/proben/s85-voie4-confirm.schirm.mjs — meme geste EXACT que le 04.09 (session vivante, PLANUNG > Wochenplan, page.setOfflineMode(true), reload, lecture, retour en ligne)",
+  "verdikt": "VERT",
+  "assertions": "12/12 assertions de contenu — toutes vertes, y compris l'assertion qui etait rouge le 04.09 (bandeau trouve)",
+  "corps_lu_pendant_le_controle_offline": "« Kein Netz Du siehst zuletzt geladene Daten. Profil wird geladen … »",
+  "note_instrument_MAJEURE": "AU PREMIER LAUF de ce passage (meme geste que le 04.09, `page.setOfflineMode(true)` puis `page.reload()`), le bandeau restait ABSENT et `navigator.onLine` valait `true` pendant toute une fenetre de 5 s apres le reload, malgre l'emulation offline active (confirmee par les erreurs reseau ERR_INTERNET_DISCONNECTED reellement levees). Diagnostic pose : SANS reload (evenement 'offline' declenche sur un document deja charge), `navigator.onLine` bascule CORRECTEMENT a `false` et l'evenement DOM se declenche — la mecanique de NetzBand.jsx est donc saine. La cause est un ARTEFACT D'INSTRUMENT : le CDP `Network.emulateNetworkConditions(offline)` ne traversait pas seul un `page.reload()` (nouveau contexte de rendu). Correction d'instrument (pas de code d'app) : REAPPLIQUER `page.setOfflineMode(true)` juste apres le reload — avec ce seul changement de sonde, le bandeau apparait immediatement et reste. Ce n'est PAS un defaut de NetzBand.jsx : c'est une lecon d'instrument, a reporter aux sondes futures qui testent l'etat reseau apres un reload.",
+  "console": "1 erreur console (ERR_INTERNET_DISCONNECTED sur /rest/v1/profiles) au lauf combine final — CONSEQUENCE ATTENDUE de l'emulation offline declenchee par la sonde elle-meme, meme lecture que le motif du 04.09 (citant S57) : non retenue comme motif du verdict.",
+  "gesaet": [],
+  "sol_rendu": "aucun semis, aucune ecriture — controle offline generique remis en ligne avant la fin de la sonde",
+  "limites_toujours_non_rejouees": "connexion reelle d'un mitarbeiter hors ligne au demarrage a froid, double tap, 18 min hors ligne reelles — compte-temoin partage, meme prudence que le 04.09/S57",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE4.json"
+}

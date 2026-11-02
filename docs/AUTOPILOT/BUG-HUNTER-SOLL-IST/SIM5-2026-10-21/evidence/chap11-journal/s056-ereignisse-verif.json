@@ -1,0 +1,14 @@
+[
+  {
+    "etape": "page-chargee",
+    "ok": true,
+    "detail": "longueur=3888",
+    "t": "2026-10-22T08:51:43.572Z"
+  },
+  {
+    "etape": "evenement-sim5-present",
+    "ok": false,
+    "detail": "aucune mention SIM5-VA/VB/VC — pas de signalement à reprendre pour l'instant",
+    "t": "2026-10-22T08:51:43.574Z"
+  }
+]

@@ -1,0 +1,227 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/josan-app/.claude/worktrees/pensive-austin-52b19f
+
+ ❯ src/__tests__/lauf4/liens.test.js (11 tests | 1 failed) 101201ms
+     × ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui 171ms
+ ❯ src/__tests__/lauf4/leser-anker-poser.test.js (21 tests | 1 failed) 4698ms
+     × ⑬ l'artefact sur disque est au niveau de son générateur 1165ms
+ ❯ src/__tests__/lauf4/kontrollen.test.js (9 tests | 1 failed) 4277ms
+     × ① les fichiers de jour sont exactement ce que le générateur rend 149ms
+ ❯ src/__tests__/n486-der-waechter-der-nur-beim-deployen-scharf-war.test.js (9 tests | 1 failed) 2497ms
+     × ⑨ ce dépôt-ci est armé — le cas ⑪ du banc n°298 a maintenant de quoi se fermer 66ms
+ ❯ src/__tests__/design.klassen-existieren.test.js (1 test | 1 failed) 1207ms
+     × aucun écran n'utilise une classe qui n'a jamais été définie 1204ms
+ ❯ src/__tests__/aucune-source-ne-porte-un-octet-de-commande.test.js (6 tests | 1 failed) 17ms
+     × ④ chaque source de `src/` finit ses lignes en LF, jamais en CRLF 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/aucune-source-ne-porte-un-octet-de-commande.test.js > SOURCES · les fins de ligne, comme Wilfrid les a décidées > ④ chaque source de `src/` finit ses lignes en LF, jamais en CRLF
+AssertionError: fin(s) de ligne CRLF : App.css — 184 fin(s) de ligne en CRLF | index.css — 111 fin(s) de ligne en CRLF | sharepoint.js — 73 fin(s) de ligne en CRLF: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "App.css — 184 fin(s) de ligne en CRLF",
++   "index.css — 111 fin(s) de ligne en CRLF",
++   "sharepoint.js — 73 fin(s) de ligne en CRLF",
++ ]
+
+ ❯ src/__tests__/aucune-source-ne-porte-un-octet-de-commande.test.js:125:66
+    123|     const sales = RAPPORT.filter((r) => r.crlf > 0 && !CRLF_TOLERE.has…
+    124|       .map((r) => `${r.nom} — ${r.crlf} fin(s) de ligne en CRLF`);
+    125|     expect(sales, "fin(s) de ligne CRLF : " + sales.join(" | ")).toEqu…
+       |                                                                  ^
+    126|   });
+    127|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/__tests__/design.klassen-existieren.test.js > chaque classe écrite en clair existe dans la feuille de style > aucun écran n'utilise une classe qui n'a jamais été définie
+AssertionError: ces classes n'existent pas : le texte s'affiche sans mise en forme, sans erreur: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "components/OfflineLeiste.jsx: .off-halt",
++ ]
+
+ ❯ src/__tests__/design.klassen-existieren.test.js:70:8
+     68|     expect([...new Set(fehlend)],
+     69|       "ces classes n'existent pas : le texte s'affiche sans mise en fo…
+     70|       .toEqual([]);
+       |        ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/__tests__/n486-der-waechter-der-nur-beim-deployen-scharf-war.test.js > n°486 · l'armage vit DANS le dépôt, plus seulement dans la chaîne de déploiement > ⑨ ce dépôt-ci est armé — le cas ⑪ du banc n°298 a maintenant de quoi se fermer
+AssertionError: expected 'C:\Users\wilfr\josan-app\scripts\gith…' to be 'scripts/githooks' // Object.is equality
+
+Expected: "scripts/githooks"
+Received: "C:\Users\wilfr\josan-app\scripts\githooks"
+
+ ❯ src/__tests__/n486-der-waechter-der-nur-beim-deployen-scharf-war.test.js:168:31
+    166|
+    167|   it("⑨ ce dépôt-ci est armé — le cas ⑪ du banc n°298 a maintenant de …
+    168|     expect(hooksPath(RACINE)).toBe("scripts/githooks");
+       |                               ^
+    169|     expect(existsSync(join(RACINE, "scripts", "githooks", "pre-commit"…
+    170|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/__tests__/lauf4/kontrollen.test.js > LAUF 4 · les essais du Gate Sweep (Wortlaut 541) > ① les fichiers de jour sont exactement ce que le générateur rend
+AssertionError: 2026-12-01: expected '{\n "tag": "2026-12-01",\n "quelle": …' to be '{\n "tag": "2026-12-01",\n "quelle": …' // Object.is equality
+
+- Expected
++ Received
+
+@@ -200,11 +200,11 @@
+       "tabelle": "app_state",
+       "methode": "PATCH",
+       "filter": {
+        "key": "eq.state:nachfassen"
+       },
+-      "quelle": "src/modules/audit/nachfassenRepository.js:116"
++      "quelle": "src/modules/audit/nachfassenRepository.js:115"
+      }
+     },
+     "erwartet": {
+      "ergebnis": "refus",
+      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+@@ -286,11 +286,11 @@
+      "werte": [
+       {
+        "was": "collision du magasin",
+        "wert": "Kollision: state:nachfassen",
+        "quelle": "src/supabase.js:314",
+-       "clefQuelle": "src/modules/audit/nachfassenRepository.js:116"
++       "clefQuelle": "src/modules/audit/nachfassenRepository.js:115"
+       },
+       {
+        "was": "état final"
+       }
+      ]
+@@ -322,11 +322,11 @@
+       "ergebnis": "ok",
+       "kollision": {
+        "quelle": "src/supabase.js:314",
+        "reprise": "src/lib/storage.js:1538",
+        "motif": "Kollision: state:nachfassen",
+-       "clefQuelle": "src/modules/audit/nachfassenRepository.js:116"
++       "clefQuelle": "src/modules/audit/nachfassenRepository.js:115"
+       }
+      }
+     ],
+     "deckt": [
+      "kontrolle:nachfassenRepository.nachfassen|STALE VERSION/CAS",
+@@ -1923,11 +1923,11 @@
+       "tabelle": "app_state",
+       "methode": "PATCH",
+       "filter": {
+        "key": "eq.state:nachfassen"
+       },
+-      "quelle": "src/modules/audit/nachfassenRepository.js:116"
++      "quelle": "src/modules/audit/nachfassenRepository.js:115"
+      }
+     },
+     "erwartet": {
+      "ergebnis": "refus",
+      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+
+ ❯ src/__tests__/lauf4/kontrollen.test.js:73:86
+     71|     expect(DATEIEN).toEqual(soll);
+     72|     for (const [tag, gesten] of Object.entries(ERZ.tage))
+     73|       expect(readFileSync(join(DREHBUCH_DIR, `${tag}.${QUELLE}.json`),…
+       |                                                                                      ^
+     74|   });
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/__tests__/lauf4/leser-anker-poser.test.js > LAUF 4 · l'extraction par fichier, les trois lots > ⑬ l'artefact sur disque est au niveau de son générateur
+AssertionError: l'extraction a bougé sans être régénérée: expected '# LAUF 4 · LES ANCRES D’APP À POSER —…' to be '# LAUF 4 · LES ANCRES D’APP À POSER —…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -31,14 +31,14 @@
+
+  **L’existant gagne là où il est, il ne s’étend pas.** Mesuré sur `src/` hors bancs, à la tête ci-dessus :
+
+  | forme | lignes |
+  |---|---|
+- | `data-anker="…"` littéral | 2 381 |
++ | `data-anker="…"` littéral | 2 364 |
+  | dont au schéma K16 (`data-id` à côté) | 110 |
+  | `data-anker={… + …}` **cuite** | 203 |
+- | `data-testid={… + …}` **cuite** | 52 |
++ | `data-testid={… + …}` **cuite** | 51 |
+
+  La forme cuite existe donc déjà — `SonstigeAntraegeBereich.jsx:164` en est l’exemple cité par la
+  coordination. Elle n’est pas à défaire dans cette fenêtre ; elle n’est pas non plus à recopier
+  dans une pose neuve.
+
+
+ ❯ src/__tests__/lauf4/leser-anker-poser.test.js:198:84
+    196|     const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.par…
+    197|     const r = extraktion(tabellen, quellenBaum());
+    198|     expect(readFileSync(ZIEL, "utf8"), "l'extraction a bougé sans être…
+       |                                                                                    ^
+    199|   });
+    200|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui
+AssertionError: registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs: expected [ …(20) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv : la ligne src/components/OfflineLeiste.jsx:142 ne lit pas",
++   "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv : la ligne src/modules/audit/components/QmUebersicht.jsx:110 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv : la ligne src/components/OfflineLeiste.jsx:142 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv : la ligne src/modules/audit/components/QmUebersicht.jsx:110 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:fuelreq : la ligne src/modules/kraftstoff/components/LeitstandAnfragen.jsx:528 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:nachfassen : la ligne src/modules/audit/components/QmUebersicht.jsx:110 ne lit pas",
++   "backup.dashboardsZuruecksetzen>kv:state:nachfassen : la ligne src/modules/audit/nachfassenRepository.js:51 ne lit pas",
++   "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:plan:week:* : la ligne src/components/OfflineLeiste.jsx:142 ne lit pas",
++   "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke : la ligne src/components/OfflineLeiste.jsx:142 ne lit pas",
++   "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen : la ligne src/components/OfflineLeiste.jsx:142 ne lit pas",
++   "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schicht_zeilen : la ligne src/components/OfflineLeiste.jsx:142 ne lit pas",
++   "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schichten : la ligne src/components/OfflineLeiste.jsx:142 ne lit pas",
++   "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:tankbelege : la ligne src/modules/kraftstoff/components/LeitstandAnfragen.jsx:528 ne lit pas",
++   "bestaetigungRepository.antwort>tabelle:tankbelege : la ligne src/modules/kraftstoff/components/LeitstandAnfragen.jsx:528 ne lit pas",
++   "bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege : la ligne src/modules/kraftstoff/components/LeitstandAnfragen.jsx:528 ne lit pas",
++   "fuhrparkRepository.einstellungenSpeichern>tabelle:app_config : la ligne src/components/OfflineLeiste.jsx:142 ne lit pas",
++   "fuhrparkRepository.speichern>tabelle:fahrzeuge : la ligne src/modules/kraftstoff/components/LeitstandAnfragen.jsx:528 ne lit pas",
++   "kettenRepository.schrittZurueckziehen>tabelle:plan_bloecke : la ligne src/components/OfflineLeiste.jsx:142 ne lit pas",
++   "kettenRepository.schrittZurueckziehen>tabelle:plan_wochen : la ligne src/components/OfflineLeiste.jsx:142 ne lit pas",
++   "kettenRepository.schrittZurueckziehen>tabelle:schicht_zeilen : la ligne src/components/OfflineLeiste.jsx:142 ne lit pas",
++ ]
+
+ ❯ src/__tests__/lauf4/liens.test.js:332:126
+    330|     ];
+    331|     expect(manque.slice(0, 20)).toEqual([]);
+    332|     expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur…
+       |                                                                                                                              ^
+    333|   });
+    334|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  6 failed | 3 passed (9)
+      Tests  6 failed | 89 passed (95)
+   Start at  17:44:46
+   Duration  135.97s (transform 7.64s, setup 7.41s, import 11.27s, tests 114.23s, environment 1ms)
+

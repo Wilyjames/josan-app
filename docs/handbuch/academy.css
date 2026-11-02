@@ -1,0 +1,433 @@
+/* ============================================================
+   Notices d'utilisation Josan Cockpit — feuille de style.
+   Palette et formes reprises de l'application (src/styles.js).
+   Chaque notice porte sa couleur d'accent, injectée sur <body>
+   sous la forme --acc ; tout le reste en dérive.
+   ============================================================ */
+
+:root{
+  --shell:#0C1826; --shell2:#13233A;
+  --ink:#1A2738;  --ink2:#28384B;  --body:#45505F;
+  --gold:#B0893C; --gold-soft:#D4BC85; --gold-pale:#F4EBD6; --gold-deep:#8F7434;
+  --paper:#FAF8F4; --paper2:#F5F1E9; --card:#FFFFFF;
+  --line:#E7E1D5; --line-soft:#F2EDE3;
+  --slate:#6E737B; --slate2:#93999F;
+  --green:#3E7A4C; --green-soft:#EAF2EB;
+  --red:#A2332F;   --red-soft:#F7E9E7;
+  --amber:#B06A22; --amber-soft:#F8EFE3;
+  --blue:#3C6598;  --blue-soft:#EAF0F8;
+  --lilac:#5B3E7A; --lilac-soft:#F0EBF7;
+  --jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --jf-mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  --w:840px; --pad:22px; --r:14px;
+
+  /* couleur d'accent : remplacée sur <body> par chaque notice */
+  --acc:#B0893C;
+}
+/* Teintes dérivées de l'accent. Une variable dérivée n'est calculée qu'au
+   niveau où elle est DÉCLARÉE : la règle doit donc être répétée sur chaque
+   élément qui redéfinit --acc, sans quoi les descendants héritent de la
+   teinte du parent (le sommaire affichait quatorze cartes couleur or). */
+body,
+.tuile-g{
+  --acc-d:color-mix(in srgb, var(--acc) 78%, #1A2738);
+  --acc-s:color-mix(in srgb, var(--acc) 34%, #fff);
+  --acc-p:color-mix(in srgb, var(--acc) 13%, #fff);
+  --acc-w:color-mix(in srgb, var(--acc) 6%, #fff);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--jf); font-size:16px; line-height:1.62;
+  font-feature-settings:"kern","liga","tnum";
+  overflow-x:hidden;
+}
+a{color:var(--acc-d); text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--acc) 34%, transparent)}
+a:hover{color:var(--acc); border-bottom-color:var(--acc)}
+img{max-width:100%; height:auto; display:block}
+code{font-family:var(--jf-mono); font-size:.9em; background:var(--acc-w);
+  color:var(--acc-d); padding:1px 5px; border-radius:5px; word-break:break-word}
+
+.page{width:100%; max-width:var(--w); margin:0 auto; padding:0 var(--pad) 60px}
+
+/* ============================================================
+   BARRE DE NAVIGATION
+   ============================================================ */
+.topnav{position:sticky; top:0; z-index:60; background:rgba(250,248,244,.94);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  box-shadow:inset 0 3px 0 var(--acc)}
+.topnav-in{max-width:var(--w); margin:0 auto; padding:11px var(--pad) 9px;
+  display:flex; gap:16px; align-items:center; font-size:13px;
+  overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.topnav-in::-webkit-scrollbar{display:none}
+.topnav a{border:none; font-weight:700; color:var(--slate); white-space:nowrap}
+.topnav a:hover{color:var(--ink)}
+.topnav a.marque{font-weight:900; letter-spacing:2px; color:var(--acc-d); font-size:12px}
+.topnav a.on{color:var(--ink)}
+
+/* ============================================================
+   COUVERTURE
+   ============================================================ */
+.cover{position:relative; overflow:hidden; background:
+    radial-gradient(760px 380px at 8% -22%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 62%),
+    radial-gradient(620px 320px at 96% 4%, color-mix(in srgb, var(--acc) 11%, transparent), transparent 60%),
+    linear-gradient(180deg,#FDFBF7 0%,var(--paper2) 100%);
+  border-bottom:1px solid var(--line); margin-bottom:34px}
+.cover::before{content:""; position:absolute; inset:0; opacity:.6;
+  background:repeating-linear-gradient(100deg, color-mix(in srgb, var(--acc) 9%, transparent) 0 2px, transparent 2px 44px)}
+.cover-in{position:relative; max-width:var(--w); margin:0 auto; padding:34px var(--pad) 30px}
+.cover-marque{display:flex; align-items:center; gap:12px; margin-bottom:34px}
+.cover-marque img{height:40px; width:auto; background:#fff; padding:6px 11px; border-radius:11px;
+  border:1px solid var(--line); box-shadow:0 6px 18px -10px rgba(26,39,56,.35)}
+.cover-marque b{display:block; font-size:17px; font-weight:900; letter-spacing:5px; color:var(--ink); line-height:1}
+.cover-marque i{display:block; font-style:normal; font-size:9.5px; font-weight:800; letter-spacing:5px;
+  color:var(--acc); margin-top:3px}
+.cover-academy{display:inline-block; font-size:10px; font-weight:900; letter-spacing:2.6px;
+  text-transform:uppercase; color:#fff; background:linear-gradient(120deg, var(--acc), var(--acc-d));
+  padding:6px 13px; border-radius:999px; margin-bottom:16px;
+  box-shadow:0 6px 16px -6px color-mix(in srgb, var(--acc) 60%, transparent)}
+.cover h1{margin:0; font-size:clamp(34px,8vw,58px); font-weight:900; letter-spacing:-1.8px;
+  line-height:.98; color:var(--ink)}
+.cover h1 em{font-style:normal; color:var(--acc)}
+.cover .claim{margin:14px 0 0; font-size:clamp(17px,3.6vw,23px); font-weight:800; color:var(--acc-d)}
+.cover .sous{margin:8px 0 0; font-size:clamp(14px,2.8vw,16px); color:var(--body); font-weight:500; max-width:62ch}
+.cover-rule{height:4px; width:84px; border-radius:4px; margin:22px 0 18px;
+  background:linear-gradient(90deg, var(--acc), color-mix(in srgb, var(--acc) 35%, #fff))}
+.cover-meta{display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:12px 26px;
+  border-top:2px solid var(--acc-p); padding-top:14px; margin-top:26px}
+.cover-meta span{display:block; font-size:9.5px; font-weight:800; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--slate2)}
+.cover-meta b{display:block; font-size:15px; font-weight:800; color:var(--ink); margin-top:2px}
+.cover-shot{margin:26px 0 0; border-radius:12px; overflow:hidden; background:var(--card);
+  border:1px solid color-mix(in srgb, var(--acc) 25%, var(--line));
+  box-shadow:0 26px 60px -34px color-mix(in srgb, var(--acc) 55%, rgba(26,39,56,.5))}
+.cover-shot figcaption{padding:9px 14px; font-size:13px; font-weight:600;
+  color:var(--acc-d); background:var(--acc-w);
+  border-top:1px solid color-mix(in srgb, var(--acc) 18%, var(--line))}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.sec{margin:0 0 38px}
+/* En-tete de section en deux rangees : numero et titre sur la premiere, le
+   sous-titre juste dessous, aligne sur le titre. Il etait auparavant renvoye
+   a l'extremite droite de la ligne, separe de son titre par toute la largeur
+   de la page — et il basculait seul sur une deuxieme ligne des qu'il etait
+   trop long. La grille tient les deux ensemble a toutes les largeurs. */
+.sec-h{display:grid; grid-template-columns:auto minmax(0,1fr); gap:1px 11px;
+  align-items:center; padding-bottom:7px; margin-bottom:14px;
+  border-bottom:2px solid var(--acc-p)}
+.sec-h .n{grid-area:1/1; display:inline-grid; place-items:center; min-width:32px; height:28px; padding:0 7px;
+  border-radius:8px; font-size:14.5px; font-weight:900; letter-spacing:.5px;
+  color:#fff; background:linear-gradient(120deg, var(--acc), var(--acc-d));
+  font-variant-numeric:tabular-nums}
+.sec-h h2{grid-area:1/2; margin:0; font-size:17.5px; font-weight:900; letter-spacing:1.1px;
+  text-transform:uppercase; color:var(--acc-d)}
+.sec-h .sub{grid-area:2/2; font-size:12.5px; color:var(--slate2); font-weight:600}
+
+h3{position:relative; font-size:19px; font-weight:800; letter-spacing:-.3px;
+  margin:26px 0 6px; padding-left:14px; scroll-margin-top:70px}
+h3::before{content:""; position:absolute; left:0; top:.22em; bottom:.22em; width:4px;
+  border-radius:3px; background:var(--acc)}
+h4{font-size:13px; font-weight:800; margin:22px 0 4px; color:var(--acc-d);
+  letter-spacing:.6px; text-transform:uppercase}
+p{margin:0 0 11px}
+.lead{font-size:clamp(16px,3.1vw,18.5px); line-height:1.55; color:var(--ink2); font-weight:500}
+.muted{color:var(--slate); font-size:13.5px}
+
+/* ============================================================
+   CARTES ET GRILLES
+   ============================================================ */
+.carte{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  padding:16px 18px; break-inside:avoid}
+.carte + .carte{margin-top:10px}
+.carte-h{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+.carte-h b{font-size:16px; font-weight:800}
+.carte-h .ic{width:28px; height:28px; flex:0 0 auto; border-radius:9px; display:grid; place-items:center;
+  font-size:14px; background:linear-gradient(120deg, var(--acc), var(--acc-d)); color:#fff; font-weight:900}
+.grille{display:grid; gap:10px; grid-template-columns:1fr}
+
+.tuiles{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+.tuile{background:linear-gradient(180deg, var(--acc-w), var(--card) 60%);
+  border:1px solid var(--line); border-left:4px solid var(--acc);
+  border-radius:12px; padding:13px 15px}
+.tuile b{display:block; font-size:26px; font-weight:900; line-height:1; letter-spacing:-1px; color:var(--acc-d)}
+.tuile span{display:block; margin-top:6px; font-size:10.5px; font-weight:800; letter-spacing:1.1px;
+  text-transform:uppercase; color:var(--slate)}
+.tuile.vert{border-left-color:var(--green); background:linear-gradient(180deg,var(--green-soft),var(--card) 60%)} .tuile.vert b{color:var(--green)}
+.tuile.rouge{border-left-color:var(--red); background:linear-gradient(180deg,var(--red-soft),var(--card) 60%)} .tuile.rouge b{color:var(--red)}
+.tuile.ambre{border-left-color:var(--amber); background:linear-gradient(180deg,var(--amber-soft),var(--card) 60%)} .tuile.ambre b{color:var(--amber)}
+.tuile.bleu{border-left-color:var(--blue); background:linear-gradient(180deg,var(--blue-soft),var(--card) 60%)} .tuile.bleu b{color:var(--blue)}
+
+/* ============================================================
+   CAPTURES + REPÈRES
+   ============================================================ */
+.shot{position:relative; margin:16px 0 8px; border-radius:12px; overflow:hidden;
+  border:1px solid color-mix(in srgb, var(--acc) 18%, var(--line)); background:#fff;
+  box-shadow:0 18px 40px -28px color-mix(in srgb, var(--acc) 45%, rgba(26,39,56,.5)); break-inside:avoid}
+.shot img{width:100%}
+.shot figcaption{padding:9px 14px; font-size:13px; color:var(--acc-d); background:var(--acc-w);
+  border-top:1px solid color-mix(in srgb, var(--acc) 18%, var(--line)); font-weight:600}
+.shot .rep{position:absolute; transform:translate(-50%,-50%);
+  width:clamp(19px,2.2vw,25px); height:clamp(19px,2.2vw,25px); border-radius:50%;
+  display:grid; place-items:center; font-size:clamp(10px,1.3vw,13px); font-weight:900;
+  font-style:normal; color:#fff;
+  background:linear-gradient(135deg, var(--acc), var(--acc-d));
+  box-shadow:0 0 0 2.5px rgba(255,255,255,.95), 0 5px 14px -4px rgba(0,0,0,.45)}
+.shot .rep.sombre{color:#fff; background:linear-gradient(135deg,#2A3B52,#12253D)}
+.legende{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px}
+.legende li{display:flex; gap:11px; align-items:baseline; font-size:15px}
+.legende .p{flex:0 0 auto; width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+  font-size:12px; font-weight:900; color:#fff; background:linear-gradient(135deg, var(--acc), var(--acc-d))}
+.legende b{font-weight:800; color:var(--acc-d)}
+
+.suite{display:grid; grid-template-columns:1fr; gap:14px; margin:14px 0}
+.suite figure{margin:0}
+.suite .etiq{font-size:10.5px; font-weight:900; letter-spacing:1.3px; text-transform:uppercase;
+  color:var(--slate); margin-bottom:6px}
+.suite .etiq.a{color:var(--blue)} .suite .etiq.b{color:var(--amber)} .suite .etiq.c{color:var(--green)}
+
+/* ============================================================
+   ENCADRÉS
+   ============================================================ */
+.bq,.att,.ok,.info{border-left:4px solid; border-radius:0 12px 12px 0;
+  padding:13px 16px; margin:14px 0; break-inside:avoid}
+.bq .t,.att .t,.ok .t,.info .t{font-size:10.5px; font-weight:900; letter-spacing:1.3px;
+  text-transform:uppercase; margin-bottom:5px}
+.bq p:last-child,.att p:last-child,.ok p:last-child,.info p:last-child{margin-bottom:0}
+.bq{border-color:var(--acc); background:linear-gradient(100deg, var(--acc-p), var(--acc-w))}
+.bq .t{color:var(--acc-d)}
+.att{border-color:var(--red); background:linear-gradient(100deg,var(--red-soft),#fdf6f5)}   .att .t{color:var(--red)}
+.ok{border-color:var(--green); background:linear-gradient(100deg,var(--green-soft),#f6faf7)} .ok .t{color:var(--green)}
+.info{border-color:var(--blue); background:linear-gradient(100deg,var(--blue-soft),#f6f9fc)} .info .t{color:var(--blue)}
+.bq ul.pts,.att ul.pts,.ok ul.pts,.info ul.pts{margin-bottom:0}
+.att ul.pts li::before{background:var(--red)}
+.ok ul.pts li::before{background:var(--green)}
+.info ul.pts li::before{background:var(--blue)}
+
+/* ============================================================
+   PROCÉDURE
+   ============================================================ */
+.proc{border:1px solid color-mix(in srgb, var(--acc) 20%, var(--line)); border-radius:16px;
+  overflow:hidden; margin:0 0 26px; background:var(--card)}
+.proc > header{background:linear-gradient(100deg, var(--acc-p), var(--acc-w));
+  border-bottom:1px solid color-mix(in srgb, var(--acc) 20%, var(--line));
+  border-left:5px solid var(--acc); padding:14px 18px;
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.proc > header .num{font-size:11px; font-weight:900; letter-spacing:1.4px; color:#fff;
+  background:var(--acc-d); border-radius:999px; padding:4px 11px; flex:0 0 auto}
+.proc > header b{font-size:17px; font-weight:800; letter-spacing:-.2px; color:var(--ink)}
+.proc-corps{padding:16px 18px 20px}
+.proc-meta{display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:16px}
+.proc-meta div{background:var(--acc-w); border:1px solid var(--acc-p);
+  border-radius:10px; padding:10px 13px; font-size:15px}
+.proc-meta span{display:block; font-size:10px; font-weight:900; letter-spacing:1.3px;
+  text-transform:uppercase; color:var(--acc-d); margin-bottom:2px}
+.etapes{counter-reset:etp; list-style:none; margin:0; padding:0}
+.etapes > li{position:relative; padding:0 0 4px 38px; margin-bottom:16px; break-inside:avoid}
+.etapes > li::before{counter-increment:etp; content:counter(etp);
+  position:absolute; left:0; top:0; width:26px; height:26px; border-radius:9px; display:grid;
+  place-items:center; font-size:14px; font-weight:900; color:#fff;
+  background:linear-gradient(135deg, var(--acc), var(--acc-d))}
+.etapes > li > b{display:block; font-weight:800; margin-bottom:2px}
+.etapes .shot{margin-top:10px}
+
+/* ============================================================
+   ENCHAÎNEMENTS
+   ============================================================ */
+.chaine{display:flex; flex-direction:column; gap:0; margin:16px 0; break-inside:avoid}
+.chaine .n{background:var(--card); border:1px solid var(--line); border-radius:11px;
+  padding:10px 14px; font-size:14.5px; font-weight:800}
+.chaine .n small{display:block; font-size:12px; font-weight:600; color:var(--slate); margin-top:1px}
+.chaine .fl{display:grid; place-items:center; padding:3px 0; color:var(--acc);
+  font-size:17px; font-weight:900; line-height:1}
+.chaine .fl::before{content:"↓"}
+.chaine .n.dep{background:linear-gradient(120deg, var(--acc), var(--acc-d)); color:#fff;
+  border-color:var(--acc-d)}
+.chaine .n.dep small{color:rgba(255,255,255,.82)}
+
+/* ============================================================
+   TABLEAUX
+   ============================================================ */
+.tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:14px 0;
+  border:1px solid color-mix(in srgb, var(--acc) 16%, var(--line));
+  border-radius:12px; background:var(--card)}
+table{width:100%; border-collapse:collapse; font-size:14.5px; min-width:460px}
+thead th{background:linear-gradient(180deg, var(--acc-p), var(--acc-w));
+  color:var(--acc-d); text-align:left; font-size:10.5px;
+  font-weight:900; letter-spacing:1.1px; text-transform:uppercase; padding:11px 13px;
+  border-bottom:2px solid var(--acc); white-space:nowrap}
+tbody td{border-bottom:1px solid var(--line); padding:11px 13px; vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:var(--acc-w)}
+tbody td b{color:var(--ink)}
+
+/* ============================================================
+   PASTILLES
+   ============================================================ */
+.chip{display:inline-block; padding:2px 9px; border-radius:999px; font-size:12.5px; font-weight:800;
+  border:1px solid; white-space:nowrap; line-height:1.5}
+.chip.vert{color:var(--green); background:var(--green-soft); border-color:rgba(62,122,76,.3)}
+.chip.rouge{color:var(--red); background:var(--red-soft); border-color:rgba(162,51,47,.3)}
+.chip.ambre{color:var(--amber); background:var(--amber-soft); border-color:rgba(176,106,34,.3)}
+.chip.bleu{color:var(--blue); background:var(--blue-soft); border-color:rgba(60,101,152,.3)}
+.chip.lilas{color:var(--lilac); background:var(--lilac-soft); border-color:rgba(91,62,122,.3)}
+.chip.or{color:var(--acc-d); background:var(--acc-p); border-color:color-mix(in srgb, var(--acc) 40%, transparent)}
+.chip.gris{color:var(--slate); background:var(--line-soft); border-color:var(--line)}
+
+/* ============================================================
+   LISTES
+   ============================================================ */
+ul.pts{list-style:none; margin:0 0 11px; padding:0; display:grid; gap:7px}
+ul.pts li{position:relative; padding-left:18px}
+ul.pts li::before{content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px;
+  border-radius:50%; background:var(--acc)}
+ul.non li::before{background:var(--red)}
+ul.oui li::before{background:var(--green)}
+
+ul.check{list-style:none; margin:0; padding:0; display:grid; gap:9px}
+ul.check li{position:relative; padding-left:29px; font-size:15px}
+ul.check li::before{content:""; position:absolute; left:0; top:.2em; width:17px; height:17px;
+  border-radius:5px; border:2px solid var(--acc); background:var(--acc-w)}
+
+.journee{margin:14px 0}
+.journee .h{display:grid; grid-template-columns:80px 1fr; gap:14px; padding:13px 0;
+  border-top:1px solid var(--line); break-inside:avoid}
+.journee .h:first-child{border-top:none; padding-top:0}
+.journee .t{font-family:var(--jf-mono); font-size:13px; font-weight:800; color:#fff;
+  background:var(--acc-d); border-radius:7px; padding:3px 7px; text-align:center;
+  align-self:start; letter-spacing:-.3px}
+.journee .h b{display:block; font-weight:800; margin-bottom:1px}
+.journee .h p{margin:0; font-size:14.5px; color:var(--body)}
+
+.veux{display:grid}
+.veux a{display:flex; justify-content:space-between; gap:14px; padding:11px 10px;
+  border-bottom:1px dotted var(--line); color:var(--ink); font-weight:600; font-size:15px;
+  border-radius:8px}
+.veux a:hover{color:var(--acc-d); background:var(--acc-w)}
+.veux a span{color:var(--slate); font-weight:700; font-size:13px; white-space:nowrap; flex:0 0 auto}
+.veux a .q{color:inherit; flex:1 1 auto}
+
+.voisins{display:grid; grid-template-columns:1fr; gap:9px}
+.voisins a{display:flex; gap:11px; align-items:center; background:var(--card);
+  border:1px solid var(--line); border-left:4px solid var(--acc);
+  border-radius:12px; padding:11px 14px; color:var(--ink); font-weight:700; font-size:15px}
+.voisins a:hover{background:var(--acc-w)}
+.voisins a i{font-style:normal; font-size:20px}
+.voisins a small{display:block; font-weight:600; color:var(--slate); font-size:13px}
+
+.pied{margin-top:44px; padding-top:12px; border-top:3px solid var(--acc-p);
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  font-size:12.5px; color:var(--slate2); font-weight:600}
+
+/* ============================================================
+   SOMMAIRE
+   ============================================================ */
+.portail{display:grid; grid-template-columns:1fr; gap:11px}
+.tuile-g{display:block; position:relative; background:var(--card);
+  border:1px solid var(--line); border-top:4px solid var(--acc);
+  border-radius:16px; padding:17px 18px 18px; color:var(--ink)}
+.tuile-g:hover{border-color:var(--acc); box-shadow:0 16px 36px -26px color-mix(in srgb, var(--acc) 60%, transparent)}
+.tuile-g .ic{width:38px; height:38px; border-radius:11px; display:grid; place-items:center;
+  font-size:20px; background:var(--acc-p); margin-bottom:10px}
+.tuile-g b{display:block; font-size:18px; font-weight:900; letter-spacing:-.3px; color:var(--acc-d)}
+.tuile-g .titre{border:none; color:inherit}
+.tuile-g .titre:hover b{color:var(--acc)}
+.tuile-g p{margin:8px 0 0; font-size:14.5px; color:var(--body); line-height:1.5}
+.tuile-g .liens{margin-top:13px; display:flex; gap:8px; font-size:12px; font-weight:800; flex-wrap:wrap}
+.tuile-g .liens a{border:1px solid var(--acc-p); border-radius:999px; padding:4px 11px;
+  color:var(--acc-d); background:var(--acc-w)}
+.tuile-g .liens a:hover{border-color:var(--acc); background:var(--acc-p)}
+
+/* ============================================================
+   ÉCRANS LARGES
+   ============================================================ */
+@media (min-width:700px){
+  :root{--pad:28px}
+  .grille.g2{grid-template-columns:1fr 1fr}
+  .grille.g3{grid-template-columns:repeat(3,1fr)}
+  .grille.g4{grid-template-columns:repeat(4,1fr)}
+  .tuiles{grid-template-columns:repeat(4,1fr)}
+  .suite{grid-template-columns:repeat(3,1fr)}
+  .voisins{grid-template-columns:1fr 1fr}
+  .portail{grid-template-columns:1fr 1fr}
+  .proc-meta{grid-template-columns:1fr 1fr}
+  .chaine{flex-direction:row; flex-wrap:wrap; align-items:center}
+  .chaine .fl{padding:0 8px}
+  .chaine .fl::before{content:"→"}
+}
+@media (min-width:1000px){
+  :root{--w:900px}
+  .portail{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:520px){
+  .journee .h{grid-template-columns:1fr; gap:5px}
+  .journee .t{justify-self:start; font-size:12px}
+}
+
+/* ============================================================
+   IMPRESSION / PDF — A4
+   ============================================================ */
+/* Cette regle prime sur les marges passees a l'export : elle est donc la seule
+   source. Marges laterales nulles pour que la teinte aille bord a bord ; la
+   gouttiere est reprise par .page. Haut et bas laissent la place aux bandeaux. */
+@page{size:A4; margin:20mm 0 18mm}
+
+@media print{
+  :root{--w:none; --pad:0}
+  /* Le fond de page suit la couleur de la notice : à l'impression, Chrome
+     rendait un fond blanc et le document perdait son identité dès la
+     deuxième page. Les surfaces de contenu restent blanches pour le
+     contraste de lecture. La teinte est plate : un degrade « fixed » n'etait
+     peint que sur la largeur du bloc et laissait deux bandes blanches. */
+  html,body{background:var(--acc-w); font-size:10.4pt; line-height:1.55}
+  /* Les marges laterales de @page ne sont pas peintes par le fond du corps :
+     l'export les met a zero et la gouttiere est reprise ici, sinon la teinte
+     s'arretait a 12 mm des bords et le document gardait deux liseres blancs. */
+  .page{max-width:none; padding:0 12mm}
+  .carte,.tw,.proc,.shot,.chaine .n{background:#fff}
+  .no-print,.topnav{display:none !important}
+  .cover{margin:0 0 10mm; border:none; break-after:page}
+  /* La couverture est hors de .page : elle ne recoit donc pas la gouttiere
+     definie plus haut, et comme les marges laterales de @page sont nulles,
+     elle se collait au bord du papier. Elle porte ici son propre retrait. */
+  .cover-in{padding:0 12mm 6mm; max-width:none}
+  .cover h1{font-size:40pt}
+  .cover .claim{font-size:16pt}
+  .cover .sous{font-size:11pt}
+  .cover-meta b{font-size:11pt}
+  .sec-h{break-inside:avoid; break-after:avoid}
+  h3,h4{break-inside:avoid; break-after:avoid}
+  /* « break-after:avoid » ne retient qu'un seul bloc : un titre pouvait rester
+     en bas de page avec sa seule phrase d'introduction, le vrai contenu passant
+     a la page suivante. Le bloc qui suit un titre retient donc a son tour le
+     suivant : un titre part toujours avec deux blocs au moins. */
+  .sec-h + *, h3 + p, h4 + p{break-after:avoid}
+  .proc,.carte,.shot,.chaine,.tuile,.bq,.att,.ok,.info,.journee .h,.legende li{break-inside:avoid}
+  /* Capture plus haute qu'une page A4 — la classe est posee a la construction,
+     seul endroit ou la taille du fichier est connue. Chrome ne sait pas couper
+     une image : il la repoussait, laissant une page presque vide devant elle.
+     Elle est donc reduite pour tenir d'un seul tenant. La figure se resserre
+     sur l'image, sinon le cadre blanc resterait pleine largeur autour d'une
+     capture devenue etroite. */
+  .shot.longue{width:max-content; max-width:100%; margin-left:auto; margin-right:auto}
+  .shot.longue img{width:auto; max-width:100%; max-height:210mm; display:block}
+  .tw{overflow:visible; border-radius:0}
+  table{min-width:0; font-size:9.4pt}
+  thead{display:table-header-group}
+  .grille.g2{grid-template-columns:1fr 1fr}
+  .grille.g3{grid-template-columns:repeat(3,1fr)}
+  .tuiles{grid-template-columns:repeat(4,1fr)}
+  .suite{grid-template-columns:repeat(3,1fr)}
+  .voisins,.portail{grid-template-columns:1fr 1fr}
+  .proc-meta{grid-template-columns:1fr 1fr}
+  .chaine{flex-direction:row; flex-wrap:wrap; align-items:center}
+  .chaine .fl{padding:0 6px}
+  .chaine .fl::before{content:"→"}
+  .journee .h{grid-template-columns:80px 1fr}
+  .shot{box-shadow:none}
+  a{color:var(--ink); border-bottom:none}
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}

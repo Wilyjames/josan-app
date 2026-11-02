@@ -1,0 +1,13 @@
+{
+  "familie": "tor-verwaltungRepository-schulungWiederherstellen",
+  "schirm": "schulungen",
+  "braucht": ["id", "grund"],
+  "toren": ["verwaltungRepository.schulungWiederherstellen"],
+  "schritte": [
+    { "klick": "details.vw-korb:has-text(\"entfernte Schulungen\") > summary", "nav": true },
+    { "klick": "[data-testid=\"schulung-zurueck-${eingabe.id}\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1538-1548 (écran schulungen) : <details> Papierkorb repliée par défaut, <summary>🗑 Papierkorb — entfernte Schulungen</summary> → RueckwegKnopf.jsx (testId=\"schulung-zurueck-\"+s.id, composant partagé des 5 portes de retour de ce module) → frage({eingabe:{label:\"Grund (Pflicht)\",pflicht:true,mehrzeilig:true}}) → onGrund(grund). Catalogue vérifié sans doublon."
+}

@@ -1,0 +1,21 @@
+=== SONDE A : la regle du MONTANT retiree (seules les dates comptent) ===
+sonde A appliquee
+     × ① la fonction pure : un changement de MONTANT nomme tous les mois du bail 12ms
+     × ③ LE MONTANT, SANS AUCUNE DATE : un AOÛT clos refuse le changement de loyer 325ms
+     × ④ LES CHARGES comptent comme le loyer : `nebenkosten` aussi 310ms
+     × ⑤ et RIEN n'est écrit quand le verrou refuse 301ms
+      Tests  4 failed | 4 passed (8)
+
+=== SONDE B : la caution (kaution) ajoutee aux champs d argent (le SUR-APPEL) ===
+sonde B appliquee : la caution entre dans les champs d argent
+     × ① la fonction pure : un changement de MONTANT nomme tous les mois du bail 13ms
+     × ⑥ L'AUTRE BORD : ni date ni coût mensuel — `partner`, `kaution`, `notiz` passent 308ms
+      Tests  2 failed | 6 passed (8)
+
+=== SONDE C : le verrou place AVANT le garde de forme ===
+sonde C appliquee : le verrou passe devant
+     × ⑧ L'AUTRE BORD : L'ORDRE DES REFUS — une fin avant le début dit sa propre faute 326ms
+      Tests  1 failed | 7 passed (8)
+
+=== RENDU A SON ETAT ===
+      Tests  8 passed (8)

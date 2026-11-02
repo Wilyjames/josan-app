@@ -1,0 +1,126 @@
+{
+  "am": "2026-08-29T05:34:12.223Z",
+  "rolle": "p-rolle-einsatzleiter@josan-test.invalid",
+  "erreurs_console": [
+    "Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "acte1_lecture_state_wa": {
+    "version": 31,
+    "wochen": 0,
+    "treffer": []
+  },
+  "acte1_cartes_au_mosaik": [
+    {
+      "jour": "Mo",
+      "texte": "P-R08-BAUSTELLE × LN RE LO 0/0"
+    },
+    {
+      "jour": "Sa",
+      "texte": "P-R08-BAUSTELLE × 07:00-15:00 LN RE LO 0/0"
+    }
+  ],
+  "acte1_treffer_affiche": "2 Treffer",
+  "acte1_identite_des_cartes": [
+    {
+      "jour": "Mo",
+      "detail": {
+        "id": "kasten-3-14",
+        "nom_affiche": "P-R08-BAUSTELLE",
+        "chips_actifs": [],
+        "chips_tous": [
+          "Mo",
+          "Di",
+          "Mi",
+          "Do",
+          "Fr",
+          "Sa",
+          "So"
+        ],
+        "panneaux_de_jour": 0,
+        "dit_aucun_jour": true
+      }
+    },
+    {
+      "jour": "Sa",
+      "detail": {
+        "id": "kasten-3-13",
+        "nom_affiche": "P-R08-BAUSTELLE",
+        "chips_actifs": [
+          "Sa"
+        ],
+        "chips_tous": [
+          "Mo",
+          "Di",
+          "Mi",
+          "Do",
+          "Fr",
+          "Sa",
+          "So"
+        ],
+        "panneaux_de_jour": 1,
+        "dit_aucun_jour": true
+      }
+    }
+  ],
+  "acte2_avant": {
+    "version": 31,
+    "wochen": 0,
+    "treffer": []
+  },
+  "acte2_kasten_neuf": {
+    "id": "kasten-3-22",
+    "chips_actifs": [],
+    "panneaux_de_jour": 0,
+    "dit_aucun_jour": true
+  },
+  "acte2_state_wa_juste_apres": {
+    "version": 31,
+    "wochen": 0,
+    "treffer": []
+  },
+  "acte2_detail_apres_nom": {
+    "id": "kasten-3-22",
+    "nom_affiche": "P-R08-PHANTOM",
+    "chips_actifs": [],
+    "panneaux_de_jour": 0,
+    "dit_aucun_jour": true
+  },
+  "acte2_cartes_au_mosaik": [
+    {
+      "jour": "Mo",
+      "texte": "P-R08-PHANTOM × LN RE LO 0/0"
+    }
+  ],
+  "acte2_carte_ouverte": {
+    "id": "kasten-3-22",
+    "nom_affiche": "P-R08-PHANTOM",
+    "chips_actifs": [],
+    "chips_tous": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do",
+      "Fr",
+      "Sa",
+      "So"
+    ],
+    "panneaux_de_jour": 0,
+    "dit_aucun_jour": true
+  },
+  "acte3_croix_cliquee": true,
+  "acte3_boite": {
+    "texte": "🗑 Baustelle wirklich vollständig löschen? × P-R08-PHANTOM 1 Baustellenkasten · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden. Zum Bestätigen dieses Wort eingeben: LÖSCHEN Ab",
+    "exige_un_mot": true
+  },
+  "acte3_sol_rendu_state_wa": {
+    "version": 32,
+    "wochen": 0,
+    "treffer": []
+  },
+  "acte3_sol_rendu_mosaik": [],
+  "acte3_heritee_intacte": {
+    "version": 32,
+    "wochen": 0,
+    "treffer": []
+  }
+}

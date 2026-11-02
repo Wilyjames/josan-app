@@ -1,0 +1,34 @@
+{
+  "nr": "S08",
+  "titre": "Der Mann ohne Satz und der Funktionszusatz",
+  "verdikt": "SANS_MESURE",
+  "motif": "S08 exige un Lohn-Monat 2026-09 deja peuple (Piotr Kowal 54,00 h sans taux, Marek Nowak avec Funktionszusatz 325 BUP) issu du sol de S07. Ce sol est absent. Le bouton/panneau « Prüfassistent » n'a pas ete retrouve par recherche de mot-cle sur l'onglet par defaut de Lohn-Monat (Alle Mitarbeiter) — sans donnee a signaler, il est possible qu'il ne s'affiche que sur declenchement d'un blocage, ou qu'il vive sous un autre onglet non explore faute de temps ; ceci n'est donc PAS pose comme ecran_manquant (je n'ai pas la preuve d'une absence, seulement l'absence de preuve de presence sur la vue par defaut).",
+  "sonde": "scripts/v10/schirm/proben/s06-recon6-ecrans-cibles.schirm.mjs, s06-recon7-mots-cles.schirm.mjs (lecture seule, aucune ecriture)",
+  "akte": [
+    {
+      "akt": "Administrator navigue VERWALTUNG > Lohn-Monat 2026-09, onglet « Alle Mitarbeiter »",
+      "bildschirm": "Lohn-Monat",
+      "bildschirm_erreicht": true,
+      "knopf": "Zuschläge & Feiertage (onglet, non ouvert) ; CSV exportieren, DATEV-Export presents",
+      "gelesen": "\"Keine Einsätze in diesem Monat.\" — mot-cle « Prüfassistent » absent du texte lu sur cet onglet ; mot-cle « Abzüge » absent egalement",
+      "verdikt": "ecran atteint, contenu attendu non verifiable (sol absent), presence du Prüfassistent NON TRANCHEE (onglets non explores faute de temps)"
+    },
+    {
+      "akt": "Administrator navigue Datencenter/Stammdaten a la recherche de Piotr Kowal",
+      "bildschirm": "Stammdaten",
+      "bildschirm_erreicht": true,
+      "knopf": "n/a (lecture)",
+      "gelesen": "Piotr Kowal absent",
+      "verdikt": "sol absent"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Lohn-Monat 2026-09 peuple avec Piotr Kowal (0,00 EUR/h, blocage Prüfassistent) et Marek Nowak (16,50 EUR/h compose)",
+      "wo": "Lohn-Monat 2026-09",
+      "erwartet": "1 blocage grave (Null-Euro-Schicht: 1), Piotr 54,00 h/0,00 EUR, Marek 16,50 EUR/h avec badge geerbt+eigen",
+      "gelesen": "0 Einsätze, aucun des deux hommes present",
+      "ecran_manquant": false
+    }
+  ]
+}

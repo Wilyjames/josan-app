@@ -1,0 +1,144 @@
+// ============================================================
+//  GARDE ① : UNE TABLE NEUVE DIT SA CLASSE, DANS LA MIGRATION QUI LA CRÉE.
+//
+//  CE QUI CASSAIT, ET ON N A PAS EU À L IMAGINER : c est arrivé le jour même.
+//  Le 12.09.2026, le catalogue des classes a été dressé sur le schéma tel
+//  qu il était à cet instant : trente huit tables de paramétrage, dix de
+//  système, une mixte, et « tout le reste est de la saisie », posé d un bloc
+//  par une photographie prise sur pg_class. Une heure plus tard, deux
+//  migrations de plus créaient « divergenz_marken » et « sicherung_tabellen ».
+//  Personne ne les a classées : la photographie était déjà prise. Le trou que
+//  le catalogue existe pour fermer s était rouvert dans l heure, par la main
+//  qui venait de le fermer.
+//
+//  CE QUE CELA COÛTE. Une table sans classe fait REFUSER la sortie d usine,
+//  qui la nomme, et c est la loi de la maison : jamais « {} » par défaut, on
+//  ne devine pas si une table se vide ou se garde. Le refus est le bon
+//  comportement, mais il tombe au pire moment, sur l écran de quelqu un qui
+//  voulait remettre la maison à neuf, et il ne se corrige pas depuis cet
+//  écran. Et le jour où quelqu un, pressé, donnerait à la table manquante la
+//  classe la plus commode plutôt que la vraie, le défaut deviendrait
+//  silencieux : une table de saisie classée « referenz » garde les données de
+//  recette après une sortie d usine, et personne ne le voit avant le premier
+//  vrai jour d exploitation.
+//
+//  LA DIFFICULTÉ, ET CE QU ELLE COÛTE EN HONNÊTETÉ. Un banc vitest n a pas la
+//  base sous la main ; il ne peut pas demander à pg_class ce que le schéma
+//  porte. La source de vérité qu il a est le dossier « supabase/migrations »,
+//  qui est aussi la SEULE porte d écriture du catalogue (la table n a aucune
+//  policy ni aucun grant d écriture côté client). Ce banc compare donc deux
+//  lectures du même dossier : les tables que les migrations créent, et les
+//  classes que les migrations posent.
+//
+//  CE QUE CETTE SOLUTION NE GARDE PAS, en toutes lettres :
+//   ① elle garde le DÉPÔT, pas le serveur. Une table créée à la main dans le
+//      tableau de bord échappe à ce banc. Ce qui la rattrape est ailleurs, et
+//      c est mesuré et non deviné : « betriebsdaten_zaehlen() » rend un champ
+//      « ohne_klasse » calculé sur le schéma réel, et la sortie d usine refuse
+//      dessus. Ce banc empêche le trou d être écrit ; ce champ le voit là où
+//      il est.
+//   ② elle ne joue pas le SQL. Une table dont le nom s assemble à l exécution
+//      lui est invisible. C est sans conséquence : les seules de la maison
+//      sont les treize partitions mensuelles du journal d événements, et une
+//      partition n a pas de classe à elle, son parent porte la sienne.
+//   ③ elle date les migrations par leur nom de fichier, ce qui est la règle de
+//      l outil et celle de la maison. Une migration renommée après coup
+//      déplacerait la frontière.
+//   ④ elle ne dit rien de la JUSTESSE d une classe. Qu une table de saisie
+//      soit classée « betrieb » plutôt que « referenz » ne se prouve pas ici,
+//      mais dans la garde ②, qui confronte le catalogue à la doctrine écrite
+//      dans « KOMPLETT_LEEREN ».
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { migrationsBild } from "./_katalog-aus-den-migrationen.mjs";
+
+const bild = migrationsBild();
+const KLASSEN_ERLAUBT = ["referenz", "betrieb", "gemischt", "system"];
+
+/** Les tables nées après la photographie de masse : celles dont la classe ne
+ *  peut venir que d une décision écrite, jamais d un ramassage automatique. */
+const nachDerPhoto = () => [...bild.tabellen]
+  .filter(([, v]) => !v.partition && v.datei > bild.photoDatei)
+  .map(([tabelle, v]) => ({ tabelle, datei: v.datei }));
+
+describe("garde ① · la photographie de masse, et la frontière qu elle trace", () => {
+  it("une migration, et une seule, classe le schéma d un bloc", () => {
+    expect(bild.photoDatei,
+      "aucune migration ne pose la classe de masse : sans elle, ce banc ne sait plus distinguer "
+      + "une table couverte par la photographie d une table oubliée, et il vaut mieux qu il le dise "
+      + "que de rendre un vert sur une frontière imaginaire").toBeTruthy();
+  });
+
+  it("le catalogue porte les trois familles nommées, pas seulement des tables de saisie", () => {
+    const par = {};
+    for (const [, v] of bild.klassen) par[v.klasse] = (par[v.klasse] || 0) + 1;
+    expect(par.referenz > 0 && par.system > 0,
+      `le catalogue explicite ne porte plus de paramétrage ou plus de système (${JSON.stringify(par)}) : `
+      + "une migration a dû vider ce qui décidait ce qui survit à une sortie d usine").toBe(true);
+  });
+});
+
+describe("garde ① · toute table neuve porte sa classe", () => {
+  it("aucune table créée après la photographie ne reste sans classe", () => {
+    const ohne = nachDerPhoto().filter(({ tabelle }) => !bild.klassen.has(tabelle));
+    expect(ohne, "Ces tables ont été créées après la photographie de masse et personne ne leur a donné de classe. "
+      + "La sortie d usine les nommera dans son refus, et elle aura raison : on ne devine pas si une table se vide "
+      + "ou se garde. Ajoute leur ligne dans la migration QUI LES CRÉE, avec le motif, et jamais dans une migration "
+      + `d après. Fautives : ${JSON.stringify(ohne)}`).toEqual([]);
+  });
+
+  it("chaque classe posée nomme une table que les migrations créent vraiment", () => {
+    const fantomes = [...bild.klassen.keys()].filter((t) => !bild.tabellen.has(t));
+    expect(fantomes, "Le catalogue classe des tables que plus aucune migration ne crée : soit le nom porte une faute "
+      + "de frappe, et la vraie table n est donc classée par personne, soit la table a été supprimée et sa ligne "
+      + `est restée. Les deux se corrigent dans la migration. Fantômes : ${JSON.stringify(fantomes)}`).toEqual([]);
+  });
+
+  it("une classe est l une des quatre, et elle porte son motif", () => {
+    const mauvaises = [];
+    for (const [tabelle, v] of bild.klassen) {
+      if (!KLASSEN_ERLAUBT.includes(v.klasse)) mauvaises.push({ tabelle, klasse: v.klasse, quoi: "classe inconnue" });
+      else if (!String(v.begruendung || "").trim()) mauvaises.push({ tabelle, klasse: v.klasse, quoi: "sans motif" });
+    }
+    expect(mauvaises, "La contrainte SQL dirait la classe inconnue, mais au moment de l application, c est à dire trop "
+      + "tard pour celui qui écrit. Le motif, lui, n est contrôlé par personne d autre : une classe sans motif est une "
+      + `décision sans auteur, et dans six mois plus personne ne saura si elle a été jugée ou subie. ${JSON.stringify(mauvaises)}`)
+      .toEqual([]);
+  });
+});
+
+describe("garde ① · les partitions n ont pas de classe, leur parent en a une", () => {
+  it("aucune partition n est classée", () => {
+    const parts = [...bild.tabellen].filter(([, v]) => v.partition).map(([t]) => t);
+    const classees = parts.filter((t) => bild.klassen.has(t));
+    expect(classees, "Une partition n est pas une table de plus : elle est une tranche de son parent, et c est le "
+      + "parent qui dit ce que la donnée est. La classer séparément ouvre la porte à deux vérités pour la même donnée, "
+      + `celle du parent et celle du mois. ${JSON.stringify(classees)}`).toEqual([]);
+  });
+
+  it("le journal d événements, qui est partitionné, est couvert comme les autres", () => {
+    const couvert = bild.klassen.has("event_log") || bild.tabellen.get("event_log")?.datei < bild.photoDatei;
+    expect(couvert, "« event_log » est le parent des treize partitions mensuelles. S il n est ni classé explicitement "
+      + "ni couvert par la photographie de masse, c est tout le journal des actes qui n a pas de classe, et un journal "
+      + "sans classe est un journal qu une sortie d usine peut emporter sans le dire").toBe(true);
+  });
+});
+
+describe("garde ① · une table mixte est traitée champ par champ, ou elle n est pas mixte", () => {
+  it("chaque table « gemischt » est nommée par une fonction de sortie d usine", () => {
+    const gemischt = [...bild.klassen].filter(([, v]) => v.klasse === "gemischt").map(([t]) => t);
+    const corps = [...bild.funktionen].filter(([n]) => n.startsWith("werksreset")).map(([, c]) => c).join("\n");
+    const orphelines = gemischt.filter((t) => !corps.includes(t));
+    expect(orphelines, "Une table « gemischt » porte à la fois du paramétrage et de la saisie : elle ne se vide pas, "
+      + "et elle ne se garde pas non plus. Si aucune fonction de sortie d usine ne la nomme, elle tombera dans l un "
+      + "des deux cas généraux, et les deux sont faux. Le compte de congés en est l exemple : le droit se paramètre, "
+      + `le consommé se constate, et un seul « delete » amputerait chaque salarié de jours qu il n a pas pris. ${JSON.stringify(orphelines)}`)
+      .toEqual([]);
+    // Le contrôle ne vaut que s il y a une fonction à interroger : sans elle,
+    // « aucune orpheline » serait un vert sur du vide.
+    if (gemischt.length > 0) {
+      expect(corps.length, "aucune fonction « werksreset_* » n existe dans les migrations : le contrôle ci dessus "
+        + "n a rien mesuré, et un contrôle qui ne mesure rien est un faux vert").toBeGreaterThan(0);
+    }
+  });
+});

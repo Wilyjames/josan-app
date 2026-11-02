@@ -1,0 +1,67 @@
+{
+  "nr": "S46",
+  "titre": "Das Auto geht, die Leiter bleibt",
+  "rolle": "CORRECTEUR",
+  "datum": "2026-09-05",
+  "repariert": [
+    {
+      "was": "La boîte « Fahrzeug wirklich löschen? » annonce désormais l'emport CHIFFRÉ au lieu de réciter des catégories. Mesuré à l'écran le 05.09 : elle disait « Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht. » — aucune valeur, aucun compte. Celui qui tape le mot LÖSCHEN ne savait pas s'il perdait un papier ou quarante. Elle dit maintenant, pour le véhicule visé : « Mit gelöscht werden: 1 Protokoll, 2 Dokumente und 1 Ereignis. » Les zéros ne se récitent pas ; quand rien ne pend au véhicule, la boîte le DIT (« Es hängt nichts weiter an diesem Fahrzeug. ») au lieu de menacer dans le vide — c'est le « Rendu » du scénario : la cascade doit aussi savoir ne rien trouver.",
+      "wo": "src/modules/fuhrpark/components/FuhrparkBereich.jsx (FahrzeuglisteTab.loeschen, boîte frage()) + src/modules/fuhrpark/logic.js (fahrzeugKaskadeUmfang / fahrzeugKaskadeZeilen / fahrzeugKaskadeText, FAHRZEUG_KASKADE_ARTEN)",
+      "beweis": "src/modules/fuhrpark/__tests__/agenten-szenario-s46-das-auto-geht-die-leiter-bleibt.test.js — « la phrase de la boîte porte des CHIFFRES, pas des categories » (toMatch(/\\d/), contient « 1 Protokoll », « 2 Dokumente », « 1 Ereignis », ne contient ni « 0 » ni « Versicherung ») ; « quand rien ne pend au vehicule, la boite le DIT » ; « singulier et pluriel allemands se distinguent ». npx vitest run src/modules/fuhrpark --no-file-parallelism : 35 fichiers, 418 tests, tous verts."
+    },
+    {
+      "was": "ANNONCE ET TRACE NE PEUVENT PLUS SE CONTREDIRE. Le décompte n'existait qu'APRÈS le geste, dans le Verlauf (details.geloescht, n°390/n°129), recopié à la main dans le repository. La boîte, elle, n'avait rien à lire. Les deux lisent maintenant la MÊME fonction pure : ce qui est annoncé avant est exactement ce qui est emporté après. Un écart entre les deux serait un mensonge signé — il est désormais impossible sans casser un banc.",
+      "wo": "src/modules/fuhrpark/repository.js:556 loeschen(id, akteur) — le compteur inline (`zaehle`) est remplacé par fahrzeugKaskadeUmfang(S, id), importé de ./logic.js",
+      "beweis": "Même banc, « ce que la boite annonce AVANT est exactement ce que le Verlauf compte APRES » : le décompte lu avant le geste est comparé clé par clé à details.geloescht relu par verlaufListe(), plus g.kennzeichen === « P-FZ-HAN-JS-412 » et zeile.akteur === « Wilfrid » (n°129 : la suppression nomme son objet ET son auteur). Le banc voisin agenten-spur-fahrzeug-loeschung.test.js reste vert (cascade réelle sur les sept collections)."
+    },
+    {
+      "was": "Le VERT mesuré à l'écran est figé, pas seulement constaté : la cible reste nommée en clair, jamais un UUID (première signature d'échec du scénario).",
+      "wo": "src/modules/fuhrpark/__tests__/agenten-szenario-s46-das-auto-geht-die-leiter-bleibt.test.js",
+      "beweis": "« la cible reste nommee en clair, jamais un UUID » : zeile.vorher === « P-FZ-HAN-JS-412 » après loeschen ; côté écran, text: f.kennzeichen inchangé dans la boîte."
+    },
+    {
+      "was": "Le banc voisin qui EXIGEAIT le défaut est resserré, pas désarmé. agenten-bauD-bestaetigung-kacheln-felder.test.js ② A2-17 lisait le texte de la source et imposait la phrase générique sans chiffres — il aurait interdit la correction. Son intention (« la cascade reste nommée ») est conservée et durcie : la cascade reste nommée ET chiffrée, lue de l'état par fahrzeugKaskadeUmfang(fp, f.id). Les trois autres clauses du même test (irréversible, mot LÖSCHEN, okLabel) sont intactes.",
+      "wo": "src/modules/fuhrpark/__tests__/agenten-bauD-bestaetigung-kacheln-felder.test.js:69-76",
+      "beweis": "Le test ② passe sur la nouvelle implémentation et échouerait sur un retour à la phrase générique (elle ne contient ni fahrzeugKaskadeText ni fahrzeugKaskadeUmfang)."
+    }
+  ],
+  "offen": [
+    {
+      "was": "LA « 1 DEMANDE DE VÉHICULE » DU TABLEAU D'IMPACT N'EST RATTACHABLE À AUCUN VÉHICULE — question de fond, pas tranchée.",
+      "chiffres": "Le scénario attend que la boîte annonce « 1 protocole, 2 documents, 1 demande » et que la cascade emporte les fahrzeugAnfragen du véhicule. Or une Fahrzeug-Anfrage s'écrit { id, maId, maName, grund, status, createdAt } (src/modules/fuhrpark/repository.js:702 fahrzeugAnfrageStellen) : ZÉRO champ fahrzeugId. C'est la demande d'UN véhicule en général, pas d'un véhicule donné. Le banc n390-das-auto-ging-die-papiere-blieben.test.js fige explicitement cette exclusion (« ce que le constat a EXCLU »). La boîte annonce donc 2 des 3 postes attendus, et ne peut pas annoncer le troisième sans mentir.",
+      "entscheidung": "Deux voies, l'une ou l'autre à trancher par Wilfrid : (a) ajouter un fahrzeugId OPTIONNEL à la Fahrzeug-Anfrage quand elle vise un véhicule précis, et alors la compter et la fermer avec motif à la suppression ; (b) tenir que l'attente du scénario est fausse et la corriger dans SZENARIEN-100-TERRAIN.md. Je n'ai pas tranché : changer la forme d'une demande touche l'écran du Mitarbeiter et le Verlauf de trois méthodes."
+    },
+    {
+      "was": "LE VÉHICULE SUPPRIMÉ LAISSE SES DEMANDES DE CARBURANT ORPHELINES — défaut réel, non mesuré à l'écran, décision d'ARGENT.",
+      "chiffres": "Contrairement à la Fahrzeug-Anfrage, la KraftstoffAnfrage PORTE un fahrzeugId (src/modules/kraftstoff/repository.js, champ fahrzeugId + fahrzeugTyp sur chaque Anfrage). Le tableau d'impact S46 l'exige : « Les demandes ouvertes liées au véhicule sont fermées avec motif, pas effacées · LeitstandAnfragen, filtre véhicule · statut abgelehnt · Fahrzeug entfernt, montant conservé ». Mesure du code : fuhrparkRepository.loeschen n'écrit QUE dans state:fuhrpark (sSet(FUHRPARK_KEY, …)) et ne connaît pas state:kraftstoff — aucune demande n'est ni fermée, ni marquée, ni même signalée. Une demande ouverte reste donc accrochée à un fahrzeugId que plus aucun véhicule ne porte.",
+      "entscheidung": "Je n'ai pas construit cette cascade : fermer une demande de carburant est une décision qui touche un montant (betragFreigegeben) et un homme, la cellule n'a pas été jouée à l'écran par le mesureur, et la doctrine n°168/n°430 (« on n'efface pas les faits, on les FERME et on les NOMME ») ouvre au moins deux formes possibles — statut abgelehnt avec grund « Fahrzeug entfernt », ou simple marquage verwaist laissant la décision à l'homme du Leitstand. À trancher, avec les chiffres du parc réel."
+    },
+    {
+      "was": "CELLULES DU TABLEAU D'IMPACT NON LUES À L'ÉCRAN — à rejouer, pas un défaut de code connu.",
+      "chiffres": "Non lues au passage du 05.09 : immobilité de l'échelle P-LT-03 / P-ART-LEITER (Material · matverfolgung, « draußen, porteur P-MA-BRAUN, avant = après ») ; bascule Fahrgemeinschaft en nicht aktuell + proposition de report chiffrée sur P-FZ-HAN-JS-88 ; les 1 480,00 € au poste Kfz de P-S41-BAHNHOF-NORD (statkosten) ; la ligne fahrzeug_geloescht isolée avec son akteur dans le Verlauf. La dernière est maintenant couverte par banc (akteur + kennzeichen + décompte) mais pas relue à l'écran.",
+      "entscheidung": "Le sol Material et l'équipage Fahrgemeinschaft n'avaient pas été semés ; un mesureur doit les semer (P-/KETTE) et rejouer ces quatre cellules avant de fermer S46."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/fuhrpark/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/fuhrpark/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/fuhrpark/__tests__/agenten-szenario-s46-das-auto-geht-die-leiter-bleibt.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/fuhrpark/__tests__/agenten-bauD-bestaetigung-kacheln-felder.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/fuhrpark --no-file-parallelism → 35 fichiers, 418 tests, 0 échec. npx eslint sur les 5 fichiers → 0 avertissement.",
+  "i18n_manquant": [
+    { "de": "Mit gelöscht werden:", "fr": "Sont supprimés avec lui :", "en": "Deleted along with it:", "tr": "Birlikte silinecekler:", "pl": "Zostaną usunięte razem z nim:", "ro": "Se șterg odată cu el:" },
+    { "de": "Es hängt nichts weiter an diesem Fahrzeug.", "fr": "Rien d'autre n'est rattaché à ce véhicule.", "en": "Nothing else is attached to this vehicle.", "tr": "Bu araca başka hiçbir şey bağlı değil.", "pl": "Nic więcej nie jest powiązane z tym pojazdem.", "ro": "Nimic altceva nu este legat de acest vehicul." },
+    { "de": "Protokoll", "fr": "procès-verbal", "en": "record", "tr": "tutanak", "pl": "protokół", "ro": "proces-verbal" },
+    { "de": "Protokolle", "fr": "procès-verbaux", "en": "records", "tr": "tutanak", "pl": "protokoły", "ro": "procese-verbale" },
+    { "de": "Dokumente", "fr": "documents", "en": "documents", "tr": "belge", "pl": "dokumenty", "ro": "documente" },
+    { "de": "Zuordnungen", "fr": "affectations", "en": "assignments", "tr": "atama", "pl": "przypisania", "ro": "atribuiri" },
+    { "de": "Versicherungen", "fr": "assurances", "en": "insurance policies", "tr": "sigorta", "pl": "ubezpieczenia", "ro": "asigurări" },
+    { "de": "Kfz-Kosten-Posten", "fr": "poste de coût véhicule", "en": "vehicle cost item", "tr": "araç maliyet kalemi", "pl": "pozycja kosztów pojazdu", "ro": "post de cost auto" },
+    { "de": "und", "fr": "et", "en": "and", "tr": "ve", "pl": "i", "ro": "și" }
+  ],
+  "css_manquant": [],
+  "notes": "Les clés allemandes déjà traduites en six langues et réutilisées telles quelles : Dokument, Zuordnung, Ereignis, Ereignisse, Versicherung. Sans traduction, tt() rend l'allemand : la boîte reste JUSTE et CHIFFRÉE dans les six langues, seuls les noms de collections restent en allemand hors DE. ROUGE ÉTRANGER rencontré et NON touché : src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js ② échoue sur le code « foto_verschoben » émis par src/modules/dateien/repository.js:478 sans libellé dans AKTION_LABEL — travail d'un autre correcteur de la nuit, sans rapport avec S46 (je n'émets aucun code d'action nouveau). src/modules/fuhrpark/logic.js était en CRLF avec un bloc ajouté en LF : le fichier a été renormalisé entièrement en CRLF (926 CR / 926 LF), aucune ligne d'origine modifiée. src/legacy/App.jsx N'A PAS été touché."
+}

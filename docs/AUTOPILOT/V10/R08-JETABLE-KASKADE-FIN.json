@@ -1,0 +1,12 @@
+{
+ "am": "2026-08-29T13:05:05.353Z",
+ "nom": "P-R08-JETABLE-KASKADE",
+ "erreur": null,
+ "motifCroix": null,
+ "boite": {
+  "cascade": true
+ },
+ "nomEncorePresent": false,
+ "erreursConsole": [],
+ "verdict": "VERT — cascade terminee, sol rendu"
+}

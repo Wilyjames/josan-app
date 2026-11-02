@@ -1,0 +1,22 @@
+{
+  "chapitre": 19,
+  "sujet": "panneaux Nachtrag-Kandidaten / Nachtraege de SIM-C",
+  "quand": "2026-10-25T08:19:33.127Z",
+  "titre": "SIM-C",
+  "projekte.nachtrag-kandidaten": {
+    "present": true,
+    "texte": "NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET (0)"
+  },
+  "projekte.nachtraege": {
+    "present": true,
+    "texte": "NACHTRÄGE (0)"
+  },
+  "projekte.baustellen": {
+    "present": true,
+    "texte": "BAUSTELLEN DES PROJEKTS"
+  },
+  "projekte.soll": {
+    "present": true,
+    "texte": "SOLL — WAS DER KUNDE BESTELLT HAT"
+  }
+}

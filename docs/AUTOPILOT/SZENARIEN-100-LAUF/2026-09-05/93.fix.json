@@ -1,0 +1,68 @@
+{
+  "nr": "S93",
+  "titre": "Kein Foto der Demo kommt je ins Echte",
+  "role": "CORRECTEUR (Opus), 05.09.2026",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/93.json (mesureur voie 5, verdikt ROUGE)",
+  "repariert": [
+    {
+      "was": "Le REFUS d'une restauration ne laissait aucune ligne de Verlauf. Nouvelle porte `backupAbgelehnt({ grund, datei, wer, obj })` : domaine `system`, code `backup_wiederherstellung_abgelehnt`, motif EXACT dans `grund` (la colonne que VerlaufView affiche en clair, « 💬 … »), et dans `details` ce que le fichier presentait (welt, version, poids, erstelltAm, nom de fichier). Elle n'ecrit AUCUNE donnee de la maison et ne sonne AUCUNE cloche : la cellule « Speicher : 0 ecriture pendant les 3 refus » reste vraie. Appelee aux QUATRE points de refus de `DiagnoseView.backupLaden` (JSON illisible + les trois motifs de `backupPruefen`), AVANT le toast et sans ouvrir la moindre boite.",
+      "wo": "src/lib/backup.js (backupAbgelehnt, apres backupPruefen) ; src/modules/diagnose/components/DiagnoseView.jsx (import + backupLaden) ; src/modules/verlauf/aktionen.js (libelle)",
+      "beweis": "src/__tests__/agenten-szenario-s93-die-spur-des-abgelehnten-fotos.test.js — 11/11 VERT. La cellule « Verlauf : 5 lignes (2 backups, 3 refus) » du tableau d'impact passe de 2 lignes possibles a 5 : `backup_erstellt` x2 existait deja (ronde ABC du 04.09), les 3 refus etaient muets."
+    },
+    {
+      "was": "Le code d'action neuf a son libelle allemand — l'ecran du Verlauf dit le QUOI et ne sort pas un identifiant technique (`backup_wiederherstellung_abgelehnt` → « Wiederherstellung abgelehnt »), place en ordre alphabetique a cote de `…_abgebrochen`.",
+      "wo": "src/modules/verlauf/aktionen.js:91-95",
+      "beweis": "banc ⑥ du meme fichier ; n146 (« ein Buendel spricht deutsch ») et agenten-finition-verlauf-codes-ohne-leerzeichen restent VERTS."
+    },
+    {
+      "was": "L'auteur du refus : `wer` part BRUT a `logEreignis`, comme chez `adminProtokolleLoeschen` — c'est lui qui separe la PERSONNE du ROLE (n°159). Le pre-filtrer par `akteurPerson` (premiere ecriture de cette passe) faisait DISPARAITRE « Administrator » au lieu de le ranger dans sa colonne `rolle`.",
+      "wo": "src/lib/backup.js, backupAbgelehnt (appel a logEreignis)",
+      "beweis": "bancs ③ et ③ bis : « Wilfrid » → akteur=Wilfrid/rolle=null ; « Administrator » → akteur=System/rolle=Administrator."
+    }
+  ],
+  "offen": [
+    {
+      "was": "S93 attend « Verlauf : 5 lignes » pour la journee du 13.09, dont le backup de 10:00 pris PENDANT la demo globale. Or la demo globale prefixe `state:eventlog` en `demo:state:eventlog` (lib/storage.js `inDemoWelt`, doctrine Wortlaut 68 « ce que la demo a ecrit ne compte pas »). Une fois la demo eteinte, le Verlauf REEL du 13.09 porte donc 4 lignes (1 backup reel a 10:15 + 3 refus), pas 5 : la ligne du backup de demo reste dans le monde de demo. Chiffres : 1 + 3 = 4 lignes reelles, la 5e vit sous prefixe `demo:`.",
+      "pour_qui": "Wilfrid",
+      "question": "L'attendu du scenario (5 lignes dans le Verlauf reel) contredit l'isolement de la demo. Faut-il (a) corriger le scenario a 4 lignes reelles, ou (b) faire remonter au reel la trace du geste d'administration pris en demo ? Je ne tranche pas : c'est une regle de fond."
+    },
+    {
+      "was": "ROUGE ETRANGER, reproductible et hors de mes trois fichiers : src/__tests__/agenten-speicher-kollision-und-wiederherstellung.test.js ⒞ « sSeriell : deux mutations sur la MEME cle ne se chevauchent pas » — lu `{n:0}`, attendu `{n:2}`. La cause vit dans src/lib/storage.js (modifie a 03:08 cette nuit par une autre voie) ; je n'y touche pas.",
+      "pour_qui": "la session / le correcteur de lib/storage.js"
+    },
+    {
+      "was": "ROUGE ETRANGER : src/__tests__/n163-die-glocke-spricht-die-sprache-des-lesers.test.js ⑫ — quatre titres de cloche neufs sans traduction : « Wiederherstellung », « Foto aus einem anderen Postfach », « Rechnung einer Baustelle zugeordnet », « Verlauf-Eintrag richtiggestellt ». Aucun n'est de moi (mon refus ne sonne aucune cloche) ; ils viennent des voies S94 et voisines de cette nuit.",
+      "pour_qui": "les correcteurs S94 / postfach / statistik"
+    }
+  ],
+  "cellules_non_reparees": [
+    {
+      "was": "Personalakte P-MA-01..06 / Lohn / Statistik P-RE-2026-0912 / Dateien",
+      "warum": "Ce ne sont PAS des defauts de l'app : le mesureur a rendu ces cellules « non lues » parce que le sol AUTEUR 5 n'existe pas dans la base reinitialisee du 04.09. Il n'y a rien a reparer — ces cellules attendent une remesure sur un sol seme, pas une correction de code. Le fond de la cellule (« inchange apres un refus ») est structurellement tenu par le banc ④ : les trois refus n'ecrivent AUCUNE cle de la maison."
+    },
+    {
+      "was": "Notifications : 2 cloches chez la chefin",
+      "warum": "Non lue par le mesureur (bascule de profil non jouee), mais deja batie : `backupSpur` (lib/backup.js l.249-257) envoie `an: dispo:chefin, typ: backup_erstellt` a CHAQUE `backupHerunterladen`, sans id fixe — deux telechargements = deux cloches. Rien a construire ; cellule a relire a l'ecran en profil chefin."
+    }
+  ],
+  "fichiers": [
+    "src/lib/backup.js",
+    "src/modules/diagnose/components/DiagnoseView.jsx",
+    "src/modules/verlauf/aktionen.js",
+    "src/__tests__/agenten-szenario-s93-die-spur-des-abgelehnten-fotos.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run <19 bancs voisins de backup/verlauf/diagnose> --no-file-parallelism → 326 VERT / 2 rouges ETRANGERS (speicher-kollision ⒞, n163 ⑫, tous deux hors de mes fichiers). Mon banc : 11/11 VERT. G8 (v10.g8-bildschirm-je-tuer) 23/23 VERT. n158-kein-akt-ohne-spur 8/8 VERT. npx eslint sur mes 4 fichiers : aucune remarque.",
+  "i18n_manquant": [
+    {
+      "de": "Wiederherstellung abgelehnt",
+      "fr": "Restauration refusée",
+      "en": "Restore refused",
+      "tr": "Geri yükleme reddedildi",
+      "pl": "Odmowa przywrócenia",
+      "ro": "Restaurare refuzată"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Le seul VRAI defaut derriere les rouges de S93 etait la ligne manquante du refus — les cinq autres rouges sont des cellules NON LUES (sol absent, ecran non atteint, profil non bascule), pas des defauts. Le refus lui-meme etait deja juste et complet (trois motifs distincts, nommes, rendus AVANT toute boite de confirmation : le mesureur l'a prouve a l'ecran, 14/14) ; ce qui manquait, c'est qu'il survive au toast. Je n'ai touche ni au refus, ni au poids, ni a la frontiere demo/reel. Aucune cloche ajoutee : un fichier refuse n'a rien fait sortir ni entrer, et le tableau d'impact ne lui en demande pas."
+}

@@ -1,0 +1,12 @@
+{
+  "familie": "tor-koordinationRepository-entscheidungSchliessen",
+  "schirm": "entscheidungen",
+  "braucht": ["id", "grund"],
+  "toren": ["koordinationRepository.entscheidungSchliessen"],
+  "schritte": [
+    { "klick": "[data-entscheidung=\"${eingabe.id}\"] button.ef-btn:has-text(\"Schließen\")", "nav": true },
+    { "fuelle": "[id=\"ef-grund-${eingabe.id}\"]", "wert": "$eingabe.grund" },
+    { "klick": "[data-entscheidung=\"${eingabe.id}\"] button.ef-btn-stark:has-text(\"Mit Grund schließen\")" }
+  ],
+  "anmerkung": "src/modules/koordination/components/Entscheidungsfeld.jsx:247 (li data-entscheidung={e.id}) → bouton réel « Schließen » (:390-397) ouvre SchliessBox (:140-176) : textarea #ef-grund-<id>, bouton fort « Mit Grund schließen » (desactivé tant que vide). onEntscheidungSchliessen = ko.entscheidungSchliessen (GfCockpit.jsx:1170) avec exactement les clefs de eingabe. Catalogue vérifié sans doublon."
+}

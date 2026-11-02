@@ -1,0 +1,17 @@
+{
+  "nr": "S62",
+  "titre": "Der Aushang, den drei nicht gelesen haben",
+  "verdikt": "SANS_MESURE",
+  "motif": "L'ecran KOMMUNIKATION > Mitteilungen sous Einsatzleitung (compte reel, Nina) montre bien le Schwarzes Brett refondu et le terme 'Lesebestätigung' (confirme a l'ecran). Le bouton 'Erinnern' existe reellement dans le code (src/modules/anschlaege/components/SchwarzesBrett.jsx:322, '🔔 Erinnern') mais il est SCOPE A UNE LIGNE (un Anschlag existant avec des non-lecteurs) : aucun Anschlag n'ayant ete seme a ce passage, ni lui ni la colonne 'wer hat nicht gelesen' ne pouvaient se rendre — c'est un etat vide legitime, pas un ecran manquant, et le rendu ne le confond pas avec un ROUGE. Le bouton de publication n'a pas ete trouve sous le libelle attendu (a verifier au prochain passage avec un Anschlag seme). La suite de la reconnaissance (Mitarbeiter/MaAnschlaege, Verwaltung/Schulungen, Teamleiter/Wochenplan, Verlauf) a ete interrompue par le meme artefact d'instrument que S61 (tuile 'Mitarbeiter-Ansicht' inexistante laissant la session sur l'ecran de choix de profil) — ces quatre legs restent NON MESURES, pas rouges. Aucun des chiffres scriptes (bilan 2/6, quatre relances, expiration au 16.09) n'a ete produit : rien n'a ete seme dans le temps imparti (50 min de mesureur pour cinq scenarios de ce niveau).",
+  "akte": [
+    { "akt": "Nina (Einsatzleitung) navigue KOMMUNIKATION > Mitteilungen", "bildschirm": "Schwarzes Brett (SchwarzesBrett.jsx)", "knopf": "'Lesebestätigung' — texte present ; bouton de publication non trouve sous le libelle attendu ; 'Erinnern' (code confirme) et 'wer nicht gelesen' non rendus car aucun Anschlag n'existe", "gelesen": "ecran atteint, terminologie Lesebestätigung confirmee, aucun Anschlag seme", "verdikt": "ecran atteint ; bilan de lecture non mesurable sans semis" },
+    { "akt": "Bascule Mitarbeiter (MaAnschlaege) — reconnaissance", "bildschirm": "Profil wählen (tuile inexistante)", "knopf": "n/a", "gelesen": "artefact d'instrument, session laissee sur le choix de profil", "verdikt": "SANS MESURE (instrument)" },
+    { "akt": "Verwaltung (Meike, compte reel) > PERSONAL & KOSTEN > Schulungen", "bildschirm": "Schulungen", "knopf": "n/a", "gelesen": "groupe absent du menu (meme artefact)", "verdikt": "SANS MESURE (instrument)" },
+    { "akt": "Teamleiter (absent des onze comptes) > PLANUNG > Wochenplan", "bildschirm": "Wochenplan", "knopf": "n/a", "gelesen": "groupe absent du menu (meme artefact)", "verdikt": "SANS MESURE (instrument)" },
+    { "akt": "PROTOKOLL > Verlauf", "bildschirm": "Verlauf", "knopf": "n/a", "gelesen": "groupe absent du menu (meme artefact)", "verdikt": "SANS MESURE (instrument)" }
+  ],
+  "rot": [],
+  "sol": "Aucune ecriture serveur effectuee (aucun Anschlag P-* ni objet P-KETTE-S62 seme a ce passage). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s62-aushang-voie3.schirm.mjs (+ _s61-65-kommunikation-voie3-gemeinsam.mjs)",
+  "joue_par": "voie3 (Sonnet, mesureur), 2026-09-04 nuit / 2026-09-05 tot le matin"
+}

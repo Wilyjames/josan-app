@@ -1,0 +1,30 @@
+{
+ "am": "2026-08-28T08:15:10.358Z",
+ "fehler": null,
+ "onglets": {
+  "dokumente": {
+   "label": "Dokumente & Scheine",
+   "clique": true,
+   "capture": "r07-A-register-dokumenttypen.jpeg",
+   "extraitTexte": "?\nGuten Morgen 👋\nJOSAN\nCOCKPIT\nSTEUERUNG\nMonat & Statistik\nPLANUNG\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDatencenter\nKOMMUNIKATION\n2\nMitteilungen\n1\nAnträge\n1\nAbwesenheiten\nMEINE AUFGABEN\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\nUnterkunft\nFUHRPARK\nVersicherung\nKfz-Kosten\nPERSONAL & KOSTEN\nDokumente & Scheine\nSchulungen\nUrlaub\nKosten\nPSA & Kleidung\nMedizin. Unterlagen\nVERWALTUNG\nStammdaten\nTEAM\nMein Konto\nShowroom\n☀️\n🔠\n🔑\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\nTEAM-MODUS\nAbmelden\nDokumente & Scheine\n🔎\n☀️\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\n🔑\nWird geladen …"
+  },
+  "schulungen": {
+   "label": "Schulungen",
+   "clique": true,
+   "capture": "r07-B-schulungen.jpeg",
+   "extraitTexte": "JOSAN\nCOCKPIT\nSTEUERUNG\nMonat & Statistik\nPLANUNG\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDatencenter\nKOMMUNIKATION\n2\nMitteilungen\n1\nAnträge\n1\nAbwesenheiten\nMEINE AUFGABEN\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\nUnterkunft\nFUHRPARK\nVersicherung\nKfz-Kosten\nPERSONAL & KOSTEN\nDokumente & Scheine\nSchulungen\nUrlaub\nKosten\nPSA & Kleidung\nMedizin. Unterlagen\nVERWALTUNG\nStammdaten\nTEAM\nMein Konto\nShowroom\n☀️\n🔠\n🔑\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\nTEAM-MODUS\nAbmelden\nSchulungen\n32\n🔎\n☀️\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\n🔑\n🎓\nAUSBILDUNG & SCHULUNGEN (2)\n＋ Schulung\nKosten gesamt: 450,00 € · fließt in die Statistik (Statistiker, Gewinn je Baustelle)\nWährend der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis.\nTHEMA\tMITARBEITER\tZEITRAUM (VON – BIS)\tSTATUS\tKOSTEN\tBEZAHLT\t\n🎓 FINALTEST — Sicherheitsunterweisung\t22zxqsj · nicht mehr vorhanden\t24.08.26 – 25.08.26\tVORBEI\t450,00 €\t⏳ offen — bezahlt?\t✎ 🗑\n🎓 R01 TEST45 semis UP\tP-R01-GERING36\t19.08.26 – 19.08.26\tVORBEI\t0,00 €\t⏳ offen — bezahlt?\t✎ 🗑"
+  },
+  "psakleidung": {
+   "label": "PSA & Kleidung",
+   "clique": true,
+   "capture": "r07-C-psa-kleidung.jpeg",
+   "extraitTexte": "JOSAN\nCOCKPIT\nSTEUERUNG\nMonat & Statistik\nPLANUNG\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDatencenter\nKOMMUNIKATION\n2\nMitteilungen\n1\nAnträge\n1\nAbwesenheiten\nMEINE AUFGABEN\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\nUnterkunft\nFUHRPARK\nVersicherung\nKfz-Kosten\nPERSONAL & KOSTEN\nDokumente & Scheine\nSchulungen\nUrlaub\nKosten\nPSA & Kleidung\nMedizin. Unterlagen\nVERWALTUNG\nStammdaten\nTEAM\nMein Konto\nShowroom\n☀️\n🔠\n🔑\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\nTEAM-MODUS\nAbmelden\nPSA & Kleidung\n32\n🔎\n☀️\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\n🔑\n⚠\nPSA UNTER MINDESTBESTAND (0)\n✓\nAlle PSA-Artikel über dem Mindestbestand.\n🦺\nPSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG) (0)\n＋ PSA-Artikel\nAusgabe & Bestellung von PSA, Warnkleidung und Warnwesten laufen über die Verwaltung. Die Kosten einer Lieferung fließen als „PSA & Kleidung“ in die Statistik.\nNoch kein PSA-Artikel erfasst.\nARTIKEL\tGRÖSSE\tBESTAND\tMINDEST\t\n🛒\nBESTELLUNGEN (0)\n＋ Bestellung\nOFFEN/BESTELLT\n0,00 €\nGELIEFERT (IN STATISTIK)\n0,00 €\nNoch keine Bestellung.\nARTIKEL\tMENGE\tLIEFERANT\tDATUM\tBETRAG\tSTATUS\t"
+  },
+  "medizinisch": {
+   "label": "Medizin. Unterlagen",
+   "clique": true,
+   "capture": "r07-D-medizinisch.jpeg",
+   "extraitTexte": "JOSAN\nCOCKPIT\nSTEUERUNG\nMonat & Statistik\nPLANUNG\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDatencenter\nKOMMUNIKATION\n2\nMitteilungen\n1\nAnträge\n1\nAbwesenheiten\nMEINE AUFGABEN\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\nUnterkunft\nFUHRPARK\nVersicherung\nKfz-Kosten\nPERSONAL & KOSTEN\nDokumente & Scheine\nSchulungen\nUrlaub\nKosten\nPSA & Kleidung\nMedizin. Unterlagen\nVERWALTUNG\nStammdaten\nTEAM\nMein Konto\nShowroom\n☀️\n🔠\n🔑\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\nTEAM-MODUS\nAbmelden\nMedizin. Unterlagen\n32\n🔎\n☀️\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\n🔑\n🔒\nMEDIZINISCHE UNTERLAGEN (14)\n＋ Hochladen\nArt. 9 DSGVO — besondere Kategorie. Jeder Zugriff auf den Inhalt wird protokolliert. Der Inhalt erscheint nirgendwo sonst in der App.\n🔒 Bahnarzt-Untersuchung\n👤 T14-MA-B\n⏳ 30.06.25\n🔓 Öffnen (protokolliert)\n🗑\n🔒 Bahnarzt-Untersuchung\n👤 T14-MA-B\n⏳ 01.08.28\n🔓 Öffnen (protokolliert)\n🗑\n🔒 Bahnarzt-Untersuchung\n👤 P-R01-VOLLZEIT\n⏳ 31.12.31\n🔓 Öffnen (protokolliert)\n🗑\n🔒 Psychologische Untersuchung\n👤 P-R01-VOLLZEIT\n⏳ 31.12.31\n🔓 Öffnen (protokolliert)\n🗑\n🔒 Bahnarzt-Untersuchung\n👤 P-R01-TEILZEIT80\n⏳ 31.12.31\n🔓 Öffnen (protokolliert)\n🗑\n🔒 Psychologische Untersuchung\n👤 P-R01-TEILZEIT80\n⏳ 31.12.31\n🔓 Öffnen (protokolliert)\n🗑\n🔒 Bahnarzt-Untersuchung\n👤 P-R01-TZ80-OHNE-Z\n⏳ 31.12.31\n🔓 Öffnen (protokolliert)\n🗑\n🔒 Psychologische Untersuchung\n👤 P-R01-TZ80-OHNE-Z\n⏳ 31.12.31\n🔓 Öffnen (protokolliert)\n🗑\n🔒 Bahnarzt-Untersuchung\n👤 P-R01-GERING36\n⏳ 31.12.31\n🔓 Öffnen (protok"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "familie": "tor-woerterbuchRepository-ablehnen",
+  "schirm": "assistent",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "woerterbuchRepository.ablehnen"
+  ],
+  "schritte": [
+    {
+      "fuelle": "[data-anker=\"woerterbuch-vorschlag\"][data-id=\"${eingabe.id}\"] [data-anker=\"woerterbuch-grund\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": "[data-anker=\"woerterbuch-vorschlag\"][data-id=\"${eingabe.id}\"] [data-anker=\"woerterbuch-ablehnen\"]"
+    }
+  ],
+  "anmerkung": "Même écran/carte que woerterbuchRepository.annehmen : input réel [data-anker=\"woerterbuch-grund\"] (bouton Ablehnen desactivé tant qu'il est vide) → onAblehnen(e.id, grund) → smartWb.ablehnen({id, rolle, wer, grund}). Catalogue vérifié sans doublon. ———— SOURCE NOMMÉE LE 15.10.2026 (attente « 13 gabarits SANS-SOURCE » routée par la coordination ; relue à la source, pas recopiée) : src/modules/smart/components/WoerterbuchSchirm.jsx — et ma phrase « Même écran/carte que woerterbuchRepository.annehmen » ne nommait AUCUN fichier : la source vivait chez le voisin. Relue ici : la carte est <li key={e.id} className=\"wb-zeile\" data-anker=\"woerterbuch-vorschlag\" data-id={e.id}> (:56) ; le motif est <input className=\"inp wb-grund\" data-anker=\"woerterbuch-grund\" …> (:68) ; le bouton est <button type=\"button\" className=\"btn-ghost\" data-anker=\"woerterbuch-ablehnen\" disabled={!String(gruende[e.id] || \"\").trim()}> (:73) — désactivé tant que le motif est vide, ce qui ORDONNE les deux pas : remplir, puis cliquer. (Le bloc :14-17 du même fichier n'est pas du balisage, c'est la liste des ancres en commentaire.)"
+}

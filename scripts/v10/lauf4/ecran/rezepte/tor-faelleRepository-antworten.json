@@ -1,0 +1,13 @@
+{
+  "familie": "tor-faelleRepository-antworten",
+  "schirm": "plan",
+  "braucht": ["bereich", "fall", "text"],
+  "toren": ["faelleRepository.antworten"],
+  "schritte": [
+    { "klick": "[data-falte=\"${eingabe.bereich}\"] summary", "nav": true },
+    { "klick": ".wchip:has-text(\"${eingabe.fall.baustelle}\"):has-text(\"${eingabe.fall.datum}\") button:has-text(\"Antworten\")" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.text" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "src/modules/einsatzsteuerung/components/DispoFalten.jsx:25-30 : <details data-falte={k}> par domaine de Fall (k=\"unterkunft\" ici, = eingabe.bereich — une ancre RÉELLE, pas un id de remplacement) → <summary data-anker=\"dispo.falte.kopf\">, un clic natif HTML suffit à déplier (nav:true, aucune écriture). App.jsx:11433-11464 : chaque cas est un .wchip affichant en clair `${f.baustelle} · ${f.datum} (…)`, bouton « Antworten » → frage({titel:\"Antwort zum Fall\", eingabe:{label:\"Antwort\",pflicht:true,mehrzeilig:true}}) → faelleRepository.antworten(f, {bereich:f.zielBereich, wer:drole, text, am:aujourd'hui}, drole). eingabe.fall.schluessel (\"fall:unterkunft:vt2609-b04:2026-11-26\") n'est PAS un id de remplacement malgré sa forme composite — il n'est simplement pas nécessaire : baustelle+datum (lisibles, séparés dans eingabe.fall) suffisent à cibler la bonne puce. Catalogue vérifié sans doublon."
+}

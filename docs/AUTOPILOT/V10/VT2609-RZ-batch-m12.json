@@ -1,0 +1,167 @@
+{
+  "joue_le": "2026-09-10T20:02:05.637Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-schicht",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m12",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-schicht",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "écran Mitarbeiter atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|batch-m12 · Bestätigung : clic posé"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|batch-m12 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ confirmat »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|batch-m12 · Check-in joué (unterwegs oui, vor Ort oui)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|batch-m12 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 pe drum\",\"on\":false},{\"texte\":\"🟢 pe site\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|batch-m12 · m12 confirme sa Schicht (B04 06:00-18:00) : PASS"
+        }
+      ],
+      "mesures": {
+        "ecran_mitarbeiter": {
+          "ok": true
+        },
+        "ma_header_nom": "M12 Ioana Dumitru",
+        "erst_login_ferme": {
+          "present": true
+        },
+        "geste:2026-09-24|mitarbeiter|batch-m12": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B04 Saarbrücken",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "· în așteptare",
+              "bst_boutons": [
+                "✓ Confirmă",
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_bestaetigung": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B04 Saarbrücken",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ confirmat",
+              "bst_boutons": [
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_checkin": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B04 Saarbrücken",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ confirmat",
+              "bst_boutons": [
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": true
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_feierabend": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B04 Saarbrücken",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ confirmat",
+              "bst_boutons": [
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "clics": {
+              "bestaetigen": {
+                "ok": true,
+                "texte": "✓ Confirmă"
+              },
+              "unterwegs": {
+                "ok": true,
+                "texte": "🚗 pe drum"
+              },
+              "vor_ort": {
+                "ok": true,
+                "texte": "🟢 pe site"
+              },
+              "feierabend": {
+                "ok": true,
+                "texte": "🏁 feierabend"
+              }
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

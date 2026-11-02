@@ -1,0 +1,162 @@
+{
+ "tor": "lehrenRepository.lehreSchreiben",
+ "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "text": 5,
+  "bereich": 5,
+  "geltung": 5,
+  "aktion": 5,
+  "quelle": 5,
+  "von": 5,
+  "drole": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1,
+  "jetzt": 1
+ },
+ "schirmHints": [
+  "teamleiter: ln",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
+   "bereich": "ln",
+   "geltung": {
+    "kunde": "DB InfraGO · RB Mitte"
+   },
+   "aktion": "kontakt_unterschrift",
+   "quelle": {
+    "verlaufIds": [
+     "<id d'une ligne du Verlauf : retour « Unterschrift fehlt » d'un LN de B01>"
+    ]
+   },
+   "von": "Marco Lenz",
+   "drole": "teamleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lehren"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : une leçon du Erfahrungsgedächtnis (state:lehren) : texte, écran, portée, action, source, auteur ; elle ne se réécrit pas (lehrenRepository.lehreSchreiben), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "text",
+    "bereich",
+    "geltung",
+    "aktion",
+    "quelle",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "erfahrung.festhalten-speichern"
+   ]
+  },
+  {
+   "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchreiben#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "text",
+    "bereich",
+    "geltung",
+    "aktion",
+    "quelle",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "erfahrung.festhalten-speichern"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchreiben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "text",
+    "bereich",
+    "geltung",
+    "aktion",
+    "quelle",
+    "von",
+    "drole",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "erfahrung.festhalten-speichern"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "text",
+    "bereich",
+    "geltung",
+    "aktion",
+    "quelle",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "erfahrung.festhalten-speichern"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchreiben#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "text",
+    "bereich",
+    "geltung",
+    "aktion",
+    "quelle",
+    "von",
+    "drole",
+    "jetzt"
+   ],
+   "rezeptAnker": [
+    "erfahrung.festhalten-speichern"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

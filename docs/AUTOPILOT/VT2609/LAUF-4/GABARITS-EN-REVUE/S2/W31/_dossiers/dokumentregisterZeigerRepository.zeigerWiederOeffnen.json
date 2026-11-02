@@ -1,0 +1,132 @@
+{
+ "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:425)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "von": 6,
+  "jetzt": 6,
+  "grund": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
+  "master: Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
+  "master: verlauf",
+  "verwaltung: glocke",
+  "master: glocke",
+  "statistiker: Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
+  "gf: Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
+   "von": "Wilfrid Nya",
+   "jetzt": "2026-12-04T09:30:00.000Z",
+   "grund": "LAUF 4, essai : clôture par erreur",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumentregister_zeiger"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : rouvre un rattachement clos par erreur, avec son motif : le lien retrouve son auteur et sa date d'origine, et le dit à celui qui s'appuyait dessus (dokumentregisterZeigerRepository.zeigerWiederOeffnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-g0|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

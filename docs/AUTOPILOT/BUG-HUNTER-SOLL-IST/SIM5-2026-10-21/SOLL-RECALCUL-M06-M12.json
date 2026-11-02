@@ -1,0 +1,70 @@
+{
+  "_": "A17 · M06-M12 — LES ORACLES RECALCULÉS À LA MAIN, règle de Wilfrid du 22.10.2026, 21 h 12 (CONSIGNES-SIM5.md §0 bis l.280) : « LA PAIE EST EXACTE AU CENTIME […] ET pour les nouveaux M06-M12 ; toute différence, même d'un centime, est un ÉCART ». Chaque nombre de ce fichier est DÉRIVÉ EN TOUTES LETTRES dans sa ligne, depuis les paramètres de la fixture du banc (sim5-a17-paie-au-centime-m06-m12.test.js) — JAMAIS relu dans l'app. Les cinq premiers salariés (M01-M05) ont leurs oracles dans SOLL-RECALCUL.json, mesurés par O4 (sim5-ordre-paie-4-paie-au-centime, 3bc036eec, AUCUN ÉCART) ; ce fichier couvre les dimensions restantes.",
+  "schema": "sim5-soll-recalcul-m06-m12-v1",
+  "erzeugt": "2026-10-22",
+  "monat": "2026-11",
+  "regles_posees": {
+    "pausen": "règle maison PAUSENREGEL : ≥ 5 h → 30 min, ≥ 9 h → 45 min, ≥ 10 h → 60 min, retranchées des minutes brutes",
+    "zuschlaege": "NZ 25 % fenêtre 22:00-06:00 · SZ 50 % dimanche · FZ 125 % férié (2026-11-18 posé) — minutes majorées = minutes de la FENÊTRE × (net/fenêtre), plafonné à 1 (défauts S073-5/7)",
+    "plancher": "MINDEST_PFLICHT_AB 2026-10-22 : journée travaillée < 480 min nettes → Aufstockung (480 − net) min au taux LE PLUS HAUT du jour, ligne Lohnart 1006 ; Sonderfall marqué → aucune",
+    "uez": "n°282 (Wilfrid 19.08) : l'excédent va au COMPTEUR (Aufbau), aucune majoration ÜZ versée le mois même — l'ordre 2 du 22.10 (ÜZ reconnu) n'est PAS encore parti (preuve d'écran attendue) ; quand il part, l'oracle se met à jour en le nommant",
+    "absences": "Urlaub/Krank au Grundlohn du jour ; Krank d'un Teilzeit NON payé (n°64), heures documentées"
+  },
+  "lignes": [
+    { "id": "NZ-M06", "soll_contrat": 3750,
+      "herleitung": "Schicht 03.11 22:00-06:00 : fenêtre 480 min, toutes dans 22-06 ; payées 480-30(pause ≥5h)=450 ; minutes majorées 480 × (450/480) = 450 → 7,5 h × 20,00 €/h × 25 % = 37,50 €" },
+    { "id": "SHIFT-NACHT-M06", "soll_contrat": 18750,
+      "herleitung": "Grundlohn 450/60 × 20,00 = 150,00 € + NZ 37,50 € = 187,50 €" },
+    { "id": "SZ-M06", "soll_contrat": 8000,
+      "herleitung": "Schicht So 08.11 08:00-16:30 : fenêtre 510 min toutes dimanche ; payées 510-30=480 ; majorées 510 × (480/510) = 480 → 8 h × 20,00 × 50 % = 80,00 €" },
+    { "id": "SHIFT-SONNTAG-M06", "soll_contrat": 24000,
+      "herleitung": "Grundlohn 8 h × 20,00 = 160,00 € + SZ 80,00 € = 240,00 €" },
+    { "id": "FZ-M06", "soll_contrat": 20000,
+      "herleitung": "Schicht Mi 18.11 (férié posé) 08:00-16:30 : 8 h majorées × 20,00 × 125 % = 200,00 €" },
+    { "id": "SHIFT-FEIERTAG-M06", "soll_contrat": 36000,
+      "herleitung": "160,00 € + FZ 200,00 € = 360,00 €" },
+    { "id": "MONTH-GROSS-M06", "soll_contrat": 78750,
+      "herleitung": "187,50 + 240,00 + 360,00 = 787,50 €" },
+
+    { "id": "UEZ-SHIFT-M07", "soll_contrat": 20000,
+      "herleitung": "Schicht 04.11 09:00-20:00 : 660 min brutes − 60 (pause ≥ 10 h) = 600 nettes → 10 h × 20,00 = 200,00 € — le RÉEL, au-delà de 8 h aussi" },
+    { "id": "UEZ-ZUSCHLAG-M07", "soll_contrat": 0,
+      "herleitung": "n°282 : aucune majoration ÜZ n'est versée le mois où l'heure est faite — zéro centime (voir regles_posees.uez pour l'ordre 2 à venir)" },
+    { "id": "AZK-AUFBAU-M07", "soll_contrat": 2,
+      "herleitung": "EN HEURES : ist 170 h − soll 168 h = 2 h d'Aufbau au compteur" },
+    { "id": "AZK-NEU-M07", "soll_contrat": 2,
+      "herleitung": "EN HEURES : vormonat 0 + aufbau 2 − abbau 0 = 2 h" },
+
+    { "id": "URLAUB-M08", "soll_contrat": 15200,
+      "herleitung": "8 h d'Urlaub × Grundlohn 19,00 €/h (Vollzeit : payé) = 152,00 €" },
+    { "id": "KRANK-M08", "soll_contrat": 15200,
+      "herleitung": "8 h de Krank × 19,00 (Vollzeit : maintien) = 152,00 €" },
+    { "id": "KRANK-TEILZEIT-M08B", "soll_contrat": 0,
+      "herleitung": "n°64 : le Krank d'un Teilzeit est documenté (8 h) et NON payé — 0,00 €" },
+    { "id": "KATEGORIEN-M08", "soll_contrat": 30400,
+      "herleitung": "152,00 + 152,00 = 304,00 €" },
+
+    { "id": "PLANCHER-AUFSTOCKUNG-M09", "soll_contrat": 6300,
+      "herleitung": "Schicht 03.11 08:00-13:30 : 330 min brutes − 30 (pause ≥ 5 h) = 300 nettes ; Aufstockung (480 − 300) = 180 min × 21,00 €/h = 63,00 €" },
+    { "id": "PLANCHER-TAG-M09", "soll_contrat": 16800,
+      "herleitung": "Grundlohn 300/60 × 21,00 = 105,00 € + Aufstockung 63,00 € = 168,00 € — « on bezahlt tjr 8 stunden » (ordre du 22.10, 15 h 05)" },
+    { "id": "SONDERFALL-M09", "soll_contrat": 10500,
+      "herleitung": "le même jour marqué Sonderfall (motivé) paie le RÉEL : 105,00 €" },
+
+    { "id": "TANKGELD-M10", "soll_contrat": 2800,
+      "herleitung": "retenue Kraftstoff CONFIRMÉE de novembre : 28,00 € — même mécanique que FUEL-PROPOSAL de M01-M05, côté paie (lohnart 2000)" },
+    { "id": "AUSZAHLUNG-M10", "soll_contrat": 13200,
+      "herleitung": "Brutto 480/60 × 20,00 = 160,00 € − Tankgeld 28,00 € = 132,00 €" },
+
+    { "id": "UNTERKUNFT-RETENUE-M11", "soll_contrat": 0,
+      "herleitung": "EN NOMBRE DE RETENUES : l'Unterkunft (clause 269) est un COÛT de Baustelle — la porte des retenues de paie ne connaît que les Anträge et le Kraftstoff, AUCUNE retenue Unterkunft n'existe ni ne doit naître en silence ; sa remontée en coût est l'exigence (2), ligne O5" },
+
+    { "id": "MONTH-MINDEST-M12", "soll_contrat": 6000,
+      "herleitung": "jour court 03.11 : (480 − 300) = 180 min × 20,00 €/h = 60,00 €" },
+    { "id": "MONTH-BRUTTO-M12", "soll_contrat": 56000,
+      "herleitung": "dimanche 08.11 : 160,00 + SZ 80,00 ; jour court 03.11 : 100,00 + plancher 60,00 ; Urlaub 09.11 : 8 h × 20,00 = 160,00 → 160+80+100+60+160 = 560,00 €" },
+    { "id": "MONTH-AUSZAHLUNG-M12", "soll_contrat": 53200,
+      "herleitung": "560,00 − Tankgeld 28,00 = 532,00 €" }
+  ],
+  "repères": { "brut_M06_eur": 787.5, "brut_M12_eur": 560, "auszahlung_M12_eur": 532 }
+}

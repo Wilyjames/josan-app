@@ -1,0 +1,648 @@
+{
+ "tag": "2026-12-13",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S18 (fait imposé, corrigé par le coordinateur) : dimanche 18:00, l'Einsatzleitung planifie M16 sur B08 pour le 15.12 avant sa Sicherheitsunterweisung (prévue le 14.12 à 07:30) et le plan l'ACCEPTE : maPlanbar (verwaltung/logic.js:271) ne juge que les documents exigés, et Pflichten und Deckung pose la limite kein_katalog pour les Unterweisungen (lib/pflichten/registre.js:468-476). C'est le trou de l'app que la perturbation montre. Le Teamleiter pose une Aufgabe, l'Einsatzleitung retire la ligne à 18:40 (Rückweg) ; le fichier woche3 du 14.12 replanifie M16 à 09:00. Aucun argent. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T18:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S18",
+   "modul": "planung",
+   "tor": "planungRepository.writeWeek",
+   "torOrt": "src/data/repositories/planung.js:122",
+   "eingabe": {
+    "mitarbeiter": "M16 Nadia Schäfer",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "schicht": "04.01.2027 06:00-18:00",
+    "funktion": "200 ARB",
+    "woche": "04.01-10.01.27",
+    "geste": "Kasten B08 04.01 › Person hinzufügen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kasten B08 04.01",
+      "wert": "M04, M06 et M09 250 BAE, M10 200 ARB, M16 200 ARB (offen) : le plan accepte, aucune Sperre"
+     },
+     {
+      "was": "Cloche de M16",
+      "wert": "neue Schicht · VT2609-B08 Ludwigshafen · 04.01 06:00-18:00"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.zeile",
+     "wert": "M16 · 200 ARB",
+     "zustand": "offen"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "wert": "B08 04.01 · 5"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "STALE VERSION/CAS"
+   ],
+   "deckt": [
+    "funktion:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
+    "tor:planungRepository.writeWeek",
+    "kette:T17"
+   ],
+   "nach": [
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3",
+    "2026-12-11|verwaltung|pflichten-deckung|M16#woche3"
+   ],
+   "liens": [
+    "planung › verwaltung",
+    "planung › notifications"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S18",
+    "art": "Une planification avant la Sicherheitsunterweisung",
+    "titel": "L'Einsatzleitung planifie M16 le dimanche à 18:00 sur la première journée de B08 (04.01.2027), avant que son Unterweisung du 14.12 soit saisie",
+    "module": [
+     "planung",
+     "verwaltung",
+     "koordination",
+     "notifications"
+    ]
+   },
+   "text": "L'Einsatzleitung pose la première Schicht de M16 avant son Unterweisung : le plan accepte, aucun garde ne la retient",
+   "rezept": {
+    "familie": "planen-vor-unterweisung",
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-schicht-supprimer"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; supprimer un jour de Schicht (miniature ×) »",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-schicht-supprimer"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-13|verwaltung|pflichten-lesen|M16#stoerung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T18:05",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S18",
+   "modul": "verwaltung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Pflichten und Deckung M16",
+      "wert": "les Unterweisungen ne sont pas mesurées : limite kein_katalog, la Schicht du 04.01 n'y apparaît pas comme découverte"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "pflichten.grenzen",
+     "wert": "kein_katalog"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "pflichten.nicht-gemessen",
+     "wert": "Unterweisung"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "schirm-p5:pflichten-deckung",
+    "komponente:src/modules/pflichten/components/PflichtenDeckung.jsx"
+   ],
+   "nach": [
+    "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S18",
+    "art": "Une planification avant la Sicherheitsunterweisung",
+    "titel": "L'Einsatzleitung planifie M16 le dimanche à 18:00 sur la première journée de B08 (04.01.2027), avant que son Unterweisung du 14.12 soit saisie",
+    "module": [
+     "planung",
+     "verwaltung",
+     "koordination",
+     "notifications"
+    ]
+   },
+   "text": "La Verwaltung lit la Deckung : elle dit qu'elle ne sait pas mesurer les Unterweisungen, elle ne voit donc pas le trou"
+  },
+  {
+   "id": "2026-12-13|verwaltung|akte-lesen|M16#stoerung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T18:08",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S18",
+   "modul": "verwaltung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Akte M16",
+      "wert": "Prüfungsschein 150 SA, Tauglichkeit, pièce d'identité ; Unterweisung pas encore saisie (lecture prévue le 14.12 à 07:30)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "verwaltung-dokument-pruefen",
+     "wert": "Nadia Schäfer · 3 Dokumente"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:dokumente",
+    "ansicht:schulungen"
+   ],
+   "nach": [
+    "2026-12-13|verwaltung|pflichten-lesen|M16#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S18",
+    "art": "Une planification avant la Sicherheitsunterweisung",
+    "titel": "L'Einsatzleitung planifie M16 le dimanche à 18:00 sur la première journée de B08 (04.01.2027), avant que son Unterweisung du 14.12 soit saisie",
+    "module": [
+     "planung",
+     "verwaltung",
+     "koordination",
+     "notifications"
+    ]
+   },
+   "text": "L'Akte confirme : la Schicht est posée avant la pièce"
+  },
+  {
+   "id": "2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T18:15",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S18",
+   "modul": "koordination",
+   "tor": "koordinationRepository.todoSpeichern",
+   "torOrt": "src/modules/koordination/repository.js:1743",
+   "eingabe": {
+    "titel": "Sicherheitsunterweisung M16 am 14.12 vor dem ersten Einsatz",
+    "zugewiesen": [
+     "Verwaltung",
+     "Einsatzleitung"
+    ],
+    "frist": "2026-12-14T07:30",
+    "bezug": "VT2609-B08 Ludwigshafen, Schicht 04.01.2027",
+    "besitzerRolle": "verwaltung",
+    "zugewiesenVon": "teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Aufgabe",
+      "wert": "offen, assignée à la Verwaltung et à l'Einsatzleitung, Frist 14.12 07:30"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "todos",
+     "anker": "aufgabe-panel-zuweisen-form",
+     "wert": "Sicherheitsunterweisung M16",
+     "ankerQuelle": "src/modules/todo/components/AufgabePanel.jsx:274"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "todos",
+     "anker": "aufgabe-panel-zuweisen-form",
+     "wert": "Frist 14.12 07:30",
+     "ankerQuelle": "src/modules/todo/components/AufgabePanel.jsx:274"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "funktion:BE|teamleiter|teamleiter-aufgabe-zuweisen",
+    "tor:koordinationRepository.todoSpeichern",
+    "ansicht:todos"
+   ],
+   "nach": [
+    "2026-12-13|verwaltung|akte-lesen|M16#stoerung"
+   ],
+   "liens": [
+    "koordination › notifications"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S18",
+    "art": "Une planification avant la Sicherheitsunterweisung",
+    "titel": "L'Einsatzleitung planifie M16 le dimanche à 18:00 sur la première journée de B08 (04.01.2027), avant que son Unterweisung du 14.12 soit saisie",
+    "module": [
+     "planung",
+     "verwaltung",
+     "koordination",
+     "notifications"
+    ]
+   },
+   "text": "Le Teamleiter pose l'Aufgabe qui manque à l'app : l'Unterweisung avant toute Schicht",
+   "rezept": {
+    "familie": "aufgabe-unterweisung",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "klick": "teamleiter-aufgabe-zuweisen"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-aufgabe-zuweisen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "teamleiter-aufgabe-zuweisen"
+    ]
+   },
+   "empfaengerAngeglichen": {
+    "grund": "todoFehler (koordination/logic.js:152) verlangt besitzerRolle (« Empfänger (Rolle) wählen ») ; die Verwaltung erledigt sie am 14.12, also ist sie der Empfänger. « zugewiesen » bleibt stehen.",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
+   }
+  },
+  {
+   "id": "2026-12-13|verwaltung|glocke-lesen|aufgabe-M16#stoerung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T18:17",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S18",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche de la Verwaltung",
+      "wert": "Aufgabe · Sicherheitsunterweisung M16 am 14.12 vor dem ersten Einsatz"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "todos",
+     "anker": "schale-glocke-panel",
+     "wert": "Sicherheitsunterweisung M16"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "komponente:src/modules/notifications/components/NotificationBell.jsx"
+   ],
+   "nach": [
+    "2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S18",
+    "art": "Une planification avant la Sicherheitsunterweisung",
+    "titel": "L'Einsatzleitung planifie M16 le dimanche à 18:00 sur la première journée de B08 (04.01.2027), avant que son Unterweisung du 14.12 soit saisie",
+    "module": [
+     "planung",
+     "verwaltung",
+     "koordination",
+     "notifications"
+    ]
+   },
+   "text": "La Verwaltung reçoit l'Aufgabe"
+  },
+  {
+   "id": "2026-12-13|einsatzleiter|aufgabe-lesen|M16#stoerung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T18:20",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S18",
+   "modul": "koordination",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Meine Aufgaben",
+      "wert": "Sicherheitsunterweisung M16 am 14.12 vor dem ersten Einsatz, Frist 14.12 07:30"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "todos",
+     "anker": "teamleiter-aufgabe-statut",
+     "wert": "offen"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage › lage",
+     "anker": "schale-glocke-panel",
+     "wert": "Aufgabe"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "nach": [
+    "2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S18",
+    "art": "Une planification avant la Sicherheitsunterweisung",
+    "titel": "L'Einsatzleitung planifie M16 le dimanche à 18:00 sur la première journée de B08 (04.01.2027), avant que son Unterweisung du 14.12 soit saisie",
+    "module": [
+     "planung",
+     "verwaltung",
+     "koordination",
+     "notifications"
+    ]
+   },
+   "text": "L'Einsatzleitung lit l'Aufgabe qui la concerne"
+  },
+  {
+   "id": "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-0401-M16#stoerung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T18:40",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S18",
+   "modul": "planung",
+   "tor": "planungRepository.writeWeek",
+   "torOrt": "src/data/repositories/planung.js:122",
+   "eingabe": {
+    "mitarbeiter": "M16 Nadia Schäfer",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "schicht": "04.01.2027 06:00-18:00",
+    "funktion": "200 ARB",
+    "woche": "04.01-10.01.27",
+    "geste": "Kasten B08 04.01 › Zeile löschen",
+    "grund": "erst nach der Sicherheitsunterweisung vom 14.12 einplanen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Kasten B08 04.01",
+      "wert": "M04, M06, M09, M10 ; la ligne de M16 est retirée"
+     },
+     {
+      "was": "Cloche « neue Schicht » de M16",
+      "wert": "retirée avec la Schicht"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.zeile",
+     "wert": "M04 · M06 · M09 · M10"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.besetzung",
+     "wert": "B08 04.01 · 4"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "RÜCKWEG"
+   ],
+   "deckt": [
+    "funktion:BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer",
+    "tor:planungRepository.writeWeek"
+   ],
+   "nach": [
+    "2026-12-13|einsatzleiter|aufgabe-lesen|M16#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S18",
+    "art": "Une planification avant la Sicherheitsunterweisung",
+    "titel": "L'Einsatzleitung planifie M16 le dimanche à 18:00 sur la première journée de B08 (04.01.2027), avant que son Unterweisung du 14.12 soit saisie",
+    "module": [
+     "planung",
+     "verwaltung",
+     "koordination",
+     "notifications"
+    ]
+   },
+   "text": "Rückweg : l'Einsatzleitung retire la ligne de M16 ; elle sera replanifiée après l'Unterweisung, pour janvier",
+   "rezept": {
+    "familie": "zeile-zuruecknehmen",
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-kasten-poser"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-kasten-poser de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; poser une nouvelle case de chantier »",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-kasten-poser"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-13|einsatzleiter|wochenplan-lesen|B08-0401#stoerung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T18:45",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S18",
+   "modul": "planung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Wochenplan 04.01-10.01.27, B08",
+      "wert": "M04, M06, M09, M10 du 04.01 au 08.01.2027 ; M16 absente jusqu'à sa replanification"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "wochenplan.zeile",
+     "wert": "B08 · 3 Personen"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "nach": [
+    "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-0401-M16#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S18",
+    "art": "Une planification avant la Sicherheitsunterweisung",
+    "titel": "L'Einsatzleitung planifie M16 le dimanche à 18:00 sur la première journée de B08 (04.01.2027), avant que son Unterweisung du 14.12 soit saisie",
+    "module": [
+     "planung",
+     "verwaltung",
+     "koordination",
+     "notifications"
+    ]
+   },
+   "text": "Le Wochenplan revient à l'équipe des trois"
+  },
+  {
+   "id": "2026-12-13|teamleiter|glocke-lesen|plan-B08#stoerung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T18:50",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S18",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Boîte de M16",
+      "wert": "aucune Schicht du 04.01 en attente de réponse"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "unbest",
+     "anker": "teamleiter-unbest-board",
+     "wert": "Nadia Schäfer · rien à confirmer"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|teamleiter|teamleiter-unbest-board"
+   ],
+   "nach": [
+    "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-0401-M16#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S18",
+    "art": "Une planification avant la Sicherheitsunterweisung",
+    "titel": "L'Einsatzleitung planifie M16 le dimanche à 18:00 sur la première journée de B08 (04.01.2027), avant que son Unterweisung du 14.12 soit saisie",
+    "module": [
+     "planung",
+     "verwaltung",
+     "koordination",
+     "notifications"
+    ]
+   },
+   "text": "Le Teamleiter vérifie qu'aucune demande de confirmation ne reste ouverte chez M16"
+  }
+ ]
+}

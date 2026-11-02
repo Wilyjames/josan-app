@@ -1,0 +1,1890 @@
+
+ RUN  v4.1.11 /home/user/wt-conf2
+
+ ❯ src/__tests__/lauf4/liens.test.js (11 tests | 2 failed) 126260ms
+     × ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent 446ms
+     × ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch 66ms
+ ❯ src/lib/__tests__/l6-unterwegs.test.js (31 tests | 7 failed) 2180ms
+     × lecture sans réseau depuis la copie, geste en file, rien d'envoyé sans réseau, relu après fermeture, confirmé au retour 133ms
+     × CONFLIT : le contenu a changé ailleurs pendant la coupure ; réexamen nommé, RIEN d'appliqué, cloche et Verlauf une seule fois 97ms
+     × CONFLIT : la même zone signée par un autre appareil pendant la coupure ; réexamen, la signature de l'autre reste 79ms
+     × une écriture d'un autre appareil AILLEURS dans le magasin (révision montée) ne met pas le geste en réexamen 96ms
+     × le réseau lâche ENTRE la lecture et l'écriture : la file P8 retient, rien n'est confirmé ; le passage suivant attend P8, puis confirme par l'identifiant 82ms
+     × le geste d'un autre compte n'est ni envoyé ni montré sous celui-ci 76ms
+     × deux passages lancés ensemble : un seul travaille, l'autre reçoit son résultat 92ms
+ ❯ src/__tests__/agenten-speicher-kollision-und-wiederherstellung.test.js (18 tests | 1 failed) 811ms
+     × ① SOURCE — la garde s'arme sur `nachKollision`, et une lecture tombee oublie la version 24ms
+ ❯ src/lib/__tests__/archiv-nur-auf-dem-server.test.js (10 tests | 1 failed) 735ms
+     × vrai après une lecture au serveur, faux après une lecture tombée hors ligne 54ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/agenten-speicher-kollision-und-wiederherstellung.test.js > SPEICHER · apres une collision, le tunnel > ① SOURCE — la garde s'arme sur `nachKollision`, et une lecture tombee oublie la version
+AssertionError: expected '// ---------- Storage (Team via windo…' to match /versionen\.delete\(key\);\s*\/\/ ver…/\
+
+- Expected:
+/versionen\.delete\(key\);\s*\/\/ version inconnue/
+
++ Received:
+"// ---------- Storage (Team via window.storage / Lokal) ----------
+// n°339 (22.08) — les trois SEULS attrapeurs du jet de `window.storage`
+// vivent dans ce fichier, et tous les trois nommaient « hors ligne » ce qui
+// était une session morte. Le fait est désormais LU. La règle de
+// reconnaissance vit à côté, sans import, pour rester relisible.
+import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from \"./sitzung-tot.js\";
+
+// 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
+// répondu, il a compris, et il a dit NON : RLS qui refuse l'écriture à ce rôle
+// (403 / 42501), contrainte violée, charge trop grosse. Ce n'est ni un tunnel
+// (rien n'est revenu) ni une session morte (`sitzung-tot.js` : « ses droits,
+// pas sa session »). Un 408/429 reste un « réessaie », donc un tunnel.
+export const istVerweigert=(fehler)=>{
+  const st=Number(fehler&&fehler.status);
+  return Number.isFinite(st)&&st>=400&&st<500&&st!==401&&st!==408&&st!==429&&!istSitzungTot(fehler);
+};
+// Les motifs de file qui ne repartent JAMAIS seuls : ils attendent un geste (`ausstandBestaetigen`).
+// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
+const HALTEGRUENDE=new Set([\"kollision\",\"verweigert\"]);const BEKANNTE_GRUENDE=new Set([\"sitzung\",\"kollision\",\"verweigert\"]);
+// ============================================================
+//  12.08 · DÉFAUT n°98 — L'APP ENTIÈRE ÉTAIT RETOMBÉE SUR LE localStorage.
+//
+//  `window.storage` est installé par supabase.js, dans le CORPS du chunk
+//  d'entrée. Ce module-ci a été découpé par le bundler dans un chunk SÉPARÉ —
+//  donc importé, donc **évalué avant** ce corps (ESM évalue toutes les
+//  dépendances avant l'importateur). Répondre à la question « le magasin
+//  d'équipe est-il là ? » UNE FOIS, au chargement, c'était donc répondre
+//  « non » pour toute la vie de la page.
+//
+//  Conséquence mesurée en production (bundle `index-CkM0vqUb.js`) : `Modus:
+//  Lokal`, 2 entrées dans le localStorage, l'app vide à l'écran pendant que
+//  Supabase gardait 71 Mitarbeiter, deux semaines de plan et l'Unterkunft.
+//  Chaque saisie partait sur l'appareil et n'existait pour personne d'autre.
+//
+//  Le commentaire de main.jsx (« supabase.js d'abord ») était une précaution
+//  d'ordre de SOURCE ; le découpage en chunks la rend inopérante. On ne fige
+//  donc plus la réponse : on la REDEMANDE à chaque appel. Aucun ordre de
+//  chargement ne peut plus la fausser.
+// ============================================================
+export const istTeamModus=()=>typeof window!==\"undefined\"&&!!window.storage;
+/** \"team\" | \"lokal\" — à appeler, jamais à capturer dans une constante. */
+export const modus=()=>istTeamModus()?\"team\":\"lokal\";
+export const MEM={};
+// 03.09.2026, agents — « apres une collision, la premiere lecture tombee
+// ressert la valeur que le serveur a REFUSEE » (banc speicher-warteschlange).
+// `MEM[key]` est pose AVANT le reseau, et `sGet` le sert avant le miroir des
+// que la lecture tombe : un taux que le serveur avait rejete devenait le taux
+// affiche, et celui sur lequel on decide. Ce que le serveur a dit non ne reste
+// donc pas en memoire : on remet exactement ce qui y etait avant la tentative.
+function memZurueck(key,gabEs,vorher){if(gabEs)MEM[key]=vorher;else delete MEM[key];}
+// Mode DÉMO : tout se passe en mémoire — aucune lecture/écriture vers Supabase.
+export let DEMO=false;
+// 02.09.2026, agents — « ce qui est saisi en mode DEMO ressort d'une lecture
+// RÉELLE tombée ». `MEM[key]=val` est posé AVANT le test `if(DEMO)`, et `MEM`
+// est PARTAGÉ entre la démo locale et le réel (contrairement à setGlobalDemo,
+// qui préfixe `demo:` et isole jusqu'au miroir). Une saisie de démonstration
+// restait donc dans `MEM` après `setDemo(false)`, et `sGet` sert `MEM` AVANT le
+// miroir dès que le réseau tombe : le chiffre de la démo devenait le chiffre
+// sur lequel on décide. Wortlaut 68, cité plus bas : « quand on va enlever le
+// mode démo, toutes les données des tests ne doivent pas être considérées ».
+// Ce que la démo a écrit s'oublie donc au passage de la bascule, dans les deux
+// sens — App.jsx:383 la rend réversible dans la même page.
+const DEMO_GESCHRIEBEN=new Set();
+export function setDemo(v){
+  if(!!v!==!!DEMO){for(const k of DEMO_GESCHRIEBEN)delete MEM[k];DEMO_GESCHRIEBEN.clear();}
+  DEMO=v;}
+// ============================================================
+//  03.09.2026 (14 h) — LE REPLI PARTAGÉ, CAUSE RACINE D'UNE FAMILLE.
+//
+//  CONSTAT, mesuré par banc (agenten-finition-speicher-repli-nicht-geteilt) :
+//  `sGet(\"a\", fb)` et `sGet(\"b\", fb)` — deux clés ABSENTES, un même objet de
+//  repli — rendaient LE MÊME OBJET, `fb` lui-même. L'appelant qui mute son
+//  résultat (`r.x = 1`, `r.liste.push(…)` — le geste normal quand on croit
+//  tenir « son » objet) mutait alors son PROPRE repli, et la lecture
+//  suivante partait déjà salie. Deux causes distinctes tombaient dans le
+//  même trou : « clé absente » (l.161) et « lecture échouée » (l.169) —
+//  d'où la famille de défauts revue au rejeu (buero-foto, où l'objet de
+//  repli d'un module se remplissait des photos d'un autre).
+//
+//  RÉPARATION AU PLUS JUSTE. On copie le REPLI, et lui seul, quand c'est un
+//  objet ou un tableau. Jamais une valeur LUE : celle-là vient du magasin,
+//  l'appelant est censé en recevoir l'identité (les bancs de MEM et le
+//  miroir en dépendent), et la cloner coûterait à chaque lecture. Un repli
+//  scalaire (null, \"\", 0, false — l'immense majorité) traverse tel quel :
+//  rien à partager, rien à copier.
+//
+//  structuredClone d'abord (Date, Map, Set, cycles), JSON en secours pour un
+//  environnement qui ne l'a pas ; si les deux échouent (fonction, Symbol,
+//  DOM), on rend `fb` — l'ancien comportement, jamais une exception : un
+//  magasin ne tombe pas sur un repli exotique.
+// ============================================================
+export const repliKopie=(fb)=>{
+  if(fb==null||typeof fb!==\"object\")return fb;
+  try{if(typeof structuredClone===\"function\")return structuredClone(fb);}catch{/* non clonable */}
+  try{return JSON.parse(JSON.stringify(fb));}catch{return fb;}
+};
+const withFallback=(value,fb)=>value==null?repliKopie(fb):value;
+// P8 OFFLINE : miroir localStorage du DERNIER état lu/écrit (mode team).
+// Hors ligne, l'app relit ce miroir au lieu d'afficher du vide. Les binaires
+// (file:/foto:) et backups sont exclus (quota localStorage ~5 Mo).
+const SPIEGEL_AUS=(k)=>k.startsWith(\"file:\")||k.startsWith(\"foto:\")||k.startsWith(\"backup:\");
+// ============================================================
+//  24.09.2026 — L'ARCHIVE DU JOURNAL NE VIT QUE SUR LE SERVEUR.
+//
+//  Mesuré sur le staging (Diagnose › System-Health : « Speicher 100 % ») :
+//  le miroir local pesait 4,7 Mo à l'ouverture, dont 2,6 Mo pour la SEULE
+//  copie de `state:eventlog_archiv` — l'histoire ancienne du Verlauf, que
+//  personne ne consulte hors ligne. Le quota localStorage est d'environ
+//  5 Mo : au-delà, `spiegel` échoue en silence (« quota plein → tant pis »)
+//  et ce sont les clés VIVANTES qui cessent d'être recopiées.
+//
+//  Liste DISTINCTE de SPIEGEL_AUS, et c'est voulu : SPIEGEL_AUS dit aussi
+//  « cette écriture ne peut pas attendre en file » (n°416, un binaire), et
+//  sa lecture hors ligne rend le repli. Ici seule la COPIE LOCALE disparaît :
+//  la file, la version datée (S50) et le refus restent ceux de toute clé.
+//  L'écrivain de l'archive (lib/verlauf.js) ne la touche plus que sur une
+//  lecture FRAÎCHE du serveur (`frischGelesen`) : un repli vide ne peut
+//  donc jamais être réécrit par-dessus l'archive réelle.
+// ============================================================
+const SPIEGEL_NUR_SERVER=new Set([\"state:eventlog_archiv\"]);
+// ============================================================
+//  08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL SUIVENT LA MÊME
+//  RÈGLE QUE L'ARCHIVE DONT ELLES SORTENT.
+//
+//  L'archive cesse d'être UNE valeur géante et devient une tranche par jour
+//  (`state:eventlog_archiv_2026-10-08`, voir `lib/verlauf.js`). La raison de
+//  l'en-tête du 24.09 ne change pas d'un iota : c'est la même histoire
+//  ancienne, que personne ne consulte hors ligne, et la recopier au miroir
+//  rendrait au localStorage les méga-octets qu'on venait de lui retirer —
+//  pire qu'avant, puisque les tranches, elles, ne cessent jamais de naître.
+//  Une famille se nomme donc par PRÉFIXE, et pas clef par clef : aucune liste
+//  à tenir à jour, et une tranche née demain est couverte dès sa naissance.
+//
+//  `SPIEGEL_NUR_SERVER` reste pour ce qu'il nomme exactement (l'ancienne
+//  clef unique, qui existe encore et se lit encore) ; le préfixe s'y ajoute.
+// ============================================================
+const SPIEGEL_NUR_SERVER_PRAEFIXE=[\"state:eventlog_archiv_\"];
+const NUR_SERVER=(k)=>SPIEGEL_NUR_SERVER.has(k)
+  ||SPIEGEL_NUR_SERVER_PRAEFIXE.some((p)=>k.startsWith(p));
+// La vieille copie part À LA PREMIÈRE LECTURE, de n'importe quelle clé — donc
+// au démarrage, puisque toute session lit en ouvrant. La première version
+// attendait une lecture de l'ARCHIVE : mesuré au staging juste après la
+// bascule du 24.09 (index-C6cFlrZZ), les 2 589 k étaient toujours là — qui
+// n'ouvre jamais l'archive ne la relit jamais. Pas au chargement du module :
+// storage.js est importé partout, et un effet de bord à l'import touchait le
+// localStorage de modules qui n'avaient encore rien demandé (backendFlag).
+let altlastenGeprueft=false;
+const spiegelAltlastenEntfernen=()=>{if(altlastenGeprueft)return;altlastenGeprueft=true;
+  try{if(typeof localStorage!==\"undefined\"){
+    for(const k of SPIEGEL_NUR_SERVER)localStorage.removeItem(\"spiegel:\"+k);
+    // 08.10.2026 — et les tranches de jour qu'une version d'avant ce correctif
+    // aurait pu recopier. On balaie par préfixe, sur une COPIE des clefs :
+    // `localStorage.key(i)` se décale quand on retire pendant la boucle.
+    const weg=[];
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+      if(k&&SPIEGEL_NUR_SERVER_PRAEFIXE.some((p)=>k.startsWith(\"spiegel:\"+p)))weg.push(k);}
+    for(const k of weg)localStorage.removeItem(k);
+  }}
+  catch{/* pas de disque : rien à nettoyer */}};
+const spiegel=(k,json)=>{if(SPIEGEL_AUS(k))return;
+  if(NUR_SERVER(k)){try{localStorage.removeItem(\"spiegel:\"+k);}catch{/* pas de miroir */}return;}
+  try{localStorage.setItem(\"spiegel:\"+k,json);}catch{/* quota plein → tant pis */}};
+const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k)||NUR_SERVER(k))return repliKopie(fb);
+  try{const v=localStorage.getItem(\"spiegel:\"+k);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return repliKopie(fb);}};
+// ============================================================
+//  05.09.2026 · S50 — LA SAISIE COMPOSÉE ENTIÈREMENT HORS LIGNE REPARTAIT
+//  SANS GARDE, ET EFFAÇAIT LE TRAVAIL DES AUTRES.
+//
+//  MESURÉ, banc `agenten-rest-pwa-s50-anfrage-durch-den-tunnel` ② (et avant
+//  lui la sonde jetable du correcteur de S50, dont c'est le relevé) : à 5 h,
+//  le téléphone lit `state:fuelreq` HORS LIGNE (miroir), la Kraftstoff-Anfrage
+//  s'écrit dessus, la file la prend — jusque-là tout est juste. Pendant le
+//  tunnel, le Leitstand enregistre une AUTRE demande. Au retour du réseau, le
+//  rejeu écrase : la demande du bureau disparaît, sans un mot, sans une ligne.
+//
+//  LA CAUSE, EN UNE LIGNE. `ausstandMerken` fait voyager la version LUE avec
+//  la saisie (03.09, « la file porte la version lue ») — mais une lecture
+//  TOMBÉE fait `versionen.delete(key)` (l.197, et c'est juste : la version du
+//  serveur est inconnue). `versionen.get(key)` rend alors `undefined`, aucune
+//  `erw` n'est posée, et `supabase.js` retombe sur l'`upsert` INCONDITIONNEL
+//  (l.242). La garde du 03.09 ne couvrait donc QUE la coupure qui survient
+//  après une lecture réussie — jamais le démarrage à froid sans réseau, qui
+//  est le cas du chantier (S85 : « 5 Uhr morgens, kein Netz im Tunnel »).
+//
+//  CE QU'ON SAIT MALGRÉ TOUT, ET QU'ON JETAIT. Le miroir n'est pas tombé du
+//  ciel : il vient d'une lecture (ou d'une écriture) qui, elle, a réussi, et
+//  qui connaissait sa version. On la garde donc sur le disque, à côté du
+//  miroir qu'elle date. La saisie hors ligne repart alors AVEC l'attente de
+//  l'état sur lequel elle a été composée : le serveur l'accepte si personne
+//  n'a bougé, la REFUSE sinon — et le refus est déjà traité, mot pour mot,
+//  par le chemin de la collision (`ausstandGrundSetzen(key,\"kollision\")`) :
+//  la saisie reste en file, visible, et attend un geste. Rien ne se perd,
+//  rien n'écrase.
+//
+//  CE QUE ÇA NE FAIT PAS : `versionen` n'est pas rechargé depuis le disque.
+//  Une lecture tombée reste une version INCONNUE pour l'écriture EN LIGNE
+//  suivante (n°428 et la garde `nachKollision` ne bougent pas d'un pouce) ;
+//  le souvenir ne sert qu'à la FILE, c'est-à-dire à ce qui repart plus tard.
+//  Et une clef jamais lue avec succès sur cet appareil n'a rien à opposer :
+//  elle repart comme avant, sans `erw`.
+// ============================================================
+const SPIEGELSTAND=(k)=>\"spiegelstand:\"+k;
+const spiegelStandMerken=(k,erw)=>{
+  if(SPIEGEL_AUS(k)||!erw||typeof erw!==\"object\")return;
+  try{localStorage.setItem(SPIEGELSTAND(k),
+    JSON.stringify({da:!!erw.da,v:erw.v==null?null:erw.v}));}catch{/* quota plein → tant pis */}
+};
+/** La version que portait le dernier état LU ou ÉCRIT avec succès sur cet
+ *  appareil — `null` quand cette clef n'a jamais abouti ici. */
+const spiegelStandLesen=(k)=>{
+  if(SPIEGEL_AUS(k))return null;
+  try{const v=localStorage.getItem(SPIEGELSTAND(k));
+    if(v==null)return null;
+    const o=JSON.parse(v);
+    return o&&typeof o===\"object\"?{da:!!o.da,v:o.v==null?null:o.v}:null;}
+  catch{return null;}
+};
+// ============================================================
+//  DÉMO GLOBALE (Wortlaut 42, Bloc 6.2) : « quand le master la branche,
+//  tout ceux qui se connectent sont automatiquement dans une version démo
+//  et tout ce qu'ils font ne compte pas ». Mécanique : un préfixe demo:
+//  devant chaque clé d'exploitation — les écritures partent dans un monde
+//  parallèle EN LIGNE (partagé entre tous), le réel reste intact.
+//  Les comptes, invitations et préférences d'interface restent réels.
+// ============================================================
+let GLOBAL_DEMO=false;
+export function setGlobalDemo(v){GLOBAL_DEMO=!!v;}
+export function istGlobalDemo(){return GLOBAL_DEMO;}
+const GLOBAL_DEMO_PREFIX=\"demo:\";
+// Bloc 27c (audit 06.08) : `foto:` MANQUAIT — une photo de profil changée
+// pendant la démo écrasait la vraie et SURVIVAIT à la sortie du mode démo.
+// Or « quand on va enlever le mode démo, toutes les données des tests ne
+// doivent pas être considérées » (Wortlaut 68). Même nature que `file:`,
+// même isolement.
+// 13.10.2026 (M7, fenêtre des 42) : `geo:`/`route:` MANQUAIENT — le même
+// trou que `foto:`. lib/geo.js écrit ces clés par sGet/sSet comme tout
+// module, sans jamais consulter GLOBAL_DEMO : une estimation de trajet
+// calculée EN DÉMO GLOBALE (Kraftstoff-Anfrage → distanceKm) écrivait
+// directement le magasin RÉEL. Ni commentaire ni banc ne disait ce partage
+// voulu ; aucune autre famille `geo:`/`route:` ne vit ailleurs dans l'app
+// (seul producteur : cacheSchluessel, geo.js). Un cache n'a pas besoin
+// d'être recopié à l'activation de la démo (il se remplit de nouveau au
+// premier calcul manqué) : l'isolement par préfixe suffit, pas de liste
+// supplémentaire à tenir dans modules/demo/global.js.
+const inDemoWelt=(key)=>GLOBAL_DEMO&&/^(state:|plan:|app:stammdaten$|chat:|file:|foto:|backup:|geo:|route:)/.test(key)
+  &&!key.startsWith(GLOBAL_DEMO_PREFIX);
+const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
+
+// ---------- Versions lues, pour le compare-and-swap (06.08) ----------
+// Ce que CETTE page a lu pour chaque clé : { da, v }. L'écriture le renvoie au
+// serveur, qui refuse si la version a bougé — c'est ainsi qu'on détecte qu'un
+// AUTRE navigateur est passé entre notre lecture et notre écriture.
+const versionen=new Map();
+export function versionVergessen(key){versionen.delete(key);}
+/**
+ *  01.10.2026 · concept LN digital §6.3 — LA RÉVISION QU'UNE PAGE A LUE.
+ *
+ *  « Une collision de version affiche le changement et exige une nouvelle
+ *  lecture avant un nouveau geste. » Le compteur existe DÉJÀ : c'est celui du
+ *  compare-and-swap du n°428, tenu ici à chaque lecture et à chaque écriture.
+ *  Il lui manquait seulement de pouvoir se LIRE : un appelant qui veut dire
+ *  « je travaille sur ce que j'ai lu » aurait dû inventer un second compteur,
+ *  et deux compteurs finissent par se contredire.
+ *
+ *  Rend `{ da, v }` tel que le magasin l'a posé, ou `null` quand cette page n'a
+ *  pas de lecture fraîche de cette clé — et `null` n'est PAS la version 0 : il
+ *  dit « je ne sais pas », et personne ne doit le lire comme « tout neuf ».
+ */
+export function gelesenVersion(rohKey){
+  const k=echteKey(rohKey);
+  const r=versionen.get(k);
+  return r?{da:!!r.da,v:r.v==null?null:r.v}:null;
+}
+/** 24.09.2026 — la dernière lecture (ou écriture) de cette clé a-t-elle
+ *  abouti AU SERVEUR ? Faux après une lecture tombée hors ligne : `sGet` a
+ *  alors rendu le miroir ou le repli, et oublié la version. Un écrivain qui
+ *  AJOUTE à ce qu'il a lu (l'archive du journal) s'en sert pour ne jamais
+ *  réécrire un repli par-dessus la valeur réelle. Hors mode équipe, et en
+ *  démo, la mémoire locale fait foi : vrai. */
+export function frischGelesen(rohKey){
+  if(DEMO||!istTeamModus())return true;
+  return versionen.has(echteKey(rohKey));
+}
+export const istKollision=(e)=>!!(e&&e.kollision);
+// ============================================================
+//  29.08 · DEFAUT n°428 — APRES UN REFUS, LA PAGE PERIMEE REECRIVAIT SANS
+//  CONDITION, ET EFFACAIT EN SILENCE CE QUE L'AUTRE AVAIT ENREGISTRE.
+//
+//  MESURE EN PRODUCTION, deux fois, roles inverses (29.08, Stundenlöhne,
+//  deux onglets d'une meme session) : l'onglet perdant recoit son refus et
+//  ses deux toasts — c'est juste. Mais son ecran reste PERIME (il affiche
+//  encore la valeur d'AVANT pour le Mitarbeiter que l'autre vient de
+//  regler), et le toast invite precisement a REFAIRE le geste. Ce second
+//  geste, lui, passait : la collision avait fait `versionen.delete(key)`,
+//  donc `kannCas` etait faux (supabase.js) et l'ecriture retombait sur
+//  l'`upsert` INCONDITIONNEL. Relevé : le taux 19 que le serveur avait
+//  accepte de l'autre onglet est revenu a 18, sans un toast d'aucun cote.
+//
+//  LA REGLE N'EST PAS NEUVE — elle est ecrite plus bas, au-dessus de
+//  `mitWiederholung` : « il faut refaire la LECTURE aussi : rejouer la
+//  seule ecriture reappliquerait l'etat perime, c'est-a-dire le bug qu'on
+//  pretend corriger. » Les repositories la respectent (leur mutation relit
+//  dans la file) ; le chemin des Stammdaten, lui, ne rejoue rien du tout
+//  (App.jsx : « Ces setters-ci ne se rejouent PAS ») — personne ne refaisait
+//  donc la lecture, et la seconde ecriture partait perimee ET sans garde.
+//
+//  ON NE DEVINE PAS A LA PLACE DES GENS : tant que cette page n'a pas RELU
+//  la cle, sa reecriture est refusee comme la premiere, avec le meme fait
+//  (`kollision`) — l'appelant a deja son message, et l'ecran ne ment pas
+//  davantage qu'avant. La garde se leve d'elle-meme a la premiere lecture
+//  fraiche (temps reel, filet des 15 s, ou reprise de la file) : ce n'est
+//  pas un cul-de-sac, c'est une attente d'une seconde.
+//
+//  CE QUE CETTE GARDE NE COUVRE PAS, et il faut le savoir en la lisant :
+//  une LECTURE tombee (hors ligne, session morte) oublie aussi la version
+//  — `sGet` l'ecrit trois lignes plus bas. La suite y est deja tranchee
+//  autrement : la saisie part dans la file d'attente et repart au retour du
+//  reseau. Ce banc-la n'a pas ete joue ; ce commentaire ne promet donc rien
+//  sur lui.
+// ============================================================
+const nachKollision=new Set();
+// §14.3 (Konzept Optimierung 08.08) : « conflit → Daten wurden
+// zwischenzeitlich geändert. Bitte prüfen Sie die neue Version. »
+// Ce message n'arrive QU'APRÈS les dix reprises : dans la vie normale, la
+// mutation est rejouée sur l'état frais et l'utilisateur ne voit rien. Il
+// ne se lit donc que quand la reprise a vraiment renoncé — et alors une
+// erreur technique ne dirait rien à personne.
+export const KOLLISION_MELDUNG =
+  \"Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.\";
+/** Le message à montrer pour une erreur d'écriture : humain si c'est une
+ *  collision, l'erreur d'origine sinon (on ne masque pas les vrais bugs). */
+export const schreibFehlerText=(e)=>istKollision(e)
+  ? KOLLISION_MELDUNG : (e && e.message) || \"Speichern fehlgeschlagen\";
+
+// ============================================================
+//  05.09.2026 (soir) · S10 — LA SAISIE QUI ATTEND SON TOUR N'EST PAS UNE
+//  SAISIE QUI N'EXISTE PAS.
+//
+//  La file P8 promet trois choses : survivre au tunnel, au rechargement et à
+//  la fermeture. Elle tenait la première ; les deux autres s'arrêtaient au
+//  disque — la valeur était bien là, mais `sGet` ne la regardait jamais, et
+//  une lecture réussie servait l'état d'AVANT. Au retour de page, la cellule
+//  redevenait vide sous les yeux de celui qui venait de la remplir, puis se
+//  remplissait toute seule quelques secondes plus tard, au rejeu.
+//
+//  TROIS BORNES, et chacune protège quelqu'un :
+//   · une entrée RETENUE (session morte, collision, refus — `HALTEGRUENDE`)
+//     n'est PAS servie : elle attend un geste humain, et ce geste se prend
+//     devant l'état RÉEL du serveur, pas devant sa propre saisie (n°404) ;
+//   · une entrée signée d'un AUTRE compte n'est jamais servie à celui-ci
+//     (R24/A10⑧ — le téléphone qui passe de main en main) ;
+//   · un contenu illisible ne remplace rien : le doute ne sert jamais.
+// ============================================================
+/** La valeur encore en file pour cette clé, ou `null`. */
+function ausstandWert(key){
+  const e=ausstandLesen()[key];
+  if(!e||typeof e.json!==\"string\")return null;
+  if(HALTEGRUENDE.has(e.grund))return null;
+  if(e.konto){const jetzt=kontoJetzt();if(jetzt&&e.konto!==jetzt)return null;}
+  return e.json;
+}
+
+// ============================================================
+//  28.09 · DÉFAUT n°460 ② — UNE LECTURE PARTIE AVANT NOTRE ÉCRITURE
+//  RAJEUNISSAIT LA VERSION D'HIER, ET L'ÉCRITURE SUIVANTE ÉTAIT REFUSÉE.
+//
+//  Le cycle temps réel relit une vingtaine de clés à chaque écho, et le filet
+//  les relit toutes les deux minutes. Une de ces lectures part AVANT que la
+//  personne enregistre et revient APRÈS : elle porte la version d'avant.
+//  `sGet` la posait sans condition dans `versionen` — et le geste suivant
+//  partait avec un numéro que le serveur avait déjà dépassé. Le serveur
+//  refusait, et l'écran annonçait « Ein anderes Gerät war schneller » alors
+//  qu'aucun autre appareil n'existait : l'autre appareil, c'était nous.
+//
+//  Le n°283 avait posé exactement cette garde pour la VALEUR
+//  (`antwortAnwenden`) ; la VERSION était restée dehors.
+//
+//  LA RÈGLE, et elle tient en une phrase : UNE LECTURE NE FAIT JAMAIS
+//  REDESCENDRE CE QUE L'ON SAIT. Un numéro plus HAUT vient forcément d'un
+//  autre écrivain — on le prend, c'est l'information même que le
+//  compare-and-swap attend. Un numéro plus BAS ne peut être que l'écho d'un
+//  état que nous avons nous-mêmes dépassé, et il n'apprend rien à personne.
+//
+//  CE QUE ÇA NE COUVRE PAS, et il faut le savoir : une ligne EFFACÉE puis
+//  recréée au serveur repart à la version 1. Cette lecture-là est acceptée
+//  (`da` retombe), parce que la disparition d'une ligne est un fait, pas un
+//  écho — et le chemin d'insertion reprend la main à l'écriture suivante.
+// ============================================================
+/** La version à retenir après une lecture, et si elle apprend quelque chose.
+ *  `losAm` : l'instant où la lecture est PARTIE (n°283, même doctrine). */
+function versionAusLesung(key,r,losAm){
+  const neu={da:!!r,v:r&&r.version!=null?r.version:null};
+  const alt=versionen.get(key);
+  if(!alt)return{stand:neu,frisch:true};            // rien de connu : la lecture fait foi
+  if(!neu.da)return{stand:neu,frisch:true};         // la ligne a disparu : c'est un fait
+  // Sans numéro des deux côtés, rien à comparer : on s'en remet à la garde du
+  // n°283 — notre propre saisie est-elle partie pendant l'aller-retour ?
+  if(alt.v==null||neu.v==null)
+    return seitherGeschrieben(key,losAm)?{stand:alt,frisch:false}:{stand:neu,frisch:true};
+  if(neu.v<alt.v)return{stand:alt,frisch:false};    // plus vieux que ce qu'on tient : écho
+  return{stand:neu,frisch:true};
+}
+
+export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlastenEntfernen();
+  if(DEMO)return withFallback(MEM[key],fb);
+  if(istTeamModus()){
+    const losAm=Date.now();   // n°460 ② — l'instant où CETTE lecture est partie
+    try{const r=await window.storage.get(key,true);
+      sitzungWiederDa();       // la lecture est passée : la session est vivante
+      const {stand,frisch}=versionAusLesung(key,r,losAm);
+      versionen.set(key,stand);
+      spiegelStandMerken(key,stand);   // S50 : le miroir est daté
+      // n°428 : l'état est frais, l'écriture rouvre. n°460 ② : une réponse
+      // que l'on vient d'écarter comme périmée ne déclare RIEN de frais —
+      // elle porte l'état d'avant notre propre écriture.
+      if(frisch)nachKollision.delete(key);
+      // 05.09.2026 (soir) · S10 — CE QUI ATTEND ENCORE DE PARTIR EST CE QUE
+      // LA PERSONNE DOIT REVOIR. Sans cette ligne, la moitié de la promesse
+      // P8 restait due : la frappe n'était plus PERDUE (elle est en file), et
+      // pourtant l'écran la faisait disparaître au rechargement — le serveur
+      // porte encore l'état d'AVANT, et il le sert avec l'aplomb du frais.
+      // Le rejeu la remettrait quelques secondes plus tard ; entre les deux,
+      // on aurait montré à quelqu'un que sa saisie n'existe pas.
+      const wartend=ausstandWert(key);
+      if(wartend!=null)return withFallback(JSON.parse(wartend),fb);
+      if(r&&r.value!=null){spiegel(key,r.value);return withFallback(JSON.parse(r.value),fb);}
+      return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant
+    }catch(e){ // hors ligne / réseau : dernier état connu
+      // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
+      // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
+      // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
+      if(istSitzungTot(e))sitzungTotMelden();
+      /* SIM5 conf2 (22.10) : la DERNIÈRE version lue reste opposée au prochain write — une lecture tombée n'autorise pas l'upsert aveugle */
+      // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
+      // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
+      // `repliKopie`) ; celui-ci rendait `MEM[key]` par reference. Un appelant
+      // qui modifie ce qu'il a lu — et la maison le fait, `{...m, audit: []}`
+      // mis a part — changeait le magasin en memoire sans jamais ecrire, donc
+      // sans version, sans file d'attente et sans trace. Et il ne passait pas
+      // non plus par `withFallback`.
+      if(MEM[key]!=null)return withFallback(repliKopie(MEM[key]),fb);
+      return spiegelLesen(key,fb);}}
+  try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return MEM[key]??repliKopie(fb);}}
+// ============================================================
+//  08.10.2026 · clause 480 — LIRE TOUTE UNE FAMILLE DE CLEFS.
+//
+//  POURQUOI. Le journal archivé s'écrit par tranches de jour (lib/verlauf.js)
+//  pour ne plus réécrire 1,46 Mo à chaque acte. La lecture, elle, doit rester
+//  CE QU'ELLE ÉTAIT pour les quatre écrans qui lisent le Verlauf : un tableau
+//  complet. Il faut donc un moyen de ramener toutes les tranches d'un coup,
+//  dans les TROIS mondes où `sGet` sait vivre — l'équipe (serveur), la démo
+//  (mémoire) et le poste seul (localStorage) — sinon la démo et le mode local
+//  perdraient l'archive en silence, et c'est le piège « source absente lue
+//  comme un zéro » que la maison connaît.
+//
+//  CE QU'ELLE REND : `{ zeilen: [{ key, wert }], abgeschnitten }`, clefs
+//  TRIÉES, le préfixe inclus dans `key`. `abgeschnitten` dit que le plafond
+//  du serveur a été touché et que la réponse est donc INCOMPLÈTE — un
+//  appelant qui l'ignore afficherait une archive tronquée en la croyant
+//  entière. Aucune version n'est retenue et aucun miroir n'est écrit : cette
+//  porte est en LECTURE SEULE, et ce qu'on écrit encore (la tranche du jour)
+//  passe par `sGet`/`sSet`, avec sa version et ses gardes.
+//
+//  HORS LIGNE, elle LÈVE. Rendre `[]` ferait lire « aucune archive » là où il
+//  faut lire « je n'ai pas pu savoir » : c'est l'appelant qui décide quoi
+//  faire de son ignorance, jamais cette fonction à sa place.
+// ============================================================
+export async function sGetPraefix(rohPraefix){
+  if(typeof rohPraefix!==\"string\"||!rohPraefix)throw new Error(\"sGetPraefix : préfixe vide\");
+  const praefix=echteKey(rohPraefix);
+  // LES CLEFS RENDUES SONT DES CLEFS *ROH*, comme celles que `sGet` et `sSet`
+  // prennent. Dans le monde de démonstration, `echteKey` préfixe tout par
+  // `demo:` ; rendre ce nom-là ferait écrire l'appelant dans un espace qu'il
+  // n'a pas demandé, et la sauvegarde mélangerait deux façons de nommer la
+  // même clef. On retire donc exactement ce que `echteKey` a ajouté.
+  const zusatz=praefix.length-rohPraefix.length;
+  const rohVon=(k)=>(zusatz?k.slice(zusatz):k);
+  const ausSpeicher=(hole,schluessel)=>{
+    const zeilen=[];
+    for(const k of schluessel){
+      if(!k||!k.startsWith(praefix))continue;
+      const roh=hole(k);
+      if(roh==null)continue;
+      try{zeilen.push({key:rohVon(k),wert:typeof roh===\"string\"?JSON.parse(roh):roh});}
+      catch{/* valeur illisible : une tranche abîmée ne fait pas tomber les autres */}
+    }
+    zeilen.sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
+    return {zeilen,abgeschnitten:false};
+  };
+  if(DEMO)return ausSpeicher((k)=>MEM[k],Object.keys(MEM));
+  if(istTeamModus()){
+    // Le poste qui tourne sur un backend sans cette porte (une version
+    // antérieure du bundle, un banc avec une doublure partielle) ne doit pas
+    // mourir : on le DIT, et l'appelant retombe sur ce qu'il sait faire.
+    if(typeof window.storage.getPraefix!==\"function\"){
+      throw new Error(\"sGetPraefix : ce backend ne sait pas lire par préfixe\");
+    }
+    const r=await window.storage.getPraefix(praefix);
+    sitzungWiederDa();
+    const zeilen=[];
+    for(const z of (r&&Array.isArray(r.zeilen)?r.zeilen:[])){
+      if(!z||typeof z.key!==\"string\"||z.value==null)continue;
+      try{zeilen.push({key:rohVon(z.key),wert:typeof z.value===\"string\"?JSON.parse(z.value):z.value});}
+      catch{/* idem : une tranche abîmée n'emporte pas la lecture */}
+    }
+    return {zeilen,abgeschnitten:!!(r&&r.abgeschnitten)};
+  }
+  try{
+    const schluessel=[];
+    for(let i=0;i<localStorage.length;i++)schluessel.push(localStorage.key(i));
+    return ausSpeicher((k)=>localStorage.getItem(k),schluessel);
+  }catch{return ausSpeicher((k)=>MEM[k],Object.keys(MEM));}
+}
+// ---------- Bus d'écritures LOCALES (24.07) ----------
+// Wortlaut : « le datencenter devrait être DYNAMIQUE et SYNCHRONE avec toute
+// l'application ». Les écritures d'un AUTRE navigateur arrivent déjà par le
+// temps réel (window.storage.subscribe) ; les écritures de CELUI-CI n'étaient
+// visibles que si le module concerné pensait à invalider son cache — ce que
+// tous ne font pas (p. ex. fahrzeugDokumentAnlegen). sSet étant le point de
+// passage UNIQUE de toute écriture, on notifie ici : n'importe quel écran peut
+// réagir à n'importe quelle écriture, sans rien câbler dans chaque repository.
+const schreibHorcher=new Set();
+export function aufSchreiben(fn){
+  if(typeof fn!==\"function\")return()=>{};
+  schreibHorcher.add(fn);
+  return()=>schreibHorcher.delete(fn);
+}
+// ---------- Écho de nos PROPRES écritures (correctif saisie 24.07) ----------
+// Le temps réel renvoie AUSSI nos propres écritures. Si l'app relit alors le
+// serveur pendant qu'on tape, elle remplace l'écran par la version d'AVANT les
+// dernières lettres (encore non sauvegardées) : les caractères sautent.
+// On horodate chaque clé écrite ici pour pouvoir ignorer notre propre écho.
+const eigeneSchreibungen=new Map();
+export function istEigeneSchreibung(key,fensterMs=4000){
+  const t=eigeneSchreibungen.get(key);
+  return !!t&&(Date.now()-t)<fensterMs;
+}
+
+function meldeSchreiben(key){
+  eigeneSchreibungen.set(key,Date.now());
+  if(eigeneSchreibungen.size>200){ // borne mémoire : on purge les plus vieilles
+    const grenze=Date.now()-30000;
+    for(const [k,t] of eigeneSchreibungen)if(t<grenze)eigeneSchreibungen.delete(k);
+  }
+  for(const fn of schreibHorcher){
+    try{fn(key);}catch(e){console.warn(\"[storage] Horcher\",e);} // un abonné ne bloque jamais l'écriture
+  }
+}
+
+// ============================================================
+//  GARDE ANTI-ÉCHO (06.08, bug réel signalé par Wilfrid : « la saisie est
+//  compromise et s'efface seule »). Chaque écriture LOCALE est horodatée ;
+//  le cycle temps réel d'App consulte kuerzlichGeschrieben() et NE recharge
+//  PAS une clé que CE client vient d'écrire — l'écho du serveur arrivait
+//  pendant la frappe et écrasait les caractères suivants. Une écriture
+//  distante réelle est rattrapée au tick suivant (broadcast ou filet 15 s).
+// ============================================================
+const LETZTE_LOKALE_SCHREIBUNG={};
+export function kuerzlichGeschrieben(rohKey,fensterMs=1600){
+  const t=LETZTE_LOKALE_SCHREIBUNG[echteKey(rohKey)];
+  return !!t&&(Date.now()-t)<fensterMs;
+}
+// ============================================================
+//  28.09 · DÉFAUT n°460 ③ — UNE COLLISION EN FABRIQUAIT D'AUTRES PENDANT
+//  DEUX MINUTES.
+//
+//  Après un refus, `sSet` oublie la version et marque la clé (`nachKollision`)
+//  : plus rien ne s'écrit dessus tant qu'une LECTURE n'a pas rapporté l'état
+//  frais. Juste — sauf que la garde anti-écho ci-dessus, elle, empêchait
+//  précisément cette lecture : la clé venait d'être écrite (l'horodatage est
+//  posé AVANT le réseau, donc même une écriture refusée le pose), et le cycle
+//  de rafraîchissement la SAUTAIT. La clé restait donc fermée jusqu'au filet
+//  des deux minutes ou au prochain écho d'un autre appareil — et d'ici là,
+//  CHAQUE geste de la personne recevait « deine Änderung wurde NICHT
+//  gespeichert ». Une collision en produisait vingt.
+//
+//  La garde anti-écho protège UNE SAISIE QUI A TENU. Une saisie que le
+//  serveur vient de refuser n'a rien à protéger : ce qu'il faut, c'est la
+//  relire. On retire donc la marque, et seulement dans ce cas-là.
+// ============================================================
+/** Oublier qu'on vient d'écrire cette clé — pour qu'une relecture immédiate
+ *  ne soit plus sautée par la garde anti-écho. */
+export function schreibMarkeVergessen(rohKey){
+  delete LETZTE_LOKALE_SCHREIBUNG[echteKey(rohKey)];
+}
+// ============================================================
+//  20.08 · DÉFAUT n°283 — LA GARDE ÉTAIT JUGÉE AVANT L'ALLER-RETOUR.
+//
+//  `kuerzlichGeschrieben` répond à « vient-on d'écrire ? » MAINTENANT. Le
+//  cycle de rafraîchissement la consultait AVANT son `await`, puis appliquait
+//  la réponse sans plus rien demander. Une lecture partie AVANT la saisie
+//  revenait donc APRÈS elle, portait l'état d'AVANT, et l'écrasait.
+//
+//  Une fenêtre en millisecondes ne peut pas trancher cela : la question n'est
+//  pas « l'écriture est-elle récente ? » mais « l'écriture est-elle partie
+//  PENDANT cette lecture-ci ? ». Il faut donc l'instant où la lecture a
+//  commencé, pas une durée forfaitaire.
+// ============================================================
+/** Une écriture LOCALE de cette clé est-elle partie depuis l'instant `seit`
+ *  (horodatage `Date.now()` pris AVANT la lecture) ? */
+export function seitherGeschrieben(rohKey,seit){
+  const t=LETZTE_LOKALE_SCHREIBUNG[echteKey(rohKey)];
+  return !!t&&t>=seit;
+}
+/** Faut-il APPLIQUER la réponse d'une lecture commencée à `gestartetAm` ?
+ *  Non si notre propre saisie est partie pendant l'aller-retour — la réponse
+ *  est alors périmée par construction, quel que soit son âge. */
+export function antwortAnwenden(rohKey,gestartetAm){
+  return !seitherGeschrieben(rohKey,gestartetAm);
+}
+// ============================================================
+//  02.09 · DÉFAUT n°431 (le résidu) — LA GARDE COUVRE LA CLÉ, PAS LA SAISIE.
+//
+//  `sSet` horodate AVANT de partir sur le réseau : tant qu'une saisie écrivait
+//  UNE clé, l'horodatage et la saisie étaient au même instant, et la garde du
+//  n°283 tenait. Depuis n°370, une saisie de Stammdaten écrit DEUX clés, la
+//  seconde seulement une fois la première revenue du serveur (garde-fou ② :
+//  jamais le blob avant les taux). L'horodatage de la SECONDE clé arrive donc
+//  un aller-retour APRÈS la saisie qui l'a causée — et pendant cet intervalle
+//  la garde répond « aucune écriture locale », alors qu'il y en a une en cours.
+//
+//  D'où ce crochet : marquer une clé comme LOCALEMENT ÉCRITE à l'instant de la
+//  saisie, sans attendre son tour d'écriture. Ce n'est pas une écriture (rien
+//  n'est déposé, rien n'est diffusé) : c'est la garde, rendue à l'instant
+//  qu'elle prétend protéger.
+//
+//  Le coût, nommé : si l'écriture échoue ensuite, un vrai changement distant
+//  sur cette clé est ignoré pendant la fenêtre de `kuerzlichGeschrieben`, et
+//  rattrapé au filet des 15 s — le même coût que toute écriture locale, déjà
+//  accepté partout ailleurs dans ce fichier.
+// ============================================================
+export function schreibAbsichtMerken(rohKey){
+  LETZTE_LOKALE_SCHREIBUNG[echteKey(rohKey)]=Date.now();
+}
+
+// n°V10-B4 — LE POINT D'ACCROCHE DE LA SENTINELLE (concept 6.3). Le
+// storage n'importe JAMAIS la Sentinelle (cycle) : il expose ce crochet,
+// elle s'y inscrit au démarrage. Un observateur qui casse ne casse pas
+// l'écriture : l'appel est sous try vide, le témoin n'est pas un acteur.
+let schreibBeobachter = null;
+export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === \"function\" ? fn : null; }
+
+// ============================================================
+//  28.09 · DÉFAUT n°460 ① — DEUX GESTES RAPPROCHÉS SUR LA MÊME CLÉ SE
+//  REFUSAIENT L'UN L'AUTRE, ET L'ÉCRAN ACCUSAIT UN APPAREIL ABSENT.
+//
+//  LE FAIT (Wilfrid, 28.09.2026) : « a peine on change quelque choses dans
+//  l app il ya ce genre d erreur ».
+//
+//  `spiegelSchreiben` (App.jsx) écrit l'état React tel quel, hors de la file
+//  `sSeriell` — et c'est délibéré : sa valeur est déjà calculée, la rejouer
+//  réappliquerait un état périmé (n°119). Mais rien ne l'empêchait de PARTIR
+//  DEUX FOIS EN MÊME TEMPS sur la même clé. Les deux lisaient alors la même
+//  entrée de `versionen`, et le serveur refusait la seconde : la personne
+//  voyait « Ein anderes Gerät war schneller » à cause de son propre geste
+//  d'une demi-seconde plus tôt.
+//
+//  LE REMÈDE, et il ne décide à la place de personne : les écritures d'une
+//  MÊME clé se suivent au lieu de se chevaucher. La seconde lit la version
+//  que la première vient d'obtenir — le compare-and-swap voit alors la suite
+//  qu'il attend. Rien n'est rejoué, rien n'est fusionné, rien n'est deviné :
+//  c'est le même ordre qu'à l'écran, simplement tenu jusqu'au réseau.
+//
+//  POURQUOI UNE FILE À PART DE `sSeriell` : un repository tient déjà le
+//  maillon de `sSeriell` pendant que son corps appelle `sSet`. Partager la
+//  file, ce serait l'attendre soi-même. Celle-ci ne retient que la section
+//  réseau, que personne ne rappelle de l'intérieur.
+//
+//  CE QUE ÇA NE FAIT PAS : ça ne rend pas une collision RÉELLE silencieuse.
+//  Un autre appareil qui écrit entre-temps est refusé comme avant, dit comme
+//  avant, et sa valeur est préservée comme avant.
+// ============================================================
+const schreibSchlangen=new Map();
+function seriellSchreiben(key,fn){
+  const vorher=schreibSchlangen.get(key)||Promise.resolve();
+  const lauf=vorher.then(fn,fn);   // un échec précédent ne bloque jamais la file
+  // La file ne retient que l'ACHÈVEMENT, jamais l'erreur : sinon un rejet non
+  // capturé remonterait à chaque maillon suivant (même doctrine que sSeriell).
+  schreibSchlangen.set(key,lauf.then(()=>{},()=>{}));
+  return lauf;
+}
+
+export async function sSet(rohKey,val){const key=echteKey(rohKey);
+  // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
+  // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
+  // qu'une vraie collision. (Avant `MEM` et avant l'horodatage : ce refus ne
+  // doit ni figer le miroir sur une valeur qui n'existe nulle part, ni
+  // retarder la relecture qui lèvera la garde.)
+  if(!DEMO&&istTeamModus()&&nachKollision.has(key)&&!versionen.has(key)){
+    // 02.09.2026, agents — « hors ligne après une collision, la saisie n'entre
+    // pas dans la file : elle disparaît ». Le banc que la source déclarait non
+    // joué (l.99-104) a été joué : dans le tunnel, la lecture tombée oublie la
+    // version sans toucher `nachKollision`, la garde devient vraie POUR
+    // TOUJOURS, et le refus partait avant `MEM`, avant l'horodatage et avant
+    // `ausstandMerken` — la cellule posée n'existait ni en mémoire, ni au
+    // miroir, ni dans la file, ni au serveur. Le REFUS reste (rejouer une
+    // écriture périmée est le défaut n°428 lui-même), mais la saisie est
+    // gardée : comme au n°404, ce qui ne peut pas repartir seul attend un
+    // geste (`ausstandBestaetigen`) et ne s'envoie jamais tout seul par-dessus
+    // l'écriture de l'autre onglet.
+    ausstandMerken(key,JSON.stringify(val),\"kollision\");
+    const k=new Error(\"Kollision (veraltet): \"+key);k.kollision=true;throw k;}
+  const memGab=Object.prototype.hasOwnProperty.call(MEM,key),memVorher=MEM[key];
+  MEM[key]=val;
+  if(DEMO)DEMO_GESCHRIEBEN.add(key);   // Wortlaut 68 : la démo s'oublie à sa sortie
+  try{ if(schreibBeobachter) schreibBeobachter(rohKey); }catch{ /* témoin */ }
+  LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();
+  if(DEMO){meldeSchreiben(key);return;}
+  if(istTeamModus()){
+    const json=JSON.stringify(val);
+    ausstandMerken(key,json,\"netz\");ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));return seriellSchreiben(key,async()=>{   // SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
+    // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
+    // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
+    // donc AVANT que celle qui nous précède dans la file ait répondu. On la
+    // rejuge devant le réseau, sur l'état que la file vient de produire :
+    // même refus, même mise en file, même doctrine.
+    if(nachKollision.has(key)&&!versionen.has(key)){
+      ausstandMerken(key,json,\"kollision\");
+      const k=new Error(\"Kollision (veraltet): \"+key);k.kollision=true;throw k;}
+    try{const r=await window.storage.set(key,json,versionen.get(key));
+      sitzungWiederDa();       // l'écriture est passée : la session est vivante
+      // Notre écriture devient la nouvelle référence : deux écritures de suite
+      // dans le même onglet passent sans relire.
+      versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
+      spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
+      spiegel(key,json);ausstandErledigt(key);}
+    catch(e){
+      // COLLISION ≠ hors ligne. Quelqu'un a écrit entre notre lecture et notre
+      // écriture : surtout ne pas mettre en file (on réécrirait l'état périmé).
+      // On oublie la version et on remonte — sSeriell rejoue la mutation
+      // entière sur l'état frais.
+      // 03.09.2026, agents — la valeur REFUSEE sort de `MEM` (voir `memZurueck`).
+      // Ligne separee a dessein : la phrase suivante est epinglee mot pour mot
+      // par un banc voisin (agenten-speicher-kollision, ⑥ SOURCE).
+      if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);}   // lot A : le dépôt préventif d'O2 sort de la file sur une VRAIE collision
+      if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}
+      // n°339 — SESSION MORTE ≠ TUNNEL. La file d'attente ci-dessous promet
+      // « rien n'est perdu, ils sont envoyés automatiquement » : c'est vrai
+      // sous un tunnel, et faux sur un 401 — le réseau est là, il n'y a plus
+      // personne pour signer. Mesuré le 22.08 : le bandeau annonçait « De
+      // nouveau en ligne » pendant que 232 lectures se faisaient refuser.
+      // On garde la saisie (rien ne se perd), mais on cesse de mentir sur la
+      // cause, et l'écran de connexion reprend la main.
+      const tot=istSitzungTot(e);
+      // 02.09.2026, agents — « un 403 (droits refusés) est nommé hors ligne :
+      // sSet résout sans erreur, l'écran dit “enregistré” ». `sitzung-tot.js`
+      // l.99 tranche déjà `if (st === 403) return false;` — « ses droits, pas
+      // sa session » — et tout ce qui n'était ni collision ni 401 tombait donc
+      // dans la branche du tunnel : la promesse resolvait, l'écran affichait
+      // « gespeichert », et la file annonçait « rien n'est perdu, ils sont
+      // envoyés automatiquement » pour une écriture que le serveur avait
+      // refusée POUR DE BON. Un refus définitif se dit à l'appelant, et il
+      // attend un geste au lieu de repartir à chaque retour de réseau.
+      const verweigert=!tot&&istVerweigert(e);
+      if(tot){sitzungTotMelden();console.warn(\"[storage] Sitzung abgelaufen — nicht gesendet:\",key);}
+      else if(verweigert)console.warn(\"[storage] vom Server abgelehnt — nicht gesendet:\",key);
+      // HORS LIGNE (P8) : la saisie n'est PAS perdue. Elle est mise en attente
+      // et repartira dès le retour du réseau. Sans cette file, un Mitarbeiter
+      // qui note son Tankbeleg dans un tunnel voyait son écran dire « ok » et
+      // retrouvait l'écran vide au rechargement. On lui aurait menti.
+      else console.warn(\"[storage] hors ligne — mis en attente:\",key);
+      // n°404 — LA FILE PORTE LA CAUSE. Le message ci-dessus disait « nicht
+      // gesendet » et la file, elle, renvoyait quand même à la reconnexion :
+      // mesuré le 28.08 (r01-a7-echt-401-probe), un Grundlohn saisi pendant un
+      // vrai 401 est reparti seul, sans que personne ne le revoie. Ce qu'une
+      // session morte a refusé attend désormais une reconfirmation explicite
+      // (`ausstandBestaetigen`) ; ce qu'un tunnel a retenu repart seul, comme avant.
+      // n°416 (K-0263, mesuré en production) : un BINAIRE (file:/foto:) ne
+      // passe ni par la file ni par le miroir — hors ligne, il était perdu en
+      // silence pendant que sa métadonnée, elle, repartait : une carte de
+      // document sans fichier derrière. Ce qui ne peut pas attendre ne fait
+      // pas semblant : l'appelant reçoit l'erreur, et n'écrit pas la suite.
+      if(SPIEGEL_AUS(key)){console.warn(\"[storage] Datei nicht gesendet — kann nicht warten:\",key);throw e;}
+      // 03.09.2026, agents — LA SAISIE PART EN FILE AVEC LA VERSION QU'ELLE A
+      // LUE. Sans elle, le rejeu ecrasait sans condition ce qu'un AUTRE avait
+      // fait enregistrer pendant la coupure (banc speicher-warteschlange ③).
+      // C'est la version d'AVANT la coupure qui compte, pas celle qu'une
+      // lecture d'apres aurait rafraichie : elle voyage donc avec l'entree.
+      ausstandMerken(key,json,tot?\"sitzung\":verweigert?\"verweigert\":\"netz\");
+      // S50 (05.09) — À DÉFAUT DE LA VERSION LUE À L'INSTANT, CELLE QUI DATE
+      // LE MIROIR SUR LEQUEL LA SAISIE A ÉTÉ COMPOSÉE. Sans elle, un
+      // démarrage à froid sans réseau produisait une entrée de file SANS
+      // attente — donc un rejeu inconditionnel, qui écrase (en-tête plus
+      // haut, `spiegelStandLesen`).
+      const gemerkt=ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));
+      spiegel(key,json);   // l'écran garde ce que l'utilisateur vient de saisir
+      // Le refus définitif est ANNONCÉ, après la mise en file : rien n'est
+      // perdu, mais l'écran ne dira pas « enregistré » pour un « non » ferme.
+      if(verweigert){meldeSchreiben(key);throw e;}
+      // 03.09.2026, agents — « la file annonce “en attente” ce qu'aucun
+      // rechargement ne retrouvera » (banc speicher-warteschlange ⑪). Quand le
+      // localStorage est plein, `ausstandSchreiben` gardait la copie memoire et
+      // se taisait : le bandeau comptait une saisie que la fermeture de l'app
+      // emportait. La promesse du P8 (« survivre au rechargement ») n'est plus
+      // tenue : on le dit a l'appelant, comme pour un binaire (n°416).
+      if(!gemerkt){console.warn(\"[storage] Warteschlange nicht auf der Platte — nur im Speicher:\",key);meldeSchreiben(key);throw e;}
+    }
+    meldeSchreiben(key);});}
+  // 03.09.2026, agents — MODE LOKAL, DISQUE PLEIN : `sSet` se terminait sans
+  // erreur et la saisie n'existait NULLE PART (banc speicher-warteschlange ⑨) —
+  // `MEM` la garde, mais `sGet` en mode local ne le consulte jamais quand
+  // `localStorage.getItem` repond. Une ecriture qui n'ecrit rien le dit.
+  // Nuance mesuree le meme jour, et elle compte : SANS localStorage du tout
+  // (rendu serveur, banc sans DOM), `sGet` retombe deja sur `MEM` — la valeur
+  // est relisible, rien n'est perdu, il n'y a donc rien a annoncer. Ce qui se
+  // dit, c'est le disque qui EXISTE et qui REFUSE : la relecture rend alors le
+  // fallback, et personne d'autre ne le dirait.
+  if(typeof localStorage===\"undefined\"){meldeSchreiben(key);return;}
+  try{localStorage.setItem(key,JSON.stringify(val));}
+  catch(e){meldeSchreiben(key);throw e;}
+  meldeSchreiben(key);}
+
+// ---------- FILE D'ATTENTE HORS LIGNE (P8) ----------
+//  Sur un chantier, le réseau tombe. Ce qui est saisi doit survivre au tunnel,
+//  au rechargement de la page et à la fermeture de l'app — sinon on demande
+//  aux gens de tout retaper, et ils cessent de saisir.
+//
+//  UNE ENTRÉE PAR CLÉ, jamais un journal : si la même clé est réécrite dix
+//  fois hors ligne, seule la DERNIÈRE valeur compte — c'est l'état, pas
+//  l'historique, qu'on veut rétablir. Rejouer les dix serait plus lent et
+//  donnerait exactement le même résultat.
+const AUSSTAND_KEY=\"ausstand:schreiben\";
+let ausstandCache=null;
+
+function ausstandLesen(){
+  if(ausstandCache)return ausstandCache;
+  try{const v=localStorage.getItem(AUSSTAND_KEY);ausstandCache=v?JSON.parse(v):{};}
+  catch{ausstandCache={};}
+  return ausstandCache;
+}
+// 03.09.2026, agents — LE DISQUE A-T-IL PRIS LA FILE ? Le quota plein etait
+// avale ici en silence, et `ausstehendeSchreibungen()` annoncait quand meme
+// « en attente » : la copie memoire ne survit ni au rechargement ni a la
+// fermeture, c'est-a-dire exactement les deux promesses du P8 ci-dessus.
+let ausstandAufPlatte=true;
+function ausstandSchreiben(o){
+  ausstandCache=o;
+  try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));ausstandAufPlatte=true;return true;}
+  catch{ausstandAufPlatte=false;return false;/* quota : on garde au moins la copie mémoire */}
+}
+// ============================================================
+//  03.09.2026, agents — LA FILE PORTE LE COMPTE QUI L'A PRODUITE (R24 · A10⑧).
+//
+//  MESURE (banc agenten-axe-r24-a2, A10⑧) : `AUSSTAND_KEY` est une clef
+//  GLOBALE du téléphone, et `sitzungBeenden()` ne la touche pas. Sur un
+//  téléphone de chantier qui passe de main en main, la saisie hors ligne de
+//  l'homme d'AVANT repartait au démarrage suivant SOUS LA SESSION de celui
+//  d'APRÈS — signée par quelqu'un qui ne l'a jamais tapée.
+//
+//  LA RÈGLE POSÉE. Chaque entrée porte l'identifiant du compte connecté à
+//  l'instant de l'écriture (`konto`). Au rejeu, SEULES les entrées du compte
+//  connecté partent. Celles d'un autre compte ne sont ni envoyées ni jetées :
+//  elles sont GARÉES (`ausstand:fremd`, une case par compte), restent
+//  visibles (`ausstehendeFremdeKonten()` → compte + nombre), et reviennent
+//  dans la file active dès que CE compte revient. Un changement de compte ne
+//  perd rien et ne mélange rien.
+//
+//  CE QUI NE CHANGE PAS. Sans compte connu (mode local, banc sans auth, page
+//  d'avant ce jour), aucune entrée n'est marquée : la file se comporte
+//  exactement comme avant. L'identité vient de `window.storage.kontoId()` —
+//  ce module n'importe JAMAIS le client Supabase (défaut n°98).
+// ============================================================
+const AUSSTAND_FREMD_KEY=\"ausstand:fremd\";
+let fremdCache=null;
+let letztesKonto=null;
+/** Le compte connecté MAINTENANT, ou null si personne / si l'hôte ne sait pas. */
+function kontoJetzt(){
+  try{
+    if(typeof window===\"undefined\"||!window.storage)return null;
+    const f=window.storage.kontoId;
+    if(typeof f!==\"function\")return null;
+    const id=f.call(window.storage);
+    return typeof id===\"string\"&&id?id:null;
+  }catch{return null;/* un hôte qui jette ne fait pas tomber une écriture */}
+}
+/** 01.10.2026 · L6 — LE COMPTE CONNECTÉ, LU COMME LA FILE LE LIT. La Mappe du
+ *  jour et la file des gestes sans réseau (lib/unterwegs-mappe.js) portent le
+ *  compte qui les a produites, avec la MÊME source que la file P8 : une
+ *  seconde lecture de l'identité finirait par dire un autre compte. */
+export function kontoAktuell(){return kontoJetzt();}
+function fremdLesen(){
+  if(fremdCache)return fremdCache;
+  try{const v=localStorage.getItem(AUSSTAND_FREMD_KEY);fremdCache=v?JSON.parse(v):{};}
+  catch{fremdCache={};}
+  return fremdCache;
+}
+// Le dépôt ne vit QUE sur le disque : la copie mémoire n'est prise qu'une fois
+// l'écriture acceptée. Sinon l'entrée serait comptée deux fois — garée ici et
+// toujours dans la file active, qu'on n'a alors pas le droit de vider.
+function fremdSchreiben(o){
+  try{localStorage.setItem(AUSSTAND_FREMD_KEY,JSON.stringify(o));fremdCache=o;return true;}
+  catch{return false;/* quota : on ne GARE rien, donc on ne retire rien */}
+}
+/** Remet la file active en face du compte connecté : ce qui est à un autre
+ *  sort, ce qui est à lui revient. Rendu : l'identifiant du compte, ou null. */
+function kontoAngleichen(){
+  const id=kontoJetzt();
+  if(!id||id===letztesKonto)return id;
+  const aktiv={...ausstandLesen()};
+  const fremd={...fremdLesen()};
+  let fremdGeaendert=false,aktivGeaendert=false;
+  for(const k of Object.keys(aktiv)){
+    const kt=aktiv[k]&&aktiv[k].konto;
+    if(!kt||kt===id)continue;      // sans marque = d'avant ce jour : elle repart comme avant
+    fremd[kt]={...(fremd[kt]||{}),[k]:aktiv[k]};fremdGeaendert=true;
+  }
+  const meins=fremd[id];
+  if(meins&&Object.keys(meins).length){
+    for(const [k,e] of Object.entries(meins)){
+      const da=aktiv[k];
+      // UNE entrée par clé (n°404) : la plus RÉCENTE fait foi, comme partout ici.
+      if(!da||((e&&e.ts)||0)>=((da&&da.ts)||0)){aktiv[k]=e;aktivGeaendert=true;}
+    }
+    delete fremd[id];fremdGeaendert=true;
+  }
+  // Le dépôt est écrit AVANT le retrait : si le disque refuse, rien ne sort de
+  // la file active — donc rien n'est perdu, et le garde du rejeu suffit.
+  if(fremdGeaendert&&!fremdSchreiben(fremd))return id;
+  if(fremdGeaendert)for(const k of Object.keys(aktiv)){
+    const kt=aktiv[k]&&aktiv[k].konto;
+    if(kt&&kt!==id){delete aktiv[k];aktivGeaendert=true;}
+  }
+  if(aktivGeaendert)ausstandSchreiben(aktiv);
+  letztesKonto=id;
+  return id;
+}
+/** Ce qui attend pour un AUTRE compte — pour le DIRE, sans jamais l'envoyer.
+ *  Rendu : [{ konto, anzahl }]. */
+export function ausstehendeFremdeKonten(){
+  const id=kontoAngleichen();
+  const zaehler={};
+  for(const [kt,eintraege] of Object.entries(fremdLesen())){
+    const n=eintraege?Object.keys(eintraege).length:0;
+    if(n&&kt!==id)zaehler[kt]=(zaehler[kt]||0)+n;
+  }
+  // Ce que le disque n'a pas pu garer reste visible là où il est.
+  for(const e of Object.values(ausstandLesen())){
+    const kt=e&&e.konto;
+    if(kt&&kt!==id)zaehler[kt]=(zaehler[kt]||0)+1;
+  }
+  return Object.entries(zaehler).map(([konto,anzahl])=>({konto,anzahl}));
+}
+// ============================================================
+//  04.09.2026, ronde ABC — LA COUPURE DU REJEU SE DIT, SANS SE REMETTRE
+//  DANS LA FILE QU'ELLE VIENT DE VIDER (liste B, [lib]).
+//
+//  CE QUI ETAIT MESURE. `ausstandSendenIntern` s'ARRETE sur une session
+//  morte (`break`, n°339) et RETIENT sur une collision — deux coupures qui
+//  laissent des saisies non parties. Aucune n'ecrivait une ligne de Verlauf :
+//  le seul temoin etait un `console.warn` que personne ne relit, et le
+//  bandeau « n Aenderungen warten », qui ne dit ni QUAND ni POURQUOI le rejeu
+//  s'est arrete.
+//
+//  ET LE PIEGE QUI EXPLIQUE POURQUOI ELLE N'Y ETAIT PAS. `logEreignis` ecrit
+//  `state:eventlog` par `sSet` — c'est-a-dire par le MEME chemin qui, hors
+//  ligne ou sur une session morte, met en file. Tracer la coupure DANS la
+//  boucle remettrait donc un evenement dans la file qu'on est en train de
+//  vider : au rejeu suivant, `state:eventlog` echoue, on trace, on remet —
+//  une file qui ne peut plus jamais se vider, et qui GROSSIT d'un cran a
+//  chaque tentative. Une trace qui fabrique la panne qu'elle raconte.
+//
+//  LES DEUX REGLES, et le banc les joue toutes les deux :
+//   ① la ligne s'ecrit APRES la boucle, quand la file est deja dans son etat
+//     final : elle raconte un fait accompli, elle n'y participe pas ;
+//   ② pendant cette ecriture-la, `state:eventlog` N'ENTRE PAS dans la file
+//     (`spurOhneWarteschlange`). Elle reste ecrite en memoire et au miroir —
+//     donc RELISIBLE a l'ecran Verlauf — mais elle ne partira pas au serveur,
+//     et elle ne fera pas naitre le cycle. Le fait est DIT (`console.warn`),
+//     jamais avale.
+//  LE COUT, NOMME : une ecriture de `state:eventlog` venue d'ailleurs et
+//  tombee EXACTEMENT dans cette fenetre (le temps d'un `import()` et d'un
+//  `sSeriell`) ne serait pas mise en file non plus. C'est etroit, c'est dit
+//  ici, et c'est infiniment moins grave qu'une file qui ne se vide plus.
+// ============================================================
+let spurOhneWarteschlange=0;
+/** Le journal de la maison, nomme ici EN CLAIR : `storage.js` est la primitive
+ *  la plus basse et n'importe jamais `verlauf.js` en statique (cycle, cf.
+ *  l'en-tete de `ausstandSpur`). La clef voyage donc comme les autres `state:`
+ *  de ce fichier ; `echteKey` peut la prefixer (monde demo), d'ou `endsWith`. */
+const VERLAUF_KEY=\"state:eventlog\";
+const istVerlaufKey=(key)=>String(key||\"\").endsWith(VERLAUF_KEY);
+function ausstandMerken(key,json,grund=\"netz\"){
+  // Les binaires ne passent pas par la file : un PDF de 4 Mo la ferait tomber
+  // entière, et avec elle tout ce qui attendait.
+  if(SPIEGEL_AUS(key))return true;
+  // Ronde ABC ② — la ligne qui RACONTE la coupure n'entre pas dans la file
+  // qu'elle raconte. Dit, jamais avalé.
+  if(spurOhneWarteschlange>0&&istVerlaufKey(key)){
+    console.warn(\"[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange:\",key);
+    return true;
+  }
+  const konto=kontoAngleichen();
+  const o={...ausstandLesen()};
+  // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
+  o[key]={json,ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:\"netz\"};
+  // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
+  if(konto)o[key].konto=konto;
+  return ausstandSchreiben(o);
+}
+// 03.09.2026, agents — LA VERSION LUE VOYAGE AVEC LA SAISIE (`erw`), et le
+// rejeu l'oppose au serveur au lieu d'ecraser sans condition. Geste separe de
+// `ausstandMerken` a dessein : l'appel ci-dessus est epingle mot pour mot par
+// un banc voisin (n°404 ⑥ KETTE). Une entree d'avant ce jour n'a pas d'`erw` :
+// elle repart comme avant.
+function ausstandErwartungMerken(key,erwartung){
+  const o=ausstandLesen();
+  if(!o[key]||!erwartung||typeof erwartung!==\"object\")return ausstandAufPlatte;
+  return ausstandSchreiben({...o,[key]:{...o[key],
+    erw:{da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v}}});
+}
+/** n°404/03.09 — changer la CAUSE d'une entrée sans toucher à sa valeur. */
+function ausstandGrundSetzen(key,grund){
+  const o=ausstandLesen();
+  if(!o[key])return;
+  ausstandSchreiben({...o,[key]:{...o[key],grund}});
+}
+/** n°404 — la reconfirmation est un GESTE, jamais un effet de bord : seule
+ *  une entrée retenue pour session morte se libère, et c'est l'appelant
+ *  (l'écran, après que la personne a relu sa saisie) qui le dit. */
+export function ausstandBestaetigen(key){
+  const o=ausstandLesen();
+  if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;
+  // 03.09.2026, agents — la reconfirmation EST le geste qui tranche. La version
+  // lue avant la coupure a fait son travail : elle a ARRETE le rejeu aveugle et
+  // fait revenir la personne sur sa saisie. La garder maintenant ferait refuser
+  // l'envoi en boucle, pour un geste que quelqu'un vient d'assumer.
+  const{erw,...ohneErwartung}=o[key];void erw;
+  ausstandSchreiben({...o,[key]:{...ohneErwartung,grund:\"bestaetigt\"}});
+  return true;
+}
+// ============================================================
+//  04.09.2026, ronde 7 · S97 — ABANDONNER UNE SAISIE RETENUE, SANS LA PERDRE.
+//
+//  CE QUI ÉTAIT MESURÉ (ronde-6-offen, [app-jsx]) : « AUCUNE PORTE
+//  N'ABANDONNE une entrée retenue de la file ». `ausstandBestaetigen`
+//  (ci-dessus) est le seul geste offert — REJOUER. Une saisie que le serveur
+//  a REFUSÉE (`verweigert` : RLS, contrainte violée) ne repartira jamais :
+//  la reconfirmer, c'est la faire refuser une seconde fois, et le bandeau
+//  « 3 Änderungen warten » reste allumé pour toujours. La personne n'avait
+//  aucun moyen de dire « celle-ci, je la laisse tomber » — sinon vider
+//  localStorage, ce qui emporte tout le reste.
+//
+//  LA DOCTRINE DE LA MAISON S'APPLIQUE ENTIÈREMENT ICI. Une entrée de la
+//  file EST une pièce qui porte de l'argent ou une preuve : c'est une
+//  écriture que quelqu'un a tapée et que personne n'a encore lue. Elle ne
+//  se `delete` donc pas — elle va au PAPIERKORB (`ausstand:papierkorb`),
+//  d'où `ausstandWiederherstellen` la ramène. Ce qui est abandonné reste
+//  relisible, et reste RÉCUPÉRABLE.
+//
+//  LES QUATRE RÈGLES, dans l'ordre où elles se posent :
+//   ① SEULE une entrée RETENUE s'abandonne (`HALTEGRUENDE`). Ce qui attend
+//     le réseau repart tout seul dès le prochain tunnel : l'abandonner
+//     serait perdre une saisie que rien ne menace.
+//   ② le MOTIF est obligatoire — abandonner une saisie est une décision.
+//   ③ la ligne de Verlauf est écrite AVANT le retrait. Si le journal
+//     tombe, rien n'est retiré : on ne jette pas ce qu'on n'a pas pu dire.
+//   ④ le dépôt est écrit AVANT le retrait (même discipline que
+//     `kontoAngleichen`, l.520) : quota plein → l'entrée reste dans la file.
+//
+//  LE JOURNAL, SANS CYCLE. `verlauf.js` importe CE module ; l'inverse en
+//  static ferait de `storage.js` — la primitive la plus basse — un porteur
+//  de `queryClient` et de `roles`. L'import est donc fait À L'APPEL, quand
+//  le graphe est déjà monté : le module ne dépend de rien, la porte trace.
+// ============================================================
+const AUSSTAND_KORB_KEY=\"ausstand:papierkorb\";
+let korbCache=null;
+function korbLesen(){
+  if(korbCache)return korbCache;
+  try{const v=localStorage.getItem(AUSSTAND_KORB_KEY);korbCache=v?JSON.parse(v):{};}
+  catch{korbCache={};}
+  return korbCache;
+}
+function korbSchreiben(o){
+  try{localStorage.setItem(AUSSTAND_KORB_KEY,JSON.stringify(o));korbCache=o;return true;}
+  catch{return false;/* quota : on ne DÉPOSE rien, donc on ne retire rien */}
+}
+/** La ligne de Verlauf de la file — écrite par le journal de la maison, jamais
+ *  par une copie locale de son format. Un journal indisponible JETTE : c'est
+ *  l'appelant qui décide alors de ne rien retirer (règle ③). */
+async function ausstandSpur(aktion,key,eintrag,grund,akteur){
+  const{logEreignis}=await import(\"./verlauf.js\");
+  await logEreignis({domaene:\"system\",aktion,akteur:akteur||null,ref:key,grund:grund||null,
+    vorher:(eintrag&&eintrag.grund)||\"netz\",
+    nachher:aktion===\"ausstand_verworfen\"?\"verworfen\":\"wartet\",
+    details:{key,konto:(eintrag&&eintrag.konto)||null,ts:(eintrag&&eintrag.ts)||null}});
+}
+/** S97 — abandonner explicitement une entrée RETENUE. Rendu :
+ *  `{ok:true,key}` ou `{ok:false,fehler:\"…\"}` — jamais une exception muette,
+ *  parce que l'appelant est un pied de menu, pas un repository. */
+export async function ausstandVerwerfen(key,grund,akteur){
+  const motiv=String(grund||\"\").trim();
+  if(!motiv)return{ok:false,fehler:\"Grund ist Pflicht — eine verworfene Eingabe wird niemandem angezeigt\"};
+  const id=kontoAngleichen();
+  const o=ausstandLesen();
+  const e=o[key];
+  if(!e)return{ok:false,fehler:\"Dieser Eintrag wartet nicht mehr\"};
+  // R24/A10⑧ : `kontoAngleichen` gare normalement ce qui est à un autre — mais
+  // pas quand le disque a refusé de le garer (quota, l.520). Ce cas-là existe :
+  // on ne décide pas du sort de la saisie de quelqu'un d'autre.
+  if(e.konto&&id&&e.konto!==id)
+    return{ok:false,fehler:\"Dieser Eintrag gehört einem anderen Konto\"};
+  // ① ce qui attend le réseau repart seul : on ne l'abandonne pas.
+  if(!HALTEGRUENDE.has(e.grund))
+    return{ok:false,fehler:\"Nur ein zurückgehaltener Eintrag wird verworfen — was auf das Netz wartet, geht von selbst\"};
+  // ③ la trace d'abord : ce qui n'a pas pu être dit n'est pas retiré.
+  // La PHRASE reste entière (elle passe par tt() à l'écran) ; la cause
+  // technique voyage à côté, dans `ursache` — jamais collée au message.
+  try{await ausstandSpur(\"ausstand_verworfen\",key,e,motiv,akteur);}
+  catch(f){return{ok:false,fehler:\"Verlauf nicht erreichbar — nichts wurde verworfen\",
+    ursache:String(f&&f.message||f)};}
+  // ④ le dépôt d'abord : quota plein → l'entrée reste où elle est.
+  const korb={...korbLesen()};
+  korb[key]={...e,verworfenAm:Date.now(),verworfenGrund:motiv,verworfenVon:akteur||null};
+  if(!korbSchreiben(korb))
+    return{ok:false,fehler:\"Kein Platz im Papierkorb — der Eintrag bleibt in der Warteschlange\"};
+  const n={...o};delete n[key];
+  ausstandSchreiben(n);
+  return{ok:true,key};
+}
+/** Ce que le Papierkorb de la file porte — pour le DIRE et pour le rendre.
+ *
+ *  R24/A10⑧ TIENT AUSSI ICI. Une saisie abandonnée garde la marque du compte
+ *  qui l'a produite. Sur un téléphone de chantier qui passe de main en main,
+ *  la montrer à CELUI D'APRÈS serait exactement le défaut que `ausstand:fremd`
+ *  répare pour la file active : le pied de menu dirait « 3 verworfene
+ *  Eingaben » avec les clés d'Osman sous les yeux d'Ibrahim, et le bouton
+ *  « Wiederherstellen » remettrait dans SA file une saisie qu'il n'a jamais
+ *  tapée. Ce qui appartient à un autre n'est ni montré, ni jeté : il reste au
+ *  dépôt et revient quand SON compte revient.
+ *
+ *  Sans compte connu (mode local, banc sans auth, page d'avant ce jour),
+ *  rien n'est marqué et rien n'est filtré — même doctrine que la file active. */
+export function verworfeneSchreibungen(){
+  const id=kontoAngleichen();
+  return Object.entries(korbLesen())
+    .filter(([,v])=>{const kt=v&&v.konto;return !kt||!id||kt===id;})
+    .map(([key,v])=>({key,
+      ts:(v&&v.ts)||null,verworfenAm:(v&&v.verworfenAm)||null,
+      grund:(v&&v.verworfenGrund)||null,verworfenVon:(v&&v.verworfenVon)||null,
+      konto:(v&&v.konto)||null}));
+}
+/** Ramener une entrée abandonnée dans la file. Elle revient RETENUE — jamais
+ *  « prête à partir » : c'est le même geste qu'avant (`ausstandBestaetigen`)
+ *  qui la relâchera, après que la personne a relu sa saisie. */
+export async function ausstandWiederherstellen(key,akteur){
+  const id=kontoAngleichen();
+  const korb=korbLesen();
+  const e=korb[key];
+  if(!e)return{ok:false,fehler:\"Dieser Eintrag liegt nicht im Papierkorb\"};
+  // R24/A10⑧ : on ne remet JAMAIS dans sa propre file la saisie d'un autre —
+  // elle repartirait signée par quelqu'un qui ne l'a pas tapée.
+  if(e.konto&&id&&e.konto!==id)
+    return{ok:false,fehler:\"Dieser Eintrag gehört einem anderen Konto\"};
+  const aktiv=ausstandLesen();
+  if(aktiv[key])return{ok:false,fehler:\"Für diesen Schlüssel wartet bereits eine neuere Eingabe\"};
+  try{await ausstandSpur(\"ausstand_wiederhergestellt\",key,e,e.verworfenGrund||null,akteur);}
+  catch(f){return{ok:false,fehler:\"Verlauf nicht erreichbar — nichts wurde wiederhergestellt\",
+    ursache:String(f&&f.message||f)};}
+  // Les trois marques du Papierkorb ne remontent pas dans la file : l'entrée
+  // qui revient est celle qui était partie. (Même geste que `ausstandBestaetigen`
+  // pour `erw` : on nomme ce qu'on écarte, au lieu de le taire.)
+  const{verworfenAm,verworfenGrund,verworfenVon,...ohneKorb}=e;
+  void verworfenAm;void verworfenGrund;void verworfenVon;
+  if(!ausstandSchreiben({...aktiv,[key]:ohneKorb}))
+    return{ok:false,fehler:\"Kein Platz in der Warteschlange — der Eintrag bleibt im Papierkorb\"};
+  const n={...korb};delete n[key];
+  korbSchreiben(n);
+  return{ok:true,key};
+}
+
+/** Retire l'entree de la file.
+ *
+ *  S085-4 — LE REJEU EFFACAIT UNE SAISIE PLUS RECENTE. Entre le moment ou le
+ *  rejeu prend `o[key].json` et le moment ou il revient du reseau, l'ecran
+ *  peut avoir garE une valeur NEUVE sous la meme clef (`sSet` hors ligne,
+ *  `schreibungVormerken`). L'effacement sans condition emportait cette
+ *  nouvelle valeur : elle n'etait jamais envoyee, et rien ne le disait.
+ *
+ *  `gesendetJson` — ce qui a REELLEMENT ete envoye — rend l'effacement
+ *  conditionnel : l'entree ne part que si elle porte encore la meme valeur.
+ *  Sans argument, le comportement d'avant (pour les appelants qui retirent une
+ *  entree quelle qu'elle soit). */
+function ausstandErledigt(key,gesendetJson=undefined){
+  const o=ausstandLesen();
+  if(!o[key])return;
+  if(gesendetJson!==undefined&&o[key].json!==gesendetJson)return;
+  const n={...o};delete n[key];
+  ausstandSchreiben(n);
+}
+
+// ============================================================
+//  05.09.2026 · S10 (confirmation KONF2) — LE DERNIER SOUFFLE N'ÉCRIT PAS
+//  SUR LE RÉSEAU : IL DÉPOSE.
+//
+//  MESURÉ À L'ÉCRAN, trois lauf de suite (S10.confirm.json, repariert[1]) :
+//  un nom posé sur une cellule vide du Kasten « BS-KETTE-NORD », Tab, puis
+//  rechargement IMMÉDIAT — le nom n'est nulle part au retour. La file du
+//  matin (src/lib/schreibfile.js) VIDAIT pourtant bien : `pagehide` →
+//  `spuelen()` → `writeWeek` → `sSet`. Elle vidait dans le vide.
+//
+//  LA CAUSE, ET ELLE EST DE NATURE. `sSet` en mode équipe attend l'hôte —
+//  `await window.storage.set …` : une requête RÉSEAU. Une requête lancée
+//  PENDANT `pagehide` meurt avec le document — le navigateur détruit la page
+//  sans l'attendre, la promesse n'est jamais reprise, et le `catch` qui met
+//  en file (P8, « hors ligne — mis en attente ») n'est pas atteint non plus.
+//  Le dernier souffle empruntait donc le SEUL chemin qu'un dernier souffle
+//  ne peut pas prendre. Rien n'était perdu par la faute du réseau : c'est la
+//  page qui partait avant lui.
+//
+//  LE REMÈDE EXISTE DÉJÀ DANS CETTE MAISON : on ne tente pas le réseau, ON
+//  DÉPOSE. `localStorage` est SYNCHRONE — il est écrit avant que la page ne
+//  meure, par construction. La saisie entre dans la file P8 exactement comme
+//  un tunnel l'y met, la version lue voyage avec elle (n°404 / 03.09), et
+//  `ausstandBeimStart()` la renvoie au chargement suivant. Le miroir garde
+//  ce que la personne vient de taper : elle le REVOIT au rechargement au
+//  lieu de le chercher.
+//
+//  ET SI LA PAGE SURVIT (arrière-plan, démontage d'écran) ? L'écriture
+//  réseau part quand même juste après ; quand elle aboutit, `ausstandErledigt`
+//  retire l'entrée — le dépôt ne fait jamais doublon.
+//
+//  CE QUE ÇA NE FAIT PAS : ni binaire (n°416 — un PDF n'attend pas), ni
+//  démo, ni mode local (là, `sSet` écrit `localStorage` en synchrone : le
+//  dernier souffle n'a jamais rien perdu).
+// ============================================================
+/** Déposer MAINTENANT, sans réseau et sans `await`, ce qu'une page qui s'en
+ *  va n'aura pas le temps d'envoyer. Rendu : `true` si le disque a pris. */
+export function schreibungVormerken(rohKey,val){
+  if(DEMO||!istTeamModus())return false;
+  const key=echteKey(rohKey);
+  if(SPIEGEL_AUS(key))return false;          // n°416 : un binaire n'attend pas
+  let json;
+  try{json=JSON.stringify(val);}catch{return false;}
+  // n°428 — une clé que le serveur a refusée et que rien n'a relue depuis ne
+  // repart pas toute seule : elle attend un geste (`ausstandBestaetigen`),
+  // exactement comme dans `sSet`. On la GARDE, on ne l'arme pas.
+  const grund=(nachKollision.has(key)&&!versionen.has(key))?\"kollision\":\"netz\";
+  const gemerkt=ausstandMerken(key,json,grund);
+  ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));
+  spiegel(key,json);   // l'écran retrouve au retour ce qui vient d'être tapé
+  return gemerkt;
+}
+
+/** Ce qui attend encore d'être envoyé — pour le dire à l'utilisateur. */
+export function ausstehendeSchreibungen(){
+  // R24/A10⑧ : le bandeau compte ce qui attend POUR LE COMPTE CONNECTÉ. Ce qui
+  // est à un autre est garé et se dit ailleurs (`ausstehendeFremdeKonten`).
+  kontoAngleichen();
+  const o=ausstandLesen();
+  // n°404 : une entrée sans `grund` vient d'avant — un tunnel, elle repart seule.
+  return Object.entries(o).map(([key,v])=>({key,ts:v&&v.ts||null,
+    grund:(v&&v.grund)||\"netz\",wartetAufBestaetigung:!!(v&&HALTEGRUENDE.has(v.grund)),
+    // 03.09.2026, agents — ce qui n'a pas pu etre depose sur le disque ne
+    // survivra pas au rechargement : la file le dit au lieu de le taire.
+    nurImSpeicher:!ausstandAufPlatte}));
+}
+
+// 02.09.2026, agents — « ausstandSenden n'est pas réentrant : la même saisie
+// part deux fois et se compte deux fois ». `Object.keys(o)` fige l'instantané
+// de la file, et aucun verrou ne protégeait la fonction : les trois
+// déclencheurs (l'écouteur `online`, `ausstandBeimStart`, le bouton « Jetzt
+// senden ») pouvaient tomber dans le même tick — la vie d'un téléphone qui
+// sort d'un tunnel pendant que l'app se recharge. Le rejeu étant un upsert
+// INCONDITIONNEL, le second envoi ré-écrasait une écriture tierce arrivée
+// entre les deux et faisait monter la version de DEUX pas pour un seul geste
+// humain, ce que R08 §IV interdit nommément. UN SEUL envoi à la fois : celui
+// qui arrive pendant qu'un autre travaille attend son résultat et n'envoie
+// rien — il n'a donc rien envoyé à annoncer (gesendet:0).
+let versandLaeuft=null;
+/** Rejouer la file. Rendu : { gesendet, offen }. Un échec ne vide jamais la
+ *  file — ce qui n'est pas parti reste, et repartira au prochain essai. */
+export async function ausstandSenden(){
+  if(versandLaeuft){
+    const r=await versandLaeuft.catch(()=>null);
+    return{gesendet:0,offen:r?r.offen:ausstehendeSchreibungen().length,
+      // S41 (KONF2) : celui qui se greffe sur un envoi en cours n'a rien envoyé,
+      // mais il hérite du RÉSULTAT de cet envoi — y compris de ce qui l'a coupé.
+      // Un geste humain plié dans un rejeu mort doit l'apprendre comme les autres.
+      zurueckgehalten:r?r.zurueckgehalten:0,fremd:r?r.fremd||0:0,
+      abbruchGrund:r?r.abbruchGrund||null:null,schonUnterwegs:true};
+  }
+  versandLaeuft=ausstandSendenIntern();
+  try{return await versandLaeuft;}finally{versandLaeuft=null;}
+}
+/** Ronde ABC — la ligne de la COUPURE. Ecrite APRES la boucle (regle ①) et
+ *  hors file (regle ②) : voir l'en-tete au-dessus de `ausstandMerken`.
+ *  Elle ne jette JAMAIS : un journal indisponible ne doit pas transformer un
+ *  rejeu partiel en echec — ce qui est parti est parti. */
+async function ausstandAbbruchSpur(abbruch,ergebnis){
+  spurOhneWarteschlange+=1;
+  try{
+    const{logEreignis}=await import(\"./verlauf.js\");
+    await logEreignis({domaene:\"system\",aktion:\"ausstand_nachsenden_abgebrochen\",
+      akteur:null,ref:abbruch.key||null,grund:abbruch.grund,
+      vorher:\"nachsenden\",nachher:\"abgebrochen\",
+      details:{key:abbruch.key||null,grund:abbruch.grund,
+        gesendet:ergebnis.gesendet,offen:ergebnis.offen,
+        zurueckgehalten:ergebnis.zurueckgehalten,fremd:ergebnis.fremd}});
+  }catch(e){
+    console.warn(\"[storage] Abbruch des Nachsendens konnte nicht protokolliert werden:\",
+      String(e&&e.message||e));
+  }finally{spurOhneWarteschlange-=1;}
+}
+async function ausstandSendenIntern(){
+  if(DEMO||!istTeamModus())return{gesendet:0,offen:0};
+  const konto=kontoAngleichen();
+  const o=ausstandLesen();
+  const keys=Object.keys(o);
+  if(!keys.length)return{gesendet:0,offen:0};
+  let gesendet=0,zurueckgehalten=0,fremd=0;
+  // Ronde ABC — CE QUI A COUPE LE REJEU, retenu ici et dit APRES la boucle.
+  let abbruch=null;
+  // ============================================================
+  //  05.09.2026 — S89 · LE TUNNEL QUI SE COUPE AU MILIEU DU REJEU ETAIT MUET.
+  //
+  //  MESURE (S89, ligne « Verlauf » de son tableau d'impact : « la coupure est
+  //  tracee, pas muette » ; signature d'echec nommee : « la coupure absente du
+  //  Verlauf »). Deux coupures savaient se dire — la session morte (n°339) et
+  //  la collision (n°428). La TROISIEME, celle que le recit joue et la plus
+  //  frequente sur un chantier, ne disait RIEN : le rejeu part, la premiere
+  //  saisie passe, le reseau lache a 07:05:40, les deux suivantes retombent
+  //  dans le `catch` sans motif propre et restent en file marquees « netz ».
+  //  La file etait juste, le bandeau etait juste — et le Verlauf ne portait
+  //  aucune ligne. Personne ne pouvait relire, le lendemain, POURQUOI deux
+  //  saisies etaient parties sept minutes apres la premiere.
+  //
+  //  LA REGLE, ETROITE EXPRES. On ne trace que le rejeu qui a COMMENCE puis
+  //  s'est coupe : au moins une saisie partie (`gesendet>0`) ET au moins une
+  //  tombee sur le reseau. Un tunnel qui DURE (rien ne part, tout echoue) n'est
+  //  pas une coupure — c'est l'attente normale, elle repart seule, et le banc
+  //  ④ de `agenten-bauB-abbruch-des-nachsendens` exige nommement qu'elle reste
+  //  muette. Sans ce garde, chaque tentative sous un tunnel long ecrirait une
+  //  ligne, et l'ecouteur `online` en ecrit une par transition.
+  //
+  //  La PREMIERE clef tombee fait foi (meme regle que la collision) : la ligne
+  //  raconte l'ARRET, pas chaque clef. Une session morte ou une collision
+  //  gardent la priorite — elles retiennent une saisie, ce que le reseau ne
+  //  fait pas. Et `abbruch` n'est arme qu'APRES la boucle : la ligne s'ecrit
+  //  hors file, sur un etat final (regles ① et ②).
+  // ============================================================
+  let netzFehler=null;
+  for(const key of keys){
+    // 03.09.2026, agents — RIEN NE PART SOUS LE MAUVAIS COMPTE (R24 · A10⑧).
+    // `kontoAngleichen` a normalement déjà garé ces entrées ; ce garde tient le
+    // cas où il n'a pas pu (disque plein) ou ne sait pas qui est là (personne
+    // n'est connecté). Elles restent entières et repartiront pour LEUR compte.
+    if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}
+    // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
+    // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
+    // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
+    if(o[key]&&HALTEGRUENDE.has(o[key].grund)){zurueckgehalten++;continue;}
+    try{
+      // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
+      // `true` ne satisfaisait ni `erwartung.v != null` ni `erwartung.da`
+      // (supabase.js l.113) : l'envoi retombait sur l'`upsert` INCONDITIONNEL
+      // et effacait, sans un mot, le taux qu'un autre avait fait enregistrer
+      // pendant la coupure. Mesure : 18 lu, 20 saisi dans le tunnel, 19 accorde
+      // au bureau — au retour du reseau, le 19 disparaissait sous le 20.
+      // Une entree d'avant ce jour n'a pas d'`erw` : elle repart comme avant.
+      // n°460 ① — le rejeu passe par la MÊME file que `sSet` : sans elle, une
+      // saisie de l'écran et le renvoi de la file partaient ensemble sur la
+      // même clé, avec la même version, et l'une des deux se faisait refuser.
+      // S085-4 : on retient CE qu'on envoie, pour ne retirer de la file que
+      // cela — et pas une saisie arrivee entre-temps.
+      const gesendetJson=o[key].json;
+      const r=await seriellSchreiben(key,async()=>await window.storage.set(key,o[key].json,o[key].erw));
+      // S50 (05.09) — le rejeu qui PASSE fait avancer la version du serveur.
+      // Sans ce souvenir, une seconde saisie hors ligne sur la même clef
+      // repartirait avec l'attente d'AVANT le rejeu et se ferait refuser pour
+      // rien. Même geste que `sSet` quand l'écriture aboutit (ce chemin-ci ne
+      // passe pas par lui).
+      versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
+      spiegelStandMerken(key,versionen.get(key));
+      sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une
+                               // file repartie laissait le garde armé, et la mort
+                               // SUIVANTE ne se serait plus dite (trouvé au banc).
+      ausstandErledigt(key,gesendetJson);
+      gesendet++;
+    }catch(e){
+      // n°339 — marteler une session morte ne renvoie rien : chaque clé
+      // repartait en 401, en boucle, sans que personne ne le sache. On la
+      // signale UNE fois et on s'arrête ; la file reste entière et repartira
+      // après reconnexion.
+      // Ronde ABC : l'arret est RETENU, pas trace ici — tracer dans la boucle
+      // remettrait `state:eventlog` dans la file qu'on vide (en-tete plus haut).
+      // ============================================================
+      //  05.09.2026 · S41 (confirmation KONF2, ROUGE sur `repariert[3]`) —
+      //  CE QUE LA SESSION VIENT DE REFUSER NE REPART PAS SEUL NON PLUS.
+      //
+      //  `sSet` gare la saisie avec sa cause (`ausstandMerken(key,json,
+      //  tot?\"sitzung\":…)`, plus haut) : c'est la règle du n°404. CE chemin-ci
+      //  — le REJEU — ne la tenait pas. Conséquence, sur le geste même que S41
+      //  raconte : la personne clique « Prüfen & senden », `ausstandBestaetigen`
+      //  met la file à « bestaetigt », le rejeu part, la session est TOUJOURS
+      //  morte — et la clef restait « bestaetigt ». Donc : plus de
+      //  `wartetAufBestaetigung`, plus de bouton « Prüfen & senden », plus la
+      //  ligne « 1 wartet auf dein OK » — et un rejeu AUTOMATIQUE au prochain
+      //  `online` contre une session morte, ce que le n°339 interdit nommément
+      //  (« marteler une session morte »). Le mot du bandeau promet en outre
+      //  « Die Eingabe wartet im Banner auf dein OK » : sans ce regarage, la
+      //  promesse était fausse au moment même où elle s'affichait.
+      //
+      //  La règle vaut des DEUX côtés de la porte : une saisie qu'une session
+      //  morte a refusée attend un geste. Elle est donc REGARÉE ici, avec la
+      //  même cause (« sitzung », déjà dans `HALTEGRUENDE`), et comptée comme
+      //  retenue — parce qu'elle l'est.
+      // ============================================================
+      if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,\"sitzung\");zurueckgehalten++;
+        abbruch={grund:\"sitzung_tot\",key};break;}
+      // 03.09.2026, agents — QUELQU'UN A ECRIT PENDANT LA COUPURE. Le serveur
+      // refuse notre saisie : la rejouer sans condition serait le defaut n°428
+      // en differe. Elle reste dans la file (rien n'est perdu), elle porte
+      // desormais son motif, et — comme au n°404 — elle attend un geste
+      // (`ausstandBestaetigen`) au lieu de repartir seule par-dessus l'autre.
+      if(istKollision(e)){ausstandGrundSetzen(key,\"kollision\");zurueckgehalten++;
+        // La collision RETIENT une saisie qui ne repartira plus seule : c'est
+        // une coupure, même si la boucle continue. La PREMIÈRE fait foi — la
+        // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
+        if(!abbruch)abbruch={grund:\"kollision\",key};
+        console.warn(\"[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:\",key);continue;}
+      /* toujours hors ligne : on garde, on réessaiera */
+      // S89 — la clef reste en file avec son motif « netz » (rien n'est perdu,
+      // rien n'est envoyé deux fois) ; on retient seulement LAQUELLE a lâché.
+      if(!netzFehler)netzFehler=key;
+    }
+  }
+  // S89 — LA COUPURE DU TUNNEL SE DIT, une fois la file dans son etat final.
+  // Le garde `gesendet>0` fait toute la difference entre une coupure (le rejeu
+  // avait commence) et un tunnel qui dure (il n'a jamais commence).
+  if(!abbruch&&netzFehler&&gesendet>0)abbruch={grund:\"netz\",key:netzFehler};
+  // ============================================================
+  //  05.09.2026 · S41 (confirmation KONF2) — LE MOTIF DE L'ARRÊT SORT AUSSI
+  //  PAR LA PORTE, il ne va plus SEULEMENT au journal.
+  //
+  //  `zurueckgehalten` mélange deux faits que l'appelant doit distinguer :
+  //  ce qui était DÉJÀ garé et n'a même pas été tenté ce tour-ci (le
+  //  `continue` de `HALTEGRUENDE`, plus haut) et ce que CE rejeu vient de
+  //  retenir. Un bandeau qui lit le compte dit donc « ton geste a échoué »
+  //  pour une saisie garée hier et jamais touchée — l'alarme criait sur un
+  //  fait qui n'avait pas eu lieu — et se taisait, elle, quand la session
+  //  mourait pendant le geste (rien n'incrémentait le compte sur ce chemin).
+  //  `abbruchGrund` ne parle QUE de ce rejeu-ci : `sitzung_tot`, `kollision`,
+  //  `netz`, ou `null` quand rien ne l'a coupé. Il est déjà calculé et déjà
+  //  écrit au Verlauf ci-dessous — il n'est ni nouveau ni cher.
+  // ============================================================
+  const ergebnis={gesendet,offen:Object.keys(ausstandLesen()).length,zurueckgehalten,fremd,
+    abbruchGrund:abbruch?abbruch.grund:null};
+  // Ronde ABC, règle ① : la file est DÉJÀ dans son état final quand la ligne
+  // s'écrit. Elle raconte un fait accompli, elle n'y participe pas.
+  if(abbruch)await ausstandAbbruchSpur(abbruch,ergebnis);
+  return ergebnis;
+}
+
+// Le retour du réseau vide la file tout seul — personne n'a à y penser.
+if(typeof window!==\"undefined\"&&window.addEventListener){
+  window.addEventListener(\"online\",()=>{
+    ausstandSenden().then((r)=>{
+      if(r.gesendet)console.info(`[storage] ${r.gesendet} Aenderung(en) nachgesendet`);
+    }).catch(()=>{});
+  });
+}
+
+// ============================================================
+//  TEST 8 · DÉFAUT n°166 — AU DÉMARRAGE, PERSONNE NE ROUVRAIT LA FILE.
+//
+//  `online` est un événement de TRANSITION. Une application qui DÉMARRE déjà
+//  en ligne n'en reçoit jamais — et c'est le cas le plus fréquent sur un
+//  chantier : on saisit dans le tunnel, on ferme l'app, on la rouvre au
+//  bureau. Mesuré en production le 15.08 : le bandeau annonçait « 2 Änderungen
+//  warten — sie werden automatisch gesendet », et trente-quatre secondes plus
+//  tard rien n'était parti. Le bouton « Jetzt senden » les envoyait aussitôt :
+//  le chemin d'envoi était bon, c'est le DÉCLENCHEUR qui manquait.
+//
+//  Ce module ne peut pas s'en charger tout seul : il est ÉVALUÉ avant le
+//  corps qui installe `window.storage` (défaut n°98). Appelé ici, à la
+//  définition, il conclurait « pas de mode équipe » et ne ferait rien.
+//  C'est donc l'application MONTÉE qui appelle ceci — une fois par page.
+// ============================================================
+
+/** La décision, séparée de son exécution pour qu'un test la lise sans DOM
+ *  ni réseau : faut-il rouvrir la file MAINTENANT ? */
+export function beimStartSenden({team=false,online=true,offen=0,schonGesendet=false}={}){
+  if(schonGesendet)return false;      // une fois par page suffit
+  if(!team)return false;              // mode local : rien n'attend un réseau
+  if(online===false)return false;     // l'événement `online` s'en chargera
+  return offen>0;                     // ne rien réveiller quand il n'y a rien
+}
+
+let startGesendet=false;
+/** À appeler une fois l'app montée. Rendu : { gesendet, offen }. */
+export async function ausstandBeimStart(){
+  const noch=beimStartSenden({
+    team:istTeamModus(),
+    online:typeof navigator===\"undefined\"?true:navigator.onLine!==false,
+    offen:ausstehendeSchreibungen().length,
+    schonGesendet:startGesendet,
+  });
+  if(!noch)return{gesendet:0,offen:ausstehendeSchreibungen().length};
+  startGesendet=true;
+  const r=await ausstandSenden();
+  if(r.gesendet)console.info(`[storage] ${r.gesendet} Aenderung(en) beim Start nachgesendet`);
+  return r;
+}
+// ---------- Écrasements concurrents (25.07) ----------
+// Wortlaut : « la synchronisation des taches qui se passe au meme moment pour
+// eviter au maximum les ecrasements … par l optimisation du code ».
+//
+// LE PROBLÈME. Chaque repository travaille en lire-modifier-écrire sur UN seul
+// objet KV : `const S = await sGet(K); … await sSet(K, {...S, neu})`. Entre le
+// `await sGet` et le `await sSet`, l'exécution rend la main. Si une seconde
+// action part pendant ce temps, elle lit le MÊME état d'avant et le réécrit :
+// la première disparaît sans bruit. Mesuré le 25.07 : sur cinq enregistrements
+// lancés en même temps, **un seul** survivait — dans neuf domaines sur dix.
+// Personne ne s'en apercevait : rien ne plante, la donnée manque, c'est tout.
+// En équipe (deux écrans, une tablette de chantier), la fenêtre n'est plus de
+// quelques microsecondes mais d'un aller-retour réseau.
+//
+// LE REMÈDE. Une file d'attente par clé : deux actions qui touchent le même
+// magasin ne se chevauchent plus, la seconde relit ce que la première a écrit.
+// Le corps des repositories n'a pas changé d'une ligne — c'est l'ENTRÉE qui
+// est sérialisée. Les appels internes (`this.autreMethode()`) passent par
+// l'objet brut, jamais par la file : aucune ré-entrance, donc aucun blocage.
+//
+// CE QUE LA FILE NE POUVAIT PAS FAIRE (06.08). Elle ne connaît qu'UN onglet.
+// À deux écrans, les deux lisent le même état et le réécrivent : le premier
+// disparaît, exactement comme avant, et aucune file locale n'y peut rien.
+// D'où le compare-and-swap : l'écriture porte la version lue, le serveur la
+// refuse si elle a bougé, et ON REJOUE ICI la mutation entière. La reprise
+// vit dans la file — et non dans sSet — parce qu'il faut refaire la LECTURE
+// aussi : rejouer la seule écriture réappliquerait l'état périmé, c'est-à-dire
+// le bug qu'on prétend corriger.
+// Combien de reprises ? Avec N navigateurs sur la MÊME clé au même instant, le
+// dernier servi peut se faire refuser N−1 fois avant de passer. À 4 essais, le
+// banc à cinq navigateurs échouait — mesuré, pas supposé. On monte à 10 : c'est
+// gratuit quand personne ne se percute, et ça couvre largement le pire cas réel
+// (deux planificateurs et une tablette de chantier sur la même semaine).
+const KOLLISION_VERSUCHE=10;
+async function mitWiederholung(key,fn){
+  for(let i=0;i<KOLLISION_VERSUCHE;i++){
+    try{return await fn();}
+    catch(e){
+      if(!istKollision(e)||i===KOLLISION_VERSUCHE-1)throw e;
+      versionen.delete(key);
+      // Petit décalage croissant : deux clients qui se percutent ne repartent
+      // pas au même instant pour se percuter encore.
+      await new Promise(r=>setTimeout(r,25*(i+1)+Math.floor(Math.random()*25)));
+    }
+  }
+}
+const schlangen=new Map();
+export function sSeriell(key,fn){
+  const lauf1=()=>mitWiederholung(key,fn);
+  const vorher=schlangen.get(key)||Promise.resolve();
+  const lauf=vorher.then(lauf1,lauf1); // un échec précédent ne bloque jamais la file
+  // La file ne retient que l'ACHÈVEMENT, jamais l'erreur : sinon un rejet
+  // non capturé remonterait à chaque maillon suivant.
+  schlangen.set(key,lauf.then(()=>{},()=>{}));
+  return lauf;
+}
+/** Sérialise les écritures d'un repository sur SA clé. `nurLesen` : méthodes
+ *  laissées hors file (lectures pures, très fréquentes).
+ *
+ *  17.09.2026 — `wache` : LA GARDE DU DROIT, DEVANT LE MAGASIN. Elle vient de
+ *  `lib/torwache.js` (`torWache(\"<bereich>\")`) et rend un message de refus ou
+ *  `null`. Elle est appelée AVANT le geste, avec le NOM de la porte, et le
+ *  refus lève : rien n'est écrit, rien n'est tracé comme fait. Elle est posée
+ *  ICI et non dans chaque geste parce qu'une vérification recopiée trois cents
+ *  fois s'oublie à la trois-cent-unième. Elle ne touche pas les lectures, et
+ *  hors session (pas de profil Dispo) elle se tait — voir l'en-tête de
+ *  torwache.js. Sans l'option, ce wrapper est mot pour mot celui d'hier.
+ *
+ *  01.10.2026 · clause 301 — `verweigert(grund)` : LE REFUS DANS LA FORME DU
+ *  MAGASIN. Certains magasins ne lèvent pas devant un refus : ils RENDENT un
+ *  objet (`dokumentAblage` rend `{ refus: refus(\"keine_berechtigung\", …) }`, et
+ *  ses écrans comme ses bancs lisent `r.refus.code`). Leur passer la garde ici
+ *  sans cette option aurait changé un refus rendu en exception levée. Fournie,
+ *  la fonction reçoit le message de la garde et SA valeur est rendue à la place
+ *  du geste — rien n'est écrit, exactement comme quand la garde lève. Absente,
+ *  le refus lève comme hier : `new Error(fehler)`, même message, même chemin
+ *  (banc `storage.serielles-verweigert`). Une valeur qui n'est pas une fonction
+ *  est refusée à la construction : une option mal tapée ne doit pas se taire. */
+export function seriellesRepository(key,repo,{nurLesen=[],wache=null,verweigert=null}={}){
+  if(verweigert!=null&&typeof verweigert!==\"function\")
+    throw new TypeError(\"seriellesRepository: verweigert doit être une fonction (\"+key+\")\");
+  const raus={};
+  for(const name of Object.keys(repo)){
+    const wert=repo[name];
+    if(typeof wert!==\"function\"){raus[name]=wert;continue;}
+    if(nurLesen.includes(name)){raus[name]=(...a)=>wert.apply(repo,a);continue;}
+    raus[name]=(...a)=>sSeriell(key,()=>{
+      if(wache){const fehler=wache(name);if(fehler){if(verweigert)return verweigert(fehler);throw new Error(fehler);}}
+      return wert.apply(repo,a);
+    });
+  }
+  return raus;
+}
+// ---------- Bascule tables (24.07) : Doppelschreiben par défaut ----------
+// En mode ÉQUIPE, les repositories font AUSSI leur miroir tables (best-effort,
+// jamais bloquant) à chaque écriture — le KV reste la vérité LUE tant que la
+// recette v2:read_from=tables n'a pas validé le module. Kill-switch sans
+// redéploiement : localStorage v2:write_to = \"kv\" coupe tous les miroirs.
+// ROLLBACK 24.07 (Wortlaut : « tout les demenagement des kv tables … doit
+// etre storniert par raport a la synchronisation pour chaque cathegorie ..
+// tout revient centraliser comme avant le demenagement ») : le miroir vers
+// les tables est COUPÉ par défaut. Le KV redevient l'unique magasin, comme
+// avant la bascule. Réactivation volontaire, navigateur par navigateur :
+//   localStorage.setItem(\"v2:write_to\",\"tables\")
+// (les tables et le backfill restent en place pour refaire la bascule plus
+//  tard — rien n'a été détruit.)
+export function dualSchreiben(){
+  if(DEMO||typeof window===\"undefined\"||!window.storage)return false;
+  try{if(typeof localStorage!==\"undefined\"&&localStorage.getItem(\"v2:write_to\")===\"tables\")return true;}
+  catch{/* localStorage indisponible */}
+  return false;
+}
+// ============================================================
+//  01.10.2026 · F3 (update 14, clauses 218 a 220) — LA TROISIEME VALEUR DU
+//  MEME DRAPEAU : « zeilen », l'ecriture LIGNE PAR LIGNE, ET D'ABORD.
+//
+//  POURQUOI UNE VALEUR DE PLUS, ET NON UN SENS NOUVEAU POUR « tables ».
+//  `v2:write_to = \"tables\"` veut dire, depuis le 24.07, « le KV ecrit, puis
+//  les tables recoivent une copie, best-effort ». Trois gardes mesurees
+//  reposent sur CE sens-la, et le banc `f3-der-hebel-liest-und-spiegelt` les
+//  epingle : le miroir part APRES le KV et jamais avant ; un KV refuse n'est
+//  PAS miroite ; une ligne refusee ne fait pas echouer la saisie. Donner a
+//  « tables » le sens inverse aurait efface ces trois gardes d'un mot.
+//
+//  « zeilen » DIT L'AUTRE MONDE, celui que la section F3 decrit : la LIGNE
+//  est la source, le bloc est son miroir. Les lignes partent d'abord, un
+//  echec de ligne JETTE (doctrine B), et le bloc se depose ensuite parce
+//  qu'un lecteur le lit encore. Les deux valeurs ne se melangent pas, et
+//  aucun poste ne change de comportement : la valeur par defaut reste
+//  l'absence, donc `kv`.
+//
+//  AVANT DE BASCULER `read_from.verwaltung` A `tables`, LE DRAPEAU
+//  D'ECRITURE DOIT VALOIR « zeilen », jamais « tables » : lire les lignes
+//  pendant que le miroir avale ses echecs, c'est exactement le defaut que le
+//  concept nomme — « une ecriture au KV suivie d'un miroir en echec
+//  montrerait la valeur d'avant ».
+// ============================================================
+export function zeilenZuerst(){
+  if(DEMO||typeof window===\"undefined\"||!window.storage)return false;
+  try{if(typeof localStorage!==\"undefined\"&&localStorage.getItem(\"v2:write_to\")===\"zeilen\")return true;}
+  catch{/* localStorage indisponible */}
+  return false;
+}
+"
+
+ ❯ src/__tests__/agenten-speicher-kollision-und-wiederherstellung.test.js:176:26
+    174|     // toucher `nachKollision`. Les deux phrases se croisent : hors li…
+    175|     // condition de la garde est vraie pour toujours.
+    176|     expect(SPEICHER_SRC).toMatch(/versionen\.delete\(key\);\s*\/\/ ver…
+       |                          ^
+    177|     // Le seul levier qui pourrait la lever est exporte... et appele n…
+    178|     expect(SPEICHER_SRC).toMatch(/export function versionVergessen\(ke…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/lib/__tests__/archiv-nur-auf-dem-server.test.js > frischGelesen > vrai après une lecture au serveur, faux après une lecture tombée hors ligne
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/lib/__tests__/archiv-nur-auf-dem-server.test.js:172:48
+    170|     coupees.add(EVENTLOG_ARCHIV_KEY);
+    171|     await sGet(EVENTLOG_ARCHIV_KEY, []);
+    172|     expect(frischGelesen(EVENTLOG_ARCHIV_KEY)).toBe(false);
+       |                                                ^
+    173|   });
+    174|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/lib/__tests__/l6-unterwegs.test.js > CHAÎNE · le réseau tombe, le geste attend, l'appareil se ferme, le réseau revient > lecture sans réseau depuis la copie, geste en file, rien d'envoyé sans réseau, relu après fermeture, confirmé au retour
+AssertionError: sans réseau, la lecture vient de l'appareil: expected 'live' to be 'geraet' // Object.is equality
+
+Expected: "geraet"
+Received: "live"
+
+ ❯ gesteOhneNetz src/lib/__tests__/l6-unterwegs.test.js:437:69
+    435| async function gesteOhneNetz(W, m, dokId, { zone = "sakra", ereignisId…
+    436|   const anz = m.M.anzeigeDokumente({ live: await m.dokumentAblage.list…
+    437|   expect(anz.quelle, "sans réseau, la lecture vient de l'appareil").to…
+       |                                                                     ^
+    438|   const d = anz.dokumente.find((x) => x.id === dokId);
+    439|   expect(m.gabaritFuerDokument(d), "le modèle se reconstruit depuis la…
+ ❯ src/lib/__tests__/l6-unterwegs.test.js:458:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/lib/__tests__/l6-unterwegs.test.js > CHAÎNE · le réseau tombe, le geste attend, l'appareil se ferme, le réseau revient > CONFLIT : le contenu a changé ailleurs pendant la coupure ; réexamen nommé, RIEN d'appliqué, cloche et Verlauf une seule fois
+AssertionError: sans réseau, la lecture vient de l'appareil: expected 'live' to be 'geraet' // Object.is equality
+
+Expected: "geraet"
+Received: "live"
+
+ ❯ gesteOhneNetz src/lib/__tests__/l6-unterwegs.test.js:437:69
+    435| async function gesteOhneNetz(W, m, dokId, { zone = "sakra", ereignisId…
+    436|   const anz = m.M.anzeigeDokumente({ live: await m.dokumentAblage.list…
+    437|   expect(anz.quelle, "sans réseau, la lecture vient de l'appareil").to…
+       |                                                                     ^
+    438|   const d = anz.dokumente.find((x) => x.id === dokId);
+    439|   expect(m.gabaritFuerDokument(d), "le modèle se reconstruit depuis la…
+ ❯ src/lib/__tests__/l6-unterwegs.test.js:494:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/lib/__tests__/l6-unterwegs.test.js > CHAÎNE · le réseau tombe, le geste attend, l'appareil se ferme, le réseau revient > CONFLIT : la même zone signée par un autre appareil pendant la coupure ; réexamen, la signature de l'autre reste
+AssertionError: sans réseau, la lecture vient de l'appareil: expected 'live' to be 'geraet' // Object.is equality
+
+Expected: "geraet"
+Received: "live"
+
+ ❯ gesteOhneNetz src/lib/__tests__/l6-unterwegs.test.js:437:69
+    435| async function gesteOhneNetz(W, m, dokId, { zone = "sakra", ereignisId…
+    436|   const anz = m.M.anzeigeDokumente({ live: await m.dokumentAblage.list…
+    437|   expect(anz.quelle, "sans réseau, la lecture vient de l'appareil").to…
+       |                                                                     ^
+    438|   const d = anz.dokumente.find((x) => x.id === dokId);
+    439|   expect(m.gabaritFuerDokument(d), "le modèle se reconstruit depuis la…
+ ❯ src/lib/__tests__/l6-unterwegs.test.js:514:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/lib/__tests__/l6-unterwegs.test.js > CHAÎNE · le réseau tombe, le geste attend, l'appareil se ferme, le réseau revient > une écriture d'un autre appareil AILLEURS dans le magasin (révision montée) ne met pas le geste en réexamen
+AssertionError: sans réseau, la lecture vient de l'appareil: expected 'live' to be 'geraet' // Object.is equality
+
+Expected: "geraet"
+Received: "live"
+
+ ❯ gesteOhneNetz src/lib/__tests__/l6-unterwegs.test.js:437:69
+    435| async function gesteOhneNetz(W, m, dokId, { zone = "sakra", ereignisId…
+    436|   const anz = m.M.anzeigeDokumente({ live: await m.dokumentAblage.list…
+    437|   expect(anz.quelle, "sans réseau, la lecture vient de l'appareil").to…
+       |                                                                     ^
+    438|   const d = anz.dokumente.find((x) => x.id === dokId);
+    439|   expect(m.gabaritFuerDokument(d), "le modèle se reconstruit depuis la…
+ ❯ src/lib/__tests__/l6-unterwegs.test.js:526:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/lib/__tests__/l6-unterwegs.test.js > CHAÎNE · le réseau tombe, le geste attend, l'appareil se ferme, le réseau revient > le réseau lâche ENTRE la lecture et l'écriture : la file P8 retient, rien n'est confirmé ; le passage suivant attend P8, puis confirme par l'identifiant
+AssertionError: sans réseau, la lecture vient de l'appareil: expected 'live' to be 'geraet' // Object.is equality
+
+Expected: "geraet"
+Received: "live"
+
+ ❯ gesteOhneNetz src/lib/__tests__/l6-unterwegs.test.js:437:69
+    435| async function gesteOhneNetz(W, m, dokId, { zone = "sakra", ereignisId…
+    436|   const anz = m.M.anzeigeDokumente({ live: await m.dokumentAblage.list…
+    437|   expect(anz.quelle, "sans réseau, la lecture vient de l'appareil").to…
+       |                                                                     ^
+    438|   const d = anz.dokumente.find((x) => x.id === dokId);
+    439|   expect(m.gabaritFuerDokument(d), "le modèle se reconstruit depuis la…
+ ❯ src/lib/__tests__/l6-unterwegs.test.js:538:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/lib/__tests__/l6-unterwegs.test.js > CHAÎNE · le réseau tombe, le geste attend, l'appareil se ferme, le réseau revient > le geste d'un autre compte n'est ni envoyé ni montré sous celui-ci
+AssertionError: sans réseau, la lecture vient de l'appareil: expected 'live' to be 'geraet' // Object.is equality
+
+Expected: "geraet"
+Received: "live"
+
+ ❯ gesteOhneNetz src/lib/__tests__/l6-unterwegs.test.js:437:69
+    435| async function gesteOhneNetz(W, m, dokId, { zone = "sakra", ereignisId…
+    436|   const anz = m.M.anzeigeDokumente({ live: await m.dokumentAblage.list…
+    437|   expect(anz.quelle, "sans réseau, la lecture vient de l'appareil").to…
+       |                                                                     ^
+    438|   const d = anz.dokumente.find((x) => x.id === dokId);
+    439|   expect(m.gabaritFuerDokument(d), "le modèle se reconstruit depuis la…
+ ❯ src/lib/__tests__/l6-unterwegs.test.js:556:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/lib/__tests__/l6-unterwegs.test.js > CHAÎNE · le réseau tombe, le geste attend, l'appareil se ferme, le réseau revient > deux passages lancés ensemble : un seul travaille, l'autre reçoit son résultat
+AssertionError: sans réseau, la lecture vient de l'appareil: expected 'live' to be 'geraet' // Object.is equality
+
+Expected: "geraet"
+Received: "live"
+
+ ❯ gesteOhneNetz src/lib/__tests__/l6-unterwegs.test.js:437:69
+    435| async function gesteOhneNetz(W, m, dokId, { zone = "sakra", ereignisId…
+    436|   const anz = m.M.anzeigeDokumente({ live: await m.dokumentAblage.list…
+    437|   expect(anz.quelle, "sans réseau, la lecture vient de l'appareil").to…
+       |                                                                     ^
+    438|   const d = anz.dokumente.find((x) => x.id === dokId);
+    439|   expect(m.gabaritFuerDokument(d), "le modèle se reconstruit depuis la…
+ ❯ src/lib/__tests__/l6-unterwegs.test.js:568:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent
+AssertionError: expected [ …(20) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "2026-11-26|k10-fahrgemeinschaft-refus-einsatz-freigabe#deckung : lien inconnu lien:verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:eventlog",
++   "2026-11-26|k10-lnb-refus-audit-mappe#deckung : lien inconnu lien:auditMappeRepository.anlegen>kv:state:eventlog",
++   "2026-11-26|k10-lnb-refus-qm-freigabe#deckung : lien inconnu lien:qmFreigabeRepository.freigabeErteilen>kv:state:eventlog",
++   "2026-11-26|k10-material-refus-abweichungen-nichtkonformitaetenrepository-schliessen#deckung : lien inconnu lien:nichtkonformitaetenRepository.schliessen>kv:state:eventlog",
++   "2026-11-26|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-checkinbuchen#deckung : lien inconnu lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
++   "2026-11-26|k10-statistiker-refus-nichtkonformitaet-abschluss#deckung : lien inconnu lien:nichtkonformitaetenRepository.schliessen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|falscher-akteur|koordinationRepository.berichtGelesen#kontrolle : lien inconnu lien:koordinationRepository.berichtGelesen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-grund|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle : lien inconnu lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-r2|koordinationRepository.todoOrganisation#kontrolle : lien inconnu lien:koordinationRepository.todoOrganisation>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-v1|notationRepository.bewertungEinmalig#kontrolle : lien inconnu lien:notationRepository.bewertungEinmalig>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-v1|notationRepository.puenktlichkeitBuchen#kontrolle : lien inconnu lien:notationRepository.puenktlichkeitBuchen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-v1|notationRepository.puenktlichkeitStornieren#kontrolle : lien inconnu lien:notationRepository.puenktlichkeitStornieren>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle : lien inconnu lien:bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zuruecknehmen#kontrolle : lien inconnu lien:bestaetigungRepository.zuruecknehmen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|koordinationRepository.berichtSpeichern#kontrolle : lien inconnu lien:koordinationRepository.berichtSpeichern>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|koordinationRepository.todoOrganisation#kontrolle : lien inconnu lien:koordinationRepository.todoOrganisation>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|notationRepository.bewertungEinmalig#kontrolle : lien inconnu lien:notationRepository.bewertungEinmalig>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|notationRepository.bewertungZuruecknehmen#kontrolle : lien inconnu lien:notationRepository.bewertungZuruecknehmen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|notationRepository.puenktlichkeitStornieren#kontrolle : lien inconnu lien:notationRepository.puenktlichkeitStornieren>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|rueckRepository.abwesenheitAbgleichen#kontrolle : lien inconnu lien:rueckRepository.abwesenheitAbgleichen>kv:state:eventlog",
++ ]
+
+ ❯ src/__tests__/lauf4/liens.test.js:252:33
+    250|     expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(r…
+    251|     for (const p of plan.sansGeste) if (!erste.portes[p.porte]) fehler…
+    252|     expect(fehler.slice(0, 20)).toEqual([]);
+       |                                 ^
+    253|   });
+    254|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch
+AssertionError: table en retard : relancer node scripts/v10/lauf4/liens.mjs --plan: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/__tests__/lauf4/liens.test.js:266:101
+    264|     // code donne. C'est le cas du poseur, juste après sa chaîne.
+    265|     if (ecart.memeReleve) {
+    266|       expect(ecart.identique, "table en retard : relancer node scripts…
+       |                                                                                                     ^
+    267|       return;
+    268|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  4 failed | 416 passed (420)
+      Tests  11 failed | 5592 passed | 2 skipped (5605)
+   Start at  17:20:23
+   Duration  1242.14s (transform 58.16s, setup 197.56s, import 148.59s, tests 807.21s, environment 61ms)
+
+EXIT=1

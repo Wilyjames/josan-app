@@ -1,0 +1,481 @@
+{
+ "tag": "2026-12-15",
+ "quelle": "kontrolle",
+ "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
+ "gesten": [
+  {
+   "id": "2026-12-15|verwaltung|ohne-v1|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T18:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1043)",
+   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1043",
+   "eingabe": {
+    "mitarbeiterId": "u310-a",
+    "akteur": "Petra Sommer",
+    "mitarbeiterName": "U310 Person A",
+    "grund": "Austritt"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "ohne",
+     "grund": "V1",
+     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "erwartung": "V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas",
+     "ueber": "verwaltungRepository.mitarbeiterEntfernt"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt|LIVE RIGHT REMOVED",
+    "tor:fahrgemeinschaftenRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
+   },
+   "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftenRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas",
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
+  },
+  {
+   "id": "2026-12-15|verwaltung|ohne-v1|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T18:01",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:393)",
+   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:393",
+   "eingabe": {
+    "mitarbeiterId": "u310-a",
+    "akteur": "Petra Sommer",
+    "mitarbeiterName": "U310 Person A",
+    "grund": "Austritt"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "ohne",
+     "grund": "V1",
+     "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "erwartung": "V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas",
+     "ueber": "verwaltungRepository.mitarbeiterEntfernt"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt|LIVE RIGHT REMOVED",
+    "tor:fahrgemeinschaftRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
+   },
+   "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas",
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
+  },
+  {
+   "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T18:02",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1043)",
+   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1043",
+   "eingabe": {
+    "mitarbeiterId": "m14",
+    "akteur": "Petra Sommer",
+    "mitarbeiterName": "Stefan Huber",
+    "grund": "Austritt"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M3",
+     "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
+     "ergebnis": "ok",
+     "erwartung": "M3 : l'Austritt emporte aussi les Fahrgemeinschaften Bestätigt de novembre, clos le 06.12 ; ni l'appelante ni la porte ne consultent le verrou, la cascade réécrit ces trajets et pose ses lignes de Verlauf (personne conductrice d'un trajet de novembre, par exemple m14, B06)",
+     "ueber": "verwaltungRepository.mitarbeiterEntfernt"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt|CLOSED MONTH",
+    "tor:fahrgemeinschaftenRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
+   },
+   "text": "CLOSED MONTH (M3) de fahrgemeinschaftenRepository.mitarbeiterEntfernt : M3 : l'Austritt emporte aussi les Fahrgemeinschaften Bestätigt de novembre, clos le 06.12 ; ni l'appelante ni la porte ne consultent le verrou, la cascade réécrit ces trajets et pose ses lignes de Verlauf (personne conductrice d'un trajet de novembre, par exemple m14, B06)"
+  },
+  {
+   "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T18:03",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:393)",
+   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:393",
+   "eingabe": {
+    "mitarbeiterId": "m01",
+    "akteur": "Petra Sommer",
+    "mitarbeiterName": "Jonas Weber",
+    "grund": "Austritt"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M3",
+     "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
+     "ergebnis": "ok",
+     "erwartung": "M3 : l'Austritt emporte aussi les Fahrten manuelles de novembre, clos le 06.12 ; ni l'appelante ni la porte ne consultent le verrou, la cascade réécrit ces Fahrten et pose ses lignes de Verlauf (personne conductrice d'une Fahrt de novembre, par exemple m01, B05 du 29.11)",
+     "ueber": "verwaltungRepository.mitarbeiterEntfernt"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt|CLOSED MONTH",
+    "tor:fahrgemeinschaftRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
+   },
+   "text": "CLOSED MONTH (M3) de fahrgemeinschaftRepository.mitarbeiterEntfernt : M3 : l'Austritt emporte aussi les Fahrten manuelles de novembre, clos le 06.12 ; ni l'appelante ni la porte ne consultent le verrou, la cascade réécrit ces Fahrten et pose ses lignes de Verlauf (personne conductrice d'une Fahrt de novembre, par exemple m01, B05 du 29.11)"
+  },
+  {
+   "id": "2026-12-15|gf|veraltet|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T18:04",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1043)",
+   "tor": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1043",
+   "eingabe": {
+    "maId": "u310-b",
+    "akteur": "Bettina Rau",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-11-26|verwaltung|passage|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+     },
+     {
+      "was": "état final",
+      "wert": "les deux personnes sont retirées de leurs trajets : la seconde écriture relit la liste fraîche avant de couper son lien, rien n'est perdu"
+     }
+    ]
+   },
+   "lesen": [],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:1075",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1576",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+     },
+     "endzustand": "les deux personnes sont retirées de leurs trajets : la seconde écriture relit la liste fraîche avant de couper son lien, rien n'est perdu"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt|STALE VERSION/CAS",
+    "tor:fahrgemeinschaftenRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fahrgemeinschaftenRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "nach": [
+    "2026-11-26|verwaltung|passage|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|ohne-w0|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T18:05",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:1043)",
+   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1043",
+   "eingabe": {
+    "mitarbeiterId": "u310-a",
+    "akteur": "Marek Wolf",
+    "mitarbeiterName": "U310 Person A",
+    "grund": "Austritt"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "ohne",
+     "grund": "W0",
+     "bedeutung": "Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "erwartung": "W0 : un profil réel sans le droit du domaine « Personalakte & Verwaltung » (einsatzleiter, qui écrit pourtant dans fahrgemeinschaft) tente l'Austritt par l'appelante : refusé par verwaltungRepository.mitarbeiterEntfernt avant toute cascade ; relire : les Fahrgemeinschaften de la personne sont intactes",
+     "ueber": "verwaltungRepository.mitarbeiterEntfernt"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt|WRONG ACTOR",
+    "tor:fahrgemeinschaftenRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
+   },
+   "text": "WRONG ACTOR (W0) de fahrgemeinschaftenRepository.mitarbeiterEntfernt : W0 : un profil réel sans le droit du domaine « Personalakte & Verwaltung » (einsatzleiter, qui écrit pourtant dans fahrgemeinschaft) tente l'Austritt par l'appelante : refusé par verwaltungRepository.mitarbeiterEntfernt avant toute cascade ; relire : les Fahrgemeinschaften de la personne sont intactes",
+   "nach": [
+    "2026-11-26|verwaltung|passage|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-15|gf|veraltet|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T18:06",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:393)",
+   "tor": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:393",
+   "eingabe": {
+    "maId": "u310-b",
+    "akteur": "Bettina Rau",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-11-29|verwaltung|passage|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+     },
+     {
+      "was": "état final",
+      "wert": "les deux personnes sont retirées de leurs Fahrten : la seconde écriture relit la liste fraîche avant de couper son lien, rien n'est perdu"
+     }
+    ]
+   },
+   "lesen": [],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/fahrgemeinschaft/repository.js:420",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1576",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+     },
+     "endzustand": "les deux personnes sont retirées de leurs Fahrten : la seconde écriture relit la liste fraîche avant de couper son lien, rien n'est perdu"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt|STALE VERSION/CAS",
+    "tor:fahrgemeinschaftRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fahrgemeinschaftRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "nach": [
+    "2026-11-29|verwaltung|passage|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-15|einsatzleiter|ohne-w0|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T18:07",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:393)",
+   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:393",
+   "eingabe": {
+    "mitarbeiterId": "u310-a",
+    "akteur": "Marek Wolf",
+    "mitarbeiterName": "U310 Person A",
+    "grund": "Austritt"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "ohne",
+     "grund": "W0",
+     "bedeutung": "Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "erwartung": "W0 : un profil réel sans le droit du domaine « Personalakte & Verwaltung » (einsatzleiter, qui écrit pourtant dans fahrgemeinschaft) tente l'Austritt par l'appelante : refusé par verwaltungRepository.mitarbeiterEntfernt avant toute cascade ; relire : les Fahrten de la personne sont intactes",
+     "ueber": "verwaltungRepository.mitarbeiterEntfernt"
+    }
+   ],
+   "deckt": [
+    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt|WRONG ACTOR",
+    "tor:fahrgemeinschaftRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
+   },
+   "text": "WRONG ACTOR (W0) de fahrgemeinschaftRepository.mitarbeiterEntfernt : W0 : un profil réel sans le droit du domaine « Personalakte & Verwaltung » (einsatzleiter, qui écrit pourtant dans fahrgemeinschaft) tente l'Austritt par l'appelante : refusé par verwaltungRepository.mitarbeiterEntfernt avant toute cascade ; relire : les Fahrten de la personne sont intactes",
+   "nach": [
+    "2026-11-29|verwaltung|passage|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle"
+   ]
+  }
+ ]
+}

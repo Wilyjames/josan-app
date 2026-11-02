@@ -1,0 +1,11 @@
+{
+  "familie": "tor-planungRepository-praesenzVerlassen",
+  "schirm": "plan",
+  "braucht": [],
+  "toren": ["planungRepository.praesenzVerlassen"],
+  "schritte": [
+    { "warte": "wochenplan.raster" },
+    { "geh": "datencenter" }
+  ],
+  "anmerkung": "src/legacy/App.jsx:7004-7007 : weg=()=>planungRepository.praesenzVerlassen(weekTag) est câblé sur le DÉMONTAGE de l'effet du Wochenplan (return()=>{...;weg();}, ligne 7006) ET sur 'pagehide' ; le démontage se produit en quittant la vue plan pour une autre vue de la coque (changement de week-tag ou de l'état `view`), ce qu'un pas `geh` reproduit (contrairement à `vormerkenWeek`, voir sa propre note : son seul départ est 'pagehide'/'visibilitychange', jamais le démontage). App.jsx:6730 (data-anker=\"wochenplan.raster\") pour attendre que la grille soit montée avant de partir. 'datencenter' est le premier écran de la liste des vues valides (BRIEF.md) et un départ générique sûr pour tous les profils de bureau de cette porte (einsatzleiter, statistiker, gf — aucun mitarbeiter dans les variantes de ce tor)."
+}

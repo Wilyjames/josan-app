@@ -1,0 +1,10 @@
+{
+  "familie": "tor-global-globalDemoDeaktivieren",
+  "schirm": "diagnose",
+  "braucht": [],
+  "toren": ["global.globalDemoDeaktivieren"],
+  "schritte": [
+    { "klick": "button:has-text(\"Demo AUSSCHALTEN\")" }
+  ],
+  "anmerkung": "DiagnoseView.jsx:1013-1014/927 : même bouton que globalDemoAktivieren, libellé « Demo AUSSCHALTEN » quand la démo est allumée — clic direct, sans boîte de confirmation (demoSchalten() n'ouvre frage() que pour ALLUMER). globalDemoDeaktivieren(wer,\"master\"), wer=adminName(), jamais saisi. Catalogue vérifié sans doublon."
+}

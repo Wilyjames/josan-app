@@ -1,0 +1,263 @@
+{
+  "joue_le": "2026-10-01T16:06:50.231Z",
+  "rapport": "VT2609-RZ-m01-rz-be-mitarbeiter.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-be-mitarbeiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-mitarbeiter",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil mitarbeiter)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "compte Mitarbeiter : la coquille .maapp / nav.tabbar n'a ni barre latérale ni bascule de profil, rien à assurer"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg · Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-material-qr · Material › QR-Code scannen & mitnehmen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-foto · Profil › Profilfoto ändern / entfernen : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-push · Profil › Benachrichtigungen (Push) : BLOCKED — PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». État mesuré : kein_schluessel — le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). Et .env ne la porte pas non plus. Geste : `node scripts/v10/balayage/push-schluessel-setzen.mjs beide --anwenden` (paire VAPID générée dans le processus, secrets VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT des deux mondes, clé PUBLIQUE dans .env), puis `npm run build`, déploiement, BE-BUILD.txt refixé. Le build est unique : la clé part aussi en production. L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé"
+        },
+        {
+          "ok": false,
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "KhYyBfGT",
+          "seite": "KhYyBfGT",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 1.1,
+          "stand": {
+            "seite": "KhYyBfGT",
+            "marke": "muxti7g2mcmy5",
+            "servi": "KhYyBfGT",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "KhYyBfGT",
+            "kontrolliert": true
+          },
+          "servi": "KhYyBfGT",
+          "wie": "service worker au build de la page (KhYyBfGT)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 13020,
+          "geprueft": 2,
+          "x": 6,
+          "y": 450,
+          "ziel": "DIV.maapp",
+          "druck_auf": "DIV.maapp",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "profil_einzig": "mitarbeiter",
+        "bloc-be": {
+          "profil": "mitarbeiter",
+          "gefragt": 4,
+          "bekannt": 45
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-kraftstoff-beleg": {
+          "statut": "PASS",
+          "lu": {
+            "mitarbeiter": "M01 Jonas Weber",
+            "porte": "🧾 Tankbeleg fehlt (BelegUpload)",
+            "marque": "BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG",
+            "betrag_hinterlegt": "0,00 €",
+            "karte_vorher": "⭐ Besonderheit ANGENOMMEN 🧾 TANKBELEG FEHLT 10:00 „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG ◉ Rheinstr. 5, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 € ✓ Freigegeben: 0,00 € Gesendet: 0,00 € 🧾 Tankbeleg fehlt — bitte Foto + Betrag einreichen 📷 Beleg oder PDF hinzufü",
+            "karte_nachher": "⭐ Besonderheit BELEG ERHALTEN 10:00 „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG ◉ Rheinstr. 5, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 € ✓ Freigegeben: 0,00 € Gesendet: 0,00 € 💬 Nachrichten zum Tankbeleg (0) ▾ 🧾 Beleg: 0,00 €📎 1➕ Beleg nachreichen",
+            "belegok": "🧾 Beleg: 0,00 €📎 1➕ Beleg nachreichen",
+            "anhaenge": 1,
+            "hinweis": "le montant depose est EXACTEMENT celui que la carte relit comme verse (0,00 € pour la chaine A) : aucun ecart, donc aucune dette",
+            "anker": "mitarbeiter-kraftstoff-beleg"
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-kraftstoff-beleg"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-material-qr": {
+          "statut": "PASS",
+          "lu": {
+            "scanPorte": "button.ma-mat-scan rendu et arme",
+            "wegDerFiche": "?mat=vt2609-art-absperr",
+            "artikel": "VT2609 Absperrmaterial",
+            "baustelle": "BE-EL2 Probekasten 2026-10-07",
+            "karte": "🚧 VT2609 Absperrmaterial Absperrung 1 🚧 BE-EL2 Probekasten 2026-10-07 🕒 seit 07.10.2026, 10:00 🚧M-BSPERR Material-QR-Code Antippen zum Öffnen oder Zurückbringen ↩ Ins Lager zurückbringen",
+            "verlauf": "➡ VT2609 ATWS-Set mitgenommen · VT2609-B01 Frankfurt Zustand: einsatzbereit 1 07.10.2026, 10:08",
+            "essais": [
+              {
+                "artikel": "VT2609 ATWS-Set",
+                "etat": "aucun bouton « ➡ Mitnehmen » (l homme en detient deja, ou l unite est dehors)"
+              }
+            ]
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-material-qr"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-foto": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "bild": false,
+              "initialen": true,
+              "aendernDa": true,
+              "entfernenDa": false
+            },
+            "bestaetigung": {
+              "bild": false,
+              "initialen": true,
+              "aendernDa": true,
+              "entfernenDa": false
+            },
+            "nachAendern": {
+              "bild": true,
+              "initialen": false,
+              "aendernDa": true,
+              "entfernenDa": true
+            },
+            "boite": "🗑 Profilfoto entfernen? × M01 Jonas Weber Das Bild wird endgültig gelöscht. Ein neues Foto kann jederzeit hochgeladen werden. Abbrechen Ja, entfernen",
+            "nachEntfernen": {
+              "bild": false,
+              "initialen": true,
+              "aendernDa": true,
+              "entfernenDa": false
+            }
+          },
+          "grund": "",
+          "be": [
+            "mitarbeiter-foto"
+          ]
+        },
+        "geste:BE|mitarbeiter|mitarbeiter-push": {
+          "statut": "BLOCKED",
+          "lu": {
+            "zustand": "ni chip actif ni bouton d'activation",
+            "entschieden": true,
+            "chips": [],
+            "knoepfe": [],
+            "hinweis": "Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server.",
+            "text": "🔔 BENACHRICHTIGUNGEN Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App. Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server.",
+            "diagnostic": {
+              "serviceWorker": true,
+              "pushManager": true,
+              "notification": true,
+              "permission": "default",
+              "registriert": true,
+              "etat": "kein_schluessel"
+            }
+          },
+          "grund": "PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». État mesuré : kein_schluessel — le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). Et .env ne la porte pas non plus. Geste : `node scripts/v10/balayage/push-schluessel-setzen.mjs beide --anwenden` (paire VAPID générée dans le processus, secrets VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT des deux mondes, clé PUBLIQUE dans .env), puis `npm run build`, déploiement, BE-BUILD.txt refixé. Le build est unique : la clé part aussi en production. L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé",
+          "be": [
+            "mitarbeiter-push"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 4
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 1.2,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Guten Morgen, M01 👋 · M01 Jonas Weber"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T17:06:07.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 5,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

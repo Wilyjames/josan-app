@@ -1,0 +1,567 @@
+{
+ "was": "Les portes nommées par un geste du LAUF 4 et absentes du registre du Gate Sweep.",
+ "warum": "Une liste d'exclusions se signe : toute porte hors registre est ici, avec sa classe et son motif ; une porte nouvelle hors registre rend le banc rouge.",
+ "gezeichnet": "coordination du LAUF 4, 2026-10-12, à l'intégration des onze lots",
+ "regel_etage_ecran": "/^(App\\.|storage\\.|MsgsView\\.|LohnBereich\\.|NachweisTab\\.|Stammdaten\\.|KundenStammdaten\\.|backupHerunterladen$|mutiereAnwesen$|darfEingeplantWerden$)/",
+ "namen_signiert": {
+  "gezeichnet": "coordination du LAUF 4, 2026-10-12, sur la proposition vérifiée de K5",
+  "regel": "tor nomme la porte de DOMAINE (module.verbe). Trois cas : (1) une porte existe au code → son nom ; (2) l'acte persiste sans porte → le nom signé ci-dessous, la porte reste à créer (constat classe I : l'écran écrit par un setter brut) ; (3) rien ne persiste → pas un geste d'écriture, des pas de recette ou un lesen.",
+  "umbenennungen": {
+   "stammdaten.rechtUmschalten": "rechte.schreibrechtSetzen",
+   "stammdaten.rechteStandard": "rechte.schreibrechtZuruecksetzen",
+   "useLnManagement.sakraAnschreiben": "ln.sakraAnschreiben",
+   "unterkunft/repository.unterkunftProblemMelden": "unterkunft.problemMelden",
+   "verwaltung/repository.dokumentRegelSetzen": "verwaltung.dokumentRegelSetzen",
+   "stammdaten.mitarbeiterCrud": "refusé : chaque geste porte son acte (neuerMitarbeiterMitSpur, mitarbeiterEntfernen, mitarbeiterAendern)"
+  },
+  "namen": [
+   {
+    "name": "anwesenheit.fahrtStatusMelden",
+    "schreiber": "App.mutiereAnwesen (src/legacy/App.jsx:2105, state:anwesen)"
+   },
+   {
+    "name": "dispoNachricht.senden",
+    "schreiber": "App.setMsgs / MsgsView.send (state:msgs — une clé, une file, un nom, tous les écrivains)"
+   },
+   {
+    "name": "stammdaten.mitarbeiterKontaktAendern",
+    "schreiber": "App.setStammdaten"
+   },
+   {
+    "name": "stammdaten.mitarbeiterProfilAendern",
+    "schreiber": "App.setStammdaten"
+   },
+   {
+    "name": "stammdaten.erstloginAbschliessen",
+    "schreiber": "App.setStammdaten"
+   },
+   {
+    "name": "rechte.schreibrechtSetzen",
+    "schreiber": "App.setStammdaten"
+   },
+   {
+    "name": "rechte.schreibrechtZuruecksetzen",
+    "schreiber": "App.setStammdaten"
+   },
+   {
+    "name": "kraftstoffParameter.setzen",
+    "schreiber": "App.setStammdaten"
+   },
+   {
+    "name": "stammdaten.neuerMitarbeiterMitSpur",
+    "schreiber": "App.mutiereStammdaten"
+   },
+   {
+    "name": "stammdaten.mitarbeiterEntfernen",
+    "schreiber": "App.mutiereStammdaten"
+   },
+   {
+    "name": "stammdaten.mitarbeiterAendern",
+    "schreiber": "App.mutiereStammdaten"
+   },
+   {
+    "name": "psa.melden",
+    "schreiber": "App.setPsaq"
+   },
+   {
+    "name": "profil.fotoAendern",
+    "schreiber": "App.upFoto"
+   },
+   {
+    "name": "qualifikation.registrieren",
+    "schreiber": "App.setQualis"
+   },
+   {
+    "name": "verfuegbarkeit.setzen",
+    "schreiber": "App.setVerf"
+   },
+   {
+    "name": "konto.passwortAendern",
+    "schreiber": "App.savePassword (supabase.auth.updateUser)"
+   },
+   {
+    "name": "ln.statusSetzen",
+    "schreiber": "App.setLnState"
+   },
+   {
+    "name": "kraftstoffAuswertung.berechnen",
+    "schreiber": "App.setFuelwk"
+   },
+   {
+    "name": "antrag.auNachreichen",
+    "schreiber": "AbwesenheitenView.setAntraege (SONSTIGE_KEY)"
+   },
+   {
+    "name": "lohnKonfiguration.satzSetzen",
+    "schreiber": "LohnBereich.setLohnSatz"
+   },
+   {
+    "name": "lohnKonfiguration.zuschlagSetzen",
+    "schreiber": "LohnBereich.setRegel"
+   },
+   {
+    "name": "lohnKonfiguration.pauseSetzen",
+    "schreiber": "LohnBereich.pauseSchreiben"
+   },
+   {
+    "name": "lohnKonfiguration.absenzRegelSetzen",
+    "schreiber": "LohnBereich.setAbsenzRegel"
+   },
+   {
+    "name": "lohnKonfiguration.nachweisSatzSetzen",
+    "schreiber": "NachweisTab.setVormonat"
+   },
+   {
+    "name": "kunde.stammdatenSpeichern",
+    "schreiber": "KundenStammdaten.speichern"
+   },
+   {
+    "name": "stammdaten.listeSchreiben",
+    "schreiber": "Stammdaten.schreibListe (ko-r1)",
+    "zweifel": "à vérifier : le détail de la liste n'est pas connu de K5"
+   },
+   {
+    "name": "ln.sakraAnschreiben",
+    "schreiber": "useLnManagement.sakraAnschreiben"
+   },
+   {
+    "name": "unterwegsMappe.fileAblegen",
+    "schreiber": "storage.sSet (mitarbeiter-hors-ligne)",
+    "zweifel": "domaine proposé sans certitude, à corriger si faux"
+   },
+   {
+    "name": "unterkunft.problemMelden",
+    "schreiber": "unterkunft/repository.unterkunftProblemMelden"
+   },
+   {
+    "name": "verwaltung.dokumentRegelSetzen",
+    "schreiber": "verwaltung (deux formes unifiées)"
+   },
+   {
+    "name": "global.globalDemoAktivieren"
+   },
+   {
+    "name": "global.globalDemoDeaktivieren"
+   },
+   {
+    "name": "errorLog.clearFehler"
+   },
+   {
+    "name": "backendFlag.setzeReadFrom"
+   },
+   {
+    "name": "backendFlag.setzeRollenV2"
+   },
+   {
+    "name": "backup.backupWiederherstellen"
+   },
+   {
+    "name": "backup.dashboardsZuruecksetzen"
+   },
+   {
+    "name": "backup.adminProtokolleLoeschen"
+   },
+   {
+    "name": "baustelleCascade.verwaisteBaustellendatenBereinigen"
+   },
+   {
+    "name": "dauerauftraege.dauerauftragMerken"
+   },
+   {
+    "name": "aufschub.spaeter"
+   },
+   {
+    "name": "merkliste.merkSchreiben"
+   }
+  ]
+ },
+ "stand": {
+  "gesamt": 42,
+  "etage_ecran": 5,
+  "domaene_fehlt": 35,
+  "kaskade_ohne_schirm": 2,
+  "bestaetigt_12_10": "les deux kaskade-ohne-schirm confirmees par Wilfrid dans le chat de coordination (12.10, 5- je confirme), posees par la coordination depuis la proposition de M7"
+ },
+ "tore": [
+  {
+   "tor": "App.cycVerf",
+   "klasse": "etage-ecran",
+   "genannt_von": [
+    "2026-12-14.woche3.json"
+   ],
+   "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+  },
+  {
+   "tor": "App.mutiereAnwesen",
+   "klasse": "etage-ecran",
+   "genannt_von": [
+    "2026-12-14.woche3.json"
+   ],
+   "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+  },
+  {
+   "tor": "admin-accounts.invite",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-12-11.woche3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "anwesenheit.fahrtStatusMelden",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json",
+    "2026-11-27.v3.json",
+    "2026-11-28.v3.json",
+    "2026-11-29.v3.json",
+    "2026-11-30.v3.json",
+    "2026-12-01.v3.json",
+    "2026-12-02.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "aufschub.spaeter",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-29.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "backendFlag.setzeReadFrom",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "backendFlag.setzeRollenV2",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "backupHerunterladen",
+   "klasse": "etage-ecran",
+   "genannt_von": [
+    "2026-12-12.woche3.json",
+    "2026-12-13.woche3.json"
+   ],
+   "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+  },
+  {
+   "tor": "darfEingeplantWerden",
+   "klasse": "etage-ecran",
+   "genannt_von": [
+    "2026-12-15.woche3.json"
+   ],
+   "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+  },
+  {
+   "tor": "dauerauftraege.dauerauftragMerken",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-29.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "dispoNachricht.senden",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json",
+    "2026-11-27.v3.json",
+    "2026-11-28.v3.json",
+    "2026-11-29.v3.json",
+    "2026-11-30.v3.json",
+    "2026-12-01.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "errorLog.clearFehler",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "konto.passwortAendern",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "kraftstoffAuswertung.berechnen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-29.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "kraftstoffParameter.setzen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-29.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "kunde.stammdatenSpeichern",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-28.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "ln.statusSetzen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-29.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "lohnKonfiguration.absenzRegelSetzen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-30.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "lohnKonfiguration.nachweisSatzSetzen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-30.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "lohnKonfiguration.pauseSetzen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-30.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "lohnKonfiguration.satzSetzen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-30.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "lohnKonfiguration.zuschlagSetzen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-30.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "lohnsaetze.stammdatenSchreiben",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-27.stoerung.json",
+    "2026-12-14.woche3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "merkliste.merkSchreiben",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-28.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "mutiereAnwesen",
+   "klasse": "etage-ecran",
+   "genannt_von": [
+    "2026-12-15.woche3.json"
+   ],
+   "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+  },
+  {
+   "tor": "profil.fotoAendern",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "psa.melden",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json",
+    "2026-11-30.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "qualifikation.registrieren",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "rechte.schreibrechtSetzen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-27.v3.json",
+    "2026-11-28.v3.json",
+    "2026-12-01.v3.json",
+    "2026-12-16.stoerung.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "rechte.schreibrechtZuruecksetzen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-27.v3.json",
+    "2026-12-16.stoerung.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "stammdaten.erstloginAbschliessen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-28.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "stammdaten.listeSchreiben",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-29.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "stammdaten.mitarbeiterEntfernen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-27.v3.json",
+    "2026-12-14.woche3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "stammdaten.mitarbeiterKontaktAendern",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json",
+    "2026-12-02.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "stammdaten.mitarbeiterProfilAendern",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "stammdaten.neuerMitarbeiterMitSpur",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-28.v3.json",
+    "2026-12-10.woche3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "stammdaten.rechtUmschalten",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.kontrolle.json",
+    "2026-11-27.kontrolle.json",
+    "2026-11-28.kontrolle.json",
+    "2026-11-29.kontrolle.json",
+    "2026-11-30.kontrolle.json",
+    "2026-12-02.kontrolle.json",
+    "2026-12-03.kontrolle.json",
+    "2026-12-04.kontrolle.json",
+    "2026-12-05.kontrolle.json",
+    "2026-12-05.stoerung.json",
+    "2026-12-06.kontrolle.json",
+    "2026-12-07.kontrolle.json",
+    "2026-12-08.kontrolle.json",
+    "2026-12-09.kontrolle.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "stammdaten.rechteStandard",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-12-05.stoerung.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "unterwegsMappe.fileAblegen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-29.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "verfuegbarkeit.setzen",
+   "klasse": "domaene-fehlt",
+   "genannt_von": [
+    "2026-11-26.v3.json"
+   ],
+   "grund": "Porte de domaine ABSENTE DU CODE : l'écran écrit par un setter brut (vérifié par K5 le 12.10, aucun cas 1 sur 320 gestes). Constat classe I ; le nom signé désigne la porte à créer, après le test."
+  },
+  {
+   "tor": "backup.monatOeffnenSicherung",
+   "klasse": "kaskade-ohne-schirm",
+   "genannt_von": [
+    "K11 · SCHIRM-DECKUNG-TORE.jsonl l.23 (classe tor-ohne-schirm) ; appel réel : src/modules/abschluss/repository.js:333"
+   ],
+   "grund": "Porte de cascade (filet automatique avant réouverture d'un mois clos, src/lib/backup.js:1181) : SON SEUL appelant est abschlussRepository.oeffnen (repository.js:333), déjà balayée (gate-sweep.json) et déjà écrantée (MonatsAbschluss). Le droit est vérifié UNE fois, chez l'appelant (rolleFehler) ; aucun déclencheur utilisateur indépendant n'existe (vérifié : src/ entier grepé, un seul site d'appel réel). Classe neuve (ni etage-ecran, ni domaene-fehlt ne décrit une cascade déjà droit-vérifiée) : type W0 du Gate Sweep. Proposé par M7 le 12.10.2026 (RAPPORTS/VERIF-TORE-AUSSER.md), signé par Wilfrid le même jour : exclusion, pas un écran."
+  },
+  {
+   "tor": "global.demoRaumLeeren",
+   "klasse": "kaskade-ohne-schirm",
+   "genannt_von": [
+    "K11 · SCHIRM-DECKUNG-TORE.jsonl l.181 (classe tor-ohne-schirm) ; appels réels : src/modules/demo/global.js:137 (globalDemoAktivieren) et :571 (werksReset)"
+   ],
+   "grund": "Porte de cascade (vidage de l'espace démo, src/modules/demo/global.js:465) : ses deux SEULS appelants sont globalDemoAktivieren (déjà balayée, gate-sweep.json) et werksReset (déjà écrantée, classe K11 « ecran-construit », DiagnoseView.jsx:992). Aucun déclencheur utilisateur indépendant n'existe (vérifié : src/ entier grepé, deux sites d'appel réels, les deux internes au même fichier). Classe neuve (ni etage-ecran, ni domaene-fehlt ne décrit une cascade déjà droit-vérifiée) : type W0 du Gate Sweep. Proposé par M7 le 12.10.2026 (RAPPORTS/VERIF-TORE-AUSSER.md), signé par Wilfrid le même jour : exclusion, pas un écran."
+  },
+  {
+   "tor": "antrag.auNachreichen",
+   "klasse": "etage-ecran",
+   "genannt_von": [
+    "BEWEIS-BANC-2026-11-30.jsonl:78 (2026-11-30|mitarbeiter|au-nachreichen|M10#v3)"
+   ],
+   "grund": "Le geste nomme un acte que l'app tient dans un composant et non dans le magasin : la preuve du banc le dit elle-même, NICHT_SPIELBAR, « nommée dans un composant de l'app (src/modules/abwesenheit/components/AbwesenheitenView.jsx), pas dans le magasin : ce geste se joue à l'écran ». Au code, auNachreichenFehler est une garde de validation, pas une porte d'écriture ; le registre porte koordinationRepository.berichtAnlageNachreichen, qui est un autre acte. Porte de domaine à créer, ou geste à rejouer à l'écran.",
+   "gezeichnet": "mesure de K12, 2026-10-13, sur la ligne de preuve citée ; un git revert suffit si la coordination préfère que son auteur tranche"
+  }
+ ],
+ "unterschrift_wilfrid": "Wilfrid, 12.10.2026, autorisation donnée dans le chat de coordination, au mot : « 5- tu as mon autorisation pour la signature » (et « 5- je confirme » pour les deux kaskade-ohne-schirm). Porte sur les 42 exclusions du stand (10 etage-ecran+domaene regroupés selon stand, 2 kaskade-ohne-schirm) et la section namen_signiert (38 noms, règle des trois cas, umbenennungen). Porte de sortie de la phase B, concept du 11.10 §13. Signature consignée par la coordination."
+}

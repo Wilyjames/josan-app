@@ -1,0 +1,80 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o2
+
+ ❯ src/__tests__/sim5-journal-dans-der-kette-des-schluessels.test.js (6 tests | 4 failed) 5119ms
+     × (a) la promesse du geste se tient DES QUE SA DONNEE est ecrite, sans attendre le journal 3979ms
+     × (b) le SECOND geste sur la meme clef atteint son `sSet`, journal lent ou non 251ms
+     × (c) DOCTRINE B — la saisie figure dans `ausstand` AVANT que le reseau ait repondu 263ms
+     × (d) la ligne de Verlauf NE SE PERD PAS : journal muet, elle attend et repart 140ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-journal-dans-der-kette-des-schluessels.test.js > SIM5 · le journal n'est pas dans la chaine de la clef metier > (a) la promesse du geste se tient DES QUE SA DONNEE est ecrite, sans attendre le journal
+AssertionError: le geste rend la main sur SA donnee ; il n'attend pas la ligne de Verlauf: expected 'stumm' to be 'erfuellt' // Object.is equality
+
+Expected: "erfuellt"
+Received: "stumm"
+
+ ❯ src/__tests__/sim5-journal-dans-der-kette-des-schluessels.test.js:159:7
+    157|       ende,
+    158|       "le geste rend la main sur SA donnee ; il n'attend pas la ligne …
+    159|     ).toBe("erfuellt");
+       |       ^
+    160|   });
+    161|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/__tests__/sim5-journal-dans-der-kette-des-schluessels.test.js > SIM5 · le journal n'est pas dans la chaine de la clef metier > (b) le SECOND geste sur la meme clef atteint son `sSet`, journal lent ou non
+AssertionError: les DEUX saisies atteignent leur `sSet` — la seconde n'est pas retenue derriere le journal: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/__tests__/sim5-journal-dans-der-kette-des-schluessels.test.js:176:7
+    174|       amNetz,
+    175|       "les DEUX saisies atteignent leur `sSet` — la seconde n'est pas …
+    176|     ).toBe(2);
+       |       ^
+    177|     expect(
+    178|       JSON.parse(U.tisch.get(KOORD_KEY).value).todos.map((t) => t.id),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/__tests__/sim5-journal-dans-der-kette-des-schluessels.test.js > SIM5 · le journal n'est pas dans la chaine de la clef metier > (c) DOCTRINE B — la saisie figure dans `ausstand` AVANT que le reseau ait repondu
+AssertionError: ce qui attend le reseau attend aussi SUR LE DISQUE : un onglet ferme ne perd pas la saisie: expected [] to include 'state:koordination'
+ ❯ src/__tests__/sim5-journal-dans-der-kette-des-schluessels.test.js:198:7
+    196|       S.ausstehendeSchreibungen().map((e) => e.key),
+    197|       "ce qui attend le reseau attend aussi SUR LE DISQUE : un onglet …
+    198|     ).toContain(KOORD_KEY);
+       |       ^
+    199|   });
+    200|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/__tests__/sim5-journal-dans-der-kette-des-schluessels.test.js > SIM5 · le journal n'est pas dans la chaine de la clef metier > (d) la ligne de Verlauf NE SE PERD PAS : journal muet, elle attend et repart
+AssertionError: la porte metier ne paie pas le silence du journal: expected 'stumm' to be 'erfuellt' // Object.is equality
+
+Expected: "erfuellt"
+Received: "stumm"
+
+ ❯ src/__tests__/sim5-journal-dans-der-kette-des-schluessels.test.js:209:71
+    207|     geste.catch(() => {});
+    208|     const ende = await wieEndetDas(geste, SOFORT);
+    209|     expect(ende, "la porte metier ne paie pas le silence du journal").…
+       |                                                                       ^
+    210|     U.haengt.delete(EVENTLOG_KEY);           // le journal revient
+    211|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  13:11:53
+   Duration  11.66s (transform 8.51s, setup 5.89s, import 73ms, tests 5.12s, environment 0ms)
+

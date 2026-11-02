@@ -1,0 +1,1410 @@
+[
+ {
+  "breite": 390,
+  "thema": "light",
+  "ok": false,
+  "pruef": {
+   "zeilen": 5,
+   "name_eine_zeile": true,
+   "zeilenhoehe_gleich": true,
+   "name_x_gleich": true,
+   "fn_x_gleich": true,
+   "bst_x_gleich": true,
+   "marken_rechts_gleich": false,
+   "marken_folge": true,
+   "marken_ohne_loch": false,
+   "zeilen_max": true,
+   "nichts_unter_knopf": false,
+   "nichts_ueberlaeuft": true
+  },
+  "zeilen": [
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 344,
+    "marken_r": 211,
+    "marken_folge_ok": true,
+    "luecke": 123,
+    "unter_knopf": true,
+    "zeile_h": 92,
+    "zeile_w": 344,
+    "name": {
+     "l": 116,
+     "r": 251,
+     "h": 17
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 261,
+     "r": 316,
+     "h": 22
+    },
+    "bst": {
+     "l": 116,
+     "r": 344,
+     "h": 17
+    },
+    "sakra": 70,
+    "anw": null,
+    "auto": 211,
+    "krit": null,
+    "breite": 390
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 344,
+    "marken_r": 211,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": true,
+    "zeile_h": 92,
+    "zeile_w": 344,
+    "name": {
+     "l": 116,
+     "r": 251,
+     "h": 17
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 261,
+     "r": 321,
+     "h": 22
+    },
+    "bst": {
+     "l": 116,
+     "r": 344,
+     "h": 17
+    },
+    "sakra": null,
+    "anw": null,
+    "auto": 211,
+    "krit": null,
+    "breite": 390
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 344,
+    "marken_r": 70,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": true,
+    "zeile_h": 92,
+    "zeile_w": 344,
+    "name": {
+     "l": 116,
+     "r": 251,
+     "h": 17
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 261,
+     "r": 311,
+     "h": 22
+    },
+    "bst": {
+     "l": 116,
+     "r": 344,
+     "h": 17
+    },
+    "sakra": 70,
+    "anw": null,
+    "auto": null,
+    "krit": null,
+    "breite": 390
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 344,
+    "marken_r": 298,
+    "marken_folge_ok": true,
+    "luecke": 39,
+    "unter_knopf": true,
+    "zeile_h": 92,
+    "zeile_w": 344,
+    "name": {
+     "l": 116,
+     "r": 251,
+     "h": 17
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 261,
+     "r": 316,
+     "h": 22
+    },
+    "bst": {
+     "l": 116,
+     "r": 344,
+     "h": 17
+    },
+    "sakra": null,
+    "anw": 185,
+    "auto": null,
+    "krit": 298,
+    "breite": 390
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 344,
+    "marken_r": 298,
+    "marken_folge_ok": true,
+    "luecke": 25,
+    "unter_knopf": true,
+    "zeile_h": 92,
+    "zeile_w": 344,
+    "name": {
+     "l": 116,
+     "r": 251,
+     "h": 17
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 261,
+     "r": 321,
+     "h": 22
+    },
+    "bst": {
+     "l": 116,
+     "r": 344,
+     "h": 17
+    },
+    "sakra": 70,
+    "anw": 185,
+    "auto": 211,
+    "krit": 298,
+    "breite": 390
+   }
+  ]
+ },
+ {
+  "breite": 390,
+  "thema": "dark",
+  "ok": false,
+  "pruef": {
+   "zeilen": 5,
+   "name_eine_zeile": true,
+   "zeilenhoehe_gleich": true,
+   "name_x_gleich": true,
+   "fn_x_gleich": true,
+   "bst_x_gleich": true,
+   "marken_rechts_gleich": false,
+   "marken_folge": true,
+   "marken_ohne_loch": false,
+   "zeilen_max": true,
+   "nichts_unter_knopf": false,
+   "nichts_ueberlaeuft": true
+  },
+  "zeilen": [
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 344,
+    "marken_r": 211,
+    "marken_folge_ok": true,
+    "luecke": 123,
+    "unter_knopf": true,
+    "zeile_h": 92,
+    "zeile_w": 344,
+    "name": {
+     "l": 116,
+     "r": 251,
+     "h": 17
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 261,
+     "r": 316,
+     "h": 22
+    },
+    "bst": {
+     "l": 116,
+     "r": 344,
+     "h": 17
+    },
+    "sakra": 70,
+    "anw": null,
+    "auto": 211,
+    "krit": null,
+    "breite": 390
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 344,
+    "marken_r": 211,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": true,
+    "zeile_h": 92,
+    "zeile_w": 344,
+    "name": {
+     "l": 116,
+     "r": 251,
+     "h": 17
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 261,
+     "r": 321,
+     "h": 22
+    },
+    "bst": {
+     "l": 116,
+     "r": 344,
+     "h": 17
+    },
+    "sakra": null,
+    "anw": null,
+    "auto": 211,
+    "krit": null,
+    "breite": 390
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 344,
+    "marken_r": 70,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": true,
+    "zeile_h": 92,
+    "zeile_w": 344,
+    "name": {
+     "l": 116,
+     "r": 251,
+     "h": 17
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 261,
+     "r": 311,
+     "h": 22
+    },
+    "bst": {
+     "l": 116,
+     "r": 344,
+     "h": 17
+    },
+    "sakra": 70,
+    "anw": null,
+    "auto": null,
+    "krit": null,
+    "breite": 390
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 344,
+    "marken_r": 298,
+    "marken_folge_ok": true,
+    "luecke": 39,
+    "unter_knopf": true,
+    "zeile_h": 92,
+    "zeile_w": 344,
+    "name": {
+     "l": 116,
+     "r": 251,
+     "h": 17
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 261,
+     "r": 316,
+     "h": 22
+    },
+    "bst": {
+     "l": 116,
+     "r": 344,
+     "h": 17
+    },
+    "sakra": null,
+    "anw": 185,
+    "auto": null,
+    "krit": 298,
+    "breite": 390
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 344,
+    "marken_r": 298,
+    "marken_folge_ok": true,
+    "luecke": 25,
+    "unter_knopf": true,
+    "zeile_h": 92,
+    "zeile_w": 344,
+    "name": {
+     "l": 116,
+     "r": 251,
+     "h": 17
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 261,
+     "r": 321,
+     "h": 22
+    },
+    "bst": {
+     "l": 116,
+     "r": 344,
+     "h": 17
+    },
+    "sakra": 70,
+    "anw": 185,
+    "auto": 211,
+    "krit": 298,
+    "breite": 390
+   }
+  ]
+ },
+ {
+  "breite": 768,
+  "thema": "light",
+  "ok": false,
+  "pruef": {
+   "zeilen": 5,
+   "name_eine_zeile": true,
+   "zeilenhoehe_gleich": true,
+   "name_x_gleich": true,
+   "fn_x_gleich": true,
+   "bst_x_gleich": true,
+   "marken_rechts_gleich": false,
+   "marken_folge": true,
+   "marken_ohne_loch": false,
+   "zeilen_max": false,
+   "nichts_unter_knopf": false,
+   "nichts_ueberlaeuft": true
+  },
+  "zeilen": [
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 698,
+    "marken_r": 610,
+    "marken_folge_ok": true,
+    "luecke": 124,
+    "unter_knopf": true,
+    "zeile_h": 68,
+    "zeile_w": 698,
+    "name": {
+     "l": 116,
+     "r": 605,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 615,
+     "r": 666,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 390,
+     "h": 16
+    },
+    "sakra": 470,
+    "anw": null,
+    "auto": 610,
+    "krit": null,
+    "breite": 768
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 698,
+    "marken_r": 610,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": true,
+    "zeile_h": 68,
+    "zeile_w": 698,
+    "name": {
+     "l": 116,
+     "r": 605,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 615,
+     "r": 670,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 390,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": null,
+    "auto": 610,
+    "krit": null,
+    "breite": 768
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 698,
+    "marken_r": 470,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": true,
+    "zeile_h": 68,
+    "zeile_w": 698,
+    "name": {
+     "l": 116,
+     "r": 605,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 615,
+     "r": 662,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 390,
+     "h": 16
+    },
+    "sakra": 470,
+    "anw": null,
+    "auto": null,
+    "krit": null,
+    "breite": 768
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 698,
+    "marken_r": 698,
+    "marken_folge_ok": true,
+    "luecke": 46,
+    "unter_knopf": true,
+    "zeile_h": 68,
+    "zeile_w": 698,
+    "name": {
+     "l": 116,
+     "r": 605,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 615,
+     "r": 666,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 390,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": 585,
+    "auto": null,
+    "krit": 698,
+    "breite": 768
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 698,
+    "marken_r": 698,
+    "marken_folge_ok": true,
+    "luecke": 33,
+    "unter_knopf": true,
+    "zeile_h": 68,
+    "zeile_w": 698,
+    "name": {
+     "l": 116,
+     "r": 605,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 615,
+     "r": 670,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 390,
+     "h": 16
+    },
+    "sakra": 470,
+    "anw": 585,
+    "auto": 610,
+    "krit": 698,
+    "breite": 768
+   }
+  ]
+ },
+ {
+  "breite": 768,
+  "thema": "dark",
+  "ok": false,
+  "pruef": {
+   "zeilen": 5,
+   "name_eine_zeile": true,
+   "zeilenhoehe_gleich": true,
+   "name_x_gleich": true,
+   "fn_x_gleich": true,
+   "bst_x_gleich": true,
+   "marken_rechts_gleich": false,
+   "marken_folge": true,
+   "marken_ohne_loch": false,
+   "zeilen_max": false,
+   "nichts_unter_knopf": false,
+   "nichts_ueberlaeuft": true
+  },
+  "zeilen": [
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 698,
+    "marken_r": 610,
+    "marken_folge_ok": true,
+    "luecke": 124,
+    "unter_knopf": true,
+    "zeile_h": 68,
+    "zeile_w": 698,
+    "name": {
+     "l": 116,
+     "r": 605,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 615,
+     "r": 666,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 390,
+     "h": 16
+    },
+    "sakra": 470,
+    "anw": null,
+    "auto": 610,
+    "krit": null,
+    "breite": 768
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 698,
+    "marken_r": 610,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": true,
+    "zeile_h": 68,
+    "zeile_w": 698,
+    "name": {
+     "l": 116,
+     "r": 605,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 615,
+     "r": 670,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 390,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": null,
+    "auto": 610,
+    "krit": null,
+    "breite": 768
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 698,
+    "marken_r": 470,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": true,
+    "zeile_h": 68,
+    "zeile_w": 698,
+    "name": {
+     "l": 116,
+     "r": 605,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 615,
+     "r": 662,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 390,
+     "h": 16
+    },
+    "sakra": 470,
+    "anw": null,
+    "auto": null,
+    "krit": null,
+    "breite": 768
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 698,
+    "marken_r": 698,
+    "marken_folge_ok": true,
+    "luecke": 46,
+    "unter_knopf": true,
+    "zeile_h": 68,
+    "zeile_w": 698,
+    "name": {
+     "l": 116,
+     "r": 605,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 615,
+     "r": 666,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 390,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": 585,
+    "auto": null,
+    "krit": 698,
+    "breite": 768
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 698,
+    "marken_r": 698,
+    "marken_folge_ok": true,
+    "luecke": 33,
+    "unter_knopf": true,
+    "zeile_h": 68,
+    "zeile_w": 698,
+    "name": {
+     "l": 116,
+     "r": 605,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 615,
+     "r": 670,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 390,
+     "h": 16
+    },
+    "sakra": 470,
+    "anw": 585,
+    "auto": 610,
+    "krit": 698,
+    "breite": 768
+   }
+  ]
+ },
+ {
+  "breite": 1280,
+  "thema": "light",
+  "ok": false,
+  "pruef": {
+   "zeilen": 5,
+   "name_eine_zeile": true,
+   "zeilenhoehe_gleich": true,
+   "name_x_gleich": true,
+   "fn_x_gleich": true,
+   "bst_x_gleich": true,
+   "marken_rechts_gleich": false,
+   "marken_folge": true,
+   "marken_ohne_loch": false,
+   "zeilen_max": false,
+   "nichts_unter_knopf": true,
+   "nichts_ueberlaeuft": true
+  },
+  "zeilen": [
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 476,
+    "marken_r": 210,
+    "marken_folge_ok": true,
+    "luecke": 124,
+    "unter_knopf": false,
+    "zeile_h": 92,
+    "zeile_w": 476,
+    "name": {
+     "l": 116,
+     "r": 383,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 393,
+     "r": 444,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 476,
+     "h": 16
+    },
+    "sakra": 70,
+    "anw": null,
+    "auto": 210,
+    "krit": null,
+    "breite": 1280
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 476,
+    "marken_r": 210,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": false,
+    "zeile_h": 92,
+    "zeile_w": 476,
+    "name": {
+     "l": 116,
+     "r": 383,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 393,
+     "r": 448,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 476,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": null,
+    "auto": 210,
+    "krit": null,
+    "breite": 1280
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 476,
+    "marken_r": 70,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": false,
+    "zeile_h": 92,
+    "zeile_w": 476,
+    "name": {
+     "l": 116,
+     "r": 383,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 393,
+     "r": 440,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 476,
+     "h": 16
+    },
+    "sakra": 70,
+    "anw": null,
+    "auto": null,
+    "krit": null,
+    "breite": 1280
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 476,
+    "marken_r": 298,
+    "marken_folge_ok": true,
+    "luecke": 46,
+    "unter_knopf": false,
+    "zeile_h": 92,
+    "zeile_w": 476,
+    "name": {
+     "l": 116,
+     "r": 383,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 393,
+     "r": 444,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 476,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": 185,
+    "auto": null,
+    "krit": 298,
+    "breite": 1280
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 476,
+    "marken_r": 298,
+    "marken_folge_ok": true,
+    "luecke": 33,
+    "unter_knopf": false,
+    "zeile_h": 92,
+    "zeile_w": 476,
+    "name": {
+     "l": 116,
+     "r": 383,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 393,
+     "r": 448,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 476,
+     "h": 16
+    },
+    "sakra": 70,
+    "anw": 185,
+    "auto": 210,
+    "krit": 298,
+    "breite": 1280
+   }
+  ]
+ },
+ {
+  "breite": 1280,
+  "thema": "dark",
+  "ok": false,
+  "pruef": {
+   "zeilen": 5,
+   "name_eine_zeile": true,
+   "zeilenhoehe_gleich": true,
+   "name_x_gleich": true,
+   "fn_x_gleich": true,
+   "bst_x_gleich": true,
+   "marken_rechts_gleich": false,
+   "marken_folge": true,
+   "marken_ohne_loch": false,
+   "zeilen_max": false,
+   "nichts_unter_knopf": true,
+   "nichts_ueberlaeuft": true
+  },
+  "zeilen": [
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 476,
+    "marken_r": 210,
+    "marken_folge_ok": true,
+    "luecke": 124,
+    "unter_knopf": false,
+    "zeile_h": 92,
+    "zeile_w": 476,
+    "name": {
+     "l": 116,
+     "r": 383,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 393,
+     "r": 444,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 476,
+     "h": 16
+    },
+    "sakra": 70,
+    "anw": null,
+    "auto": 210,
+    "krit": null,
+    "breite": 1280
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 476,
+    "marken_r": 210,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": false,
+    "zeile_h": 92,
+    "zeile_w": 476,
+    "name": {
+     "l": 116,
+     "r": 383,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 393,
+     "r": 448,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 476,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": null,
+    "auto": 210,
+    "krit": null,
+    "breite": 1280
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 476,
+    "marken_r": 70,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": false,
+    "zeile_h": 92,
+    "zeile_w": 476,
+    "name": {
+     "l": 116,
+     "r": 383,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 393,
+     "r": 440,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 476,
+     "h": 16
+    },
+    "sakra": 70,
+    "anw": null,
+    "auto": null,
+    "krit": null,
+    "breite": 1280
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 476,
+    "marken_r": 298,
+    "marken_folge_ok": true,
+    "luecke": 46,
+    "unter_knopf": false,
+    "zeile_h": 92,
+    "zeile_w": 476,
+    "name": {
+     "l": 116,
+     "r": 383,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 393,
+     "r": 444,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 476,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": 185,
+    "auto": null,
+    "krit": 298,
+    "breite": 1280
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 476,
+    "marken_r": 298,
+    "marken_folge_ok": true,
+    "luecke": 33,
+    "unter_knopf": false,
+    "zeile_h": 92,
+    "zeile_w": 476,
+    "name": {
+     "l": 116,
+     "r": 383,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 393,
+     "r": 448,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 476,
+     "h": 16
+    },
+    "sakra": 70,
+    "anw": 185,
+    "auto": 210,
+    "krit": 298,
+    "breite": 1280
+   }
+  ]
+ },
+ {
+  "breite": 1700,
+  "thema": "light",
+  "ok": false,
+  "pruef": {
+   "zeilen": 5,
+   "name_eine_zeile": true,
+   "zeilenhoehe_gleich": true,
+   "name_x_gleich": true,
+   "fn_x_gleich": true,
+   "bst_x_gleich": true,
+   "marken_rechts_gleich": false,
+   "marken_folge": true,
+   "marken_ohne_loch": false,
+   "zeilen_max": false,
+   "nichts_unter_knopf": true,
+   "nichts_ueberlaeuft": true
+  },
+  "zeilen": [
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 705,
+    "marken_r": 617,
+    "marken_folge_ok": true,
+    "luecke": 124,
+    "unter_knopf": false,
+    "zeile_h": 68,
+    "zeile_w": 705,
+    "name": {
+     "l": 116,
+     "r": 611,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 621,
+     "r": 672,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 397,
+     "h": 16
+    },
+    "sakra": 477,
+    "anw": null,
+    "auto": 617,
+    "krit": null,
+    "breite": 1700
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 705,
+    "marken_r": 617,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": false,
+    "zeile_h": 68,
+    "zeile_w": 705,
+    "name": {
+     "l": 116,
+     "r": 611,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 621,
+     "r": 676,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 397,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": null,
+    "auto": 617,
+    "krit": null,
+    "breite": 1700
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 705,
+    "marken_r": 477,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": false,
+    "zeile_h": 68,
+    "zeile_w": 705,
+    "name": {
+     "l": 116,
+     "r": 611,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 621,
+     "r": 668,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 397,
+     "h": 16
+    },
+    "sakra": 477,
+    "anw": null,
+    "auto": null,
+    "krit": null,
+    "breite": 1700
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 705,
+    "marken_r": 705,
+    "marken_folge_ok": true,
+    "luecke": 46,
+    "unter_knopf": false,
+    "zeile_h": 68,
+    "zeile_w": 705,
+    "name": {
+     "l": 116,
+     "r": 611,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 621,
+     "r": 672,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 397,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": 592,
+    "auto": null,
+    "krit": 705,
+    "breite": 1700
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 705,
+    "marken_r": 705,
+    "marken_folge_ok": true,
+    "luecke": 33,
+    "unter_knopf": false,
+    "zeile_h": 68,
+    "zeile_w": 705,
+    "name": {
+     "l": 116,
+     "r": 611,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 621,
+     "r": 676,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 397,
+     "h": 16
+    },
+    "sakra": 477,
+    "anw": 592,
+    "auto": 617,
+    "krit": 705,
+    "breite": 1700
+   }
+  ]
+ },
+ {
+  "breite": 1700,
+  "thema": "dark",
+  "ok": false,
+  "pruef": {
+   "zeilen": 5,
+   "name_eine_zeile": true,
+   "zeilenhoehe_gleich": true,
+   "name_x_gleich": true,
+   "fn_x_gleich": true,
+   "bst_x_gleich": true,
+   "marken_rechts_gleich": false,
+   "marken_folge": true,
+   "marken_ohne_loch": false,
+   "zeilen_max": false,
+   "nichts_unter_knopf": true,
+   "nichts_ueberlaeuft": true
+  },
+  "zeilen": [
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 705,
+    "marken_r": 617,
+    "marken_folge_ok": true,
+    "luecke": 124,
+    "unter_knopf": false,
+    "zeile_h": 68,
+    "zeile_w": 705,
+    "name": {
+     "l": 116,
+     "r": 611,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 621,
+     "r": 672,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 397,
+     "h": 16
+    },
+    "sakra": 477,
+    "anw": null,
+    "auto": 617,
+    "krit": null,
+    "breite": 1700
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 705,
+    "marken_r": 617,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": false,
+    "zeile_h": 68,
+    "zeile_w": 705,
+    "name": {
+     "l": 116,
+     "r": 611,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 621,
+     "r": 676,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 397,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": null,
+    "auto": 617,
+    "krit": null,
+    "breite": 1700
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 705,
+    "marken_r": 477,
+    "marken_folge_ok": true,
+    "luecke": 0,
+    "unter_knopf": false,
+    "zeile_h": 68,
+    "zeile_w": 705,
+    "name": {
+     "l": 116,
+     "r": 611,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 621,
+     "r": 668,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 397,
+     "h": 16
+    },
+    "sakra": 477,
+    "anw": null,
+    "auto": null,
+    "krit": null,
+    "breite": 1700
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 705,
+    "marken_r": 705,
+    "marken_folge_ok": true,
+    "luecke": 46,
+    "unter_knopf": false,
+    "zeile_h": 68,
+    "zeile_w": 705,
+    "name": {
+     "l": 116,
+     "r": 611,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 621,
+     "r": 672,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 397,
+     "h": 16
+    },
+    "sakra": null,
+    "anw": 592,
+    "auto": null,
+    "krit": 705,
+    "breite": 1700
+   },
+   {
+    "sichtzeilen": 3,
+    "karte_inhalt": 705,
+    "marken_r": 705,
+    "marken_folge_ok": true,
+    "luecke": 33,
+    "unter_knopf": false,
+    "zeile_h": 68,
+    "zeile_w": 705,
+    "name": {
+     "l": 116,
+     "r": 611,
+     "h": 16
+    },
+    "name_zeilen": 1,
+    "fn": {
+     "l": 621,
+     "r": 676,
+     "h": 20
+    },
+    "bst": {
+     "l": 116,
+     "r": 397,
+     "h": 16
+    },
+    "sakra": 477,
+    "anw": 592,
+    "auto": 617,
+    "krit": 705,
+    "breite": 1700
+   }
+  ]
+ }
+]

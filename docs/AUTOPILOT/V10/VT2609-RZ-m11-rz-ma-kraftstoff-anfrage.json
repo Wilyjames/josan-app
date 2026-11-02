@@ -1,0 +1,150 @@
+{
+  "joue_le": "2026-09-13T10:15:45.457Z",
+  "rapport": "VT2609-RZ-m11-rz-ma-kraftstoff-anfrage.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m11 --filtre rz-ma-kraftstoff-anfrage",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "origine": "VT2609 · famille ks-anfrage (Drehbuch, profil mNN) — KraftstoffAnfrage.jsx, stepper 5 étapes",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-05|einsatzleiter|2 · Kraftstoff-Anfrage nr 12 pour M11, VT2609-B03 Karlsruhe, 500 € · Umweg : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D0g6b5vb",
+          "seite": "D0g6b5vb",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-10-05|einsatzleiter|2:etape1_liste": {
+          "kfs_schicht_da": true
+        },
+        "geste:2026-10-05|einsatzleiter|2:schicht_etat": {
+          "trouve": true,
+          "duJour": false,
+          "idx": 9,
+          "wie": "la plus recente de ce chantier au jour du geste ou avant",
+          "datum_gewaehlt": "2026-10-04",
+          "tag_des_gestes": "2026-10-05",
+          "bestaetigt": true,
+          "texte": "04/10/26 SUNDAY VT2609-B03 Karlsruhe 06:00-18:00 · 350 HBÜP"
+        },
+        "geste:2026-10-05|einsatzleiter|2:adresses": {
+          "avant": [
+            "Bahnhofplatz 1a, 76137 Karlsruhe",
+            "Bahnhofplatz 1a, 76137 Karlsruhe"
+          ],
+          "start_pose": "Bahnhofstraße 1, 76137 Karlsruhe",
+          "ziel_pose": "Bahnhofstraße 1, 76137 Karlsruhe"
+        },
+        "geste:2026-10-05|einsatzleiter|2:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "KA-VT 2603 · Pritsche Karlsruhe 8,2 l/100 km · ⭐ Assigned to you ✓"
+        },
+        "geste:2026-10-05|einsatzleiter|2:recap": "M11 Sarah Collins Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 100 % House default Default system High legibility Serif Narrow Monospace Technical Geometric Elegant Classic Book face Newspaper English antiqua Bold Soft Calm Compact Friendly Typewriter Console Poster Engraved Handwriting Note paper 37 MS Plan Hours Chat 2 Equipment Requests Profile ‹ Back to requests ⛽ My requests + New request ✓ SHIFT ✓ START ✓ DETOURS ✓ VEHICLE 5 SEND Check everything & send 🛠 SHIFT VT2609-B03 Karlsruhe · Sunday 04/10/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstr",
+        "geste:2026-10-05|einsatzleiter|2:meine_anfragen_da": {
+          "carte_du_chantier": true
+        },
+        "geste:2026-10-05|einsatzleiter|2:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B03 Karlsruhe SUBMITTED 06:00 Sunday 04/10/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 0,00 €"
+          ]
+        },
+        "geste:2026-10-05|einsatzleiter|2": {
+          "statut": "PASS",
+          "lu": {
+            "identifiant_ecran": "Mitarbeiter=M11 Sarah Collins · Baustelle=VT2609-B03 Karlsruhe · jour=2026-10-05 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 0,00 €"
+            ],
+            "betrag_monde": 500,
+            "nr_monde": 12,
+            "fall": "Umweg",
+            "carte": "🛠 VT2609-B03 Karlsruhe SUBMITTED 06:00 Sunday 04/10/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ≈ 0 km ⇄ Proposal: 0,00 €"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m11",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Good morning, M11 👋 · M11 Sarah Collins"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T11:10:10.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m11\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

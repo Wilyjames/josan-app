@@ -1,0 +1,252 @@
+// ============================================================
+//  LA PORTE DES ABSENCES — `state:antraege` en a enfin une.
+//
+//  05.09.2026 · S36, TROISIEME OUVERTURE. Le bilan des cent scenarios la
+//  rend telle quelle (SZENARIEN-100-BILANZ-FINAL-2026-09-05.md, section 5.4,
+//  point 7) : la garde du chevauchement est une garde d'ECRAN ; deux postes
+//  a trois secondes d'ecart peuvent la franchir tous les deux, et la garde
+//  definitive vit dans une porte de repository.
+//
+//  CE QUI ETAIT MESURE. `abwesenheitUeberschneidung` est une regle PURE, et
+//  les trois gestes qui creent ou accordent une absence la consultaient sur
+//  la liste que REACT tenait au moment du rendu :
+//   · la saisie bureau (`telErfassen`, n°103) ;
+//   · le depot du Mitarbeiter (`submit`, S25) ;
+//   · l'accord du decideur (`setStatus`, decision 15).
+//  Trois lectures d'un etat qui n'est deja plus le vrai. Le poste A ecrit a
+//  11 h 03 min 04 s, le poste B tient encore la liste d'avant a 11 h 03 min
+//  07 s : sa garde ne voit rien, et deux absences naissent pour les memes
+//  jours. Le banc R04 · transversal l'avait meme ECRIT en toutes lettres —
+//  les Urlaub/Krank naissent dans l'ecran, cette frontiere n'a aucune porte
+//  testable en machine. C'est cette phrase-la que ce fichier perime.
+//
+//  CE QUE LA PORTE FAIT, ET CE QU'ELLE NE FAIT PAS.
+//   · Elle RELIT le magasin (`sGet`) JUSTE AVANT d'ecrire, dans la file
+//     d'ecriture de la cle (`seriellesRepository`) : la relecture voit donc
+//     toujours la derniere verite, et deux gestes du meme onglet ne se
+//     chevauchent plus. Le modele existe ailleurs dans la maison
+//     (verwaltungRepository, antraegeEntfallenLassen) ; il descend ici.
+//   · Elle ECRIT la liste FRAICHE, jamais celle de l'ecran : ce qu'un autre
+//     poste a pose entre-temps survit a notre ecriture.
+//   · Elle ne juge que ce que la maison juge deja : la regle du chevauchement
+//     reste `abwesenheitUeberschneidung` (module abwesenheit) et le verdict de
+//     l'accord reste `ueberschneidungVerdikt` (module antraege, decision 15).
+//     Une seconde regle ecrite ici serait une seconde verite.
+//   · Le n°111 ne bouge pas d'un cran : un Krank pose dans un Urlaub approuve
+//     est de TYPE different, la regle pure le laisse passer, et cette porte
+//     ne rajoute rien par-dessus.
+//   · Elle N'ECRIT PAS elle-meme : `setAntraege` reste l'UNIQUE ecrivain de
+//     `state:antraege` (n°213, n°119 — il rend le verdict de son ecriture).
+//     La porte lui passe la liste fraiche et lui demande son verdict. Sans
+//     ecrivain, elle refuse de partir : une porte qui ecrirait seule ferait
+//     un deuxieme ecrivain, c'est-a-dire le defaut d'a cote.
+//   · Elle ne NOMME pas la periode : elle rend le conflit BRUT. La phrase se
+//     compose chez le lecteur (`ueberschneidungZeitraum` + `tt(...)`), comme
+//     partout ailleurs — un gabarit ne se traduit pas.
+//
+//  L'ECRAN GARDE SA GARDE. Elle previent TOT, avant le fichier joint, avant
+//  le journal, avant la cloche : c'est ce que S25 et S36 exigent d'elle. Ce
+//  qu'elle perd, c'est le dernier mot.
+// ============================================================
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js";
+import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
+import { ueberschneidungVerdikt } from "../antraege/logic.js";
+
+/** Urlaub/Krank vivent ici — la cle que `setAntraege` ecrit (App.jsx). */
+export const ABWESENHEIT_KEY = "state:antraege";
+
+/** L'etat des absences tel qu'il est MAINTENANT, jamais celui du rendu. */
+async function frischeListe() {
+  const l = await sGet(ABWESENHEIT_KEY, []);
+  return Array.isArray(l) ? l : [];
+}
+
+/** La porte ne tient pas la plume : elle la passe a l'unique ecrivain et
+ *  attend son verdict (n°119 — ce qui a des consequences attend de savoir). */
+async function durchSchreiber(schreibe, liste) {
+  if (typeof schreibe !== "function")
+    throw new Error("Diese Tuer schreibt nie allein — der Schreiber fehlt");
+  return (await schreibe(liste)) !== false;
+}
+
+/** Ce qu'on compare a l'etat frais : l'absence telle qu'elle occupe des jours. */
+const alsAbwesenheit = (a) => ({ typ: a && a.typ, name: a && a.name,
+  von: a && a.von, bis: (a && a.bis) || (a && a.von) });
+
+// 27.10.2026 · R3.2 F9 — l'écrivain de `schreibe: "direkt"` : la Krankmeldung
+// « zu klären » née d'un constat de Durchführung n'a pas d'écran, donc pas de
+// `setAntraege`. La porte le prend DANS sa file et sous sa garde, et il laisse
+// sa trace (n°158), comme la saisie téléphonique.
+const direktSchreiber = (neu, akteur) => async (liste) => {
+  await sSet(ABWESENHEIT_KEY, liste);
+  await logEreignis({ domaene: "antraege", aktion: "antrag_aus_durchfuehrung", akteur: akteur || null,
+    nachher: neu.status, grund: "Durchführung: Krank gemeldet — zu klären",
+    ref: { antragId: neu.id, typ: neu.typ, name: neu.name, von: neu.von, bis: neu.bis } })
+    .catch((e) => console.warn("[abwesenheit] Verlauf", e));
+  return true;
+};
+
+const kv = {
+  /** Lecture pure — hors file d'attente. */
+  async liste() {
+    return frischeListe();
+  },
+
+  /**
+   * LA PORTE DE LA SAISIE ET DU DEPOT — relit, puis ecrit.
+   *   `neu`      : l'absence envisagee, avec son id deja frappe ;
+   *   `schreibe` : l'unique ecrivain de la cle (`setAntraege`).
+   * → { ok, konflikt, datumFehler, doppelt, antraege }
+   *   · `datumFehler` non nul : la periode n'est pas faite de JOURS — RIEN n'a
+   *     ete ecrit, et il nomme le champ et la valeur lue (S23, KONF2) ;
+   *   · `konflikt` non nul : RIEN n'a ete ecrit, et il nomme la periode ;
+   *   · `doppelt` : ce depot existe deja sur l'etat frais (S37, un rejeu ne
+   *     fabrique pas une seconde ligne) — rien a ecrire, et ce n'est pas une
+   *     faute ;
+   *   · `ok` faux sans conflit : l'ecriture elle-meme n'a pas tenu, et
+   *     `spiegelSchreiben` l'a deja dit a l'utilisateur.
+   *
+   * 31.10.2026 · FEHLER 71 — CE QUE CETTE PORTE POSE, SA SOEUR LE REPREND.
+   * @rueckweg entscheiden
+   *   Une absence deposee ne s'efface jamais : la decision la CLOT, sur la
+   *   meme cle, dans la meme file, par le meme ecrivain — `abgelehnt` pour
+   *   une demande ouverte, `storniert` (motif obligatoire a l'ecran) pour une
+   *   absence accordee. Ces statuts n'occupent plus aucun jour
+   *   (`abwesenheitUeberschneidung`), la ligne reste. Le balayage ne lisait
+   *   pas cette paire : le nom `entscheiden` ne dit pas « retour ».
+   */
+  async erfassen({ neu, schreibe, akteur = null } = {}) {
+    if (!neu || !neu.id) throw new Error("Antrag ohne Kennung");
+    // R3.3 · F2 : une Krankmeldung déposée AVEC son AU porte le fait `auVorhanden`
+    // — la seule trace que voit qui ne lit pas la santé (Lohn).
+    if (neu.typ === "krank" && String(neu.fileId || "").trim() && neu.auVorhanden !== true) neu = { ...neu, auVorhanden: true };
+    // 27.10.2026 · R3.2 F9 — sans écran, la porte prend `direktSchreiber`.
+    if (schreibe === "direkt") schreibe = direktSchreiber(neu, akteur);
+    const frisch = await frischeListe();
+    // 05.09.2026 · S23 (KONF2) — LA FORME AVANT TOUT LE RESTE. Une periode qui
+    // n'est pas faite de jours ne se compare a rien (« 61005-02- » n'est en
+    // conflit avec personne) : la garde du chevauchement la laisserait passer,
+    // et la maison ecrirait un conge que rien ne decompte. Le refus tombe donc
+    // AVANT la relecture, avant l'ecriture, avant le journal et la cloche.
+    const datumFehler = abwesenheitDatumFehler(alsAbwesenheit(neu));
+    if (datumFehler) return { ok: false, konflikt: null, datumFehler,
+      doppelt: false, antraege: frisch };
+    if (frisch.some((x) => x && x.id === neu.id))
+      return { ok: true, konflikt: null, datumFehler: null, doppelt: true, antraege: frisch };
+    // LA RELECTURE-AVANT-ECRITURE : la meme regle que l'ecran, sur l'etat que
+    // l'ecran ne pouvait pas connaitre.
+    const konflikt = abwesenheitUeberschneidung(frisch, alsAbwesenheit(neu),
+      { ignoriereId: neu.id });
+    if (konflikt) return { ok: false, konflikt, datumFehler: null, doppelt: false, antraege: frisch };
+    const liste = [...frisch, neu];
+    return { ok: await durchSchreiber(schreibe, liste), konflikt: null,
+      datumFehler: null, doppelt: false, antraege: liste };
+  },
+
+  /**
+   * LA PORTE DE LA DECISION — relit, puis ecrit (decision 15).
+   *   `id` / `status` / `grund` : la decision que le decideur veut poser ;
+   *   `schreibe` : l'unique ecrivain de la cle.
+   * → { ok, rueckfrage, verdikt, konflikt, antrag, antraege, fehlt }
+   *   · `rueckfrage` : un accord tombe sur une absence DEJA EN VIGUEUR
+   *     apparue depuis le rendu — RIEN n'a ete ecrit, l'appelant pose la
+   *     question et suspend (le verdict vient de `ueberschneidungVerdikt`,
+   *     jamais d'un `if` ecrit ici) ;
+   *   · `fehlt` : la demande n'existe plus sur l'etat frais — on n'invente
+   *     pas une ligne pour la decision de quelqu'un.
+   */
+  async entscheiden({ id, status, grund = null, jetzt = null, schreibe } = {}) {
+    const frisch = await frischeListe();
+    const a = frisch.find((x) => x && x.id === id) || null;
+    if (!a) return { ok: false, rueckfrage: false, verdikt: null, konflikt: null,
+      antrag: null, antraege: frisch, fehlt: true };
+    const konflikt = abwesenheitUeberschneidung(frisch, alsAbwesenheit(a),
+      { ignoriereId: a.id });
+    // Re-poser le statut qu'une demande porte DEJA n'est pas une seconde
+    // absence : le geste est sans effet, et il ne se suspend pas.
+    const verdikt = a.status === status ? null : ueberschneidungVerdikt(status, konflikt);
+    if (verdikt) return { ok: false, rueckfrage: true, verdikt, konflikt,
+      antrag: a, antraege: frisch, fehlt: false };
+    // 27.10.2026 · R3.2 — UN SECOND CLIC N'EST PAS UNE SECONDE DÉCISION. L'état
+    // frais porte déjà ce statut (et ce motif) : rien à écrire, et l'appelant ne
+    // rejoue aucune suite (compte, libération, message).
+    if (a.status === status && (!grund || a.grund === grund))
+      return { ok: true, unveraendert: true, rueckfrage: false, verdikt: null, konflikt: null,
+        antrag: a, antraege: frisch, fehlt: false };
+    const stempel = jetzt || new Date().toISOString();
+    const liste = frisch.map((x) => (x && x.id === id
+      ? { ...x, status, ...(grund ? { grund } : {}), entschieden: stempel }
+      : x));
+    return { ok: await durchSchreiber(schreibe, liste), rueckfrage: false,
+      verdikt: null, konflikt: null, antrag: a, antraege: liste, fehlt: false };
+  },
+
+  /**
+   * 31.10.2026 · FEHLER 71 (b) — LE MITARBEITER REPREND SA PROPRE DEMANDE.
+   * Derriere le schalter `read_from["abwesenheit:selbstrueckzug"] = "an"`.
+   * STANDARD AUS (absent ou toute autre valeur) : la porte refuse et n'ecrit
+   * rien — l'etat de Prod ne change pas.
+   *   · seulement SA ligne (`name` = `wer`), et seulement tant que personne
+   *     n'a tranche (`abwesenheitUnentschieden`) : une decision prise reste
+   *     a la Disposition (`entscheiden`, « → stornieren » avec motif) ;
+   *   · une MARQUE, jamais une suppression : `storniert`, le statut que tous
+   *     les lecteurs connaissent deja (groupe « Storniert », jours liberes,
+   *     aucun jour n'etait decompte), plus `zurueckgezogenVon/Am` ;
+   *   · le motif est du, et la trace part (n°158) ;
+   *   · aucun droit neuf : la porte ne s'ouvre qu'a l'auteur de la ligne.
+   *   · un second clic sur SA reprise deja posee rend { ok, unveraendert }
+   *     sans ecrire (ni ecrivain, ni seconde trace) ;
+   * → { ok, unveraendert?, aus, fehlt, fremd, entschieden, antrag, antraege }
+   */
+  async zurueckziehen({ id, wer, grund, jetzt = null, schreibe, schalter = null } = {}) {
+    const frisch = await frischeListe();
+    const nein = (was) => ({ ok: false, aus: false, fehlt: false, fremd: false,
+      entschieden: false, ...was, antrag: null, antraege: frisch });
+    if (!(await selbstrueckzugAn(schalter))) return nein({ aus: true });
+    if (!String(grund || "").trim()) throw new Error("Grund ist Pflicht");
+    const a = frisch.find((x) => x && x.id === id) || null;
+    if (!a || a.deletedAt) return nein({ fehlt: true });
+    const ich = String(wer || "").trim().toLowerCase();
+    if (!ich || String(a.name || "").trim().toLowerCase() !== ich) return nein({ fremd: true });
+    // Un second clic n'est pas une seconde reprise : SA reprise est deja posee
+    // sur l'etat frais, rien a ecrire (meme regle que `entscheiden`, l.174).
+    if (a.status === "storniert" && String(a.zurueckgezogenVon || "").trim().toLowerCase() === ich)
+      return { ok: true, unveraendert: true, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: a, antraege: frisch };
+    if (!abwesenheitUnentschieden(a.status)) return nein({ entschieden: true });
+    const stempel = jetzt || new Date().toISOString();
+    const neu = { ...a, status: "storniert", grund: String(grund).trim(),
+      zurueckgezogenVon: String(wer).trim(), zurueckgezogenAm: stempel };
+    const liste = frisch.map((x) => (x && x.id === id ? neu : x));
+    const ok = await durchSchreiber(schreibe, liste);
+    if (ok) await logEreignis({ domaene: "antraege", aktion: "antrag_zurueckgezogen", akteur: neu.zurueckgezogenVon,
+      vorher: a.status, nachher: "storniert", grund: neu.grund,
+      ref: { antragId: a.id, typ: a.typ, name: a.name, von: a.von || null, bis: a.bis || null, selbst: true } })
+      .catch((e) => console.warn("[abwesenheit] Verlauf", e));
+    return { ok, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: neu, antraege: liste };
+  },
+
+};
+
+/** Le schalter de `zurueckziehen` — STANDARD AUS. Un booleen passe par
+ *  l'appelant (banc) l'emporte ; sinon `read_from` (backendFlag.schalterAn),
+ *  et toute erreur de lecture vaut AUS. */
+export const SELBSTRUECKZUG_SCHALTER = "abwesenheit:selbstrueckzug";
+async function selbstrueckzugAn(schalter) {
+  if (typeof schalter === "boolean") return schalter;
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(SELBSTRUECKZUG_SCHALTER) === true;
+  } catch { return false; }
+}
+
+export const _abwesenheitTorRoh = kv;
+/** La porte, dans la file d'ecriture de SA cle : deux gestes ne se
+ *  chevauchent plus, et le second relit ce que le premier a ecrit. */
+export const abwesenheitTor = seriellesRepository(ABWESENHEIT_KEY, kv,
+  { nurLesen: ["liste"],
+  // 17.09.2026 — domaine `abwesenheit` : EXACTEMENT les profils qui peuvent
+  // ouvrir la vue « abwesenheiten » aujourd'hui. Le Mitarbeiter, lui, n'a pas
+  // de profil Dispo : la garde se tait pour lui (il depose un Antrag).
+  wache: torWache("abwesenheit"),
+});

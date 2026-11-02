@@ -1,0 +1,278 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc1b-preuve-du-semis-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:09:28.233Z",
+ "pourquoi": "La passe 15 a rendu des agrégats indécidables : 0 € chez Daria se lit pareil si le semis n'a jamais été en terre, et 152 € chez Cem n'est pas une journée d'Urlaub tant que la journée n'est pas vue. Je prouve le semis AVANT de juger.",
+ "sources_de_code": [
+  "src/modules/lohn/nachweis.js:1175-1180 — genehmigt + gleicherName, sinon rien",
+  "src/lib/lohn.js:1097 kategorienLohn — Grundlohn NU",
+  "src/modules/lohn/logic.js:272 — les absences payées entrent au Brutto",
+  "src/modules/lohn/nachweis.js:1209 — les surfaces chantier n'envoient jamais `buero`",
+  "src/lib/roles.js:354 — la ligne `lohn` porte `abwesenheiten`, pas `urlaubverw`"
+ ],
+ "semis_a_verifier": [
+  {
+   "nom": "Cem Muster",
+   "semis": "INC-B-LEAVE",
+   "type": "Urlaub",
+   "jour": "2026-11-10"
+  },
+  {
+   "nom": "Daria Muster",
+   "semis": "INC-B-SICK",
+   "type": "Krank",
+   "jour": "2026-11-11"
+  }
+ ],
+ "arrivee_abwesenheiten": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "build_servi": "index-C6paDQ0l.js",
+ "A_abwesenheiten": {
+  "arrive_sur_l_ecran": true,
+  "volets": [
+   {
+    "ancre": "abw-volet-uebersicht",
+    "texte": "👥 Übersicht",
+    "actif": true
+   },
+   {
+    "ancre": "abw-volet-zeit",
+    "texte": "🕐 Zeiterfassung",
+    "actif": false
+   }
+  ],
+  "sections": [
+   "ABWESENHEITEN — WER FEHLT WANN",
+   "KRANKMELDUNG OHNE AU-BESCHEINIGUNG (19)",
+   "URLAUB (GENEHMIGT) (3)",
+   "KRANK (BESTÄTIGT) (1)",
+   "NICHT VERFÜGBAR (SELBST GEMELDET) (0)"
+  ],
+  "vocabulaire": [
+   "Urlaub",
+   "Krank"
+  ],
+  "occurrences_genehmigt": 2,
+  "occurrences_urlaub": 1,
+  "par_sujet": {
+   "Cem Muster": {
+    "cite_dans_l_ecran": true,
+    "jour_cite": false,
+    "contexte": "RINNERT · 14 TAGE 📎 AU nachreichen 🤒 ‹un tiers› · 12.10.26 – 13.10.26 · 13 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 Daria Muster · 11.11.26 – 11.11.26 · 0 Tage ohne AU 📎 AU nachreichen 🏖 URLAUB (GENEHMIGT) (3) MITARBEITER VON BIS QUELLE STATUS Cem Muster 10.11.26 10.11.26 telefonisch erfasst kommend Benoit Muster 13.11.26 13.11.26 vom Mitarbeiter beantragt kommend Cem Muster 16.11.26 16.11.26 vom Mitarbeiter beantragt kommend 🤒 KRANK (BESTÄTIGT) (1) MITARBEITER VON BIS QUELLE STATUS Daria Muster 11.11.26 11.11.26 telefonisch erfasst kommend ⛔ NICHT VERFÜGBAR (SELBST GEMELDET) (0) Niemand — zurzeit keine Einträge. ⚠ STAGING · TEST"
+   },
+   "Daria Muster": {
+    "cite_dans_l_ecran": true,
+    "jour_cite": false,
+    "contexte": ".10.26 – 02.10.26 · 23 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 ‹un tiers› · 05.10.26 – 05.10.26 · 20 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 ‹un tiers› · 12.10.26 – 13.10.26 · 13 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 Daria Muster · 11.11.26 – 11.11.26 · 0 Tage ohne AU 📎 AU nachreichen 🏖 URLAUB (GENEHMIGT) (3) MITARBEITER VON BIS QUELLE STATUS Cem Muster 10.11.26 10.11.26 telefonisch erfasst kommend Benoit Muster 13.11.26 13.11.26 vom Mitarbeiter beantragt kommend Cem Muster 16.11.26 16.11.26 vom Mitarbeiter beantragt kommend 🤒 KRANK (BESTÄTIGT) (1) MITARBEITER VON BIS QUELLE STATUS Daria Muster 11.11.26 11.11.26 telefonisch erfasst kommen"
+   }
+  }
+ },
+ "A_zeiterfassung": {
+  "ouvert": true,
+  "vocabulaire": [
+   "Abwesenheit"
+  ],
+  "par_sujet": {
+   "Cem Muster": {
+    "cite": false,
+    "contexte": null
+   },
+   "Daria Muster": {
+    "cite": false,
+    "contexte": null
+   }
+  }
+ },
+ "B_grundlohn": {
+  "tables": 3,
+  "par_sujet": {
+   "Cem Muster": {
+    "trouve": true,
+    "cellules": [
+     "Cem Muster± Zusätze",
+     "— kein Vertrag —▾",
+     "—▾"
+    ],
+    "champs": [
+     {
+      "titre": "—",
+      "valeur": "19"
+     },
+     {
+      "titre": "20 €/h · 19 € geerbt + 1 € Ausgangswert",
+      "valeur": ""
+     },
+     {
+      "titre": "21 €/h · 19 € geerbt + 2 € Ausgangswert",
+      "valeur": ""
+     },
+     {
+      "titre": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+      "valeur": ""
+     },
+     {
+      "titre": "19 €/h · 19 € geerbt",
+      "valeur": ""
+     },
+     {
+      "titre": "19,8 €/h · 19 € geerbt + 0,8 € Ausgangswert",
+      "valeur": ""
+     },
+     {
+      "titre": "20,2 €/h · 19 € geerbt + 1,2 € Ausgangswert",
+      "valeur": ""
+     },
+     {
+      "titre": "21,4 €/h · 19 € geerbt + 2,4 € Ausgangswert",
+      "valeur": ""
+     }
+    ]
+   },
+   "Daria Muster": {
+    "trouve": true,
+    "cellules": [
+     "Daria Muster± Zusätze",
+     "— kein Vertrag —▾",
+     "—▾"
+    ],
+    "champs": [
+     {
+      "titre": "—",
+      "valeur": "17"
+     },
+     {
+      "titre": "18 €/h · 17 € geerbt + 1 € Ausgangswert",
+      "valeur": ""
+     },
+     {
+      "titre": "19 €/h · 17 € geerbt + 2 € Ausgangswert",
+      "valeur": ""
+     },
+     {
+      "titre": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+      "valeur": ""
+     },
+     {
+      "titre": "17 €/h · 17 € geerbt",
+      "valeur": ""
+     },
+     {
+      "titre": "17,8 €/h · 17 € geerbt + 0,8 € Ausgangswert",
+      "valeur": ""
+     },
+     {
+      "titre": "18,2 €/h · 17 € geerbt + 1,2 € Ausgangswert",
+      "valeur": ""
+     },
+     {
+      "titre": "19,4 €/h · 17 € geerbt + 2,4 € Ausgangswert",
+      "valeur": ""
+     }
+    ]
+   }
+  }
+ },
+ "navigation": [
+  {
+   "etape": "arrivee",
+   "mois": "PRÜFASSISTENT · 2026-10"
+  },
+  {
+   "etape": "clic 1",
+   "mois": "PRÜFASSISTENT · 2026-11"
+  }
+ ],
+ "en_novembre": true,
+ "onglets_vus": [
+  "Lohn-Monat",
+  "Mitarbeiter-Verlauf",
+  "Nachweis",
+  "Büro",
+  "Abzüge",
+  "Klärung",
+  "Konditionen"
+ ],
+ "onglet_Mitarbeiter-Verlauf": {
+  "ouvert": true,
+  "sections": [
+   "MITARBEITER-VERLAUF",
+   "MONATS-DETAIL · Oktober 2026 — ‹un tiers›"
+  ],
+  "par_sujet": {
+   "Cem Muster": {
+    "recherche_remplie": true,
+    "sujet_cite": true,
+    "jour_du_semis_cite": false,
+    "jour_exact_cite": false,
+    "categories_citees": [
+     "Urlaub",
+     "Krank",
+     "UP",
+     "Feiertag",
+     "Büro"
+    ],
+    "montant_negatif_visible": false,
+    "contexte": "nk kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 3 Lage öffnen Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 📈 MITARBEITER-VERLAUF Cem Muster ▾ PDF (Vorlage) Übersicht CSV Tag Woche Monat Jahr ‹ Oktober 2026 › Heute Basis für den Export (Tag / Woche / Monat) — aufbereitet für den Steuerberater. Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge. ZEITRAUM EINSÄTZE NETTO H GRUNDLOHN ZUSCHLÄGE ABW. BEZ. BRUTTO € ABZÜGE AUSZAHLUNG € November 2026 0 0:00 0,00 € – 304,00 € 304,00 € – 304,00 € Summe 0 0:00 0,00 € – 304,00 € 304,00 € – 304,00 € M MONATS-DETAIL · Oktober 2026 — Cem Muster In diesem Monat keine Einsätze. ⚠ STAGING · TEST"
+   },
+   "Daria Muster": {
+    "recherche_remplie": true,
+    "sujet_cite": true,
+    "jour_du_semis_cite": false,
+    "jour_exact_cite": false,
+    "categories_citees": [
+     "Urlaub",
+     "Krank",
+     "UP",
+     "Feiertag",
+     "Büro"
+    ],
+    "montant_negatif_visible": false,
+    "contexte": "nk kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 3 Lage öffnen Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 📈 MITARBEITER-VERLAUF Daria Muster ▾ PDF (Vorlage) Übersicht CSV Tag Woche Monat Jahr ‹ Oktober 2026 › Heute Basis für den Export (Tag / Woche / Monat) — aufbereitet für den Steuerberater. Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge. ZEITRAUM EINSÄTZE NETTO H GRUNDLOHN ZUSCHLÄGE ABW. BEZ. BRUTTO € ABZÜGE AUSZAHLUNG € November 2026 0 0:00 0,00 € – – 0,00 € – 0,00 € Summe 0 0:00 0,00 € – – 0,00 € – 0,00 € M MONATS-DETAIL · Oktober 2026 — Daria Muster In diesem Monat keine Einsätze. ⚠ STAGING · TEST"
+   }
+  }
+ },
+ "onglet_Nachweis": {
+  "ouvert": true,
+  "sections": [
+   "STUNDENZETTEL – ZUSAMMENSTELLUNG"
+  ],
+  "par_sujet": {
+   "Cem Muster": {
+    "recherche_remplie": true,
+    "sujet_cite": false,
+    "jour_du_semis_cite": false,
+    "jour_exact_cite": false,
+    "categories_citees": [
+     "Büro",
+     "AZK"
+    ],
+    "montant_negatif_visible": false,
+    "contexte": null
+   },
+   "Daria Muster": {
+    "recherche_remplie": true,
+    "sujet_cite": false,
+    "jour_du_semis_cite": false,
+    "jour_exact_cite": false,
+    "categories_citees": [
+     "Büro",
+     "AZK"
+    ],
+    "montant_negatif_visible": false,
+    "contexte": null
+   }
+  }
+ },
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": [],
+ "masquage": "trois TIERS qui apparaissaient dans le texte relevé de /abwesenheiten sont remplacés par « ‹un tiers› ». Benoit Muster n'en est PAS un : c'est M02, l'un de mes cinq sujets (lire-loehne.mjs:26) — ma première substitution l'avait emporté avec les tiers, et avec lui le fait qu'il porte LUI AUSSI un Urlaub approuvé en novembre (13.11.26). Rendu. Aucun montant individuel de tiers n'est au dossier."
+}

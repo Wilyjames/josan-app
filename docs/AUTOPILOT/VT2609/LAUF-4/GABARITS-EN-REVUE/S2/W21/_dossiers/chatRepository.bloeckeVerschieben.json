@@ -1,0 +1,105 @@
+{
+ "tor": "chatRepository.bloeckeVerschieben",
+ "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1081)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "weekTag": 6,
+  "abBi": 6,
+  "basis": 2,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: plan",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "mitarbeiter: plan",
+  "gf: plan",
+  "lohn: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "weekTag": "23.11-29.11.26",
+   "abBi": 8
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : les fils de chat (chat:konv:b_, s_ et d_) d'une semaine dont l'indice de block est au moins abBi : renommés bi+1, anciennes clés mises à null, state:chatindex réécrit (chatRepository.bloeckeVerschieben), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "weekTag",
+    "abBi"
+   ]
+  },
+  {
+   "id": "2026-11-28|mitarbeiter|falscher-akteur|chatRepository.bloeckeVerschieben#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "weekTag",
+    "abBi",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "weekTag",
+    "abBi",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-r2|chatRepository.bloeckeVerschieben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "weekTag",
+    "abBi"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|chatRepository.bloeckeVerschieben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "weekTag",
+    "abBi"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "weekTag",
+    "abBi",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

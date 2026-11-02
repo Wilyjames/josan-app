@@ -1,0 +1,166 @@
+{
+ "tor": "wirtschaftRegelnRepository.zuruecksetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:285)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "akteur": 7,
+  "grund": 7,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "statistiker: rentab",
+  "master: verlauf",
+  "statistiker: glocke",
+  "gf: glocke",
+  "projektmanager: rentab",
+  "gf: rentab"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
+  "akteur": {
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker"
+  },
+  "eingabe": {
+   "akteur": "Jonas Reuter",
+   "grund": "LAUF 4, essai : retour aux seuils du Haus-Standard",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:statistik_wirtschaftregeln"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Jonas Reuter : les seuils économiques remis au standard de la maison : la clé state:statistik_wirtschaftregeln est vidée (wirtschaftRegelnRepository.zuruecksetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|statistiker|ohne-grund|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|falscher-akteur|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "akteur",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|ohne-i0|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|recht-entzogen|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|statistiker|ohne-m2|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "akteur",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-reset#v3",
+   "rezept": {
+    "familie": "be/statistiker-2.mjs",
+    "anker": [
+     "statistiker-wirtschaftsregeln-reset"
+    ]
+   },
+   "eingabe": {
+    "akteur": "p-rolle-statistiker",
+    "grund": "VT2609 · Wirtschafts-Cockpit › Wirtschafts-Regeln auf Standard zurücksetzen"
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|wirtschaftsregel-standard|haus#v3",
+   "rezept": {
+    "anker": [
+     "wirtschaft.kosten"
+    ],
+    "schirm": "defizit",
+    "schritte": [
+     {
+      "geh": "defizit"
+     },
+     {
+      "klick": ".sec button.btn-ghost.sm.no-print"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "regel": "verwaltungsumlage"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "statistiker",
+   "funktion": "Wirtschafts-Cockpit › Wirtschafts-Regeln auf Standard zurücksetzen",
+   "input": "« ↺ Auf Standard zurücksetzen » → question frage() , gefahr:true , motif requis. Porte wirtschaftRegelnRepository.zuruecksetzen({akteur, grund}) (ent…",
+   "anker": "statistiker-wirtschaftsregeln-reset",
+   "szenario": "BE|statistiker|statistiker-wirtschaftsregeln-reset"
+  }
+ ]
+}

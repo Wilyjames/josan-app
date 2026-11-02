@@ -1,0 +1,650 @@
+<section class="profil" id="p-fuhrpark">
+<h2>🚐 Fuhrpark</h2>
+<p class="lead">Le Fuhrpark est le profil qui répond de la flotte — et de rien d'autre. Séparé du Kraftstoff depuis le 18.07 (« fuhrpark est un profil à lui tout seul … ses menus doivent être ultra détaillés », <code>src/lib/roles.js:14-18</code>), il possède onze écrans <code>fz*</code> réunis sous un seul groupe de menu « FUHRPARK » (<code>src/legacy/App.jsx:1730</code>) : Fahrzeugliste, Auto ↔ Mitarbeiter, Übergabe-Protokolle, Fahrzeugpostfach, Führerscheine, ADAC, TÜV & Wartung, Ereignisse, Fahrten je Fahrzeug, Versicherung, Kfz-Kosten. Son menu complet (<code>DISPO_ALLOW.fuhrpark</code>, <code>roles.js:234</code>) : <code>fahrgemeinschaft</code> (lecture ET écriture, voir plus bas), le socle statistique <code>STATS_BASE</code>, les onze <code>fz*</code>, <code>msgs</code>, <code>todos</code>, <code>konto</code>, <code>showroom</code>. Son icône est 🚐 (<code>DROLE_IC</code>, <code>roles.js:38</code>), sa fiche : « Fahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen) » (<code>roles.js:61</code>). Il ouvre l'app sur <b>Fahrzeugliste</b> (<code>DROLE_START.fuhrpark="fzliste"</code>, <code>roles.js:325</code>) — pas sur Fahrgemeinschaft, contrairement à ce qu'une mesure du 15.08 avait un temps affiché avant que la déclaration d'accueil ne soit corrigée (<code>roles.js:281-311</code>). Dans la Wochenbilanz il lit huit blocs : le socle (01,02,03,05,09) plus le bloc <b>04</b> — le seul qui affiche des euros, et seulement pour lui et le Kraftstoff (<code>BILANZ_SECS.fuhrpark</code>, <code>roles.js:610</code>, décision de Wilfrid du 03.09). En messagerie il ne reçoit que deux sujets — « Allgemein » et « Problem », jamais « Lohn » ni « Kraftstoff » (<code>ROLE_TOPICS.fuhrpark</code>, <code>roles.js:646</code>). C'est un métier d'écran de bureau ou de téléphone au dépôt : le flux QR self-service, lui, est pensé pour le téléphone du Mitarbeiter sur le parking, pas pour le Fuhrpark-Manager.</p>
+
+<h3>Une journée ordinaire</h3>
+<p>05:50 — un chauffeur scanne le QR collé sur le pare-brise (<code>fzDeepLink</code>, <code>src/lib/qr.js:89</code>) parce que le Fuhrpark-Manager n'est pas encore là ; l'app ouvre directement son onglet « Mein Fahrzeug » avec la feuille <code>FahrzeugProtokollSheet</code> en mode <code>selbst</code> (<code>src/legacy/App.jsx:12128-12189</code>) — s'il n'a pas de Führerschein valide, l'Übernahme est bloquée à l'écran, refus daté (« Führerschein abgelaufen seit … », S48, <code>logic.js:707-749</code>). 07:15 — le Fuhrpark-Manager ouvre l'app, atterrit sur <b>Fahrzeugliste</b> et voit tout de suite un chip rouge « TÜV abgelaufen » sur GG-JS 123 (<code>tuevInfo</code>, <code>logic.js:35-45</code>) ; il reporte le TÜV puis change le statut à « Werkstatt » via le formulaire. 07:30 — il ouvre « Zuordnung Auto↔Mitarbeiter » ; le panneau Führerschein-Datenbank en tête lui montre 61/69 permis saisis (<code>fuehrerscheinBestand</code>, <code>logic.js:803</code>) ; il enregistre le nouveau permis d'un chauffeur qui vient de le lui présenter. 08:00 — une Fahrzeug-Anfrage attend en tête de « Übergabe-Protokolle » : un Mitarbeiter a besoin d'une voiture pour la Baustelle de Hamburg ; il clique « Beantworten », écrit sa réponse, elle part en cloche chez le demandeur. 10:20 — une cloche « Panne gemeldet » arrive (typ <code>fz_panne</code>, priorité <code>hoch</code>) : dans « Ereignisse », il lit la description du chauffeur, chiffre les frais avec « Kosten schätzen », le chauffeur reçoit « Reparatur veranlasst ». 12:00 — le Statistiker demande pourquoi un des bus ne roule presque jamais : la carte « WAS DER FUHRPARK UNNÖTIG KOSTET » en tête de Fahrzeugliste le lui montrait déjà. 15:00 — la facture de réparation arrive numérisée ; il l'attache, clique « Rechnung an die Leitung senden » : la Geschäftsführung reçoit une cloche prioritaire pour l'approuver. 17:40 — le chauffeur rend la voiture au dépôt, protocole « Rückgabe » signé sur le téléphone du Manager (kilométrage, réservoir, état) ; le véhicule redevient « niemand zugeordnet » à l'instant même. 18:00 — le Kraftstoff-Manager, connecté en parallèle, voit exactement les mêmes onze écrans <code>fz*</code> mais avec un bandeau « Nur-Lese-Zugriff » et tous les boutons d'écriture gelés (<code>FuhrparkBereich.jsx:1801-1852</code>) — il ne peut ni corriger un kilométrage ni révoquer un protocole.</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="fuhrpark-fahrzeug-anlegen">
+<h4>Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten</h4>
+<dl>
+<dt>Quand</dt><dd>un véhicule entre dans la flotte, ou une fiche doit être corrigée (Kennzeichen, TÜV repoussé, statut, ADAC).</dd>
+<dt>Avant</dt><dd>domaine d'écriture <code>fuhrpark</code> — seuls <code>master</code>, <code>chefin</code> et <code>fuhrpark</code> peuvent écrire ici de base (<code>FUHRPARK_SCHREIBT</code>, <code>roles.js:678</code>) ; un autre rôle (Kraftstoff, Einsatzleitung) voit le formulaire mais tous ses contrôles sont dans un <code>&lt;fieldset disabled&gt;</code> (<code>FuhrparkBereich.jsx:1821-1849</code>). La direction (master/chefin/teamleiter) peut reconfigurer cette liste via Stammdaten → Schreibrechte, sans jamais pouvoir en retirer <code>master</code> ni <code>chefin</code> (<code>unentziehbar</code>, <code>roles.js:925</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Fahrzeugliste → bouton « ＋ Fahrzeug hinzufügen » ouvre <code>FahrzeugFormular</code> en tête de liste (<code>FuhrparkBereich.jsx:179-268</code>).</li>
+<li>Saisie : Kennzeichen*, Bezeichnung, type Auto/Bus, Verbrauch propre (optionnel), TÜV bis, Statut, ADAC (case + n° + validité), Notiz.</li>
+<li>Clic « Fahrzeug speichern » → porte <code>fuhrparkRepository.speichern(fahrzeug)</code> (<code>repository.js:145</code>).</li>
+<li>La porte vérifie via <code>fahrzeugFehler</code> (<code>logic.js:172</code>) : Kennzeichen non vide, type valide, consommation &gt; 0 si saisie, statut connu, Kennzeichen UNIQUE parmi les véhicules existants — sinon « Kennzeichen bereits vergeben ».</li>
+<li>Écrit dans <code>state:fuhrpark.fahrzeuge</code> (création ou fusion sur l'id existant).</li>
+<li>Trace au Verlauf : <code>fahrzeug_angelegt</code> ou <code>fahrzeug_geaendert</code> (<code>AKTION_LABEL</code>, <code>verlauf/aktionen.js:166,172</code>) — <code>vorher</code>/<code>nachher</code> portent Kennzeichen et statut, et si le TÜV a changé, l'ancienne date est nommée séparément (<code>repository.js:161-166</code>).</li>
+<li>Aucune cloche : c'est un acte interne au parc, personne n'est notifié.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Kraftstoff et Einsatzleitung voient la fiche mise à jour instantanément dans leur propre vue Fahrzeugliste (lecture) ; le chip TÜV change de couleur pour tout le monde en même temps.</dd>
+<dt>Et ensuite</dt><dd>Un TÜV rapproché à moins de 60 jours réveille <code>FuhrparkWaechter</code> (cloches automatiques, voir plus bas) ; le Verbrauch propre du véhicule prend le pas sur l'Einstellung globale et le Standard (<code>effektiverVerbrauch</code>, <code>logic.js:151</code>), ce qui change ensuite le calcul de la Kraftstoff-Anfrage.</dd>
+<dt>Bords</dt><dd>Le refus (« Kennzeichen ist Pflicht », « Kennzeichen bereits vergeben », « Verbrauch muss größer 0 sein ») s'affiche DANS le formulaire, pas seulement en toast fugace, et le formulaire reste ouvert avec la saisie intacte (S11, <code>FuhrparkBereich.jsx:179-197</code>). Le bouton de ce formulaire s'appelle exactement « Fahrzeug speichern » — distinct du « Verbrauch speichern » des Einstellungen juste au-dessus, après qu'un mesureur (S73) a cliqué le mauvais bouton et perdu sa saisie.</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:145-183</code> ; <code>src/modules/fuhrpark/logic.js:172-186</code> ; <code>src/modules/fuhrpark/components/FuhrparkBereich.jsx:179-268</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-fahrzeug-loeschen">
+<h4>Fahrzeugliste › 🗑 Löschen</h4>
+<dl>
+<dt>Quand</dt><dd>un véhicule sort définitivement de la flotte (vendu, accidenté, réformé).</dd>
+<dt>Avant</dt><dd>même droit d'écriture que ci-dessus ; c'est un acte SANS CORBEILLE — « Es gibt keinen Papierkorb für Fahrzeuge » (<code>FuhrparkBereich.jsx:284-291</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Fahrzeugliste → 🗑 Löschen sur la carte du véhicule.</li>
+<li>L'écran calcule d'abord ce que la suppression EMPORTE avec <code>fahrzeugKaskadeUmfang</code> (<code>logic.js:944</code>) : protocoles, documents, zuordnungen, événements, positions Kfz-Kosten, assurances liés à ce <code>fahrzeugId</code>.</li>
+<li>Boîte <code>frage()</code> titre « Fahrzeug wirklich löschen? », le décompte chiffré en clair (« Mit gelöscht werden: 3 Protokolle, 12 Zuordnungen … »), « Dieser Schritt ist unwiderruflich », mot à taper « LÖSCHEN » (<code>fahrzeugKaskadeText</code>, <code>logic.js:966</code>).</li>
+<li>Confirmé → porte <code>fuhrparkRepository.loeschen(id, akteur)</code> (<code>repository.js:557</code>) : retire le véhicule ET les six collections liées (zuordnungen, ereignisse, kfzKosten, versicherungen, dokumente, protokolle) filtrées sur ce <code>fahrzeugId</code>. Un id déjà supprimé rend <code>{geloescht:false}</code> sans rien réécrire (idempotent, n°307).</li>
+<li>Trace : <code>fahrzeug_geloescht</code> (<code>AKTION_LABEL</code>, <code>verlauf/aktionen.js:180</code>), <code>details.geloescht</code> reprend le MÊME décompte que la boîte de confirmation — les deux ne peuvent plus se contredire.</li>
+<li>Aucune cloche.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le véhicule disparaît instantanément de toutes les vues Fuhrpark/Kraftstoff/Einsatzleitung ; son Fahrzeugpostfach, ses protocoles signés et son historique de Zuordnung disparaissent avec lui — définitivement.</dd>
+<dt>Et ensuite</dt><dd>Ses Kfz-Kosten et sa consommation cessent d'alimenter la Statistik du Statistiker.</dd>
+<dt>Bords</dt><dd>Retaper le mot exact « LÖSCHEN » est requis (<code>gefahr:true, wort:"LÖSCHEN"</code>) ; un second appel sur le même id ne relance pas la cascade (retour <code>geloescht:false</code>).</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:557-578</code> ; <code>src/modules/fuhrpark/logic.js:932-975</code> ; <code>FuhrparkBereich.jsx:271-291</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-verbrauch-einstellungen">
+<h4>Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto &amp; Bus)</h4>
+<dl>
+<dt>Quand</dt><dd>la consommation moyenne réelle de la flotte dérive du standard programmé, et qu'aucun véhicule précis ne porte sa propre valeur.</dd>
+<dt>Avant</dt><dd>même droit d'écriture <code>fuhrpark</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Panneau « EINSTELLUNGEN — VERBRAUCH » en tête de Fahrzeugliste, deux champs l/100 km (Auto, Bus), placeholders 8 et 12.</li>
+<li>Bouton « Verbrauch speichern » → <code>fuhrparkRepository.einstellungenSpeichern({verbrauchAuto, verbrauchBus})</code> (<code>repository.js:388</code>).</li>
+<li>Garde <code>einstellungenFehler</code> (<code>logic.js:161</code>) : toute valeur non nulle doit être &gt; 0.</li>
+<li>Écrit <code>state:fuhrpark.einstellungen</code>.</li>
+<li>Trace : <code>verbrauch_einstellungen_gespeichert</code> avec l'ancien et le nouveau chiffre à la virgule allemande (« Auto 8,0 l · Bus 12,0 l » → …) — « ces deux nombres multiplient TOUS les décomptes de carburant du module kraftstoff » (<code>repository.js:401-411</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Kraftstoff-Manager voit sa Anfrage recalculer le montant remboursable dès l'ouverture suivante ; tout véhicule sans consommation propre en hérite.</dd>
+<dt>Et ensuite</dt><dd>Priorité de lecture : fiche du véhicule &gt; cette Einstellung &gt; standard serveur 8/12 (<code>effektiverVerbrauch</code>, <code>logic.js:151-159</code>) — la même hiérarchie que côté serveur.</dd>
+<dt>Bords</dt><dd>Champ laissé vide = retour au standard, jamais une erreur.</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:388-414</code> ; <code>logic.js:149-166</code> ; <code>FuhrparkBereich.jsx:85-120</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-unnoetige-kosten">
+<h4>Fahrzeugliste › WAS DER FUHRPARK UNNÖTIG KOSTET</h4>
+<dl>
+<dt>Quand</dt><dd>en ouvrant Fahrzeugliste, un radar de lecture signale les véhicules qui coûtent sans rouler assez.</dd>
+<dt>Avant</dt><dd>aucun droit particulier — c'est une lecture, calculée sur les chiffres du mois courant du parc lui-même (Ereignisse + Kfz-Kosten + jours de Zuordnung), sans rien deviner (Konzept Optimierung 08.08 §4.1).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>L'écran assemble par véhicule coût du mois (Ereignisse + Kfz-Kosten datés du mois) et un indicateur d'affectation, puis appelle <code>unnoetigeFahrzeuge</code> (<code>effizienz.js:114</code>) qui note chaque véhicule sur cinq motifs pondérés (utilisation, km/jour, écart de consommation, coût au km, sièges occupés, pannes).</li>
+<li>Chaque ligne affiche un chip plaque, la phrase-motif et l'économie mensuelle chiffrée si connue — jamais d'automatisme : « entschieden wird hier, nicht automatisch ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Personne d'autre — c'est une lecture privée du Fuhrpark, rien n'est notifié ni écrit.</dd>
+<dt>Et ensuite</dt><dd>Le Fuhrpark décide seul de la suite (vendre, réaffecter) via les fonctions ci-dessus ; le module ne déclenche rien automatiquement.</dd>
+<dt>Bords</dt><dd>Un critère sans donnée (ex. pas de km connus) se tait plutôt que de se deviner.</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/effizienz.js:20-181</code> ; <code>FuhrparkBereich.jsx:296-325</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-fuehrerschein-datenbank">
+<h4>Zuordnung › FÜHRERSCHEIN-DATENBANK</h4>
+<dl>
+<dt>Quand</dt><dd>un nouveau Mitarbeiter présente son permis, ou une échéance approche.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code> ; c'est le verrou de TOUT le module — Zuordnung, Zuordnung par période et remise des clés refusent dessus (décision de Wilfrid, 07.08, JOSAN-P1-033).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Zuordnung → panneau « FÜHRERSCHEIN-DATENBANK (n/total) », recherche par nom, clic ✎ sur une ligne.</li>
+<li>Saisie : n° de permis*, classe (B, BE, C1, C1E, C, CE), Gültig bis, case « Hat ein PRIVATES Auto » (Wortlaut 23.07(11), utile au planificateur).</li>
+<li>« Speichern » → <code>fuhrparkRepository.fuehrerscheinSetzen(maId, daten)</code> (<code>repository.js:638</code>).</li>
+<li>Écrit <code>state:fuhrpark.fuehrerscheine[maId]</code>, horodate <code>geprueftAm</code> à aujourd'hui.</li>
+<li>Trace : <code>fuehrerschein_gesetzt</code>, avant/après du numéro ET de la date de validité (05.09, S45 — distinguer un renouvellement d'une prolongation).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le chauffeur voit son propre statut (🪪 chip vert/orange/rouge) partout où on lui propose une voiture ; la Zuordnung et l'Übernahme-QR se débloquent instantanément si le permis redevient valide.</dd>
+<dt>Et ensuite</dt><dd>Cette fiche gouverne <code>fuehrerscheinSperre</code>, appelée par la Zuordnung immédiate, la Zuordnung par période, l'assistant de planification ET le protocole self-service QR — une seule source, quatre portes.</dd>
+<dt>Bords</dt><dd>Le compteur d'en-tête (n/total) compte les HOMMES de la liste, pas les clés du magasin : une fiche orpheline (Mitarbeiter supprimé) se signale « Einträge ohne Mitarbeiter » plutôt que de gonfler artificiellement le total (n°333, <code>fuehrerscheinBestand</code>).</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:638-668</code> ; <code>logic.js:650-822</code> ; <code>FuhrparkBereich.jsx:722-798</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-welches-fahrzeug">
+<h4>Zuordnung › WELCHES FAHRZEUG (recommandation)</h4>
+<dl>
+<dt>Quand</dt><dd>le Fuhrpark doit dire quel véhicule convient pour N personnes sur X km, sans engager encore personne.</dd>
+<dt>Avant</dt><dd>lecture pure — aucun droit d'écriture requis, ouvert même en mode Nur-Lese.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Panneau repliable « WELCHES FAHRZEUG » en tête de Zuordnung → « Öffnen ».</li>
+<li>Saisie Personen + Strecke (km) → <code>fahrzeugEmpfehlung</code> (<code>effizienz.js:183</code>) classe les véhicules, capacité (<code>sitzplaetze</code>, du module Fahrgemeinschaft) et véhicules « impossibles » (TÜV expiré, capacité insuffisante) exclus de la liste — pas mal classés, absents.</li>
+<li>Jusqu'à six propositions, la première marquée ★ « Empfehlung », chacune avec son nombre de places, sa consommation et ses raisons chiffrées.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien n'est écrit ni notifié — « Ein Vorschlag, keine Zuweisung ».</dd>
+<dt>Et ensuite</dt><dd>Le Fuhrpark reporte le choix à la main dans « Aktueller Fahrer (sofort) » ou « Neue Periode » juste en dessous.</dd>
+<dt>Bords</dt><dd>Sans personnes ni km saisis, l'outil affiche juste sa question, jamais de liste vide alarmante.</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/effizienz.js:183-230</code> ; <code>FuhrparkBereich.jsx:448-499</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-zuordnen-sofort">
+<h4>Zuordnung › Aktueller Fahrer (sofort)</h4>
+<dl>
+<dt>Quand</dt><dd>un véhicule change de main tout de suite — le geste le plus fréquent du module.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code> ; TÜV du véhicule non expiré (sinon refus « TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden ») ; Führerschein du nouveau conducteur valide, sinon refus nommé daté (n°332/S48) — retirer un conducteur (mettre « — niemand —») reste toujours permis, sans condition.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Zuordnung → carte du véhicule → menu « Aktueller Fahrer (sofort) », choix d'un Mitarbeiter (options marquées ⏳/⛔ selon leur permis, <code>fahrerOptionLabel</code>).</li>
+<li>Porte <code>fuhrparkRepository.zuordnen({fahrzeugId, mitarbeiterId, mitarbeiterName, akteur, erwartetMaId})</code> (<code>repository.js:189</code>) — <code>erwartetMaId</code> porte le conducteur que l'écran a VU avant le clic (protection anti-collision n°405).</li>
+<li>Vérifie : véhicule existe, rien à faire si inchangé, cohérence avec <code>erwartetMaId</code> (sinon « Fahrzeug wurde inzwischen &lt;nom&gt; zugeordnet — bitte neu laden »), Führerschein valide si un conducteur est nommé, statut Werkstatt/stillgelegt averti sans bloquer (<code>fahrzeugWarnung</code>).</li>
+<li>Écrit <code>fahrzeuge[].mitarbeiterId</code> et clôt/ouvre une entrée dans <code>zuordnungen</code> (<code>zuordnungenAktualisiert</code>).</li>
+<li>Cloche au nouveau conducteur (<code>typ:"fahrzeug_zugeordnet"</code>, priorité <code>wichtig</code>, cible <code>profil</code>) et à l'ancien s'il change (<code>typ:"fahrzeug_entzogen"</code>, priorité <code>info</code>).</li>
+<li>Trace : <code>zuordnung_angelegt</code> ou <code>zuordnung_beendet</code>, avec l'ancien conducteur en <code>vorher</code> — geste le plus courant du module, longtemps muet jusqu'au 05.09 (S45).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le nouveau conducteur reçoit « Fahrzeug zugeordnet » sur son profil, invité à remplir le protocole ; l'ancien reçoit « Fahrzeug nicht mehr zugeordnet ».</dd>
+<dt>Et ensuite</dt><dd>La période ouverte fournit le véhicule par défaut du Wochenplan (colonne « mit Auto ») et de la Kraftstoff-Anfrage (commentaire du module, <code>FuhrparkBereich.jsx:1177-1179</code>).</dd>
+<dt>Bords</dt><dd>Deux sessions à quelques millisecondes d'écart : la seconde écriture est refusée et NOMME qui a pris la voiture entre-temps (n°405) au lieu d'écraser silencieusement. Un Mitarbeiter supprimé pendant qu'il détenait une voiture : sa fiche véhicule affiche « &lt;id&gt; · nicht mehr vorhanden » (n°218) jusqu'à ce que la Verwaltung déclenche <code>mitarbeiterEntfernt</code> (voir Interactions).</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:189-268</code> ; <code>logic.js:53-63,676-706</code> ; <code>FuhrparkBereich.jsx:576-599</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-zuordnen-periode">
+<h4>Zuordnung › ➕ Neue Periode (von–bis)</h4>
+<dl>
+<dt>Quand</dt><dd>on connaît déjà les dates exactes d'un changement de conducteur (Wortlaut §126 : « les conducteurs changent rapidement »).</dd>
+<dt>Avant</dt><dd>même droit ; permis valable sur TOUTE la période visée (début ET fin, décision Wilfrid du 02.09), pas seulement à l'instant du clic ; aucune Zuordnung déjà posée sur ce créneau sans motif.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Carte du véhicule → « ➕ Neue Periode (von–bis) » → Fahrer, Von, Bis (vide = période ouverte = nouveau conducteur courant).</li>
+<li>Contrôle écran d'abord (<code>zuordnungPeriodeFehler</code>, <code>logic.js:282</code>) puis porte <code>zuordnungPeriodeSpeichern</code> (<code>repository.js:272</code>) qui rejoue le même contrôle.</li>
+<li>Refuse un chevauchement avec une période déjà posée SAUF si un <code>grund</code> (motif) est fourni — « UNE gagne avec motif pour l'autre » (dossier R12 §IV).</li>
+<li>Écrit <code>zuordnungen</code> ; si <code>bis</code> est vide, met aussi à jour le conducteur courant du véhicule.</li>
+<li>Cloche au conducteur SEULEMENT si la période est ouverte (une période bornée est de l'historique, elle ne retire la voiture à personne).</li>
+<li>Trace : <code>zuordnung_periode_gespeichert</code>, avec le motif s'il existe.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Une Historie (« 🕓 Historie (n) ») déroulable sous chaque véhicule montre chaque période, qui l'a créée et quand (<code>herkunftText</code>).</dd>
+<dt>Et ensuite</dt><dd>« Fahrten je Fahrzeug » et le Verbrauch retrouvent le conducteur exact à la date de chaque trajet via cette Historie plutôt que le seul conducteur courant.</dd>
+<dt>Bords</dt><dd>Un permis valable aujourd'hui mais mort avant la fin de la période saisie refuse quand même — avec la période nommée dans le motif ; l'écran juge désormais AVANT l'aller-retour serveur, plus seulement le dépôt (03.09, reste du n°408).</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:272-325</code> ; <code>logic.js:243-354,780-802</code> ; <code>FuhrparkBereich.jsx:602-625</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-periode-bearbeiten">
+<h4>Zuordnung › Historie › ✎ Periode bearbeiten</h4>
+<dl>
+<dt>Quand</dt><dd>une date de début ou de fin saisie était fausse.</dd>
+<dt>Avant</dt><dd>même droit ; le déplacement ne doit ni créer de chevauchement (l'entrée éditée s'exclut elle-même du contrôle) ni contourner le Führerschein sur la nouvelle plage.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Historie du véhicule → ✎ bearbeiten → champs Von/Bis.</li>
+<li>Porte <code>zuordnungPeriodeBearbeiten({id, von, bis})</code> (<code>repository.js:333</code>) : mêmes gardes que la création, plus — si la période éditée était OUVERTE et qu'on lui donne une fin, le véhicule perd son conducteur courant (<code>mitarbeiterId → null</code>).</li>
+<li>Trace : <code>zuordnung_periode_bearbeitet</code>, avant/après des deux bornes.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La ligne d'historique change en place ; si la période fermée était la courante, la carte du véhicule affiche aussitôt « niemand zugeordnet ».</dd>
+<dt>Et ensuite</dt><dd>« Fahrten je Fahrzeug » recalcule sur les nouvelles bornes.</dd>
+<dt>Bords</dt><dd>Une date illisible retombe sur le jugement d'aujourd'hui plutôt que de laisser passer sans contrôle.</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:333-368</code> ; <code>FuhrparkBereich.jsx:640-643</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-periode-loeschen">
+<h4>Zuordnung › Historie › 🗑 Periode löschen</h4>
+<dl>
+<dt>Quand</dt><dd>une entrée d'historique était une erreur de saisie pure.</dd>
+<dt>Avant</dt><dd>même droit ; c'est un acte sans corbeille, présenté comme tel.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Historie → 🗑 löschen → boîte « Zuordnung endgültig löschen? » nommant véhicule, conducteur et dates, « Damit verschwindet der Nachweis, wer dieses Fahrzeug in diesem Zeitraum gefahren hat », « unwiderruflich » (n°145, règle 1 du 04.09).</li>
+<li>Confirmé → <code>zuordnungPeriodeLoeschen({id})</code> (<code>repository.js:369</code>) ; si c'était la période ouverte, le véhicule redevient libre.</li>
+<li>Trace : <code>zuordnung_periode_geloescht</code>, nomme véhicule, conducteur, dates et si elle était en cours.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La ligne disparaît de l'Historie ; le véhicule peut redevenir « frei ».</dd>
+<dt>Et ensuite</dt><dd>« Fahrten je Fahrzeug » perd ce créneau de reconstitution.</dd>
+<dt>Bords</dt><dd>Avant cette correction du 04.09, le bouton effaçait SANS RIEN DEMANDER — la preuve « qui conduisait ce jour-là » disparaissait en un clic, la seule pièce qui réponde à une amende ou un accident.</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:369-387</code> ; <code>FuhrparkBereich.jsx:644-663</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-protokoll-unterschreiben">
+<h4>Zuordnung / Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben</h4>
+<dl>
+<dt>Quand</dt><dd>un véhicule change réellement de main au dépôt — remise ou restitution, EN ENTREPRISE.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code> pour ce geste fait par le Manager ; pour une Übernahme : TÜV non expiré (refus daté, S44), Führerschein du conducteur valide (refus daté, S48) ; pour une Rückgabe : seuls le conducteur COURANT ou un rôle Fuhrpark peuvent signer (décision Wilfrid, Q58) ; le compteur ne peut jamais reculer sous le dernier relevé du véhicule.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Carte véhicule → « 📝 Übergabe/Rückgabe-Protokoll (unterschreiben) », ouvre <code>FahrzeugProtokollSheet</code> avec <code>rolle="fuhrpark"</code>, <code>wer="Fuhrpark-Manager"</code>.</li>
+<li>Choix Übernahme/Rückgabe (proposé par défaut à l'inverse du dernier protocole du véhicule) ; Mitarbeiter, Kilometerstand*, Tankstand, Zustand* (texte), Mängel, et pour une Übernahme : Bedingungen + deux cases obligatoires (bedingungen lues, Schäden/Strafen assumés) ; Unterschrift* sur l'écran tactile.</li>
+<li>« … verbindlich unterschreiben » → <code>fuhrparkRepository.protokollAnlegen(p)</code> (<code>repository.js:758</code>).</li>
+<li><code>protokollFehler</code> (<code>logic.js:846</code>) : véhicule et Mitarbeiter requis, km ≥ 0 et JAMAIS inférieur au dernier protocole du véhicule, Zustand requis, cases obligatoires cochées pour l'Übernahme, signature requise.</li>
+<li>Pour une Übernahme : refuse si TÜV expiré ou permis invalide. Pour une Rückgabe : refuse si le signataire n'est ni le conducteur actuel ni un rôle Fuhrpark.</li>
+<li>Écrit le protocole (avec <code>mitarbeiterIdVorher</code>, l'état d'avant, gravé sur la pièce elle-même) et met à jour <code>fahrzeuge[].mitarbeiterId</code> + <code>zuordnungen</code>.</li>
+<li>Trace : <code>fahrzeug_uebernommen</code> ou <code>fahrzeug_zurueckgegeben</code>, avec km, réservoir, mängel, la signature en pièce jointe.</li>
+<li>Cloche au Fuhrpark (priorité <code>hoch</code> et titre « … — Protokoll prüfen » si self-service QR, sinon <code>normal</code>) et au Mitarbeiter concerné.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le conducteur voit « Fahrzeug übernommen/zurückgegeben » sur son profil ; le tableau « ÜBERGABE / RÜCKGABE — PROTOKOLLE » se met à jour pour tout profil qui le lit (Kraftstoff, Einsatzleitung).</dd>
+<dt>Et ensuite</dt><dd>Le kilométrage nourrit ensuite « Fahrten je Fahrzeug » ; l'Übergabeprotokoll peut ensuite être révoqué (fonction suivante) si c'était une erreur.</dd>
+<dt>Bords</dt><dd>Deux clics dans le même tour de pile React créaient deux protocoles avant le n°420 — la garde est désormais synchrone (<code>useRef</code>) et non plus un <code>useState</code> posé trop tard. Un kilomètre laissé vide devenait 0 avant le 02.09 (<code>+"" === 0</code>) : la garde est désormais stricte.</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:758-829</code> ; <code>logic.js:846-863</code> ; <code>components/FahrzeugProtokollSheet.jsx</code> ; <code>FuhrparkBereich.jsx:1155-1197</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-protokoll-papier-hochladen">
+<h4>Zuordnung / Übergabe-Protokolle › 📥 Papier-Protokoll hochladen</h4>
+<dl>
+<dt>Quand</dt><dd>le protocole a été signé sur PAPIER (pas dans l'app) et doit être conservé numérisé.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code> pour l'upload (le geste passe par le Fahrzeugpostfach, gardé en écriture, cf. <code>fahrzeugDokumentAnlegen</code> plus bas) — l'ouverture elle-même n'est pas une écriture.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Carte véhicule → « 📥 Papier-Protokoll hochladen » ouvre le Fahrzeugpostfach pré-réglé sur l'art « uebergabeprotokoll ».</li>
+<li>Sélection du fichier (image ou PDF) → même porte que le Postfach général (<code>fahrzeugDokumentAnlegen</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le document apparaît dans le Fahrzeugpostfach du véhicule, visible (lecture) par tous les profils qui touchent ce véhicule.</dd>
+<dt>Et ensuite</dt><dd>Coexiste avec un éventuel protocole numérique signé dans l'app — les deux vivent côte à côte, l'app ne fusionne rien.</dd>
+<dt>Bords</dt><dd>Aucune validation de contenu — n'importe quel fichier image/PDF est accepté sous cet art.</dd>
+<dt>Sources</dt><dd><code>FuhrparkBereich.jsx:1177,1024</code> (routage vers <code>FahrzeugPostfach</code> avec <code>artStart:"uebergabeprotokoll"</code>).</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-qr-drucken">
+<h4>Zuordnung / Übergabe-Protokolle › 🖨 Fahrzeug-QR drucken</h4>
+<dl>
+<dt>Quand</dt><dd>un véhicule n'a pas encore son étiquette QR collée sur le pare-brise pour le flux self-service.</dd>
+<dt>Avant</dt><dd>lecture — n'écrit rien dans l'état du parc, produit une impression locale.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Carte véhicule → « 🖨 Fahrzeug-QR (drucken) » → <code>druckeQrEtiketten</code> (<code>src/components/QrCode.jsx:51</code>) avec la valeur <code>fzDeepLink(f.id)</code> (<code>src/lib/qr.js:89</code>), le Kennzeichen en nom, le libellé « Scannen: Übernahme / Rückgabe in der App ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien côté données ; l'étiquette imprimée mène, une fois scannée, à <code>MaFahrzeugPanel</code> côté Mitarbeiter (<code>App.jsx:11668-11675, 12124-12189</code>).</dd>
+<dt>Et ensuite</dt><dd>Chaîne directe vers l'Übernahme self-service du Mitarbeiter (article ci-dessous, côté profil MA).</dd>
+<dt>Bords</dt><dd>Un échec d'impression (fenêtre bloquée) renvoie un mot d'avertissement en toast, sans planter l'écran.</dd>
+<dt>Sources</dt><dd><code>FuhrparkBereich.jsx:637-638,1052-1053</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-anfrage-beantworten">
+<h4>Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten</h4>
+<dl>
+<dt>Quand</dt><dd>un Mitarbeiter a demandé un véhicule via son propre écran « Fahrzeug anfragen ».</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Section « FAHRZEUG-ANFRAGEN DER MITARBEITER » en tête de « Übergabe-Protokolle » (visible seulement s'il y en a d'ouvertes) → « ✓ Beantworten » → boîte <code>frage()</code>, réponse en texte libre obligatoire.</li>
+<li>Porte <code>fahrzeugAnfrageErledigen({id, antwort})</code> (<code>repository.js:723</code>) : marque <code>status:"erledigt"</code>.</li>
+<li>Trace : <code>fahrzeug_anfrage_erledigt</code>, avant/après du statut.</li>
+<li>Cloche au Mitarbeiter demandeur (priorité <code>normal</code>, titre « Fahrzeug-Anfrage beantwortet »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit la réponse sur son profil ; sa demande sort de la liste des Anfragen ouvertes.</dd>
+<dt>Et ensuite</dt><dd>Si la réponse est positive, le Fuhrpark attribue ensuite le véhicule via « Aktueller Fahrer (sofort) » ou « Neue Periode » — deux gestes distincts, l'un ne déclenche pas l'autre.</dd>
+<dt>Bords</dt><dd>Une boîte annulée (fermeture sans répondre) n'envoie RIEN — avant correction, un <code>window.prompt</code> annulé se transformait en réponse vide et la demande se fermait sans qu'un mot soit dit au demandeur.</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:704-735</code> ; <code>FuhrparkBereich.jsx:987-1013</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-protokoll-widerrufen">
+<h4>Übergabe-Protokolle › ↩ Protokoll widerrufen</h4>
+<dl>
+<dt>Quand</dt><dd>un procès-verbal signé était une erreur — mauvais véhicule, mauvaise personne — et doit être défait sans disparaître.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code> STRICT — <code>darfSchreiben("fuhrpark", rolle, schreibRechte)</code>, sinon « Nur der Fuhrpark darf ein unterschriebenes Protokoll widerrufen » (<code>repository.js:862</code>) ; motif obligatoire (« Der Grund des Widerrufs ist Pflicht ») ; le mois du protocole ne doit pas être clos (sinon « Monat … ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen. ») ; aucun protocole plus récent du même véhicule ne doit exister déjà (sinon « Für dieses Fahrzeug gibt es ein neueres Protokoll — dieses hier lässt sich nicht mehr widerrufen »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Tableau « ÜBERGABE / RÜCKGABE — PROTOKOLLE » → bouton « ↩ Widerrufen » (visible seulement si le rôle a le droit et que le protocole n'est pas déjà révoqué).</li>
+<li>Boîte « Protokoll widerrufen — warum? (Pflicht) », champ motif obligatoire, « Das Protokoll bleibt stehen, als widerrufen markiert. Das Fahrzeug kehrt in die Zuordnung von vorher zurück. »</li>
+<li>Porte <code>protokollWiderrufen(id, grund, wer, {rolle, schreibRechte})</code> (<code>repository.js:860</code>) : marque le protocole <code>widerrufen:true</code> SANS le supprimer, remet le véhicule dans la main d'AVANT (<code>mitarbeiterIdVorher</code>, gravé sur la pièce à sa création).</li>
+<li>Trace : <code>fahrzeug_protokoll_widerrufen</code>, avec le motif et l'état avant/après.</li>
+<li>Cloche au Fuhrpark (priorité <code>hoch</code>) et au Mitarbeiter dont le dossier change.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le protocole reste visible dans le tableau, marqué d'un chip rouge « widerrufen » (titre = motif + auteur) ; le véhicule redevient affecté à qui il était avant.</dd>
+<dt>Et ensuite</dt><dd>La Zuordnung repart de l'état d'avant — sans nouveau protocole créé, juste réécrite.</dd>
+<dt>Bords</dt><dd>Idempotent : révoquer un protocole déjà révoqué ne fait rien et ne trace rien (« pas de trace pour un non-geste »). Un rôle Kraftstoff (lecture seule sur Fuhrpark) NE VOIT PAS le bouton « Widerrufen » — <code>darfWiderrufen</code> le masque.</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:860-921</code> ; <code>FuhrparkBereich.jsx:928-985</code> ; <code>src/modules/fuhrpark/hooks.js:71-88</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-postfach-hochladen">
+<h4>Fahrzeugpostfach › 📎 Dokument hochladen</h4>
+<dl>
+<dt>Quand</dt><dd>un document du véhicule doit être conservé (Fahrzeugschein, Versicherung, TÜV, Rechnung, ADAC-Ausweis, protocole papier).</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code> pour l'écriture — le geste EST un formulaire de type <code>&lt;fieldset&gt;</code>, donc bien neutralisé pour les rôles en lecture seule.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Postfach du véhicule (ouvert depuis Fahrzeugliste, Zuordnung, Protokolle ou l'écran dédié « Fahrzeugpostfach ») → choix de l'art (7 catégories : Übergabeprotokoll, Fahrzeugschein, Versicherung, TÜV/HU, ADAC, Rechnung, Sonstiges) → « 📎 Dokument hochladen ».</li>
+<li>Fichier préparé (<code>prepFile</code>), sauvegardé (<code>saveFile</code>), puis porte <code>fahrzeugDokumentAnlegen({fahrzeugId, art, titel, dateiId, dateiName, wer})</code> (<code>repository.js:669</code>).</li>
+<li>Trace : <code>fahrzeug_dokument_angelegt</code>, avec le fichier joint.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le document apparaît dans le Postfach pour TOUS les profils qui voient ce véhicule (Kraftstoff, Einsatzleitung inclus, même en lecture seule sur le reste).</dd>
+<dt>Et ensuite</dt><dd>Chaque document reste attaché à ce véhicule jusqu'à suppression manuelle ou suppression du véhicule (cascade).</dd>
+<dt>Bords</dt><dd>Aucun véhicule sélectionné ou aucun fichier → « Fahrzeug wählen » / « Datei ist Pflicht ».</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:669-689</code> ; <code>FuhrparkBereich.jsx:843-928</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-postfach-oeffnen">
+<h4>Fahrzeugpostfach › 👁 Öffnen</h4>
+<dl>
+<dt>Quand</dt><dd>relire un document déjà déposé.</dd>
+<dt>Avant</dt><dd>aucun droit d'écriture nécessaire — c'est une LECTURE, et le n°406 a spécifiquement corrigé le fait qu'un rôle lecture-seule (Kraftstoff) ne pouvait même pas ouvrir la boîte : <code>&lt;fieldset disabled&gt;</code> neutralise tout contrôle de formulaire, y compris ceux qui n'écrivent rien, donc l'ouverture passe par un composant <code>LeseKnopf</code> (rôle <code>role="button"</code>, jamais un vrai bouton de formulaire).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Fiche document dans le Postfach → « 👁 Öffnen » → <code>getFile(d.dateiId)</code> → aperçu dans <code>DateiVorschau</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien ne change ailleurs — pure lecture.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Fichier introuvable → toast d'erreur « Datei nicht gefunden ».</dd>
+<dt>Sources</dt><dd><code>FuhrparkBereich.jsx:831-841, 861-864</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-postfach-loeschen">
+<h4>Fahrzeugpostfach › 🗑 Dokument entfernen</h4>
+<dl>
+<dt>Quand</dt><dd>un document déposé par erreur ou obsolète doit disparaître.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« 🗑 » sur une fiche document → boîte « Dokument wirklich aus dem Fahrzeugpostfach entfernen? », nomme le titre et le véhicule, « Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden », « unwiderruflich ».</li>
+<li>Confirmé → <code>fahrzeugDokumentLoeschen(id)</code> (<code>repository.js:689</code>).</li>
+<li>Trace : <code>fahrzeug_dokument_geloescht</code>, nomme titre, art, fichier.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le document disparaît du Postfach pour tous.</dd>
+<dt>Et ensuite</dt><dd>Sans lien avec le protocole ou l'événement d'origine — le fichier reste retrouvable seulement via le Verlauf (<code>details.dateien</code>) et une sauvegarde externe.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:689-704</code> ; <code>FuhrparkBereich.jsx:911-921</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-adac-bearbeiten">
+<h4>ADAC › ✎ Bearbeiten</h4>
+<dl>
+<dt>Quand</dt><dd>un véhicule souscrit ou perd sa protection ADAC.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code> — ce geste réutilise la même porte que la fiche véhicule (<code>fp.speichern</code>), pas une porte dédiée.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran ADAC → carte du véhicule → « ✎ Bearbeiten » → case « Hat ADAC-Schutz », n° optionnel, validité optionnelle.</li>
+<li>« Speichern » → <code>fuhrparkRepository.speichern({...f, ...edit})</code> — même porte que « Fahrzeugliste » (<code>repository.js:145</code>), donc même trace <code>fahrzeug_geaendert</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le chip 🛟 ADAC apparaît/disparaît sur la carte du véhicule dans Fahrzeugliste et dans les listes de sélection.</dd>
+<dt>Et ensuite</dt><dd>Sert de mémoire pour la question Wortlaut « quelles voitures ont déjà l'ADAC » — aucune autre logique n'en dépend.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>FuhrparkBereich.jsx:1104-1153</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-adac-postfach">
+<h4>ADAC › 📮 ADAC-Ausweis hochladen</h4>
+<dl>
+<dt>Quand</dt><dd>la carte ADAC physique doit être numérisée et conservée.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code> — même porte que le Fahrzeugpostfach général, pré-réglée sur l'art « adac ».</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran ADAC → « 📮 ADAC-Ausweis hochladen » → Postfach ouvert avec <code>artStart="adac"</code> → <code>fahrzeugDokumentAnlegen</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Document visible dans le Postfach du véhicule, catégorie « ADAC-Ausweis ».</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>FuhrparkBereich.jsx:1150-1153</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-tuev-radar">
+<h4>TÜV &amp; Wartung › TÜV FÄLLIG / DEMNÄCHST (radar)</h4>
+<dl>
+<dt>Quand</dt><dd>surveiller quels véhicules approchent de leur contrôle technique.</dd>
+<dt>Avant</dt><dd>lecture pure.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran « TÜV & Wartung » → trois sections lues à partir de <code>fp.fahrzeuge</code>/<code>fp.ereignisse</code> : « TÜV FÄLLIG/DEMNÄCHST » (<code>wartungFaellig</code>, <code>logic.js:424</code>, fenêtre J-60/J-30, verts filtrés), « ALLE TÜV-TERMINE » (tableau complet) et « WARTUNGEN & TÜV-EREIGNISSE » (derniers Ereignisse de type wartung/tuev).</li>
+<li>Cliquer une tuile ouvre une boîte de LECTURE (<code>frage()</code> non dangereuse, « Schließen ») qui répète tout ce que la carte porte et nomme l'écran où corriger l'objet (Fahrzeugliste pour la date, Ereignisse pour l'événement) — le clic n'ouvre jamais un formulaire (04.09, règle 2, C-8/C-9).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Aucune écriture — écran de veille partagé avec Kraftstoff et Einsatzleitung, identique pour tous.</dd>
+<dt>Et ensuite</dt><dd>La correction réelle passe par « Fahrzeugliste › Bearbeiten » (le champ TÜV bis) ou « Ereignisse ».</dd>
+<dt>Bords</dt><dd>Sans TÜV renseigné, un véhicule n'apparaît dans aucune des trois sections (silencieux, pas d'alerte inventée).</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/logic.js:405-439</code> ; <code>FuhrparkBereich.jsx:1207-1334</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-tuev-waechter">
+<h4>TÜV &amp; Wartung › cloches automatiques (FuhrparkWaechter)</h4>
+<dl>
+<dt>Quand</dt><dd>en tâche de fond, sans clic — la sentinelle qui répond directement à la question de Wilfrid « un TÜV qui expire, ce qu'il bloque ».</dd>
+<dt>Avant</dt><dd>aucune interaction ; tourne dès que la liste des véhicules est chargée quelque part dans l'app.</dd>
+<dt>Étapes</dt><dd><ol>
+<li><code>FuhrparkWaechter</code> (monté globalement, <code>App.jsx:2544</code>) parcourt les véhicules NON <code>stillgelegt</code> et calcule leurs paliers via <code>tuevMeldungStufen</code> (<code>logic.js:889</code>) — trois seuils 60/30/7 jours, ids déterministes <code>fz-tuev:&lt;fzId&gt;:&lt;stufe&gt;</code> pour ne jamais spammer.</li>
+<li>Un TÜV déjà expiré n'ouvre pas les trois paliers à la fois — un seul, le plus urgent (correction Q59, 02.09).</li>
+<li>Envoi en lot (<code>notificationsRepository.sendeAlle</code>) à <code>dispo:fuhrpark</code> et <code>dispo:chefin</code> ; titre « TÜV ist ABGELAUFEN » (priorité <code>kritisch</code>), « TÜV läuft JETZT ab » (≤7 j, <code>kritisch</code>), ou « TÜV-Termin planen » (<code>hoch</code>/<code>normal</code>) — cible <code>{view:"fzwartung"}</code>.</li>
+<li>Sortie automatique : un TÜV renouvelé ou un véhicule mis <code>stillgelegt</code> retire ses propres relances (<code>notificationsRepository.raeumeAuf</code>, n°266).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Geschäftsführung reçoit la MÊME cloche que le Fuhrpark — « on doit recevoir » (Wortlaut 23.07(3)) ; c'est ainsi qu'un TÜV expiré remonte à la direction sans intervention humaine.</dd>
+<dt>Et ensuite</dt><dd>Le TÜV expiré bloque en parallèle, côté logique pure, l'Übernahme (Zuordnung ET protocole self-service QR) — la cloche informe, la serrure (<code>fahrzeugNutzungssperre</code>) empêche.</dd>
+<dt>Bords</dt><dd>Une session fermée puis rouverte peut renvoyer la même cloche une fois (le cache anti-spam est en mémoire de session, pas persistant) — sans jamais dépasser une relance par palier et par destinataire dans la même session.</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/components/FuhrparkWaechter.jsx</code> ; <code>logic.js:874-903</code> ; <code>App.jsx:2544</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-ereignis-anlegen">
+<h4>Ereignisse › ＋ Ereignis (Panne/Unfall/Wartung/TÜV/Sonstiges)</h4>
+<dl>
+<dt>Quand</dt><dd>consigner manuellement un fait sur un véhicule (le Fuhrpark le crée directement — distinct du cycle « Panne » déclenché par un Mitarbeiter, voir plus bas).</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Ereignisse → « ＋ Ereignis » → véhicule*, type* (5 valeurs), date*, coût (€, optionnel), description*, pièce jointe optionnelle.</li>
+<li>« Speichern » → <code>ereignisSpeichern(ereignis)</code> (<code>repository.js:416</code>), garde <code>ereignisFehler</code> (<code>logic.js:481</code>).</li>
+<li>Trace : <code>fahrzeug_ereignis_angelegt</code>/<code>_geaendert</code>, montant et description avant/après.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'événement apparaît dans « TÜV & Wartung » (si type wartung/tuev) et alimente le total « Kosten gesamt » de l'écran.</dd>
+<dt>Et ensuite</dt><dd>Les coûts d'Ereignisse comptent dans le radar « unnötige Kosten » de Fahrzeugliste et dans l'indicateur d'efficacité du véhicule.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:416-449</code> ; <code>logic.js:440-492</code> ; <code>FuhrparkBereich.jsx:1346-1445</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-ereignis-loeschen">
+<h4>Ereignisse › 🗑 Ereignis entfernen</h4>
+<dl>
+<dt>Quand</dt><dd>un événement saisi par erreur.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>🗑 sur une carte Ereignis → boîte nommant type, véhicule, date et montant s'il y en a un, « Die Kosten … zählen danach nicht mehr in der Fuhrpark-Statistik », « unwiderruflich ».</li>
+<li>Confirmé → <code>ereignisLoeschen(id)</code> (<code>repository.js:451</code>).</li>
+<li>Trace : <code>fahrzeug_ereignis_geloescht</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Disparaît du total « Kosten gesamt » et du radar d'efficacité.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:451-467</code> ; <code>FuhrparkBereich.jsx:1372-1387</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-panne-schaetzen">
+<h4>Ereignisse › 💶 Kosten schätzen (cycle Panne)</h4>
+<dl>
+<dt>Quand</dt><dd>un Mitarbeiter a signalé une panne (« gemeldet ») et le Fuhrpark chiffre la réparation.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code> ; un montant RÉELLEMENT saisi (≥ 0) — un champ vidé après une faute de frappe ne vaut pas 0 (garde corrigée AUDIT 06.08, JOSAN-P1-034).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Carte Panne (statut « vom Mitarbeiter gemeldet ») → champ « Kosten €» → « 💶 Kosten schätzen ».</li>
+<li>Porte <code>panneStatusSetzen({id, panneStatus:"geschaetzt", kosten})</code> (<code>repository.js:947</code>).</li>
+<li>Trace : <code>panne_status_gesetzt</code>, ancien/nouveau statut ET montant.</li>
+<li>Cloche au Mitarbeiter qui avait signalé : « Reparatur veranlasst — Kosten geschätzt: … ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter apprend que sa panne est prise en charge et chiffrée.</dd>
+<dt>Et ensuite</dt><dd>Le statut passe à « geschaetzt », débloquant l'étape suivante (facture → Leitung).</dd>
+<dt>Bords</dt><dd>Sans montant réel saisi : « Kostenschätzung ist Pflicht ».</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:947-1023</code> ; <code>FuhrparkBereich.jsx:1495-1500</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-panne-leitung">
+<h4>Ereignisse › ➡ Rechnung an die Leitung senden</h4>
+<dl>
+<dt>Quand</dt><dd>la réparation est chiffrée et facturée — direction à approuver.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code> ; un montant chiffré existe déjà (sinon « Zuerst die Kosten schätzen »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Statut « geschaetzt » → « 📎 Rechnung anhängen » (upload direct, pas de Postfach) puis « ➡ Rechnung an die Leitung senden ».</li>
+<li><code>panneStatusSetzen({id, panneStatus:"an_leitung"})</code>.</li>
+<li>Trace : <code>panne_status_gesetzt</code>, avec le nom du fichier de la facture.</li>
+<li>Cloche à <code>dispo:chefin</code> — priorité <code>hoch</code>, « Reparatur-Rechnung zur Freigabe », montant en clair.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Geschäftsführung voit la facture apparaître dans sa file d'attente avec le montant et la description ; elle peut l'ouvrir directement.</dd>
+<dt>Et ensuite</dt><dd>Passe à l'étape finale « erledigt » quand la réparation est physiquement faite.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:1006-1015</code> ; <code>FuhrparkBereich.jsx:1501-1504</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-panne-erledigt">
+<h4>Ereignisse › ✓ Erledigt (Panne réparée)</h4>
+<dl>
+<dt>Quand</dt><dd>le véhicule sort de l'atelier, réparé.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ✓ Erledigt » → <code>panneStatusSetzen({id, panneStatus:"erledigt"})</code>.</li>
+<li>Cloche au Mitarbeiter qui avait signalé : « Fahrzeug wieder einsatzbereit » — corrigée le 25.07 après que la chaîne s'arrêtait sans jamais l'en informer.</li>
+<li>Cloche À LA PLANIFICATION : <code>dispo:einsatzleiter</code> ET <code>dispo:kraftstoff</code> — « Fahrzeug wieder verfügbar … kann wieder eingeplant werden », cible <code>fzliste</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Einsatzleitung et le Kraftstoff-Manager savent réintégrer le véhicule dans la planification — « sans ce mot, un véhicule réparé reste "en panne" dans toutes les têtes ».</dd>
+<dt>Et ensuite</dt><dd>Le véhicule redevient éligible à « Aktueller Fahrer », « Neue Periode » et à la recommandation « Welches Fahrzeug ».</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:1016-1023</code> ; <code>FuhrparkBereich.jsx:1505-1508</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-fahrten">
+<h4>Fahrten je Fahrzeug (Tag/Woche/Monat/Alle)</h4>
+<dl>
+<dt>Quand</dt><dd>reconstituer qui a roulé, où et combien, véhicule par véhicule.</dd>
+<dt>Avant</dt><dd>lecture pure.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Filtre Tag/Woche/Monat/Alle + ancre de date → <code>fahrtenJeFahrzeug</code> (<code>logic.js:576</code>) assemble deux sources : ① les Kraftstoff-Anfragen APPROUVÉES qui portent un véhicule choisi (km, montant, trajet) ; ② les Einsätze « mit Auto » de la planification, rattachés au véhicule affecté au Mitarbeiter À LA DATE de l'Einsatz (via l'Historie des périodes, repli sur le conducteur courant si aucune période ne couvre le jour) — une Schicht déjà couverte par une Anfrage n'est pas dupliquée.</li>
+<li>Un tableau par véhicule, totaux km et € en tête.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien n'est écrit — lecture partagée avec Kraftstoff et Einsatzleitung.</dd>
+<dt>Et ensuite</dt><dd>Sert au Fuhrpark à juger l'utilité d'un véhicule (radar « unnötige Kosten ») et au contrôle des Kraftstoff-Anfragen.</dd>
+<dt>Bords</dt><dd>Un Mitarbeiter inconnu ou sans véhicule affecté n'est pas tracé — « pas de tracé fiable » plutôt qu'une ligne inventée.</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/logic.js:576-647</code> ; <code>FuhrparkBereich.jsx:1545-1645</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-versicherung-anlegen">
+<h4>Versicherung › ＋ Versicherung / ✎ Bearbeiten</h4>
+<dl>
+<dt>Quand</dt><dd>un contrat d'assurance véhicule est souscrit ou révisé.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code> — mais aussi domaine <code>fzversicherung</code> écran-accessible en lecture pour la Verwaltung (elle voit le même écran, décision Wilfrid 08.08 : « le module kfz versicherung et kfz kosten doit être vu également par le profil verwaltung »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ＋ Versicherung » → véhicule, n° de police*, période von/bis, Beitrag (€), Beitrag bis Januar (€), statut.</li>
+<li>« Speichern » → <code>versicherungSpeichern(v)</code> (<code>repository.js:513</code>) : véhicule doit exister, n° de police obligatoire.</li>
+<li>Trace : <code>versicherung_angelegt</code>/<code>_geaendert</code>, n° police, cotisation, dates avant/après.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Verwaltung voit le contrat dans son propre écran Kosten ; le Statistiker le compte dans la rentabilité du véhicule.</dd>
+<dt>Et ensuite</dt><dd>Le montant entre dans « Gesamte Versicherungsbeiträge » de l'écran et remonte vers le Statistiker.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:513-556</code> ; <code>FuhrparkBereich.jsx:1648-1697</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-versicherung-loeschen">
+<h4>Versicherung › 🗑 Vertrag löschen</h4>
+<dl>
+<dt>Quand</dt><dd>un contrat périmé ou saisi en double.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>🗑 → boîte nommant véhicule, n° de police et cotisation totale, « Der Vertrag und seine Beiträge verschwinden aus der Fuhrpark-Auswertung », « unwiderruflich ».</li>
+<li>Confirmé → <code>versicherungLoeschen(id)</code> (<code>repository.js:624</code>).</li>
+<li>Trace : <code>versicherung_geloescht</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Disparaît de l'écran Kosten de la Verwaltung et de la statistique du Statistiker.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:624-638</code> ; <code>FuhrparkBereich.jsx:1653-1663</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-kfzkosten-erfassen">
+<h4>Kfz-Kosten › ＋ Kfz-Kosten</h4>
+<dl>
+<dt>Quand</dt><dd>une dépense flotte tombe (Steuer, Versicherung, Leasing, Reparatur, Sonstiges) — soit sur un véhicule précis, soit « Flotte » générale.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ＋ Kfz-Kosten » → Kostenart*, véhicule (ou « kein Fahrzeug — Flotte »), Bezeichnung, Betrag (€)*, Datum.</li>
+<li>« Speichern » → <code>kfzKostenSpeichern(k)</code> (<code>repository.js:468</code>), garde <code>kfzKostenFehler</code>.</li>
+<li>Trace : <code>kfz_kosten_erfasst</code>/<code>_geaendert</code>, art et montant avant/après.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Remonte « in die Statistik (Statistiker) und sind für die Verwaltung sichtbar » (texte de l'écran lui-même) — les deux profils lisent le même ledger.</dd>
+<dt>Et ensuite</dt><dd>Alimente le total « Gesamt » et la répartition par art de l'écran, et le radar d'efficacité de Fahrzeugliste.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:468-499</code> ; <code>logic.js:514-576</code> ; <code>FuhrparkBereich.jsx:1698-1795</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-kfzkosten-loeschen">
+<h4>Kfz-Kosten › 🗑 Kostenposition entfernen</h4>
+<dl>
+<dt>Quand</dt><dd>une ligne de coût saisie par erreur.</dd>
+<dt>Avant</dt><dd>domaine <code>fuhrpark</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>🗑 → boîte nommant art, véhicule, montant et date, « Der Betrag zählt danach in keiner Kfz-Kosten-Summe mehr mit », « unwiderruflich ».</li>
+<li>Confirmé → <code>kfzKostenLoeschen(id)</code> (<code>repository.js:500</code>).</li>
+<li>Trace : <code>kfz_kosten_geloescht</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Disparaît immédiatement des totaux affichés à la Verwaltung et au Statistiker.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd><code>src/modules/fuhrpark/repository.js:500-513</code> ; <code>FuhrparkBereich.jsx:1719-1731</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-panne-melden-ma">
+<h4>(côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden</h4>
+<dl>
+<dt>Quand</dt><dd>un chauffeur constate une panne sur le véhicule qui LUI est affecté — c'est lui qui déclenche le cycle que le Fuhrpark instruit ensuite.</dd>
+<dt>Avant</dt><dd>un véhicule doit lui être affecté (<code>fp.fahrzeuge.find(f=&gt;f.mitarbeiterId===me.id)</code>) ; description obligatoire.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Onglet « Profil » → carte « MEIN FAHRZEUG » → « ⚠ Panne melden » → boîte, description obligatoire multi-lignes.</li>
+<li>Porte <code>fp.panneMelden({fahrzeugId, maId, maName, beschreibung})</code> (<code>repository.js:921</code>).</li>
+<li>Crée un Ereignis type <code>panne</code>, <code>panneStatus:"gemeldet"</code>.</li>
+<li>Trace : <code>panne_gemeldet</code>.</li>
+<li>Cloche à <code>dispo:fuhrpark</code>, priorité <code>hoch</code>, « Panne gemeldet », cible <code>fzereignis</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Fuhrpark voit apparaître la carte dans « Ereignisse », statut rouge « vom Mitarbeiter gemeldet », prête pour « Kosten schätzen ».</dd>
+<dt>Et ensuite</dt><dd>Ouvre exactement le cycle Panne décrit plus haut (schätzen → an_leitung → erledigt), chaque étape notifiant ce même Mitarbeiter en retour.</dd>
+<dt>Bords</dt><dd>Sans véhicule affecté, le Mitarbeiter ne voit que « Fahrzeug anfragen », pas « Panne melden ».</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:12124-12163</code> ; <code>src/modules/fuhrpark/repository.js:921-947</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-anfrage-ma">
+<h4>(côté Mitarbeiter) Mein Fahrzeug › 🙋 Fahrzeug anfragen</h4>
+<dl>
+<dt>Quand</dt><dd>un Mitarbeiter sans véhicule affecté a besoin d'une voiture.</dd>
+<dt>Avant</dt><dd>motif obligatoire (zone, chantier, raison).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« 🙋 Fahrzeug anfragen » → boîte, motif obligatoire.</li>
+<li>Porte <code>fahrzeugAnfrageStellen({maId, maName, grund})</code> (<code>repository.js:704</code>) → <code>status:"offen"</code>.</li>
+<li>Trace : <code>fahrzeug_anfrage_gestellt</code>.</li>
+<li>Cloche à <code>dispo:fuhrpark</code>, priorité <code>hoch</code>, titre « Fahrzeug-Anfrage », cible <code>fzprotokoll</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Apparaît en tête de « Übergabe-Protokolle » chez le Fuhrpark, dans la section « FAHRZEUG-ANFRAGEN DER MITARBEITER ».</dd>
+<dt>Et ensuite</dt><dd>Se referme via « ✓ Beantworten » (article ci-dessus).</dd>
+<dt>Bords</dt><dd>Sans motif : « Grund ist Pflicht ».</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:12166-12175</code> ; <code>src/modules/fuhrpark/repository.js:704-723</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="fuhrpark-qr-selfservice-ma">
+<h4>(côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager</h4>
+<dl>
+<dt>Quand</dt><dd>le Fuhrpark-Manager n'est pas au dépôt — le chauffeur scanne le QR collé sur le pare-brise.</dd>
+<dt>Avant</dt><dd>pour une Übernahme : TÜV non expiré (refus daté à l'entrée, en premier, avant même le kilométrage : S44), Führerschein valide (refus daté juste après : S48) ; pour une Rückgabe : n'importe quel conducteur ne peut PAS signer pour un autre — le champ <code>rolle</code> est vide ici, donc SEUL le conducteur courant peut la signer (Q58) — c'est la différence exacte avec le même geste fait par le Fuhrpark-Manager (rôle nommé « fuhrpark », donc autorisé aussi).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Scan du QR → <code>?fz=&lt;id&gt;</code> → côté MA, ouvre directement l'onglet Profil et <code>FahrzeugProtokollSheet</code> en mode <code>selbst</code>, <code>maVorgabe</code> = l'identité du scanneur (<code>App.jsx:11668-11675, 12124-12189</code>).</li>
+<li>Mêmes champs et mêmes gardes que la signature côté Manager (voir <code>fuhrpark-protokoll-unterschreiben</code>), MAIS sans <code>rolle</code> — la clause « Nur der aktuelle Fahrer oder der Fuhrpark darf die Rückgabe unterschreiben » s'applique donc pleinement contre un tiers.</li>
+<li>Une fois signé → <code>protokollAnlegen({..., selbstAbholung:true})</code>.</li>
+<li>Cloche au Fuhrpark en priorité <code>hoch</code>, titre suffixé « — Protokoll prüfen » — contrôle a posteriori explicitement voulu par le Wortlaut pour ce flux sans témoin.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Fuhrpark-Manager, en retard ou absent, retrouve le protocole déjà signé à son arrivée, marqué « QR » dans le tableau des protocoles, avec un chip orange d'alerte à contrôler.</dd>
+<dt>Et ensuite</dt><dd>Si le contrôle a posteriori révèle une erreur (mauvais véhicule, mauvaise personne), le Fuhrpark le révoque via « Protokoll widerrufen ».</dd>
+<dt>Bords</dt><dd>QR scanné pour un véhicule introuvable (supprimé entre-temps) : toast « Fahrzeug nicht gefunden » ; le bouton de signature reste grisé tant que le TÜV est expiré ou que le permis n'est pas <code>fahrbereit</code>.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:11668-11675, 12124-12189</code> ; <code>src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx</code> ; <code>repository.js:775-786</code>.</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Ne relit jamais son propre journal dans l'app.</b> La vue globale <code>verlauf</code> n'est pas dans <code>DISPO_ALLOW.fuhrpark</code> (<code>roles.js:234</code>), et <code>EIGENE_VERLAUF_DOMAENEN</code> — le mécanisme qui donne à un profil un Verlauf borné à SES propres domaines — ne liste que <code>verwaltung</code> (<code>App.jsx:1979-1981</code>). Même s'il y était listé, le Fuhrpark n'a pas non plus l'écran <code>stamm</code> depuis lequel cette vue se déclenche (<code>App.jsx:2721-2727</code>). Aujourd'hui, l'app ne donne au Fuhrpark aucun moyen de rejouer ses propres <code>zuordnung_periode_geloescht</code> ou <code>fahrzeug_geloescht</code> — seuls Admin, GF et Teamleiter le peuvent, via le Verlauf global.</li>
+<li><b>Ne voit ni ne touche « Kraftstoff-Anfragen » (l'écran <code>fuel</code>).</b> <code>fuel</code> n'est PAS dans <code>DISPO_ALLOW.fuhrpark</code> (<code>roles.js:234</code>) — le Fuhrpark lit le bloc argent 04 de la Wochenbilanz (les MONTANTS totaux carburant, <code>roles.js:610</code>) mais jamais la file d'attente des demandes individuelles, réservée au Kraftstoff, à l'Einsatzleitung, à la Lohnbuchhaltung et au Teamleiter.</li>
+<li><b>Ne peut pas retirer <code>master</code> ni <code>chefin</code> du droit d'écriture Fuhrpark</b>, même via un réglage Stammdaten → Schreibrechte : <code>unentziehbar("fuhrpark")</code> les protège toujours (<code>roles.js:678, 925-928</code>) — « sinon un réglage malheureux verrouille l'app sans personne pour la déverrouiller ».</li>
+<li><b>Ne peut pas reconfigurer lui-même les droits d'écriture de son propre domaine.</b> <code>DARF_RECHTE_AENDERN</code> ne nomme que <code>master</code>, <code>chefin</code>, <code>teamleiter</code> (<code>roles.js:885</code>) ; « fuhrpark » n'y figure pas — et il n'a de toute façon pas accès à l'écran <code>stamm</code> où ce réglage se fait.</li>
+<li><b>Ne peut jamais outrepasser le TÜV expiré.</b> <code>fahrzeugNutzungssperre</code> refuse SANS exception l'Übernahme et la Zuordnung d'un véhicule au TÜV dépassé — aucune surcharge de rôle, aucun mot de passe, aucun contournement dans le code (<code>logic.js:53-63</code>) ; seule une Rückgabe reste possible (« c'est même le seul geste qui sort la voiture de la circulation »).</li>
+<li><b>Ne peut pas affecter un conducteur sans permis valide, même « juste pour dépanner ».</b> Décision explicite de Wilfrid (07.08, JOSAN-P1-033) : la Zuordnung immédiate, la Zuordnung par période ET le protocole (Manager comme QR) refusent tous les trois sur <code>fuehrerscheinSperre</code> — seul le RETRAIT d'un conducteur reste toujours permis.</li>
+<li><b>Ne peut pas révoquer un protocole d'un mois clos.</b> <code>protokollWiderrufen</code> vérifie <code>abschlussRepository.istGeschlossen(monat)</code> et refuse avec « … erst den Monatsabschluss öffnen » — la clôture du mois (portée par <code>lohn</code>/<code>master</code>/<code>chefin</code>, domaine <code>abschluss</code>) verrouille la donnée du Fuhrpark aussi.</li>
+<li><b>Ne peut pas signer une Rückgabe pour le compte d'un autre chauffeur en self-service QR</b> — seuls le conducteur courant ou un rôle Fuhrpark le peuvent, contrôlé au dépôt (<code>repository.js:775-786</code>).</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<table>
+<tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Mitarbeiter</td><td><code>fahrzeug_zugeordnet</code>, <code>fahrzeug_entzogen</code>, réponse à sa Fahrzeug-Anfrage, « Reparatur veranlasst », « Fahrzeug wieder einsatzbereit », protocole widerrufen</td><td>Panne gemeldet (<code>panneMelden</code>), Fahrzeug-Anfrage (<code>fahrzeugAnfrageStellen</code>), Übernahme/Rückgabe self-service QR</td><td><code>notificationsRepository</code> (cloches ciblées <code>ma:&lt;id&gt;</code>, cible <code>profil</code>) ; portes <code>fuhrparkRepository</code> partagées via <code>useFuhrpark</code></td></tr>
+<tr><td>Geschäftsführung (chefin)</td><td>Rechnung-Reparatur à approuver (priorité <code>hoch</code>), cloche TÜV critique/expiré</td><td>écriture directe sur le domaine <code>fuhrpark</code> (elle a les mêmes droits que le Fuhrpark)</td><td><code>dispo:chefin</code>, mêmes portes</td></tr>
+<tr><td>Kraftstoff</td><td>rien directement — partage la même flotte</td><td>lecture COMPLÈTE mais NUR-LESE des onze écrans <code>fz*</code> (<code>FUHRPARK_SCHREIBT</code> l'exclut, <code>roles.js:678</code>) ; sa Kraftstoff-Anfrage lit <code>fuhrparkRepository.liste()</code> pour le choix du véhicule (<code>kraftstoff/repository.js:1807</code>)</td><td>même state <code>state:fuhrpark</code>, écran routé identique avec <code>&lt;fieldset disabled&gt;</code></td></tr>
+<tr><td>Einsatzleitung</td><td>rien directement</td><td>lecture des mêmes onze écrans <code>fz*</code> pour planifier (Wortlaut 23.07(11)), mais SANS <code>fzversicherung</code> ni <code>fzkosten</code> (absents de <code>DISPO_ALLOW.einsatzleiter</code>, <code>roles.js:184</code>) ; cloche « Fahrzeug wieder verfügbar » quand une panne se clôt</td><td>même state, mêmes portes en lecture</td></tr>
+<tr><td>Verwaltung</td><td>rien directement</td><td>quand elle supprime un Mitarbeiter : <code>fuhrparkRepository.mitarbeiterEntfernt(maId, akteur)</code> ferme les périodes ouvertes de ce Mitarbeiter et libère ses véhicules (<code>verwaltung/repository.js:844-846</code>) ; elle lit aussi <code>fzversicherung</code>/<code>fzkosten</code> depuis son propre écran Kosten (domaine partagé, <code>roles.js:783</code>)</td><td>import dynamique <code>fuhrparkRepository</code> depuis <code>verwaltung/repository.js</code></td></tr>
+<tr><td>Statistiker</td><td>rien directement</td><td>Kfz-Kosten et Versicherungen remontent dans sa rentabilité par chantier (Wortlaut : « remontent Statistiker/Verwaltung »)</td><td>lecture des collections <code>state:fuhrpark</code></td></tr>
+<tr><td>Fahrgemeinschaft</td><td>écriture COMPLÈTE sur le module Fahrgemeinschaft — <code>fuhrpark</code> fait partie des cinq rôles du domaine <code>fahrgemeinschaft</code> (<code>roles.js:784</code>)</td><td>lecture de la flotte pour juger les places disponibles (<code>fzliste</code>, <code>fzzuord</code> en lecture, <code>roles.js:184-186 fahrgemeinschaft</code>)</td><td>écran <code>FahrgemeinschaftBereich</code>, domaine <code>darfSchreiben("fahrgemeinschaft", drole)</code></td></tr>
+<tr><td>Teamleiter</td><td>rien directement</td><td>peut reconfigurer les droits d'écriture du domaine <code>fuhrpark</code> via Stammdaten → Schreibrechte (<code>DARF_RECHTE_AENDERN</code>, <code>roles.js:885</code>) et relire le Verlauf global</td><td>Stammdaten → SCHREIBRECHTE ; Verlauf global</td></tr>
+</table>
+</section>

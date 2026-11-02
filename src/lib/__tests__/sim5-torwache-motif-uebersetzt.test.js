@@ -1,0 +1,42 @@
+// ============================================================
+//  torWache TRADUIT — LE REFUS D'UNE PORTE GARDÉE SE LIT DANS LES 5 LANGUES.
+//
+//  Trouvaille d'O1 (0c089e25b), pas de la coordination (23.10, 03 h 07,
+//  extension écrite de ce lot à src/lib/torwache.js — O2 inactive) : le motif
+//  de refus de `torWache` était construit par interpolation (torwache.js:80-81),
+//  `tt()` ne l'attrapait pas et `ttSatz` ne dénude que les chiffres — tout
+//  refus d'une porte gardée sortait en allemand nu dans les cinq langues,
+//  pour les 34 domaines de la matrice.
+//
+//  LA RÈGLE DE LA MAISON (formulierung.js, règle ③) : « une phrase qui porte
+//  un nom n'est pas une clé » — le CADRE se traduit nu (clé de patron, marques
+//  `{rolle}`/`{bereich}`), les morceaux variables se posent APRÈS.
+//
+//  DEUX GARDES À LA FOIS :
+//   · en allemand, le texte reste BYTE-IDENTIQUE à l'historique — la chaîne
+//     LAUF-4 le cite mot pour mot (kontrollen.mjs:61 `wacheMotif`,
+//     kontrollen.test.js:364 fenêtre 77-83 de torwache.js) ;
+//   · dans les quatre autres langues, le refus se lit entier, valeurs posées.
+// ============================================================
+import { describe, it, expect, afterEach } from "vitest";
+import { setActiveLang } from "../../i18n.js";
+import { torWache } from "../torwache.js";
+import { setVerlaufAkteur } from "../verlauf.js";
+
+afterEach(() => { setActiveLang("de"); setVerlaufAkteur(null); });
+
+/** Le refus mesuré : la Lohnbuchhaltung pousse la porte du Fuhrpark
+ *  (FUHRPARK_SCHREIBT = master/chefin/fuhrpark — « lohn » n'y est pas). */
+const refus = () => {
+  setVerlaufAkteur({ name: "P-TOR", drole: "lohn" });
+  return torWache("fuhrpark")("essaiSchreiben");
+};
+
+describe("torWache traduit · ① l'allemand reste byte-identique à l'historique (LAUF-4 le cite mot pour mot)", () => {
+  it("de : « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Fuhrpark“ nicht schreiben »", () => {
+    setActiveLang("de");
+    expect(refus()).toBe("Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Fuhrpark“ nicht schreiben");
+  });
+});
+
+

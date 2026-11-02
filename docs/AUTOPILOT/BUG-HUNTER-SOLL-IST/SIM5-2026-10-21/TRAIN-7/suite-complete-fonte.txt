@@ -1,0 +1,170 @@
+SIM5 · TRAIN 7 · SUITE COMPLÈTE SUR L'ARBRE FONDU — PREUVE
+==========================================================
+Session de vérification (claude.ai/code/session_017Cp6E7vJLCpQsCMrS1g6WL)
+Rédigée le 2026-10-23/24, heures en UTC.
+
+VERDICT EN UNE LIGNE
+--------------------
+  UN ROUGE, VRAI, REPRODUCTIBLE, CAUSÉ PAR LE LOT DU TRAIN 7 :
+  src/__tests__/wortlaut-444-dispo-uniformitaet.test.js, clause « la digue ».
+  CETTE TÊTE N'EST PAS POSABLE EN L'ÉTAT. Tout le reste est vert.
+
+TÊTE MESURÉE
+------------
+  82cf20809  (train-7-fonte)
+  « TRAIN 7 · chaîne, portes et banc sur l'arbre FONDU »
+  Arbre propre au départ : git status --porcelain → 0 ligne.
+  SERRURE : grep -c setup-netzsperre vite.config.js → 1  (jamais touchée)
+
+VÉRIFIÉ AVANT DE JOUER
+  Lignée : b07cbee53 (train-6-fonte, ma preuve), le lot 2438c2a26 et 65c3c0ad6
+  sont TOUS TROIS ancêtres de cette tête (merge-base --is-ancestor : OUI, OUI,
+  OUI).
+  LE LOT A SURVÉCU ENTIER À LA FUSION — c'est la première fonte qui emporte du
+  src/, donc le contrôle qui compte :
+     i18n « Prüfungsschein für Hausfunktion angelegt » (k1676)  → 5
+     i18n « Unterkunft fehlt » (mot neuf du train 7)            → 10
+        (5 traductions + 5 lignes de commentaire : le compte annoncé est juste)
+     wc -l src/legacy/App.jsx  → 22593      (inchangé)
+     wc -l src/styles.js       → 21319      (inchangé)
+     src/modules/unterkunft/planAnzeige.js  → présent
+
+ORDRE STRICT §13.1 SUR 82cf20809
+--------------------------------
+début 22:13:54Z · fin 23:26:48Z · TZ=Europe/Berlin
+
+a. gate-sweep (AVANT kontrollen)        22:13:54Z  rc=0   1 fichier, 38/38
+b. kontrollen                            22:14:40Z
+     passe 1  rc=0  empreinte fab90be24ded3600…10c17db
+     passe 2  rc=0  empreinte fab90be24ded3600…10c17db
+     Mon instrument imprime « point fixe après 2 passes ». Lire la correction
+     publiée dans TRAIN-6/suite-complete-fonte.txt, étape b : ce « 2 » est le
+     coût de ma preuve, pas une passe nécessaire. kontrollen n'écrit rien ici
+     non plus — l'empreinte est la même qu'aux QUATRE têtes précédentes, et les
+     16 *.kontrolle.json committés n'ont pas changé. Cohérent avec le lot :
+     aucune recette neuve.
+c. la chaîne, 11 commandes              22:14:47Z  11/11 à rc=0
+d. les deux portes                      22:16:23Z  rc=0 / rc=0
+e. banc LAUF-4, 13 fichiers             22:16:30Z  rc=0   192 verts / 192
+f. netzsperre                           22:18:45Z  rc=0   5 verts / 5
+g. npm run build                        22:18:49Z  rc=0
+     BUNDLE : dist/assets/index-DW0DS_dB.js
+     DIFFÉRENT de index-bew_vkZh.js des trains 6, et c'est ATTENDU : ce lot
+     touche src/ (App.jsx, styles.js, i18n.auto.js, un module neuf), au
+     contraire du train 6 dont la fonte ne changeait que des docs.
+h. les 4 shards (--maxWorkers=1), verts / rouges / sautés :
+     shard 1/4  début 22:18:59Z  rc=0   9020 / 0 / 2   (731 fichiers, 1 sauté)
+     shard 2/4  début 22:37:31Z  rc=1   9522 / 1 / 2   (730 verts, 1 ROUGE)
+     shard 3/4  début 22:52:07Z  rc=0   9560 / 0 / 4   (731 fichiers)
+     shard 4/4  début 23:10:46Z  rc=0   9784 / 0 / 2   (731 fichiers)
+
+TOTAUX
+     VERTS   37 886        ROUGES   1        SAUTÉS   10
+     fichiers de test : 2 924 verts, 1 rouge, 1 sauté.
+     (Les comptes montent par rapport aux 37 882 des trains 6 : le lot apporte
+      son banc neuf de 5 clauses et ses essais.)
+
+=====================================================================
+LE ROUGE — DIAGNOSTIC COMPLET
+=====================================================================
+FICHIER   src/__tests__/wortlaut-444-dispo-uniformitaet.test.js
+CLAUSE    « la digue : les graisses 900 et les couleurs en dur ne peuvent que
+            baisser »  (ligne 93)
+MESSAGE   AssertionError: expected 136 to be less than or equal to 135
+
+CE QUE LA CLAUSE EXIGE
+  C'est une DIGUE (un cliquet à sens unique). Le banc compte, dans le CSS émis,
+  les occurrences de trois motifs et refuse qu'elles MONTENT :
+     PLAFOND_900 = 135      (ligne 33 du banc)
+     PLAFOND_HEX = 3843
+     PLAFOND_RGB = 601
+  Les deux autres plafonds tiennent ; seul celui des graisses 900 est franchi.
+
+LA CAUSE, MESURÉE ET NON SUPPOSÉE
+  Compte de « font-weight:900 » dans src/styles.js :
+     65c3c0ad6  (train-6-fonte, AVANT le lot)   135   ← exactement le plafond
+     2438c2a26  (le lot t7-unterkunft-sichtbar)  136   ← le lot ajoute la 136e
+     82cf20809  (cette fonte)                    136
+  La règle fautive est celle que le lot ajoute en fin de la ligne 617 :
+     .wm-uk{display:inline-block;flex-shrink:0;font-size:var(--fs-3xs);
+            line-height:1;padding:1px 3px;border-radius:5px;font-weight:900}
+  LE PLAFOND ÉTAIT À 135 SANS UN SEUL CRAN DE MARGE : toute graisse 900 neuve
+  le franchit, quelle que soit sa qualité par ailleurs. Le message du lot
+  annonce « jetons --st-*, AUCUNE COULEUR EN DUR » : il a été soigneux sur les
+  couleurs (PLAFOND_HEX et PLAFOND_RGB tiennent) et la graisse lui a échappé.
+
+CE QUE J'AI ÉLIMINÉ AVANT DE L'APPELER UN VRAI ROUGE
+  · Ce n'est pas un effet de charge ni d'ordre : rejoué SEUL sur cette tête,
+    rc=1, 1 rouge sur 9 (l'essai lui-même dure 14 ms et ne compare que des
+    occurrences de motif dans une chaîne — il n'y a rien à faire tomber).
+  · Ce n'est pas un rouge préexistant : le MÊME banc rejoué SEUL sur
+    65c3c0ad6, la tête d'avant le lot, rend rc=0, 9 verts / 9.
+  · Ce n'est pas une péremption d'artefact fabriqué : le banc lit src/styles.js,
+    pas un artefact, et l'étape c a tourné avant.
+  VERT AVANT, ROUGE APRÈS, DÉTERMINISTE, UNE SEULE CAUSE.
+
+CE QUE JE N'AI PAS FAIT, ET POURQUOI
+  Je n'ai touché NI le banc NI la source. Relever le plafond à 136 serait
+  désarmer la digue, qui existe précisément pour empêcher ce geste ; et
+  corriger styles.js n'est pas mon mandat de vérification. LE REMÈDE APPARTIENT
+  AU LOT. Deux voies que mes mesures rendent possibles, sans que je tranche :
+   · réemployer une graisse qui existe déjà — .wchip porte DÉJÀ
+     font-weight:900 (styles.js:337) et le lot s'en sert pour sa puce ; faire
+     porter le jeton par .wchip (plus une tonalité) n'ajouterait aucune
+     occurrence ;
+   · ou passer par un jeton de graisse (le dépôt en a : font-weight:var(--fw-…)
+     est employé ailleurs), ce qui laisse le compte des « 900 » littéraux
+     inchangé.
+  Le choix revient à qui connaît l'intention visuelle ; les deux gardent la
+  digue intacte.
+
+=====================================================================
+SECOND CONSTAT — UN ARTEFACT HORS CHAÎNE PÉRIMÉ PAR LE LOT
+=====================================================================
+  docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md est périmé sur cette tête. Mesuré en
+  relançant SON outil (node scripts/v10/loi/wortlaut-abdeckung.mjs, rc=0) :
+     -| 45 | UNTERKUNFT, VERSION COMPLÈTE. | code | R13 | 19 | — |
+     +| 45 | UNTERKUNFT, VERSION COMPLÈTE. | code | R13 | 20 | — |
+  Une citation de code en plus pour le Wortlaut n°45 : c'est le module neuf
+  planAnzeige.js qui le cite. Écart de FOND, pas d'horodatage.
+  src/diagnose/flex-zeilen.json, lui, ne bouge que de son horodatage.
+  JE NE L'AI PAS COMMITTÉ, ET C'EST UN CHOIX : un artefact n'est cohérent qu'à
+  la tête depuis laquelle il est engendré, et cette tête DOIT changer puisqu'elle
+  porte un rouge. Régénérer maintenant ajouterait une version à jeter. La
+  régénération se fait par son outil, à la tête corrigée, en même temps que le
+  remède du rouge — c'est la conduite que Wilfrid a ordonnée plus tôt le 23.10
+  pour ce même fichier.
+
+CONTRÔLES DE DÉRIVE
+-------------------
+  · ORACLES : aucun docs/AUTOPILOT/VT2609/ORAKEL-*.json n'a bougé.
+  · Les 10 tables de la chaîne : réécrites (horodatages), non committées.
+  · Arbre remis propre après la suite (git checkout --), pour que 82cf20809
+    reste la tête EXACTE que cette preuve atteste.
+  · AVEU DE MESURE MANQUANTE : j'ai remis l'arbre propre au DÉBUT du diagnostic
+    du rouge, avant d'avoir relevé le contenu de la dérive de CE passage. Je
+    n'ai donc pas le diff que la suite elle-même avait produit ; ce que je
+    publie ci-dessus vient d'une relance des deux outils, faite après coup sur
+    la même tête. C'est une mesure équivalente, pas la mesure d'origine, et la
+    différence devait être dite.
+
+RAPPEL D'UNE FAUTE À MOI SUR CE MÊME LOT
+----------------------------------------
+  J'avais rendu « BON POUR TRAIN » pour 2438c2a26 quelques heures plus tôt
+  (vérification de lot : branche, comptes, quatre listes de bancs, 110 fichiers
+  et 1336 essais verts dans mon élargissement). CE VERDICT A MANQUÉ CE ROUGE :
+  wortlaut-444-dispo-uniformitaet n'était ni dans la liste sensible qu'on
+  m'avait donnée, ni dans l'élargissement que j'avais choisi — j'avais pris les
+  design.*, les i18n.*, les harmonie-* et tout le module unterkunft, et pas la
+  digue, qui est pourtant LE banc qui garde les ajouts à styles.js. Une
+  vérification de lot par listes nommées ne remplace pas la suite entière, et
+  c'est exactement ce que ce rouge démontre : il n'est apparu qu'ici.
+
+AVERTISSEMENT DE LECTURE
+------------------------
+  Un document de preuve ne peut pas s'attester lui-même : le commit qui ajoute
+  ce fichier n'est pas couvert par la suite qu'il décrit. Il ne touche QUE ce
+  fichier. Vérification :
+     git diff --stat 82cf20809 <tête> → une seule ligne, ce document.
+
+PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.

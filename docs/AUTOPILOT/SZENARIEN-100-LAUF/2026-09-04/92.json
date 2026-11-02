@@ -1,0 +1,31 @@
+{
+  "nr": "S92",
+  "titre": "Zwei Besucher im Parallelmonde sehen sich",
+  "verdikt": "SANS_MESURE",
+  "motif": "Meme doctrine que S91 : le terrain exige la Demo globale allumee avec trois navigateurs dedans et un temps reel entre eux — interrupteur PARTAGE, ecriture non prefixee, interdite au mesureur et au cadre SCHIRM, dangereuse en concurrence avec les quatre autres voies actives sur la meme base. L'etancheite temps-reel (propagation < 5 s, une seule lecture comptee malgre une coupure reseau) est deja bancee cote machine (src/modules/demo/__tests__/agenten-axe-r25-a1-a4-a12-a13-rechte-ausloeser-zeit-und-spur.test.js, agenten-r25-dichtigkeit.test.js). Ce qui a ete verifie EN VRAI, sans jamais basculer la Demo : le Schwarzes Brett REEL ne vit PAS derriere un libelle « Anschläge »/« Brett » dans le menu (relu dans App.jsx l.7098 : le composant SchwarzesBrett se rend a l'INTERIEUR de la vue « Mitteilungen », groupe KOMMUNIKATION) — l'ecran atteint est propre, aucun Anschlag du 12.09.2026 n'y traine ; et les deux ecrans STATISTIK que Ravi utilise en demo (Kosten-Zuordnung, Kostenmodell) existent et se rendent cote reel, sans aucune trace laissee. Cela couvre exactement les deux lignes « (reel) — inchange, et c'est la preuve » de la table d'impact, disponibles sans jamais allumer la Demo.",
+  "sonde": "scripts/v10/schirm/proben/s92-parallelmonde-besucher.schirm.mjs (lecture seule, aucune ecriture, 6/6 assertions VERT ; 1 refus « Administrator » absorbe — langue de compte trouvee en roumain, remise en allemand via le selecteur d'interface, un reglage de compte partage entre voies, pas une donnee metier)",
+  "akte": [
+    {
+      "akt": "Administrator navigue KOMMUNIKATION > Mitteilungen",
+      "bildschirm": "Mitteilungen (porte le Schwarzes Brett reel)",
+      "knopf": "entree de menu « Mitteilungen »",
+      "gelesen": "ecran rendu, extrait de texte capture",
+      "verdikt": "ecran atteint pour le master"
+    },
+    {
+      "akt": "Lecture du corps de la page « Mitteilungen » a la recherche d'un Anschlag du 12.09.2026",
+      "bildschirm": "Mitteilungen",
+      "knopf": "n/a",
+      "gelesen": "aucune occurrence de « 12.09.2026 » ou « 12.09. »",
+      "verdikt": "le Brett REEL n'a aucun Anschlag du terrain S92 — frontiere demo/reel tenue cote reel"
+    },
+    {
+      "akt": "Administrator navigue STATISTIK > Kosten-Zuordnung puis STATISTIK > Kostenmodell",
+      "bildschirm": "Kosten-Zuordnung, Kostenmodell (WirtschaftCockpit)",
+      "knopf": "entrees de menu « Kosten-Zuordnung » / « Kostenmodell »",
+      "gelesen": "les deux ecrans se rendent",
+      "verdikt": "les portes que Ravi utiliserait en demo existent aussi cote reel, et le reel n'y a rien recu"
+    }
+  ],
+  "rot": []
+}

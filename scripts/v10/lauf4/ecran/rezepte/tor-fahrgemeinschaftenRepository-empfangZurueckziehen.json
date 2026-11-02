@@ -1,0 +1,12 @@
+{
+  "familie": "tor-fahrgemeinschaftenRepository-empfangZurueckziehen",
+  "schirm": "ma/profil",
+  "braucht": ["grund"],
+  "toren": ["fahrgemeinschaftenRepository.empfangZurueckziehen"],
+  "schritte": [
+    { "klick": "section.sec:has(.sec-t:has-text(\"MEINE FAHRGEMEINSCHAFT\")) .kf-item:has(button:has-text(\"Doch nicht mitfahren\")) button:has-text(\"Doch nicht mitfahren\")" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "App.jsx:20094-20225 (MaFahrgemeinschaftPanel, Sec t=MEINE FAHRGEMEINSCHAFT) : liste `meine` = mes FG Bestätigt/Problem à partir d'aujourd'hui, triées par date, LIMITÉE À 4 (:20108, .slice(0,4)). Bouton ↩ Doch nicht mitfahren (:20223, visible seulement si (f.empfangen)[maId] est vrai) ouvre frage() avec champ Begründung obligatoire (:20212-20217, mehrzeilig) puis appelle empfangZurueckziehen(f.id,{maId,name},grund,name) (:20223). braucht=[grund] : seule valeur lue par les pas. DOUTE NOMMÉ : eingabe (id, person{maId,name}, grund, akteur, basis) ne porte ni baustelle ni datum — rien ne distingue deux cartes si l'acteur a plus d'une Fahrgemeinschaft vivante en même temps ; je clique la PREMIÈRE carte qui offre ce bouton, ce qui est exact pour les gestes mesurés ce soir (même objet « VT2609-B06 Nürnberg du 27.11, m14+m07+m15 » que mitfahrtAbsagen et empfangBestaetigen, un seul par acteur dans le monde testé), mais pas garanti en général. frage() rend un composant Bestaetigen (src/components/Bestaetigen.jsx) : le sélecteur générique .frage-box, à vérifier côté CET contre l'ancre réelle si le juge le réclame."
+}

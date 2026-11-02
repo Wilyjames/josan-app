@@ -1,0 +1,73 @@
+{
+  "quand": "2026-10-22T21:15:18.839Z",
+  "titre": "Musterstadt G - essai fuhrpark",
+  "build_servi": "index-Bm9QYjqY.js",
+  "maison_posee": {
+    "ok": true,
+    "haus": true,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": false,
+    "pfad": "/plan",
+    "versuche": 5
+  },
+  "n_lignes_total": 38,
+  "n_lignes_titre": 6,
+  "details": [
+    {
+      "i": 32,
+      "bi": "32",
+      "joursOn": [
+        "Mo"
+      ],
+      "kunde": "KUNDE-WEST (assume)",
+      "uhrzeit": "10:00-18:30"
+    },
+    {
+      "i": 33,
+      "bi": "33",
+      "joursOn": [
+        "Mi"
+      ],
+      "kunde": "KUNDE-WEST (assume)",
+      "uhrzeit": "10:00-18:30"
+    },
+    {
+      "i": 34,
+      "bi": "34",
+      "joursOn": [
+        "Do"
+      ],
+      "kunde": "KUNDE-WEST (assume)",
+      "uhrzeit": "10:00-18:30"
+    },
+    {
+      "i": 35,
+      "bi": "35",
+      "joursOn": [
+        "Di"
+      ],
+      "kunde": "KUNDE-WEST (assume)",
+      "uhrzeit": "10:00-18:30"
+    },
+    {
+      "i": 36,
+      "bi": "36",
+      "joursOn": [
+        "Do"
+      ],
+      "kunde": "KUNDE-WEST (assume)",
+      "uhrzeit": "10:00-18:30"
+    },
+    {
+      "i": 37,
+      "bi": "37",
+      "joursOn": [
+        "Fr"
+      ],
+      "kunde": "KUNDE-WEST (assume)",
+      "uhrzeit": "10:00-18:30"
+    }
+  ]
+}

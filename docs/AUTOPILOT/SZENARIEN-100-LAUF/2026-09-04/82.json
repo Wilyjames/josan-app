@@ -1,0 +1,17 @@
+{
+  "nr": "S82",
+  "titre": "Die tote Sitzung mitten in der Lohnrunde",
+  "verdikt": "VERT",
+  "motif": "Tous les ecrans nommes par le tableau d'impact ont ete reellement atteints sous le role Lohnbuchhaltung (bascule 'Profil wechseln' depuis la meme session master, en application reelle de la matrice de roles — pas une simulation), rien d'anormal n'y a ete lu. VERWALTUNG > Lohn-Monat : ecran atteint (le mois n'a pas ete choisi a la main — K-1417 — la sonde lit ce que l'ecran affiche par defaut, sans figer de date). SYSTEM > System-Health (Diagnose) : ecran atteint sous Administrator. PLANUNG > Baustellen-Postfach : ecran atteint. PROTOKOLL > Verlauf : ecran atteint. LIMITE ASSUMEE ET NOMMEE : la mort de session (401 en rafale sur un jeton vivant, PGRST301) n'a PAS ete provoquee — la simuler exigerait de corrompre le jeton Supabase de la session du couloir PARTAGEE avec S81/S83/S84/S85 du meme lot, avec le risque reel de ne plus pouvoir reprendre la main pour la suite du lot (meme prudence deja actee par voie2 sur S57 le 04.09, meme motif nomme). Les cellules qui en dependent (bandeau « Sitzung abgelaufen » sous 3s, file d'attente marquee « sitzung », reprise manuelle des deux Abzüge, refus nomme d'une correction sur un mois deja clos, ligne de Verlauf de la mort de session) ne sont donc PAS mesurees ici. Aucun defaut d'ecran ou de bouton n'a ete rencontre sur ce qui a ete reellement joue ; le bouton d'Abschluss/Freigabe n'a pas ete localise par le scan generique de boutons de la sonde (liste dominee par les entrees du menu lateral) — non compte en defaut, aucune assertion n'a ete portee dessus (mesure brute seulement, motif nomme au rapport).",
+  "akte": [
+    { "akt": "Bascule Profil wechseln vers Lohnbuchhaltung", "bildschirm": "n/a", "knopf": "tuile Lohnbuchhaltung", "gelesen": "role actif", "verdikt": "conforme" },
+    { "akt": "Navigation VERWALTUNG > Lohn-Monat", "bildschirm": "LohnBereich / Lohn-Monat", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint — bouton Abschluss/Freigabe non localise par le scan generique (mesure brute, aucune assertion)" },
+    { "akt": "Bascule Administrator, navigation SYSTEM > System-Health", "bildschirm": "Diagnose", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint — file d'attente 'sitzung' non mesuree (aucune panne provoquee)" },
+    { "akt": "Navigation PLANUNG > Baustellen-Postfach", "bildschirm": "Postfach", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint" },
+    { "akt": "Navigation PROTOKOLL > Verlauf (wer hat was getan)", "bildschirm": "VerlaufView", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint — ligne de mort de session non mesuree (evenement non provoque)" }
+  ],
+  "rot": [],
+  "sol": "Rien seme. Aucun rendu necessaire.",
+  "sonde": "scripts/v10/schirm/proben/s82-tote-sitzung-lohnrunde-voie2.schirm.mjs (+ _s81-85-transversal-voie2.mjs)",
+  "joue_par": "voie2 (Sonnet, mesureur), 2026-09-05 nuit"
+}

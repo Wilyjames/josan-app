@@ -1,0 +1,158 @@
+// ============================================================
+//  Hooks Materialwirtschaft — TanStack Query autour du repository (P5).
+//    useMaterial() : inventar du Lager + actions (invalident ["material"]).
+//  Le stock disponible et les radars sont calculés côté logic à l'affichage
+//  (lagerInventar/inventarRadar), en croisant l'inventaire avec le Verlauf
+//  de la planification → suivi TEMPS RÉEL.
+// ============================================================
+import { useEffect, useMemo } from "react"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
+import { materialRepository } from "./repository.js";
+import { materialNichtBereitQuelle } from "./nichterhalten.js";
+import { materialRueckgabeQuelle } from "../../lib/vorschau/material.js";
+
+const LEER = { inventar: [], bewegungen: [], rueckgaben: [], verbrauch: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [] };
+
+export function useMaterial() {
+  const q = useQuery({
+    queryKey: ["material", "inventar"],
+    queryFn: () => materialRepository.uebersicht(),
+  });
+  const daten = q.data || LEER; useEffect(() => { if (q.data) { ausstehendeSenden().catch(() => {}); rueckgabenNachholenBeimOeffnen(); } }, [q.data]);   // K1-BAU-MAT3 (M2) : was auf das Netz wartete, geht über die Tür — ohne Schalter
+
+  return useMemo(() => {
+    // Une mutation Material n'est jamais locale a un seul ecran : Bestand,
+    // QR-Verfolgung, Planung, fichiers, statistiques et cloches relisent leurs
+    // projections. L'invalidation transversale garde les Abteilungen synchrones.
+    const refresh = () => {
+      for (const key of [["material"], ["notifications"], ["dateien"], ["ln"], ["statistik"], ["eingang"]])
+        queryClient.invalidateQueries({ queryKey: key });
+    };
+    const aktion = (fn) => async (...args) => {
+      const r = await fn(...args);
+      refresh();
+      return r;
+    };
+    return {
+      laedt: q.isLoading,
+      inventar: daten.inventar || [],
+      bewegungen: daten.bewegungen || [],
+      rueckgaben: daten.rueckgaben || [],
+      // 30.09.2026 · F1 (update 12) — le quatrième tiroir du MÊME magasin :
+      // la consommation confirmée. Elle ne rejoint pas `bewegungen` parce que
+      // `artikelStand` compterait chaque ligne comme une sortie de plus (le
+      // motif est écrit en tête de `repository.js`).
+      verbrauch: daten.verbrauch || [],
+      // 01.10.2026 · S4 (Wortlaut 268 §5) — LE CINQUIÈME TIROIR : les manques
+      // signalés depuis la voie. `null` tant que la lecture n'a pas eu lieu —
+      // `[]` dirait « plus rien ne manque », et la file en tirerait un zéro
+      // mesuré qu'elle n'a jamais mesuré (n°450).
+      nichtErhalten: q.data === undefined ? null : (daten.nichtErhalten || []),
+      vorschlagEntscheidungen: daten.vorschlagEntscheidungen || {},
+      qrEinzelKategorien: daten.qrEinzelKategorien || {},
+      audit: daten.audit || [],
+      refresh,
+      inventarSpeichern: aktion((a) => materialRepository.inventarSpeichern(a)),
+      inventarFeld: aktion((id, feld, wert) => materialRepository.inventarFeld(id, feld, wert)),
+      inventarLoeschen: aktion((id, grund, wer) => materialRepository.inventarLoeschen(id, grund, wer)),
+      bewegungBuchen: aktion((a) => materialRepository.bewegungBuchen(a)),
+      // F1 (update 12) — le fait confirmé, et son chemin de retour. Les deux
+      // ensemble : une porte qui pose sans pouvoir se reprendre n'est pas
+      // finie (clause 232).
+      verbrauchBuchen: aktion((a) => materialRepository.verbrauchBuchen(a)),
+      verbrauchZuruecknehmen: aktion((id, grund, wer, opt) =>
+        materialRepository.verbrauchZuruecknehmen(id, grund, wer, opt)),
+      // 01.10.2026 · S4 — le geste « Nicht erhalten » et son chemin de retour.
+      // La Sakra-Mappe les appelle ; la file de décision en reçoit le fait.
+      nichtErhaltenMelden: aktion((a) => materialRepository.nichtErhaltenMelden(a)),
+      nichtErhaltenZuruecknehmen: aktion((id, grund, wer, opt) =>
+        materialRepository.nichtErhaltenZuruecknehmen(id, grund, wer, opt)),
+      // 01.10.2026 · décision 38 — la colonne du catalogue qui décide si un
+      // Verbrauch solde ce qui est dehors. Elle est son propre chemin de
+      // retour : la même action remet l'autre valeur, ou le vide.
+      verbrauchsartSetzen: aktion((id, art, opt) =>
+        materialRepository.verbrauchsartSetzen(id, art, opt)),
+      bewegungLoeschen: aktion((id, wer, grund) => materialRepository.bewegungLoeschen(id, wer, grund)),
+      bewegungenLeeren: aktion((wer, grund) => materialRepository.bewegungenLeeren(wer, grund)),
+      uebergabeBestaetigen: aktion((id, maName, details) => materialRepository.uebergabeBestaetigen(id, maName, details)),
+      // Cahier §8 (Bloc 4.1) : transfert lié + storno avec retour au stock.
+      transferBuchen: aktion((a) => materialRepository.transferBuchen(a)),
+      // BUGS-947 · S176-8 / S176-7 — les deux portes prennent desormais
+      // `{ rolle, schreibRechte }`, comme les quatre portes de l'ARGENT plus
+      // bas. Le hook le transporte ; c'est l'ecran qui le nomme.
+      ausgabeStornieren: aktion((id, wer, grund, opt) =>
+        materialRepository.ausgabeStornieren(id, wer, grund, opt)),
+      fehlschlagVerbuchen: aktion((id, wer, grund) => materialRepository.fehlschlagVerbuchen(id, wer, grund)),
+      // 04.09.2026, R6 — un Fehlschlag posé par l'automate se lève par un homme.
+      fehlschlagAufheben: aktion((id, wer, grund, opt) =>
+        materialRepository.fehlschlagAufheben(id, wer, grund, opt)),
+      qrEinzelKategorieSetzen: aktion((kategorie, aktiv, wer, clientRequestId) => materialRepository.qrEinzelKategorieSetzen(kategorie, aktiv, wer, clientRequestId)), // 27.10.2026 · audit n°7 — la clef de l'émetteur traverse
+      vorschlagEntscheiden: aktion((a) => materialRepository.vorschlagEntscheiden(a)),
+      rueckgabeEinreichen: aktion((a) => materialRepository.rueckgabeEinreichen(a)),
+      rueckgabeEntscheiden: aktion((a) => materialRepository.rueckgabeEntscheiden(a)),
+      // 04.09.2026, R7 — la révision de la décision de Rückgabe. Elle vivait
+      // au repository et à l'écran, jamais dans le hook : le bouton
+      // « Entscheidung ändern » appelait donc `undefined` en vrai.
+      rueckgabeNeuEntscheiden: aktion((a) => materialRepository.rueckgabeNeuEntscheiden(a)),
+      // 04.09.2026, constructeur B — les quatre portes de l'ARGENT.
+      bewegungMengeKorrigieren: aktion((id, menge, grund, wer, opt) =>
+        materialRepository.bewegungMengeKorrigieren(id, menge, grund, wer, opt)),
+      annahmeKorrigieren: aktion((bewegungId, daten, wer, opt) =>
+        materialRepository.annahmeKorrigieren(bewegungId, daten, wer, opt)),
+      stornoAufheben: aktion((id, grund, wer, opt) =>
+        materialRepository.stornoAufheben(id, grund, wer, opt)),
+      verlustBuchen: aktion((a) => materialRepository.verlustBuchen(a)), defektErledigen: aktion((a) => materialRepository.defektErledigen(a)), // 27.10.2026 · audit n°12 — réparer ou mettre au rebut une pièce defekt
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.data, q.isLoading]);
+}
+
+/**
+ *  01.10.2026 · CLAUSE 305 (mission MENU-305) : LA SOURCE DU MENU.
+ *
+ *  La même requête que `useMaterial` (même clé, le cache la partage), mais
+ *  sans son repli `LEER` : un magasin pas encore lu rend `undefined`, et la
+ *  file écrit « nicht gemessen » au lieu de compter un Lager vide. Le calcul
+ *  est `nichterhalten.js#materialNichtBereitQuelle`, pur ; `weeks` est le plan
+ *  que l'écran Material passe à `materialEngpass` (`data.weeks`), pour que la
+ *  pastille et l'alerte de l'écran comptent la même population.
+ */
+export function useMaterialMenueQuellen(weeks) {
+  const q = useQuery({
+    queryKey: ["material", "inventar"],
+    queryFn: () => materialRepository.uebersicht(),
+  });
+  return useMemo(() => {
+    const d = q.data;
+    if (d === undefined || d === null || typeof d !== "object") return { materialNichtBereit: undefined };
+    // `repository.js#norm` rend les cinq tiroirs en listes : un tiroir qui ne
+    // l'est pas n'a pas été lu, et la fonction pure rend alors `null`.
+    const quelle = materialNichtBereitQuelle({
+      inventar: d.inventar, bewegungen: d.bewegungen, nichtErhalten: d.nichtErhalten,
+      weeks, now: new Date(),
+    });
+    return { materialNichtBereit: quelle === null ? undefined : quelle };
+  }, [q.data, weeks]);
+}
+
+// ============================================================
+//  07.10.2026 · SMART v2, lot J partie 1 (clauses 384 et 385) — LA SOURCE DE
+//  LA VORSCHAU DU MATERIAL : les retours dus et dépassés, pour la file unique.
+//  Même magasin que `useMaterialMenueQuellen`, producteur pur de
+//  `lib/vorschau/material.js`, `undefined` tant que rien n'a été lu.
+// ============================================================
+export function useMaterialVorschauQuellen(weeks) {
+  const q = useQuery({
+    queryKey: ["material", "inventar"],
+    queryFn: () => materialRepository.uebersicht(),
+  });
+  return useMemo(() => {
+    const d = q.data;
+    if (d === undefined || d === null || typeof d !== "object") return { materialRueckgabeUeberfaellig: undefined };
+    const quelle = materialRueckgabeQuelle({
+      inventar: d.inventar, bewegungen: d.bewegungen, weeks, rueckgaben: d.rueckgaben || [], jetzt: new Date(),
+    });
+    return { materialRueckgabeUeberfaellig: quelle === null ? undefined : quelle };
+  }, [q.data, weeks]);
+}

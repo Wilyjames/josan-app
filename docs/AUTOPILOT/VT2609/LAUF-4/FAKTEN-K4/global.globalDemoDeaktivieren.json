@@ -1,0 +1,52 @@
+{
+  "global.globalDemoDeaktivieren": {
+    "tag": "2026-11-26",
+    "tagBeleg": "DREHBUCH-14-TAGE.md:19 : Couverture · Diagnose (1/2), VT2609 Master (Wilfrid Nya) — « MASTER-SCHALTER › Demo einschalten [master-demo-globale-on] ; MASTER-SCHALTER › Demo AUSSCHALTEN [master-demo-globale-off] ; ... »",
+    "akteur": "master",
+    "ansicht": "diagnose",
+    "objekt": "Débrancher la démo globale : le drapeau app:demoglobal retombe à aktiv:false et chacun retrouve aussitôt le monde RÉEL, resté intact (la démo n'a jamais écrit que des clés demo:, jamais le réel). L'espace demo: n'est PAS vidé ici : il reste en place, prêt à être rephotographié au prochain branchement (le vidage véritable vit dans demoRaumLeeren, appelé seulement par werksReset). Rien n'est supprimé par ce geste ; il arrête seulement de rediriger les lectures/écritures vers la copie.",
+    "schirm": "Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN",
+    "anker": "master-demo-globale-off",
+    "funktion": ["BE|master|master-demo-globale-off"],
+    "eingabe": { "akteur": "Wilfrid Nya", "rolle": "master" },
+    "recht": {
+      "art": "eigen",
+      "falsch": "gf",
+      "motif": "Nur der Administrator (Master) darf das.",
+      "quelle": "src/modules/demo/global.js:50-51"
+    },
+    "doppel": {
+      "ergebnis": "ok",
+      "zaehlt": "R25 A6/A13 (03.09.2026) corrige exactement ce défaut : avant, deux extinctions posaient deux lignes `demo_global_aus`. Désormais le drapeau DURABLE est relu en tête (l.232) ; si `!durable.aktiv`, l'appel rend tôt { schonAus:true } sans écrire ni journal ni rien d'autre (l.233) : une seule ligne de Verlauf par extinction réelle, quel que soit le nombre de clics."
+    },
+    "idempotenz": {
+      "verhalten": "Un second débranchement alors que la démo est déjà éteinte ne pose aucune seconde ligne de journal : il abaisse juste le drapeau LOCAL (par sécurité, pour une page restée en retard) et rend { schonAus:true }.",
+      "quelle": "src/modules/demo/global.js:232-233"
+    },
+    "audit": { "aktion": "demo_global_aus", "domaene": "system", "quelle": "src/modules/demo/global.js:253" },
+    "hin": {
+      "tor": "global.globalDemoAktivieren",
+      "begruendung": "Les deux portes sont l'inverse exacte l'une de l'autre sur le SEUL drapeau qu'elles partagent (app:demoglobal) ; rebrancher reposerait une photographie fraîche du réel, donc n'importe quelle écriture faite en démo ne revient jamais sur le réel — ce n'est pas qu'un Rückweg symétrique, c'est la preuve que la démo n'a jamais pu l'atteindre."
+    },
+    "ohne": {
+      "NOTIFICATION": {
+        "essai": "Aucun appel à notificationsRepository dans globalDemoDeaktivieren (lu en entier, l.213-256) : seul logEreignis écrit. Conforme ici à seiten-abdeckung.json (« notification: nicht erwartet »).",
+        "ergebnis": "ok"
+      },
+      "CLOSED MONTH": {
+        "essai": "Même raison que l'allumage : ce geste ne porte aucune date ni aucun montant d'un mois, aucune garde de mois clos ne s'applique.",
+        "ergebnis": "ok"
+      },
+      "MISSING REASON": {
+        "essai": "La fonction ne prend ni motif ni grund (akteur, rolle seulement).",
+        "ergebnis": "ok"
+      },
+      "STALE VERSION/CAS": {
+        "essai": "Même raison que l'allumage : un seul drapeau booléen relu à chaque appel, aucune version d'objet comparée ici ; une collision d'écriture suivrait la reprise générique de storage.js.",
+        "ergebnis": "ok"
+      }
+    },
+    "zweifel": "Contrairement à l'allumage, aucun écart entre seiten-abdeckung.json et la source pour NOTIFICATION : les deux disent « pas d'avis ». — Comme sa paire, cette porte est absente des 661 tore de src/diagnose/gate-sweep.json (aucune ligne ne référence src/modules/demo/global.js) : ce fichier fournit les faits, pas un verdict gruen/ohne. — Point d'ordre notable mais sans effet observable pour un appelant normal (R25 A7, 03.09.2026) : l'écriture durable (l.251) passe AVANT l'abaissement du drapeau local (l.252), pour qu'une page ne retourne jamais au réel tant que le serveur dit encore « démo ».",
+    "wache": "global"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "familie": "tor-dokumentAblage-archivieren",
+  "schirm": "datencenter",
+  "braucht": ["id", "grund"],
+  "toren": ["dokumentAblage.archivieren"],
+  "schritte": [
+    { "klick": "[data-testid=\"dokument-${eingabe.id}\"]", "nav": true },
+    { "klick": "[data-anker=\"dokument.archivieren\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "CORRIGÉ par rapport à PORTES-SANS-GABARIT.md : le testid réel est \"dokument-\"+d.id (DatencenterView.jsx:638), PAS \"dokument-ausgangsdokument:\"+id comme écrit dans le document — vérifié ligne à ligne, le document citait un format périmé/inexact. Bouton visible seulement si d.herkunft.view===\"dokument\". DokumentAnsicht.jsx:972-975/806-818 : bouton réel [data-anker=\"dokument.archivieren\"] → frage({gefahr:true, eingabe:{label:\"Grund (Pflicht)\", pflicht:true, mehrzeilig:true}}) → onArchivieren(d.id,{grund,von:akteur}). Catalogue vérifié sans doublon."
+}

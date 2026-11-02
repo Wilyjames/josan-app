@@ -1,0 +1,1593 @@
+# SIM5 · X05 — LE VOISIN ROUGI, ET POURQUOI
+# Banc : src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js
+#
+# Clause ⑩ : « l ecran RETIRE le bouton, il ne le desactive pas ». La LOI est
+# juste et ne bouge pas d un mot. Elle citait le « ＋ Dokument hinzufügen » par
+# sa GRAPHIE exacte, si bien qu une garde de plus la rougit — exactement ce qui
+# est arrive au « ＋ Typ » le 22.10 au matin (S010-DROIT-01), ou la meme clause
+# a ete desserree de la meme facon, avec la meme justification.
+#
+# Resultat de ce rouge : 1 rouge sur 94, a la ligne 808, et c est le seul.
+# Date : 2026-10-22T13:57:00+02:00
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js (94 tests | 1 failed) 54ms
+     × l'écran RETIRE le bouton, il ne le désactive pas 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js > ⑩ « ＋ Typ » disparaît du DOM tant qu'un formulaire de type est ouvert > l'écran RETIRE le bouton, il ne le désactive pas
+AssertionError: expected '/* eslint-disable react-refresh/only-…' to match /\{!form && <button[\s\S]{0,4…/button>\}
+
+- Expected:
+/\{!form && <button[\s\S]{0,400}?＋ \{tt\("Dokument hinzufügen"\)\}<\/button>\}/
+
++ Received:
+"/* eslint-disable react-refresh/only-export-components -- BUGS-947 (S203-1, S203-2, S202-1) : `zahl` est la LECTURE des montants de cet ecran - celle qui lisait 1,234 EUR dans « 1.234,50 » - et `kommendeAnzahl` le COMPTE des formations a venir, celui qui multipliait une Gruppenschulung par l'effectif. Les deux sont exportees pour que le banc les eprouve, graphie par graphie et piece par piece, sans monter l'ecran ni la file de requetes. Meme precedent, mot pour mot, que `stellungnahmeLoeschenMitFrage` en tete de notation/components/StellungnahmeBereich.jsx et `kraftstoffModusInfo` en tete de koordination/components/GfCockpit.jsx. */
+// ============================================================
+//  VerwaltungBereich — écran du profil VERWALTUNG (P5, PLAN-V2 §7-P5,
+//  Wortlaut décision 18.07 : profil administratif RH + coûts véhicules).
+//  Cinq menus DÉTAILLÉS, routés par la prop `view` (le sidebar de la
+//  Dispo fournit les entrées ; chaque entrée rend son panneau ici) :
+//    · dokumente    — Dokumente/Scheine, blocage planbar (J-30/J-7)
+//    · schulungen   — Ausbildung/Schulungen (Ablauf + Kosten)
+//    · urlaubverw   — Urlaub-Verwaltung (Übertrag verfällt 30.03)
+//    · kosten       — Kfz-/PSA-/Verpflegungs-/Ausbildungs-/Leasing-Kosten
+//    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
+// ============================================================
+import { useEffect, useMemo, useRef, useState } from \"react\";
+import JosanWahl from \"../../gemeinsam/JosanWahl.jsx\";
+import { tt, activeLocale } from \"../../../i18n.js\";
+import { frage } from \"../../../lib/frage.js\";
+import { dateLabel, berlinZeit, isoDay, heuteIso } from \"../../../lib/dates.js\";
+import { clean, euro, prozent } from \"../../../lib/format.js\";
+import { prepFile, saveFile, getFile, downloadDataUrl } from \"../../../lib/files.js\";
+import { sGet, ausstehendeSchreibungen } from \"../../../lib/storage.js\";
+import { useFuhrpark } from \"../../fuhrpark/hooks.js\";
+import { useVerwaltung } from \"../hooks.js\";
+// 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
+// des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
+// recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
+import RueckwegKnopf from \"./RueckwegKnopf.jsx\";
+import BestaetigungenTab from \"./BestaetigungenTab.jsx\";
+import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY } from \"../repository.js\";
+// S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
+// appartient : écrit une seule fois, ici seulement lu.
+import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from \"../../../lib/kollisionsText.js\";
+import { verlaufAkteur } from \"../../../lib/verlauf.js\"; import { useSchreibWache } from \"./schreibWache.js\";
+import { ortMelden } from \"../../../lib/navigation/ort.js\";
+import DatumFeld from \"../../../components/DatumFeld.jsx\";
+// 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
+// au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
+import { klickbar } from \"../../koordination/logic.js\";
+// 01.10.2026 · S2 — les MOTS de la Vorschau viennent de sa lecture pure, jamais
+// d une phrase recopiee ici : `dossierText` et `erneuerungText` sont des cles de
+// dictionnaire, `aktionLabel` compose la phrase et son compte.
+import { ablaufVorschau, dossierText, erneuerungText, aktionLabel, ABLAUF_STAND, UNBEKANNT_GRUND_TEXT } from \"../../../lib/vorschauAblauf.js\";
+import { urlaubsAnspruchStandard } from \"../../../lib/vertrag.js\";
+// 01.10.2026 · S1 (Wortlaut 274, concept « entreprise vivante » v1 §5) — LA
+// LECTURE DE COUVERTURE DES OBLIGATIONS. Elle entre ICI et nulle part ailleurs :
+// la mission interdit un écran neuf, et c'est le dossier du Mitarbeiter qui
+// porte déjà la complétude de ses papiers. Le CALCUL est pur et vit dans
+// `lib/pflichten/` ; ce composant ne fait que le montrer.
+import PflichtenDeckung from \"../../pflichten/components/PflichtenDeckung.jsx\";
+import AufgabenKetteBlock from \"../../ketten/components/AufgabenKetteBlock.jsx\";
+import { KETTE_AUFNAHME, aufnahmeLage } from \"../../../lib/ketten/aufnahme.js\";
+import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from \"../../../lib/funktionen.js\";
+// clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
+import { normCodes } from \"../../../lib/funktionsliste.js\";
+import {
+  DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
+  kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
+  dokumenteVon, nichtPlanbar, laeuftAbListe, funktionenVon,
+  dokumentPruefung, PRUEF_LABEL, istVoraussetzung, dokumentRegel, sperrGruendeText, maPlanbar,
+  // 11.09.2026 — le blocage est PRO FUNKTION : les fonctions qu'un type
+  // conditionne, et la pastille du radar (qui NOMME ce qui est ferme).
+  voraussetzungsFunktionen, sperrChipText, funktionsLage,
+  schulungenAngereichert, schulungenKosten, kommendeSchulungen, ALLGEMEIN,
+  urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig,
+  belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige,
+  kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
+  psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
+  // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
+  warnungTageParsen, warnungTageText,
+} from \"../logic.js\";
+// n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
+// 11.09.2026 : … OU il nomme les fonctions qu'il conditionne. Ce predicat-ci
+// repond a la question large (« ce type peut-il bloquer quelqu'un ? ») ;
+// `pflichtFuerAlle`, juste dessous, repond a celle de la colonne.
+const istVoraussetzungTyp = (t) => istVoraussetzung(t);
+// ============================================================
+//  11.09.2026 — DEUX QUESTIONS, DEUX PRÉDICATS.
+//
+//  `istVoraussetzungTyp` répond « ce type peut-il bloquer quelqu'un ? » : elle
+//  sert au danger de la corbeille et à la pastille du dossier. Elle dit OUI
+//  aussi bien du Bahnarzt (exigé de tous) que du Prüfungsschein 375 HIB (exigé
+//  du seul Hilfsbediener).
+//
+//  La colonne, elle, s'appelle « Pflicht (sperrt alles) ». Y peindre le
+//  premier prédicat afficherait « ⚠ Pflicht » enfoncé sur un Schein qui ne
+//  ferme QU'UNE fonction — un écran qui promet un blocage que la règle ne fait
+//  pas, et un bouton qui semble déjà enfoncé quand on le presse. La bascule
+//  lit donc le drapeau, et lui seul.
+// ============================================================
+const pflichtFuerAlle = (t) => !!(t && t.pflicht);
+/** Les fonctions qu'un type conditionne, en sigles lisibles — « SI, HIB ». */
+const typFunktionenText = (t) => voraussetzungsFunktionen(t)
+  .map((c) => `${c} ${funktionsKuerzel(c)}`).join(\" · \");
+
+const tag = (iso) => (iso ? dateLabel(new Date(iso)) : \"—\");
+// BUGS-947 · S203-1 / S203-2 — UN MILLIER PERDU PAR UN POINT. `String(s)
+// .replace(\",\", \".\")` sur « 1.234,50 » rend « 1.234.50 », et `parseFloat`
+// s'arrête au deuxième point : 1,234 € au lieu de 1 234,50 €, sans une
+// erreur. La graphie allemande des milliers est un POINT ; il tombe donc
+// d'abord, et la virgule devient le séparateur décimal.
+//
+// MAIS SEULEMENT QUAND LA VIRGULE EST LÀ, et c'est la moitié qui compte : les
+// six appelants de `zahl` lisent des `<input type=\"number\">`, dont la valeur
+// est TOUJOURS canonique (« 12.5 »), et l'édition d'une Schulung y pose le
+// nombre du magasin (`setForm({ ...s, kosten: s.kosten })`, l. 1559), donc
+// « 12.5 » encore. Dépouiller les points sans condition y lirait 125 — un
+// facteur dix sur un coût de formation, c'est-à-dire la même famille de
+// panne, dans l'autre sens. Sans virgule, le point reste le séparateur
+// décimal.
+export const zahl = (s) => {
+  const t = clean(String(s));
+  if (t === \"\") return null;
+  return parseFloat(t.includes(\",\") ? t.replace(/\\./g, \"\").replace(\",\", \".\") : t);
+};
+// BUGS-947 — LA CLEF D'ENVOI SE FRAPPE HORS DU RENDU. Les six `…Ruf()` de cet
+// écran portaient cette même ligne DANS le corps d'un composant :
+// `react-hooks/purity` le refusait à raison (`Math.random`, `Date.now`), et
+// c'était l'un des rouges de lint de la base. Une seule écriture, au niveau du
+// module, où la règle de pureté ne s'applique pas — et six copies de moins.
+const neuerRuf = () => \"r-\" + Math.random().toString(36).slice(2, 12)
+  + \"-\" + Date.now().toString(36);
+// BUGS-947 · S202-1 — UNE FORMATION DE GROUPE SE COMPTAIT UNE FOIS PAR TETE.
+// La pastille « N kommend » sommait les LONGUEURS de `kommendeSchulungen` sur
+// l'équipe. Or cette lecture rend, pour un maId, la sienne ET celle qui ne
+// nomme personne (décision 19, « alle ») : une seule Gruppenschulung de
+// maison affichait donc « 10 kommend » devant dix salariés. On compte les
+// FORMATIONS, pas les paires (formation, salarié). La règle de date et
+// d'appartenance reste lue chez elle, dans `logic.js`, jamais recopiée ici ;
+// ce qui change, c'est qu'une même pièce n'est comptée qu'une fois.
+export function kommendeAnzahl(schulungen, mitarbeiter) {
+  const gesehen = new Set();
+  for (const m of (mitarbeiter || []))
+    for (const sch of kommendeSchulungen(schulungen, m && m.id))
+      if (sch) gesehen.add(sch.id || sch);
+  return gesehen.size;
+}
+const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY];
+const stempelNehmen = () => ausstandStempel(ausstehendeSchreibungen(), AUSSTAND_KEYS);
+const NICHT_GESENDET = \"Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.\"; // 14.10.2026 : plus d'OK à donner
+/** La phrase à montrer si CE geste a été retenu, sinon \"\". La session morte
+ *  garde SA phrase — elle seule nomme le bandeau où « Prüfen & senden »
+ *  attend (S41) ; les deux autres motifs prennent la leur, déjà écrite et
+ *  déjà traduite : un refus du serveur n'est pas une session à rouvrir. */
+const zurueckgehalten = (vorher) => {
+  const e = neuZurueckgehalten(ausstehendeSchreibungen(), AUSSTAND_KEYS, vorher);
+  if (!e) return \"\";
+  return e.grund === \"sitzung\" ? tt(NICHT_GESENDET) : haltGrundSatz(e.grund);
+};
+
+
+// Chip statut d'un document/Schulung (gültig/läuft ab/abgelaufen/unbefristet).
+function StatusChip({ status, tage }) {
+  const st = statusInfo(status);
+  return (
+    <span className={\"kf-chip \" + st.farbe}>
+      {tt(st.label)}{status === \"laeuft_ab\" && tage != null ? ` · ${tage} ${tt(\"Tage\")}` : \"\"}
+      {status === \"abgelaufen\" && tage != null ? ` · ${Math.abs(tage)} ${tt(\"Tage überfällig\")}` : \"\"}
+    </span>
+  );
+}
+
+// ============================================================
+//  12.10.2026 · n°483 (constat VT2609 n°12) — RÉCLAMER LA PIÈCE, DEPUIS LÀ OÙ
+//  ON VOIT QU'ELLE MANQUE.
+//
+//  Le geste existait au Datencenter et nulle part ailleurs. La Verwaltung
+//  lisait « Bahnarzt (fehlt) » sur son radar et devait changer d'écran — et
+//  n'y arrivait pas du tout quand la pièce n'existe pas encore, parce que la
+//  porte du centre exige un DOCUMENT.
+//
+//  LE BOUTON EST ÉCRIT ICI UNE FOIS, et les TROIS endroits l'emploient : le
+//  radar des hommes bloqués, celui des échéances, et l'Unterlagenkasten. Un
+//  geste copié trois fois, c'est trois gestes qui divergeront.
+// ============================================================
+function AnfordernKnopf({ vw, toast, maId, typId, typName, dokumentId = null, akteur = null,
+  klein = false, gesperrt = null }) {
+  const [laeuft, setLaeuft] = useState(false);
+  if (!maId || !typId) return null;
+  const zu = !!(gesperrt && gesperrt.disabled);
+  return (
+    <button className={\"linkbtn no-print\" + (klein ? \" sm\" : \"\")}
+      data-anker=\"verwaltung.dokument-anfordern\"
+      disabled={laeuft || zu}
+      title={laeuft ? tt(\"Anforderung senden\") : (zu ? (gesperrt && gesperrt.title) || \"\" : tt(\"Dokument beim Mitarbeiter anfordern?\"))}
+      onClick={async (e) => {
+        // Les deux radars sont des conteneurs cliquables (ils ouvrent
+        // l'Unterlagenkasten) : le clic du bouton ne doit pas les ouvrir.
+        e.stopPropagation();
+        const a = await frage({
+          titel: tt(\"Dokument beim Mitarbeiter anfordern?\"),
+          text: clean(typName) || undefined,
+          details: tt(\"Der Mitarbeiter erhält eine wichtige Meldung in SEINER Sprache mit dem Hinweis, das neue Dokument in seiner Personalakte hochzuladen. Die vorhandene Datei wird nicht verändert. Der Vorgang steht mit deinem Namen im Verlauf.\"),
+          eingabe: { label: tt(\"Grund / Hinweis (optional)\"), mehrzeilig: true },
+          gefahr: false, okLabel: tt(\"Anforderung senden\"),
+        });
+        if (!a || !a.ok) return;
+        setLaeuft(true);
+        try {
+          const r = await vw.dokumentAnfordern({ mitarbeiterId: maId, typId, dokumentId,
+            akteur: akteur || null, notiz: (a.text || \"\").trim() });
+          // Une demande identique déjà posée ne s'annonce pas comme neuve :
+          // l'homme n'a rien reçu de plus, et le dire serait faux.
+          toast && toast(\"✓ \" + tt(r && r.unveraendert
+            ? \"Diese Anforderung liegt bereits vor — unverändert.\"
+            : \"Anforderung gesendet — im Verlauf dokumentiert.\"));
+        } catch (err) { toast && toast(tt((err && err.message) || \"Fehler\"), \"err\"); }
+        finally { setLaeuft(false); }
+      }}>📨 {tt(\"Dokument anfordern\")}</button>);
+}
+
+function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = \"\", darfRueckweg = false,
+  // n°471 (Wortlaut 260) : le NOM ENTIER de qui signe le contrôle d'un
+  // document, bâti par l'hôte avec `unterzeichnerName`. `akteur` reste ce
+  // qu'il a toujours été, le profil qui agit pour le journal.
+  unterzeichner = \"\",
+  // 01.10.2026 · S2 : les deux sources que cet écran n'a pas, et le geste
+  // d'ouverture qui appartient à l'hôte. Voir la signature de
+  // `VerwaltungBereich` pour le détail.
+  weeks = null, qualis = null, onVorschauAktion = null }) {
+  // ------------------------------------------------------------
+  //  01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU SE CALCULE ICI, COMME LES
+  //  DEUX AUTRES RADARS DE CET ÉCRAN.
+  //
+  //  `nichtPlanbar` et `laeuftAbListe` se calculent déjà dans ce composant, à
+  //  partir de `vw` : la Vorschau suit la même route et appelle la MÊME lecture
+  //  pure que le cockpit de la GF (`lib/vorschauAblauf.js`). Ce n'est pas un
+  //  second calcul : c'est la même fonction, appelée là où les sources sont.
+  //
+  //  SANS LE PLAN, PAS DE SECTION. Une Vorschau sans `weeks` ne peut nommer
+  //  aucune vacation : la section n'apparaît pas du tout, plutôt que de
+  //  promettre un calcul qui n'a pas eu lieu (S38). Avec le plan et sans les
+  //  titres, elle paraît et DIT que la source des titres n'a pas été lue.
+  // ------------------------------------------------------------
+  const vorschau = useMemo(() => (Array.isArray(weeks)
+    ? ablaufVorschau({
+      weeks, sd: einstellungen, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen,
+      qualis: Array.isArray(qualis) ? qualis : null, jetzt: new Date(),
+    })
+    : null),
+  [weeks, qualis, vw.maDokumente, vw.dokumentTypen, einstellungen]);
+  // Les quatre types standard sont semés une seule fois. Le marqueur persistant
+  // empêche qu'un type renommé ou supprimé revienne au prochain F5.
+  // 10.09.2026 : puis, une fois, les doublons du catalogue se fondent (décision
+  // de Wilfrid — voir repository.dokumentTypenDublettenZusammenfuehren).
+  useEffect(() => {
+    if (!vw.standardTypenSicherstellen) return;
+    vw.standardTypenSicherstellen().catch(() => {})
+      .then(() => vw.dokumentTypenDublettenZusammenfuehren && vw.dokumentTypenDublettenZusammenfuehren())
+      .catch(() => {});
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // n°403 : ce que state:verwaltung porte encore de sensible part dans la
+  // Personalakte — idempotent, joué par les rôles qui ouvrent cet écran.
+  useEffect(() => { vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Bloc 9 : « Ajoute des alertes avant expiration » — cloche dédupliquée
+  // (id déterministe par document + échéance + palier) vers le canal
+  // Verwaltung dès qu'un document franchit un palier de `warnungTage`.
+  //
+  // 03.09.2026 — L'ÉMISSION N'EST PLUS ICI. Elle vivait dans ce `useEffect`,
+  // c'est-à-dire dans le rendu d'UN onglet : si personne n'ouvrait
+  // « Dokumente & Scheine », aucune alerte d'échéance ne partait jamais
+  // (mesure R07, « ce qui reste » ⑤). Elle est descendue au magasin —
+  // `verwaltungRepository.dokumentAblaufMelden`, idempotente par jour — et
+  // elle est appelée au chargement de la Verwaltung (`VerwaltungBereich`,
+  // les six écrans). Le rendu d'un tableau n'est plus un déclencheur.
+  const now = new Date();
+  // ============================================================
+  //  05.09.2026 — S21 · LE TIROIR D'UN HOMME REEL ETAIT OUVERT AVANT
+  //  QUE QUICONQUE L'AIT CHOISI.
+  //
+  //  MESURE (S21, remesure du 05.09, incident) : cet ecran s'ouvrait avec
+  //  `mitarbeiter[0]` deja selectionne — le premier nom de la liste, une
+  //  personne REELLE. Le formulaire de depot juste dessous ecrit
+  //  `{...form, mitarbeiterId: maId}` : deux documents ont ete enregistres
+  //  sur la Personalakte d'un salarie que PERSONNE n'avait designe,
+  //  uniquement parce qu'il etait premier par ordre alphabetique.
+  //  L'operateur — ici une sonde, demain une main pressee — croyait
+  //  deposer sur le dossier qu'il venait de chercher.
+  //
+  //  Un tiroir de Personalakte n'a pas de valeur par defaut : le choix est
+  //  UN clic (la ligne de l'Uebersicht le fait deja, `setMaId(ma.id)`), et
+  //  tant qu'il n'est pas fait, il n'y a personne a ecrire. Rien n'est
+  //  retire — seulement la preselection silencieuse.
+  // ============================================================
+  const [maId, setMaId] = useState(\"\");
+  const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen);
+  const baldAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now);
+
+  return (
+    <div className=\"kf-lt\">
+      {/* --- Deux radars : non planbar / läuft demnächst ab --- */}
+      {/* 14.10.2026, ANC3 — `verwaltung-radare-dokumente` (27 citations) nomme
+          « LE RADAR nicht planbar ET LE RADAR laeuft demnaechst ab, chacun avec
+          sa ligne de personne » : les DEUX à la fois. C'est donc la grille qui
+          les tient qui porte le nom — un seul porteur, comme l'exige le banc
+          n°467 ④ (une ancre nomme UN élément) — et chaque ligne de personne se
+          lit en descendant. */}
+      <div className=\"vw-grid2\" data-anker=\"verwaltung-radare-dokumente\">
+        <section className=\"sec\">
+          <div className=\"sec-h\"><span className=\"sec-n\">🚫</span>
+            <span className=\"sec-t\">{tt(\"WER IST NICHT PLANBAR\")} ({gesperrt.length})</span></div>
+          <div className=\"sec-b\">
+            {/* 05.09.2026, premium — UN ETAT VIDE EST UNE FORME, PAS UNE PHRASE
+                PERDUE. Le mot ne change pas (meme clef tt) : il prend le cadre
+                pointille de la maison et son icone, pour qu on VOIE au premier
+                regard qu il n y a rien a lire ici. */}
+            {!gesperrt.length && <div className=\"empty vw-leer\"><span className=\"empty-ic\">✅</span>{tt(\"Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.\")}</div>}
+            <div className=\"kf-liste\">
+              {/* 04.09.2026, ronde des audits · C-13 — LE GESTE EXISTAIT DÉJÀ
+                  100 LIGNES PLUS BAS, DANS LE MÊME ÉCRAN. La table ÜBERSICHT
+                  ouvre l'Unterlagenkasten d'un clic sur la ligne
+                  (`onClick={() => setMaId(ma.id)}`) ; les deux radars, qui sont
+                  justement les lignes sur lesquelles on veut agir, étaient
+                  inertes. Rien à concevoir : on recopie, avec le clavier
+                  (`klickbar` : role=button, tabIndex, Enter/Espace). */}
+              {gesperrt.map((m) => (
+                <div key={m.id} className=\"kf-item rot klickbar\" title={tt(\"Unterlagenkasten öffnen\")}
+                  {...klickbar(() => setMaId(m.id))}>
+                  {/* 11.09.2026 — LA PASTILLE NOMME CE QUI EST FERMÉ. Un
+                      « gesperrt » nu faisait croire la journée perdue pour un
+                      homme dont le seul Prüfungsschein HIB avait expiré, alors
+                      qu'il tient sa Schicht comme Sipo. La phrase se fabrique
+                      chez la règle (`sperrChipText`), jamais ici — S24. Elle
+                      reste MUETTE sur les fonctions encore ouvertes : les
+                      congés et les formations se jugent à la porte, pas au
+                      radar, et un radar ne promet pas ce qu'il ne vérifie pas. */}
+                  <div className=\"kf-item-h\"><b className=\"kf-item-t\">👤 {m.name}</b>
+                    <span className=\"kf-chip rot\">{sperrChipText(m)}</span></div>
+                  {/* ============================================================
+                      05.09.2026 · S24 (CONFIRMATION KONF2) — CE RADAR DISAIT LE
+                      TYPE, JAMAIS DEPUIS QUAND.
+
+                      La mesure terrain du 05.09 a LU ici, mot pour mot :
+                      « 🔒 Ausbildungs- & FIT-Zertifikate (abgelaufen) ·
+                      Bahnarzt-Untersuchung (fehlt) · … » (24.json, acte 2). Le
+                      type y est — la DATE, non. Doctrine S35 : « le motif dit
+                      le type ET DEPUIS QUAND » ; sans elle, « abgelaufen » ne
+                      distingue pas un retard d'un jour d'un papier mort depuis
+                      deux ans, et la Verwaltung ne sait pas par où commencer.
+                      L'`ablaufAm` voyage pourtant dans `gruende` depuis le
+                      04.09 : c'est cette phrase-ci qui le jetait.
+
+                      Une phrase recopiée est une phrase qui divergera : elle
+                      vient désormais de `sperrGrundText`, chez `maPlanbar` —
+                      la MÊME que le refus de la porte de la paie et que le
+                      bandeau du Lohn-Monat.
+                      ============================================================ */}
+                  <div className=\"kf-item-g\">🔒 {sperrGruendeText(m.gruende)}</div>
+                  {/* n°483 : la pièce se réclame ICI, sur la ligne qui dit
+                      qu'elle manque. Un bouton par motif qui nomme un type —
+                      un homme bloqué par trois papiers en réclame trois, et
+                      chacun porte le nom du sien. */}
+                  <div className=\"kf-item-z no-print\" style={{ flexWrap: \"wrap\", gap: 6 }}>
+                    {(m.gruende || []).filter((g) => g && g.typId).map((g) => (
+                      <AnfordernKnopf key={g.typId} vw={vw} toast={toast} maId={m.id}
+                        typId={g.typId} typName={g.typName} dokumentId={g.dokumentId || null}
+                        akteur={akteur} klein gesperrt={null} />))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className=\"sec\">
+          <div className=\"sec-h\"><span className=\"sec-n\">⏳</span>
+            <span className=\"sec-t\">{tt(\"LÄUFT DEMNÄCHST AB\")} ({baldAb.length})</span></div>
+          <div className=\"sec-b\">
+            {!baldAb.length && <div className=\"empty vw-leer\"><span className=\"empty-ic\">⏳</span>{tt(\"Kein Dokument in der Warnfenster-Zone (J-30/J-7).\")}</div>}
+            <div className=\"kf-liste\">
+              {/* C-13, deuxième radar : le document qui expire mène au dossier
+                  de SA personne. `maFehlt` = le Mitarbeiter n'existe plus —
+                  ouvrir un Unterlagenkasten vide serait une porte menteuse : la
+                  ligne reste alors ce qu'elle est, une alerte à lire. */}
+              {baldAb.map((d) => (
+                <div key={d.id} className={\"kf-item \" + statusInfo(d.status).farbe
+                  + (d.mitarbeiterId && !d.maFehlt ? \" klickbar\" : \"\")}
+                  title={d.mitarbeiterId && !d.maFehlt ? tt(\"Unterlagenkasten öffnen\") : undefined}
+                  {...(d.mitarbeiterId && !d.maFehlt ? klickbar(() => setMaId(d.mitarbeiterId)) : {})}>
+                  <div className=\"kf-item-h\">
+                    <b className=\"kf-item-t\">{istMedizinisch(d.kategorie) ? \"🔒 \" : \"📄 \"}{d.typName}</b>
+                    <StatusChip status={d.status} tage={d.tage} />
+                  </div>
+                  <div className=\"kf-item-z\"><span>👤 {d.maName}{d.maFehlt ? \" · \" + tt(\"nicht mehr vorhanden\") : \"\"}</span><span>📅 {tt(\"bis\")} {tag(d.ablaufAm)}</span></div>
+                  {/* n°483 : le renouvellement se demande à l'homme depuis la
+                      ligne de l'échéance. Un Mitarbeiter qui n'existe plus ne
+                      reçoit rien : le bouton ne se monte pas (`maFehlt`). */}
+                  {!d.maFehlt &&
+                    <div className=\"kf-item-z no-print\">
+                      <AnfordernKnopf vw={vw} toast={toast} maId={d.mitarbeiterId}
+                        typId={d.typId} typName={d.typName} dokumentId={d.id}
+                        akteur={akteur} klein />
+                    </div>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* ============================================================
+          01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU : L ECHEANCE, ET CE
+          QU ELLE TOUCHE.
+
+          Les deux radars au-dessus disent QUE la piece expire. Le concept
+          concret §2 veut la CONSEQUENCE, au meme endroit : « Dans Verwaltung,
+          on voit l echeance. Avec Vorschau, Josan en montre immediatement la
+          consequence … Cinq vacations SA en KW 42 sont concernees. »
+
+          La section n existe QUE si l hote a mesure la prevision (`vorschau`
+          non nul) : sans le plan et sans les titres, cet ecran ne peut rien
+          dire des vacations, et une section vide promettrait un calcul qui n a
+          pas eu lieu (S38). Les trois actions ne paraissent que si l hote
+          offre leur geste, pour la meme raison.
+          ============================================================ */}
+      {vorschau ? (
+        <section className=\"sec\" data-anker=\"vorschau.verwaltung\">
+          <div className=\"sec-h\"><span className=\"sec-n\">📅</span>
+            <span className=\"sec-t\">
+              {tt(\"Nachweise, die vor einer geplanten Schicht ablaufen\")}
+              {Array.isArray(vorschau.dossiers) ? ` (${vorschau.dossiers.length})` : \"\"}
+            </span></div>
+          <div className=\"sec-b\">
+            {!Array.isArray(vorschau.dossiers)
+              ? (
+                <div className=\"empty vw-leer\" data-anker=\"vorschau.verwaltung.ungelesen\">
+                  <span className=\"empty-ic\">❓</span>
+                  {tt(\"Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.\")}
+                </div>
+              )
+              : !vorschau.dossiers.length
+                ? (
+                  <div className=\"empty vw-leer\" data-anker=\"vorschau.verwaltung.leer\">
+                    <span className=\"empty-ic\">✅</span>{tt(\"Nichts läuft in diesem Horizont ab.\")}
+                  </div>
+                )
+                : (
+                  <div className=\"kf-liste\">
+                    {vorschau.dossiers.map((d) => (
+                      <div key={d.id} className={\"kf-item \"
+                        + (d.stueck.stand === ABLAUF_STAND.UNBEKANNT ? \"grau\" : \"orange\")
+                        + (d.person.maId ? \" klickbar\" : \"\")}
+                        data-anker={`vorschau.verwaltung.dossier.${d.id}`}
+                        title={d.person.maId ? tt(\"Unterlagenkasten öffnen\") : undefined}
+                        {...(d.person.maId ? klickbar(() => setMaId(d.person.maId)) : {})}>
+                        <div className=\"kf-item-h\">
+                          {/* UNE SOURCE MUETTE N'A PAS DE NOM DE PIECE : son
+                              titre est son MOTIF, qui est une phrase du
+                              dictionnaire. « zu ergänzen » ne reste que pour un
+                              cas qu on n a pas prevu, et il se verrait. */}
+                          <b className=\"kf-item-t\">📅 {d.stueck.name
+                            || tt(UNBEKANNT_GRUND_TEXT[d.stueck.grund] || \"zu ergänzen\")}</b>
+                          {/* LE STATUT VIT DANS SA PASTILLE, jamais dans la
+                              couleur d un bouton : une validite INCONNUE n est
+                              pas une echeance constatee. */}
+                          <span className={\"kf-chip \" + (d.stueck.stand === ABLAUF_STAND.UNBEKANNT ? \"grau\" : \"orange\")}>
+                            {tt(dossierText(d))}
+                          </span>
+                        </div>
+                        <div className=\"kf-item-z\">
+                          <span>👤 {d.person.name}</span>
+                          <span>📅 {d.stueck.gueltigBis ? `${tt(\"bis\")} ${tag(d.stueck.gueltigBis)}` : tt(\"zu ergänzen\")}</span>
+                          <span>🗓 {d.anzahl} · {tt(\"Betroffene Schichten\")}</span>
+                        </div>
+                        <div className=\"kf-item-g\">
+                          {tt(erneuerungText(d))} · {tt(\"Verantwortlich: Verwaltung\")}
+                        </div>
+                        <div className=\"kf-item-g\">{tt(d.folge)}</div>
+                        {/* LES VACATIONS, NOMMEES : qui, quand, quel chantier,
+                            quelle fonction. Un compte sans ses noms est un
+                            compte muet. Cinq lignes, puis le reste COMPTE. */}
+                        <div className=\"kf-item-g\" data-anker={`vorschau.verwaltung.schichten.${d.id}`}>
+                          {d.schichten.slice(0, VORSCHAU_SCHICHT_FENSTER).map((s) => (
+                            <span key={s.id} className=\"kf-chip grau\">
+                              {tag(s.tag)} · {s.baustelle} · {s.funktion}
+                            </span>
+                          ))}
+                          {d.schichten.length > VORSCHAU_SCHICHT_FENSTER
+                            ? (
+                              <span className=\"kf-chip grau\">
+                                {d.schichten.length - VORSCHAU_SCHICHT_FENSTER} {tt(\"weitere betroffen\")}
+                              </span>
+                            )
+                            : null}
+                        </div>
+                        {typeof onVorschauAktion === \"function\" ? (
+                          <div className=\"aktionen-unten\">
+                            {d.aktionen.map((a) => (
+                              <button key={a.code} type=\"button\" className=\"btn-ghost\"
+                                data-anker={`vorschau.verwaltung.aktion.${a.code}.${d.id}`}
+                                onClick={(ev) => { ev.stopPropagation(); onVorschauAktion(a, d); }}>
+                                {tt(aktionLabel(a))}
+                              </button>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                )}
+          </div>
+        </section>
+      ) : null}
+
+      {/* --- n°70 : ÜBERSICHT — tous les Mitarbeiter × tous les types.
+           Un clic sur la ligne ouvre l'Unterlagenkasten du MA. --- */}
+      <MaDokUebersicht vw={vw} mitarbeiter={mitarbeiter} gesperrt={gesperrt}
+        maId={maId} setMaId={setMaId} />
+
+      {/* --- Dokumenttypen : registre par fonction (Scheine requis) --- */}
+      <DokumentTypen vw={vw} toast={toast} einstellungen={einstellungen}
+        akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />
+
+      {/* --- n°70 : l'UNTERLAGENKASTEN du Mitarbeiter choisi — tout est
+           rangé, documenté, avec l'Ablaufdatum. --- */}
+      <section className=\"sec\" data-anker=\"verwaltung.unterlagenkasten\">
+        <div className=\"sec-h\"><span className=\"sec-n\">🗄️</span>
+          <span className=\"sec-t\">{tt(\"UNTERLAGENKASTEN — JE MITARBEITER\")}</span>
+          <span className=\"grow\" />
+          {/* ronde RESPONSIVE : `.sec-act kf-lt-akt` replie le choix du
+              Mitarbeiter sous le titre au lieu de le serrer a cote de lui. */}
+          <div className=\"sec-act kf-lt-akt\">
+            {/* S21 (05.09) : la premiere entree n'est PLUS un homme — un
+                tiroir de Personalakte se choisit, il ne s'herite pas de
+                l'ordre alphabetique. */}
+            <JosanWahl className=\"inp w-text\" data-anker=\"verwaltung.ma-wahl\" value={maId} onChange={(e) => setMaId(e.target.value)}>
+              <option value=\"\">{tt(\"— Mitarbeiter wählen —\")}</option>
+              {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+            </JosanWahl>
+          </div>
+        </div>
+        <div className=\"sec-b\">
+          {!maId && <div className=\"hint\">{tt(\"Erst einen Mitarbeiter wählen.\")}</div>}
+          {/* 11.09.2026 — `einstellungen` descend jusqu'ici : l'état par
+              fonction se juge sous le MÊME régime de blocage que la porte
+              (strict ou non). Sans lui, le dossier jugerait au défaut de la
+              maison et pourrait contredire le Wochenplan. */}
+          {maId && <MaDokumente vw={vw} maId={maId} mitarbeiter={mitarbeiter} toast={toast}
+            akteur={akteur} unterzeichner={unterzeichner} rolle={rolle} darfRueckweg={darfRueckweg}
+            einstellungen={einstellungen} />}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ============================================================
+//  n°70 : « un übersicht pour tout les mitarbeiter » — la matrice
+//  MA × Dokumenttyp. Chaque cellule dit l'état du document : gültig
+//  (avec date), läuft ab (jours restants), abgelaufen, fehlt.
+// ============================================================
+function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
+  const now = new Date();
+  // BUGS-947 · S202-5 — LA MATRICE GELAIT SES STATUTS. Le `useMemo` ci-dessous
+  // lit `now` pour juger « gültig / läuft ab / abgelaufen », mais `now` n'était
+  // dans AUCUNE de ses dépendances (et la règle eslint est tue sur cette
+  // ligne) : un écran laissé ouvert par-dessus minuit continuait d'annoncer
+  // « läuft ab · bis 15.10 » pour un document périmé la veille, jusqu'à ce
+  // qu'une donnée bouge. On ajoute une valeur qui change UNE FOIS PAR JOUR :
+  // le même jour, rien ne se recalcule ; au passage de minuit, tout se relit.
+  const heuteTag = heuteIso();
+  // 11.09.2026 — LA MATRICE AUSSI NOMME CE QUI EST FERMÉ. Elle portait un
+  // `Set` d'identifiants, donc une pastille « gesperrt » nue : le même défaut
+  // que le radar juste au-dessus. Une `Map` garde l'entrée complète et
+  // `sperrChipText` en fait la phrase — la même que le radar, mot pour mot.
+  const gesperrtJeMa = useMemo(() => new Map((gesperrt || []).map((m) => [m.id, m])), [gesperrt]);
+  const zeilen = useMemo(() => mitarbeiter.map((m) => {
+    const docs = dokumenteVon(vw.maDokumente, vw.dokumentTypen, m.id, now);
+    const jeTyp = new Map();
+    // AUDIT 06.08 (JOSAN-P1-039) — le commentaire disait « le plus récent »,
+    // le code prenait le PREMIER de `docs`… qui est trié par GRAVITÉ
+    // (abgelaufen d'abord). La matrice montrait donc le PIRE exemplaire d'un
+    // type, jamais le plus récent.
+    // C'est exactement le défaut que l'audit du 24.07 avait corrigé dans
+    // `maPlanbar` : « un renouvellement ne débloquait pas — l'ancien exemplaire
+    // périmé restait au dossier et continuait de bloquer ». Corrigé là-bas,
+    // laissé ici : la Verwaltung renouvelait le BÜP de Bertil, l'app le
+    // considérait planifiable, et sa vue d'ensemble continuait d'afficher
+    // « ✗ abgelaufen ». L'écran alarmait sur un problème résolu.
+    // On choisit donc comme `maPlanbar` : un exemplaire ENCORE VALABLE
+    // l'emporte, et parmi eux celui qui expire le plus tard.
+    const rang = (d) => (d.status === \"abgelaufen\" ? 0 : 1);
+    for (const d of docs) {
+      const alt = jeTyp.get(d.typId);
+      if (!alt) { jeTyp.set(d.typId, d); continue; }
+      if (rang(d) > rang(alt)
+        || (rang(d) === rang(alt) && String(d.ablaufAm || \"9999\") > String(alt.ablaufAm || \"9999\")))
+        jeTyp.set(d.typId, d);
+    }
+    return { ma: m, jeTyp };
+  }), [mitarbeiter, vw.maDokumente, vw.dokumentTypen, heuteTag]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const zelle = (d) => {
+    if (!d) return <span className=\"fns\" title={tt(\"fehlt\")}>—</span>;
+    const st = statusInfo(d.status);
+    const sym = d.status === \"abgelaufen\" ? \"✗\" : d.status === \"laeuft_ab\" ? \"⚠\" : \"✓\";
+    return (
+      <span className={\"kf-chip \" + st.farbe}
+        title={`${tt(st.label)}${d.ablaufAm ? \" · \" + tt(\"bis\") + \" \" + tag(d.ablaufAm) : \"\"}`}>
+        {sym}{d.ablaufAm ? ` ${tag(d.ablaufAm)}` : \"\"}
+      </span>);
+  };
+
+  return (
+    <section className=\"sec\" data-anker=\"verwaltung.uebersicht\">
+      <div className=\"sec-h\"><span className=\"sec-n\">📊</span>
+        <span className=\"sec-t\">{tt(\"ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN\")}</span></div>
+      <div className=\"sec-b\">
+        <div className=\"hint\">{tt(\"Eine Zeile je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten.\")}</div>
+        <div className=\"table-scroll\" style={{ marginTop: 8 }}>
+          <table className=\"tbl\"><thead><tr>
+            <th>{tt(\"Mitarbeiter\")}</th>
+            {vw.dokumentTypen.map((t) => <th key={t.id} title={t.name}>{istMedizinisch(t.kategorie) ? \"🔒 \" : \"\"}{t.name}</th>)}
+          </tr></thead><tbody>
+            {/* 05.09.2026, premium — LA LIGNE CHOISIE SE PEIGNAIT AVEC UN BLEU
+                ÉTRANGER (`rgba(49,89,138,.08)`, écrit en dur dans le JSX) : un
+                gris-bleu froid sur l'ivoire de la maison se voit comme une
+                tache. Même intention, même geste, une teinte de la palette —
+                la règle vit dans styles.js (`.vw-ma-zeile.on`), et la cellule
+                collante du nom la suit.
+                05.09.2026, ronde PREMIUM — ET LA LIGNE N'ÉTAIT ATTEIGNABLE QU'À
+                LA SOURIS. Elle ouvre le dossier d'un homme : c'est un bouton, et
+                un bouton se déclenche aussi au clavier. Même geste, trois
+                entrées (clic, Entrée, Espace) ; l'Espace ne fait plus défiler la
+                page quand la ligne a le focus. */}
+            {zeilen.map(({ ma, jeTyp }) => (
+              <tr key={ma.id} data-anker=\"verwaltung.uebersicht.zeile\" className={\"vw-ma-zeile\" + (ma.id === maId ? \" on\" : \"\")}
+                role=\"button\" tabIndex={0}
+                onClick={() => setMaId(ma.id)}
+                onKeyDown={(e) => {
+                  if (e.key === \"Enter\" || e.key === \" \") { e.preventDefault(); setMaId(ma.id); }
+                }}
+                title={tt(\"Unterlagenkasten öffnen\")}>
+                {/* 04.09 (22 h 40), Wilfrid : « gesperrt n est pas bien ecrit » — le jeton collait au nom ; nom et jeton
+                    vivent dans une rangee flex (.ma-dok-name), le jeton garde sa forme de chip. */}
+                <td className=\"b\"><span className=\"ma-dok-name\"><span>👤 {ma.name}</span>
+                  {gesperrtJeMa.has(ma.id)
+                    && <span className=\"kf-chip rot\" data-anker=\"verwaltung.uebersicht.gesperrt\">{sperrChipText(gesperrtJeMa.get(ma.id))}</span>}</span></td>
+                {vw.dokumentTypen.map((t) => <td key={t.id}>{zelle(jeTyp.get(t.id))}</td>)}
+              </tr>))}
+            {!zeilen.length && <tr><td colSpan={1 + vw.dokumentTypen.length} className=\"fns\">{tt(\"Keine Mitarbeiter.\")}</td></tr>}
+          </tbody></table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+//  n°70/75 : le registre est FREI programmierbar — ajouter, éditer,
+//  LÖSCHEN. Un type n'est PAS lié à des fonctions (n°75) : il est
+//  PFLICHT ou il ne l'est pas — un Pflicht-Dokument manquant/abgelaufen
+//  bloque le Mitarbeiter pour TOUTES les fonctions.
+// ============================================================
+// ============================================================
+//  TEST 16 · DÉFAUT n°181 — LE TEXTE D'AIDE DÉCRIVAIT UN RÉGIME QUI
+//  N'ÉTAIT PAS EN VIGUEUR.
+//
+//  Il affirmait : « PFLICHT = Voraussetzung: FEHLT das Dokument oder ist es
+//  abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt ».
+//
+//  Mesuré le 16.08 : un type créé avec `pflicht: true`, que PERSONNE ne
+//  possède, laisse « WER IST NICHT PLANBAR » à (0) — et l'app a raison. Le
+//  blocage sur document MANQUANT n'existe que sous le régime `auch_fehlend`
+//  (réglable, décision du 24.07), et le régime par défaut est
+//  `nur_abgelaufen` : seul un document PRÉSENT et périmé bloque.
+//
+//  CAUSE, famille (ii) — une valeur que personne ne lit. Le régime est une
+//  donnée, le texte était figé en dur et ne la lisait pas. Qui coche
+//  « Pflicht » en lisant cette phrase croit poser une condition d'entrée ;
+//  l'absence du document ne bloquera personne, et rien ne le dira.
+//
+//  Le texte dit désormais le régime EN VIGUEUR, et dit qu'il se règle.
+// ============================================================
+export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = \"\", darfRueckweg = false }) {
+  const regel = dokumentRegel(einstellungen), wacheFehler = useSchreibWache(\"verwaltung\", \"dokumentTypSpeichern\");
+  const [form, setForm] = useState(null); // null | {id?,name,kategorie,pflicht}
+  const korb = vw.dokumentTypenPapierkorb || [];
+
+  const speichern = async () => {
+    try {
+      await vw.dokumentTypSpeichern(form);
+      toast && toast(\"✓ \" + tt(\"Dokumenttyp gespeichert\"));
+      setForm(null);
+    } catch (e) { toast && toast(tt(e.message), \"err\"); }
+  };
+
+  // n°402 (K-0151) : deux clics coup sur coup lisaient le même `t` capturé
+  // par la closure et écrivaient la même valeur. La cible se calcule désormais
+  // sur l'état écrit, dans le repository (sérialisé par clé).
+  // 11.09.2026 — cocher/decocher une fonction du type en cours d'edition.
+  // La liste est ecrite en CODES (« 375 ») : c'est l'ecriture officielle du
+  // catalogue, et `funktionsCode` reconnait les anciennes quand un type en
+  // porte encore.
+  const funktionUmschalten = (code) => setForm((f) => {
+    const liste = Array.isArray(f && f.voraussetzungFuerFunktionen) ? f.voraussetzungFuerFunktionen : [];
+    return { ...f, voraussetzungFuerFunktionen: liste.some((x) => funktionsCode(x) === code)
+      ? liste.filter((x) => funktionsCode(x) !== code)
+      : [...liste, code] };
+  });
+
+  const pflichtUmschalten = async (t) => {
+    // BUGS-947 · S202-6 — L'AUTEUR N'ÉTAIT PAS DE LA MÊME ESPÈCE QUE CHEZ LA
+    // VOISINE. Cette porte passait `verlaufAkteur()`, l'OBJET de session
+    // (`{ name, rolle, drole }`), que le dépôt écrit tel quel dans
+    // `spure({ akteur: typ.akteur })` ; `loeschen`, trois lignes plus bas,
+    // passe la chaîne `akteur`. Le journal portait donc, pour deux gestes du
+    // même écran sur la même pièce, deux formes d'auteur — et une bascule
+    // « Pflicht » lève ou pose la règle qui bloque un homme pour TOUTES ses
+    // fonctions : c'est le genre de ligne qu'on relit. Un auteur se dérive du
+    // compte, et il s'écrit comme le nomme la maison, en une seule forme.
+    try { await vw.dokumentTypPflichtUmschalten(t.id, akteur || tt(\"Verwaltung\")); }
+    catch (e) { toast && toast(tt(e.message), \"err\"); }
+  };
+
+  // 04.09.2026, ronde ABC — LA QUESTION DEMANDE UN MOTIF, ET LA PIÈCE VA À LA
+  // CORBEILLE. Un Dokumenttyp `Pflicht` est la règle qui bloque un homme pour
+  // TOUTES ses fonctions quand son Schein a expiré (n°75) : le retirer lève ce
+  // blocage pour toute la maison, et la question ne demandait rien.
+  const loeschen = async (t) => {
+    // 04.09.2026 (22 h 50), Wilfrid : « on me demande le Grund, puis \"In den Papierkorb\", puis on me dit
+    // \"erst entfernen\" — je ne comprends pas ». Le refus du magasin (n°70 : un type encore porte par des
+    // Dokumente ne part pas) arrivait APRES la question et son motif. Il se dit AVANT, en clair, avec le
+    // nombre et le chemin — et aucun motif n'est demande pour rien.
+    const traeger = (vw.maDokumente || []).filter((d) => d && d.typId === t.id && !d.deletedAt).length;
+    if (traeger > 0) {
+      await frage({ titel: tt(\"Dokumenttyp noch in Gebrauch\"),
+        text: `${t.name} · ${traeger} ${tt(\"Dokument(e)\")}`,
+        details: tt(\"Dieser Typ wird noch von Dokumenten getragen. Entferne zuerst diese Dokumente im Unterlagenkasten der betroffenen Mitarbeiter — danach kann der Typ in den Papierkorb.\"),
+        gefahr: false, okLabel: tt(\"Verstanden\") });
+      return;
+    }
+    const a = await frage({ titel: tt(\"Dokumenttyp löschen — warum? (Pflicht)\"),
+      text: [t.name, tt(kategorieLabel(t.kategorie)), istVoraussetzungTyp(t) ? tt(\"Pflicht\") : \"\"]
+        .filter(Boolean).join(\" · \"),
+      gefahr: istVoraussetzungTyp(t),
+      details: tt(\"Der Typ wandert in den Papierkorb — er behält seine Kennung, kann mit Grund zurückgeholt werden, und die bereits erfassten Dokumente finden ihn dann wieder.\"),
+      eingabe: { label: tt(\"Grund (Pflicht)\"), pflicht: true, mehrzeilig: true },
+      okLabel: tt(\"In den Papierkorb\") });
+    if (!a || !a.ok || !String(a.text || \"\").trim()) return;
+    try {
+      await vw.dokumentTypLoeschen(t.id, akteur || tt(\"Verwaltung\"), String(a.text).trim());
+      toast && toast(\"🗑 \" + tt(\"Dokumenttyp entfernt — im Papierkorb\"));
+    } catch (e) { toast && toast(tt(e.message), \"err\"); }
+  };
+
+  return (
+    <section className=\"sec\">
+      <div className=\"sec-h\"><span className=\"sec-n\">🗂️</span>
+        <span className=\"sec-t\">{tt(\"DOKUMENTTYPEN — REGISTER\")} ({vw.dokumentTypen.length})</span>
+        <span className=\"grow\" />
+        {!form && !wacheFehler && <button className=\"btn-ghost sm no-print\" style={{ margin: \"0 12px\" }}
+          onClick={() => setForm({ name: \"\", kategorie: \"schein\", pflicht: false,
+            voraussetzungFuerFunktionen: [],
+            warnungTage: warnungTageText(null) })}>＋ {tt(\"Typ\")}</button>}
+      </div>
+      <div className=\"sec-b\">{wacheFehler && <div className=\"hint orange\" role=\"status\" data-testid=\"verwaltung-schreibwache-refus\">🔒 {wacheFehler}</div>}
+        <div className=\"hint\">{tt(\"Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.\")}{\" \"}
+          {regel === \"auch_fehlend\"
+            ? tt(\"PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).\")
+            : tt(\"PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.\")}</div>
+        {form && (
+          <div className=\"kf-item blau\" style={{ marginTop: 10 }}>
+            <div className=\"fp-form\">
+              <label className=\"lbl\">{tt(\"Name\")} *
+                <input className=\"inp\" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
+              <label className=\"lbl\">{tt(\"Kategorie\")}
+                <JosanWahl className=\"inp\" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
+                  {DOKUMENT_KATEGORIEN.map((k) => <option key={k} value={k}>{tt(kategorieLabel(k))}</option>)}
+                </JosanWahl></label>
+              {/* 05.09.2026 — S22 « Die Ablauf-Treppe ». Le magasin porte
+                  `warnungTage` par type depuis toujours et `warnStufe` sait
+                  franchir N marches ; aucun écran ne l'écrivait, donc tout
+                  type restait à 30/7 pour l'éternité. Voici la main. */}
+              <label className=\"lbl\">{tt(\"Warnung (Tage vor Ablauf)\")}
+                <input className=\"inp\" data-testid=\"dokumenttyp-warnstufen\"
+                  value={form.warnungTage != null ? form.warnungTage : warnungTageText(null)}
+                  placeholder=\"60, 30, 7\"
+                  onChange={(e) => setForm({ ...form, warnungTage: e.target.value })} /></label>
+              {/* BUGS-947 · S202-7 — LE LIBELLÉ PROMETTAIT UN BLOCAGE QUI
+                  N'EXISTE PAS SOUS LE RÉGIME EN COURS. Il disait toujours
+                  « fehlt/abgelaufen sperrt ALLE Funktionen », alors que
+                  l'indication juste au-dessus, elle, bascule sur `regel` :
+                  sous `nur_abgelaufen`, un document MANQUANT ne bloque
+                  personne. La case se lit maintenant comme le régime.
+                  LIMITE NOMMÉE : la phrase exacte (« abgelaufen/ungeprüft
+                  sperrt ALLE Funktionen ») serait une clé NEUVE, et les
+                  clés d'interface vivent dans `src/i18n.js` — hors de ce
+                  lot. On compose donc avec trois clés qui existent déjà dans
+                  les cinq langues ; le « ungeprüft », lui, reste dit en
+                  entier par l'indication du dessus, qui le porte déjà. */}
+              <label className=\"chk\" style={{ alignSelf: \"end\" }}>
+                <input type=\"checkbox\" checked={!!form.pflicht}
+                  onChange={(e) => setForm({ ...form, pflicht: e.target.checked })} />
+                {regel === \"auch_fehlend\"
+                  ? tt(\"Pflicht — fehlt/abgelaufen sperrt ALLE Funktionen\")
+                  : `${tt(\"Pflicht\")} — ${tt(\"abgelaufen\")} → ${tt(\"nicht planbar\")}`}</label>
+            </div>
+            {/* ============================================================
+                11.09.2026 — LA MAIN QUI MANQUAIT SOUS LA RÈGLE.
+                `voraussetzungFuerFunktionen` existe au magasin depuis la
+                migration P5 et c'est LUI que la règle lit depuis l'ordre du
+                CEO ; aucun écran ne l'écrivait. La Verwaltung pouvait donc
+                lire treize Prüfungsscheine de fonction sans jamais pouvoir en
+                créer un quatorzième, ni corriger la fonction d'un type.
+                ============================================================ */}
+            {!form.pflicht && (
+              <div className=\"kf-item-g\" style={{ marginTop: 8 }}>
+                <div className=\"fns\" style={{ marginBottom: 4 }}>
+                  ⚙ {tt(\"Voraussetzung für Funktionen\")} — {tt(\"Ohne Pflicht sperrt dieses Dokument nur die angekreuzten Funktionen.\")}</div>
+                <div className=\"reihe\" style={{ flexWrap: \"wrap\", gap: 8 }}>
+                  {FUNKTIONS_KATALOG.map((f) => (
+                    <label className=\"chk\" key={f.code}>
+                      <input type=\"checkbox\" data-testid={\"dokumenttyp-funktion-\" + f.code}
+                        checked={(form.voraussetzungFuerFunktionen || []).some((x) => funktionsCode(x) === f.code)}
+                        onChange={() => funktionUmschalten(f.code)} />
+                      {f.code} {f.kuerzel}</label>))}
+                </div>
+                {/* 11.09.2026 — LE TYPE QUI NE FERME RIEN LE DIT LUI-MÊME.
+                    Ni Pflicht, ni fonction cochée : ce papier se suit, il
+                    s'archive, il alarme à l'échéance… et il ne bloque
+                    personne. C'est un réglage légitime (le Führerschein vit
+                    ainsi), mais il doit se VOIR au moment où on l'écrit —
+                    sinon la Verwaltung croit avoir posé une condition, et le
+                    manque reste caché derrière un écran d'accord. */}
+                {!(form.voraussetzungFuerFunktionen || []).length && (
+                  <div className=\"hint\" style={{ marginTop: 6 }}>
+                    {tt(\"Keine Funktion angekreuzt: dieses Dokument sperrt niemanden.\")}</div>
+                )}
+              </div>
+            )}
+            <div className=\"hint\" style={{ marginTop: 6 }}>
+              {tt(\"Eine Stufe = eine Meldung, einmalig. Mehrere Tage mit Komma trennen — z. B. 60, 30, 7 warnt zwei Monate, einen Monat und eine Woche vor Ablauf. Leer = 30, 7.\")}
+              {\" \"}<b>{tt(\"Vorschau\")} :</b>{\" \"}
+              {warnungTageParsen(form.warnungTage).length
+                ? warnungTageParsen(form.warnungTage).map((n) => \"J-\" + n).join(\" · \")
+                : tt(\"J-30 · J-7\")}
+            </div>
+            <div className=\"kf-lt-akt\" style={{ marginTop: 10 }}>
+              {!wacheFehler && <button className=\"btn-prim fp-einst-btn\" onClick={speichern}>{tt(\"Speichern\")}</button>}
+              <button className=\"btn-ghost sm\" onClick={() => setForm(null)}>{tt(\"Abbrechen\")}</button>
+            </div>
+          </div>
+        )}
+        <div className=\"table-scroll ts-karten\" style={{ marginTop: 10 }}>
+          {/* 04.09.2026, ronde RESPONSIVE — le registre des Dokumenttypen se
+              lit en CARTES sous 620 px (`tbl-karten` + `data-lbl`) : le nom du type
+              en titre, la categorie et la Pflicht sur leur ligne. La MATRICE
+              Mitarbeiter × Dokumenttypen juste au-dessus, elle, garde son
+              defilement horizontal — la sonde a9-r07 la mesure ainsi (ses
+              colonnes sont nombreuses et variables, une carte n'y peut rien). */}
+          <table className=\"tbl tbl-karten vw-tbl\"><thead><tr>
+            <th>{tt(\"Dokumenttyp\")}</th><th>{tt(\"Kategorie\")}</th>
+            <th>{tt(\"Warnung (Tage vor Ablauf)\")}</th>
+            <th>{tt(\"Pflicht (sperrt alles)\")}</th><th className=\"no-print\" />
+          </tr></thead><tbody>
+            {vw.dokumentTypen.map((t) => (
+              <tr key={t.id} data-verwaltung-key={t.id}>
+                <td className=\"b\" data-lbl={tt(\"Dokumenttyp\")}>{istMedizinisch(t.kategorie) ? \"🔒 \" : \"📄 \"}{t.name}
+                  {/* 11.09.2026 — LE TYPE DIT POUR QUELLES FONCTIONS IL VAUT.
+                      Sans cette ligne, treize Prüfungsscheine se ressemblent au
+                      catalogue et rien ne dit lequel ferme quoi.
+
+                      …MAIS PAS QUAND IL EST PFLICHT. Un type coché Pflicht ferme
+                      TOUTES les fonctions et n'en nomme aucune (`betroffene
+                      Funktionen` rend [] pour lui) : une liste laissée là par un
+                      réglage antérieur promettrait « condition pour 375 HIB » sur
+                      la ligne même où « ⚠ Pflicht » dit l'inverse. On ne montre
+                      donc que ce que la règle applique vraiment. La liste n'est
+                      pas effacée pour autant : décocher Pflicht la rend telle
+                      quelle, et aucun réglage ne se perd en chemin. */}
+                  {!pflichtFuerAlle(t) && !!typFunktionenText(t)
+                    && <div className=\"fns\" data-testid={\"dokumenttyp-funktionen-\" + t.id}>
+                      ⚙ {tt(\"Voraussetzung für\")} {typFunktionenText(t)}</div>}</td>
+                <td data-lbl={tt(\"Kategorie\")}><span className=\"kf-chip grau\">{tt(kategorieLabel(t.kategorie))}</span></td>
+                {/* S22 — l'escalier se LIT au registre : autant de marches que
+                    le type en porte, du plus large au plus serré. */}
+                <td data-lbl={tt(\"Warnung (Tage vor Ablauf)\")} data-testid={\"dokumenttyp-stufen-\" + t.id}>
+                  {warnungTageParsen(t.warnungTage).length
+                    ? warnungTageParsen(t.warnungTage).map((n) => (
+                      <span key={n} className=\"kf-chip blau\" style={{ marginRight: 4 }}>{\"J-\" + n}</span>))
+                    : <><span className=\"kf-chip blau\" style={{ marginRight: 4 }}>{tt(\"J-30\")}</span>
+                      <span className=\"kf-chip blau\">{tt(\"J-7\")}</span></>}
+                </td>
+                <td data-lbl={tt(\"Pflicht (sperrt alles)\")}>
+                  {/* 05.09.2026, premium — la bascule DIT enfin qu'elle est
+                      enfoncée : `.fp-typ-on` n'était peint que sous un parent
+                      `.fp-typ`, que cette cellule n'a pas. La règle est posée
+                      pour `.tbl.vw-tbl` (bloc « verwaltung & documents » de
+                      styles.js) et `aria-pressed` porte le même fait au
+                      lecteur d'écran. La classe, elle, ne bouge pas — le banc
+                      a9-ronde8 la lit mot pour mot. */}
+                  {!wacheFehler && <button className={\"btn-ghost sm no-print\" + (pflichtFuerAlle(t) ? \" fp-typ-on\" : \"\")}
+                    aria-pressed={!!pflichtFuerAlle(t)}
+                    title={pflichtFuerAlle(t) ? tt(\"Pflicht — Klick hebt auf\") : tt(\"Klick macht dieses Dokument zur Pflicht\")}
+                    onClick={() => pflichtUmschalten(t)} data-anker=\"verwaltung.verwaltung.dokument-typ-pflicht-umschalten\">{pflichtFuerAlle(t) ? \"⚠ \" + tt(\"Pflicht\") : \"·\"}</button>}
+                  <span className=\"print-only\">{pflichtFuerAlle(t) ? \"⚠\" : \"\"}</span>
+                </td>
+                <td className=\"no-print\" style={{ whiteSpace: \"nowrap\" }}>{!wacheFehler && <>
+                  <button className=\"linkbtn\" onClick={() => setForm({ ...t, pflicht: pflichtFuerAlle(t),
+                    warnungTage: warnungTageText(t.warnungTage) })}>✎</button>
+                  <button className=\"linkbtn del\" title={tt(\"Dokumenttyp löschen\")} onClick={() => loeschen(t)} data-anker=\"verwaltung.verwaltung.dokument-typ-loeschen\">🗑</button>
+                </>}</td>
+              </tr>))}
+            {!vw.dokumentTypen.length && <tr><td colSpan={5} className=\"fns\">{tt(\"Noch kein Dokumenttyp — mit ＋ Typ anlegen.\")}</td></tr>}
+          </tbody></table>
+        </div>
+        {/* 04.09.2026, ronde ABC — LA CORBEILLE SE VOIT. Une pièce en corbeille
+            qu'aucun écran ne liste est une perte avec une cérémonie en plus
+            (modèle des Schulungen et des Kostenpositionen, ronde 7). */}
+        {!!korb.length && (
+          <details className=\"vw-korb\" style={{ marginTop: 12 }}>
+            <summary>🗑 {tt(\"Papierkorb — entfernte Dokumenttypen\")} ({korb.length})</summary>
+            {/* 05.09.2026, premium — la corbeille se lit en CARTES sous 620 px
+                (`ts-karten` + `tbl-karten` + `data-lbl`) : quatre colonnes ne
+                tiennent pas dans 360 px, et une date sans son etiquette n est
+                plus une date. Au poste, le tableau reste un tableau. */}
+            <div className=\"table-scroll ts-karten\" style={{ marginTop: 8 }}>
+              <table className=\"tbl tbl-karten vw-tbl\"><thead><tr>
+                <th>{tt(\"Dokumenttyp\")}</th><th>{tt(\"Kategorie\")}</th>
+                <th>{tt(\"entfernt\")}</th><th>{tt(\"Grund\")}</th><th className=\"no-print\" />
+              </tr></thead><tbody>
+                {korb.map((t) => (
+                  <tr key={t.id}>
+                    <td className=\"b\" data-lbl={tt(\"Dokumenttyp\")}>📄 {t.name}{t.pflicht ? \" ⚠\" : \"\"}</td>
+                    <td data-lbl={tt(\"Kategorie\")}><span className=\"kf-chip grau\">{tt(kategorieLabel(t.kategorie))}</span></td>
+                    <td data-lbl={tt(\"entfernt\")}>{tag(t.deletedAt)}{t.geloeschtVon ? ` · ${t.geloeschtVon}` : \"\"}</td>
+                    <td data-lbl={tt(\"Grund\")}>{t.geloeschtGrund || \"—\"}</td>
+                    <td className=\"no-print\">
+                      <RueckwegKnopf darf={darfRueckweg} testId={\"dokumenttyp-zurueck-\" + t.id} anker=\"verwaltung-dokumenttyp-loeschen-retour\" datenId={t.id}
+                        label=\"↩ Wiederherstellen\"
+                        titel=\"Dokumenttyp wiederherstellen — Grund ist Pflicht\"
+                        text={t.name}
+                        details=\"Der Typ kehrt mit seiner Kennung zurück: bereits erfasste Dokumente finden ihn wieder, und eine Pflicht-Regel sperrt wieder wie zuvor.\"
+                        okLabel=\"Wiederherstellen\"
+                        erfolg=\"Dokumenttyp wiederhergestellt — im Verlauf dokumentiert\"
+                        toast={toast}
+                        onGrund={(g) => vw.dokumentTypWiederherstellen({ id: t.id, grund: g, akteur, drole: rolle })} />
+                      <RueckwegKnopf darf={darfRueckweg} testId={\"dokumenttyp-endgueltig-\" + t.id}
+                        label=\"🗑 Endgültig löschen\" gefahr className=\"linkbtn del\"
+                        titel=\"Dokumenttyp endgültig löschen — Grund ist Pflicht\"
+                        text={t.name}
+                        details=\"Der Dokumenttyp verschwindet endgültig und kann nicht wiederhergestellt werden. Dokumente dieses Typs müssen vorher ebenfalls endgültig gelöscht sein.\"
+                        okLabel=\"Endgültig löschen\"
+                        erfolg=\"Dokumenttyp endgültig gelöscht — im Verlauf dokumentiert\"
+                        toast={toast}
+                        onGrund={(g) => vw.dokumentTypEndgueltigLoeschen({ id: t.id, grund: g, akteur, drole: rolle })} />
+                    </td>
+                  </tr>))}
+              </tbody></table>
+            </div>
+          </details>)}
+      </div>
+    </section>
+  );
+}
+
+export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = \"\", rolle = \"\", darfRueckweg = false,
+  einstellungen = null }) {
+  //  Le repli `|| {}` fabriquait un objet NEUF a chaque rendu, ce qui faisait
+  //  changer la dependance ci-dessous a chaque fois : la memorisation ne
+  //  memorisait rien. Elle tient dans son propre memo.
+  const ma = useMemo(() => mitarbeiter.find((m) => m.id === maId) || {}, [mitarbeiter, maId]), wacheFehler = useSchreibWache(\"verwaltung\", \"dokumentSpeichern\");
+  // 24.09.2026 — CETTE LISTE EST UNE COPIE, ET C'EST DOUBLEMENT UTILE.
+  //  `funktionenVon` rend la liste DU MAGASIN telle quelle, sans copie : le
+  //  composant tenait donc une reference vivante sur l'etat, que n'importe
+  //  quel appelant pourrait modifier sous lui. Le compilateur React le voyait
+  //  et refusait d'optimiser tout le composant, en nommant precisement cette
+  //  dependance (« may be modified later ») pour le memo de `lage` en dessous.
+  //  Une copie memorisee ferme les deux : la valeur devient suivie, et l'ecran
+  //  ne partage plus son tableau avec le magasin.
+  const fn = useMemo(() => [...funktionenVon(ma, vw.maFunktionen)], [ma, vw.maFunktionen]);
+  const docs = useMemo(() => dokumenteVon(vw.maDokumente, vw.dokumentTypen, maId, new Date()),
+    [vw.maDokumente, vw.dokumentTypen, maId]);
+  // 04.09.2026, ronde 7 — LES ARCHIVÉS SE VOIENT ENFIN. `dokumentLoeschen`
+  // pose un `deletedAt` depuis toujours : la pièce n'était PAS détruite, elle
+  // était devenue invisible — et l'homme restait « nicht planbar » sans que
+  // personne puisse voir pourquoi ni revenir dessus. La liste ci-dessous ne
+  // fabrique rien : elle montre ce que le magasin gardait déjà.
+  const archiviert = useMemo(() => (vw.maDokumente || [])
+    .filter((d) => d && d.mitarbeiterId === maId && d.deletedAt)
+    .map((d) => ({ ...d, typName: ((vw.dokumentTypen || []).find((t) => t.id === d.typId) || {}).name || d.typId || \"—\" }))
+    .sort((a, b) => String(b.deletedAt).localeCompare(String(a.deletedAt))),
+  [vw.maDokumente, vw.dokumentTypen, maId]);
+  // 11.09.2026 — l'état de CHAQUE fonction de cet homme, à la date du jour.
+  // La liste suit son registre : la vider revient à n'avoir aucune fonction,
+  // et le bloc disparaît alors de lui-même.
+  const lage = useMemo(() => funktionsLage(
+    (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
+    vw.dokumentTypen, fn, new Date(), einstellungen),
+  [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen]);
+  // 07.10.2026 · clause 385, chaîne « Aufnahme » — la MÊME question que la
+  // porte de planification, posée pour toutes ses fonctions à la fois
+  // (`maPlanbar`). La chaîne ne s'offre qu'à une personne qui n'est pas
+  // planifiable : c'est là qu'une entrée reste à mener. Les motifs se disent
+  // par `sperrGruendeText`, la phrase de la cellule du Wochenplan.
+  const aufnahme = useMemo(() => {
+    if (!Array.isArray(vw.maDokumente) || !Array.isArray(vw.dokumentTypen)) return aufnahmeLage({});
+    const p = maPlanbar(vw.maDokumente.filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
+      vw.dokumentTypen, fn, new Date(), einstellungen);
+    return { ...aufnahmeLage({ planbar: p }), gruendeText: p.gruende.length ? sperrGruendeText(p.gruende) : \"\" };
+  }, [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen]);
+  // ============================================================
+  //  01.10.2026 · S1 (Wortlaut 274) — LES SOURCES DE LA LECTURE DE COUVERTURE.
+  //
+  //  RIEN N'EST RECALCULÉ ICI. Le registre (`lib/pflichten/registre.js`) lit les
+  //  MÊMES règles que `funktionsLage` juste au-dessus — `istVoraussetzung`,
+  //  `dokumentRegel`, `dokumentPruefung` — et pose une AUTRE question : non pas
+  //  « puis-je le planifier maintenant », mais « qu'est-ce qu'il faut établir,
+  //  pour cette période, et qui le valide ». Les deux lignes se complètent sans
+  //  se contredire ; c'est pour cela qu'elles se touchent à l'écran.
+  //
+  //  UNE CLÉ ABSENTE EST MUETTE, ET LA LECTURE LE DIT. `state:qualis` et les
+  //  Unterweisungen ne sont PAS chargés dans cet écran : on ne les passe donc
+  //  pas, et la lecture ne les réclame pas (une famille sans source n'est pas
+  //  interrogée). Les passer à `null` aurait affiché une limite pour une
+  //  question que personne n'a posée.
+  // ============================================================
+  const pflichtQuellen = useMemo(() => ({
+    dokumentTypen: vw.dokumentTypen,
+    maDokumente: (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId),
+    funktionen: fn,
+    einstellungen,
+  }), [vw.dokumentTypen, vw.maDokumente, maId, fn, einstellungen]);
+  const pflichtObjekt = useMemo(() => ({ art: \"person\", id: maId, name: ma.name || maId }),
+    [maId, ma.name]);
+  /** LA RECHERCHE AUTORISÉE, par obligation. Elle rend `null` quand le magasin
+   *  des documents n'a pas répondu : la ligne dira « nicht bewertet », jamais
+   *  « fehlt » — une source inaccessible n'établit pas un manque (§5). */
+  const nachweiseFuer = useMemo(() => (p) => {
+    if (!Array.isArray(vw.maDokumente)) return null;
+    if (!p || !p.nachweisVerlangt || !p.nachweisVerlangt.typId) return [];
+    return vw.maDokumente
+      .filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt
+        && d.typId === p.nachweisVerlangt.typId)
+      .map((d) => ({ id: d.id, typId: d.typId,
+        gueltigVon: d.ausgestelltAm || null, gueltigBis: d.ablaufAm || null,
+        pruefung: dokumentPruefung(d) }));
+  }, [vw.maDokumente, maId]);
+  const [fnEdit, setFnEdit] = useState(false);
+  const [fnText, setFnText] = useState(fn.join(\", \"));
+  const [form, setForm] = useState(null);
+
+  // n°410-suite (K-0199) : pendant un vrai 401, le formulaire se fermait et le
+  // toast disait « gespeichert » — la file avait RETENU l'écriture (n°404). Le
+  // storage ne jette pas (rien n'est perdu) ; l'écran, lui, doit le savoir.
+  //
+  // 06.09.2026 · S41 (confirmation KONF2) — TROIS CHOSES CHANGENT ICI.
+  //  ① LE GARDE S'APPLIQUE AUX QUATRE GESTES, plus seulement à deux. Mesuré au
+  //    banc : `funktionenSetzen` et `dokumentLoeschen` n'écrivent QUE
+  //    `state:verwaltung`, `sSet` ne jette PAS sur une session morte — l'écran
+  //    disait donc « ✓ Funktionen gespeichert » et « Dokument entfernt » pour
+  //    des écritures restées en file. Or les Funktionen PILOTENT `planbar` :
+  //    retirer « 150 SA » à un homme le sort de ses Schichten. Le retrait, lui,
+  //    envoyait en plus sa cloche au porteur du document (`melde`).
+  //  ② IL NE PARLE QUE DE *SON* GESTE. Une saisie garée AVANT — une
+  //    Personalakte retenue par la session morte de tout à l'heure, qui par le
+  //    n°404 n'en repartira pas seule — répondait « oui » à la question posée
+  //    à l'ÉTAT de la file, et faisait crier ⛔ sur un enregistrement RÉUSSI,
+  //    dont le `return` sautait alors `setFnEdit(false)` / `setForm(null)`.
+  //  ③ IL NOMME LA CAUSE QU'IL A LUE. `wartetAufBestaetigung` vaut vrai pour
+  //    les trois motifs de `HALTEGRUENDE` ; la phrase n'en nommait qu'un.
+  // La règle est écrite une seule fois dans la maison (`kollisionsText.js`,
+  // ②bis) ; ici on la lit.
+  // BUGS-947 · S202-2 : ces trois lectures vivent désormais au niveau du
+  // MODULE (juste sous `neuerRuf`), parce que l'onglet Schulungen en avait
+  // besoin lui aussi — une règle recopiée dans un second onglet s'oublie au
+  // troisième. Rien ne change ici : `AUSSTAND_KEYS`, `stempelNehmen` et
+  // `zurueckgehalten` ne lisent que des imports et la file du magasin.
+
+  //  08.10.2026 · CLAUSE 519 — « PAS DE FONCTION SANS CODE », ICI AUSSI.
+  //
+  //  Ce champ écrit la MÊME donnée que la Zuordnung (clause 519 : plusieurs
+  //  fonctions à la fois, modifiables à tout moment), mais il l'écrivait en
+  //  texte libre et SANS la garde du catalogue. La porte de la Zuordnung,
+  //  elle, refuse depuis toujours, et sa raison est écrite chez elle :
+  //  « `normCodes` efface ce qui ne désigne aucune fonction du catalogue, et
+  //  refuser ici vaut mieux que d'écrire une liste raccourcie en silence. »
+  //  Sans cette garde, « 100 SL » au lieu de « 100 SI » s'enregistrait, puis
+  //  tombait au premier `normCodes` d'un lecteur : la personne croyait avoir
+  //  classé un homme, et rien n'avait été classé.
+  //
+  //  ON REFUSE, ON NE RACCOURCIT PAS, et le refus NOMME ce qu'il refuse :
+  //  une liste silencieusement écourtée est pire qu'une erreur, parce qu'elle
+  //  a l'air d'avoir marché.
+  const speichernFn = async () => {
+    const arr = fnText.split(\",\").map((s) => clean(s)).filter(Boolean);
+    const gueltig = normCodes(arr);
+    const abgelehnt = arr.filter((x) => !normFunktion(x));
+    if (abgelehnt.length) {
+      toast && toast(\"⛔ \" + tt(\"Keine dieser Funktionen steht im Katalog\")
+        + \" : \" + abgelehnt.join(\", \"), \"err\");
+      return;
+    }
+    const vorher = stempelNehmen();
+    // BUGS-947 · S201-5 — CET `await` N'AVAIT PAS DE FILET. `funktionenSetzen`
+    // LEVE (maId manquant, code hors catalogue, refus de la garde de rôle) :
+    // le rejet partait non capture, l'utilisateur ne voyait AUCUN message, le
+    // formulaire restait ouvert sur une liste qu'il croyait enregistree. Meme
+    // filet que `speichernDok` juste dessous, et le meme mot.
+    try { await vw.funktionenSetzen(maId, gueltig); }
+    catch (e) { toast && toast(tt(e.message), \"err\"); return; }
+    const wort = zurueckgehalten(vorher);
+    if (wort) { toast && toast(\"⛔ \" + wort, \"err\"); return; }
+    toast && toast(\"✓ \" + tt(\"Funktionen gespeichert\"));
+    setFnEdit(false);
+  };
+  // n°401 (K-0151, mesuré en production) : deux clics « Speichern » coup sur
+  // coup créaient DEUX documents — rien n'empêchait le second appel pendant
+  // que le premier était en vol. Une garde `dokBusy` : le bouton se
+  // désactive à l'envoi et ne revient qu'après la réponse.
+  const [dokBusy, setDokBusy] = useState(false);
+  // n°420 a montré la limite d'une garde par état : deux clics dans le même
+  // tour de pile la traversent. La garde est un ref, synchrone ; l'état ne
+  // sert qu'au rendu du bouton.
+  const dokLaeuft = useRef(false);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. `dokLaeuft`
+  // est un verrou d'ECRAN : il protege ce composant monte, pas le magasin — un
+  // F5 ou un rejeu de la file hors-ligne le contourne. La clef, elle, voyage
+  // avec l'envoi et la porte la relit.
+  const dokRufRef = useRef(null);
+  const dokRuf = () => (dokRufRef.current = dokRufRef.current
+    || neuerRuf());
+  // BUGS-947 · S201-6 — LA CLEF D'ENVOI SURVIVAIT AU FORMULAIRE. Elle n'etait
+  // remise a null QU'APRES un succes. Si l'ecriture est RETENUE (file hors
+  // ligne : elle part plus tard, avec la clef K) et que l'operateur fait
+  // « Abbrechen » puis ouvre un document NEUF, ce document part avec la MEME
+  // clef K. La garde d'idempotence du magasin
+  // (`dokumentSpeichern`/`clientRequestId`) reconnait alors la clef deja vue et
+  // rend l'ECRITURE D'AVANT : le document neuf est avale en silence, sans
+  // erreur et sans ligne au Verlauf. Un formulaire qu'on ouvre ou qu'on
+  // abandonne est un envoi QUI N'A PAS EU LIEU : sa clef meurt avec lui.
+  const formSetzen = (f) => { dokRufRef.current = null; setForm(f); };
+  const speichernDok = async () => {
+    // 05.09.2026, S21 — la porte refuse AVANT d'ecrire quand le type n'a pas
+    // ete choisi : un document sans type nomme est un document range au
+    // hasard du catalogue, et c'est ce hasard qui a produit l'incident.
+    if (!form || !form.typId) {
+      toast && toast(`${tt(\"Bitte das Pflichtfeld ausfüllen\")} : ${tt(\"Dokumenttyp\")}`, \"warn\");
+      return;
+    }
+    if (dokLaeuft.current) return;
+    dokLaeuft.current = true;
+    setDokBusy(true);
+    const vorher = stempelNehmen();
+    try {
+      await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId, clientRequestId: dokRuf() });
+      const wort = zurueckgehalten(vorher);
+      if (wort) { toast && toast(\"⛔ \" + wort, \"err\"); return; }
+      toast && toast(\"✓ \" + tt(\"Dokument gespeichert\"));
+      dokRufRef.current = null;
+      setForm(null);
+    } catch (e) { toast && toast(tt(e.message), \"err\"); }
+    finally { dokLaeuft.current = false; setDokBusy(false); }
+  };
+  const loeschen = async (id) => {
+    // n°360 (famille n°328/n°326, file v6 l.246) : la question DIT sur quoi
+    // elle porte — type, porteur, échéance — au lieu d'un retrait aveugle.
+    const d = docs.find((x) => x.id === id) || {};
+    // 17.09.2026 (Gate Sweep ⑤) — LE MOTIF PART AVEC LA PIECE. La boite le
+    // capture (`eingabe`) et rend alors `{ ok, text }` : un objet est toujours
+    // vrai, on lit donc `ok` et jamais la reponse comme un booleen.
+    const antwortDok = await frage({ titel: tt(\"Dokument wirklich entfernen?\"),
+      text: [d.typName, ma.name, d.ablaufAm ? `${tt(\"bis\")} ${tag(d.ablaufAm)}` : \"\"]
+        .filter(Boolean).join(\" · \"),
+      eingabe: { label: tt(\"Grund\"), pflicht: true } });
+    if (!antwortDok || !antwortDok.ok) return;
+    // 05.09.2026, S39 — l'écran NOMME qui retire. Le nom était là, dans les
+    // props, et il ne partait pas : la ligne de Verlauf du retrait restait
+    // anonyme là où le retour, lui, était signé depuis le 04.09.
+    const vorher = stempelNehmen();
+    // BUGS-947 · S201-5 — idem ici, et le magasin leve pour de bon : « Grund
+    // ist Pflicht », « Dokument nicht gefunden », le verrou du mois clos, le
+    // refus de la garde. Sans ce filet le rejet restait non capture : pas de
+    // toast, et un retrait qui n'a pas eu lieu sans un mot.
+    try { await vw.dokumentLoeschen(id, { akteur, grund: String(antwortDok.text || \"\").trim() }); }
+    catch (e) { toast && toast(tt(e.message), \"err\"); return; }
+    // S41 : un retrait resté en file n'a rien retiré — et il a pourtant fait
+    // partir la cloche au porteur de la pièce. L'écran ne dit plus « entfernt »
+    // pour une écriture que la session morte a gardée.
+    const wort = zurueckgehalten(vorher);
+    if (wort) { toast && toast(\"⛔ \" + wort, \"err\"); return; }
+    toast && toast(tt(\"Dokument entfernt\"));
+  };
+
+  // Bloc 9 : le CONTRÔLE — « personne ayant vérifié ; date de vérification ».
+  // unklar/ungültig exigent un motif ; un document non contrôlé BLOQUE la
+  // planification (verrou dans PlanEdit) et la libération du salaire.
+  const pruefen = async (d, status) => {
+    try {
+      // Un document déclaré douteux ou invalide BLOQUE la planification et la
+      // paie : le motif est obligatoire, et la boîte le tient — le bouton reste
+      // fermé tant qu'il manque, au lieu de laisser filer un prompt vide.
+      let notiz = \"\";
+      if (status !== \"geprueft\") {
+        const a = await frage({
+          titel: status === \"unklar\" ? tt(\"Dokument als unklar markieren?\") : tt(\"Dokument als ungültig markieren?\"),
+          text: [d.typName, d.maName].filter(Boolean).join(\" · \") || undefined,
+          details: tt(\"Ein nicht kontrolliertes Dokument blockiert Planung und Lohnfreigabe.\"),
+          eingabe: { label: \"Motiv (Pflicht)\", pflicht: true, mehrzeilig: true },
+          // n°145 : marquer n'est pas supprimer — le document reste.
+          gefahr: false, okLabel: tt(\"Markieren\"),
+        });
+        if (!a.ok) return;
+        notiz = a.text;
+      }
+      const vorher = stempelNehmen();
+      // n°471 (Wortlaut 260) : « une signature nomme une personne ou rien ».
+      // Le nom ENTIER du profil Dispo, sinon l'adresse du compte, sinon RIEN :
+      // le prénom seul du Verlauf ne distinguait pas deux homonymes, et le
+      // repli « Verwaltung » écrivait un RÔLE là où un homme doit être nommé.
+      // Vide, le journal garde l'acteur de session (logEreignis le reprend) et
+      // l'écran dit que le contrôle n'est pas signé.
+      await vw.dokumentPruefen({ id: d.id, status, akteur: clean(unterzeichner) || null, notiz });
+      const wort = zurueckgehalten(vorher);
+      if (wort) { toast && toast(\"⛔ \" + wort, \"err\"); return; }
+      toast && toast(\"✓ \" + tt(\"Kontrolle gespeichert — im Verlauf dokumentiert\"));
+    } catch (e) { toast && toast(tt(e.message), \"err\"); }
+  };
+
+  return (
+    <div>{wacheFehler && <div className=\"hint orange\" role=\"status\" data-testid=\"verwaltung-ma-dokumente-schreibwache-refus\">🔒 {wacheFehler}</div>}
+      {/* 14.10.2026, ANC3 — `verwaltung-funktionen` nomme « le bouton bearbeiten
+          des Funktionen ET le Speichern du panneau » : les deux, et un seul
+          porteur (banc n°467 ④). L'enveloppe tient la ligne des Funktionen avec
+          son bouton et le panneau qu'il ouvre ; `display:contents`, donc aucune
+          boîte produite. Le formulaire de TYPE a déjà son ancre par fonction ;
+          celui du KASTEN n'en avait aucune. */}
+      <div className=\"jt-tor\" data-anker=\"verwaltung-funktionen\">
+      <div className=\"kf-item-z\" style={{ marginBottom: 8 }}>
+        <span>🧩 {tt(\"Funktionen\")}: {fn.length ? fn.join(\" · \") : tt(\"keine\")}</span>
+        {!fnEdit && <button className=\"linkbtn no-print\" onClick={() => { setFnText(fn.join(\", \")); setFnEdit(true); }}>✎ {tt(\"bearbeiten\")}</button>}
+      </div>
+      {fnEdit && (
+        <div className=\"kf-lt-form no-print\" style={{ marginBottom: 10 }}>
+          <label className=\"lbl\">{tt(\"Funktionen (Komma-getrennt, z. B. 100 SI, 325 BÜP)\")}</label>
+          <input className=\"inp\" value={fnText} onChange={(e) => setFnText(e.target.value)} />
+          <div className=\"kf-lt-akt\">
+            <button className=\"btn-prim fp-einst-btn\" onClick={speichernFn}>{tt(\"Speichern\")}</button>
+            <button className=\"btn-ghost sm\" onClick={() => setFnEdit(false)}>{tt(\"Abbrechen\")}</button>
+          </div>
+        </div>
+      )}
+      </div>
+
+      {/* ============================================================
+          11.09.2026 — L'ÉTAT, FONCTION PAR FONCTION.
+
+          Le dossier montrait deux listes qui ne se parlaient pas : ses
+          fonctions (sans état) et ses papiers (sans dire quelle fonction
+          chacun ouvre). Depuis l'ordre du CEO, un homme peut être ouvert
+          comme Sicherungsposten et fermé comme Hilfsbediener LE MÊME JOUR :
+          c'est cette phrase-là que la Verwaltung doit lire avant de décrocher
+          son téléphone, et non la déduire de deux listes.
+
+          La règle n'est pas recopiée ici (S24) : `funktionsLage` pose à
+          `maPlanbar` la même question que la porte de planification, une fois
+          par fonction, et le motif est la phrase de `sperrGruendeText` — la
+          même mot pour mot que la cellule du Wochenplan.
+          ============================================================ */}
+      {!!lage.length && (
+        <div className=\"kf-liste\" data-testid=\"funktions-lage\" style={{ marginBottom: 10 }}>
+          {lage.map((f) => (
+            <div key={f.funktion} className={\"kf-item \" + (f.planbar ? \"gruen\" : \"rot\")}>
+              <div className=\"kf-item-h\">
+                <b className=\"kf-item-t\">🧩 {f.label}</b>
+                <span className={\"kf-chip \" + (f.planbar ? \"gruen\" : \"rot\")}>
+                  {f.planbar ? tt(\"einsatzbereit\") : tt(\"gesperrt\")}</span>
+              </div>
+              {!f.planbar && <div className=\"kf-item-g\">🔒 {sperrGruendeText(f.gruende)}</div>}
+            </div>))}
+        </div>
+      )}
+
+      {/* 07.10.2026 · clause 385 — LA CHAÎNE D'ENTRÉE. Le bouton n'écrit rien :
+          il montre ce qui bloque, puis les étapes, chacune avec SON oui. */}
+      {aufnahme.gelesen && !aufnahme.planbar && !!maId && (
+        <div data-anker=\"verwaltung.aufnahme-schirm\" style={{ marginBottom: 10 }}>
+          <AufgabenKetteBlock code={KETTE_AUFNAHME} kontext={{ maId, name: clean(ma.name) }}
+            lage={aufnahme} drole={rolle || null} toast={toast} />
+        </div>
+      )}
+
+      {/* ============================================================
+          01.10.2026 · S1 — LA LECTURE « DECKUNG » (Wortlaut 274, §5).
+
+          Elle répond à la question que la Funktions-Lage ne pose pas : pour
+          cette personne et cette période, que faut-il établir, avant quand, et
+          qui peut le valider. Les trois états s'y voient, et une source non
+          lue y produit une limite lisible, jamais un faux zéro (§15 critère 6).
+
+          LE GESTE A UN EFFET MESURABLE (S38) : il ouvre le formulaire de dépôt
+          sur LE type que la ligne nomme. Ce n'est pas le défaut S21 — là, le
+          formulaire s'ouvrait sur le premier type du catalogue sans que
+          personne l'ait choisi ; ici le type vient de la ligne que l'opérateur
+          a sous les yeux et sur laquelle il a cliqué.
+          ============================================================ */}
+      {/* L'ANCRE DE LA PORTE EST POSÉE PAR L'HÔTE, pas par la lecture : le juge
+          du registre interdit qu'une même ancre serve d'ancre d'écran ET
+          d'ancre de porte, et il a raison — sinon une recette ne saurait plus
+          si elle a ouvert l'écran ou si elle l'a lu. */}
+      <div data-anker=\"pflichten.wirt\">
+      <PflichtenDeckung
+        objekt={pflichtObjekt}
+        taetigkeit={fn}
+        quellen={pflichtQuellen}
+        nachweiseFuer={nachweiseFuer}
+        onNachweisAnlegen={(p) => formSetzen({
+          typId: (p && p.nachweisVerlangt && p.nachweisVerlangt.typId) || \"\",
+          ausgestelltAm: \"\", ablaufAm: \"\", notiz: \"\",
+        })}
+      />
+      </div>
+
+      <div className=\"kf-lt-akt no-print\" style={{ marginBottom: 8 }}>
+        {/* 05.09.2026, S21 — le TYPE non plus ne se choisit pas tout seul.
+            L'incident du 05.09 a enregistre deux « Bahnarzt-Untersuchung »
+            (le PREMIER type du catalogue) parce que le formulaire s'ouvrait
+            deja rempli et que le type vise n'existait pas dans la liste :
+            l'operateur croyait poser un Sicherungsposten-Schein. Un type qui
+            vient de l'ordre du catalogue n'est pas un type choisi. */}
+        {!form && !wacheFehler && <button className=\"btn-ghost sm\" data-anker=\"verwaltung.dokument-neu\" onClick={() => formSetzen({ typId: \"\", ausgestelltAm: \"\", ablaufAm: \"\", notiz: \"\" })}>＋ {tt(\"Dokument hinzufügen\")}</button>}
+      </div>
+
+      {form && (
+        <div className=\"kf-item blau\" data-anker=\"verwaltung.dokument-form\" style={{ marginBottom: 10 }}>
+          <div className=\"fp-form\">
+            <label className=\"lbl\">{tt(\"Dokumenttyp\")} *
+              <JosanWahl className=\"inp\" value={form.typId} onChange={(e) => setForm({ ...form, typId: e.target.value })}>
+                <option value=\"\">{tt(\"— wählen —\")}</option>
+                {vw.dokumentTypen.map((t) => <option key={t.id} value={t.id}>{t.name}{istMedizinisch(t.kategorie) ? \" 🔒\" : \"\"}</option>)}
+              </JosanWahl></label>
+            <label className=\"lbl\">{tt(\"Ausgestellt am\")}
+              <DatumFeld className=\"inp\" value={form.ausgestelltAm || \"\"} onChange={(e) => setForm({ ...form, ausgestelltAm: e.target.value })} /></label>
+            <label className=\"lbl\">{tt(\"Ablaufdatum (leer = unbefristet)\")}
+              <DatumFeld className=\"inp\" value={form.ablaufAm || \"\"} onChange={(e) => setForm({ ...form, ablaufAm: e.target.value })} /></label>
+            {/* 04.09.2026, audit des champs — partout ailleurs dans la maison
+                une Notiz est une textarea : ce qu'on note sur un document ne
+                tient pas sur une ligne, et le champ doit le montrer AVANT
+                qu'on écrive. */}
+            <label className=\"lbl\">{tt(\"Notiz\")}
+              <textarea className=\"inp ta\" rows={3} value={form.notiz || \"\"} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
+          </div>
+          <div className=\"kf-lt-akt\" style={{ marginTop: 8 }}>
+            {/* 05.09.2026, S21 — l'attribut `disabled` reste EXACTEMENT
+                `{dokBusy}` : le banc n°401/n°420
+                (n415-n419-n401-n402-die-stumme-verwaltung) garde ce mot pour
+                mot, et la garde du double-clic ne se dilue pas dans une
+                seconde condition. Le refus du type manquant vit dans
+                `speichernDok`, avant l'ecriture — c'est la qu'il compte. */}
+            {!wacheFehler && <button className=\"btn-prim fp-einst-btn\" data-anker=\"verwaltung.dokument-speichern\" onClick={speichernDok} disabled={dokBusy}>{tt(\"Speichern\")}</button>}
+            <button className=\"btn-ghost sm\" onClick={() => formSetzen(null)}>{tt(\"Abbrechen\")}</button>
+          </div>
+        </div>
+      )}
+
+      {!docs.length && <div className=\"empty vw-leer\"><span className=\"empty-ic\">📄</span>{tt(\"Noch keine Dokumente für diesen Mitarbeiter.\")}</div>}
+      <div className=\"kf-liste\">
+        {docs.map((d) => (
+          <div key={d.id} data-anker=\"verwaltung.dokument\" className={\"kf-item \" + statusInfo(d.status).farbe}>
+            <div className=\"kf-item-h\">
+              <b className=\"kf-item-t\">{istMedizinisch(d.kategorie) ? \"🔒 \" : \"📄 \"}{d.typName}</b>
+              {/* 11.09.2026 — LA PASTILLE DIT POUR QUOI. Un homme peut porter
+                  plusieurs Prüfungsscheine ; « ⚠ Voraussetzung » sur chacun ne
+                  distinguait pas celui qui ferme sa Schicht de Sipo de celui
+                  qui ferme sa Schicht de Hilfsbediener. Un Pflicht se tait sur
+                  les fonctions : il les ferme toutes, et c'est ce que dit
+                  l'infobulle restée en place. */}
+              {d.istVoraussetzung && <span className=\"kf-chip orange\"
+                title={d.pflichtFuerAlle ? tt(\"Voraussetzung — sperrt bei Ablauf\")
+                  : `${tt(\"Voraussetzung für\")} ${(d.fuerFunktionen || []).map((c) => `${c} ${funktionsKuerzel(c)}`).join(\" · \")}`}>
+                ⚠ {tt(\"Voraussetzung\")}
+                {!d.pflichtFuerAlle && (d.fuerFunktionen || []).length
+                  ? \" · \" + d.fuerFunktionen.map(funktionsKuerzel).join(\", \") : \"\"}</span>}
+              <span data-anker=\"verwaltung.dokument.status\"><StatusChip status={d.status} tage={d.tage} /></span>
+              <span className=\"grow\" />
+              {!istMedizinisch(d.kategorie) && <button className=\"linkbtn no-print\" onClick={() => formSetzen({ ...d })}>✎</button>}
+              <button className=\"linkbtn no-print\" onClick={() => loeschen(d.id)} data-anker=\"verwaltung.verwaltung.dokument-loeschen\" data-verwaltung-key={d.id}>🗑</button>
+            </div>
+            <div className=\"kf-item-z\">
+              <span>📅 {tt(\"ausgestellt\")}: {tag(d.ausgestelltAm)}</span>
+              <span>⏳ {tt(\"bis\")}: {tag(d.ablaufAm)}</span>
+            </div>
+            {/* Bloc 9 (mission 48) : « personne ayant vérifié ; date de
+                vérification » — et le contrôle en un clic. Un document non
+                contrôlé/unklar/ungültig bloque planification ET salaire. */}
+            {(() => { const pr = dokumentPruefung(d);
+              return (<div className=\"kf-item-z\" data-anker=\"verwaltung-dokument-pruefen\" data-id={d.id}>
+                <span className={\"kf-chip \" + (pr === \"geprueft\" ? \"gruen\" : pr === \"ungeprueft\" ? \"orange\" : \"rot\")}>
+                  {pr === \"geprueft\" ? \"✓ \" : \"⚠ \"}{tt(PRUEF_LABEL[pr] || pr)}
+                  {/* n°471 : « personne ayant vérifié ; DATE de vérification ».
+                      Sans nom, la date partait avec lui et le contrôle n'avait
+                      plus d'heure du tout. Elle reste, et l'absence de nom se
+                      lit au lieu de se deviner. */}
+                  {d.pruefung && d.pruefung.am
+                    ? ` · ${d.pruefung.wer || tt(\"ohne Namen\")} · ${berlinZeit(d.pruefung.am)}` : \"\"}</span>
+                <span className=\"grow\" />
+                <span className=\"no-print\">
+                  {pr !== \"geprueft\" && <button className=\"linkbtn\" data-anker=\"verwaltung.dokument-geprueft\" onClick={() => pruefen(d, \"geprueft\")}>✓ {tt(\"geprüft\")}</button>}
+                  {pr !== \"unklar\" && <button className=\"linkbtn\" data-anker=\"verwaltung.dokument-unklar\" onClick={() => pruefen(d, \"unklar\")}>? {tt(\"unklar\")}</button>}
+                  {pr !== \"ungueltig\" && <button className=\"linkbtn warn\" onClick={() => pruefen(d, \"ungueltig\")}>✕ {tt(\"ungültig\")}</button>}
+                  {/* n°483 : et la pièce se réclame là où on la contrôle. Le
+                      geste n'écrit NI le document ni le type : il sonne chez
+                      son porteur et il trace. */}
+                  <AnfordernKnopf vw={vw} toast={toast} maId={maId} typId={d.typId}
+                    typName={d.typName} dokumentId={d.id} akteur={akteur} />
+                </span>
+              </div>); })()}
+            {d.pruefung && d.pruefung.notiz && <div className=\"kf-item-g\">🔎 {d.pruefung.notiz}</div>}
+            {istMedizinisch(d.kategorie) && <div className=\"kf-item-g\">🔒 {tt(\"Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (protokolliert).\")}</div>}
+            {d.notiz && !istMedizinisch(d.kategorie) && <div className=\"kf-item-g\">📝 {d.notiz}</div>}
+          </div>
+        ))}
+      </div>
+
+      {/* ------------------------------------------------------------
+          04.09.2026, ronde 7 — ARCHIVIERTE DOKUMENTE (la corbeille du dossier).
+          Audit ENTSCHEIDUNGEN-OHNE-RUECKWEG : « document soft-supprimé, aucun
+          retour ». Le 🗑 posait `deletedAt` et l'écran cessait simplement d'en
+          parler : un Bahnarzt retiré par erreur laissait l'homme non
+          planifiable — donc non envoyé, donc non payé — sans qu'aucun écran
+          n'en dise un mot. La pièce se relit, avec la date de son retrait, et
+          revient sur un MOTIF (la porte l'exige, et refuse sur un mois clos).
+          ------------------------------------------------------------ */}
+      {!!archiviert.length && (
+        <details className=\"vw-archiv\" style={{ marginTop: 10 }}>
+          <summary>🗃 {tt(\"Archivierte Dokumente\")} ({archiviert.length})</summary>
+          <div className=\"hint\">{tt(\"Entfernte Dokumente werden nicht gelöscht — sie liegen hier und können mit Grund zurückgeholt werden.\")}</div>
+          <div className=\"kf-liste\">
+            {archiviert.map((d) => (
+              <div key={d.id} className=\"kf-item grau\" data-archiv={d.id}>
+                <div className=\"kf-item-h\">
+                  <b className=\"kf-item-t\">🗃 {d.typName}</b>
+                  <span className=\"kf-chip grau\">{tt(\"entfernt\")} · {berlinZeit(d.deletedAt)}</span>
+                  <span className=\"grow\" />
+                  <RueckwegKnopf darf={darfRueckweg} testId={\"dok-zurueck-\" + d.id} anker=\"verwaltung-dokument-entfernen-retour\" datenId={d.id}
+                    label=\"↩ Wiederherstellen\"
+                    titel=\"Dokument wiederherstellen — Grund ist Pflicht\"
+                    text={[d.typName, ma.name].filter(Boolean).join(\" · \")}
+                    details=\"Das Dokument zählt wieder für die Planbarkeit des Mitarbeiters. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und die Verwaltung wird benachrichtigt.\"
+                    okLabel=\"Wiederherstellen\"
+                    erfolg=\"Dokument wiederhergestellt — im Verlauf dokumentiert\"
+                    toast={toast}
+                    onGrund={(g) => vw.dokumentWiederherstellen({ id: d.id, grund: g, akteur, drole: rolle })} />
+                  {/* ------------------------------------------------------
+                      05.09.2026, S39 — LA PURGE, SECONDE DÉCISION.
+                      La corbeille garde tout, et c'est la règle (n°430). Mais
+                      un salarié qui demande le retrait de sa pièce MÉDICALE
+                      exerce un droit que l'archive ne satisfait pas : le nom
+                      du fichier restait indexé. Le bouton n'apparaît QUE dans
+                      la liste des archivés — donc jamais sans un premier
+                      geste, jamais d'un seul clic — et il exige son motif.
+                      ------------------------------------------------------ */}
+                  <RueckwegKnopf darf={darfRueckweg} testId={\"dok-endgueltig-\" + d.id}
+                    label=\"🗑 Endgültig löschen\" gefahr
+                    className=\"linkbtn del\"
+                    titel=\"Dokument endgültig löschen — Grund ist Pflicht\"
+                    text={[d.typName, ma.name].filter(Boolean).join(\" · \")}
+                    details=\"Die Datei und ihr Name verlassen die Personalakte für immer. Im Verlauf bleibt stehen, DASS ein Dokument dieser Art gelöscht wurde, durch wen und warum — der Inhalt nie. Der Mitarbeiter wird benachrichtigt.\"
+                    okLabel=\"Endgültig löschen\"
+                    erfolg=\"Dokument endgültig gelöscht — im Verlauf dokumentiert\"
+                    toast={toast}
+                    onGrund={(g) => vw.dokumentEndgueltigLoeschen({ id: d.id, grund: g, akteur, drole: rolle })} />
+                </div>
+                <div className=\"kf-item-z\">
+                  <span>⏳ {tt(\"bis\")}: {tag(d.ablaufAm)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
+  );
+}
+
+// ============================================================
+//  2) SCHULUNGEN
+// ============================================================
+export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle = \"\", darfRueckweg = false }) {
+  const [form, setForm] = useState(null); const wacheFehler = useSchreibWache(\"verwaltung\", \"schulungSpeichern\");
+  const korb = vw.schulungenPapierkorb || [];
+  const list = useMemo(() => schulungenAngereichert(vw.schulungen, mitarbeiter, new Date()),
+    [vw.schulungen, mitarbeiter]);
+  const summe = schulungenKosten(vw.schulungen);
+  // 05.09.2026 · S23 — LA CELLULE « 1 240,00 € EN COÛT GÉNÉRAL, 0,00 € SUR
+  // B-A2-03 » SE LIT ENFIN. Le total seul ne disait pas OÙ l'argent tombe :
+  // une formation payée POUR un chantier et une Gruppenschulung de maison
+  // s'additionnaient dans le même chiffre. Les deux parts se somment au total,
+  // toujours — c'est ce que le banc de S23 mesure.
+  const allgemein = schulungenKosten(vw.schulungen, ALLGEMEIN);
+  const jeBaustelle = summe - allgemein;
+  // §72 — combien de formations restent DEVANT nous. kommendeSchulungen()
+  // existait, testee, et n etait appelee par personne (inventaire 08.08) :
+  // l ecran montrait tout le passe et l avenir melanges, sans jamais dire
+  // ce qui arrive. Elle filtre par Mitarbeiter, on la somme sur l equipe.
+  const kommend = kommendeAnzahl(vw.schulungen, mitarbeiter);
+
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappée au
+  // premier clic, gardée tant que la formation n'a pas été écrite : un double
+  // clic, un F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec
+  // la MÊME clef, et la porte rend la formation déjà écrite. Elle retombe au
+  // SUCCÈS, là où le formulaire se vide — le recyclage de l'an prochain est
+  // donc un envoi neuf, et reste une formation de plus.
+  const schulRufRef = useRef(null);
+  const schulRuf = () => (schulRufRef.current = schulRufRef.current
+    || neuerRuf());
+  // BUGS-947 · S202-2 — MÊME PANNE QUE S201-6, SUR LA FORMATION. La clef
+  // n'était rendue qu'au SUCCÈS : après une erreur puis « Abbrechen », la
+  // formation SUIVANTE repartait avec la clef de la précédente, et si le
+  // premier envoi avait fini par atteindre le magasin, la porte rendait
+  // l'écriture déjà faite : la formation neuve était avalee en silence. Un
+  // formulaire qu'on ouvre ou qu'on abandonne est un envoi qui n'a pas eu lieu.
+  // NOTE DE FORME : l'ouverture du formulaire NEUF garde son `setForm({
+  // mitarbeiterId: \"\", thema: \"\", … })` écrit en clair, avec la remise à zéro
+  // juste devant. Le banc `n469-die-schulung-war-eine-dauer-ohne-stunden`
+  // cite cette forme-là pour prouver que le formulaire neuf porte
+  // `stundenProTag` dès sa naissance ; il vit hors de ce lot, et une mesure
+  // d'écran ne se déplace pas pour la commodité d'un renommage.
+  const formSetzen = (f) => { schulRufRef.current = null; setForm(f); };
+  const speichern = async () => {
+    const vorher = stempelNehmen();
+    try {
+      await vw.schulungSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: schulRuf() });
+      // …ET LA SAISIE RETENUE NE DIT PLUS « gespeichert » (S41). Une écriture
+      // restée dans la file n'a rien écrit : elle partira, et l'écran le dit au
+      // lieu de promettre un coût déjà compté. Même mot que `speichernDok`.
+      const wort = zurueckgehalten(vorher);
+      if (wort) { toast && toast(\"⛔ \" + wort, \"err\"); return; }
+      schulRufRef.current = null;
+      toast && toast(\"✓ \" + tt(\"Schulung gespeichert\"));
+      setForm(null);
+    } catch (e) { toast && toast(tt(e.message), \"err\"); }
+  };
+  const loeschen = async (id) => {
+    // n°360 : la cible est nommée (thème · qui) — jamais un retrait muet.
+    // `list` (enrichie) et non vw.schulungen : `maName` naît à l'enrichissement.
+    const sch = (list || []).find((x) => x.id === id) || {};
+    // 04.09.2026, ronde 7 — LA QUESTION DEMANDE UN MOTIF, ET DIT OÙ LA PIÈCE VA.
+    // Le geste emporte un COÛT déjà compté (`kosten`) : la maison ne détruit
+    // pas une pièce qui porte de l'argent, elle la range — et l'écran le dit,
+    // au lieu de laisser croire à une destruction.
+    const a = await frage({ titel: tt(\"Schulung wirklich entfernen?\"),
+      text: [sch.thema, sch.maName || tt(\"alle\")].filter(Boolean).join(\" · \"),
+      details: tt(\"Die Schulung wandert in den Papierkorb — Kosten und Zeitraum bleiben lesbar und können mit Grund zurückgeholt werden.\"),
+      eingabe: { label: tt(\"Grund (Pflicht)\"), pflicht: true, mehrzeilig: true },
+      okLabel: tt(\"Entfernen\") });
+    if (!a || !a.ok) return;
+    // BUGS-947 · S202-3 — CET `await` N'AVAIT NI FILET NI VÉRIFICATION.
+    // `schulungLoeschen` lève (« Grund ist Pflicht », le verrou du mois clos,
+ ...
+
+ ❯ src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js:808:19
+    806|     expect(ECRAN).toMatch(/\{!form &&[^<]{0,40}<button[\s\S]{0,400}?＋ …
+    807|     // Le même motif garde le « ＋ Dokument hinzufügen » de l'Unterlage…
+    808|     expect(ECRAN).toMatch(/\{!form && <button[\s\S]{0,400}?＋ \{tt\("Do…
+       |                   ^
+    809|   });
+    810|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 93 passed (94)
+   Start at  13:57:01
+   Duration  7.21s (transform 5.95s, setup 3.75s, import 3.22s, tests 54ms, environment 0ms)
+

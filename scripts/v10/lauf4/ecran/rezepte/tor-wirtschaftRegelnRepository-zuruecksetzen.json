@@ -1,0 +1,27 @@
+{
+  "familie": "tor-wirtschaftRegelnRepository-zuruecksetzen",
+  "schirm": "rentab",
+  "braucht": [
+    "grund"
+  ],
+  "toren": [
+    "wirtschaftRegelnRepository.zuruecksetzen"
+  ],
+  "anker": [
+    ".uk-fakten button.btn-ghost.sm:has-text(\"Auf Standard zurücksetzen\")"
+  ],
+  "schritte": [
+    {
+      "klick": ".uk-fakten button.btn-ghost.sm:has-text(\"Auf Standard zurücksetzen\")",
+      "nav": true
+    },
+    {
+      "fuelle": ".frage-box input.inp.frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Wirtschafts-Cockpit › WIRTSCHAFTS-REGELN, WirtschaftCockpit.jsx:433 (`regelnZuruecksetzen`, :267-288), relu sur ma tête l4c-k2 ac63697a2. Le bouton ne porte AUCUNE ancre — ni `data-anker`, ni `data-testid` : il est servi par son libellé dans `.uk-fakten`, et son voisin immédiat (« ✏ Regeln ändern », :432) ne partage aucun mot avec lui, donc le `:has-text` ne peut pas se tromper de bouton. La boîte : `frage({ gefahr: true, eingabe: { label: \"Grund (Pflicht)\", pflicht: true } })` (:268-281), SANS mot de confirmation — donc un `<input className=\"inp frage-voll\">` (Bestaetigen.jsx:115, la branche non-`mehrzeilig`) puis `bestaetige`. LE CONTRÔLE MISSING REASON EST SERVI PAR CE GABARIT SANS UNE LIGNE DE PLUS, et c'est le seul cas de ma journée où la mécanique de l'app et celle du contrôle coïncident : la variante `ohne-grund` porte `grund: \"\"` (une chaîne vide, que `fehlendeWerte` ne compte PAS comme une absence — note de CET du 12.10), le pas ② remplit donc le champ avec du vide, et `frei = wortStimmt(...) && textOk` (Bestaetigen.jsx:47) laisse le bouton FERMÉ. `bestaetige` rend « bouton de validation fermé » (spielen.mjs:338) : un refus nommé, par l'écran, à l'endroit exact où le contrôle l'attend. ⚠ DEUX ROUGES ANNONCÉS D'AVANCE, pour qu'ils ne passent pas pour des surprises. ① Le bouton n'est rendu que sous `{darfRegeln && …}` = `darfSchreiben(\"kosten\", drole)` (:266) : la variante `falscher-akteur` joue un `projektmanager`, qui ne l'a pas, et le pas ① ne trouvera donc rien. Le verdict WRONG ACTOR sera juste, mais le motif lu à l'écran dira « bouton absent », pas « bouton refusé » — l'écran refuse AVANT le bouton, et c'est une bonne nouvelle pour l'app, pas pour la lisibilité du rapport. ② Le geste `2026-12-07|statistiker|wirtschaftsregel-standard|haus#v3` porte la même porte mais un autre écran (`defizit`) et une autre eingabe (`{regel:\"verwaltungsumlage\"}`, sans `grund`) : ce gabarit ne le sert pas. Mesuré avant de poser, et il ne devient PAS une faute — il n'en était pas une, et `braucht: [\"grund\"]` ne l'y fait pas tomber. `akteur` hors de `braucht` : l'écran passe le sien (`{ akteur, grund: a.text }`, :284), le geste ne fait que le nommer. `basis` est l'essai par la base, hors des pas. ⚙ 15.10, COHÉRENCE ET ANCRE D'ACTION, posées après coup et mesurées. ① `nav: true` sur le clic qui OUVRE la boîte : il n'écrit rien, l'écriture est le `bestaetige` (convention de la maison, tor-verwaltungRepository-psaBestellungLoeschen). J'avais annoté le MÊME cas de deux façons dans la même journée ; c'est corrigé, et le juge n'a pas bougé d'un geste — la vérité ne coûtait rien ici. ② `anker` déclare l'ancre de l'ACTION pour l'essai interdit. Elle était nécessaire parce que `ankerAusSchritten` (schritte.mjs:228-234) exige une valeur de type CHAÎNE : le pas `{bestaetige: true}` porte un booléen et n'est donc jamais vu, et un clic `nav` est écarté avant lui. Un gabarit dont le seul pas agissant est un `bestaetige` n'a AUCUNE ancre d'action, et chaque essai interdit sur sa porte est compté « sans ancre d'action » — la seule annotation vraie coûtait un rouge. `rezept.anker` du gabarit est l'échappée prévue par la maison (`aktionsAnker`, schritte.mjs:251-259) et elle le referme. ⚠ ET ELLE EST INERTE ICI, je le dis plutôt que de laisser croire le contraire : ce gabarit porte un pas `fuelle`, que `ankerAusSchritten` trouve AVANT de regarder `rezept.anker`. L'essai interdit vise donc le champ de la boîte, pas le bouton — c'est-à-dire un élément d'une boîte qui ne s'ouvrira jamais pour l'acteur refusé. Le verdict sera juste (l'écran refuse), le motif lu sera « élément absent » et non « bouton refusé ». C'est la règle de la maison (« l'ancre du DERNIER pas qui agit »), pas mon gabarit ; je la nomme et je laisse la déclaration en place comme documentation de l'acte réel."
+}

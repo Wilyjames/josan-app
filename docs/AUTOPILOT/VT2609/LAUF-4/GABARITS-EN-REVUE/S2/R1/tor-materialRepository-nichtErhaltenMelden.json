@@ -1,0 +1,10 @@
+{
+  "familie": "tor-materialRepository-nichtErhaltenMelden",
+  "schirm": "ma/heute",
+  "braucht": ["artikelId"],
+  "toren": ["materialRepository.nichtErhaltenMelden"],
+  "schritte": [
+    { "klick": "[data-anker=\"sakra-mappe-material-nicht-erhalten\"][data-artikel=\"${eingabe.artikelId}\"]" }
+  ],
+  "anmerkung": "src/components/SakraMappe.jsx:465-466 : bouton réel « Nicht erhalten » par posten de la Mappe, scopé par data-artikel={p.artikelId || p.name} — appel direct sans question (src/legacy/App.jsx:19654-19655). Catalogue vérifié sans doublon."
+}

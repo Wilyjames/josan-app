@@ -1,0 +1,102 @@
+{
+  "joue_le": "2026-09-11T16:18:41.855Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m01",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|mitarbeiter|20#startpunkt · Startpunkt change : FAIL — après rechargement, le Startpunkt relu (« undefined ») ne correspond pas à la saisie (« Kasinostr. 12, 64293 Darmstadt (VT2609 geste libre) »)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|mitarbeiter|20#startpunkt-zurueck · Startpunkt remis à celui du monde : FAIL — après rechargement, le Startpunkt relu (« undefined ») ne correspond pas à la saisie (« Rheinstr. 5, 64293 Darmstadt »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|mitarbeiter|20#f5 · F5 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|mitarbeiter|20#doubleclic · double clic sur Senden : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-30|mitarbeiter|20#startpunkt": {
+          "statut": "FAIL",
+          "lu": {
+            "avant": {
+              "present": true,
+              "valeur": "Rheinstr. 5, 64293 Darmstadt"
+            },
+            "toastVu": "Startpunkt aktualisiert — Stammdaten angepasst ✓",
+            "apres": {
+              "present": false
+            },
+            "nouvelle": "Kasinostr. 12, 64293 Darmstadt (VT2609 geste libre)"
+          },
+          "grund": "après rechargement, le Startpunkt relu (« undefined ») ne correspond pas à la saisie (« Kasinostr. 12, 64293 Darmstadt (VT2609 geste libre) »)"
+        },
+        "geste:2026-09-30|mitarbeiter|20#startpunkt-zurueck": {
+          "statut": "FAIL",
+          "lu": {
+            "avant": {
+              "present": true,
+              "valeur": "Kasinostr. 12, 64293 Darmstadt (VT2609 geste libre)"
+            },
+            "toastVu": "Startpunkt aktualisiert — Stammdaten angepasst ✓",
+            "apres": {
+              "present": false
+            },
+            "nouvelle": "Rheinstr. 5, 64293 Darmstadt"
+          },
+          "grund": "après rechargement, le Startpunkt relu (« undefined ») ne correspond pas à la saisie (« Rheinstr. 5, 64293 Darmstadt »)"
+        },
+        "geste:2026-09-30|mitarbeiter|20#f5": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "nom": "M01 Jonas Weber"
+            },
+            "apres": {
+              "nom": "M01 Jonas Weber",
+              "maapp": true
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-30|mitarbeiter|20#doubleclic": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "lignes": [
+                "🏖 Urlaub / Abwesenheit Urlaub · 2026-10-05→2026-10-05 GENEHMIGT",
+                "🤒 Krankmeldung (AU) Krank 2026-10-02 · 2026-10-02→2026-10-02 GENEHMIGT"
+              ]
+            },
+            "apres": {
+              "lignes": [
+                "🏖 Urlaub / Abwesenheit Urlaub · 2026-10-05→2026-10-05 GENEHMIGT",
+                "🤒 Krankmeldung (AU) Krank 2026-10-02 · 2026-10-02→2026-10-02 GENEHMIGT",
+                "📝 Sonstiger Antrag Double-clic — test VT2609 1789143518923 EINGEREICHT"
+              ]
+            },
+            "occurrences": 1
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

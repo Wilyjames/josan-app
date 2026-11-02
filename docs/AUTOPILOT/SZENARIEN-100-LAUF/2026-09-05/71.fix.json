@@ -1,0 +1,95 @@
+{
+  "nr": "S71",
+  "rolle": "CORRECTEUR",
+  "datum": "2026-09-05",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/71.json (verdikt ROUGE du mesureur)",
+  "repariert": [
+    {
+      "was": "DEFAUT REEL — le droit d'ecriture « kraftstoff » retire au tableau SCHREIBRECHTE ne mordait NULLE PART hors des Stammdaten. L'ecran du Leitstand lisait `darfSchreiben(\"kraftstoff\", drole)` SANS troisieme argument : `roles.js#schreibRollen` retombe alors TOUJOURS sur la liste STANDARD, donc la surcharge de la maison n'etait lue sur aucun ecran du module. Le tableau d'impact S71 exige « refus a 06 h 21, pas a 06 h 30 » ; la signature d'echec nommee est « le droit retire ne mord qu'apres rechargement » — c'etait pire : il ne mordait pas du tout, ni avant ni apres.",
+      "wo": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx (l.403-412), LeitstandBelege.jsx (l.167, l.399), LeitstandRueckzahlungen.jsx (l.62), KraftstoffLeitstand.jsx (l.25-31, l.83), src/legacy/App.jsx (KraftstoffFuelView, prop schreibRechte)",
+      "beweis": "npx vitest run src/modules/kraftstoff/__tests__/agenten-szenario-s71-recht-mitten-drin.test.js → 10/10 verts. Bloc SCHIRM : le composant de production rendu (react-dom/server) avec drole=\"kraftstoff\" et schreibRechte={kraftstoff:[\"master\",\"chefin\"]} ne rend PLUS « Annehmen », rend le mot du verrou, et garde la demande lisible ; avec {kraftstoff:[...,\"kraftstoff\"]} les deux boutons reviennent."
+    },
+    {
+      "was": "DEFAUT REEL — les DEUX portes qui decident en PREMIER, `kraftstoffRepository.annehmen` (elle libere l'argent : transaction, Aufrechnung, dette au compte) et `#ablehnen` (elle ferme la demande d'un homme), ne recevaient ni role ni surcharge et ne regardaient AUCUN droit. Les portes de RETOUR (freigabeKorrigieren, anfrageWiederOeffnen, …) le font depuis le 04.09 : exactement l'asymetrie que le module avait deja nommee pour le mois clos (« on ne pouvait plus CORRIGER dans un mois arrete, mais on pouvait encore y liberer de l'argent neuf »). Garde ajoutee dans le magasin KV ET dans la facade AVANT le RPC de dual-ecriture, pour qu'en mode 'tables' l'ecriture serveur ne parte pas la premiere.",
+      "wo": "src/modules/kraftstoff/repository.js — `entscheidungsRechtFehler()` (nouveau, a cote de `revisionRechtFehler`), garde en tete de `kv.annehmen`, `kv.ablehnen`, et de la facade `annehmen`/`ablehnen`",
+      "beweis": "Banc ① et ② : `annehmen({rolle:\"kraftstoff\", schreibRechte:{kraftstoff:[\"master\",\"chefin\"]}})` rejette /Kein Schreibrecht/ et l'Anfrage reste `eingereicht` avec `betragFreigegeben === null` — aucun euro libere. Meme chose pour `ablehnen`. Avec le droit intact, les deux passent."
+    },
+    {
+      "was": "DEFAUT REEL — `hooks.js#useLeitstand` : le wrapper `aktion()`, qui sert `annehmen`/`ablehnen`, ne passait NI `rolle` NI `schreibRechte` au magasin. Un magasin ne refuse que ce qu'il recoit. Nouveau wrapper `entscheidung()` (jumeau de `revision()`), `revision()` porte desormais aussi la surcharge, et le modele de lecture expose `schreibRechte` pour les trois ecrans enfants.",
+      "wo": "src/modules/kraftstoff/hooks.js (l.91 signature, l.113-127 wrappers, l.137-139, deps l.176)",
+      "beweis": "npx vitest run src/modules/kraftstoff --no-file-parallelism → 48 fichiers, 600 tests verts (aucun banc voisin desarme). Le test « KETTE » du banc S71 lit le droit par `lt.schreibRechte` seul : la chaine hook→ecran est mesuree, pas supposee."
+    },
+    {
+      "was": "REGLE DU DOUTE, tenue — la garde neuve ne refuse QUE devant un role NOMME. Un appel sans role (machine, rejeu d'outbox, semis, banc ancien) passe exactement comme avant : meme doctrine que `monatsTor` (« un magasin illisible ou une date inconnue ne se transforment pas en interdit »). C'est ce qui garde les 600 tests du module et les 118 des modules voisins verts sans toucher une ligne de leur code.",
+      "wo": "src/modules/kraftstoff/repository.js — `entscheidungsRechtFehler(rolle, …)` rend null si rolle est vide",
+      "beweis": "Banc ① 3e cas (« LE DOUTE NE REFUSE JAMAIS ») + npx vitest run src/__tests__/audit.kraftstoff.test.js audit.kraftstoff.geld.test.js audit.lohn.test.js audit.durchgriff.test.js lauf500.familie06.test.js + antraege/agenten-axe-r03-a1-… → 6 fichiers, 118 tests verts."
+    },
+    {
+      "was": "FAUX ROUGE ① corrige DANS LA SONDE, pas dans l'app : « la Stepper KraftstoffAnfrage est structurellement inatteignable ». Elle ne l'est pas — le Kraftstoff du Mitarbeiter n'est pas un onglet de premier niveau, c'est une ENTREE de l'onglet « Anträge » (App.jsx `MaAntraege`, bouton .kf-entry ⛽ Kraftstoff → `KraftstoffBereich` → « + Neue Anfrage »). La sonde cliquait « Kraftstoff » sur la tabbar et ne trouvait rien. Chemin corrige : Anträge D'ABORD, ⛽ Kraftstoff ENSUITE.",
+      "wo": "scripts/v10/schirm/proben/_s71-73-74-jouer-voie4-gemeinsam.mjs (bloc D, l.319-350)",
+      "beweis": "src/legacy/App.jsx l.11845 (tabbar : plan/stunden/chat/material/antr/profil — pas de Kraftstoff) et l.12878 + l.12896 (`if(bereich===\"kraftstoff\") return <KraftstoffBereich …>` ; `<button className=\"kf-entry\" onClick={()=>setBereich(\"kraftstoff\")}>⛽ Kraftstoff</button>`). npx eslint sur la sonde : propre."
+    },
+    {
+      "was": "FAUX ROUGE ② nomme dans la sonde : « + Neue Anfrage » inerte sous « voir comme » n'est PAS un ecran manquant, c'est une DOCTRINE ECRITE — n°303 · Wortlaut 162, « la vue empruntee REGARDE, elle n'agit pas », parce qu'un depot de carburant touche de l'argent AU NOM du salarie. La sonde enregistre maintenant l'etat du bouton (present + desarme + mot du verrou) au lieu de conclure a l'absence, et nomme la voie juste : une VRAIE session p-rolle-mitarbeiter@josan-test.invalid.",
+      "wo": "scripts/v10/schirm/proben/_s71-73-74-jouer-voie4-gemeinsam.mjs (mesure s71_neue_anfrage_doktrin ; s71_stepper_INTROUVABLE → s71_stepper_DOKTRIN)",
+      "beweis": "src/modules/kraftstoff/components/KraftstoffBereich.jsx l.26-28 (`disabled={nurLesen}`, `title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}`) et src/legacy/App.jsx l.11582 (`const nurLesen=!maAnsichtSchreibrecht(viewAs).darfSchreiben`) + le bandeau .ma-nurlesen que le mesureur a lui-meme lu a l'ecran."
+    },
+    {
+      "was": "CELLULE « Kraftstoff — proposé 34,80 € / libéré 33,50 €, les DEUX affichés » : verifiee au banc sur le vrai magasin (MEM/DEMO) par le chemin reel einreichen → annehmen(30,00) → freigabeKorrigieren(33,50). Le module tenait deja : `betragVorschlag` et `betragFreigegeben` coexistent, la revision garde `betragAlt`/`betragNeu`, l'ecran rend `.kf-lt-betraege` avec les deux cotes a cote. Aucune correction necessaire — la cellule etait « non lue », pas fausse.",
+      "wo": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx (.kf-lt-betraege, l.257-273) ; banc bloc ② 2e cas",
+      "beweis": "Banc « LES DEUX MONTANTS restent lus » : betragVorschlag === 34.8, betragFreigegeben === 33.5, revisionen[0].betragAlt === 30, revisionen[0].betragNeu === 33.5."
+    }
+  ],
+  "offen": [
+    {
+      "was": "REGLE DE FOND, non tranchee par le correcteur : faut-il que le RETRAIT du droit d'ecriture « kraftstoff » ferme aussi la VUE du Leitstand ? Aujourd'hui `KraftstoffFuelView` decide de la vue par une liste RECOPIEE en dur (`[\"master\",\"chefin\",\"kraftstoff\"].includes(drole)`, App.jsx l.8372) qui ignore la surcharge de la maison. Je ne l'ai PAS touchee, parce que le recit S71 exige l'inverse : « le fil reste lisible mais devient nurLesen pour lui ». Voir = oui, ecrire = non. Mais la liste en dur reste une seconde source de verite a cote de SCHREIB_BEREICHE, et elle diverge dès que Wilfrid ajoute un profil au domaine au tableau des droits : ce profil pourra ECRIRE (matrice) sans jamais VOIR l'ecran (liste en dur). Decision demandee : la vue du Leitstand suit-elle la matrice (avec un domaine de LECTURE propre) ou reste-t-elle une liste fixe ?",
+      "chiffres": "1 liste en dur · 3 profils (master, chefin, kraftstoff) · domaine SCHREIB_BEREICHE.kraftstoff standard : les 3 memes. Divergence a zero aujourd'hui, non nulle des la premiere surcharge elargie."
+    },
+    {
+      "was": "CELLULES DU TABLEAU S71 ENCORE NON LUES A L'ECRAN — elles ne dependent plus d'un defaut, elles dependent d'un SECOND COMPTE en session vivante, que le couloir unique (un coffre, un Chrome) ne peut pas ouvrir. Le correcteur les a couvertes au banc, pas a l'ecran : Chat (1 fil demandeur↔Kraftstoff, <2 s, 2 membres) · Chat nurLesen (`darfSenden → {ok:false, grund:\"nurLesen\"}`) · Tankbeleg 78,42 € rattache · Postfach P-4105 (1 piece, origine Tankbeleg) · Datencenter « Tankbelege » statut neu · Statistik +33,50 € periode monat · Lohn 09/2026 inchange (0 Abzug) · Verlauf 4 lignes. Ce qu'il faut pour les lire : deux fenetres Chrome et deux profils de couloir simultanes (p-rolle-mitarbeiter + p-rolle-kraftstoff), le maitre restant hors jeu.",
+      "chiffres": "8 cellules sur 12 · 1 coffre disponible · 2 sessions requises"
+    },
+    {
+      "was": "SOL LAISSE PAR LA MESURE, non touche par le correcteur (interdit d'ecrire dans la base depuis src/) : le Kasten « P-KETTE-S71-BAU » du Wochenplan resiste depuis le 05.09. Verifie dans le code : la porte EXISTE et n'est pas manquante — bouton « × » (.k2-mini.danger) dans le PANNEAU OUVERT du Kasten, App.jsx l.4891, cascade `delB` l.4137 avec frage({wort:\"LÖSCHEN\"}) et verrou anti-double-cascade pose par S77. La sonde n'avait simplement jamais ouvert le panneau (elle cherche le 🗑 sans avoir `openBi` sur ce bi, et un rechargement remet le Wochenplan sur la semaine courante). Ce n'est donc ni ecran_manquant ni defaut : c'est un objet a balayer par reset-september (geste de Wilfrid).",
+      "chiffres": "1 Kasten · 5 tentatives scriptees echouees · 0 defaut de porte"
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/kraftstoff/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/kraftstoff/hooks.js",
+    "C:/Users/wilfr/josan-app/src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/kraftstoff/__tests__/agenten-szenario-s71-recht-mitten-drin.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/_s71-73-74-jouer-voie4-gemeinsam.mjs"
+  ],
+  "tests_verts": true,
+  "tests_kommando": [
+    "npx vitest run src/modules/kraftstoff --no-file-parallelism → 48 fichiers / 600 tests verts",
+    "npx vitest run src/__tests__/audit.kraftstoff.test.js src/__tests__/audit.kraftstoff.geld.test.js src/__tests__/audit.lohn.test.js src/__tests__/audit.durchgriff.test.js src/__tests__/lauf500.familie06.test.js src/modules/antraege/__tests__/agenten-axe-r03-a1-a4-a10-a12-a15-rechte-ausloeser-zeit-wortlaut.test.js --no-file-parallelism → 6 fichiers / 118 tests verts",
+    "npx vitest run src/modules/diagnose/__tests__/agenten-bauD-bestaetigung-diagnose.test.js src/modules/koordination/__tests__/n337-… src/modules/statistik/__tests__/agenten-szenario-s76-… --no-file-parallelism → 3 fichiers / 50 tests verts",
+    "npx eslint sur les 9 fichiers touches → propre"
+  ],
+  "i18n_manquant": [
+    {
+      "de": "Kein Schreibrecht „Kraftstoff“ — Freigabe und Ablehnung sind entzogen.",
+      "fr": "Pas de droit d'écriture « Carburant » — la libération et le refus ont été retirés.",
+      "en": "No write permission for \"Fuel\" — release and rejection have been withdrawn.",
+      "tr": "„Yakıt“ için yazma yetkisi yok — onay ve ret yetkisi geri alındı.",
+      "pl": "Brak prawa zapisu „Paliwo” — zatwierdzanie i odrzucanie zostały odebrane.",
+      "ro": "Fără drept de scriere „Carburant” — aprobarea și respingerea au fost retrase."
+    },
+    {
+      "de": "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen",
+      "fr": "Pas de droit d'écriture « Carburant » — la libération a été retirée",
+      "en": "No write permission for \"Fuel\" — the release has been withdrawn",
+      "tr": "„Yakıt“ için yazma yetkisi yok — onay yetkisi geri alındı",
+      "pl": "Brak prawa zapisu „Paliwo” — zatwierdzanie zostało odebrane",
+      "ro": "Fără drept de scriere „Carburant” — aprobarea a fost retrasă"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Ce que le mesureur a rendu ROUGE etait juste sur le fond et faux sur la cause. Sa cause nommee — « la Stepper est structurellement inatteignable » — est un FAUX ROUGE de sonde : le Kraftstoff du Mitarbeiter vit sous « Anträge », et son inertie sous « voir comme » est une doctrine ecrite (n°303 · Wortlaut 162), pas un manque. Mais en allant lire le code que ses rouges nommaient, la cellule qu'il n'avait justement PAS pu jouer — « Rôles & droits : droit kraftstoff retiré, effet immédiat » — s'est revelee ROUGE POUR DE BON, et pire que sa signature d'echec annoncee. Le recit dit « le droit retire ne mord qu'apres rechargement » ; la mesure du code dit : il ne mordait pas du tout. Deux trous distincts, qui se couvraient l'un l'autre : (1) l'ecran lisait la matrice des droits SANS la surcharge de la maison — le tableau SCHREIBRECHTE des Stammdaten, celui-la meme que le mesureur a vu fonctionner, n'etait relu sur AUCUN ecran du Leitstand ; (2) les deux portes qui decident en premier — celle qui libere l'argent et celle qui ferme la demande d'un homme — ne regardaient aucun droit, alors que leurs portes de RETOUR le faisaient depuis le 04.09. La maison avait donc pose la regle « on ne corrige plus sans droit » sans jamais poser « on ne libere plus sans droit ». Le module s'etait deja fait la meme remarque pour le mois clos quinze lignes plus haut, mot pour mot ; le correctif reprend sa forme, sa doctrine du doute (un appel sans role passe, seul un role NOMME est refuse) et son mot d'ordre : « l'ecran qui cache un bouton ne remplace pas un magasin qui refuse » — donc les deux, ecran ET magasin, et le magasin avant le RPC de dual-ecriture. Trois ecrans freres (Belege, Rückzahlungen, RevisionKnopf) portaient la meme demi-lecture : reparee, sinon le module serait reste a moitie sourd a son propre tableau des droits. Ce qui reste ouvert n'est pas un defaut mais un moyen : huit des douze cellules S71 exigent deux sessions vivantes simultanees (le demandeur et celui qui libere), et le couloir n'en offre qu'une — je les ai tenues au banc, pas a l'ecran, et je le dis plutot que de les compter vertes. Enfin, la question de fond que je ne tranche pas : la VUE du Leitstand se decide encore sur une liste recopiee en dur a cote de la matrice ; elle ne diverge pas aujourd'hui, elle divergera au premier profil que Wilfrid ajoutera au domaine."
+}

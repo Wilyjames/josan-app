@@ -1,0 +1,14 @@
+{
+  "quand": "2026-10-25T07:44:30.841Z",
+  "capture_avant_reload": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/S024-contre-epreuve/katalog-sequentiel.png",
+  "apres_reload": {
+    "100": "55",
+    "150": "41",
+    "200": "46",
+    "225": "36",
+    "250": "61"
+  },
+  "capture_apres_reload": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/S024-contre-epreuve/katalog-apres-reload.png",
+  "tous_persistes": true,
+  "ecritures_patch_app_state": 171
+}

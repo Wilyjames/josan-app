@@ -1,0 +1,15 @@
+=== SONDE A : le verrou entier retire (l'etat d'avant) ===
+sonde A appliquee
+     × ① RACCOURCIR : un AOÛT clos refuse le patch, et le refus nomme août 7183ms
+     × ② et RIEN n'est écrit : la borne n'a pas bougé 351ms
+     × ③ ALLONGER : un AOÛT clos refuse — un loyer qui NAÎT dans un mois arrêté le fausse aussi 329ms
+     × ④ DÉPLACER LE DÉBUT : un JUILLET clos refuse quand l'affectation commence plus tard 335ms
+      Tests  4 failed | 3 passed (7)
+
+=== SONDE B : le verrou place AVANT les deux refus de la porte ===
+sonde B appliquee : le verrou passe devant la forme ET Q24
+     × ⑦ L'AUTRE BORD : L'ORDRE DES REFUS — une fin avant le début dit sa propre faute 358ms
+      Tests  1 failed | 6 passed (7)
+
+=== RENDU A SON ETAT ===
+      Tests  7 passed (7)

@@ -1,0 +1,595 @@
+<section class="profil" id="p-teamleiter">
+<h2>Le Teamleiter — coordination et surveillance</h2>
+<p class="lead">Dans la maison, il n'est ni celui qui planifie (Einsatzleitung), ni celui qui paie (Lohnbuchhaltung), ni celui qui décide seul (Geschäftsführung) : il est celui qui s'assure que tout le reste avance, que chaque Abteilung répond de son travail, et qui remonte à la GF ce qui coince. Son accueil (<span class="k">startAnsicht</span>, <span class="k">DROLE_START.teamleiter="koord"</span> — src/lib/roles.js:317) est le <b>Koordinations-Cockpit</b> : ziele du jour, Aufgaben ouvertes/en retard, Eskalationen, Berichte des Abteilungen. Son menu (<span class="k">DISPO_ALLOW.teamleiter</span>, src/lib/roles.js:175) compte 31 écrans — le plus large de tous les profils Dispo après master/chefin : <span class="k">unterkunft, fahrgemeinschaft, koord, todosall, ziele, ueberwachung, cockpit, plan, quartal, bilanz, monat, postfach, datencenter, finanzen, fuel, material, matverfolgung, ln, wa, unbest, durchfuehrung, msgs, antr, abwesenheiten, notation, verlauf, projekte, stamm, todos, konto, showroom</span>. Sa fiche (<span class="k">DROLE_DESC.teamleiter</span>, src/lib/roles.js:39) le résume en une ligne : « Koordination · Aufgaben zuweisen &amp; überwachen · Eskalationen · Sakra-Kanal · Verlauf global ». Il travaille en allemand, à l'écran de la Disposition (poste fixe ou tablette du bureau) — jamais dans l'app Mitarbeiter, sauf s'il emprunte une vue (<span class="k">viewAsMa</span>), auquel cas il ne peut rien y écrire (<span class="k">maAnsichtSchreibrecht</span>, src/lib/roles.js:445).</p>
+
+<h3>Une journée ordinaire</h3>
+<p>08 h 00 — il ouvre la Disposition, atterrit sur <b>Koordination</b> (<span class="k">koord</span>) : le bandeau « ZIELE HEUTE » dit 2/5, « ZIELE WOCHE » 6/9, « AUFGABEN OFFEN » 4, « ÜBERFÄLLIG » 1 en rouge. 08 h 05 — le bloc ESKALATIONEN affiche « 📄 LN fehlt (2) » et nomme les deux chantiers ; il clique « Öffnen » et atterrit sur l'écran LN. 08 h 12 — dans LN-Management, il ouvre le Sakra-Kanal et écrit : « Kurze Erinnerung: Nachweis für FINALTEST-BAU-001 fehlt noch » — le message part à tous les Sakras et BÜPs, avec la Geschäftsführung en copie du canal. 08 h 20 — retour au Cockpit, il lit un Bericht remonté par le Fuhrpark (« Sprinter noch in der Werkstatt ») et l'archive après lecture. 08 h 30 — il ouvre « ALLE AUFGABEN » (<span class="k">todosall</span>) et assigne « DATEV-Export Vormonat vorbereiten » à la Lohnbuchhaltung, priorité info, deadline dans 5 jours. 10 h 00 — une cloche : la Verwaltung a proposé une Organisation (deadline) sur une tâche qu'il avait donnée la veille ; il l'accepte d'un clic dans « ÜBERWACHUNG ». 11 h 00 — sur le chantier, il fait l'appel (Präsenz-Kontrolle) : deux hommes portés « geplant » ne sont pas là, il saisit le motif d'absence, corrige les heures Ist d'un troisième arrivé en retard. 11 h 30 — un Antrag Urlaub attend une décision (17–19.09) ; il l'approuve, avec un mot. 14 h 00 — dans « ZIELE », l'Einsatzleitung a rendu compte du Tagesziel « Alle Schicht-Bestätigungen bis 12 Uhr » (statut « gemeldet ») ; il lit sa note, clique « Abschließen ». 16 h 00 — il ouvre Stammdaten pour retirer, un temps, le droit d'écrire la Durchführung à un compte en formation — la matrice change en session vivante, une cloche part chez le concerné et chez master/chefin. 17 h 30 — il relit le Verlauf global de la journée, corrige une ligne mal nommée (« Richtigstellung »), et ferme son poste.</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="teamleiter-koord-cockpit">
+<h4>Koordinations-Cockpit (koord › accueil)</h4>
+<dl>
+<dt>Quand</dt><dd>Chaque connexion : c'est l'écran d'atterrissage du profil (<span class="k">DROLE_START.teamleiter="koord"</span>). Il y revient aussi entre deux gestes pour vérifier que « rien ne traîne ».</dd>
+<dt>Avant</dt><dd>Aucun droit particulier requis au-delà d'avoir le profil <span class="k">teamleiter</span> — c'est une vue de lecture agrégée, sans porte d'écriture propre. Elle se charge en squelette (<span class="k">KoordSkelett</span>) tant que <span class="k">ko.laedt</span> est vrai — jamais une roue qui tourne seule.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran <b>Koordination — Lage heute</b> : quatre chiffres tabulaires — Ziele heute, Ziele Woche, Aufgaben offen, überfällig — calculés par <span class="k">zielFortschritt()</span> et <span class="k">todoZusammenfassung()</span> (src/modules/koordination/logic.js:215-226, 421-440).</li>
+<li>Bloc <b>Eskalationen &amp; Radar</b> : <span class="k">eskalationen()</span> (src/modules/koordination/logic.js:971-1013) agrège sept familles — Schichten « Problem », LN manquants (nommés par chantier), LN refusés 2× (« Sakra nachfassen »), Bestätigungen non faites, Anfragen Kraftstoff ouvertes, Tankbelege manquants, Mitarbeiter non planifiables, Aufgaben en retard — triées par gravité (rouge avant orange).</li>
+<li>Chaque ligne d'escalade porte un bouton « Öffnen » qui appelle <span class="k">goto(e.ziel)</span> — TeamleiterBereich.jsx:331-332 — vers l'écran où le fait se traite (ln, unbest, fuel, dokumente, todosall).</li>
+<li>Bloc <b>Berichte der Abteilungen</b> (<span class="k">BerichteBlock</span>, TeamleiterBereich.jsx:127-250) : les rapports Tag/Woche que les Abteilungen lui remontent.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien ne change ailleurs : c'est un écran de lecture. Ce que le Teamleiter voit ici, la Geschäftsführung le voit à l'identique sur son propre Zahlen-Cockpit (<span class="k">gfcockpit</span>).</dd>
+<dt>Et ensuite</dt><dd>Chaque tuile et chaque escalade est une porte d'entrée vers une autre fonction de ce même profil, ou vers un autre écran de sa matrice (LN, Kraftstoff, Bestätigungen, Dokumente).</dd>
+<dt>Bords</dt><dd>Chargement lent (base de démo ou magasin froid) : le squelette montre la forme de l'écran avant les chiffres, jamais un blanc. Aucune donnée n'est écrite depuis ce cockpit lui-même.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:317 (DROLE_START) ; src/modules/koordination/components/TeamleiterBereich.jsx:252-353, 1336-1354 ; src/modules/koordination/logic.js:215-226, 421-440, 971-1013.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-aufgabe-zuweisen">
+<h4>Alle Aufgaben › ＋ Aufgabe zuweisen</h4>
+<dl>
+<dt>Quand</dt><dd>Une Abteilung doit accomplir quelque chose qui n'est pas dans son quotidien (un Sprinter à récupérer chez le garagiste, un export à préparer, une analyse à mener sur un chantier déficitaire).</dd>
+<dt>Avant</dt><dd>Écran <span class="k">todosall</span> (dans sa matrice — src/lib/roles.js:175). Aucun garde-fou de rôle particulier à la porte d'écriture (<span class="k">todoSpeichern</span> n'est pas dans <span class="k">SCHREIB_BEREICHE</span>) ; le formulaire refuse simplement un titre vide, un destinataire absent, une rôle ou une priorité inconnue (<span class="k">todoFehler</span>).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bouton « ＋ Aufgabe zuweisen » (TeamleiterBereich.jsx:760-761) → formulaire <span class="k">AufgabeFormular</span> (TeamleiterBereich.jsx:378-447) : Abteilung, priorité, Deadline, titre, description, collaborateurs (virgule), responsable nommé, pièce jointe.</li>
+<li>« Zuweisen » → <span class="k">ko.todoSpeichern({..., quelle:"zugewiesen", zugewiesenVon:akteur})</span>.</li>
+<li>Porte <span class="k">koordinationRepository.todoSpeichern</span> (src/modules/koordination/repository.js:123-211) : valide (<span class="k">todoFehler</span>, logic.js:130-147), écrit la tâche dans <span class="k">state:koordination</span> (clef <span class="k">todos[]</span>).</li>
+<li>Trace : <span class="k">aktion:"aufgabe_angelegt"</span> (AKTION_LABEL « Aufgabe angelegt », aktionen.js:79), domaine <span class="k">koordination</span>.</li>
+<li>Cloche : <span class="k">aufgabeZugewiesenNotif(besitzerRolle, {...})</span> vers <span class="k">dispo:&lt;Abteilung&gt;</span> (repository.js:207-209).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Abteilung visée reçoit une cloche « une nouvelle tâche » sur son propre écran (Cockpit/menu) et la retrouve dans son coin « Meine Aufgaben » (module todo, l'écran <span class="k">todos</span> commun à tous les profils).</dd>
+<dt>Et ensuite</dt><dd>La tâche entre dans le cycle Organisation (le porteur propose une deadline, le Teamleiter accepte — voir plus bas) puis dans le cycle de Prüfung (erledigt → geprüft/unzureichend).</dd>
+<dt>Bords</dt><dd>Un rôle hors catalogue (<span class="k">KOORD_ROLLEN</span>, logic.js:29-44) est refusé avec « Unbekannte Rolle ». Les pièces jointes et sous-tâches déjà posées survivent à une simple correction du titre (règle du 02.09 : « ce que l'appelant ne nomme pas est conservé »).</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:378-447, 760-761 ; src/modules/koordination/repository.js:123-211 ; src/modules/koordination/logic.js:130-147.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-aufgabe-statut">
+<h4>Alle Aufgaben › ligne d'une tâche — cycle de statut</h4>
+<dl>
+<dt>Quand</dt><dd>Il suit l'avancée d'une tâche (assignée par lui ou par un autre, ou prise « selbst ») sans attendre le rapport final.</dd>
+<dt>Avant</dt><dd>Aucun droit particulier au-delà de la vue <span class="k">todosall</span> — ces boutons sont ouverts à quiconque voit la ligne (le porteur comme le poseur), sauf « blockiert » qui n'est proposé que sur une tâche encore ouverte.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Ligne <span class="k">AufgabeZeile</span> (TeamleiterBereich.jsx:471-682) : boutons « In Bearbeitung » (offen→in_arbeit), « Blockiert », « Weiter » (blockiert→in_arbeit), « Erledigt », « Stornieren ».</li>
+<li>Chaque clic → <span class="k">ko.todoStatus({id, status, wer:akteur})</span>.</li>
+<li>Porte <span class="k">koordinationRepository.todoStatus</span> (repository.js:233-302) : vérifie le statut contre <span class="k">TODO_STATUS</span> (9 valeurs, logic.js:64), écrit <span class="k">statusVerlauf[]</span> (historique privé ancien→nouveau/qui/quand) et met à jour <span class="k">erledigtAm</span>.</li>
+<li>Trace : <span class="k">aktion:"aufgabe_status_geaendert"</span> (AKTION_LABEL « Status der Aufgabe geändert », aktionen.js:85), <span class="k">vorher/nachher</span> = ancien/nouveau statut.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La ligne change de couleur (chip <span class="k">.wchip</span>) dans « Alle Aufgaben » pour tous ceux qui la lisent. Le compteur « offen/überfällig » du bandeau du Cockpit se recalcule.</dd>
+<dt>Et ensuite</dt><dd>« Erledigt » ouvre le cycle de Prüfung (fonction suivante) ; « Stornieren » ferme la tâche sans retour possible sur cet écran.</dd>
+<dt>Bords</dt><dd>« Stornieren » pose une question de danger (<span class="k">frage({gefahr:true})</span>) qui dit explicitement : « Eine stornierte Aufgabe kann auf diesem Bildschirm nicht wieder geöffnet werden » — l'irréversible est un fait d'écran assumé, pas de base.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:576-614 ; src/modules/koordination/repository.js:233-302 ; src/modules/koordination/logic.js:64, 106-114.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-aufgabe-pruefung">
+<h4>Alle Aufgaben › Abschließen (geprüft) / Unzureichend</h4>
+<dl>
+<dt>Quand</dt><dd>Une Abteilung a marqué sa tâche « erledigt » : le Teamleiter (ou tout poseur, <span class="k">gesetztVon</span>) doit trancher — c'est fini, ou il manque quelque chose.</dd>
+<dt>Avant</dt><dd>Droit : <span class="k">darfAufgabePruefen(t, rolle)</span> — celui qui a donné la tâche (<span class="k">aufgabePoseur</span>), ou <span class="k">KOORD_UEBER</span> (chefin, master). Le porteur ne signe pas sa propre Endabnahme. Refus exact : « Nur wer die Aufgabe gegeben hat, kann sie prüfen ».</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ✓ Abschließen (geprüft) » → <span class="k">ko.todoStatus({id, status:"geprueft", wer:akteur})</span> directement.</li>
+<li>« ↩ Unzureichend » → boîte <span class="k">aufgabeUnzureichendFrage(t)</span> (TeamleiterBereich.jsx:456-466), titre « Aufgabe zurückgeben? », champ « Was ist nachzubessern? » <b>obligatoire</b> ; sans texte, la porte n'est jamais appelée.</li>
+<li>Porte <span class="k">todoStatus</span> (repository.js:233-302) : sur « geprueft », écrit <span class="k">geprueftVon/geprueftAm</span> ; sur « unzureichend », exige <span class="k">nachbesserung</span> (sinon « Ohne Angabe, was nachzubessern ist, geht die Aufgabe nicht zurück »).</li>
+<li>Trace : <span class="k">aufgabe_status_geaendert</span> ou <span class="k">aufgabe_unzureichend</span> (AKTION_LABEL « Aufgabe zurückgegeben — nachzubessern », aktionen.js:380).</li>
+<li>Cloche : <span class="k">aufgabeUrteilNotif(besitzerRolle, {...})</span> vers l'Abteilung porteuse (repository.js:297-299) ; la cloche « bitte prüfen » du poseur (posée à « erledigt ») se retire (<span class="k">ziehZurueck</span>, repository.js:300).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Abteilung porteuse reçoit une cloche « Aufgabe geprüft » ou « Aufgabe unzureichend » avec le motif exact ; sur « unzureichend », le texte reste affiché sur la ligne (<span class="k">t.nachbesserung</span>) tant qu'elle n'est pas rendue à nouveau.</dd>
+<dt>Et ensuite</dt><dd>« Unzureichend » réouvre la boucle : le porteur complète, remet « erledigt », et le cycle recommence — c'est le même patron que le cycle des Ziele (fonction plus bas).</dd>
+<dt>Bords</dt><dd>Un « geprüft » posé par erreur se défait par « Prüfung aufheben » (fonction suivante), jamais en re-cliquant « erledigt ».</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:456-466, 591-599 ; src/modules/koordination/repository.js:233-302 ; src/modules/koordination/logic.js:1128-1153 (darfAufgabeMelden/darfAufgabePruefen).</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-aufgabe-pruefung-aufheben">
+<h4>Alle Aufgaben › Prüfung aufheben</h4>
+<dl>
+<dt>Quand</dt><dd>Une Endabnahme (« geprüft ») a été posée par erreur, ou la situation a changé après coup.</dd>
+<dt>Avant</dt><dd>Droit : <span class="k">darfPruefungAufheben(t, wer)</span> — celui qui a validé (<span class="k">geprueftVon</span>), ou <span class="k">KOORD_UEBER</span> (chefin, master), <b>ou le Teamleiter lui-même</b> — nommément cité comme le profil dont c'est l'écran (Überwachung). Motif obligatoire.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ↺ Prüfung » sur une tâche « geprueft » → champ « Begründung » puis <span class="k">ko.todoPruefungAufheben({id, wer, grund})</span>.</li>
+<li>Porte <span class="k">todoPruefungAufheben</span> (repository.js:426-450) : refuse si la tâche n'est pas « geprueft », si le motif manque, ou si le droit manque (« Keine Berechtigung für diese Korrektur »).</li>
+<li>Écrit le nouveau statut demandé (par défaut « erledigt ») et <b>archive</b> l'ancienne validation dans <span class="k">pruefungVerlauf[]</span> — <span class="k">geprueftVon/geprueftAm</span> sont vidés (l'écran cesse d'affirmer une Endabnahme qui n'existe plus) mais la trace du fait daté survit.</li>
+<li>Trace : <span class="k">aktion:"aufgabe_pruefung_aufgehoben"</span> (AKTION_LABEL « Prüfung der Aufgabe aufgehoben », aktionen.js:58).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le chip « 🔎 prüfer » disparaît de la ligne chez tous ceux qui la lisent ; aucune cloche n'est envoyée par ce geste (c'est une correction interne à la coordination, pas un fait qui concerne l'Abteilung).</dd>
+<dt>Et ensuite</dt><dd>La tâche redevient jugeable normalement (« erledigt » → nouvelle Prüfung).</dd>
+<dt>Bords</dt><dd>Une question de danger précède le geste (« La tâche redevient non-prouvée ») malgré sa réversibilité — c'est une décision qui se repose, pas un mot d'irréversible.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:479-495 ; src/modules/koordination/repository.js:426-450 ; src/modules/koordination/logic.js:1041-1050.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-aufgabe-organisation">
+<h4>Überwachung › Organisation akzeptieren</h4>
+<dl>
+<dt>Quand</dt><dd>Le porteur d'une tâche assignée a proposé une échéance (« Organisation vorgeschlagen ») : le Teamleiter (le demandeur, <span class="k">zugewiesenVon</span>) doit l'accepter pour qu'elle devienne opposable.</dd>
+<dt>Avant</dt><dd>Écran <span class="k">ueberwachung</span>. Aucune garde de rôle stricte à cette porte précise (le demandeur clique dans sa propre liste) ; l'idempotence protège le double clic.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran <b>Überwachung — zugewiesene Aufgaben</b> : chaque tâche assignée affiche son <span class="k">organisationStatus</span> (« vorgeschlagen » ou « akzeptiert ») et sa date proposée.</li>
+<li>« ✓ Organisation akzeptieren » → <span class="k">ko.todoOrganisationAkzeptieren({id})</span>.</li>
+<li>Porte <span class="k">todoOrganisationAkzeptieren</span> (repository.js:453-481) : pose <span class="k">organisationStatus:"akzeptiert"</span>, <span class="k">organisationAkzeptiertAm</span> (une seule fois — le double clic relit la marque sans ré-écrire).</li>
+<li>Trace : <span class="k">aktion:"aufgabe_organisation_akzeptiert"</span> (AKTION_LABEL « Organisation der Aufgabe angenommen », aktionen.js:83).</li>
+<li>Cloche : <span class="k">organisationAkzeptiertNotif(besitzerRolle, {...})</span> — le porteur apprend que son échéance est validée.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le porteur voit sa proposition passer « acceptée » et sait que la deadline devient une promesse tenue.</dd>
+<dt>Et ensuite</dt><dd>La deadline acceptée devient opposable : la tâche entre dans le radar des « überfällig » si elle la dépasse sans avancée, et une Aufgabe restée intacte 24 h après sa pose (aucune organisation ni statut bougé) déclenche une escalade automatique (fonction plus bas).</dd>
+<dt>Bords</dt><dd>Une organisation déjà « akzeptiert » ne peut pas être re-proposée par le porteur (refus « Organisation bereits akzeptiert — erst zurückziehen ») ; seul le retrait explicite (fonction suivante) rouvre la négociation.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:1204-1207, 1276-1322 ; src/modules/koordination/repository.js:305-354, 453-481.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-aufgabe-organisation-zurueck">
+<h4>Überwachung › Organisation zurücknehmen</h4>
+<dl>
+<dt>Quand</dt><dd>Une acceptation a été donnée par erreur, ou la situation a changé : le Teamleiter doit rouvrir une échéance qu'il avait lui-même validée.</dd>
+<dt>Avant</dt><dd>Droit : <span class="k">darfOrganisationZuruecknehmen(todo, wer)</span> — celui qui a accepté (<span class="k">zugewiesenVon</span>), ou <span class="k">KOORD_UEBER</span>. Motif obligatoire.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Composant <span class="k">OrganisationRuecknahme</span> (TeamleiterBereich.jsx:1117-1153), visible sous une tâche « akzeptiert ».</li>
+<li>« ↺ Organisation » → champ Begründung → question de danger (« Übernahme der Organisation zurücknehmen? ») → <span class="k">ko.todoOrganisationZurueckziehen({id, wer, grund})</span>.</li>
+<li>Porte <span class="k">todoOrganisationZurueckziehen</span> (repository.js:380-405) : refuse si l'organisation n'est pas « akzeptiert », si le motif manque ou si le droit manque.</li>
+<li>Repose <span class="k">organisationStatus:"vorgeschlagen"</span>, vide <span class="k">organisationAkzeptiertAm</span>.</li>
+<li>Trace : <span class="k">aktion:"aufgabe_organisation_zurueckgezogen"</span> (AKTION_LABEL « Organisation der Aufgabe zurückgezogen », aktionen.js:57).</li>
+<li>Cloche : <span class="k">organisationZurueckgezogenNotif(besitzerRolle, {...})</span> — le porteur apprend que la promesse tenue pour acquise est reprise.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le porteur revoit sa tâche repasser « proposée » et reçoit le motif du retrait — sinon il continuerait à organiser son travail contre une Frist qui n'engage plus personne.</dd>
+<dt>Et ensuite</dt><dd>Le porteur peut proposer une nouvelle organisation ; le cycle recommence.</dd>
+<dt>Bords</dt><dd>Cette porte a été construite le 04.09.2026 pour combler un trou : le message d'erreur de <span class="k">todoOrganisation</span> promettait « erst zurückziehen » depuis le 02.09 sans qu'aucune fonction de retrait n'existe — c'était une promesse d'écran sans porte derrière.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:1117-1153 ; src/modules/koordination/repository.js:356-405 ; src/modules/koordination/logic.js:1030-1039.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-aufgabe-loeschen">
+<h4>Alle Aufgaben › 🗑 (corbeille d'une tâche)</h4>
+<dl>
+<dt>Quand</dt><dd>Une tâche assignée n'a plus lieu d'être (erreur de destinataire, projet abandonné).</dd>
+<dt>Avant</dt><dd>Aucun droit de rôle particulier ; le geste passe par la boîte de danger commune <span class="k">aufgabeLoeschenMitFrage</span> (todo/components/TodoEcke.jsx), qui nomme la tâche et le délégant avant de confirmer.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« 🗑 » sur la ligne → question de danger nommant la tâche.</li>
+<li><span class="k">ko.todoLoeschen(id)</span> → porte <span class="k">todoLoeschen</span> (repository.js:514-561) : refuse « Aufgabe nicht gefunden » sur un second clic (idempotence) au lieu de répondre « fait » sans rien avoir fait.</li>
+<li>Retire la tâche du magasin.</li>
+<li>Trace : <span class="k">aktion:"aufgabe_geloescht"</span> (AKTION_LABEL « Aufgabe gelöscht », aktionen.js:81), nommant l'auteur RÉEL de la session (jamais le porteur qui la subissait).</li>
+<li>Cloche : <span class="k">aufgabeGeloeschtNotif(zugewiesenVon, {...})</span> — le quatrième geste du cycle de délégation, qui prévient enfin le demandeur d'une suppression (le trio assigner/proposer/accepter le faisait déjà, la suppression restait muette avant le 03.09.2026).</li>
+<li>Les cloches devenues fausses de la tâche (« bitte prüfen », statut) sont retirées (<span class="k">ziehZurueck</span>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le demandeur d'origine reçoit une cloche « Aufgabe gelöscht » nommant qui a supprimé et pourquoi la ligne disparaît de son Überwachung.</dd>
+<dt>Et ensuite</dt><dd>Rien ne réutilise l'identifiant ; la trace au Verlauf reste la seule mémoire de la tâche.</dd>
+<dt>Bords</dt><dd>Suppression définitive — aucune corbeille de restauration pour ce module (contrairement aux Anträge ou aux Berichte, qui ont un Papierkorb/une Archive).</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:660-662 ; src/modules/koordination/repository.js:514-561.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-aufgabe-kommentare">
+<h4>Alle Aufgaben › 💬 Kommentare</h4>
+<dl>
+<dt>Quand</dt><dd>Le Teamleiter relance le porteur, ou répond à un empêchement signalé sur une tâche assignée.</dd>
+<dt>Avant</dt><dd>Ouvert à quiconque voit la ligne — le fil est le seul canal de négociation d'une Frist en dehors du cycle Organisation formel.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« 💬 Kommentare » déplie le fil ; champ texte, Entrée pour envoyer.</li>
+<li><span class="k">ko.todoNachricht({id, von:akteur, text})</span> → porte <span class="k">todoNachricht</span> (repository.js:486-512) : refuse un message vide, ajoute l'entrée à <span class="k">t.nachrichten[]</span>.</li>
+<li>Trace : <span class="k">aktion:"aufgabe_nachricht_gesendet"</span> (AKTION_LABEL « Nachricht zur Aufgabe gesendet », aktionen.js:82) — le journal en cite les 120 premiers caractères, la tâche garde le texte entier.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le fil est partagé : l'Abteilung porteuse voit le même historique, dans le même ordre.</dd>
+<dt>Et ensuite</dt><dd>Aucun effet automatique — c'est un canal de conversation, pas une décision. Le fil disparaît avec la tâche si elle est supprimée.</dd>
+<dt>Bords</dt><dd>Aucune cloche n'accompagne un message (ce n'est pas dans la liste des notifications de ce module) — celui qui écrit doit savoir que son interlocuteur ne sera prévenu que s'il rouvre la tâche.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:640-679 ; src/modules/koordination/repository.js:486-512.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-ziel-anlegen">
+<h4>Ziele › ＋ Ziel anlegen</h4>
+<dl>
+<dt>Quand</dt><dd>Il fixe l'objectif du jour ou de la semaine à une Abteilung (« Alle Schicht-Bestätigungen bis 12 Uhr », « Jede Baustelle hat LN + Rechnung zugeordnet »).</dd>
+<dt>Avant</dt><dd>Écran <span class="k">ziele</span>, réservé à master/chefin/teamleiter dans <span class="k">DISPO_ALLOW</span>. Titre, période (tag/woche) et date obligatoires (<span class="k">zielFehler</span>).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ＋ Ziel anlegen » → formulaire : Periode, Datum, Abteilung (optionnelle — « — alle — » ne vise personne en propre), Titel, Beschreibung.</li>
+<li>« Speichern » → <span class="k">ko.zielSpeichern({..., gesetztVon:akteur})</span> — <span class="k">akteur</span> est le RÔLE de la session, jamais une personne (une cloche se poste à un métier).</li>
+<li>Porte <span class="k">zielSpeichern</span> (repository.js:564-641) : écrit le Ziel avec son poseur (<span class="k">gesetztVon</span>), refuse un statut hors catalogue.</li>
+<li>Trace : <span class="k">aktion:"ziel_angelegt"</span> (AKTION_LABEL « Ziel angelegt », aktionen.js:364).</li>
+<li>Cloche : <span class="k">zielZugewiesenNotif(rolle, {...})</span> vers l'Abteilung visée — sans cette cloche (ajoutée le 04.09.2026), un Ziel fixé à un service qui n'a pas l'écran <span class="k">ziele</span> restait invisible pour lui.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Abteilung visée reçoit une cloche et retrouve son Ziel dans son propre écran « Meine Ziele » (lecture, plus le geste de Rückmeldung — fonction ci-dessous, exercée par elle, pas par le Teamleiter).</dd>
+<dt>Et ensuite</dt><dd>Le Ziel entre dans le cycle : offen → (Rückmeldung de l'Abteilung) → gemeldet → (Prüfung du Teamleiter) → erreicht/unzureichend.</dd>
+<dt>Bords</dt><dd>Une période hors catalogue (autre que « tag »/« woche ») est refusée à l'écriture — la porte n'est jamais plus permissive que le jugement.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:1013-1107 ; src/modules/koordination/repository.js:564-641 ; src/modules/koordination/logic.js:341-411.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-ziel-pruefung">
+<h4>Ziele › Prüfung (Abschließen / Unzureichend d'une Rückmeldung)</h4>
+<dl>
+<dt>Quand</dt><dd>Une Abteilung a déclaré son Ziel « erledigt » (statut « gemeldet », avec sa note) : le Teamleiter tranche.</dd>
+<dt>Avant</dt><dd>Droit : <span class="k">darfZielPruefen(z, rolle)</span> — celui qui a fixé le Ziel (<span class="k">zielPoseur</span>, repli « teamleiter » pour tous les Ziele posés avant le 04.09.2026), ou <span class="k">KOORD_UEBER</span>. Refus exact : « Nur wer das Ziel gesetzt hat, kann es prüfen ».</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Ziel affiché « 📩 Rückmeldung: erledigt » avec la note de l'Abteilung visible.</li>
+<li>« ✓ Abschließen » → <span class="k">zielAbschliessenFrage(z)</span> → <span class="k">ko.zielStatus({id, status:"erreicht", wer, rolle:akteur})</span>.</li>
+<li>« ↩ Unzureichend » → <span class="k">zielUnzureichendFrage(z)</span>, champ obligatoire « Was ist nachzubessern? » → <span class="k">ko.zielStatus({..., status:"unzureichend", nachbesserung})</span>.</li>
+<li>Porte <span class="k">zielStatus</span> (repository.js:710-812) : refuse « gemeldet » comme cible (« Die Rückmeldung meldet die Abteilung selbst »), pose <span class="k">entschiedenAm/entschiedenVon</span> à chaque verdict, et — règle du 05.09.2026 (S74) — pose <span class="k">erreichtAm/erreichtVon</span> <b>une seule fois, jamais réécrite</b> : un Ziel atteint le reste, avec sa date d'atteinte, même si un état ultérieur bouge.</li>
+<li>Trace : <span class="k">ziel_status_geaendert</span> ou <span class="k">ziel_unzureichend</span> (AKTION_LABEL « Ziel zurückgegeben — nachzubessern », aktionen.js:379).</li>
+<li>Cloche : <span class="k">zielZugewiesenNotif(rolle, {..., urteil:true})</span> à l'Abteilung ; la cloche « bitte prüfen » du poseur se retire.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Abteilung reçoit le verdict (« erreicht » ou « unzureichend » avec la consigne exacte) et voit le Ziel repasser sous sa main si « unzureichend ».</dd>
+<dt>Et ensuite</dt><dd>« Unzureichend » réouvre la boucle Rückmeldung ; le taux d'atteinte trimestriel que la GF relit (<span class="k">zielFortschritt</span>) ne compte comme atteint que ce que le Teamleiter a validé — un Ziel « gemeldet » non prüfé reste ouvert dans le calcul.</dd>
+<dt>Bords</dt><dd>La note de l'Abteilung (<span class="k">gemeldetNotiz</span>) et la consigne de renvoi (<span class="k">nachbesserung</span>) restent visibles sous les yeux du Teamleiter jusqu'à la prochaine Rückmeldung, sinon la Prüfung se ferait à l'aveugle.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:906-926, 928-1011 ; src/modules/koordination/repository.js:662-812 ; src/modules/koordination/logic.js:369-403.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-ziel-verdict-manuel">
+<h4>Ziele › erreicht / verfehlt / offen (verdict direct, sans Rückmeldung)</h4>
+<dl>
+<dt>Quand</dt><dd>Le Teamleiter constate lui-même qu'un objectif est atteint ou manqué (par exemple à la lecture du plan), sans attendre que l'Abteilung « meldet » explicitement.</dd>
+<dt>Avant</dt><dd>Même droit que la Prüfung ci-dessus : <span class="k">darfZielPruefen</span>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Boutons directs « ✓ erreicht » / « ✗ verfehlt » / « ↺ offen » sur toute ligne de Ziel, quel que soit son statut courant (sauf déjà dans cet état).</li>
+<li>Même porte <span class="k">zielStatus</span> — les trois verdicts sont accessibles à tout moment, pas seulement après une Rückmeldung.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Identique au verdict issu d'une Rückmeldung : cloche à l'Abteilung visée.</dd>
+<dt>Et ensuite</dt><dd>« verfehlt » reste accessible depuis n'importe lequel des trois états ouverts — un objectif manqué se dit manqué, quoi qu'il se soit passé entre-temps.</dd>
+<dt>Bords</dt><dd>« ↺ offen » sur un Ziel déjà « erreicht » ne réécrit pas <span class="k">erreichtAm</span> — le passé ne se réécrit pas (règle S74) ; ce que le prochain verdict pose est un nouveau <span class="k">entschiedenAm</span>, la date de première atteinte survit.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:983-985 ; src/modules/koordination/repository.js:710-812.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-ziel-loeschen">
+<h4>Ziele › 🗑 Ziel löschen</h4>
+<dl>
+<dt>Quand</dt><dd>Un objectif n'a plus lieu d'être (erreur de saisie, chantier abandonné).</dd>
+<dt>Avant</dt><dd>Aucun garde de rôle explicite dans la porte — accessible depuis l'écran <span class="k">ziele</span>, donc réservé de fait à master/chefin/teamleiter.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« 🗑 » → question de danger (« Das Ziel wird endgültig entfernt — auch das, was daran schon erreicht war »).</li>
+<li><span class="k">ko.zielLoeschen(id)</span> → porte (repository.js:814-843) : retire le Ziel, écrit sa trace, retire ses trois cloches possibles (pose, verdict, Rückmeldung en attente).</li>
+<li>Trace : <span class="k">aktion:"ziel_geloescht"</span> (AKTION_LABEL « Ziel gelöscht », aktionen.js:366), nommant titre/rôle/statut/période perdus.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Ziel disparaît de l'écran de l'Abteilung visée sans laisser de cloche morte.</dd>
+<dt>Et ensuite</dt><dd>Définitif — aucune corbeille pour les Ziele.</dd>
+<dt>Bords</dt><dd>La suppression emporte même l'état « erreicht » déjà acquis — la question le dit explicitement, contrairement à un simple retour « offen ».</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:986-1002 ; src/modules/koordination/repository.js:814-843.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-berichte-lesen">
+<h4>Koordination › Berichte der Abteilungen — lesen</h4>
+<dl>
+<dt>Quand</dt><dd>Une Abteilung a remonté sa Lage (Tagesbericht ou Wochenbericht, avec ou sans Kennzahlen).</dd>
+<dt>Avant</dt><dd>Il fait partie des trois seuls lecteurs (<span class="k">BERICHT_LESER = ["chefin","master","teamleiter"]</span>) — la porte de dépôt (<span class="k">berichtSpeichern</span>) n'adresse la cloche qu'à eux trois.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bloc « BERICHTE DER ABTEILUNGEN » sur son propre Cockpit (<span class="k">koord</span>) — c'est l'écran vers lequel pointe sa cloche (<span class="k">BERICHT_ZIEL.teamleiter="koord"</span>), puisque l'écran <span class="k">berichte</span> lui-même n'est PAS dans sa matrice (seuls chefin/master l'ont).</li>
+<li>La carte entière est cliquable (<span class="k">klickbar()</span>) → boîte de lecture : texte entier, une ligne par Kennzahl.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Aucun effet chez l'auteur — c'est une lecture pure.</dd>
+<dt>Et ensuite</dt><dd>Un rapport lu peut être archivé (fonction suivante) ou rester dans la liste courante.</dd>
+<dt>Bords</dt><dd>Le Teamleiter n'a jamais le bouton 🗑 sur un Bericht — la suppression, irréversible, reste réservée à chefin/master sur l'écran <span class="k">berichte</span> qu'il n'a pas.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:127-216 ; src/modules/koordination/logic.js:592-696 (BERICHT_LESER, BERICHT_ZIEL, berichtGemeldetNotifs).</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-berichte-archiv">
+<h4>Koordination › Berichte — archivieren / wiederherstellen</h4>
+<dl>
+<dt>Quand</dt><dd>Un rapport lu doit sortir de la liste courante sans être détruit.</dd>
+<dt>Avant</dt><dd>Droit : <span class="k">darfBerichtArchivieren(wer)</span> — les trois mêmes lecteurs (chefin, master, teamleiter). L'auteur d'une Abteilung n'archive pas son propre rapport.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« 🗂 Archivieren » → <span class="k">ko.berichtArchivieren({id, rolle:akteur})</span> → porte (repository.js:898-915) : pose <span class="k">archiviert:true</span>, garde tout le contenu.</li>
+<li>Depuis le bloc « ARCHIV » : « ↩ Wiederherstellen » → motif obligatoire → <span class="k">ko.berichtWiederherstellen({id, grund, rolle})</span> (repository.js:920-936).</li>
+<li>Trace : <span class="k">bericht_archiviert</span> / <span class="k">bericht_wiederhergestellt</span> (AKTION_LABEL, aktionen.js:71-72).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien pour l'auteur — le rapport reste accessible, seulement rangé.</dd>
+<dt>Et ensuite</dt><dd>Un rapport archivé sort de la tuile « dernier rapport par Abteilung » que la GF et le Teamleiter lisent au premier coup d'œil.</dd>
+<dt>Bords</dt><dd>Archiver est réversible (contrairement à la suppression, hors de portée du Teamleiter) — le retour exige toujours un motif, tracé.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/repository.js:891-936 ; src/modules/koordination/logic.js:599-620.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-ueberwachung-abteilungen">
+<h4>Überwachung › toutes les Abteilungen (tableau + clic-through)</h4>
+<dl>
+<dt>Quand</dt><dd>Il veut voir d'un coup d'œil quelle Abteilung traîne le plus de tâches ouvertes/en retard.</dd>
+<dt>Avant</dt><dd>Écran <span class="k">ueberwachung</span>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Tableau « ÜBERWACHUNG — ALLE ABTEILUNGEN » : une ligne par service, quatre colonnes (offen/überfällig/kritisch/erledigt), triées par retard décroissant.</li>
+<li>Toute la ligne est cliquable (<span class="k">klickbar()</span>) — souris et clavier.</li>
+<li>Si le profil a la vue <span class="k">todosall</span> (le sien), le clic pose le filtre Abteilung et navigue directement vers « Alle Aufgaben » déjà filtré (<span class="k">onAbteilung → setTodosRolle → goto("todosall")</span>) ; sinon, une boîte de lecture affiche les quatre chiffres.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — c'est une lecture agrégée en direct sur <span class="k">ko.todos</span>.</dd>
+<dt>Et ensuite</dt><dd>Le clic ouvre directement la fonction « Alle Aufgaben » avec le filtre déjà posé — jusqu'au 04.09.2026, une ligne rouge à « 7 überfällig » ne menait nulle part et fallait tout reposer à la main.</dd>
+<dt>Bords</dt><dd>Sous 620 px de large, le tableau devient des cartes nommées (chaque cellule porte son étiquette) plutôt que de faire défiler la page hors écran.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:1158-1275, 1359-1383.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-ueberwachung-zugewiesen">
+<h4>Überwachung › tâches assignées (avancée &amp; Organisation)</h4>
+<dl>
+<dt>Quand</dt><dd>Il suit spécifiquement les tâches qu'il (ou la GF) a déléguées, jusqu'à ce que tout soit fait — le cœur du Wortlaut 18.07.</dd>
+<dt>Avant</dt><dd>Écran <span class="k">ueberwachung</span>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Liste <span class="k">ueberwachung(ko.todos)</span> (logic.js:304-312) : uniquement les tâches <span class="k">quelle==="zugewiesen"</span>, avec leur statut, leur retard, et si une organisation reste à proposer.</li>
+<li>Bloc « Écarts Vorschlag ≠ gesendet côté Kraftstoff » (<span class="k">KraftstoffAbweichungen</span>) inséré dans cet écran — visible par Teamleitung, GF et Administrator.</li>
+<li>Chaque carte affiche le statut de l'Organisation et propose « Organisation akzeptieren » ou le retrait (fonctions déjà décrites).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de neuf — cet écran ne fait que rassembler ce que les autres portes ont déjà écrit et notifié.</dd>
+<dt>Et ensuite</dt><dd>C'est depuis cet écran que le Teamleiter surveille l'apparition d'une escalade automatique (fonction ci-dessous).</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/koordination/components/TeamleiterBereich.jsx:1158-1220, 1276-1322 ; src/modules/koordination/logic.js:304-312.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-eskalation-aufgabe-fallige">
+<h4>Aufgaben › escalade automatique (24 h sans réponse)</h4>
+<dl>
+<dt>Quand</dt><dd>Le Teamleiter a donné une tâche, l'Abteilung n'a rien fait — ni proposé d'organisation, ni bougé le statut — depuis 24 heures.</dd>
+<dt>Avant</dt><dd>Aucun geste du Teamleiter n'est requis : c'est une règle pure calculée automatiquement.</dd>
+<dt>Etapes</dt><dd><ol>
+<li><span class="k">eskalationsFaelligeAufgaben(todos, now, stunden=24)</span> (logic.js:1104-1126) : filtre les tâches assignées, encore « offen »/« zugewiesen », sans <span class="k">organisationStatus</span>, nées depuis plus de 24 h (<span class="k">AUFGABE_ESKALATION_STUNDEN</span>).</li>
+<li>Une tâche qui remonte est nommée dans le radar « Aufgabe(n) überfällig » du Cockpit.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>—</dd>
+<dt>Et ensuite</dt><dd>Cette fonction DÉSIGNE, elle ne juge rien et ne change aucun statut — c'est au Teamleiter de relancer (Kommentar) ou d'agir depuis « Alle Aufgaben ».</dd>
+<dt>Bords</dt><dd>Constat mesuré le 05.09.2026 (S74) : « mardi 29.09, 09 h 30 : rien n'est venu » — avant cette règle, seul un compte de radar visible du seul Teamleiter existait ; le demandeur n'était jamais appelé lui-même par une cloche dédiée à ce cas précis.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/logic.js:1075-1126.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-praesenz-kontrolle">
+<h4>Durchführung › Präsenz-Kontrolle (l'appel du chantier)</h4>
+<dl>
+<dt>Quand</dt><dd>Après ou pendant une Schicht : il faut savoir qui était réellement présent (le plan n'est pas la réalité), corriger les heures Ist, et clôturer le contrôle.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">durchfuehrung</span> (SCHREIB_BEREICHE, standard = master, chefin, einsatzleiter, teamleiter, lohn — src/lib/roles.js:713) — <span class="k">darf = rechteDienst.darf("durchfuehrung", drole)</span>. Sur un mois clos, chaque correction exige un motif écrit.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran <span class="k">durchfuehrung</span> › panneau <span class="k">PraesenzKontrolle</span> : une carte par Kasten-jour, statut suggéré (« noch nicht gemeldet », « vom SAKRA gemeldet », « Abweichung gemeldet », « vom Einsatzleiter bestätigt », « abgeschlossen »).</li>
+<li>Pour chaque personne : boutons 🟢 anwesend / 🔴 abwesend. Une nouvelle absence exige un motif (question <span class="k">frage()</span> « Abwesenheit festhalten — Grund ist Pflicht »).</li>
+<li>Champs « Ist von »/« Ist bis » (à la perte de focus) → <span class="k">istSetzen</span> écrit <span class="k">state:ist</span>.</li>
+<li>« ✓ Situation bestätigen » ou « 🔒 Kontrolle abschließen » → <span class="k">entscheiden(g, status)</span> → <span class="k">kontrolleRepository.setzen(...)</span> ; la clôture verrouille Ist et présences (elles partent ainsi au Lohn) et pose une question de danger (« endgültig » sous condition — « ↩ wieder öffnen » existe).</li>
+<li>Chaque geste écrit une ligne au Verlauf, domaine <span class="k">durchfuehrung</span>, avec le motif s'il est requis (mois clos).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le LN-Management lit la même Präsenz en lecture, avec la possibilité d'ouvrir une Klärung si l'écart le justifie ; l'homme concerné voit sa présence et son motif d'absence apparaître dans son propre historique.</dd>
+<dt>Et ensuite</dt><dd>Les Ist-Zeiten confirmées ici sont exactement ce que le Lohn paiera ; elles commandent aussi le Leistungsnachweis du LN-Management.</dd>
+<dt>Bords</dt><dd>Sur une carte déjà « abgeschlossen », les champs de saisie disparaissent réellement (avant le 12.08.2026, le cadenas n'était qu'à l'écran, les champs restaient modifiables). Sur un mois clos, toute correction — y compris « wieder öffnen » — exige son motif et s'inscrit comme correction tardive/Nachtrag.</dd>
+<dt>Sources</dt><dd>src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:37-135, 280-331 ; src/lib/roles.js:713 ; src/lib/dienste.js (rechteDienst.darf).</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-durchfuehrung-abschluss">
+<h4>Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall)</h4>
+<dl>
+<dt>Quand</dt><dd>Le constat d'après-Schicht qui commande la paie : la Schicht a-t-elle eu lieu comme prévu ?</dd>
+<dt>Avant</dt><dd>Même domaine <span class="k">durchfuehrung</span> — teamleiter en fait partie explicitement (contrairement à d'autres domaines d'argent où il n'apparaît que comme régleur de matrice).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran <span class="k">durchfuehrung</span> › <span class="k">DurchfuehrungBoard</span> : les Schichten de la semaine, avec leurs écarts plan/réel.</li>
+<li>« Durchgeführt » directement, ou « Nicht durchgeführt » → motif obligatoire (<span class="k">AUSFALL_GRUENDE</span>) → question de danger nommant l'homme, le jour, le chantier — « Die Schicht wird nicht vergütet. Der Mitarbeiter wird benachrichtigt. »</li>
+<li>Commande <span class="k">durchfuehrungAbschliessen</span> (src/lib/befehle.metier.js:71-82) : garde <span class="k">rechte.fehler("durchfuehrung", drole)</span>, puis <span class="k">durchfuehrungRepository.setzen(...)</span>.</li>
+<li>Trace : <span class="k">aktion:"durchfuehrung_durchgefuehrt"</span> (AKTION_LABEL « Durchführung bestätigt », aktionen.js:145) ou <span class="k">durchfuehrung_nicht_durchgefuehrt</span>.</li>
+<li>Cloche à l'homme concerné, dans sa langue.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'homme reçoit une cloche « Schicht nicht durchgeführt — nicht vergütet » avec le motif exact ; le Lohn-Monat n'inclut pas cette Schicht dans le calcul.</dd>
+<dt>Et ensuite</dt><dd>Une Schicht « durchgeführt » nourrit les Ist-Zeiten et le Leistungsnachweis ; « nicht durchgeführt » retire la paie de cette Schicht (à distinguer de « storniert », qui l'annule autrement).</dd>
+<dt>Bords</dt><dd>« ↩ Feststellung zurücknehmen » défait un constat déjà tranché — motif obligatoire, dans les deux sens (une Schicht payée redevient ouverte, ou l'inverse) — la décision de paie déjà prise doit être reprise.</dd>
+<dt>Sources</dt><dd>src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:191-253 ; src/lib/befehle.metier.js:71-82 ; src/modules/verlauf/aktionen.js:145-146.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-sakra-kanal">
+<h4>LN-Management › Sakra-Kanal</h4>
+<dl>
+<dt>Quand</dt><dd>Un ou plusieurs chantiers n'ont pas encore leur Leistungsnachweis, et il faut relancer directement les Sakras (le poste responsable du Nachweis, y compris les BÜP) — c'est la fonction nommée dans sa propre fiche de profil.</dd>
+<dt>Avant</dt><dd>Membre de droit du canal (<span class="k">KANAL_ROLLEN</span> inclut <span class="k">teamleiter</span>, aux côtés de lnb, chefin, einsatzleiter, master) — <span class="k">istKanalRolle(drole)</span>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran <span class="k">ln</span> › onglet Sakra-Kanal (<span class="k">SakraKanal.jsx</span>) : un fil de groupe unique avec tous les Sakras/BÜPs, plus les cinq rôles Dispo membres.</li>
+<li>Message libre (Ctrl/⌘+Entrée pour envoyer), destinataire optionnel (un ou plusieurs, par chips « @ »), rattachement optionnel à une Baustelle.</li>
+<li>« 📌 Anpinnen » d'une annonce importante — droit ouvert aux mêmes rôles (<span class="k">darfPinnen = istKanalRolle</span>) : elle reste en tête du canal.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Les Sakras/BÜPs voient le message en temps réel dans leur propre fil ; la Geschäftsführung et l'Administrator, membres du même canal, peuvent lire et répondre.</dd>
+<dt>Et ensuite</dt><dd>Une fois le Leistungsnachweis déposé, le radar « LN fehlt » du Cockpit du Teamleiter se réduit automatiquement (fonction basée sur les mêmes données).</dd>
+<dt>Bords</dt><dd>Une chantier sans aucun Sakra déclaré adresse le message à toute l'équipe (« kein Sakra: das ganze Team ist zuständig »).</dd>
+<dt>Sources</dt><dd>src/modules/ln/components/SakraKanal.jsx ; src/modules/ln/kanal.js:20-33 ; src/modules/ln/hooks.js:1008.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-ln-anfordern">
+<h4>LN-Management › réclamer un Nachweis (LN anfordern) — chasser, pas décider</h4>
+<dl>
+<dt>Quand</dt><dd>Un chantier attend encore son LN et le Sakra-Kanal ne suffit pas : il faut une réclamation formelle, avec relance et fermeture automatique.</dd>
+<dt>Avant</dt><dd>Ouvert à quiconque voit l'écran <span class="k">ln</span> — cette porte n'appartient à aucun domaine <span class="k">SCHREIB_BEREICHE</span> (à la différence de la décision d'un LN, réservée à <span class="k">lnEntscheider</span> — voir « ce qu'il ne peut pas faire »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bouton « 📨 LN anfordern » (ou « Erneut erinnern » si déjà réclamé) sur la carte d'une Baustellenbox.</li>
+<li><span class="k">lnAnfrageRepository.anfordern({key, empfaenger, ganzesTeam, ...})</span> (src/modules/ln/anfrageRepository.js:40-75) : une réclamation OUVERTE sur la même box est relancée (compteur <span class="k">mahnungen</span>), jamais dupliquée.</li>
+<li>Cloche à chaque destinataire : <span class="k">typ:"ln_angefordert"</span>, priorité « kritisch » dès la première relance, id déterministe (une relance remplace l'ancienne cloche).</li>
+<li>La réclamation apparaît côté Mitarbeiter, à côté de ses autres Anträge (<span class="k">fuerMitarbeiter</span>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Sakra reçoit « Leistungsnachweis angefordert » ou « — Erinnerung » dans sa langue, et voit la demande dans son écran « Anträge ».</dd>
+<dt>Et ensuite</dt><dd>Le dépôt du LN referme automatiquement la réclamation (<span class="k">erledigen</span>).</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/ln/anfrageRepository.js:33-100 ; src/modules/ln/components/LnManagementView.jsx:707-734.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-antrag-urlaub">
+<h4>Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme dépose une demande sur son téléphone (Urlaub, Krank, Tausch, Vorschuss, Sonstiges) et elle attend un décideur.</dd>
+<dt>Avant</dt><dd>La décision appartient à la Geschäftsführung ou au Teamleiter (n°96) : <span class="k">darfEntscheiden(t) = ["chefin","teamleiter","master"].includes(drole)</span> — sauf la Krankmeldung, décidable aussi par l'Einsatzleitung (« il faut remplacer quelqu'un le matin même »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran <span class="k">antr</span> : liste des Anträge « eingereicht »/« in_pruefung », un bouton par décision (genehmigt/abgelehnt/rueckfrage).</li>
+<li><span class="k">antragBearbeiten({id, status, notiz, bearbeitetVon})</span> (src/modules/antraege/repository.js:377-490) : refuse une seconde décision sur une demande déjà tranchée (« la première fait foi ») ; exige un motif pour un refus (« Eine Ablehnung braucht einen Grund ») et pour une Rückfrage (« Eine Rückfrage braucht eine Frage »).</li>
+<li>Trace : <span class="k">aktion:"antrag_"+status</span>.</li>
+<li>Cloche à l'homme : <span class="k">antrag_entschieden</span> avec le motif ; sur Urlaub genehmigt, effet en chaîne : décompte du solde, libération éventuelle des Schichten touchées auprès de l'Einsatzleitung.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'homme reçoit « genehmigt »/« abgelehnt »/« Rückfrage zu deinem Antrag » dans sa langue, avec le motif ; son solde de congés visible dans son profil bouge en conséquence sur un Urlaub accordé.</dd>
+<dt>Et ensuite</dt><dd>Un Tausch genehmigt produit un VORSCHLAG au plan (l'Einsatzleitung l'écrit elle-même) ; un Vorschuss genehmigt sonne chez le Lohn (« vom Lohn abziehen »).</dd>
+<dt>Bords</dt><dd>Deux demandes de Tausch sur la même Schicht : la seconde est refusée dès le dépôt ; une décision « genehmigt » fait tomber automatiquement toute autre demande concurrente encore ouverte sur la même case, avec cloche et motif.</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:7063-7070 ; src/modules/antraege/repository.js:122-125, 377-490 ; src/modules/antraege/timeline.js:80-97.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-nachtrag-einreichen">
+<h4>Projekte › Nachtrag erfassen &amp; einreichen (sans décider)</h4>
+<dl>
+<dt>Quand</dt><dd>Une prestation dépasse le cadre commandé et doit être soumise au client comme supplément facturable.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">nachtrag</span> — « Nachträge einreichen » (standard : master, chefin, teamleiter, projektmanager — src/lib/roles.js:715) : il fait partie de ceux qui SOUMETTENT, mais <b>pas</b> du domaine <span class="k">nachtrag_entscheiden</span> (master, chefin seuls — roles.js:716).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran <span class="k">projekte</span> › fiche du projet › « Erfassen » (candidat détecté automatiquement ou saisie libre) → <span class="k">nachtragErfassen({...})</span> (repository.js:137-155).</li>
+<li>Boutons de transition (<span class="k">NACHTRAG_UEBERGANG</span>) : erfasst → pruefung → eingereicht, accessibles au Teamleiter.</li>
+<li>Porte <span class="k">nachtragStatus(id, status, akteur, notiz, {istGf})</span> (repository.js:168-215) : cloche à la GF/Admin/Teamleiter sur « eingereicht ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Geschäftsführung reçoit « Nachtrag eingereicht » et voit le montant changer la prévision de rentabilité du Statistiker.</dd>
+<dt>Et ensuite</dt><dd>Seule la GF (ou l'Administrator) peut faire passer un Nachtrag à « genehmigt »/« abgelehnt » — les boutons de décision sont explicitement filtrés hors de l'écran du Teamleiter (<span class="k">naechste.filter(s ⇒ darfEntscheiden || (s≠"genehmigt"&&s≠"abgelehnt"))</span>).</dd>
+<dt>Bords</dt><dd>Un Nachtrag « genehmigt » sonne aussi chez le LN-Management, qui rapproche la créance de la facture — le Teamleiter ne voit pas cette étape se refermer, il l'a seulement lancée.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:715-716 ; src/modules/projekte/components/ProjekteBereich.jsx:135-143, 978-979 ; src/modules/projekte/repository.js:133-215.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-entscheidung-umsetzen">
+<h4>Entscheidungen umsetzen — un droit sans écran atteignable</h4>
+<dl>
+<dt>Quand</dt><dd>La matrice lui accorde formellement ce droit (« Entscheidungen umsetzen », domaine <span class="k">entscheidung</span>, standard master/chefin/teamleiter — src/lib/roles.js:848) et sa propre fiche de profil le nomme (DROLE_DESC.teamleiter cite « décide … entscheidung »).</dd>
+<dt>Avant</dt><dd>La commande existe : <span class="k">entscheidungUmsetzen</span> (src/lib/befehle.metier.js:312-338), qui déplace une décision de Kostenmodell dans son cycle (offen → umgesetzt → mesurée) via <span class="k">entscheidungRepository.statusSetzen</span>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Cette commande est rendue à l'écran par <span class="k">WirtschaftCockpit.jsx</span>, monté à l'intérieur de <span class="k">StatistikBereich</span>, routé uniquement sous les vues <span class="k">["statzuord","rentab","statkosten","defizit"]</span> (src/legacy/App.jsx:2683-2685).</li>
+<li>Or aucune de ces quatre vues n'apparaît dans <span class="k">DISPO_ALLOW.teamleiter</span> (src/lib/roles.js:175) — seuls master, chefin et statistiker les ont.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien : le Teamleiter n'atteint jamais cet écran par le menu.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd><b>Aujourd'hui, l'app ne permet pas au Teamleiter d'exercer ce droit</b> : le domaine d'écriture existe dans la matrice et sa propre fiche de profil le lui promet en toutes lettres, mais aucune vue de son menu ne mène au Kostenmodell/Defizit-Analyse où la commande <span class="k">entscheidungUmsetzen</span> est réellement appelée. C'est exactement la même famille de défaut que « stamm » avant sa correction du 04.09.2026 (ronde 7, un droit écrit trois fois dans le code et hors d'atteinte de la personne à qui il est adressé) — mais pour <span class="k">entscheidung</span>, aucune correction équivalente n'a été appliquée à ce jour.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:175, 848 ; src/lib/befehle.metier.js:312-338 ; src/modules/statistik/components/WirtschaftCockpit.jsx ; src/legacy/App.jsx:2683-2685.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-schreibrechte">
+<h4>Stammdaten › Schreibrechte — régler la matrice des domaines d'écriture</h4>
+<dl>
+<dt>Quand</dt><dd>Il faut ajuster qui écrit où : retirer un droit temporairement, l'ouvrir à un profil qui vient de le recevoir dans les faits, ou remettre le standard.</dd>
+<dt>Avant</dt><dd>Écran <span class="k">stamm</span> (ajouté à sa matrice le 04.09.2026, ronde 7 — le droit existait dans <span class="k">DARF_RECHTE_AENDERN</span> depuis longtemps, l'écran seul manquait). Droit : <span class="k">darfRegelnAendern = DARF_RECHTE_AENDERN.includes(drole)</span> — <span class="k">["master","chefin","teamleiter"]</span> (src/lib/roles.js:885), un des trois seuls profils qui règlent la matrice.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Section « SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN » (App.jsx:11502) : les 21 domaines de <span class="k">SCHREIB_BEREICHE</span>, chacun avec ses profils standard cochables.</li>
+<li>Bascule d'un rôle → <span class="k">rechtUmschalten(bereich, rolle, an)</span> → <span class="k">rechteSetzen</span> (App.jsx:11206-11214), qui vérifie <span class="k">schreibRechteFehler</span> (au moins un rôle reste, jamais une liste vide) avant d'écrire dans <span class="k">stammdaten.schreibrechte</span>.</li>
+<li>« Standard zurücksetzen » → <span class="k">rechteStandard</span> supprime la surcharge, retombe sur la liste par défaut du code.</li>
+<li>Trace : <span class="k">aktion:"schreibrechte_geaendert"</span> (AKTION_LABEL « Schreibrechte geändert », aktionen.js:295), <span class="k">ref:{bereich, feld}</span>.</li>
+<li>Cloche à master ET chefin (« Schreibrecht geändert », id déterministe par domaine) ; et, pour chaque profil touché (ajouté ou retiré), une cloche « kritisch » directe : « Schreibrecht erhalten »/« Schreibrecht entzogen ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le profil qui perd un droit voit son bouton (et la porte derrière) désarmé <b>immédiatement, sans F5</b>, en pleine session ; il reçoit une cloche « Schreibrecht entzogen » vers son propre écran (<span class="k">konto</span>). Master et chefin voient la ligne exacte du changement.</dd>
+<dt>Et ensuite</dt><dd>Le changement s'applique à l'écran ET à la porte en même temps (une session vivante ne peut plus écrire ce qu'on vient de lui retirer).</dd>
+<dt>Bords</dt><dd>Master, chefin et teamleiter sont <span class="k">unentziehbar</span> (src/lib/roles.js:925-929) sur chaque domaine où ils figurent au standard — le Teamleiter ne peut jamais s'exclure lui-même (ni exclure master/chefin) d'un domaine qu'il tient de droit, y compris « dateien », « entscheidung », « durchfuehrung », « nachtrag ». La même section porte aussi la Sperrregel documentaire (auch_fehlend/Standard), mais celle-ci est gardée par un droit à part (<span class="k">darfDokumentRegel</span>), pas exclusivement par <span class="k">DARF_RECHTE_AENDERN</span>.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:885, 902-940 ; src/legacy/App.jsx:11092-11223, 11476-11502.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-verlauf-lire">
+<h4>Verlauf › lire le journal global de l'application</h4>
+<dl>
+<dt>Quand</dt><dd>Il veut savoir qui a fait quoi, quand — pour vérifier une décision contestée, préparer un rapport, ou simplement surveiller l'activité.</dd>
+<dt>Avant</dt><dd>Écran <span class="k">verlauf</span>, réservé par le Wortlaut à « l'administrateur, le Geschäftsführung et le chef d'équipe » — exactement master, chefin, teamleiter.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran <span class="k">VerlaufView</span> : compteurs, filtres (domaine, personne, période, recherche libre), archives dépliables au-delà de 500 entrées, export CSV.</li>
+<li>17 domaines nommés (<span class="k">DOMAENE_LABEL</span>) : planung, material, lohn, ln, antraege, system, verwaltung, kraftstoff, fuhrpark, statistik, koordination, unterkunft, fahrgemeinschaft, chat, notation, bestaetigung, durchfuehrung, dateien, anschlaege, app.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — lecture seule, un journal ne se corrige pas par simple édition (voir la fonction suivante pour la seule exception).</dd>
+<dt>Et ensuite</dt><dd>Chaque ligne peut nommer une référence cliquable vers l'écran d'origine (<span class="k">bezugText</span>/<span class="k">konsequenzen</span>).</dd>
+<dt>Bords</dt><dd>Avant le 06.08.2026 (n°99), aucun écran ne rendait ce journal, malgré 417 codes déjà écrits par tous les modules — « tout était donc écrit pour personne ».</dd>
+<dt>Sources</dt><dd>src/modules/verlauf/components/VerlaufView.jsx:1-60 ; src/lib/roles.js:175.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-verlauf-richtigstellen">
+<h4>Verlauf › Richtigstellung d'une ligne</h4>
+<dl>
+<dt>Quand</dt><dd>Une entrée du journal est fausse ou mal formulée (un nom erroné, une valeur mal transcrite) — corriger n'est pas supprimer.</dd>
+<dt>Avant</dt><dd>Droit : <span class="k">darfRichtigstellen(drole)</span> — suit exactement le droit de LIRE le journal global (master, chefin, teamleiter). Une ligne déjà « korrektur » (une correction) ne peut pas elle-même être corrigée (« Eine Korrektur wird nicht korrigiert »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Sur une ligne du Verlauf : « Richtigstellen » → motif obligatoire, valeur juste optionnelle.</li>
+<li><span class="k">verlaufRepository.richtigstellen({original, grund, richtig, akteur, drole})</span> (src/modules/verlauf/repository.js:114-172) : vérifie le droit, refuse de corriger une correction, écrit une NOUVELLE ligne <span class="k">eintrag_richtiggestellt</span> (avant/après), avec garde du double clic.</li>
+<li>Trace : <span class="k">aktion:"eintrag_richtiggestellt"</span> (AKTION_LABEL, aktionen.js:154).</li>
+<li>Cloche à la boîte du rôle concerné par la ligne d'origine, et toujours à master (<span class="k">glockenZiele</span>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le profil dont l'écriture d'origine est corrigée reçoit « Verlauf-Eintrag richtiggestellt » avec l'ancien et le nouveau texte, le motif et l'auteur.</dd>
+<dt>Et ensuite</dt><dd>Le journal reste append-only : la ligne d'origine n'est jamais effacée ni modifiée, seule une nouvelle ligne la corrige — l'historique garde la trace de l'erreur ET de sa correction.</dd>
+<dt>Bords</dt><dd>Un double clic sur la même correction (même motif, même valeur) ne crée pas de seconde ligne — la première fait foi.</dd>
+<dt>Sources</dt><dd>src/modules/verlauf/repository.js:53-172.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-postfach">
+<h4>Baustellen-Postfach — le dossier complet d'un chantier</h4>
+<dl>
+<dt>Quand</dt><dd>Il veut tout voir sur une Baustelle en un seul endroit : LN, Rechnung, Tankbelege et consommation, matériel, photos, Ereignisse, communication (annonces, messages Sakra-Kanal rattachés).</dd>
+<dt>Avant</dt><dd>Écran <span class="k">postfach</span>, dans le socle commun <span class="k">STATS_BASE</span> que tous les profils Dispo partagent (src/lib/roles.js:135). L'écriture (statut d'un document, LN, Rechnung) est cadrée par le domaine <span class="k">dateien</span> (« Dateien &amp; Postfach », standard incluant explicitement le Teamleiter — src/lib/roles.js:811-822).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Depuis le Baustellenkasten (modal) ou comme vue autonome avec sélecteur de chantier.</li>
+<li>Le module regroupe des données déjà écrites ailleurs (LN, Kraftstoff, Material, Notation, Anschläge) — il n'a pas de porte d'écriture propre pour la plupart de ces objets, sauf pour le statut des pièces LN/Rechnung, où le Teamleiter fait partie des profils habilités (<span class="k">DARF_LN</span>/<span class="k">DARF_RECH</span>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — c'est un dossier de lecture consolidée.</dd>
+<dt>Et ensuite</dt><dd>Il permet de retrouver un message du Sakra-Kanal rattaché à une Baustelle précise, sans rouvrir tout le canal.</dd>
+<dt>Bords</dt><dd>Le commentaire du code d'origine (P6) le décrit « en LECTURE » pour l'ensemble des profils qui le voient — le droit d'écriture réel du Teamleiter sur les statuts LN/Rechnung est une exception nommée, pas la règle générale du module.</dd>
+<dt>Sources</dt><dd>src/modules/dateien/components/BaustellenPostfach.jsx:1-12 ; src/lib/roles.js:129-135, 800-822.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-unbest-board">
+<h4>Bestätigungen (unbest) — surveiller les confirmations, sans les signer</h4>
+<dl>
+<dt>Quand</dt><dd>Il veut savoir qui n'a pas encore confirmé sa Schicht — le silence se compte au Cockpit (« Bestätigung offen » dans le radar d'Eskalationen).</dd>
+<dt>Avant</dt><dd>Écran <span class="k">unbest</span> (dans sa matrice). L'écriture — confirmer <i>stellvertretend</i> à la place d'un homme — appartient au domaine <span class="k">bestaetigung</span>, dont le standard (master, chefin, einsatzleiter — src/lib/roles.js:708) <b>n'inclut pas</b> le Teamleiter par défaut.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>L'écran <span class="k">UnbestaetigtBoard</span> lit lui-même le réglage du domaine <span class="k">bestaetigung</span> (App.jsx:2606-2611) — si la Geschäftsführung ou lui-même (via Schreibrechte) a ajouté <span class="k">teamleiter</span> à ce domaine, les boutons de confirmation apparaissent pour lui aussi.</li>
+<li>Sans cet ajout, il lit le tableau (qui n'a pas confirmé, depuis quand) et relance (<span class="k">erinnern</span>) — mais ne signe pas à la place de l'homme.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Un rappel envoyé relance l'homme sur son téléphone, dans sa langue.</dd>
+<dt>Et ensuite</dt><dd>Une Schicht restée sans confirmation nourrit le compteur « Schicht(en) nicht bestätigt » du radar d'Eskalationen du Cockpit.</dd>
+<dt>Bords</dt><dd>C'est un exemple exact de la doctrine de la maison : « le réglage était décoratif » avant que l'écran ne lise réellement le domaine <span class="k">bestaetigung</span> — la matrice, pas seulement <span class="k">DISPO_ALLOW</span>, décide qui écrit ici.</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:2606-2611 ; src/lib/roles.js:708.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-plan-kasten">
+<h4>Wochenplan (plan) — poser un Kasten (droit rarement exercé)</h4>
+<dl>
+<dt>Quand</dt><dd>Exceptionnellement — quand il faut corriger le plan sans attendre l'Einsatzleitung (absence, urgence).</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">plan</span> (« Einsatztabelle »), standard <span class="k">DISPO_PLAN_SCHREIBT = ["master","chefin","teamleiter","einsatzleiter"]</span> (src/lib/roles.js:546) : le Teamleiter fait partie des quatre profils qui peuvent réellement écrire le plan, aux côtés de celui dont c'est le métier quotidien.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran <span class="k">plan</span> (socle STATS_BASE) : mêmes gestes que l'Einsatzleitung — poser un Kasten, l'éditer, le dupliquer, le déplacer.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Identique à un geste de l'Einsatzleitung : cloche « Wochenplan bestätigen » à l'homme concerné.</dd>
+<dt>Et ensuite</dt><dd>Entre dans la chaîne standard Plan → Bestätigung → Durchführung.</dd>
+<dt>Bords</dt><dd>Ce droit est écrit dans le code depuis longtemps mais n'a pas de fonction dédiée dans son propre menu (pas de bouton « planifier » nommé pour lui) — il exerce ce droit sur le même écran <span class="k">plan</span> que l'Einsatzleitung, sans interface distincte.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:135, 546.</dd>
+</dl>
+</article>
+
+<article class="fn" id="teamleiter-schwarzes-brett">
+<h4>Schwarzes Brett (msgs) — publier un Aushang</h4>
+<dl>
+<dt>Quand</dt><dd>Une information doit atteindre toute la maison, ou une cible large, sous forme d'annonce affichée (pas une simple cloche).</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">anschlaege</span>, standard incluant explicitement le Teamleiter (avec master, chefin, einsatzleiter, material, unterkunft, verwaltung, projektmanager — src/lib/roles.js:845-846). Écran d'écriture : <span class="k">msgs</span>.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran <span class="k">msgs</span> › section Schwarzes Brett : champ Titel, publication (« Veröffentlichen »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Tous les profils qui lisent le Brett (les quatorze profils Dispo, plus l'app Mitarbeiter) voient l'Aushang, avec accusé de lecture et colonne « Wer hat nicht gelesen ».</dd>
+<dt>Et ensuite</dt><dd>Une relance (« Erinnern ») peut cibler les non-lecteurs.</dd>
+<dt>Bords</dt><dd>Avant le 05.09.2026, ce droit dépendait à tort du nombre de fils de messagerie lus (<span class="k">allTopics</span>) au lieu d'une liste nommée — un effet de bord, pas un vrai droit ; la liste actuelle est une mesure des scénarios terrain, pas un arbitrage.</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:800-846.</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Décider un Leistungsnachweis</b> (accepter/refuser un Nachweis) — le domaine <span class="k">ln</span> est standard master/chefin/lnb (src/lib/roles.js:735) ; il peut réclamer et relancer (Sakra-Kanal, LN anfordern) mais pas trancher, sauf si la matrice le lui ouvre explicitement.</li>
+<li><b>Décider un Nachtrag</b> (genehmigt/abgelehnt) — <span class="k">nachtrag_entscheiden</span> est réservé à master/chefin (« nur die Geschäftsführung entscheidet über einen Nachtrag »). Le mot exact du refus n'apparaît pas comme erreur : le bouton lui-même est absent de son écran (<span class="k">naechste.filter</span>).</li>
+<li><b>Confirmer une Schicht à la place d'un homme (stellvertretend)</b> par défaut — le domaine <span class="k">bestaetigung</span> ne le liste pas au standard (seuls master, chefin, einsatzleiter), sauf réglage explicite de la matrice.</li>
+<li><b>Fermer ou rouvrir un mois de paie</b> — <span class="k">abschluss</span> est réservé à master/chefin/lohn (src/lib/roles.js, non listé pour lui).</li>
+<li><b>Lire un taux de paie nominatif</b> (<span class="k">lohnsatz.select</span>) — réservé à master, chefin, lohn ; il n'a pas accès à l'écran <span class="k">lohn</span>/<span class="k">lohnmonat</span>, seulement à <span class="k">finanzen</span> et <span class="k">fuel</span> côté argent.</li>
+<li><b>Exercer réellement le domaine « Entscheidungen umsetzen »</b> — le droit lui est accordé par la matrice et sa propre fiche de profil, mais aucune vue de son menu (<span class="k">statzuord/rentab/statkosten/defizit</span>) ne mène à l'écran où la commande <span class="k">entscheidungUmsetzen</span> est réellement appelée : un droit écrit, sans porte pour l'atteindre (voir la fonction dédiée ci-dessus).</li>
+<li><b>Voir la Diagnose (Cockpit System-Health)</b> — exclusive à l'Administrator (master), absente de tous les autres profils, chefin comprise.</li>
+<li><b>Supprimer un Bericht</b> — il archive et restaure, mais le 🗑 reste réservé à chefin et master sur l'écran <span class="k">berichte</span>, qu'il n'a pas.</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<table>
+<tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Geschäftsführung (chefin)</td><td>rapports remontés qu'il archive, décisions d'Urlaub co-décidées, cloches « Schreibrecht geändert »</td><td>Aufgaben assignées à lui, décisions de Nachtrag, arbitrages GF</td><td>Berichte (koord), koordination/todosall, cloches <span class="k">dispo:chefin</span></td></tr>
+<tr><td>Einsatzleiter</td><td>Aufgaben zuweisen (planification, matériel), demandes de correction de Präsenz</td><td>Rapports Wochenlage, propositions d'organisation sur les tâches déléguées, cloches d'Anfragen</td><td>todosall, ueberwachung, msgs</td></tr>
+<tr><td>Lohnbuchhaltung</td><td>Aufgaben (préparer un export), constats de Durchführung qui commandent la paie</td><td>Rapports Wochenlage, Klärungen éventuelles</td><td>todosall, durchfuehrung, Berichte</td></tr>
+<tr><td>Kraftstoff, Fuhrpark, Verwaltung, Material, LN-Management, Statistiker, Projektmanager, Unterkunft, Fahrgemeinschaft</td><td>Aufgaben zuweisen, Ziele jour/semaine, décisions de matrice (Schreibrechte)</td><td>Berichte Tag/Woche, Rückmeldungen sur Ziele et Aufgaben, escalades (via le radar)</td><td>todosall, ziele, koord (Berichte), Verlauf</td></tr>
+<tr><td>Sakras / BÜPs (via LN-Management)</td><td>relances, réclamations formelles de LN, messages ciblés ou de groupe</td><td>Leistungsnachweise déposés, réponses dans le canal</td><td>Sakra-Kanal, LN anfordern</td></tr>
+<tr><td>Mitarbeiter</td><td>décisions d'Anträge (Urlaub/Vorschuss/Tausch/Sonstiges), constats « nicht durchgeführt », cloches Präsenz</td><td>Anträge déposés, présences réelles constatées au chantier</td><td>antr, durchfuehrung, cloches nominatives</td></tr>
+<tr><td>Administrator (master)</td><td>rapports, cloches « Schreibrecht geändert »</td><td>rien de spécifique — même niveau de droit sur la matrice (DARF_RECHTE_AENDERN)</td><td>Verlauf, cloches <span class="k">dispo:master</span></td></tr>
+</table>
+</section>

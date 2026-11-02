@@ -1,0 +1,234 @@
+{
+ "tor": "projekteRepository.varianteSpeichern",
+ "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteSpeichern (src/modules/projekte/repository.js:315)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "projektId": 6,
+  "felder": 6,
+  "akteur": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "projektmanager: projekte",
+  "master: verlauf",
+  "projektmanager: glocke",
+  "qm: projekte",
+  "gf: projekte"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
+  "akteur": {
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager"
+  },
+  "eingabe": {
+   "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+   "felder": {
+    "option": "plan",
+    "grund": "LAUF 4, essai : Auftrag Karlsruhe, plan tel qu'il est",
+    "ergebnis": {
+     "stand": {
+      "gelesenAm": "2026-11-28T10:00:00.000Z",
+      "zeitraum": {
+       "von": "2026-12-07",
+       "bis": "2026-12-11"
+      },
+      "fehlendeQuellen": [],
+      "grenzen": []
+     },
+     "zeilen": [
+      {
+       "art": "naechte",
+       "label": "Nächte Karlsruhe",
+       "status": "gedeckt",
+       "text": "Alle Nächte gedeckt",
+       "luecken": []
+      }
+     ],
+     "optionen": null,
+     "wirtschaft": null
+    },
+    "anfrage": {
+     "zeitraum": {
+      "von": "2026-12-07",
+      "bis": "2026-12-11"
+     },
+     "baustelle": "VT2609-B03 Karlsruhe"
+    }
+   },
+   "akteur": "Ruben Alt",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:projekte"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Ruben Alt : une variante de Machbarkeit (option plan/A/B/C, motif, cliché de la simulation) au statut « erfasst », dans le tableau varianten du projet ; le plan (state:weeks) n'est pas touché (projekteRepository.varianteSpeichern), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|projektmanager|ohne-g0|projekteRepository.varianteSpeichern#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "felder",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "machbarkeit.variante.speichern"
+   ]
+  },
+  {
+   "id": "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "felder",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "machbarkeit.variante.speichern"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|projekteRepository.varianteSpeichern#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "felder",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "machbarkeit.variante.speichern"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|projekteRepository.varianteSpeichern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "felder",
+    "akteur",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "machbarkeit.variante.speichern"
+   ]
+  },
+  {
+   "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteSpeichern#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "felder",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "machbarkeit.variante.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.varianteSpeichern#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "felder",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "machbarkeit.variante.speichern"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|projektmanager|funktion|mb-r3#v3",
+   "rezept": {
+    "familie": "u-machbarkeit.schirm.mjs",
+    "anker": [
+     "mb-r3"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas"
+   }
+  },
+  {
+   "id": "2026-12-10|projektmanager|machbarkeit-variante|B08#woche3",
+   "rezept": {
+    "familie": "machbarkeit-variante",
+    "schirm": "projekte › machbarkeit",
+    "schritte": [
+     {
+      "klick": "machbarkeit.variante",
+      "nav": true
+     },
+     {
+      "klick": "machbarkeit.variante.speichern"
+     }
+    ],
+    "quelle": "MachbarkeitPanel.jsx:262 et :273 ; la vue projekte porte l ecran Machbarkeit"
+   },
+   "eingabe": {
+    "projekt": "VT2609-B08 Ludwigshafen",
+    "machbarkeit": {
+     "zeitraum": "04.01-08.01.2027",
+     "funktionen": [
+      "250 BAE",
+      "200 ARB"
+     ]
+    },
+    "option": "plan",
+    "grund": "Für 200 ARB ist nur M10 qualifiziert, auf allen fünf Tagen; eine zweite Person wird eingestellt (Eintritt 14.12.2026)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "projektmanager",
+   "funktion": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs",
+   "input": "Ouvrir un projet, renseigner dans machbarkeit.anfrage la période, l'horaire et les fonctions par vacation, puis presser machbarkeit.pruefen.",
+   "anker": "mb-r1",
+   "szenario": "U|machbarkeit|mb-r1"
+  },
+  {
+   "profil": "projektmanager",
+   "funktion": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas",
+   "input": "Choisir une option dans machbarkeit.variante, écrire le motif, presser machbarkeit.variante.speichern ; puis, sous la Geschäftsführung, écrire au moi…",
+   "anker": "mb-r3",
+   "szenario": "U|machbarkeit|mb-r3"
+  }
+ ]
+}

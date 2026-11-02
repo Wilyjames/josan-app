@@ -1,0 +1,450 @@
+{
+  "Welche Abweichungen sind offen?": {
+    "fr": "Quels écarts sont ouverts ?",
+    "en": "Which deviations are open?",
+    "tr": "Hangi sapmalar açık?",
+    "pl": "Które odchylenia są otwarte?",
+    "ro": "Ce abateri sunt deschise?"
+  },
+  "Welche Maßnahmen sind überfällig?": {
+    "fr": "Quelles mesures sont en retard ?",
+    "en": "Which measures are overdue?",
+    "tr": "Hangi önlemler gecikti?",
+    "pl": "Które działania są zaległe?",
+    "ro": "Ce măsuri sunt întârziate?"
+  },
+  "Welche Abweichungen gibt es auf einer Baustelle?": {
+    "fr": "Quels écarts existent sur un chantier ?",
+    "en": "Which deviations exist at a site?",
+    "tr": "Bir şantiyede hangi sapmalar var?",
+    "pl": "Jakie odchylenia występują na budowie?",
+    "ro": "Ce abateri există pe un șantier?"
+  },
+  "Wessen Wirksamkeit ist noch zu prüfen?": {
+    "fr": "Quelle efficacité reste à vérifier ?",
+    "en": "Whose effectiveness still has to be checked?",
+    "tr": "Hangi önlemin etkinliği henüz denetlenmedi?",
+    "pl": "Czyją skuteczność trzeba jeszcze sprawdzić?",
+    "ro": "A cui eficacitate mai trebuie verificată?"
+  },
+  "Was würde ein Prüfer auf einer Baustelle finden?": {
+    "fr": "Que trouverait un auditeur sur un chantier ?",
+    "en": "What would an auditor find at a site?",
+    "tr": "Bir denetçi şantiyede ne bulurdu?",
+    "pl": "Co znalazłby audytor na budowie?",
+    "ro": "Ce ar găsi un auditor pe un șantier?"
+  },
+  "Was wiederholt sich auf vergleichbaren Baustellen?": {
+    "fr": "Qu'est-ce qui se répète sur des chantiers comparables ?",
+    "en": "What repeats at comparable sites?",
+    "tr": "Benzer şantiyelerde ne tekrarlanıyor?",
+    "pl": "Co powtarza się na podobnych budowach?",
+    "ro": "Ce se repetă pe șantiere similare?"
+  },
+  "Erfass eine Abweichung zu einer Baustelle.": {
+    "fr": "Saisis un écart pour un chantier.",
+    "en": "Record a deviation for a site.",
+    "tr": "Bir şantiye için sapma kaydet.",
+    "pl": "Zarejestruj odchylenie dla budowy.",
+    "ro": "Înregistrează o abatere pentru un șantier."
+  },
+  "Lege eine Maßnahme an.": {
+    "fr": "Crée une mesure.",
+    "en": "Create a measure.",
+    "tr": "Bir önlem oluştur.",
+    "pl": "Utwórz działanie.",
+    "ro": "Creează o măsură."
+  },
+  "Starte die Audit-Probe für einen Auftrag.": {
+    "fr": "Lance l'épreuve d'audit pour une commande.",
+    "en": "Start the audit probe for an order.",
+    "tr": "Bir sipariş için denetim provasını başlat.",
+    "pl": "Uruchom próbę audytową dla zlecenia.",
+    "ro": "Pornește proba de audit pentru o comandă."
+  },
+  "Bereite das Nachweis-Paket vor.": {
+    "fr": "Prépare le dossier de preuves.",
+    "en": "Prepare the evidence pack.",
+    "tr": "Kanıt paketini hazırla.",
+    "pl": "Przygotuj pakiet dowodowy.",
+    "ro": "Pregătește pachetul de dovezi."
+  },
+  "Schreib eine Lektion für eine Baustelle.": {
+    "fr": "Écris une leçon pour un chantier.",
+    "en": "Write a lesson for a site.",
+    "tr": "Bir şantiye için ders yaz.",
+    "pl": "Zapisz lekcję dla budowy.",
+    "ro": "Scrie o lecție pentru un șantier."
+  },
+  "Bereite die Meldung an den Auftraggeber vor.": {
+    "fr": "Prépare la déclaration au donneur d'ordre.",
+    "en": "Prepare the report to the client.",
+    "tr": "İş verene bildirimi hazırla.",
+    "pl": "Przygotuj zgłoszenie do zleceniodawcy.",
+    "ro": "Pregătește raportarea către beneficiar."
+  },
+  "Was ist heute meins?": {
+    "fr": "Qu'est-ce qui est à moi aujourd'hui ?",
+    "en": "What is mine today?",
+    "tr": "Bugün bana ne düşüyor?",
+    "pl": "Co dziś należy do mnie?",
+    "ro": "Ce îmi revine astăzi?"
+  },
+  "Was wartet auf eine andere Abteilung?": {
+    "fr": "Qu'est-ce qui attend un autre service ?",
+    "en": "What is waiting on another department?",
+    "tr": "Başka bir bölümü ne bekliyor?",
+    "pl": "Co czeka na inny dział?",
+    "ro": "Ce așteaptă un alt departament?"
+  },
+  "Was ist überfällig?": {
+    "fr": "Qu'est-ce qui est en retard ?",
+    "en": "What is overdue?",
+    "tr": "Ne gecikti?",
+    "pl": "Co jest zaległe?",
+    "ro": "Ce este întârziat?"
+  },
+  "Welche Entscheidung wartet auf die Geschäftsführung?": {
+    "fr": "Quelle décision attend la direction ?",
+    "en": "Which decision is waiting on management?",
+    "tr": "Hangi karar yönetimi bekliyor?",
+    "pl": "Która decyzja czeka na zarząd?",
+    "ro": "Ce decizie așteaptă conducerea?"
+  },
+  "Wer hat zu viele Aufgaben?": {
+    "fr": "Qui a trop de tâches ?",
+    "en": "Who has too many tasks?",
+    "tr": "Kimin görevi fazla?",
+    "pl": "Kto ma za dużo zadań?",
+    "ro": "Cine are prea multe sarcini?"
+  },
+  "Wie stehen die Wochenziele?": {
+    "fr": "Où en sont les objectifs de la semaine ?",
+    "en": "How do the weekly goals stand?",
+    "tr": "Haftalık hedefler ne durumda?",
+    "pl": "Jak wyglądają cele tygodnia?",
+    "ro": "Cum stau obiectivele săptămânii?"
+  },
+  "Weise eine Aufgabe einer Abteilung zu.": {
+    "fr": "Attribue une tâche à un service.",
+    "en": "Assign a task to a department.",
+    "tr": "Bir görevi bir bölüme ata.",
+    "pl": "Przypisz zadanie działowi.",
+    "ro": "Atribuie o sarcină unui departament."
+  },
+  "Verschieb eine Aufgabe auf einen anderen Tag.": {
+    "fr": "Reporte une tâche à un autre jour.",
+    "en": "Move a task to another day.",
+    "tr": "Bir görevi başka bir güne ertele.",
+    "pl": "Przesuń zadanie na inny dzień.",
+    "ro": "Mută o sarcină în altă zi."
+  },
+  "Lehn eine Aufgabe mit Begründung ab.": {
+    "fr": "Refuse une tâche en donnant le motif.",
+    "en": "Decline a task with a reason.",
+    "tr": "Bir görevi gerekçesiyle reddet.",
+    "pl": "Odrzuć zadanie z uzasadnieniem.",
+    "ro": "Refuză o sarcină cu motivare."
+  },
+  "Frag eine andere Abteilung für mich.": {
+    "fr": "Demande à un autre service pour moi.",
+    "en": "Ask another department for me.",
+    "tr": "Benim için başka bir bölüme sor.",
+    "pl": "Zapytaj za mnie inny dział.",
+    "ro": "Întreabă alt departament în numele meu."
+  },
+  "Setz das Wochenziel.": {
+    "fr": "Fixe l'objectif de la semaine.",
+    "en": "Set the weekly goal.",
+    "tr": "Haftalık hedefi belirle.",
+    "pl": "Ustal cel tygodnia.",
+    "ro": "Stabilește obiectivul săptămânii."
+  },
+  "Was ist seit gestern im Chat einer Baustelle passiert?": {
+    "fr": "Que s'est-il passé depuis hier dans le chat d'un chantier ?",
+    "en": "What happened in a site's chat since yesterday?",
+    "tr": "Bir şantiyenin sohbetinde dünden beri ne oldu?",
+    "pl": "Co wydarzyło się od wczoraj na czacie budowy?",
+    "ro": "Ce s-a întâmplat de ieri în chatul unui șantier?"
+  },
+  "Welche Frage ist seit Stunden unbeantwortet?": {
+    "fr": "Quelle question reste sans réponse depuis des heures ?",
+    "en": "Which question has gone unanswered for hours?",
+    "tr": "Hangi soru saatlerdir yanıtsız?",
+    "pl": "Które pytanie od godzin pozostaje bez odpowiedzi?",
+    "ro": "Ce întrebare a rămas fără răspuns de ore întregi?"
+  },
+  "Wer hat eine Planänderung noch nicht gelesen?": {
+    "fr": "Qui n'a pas encore lu un changement de plan ?",
+    "en": "Who has not read a plan change yet?",
+    "tr": "Plan değişikliğini henüz okumayan kim?",
+    "pl": "Kto jeszcze nie przeczytał zmiany planu?",
+    "ro": "Cine nu a citit încă o schimbare de plan?"
+  },
+  "Schick einem Team eine Nachricht in seiner Sprache.": {
+    "fr": "Envoie un message à une équipe dans sa langue.",
+    "en": "Send a team a message in its language.",
+    "tr": "Bir ekibe kendi dilinde mesaj gönder.",
+    "pl": "Wyślij zespołowi wiadomość w jego języku.",
+    "ro": "Trimite unei echipe un mesaj în limba ei."
+  },
+  "Bereite die Nachricht mit dem Plan vor.": {
+    "fr": "Prépare le message avec le planning.",
+    "en": "Prepare the message with the plan.",
+    "tr": "Planı içeren mesajı hazırla.",
+    "pl": "Przygotuj wiadomość z planem.",
+    "ro": "Pregătește mesajul cu planul."
+  },
+  "Übersetz das für eine Person.": {
+    "fr": "Traduis cela pour une personne.",
+    "en": "Translate this for a person.",
+    "tr": "Bunu bir kişi için çevir.",
+    "pl": "Przetłumacz to dla danej osoby.",
+    "ro": "Tradu asta pentru o persoană."
+  },
+  "Erinnere eine Person an ihre Bestätigung.": {
+    "fr": "Rappelle à une personne sa confirmation.",
+    "en": "Remind a person about their confirmation.",
+    "tr": "Bir kişiye onayını hatırlat.",
+    "pl": "Przypomnij osobie o potwierdzeniu.",
+    "ro": "Amintește-i unei persoane de confirmare."
+  },
+  "Welche Dokumente fehlen für eine Baustelle?": {
+    "fr": "Quels documents manquent pour un chantier ?",
+    "en": "Which documents are missing for a site?",
+    "tr": "Bir şantiye için hangi belgeler eksik?",
+    "pl": "Jakich dokumentów brakuje dla budowy?",
+    "ro": "Ce documente lipsesc pentru un șantier?"
+  },
+  "Wo liegt ein bestimmtes Dokument?": {
+    "fr": "Où se trouve un document donné ?",
+    "en": "Where is a given document?",
+    "tr": "Belirli bir belge nerede?",
+    "pl": "Gdzie znajduje się dany dokument?",
+    "ro": "Unde se află un anumit document?"
+  },
+  "Was wurde gestern geändert, und von wem?": {
+    "fr": "Qu'est-ce qui a été changé hier, et par qui ?",
+    "en": "What was changed yesterday, and by whom?",
+    "tr": "Dün ne değiştirildi, ve kim tarafından?",
+    "pl": "Co zmieniono wczoraj i kto?",
+    "ro": "Ce s-a modificat ieri și de către cine?"
+  },
+  "Was beweist ein Dokument?": {
+    "fr": "Que prouve un document ?",
+    "en": "What does a document prove?",
+    "tr": "Bir belge neyi kanıtlıyor?",
+    "pl": "Co dowodzi dany dokument?",
+    "ro": "Ce dovedește un document?"
+  },
+  "Welche Dokumentation hat eine Abteilung?": {
+    "fr": "Quelle documentation possède un service ?",
+    "en": "Which documentation does a department have?",
+    "tr": "Bir bölümün hangi dokümantasyonu var?",
+    "pl": "Jaką dokumentację ma dział?",
+    "ro": "Ce documentație are un departament?"
+  },
+  "Leg einen Scan zu seiner Baustelle ab.": {
+    "fr": "Classe un scan dans son chantier.",
+    "en": "File a scan with its site.",
+    "tr": "Bir taramayı şantiyesine kaydet.",
+    "pl": "Zapisz skan przy jego budowie.",
+    "ro": "Depune o scanare la șantierul ei."
+  },
+  "Erstell die Dokumentation einer Abteilung für einen Monat.": {
+    "fr": "Établis la documentation d'un service pour un mois.",
+    "en": "Create a department's documentation for a month.",
+    "tr": "Bir bölümün bir aylık dokümantasyonunu oluştur.",
+    "pl": "Utwórz dokumentację działu za miesiąc.",
+    "ro": "Creează documentația unui departament pentru o lună."
+  },
+  "Zeig mir den Verlauf einer Person in dieser Woche.": {
+    "fr": "Montre-moi l'historique d'une personne cette semaine.",
+    "en": "Show me a person's history this week.",
+    "tr": "Bir kişinin bu haftaki geçmişini göster.",
+    "pl": "Pokaż mi historię osoby w tym tygodniu.",
+    "ro": "Arată-mi istoricul unei persoane din această săptămână."
+  },
+  "Wie geht es dem System?": {
+    "fr": "Comment se porte le système ?",
+    "en": "How is the system doing?",
+    "tr": "Sistem nasıl?",
+    "pl": "Jak się ma system?",
+    "ro": "Cum se simte sistemul?"
+  },
+  "Was hat sich seit gestern geändert?": {
+    "fr": "Qu'est-ce qui a changé depuis hier ?",
+    "en": "What has changed since yesterday?",
+    "tr": "Dünden beri ne değişti?",
+    "pl": "Co zmieniło się od wczoraj?",
+    "ro": "Ce s-a schimbat de ieri?"
+  },
+  "Welche Rechte hat eine Rolle?": {
+    "fr": "Quels droits a un rôle ?",
+    "en": "Which rights does a role have?",
+    "tr": "Bir rolün hangi yetkileri var?",
+    "pl": "Jakie prawa ma dana rola?",
+    "ro": "Ce drepturi are un rol?"
+  },
+  "Wer war heute angemeldet?": {
+    "fr": "Qui s'est connecté aujourd'hui ?",
+    "en": "Who was logged in today?",
+    "tr": "Bugün kim giriş yaptı?",
+    "pl": "Kto był dziś zalogowany?",
+    "ro": "Cine a fost conectat astăzi?"
+  },
+  "Welche Daten sind doppelt oder widersprüchlich?": {
+    "fr": "Quelles données sont en double ou contradictoires ?",
+    "en": "Which data are duplicated or contradictory?",
+    "tr": "Hangi veriler mükerrer ya da çelişkili?",
+    "pl": "Które dane są podwójne lub sprzeczne?",
+    "ro": "Ce date sunt duplicate sau contradictorii?"
+  },
+  "Lade eine Person zur App ein.": {
+    "fr": "Invite une personne à rejoindre l'application.",
+    "en": "Invite a person to the app.",
+    "tr": "Bir kişiyi uygulamaya davet et.",
+    "pl": "Zaproś osobę do aplikacji.",
+    "ro": "Invită o persoană în aplicație."
+  },
+  "Setz ein Recht für eine Rolle.": {
+    "fr": "Fixe un droit pour un rôle.",
+    "en": "Set a right for a role.",
+    "tr": "Bir rol için yetki ayarla.",
+    "pl": "Ustaw prawo dla roli.",
+    "ro": "Setează un drept pentru un rol."
+  },
+  "Spiel eine Sicherung ein.": {
+    "fr": "Rétablis une sauvegarde.",
+    "en": "Restore a backup.",
+    "tr": "Bir yedeği geri yükle.",
+    "pl": "Przywróć kopię zapasową.",
+    "ro": "Restaurează o copie de siguranță."
+  },
+  "Bereinige die unbekannten Namen eines Imports.": {
+    "fr": "Nettoie les noms inconnus d'un import.",
+    "en": "Clean up the unknown names from an import.",
+    "tr": "Bir içe aktarmadaki bilinmeyen adları düzelt.",
+    "pl": "Uporządkuj nieznane nazwiska z importu.",
+    "ro": "Curăță numele necunoscute dintr-un import."
+  },
+  "Was ist heute meine Schicht?": {
+    "fr": "Quelle est ma vacation aujourd'hui ?",
+    "en": "What is my shift today?",
+    "tr": "Bugün vardiyam ne?",
+    "pl": "Którą zmianę mam dzisiaj?",
+    "ro": "Care este tura mea astăzi?"
+  },
+  "Wo ist der Treffpunkt?": {
+    "fr": "Où est le point de rendez-vous ?",
+    "en": "Where is the meeting point?",
+    "tr": "Buluşma yeri neresi?",
+    "pl": "Gdzie jest miejsce zbiórki?",
+    "ro": "Unde este punctul de întâlnire?"
+  },
+  "Was fehlt mir noch für morgen?": {
+    "fr": "Que me manque-t-il encore pour demain ?",
+    "en": "What do I still need for tomorrow?",
+    "tr": "Yarın için neyim eksik?",
+    "pl": "Czego mi jeszcze brakuje na jutro?",
+    "ro": "Ce îmi mai lipsește pentru mâine?"
+  },
+  "Was muss ich unterschreiben?": {
+    "fr": "Que dois-je signer ?",
+    "en": "What do I have to sign?",
+    "tr": "Neyi imzalamam gerekiyor?",
+    "pl": "Co muszę podpisać?",
+    "ro": "Ce trebuie să semnez?"
+  },
+  "Wie viele Stunden habe ich in diesem Monat?": {
+    "fr": "Combien d'heures ai-je ce mois-ci ?",
+    "en": "How many hours do I have this month?",
+    "tr": "Bu ay kaç saatim var?",
+    "pl": "Ile mam godzin w tym miesiącu?",
+    "ro": "Câte ore am luna aceasta?"
+  },
+  "Wie viel Urlaub habe ich noch?": {
+    "fr": "Combien de congés me reste-t-il ?",
+    "en": "How much leave do I have left?",
+    "tr": "Ne kadar iznim kaldı?",
+    "pl": "Ile urlopu mi zostało?",
+    "ro": "Cât concediu mi-a rămas?"
+  },
+  "Wo wohne ich auf dieser Baustelle?": {
+    "fr": "Où suis-je logé sur ce chantier ?",
+    "en": "Where do I stay at this site?",
+    "tr": "Bu şantiyede nerede kalıyorum?",
+    "pl": "Gdzie mieszkam przy tej budowie?",
+    "ro": "Unde stau la acest șantier?"
+  },
+  "Wer fährt mit mir?": {
+    "fr": "Qui part avec moi ?",
+    "en": "Who travels with me?",
+    "tr": "Benimle kim geliyor?",
+    "pl": "Kto jedzie ze mną?",
+    "ro": "Cine merge cu mine?"
+  },
+  "Was bedeutet ein Fachbegriff aus meiner Unterweisung?": {
+    "fr": "Que signifie un terme technique de mon instruction ?",
+    "en": "What does a technical term from my briefing mean?",
+    "tr": "Eğitimimdeki teknik bir terim ne anlama geliyor?",
+    "pl": "Co oznacza termin fachowy z mojego instruktażu?",
+    "ro": "Ce înseamnă un termen tehnic din instruirea mea?"
+  },
+  "Bestätige meine Schicht.": {
+    "fr": "Confirme ma vacation.",
+    "en": "Confirm my shift.",
+    "tr": "Vardiyamı onayla.",
+    "pl": "Potwierdź moją zmianę.",
+    "ro": "Confirmă tura mea."
+  },
+  "Melde meine Ist-Zeiten für heute.": {
+    "fr": "Déclare mes heures réelles d'aujourd'hui.",
+    "en": "Report my actual times for today.",
+    "tr": "Bugünkü gerçekleşen saatlerimi bildir.",
+    "pl": "Zgłoś moje dzisiejsze czasy rzeczywiste.",
+    "ro": "Raportează orele mele reale de astăzi."
+  },
+  "Lade meinen Tankbeleg hoch.": {
+    "fr": "Téléverse mon ticket de carburant.",
+    "en": "Upload my fuel receipt.",
+    "tr": "Yakıt fişimi yükle.",
+    "pl": "Prześlij mój paragon za paliwo.",
+    "ro": "Încarcă bonul meu de carburant."
+  },
+  "Beantrage Urlaub für mehrere Tage.": {
+    "fr": "Demande un congé de plusieurs jours.",
+    "en": "Request leave for several days.",
+    "tr": "Birkaç günlük izin talep et.",
+    "pl": "Złóż wniosek o urlop na kilka dni.",
+    "ro": "Solicită concediu pentru mai multe zile."
+  },
+  "Melde Material als nicht erhalten.": {
+    "fr": "Signale du matériel comme non reçu.",
+    "en": "Report material as not received.",
+    "tr": "Malzemeyi teslim alınmadı olarak bildir.",
+    "pl": "Zgłoś materiał jako nieotrzymany.",
+    "ro": "Raportează material ca neprimit."
+  },
+  "Melde eine Abweichung.": {
+    "fr": "Signale un écart.",
+    "en": "Report a deviation.",
+    "tr": "Bir sapma bildir.",
+    "pl": "Zgłoś odchylenie.",
+    "ro": "Raportează o abatere."
+  },
+  "Sag der Dispo, dass ich krank bin.": {
+    "fr": "Dis à la dispo que je suis malade.",
+    "en": "Tell dispatch that I am ill.",
+    "tr": "Planlamaya hasta olduğumu söyle.",
+    "pl": "Powiedz dyspozytorni, że jestem chory.",
+    "ro": "Spune-i dispeceratului că sunt bolnav."
+  },
+  "Lies mir meine Schicht vor.": {
+    "fr": "Lis-moi ma vacation à voix haute.",
+    "en": "Read my shift out to me.",
+    "tr": "Vardiyamı bana sesli oku.",
+    "pl": "Przeczytaj mi moją zmianę na głos.",
+    "ro": "Citește-mi tura cu voce tare."
+  }
+}

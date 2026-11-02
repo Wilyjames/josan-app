@@ -1,0 +1,579 @@
+{
+  "joue_le": "2026-09-11T07:08:03.362Z",
+  "rapport": "VT2609-RECHECK-nachweis.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre vt2609-nachweis-oracle",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "vt2609-nachweis-oracle",
+      "origine": "VT2609 · orakel.json nachweis.stdUndZulagen (30 documents, delta Nachweis ↔ Lohn = 0,00)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Nachweis (Stundenzettel) s'ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : Lohnkosten-Gesamt = 3743,52 € (oracle) — lu 3743,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : Lohnkosten-Gesamt = 3937,28 € (oracle) — lu 3937,28 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : Lohnkosten-Gesamt = 3300,20 € (oracle) — lu 3300,20 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : Lohnkosten-Gesamt = 4023,00 € (oracle) — lu 4023,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : Lohnkosten-Gesamt = 3460,72 € (oracle) — lu 3460,72 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : Lohnkosten-Gesamt = 3733,68 € (oracle) — lu 3733,68 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : Lohnkosten-Gesamt = 4104,30 € (oracle) — lu 4104,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : Lohnkosten-Gesamt = 3534,10 € (oracle) — lu 3534,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : Lohnkosten-Gesamt = 3581,70 € (oracle) — lu 3581,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : Lohnkosten-Gesamt = 3541,50 € (oracle) — lu 3541,50 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : Lohnkosten-Gesamt = 3202,24 € (oracle) — lu 3202,24 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : Lohnkosten-Gesamt = 3763,36 € (oracle) — lu 3763,36 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : Lohnkosten-Gesamt = 3895,10 € (oracle) — lu 3895,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : Lohnkosten-Gesamt = 4143,30 € (oracle) — lu 4143,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : Lohnkosten-Gesamt = 3367,00 € (oracle) — lu 3367,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : Lohnkosten-Gesamt = 3827,40 € (oracle) — lu 3827,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : Lohnkosten-Gesamt = 3322,70 € (oracle) — lu 3322,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : Lohnkosten-Gesamt = 3542,90 € (oracle) — lu 3542,90 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : Lohnkosten-Gesamt = 3251,52 € (oracle) — lu 3251,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : Lohnkosten-Gesamt = 3958,08 € (oracle) — lu 3958,08 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : Lohnkosten-Gesamt = 3863,60 € (oracle) — lu 3863,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : Lohnkosten-Gesamt = 4103,60 € (oracle) — lu 4103,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : Lohnkosten-Gesamt = 2784,68 € (oracle) — lu 2784,68 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : Lohnkosten-Gesamt = 3806,52 € (oracle) — lu 3806,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : Lohnkosten-Gesamt = 3118,80 € (oracle) — lu 3118,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : Lohnkosten-Gesamt = 3460,40 € (oracle) — lu 3460,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : Lohnkosten-Gesamt = 4390,70 € (oracle) — lu 4390,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : Lohnkosten-Gesamt = 4249,30 € (oracle) — lu 4249,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : Lohnkosten-Gesamt = 2961,96 € (oracle) — lu 2961,96 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : Lohnkosten-Gesamt = 2374,84 € (oracle) — lu 2374,84 €"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "wahl_m01_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M01 Jonas Weber",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m01_2026-09": "3743,52 €",
+        "wahl_m01_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M01 Jonas Weber",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m01_2026-10": "3937,28 €",
+        "wahl_m02_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M02 Emre Kaya",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m02_2026-09": "3300,20 €",
+        "wahl_m02_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M02 Emre Kaya",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m02_2026-10": "4023,00 €",
+        "wahl_m03_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M03 Camille Perrin",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m03_2026-09": "3460,72 €",
+        "wahl_m03_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M03 Camille Perrin",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m03_2026-10": "3733,68 €",
+        "wahl_m04_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M04 Oliver Grant",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m04_2026-09": "4104,30 €",
+        "wahl_m04_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M04 Oliver Grant",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m04_2026-10": "3534,10 €",
+        "wahl_m05_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M05 Lukas Brandt",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m05_2026-09": "3581,70 €",
+        "wahl_m05_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M05 Lukas Brandt",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m05_2026-10": "3541,50 €",
+        "wahl_m06_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M06 Andrei Popescu",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m06_2026-09": "3202,24 €",
+        "wahl_m06_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M06 Andrei Popescu",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m06_2026-10": "3763,36 €",
+        "wahl_m07_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M07 Kamil Nowak",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m07_2026-09": "3895,10 €",
+        "wahl_m07_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M07 Kamil Nowak",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m07_2026-10": "4143,30 €",
+        "wahl_m08_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M08 Léa Martin",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m08_2026-09": "3367,00 €",
+        "wahl_m08_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M08 Léa Martin",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m08_2026-10": "3827,40 €",
+        "wahl_m09_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M09 Mehmet Yıldız",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m09_2026-09": "3322,70 €",
+        "wahl_m09_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M09 Mehmet Yıldız",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m09_2026-10": "3542,90 €",
+        "wahl_m10_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M10 Tobias Reim",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m10_2026-09": "3251,52 €",
+        "wahl_m10_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M10 Tobias Reim",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m10_2026-10": "3958,08 €",
+        "wahl_m11_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M11 Sarah Collins",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m11_2026-09": "3863,60 €",
+        "wahl_m11_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M11 Sarah Collins",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m11_2026-10": "4103,60 €",
+        "wahl_m12_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M12 Ioana Dumitru",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m12_2026-09": "2784,68 €",
+        "wahl_m12_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M12 Ioana Dumitru",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m12_2026-10": "3806,52 €",
+        "wahl_m13_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M13 Piotr Zieliński",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m13_2026-09": "3118,80 €",
+        "wahl_m13_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M13 Piotr Zieliński",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m13_2026-10": "3460,40 €",
+        "wahl_m14_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M14 Stefan Huber",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m14_2026-09": "4390,70 €",
+        "wahl_m14_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M14 Stefan Huber",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m14_2026-10": "4249,30 €",
+        "wahl_m15_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M15 Burak Şahin",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m15_2026-09": "2961,96 €",
+        "wahl_m15_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M15 Burak Şahin",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m15_2026-10": "2374,84 €"
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T07:14:26.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

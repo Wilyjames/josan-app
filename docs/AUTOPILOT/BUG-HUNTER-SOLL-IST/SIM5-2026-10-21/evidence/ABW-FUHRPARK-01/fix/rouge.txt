@@ -1,0 +1,117 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o6
+
+stdout | src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx > ABW-FUHRPARK-01 · apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① /fzliste — la colonne « Nr. » du permis, juste apres la creation
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx > ABW-FUHRPARK-01 · apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① /fzliste — la colonne « Nr. » du permis, juste apres la creation
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+stdout | src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx > ABW-FUHRPARK-01 · apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② /fzkosten — le montant corrige, juste apres le Speichern
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx > ABW-FUHRPARK-01 · apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② /fzkosten — le montant corrige, juste apres le Speichern
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+stdout | src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx > ABW-FUHRPARK-01 · apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ /fzzuord — la periode supprimee avec motif, dans l Historie ouverte
+✅ Supabase — Mode Team + Temps réel aktiv
+
+stderr | src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx > ABW-FUHRPARK-01 · apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ /fzzuord — la periode supprimee avec motif, dans l Historie ouverte
+[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).
+
+ ❯ src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx (6 tests | 3 failed) 11626ms
+     × ① /fzliste — la colonne « Nr. » du permis, juste apres la creation 6138ms
+     × ② /fzkosten — le montant corrige, juste apres le Speichern 1189ms
+     × ③ /fzzuord — la periode supprimee avec motif, dans l Historie ouverte 1267ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx > ABW-FUHRPARK-01 · apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ① /fzliste — la colonne « Nr. » du permis, juste apres la creation
+AssertionError: la table deja ouverte montre le numero, pas « — »: expected undefined to be 'FS-SIM5-M05' // Object.is equality
+
+- Expected:
+"FS-SIM5-M05"
+
++ Received:
+undefined
+
+ ❯ src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx:151:62
+    149|       // Et c est CE QUE L ECRAN MONTRE qui est en cause.
+    150|       expect(amSchirm.fuehrerscheine.m05 && amSchirm.fuehrerscheine.m0…
+    151|         "la table deja ouverte montre le numero, pas « — »").toBe("FS-…
+       |                                                              ^
+    152|     } finally { m.abmelden(); }
+    153|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx > ABW-FUHRPARK-01 · apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ② /fzkosten — le montant corrige, juste apres le Speichern
+AssertionError: le tableau deja ouvert montre 55, pas 45: expected 45 to be 55 // Object.is equality
+
+- Expected
++ Received
+
+- 55
++ 45
+
+ ❯ src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx:169:53
+    167|
+    168|       expect(amSchirm.kfzKosten[0].betrag,
+    169|         "le tableau deja ouvert montre 55, pas 45").toBe(55);
+       |                                                     ^
+    170|     } finally { m.abmelden(); }
+    171|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx > ABW-FUHRPARK-01 · apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ /fzzuord — la periode supprimee avec motif, dans l Historie ouverte
+AssertionError: l Historie deja ouverte ne la montre plus: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx:186:54
+    184|
+    185|       expect(amSchirm.zuordnungen.some((z) => z.id === periode.id),
+    186|         "l Historie deja ouverte ne la montre plus").toBe(false);
+       |                                                      ^
+    187|     } finally { m.abmelden(); }
+    188|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Netz weg
+ ❯ QueryClient.m.queryClient.invalidateQueries src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx:199:28
+    197|       m.queryClient.invalidateQueries = (filtre) =>
+    198|         (filtre && filtre.queryKey && filtre.queryKey[0] === "fuhrpark…
+    199|           ? Promise.reject(new Error("Netz weg"))
+       |                            ^
+    200|           : echte(filtre);
+    201|       await expect(m.fp.kfzKostenSpeichern({ ...zeile, betrag: 77 }),
+ ❯ refresh src/modules/fuhrpark/hooks.js:25:19
+ ❯ Object.kfzKostenSpeichern src/modules/fuhrpark/hooks.js:31:7
+ ❯ src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx:201:7
+ ❯ ../../../../josan-pose/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "src/modules/fuhrpark/__tests__/sim5-abw-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "④ une relecture qui echoue ne change pas une ecriture reussie en echec". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+     Errors  1 error
+   Start at  06:33:27
+   Duration  20.41s (transform 8.99s, setup 7.07s, import 465ms, tests 11.63s, environment 0ms)
+

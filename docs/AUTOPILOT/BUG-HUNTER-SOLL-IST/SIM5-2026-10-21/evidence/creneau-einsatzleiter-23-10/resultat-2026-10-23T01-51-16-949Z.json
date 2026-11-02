@@ -1,0 +1,16 @@
+{
+  "quand": "2026-10-23T01:51:16.694Z",
+  "compte": "p-rolle-einsatzleiter",
+  "build_servi": "index-6_SYAMZ3.js",
+  "a": {
+    "label": "(a) Stammdaten lisibles + ecriture refusee avec motif",
+    "menu_present": false,
+    "verdict": "Entree de menu 'Stammdaten' (stamm) ABSENTE sous einsatzleiter -- le droit de lecture annonce par STAGING POSE n'est pas visible a l'ecran. Blanc honnete, pas invente."
+  },
+  "c": {
+    "label": "(c) RES-MUET sur UnbestaetigtBoard",
+    "menu_present": false,
+    "verdict": "Entree de menu 'Bestätigungen' (unbest) ABSENTE/non trouvee sous einsatzleiter -- blanc honnete."
+  },
+  "verdict_global": "cf. r.a et r.c"
+}

@@ -1,0 +1,121 @@
+{
+  "schema": "t15b-ist-chapitre-v1",
+  "chapitre": 23,
+  "lot": "T15-B",
+  "quand": "2026-10-25T08:48:38.556Z",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "regle": "Lecture seule : rien n est publie, assigne, verifie, envoye ni partage.",
+  "note_de_methode": "Mes trois premiers essais ont vise des ancres inexistantes (menue-eintrag-koordination, -whatsapp, -bestaetigungen). Les vraies sont menue-eintrag-koord, -wa, -unbest/-bestaetigungen. L entree absente du premier releve etait mon erreur d adressage, pas un manque de l app.",
+  "instances": [
+    {
+      "id": "S113",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S113.P01": null,
+        "S113.P02": null,
+        "S113.P03": null,
+        "S113.N01": null
+      },
+      "mecanisme_observe": "Schwarzes Brett en service : le Postfach de A porte des Anschlaege reels (VT2609-BE-EL4 : Der Unterkunftsplan hat sich geaendert, bitte am Schwarzen Brett bestaetigen), signe p-rolle-einsatzleiter le 07.10.26. Showroom : oeffentlich/privat + An das Team senden. Ecran des accuses : /unbest/kw43-2026, MITARBEITER-ANSICHT, etats bestaetigt.",
+      "motif": "Les quatre assertions portent sur une consigne publiee par le scenario ; publier, accuser et rappeler sont des ecritures. S113.N01 exigerait en plus de poser un accuse depuis une vue salarie ouverte par un Administrator.",
+      "preuve": [
+        "evidence/CH23/chap23.json",
+        "evidence/S113-bestaetigungen/sonde.json",
+        "evidence/S098/"
+      ]
+    },
+    {
+      "id": "S114",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S114.P01": null,
+        "S114.P02": null,
+        "S114.P03": null,
+        "S114.N01": "ACQUIS PARTIEL : les tats OFFEN / ERLEDIGT / GEPRUEFT / UNZUREICHEND coexistent sur des taches reelles et un bac Zu pruefen (7) les separe - Erledigt ne vaut pas gepruft"
+      },
+      "mecanisme_observe": "/koord offre + Aufgabe zuweisen ; /todos tient le panneau de taches avec ses filtres (meine, ueberfaellig, blockiert, zu_pruefen, baustelle, verantwortlich) et son statut par ligne.",
+      "motif": "Pas de chantier B donc pas de tache B (S114.P01 exige la tache B) ; assigner, demarrer, bloquer, annoncer la realisation sont des ecritures.",
+      "preuve": [
+        "evidence/CH23/chap23.json",
+        "evidence/CH23/tl-aufgaben.png",
+        "evidence/CH23-CH24/tl-koord.png"
+      ]
+    },
+    {
+      "id": "S115",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S115.P01": null,
+        "S115.P02": null,
+        "S115.P03": null,
+        "S115.N01": "non mesuree proprement (il faudrait comparer plusieurs origines de taches) : non comptee",
+        "S115.N02": "sans objet pour un lot qui n ecrit pas"
+      },
+      "mecanisme_observe": "L etat UNZUREICHEND est porte par une tache reelle ; /todos compte Pruefen 8 et gepruft 5 ; le cycle complet a deja ete exerce par une sonde (Sonde VT2609 - cycle complet Pruefung 06.10).",
+      "motif": "Refus, correction puis verification sont des ecritures.",
+      "preuve": [
+        "evidence/CH23/chap23.json",
+        "evidence/CH23/tl-aufgaben.png"
+      ]
+    },
+    {
+      "id": "S116",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S116.P01": null,
+        "S116.P02": null,
+        "S116.P03": "moitie etats distincts observee (GELESEN vs NEU par rapport)",
+        "S116.N01": "NON EPROUVEE et ne le sera pas par ce lot : demanderait de manipuler le temps",
+        "S116.N02": "ACQUIS : lu et traite sont deux informations distinctes - deux gestes separes (koordination.koordination.bericht-als-gelesen et bericht-status-setzen) et affichage GELESEN vs NEU"
+      },
+      "mecanisme_observe": "/ziele : + Ziel anlegen. /ueberwachung : ancres teamleiter-ueberwachung-abteilungen/-filter/-zugewiesen, Aufgabe 17, Erledigt 9, gepruft 3. /berichte (chefin) : Bericht 26, rapports reels par emetteur avec leur etat (Einsatzleitung GELESEN, Teamleiter NEU, Wochenbericht KW 40).",
+      "motif": "Objectif, echeance et rapport du scenario n existent pas ; les poser est une ecriture.",
+      "preuve": [
+        "evidence/CH23/tl-ziele.png",
+        "evidence/CH23/tl-ueberwachung.png",
+        "evidence/CH23-CH24/gf-berichte.png"
+      ]
+    },
+    {
+      "id": "S117",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S117.P01": "portee publique/privee nommee par l ecran (presence)",
+        "S117.P02": null,
+        "S117.P03": null,
+        "S117.N01": "eclairee, non fermee : les gestes offerts sont Alle Texte kopieren / Kopieren / Als Bild senden - l app prepare et copie, elle ne pretend pas envoyer",
+        "S117.N02": null
+      },
+      "mecanisme_observe": "/showroom : oeffentlich 2, privat 3, bouton An das Team senden. /wa/kw43-2026 : URL datee par semaine, gestes de copie et d envoi d image.",
+      "motif": "Prouver les gardes demande de jouer un partage reel jusqu au bout.",
+      "preuve": [
+        "evidence/CH23/el-showroom.png",
+        "evidence/CH23-CH24/tl-whatsapp.png"
+      ]
+    }
+  ],
+  "bilan": {
+    "PASS": 0,
+    "PASS_PARTIEL": 0,
+    "FAILED": 0,
+    "BLOCKED_AMONT": 5,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  },
+  "acquis_partiels": [
+    "S114.N01",
+    "S116.N02",
+    "eclairage S117.N01"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "nr": "S38",
+  "titre": "Die Matrix wird geregelt : wer bestätigt STELLVERTRETEND",
+  "verdikt": "ROUGE",
+  "motif": "REJOUE REELLEMENT sur le vrai reglage de la maison (VERWALTUNG > Stammdaten > Schreibrechte, domaine « Bestätigungen (stellvertretend) ») — geste complet, deux passages independants concordants. Etat de depart LU : ADMINISTRATOR(coche, disabled), GESCHÄFTSFÜHRUNG(coche, disabled), TEAMLEITER(decoche), EINSATZLEITUNG(coche) — conforme mot pour mot au scenario. Octroi JOUE : clic sur la case Teamleiter → cochee ; ADMINISTRATOR et GESCHÄFTSFÜHRUNG restent coches ET disabled (tentative de lecture de leur etat confirme `disabled:true` — l'unentziehbar est un FAIT d'ecran, pas une supposition). Retrait JOUE : bouton « Standard » → Teamleiter redevient decoche, ADMINISTRATOR/GESCHÄFTSFÜHRUNG/EINSATZLEITUNG intacts — sol rendu et RELU apres coup, deux fois, aucune trace laissee dans les Stammdaten. Verlauf LU : une ecriture reelle « Schreibrecht geändert → Schreibrecht geändert » horodatee 05.09.2026 05:32, tag `recht-geaendert:bestaetigung`, acteur nomme — le changement de droit EST trace. En revanche la chaine « confirmation par procuration d'une Schicht reelle → Durchführung → Lohn → notification a Yusuf » n'a PAS pu etre lue cette session : le Board Unbestätigt de toute la maison affichait « WER HAT NICHT BESTÄTIGT (0) — Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt » (zero ligne, pour QUICONQUE, pas seulement Yusuf) — il fallait donc SEMER une Schicht non confirmee pour Yusuf Demir avant de pouvoir juger le bouton « Rückmeldung erfassen » avec ou sans le droit. Le semis a ete TENTE reellement (Wochenplan → creation du Kasten B-A2-04, jour Do coche, clic reel sur « + Mitarbeiter », Funktion « 300 SAS » selectionnee, nom « Yusuf Demir » saisi dans le champ « Gemeldet als », panneau referme) mais l'ECRITURE NE PERSISTE PAS : releu apres fermeture du panneau ET apres un F5 complet, ni le Wochenplan ni le Board Unbestätigt ne portent Yusuf Demir. La cause n'est pas tranchee (defaut d'ecran sur ce champ StabilesFeld pour une ligne fraichement ajoutee, OU defaut de la sonde qui ecrit par evenement synthetique plutot que par frappe reelle) ; elle est MESUREE, pas devinee, et nommee dans rot avec ecran_manquant a false (l'ecran existe et repond, la persistance de CETTE ecriture precise est ce qui manque). Faute de ce sol, les cellules Bestätigung (refus AVANT/confirmation APRES sur Yusuf), la marque §3.4 nominative, Durchführung/Lohn (111,50 €), la retroactivite apres retrait du droit et la notification MA5 restent NON LUES. Rendu ROUGE (cellules lues + cellules non lues nommees), jamais SANS_MESURE : la matrice des droits elle-meme, coeur du scenario, a ete integralement rejouee et verifiee au geste.",
+  "sonde": "scripts/v10/schirm/proben/s38-play-voie2.schirm.mjs et scripts/v10/schirm/proben/s38-full-voie2.schirm.mjs (via _s37-38-39-play-voie2-gemeinsam.mjs, _s38-full-voie2-gemeinsam.mjs), deux lauf ROUGE (11/13 puis 9/12 assertions, echecs concentres sur le semis Yusuf et un 401 admin-accounts deja note sans rapport) — docs/AUTOPILOT/V10/SCHIRM-VOIE2.json ; capture docs/AUTOPILOT/V10/BILDER/2026-09-05/s38-seed-kasten.png",
+  "akte": [
+    {
+      "akt": "Administrator ouvre VERWALTUNG > Stammdaten > onglet Schreibrechte, lit la ligne « Bestätigungen (stellvertretend) »",
+      "bildschirm": "Stammdaten > Schreibrechte",
+      "knopf": "cases a cocher par role",
+      "gelesen": "ADMINISTRATOR(coche,disabled) · GESCHÄFTSFÜHRUNG(coche,disabled) · TEAMLEITER(decoche) · EINSATZLEITUNG(coche) · tous les autres roles decoches",
+      "verdikt": "conforme — etat de depart exact du scenario"
+    },
+    {
+      "akt": "Teamleiter (bascule de profil), ouvre KOMMUNIKATION > Bestätigungen, cherche un bouton d'action AVANT le droit",
+      "bildschirm": "Bestätigungen (Unbestätigt-Board)",
+      "knopf": "« Rückmeldung erfassen » (par ligne)",
+      "gelesen": "aucune ligne « non confirme » n'existe pour QUICONQUE dans toute la maison (« Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt ») — donc aucun bouton nulle part, avec ou sans droit",
+      "verdikt": "non concluant en l'etat : l'absence du bouton ne distingue pas ici « refus par manque de droit » de « rien a confirmer » — necessite une ligne reelle (voir rot)"
+    },
+    {
+      "akt": "Geschäftsführung coche la case Teamleiter sur le domaine bestaetigung",
+      "bildschirm": "Stammdaten > Schreibrechte",
+      "knopf": "case Teamleiter",
+      "gelesen": "apres clic : TEAMLEITER coche ; ADMINISTRATOR et GESCHÄFTSFÜHRUNG restent coches ET disabled (verifie explicitement)",
+      "verdikt": "conforme — le droit s'ouvre, l'unentziehbar tient"
+    },
+    {
+      "akt": "Tentative de semis : Wochenplan, Kasten B-A2-04, jour Do, « + Mitarbeiter », Funktion 300 SAS, nom Yusuf Demir",
+      "bildschirm": "Wochenplan > detail du Kasten B-A2-04",
+      "knopf": "+ Mitarbeiter (bouton reel repere dans le DOM du jour) puis champs Funktion/Gemeldet als",
+      "gelesen": "la ligne apparait dans le DOM immediatement apres saisie ; apres fermeture du panneau ET apres F5, ni le Wochenplan ni le Board Unbestätigt ne portent « Yusuf Demir »",
+      "verdikt": "semis TENTE, NON PERSISTE — mesure, cause non tranchee (voir motif)"
+    },
+    {
+      "akt": "Teamleiter, F5, retente une action sur le Board apres l'octroi du droit",
+      "bildschirm": "Bestätigungen (Unbestätigt-Board)",
+      "knopf": "« Rückmeldung erfassen »",
+      "gelesen": "toujours aucune ligne ni bouton (le semis n'ayant pas persiste) ; le Board reste a 0 non-confirmes",
+      "verdikt": "non lue — meme cause que ci-dessus, pas un verdict sur le droit lui-meme"
+    },
+    {
+      "akt": "PROTOKOLL > Verlauf, recherche des ecritures de changement de droit",
+      "bildschirm": "Verlauf (wer hat was getan)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "une ligne « Schreibrecht geändert → Schreibrecht geändert » le 05.09.2026 05:32, tag recht-geaendert:bestaetigung, acteur nomme",
+      "verdikt": "conforme — le changement de droit EST trace au Verlauf (au moins une des deux ecritures attendues, lue reellement)"
+    },
+    {
+      "akt": "Geschäftsführung, clic sur « Standard » pour rendre le sol du domaine bestaetigung",
+      "bildschirm": "Stammdaten > Schreibrechte",
+      "knopf": "Standard",
+      "gelesen": "TEAMLEITER redevient decoche ; ADMINISTRATOR/GESCHÄFTSFÜHRUNG/EINSATZLEITUNG intacts — relu deux fois (deux passages independants), identique",
+      "verdikt": "conforme — sol rendu, aucune trace laissee dans les Stammdaten"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Semis d'une Schicht non confirmee pour Yusuf Demir (B-A2-04, Do) — condition prealable a tout le reste du scenario",
+      "wo": "Wochenplan > Kasten B-A2-04 > jour Do > champ « Gemeldet als »",
+      "erwartet": "la ligne Yusuf Demir apparait et persiste dans le Wochenplan et dans le Board Unbestätigt apres F5",
+      "gelesen": "la saisie disparait apres fermeture du panneau et apres F5 — ecran_manquant non tranche (voir motif) ; le Kasten B-A2-04 lui-meme (vide) a persiste",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Refus AVANT / confirmation APRES avec marque §3.4 nominative « stellvertretend · [nom du Teamleiter] »",
+      "wo": "Board Unbestätigt, ligne Yusuf Demir",
+      "erwartet": "refus (bouton absent) avant le droit, bouton present + marque nominative apres",
+      "gelesen": "non lue : pas de ligne reelle disponible cette session (voir ci-dessus)"
+    },
+    {
+      "was": "Durchführung + Lohn (8,08 h · 111,50 €) — la paie vient de la Durchführung, pas de la confirmation",
+      "wo": "Durchführung 24.09 ; Lohn 09/2026, ligne Demir",
+      "erwartet": "anwesend 08:02, Ist 08:00-16:05, 111,50 € au Lohn-Monat",
+      "gelesen": "non lue : sans Schicht reelle, aucune Durchführung a constater ; Lohn-Monat verifie separement (Lohnbuchhaltung > Verwaltung > Lohn-Monat, atteint) ne porte aucune ligne « Demir » ce mois — coherent avec l'absence de Schicht, pas une mesure du montant attendu"
+    },
+    {
+      "was": "Retroactivite : la confirmation du 24.09 reste valide apres le retrait du droit le 05.10",
+      "wo": "meme ligne Board Unbestätigt, avant/apres retrait",
+      "erwartet": "toujours valide, marque intacte",
+      "gelesen": "non lue : aucune confirmation reelle n'a pu etre creee cette session"
+    },
+    {
+      "was": "Notification a Yusuf Demir (« bestaetigt_stellvertretend », en turc)",
+      "wo": "cloche du compte MA5 (lisible en vue empruntee, lecture seule)",
+      "erwartet": "1 notification, en turc",
+      "gelesen": "non lue : aucune confirmation reelle n'a ete emise cette session"
+    },
+    {
+      "was": "Anmeldung/sessions — le droit ouvert prend effet sur une session Teamleiter deja vivante apres un simple F5, sans reconnexion complete",
+      "wo": "session Teamleiter, avant/apres F5 + octroi",
+      "erwartet": "menu inchange, ecriture debloquee sans nouvelle authentification",
+      "gelesen": "F5 execute et session restee vivante (« barre laterale » confirmee) ; l'effet du droit sur un BOUTON reel n'a pas pu etre confirme faute de ligne a agir dessus (voir ci-dessus) — la partie « session survit au F5 » est en revanche verifiee"
+    }
+  ]
+}

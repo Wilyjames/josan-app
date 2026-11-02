@@ -1,0 +1,12 @@
+{
+  "familie": "tor-fahrgemeinschaftenRepository-aktualitaetPruefen",
+  "schirm": "fahrgemeinschaft",
+  "braucht": ["daten"],
+  "toren": ["fahrgemeinschaftenRepository.aktualitaetPruefen"],
+  "schritte": [
+    { "klick": "fg.reiter-vorschlaege", "nav": true },
+    { "warte": "fg.vorschlaege" },
+    { "fuelle": ".fg-bereich > .kf-lt-akt input[type=date]", "wert": "$eingabe.daten.datum" }
+  ],
+  "anmerkung": "Chemin : Fahrgemeinschaft › Vorschläge › champ « Tag » = le jour du geste (schirmHints K4 : « Fahrgemeinschaft › Vorschläge (ouverture du jour) »). La porte n'a PAS de bouton : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:60-67, un useEffect sur [datum, planSignatur, fahrzeuge.length] appelle fahrgemeinschaftenRepository.aktualitaetPruefen({ datum, eintraege: tagEintraege, fahrzeuge, sperreFn, fuehrerscheine }, \"System\") dès que le jour affiché change (plan ET Fuhrpark chargés, l.61) ; eintraege/fahrzeuge/fuehrerscheine sont calculés par l'écran (FahrgemeinschaftBereich.jsx:110-118), seul le jour se choisit. Ancres : la vue « fahrgemeinschaft » monte FahrgemeinschaftBereich sans startSeg (src/legacy/App.jsx:6007), donc sur « vorschlaege » (FahrgemeinschaftBereich.jsx:40, 47) au jour heute() (l.48) ; « fg.reiter-vorschlaege » = data-anker de l'onglet 🎯 Vorschläge (FahrgemeinschaftBereich.jsx:264) ; « fg.vorschlaege » = data-anker de la section que FgVorschlaege rend (FgVorschlaege.jsx:216), attendue pour que l'effet soit monté ; le champ « Tag » n'a pas d'ancre : DatumFeld (FahrgemeinschaftBereich.jsx:282-284) rend un <input type=\"date\"> (src/components/DatumFeld.jsx:85-87) dans la rangée .kf-lt-akt enfant DIRECT de .fg-bereich (l.262, 282) — les .kf-lt-akt des cartes (FgVorschlaege.jsx:324, 444) sont sous des <section>, donc hors du « > ». La recette de la maison vise le même champ : scripts/v10/schirm/proben/_rz-fg-gemeinsam.mjs:46-59 (tagSetzen, `.kf-lt-akt input[type=date]`), et be/fahrgemeinschaft-1.mjs:136, 171 (« aktualitaetPruefen : à l'ouverture du jour »). Aucun objet en dur : le jour vient de $eingabe.daten.datum."
+}

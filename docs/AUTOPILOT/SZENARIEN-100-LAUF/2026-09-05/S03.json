@@ -1,0 +1,54 @@
+{
+  "nr": "S03",
+  "titre": "Der Kasten, der sich nach der Bestaetigung bewegt",
+  "role": "mesureur — PASSAGE DE CONFIRMATION (voie5, apres S03.fix.json)",
+  "verdikt": "ROUGE",
+  "motif": "REJOUE A L'ECRAN apres reparation d'antraege/logic.js (schonEingeplantAmTag/TAUSCH_REFUS.doppelt), notifications/ereignisse.js (schichtAenderungNotif avec aenderung={feld,alt,neu}) et App.jsx (tauschAnwenden nomme desormais l'homme ET le chantier du doublon, meldeAenderung ecrit vorher/nachher dans le Verlauf). LE SOL RESTE ABSENT A L'ECRAN CE PASSAGE : Stammdaten ne porte toujours aucune trace de P-KETTE-S03/BS-KETTE-NORD (verifie par lecture complete de la page, deux fois), et KOMMUNIKATION > Anträge, relu integralement, ne porte AUCUN Schichttausch — le plateau visible (badge « 99+ ») appartient a d'autres scenarios de la campagne (Krankmeldungen T14-MA-*, etc.), rien qui nomme Ali/Hasan/Marek/BS-KETTE-NORD. LA CAUSE RESTE LA MEME QU'AU PASSAGE PRECEDENT (S03.json du 04→05.09, corroboree par S01/S16) : le sol de la chaine S01-S03 (le Kasten BS-KETTE-NORD, ses 20 Einsaetze CONFIRMES) n'a jamais ete construit, parce que S01 lui-meme reste bloque par un defaut AMONT qui n'est pas de la responsabilite du correcteur de S03 (le champ Name/GEMELDET ALS de la ligne Wochenplan revient vide apres rechargement — deja mesure, non repare ce lot). CE PASSAGE N'A PAS RESSEME LE SOL : la tentative aurait exige de recreer toute la chaine S01 (Kasten + 20 Einsaetze + 4 confirmations) pour ATTEINDRE l'acte que S03 corrige (le Schichttausch AVEC DOUBLON sur des Einsaetze deja confirmes) — un budget de plus d'une heure a lui seul, hors de portee du budget de cette voie partage entre trois scenarios (S03, S41, S42). DECOUVERTE INSTRUMENT SUPPLEMENTAIRE, la MEME que S41/S42 ce passage : meme si le sol avait ete recree, l'ACTE DE DEPART (Ali Demir depose le Schichttausch depuis son propre telephone, KOMMUNIKATION > Anträge, role Mitarbeiter) exige d'atteindre la vue d'un employe NOMME — et aucune tuile « Mitarbeiter » ni tuile nominative n'existe sous « Profil wechseln » du compte master (verifie ce passage pour S41 et S42, meme menu, meme absence). Le depot d'un Schichttausch cote employe serait donc, lui aussi, hors de portee de ce cadre de mesure depuis ce compte — un obstacle DISTINCT du defaut S01 et qui touche S03 en plus de lui. CE QUI A ETE REELLEMENT JOUE CE PASSAGE (lecture seule, sans ecriture, rien seme ni detruit) : la portee des ecrans que S03 nomme (Anträge, Bestätigung, Stammdaten) a ete reverifiee et rendue exactement comme au passage precedent — aucune regression, aucune amelioration visible a l'ecran, PARCE QUE LE SOL N'EXISTE TOUJOURS PAS pour faire jouer les corrections. La reparation logique elle-meme (schonEingeplantAmTag, le refus qui nomme l'homme et le chantier, la cloche qui dit l'heure, le Verlauf avant/apres) est prouvee par les bancs du correcteur (13+8+lint, deja lus dans S03.fix.json) mais N'A PU ETRE NI CONFIRMEE NI INFIRMEE A L'ECRAN ce passage, faute de matiere.",
+  "akte": [
+    { "akt": "Lecture complete de Stammdaten (role Administrator) — la troupe P-KETTE-S03 / BS-KETTE-NORD existe-t-elle ?", "bildschirm": "VERWALTUNG > Stammdaten", "knopf": "n/a (lecture)", "gelesen": "absente — aucune occurrence de « KETTE-S03 » ni « BAHNHOF »/« BRUECKE » associee (verification independante de celle du recon precedent, meme resultat)", "verdikt": "sol toujours manquant" },
+    { "akt": "Lecture complete de KOMMUNIKATION > Anträge — un Schichttausch nommant Ali/Hasan/Marek/BS-KETTE-NORD existe-t-il ?", "bildschirm": "KOMMUNIKATION > Anträge", "knopf": "n/a (lecture)", "gelesen": "plateau peuple (badge 99+) mais SANS AUCUNE mention de BS-KETTE-NORD ni des noms de la troupe S03 — les entrees visibles (T14-MA-B Krankmeldung, etc.) appartiennent a d'autres scenarios de la campagne partagee", "verdikt": "ROUGE — rien a lire pour S03 sur cet ecran" },
+    { "akt": "Lecture de Bestätigung (Unbestaetigt-Board) — la troupe S03/S01 y figure-t-elle ?", "bildschirm": "KOMMUNIKATION > Bestätigungen", "knopf": "n/a (lecture)", "gelesen": "ne contient ni « BS-KETTE-NORD » ni un des quatre noms de la troupe (Ali Demir, Marek Nowak, Hasan Yilmaz, Piotr Kowal)", "verdikt": "sol toujours manquant" },
+    { "akt": "Recherche d'une porte pour deposer un Schichttausch COTE EMPLOYE (role Mitarbeiter) depuis le compte master", "bildschirm": "Profil wechseln", "knopf": "n/a (lecture)", "gelesen": "tuiles disponibles : Administrator, Statistiker, Materialwirtschaft, LN-Management, Fuhrpark, Kraftstoff, Lohnbuchhaltung, Geschäftsführung, Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Projektmanager, Verwaltung — AUCUNE tuile « Mitarbeiter » ni tuile nominative", "verdikt": "ecran_manquant — l'acte de depart du scenario (l'employe depose sa demande) est hors de portee de ce compte" }
+  ],
+  "rot": [
+    {
+      "was": "Wochenplan — heures du jeudi seulement changees, retrait de confirmation cible (4 lignes, pas 10)",
+      "wo": "Kasten BS-KETTE-NORD, jour Donnerstag ; Unbestaetigt-Board",
+      "erwartet": "13:00-23:00 le jeudi seul ; 4 lignes rouvertes, 6 intactes",
+      "gelesen": "non joue : le prealable (Kasten + 20 Einsaetze CONFIRMES de S01) n'existe pas a l'ecran — cause amont deja nommee (defaut S01, non repare ce lot), pas repris ce passage faute de budget pour reconstruire toute la chaine",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Antraege — Schichttausch Ali<->Hasan REFUSE en nommant l'homme et le chantier (« Hasan Yilmaz ist an diesem Tag bereits eingeplant (BS-KETTE-NORD) »), rabattu et negocie",
+      "wo": "Antraege > Schichttausch, puis tauschAnwenden (Einsatzleitung)",
+      "erwartet": "refus nomme lisible a l'ecran, texte exact du fix",
+      "gelesen": "non joue : ni le sol (Einsaetze confirmes) ni la porte de depot cote employe ne sont atteignables ce passage — la reparation elle-meme est prouvee par le banc du correcteur (13 cas VERT, dont le refus nommant wer/wo) mais pas reconfirmee a l'ecran",
+      "ecran_manquant": true
+    },
+    {
+      "was": "Notifications — la cloche « Schicht geaendert » dit desormais l'heure (avant -> apres), pas seulement « Zeit/Ort/Datum wurde geaendert »",
+      "wo": "cloche de chaque homme du jeudi, Mitteilungen",
+      "erwartet": "texte « Uhrzeit: 06:00-16:00 -> 13:00-23:00 »",
+      "gelesen": "non joue : aucun changement d'heure sur un Einsatz confirme n'a pu etre declenche (sol absent)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Verlauf — la ligne schicht_geaendert porte desormais vorher/nachher (l'heure d'avant, l'heure d'apres), pas seulement ses consequences",
+      "wo": "PROTOKOLL > Verlauf, domaine plan",
+      "erwartet": "vorher=06:00-16:00, nachher=13:00-23:00",
+      "gelesen": "non joue, meme cause",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Fahrgemeinschaft, Unterkunft, Koordination, Durchführung/Lohn-Monat inchanges",
+      "wo": "Fahrgemeinschaft ; Unterkunft > Belegung ; Koordination ; Durchführung-Board ; Lohn-Monat 2026-09",
+      "erwartet": "voir tableau d'impact du scenario",
+      "gelesen": "non joues, meme cause (sol absent)",
+      "ecran_manquant": false
+    }
+  ],
+  "gesaet": [],
+  "sonde": "reprend le sol partage de S01 (toujours absent) ; lecture via s01-s03-lecture-finale.schirm.mjs (Anträge/Bestätigung/Stammdaten) — aucun semis tente ce passage, voir motif",
+  "joue_par": "voie5, port 4198, couloir de profil s100-voie5, lot {S03, S41, S42}",
+  "notes": "S03 n'a rien pu gagner ce passage au-dela de la reconfirmation honnete que le sol manque toujours et qu'une seconde porte (l'acces a un employe nomme depuis le compte master) manque aussi pour l'acte de depart. Recommandation pour le prochain passage : soit (a) un correcteur repare d'abord le defaut S01 (persistance du champ Name/GEMELDET ALS) ET la voie de mesure gagne un moyen d'atteindre un employe nomme (compte DPAPI dedie, ou tuile nominative sous Profil wechseln) avant de rejouer S01->S03 en chaine complete, soit (b) un mesureur au budget dedie (pas partage sur 3 scenarios) construit le sol minimal par les portes de repository (semis-soll.mjs) plutot qu'a l'ecran pur, pour au moins faire jouer et lire le refus de doublon de tauschAnwenden — cote Einsatzleitung seul, sans avoir besoin d'atteindre l'employe."
+}

@@ -1,0 +1,20 @@
+{
+  "nr": "K059",
+  "titre": "S35, le résidu — la porte réseau (migration dokumentregel_serverseitig)",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json (K059) ; supabase/migrations/20260905093000_s35_dokumentregel_serverseitig.sql",
+  "verdikt": "ANNULE",
+  "motif": "kein Bildschirm. Cette ligne décrit un trigger PostgreSQL (BEFORE INSERT OR UPDATE sur app_state) qui refuse au niveau RÉSEAU un changement du champ dokumentRegel par un profil sans le droit `dokumentregel.write` — avec le MÊME texte de refus, code 42501, que la porte déjà posée à l'ÉCRAN. La ligne elle-même le dit : les quatre profils autorisés au réseau sont EXACTEMENT ceux que l'écran nomme déjà (« aucun droit gagné ni perdu »). Il n'existe donc, par construction, AUCUN geste atteignable depuis l'écran normal (clic, formulaire, bouton) où l'écran laisserait passer un changement que le réseau refuserait : les deux gardes protègent la MÊME frontière. Observer la différence exigerait de contourner l'écran (appel direct au client Supabase depuis la console du navigateur) — ce n'est pas une situation qu'un geste d'écran minimal peut construire, et ce n'est pas non plus le mandat d'un mesureur (mesurer l'écran, pas forger des requêtes réseau à la main). Je n'ai pas cherché à savoir si la migration est APPLIQUÉE sur le projet Supabase réel (une lecture qui dépasserait la mesure d'écran) : que le trigger existe ou non en base ne change rien à l'absence de surface d'écran distincte pour cette ligne précise.",
+  "akte": [],
+  "rot": [
+    {
+      "was": "Le trigger réseau `dokumentregel_serverseitig` refuse un changement du champ dokumentRegel par un profil sans `dokumentregel.write`, avec le même texte que la porte de l'écran.",
+      "wo": "supabase/migrations/20260905093000_s35_dokumentregel_serverseitig.sql (aucun écran)",
+      "erwartet": "une cellule, un bouton, un motif de refus, une cloche, un fichier exporté ou une ligne de Verlauf qui porterait CE fait, distinctement de ce que l'écran garde déjà",
+      "gelesen": "aucune surface d'écran distincte trouvée : la garde réseau protège exactement la même frontière que la garde d'écran déjà en place, par construction (même quatre rôles) — rien à lire qui ne soit pas déjà lu à l'écran par la porte existante",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "aucune — lecture du registre et de la migration SQL uniquement ; aucun geste d'écran ne peut isoler ce fait de la garde d'écran déjà existante (kein Bildschirm)",
+  "joue_par": "voie4 (Sonnet, mesureur), 06.09.2026 — jugement rendu à la lecture du code, pas à l'écran."
+}

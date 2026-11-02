@@ -1,0 +1,79 @@
+{
+  "nr": "S85",
+  "titel": "Fünf Uhr morgens, kein Netz im Tunnel — le bandeau qui manquait",
+  "gelesen": [
+    "docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md l.3244-3272 (S85)",
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/85.json (rendu du mesureur)"
+  ],
+  "repariert": [
+    {
+      "was": "Le bandeau hors ligne de la COQUILLE — « Kein Netz · Du siehst zuletzt geladene Daten. » Le récit l'exige mot pour mot à 04:53 (« un bandeau dit clairement : hors ligne, la lecture est du déjà-chargé »). La sonde S85 a cherché /offline|hors ligne|kein netz|keine verbindung/i sur le corps de la page pendant page.setOfflineMode(true) et n'a trouvé QUE « Profil wird geladen … ».",
+      "wo": "src/components/NetzBand.jsx (neuf) — monté par src/AuthGate.jsx sur les DEUX écrans que la coquille rend elle-même : l'écran d'attente (loadingScreen) et l'accueil de connexion",
+      "beweis": "src/components/__tests__/agenten-szenario-s85-band-im-tunnel.test.js ① — le composant est RENDU, navigator feint : hors ligne les deux phrases sont là et le filtre EXACT de la sonde (/offline|hors ligne|kein netz|keine verbindung/i) trouve enfin quelque chose ; en ligne le rendu est la chaîne vide ; ② le câblage des deux écrans d'AuthGate est lu à la source. 15 tests verts.",
+      "ursache": "OfflineLeiste disait bien la coupure — mais elle vit DANS App, qui n'est pas encore monté pendant un démarrage à froid. Entre la page ouverte et le profil lu, la coquille était seule, et muette. Le S57 lui avait appris à ne pas mettre l'homme dehors ; personne ne lui avait appris à DIRE pourquoi rien ne bouge."
+    },
+    {
+      "was": "L'aveu sur la LECTURE dans le bandeau de l'app : OfflineLeiste promettait que les SAISIES partiraient plus tard — vrai, et la moitié de la vérité. L'autre moitié est ce que la personne a sous les yeux : des chiffres qui datent du dernier chargement (signature d'échec du S85 : croire un Wochenplan qui a peut-être changé).",
+      "wo": "src/components/OfflineLeiste.jsx — une phrase, hors ligne SEULEMENT (en ligne elle serait fausse)",
+      "beweis": "src/components/__tests__/agenten-szenario-s85-band-im-tunnel.test.js ③ — la bande est RENDUE en mode équipe : hors ligne la promesse d'envoi ET l'aveu de lecture sont à l'écran ; en ligne, sans rien en file, le rendu reste vide (n°117 intact)."
+    },
+    {
+      "was": "Aucun état réseau en double : le bandeau de la coquille est un composant à part, jamais à l'écran en même temps qu'OfflineLeiste (dès qu'App est rendu, la coquille ne rend plus rien). Le n°117 (« un seul bandeau dit l'état du réseau ») n'est pas entamé.",
+      "wo": "src/AuthGate.jsx (aucun import ni montage d'OfflineLeiste) + src/components/NetzBand.jsx",
+      "beweis": "banc S85 ② dernier cas + n117-offline-ein-band.test.js rejoué vert (7 tests)."
+    },
+    {
+      "was": "Le bandeau de la coquille tient DEBOUT SANS le CSS de la maison : styles.js n'est injecté que par App.jsx. Style entièrement inline (position/fond/couleur), role=status + aria-live=polite, no-print.",
+      "wo": "src/components/NetzBand.jsx",
+      "beweis": "banc S85 ① — assertions sur style=\"…position:fixed…\" et background:#334155 dans le HTML rendu, plus role/aria-live/no-print."
+    },
+    {
+      "was": "L'état de DÉPART vient d'une lecture directe de navigator.onLine, pas d'un événement : un rechargement DÉJÀ hors ligne (le cas exact du S85) n'émet aucune transition `offline`. Même prix que le n°166 pour la file d'attente, payé une seule fois. Les deux transitions (`online`/`offline`) sont ensuite écoutées puis rendues — la remontée à la surface à 05:10 efface le bandeau toute seule.",
+      "wo": "src/components/NetzBand.jsx (useState(netzWeg) + effet d'abonnement)",
+      "beweis": "banc S85 ① — les trois cas rendus sans qu'aucun effet ne tourne (renderToStaticMarkup), plus la lecture de useState(netzWeg) et des deux addEventListener/removeEventListener."
+    },
+    {
+      "was": "La règle du S57 tenue mot pour mot : `navigator.onLine === false` est le SEUL fait retenu. `undefined` (navigateur sans l'information) ne fait accuser personne, et l'absence totale de `navigator` ne jette pas.",
+      "wo": "src/components/NetzBand.jsx — netzWeg(), même règle que profilWartefrist({online})",
+      "beweis": "banc S85 ① — deux cas dédiés : navigator sans onLine → rendu vide ; navigator absent → ne jette pas, rendu vide."
+    }
+  ],
+  "offen": [
+    "Le double tap du récit (04:58, « une seule entrée en file ») N'A PAS été mesuré par la sonde et n'a donc pas été jugé. LU au passage, sans verdict d'écran : la garde existe déjà — src/modules/bestaetigung/components/SchichtBestaetigung.jsx passe `busy` en `disabled` sur les quatre boutons (l.79, 85, 105, 108). Rien n'a été touché là : un banc ne s'écrit pas sur une lecture de code.",
+    "Les cellules du tableau d'impact qui exigent un SOL (Schicht 14.09 sur P-BST-FULDA-SUED, Ist-Zeiten 21:58–06:04, AZK +8,10 h, cloche 05:10, Verlauf 2 lignes 04:53/05:10) restent non mesurées : le mesureur a atteint les écrans (DurchfuehrungBoard, SchichtBestaetigung, VerlaufView) sans rien semer. Elles demandent un nouveau lauf SCHIRM avec semis.",
+    "Verlauf « 2 lignes, geste et envoi distincts » (04:53 Erfassung / 05:10 Übertragung) : non mesuré, donc non jugé et non touché.",
+    "La connexion réelle d'un mitarbeiter hors ligne au démarrage à froid, et les 18 min hors ligne, n'ont pas été rejouées (compte-témoin partagé par tout le lot — la même prudence qu'au S57).",
+    "PAS DE MOI : src/__tests__/n158-kein-akt-ohne-spur.test.js ⑩ est ROUGE dans l'arbre de travail sur `verwaltung.psaLieferungStornieren` (« dispense inutile — cette méthode trace, son nom doit sortir de BEKANNT »). C'est le chantier d'un correcteur voisin qui écrit en ce moment dans src/modules/verwaltung/repository.js (fichier modifié, non commité) : la méthode a appris à tracer et sa dispense n'a pas encore été retirée de la liste. Aucun de mes fichiers n'est un repository. Je n'y touche pas."
+  ],
+  "fichiers": [
+    "src/components/NetzBand.jsx",
+    "src/AuthGate.jsx",
+    "src/components/OfflineLeiste.jsx",
+    "src/components/__tests__/agenten-szenario-s85-band-im-tunnel.test.js"
+  ],
+  "tests_verts": true,
+  "tests": {
+    "befehl": "npx vitest run src/components/__tests__/agenten-szenario-s85-band-im-tunnel.test.js src/components/__tests__/n117-offline-ein-band.test.js src/components/__tests__/band-nennt-was-wartet-n404-suite.test.js src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js src/__tests__/authgate.profil-laden.test.js src/lib/__tests__/agenten-szenario-s57-der-tunnel-ohne-ende.test.js src/__tests__/agenten-responsive-shell.test.jsx src/__tests__/agenten-r23-anmeldeschirm-sechs-sprachen.test.js src/__tests__/agenten-widerlegt-r23-anmeldung.test.js src/__tests__/agenten-r23-sitzung-passwort-und-profil.test.js --no-file-parallelism",
+    "ergebnis": "10 fichiers verts, 140 tests verts",
+    "zweiter_lauf": "npx vitest run src/__tests__/agenten-axe-r23-a2-eine-sitzung-von-ende-zu-ende.test.js src/__tests__/agenten-axe-r23-a7-die-panne-beschuldigt-niemanden.test.js src/__tests__/agenten-bauD-app-zusage-kachel-feld-2026-09-04.test.js src/__tests__/agenten-fix-r23-k1828-anmeldung-contraste-compose.test.js src/__tests__/agenten-r06-das-entzogene-recht-wartet-auf-morgen.test.js src/modules/pwa/__tests__/agenten-nachspiel-nichtreste-kaltstart-offline.test.js src/__tests__/agenten-r24-die-schale-die-offline-luegt.test.js src/lib/__tests__/n429-ein-feld-geaendert-zwei-schluessel-geschrieben.test.js --no-file-parallelism → 8 fichiers verts, 123 tests verts",
+    "n158": "ROUGE, cause étrangère nommée dans offen[] (verwaltung.psaLieferungStornieren, correcteur voisin en cours d'écriture)",
+    "eslint": "npx eslint src/AuthGate.jsx src/components/NetzBand.jsx src/components/OfflineLeiste.jsx src/components/__tests__/agenten-szenario-s85-band-im-tunnel.test.js → 0 problème"
+  },
+  "i18n_manquant": [
+    {
+      "de": "Du siehst zuletzt geladene Daten.",
+      "fr": "Tu vois les données du dernier chargement.",
+      "en": "You are seeing the most recently loaded data.",
+      "tr": "Son yüklenen verileri görüyorsun.",
+      "pl": "Widzisz ostatnio wczytane dane.",
+      "ro": "Vezi datele încărcate ultima dată."
+    }
+  ],
+  "i18n_vorhanden": [
+    "« Kein Netz » est déjà traduit dans les cinq langues (src/i18n.auto.js l.2323 fr, 8584 en, 14809 tr, 21069 pl, 27296 ro) — le bord du récit « le bandeau en allemand sur un écran turc » est donc à moitié tenu ; il le sera entièrement dès que la phrase ci-dessus entrera."
+  ],
+  "css_manquant": [
+    ".off-alt{margin-left:8px;opacity:.9}  /* S85 — l'aveu de lecture du bandeau OfflineLeiste, à poser à côté de .off-fremd (src/styles.js l.3942). Purement cosmétique : sans lui le texte s'affiche quand même, seulement collé à son voisin. */"
+  ],
+  "notes": "Le rouge du mesureur est un VRAI rouge, et un DÉFAUT de ce qui existe (aucun écran ne manquait : ecran_manquant=false). Il est réparé au bon étage. Ce que le S57 avait donné à la coquille — ne pas mettre l'homme dehors quand le câble tombe — elle le tenait ; ce qui lui manquait était de DIRE pourquoi rien ne bouge. Et ce silence n'est pas neutre : le récit enchaîne à 04:58 sur le double tap d'Osman, qui naît exactement de là. Deux phrases, pas une de plus : ce qui manque (le réseau), et ce que vaut ce qu'on lit (du déjà-chargé). Le bandeau ne paraît QUE hors ligne. Le choix d'un composant à part (NetzBand) plutôt qu'un bout de JSX dans AuthGate est ce qui rend la réparation MESURABLE : AuthGate ne se monte pas dans un banc sans Supabase, NetzBand se monte en trois lignes — et le banc mesure donc le RENDU, jamais une lecture de code. Le n°117 n'est pas entamé : les deux bandeaux ne sont jamais à l'écran en même temps, la coquille ne rendant plus rien dès qu'App est là. AUCUN SEMIS, aucune écriture en base : cette réparation est entièrement dans la coquille. src/legacy/App.jsx n'a PAS été touché (partagé ce soir). src/styles.js et src/i18n*.js non touchés — rendus en css_manquant / i18n_manquant."
+}

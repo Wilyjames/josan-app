@@ -1,0 +1,95 @@
+// Registry of forms that currently contain an unfinished entry.
+//
+// Since the decision of 06.09.2026, this registry no longer delays a real
+// Service Worker update: public/sw.js activates and reloads automatically.
+// It remains useful for chunk-error fallbacks that happen before a new worker
+// has taken control.
+
+const laufende = new Set();
+const hoerer = new Set();
+
+function melde() {
+  const laeuft = laufende.size > 0;
+  for (const h of Array.from(hoerer)) {
+    try { h(laeuft); } catch { /* one listener must not block the others */ }
+  }
+}
+
+/** Register a screen with an unfinished entry. Returns its release function. */
+export function eingabeBeginnt(id) {
+  if (!id) return () => {};
+  const vorher = laufende.size;
+  laufende.add(id);
+  if (laufende.size !== vorher) melde();
+  return () => eingabeEndet(id);
+}
+
+/** Mark a registered entry as completed or abandoned. */
+export function eingabeEndet(id) {
+  if (laufende.delete(id)) melde();
+}
+
+export function eingabeLaeuft() {
+  return laufende.size > 0;
+}
+
+export function beobachteEingaben(fn) {
+  if (typeof fn !== "function") return () => {};
+  hoerer.add(fn);
+  return () => { hoerer.delete(fn); };
+}
+
+/** Test-only reset of the in-memory registry. */
+export function eingabenVergessen() {
+  const hatte = laufende.size > 0;
+  laufende.clear();
+  if (hatte) melde();
+}
+
+/** A focused text field with a value counts as an unfinished entry. A SELECT
+ *  does not: its choice is complete the moment it is made, and the week
+ *  selector of the Wochenplan, always focused with a value after a change,
+ *  held every chunk reload back (02.10.2026). */
+export function eingabeImDom(dokument) {
+  const d = dokument || (typeof document === "undefined" ? null : document);
+  const el = d && d.activeElement;
+  if (!el) return false;
+  const tag = String(el.tagName || "").toUpperCase();
+  if (el.isContentEditable) return String(el.textContent || "").trim() !== "";
+  if (tag !== "INPUT" && tag !== "TEXTAREA") return false;
+  const typ = String(el.type || "").toLowerCase();
+  if (typ === "checkbox" || typ === "radio" || typ === "file" || typ === "submit" || typ === "button") return false;
+  return String(el.value || "").trim() !== "";
+}
+
+// ============================================================
+//  16.10.2026 · ORDRE DE WILFRID — « l'application se déconnecte trop vite…
+//  ça se déconnecte brutalement à cause d'un update ou de je ne sais quoi ».
+//  La garde ne voyait que la SAISIE : un formulaire inscrit, ou un champ
+//  texte en focus avec une valeur. Qui travaillait SANS taper — lire le
+//  plan, ouvrir un tiroir, cocher, glisser — comptait « libre », et la page
+//  se rechargeait sous ses doigts. Le travail, c'est l'ACTIVITÉ : tant que
+//  la main a touché la page il y a moins de RUHE_MS, le rechargement
+//  attend. L'update reste automatique (Wortlaut 371) : il part à la
+//  première accalmie, jamais pendant le geste.
+// ============================================================
+export const RUHE_MS = 45_000;
+let letzteAktivitaet = 0;
+let bewacht = false;
+export function aktivitaetBewachen(ziel) {
+  const w = ziel || (typeof window === "undefined" ? null : window);
+  if (!w || bewacht) return;
+  bewacht = true;
+  const jetzt = () => { letzteAktivitaet = Date.now(); };
+  for (const ev of ["pointerdown", "keydown", "touchstart", "wheel"])
+    w.addEventListener(ev, jetzt, { passive: true, capture: true });
+}
+export function handWarGeradeDa(now = Date.now()) {
+  return letzteAktivitaet > 0 && now - letzteAktivitaet < RUHE_MS;
+}
+/** Test-only reset of the activity memory. */
+export function aktivitaetVergessen() { letzteAktivitaet = 0; }
+
+export function saisieLaeuftIrgendwo(dokument) {
+  return eingabeLaeuft() || eingabeImDom(dokument) || handWarGeradeDa();
+}

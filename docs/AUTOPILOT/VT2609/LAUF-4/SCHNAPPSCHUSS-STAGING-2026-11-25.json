@@ -1,0 +1,2036 @@
+{
+ "art": "SCHNAPPSCHUSS-STAGING",
+ "ecarts": [
+  {
+   "anzahl": 29,
+   "art": "avis_kv_sans_ligne",
+   "domaene": "notifications",
+   "ref": "2026-10 dokument_ablauf"
+  },
+  {
+   "anzahl": 1,
+   "art": "avis_kv_sans_ligne",
+   "domaene": "notifications",
+   "ref": "2026-10 stellungnahme_offen"
+  },
+  {
+   "anzahl": 1,
+   "art": "avis_kv_sans_ligne",
+   "domaene": "notifications",
+   "ref": "2026-10 tausch_anfrage"
+  },
+  {
+   "anzahl": 1,
+   "art": "avis_kv_sans_ligne",
+   "domaene": "notifications",
+   "ref": "2026-11 bestaetigung_zurueckgenommen"
+  },
+  {
+   "anzahl": 2,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-09 anschlag"
+  },
+  {
+   "anzahl": 8,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-09 antrag_neu"
+  },
+  {
+   "anzahl": 8,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-09 aufgabe_eskaliert"
+  },
+  {
+   "anzahl": 5,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-09 aufgabe_zugewiesen"
+  },
+  {
+   "anzahl": 12,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-09 dokument_ablauf"
+  },
+  {
+   "anzahl": 16,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-09 fz_tuev"
+  },
+  {
+   "anzahl": 3,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-09 schicht_zuweisung"
+  },
+  {
+   "anzahl": 20,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-09 unterkunft_belegung_ohne_konto"
+  },
+  {
+   "anzahl": 2,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-09 unterkunft_problem"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 anschlag_erinnerung"
+  },
+  {
+   "anzahl": 11,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 anschlag"
+  },
+  {
+   "anzahl": 19,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 antrag_neu"
+  },
+  {
+   "anzahl": 30,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 au_fehlt"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 bestaetigung_zurueckgenommen"
+  },
+  {
+   "anzahl": 71,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 dokument_ablauf"
+  },
+  {
+   "anzahl": 13,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 dokument_geloescht"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 dokument_wiederhergestellt"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 dokumenttyp_wiederhergestellt"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 einsatz_freigabe_abgelehnt"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 einsatz_freigabe_neu_offen"
+  },
+  {
+   "anzahl": 2,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 fz_tuev"
+  },
+  {
+   "anzahl": 2,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 kosten_wiederhergestellt"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 material_geplant"
+  },
+  {
+   "anzahl": 15,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 material_rueckgabe_faellig"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 psa_artikel_wiederhergestellt"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 psa_bestellung_wiederhergestellt"
+  },
+  {
+   "anzahl": 2,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 psa_lieferung_storniert"
+  },
+  {
+   "anzahl": 5,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 schicht_zuweisung"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 schulung_wiederhergestellt"
+  },
+  {
+   "anzahl": 2,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 tankbeleg_mahnung"
+  },
+  {
+   "anzahl": 2,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 unterkunft_bedarf_offen"
+  },
+  {
+   "anzahl": 4,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 unterkunft_leerstand_warnung"
+  },
+  {
+   "anzahl": 3,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 unterkunft_problem"
+  },
+  {
+   "anzahl": 7,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 unterkunft_pruefung_kandidat"
+  },
+  {
+   "anzahl": 2,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 unterkunft_vertrag_beendet"
+  },
+  {
+   "anzahl": 2,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 unterkunft_vertrag_wieder_geoeffnet"
+  },
+  {
+   "anzahl": 2,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 unterkunft_zahlung_ueberfaellig"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 urlaub_uebertrag_verfall_aufgehoben"
+  },
+  {
+   "anzahl": 1,
+   "art": "ligne_sans_avis_kv",
+   "domaene": "notifications",
+   "ref": "2026-10 zuweisung_status"
+  },
+  {
+   "anzahl": 18,
+   "art": "ligne_sans_quelle_id",
+   "domaene": "notifications",
+   "ref": "notifications"
+  },
+  {
+   "art": "kv_ohne_tabellen",
+   "domaene": "planung",
+   "hinweis": "l'app lit le KV ; la première écriture déposera la semaine dans les tables",
+   "kaesten": 48,
+   "ref": "05.10-11.10.26"
+  },
+  {
+   "art": "kv_ohne_tabellen",
+   "domaene": "planung",
+   "hinweis": "semaine vide : sans Schicht, pas de ligne, l'app lit le KV",
+   "kaesten": 0,
+   "ref": "07.09-13.09.26"
+  },
+  {
+   "art": "kv_ohne_tabellen",
+   "domaene": "planung",
+   "hinweis": "semaine vide : sans Schicht, pas de ligne, l'app lit le KV",
+   "kaesten": 0,
+   "ref": "14.09-20.09.26"
+  },
+  {
+   "art": "kv_ohne_tabellen",
+   "domaene": "planung",
+   "hinweis": "l'app lit le KV ; la première écriture déposera la semaine dans les tables",
+   "kaesten": 39,
+   "ref": "21.09-27.09.26"
+  },
+  {
+   "art": "kv_ohne_tabellen",
+   "domaene": "planung",
+   "hinweis": "l'app lit le KV ; la première écriture déposera la semaine dans les tables",
+   "kaesten": 54,
+   "ref": "28.09-04.10.26"
+  },
+  {
+   "art": "kv_ohne_tabellen",
+   "domaene": "planung",
+   "hinweis": "semaine vide : sans Schicht, pas de ligne, l'app lit le KV",
+   "kaesten": 0,
+   "ref": "30.11-06.12.26"
+  },
+  {
+   "art": "tabellen_ohne_kv",
+   "domaene": "planung",
+   "kaesten": 1,
+   "ref": "21.12-27.12.26"
+  },
+  {
+   "art": "fiche_differente",
+   "champs": [
+    "tel"
+   ],
+   "domaene": "verwaltung",
+   "ref": "4m474fm"
+  }
+ ],
+ "ecarts_anzahl": {
+  "notifications avis_kv_sans_ligne": 4,
+  "notifications ligne_sans_avis_kv": 39,
+  "notifications ligne_sans_quelle_id": 1,
+  "planung kv_ohne_tabellen": 6,
+  "planung tabellen_ohne_kv": 1,
+  "verwaltung fiche_differente": 1
+ },
+ "erzeugt": "2026-10-15T08:18:35.423Z",
+ "fingerabdruck": {
+  "app:demoglobal": "48dca9e1f08cab8e",
+  "app:stammdaten": "134e3d8f475e9640",
+  "app:ui": "617a3031ccb99f50",
+  "plan:index": "62e403878dbed2e7",
+  "plan:praesenz:05.10-11.10.26": "44136fa355b3678a",
+  "plan:praesenz:12.10-18.10.26": "99f268d38b5176fc",
+  "plan:praesenz:19.10-25.10.26": "44136fa355b3678a",
+  "plan:praesenz:23.11-29.11.26": "600b9f4ae4de4d8c",
+  "plan:praesenz:28.09-04.10.26": "44136fa355b3678a",
+  "plan:week:05.10-11.10.26": "68c6955dce7d1c5a",
+  "plan:week:07.09-13.09.26": "0acb65d6973b5e6e",
+  "plan:week:12.10-18.10.26": "c9558c9a86a81bbc",
+  "plan:week:14.09-20.09.26": "b9d6696671c4419b",
+  "plan:week:19.10-25.10.26": "430fa301fa0f4d1c",
+  "plan:week:21.09-27.09.26": "cdea12c6dc6a5d56",
+  "plan:week:23.11-29.11.26": "ed18cf793a66d9b8",
+  "plan:week:28.09-04.10.26": "a1747a7a9bb79ea9",
+  "plan:week:30.11-06.12.26": "8cf7be5c79706422",
+  "state:abschluss": "44136fa355b3678a",
+  "state:admin_reset_audit": "66abe63c85bbb2ea",
+  "state:anschlaege": "b36868aed7064b75",
+  "state:anschlag_lesungen": "c284441cfc3c1d00",
+  "state:antraege": "a68dc396f3a8e463",
+  "state:anwesen": "dc17b4ca10e6d99c",
+  "state:bareme": "74234e98afe7498f",
+  "state:baustelle_delete_audit": "4284438d0af2abff",
+  "state:baustellenfotos": "12f1f3cdeba05d35",
+  "state:baustellenfotos_papierkorb": "74234e98afe7498f",
+  "state:brett": "4f53cda18c2baa0c",
+  "state:brettack": "44136fa355b3678a",
+  "state:buero": "79b87fc796d18902",
+  "state:bueroabschluss": "8779d9cbba2b51d8",
+  "state:buerokonfig": "421a09bf3de304a3",
+  "state:chatindex": "9ee961e434d7ff33",
+  "state:conf": "fb7d0ed3ab938600",
+  "state:conf2": "534183745ec6a3aa",
+  "state:dateien_archiv": "237ee30cffa53bbe",
+  "state:dateien_status": "f6b54d1a57c72c39",
+  "state:datencenter": "74234e98afe7498f",
+  "state:dispomsgs": "4f53cda18c2baa0c",
+  "state:dispoprofiles": "a74151389046c2fa",
+  "state:distanzmatrix": "74234e98afe7498f",
+  "state:dokumentation_regeln": "74234e98afe7498f",
+  "state:dokumentationen": "2bc438a8d9ecc3dd",
+  "state:dokumente": "445d291be702d7b1",
+  "state:dokumentregister": "edfd810bd89b2cf0",
+  "state:dokumentregister_zeiger": "3274b606c5e9e5ef",
+  "state:durchfuehrung": "2fcf63098b799219",
+  "state:elkontrolle": "0670ee1085c5af2a",
+  "state:erinner": "f94a9d3ee3c31187",
+  "state:eventlog": "1da0344f72982f0c",
+  "state:eventlog_archiv": "f830d29eb66f5283",
+  "state:eventlog_archiv_stand": "2ba9ffe2c8153898",
+  "state:eventlog_archiv_tag_2026-10-01": "60cb44c2a2564ae4",
+  "state:eventlog_archiv_tag_2026-10-07": "1d30a00bd156c4b8",
+  "state:eventlog_archiv_tag_2026-10-08": "88a10da2751cffd3",
+  "state:eventlog_archiv_tag_2026-11-26": "cb6ed4ce9825f2a6",
+  "state:eventlog_archiv_tag_2026-11-30": "14aae2cf4a26af57",
+  "state:fahrgemeinschaft": "7cdd3a2dbc9d973b",
+  "state:fahrgemeinschaft_papierkorb": "b524f8c517dc063a",
+  "state:fahrgemeinschaft_probleme": "72cc95d7ccbd6199",
+  "state:fahrgemeinschaft_regeln": "6c648de94fb71f6e",
+  "state:fahrgemeinschaft_vorschlaege": "67fa9ad51834e358",
+  "state:fahrgemeinschaften": "1369485253210dd8",
+  "state:fileindex": "e5ba2128f7794218",
+  "state:finanzen": "2b812b30db6b7fb8",
+  "state:fuelreq": "d584f0109785f9dc",
+  "state:fuelwk": "f7af70d7b839ab3c",
+  "state:fuhrpark": "f4a6723fa762cf69",
+  "state:hinweise": "44136fa355b3678a",
+  "state:ist": "de80efb19c27eb86",
+  "state:kaskade_journal": "75f17a0bf1a3586e",
+  "state:koordination": "386411f23d3b82c1",
+  "state:kundenkataloge": "9b452eba62135be8",
+  "state:ln": "582372a14d7dae2b",
+  "state:ln_postfach": "f5bd01bd3a091636",
+  "state:lnanfragen": "0d8331f58e53762e",
+  "state:lnklaerung": "406e8018108a8cbd",
+  "state:lohn": "4f53cda18c2baa0c",
+  "state:lohnabschluss": "44136fa355b3678a",
+  "state:lohnexporte": "5917a8d7fab8b196",
+  "state:lohnfreigabe": "1101d245cf48320d",
+  "state:lohnklaerung": "0b98f6c0a5bf57e4",
+  "state:lohnkonditionen": "340e3d0bf383a053",
+  "state:lohnkonfig": "f93c3c4368cd1447",
+  "state:lohnkosten": "0413a9c62f47a09c",
+  "state:lohnsaetze": "ae6238e5730d42a1",
+  "state:material": "b1eb345b4a7cb0e9",
+  "state:monatsabschluss": "8bf06315064e9091",
+  "state:msgs": "557cbaf79921f828",
+  "state:nachtraege": "b7bc8dafa8268528",
+  "state:nachweis": "fb934d50e3481ff6",
+  "state:notation": "8de0da1636883a44",
+  "state:notifstatus": "7aacfb0754d2e909",
+  "state:notifv2": "72d4fc50bca4f915",
+  "state:personalakte": "5c7aaae9c1449844",
+  "state:planungsfaelle": "f32a66e96bc32622",
+  "state:projekte": "2ac03b71f795efd2",
+  "state:psaq": "ebc7952c751a666c",
+  "state:qualis": "318d35b7c40338d3",
+  "state:rechnreg": "af8c176df2324e1e",
+  "state:rechnungzuordnung": "7286bc338c8eae54",
+  "state:sakrakanal": "951e9ecb83566f29",
+  "state:sentinelle": "e67c5b29fb86a454",
+  "state:showroom": "4f53cda18c2baa0c",
+  "state:smart-bilanz": "d70f3f5e7796af03",
+  "state:sonstige_antraege": "ad8b3e94dbe90213",
+  "state:statistik": "19f64af50b1f14fb",
+  "state:statistik_entscheidungen": "abcbd8c7f3e97f62",
+  "state:statistik_wirtschaftregeln": "80a7842ab4c6f119",
+  "state:steuerfaelle": "74234e98afe7498f",
+  "state:tankbelegzuordnung": "8c5cdecb4f5b3399",
+  "state:unterkunft": "bc3e6c372811c467",
+  "state:unterkunft_entscheidungen": "347f3bd9b3af2dae",
+  "state:unterkunft_regeln": "f339182707283a21",
+  "state:unterkunft_vertraege": "b9e88df23fa29ed5",
+  "state:unterkunft_zahlungen": "07f3b0d2013d24a1",
+  "state:unterkunft_zuordnungen": "70dc2409b13cea5a",
+  "state:verf": "4d64ec466d01e7ee",
+  "state:verwaltung": "8b7ba175e456e51c",
+  "state:wa": "44136fa355b3678a",
+  "state:warueck": "0591f4f00585a3fc"
+ },
+ "fingerabdruck_regel": "sha256 de JSON.stringify aux clefs triées, 16 signes (abdruck) ; comparable au banc par mitBancVergleichen",
+ "groesse": {
+  "app_state": 35487744,
+  "base": 102100115,
+  "praefixe": {
+   "app": {
+    "clefs": 3,
+    "octets_disque": 9290,
+    "octets_texte": 27787
+   },
+   "backup": {
+    "clefs": 327,
+    "octets_disque": 15625004,
+    "octets_texte": 64794684
+   },
+   "chat": {
+    "clefs": 19,
+    "octets_disque": 18523,
+    "octets_texte": 42078
+   },
+   "demo": {
+    "clefs": 289,
+    "octets_disque": 1445,
+    "octets_texte": 1156
+   },
+   "file": {
+    "clefs": 184,
+    "octets_disque": 8115012,
+    "octets_texte": 32523192
+   },
+   "foto": {
+    "clefs": 1,
+    "octets_disque": 5,
+    "octets_texte": 4
+   },
+   "geo": {
+    "clefs": 82,
+    "octets_disque": 2867,
+    "octets_texte": 2785
+   },
+   "plan": {
+    "clefs": 15,
+    "octets_disque": 26238,
+    "octets_texte": 146248
+   },
+   "route": {
+    "clefs": 34,
+    "octets_disque": 134,
+    "octets_texte": 100
+   },
+   "state": {
+    "clefs": 104,
+    "octets_disque": 1649464,
+    "octets_texte": 7843889
+   }
+  },
+  "tabellen": {
+   "leistungsnachweise": {
+    "lignes_estimees": -1,
+    "octets": 180224
+   },
+   "lohn_funktionszusaetze": {
+    "lignes_estimees": -1,
+    "octets": 65536
+   },
+   "lohn_stundensaetze": {
+    "lignes_estimees": -1,
+    "octets": 114688
+   },
+   "mitarbeiter": {
+    "lignes_estimees": 193,
+    "octets": 221184
+   },
+   "notification_quittungen": {
+    "lignes_estimees": -1,
+    "octets": 81920
+   },
+   "notifications": {
+    "lignes_estimees": 7576,
+    "octets": 9093120
+   },
+   "plan_bloecke": {
+    "lignes_estimees": 71,
+    "octets": 147456
+   },
+   "plan_wochen": {
+    "lignes_estimees": -1,
+    "octets": 98304
+   },
+   "schicht_bestaetigungen": {
+    "lignes_estimees": -1,
+    "octets": 131072
+   },
+   "schicht_zeilen": {
+    "lignes_estimees": 634,
+    "octets": 499712
+   },
+   "schichten": {
+    "lignes_estimees": 473,
+    "octets": 516096
+   },
+   "wochen_bestaetigungen": {
+    "lignes_estimees": -1,
+    "octets": 98304
+   }
+  }
+ },
+ "kv": {
+  "app:demoglobal": {
+   "md5": "7b37e66d001f144908462af21e6b66b2",
+   "octets": 89,
+   "updated_at": "2026-10-07 08:07:18.742+00"
+  },
+  "app:stammdaten": {
+   "md5": "32cc405997f136b5d775a3274f730318",
+   "octets": 27683,
+   "updated_at": "2026-10-14 17:49:11.537334+00"
+  },
+  "app:ui": {
+   "md5": "a88d1b58c6969597f96f046c311a960d",
+   "octets": 15,
+   "updated_at": "2026-10-07 08:02:39.85+00"
+  },
+  "plan:index": {
+   "md5": "b60f9dc2750c8154de7e175d6b51f304",
+   "octets": 154,
+   "updated_at": "2026-11-30 22:59:31.067+00"
+  },
+  "plan:praesenz:05.10-11.10.26": {
+   "md5": "99914b932bd37a50b983c5e7c90ae93b",
+   "octets": 2,
+   "updated_at": "2026-10-10 11:29:52.866+00"
+  },
+  "plan:praesenz:12.10-18.10.26": {
+   "md5": "cbe7f376efa7980e67ad0c7f93dfc39b",
+   "octets": 116,
+   "updated_at": "2026-10-10 00:33:08.007+00"
+  },
+  "plan:praesenz:19.10-25.10.26": {
+   "md5": "99914b932bd37a50b983c5e7c90ae93b",
+   "octets": 2,
+   "updated_at": "2026-10-10 00:35:23.31+00"
+  },
+  "plan:praesenz:23.11-29.11.26": {
+   "md5": "285091d331b26716b04ceb32784a6436",
+   "octets": 312,
+   "updated_at": "2026-11-25 22:58:38.341+00"
+  },
+  "plan:praesenz:28.09-04.10.26": {
+   "md5": "99914b932bd37a50b983c5e7c90ae93b",
+   "octets": 2,
+   "updated_at": "2026-10-07 04:45:41.167+00"
+  },
+  "plan:week:05.10-11.10.26": {
+   "md5": "0139d03d92b1ec5f892bfeca3474c39e",
+   "octets": 30652,
+   "updated_at": "2026-10-07 08:01:03.292+00"
+  },
+  "plan:week:07.09-13.09.26": {
+   "md5": "417c65509b169d108f2415f6ec1c3c95",
+   "octets": 72,
+   "updated_at": "2026-10-07 08:02:54.236+00"
+  },
+  "plan:week:12.10-18.10.26": {
+   "md5": "d66421d4506bfce5de78f73eaf5d030e",
+   "octets": 14869,
+   "updated_at": "2026-10-14 16:29:01.584886+00"
+  },
+  "plan:week:14.09-20.09.26": {
+   "md5": "520b134994b781a2c0f55db7e38c2772",
+   "octets": 72,
+   "updated_at": "2026-10-07 08:02:54.385+00"
+  },
+  "plan:week:19.10-25.10.26": {
+   "md5": "fcb49997a47ca76357907c9bb3ec0ab9",
+   "octets": 17997,
+   "updated_at": "2026-10-10 00:35:09.86+00"
+  },
+  "plan:week:21.09-27.09.26": {
+   "md5": "d5c51d80bb915179acefd8b5b8ef0c93",
+   "octets": 24202,
+   "updated_at": "2026-10-01 20:26:11.776667+00"
+  },
+  "plan:week:23.11-29.11.26": {
+   "md5": "13380dbc01b051c258f3986572546207",
+   "octets": 18079,
+   "updated_at": "2026-11-25 22:54:02.783+00"
+  },
+  "plan:week:28.09-04.10.26": {
+   "md5": "a64d416d9d805b6e46913f805f306e78",
+   "octets": 39645,
+   "updated_at": "2026-10-01 20:26:12.654165+00"
+  },
+  "plan:week:30.11-06.12.26": {
+   "md5": "08e4f167d49572c75426810f70c6829e",
+   "octets": 72,
+   "updated_at": "2026-11-30 22:59:30.885+00"
+  },
+  "state:abschluss": {
+   "md5": "99914b932bd37a50b983c5e7c90ae93b",
+   "octets": 2,
+   "updated_at": "2026-10-07 08:02:39.91+00"
+  },
+  "state:admin_reset_audit": {
+   "md5": "5b128008e4d4dcffe02d97e415628463",
+   "octets": 690,
+   "updated_at": "2026-10-07 08:00:31.746+00"
+  },
+  "state:anschlaege": {
+   "md5": "659a6453bf9effae512dd61ecc1bed2d",
+   "octets": 3399,
+   "updated_at": "2026-10-07 08:02:40.089+00"
+  },
+  "state:anschlag_lesungen": {
+   "md5": "9b783c20b3971d2ce44de98ed009d737",
+   "octets": 334,
+   "updated_at": "2026-10-07 08:02:40.229+00"
+  },
+  "state:antraege": {
+   "md5": "d0fd75fe6891f6c37cce74c2f08b06a6",
+   "octets": 11196,
+   "updated_at": "2026-10-01 20:26:14.565494+00"
+  },
+  "state:anwesen": {
+   "md5": "777147f9fdca3b224e079a50a3a02737",
+   "octets": 16473,
+   "updated_at": "2026-11-26 04:00:01.898+00"
+  },
+  "state:bareme": {
+   "md5": "37a6259cc0c1dae299a7866489dff0bd",
+   "octets": 4,
+   "updated_at": "2026-10-07 08:02:52.218+00"
+  },
+  "state:baustelle_delete_audit": {
+   "md5": "7479cda07f7f2493301713545c799e38",
+   "octets": 608793,
+   "updated_at": "2026-10-01 21:25:41.24+00"
+  },
+  "state:baustellenfotos": {
+   "md5": "4785dcd197acacc127b5387401705812",
+   "octets": 356,
+   "updated_at": "2026-10-07 08:02:41.07+00"
+  },
+  "state:baustellenfotos_papierkorb": {
+   "md5": "37a6259cc0c1dae299a7866489dff0bd",
+   "octets": 4,
+   "updated_at": "2026-10-07 08:02:53.846+00"
+  },
+  "state:brett": {
+   "md5": "d751713988987e9331980363e24189ce",
+   "octets": 2,
+   "updated_at": "2026-10-07 08:02:41.127+00"
+  },
+  "state:brettack": {
+   "md5": "99914b932bd37a50b983c5e7c90ae93b",
+   "octets": 2,
+   "updated_at": "2026-10-07 08:02:41.199+00"
+  },
+  "state:buero": {
+   "md5": "bb27c7bfc7889bcfa478c2035fe4f8f8",
+   "octets": 8340,
+   "updated_at": "2026-10-07 08:02:51.484+00"
+  },
+  "state:bueroabschluss": {
+   "md5": "7a2039c8888d3f7f2fe5c34bad723d31",
+   "octets": 4020,
+   "updated_at": "2026-10-08 20:44:28.397+00"
+  },
+  "state:buerokonfig": {
+   "md5": "58e508cfdd790a7af574c46c1b58a5e9",
+   "octets": 162,
+   "updated_at": "2026-10-07 08:02:51.645+00"
+  },
+  "state:chatindex": {
+   "md5": "2cbef30e9a23c9effcbf18094b9e2e04",
+   "octets": 757,
+   "updated_at": "2026-10-07 08:02:54.107+00"
+  },
+  "state:conf": {
+   "md5": "1651034cde13438822ace92413f6a997",
+   "octets": 1912,
+   "updated_at": "2026-11-25 22:58:45.13+00"
+  },
+  "state:conf2": {
+   "md5": "0c1a5633df9972596ee931fe39bdec19",
+   "octets": 44483,
+   "updated_at": "2026-11-25 22:58:38.244+00"
+  },
+  "state:dateien_archiv": {
+   "md5": "2ffb0d70d2fc4d930f4223e6bdb0ce1b",
+   "octets": 2569,
+   "updated_at": "2026-10-07 08:01:39.777+00"
+  },
+  "state:dateien_status": {
+   "md5": "503a086382e48da9394c936c1c28c03f",
+   "octets": 822,
+   "updated_at": "2026-10-07 08:01:39.871+00"
+  },
+  "state:datencenter": {
+   "md5": "37a6259cc0c1dae299a7866489dff0bd",
+   "octets": 4,
+   "updated_at": "2026-10-07 08:02:50.953+00"
+  },
+  "state:dispomsgs": {
+   "md5": "d751713988987e9331980363e24189ce",
+   "octets": 2,
+   "updated_at": "2026-10-07 08:02:41.614+00"
+  },
+  "state:dispoprofiles": {
+   "md5": "fbf8a4bfbf9c574129654b2151631181",
+   "octets": 2516,
+   "updated_at": "2026-10-10 13:28:45.497+00"
+  },
+  "state:distanzmatrix": {
+   "md5": "37a6259cc0c1dae299a7866489dff0bd",
+   "octets": 4,
+   "updated_at": "2026-10-07 08:02:52.145+00"
+  },
+  "state:dokumentation_regeln": {
+   "md5": "37a6259cc0c1dae299a7866489dff0bd",
+   "octets": 4,
+   "updated_at": "2026-10-07 08:02:51.164+00"
+  },
+  "state:dokumentationen": {
+   "md5": "714bd9af3e46cbb8518f4a43d61f81b7",
+   "octets": 23978,
+   "updated_at": "2026-10-08 20:45:59.168+00"
+  },
+  "state:dokumente": {
+   "md5": "287b666fe56a495d79f9992e9ad16487",
+   "octets": 1103441,
+   "updated_at": "2026-11-25 22:57:03.314+00"
+  },
+  "state:dokumentregister": {
+   "md5": "6bcdfbb4b90a6a9c02a1d24ef62d8b84",
+   "octets": 35715,
+   "updated_at": "2026-10-07 08:00:15.968+00"
+  },
+  "state:dokumentregister_zeiger": {
+   "md5": "c98875cbe5c9a0597de41ca9a957f0cd",
+   "octets": 15661,
+   "updated_at": "2026-10-07 08:00:27.336+00"
+  },
+  "state:durchfuehrung": {
+   "md5": "2c56bf1f953497bc97304cc3ef76bfe1",
+   "octets": 36888,
+   "updated_at": "2026-10-07 08:02:51.024+00"
+  },
+  "state:elkontrolle": {
+   "md5": "db1023534f939863a78a2ad3791a3921",
+   "octets": 287,
+   "updated_at": "2026-10-07 08:02:41.741+00"
+  },
+  "state:erinner": {
+   "md5": "c5baa22a1a205381ecc310c7eb71bc35",
+   "octets": 889,
+   "updated_at": "2026-10-07 08:02:41.8+00"
+  },
+  "state:eventlog": {
+   "md5": "eb38bf4e654e11bf82114a344b8d5795",
+   "octets": 272864,
+   "updated_at": "2026-11-25 22:59:03.666+00"
+  },
+  "state:eventlog_archiv": {
+   "md5": "4552607b837db61f9aadf9f16d2b29af",
+   "octets": 3592596,
+   "updated_at": "2026-11-26 05:00:33.356+00"
+  },
+  "state:eventlog_archiv_stand": {
+   "md5": "62a4faf774ff5f5797e83485e3a37468",
+   "octets": 50,
+   "updated_at": "2026-11-25 22:59:03.495+00"
+  },
+  "state:eventlog_archiv_tag_2026-10-01": {
+   "md5": "c919a3d45b1dbe39ac01b4a93687c05f",
+   "octets": 17622,
+   "updated_at": "2026-11-26 04:01:33.205+00"
+  },
+  "state:eventlog_archiv_tag_2026-10-07": {
+   "md5": "9b2b13f6a84fb8985e3e4e2125fb16f9",
+   "octets": 151670,
+   "updated_at": "2026-11-26 05:00:08.13+00"
+  },
+  "state:eventlog_archiv_tag_2026-10-08": {
+   "md5": "d9bfb818d96e63ccee113b8a7c0fef52",
+   "octets": 66350,
+   "updated_at": "2026-10-10 09:00:24.661+00"
+  },
+  "state:eventlog_archiv_tag_2026-11-26": {
+   "md5": "9e30ada1179a1363f32a15969d5c3f55",
+   "octets": 72164,
+   "updated_at": "2026-11-25 22:59:03.164+00"
+  },
+  "state:eventlog_archiv_tag_2026-11-30": {
+   "md5": "cbaafa0a40ae16e4998dbd91ed5af657",
+   "octets": 6270,
+   "updated_at": "2026-10-10 00:34:50.511+00"
+  },
+  "state:fahrgemeinschaft": {
+   "md5": "5df71d8efef2fd56499d3c1de87b4d26",
+   "octets": 14,
+   "updated_at": "2026-10-07 08:02:51.996+00"
+  },
+  "state:fahrgemeinschaft_papierkorb": {
+   "md5": "d6036ef721e0fe4d88d6d5fd758ba117",
+   "octets": 6103,
+   "updated_at": "2026-10-07 08:02:53.916+00"
+  },
+  "state:fahrgemeinschaft_probleme": {
+   "md5": "e8d9900196a459e0884fb3f28d566e8c",
+   "octets": 4162,
+   "updated_at": "2026-10-07 08:02:53.186+00"
+  },
+  "state:fahrgemeinschaft_regeln": {
+   "md5": "063f03c6eb82ef092c46e5b0bec3c7eb",
+   "octets": 183,
+   "updated_at": "2026-10-07 08:02:53.08+00"
+  },
+  "state:fahrgemeinschaft_vorschlaege": {
+   "md5": "ab8c2e1a9fc146796fbaaf664a9ee425",
+   "octets": 13242,
+   "updated_at": "2026-10-07 08:02:52.81+00"
+  },
+  "state:fahrgemeinschaften": {
+   "md5": "73c3203ef55c5513dc1c1412b08fa824",
+   "octets": 68435,
+   "updated_at": "2026-10-07 08:02:52.891+00"
+  },
+  "state:fileindex": {
+   "md5": "838454236fbdb5965ffe4e6259392f3f",
+   "octets": 3026,
+   "updated_at": "2026-10-08 20:45:58.828+00"
+  },
+  "state:finanzen": {
+   "md5": "4cf242424abc998a276968ccd626499b",
+   "octets": 1660,
+   "updated_at": "2026-10-07 08:02:46.348+00"
+  },
+  "state:fuelreq": {
+   "md5": "29c32bb69c2b6d3ac9fadcd172c3e086",
+   "octets": 109713,
+   "updated_at": "2026-10-07 08:00:13.582+00"
+  },
+  "state:fuelwk": {
+   "md5": "8ad9643b7f133c78fa747c8f5770f25b",
+   "octets": 141,
+   "updated_at": "2026-10-07 08:02:46.613+00"
+  },
+  "state:fuhrpark": {
+   "md5": "bb1c14b2ef078334f463f903f79b34f4",
+   "octets": 29048,
+   "updated_at": "2026-10-08 20:35:18.075+00"
+  },
+  "state:hinweise": {
+   "md5": "99914b932bd37a50b983c5e7c90ae93b",
+   "octets": 2,
+   "updated_at": "2026-10-07 08:04:45.752+00"
+  },
+  "state:ist": {
+   "md5": "5d4ecf3999e57ec0f2165b185084eedb",
+   "octets": 7836,
+   "updated_at": "2026-10-07 08:02:46.91+00"
+  },
+  "state:kaskade_journal": {
+   "md5": "d57149bbdd0442c73b9ee5b878af9481",
+   "octets": 17246,
+   "updated_at": "2026-10-01 21:25:41.155+00"
+  },
+  "state:koordination": {
+   "md5": "e24e875c51223b0683356d61d9b4b1c8",
+   "octets": 36448,
+   "updated_at": "2026-10-01 07:12:42.473+00"
+  },
+  "state:kundenkataloge": {
+   "md5": "f9fe443663e3bc85bc93fba1b5e9b0db",
+   "octets": 145,
+   "updated_at": "2026-10-07 08:02:53.557+00"
+  },
+  "state:ln": {
+   "md5": "80333da641291614ca2d71dff96aa9f6",
+   "octets": 4085,
+   "updated_at": "2026-10-07 08:04:46.02+00"
+  },
+  "state:ln_postfach": {
+   "md5": "fb5f2363377847486a04f4896afbcc86",
+   "octets": 286,
+   "updated_at": "2026-10-01 21:35:14.573+00"
+  },
+  "state:lnanfragen": {
+   "md5": "142c732bf26e29599123114f698b596a",
+   "octets": 743,
+   "updated_at": "2026-10-07 08:02:51.415+00"
+  },
+  "state:lnklaerung": {
+   "md5": "c90006c5a3cec0fdd2ea52dbcfebcb4f",
+   "octets": 4883,
+   "updated_at": "2026-10-07 08:02:51.348+00"
+  },
+  "state:lohn": {
+   "md5": "d751713988987e9331980363e24189ce",
+   "octets": 2,
+   "updated_at": "2026-10-07 08:02:47.466+00"
+  },
+  "state:lohnabschluss": {
+   "md5": "99914b932bd37a50b983c5e7c90ae93b",
+   "octets": 2,
+   "updated_at": "2026-10-07 08:02:47.614+00"
+  },
+  "state:lohnexporte": {
+   "md5": "3f354d07a7695cbb8ffbb5dfab84bed1",
+   "octets": 13336,
+   "updated_at": "2026-10-07 08:02:54.037+00"
+  },
+  "state:lohnfreigabe": {
+   "md5": "00ede44a29f2c2057903e91963c4d193",
+   "octets": 427,
+   "updated_at": "2026-10-07 08:02:53.98+00"
+  },
+  "state:lohnklaerung": {
+   "md5": "e0bb8ee92fdecef21a4589917eb3375b",
+   "octets": 4565,
+   "updated_at": "2026-10-07 08:02:51.925+00"
+  },
+  "state:lohnkonditionen": {
+   "md5": "581bf88fa966c8c6141d89645bf3b65d",
+   "octets": 1240,
+   "updated_at": "2026-10-08 20:04:50.259397+00"
+  },
+  "state:lohnkonfig": {
+   "md5": "a6c47b4cdf5b6dcddfdb0be0d6326e3e",
+   "octets": 94,
+   "updated_at": "2026-10-07 08:02:47.702+00"
+  },
+  "state:lohnkosten": {
+   "md5": "39e293fa4c896f10fbb3509a1bf35fdb",
+   "octets": 366,
+   "updated_at": "2026-10-10 09:01:11.651+00"
+  },
+  "state:lohnsaetze": {
+   "md5": "460c3df7171bbef75f0e4c5bc30a21ac",
+   "octets": 1104,
+   "updated_at": "2026-10-10 13:30:16.918+00"
+  },
+  "state:material": {
+   "md5": "09de17f85c7c060d857bd8427ddc50cb",
+   "octets": 195884,
+   "updated_at": "2026-10-07 08:00:52.151+00"
+  },
+  "state:monatsabschluss": {
+   "md5": "bb1ec9ce22430de48e7e8e5ff74880d8",
+   "octets": 5624,
+   "updated_at": "2026-10-08 20:45:39+00"
+  },
+  "state:msgs": {
+   "md5": "efeab5f563bebd6a0802f4f21bead428",
+   "octets": 58504,
+   "updated_at": "2026-10-07 08:02:48.169+00"
+  },
+  "state:nachtraege": {
+   "md5": "0c83d77074c490273f3f825019f27999",
+   "octets": 5515,
+   "updated_at": "2026-10-07 08:02:53.473+00"
+  },
+  "state:nachweis": {
+   "md5": "6dcd6c29fd7751f6b877f848bb1ee7ed",
+   "octets": 1903,
+   "updated_at": "2026-10-07 08:02:51.574+00"
+  },
+  "state:notation": {
+   "md5": "1021030b0e34f219605233e3bca0fa4d",
+   "octets": 1941,
+   "updated_at": "2026-10-07 08:02:48.286+00"
+  },
+  "state:notifstatus": {
+   "md5": "958e4238c0906c922c4094623bbeb2f5",
+   "octets": 14464,
+   "updated_at": "2026-10-10 12:50:51.148+00"
+  },
+  "state:notifv2": {
+   "md5": "09955d4bb6ba14324011b7eb475aa4ef",
+   "octets": 754838,
+   "updated_at": "2026-11-25 22:57:34.22+00"
+  },
+  "state:personalakte": {
+   "md5": "cc36cb4ac60fbe0da74484bf0cd4ce53",
+   "octets": 35302,
+   "updated_at": "2026-10-07 08:02:39.968+00"
+  },
+  "state:planungsfaelle": {
+   "md5": "4ac2918934da52e4f0547a7853effda5",
+   "octets": 1477,
+   "updated_at": "2026-10-07 08:02:49.579+00"
+  },
+  "state:projekte": {
+   "md5": "ac2667a02e94249c4b011aca83a13576",
+   "octets": 5407,
+   "updated_at": "2026-10-08 20:40:01.527+00"
+  },
+  "state:psaq": {
+   "md5": "9982b5952b155dc1ddfd34e433a554c7",
+   "octets": 158,
+   "updated_at": "2026-10-07 08:02:49.645+00"
+  },
+  "state:qualis": {
+   "md5": "7159f9e10fd47a2594e434bd5a237ba5",
+   "octets": 403,
+   "updated_at": "2026-10-01 20:26:13.673183+00"
+  },
+  "state:rechnreg": {
+   "md5": "24f42fa8132918dda37cdd64cbf2548f",
+   "octets": 1543,
+   "updated_at": "2026-10-07 08:02:49.774+00"
+  },
+  "state:rechnungzuordnung": {
+   "md5": "b88dc003b03d0353b04306a72d60aa2e",
+   "octets": 438,
+   "updated_at": "2026-10-07 08:02:49.852+00"
+  },
+  "state:sakrakanal": {
+   "md5": "63fc2a86f1390b03db1d122c1aea220c",
+   "octets": 1156,
+   "updated_at": "2026-10-07 08:02:49.962+00"
+  },
+  "state:sentinelle": {
+   "md5": "fe5f2eff42c7ec4596a561d753fbf295",
+   "octets": 38810,
+   "updated_at": "2026-11-25 22:50:36.808+00"
+  },
+  "state:showroom": {
+   "md5": "d751713988987e9331980363e24189ce",
+   "octets": 2,
+   "updated_at": "2026-10-07 08:02:50.028+00"
+  },
+  "state:smart-bilanz": {
+   "md5": "ffdb725452ad1ecae5a7c491caf8c9c6",
+   "octets": 26389,
+   "updated_at": "2026-10-08 11:41:47.498+00"
+  },
+  "state:sonstige_antraege": {
+   "md5": "f1b4b574b55e9f98a76ad16c17ba81b9",
+   "octets": 7787,
+   "updated_at": "2026-11-26 05:00:28.036+00"
+  },
+  "state:statistik": {
+   "md5": "9a4f735397472d244783103df3864380",
+   "octets": 16395,
+   "updated_at": "2026-10-07 08:02:50.189+00"
+  },
+  "state:statistik_entscheidungen": {
+   "md5": "109d7405b844bce1ed3dbc4aa065c712",
+   "octets": 2099,
+   "updated_at": "2026-10-07 08:02:53.252+00"
+  },
+  "state:statistik_wirtschaftregeln": {
+   "md5": "12af57762e557df533f433b63e38a9e2",
+   "octets": 133,
+   "updated_at": "2026-10-07 08:02:53.352+00"
+  },
+  "state:steuerfaelle": {
+   "md5": "37a6259cc0c1dae299a7866489dff0bd",
+   "octets": 4,
+   "updated_at": "2026-10-07 08:02:52.34+00"
+  },
+  "state:tankbelegzuordnung": {
+   "md5": "5d4d21442f525e2582a36b0e4f35910d",
+   "octets": 6337,
+   "updated_at": "2026-10-07 08:03:40.776+00"
+  },
+  "state:unterkunft": {
+   "md5": "2037bb90e711c8015ac2a15da091f584",
+   "octets": 10744,
+   "updated_at": "2026-10-07 08:02:52.069+00"
+  },
+  "state:unterkunft_entscheidungen": {
+   "md5": "7d9b0b2d42a6f5de8b843bf53c43496f",
+   "octets": 13266,
+   "updated_at": "2026-10-10 00:32:58.546+00"
+  },
+  "state:unterkunft_regeln": {
+   "md5": "91bd06a7803a94f6412d8177bc9477ef",
+   "octets": 66,
+   "updated_at": "2026-10-07 08:02:52.753+00"
+  },
+  "state:unterkunft_vertraege": {
+   "md5": "43bab69b8abbc1ee013e89bb77930f7e",
+   "octets": 3910,
+   "updated_at": "2026-10-08 20:04:51.474697+00"
+  },
+  "state:unterkunft_zahlungen": {
+   "md5": "89c670af5f019189064c7b859eeff96d",
+   "octets": 1992,
+   "updated_at": "2026-10-07 08:02:52.694+00"
+  },
+  "state:unterkunft_zuordnungen": {
+   "md5": "85ada6974f6fa7d56aa36899d0425dc1",
+   "octets": 5416,
+   "updated_at": "2026-10-08 20:04:52.463495+00"
+  },
+  "state:verf": {
+   "md5": "69e85e00045011244b40ab16ed7ccf74",
+   "octets": 10,
+   "updated_at": "2026-10-07 08:02:50.381+00"
+  },
+  "state:verwaltung": {
+   "md5": "cb9d8a82748e1bd8aee50b8bb01753ab",
+   "octets": 193046,
+   "updated_at": "2026-10-14 17:49:12.791931+00"
+  },
+  "state:wa": {
+   "md5": "99914b932bd37a50b983c5e7c90ae93b",
+   "octets": 2,
+   "updated_at": "2026-10-07 08:02:50.589+00"
+  },
+  "state:warueck": {
+   "md5": "e6a4282a13625b5373ed7464d8d54a73",
+   "octets": 1092,
+   "updated_at": "2026-10-07 08:02:50.68+00"
+  }
+ },
+ "kv_aggregiert": {
+  "backup": {
+   "abdruck": "d13b594ab5e207c8",
+   "clefs": 327,
+   "octets": 64794684
+  },
+  "chat": {
+   "abdruck": "2156612bbc084e4d",
+   "clefs": 19,
+   "octets": 42078
+  },
+  "demo": {
+   "abdruck": "8406d3dc4390c1bc",
+   "clefs": 289,
+   "octets": 1156
+  },
+  "file": {
+   "abdruck": "00b6cf02e78fc20b",
+   "clefs": 184,
+   "octets": 32523192
+  },
+  "foto": {
+   "abdruck": "fa5965008048bdc5",
+   "clefs": 1,
+   "octets": 4
+  },
+  "geo": {
+   "abdruck": "a751d83dd64d65a3",
+   "clefs": 82,
+   "octets": 2785
+  },
+  "route": {
+   "abdruck": "7119b3fb49602f59",
+   "clefs": 34,
+   "octets": 100
+  }
+ },
+ "meldungenAnzahl": 2300,
+ "pfad": {
+  "lohn": "tables",
+  "meldungen": "tables",
+  "planung": "tables",
+  "verwaltung": "tables"
+ },
+ "read_from": {
+  "anschlaege": "kv",
+  "antraege": "kv",
+  "buero": "kv",
+  "chat": "kv",
+  "fahrgemeinschaft": "kv",
+  "finanzen": "kv",
+  "kaskade": "kv",
+  "kraftstoff": "kv",
+  "ln": "kv",
+  "lohn": "tables",
+  "material": "kv",
+  "notation": "kv",
+  "notifications": "tables",
+  "personal": "kv",
+  "planung": "tables",
+  "sicherung": "kv",
+  "unterkunft": "kv",
+  "verlauf": "kv",
+  "verwaltung": "tables"
+ },
+ "schluessel": [
+  "app:demoglobal",
+  "app:stammdaten",
+  "app:ui",
+  "plan:index",
+  "plan:praesenz:05.10-11.10.26",
+  "plan:praesenz:12.10-18.10.26",
+  "plan:praesenz:19.10-25.10.26",
+  "plan:praesenz:23.11-29.11.26",
+  "plan:praesenz:28.09-04.10.26",
+  "plan:week:05.10-11.10.26",
+  "plan:week:07.09-13.09.26",
+  "plan:week:12.10-18.10.26",
+  "plan:week:14.09-20.09.26",
+  "plan:week:19.10-25.10.26",
+  "plan:week:21.09-27.09.26",
+  "plan:week:23.11-29.11.26",
+  "plan:week:28.09-04.10.26",
+  "plan:week:30.11-06.12.26",
+  "state:abschluss",
+  "state:admin_reset_audit",
+  "state:anschlaege",
+  "state:anschlag_lesungen",
+  "state:antraege",
+  "state:anwesen",
+  "state:bareme",
+  "state:baustelle_delete_audit",
+  "state:baustellenfotos",
+  "state:baustellenfotos_papierkorb",
+  "state:brett",
+  "state:brettack",
+  "state:buero",
+  "state:bueroabschluss",
+  "state:buerokonfig",
+  "state:chatindex",
+  "state:conf",
+  "state:conf2",
+  "state:dateien_archiv",
+  "state:dateien_status",
+  "state:datencenter",
+  "state:dispomsgs",
+  "state:dispoprofiles",
+  "state:distanzmatrix",
+  "state:dokumentation_regeln",
+  "state:dokumentationen",
+  "state:dokumente",
+  "state:dokumentregister",
+  "state:dokumentregister_zeiger",
+  "state:durchfuehrung",
+  "state:elkontrolle",
+  "state:erinner",
+  "state:eventlog",
+  "state:eventlog_archiv",
+  "state:eventlog_archiv_stand",
+  "state:eventlog_archiv_tag_2026-10-01",
+  "state:eventlog_archiv_tag_2026-10-07",
+  "state:eventlog_archiv_tag_2026-10-08",
+  "state:eventlog_archiv_tag_2026-11-26",
+  "state:eventlog_archiv_tag_2026-11-30",
+  "state:fahrgemeinschaft",
+  "state:fahrgemeinschaft_papierkorb",
+  "state:fahrgemeinschaft_probleme",
+  "state:fahrgemeinschaft_regeln",
+  "state:fahrgemeinschaft_vorschlaege",
+  "state:fahrgemeinschaften",
+  "state:fileindex",
+  "state:finanzen",
+  "state:fuelreq",
+  "state:fuelwk",
+  "state:fuhrpark",
+  "state:hinweise",
+  "state:ist",
+  "state:kaskade_journal",
+  "state:koordination",
+  "state:kundenkataloge",
+  "state:ln",
+  "state:ln_postfach",
+  "state:lnanfragen",
+  "state:lnklaerung",
+  "state:lohn",
+  "state:lohnabschluss",
+  "state:lohnexporte",
+  "state:lohnfreigabe",
+  "state:lohnklaerung",
+  "state:lohnkonditionen",
+  "state:lohnkonfig",
+  "state:lohnkosten",
+  "state:lohnsaetze",
+  "state:material",
+  "state:monatsabschluss",
+  "state:msgs",
+  "state:nachtraege",
+  "state:nachweis",
+  "state:notation",
+  "state:notifstatus",
+  "state:notifv2",
+  "state:personalakte",
+  "state:planungsfaelle",
+  "state:projekte",
+  "state:psaq",
+  "state:qualis",
+  "state:rechnreg",
+  "state:rechnungzuordnung",
+  "state:sakrakanal",
+  "state:sentinelle",
+  "state:showroom",
+  "state:smart-bilanz",
+  "state:sonstige_antraege",
+  "state:statistik",
+  "state:statistik_entscheidungen",
+  "state:statistik_wirtschaftregeln",
+  "state:steuerfaelle",
+  "state:tankbelegzuordnung",
+  "state:unterkunft",
+  "state:unterkunft_entscheidungen",
+  "state:unterkunft_regeln",
+  "state:unterkunft_vertraege",
+  "state:unterkunft_zahlungen",
+  "state:unterkunft_zuordnungen",
+  "state:verf",
+  "state:verwaltung",
+  "state:wa",
+  "state:warueck"
+ ],
+ "tabellen": {
+  "bestaetigungen": {
+   "schicht": {
+    "abdruck": "b0544019891d178b",
+    "nach_woche": {
+     "21.09-27.09.26 abgelehnt": 1,
+     "21.09-27.09.26 bestaetigt": 1,
+     "21.09-27.09.26 pendeln": 3
+    },
+    "zeilen": 5
+   },
+   "woche": {
+    "abdruck": "89cc9435736b0426",
+    "nach_woche": {
+     "21.09-27.09.26": 6
+    },
+    "zeilen": 6
+   }
+  },
+  "datum_versatz": {
+   "cause": null,
+   "plan_wochen": {
+    "0": 8
+   },
+   "regle": "aucune Schicht n'est datée par schichten.datum ni plan_wochen.monday : la date vient du tag de la semaine et du wochentag",
+   "schichten": {
+    "0": 473
+   },
+   "urteil": "juste"
+  },
+  "fiches": {
+   "abdruck_bloc": "87bc2821fb19d8ed",
+   "bloc": 120,
+   "ecarts": [
+    {
+     "art": "fiche_differente",
+     "champs": [
+      "tel"
+     ],
+     "domaene": "verwaltung",
+     "ref": "4m474fm"
+    }
+   ],
+   "gilt": "kv",
+   "identiques": 119,
+   "ignorees_sans_nom": 0,
+   "lignes_avec_cle": 193,
+   "lignes_sans_fiche": 73,
+   "lignes_sans_fiche_actives": 0,
+   "read_from": "tables",
+   "regle": "fichenAbgleichen : le bloc app:stammdaten gagne et retourne aux lignes"
+  },
+  "glocke": {
+   "ecarts": [
+    {
+     "anzahl": 29,
+     "art": "avis_kv_sans_ligne",
+     "domaene": "notifications",
+     "ref": "2026-10 dokument_ablauf"
+    },
+    {
+     "anzahl": 1,
+     "art": "avis_kv_sans_ligne",
+     "domaene": "notifications",
+     "ref": "2026-10 stellungnahme_offen"
+    },
+    {
+     "anzahl": 1,
+     "art": "avis_kv_sans_ligne",
+     "domaene": "notifications",
+     "ref": "2026-10 tausch_anfrage"
+    },
+    {
+     "anzahl": 1,
+     "art": "avis_kv_sans_ligne",
+     "domaene": "notifications",
+     "ref": "2026-11 bestaetigung_zurueckgenommen"
+    },
+    {
+     "anzahl": 2,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-09 anschlag"
+    },
+    {
+     "anzahl": 8,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-09 antrag_neu"
+    },
+    {
+     "anzahl": 8,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-09 aufgabe_eskaliert"
+    },
+    {
+     "anzahl": 5,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-09 aufgabe_zugewiesen"
+    },
+    {
+     "anzahl": 12,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-09 dokument_ablauf"
+    },
+    {
+     "anzahl": 16,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-09 fz_tuev"
+    },
+    {
+     "anzahl": 3,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-09 schicht_zuweisung"
+    },
+    {
+     "anzahl": 20,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-09 unterkunft_belegung_ohne_konto"
+    },
+    {
+     "anzahl": 2,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-09 unterkunft_problem"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 anschlag_erinnerung"
+    },
+    {
+     "anzahl": 11,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 anschlag"
+    },
+    {
+     "anzahl": 19,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 antrag_neu"
+    },
+    {
+     "anzahl": 30,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 au_fehlt"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 bestaetigung_zurueckgenommen"
+    },
+    {
+     "anzahl": 71,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 dokument_ablauf"
+    },
+    {
+     "anzahl": 13,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 dokument_geloescht"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 dokument_wiederhergestellt"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 dokumenttyp_wiederhergestellt"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 einsatz_freigabe_abgelehnt"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 einsatz_freigabe_neu_offen"
+    },
+    {
+     "anzahl": 2,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 fz_tuev"
+    },
+    {
+     "anzahl": 2,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 kosten_wiederhergestellt"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 material_geplant"
+    },
+    {
+     "anzahl": 15,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 material_rueckgabe_faellig"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 psa_artikel_wiederhergestellt"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 psa_bestellung_wiederhergestellt"
+    },
+    {
+     "anzahl": 2,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 psa_lieferung_storniert"
+    },
+    {
+     "anzahl": 5,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 schicht_zuweisung"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 schulung_wiederhergestellt"
+    },
+    {
+     "anzahl": 2,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 tankbeleg_mahnung"
+    },
+    {
+     "anzahl": 2,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 unterkunft_bedarf_offen"
+    },
+    {
+     "anzahl": 4,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 unterkunft_leerstand_warnung"
+    },
+    {
+     "anzahl": 3,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 unterkunft_problem"
+    },
+    {
+     "anzahl": 7,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 unterkunft_pruefung_kandidat"
+    },
+    {
+     "anzahl": 2,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 unterkunft_vertrag_beendet"
+    },
+    {
+     "anzahl": 2,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 unterkunft_vertrag_wieder_geoeffnet"
+    },
+    {
+     "anzahl": 2,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 unterkunft_zahlung_ueberfaellig"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 urlaub_uebertrag_verfall_aufgehoben"
+    },
+    {
+     "anzahl": 1,
+     "art": "ligne_sans_avis_kv",
+     "domaene": "notifications",
+     "ref": "2026-10 zuweisung_status"
+    },
+    {
+     "anzahl": 18,
+     "art": "ligne_sans_quelle_id",
+     "domaene": "notifications",
+     "ref": "notifications"
+    }
+   ],
+   "gilt": "tables",
+   "kv": {
+    "abdruck": "764da26d77812557",
+    "avis": 2120
+   },
+   "read_from": "tables",
+   "tabellen": {
+    "abdruck": "d2d67ff46c3058ae",
+    "avis": 2370,
+    "offen": 7542,
+    "zeilen": 7663
+   }
+  },
+  "ln": {
+   "abdruck": "e18f60bc4fa369bb",
+   "nach_status": {
+    "eingereicht": 1
+   },
+   "zeilen": 1
+  },
+  "loehne": {
+   "bloc_saetze": 18,
+   "bloc_zusaetze": 13,
+   "ecarts": [],
+   "gilt": "kv",
+   "lignes_datees_hors_regle": 0,
+   "lignes_saetze": 18,
+   "lignes_zusaetze": 13,
+   "read_from": "tables",
+   "regle": "lohnAbgleichen : le bloc state:lohnsaetze gagne et retourne aux lignes"
+  },
+  "planung": {
+   "05.10-11.10.26": {
+    "datum": {
+     "erwartet": "2026-10-05",
+     "montag_tabelle": "2026-10-05",
+     "schichten": {
+      "0": 5
+     },
+     "urteil": "juste",
+     "versatz_montag": 0
+    },
+    "ecarts": [
+     {
+      "art": "kv_ohne_tabellen",
+      "domaene": "planung",
+      "hinweis": "l'app lit le KV ; la première écriture déposera la semaine dans les tables",
+      "kaesten": 48,
+      "ref": "05.10-11.10.26"
+     }
+    ],
+    "gilt": "kv",
+    "gleich_mit_stand": false,
+    "gleich_regel_der_app": false,
+    "kv": {
+     "abdruck": "974f3c81acd90599",
+     "kaesten": 48
+    },
+    "read_from": "tables",
+    "tabellen": null,
+    "tabellen_zeilen": {
+     "bloecke": 2,
+     "kopf": false,
+     "schichten": 5,
+     "version": 0,
+     "zeilen": 8
+    }
+   },
+   "07.09-13.09.26": {
+    "datum": {
+     "erwartet": "2026-09-07",
+     "montag_tabelle": "2026-09-07",
+     "schichten": {},
+     "urteil": "juste",
+     "versatz_montag": 0
+    },
+    "ecarts": [
+     {
+      "art": "kv_ohne_tabellen",
+      "domaene": "planung",
+      "hinweis": "semaine vide : sans Schicht, pas de ligne, l'app lit le KV",
+      "kaesten": 0,
+      "ref": "07.09-13.09.26"
+     }
+    ],
+    "gilt": "kv",
+    "gleich_mit_stand": false,
+    "gleich_regel_der_app": false,
+    "kv": {
+     "abdruck": "0acb65d6973b5e6e",
+     "kaesten": 0
+    },
+    "read_from": "tables",
+    "tabellen": null,
+    "tabellen_zeilen": {
+     "bloecke": 0,
+     "kopf": false,
+     "schichten": 0,
+     "version": 0,
+     "zeilen": 0
+    }
+   },
+   "12.10-18.10.26": {
+    "datum": {
+     "erwartet": "2026-10-12",
+     "montag_tabelle": "2026-10-12",
+     "schichten": {
+      "0": 182
+     },
+     "urteil": "juste",
+     "versatz_montag": 0
+    },
+    "ecarts": [],
+    "gilt": "tables",
+    "gleich_mit_stand": true,
+    "gleich_regel_der_app": true,
+    "kv": {
+     "abdruck": "fab4644624f9abe8",
+     "kaesten": 26
+    },
+    "read_from": "tables",
+    "tabellen": {
+     "abdruck": "fab4644624f9abe8",
+     "kaesten": 26
+    },
+    "tabellen_zeilen": {
+     "bloecke": 26,
+     "kopf": true,
+     "schichten": 182,
+     "version": 4,
+     "zeilen": 231
+    }
+   },
+   "14.09-20.09.26": {
+    "datum": null,
+    "ecarts": [
+     {
+      "art": "kv_ohne_tabellen",
+      "domaene": "planung",
+      "hinweis": "semaine vide : sans Schicht, pas de ligne, l'app lit le KV",
+      "kaesten": 0,
+      "ref": "14.09-20.09.26"
+     }
+    ],
+    "gilt": "kv",
+    "gleich_mit_stand": false,
+    "gleich_regel_der_app": false,
+    "kv": {
+     "abdruck": "b9d6696671c4419b",
+     "kaesten": 0
+    },
+    "read_from": "tables",
+    "tabellen": null,
+    "tabellen_zeilen": null
+   },
+   "19.10-25.10.26": {
+    "datum": {
+     "erwartet": "2026-10-19",
+     "montag_tabelle": "2026-10-19",
+     "schichten": {
+      "0": 182
+     },
+     "urteil": "juste",
+     "versatz_montag": 0
+    },
+    "ecarts": [],
+    "gilt": "tables",
+    "gleich_mit_stand": true,
+    "gleich_regel_der_app": true,
+    "kv": {
+     "abdruck": "dcd883403c51a66e",
+     "kaesten": 26
+    },
+    "read_from": "tables",
+    "tabellen": {
+     "abdruck": "dcd883403c51a66e",
+     "kaesten": 26
+    },
+    "tabellen_zeilen": {
+     "bloecke": 26,
+     "kopf": true,
+     "schichten": 182,
+     "version": 1,
+     "zeilen": 238
+    }
+   },
+   "21.09-27.09.26": {
+    "datum": {
+     "erwartet": "2026-09-21",
+     "montag_tabelle": "2026-09-21",
+     "schichten": {
+      "0": 1
+     },
+     "urteil": "juste",
+     "versatz_montag": 0
+    },
+    "ecarts": [
+     {
+      "art": "kv_ohne_tabellen",
+      "domaene": "planung",
+      "hinweis": "l'app lit le KV ; la première écriture déposera la semaine dans les tables",
+      "kaesten": 39,
+      "ref": "21.09-27.09.26"
+     }
+    ],
+    "gilt": "kv",
+    "gleich_mit_stand": false,
+    "gleich_regel_der_app": false,
+    "kv": {
+     "abdruck": "6d12aeaaadd20c69",
+     "kaesten": 39
+    },
+    "read_from": "tables",
+    "tabellen": null,
+    "tabellen_zeilen": {
+     "bloecke": 1,
+     "kopf": false,
+     "schichten": 1,
+     "version": 0,
+     "zeilen": 1
+    }
+   },
+   "21.12-27.12.26": {
+    "datum": {
+     "erwartet": "2026-12-21",
+     "montag_tabelle": "2026-12-21",
+     "schichten": {
+      "0": 7
+     },
+     "urteil": "juste",
+     "versatz_montag": 0
+    },
+    "ecarts": [
+     {
+      "art": "tabellen_ohne_kv",
+      "domaene": "planung",
+      "kaesten": 1,
+      "ref": "21.12-27.12.26"
+     }
+    ],
+    "gilt": "tables",
+    "gleich_mit_stand": false,
+    "gleich_regel_der_app": false,
+    "kv": null,
+    "read_from": "tables",
+    "tabellen": {
+     "abdruck": "1889b54a0acb075d",
+     "kaesten": 1
+    },
+    "tabellen_zeilen": {
+     "bloecke": 1,
+     "kopf": true,
+     "schichten": 7,
+     "version": 19,
+     "zeilen": 0
+    }
+   },
+   "23.11-29.11.26": {
+    "datum": {
+     "erwartet": "2026-11-23",
+     "montag_tabelle": "2026-11-23",
+     "schichten": {
+      "0": 91
+     },
+     "urteil": "juste",
+     "versatz_montag": 0
+    },
+    "ecarts": [],
+    "gilt": "tables",
+    "gleich_mit_stand": true,
+    "gleich_regel_der_app": true,
+    "kv": {
+     "abdruck": "9842b465e6493297",
+     "kaesten": 13
+    },
+    "read_from": "tables",
+    "tabellen": {
+     "abdruck": "9842b465e6493297",
+     "kaesten": 13
+    },
+    "tabellen_zeilen": {
+     "bloecke": 13,
+     "kopf": true,
+     "schichten": 91,
+     "version": 7,
+     "zeilen": 140
+    }
+   },
+   "28.09-04.10.26": {
+    "datum": {
+     "erwartet": "2026-09-28",
+     "montag_tabelle": "2026-09-28",
+     "schichten": {
+      "0": 5
+     },
+     "urteil": "juste",
+     "versatz_montag": 0
+    },
+    "ecarts": [
+     {
+      "art": "kv_ohne_tabellen",
+      "domaene": "planung",
+      "hinweis": "l'app lit le KV ; la première écriture déposera la semaine dans les tables",
+      "kaesten": 54,
+      "ref": "28.09-04.10.26"
+     }
+    ],
+    "gilt": "kv",
+    "gleich_mit_stand": false,
+    "gleich_regel_der_app": false,
+    "kv": {
+     "abdruck": "348fb17b5e7a5180",
+     "kaesten": 54
+    },
+    "read_from": "tables",
+    "tabellen": null,
+    "tabellen_zeilen": {
+     "bloecke": 2,
+     "kopf": false,
+     "schichten": 5,
+     "version": 0,
+     "zeilen": 9
+    }
+   },
+   "30.11-06.12.26": {
+    "datum": null,
+    "ecarts": [
+     {
+      "art": "kv_ohne_tabellen",
+      "domaene": "planung",
+      "hinweis": "semaine vide : sans Schicht, pas de ligne, l'app lit le KV",
+      "kaesten": 0,
+      "ref": "30.11-06.12.26"
+     }
+    ],
+    "gilt": "kv",
+    "gleich_mit_stand": false,
+    "gleich_regel_der_app": false,
+    "kv": {
+     "abdruck": "8cf7be5c79706422",
+     "kaesten": 0
+    },
+    "read_from": "tables",
+    "tabellen": null,
+    "tabellen_zeilen": null
+   }
+  },
+  "quittungen": 1
+ },
+ "tag": "2026-11-25",
+ "welt": "staging"
+}

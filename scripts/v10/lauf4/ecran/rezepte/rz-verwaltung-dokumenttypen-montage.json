@@ -1,0 +1,18 @@
+{
+  "familie": "rz-verwaltung-dokumenttypen-montage",
+  "schirm": "dokumente",
+  "braucht": [],
+  "toren": [
+    "verwaltungRepository.standardTypenSicherstellen",
+    "verwaltungRepository.dokumentTypenDublettenZusammenfuehren"
+  ],
+  "schritte": [
+    {
+      "geh": "dokumente"
+    },
+    {
+      "warte": "verwaltung.uebersicht"
+    }
+  ],
+  "anmerkung": "CITATIONS REDATÉES PAR CET SUR CETTE TÊTE, le gabarit lui-même est juste et ne bouge pas : ces deux portes n'ont AUCUN bouton, elles partent au MONTAGE du composant, et un gabarit qui ne fait qu'arriver à l'écran est exactement ce qu'il faut. `src/modules/verwaltung/components/VerwaltungBereich.jsx:194-196` : un `useEffect([])` appelle `vw.standardTypenSicherstellen()` PUIS, en chaîne, `vw.dokumentTypenDublettenZusammenfuehren()` — d'où les deux portes dans un seul gabarit, et c'est leur ordre réel. Le témoin d'arrivée est `verwaltung.uebersicht` (`:538`, `<section className=\"sec\" data-anker=\"verwaltung.uebersicht\">`). `App.jsx:6066` monte `VerwaltungBereich` pour la vue « dokumente » (et six autres). K6A citait « même montage que rz-verwaltung-personalakte-trennen (ligne 148) » : `personalakteTrennen` est aujourd'hui à `:201`, et le reste de ses numéros avait bougé de un à trois. CES DEUX PORTES SONT HORS GARDE, et c'est écrit dans la source : elles figurent dans la liste `ohneWache` de `torWache(\"verwaltung\")` (`src/modules/verwaltung/repository.js:3283`) avec leur motif — ce sont des gestes SYSTÈME qui rangent et ne décident rien. Aucun essai de droit n'a donc de sens sur elles, et le gabarit n'en joue aucun. ADOPTÉ PAR CET LE 14.10, SUR DÉCISION DE LA COORDINATION. Provenance : écrit par la fenêtre K6A, commit `435f7c13f` (branche `lauf4-k6a-tage`, 13.10 08:21 Berlin), fondu au socle par la coordination au train 56. Il a donc été posé au catalogue SANS passer par son seul écrivain, ce que la décision du 13.10 interdit. La coordination a tranché le 14.10 : la règle du seul écrivain TIENT — elle existe pour garantir une relecture ancre par ancre et une mesure au juge — mais comme cette relecture a été faite et que les gabarits tiennent, les retirer détruirait exactement ce que la règle protège. Ils sont donc ADOPTÉS, durcis et portés sous ma signature. Relu ancre par ancre par CET sur la tête `271759dd9` (train 62) ; les citations de K6A ont été REDATÉES ici, parce qu'un numéro de ligne appartient à un arbre et se périme à chaque train (PLAN_TAG, et vérifié : elles avaient toutes bougé en un jour)."
+}

@@ -1,0 +1,126 @@
+{
+ "tor": "dateienRepository.fotoWiederherstellen",
+ "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoWiederherstellen (src/modules/dateien/repository.js:535)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "baustelleKey": 6,
+  "fotoId": 6,
+  "wer": 6,
+  "drole": 6,
+  "grund": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: Baustellen-Postfach › Papierkorb › Foto wiederherstellen",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Baustellen-Postfach › Papierkorb › Foto wiederherstellen",
+  "gf: Baustellen-Postfach › Papierkorb › Foto wiederherstellen",
+  "lnb: Baustellen-Postfach › Papierkorb › Foto wiederherstellen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|dateienRepository.fotoWiederherstellen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "baustelleKey": "23.11-29.11.26|0",
+   "fotoId": "foto-{fileId du fichier téléversé}",
+   "wer": "Marek Wolf",
+   "drole": "einsatzleiter",
+   "grund": "LAUF 4, essai : la photo était retirée par erreur"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : une photo revenue du Papierkorb dans le dossier de son Kasten (wiederhergestelltVon, -Am, -Grund) ; la corbeille est vidée de cette photo (dateienRepository.fotoWiederherstellen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|einsatzleiter|ohne-g0|dateienRepository.fotoWiederherstellen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "baustelleKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|passage|dateienRepository.fotoWiederherstellen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "baustelleKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|dateienRepository.fotoWiederherstellen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "baustelleKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|dateienRepository.fotoWiederherstellen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "baustelleKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.fotoWiederherstellen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "baustelleKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|dateienRepository.fotoWiederherstellen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "baustelleKey",
+    "fotoId",
+    "wer",
+    "drole",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

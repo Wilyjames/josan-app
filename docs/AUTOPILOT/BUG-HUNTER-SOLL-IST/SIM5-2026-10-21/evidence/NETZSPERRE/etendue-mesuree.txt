@@ -1,0 +1,42 @@
+# ETENDUE MESUREE — quels bancs sortaient sur le reseau, SANS la serrure.
+#
+# Sonde (hors depot) sur CINQ chemins : fetch, XMLHttpRequest, WebSocket,
+# http/https.request|get, et net.Socket.prototype.connect — ce dernier est le
+# rattrape-tout : undici lui-meme passe par la. Configuration de mesure
+# IMMUNISEE : elle nomme les deux setups d'origine et EXCLUT volontairement la
+# serrure, pour voir la maison telle qu'elle etait.
+#
+# Perimetre : src/__tests__ + src/lib/__tests__ + src/data/__tests__ + src/modules,
+# --maxWorkers=1, en quatre morceaux.
+
+src/__tests__/agenten-fix-instrument-schirm-2026-09-03-soir.test.js   (1 sortie(s))
+       1  fetch    localhost:4190  /
+
+src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js   (10 sortie(s))
+       5  socket   uvtruhrykxkvjutbzkup.supabase.co  (connexion TCP)
+       4  fetch    uvtruhrykxkvjutbzkup.supabase.co  /rest/v1/app_config
+       1  fetch    uvtruhrykxkvjutbzkup.supabase.co  /rest/v1/rpc/divergenz_setzen
+
+src/__tests__/lauf4/ecran-kopie.test.js   (4 sortie(s))
+       4  http.get  ?  127.0.0.1
+
+src/__tests__/netzsperre.test.js   (2 sortie(s))
+       1  fetch    uvtruhrykxkvjutbzkup.supabase.co  /rest/v1/app_config
+       1  socket   uvtruhrykxkvjutbzkup.supabase.co  (connexion TCP)
+
+src/__tests__/v10.porte-phantome-rejeu-n436-n437.test.js   (13 sortie(s))
+       9  fetch    127.0.0.1:45995  /
+       2  fetch    127.0.0.1:45998  /
+       1  fetch    127.0.0.1:45999  /
+       1  fetch    127.0.0.1:45996  /
+
+src/__tests__/v10.supervision-instrument-ronde2.test.js   (4 sortie(s))
+       4  fetch    localhost:4190  /
+
+src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js   (40 sortie(s))
+      20  socket   uvtruhrykxkvjutbzkup.supabase.co  (connexion TCP)
+      11  fetch    uvtruhrykxkvjutbzkup.supabase.co  /rest/v1/rpc/sicherung_ablegen
+       8  fetch    uvtruhrykxkvjutbzkup.supabase.co  /rest/v1/rpc/divergenz_setzen
+       1  fetch    uvtruhrykxkvjutbzkup.supabase.co  /rest/v1/app_config
+
+# TOTAL : 74 sorties reelles, depuis 7 fichiers de bancs.

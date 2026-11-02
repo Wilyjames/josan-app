@@ -1,0 +1,159 @@
+{
+ "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:392)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "id": 8,
+  "von": 8,
+  "jetzt": 8,
+  "grund": 8,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
+  "master: Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren)",
+  "master: verlauf",
+  "verwaltung: glocke",
+  "master: glocke",
+  "statistiker: Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren)",
+  "gf: Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren)",
+  "lnb: Datencenter (aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren)",
+  "master: datencenter"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
+   "von": "Wilfrid Nya",
+   "jetzt": "2026-12-04T09:20:00.000Z",
+   "grund": "LAUF 4, essai : Zuordnung zum falschen Kasten",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumentregister_zeiger"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : clôt un rattachement (Zeiger) avec son motif : le lien ne s'efface pas, il porte la date, la main et le motif de sa clôture (dokumentregisterZeigerRepository.zeigerSchliessen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|ohne-r2|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-g0|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-r2|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "jetzt",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlaege.suchen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

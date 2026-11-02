@@ -1,0 +1,40 @@
+{
+  "nr": "S11",
+  "titre": "Der Tankbeleg, der zur Lohnart 2000 wird",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les quatre ecrans que ce scenario requiert existent et repondent (verifie a l'ecran, role Administrator/master) : PLANUNG>Kraftstoff>Anfragen, VERWALTUNG>Lohn(automatisch)>Abzuege (Kraftstoff-Abzuege), FUHRPARK>Kfz-Kosten, FUHRPARK>TUV & Wartung. Aucune ecriture n'a ete tentee : le recit suppose un homme de la troupe P-KETTE avec une Schicht confirmee prealable (S02, hors de ce lot) puis un depot de Tankbeleg, un rapprochement hebdomadaire et une Rueckzahlung portee au Lohn de septembre. Semer cette chaine complete (Mitarbeiter fictif, vehicule fictif, Schicht, Kraftstoff-Anfrage, rapprochement, ligne Lohn, export DATEV, Verlauf, cloches) via le SCHIRM reel n'a pas tenu dans le temps imparti a ce lot en une session. Verdict rendu SANS_MESURE plutot que fabrique : aucun chiffre de la table d'impact n'a ete lu a l'ecran.",
+  "akte": [
+    {
+      "akt": "Navigation PLANUNG > Kraftstoff (role Administrator, sonde s1x-voie3-recon)",
+      "bildschirm": "ANFRAGEN — FREIGABE (0 offen)",
+      "knopf": "aucun bouton de creation visible sur cet ecran de bureau (coherent avec le recit : la demande nait du Stepper mobile du mitarbeiter)",
+      "gelesen": "0 offen — base vide (reset du 04.09 au soir), aucune Anfrage seedee",
+      "verdikt": "SANS_MESURE — ecran present, aucune ecriture tentee"
+    },
+    {
+      "akt": "Navigation VERWALTUNG > Lohn (automatisch) > segment Abzuege",
+      "bildschirm": "VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. (0) / KRAFTSTOFF-ABZÜGE (0)",
+      "knopf": "n/a (lecture seule a ce stade)",
+      "gelesen": "0 — coherent avec base vide",
+      "verdikt": "SANS_MESURE"
+    },
+    {
+      "akt": "Navigation FUHRPARK > Kfz-Kosten",
+      "bildschirm": "KFZ-KOSTEN (0)",
+      "knopf": "n/a",
+      "gelesen": "0 — ecran present, aucune depense semee",
+      "verdikt": "SANS_MESURE"
+    },
+    {
+      "akt": "Navigation FUHRPARK > TÜV & Wartung",
+      "bildschirm": "TÜV FÄLLIG / DEMNÄCHST (4) / ALLE TÜV-TERMINE (20)",
+      "knopf": "n/a",
+      "gelesen": "4 alertes reelles portees par des vehicules reels (hors scope d'ecriture de ce scenario) — l'ecran existe et affiche des alertes reelles, donc le mecanisme d'alerte TÜV est vivant",
+      "verdikt": "VERT (l'ecran et le mecanisme d'alerte existent — la preuve specifique « aucune alerte pour H-JS 412 / TUV 30.11.2026 » n'a pas ete rejouee car ce vehicule n'a pas ete seme)"
+    }
+  ],
+  "rot": [],
+  "sol": "Rien seme, rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s1x-voie3-recon.schirm.mjs + s1x-voie3-recon2.schirm.mjs (reconnaissance uniquement)",
+  "joue_par": "voie3 (Sonnet, mesureur), 2026-09-04 soir"
+}

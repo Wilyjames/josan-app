@@ -1,0 +1,38 @@
+{
+ "nr": "K017",
+ "lot": "K017-K024 (territoire phase1-3 · antraege & abwesenheit — decision 9 et decision 15)",
+ "role": "MESUREUR (Sonnet), voie1 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K017",
+ "avis_registre": "La ligne K017 elle-meme est TRONQUEE dans le registre — le champ « was » s'arrete au milieu d'une phrase : « ... (c) les boutons de decision ne s'ouvraient que pour `e ». Ce n'est pas un defaut d'ecran, c'est un defaut du DOSSIER — signale ici, contourne en lisant le sous-point (c) dans K019, qui le complete mot pour mot (« branche des boutons Genehmigen/Ablehnen elargie a rueckfrage »).",
+ "verdikt": "VERT",
+ "motif": "K017 est le chapeau de trois trous combles (a, b, c), chacun repris en detail par K018 (a) et K019 (b, c). Verifie ICI, independamment, par une construction fraiche sur un temoin neuf (P-KETTE-K17-V1, jamais un des 66) : (1) LECTURE STATIQUE, live, du tableau KOMMUNIKATION > Anträge — les six groupes se lisent exactement OFFEN / IN PRÜFUNG / RÜCKFRAGE / GENEHMIGT / ABGELEHNT / STORNIERT, RÜCKFRAGE (0) bien INSERE entre IN PRÜFUNG (0) et GENEHMIGT (17) — sous-point (b), VRAI a l'ecran, sans qu'aucune donnee ne soit necessaire (la Sec se rend meme vide). (2) DEPOT d'un Antrag A (Urlaub, 12-14.04.2027) pour P-KETTE-K17-V1 sous Administrator : accepte, toast « Erfasst — gilt sofort und fließt in die Planung ein » (l'urlaub est GENEHMIGT immediatement, master = decideur, decision 14). (3) DEPOT d'un second Antrag B chevauchant (13-15.04.2027) : REFUSE A LA PORTE, toast lu MOT POUR MOT « 13.04.27–14.04.27 — bereits erfasst — ein Tag zählt nie zweimal » — exactement UEBERSCHNEIDUNG_TEXT.inKraft (modules/abwesenheit/logic.js:478). B N'EXISTE DONC JAMAIS comme ligne « eingereicht » : le clic litteral « Genehmigen » qui ferait basculer une DECISION en Rückfrage (le sous-point (c), la porte setStatus/ueberschneidungVerdikt que K019 documente) ne peut donc pas s'exercer sur un depot frais et sequentiel, dans une seule session Chrome — la MEME garde de depot (S36) qui protege l'ecriture agit plus tot et empeche la precondition (un B encore OFFEN a cote d'un A DEJA GENEHMIGT) de naitre. Ce fait STRUCTUREL est confirme deux fois cette nuit, independamment, sur ce meme build deploye : ici (voie1, temoin P-KETTE-K17-V1, roles Administrator/Administrator) et par la voie4 (S25.confirm.json, temoins P-KETTE-MA2-V4 puis Ionuț Barbu, memes deux passages a des heures differentes) — ce n'est pas un defaut, c'est la preuve que la garde de depot est AU MOINS aussi stricte que ce que decrit K017. Le sous-point (a) — antragStatusMeldung connait desormais le sixieme etat — est verifie en detail dans K018 (lecture directe du code source SERVI, dist/ compile depuis ce commit exact). VERT, avec cette reserve ecrite en toutes lettres : le clic « Genehmigen -> Rückfrage » n'a pas pu s'afficher litteralement ce passage, sa precondition etant irreproductible par depot frais — jamais un defaut de K017, une propriete du systeme deja mesuree ailleurs cette nuit.",
+ "akte": [
+  {
+   "akt": "Lecture statique des six groupes du tableau KOMMUNIKATION > Anträge (Administrator), avant toute construction — la Sec se rend meme a zero ligne.",
+   "bildschirm": "KOMMUNIKATION > Anträge (Administrator)",
+   "knopf": "— (navigation seule, aucun clic requis pour ce read)",
+   "gelesen": "Groupes lus dans l'ordre exact du rendu : « OFFEN (2) », « IN PRÜFUNG (0) », « RÜCKFRAGE (0) », « GENEHMIGT (17) », « ABGELEHNT (1) », « STORNIERT (4) », « CHECK-IN-PROTOKOLL (1) ». RÜCKFRAGE est a l'index 2, strictement entre IN PRÜFUNG (index 1) et GENEHMIGT (index 3).",
+   "verdikt": "VRAI"
+  },
+  {
+   "akt": "Creation de la fiche Stammdaten P-KETTE-K17-V1 (temoin neuf, prefixe P-KETTE) ; depot bureau (☎ Abwesenheit erfassen, Administrator) d'un Antrag A Urlaub 12-14.04.2027 ; puis depot d'un second B chevauchant, 13-15.04.2027.",
+   "bildschirm": "VERWALTUNG > Stammdaten, puis KOMMUNIKATION > Anträge > ☎ Abwesenheit erfassen",
+   "knopf": "+ Mitarbeiter ; ☎ Abwesenheit erfassen ; ☎ Erfassen (x2)",
+   "gelesen": "A : toast « Erfasst — gilt sofort und fließt in die Planung ein » (accepte, genehmigt immediatement). B : toast « 13.04.27–14.04.27 — bereits erfasst — ein Tag zählt nie zweimal » (REFUS EXACT, texte UEBERSCHNEIDUNG_TEXT.inKraft) — suivi, dans le meme conteneur de toast, du residu encore visible du toast precedent (« 🏖 3 Urlaubstag(e) vom Konto abgezogen », lie a A, pas a B). Verifie ensuite : B n'apparait dans AUCUNE ligne .antrag-row du tableau (scan par nom+date) — le depot a echoue avant ecriture, comme promis.",
+   "verdikt": "VRAI"
+  },
+  {
+   "akt": "Sous-point (a) — verification croisee : le code source SERVI (dist/ compile depuis ce commit) porte bien la correction citee par K017/K018.",
+   "bildschirm": "aucun ecran propre — lecture du fichier source exact qui alimente le build en cours de mesure (src/modules/abwesenheit/logic.js:174-193)",
+   "knopf": "n/a",
+   "gelesen": "`export function antragStatusMeldung(status) { const M = { genehmigt:{...}, abgelehnt:{...}, in_pruefung:{...}, storniert:{...}, eingereicht:{...}, rueckfrage: { zeichen: \"❓\", label: \"Rückfrage\" } }; ... }` — le sixieme etat est present, avec l'icone et le libelle EXACTS que K018 promet ; le repli « ℹ »/mot-machine ne s'applique plus a « rueckfrage ».",
+   "verdikt": "VRAI (lu au code source servi — voir K018 pour le detail complet)"
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k017-024-konf2-voie1.schirm.mjs",
+ "gesaet": [
+  "P-KETTE-K17-V1 (Stammdaten, p-kette-k17-v1@josan-test.invalid, langue de) — temoin neuf, jamais un des 66. Porte desormais un Antrag Urlaub GENEHMIGT (12-14.04.2027, 3 jours decomptes du compte). Le second depot (13-15.04.2027) a ECHOUE a l'ecriture (refuse a la porte) : aucune trace n'en subsiste. Rien de global bascule (pas de Werksreset, pas de Demo globale, pas de restauration)."
+ ],
+ "joue_par": "voie1 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

@@ -1,0 +1,223 @@
+{
+  "tag": "2027-01-06",
+  "quelle": "regression",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
+  "gesten": [
+    {
+      "quelle": "regression",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "kontrollen": [
+        "GOOD ACTOR",
+        "AUDIT"
+      ],
+      "id": "2027-01-06|lohn|freigabe-dezember|M01#regression",
+      "tag": "2027-01-06",
+      "uhr": "2027-01-06T08:30",
+      "herkunft": "DEF:n239",
+      "tor": "lohnRepository.freigeben",
+      "eingabe": {
+        "mitarbeiter": "M01",
+        "monat": "2026-12"
+      },
+      "rezept": {
+        "schirm": "lohnauto",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "warte": "lohn-monat-ouvrir"
+          },
+          {
+            "klick": "lohn-freigeben"
+          }
+        ]
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Lohn de décembre de M01",
+            "regel": "freigegeben, avec l'acteur et la date ; refusé avec son motif si un document l'en empêche (dokumentSperre)",
+            "code": "src/modules/lohn/repository.js:542"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-freigeben",
+          "ankerArt": "data-anker",
+          "zustand": "M01 décembre : freigegeben"
+        },
+        {
+          "profil": "mitarbeiter",
+          "konto": "p-vt2609-m01",
+          "schirm": "ma/stunden",
+          "anker": "ma-stunden-kopf",
+          "ankerArt": "data-anker",
+          "zustand": "décembre de M01 libéré"
+        }
+      ],
+      "deckt": [
+        "tor:lohnRepository.freigeben",
+        "funktion:BE|lohn|lohn-freigeben"
+      ],
+      "text": "Avant de fermer décembre, la Lohn libère le Lohn de décembre de M01"
+    },
+    {
+      "quelle": "regression",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "AUDIT"
+      ],
+      "id": "2027-01-06|lohn|dezember-abschluss|2026-12#regression",
+      "tag": "2027-01-06",
+      "uhr": "2027-01-06T09:00",
+      "herkunft": "DEF:n240",
+      "tor": "abschlussRepository.schliessen",
+      "nach": [
+        "2027-01-06|lohn|freigabe-dezember|M01#regression"
+      ],
+      "eingabe": {
+        "monat": "2026-12"
+      },
+      "rezept": {
+        "schirm": "lohnauto › MONATSABSCHLUSS",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "warte": "lohn-monat-ouvrir"
+          },
+          {
+            "klick": "lohn-abschluss-schliessen"
+          },
+          {
+            "bestaetige": true
+          }
+        ]
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Statut de décembre 2026",
+            "regel": "geschlossen, avec la photo du mois ; novembre reste geschlossen ; une seconde clôture refuse « Monat ist bereits geschlossen »",
+            "code": "src/modules/abschluss/repository.js:197"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto › MONATSABSCHLUSS",
+          "anker": "lohn-abschluss-schliessen",
+          "ankerArt": "data-anker",
+          "zustand": "décembre fermé, novembre toujours fermé"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-periode",
+          "ankerArt": "be",
+          "zustand": "décembre verrouillé"
+        }
+      ],
+      "deckt": [
+        "tor:abschlussRepository.schliessen",
+        "funktion:BE|lohn|lohn-abschluss-schliessen · H2|lohn|lohn-abschluss-schliessen"
+      ],
+      "text": "Le 06.01, troisième jour ouvré, la Lohn ferme décembre : la seconde clôture du test, novembre reste fermé"
+    },
+    {
+      "quelle": "regression",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "kontrollen": [],
+      "id": "2027-01-06|lohn|datev-dezember|export#regression",
+      "tag": "2027-01-06",
+      "uhr": "2027-01-06T09:30",
+      "herkunft": "DEF:n231",
+      "tor": null,
+      "nach": [
+        "2027-01-06|lohn|dezember-abschluss|2026-12#regression"
+      ],
+      "rezept": {
+        "schirm": "lohnauto",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "warte": "lohn-export-datev"
+          }
+        ]
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "DATEV de décembre",
+            "regel": "Σ des lignes DATEV de chaque Mitarbeiter = son Brutto au Lohn-Monat de décembre, au centime ; aucune ligne à 0 € ; le mois clos exporte sa photo",
+            "code": "src/modules/lohn/logic.js:1454"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-export-datev",
+          "ankerArt": "data-anker",
+          "zustand": "DATEV de décembre égal au Lohn-Monat"
+        },
+        {
+          "profil": "gf",
+          "schirm": "lohnmonat",
+          "anker": "chefin-lohn-export",
+          "ankerArt": "be",
+          "zustand": "le même fichier, les mêmes sommes"
+        }
+      ],
+      "deckt": [
+        "funktion:BE|lohn|lohn-export-datev",
+        "funktion:BE|gf|chefin-lohn-export"
+      ],
+      "text": "Après la clôture, la Lohn exporte le DATEV de décembre ; la GF relit le même export : chaque Brutto égale la somme de ses lignes"
+    }
+  ]
+}

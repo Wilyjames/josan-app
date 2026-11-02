@@ -1,0 +1,109 @@
+{
+  "nr": "S93",
+  "titre": "Kein Foto der Demo kommt je ins Echte",
+  "verdikt": "ROUGE",
+  "motif": "PASSAGE DE CONFIRMATION (voie 1, 05.09, apres correction) — rejoue la sonde du mesureur precedent (verdikt ROUGE) apres la reparation du correcteur (93.fix.json : backupAbgelehnt() ecrit desormais une ligne « Wiederherstellung abgelehnt » dans le Verlauf a chaque refus, avec le motif exact et l'auteur separe de son role). LA REPARATION EST PROUVEE A L'ECRAN, EN VRAI, PAS SUPPOSEE : la sonde etendue (15/15 assertions VERT) a rejoue les trois refus (fichier abime, photo vide, photo estampillee demo) et lu, dans le conteneur DEDIE du Verlauf (.kf-lt.vlf), trois lignes fraiches « ⚙ System · Wiederherstellung abgelehnt · 👤 wilfried_r@yahoo.fr · Administrator » portant chacune le motif EXACT du refus (« Diese Sicherung stammt aus der DEMO… », « Diese Sicherung ist LEER… », « Backup ohne Daten… ») — l'auteur est bien range dans sa colonne role et non plus muet. DEUX PROBLEMES DE MESURE RENCONTRES ET CORRIGES DANS CETTE PASSE (pas des defauts de l'app, des defauts de la SONDE) : (1) la base d'exploitation est desormais plus chargee (4 autres voies actives, 84->92+ entrees) et le toast du backup reel (acte 1) se lit parfois DEJA eteint au moment du polling fixe de l'ancienne sonde — DiagnoseView.jsx l.427-436 (note S100 du 05.09) le dit explicitement : « LE TOAST N'EST PAS UNE PREUVE : il s'eteint », mesure a 1,8s. Reproduit IDENTIQUEMENT deux fois de suite (toast lu = null a chaque fois) avant durcissement. La sonde lit desormais AUSSI la ligne durable de la carte (« 💾 Letztes Vollbackup heruntergeladen », S100) comme preuve principale ; (2) les lectures des actes 2/3/4 (toast d'un fichier synthetique) souffraient du meme retard fixe (1200ms) et lisaient parfois le toast de l'acte PRECEDENT (decalage d'un cran, egalement reproduit deux fois) — remplace par un polling qui attend le motif attendu de l'acte courant (jusqu'a 10s). FAIT NOUVEAU MESURE EN VRAI (sonde de sol, s93-95-sol-verifikation, complement 05.09) : le sol AUTEUR 5 N'ETAIT PLUS ABSENT au moment de cette passe — une AUTRE voie active en meme temps a seme une partie de la troupe entre la mesure precedente et celle-ci (P-MA-01 Osman Yildiz, P-MA-02, P-MA-04, P-MA-05 Dennis Krause, P-MA-06 lus sur Datencenter ; P-MA-03 absent) : fait mesure, pas suppose. FAUTE DE TEMPS DANS CE LOT DE TROIS SCENARIOS (60 minutes, trois passages de confirmation), le DETAIL des cellules Personalakte/Lohn/Statistik (documents exacts, P-RE-2026-0912, Brutto) n'a PAS ete lu au-dela de la presence du nom sur les listes de selection (Urlaub, Dokumente & Scheine) — ouvrir la fiche d'Osman pour lire les valeurs precises (documents, echeances) n'a pas pu se faire sans sacrifier la confirmation des deux autres scenarios du lot. Conformement a la regle du temps, le verdict reste ROUGE (cellules non lues listees en rot), mais LA REPARATION QUI ETAIT LA SEULE CHOSE A CONFIRMER DANS CETTE PASSE EST VERTE, prouvee a l'ecran, deux fois, apres durcissement de la sonde.",
+  "sonde": "scripts/v10/schirm/proben/s93-foto-demo-nie-ins-echte.schirm.mjs (15/15 assertions VERT — durcie le 05.09 voie 1 : preuve durable S100 pour l'acte 1 au lieu du toast fugace, polling par motif attendu pour les actes 2/3/4 au lieu d'un delai fixe, nouvelle assertion dediee sur les lignes « Wiederherstellung abgelehnt » du Verlauf, lues dans le conteneur .kf-lt.vlf) + scripts/v10/schirm/proben/s93-95-sol-verifikation.schirm.mjs (2/2 VERT, etendue le 05.09 : sol AUTEUR 5 desormais PARTIELLEMENT present, fait mesure, pas suppose)",
+  "akte": [
+    {
+      "akt": "Verification du sol AUTEUR 5 avant de rejouer — 7 ecrans + lecture contextuelle Urlaub/Dokumente/Datencenter",
+      "bildschirm": "Datencenter, Dokumente & Scheine, Urlaub, Stammdaten, Baustellen-Postfach, Rentabilitat je Baustelle, Kosten & Erlose",
+      "knopf": "n/a (lecture seule)",
+      "gelesen": "P-MA-01 Osman Yildiz, P-MA-02, P-MA-04, P-MA-05 Dennis Krause, P-MA-06 presents sur Datencenter (P-MA-03 absent) ; Osman/Yildiz visibles dans les listes de selection Urlaub et Dokumente & Scheine",
+      "verdikt": "ROUGE->VERT partiel — le sol N'EST PLUS absent (une autre voie l'a seme entre les deux passes) mais le DETAIL des fiches (Personalakte, Lohn, P-RE-2026-0912) n'a pas ete ouvert, faute de temps"
+    },
+    {
+      "akt": "Master navigue SYSTEM > System-Health, verifie les trois portes de DATENSICHERUNG",
+      "bildschirm": "System-Health (DiagnoseView)",
+      "knopf": "⬇ Backup herunterladen · ♻ Aus Datei wiederherstellen (input file) · ↶ Stand vor letztem Reset",
+      "gelesen": "les trois portes existent et se rendent",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Clic reel sur « Backup herunterladen » — acte non destructeur",
+      "bildschirm": "System-Health",
+      "knopf": "⬇ Backup herunterladen",
+      "gelesen": "toast eteint avant lecture (reproduit deux fois de suite, toast=null) ; ligne durable de la carte « 💾 Letztes Vollbackup heruntergeladen » lue avec succes, Einträge et date",
+      "verdikt": "VERT — l'acte est reellement joue (preuve durable S100 ; la sonde a ete durcie pour ne plus dependre du toast fugace, screenshot s93-01-diagnose-datensicherung.jpeg)"
+    },
+    {
+      "akt": "Depot d'un fichier synthetique keys=chaine (fichier abime)",
+      "bildschirm": "System-Health",
+      "knopf": "♻ Aus Datei wiederherstellen",
+      "gelesen": "toast err = « Backup ohne Daten (keys fehlt oder hat die falsche Form). » ; AUCUNE boite de confirmation ouverte",
+      "verdikt": "VERT — refus AVANT tout geste, motif nomme en clair"
+    },
+    {
+      "akt": "Depot d'un fichier synthetique keys={} (photo vide)",
+      "bildschirm": "System-Health",
+      "knopf": "♻ Aus Datei wiederherstellen",
+      "gelesen": "toast err = « Diese Sicherung ist LEER (kein einziger Datensatz) … » ; aucune confirmation ouverte",
+      "verdikt": "VERT — le refus porte sur le CONTENU"
+    },
+    {
+      "akt": "Depot d'un fichier synthetique welt:\"demo\" (bord Q43 — frontiere demo->reel)",
+      "bildschirm": "System-Health",
+      "knopf": "♻ Aus Datei wiederherstellen",
+      "gelesen": "toast err = « Diese Sicherung stammt aus der DEMO — sie darf nicht in die echte Welt zurück. » ; aucune confirmation ouverte",
+      "verdikt": "VERT (screenshot s93-02-apres-trois-refus.jpeg)"
+    },
+    {
+      "akt": "REPARATION CONFIRMEE — Master navigue SYSTEM > Verlauf apres les trois refus, lit le conteneur .kf-lt.vlf dedie (pas un extrait generique du body entier)",
+      "bildschirm": "Verlauf (wer hat was getan)",
+      "knopf": "n/a (lecture seule)",
+      "gelesen": "trois lignes fraiches « ⚙ System · Wiederherstellung abgelehnt · 👤 wilfried_r@yahoo.fr · Administrator » portant chacune le motif exact des trois refus (extrait capture dans la mesure, screenshot s93-03-verlauf.jpeg)",
+      "verdikt": "VERT — LA REPARATION DU CORRECTEUR (backupAbgelehnt, 93.fix.json) EST PROUVEE A L'ECRAN : le refus laisse desormais une trace, l'auteur est nomme (pas « System » muet), le motif est celui affiche au terrain"
+    },
+    {
+      "akt": "Basculer la Demo globale ON puis prendre une vraie photo estampillee « demo »",
+      "bildschirm": "System-Health (interrupteur Demo globale)",
+      "knopf": "interrupteur Demo globale",
+      "gelesen": "non joue — geste global",
+      "verdikt": "non jouee : geste global (Demo globale interdite par Wilfrid, 04.09 — interrupteur partage a toute la maison et aux autres voies en cours)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "cellule 'Verwaltung/Personalakte inchangee' — Personalakte P-MA-01..06",
+      "wo": "Personalakte (fiches individuelles, non ouvertes)",
+      "erwartet": "6 dossiers P-MA-01..06, papiers intacts",
+      "gelesen": "non lue : le sol EXISTE desormais (5/6 P-MA-* lus sur Datencenter) mais les fiches individuelles n'ont pas ete ouvertes, faute de temps dans ce lot de 3 scenarios",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Lohn inchange' — Brutto identique",
+      "wo": "LohnBereich 09/2026",
+      "erwartet": "Brutto identique avant/apres",
+      "gelesen": "non lue : ecran non atteint dans cette passe, faute de temps",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Statistik/Rentabilitaet' — WirtschaftCockpit / P-RE-2026-0912",
+      "wo": "WirtschaftCockpit",
+      "erwartet": "4.812,60 € affiches pour P-RE-2026-0912",
+      "gelesen": "non lue : ecran non atteint dans cette passe, faute de temps (le sol P-RE-2026-0912 n'a pas ete recherche specifiquement)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Dateien inchanges' — index des fichiers",
+      "wo": "index des fichiers",
+      "erwartet": "meme nombre, memes blobs",
+      "gelesen": "non lue : ecran non atteint dans cette passe, faute de temps",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Notifications' — cloche chefin",
+      "wo": "cloche du compte chefin (P-DP-CH / Sandra)",
+      "erwartet": "2 cloches (10:00, 10:15)",
+      "gelesen": "non lue : bascule de profil chefin non jouee faute de temps",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Backup (bascule Demo)' — photo estampillee demo dans la vraie Demo",
+      "wo": "System-Health, interrupteur Demo globale",
+      "erwartet": "photo prise en Demo, refusee au retour au reel",
+      "gelesen": "non jouee : geste global (Demo globale interdite)",
+      "ecran_manquant": false
+    }
+  ]
+}

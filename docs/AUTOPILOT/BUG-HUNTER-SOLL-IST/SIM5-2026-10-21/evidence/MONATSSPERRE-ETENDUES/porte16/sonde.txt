@@ -1,0 +1,20 @@
+=== SONDE A : l appel retire (l etat d avant) ===
+sonde appliquee : 1 remplacement(s)
+     × ① une sortie datée DANS un août clos : refus, qui nomme août 4037ms
+     × ② une sortie en juillet, août clos : les nuits d'août partent aussi — refus 319ms
+     × ③ et RIEN n'est écrit quand le verrou refuse 292ms
+     × ④ TOUT OU RIEN : l'une passerait, l'autre refuse — aucune n'est fermée 283ms
+      Tests  4 failed | 2 passed (6)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE B : le mois de la fin seul, pas l etendue (auszugMonate contourne) ===
+sonde appliquee : 1 remplacement(s)
+     × ② une sortie en juillet, août clos : les nuits d'août partent aussi — refus 379ms
+      Tests  1 failed | 5 passed (6)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+=== SONDE C : le premier sejour seul est demande ===
+sonde appliquee : 1 remplacement(s)
+     × ④ TOUT OU RIEN : l'une passerait, l'autre refuse — aucune n'est fermée 394ms
+      Tests  1 failed | 5 passed (6)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+=== RENDU A SON ETAT ===
+      Tests  6 passed (6)

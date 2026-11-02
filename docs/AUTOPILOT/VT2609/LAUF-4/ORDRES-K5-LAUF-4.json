@@ -1,0 +1,806 @@
+{
+ "_": "Les ordres du lot K5, dérivés du plan de couverture (scripts/v10/lauf4/ordres-par-jour.mjs). Pour chaque jour, ce que la prose du Drehbuch v3 nomme et que le Drehbuch structuré ne couvre pas encore, ni au banc ni à l'écran. Un élément absent de la prose d'un jour n'y figure pas : voir DECKUNG-PLAN-LAUF-4.json pour le total, qui compte aussi ce qu'aucun jour ne nomme.",
+ "lot": "K5",
+ "fenetre": {
+  "von": "2026-11-26",
+  "bis": "2026-12-02"
+ },
+ "planDe": {
+  "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+  "gesten": 3835,
+  "fehler": 0
+ },
+ "totalOrdres": 188,
+ "jours": [
+  {
+   "tag": "2026-11-26",
+   "funktion": [
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-belegverlust",
+     "titel": "Leitstand › Belege › 🚫 Beleg verloren (Belegverlust erfassen)"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-freigabe-korrigieren",
+     "titel": "Leitstand › Anfragen › ✎ Freigegeben — Korrigieren"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
+     "titel": "Leitstand › Belege › ↩ Prüfung wieder öffnen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-wieder-oeffnen",
+     "titel": "Leitstand › Anfragen › ↩ Entscheidung zurücknehmen (rouvrir un refus)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-buero-bearbeiten",
+     "titel": "Büro › corriger une écriture (bearbeiten)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-buero-corbeille",
+     "titel": "Büro › supprimer / restaurer une écriture (corbeille)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-buero-konditionen",
+     "titel": "Büro › régler la condition d'un homme (Fixgehalt/Soll)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-buero-pruefung-aufheben",
+     "titel": "Büro › reprendre une validation (pruefungAufheben)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-export-excel",
+     "titel": "Lohn-Monat › Export Excel (Premium)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-export-pdf",
+     "titel": "Lohn-Monat › Export PDF (Premium)"
+    },
+    {
+     "key": "funktion:BE|material|material-annahme-korrigieren",
+     "titel": "QR-Verfolgung › Journal — « ✎ Doch voll erhalten / Doch abgelehnt / Teilannahme » (corriger une réponse d'Übergabe)"
+    },
+    {
+     "key": "funktion:BE|material|material-etiketten-qr-einzel",
+     "titel": "QR-Verfolgung › Artikel — Étiquettes QR & « Individuelle QR-Codes je Kategorie » (Administrator)"
+    },
+    {
+     "key": "funktion:BE|material|material-fehlschlag-aufheben",
+     "titel": "QR-Verfolgung › Journal — « ↺ Fehlschlag aufheben »"
+    },
+    {
+     "key": "funktion:BE|material|material-journal-supprimer-ligne",
+     "titel": "QR-Verfolgung › Journal — 🗑 supprimer une ligne / réinitialiser tout le tableau (Administrator)"
+    },
+    {
+     "key": "funktion:BE|material|material-menge-korrigieren",
+     "titel": "QR-Verfolgung › Journal — « ✎ Menge » (corriger la quantité d'une écriture)"
+    },
+    {
+     "key": "funktion:BE|material|material-schaden-melden",
+     "titel": "QR-Verfolgung › Journal — « 💥 Schaden » (matériel détruit sur place)"
+    },
+    {
+     "key": "funktion:BE|material|material-verlust-melden",
+     "titel": "QR-Verfolgung › Journal — « ✖ Verlust » (l'objet perdu)"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-aushang-suivi",
+     "titel": "Schwarzes Brett › Ändern / Löschen / Lesung zurücknehmen / Erinnern"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-nachtrag-abrechnen",
+     "titel": "Nachträge › Abrechnet (dernière étape, définitive)"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-eigene-kosten-korrigieren",
+     "titel": "Kostenmodell › Eigene Kosten korrigieren"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-eigene-kosten-loeschen",
+     "titel": "Kostenmodell › Eigene Kosten löschen (→ Papierkorb)"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-entscheidung-korrigieren",
+     "titel": "Wirtschafts-Cockpit › Vorschlag korrigieren (avant qu'un humain n'ait tranché)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-durchfuehrung-abschluss",
+     "titel": "Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-nachtrag-einreichen",
+     "titel": "Projekte › Nachtrag erfassen & einreichen (sans décider)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-plan-kasten",
+     "titel": "Wochenplan (plan) — poser un Kasten (droit rarement exercé)"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-abwesenheit-telefonisch",
+     "titel": "Anträge › « ☎ Abwesenheit erfassen » — un appel téléphonique reçu"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokument-entfernen-retour",
+     "titel": "Unterlagenkasten › 🗑 retirer et ↩ rendre un document"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour",
+     "titel": "Dokumenttypen-Register › 🗑 supprimer et ↩ rendre un Dokumenttyp"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokumenttyp-pflicht",
+     "titel": "Dokumenttypen-Register › « ⚠ Pflicht » — armer/désarmer le blocage"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokumenttyp-warnung",
+     "titel": "Dokumenttypen-Register › « Warnung (Tage vor Ablauf) » — l'escalier d'alerte"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-psa-artikel",
+     "titel": "PSA & Kleidung › « ＋ PSA-Artikel » et sa corbeille"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-psa-bestellung-anlegen",
+     "titel": "PSA & Kleidung › « ＋ » — commander"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour",
+     "titel": "PSA & Kleidung › 🗑 entfernen et ↩ wiederherstellen la Bestellung"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r2",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Créer un logement est une écriture, et l'état vide a une forme"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r3",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Ce qu'on peut saisir, on peut le corriger — et seuls les champs CHANGÉS partent"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r4",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Loger quelqu'un : le nom s'écrit librement, le double lit AVERTIT et ne refuse pas"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r5",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Un paiement propose le RESTE du mois, jamais le loyer entier, et zéro est un message"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r6",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › La distance se calcule, et un calcul qui échoue dit pourquoi"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r7",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Le statut se DÉCIDE, et « Voll » se reconnaît tout seul"
+    }
+   ],
+   "_compte": 39
+  },
+  {
+   "tag": "2026-11-27",
+   "funktion": [
+    {
+     "key": "funktion:BE|material|material-ausgeben-depot",
+     "titel": "Material-QR › Artikel — Ausgeben « am Ausgabeort ablegen » (remise différée, à confirmer)"
+    },
+    {
+     "key": "funktion:BE|material|material-zuruecknehmen-direkt",
+     "titel": "Material-QR › Artikel — Zurücknehmen (retour direct au comptoir)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-gespraech",
+     "titel": "Anträge › 💬 Gespräch anfragen"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-sonstige",
+     "titel": "Anträge › 📝 Sonstiger Antrag"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-tausch",
+     "titel": "Anträge › 🔄 Schicht-Tausch beantragen"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-tausch-antwort",
+     "titel": "Anträge › Répondre à une demande de Tausch d'un collègue"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-projekt-loeschen",
+     "titel": "Projekte › Projekt löschen (avec ses Nachträge)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-eskalation-aufgabe-fallige",
+     "titel": "Aufgaben › escalade automatique (24 h sans réponse)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-schwarzes-brett",
+     "titel": "Schwarzes Brett (msgs) — publier un Aushang"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-ziel-loeschen",
+     "titel": "Ziele › 🗑 Ziel löschen"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-ziel-pruefung",
+     "titel": "Ziele › Prüfung (Abschließen / Unzureichend d'une Rückmeldung)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-ziel-verdict-manuel",
+     "titel": "Ziele › erreicht / verfehlt / offen (verdict direct, sans Rückmeldung)"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-kosten-erfassen",
+     "titel": "Kosten › « ＋ Kostenposition »"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-kosten-loeschen-retour",
+     "titel": "Kosten › 🗑 entfernen et ↩ wiederherstellen"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-schulung-bezahlt",
+     "titel": "Schulungen › « ⏳ offen — bezahlt? » — marquer réglé"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-schulung-loeschen-retour",
+     "titel": "Schulungen › 🗑 entfernen et ↩ wiederherstellen"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-urlaub-vorlage",
+     "titel": "Urlaub-Verwaltung › « 📤 Vorlage hochladen » — le formulaire officiel"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-verpflegung-baustelle",
+     "titel": "Kosten › « ＋ » — Verpflegung je Baustelle"
+    },
+    {
+     "key": "funktion:U|unterkunft-uebersicht|uu-r4",
+     "titel": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › « Noch aktuell » est une QUESTION, pas une résiliation, et un lit libre ne demande rien"
+    }
+   ],
+   "_compte": 19
+  },
+  {
+   "tag": "2026-11-28",
+   "funktion": [
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-brett-publier",
+     "titel": "Mitteilungen › Schwarzes Brett — publier un Anschlag"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer",
+     "titel": "Wochenplan › Kasten — supprimer une Baustelle entière (delB, cascade)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-jour-desactiver",
+     "titel": "Wochenplan › Kasten — désactiver un jour"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer",
+     "titel": "Wochenplan › Kasten — dupliquer un Kasten"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-problem-wieder-oeffnen",
+     "titel": "Probleme › ↺ Wieder öffnen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-anfrage-beantworten",
+     "titel": "Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-ereignis-loeschen",
+     "titel": "Ereignisse › 🗑 Ereignis entfernen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-postfach-loeschen",
+     "titel": "Fahrzeugpostfach › 🗑 Dokument entfernen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-protokoll-papier-hochladen",
+     "titel": "Zuordnung / Übergabe-Protokolle › 📥 Papier-Protokoll hochladen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-protokoll-widerrufen",
+     "titel": "Übergabe-Protokolle › ↩ Protokoll widerrufen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-bericht-loeschen",
+     "titel": "Berichte › Bericht löschen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-material-admin",
+     "titel": "Material-QR › Administrator-Werkzeuge (Storno, Suppression, Audit)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-note-korrektur",
+     "titel": "Notation & Stellungnahme › Note corriger (retirer un point manuellement)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-organisation-zuruecknehmen",
+     "titel": "Koordination › Organisation d'une tâche — la retirer"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-pruefung-aufheben",
+     "titel": "Koordination › Prüfung d'une tâche — l'annuler"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-zuweisen",
+     "titel": "Zahlen-Cockpit › Aufgabe zuweisen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-aufrechnung",
+     "titel": "Leitstand › Belege › Aufrechnung (case à cocher par Mitarbeiter)"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen",
+     "titel": "Leitstand › Belege › ↩ Belegverlust zurücknehmen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-buchung-zuruecknehmen",
+     "titel": "Leitstand › Belege › ↩ Buchung zurücknehmen (dette « argent manquant » posée par erreur)"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt",
+     "titel": "Leitstand › Rückzahlungen › ✗ Nicht zurückgezahlt → fehlendes Geld"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-anfordern",
+     "titel": "Leitstand › Rückzahlungen › ↩ Rückzahlung anfordern"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-erledigen",
+     "titel": "Leitstand › Rückzahlungen › ✓ Zurückgezahlt / ⚖ Mit Lohn aufgerechnet"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-ablehnen",
+     "titel": "Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-akzeptanz-zurueck",
+     "titel": "Leistungsnachweise › Akzeptanz zurücknehmen"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-verlauf-exports",
+     "titel": "Mitarbeiter-Verlauf › exports (PDF Vorlage, Übersicht, CSV)"
+    },
+    {
+     "key": "funktion:BE|material|material-ma-uebergabe-bestaetigen",
+     "titel": "Mitarbeiter › Material — « Übergabe am Einsatzort bestätigen » (Alles annehmen / Teilannahme / Ablehnen)"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-aendern",
+     "titel": "Unterkünfte › ✏️ Ändern"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-anlegen",
+     "titel": "Unterkünfte › + (Unterkunft anlegen)"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen",
+     "titel": "Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen)"
+    },
+    {
+     "key": "funktion:U|assistent-befehl|befehl-r1",
+     "titel": "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue"
+    },
+    {
+     "key": "funktion:U|ln-postfach|lnp-r4",
+     "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Réaffecter un LN accepté conserve son PDF et rouvre le réexamen"
+    },
+    {
+     "key": "funktion:U|schicht-detail|sd-r2",
+     "titel": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Une consigne critique porte sa pastille"
+    }
+   ],
+   "_compte": 32
+  },
+  {
+   "tag": "2026-11-29",
+   "funktion": [
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-antr-telephonique",
+     "titel": "Anträge — saisir une absence signalée par téléphone (« Telefonisch gemeldet »)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider",
+     "titel": "Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-semaine-copier",
+     "titel": "Wochenplan — copier la semaine (+7 jours)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-postfach-foto",
+     "titel": "Baustellen-Postfach — ajouter/valider une photo de chantier"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt",
+     "titel": "Bestätigungen — marquer un Planungs-Fall comme résolu"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen",
+     "titel": "Bestätigungen — saisir une réponse au nom du Mitarbeiter (stellvertretend)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-unbest-valider",
+     "titel": "Bestätigungen — Validieren & übernehmen (appliquer une réponse recueillie)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-unbest-verwerfen",
+     "titel": "Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire)"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-aussteigen",
+     "titel": "Fahrten › Aussteigen"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-fahrt-loeschen",
+     "titel": "Fahrten › 🗑 Fahrt löschen"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-regeln",
+     "titel": "Statistik › Regeln einstellen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-versicherung-anlegen",
+     "titel": "Versicherung › ＋ Versicherung / ✎ Bearbeiten"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-versicherung-loeschen",
+     "titel": "Versicherung › 🗑 Vertrag löschen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-aufgabe-pruefen",
+     "titel": "Alle Aufgaben › Aufgabe prüfen (abschließen ou renvoyer « unzureichend »)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-bestaetigung-stellvertretend",
+     "titel": "Bestätigungen › répondre stellvertretend (à la place du Mitarbeiter)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-ziel-pruefen",
+     "titel": "Ziele › Ziel prüfen (jour/semaine)"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen",
+     "titel": "Leitstand › Rückzahlungen › ↩ Rückzahlung wieder öffnen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-zuordnung-auto · H2|kraftstoff|kraftstoff-zuordnung-auto",
+     "titel": "Leitstand › Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen Vorschläge übernehmen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-zuordnung-manuell",
+     "titel": "Leitstand › Zuordnung › 🛠 Zuordnen (rattacher un Tankbeleg à un chantier)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-als-erhalten",
+     "titel": "Leistungsnachweise › « per WhatsApp / analog erhalten »"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-box-manuell",
+     "titel": "Leistungsnachweise › Zuordnung manuelle (période ajustée à la main)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-box-neu-zuordnen",
+     "titel": "Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-box-zuordnung-aufheben",
+     "titel": "Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-tankbeleg · H2|lnb|lnb-tankbeleg",
+     "titel": "Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-zeitraum-multi",
+     "titel": "Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-abschluss-erzwungen",
+     "titel": "Monatsabschluss › fermer malgré des points ouverts (trotzdem schließen)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-klaerung-freigabe-zurueck",
+     "titel": "Klärung › reprendre une libération (« für Lohn freigegeben » → « geklärt »)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-klaerung-verwerfen",
+     "titel": "Klärung › écarter un cas / le reprendre (corbeille)"
+    },
+    {
+     "key": "funktion:BE|material|material-aushang-publier",
+     "titel": "Mitteilungen › Schwarzes Brett — publier / modifier / supprimer un Aushang"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-leistungszeitraum-reset",
+     "titel": "Rentabilität › Rechnungen — Leistungszeitraum zurücksetzen"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-aufgabe-kommentare",
+     "titel": "Alle Aufgaben › 💬 Kommentare"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-aufgabe-loeschen",
+     "titel": "Alle Aufgaben › 🗑 (corbeille d'une tâche)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-aufgabe-organisation",
+     "titel": "Überwachung › Organisation akzeptieren"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-aufgabe-organisation-zurueck",
+     "titel": "Überwachung › Organisation zurücknehmen"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-aufgabe-pruefung-aufheben",
+     "titel": "Alle Aufgaben › Prüfung aufheben"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-schwarzes-brett",
+     "titel": "Mitteilungen › Schwarzes Brett — Veröffentlichen"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-datencenter-anfordern",
+     "titel": "Datencenter › « 📨 Dokument anfordern » — réclamer la pièce à celui qui l'a"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-datencenter-pruefen",
+     "titel": "Datencenter › « Dokument prüfen » — Bearbeitungsstand & Notiz"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-medizinisch-hochladen",
+     "titel": "Medizinische Unterlagen › « ＋ Hochladen »"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-medizinisch-loeschen",
+     "titel": "Medizinische Unterlagen › « 🗑 löschen »"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-medizinisch-oeffnen",
+     "titel": "Medizinische Unterlagen › « 🔓 Öffnen (protokolliert) »"
+    },
+    {
+     "key": "funktion:U|bericht-leser|bl-r3",
+     "titel": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Une tâche née du rapport garde son lien, et un lien mort le DIT"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r12",
+     "titel": "Dokument-Ansicht › Cliquer dokument.korrektur-anfordern"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r14",
+     "titel": "Dokument-Ansicht › Décocher un dokument.empfaenger-waehlen"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r19",
+     "titel": "Dokument-Ansicht › Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAK"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r20",
+     "titel": "Dokument-Ansicht › Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son "
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r21",
+     "titel": "Dokument-Ansicht › Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (dé"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r22",
+     "titel": "Dokument-Ansicht › Puis changer une cellule par le bouton de correction"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r26",
+     "titel": "Dokument-Ansicht › Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demand"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r8",
+     "titel": "Dokument-Ansicht › Avec une Pflichtangabe ouverte"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r9",
+     "titel": "Dokument-Ansicht › Changer ensuite une cellule par le bouton de correction"
+    },
+    {
+     "key": "funktion:U|ma-dokument|mad-r1",
+     "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil"
+    },
+    {
+     "key": "funktion:U|ma-dokument|mad-r3",
+     "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)"
+    }
+   ],
+   "_compte": 53
+  },
+  {
+   "tag": "2026-11-30",
+   "funktion": [
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-ablehnen",
+     "titel": "Vorschläge › ✗ Ablehnen"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-ablehnung-aufheben",
+     "titel": "Vorschläge › ↩ Ablehnung aufheben"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-bestaetigung-aufheben",
+     "titel": "Vorschläge › ↩ Bestätigung zurücknehmen"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-fahrer-wechseln",
+     "titel": "Vorschläge › 🔁 Fahrer wechseln"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-problem-melden-vorschlaege",
+     "titel": "Vorschläge › ⚠ Problem melden"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-treffpunkt-aendern",
+     "titel": "Vorschläge › ✏ ändern (Treffpunkt / Abfahrtszeit)"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-fahrzeug-loeschen",
+     "titel": "Fahrzeugliste › 🗑 Löschen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-periode-loeschen",
+     "titel": "Zuordnung › Historie › 🗑 Periode löschen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-qr-selfservice-ma",
+     "titel": "(côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-verbrauch-einstellungen",
+     "titel": "Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-zuordnen-sofort",
+     "titel": "Zuordnung › Aktueller Fahrer (sofort)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-durchfuehrung",
+     "titel": "Durchführung › corriger le constat d'une Schicht"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-fuel-ablehnen",
+     "titel": "Kraftstoff › Anfrage ablehnen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-fuel-annehmen",
+     "titel": "Kraftstoff › Anfrage freigeben (« Annehmen »)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-lohn-abzuege",
+     "titel": "Lohnabrechnungen › Lohnabzüge — inscrire une retenue"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-monat-schliessen",
+     "titel": "Monat & Statistik › Monat endgültig schließen"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-datei-loeschen",
+     "titel": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-postfach-dokument",
+     "titel": "Baustellen-Postfach › Dokument hinzufügen (LN / Rechnung / Tankbeleg unifié)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-abzuege-kraftstoff-storno",
+     "titel": "Abzüge › reprendre une retenue carburant confirmée (lohnabzugStornieren)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-abzuege-vorschuss-storno",
+     "titel": "Abzüge › reprendre une coupe de Vorschuss (abzugStornieren)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-konfig-auto",
+     "titel": "Konditionen › Automatischer Lohn — réglages (v2)"
+    },
+    {
+     "key": "funktion:BE|material|material-artikel-supprimer",
+     "titel": "Material › Bestand & Radar — supprimer un article (🗑)"
+    },
+    {
+     "key": "funktion:BE|material|material-rueckgabe-ablehnen",
+     "titel": "QR-Verfolgung › Prüfung — « Ablehnen » (une Rückgabe soumise, refusée)"
+    },
+    {
+     "key": "funktion:BE|material|material-rueckgabe-decision-changer",
+     "titel": "QR-Verfolgung › Prüfung — « ↩ Entscheidung ändern » (démentir une Freigabe ou un refus)"
+    },
+    {
+     "key": "funktion:BE|material|material-sammel-rueckgabe",
+     "titel": "QR-Verfolgung › Übersicht — Sammel-Rückgabe (retour par exception)"
+    },
+    {
+     "key": "funktion:BE|material|material-storno-aufheben",
+     "titel": "QR-Verfolgung › Journal — « ↺ Storno aufheben »"
+    },
+    {
+     "key": "funktion:BE|material|material-storno-position",
+     "titel": "QR-Verfolgung › Übersicht — « Ganze Position stornieren » & Journal › « ↩ Storno »"
+    },
+    {
+     "key": "funktion:BE|material|material-transferieren",
+     "titel": "QR-Verfolgung › Übersicht / Bericht — « ⇄ Transferieren » (Baustelle → Baustelle)"
+    },
+    {
+     "key": "funktion:BE|material|material-vorschlaege-radar",
+     "titel": "QR-Verfolgung › Vorschläge — accepter / refuser un Vorschlag du radar"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-material-uebergabe",
+     "titel": "Material › Übergabe am Einsatzort bestätigen (annehmen / teilweise / ablehnen)"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-alle-annehmen",
+     "titel": "Kosten-Zuordnung › Alle offenen Vorschläge annehmen"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-alle-zuruecksetzen · H2|statistiker|statistiker-alle-zuruecksetzen",
+     "titel": "Kosten-Zuordnung › Alle Zuordnungen zurücksetzen"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-masse-ablehnen",
+     "titel": "Kosten-Zuordnung › Auswahl ou Alle ablehnen → Pauschal-Umlage"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-ln-anfordern",
+     "titel": "LN-Management › réclamer un Nachweis (LN anfordern) — chasser, pas décider"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-sakra-kanal",
+     "titel": "LN-Management › Sakra-Kanal"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-faelligkeit-loeschen",
+     "titel": "Verträge › 🗑 Fälligkeit löschen"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-regeln",
+     "titel": "Verträge › Regeln einstellen"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-vertrag-anlegen",
+     "titel": "Verträge › + Vertrag anlegen"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-vertrag-beenden",
+     "titel": "Verträge › ⏹ Vertrag beenden"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-vertrag-wieder-oeffnen",
+     "titel": "Verträge › ↺ Vertrag wieder öffnen"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokumenttyp-anlegen",
+     "titel": "Dokumente & Scheine › « + Typ » — créer un Dokumenttyp"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-unterkunft-vertrag",
+     "titel": "Unterkunft › contrats & paiements — co-écriture"
+    },
+    {
+     "key": "funktion:U|lnw-bearbeiten|lnwb-r1",
+     "titel": "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Toutes les informations se corrigent, et chaque correction porte son origine"
+    },
+    {
+     "key": "funktion:U|lnw-bearbeiten|lnwb-r3",
+     "titel": "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Une signature gèle le contenu : la correction passe par une version neuve"
+    },
+    {
+     "key": "funktion:U|wirtschaft|wi-r2",
+     "titel": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › « Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque"
+    }
+   ],
+   "_compte": 45
+  },
+  {
+   "tag": "2026-12-01",
+   "_compte": 0
+  },
+  {
+   "tag": "2026-12-02",
+   "_compte": 0
+  }
+ ]
+}

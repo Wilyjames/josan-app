@@ -1,0 +1,619 @@
+{
+ "tag": "2026-11-29",
+ "quelle": "stoerung",
+ "_note": "K7 stoerung S04 : un dimanche, M10 oublie le Check-in « Ich bin vor Ort » et le pose à 07:40 ; l'Einsatzleitung le corrige à 05:52 avec son motif. Ce pointage est LE Check-in de M10 du 29.11 : un second appel le rend tel quel. Aucun argent (le pointage ne touche ni l'Ist ni la paie). Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+ "gesten": [
+  {
+   "id": "2026-11-29|mitarbeiter|checkin-spaet|B03-M10#stoerung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T07:40",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m10"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S04",
+   "modul": "antraege",
+   "tor": "sonstigeAntraegeRepository.checkinBuchen",
+   "torOrt": "src/modules/antraege/repository.js:1616",
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "schicht": "29.11.2026 06:00-18:00 (Sonntag, SZ)",
+    "funktion": "150 SA",
+    "geste": "📍 Ich bin vor Ort",
+    "am": "2026-11-29T07:40"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Check-in M10 29.11",
+      "wert": "07:40, 100 Minuten nach Beginn"
+     },
+     {
+      "was": "Notation",
+      "wert": "Vorschlag Pünktlichkeit offen (nicht gebucht)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr",
+     "anker": "mitarbeiter-checkin",
+     "wert": "Tobias Reim · 07:40"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "mitarbeiter-checkin",
+     "wert": "07:40"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-checkin",
+    "tor:sonstigeAntraegeRepository.checkinBuchen",
+    "ma-tab:antr"
+   ],
+   "liens": [
+    "antraege › notation"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S04",
+    "art": "Un Check-in oublié un dimanche",
+    "titel": "M10 pointe « Ich bin vor Ort » 1 h 48 trop tard ; l'Einsatzleitung corrige l'heure avec son motif",
+    "module": [
+     "antraege",
+     "notation",
+     "durchfuehrung",
+     "notifications"
+    ]
+   },
+   "text": "M10, sur le chantier depuis 05:52, se souvient à 07:40 de pointer « Ich bin vor Ort »",
+   "rezept": {
+    "familie": "checkin-spaet",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-checkin"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-checkin de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-checkin"
+    ]
+   }
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|praesenz-lesen|B03-M10#stoerung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T07:45",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S04",
+   "modul": "durchfuehrung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Präsenz-Kontrolle B03 29.11",
+      "wert": "M10 anwesend laut Sakra (M11), Check-in 07:40"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung",
+     "anker": "df.zeile",
+     "wert": "Tobias Reim · Check-in 07:40",
+     "ankerQuelle": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:504"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|einsatzleiter|einsatzleiter-praesenz-kontrolle",
+    "ansicht:durchfuehrung"
+   ],
+   "nach": [
+    "2026-11-29|mitarbeiter|checkin-spaet|B03-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S04",
+    "art": "Un Check-in oublié un dimanche",
+    "titel": "M10 pointe « Ich bin vor Ort » 1 h 48 trop tard ; l'Einsatzleitung corrige l'heure avec son motif",
+    "module": [
+     "antraege",
+     "notation",
+     "durchfuehrung",
+     "notifications"
+    ]
+   },
+   "text": "La Präsenz-Kontrolle montre M10 présent selon la Sakra, mais pointé à 07:40"
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|notation-vorschlag-lesen|M10#stoerung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T07:50",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S04",
+   "modul": "notation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Notation M10",
+      "wert": "Vorschlag Pünktlichkeit · VT2609-B03 Karlsruhe · 29.11 · 100 Minuten, à décider"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "notation",
+     "anker": "hoch474-notation",
+     "wert": "Tobias Reim · Vorschlag"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:notation"
+   ],
+   "nach": [
+    "2026-11-29|mitarbeiter|checkin-spaet|B03-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S04",
+    "art": "Un Check-in oublié un dimanche",
+    "titel": "M10 pointe « Ich bin vor Ort » 1 h 48 trop tard ; l'Einsatzleitung corrige l'heure avec son motif",
+    "module": [
+     "antraege",
+     "notation",
+     "durchfuehrung",
+     "notifications"
+    ]
+   },
+   "text": "Le pointage tardif propose une pénalité de ponctualité, pas encore tranchée"
+  },
+  {
+   "id": "2026-11-29|verwaltung|checkin-korrigieren-falscher-akteur|B03-M10#stoerung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T07:58",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S04",
+   "modul": "antraege",
+   "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
+   "torOrt": "src/modules/antraege/repository.js:1620",
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "schicht": "29.11.2026 06:00-18:00 (Sonntag, SZ)",
+    "funktion": "150 SA",
+    "amNeu": "2026-11-29T05:52",
+    "grund": "laut Sakra vor Ort",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:sonstige_antraege"
+     },
+     "hinweis": "la porte écrit la clef « state:sonstige_antraege » du magasin (antraege/repository.js:1543) : l'essai la vise, et la base doit refuser"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur die Einsatzleitung korrigiert einen Check-in"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "antr",
+     "anker": "mitarbeiter-checkin",
+     "wert": "07:40 (inchangé)"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "deckt": [
+    "tor:sonstigeAntraegeRepository.checkinKorrigieren",
+    "ansicht:antr"
+   ],
+   "nach": [
+    "2026-11-29|mitarbeiter|checkin-spaet|B03-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S04",
+    "art": "Un Check-in oublié un dimanche",
+    "titel": "M10 pointe « Ich bin vor Ort » 1 h 48 trop tard ; l'Einsatzleitung corrige l'heure avec son motif",
+    "module": [
+     "antraege",
+     "notation",
+     "durchfuehrung",
+     "notifications"
+    ]
+   },
+   "text": "La Verwaltung, qui voit les Anträge, tente de corriger le pointage : ce n'est pas son droit",
+   "rezept": {
+    "familie": "checkin-korrigieren-falscher-akteur",
+    "anker": [
+     "mitarbeiter-checkin"
+    ]
+   }
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|checkin-korrigieren-ohne-grund|B03-M10#stoerung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T08:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S04",
+   "modul": "antraege",
+   "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
+   "torOrt": "src/modules/antraege/repository.js:1620",
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "schicht": "29.11.2026 06:00-18:00 (Sonntag, SZ)",
+    "funktion": "150 SA",
+    "amNeu": "2026-11-29T05:52",
+    "grund": ""
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Eine Korrektur braucht einen Grund — bitte die Notiz ausfüllen",
+    "motifQuelle": "src/modules/antraege/repository.js:1515, mot pour mot : le tiret long est celui de la source"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "antr",
+     "anker": "mitarbeiter-checkin",
+     "wert": "07:40 (inchangé)"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "tor:sonstigeAntraegeRepository.checkinKorrigieren"
+   ],
+   "nach": [
+    "2026-11-29|einsatzleiter|praesenz-lesen|B03-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S04",
+    "art": "Un Check-in oublié un dimanche",
+    "titel": "M10 pointe « Ich bin vor Ort » 1 h 48 trop tard ; l'Einsatzleitung corrige l'heure avec son motif",
+    "module": [
+     "antraege",
+     "notation",
+     "durchfuehrung",
+     "notifications"
+    ]
+   },
+   "text": "L'Einsatzleitung corrige sans motif : refus",
+   "rezept": {
+    "familie": "checkin-korrigieren-ohne-grund",
+    "anker": [
+     "mitarbeiter-checkin"
+    ]
+   }
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|checkin-korrigieren|B03-M10#stoerung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T08:01",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S04",
+   "modul": "antraege",
+   "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
+   "torOrt": "src/modules/antraege/repository.js:1620",
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "schicht": "29.11.2026 06:00-18:00 (Sonntag, SZ)",
+    "funktion": "150 SA",
+    "amNeu": "2026-11-29T05:52",
+    "grund": "Check-in vergessen, laut Sakra M11 seit 05:52 vor Ort"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Check-in M10 29.11",
+      "wert": "05:52, pünktlich, korrigiert (07:40 gardé dans korrekturen)"
+     },
+     {
+      "was": "Notation",
+      "wert": "Vorschlag Pünktlichkeit 100 Minuten zurückgezogen"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "mitarbeiter-checkin",
+     "wert": "05:52 · korrigiert",
+     "konto": "p-vt2609-m10"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "durchfuehrung",
+     "anker": "df.zeile",
+     "wert": "Tobias Reim · 05:52",
+     "ankerQuelle": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:504"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:sonstigeAntraegeRepository.checkinKorrigieren"
+   ],
+   "nach": [
+    "2026-11-29|einsatzleiter|checkin-korrigieren-ohne-grund|B03-M10#stoerung",
+    "2026-11-29|verwaltung|checkin-korrigieren-falscher-akteur|B03-M10#stoerung"
+   ],
+   "liens": [
+    "antraege › notation",
+    "antraege › notifications"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx ne porte aucun data-anker : la correction d un pointage n a pas d ancre"
+   },
+   "stoerung": {
+    "id": "S04",
+    "art": "Un Check-in oublié un dimanche",
+    "titel": "M10 pointe « Ich bin vor Ort » 1 h 48 trop tard ; l'Einsatzleitung corrige l'heure avec son motif",
+    "module": [
+     "antraege",
+     "notation",
+     "durchfuehrung",
+     "notifications"
+    ]
+   },
+   "text": "L'Einsatzleitung corrige le pointage à 05:52 avec le motif de la Sakra"
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|glocke-lesen|checkin-korrektur-M10#stoerung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T08:05",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m10"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S04",
+   "modul": "notifications",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Cloche de M10",
+      "wert": "Dein Check-in wurde korrigiert · VT2609-B03 Karlsruhe: +100′ → pünktlich - Check-in vergessen, laut Sakra M11 seit 05:52 vor Ort."
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:antr",
+     "anker": "schale-glocke-panel",
+     "wert": "Dein Check-in wurde korrigiert",
+     "zustand": "wichtig"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|mitarbeiter|mitarbeiter-cloche"
+   ],
+   "nach": [
+    "2026-11-29|einsatzleiter|checkin-korrigieren|B03-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S04",
+    "art": "Un Check-in oublié un dimanche",
+    "titel": "M10 pointe « Ich bin vor Ort » 1 h 48 trop tard ; l'Einsatzleitung corrige l'heure avec son motif",
+    "module": [
+     "antraege",
+     "notation",
+     "durchfuehrung",
+     "notifications"
+    ]
+   },
+   "text": "M10 apprend que son pointage a bougé, et pourquoi"
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|notation-lesen|M10#stoerung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T08:10",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S04",
+   "modul": "notation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Notation M10",
+      "wert": "aucune proposition de retard pour le 29.11"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "notation",
+     "anker": "hoch474-notation",
+     "wert": "Tobias Reim · pünktlich"
+    },
+    {
+     "profil": "gf",
+     "schirm": "notation",
+     "anker": "hoch474-notation",
+     "wert": "Tobias Reim"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "ansicht:notation"
+   ],
+   "nach": [
+    "2026-11-29|einsatzleiter|checkin-korrigieren|B03-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S04",
+    "art": "Un Check-in oublié un dimanche",
+    "titel": "M10 pointe « Ich bin vor Ort » 1 h 48 trop tard ; l'Einsatzleitung corrige l'heure avec son motif",
+    "module": [
+     "antraege",
+     "notation",
+     "durchfuehrung",
+     "notifications"
+    ]
+   },
+   "text": "La note de M10 ne garde aucun retard pour ce dimanche"
+  },
+  {
+   "id": "2026-11-29|teamleiter|praesenz-lesen|B03-M10#stoerung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T08:15",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "stoerung",
+   "herkunft": "K7 stoerung S04",
+   "modul": "durchfuehrung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Präsenz-Kontrolle B03 29.11",
+      "wert": "M10 anwesend, Check-in 05:52 korrigiert"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "durchfuehrung",
+     "anker": "df.zeile",
+     "wert": "05:52",
+     "ankerQuelle": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:504"
+    }
+   ],
+   "kontrollen": [],
+   "deckt": [
+    "funktion:BE|teamleiter|teamleiter-praesenz-kontrolle · H2|teamleiter|teamleiter-praesenz-kontrolle"
+   ],
+   "nach": [
+    "2026-11-29|einsatzleiter|checkin-korrigieren|B03-M10#stoerung"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "stoerung": {
+    "id": "S04",
+    "art": "Un Check-in oublié un dimanche",
+    "titel": "M10 pointe « Ich bin vor Ort » 1 h 48 trop tard ; l'Einsatzleitung corrige l'heure avec son motif",
+    "module": [
+     "antraege",
+     "notation",
+     "durchfuehrung",
+     "notifications"
+    ]
+   },
+   "text": "Le Teamleiter relit l'appel du chantier : le pointage dit l'heure d'arrivée réelle"
+  }
+ ]
+}

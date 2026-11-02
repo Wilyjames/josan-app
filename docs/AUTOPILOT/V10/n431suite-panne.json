@@ -1,0 +1,201 @@
+{
+  "joue_le": "2026-09-02T19:02:17.576Z",
+  "rapport": "n431suite-panne.json",
+  "aufruf": "--produktion --profil C:/Users/wilfr/JosanV10/profil --filtre lohn-panne",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "sondes": [
+    {
+      "nom": "lohn-panne",
+      "origine": "R01 · A7 (LA PANNE)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran Lohn-Monat (automatisch) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton CSV se clique alors que la page est HORS LIGNE (setOfflineMode)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'export CSV réussit malgré la coupure totale — un export est une LECTURE en mémoire (Blob local), aucun réseau requis — lu [{\"texte\":\"Lohn-CSV exportiert\",\"type\":\"toast ok\"}]"
+        },
+        {
+          "ok": true,
+          "phrase": "le récapitulatif du mois est IDENTIQUE avant/après l'export hors ligne (un export n'écrit jamais)"
+        },
+        {
+          "ok": true,
+          "phrase": "la section STUNDENLÖHNE JE MITARBEITER se rend, avant la coupure"
+        },
+        {
+          "ok": true,
+          "phrase": "le champ accepte la frappe pendant la coupure (lu: 18)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bandeau dit HONNÊTEMENT la coupure pendant l'écriture (« Kein Netz ») — lu: \"Kein Netz\\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.\""
+        },
+        {
+          "ok": true,
+          "phrase": "UNE SEULE saisie en attente (une entrée par clé, jamais un journal) — lu: \"Kein Netz\\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.\""
+        },
+        {
+          "ok": true,
+          "phrase": "le bandeau ne porte plus AUCUNE saisie en attente après le retour de réseau (envoi automatique) — lu: null"
+        },
+        {
+          "ok": true,
+          "phrase": "après reload franc : STUNDENLÖHNE se retrouve (la session tient au rechargement)"
+        },
+        {
+          "ok": true,
+          "phrase": "RETOUR DE RÉSEAU SANS DOUBLE COMPTE : le serveur porte EXACTEMENT 18 après reload franc (ni perdu à 17, ni doublé/concaténé) — lu: 18"
+        },
+        {
+          "ok": true,
+          "phrase": "sol rendu : P-R01-TZ80-OHNE-Z reprend son Grundlohn CANONIQUE 17, pas une lecture de départ (lu: 17)"
+        },
+        {
+          "ok": true,
+          "phrase": "la coupure reste ENFERMÉE dans les fenêtres que la sonde a ouvertes : aucune requête refusée pour absence de réseau hors de celles-ci — 0 fuite(s) [refus provoqués : 3 en 7.1000000000000005 s de coupure — {\"coupure-export\":4.9,\"coupure-ecriture\":2.2} ; par fenêtre {\"coupure-export\":2,\"coupure-ecriture\":1} ; par nature {\"donnee\":3}. Le compte suit la DURÉE, jamais le code : n°384]"
+        }
+      ],
+      "mesures": {
+        "a7_recap_avant_coupure": [
+          "Summe",
+          "1",
+          "7:30",
+          "165,00 €",
+          "–",
+          "165,00 €",
+          "–",
+          "165,00 €",
+          ""
+        ],
+        "a7_toasts_export_hors_ligne": [
+          {
+            "texte": "Lohn-CSV exportiert",
+            "type": "toast ok"
+          }
+        ],
+        "a7_recap_apres_export_hors_ligne": [
+          "Summe",
+          "1",
+          "7:30",
+          "165,00 €",
+          "–",
+          "165,00 €",
+          "–",
+          "165,00 €",
+          ""
+        ],
+        "a7_grundlohn_gefunden": {
+          "ma": "P-R01-TZ80-OHNE-Z",
+          "trouve": "17",
+          "soll": "17",
+          "glissement": false
+        },
+        "a7_grundlohn_ecrit_hors_ligne": "18",
+        "a7_bandeau_hors_ligne": "Kein Netz\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.",
+        "a7_bandeau_apres_retour": null,
+        "a7_grundlohn_apres_retour_et_reload": "18",
+        "a7_grundlohn_sol_rendu": {
+          "ma": "P-R01-TZ80-OHNE-Z",
+          "soll": "17",
+          "rendu": "17"
+        },
+        "a7_refus_provoques": {
+          "total": 3,
+          "secondes_hors_ligne": 7.1000000000000005,
+          "duree_par_fenetre_s": {
+            "coupure-export": 4.9,
+            "coupure-ecriture": 2.2
+          },
+          "par_fenetre": {
+            "coupure-export": 2,
+            "coupure-ecriture": 1
+          },
+          "par_nature": {
+            "donnee": 3
+          },
+          "par_type": {
+            "fetch": 3
+          },
+          "detail": [
+            {
+              "fenetre": "coupure-export",
+              "quoi": "donnee",
+              "typ": "fetch",
+              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
+              "grund": "net::ERR_INTERNET_DISCONNECTED"
+            },
+            {
+              "fenetre": "coupure-export",
+              "quoi": "donnee",
+              "typ": "fetch",
+              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+              "grund": "net::ERR_INTERNET_DISCONNECTED"
+            },
+            {
+              "fenetre": "coupure-ecriture",
+              "quoi": "donnee",
+              "typ": "fetch",
+              "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.state%3Alohnsaetze&version=eq.422&select=version",
+              "grund": "net::ERR_INTERNET_DISCONNECTED"
+            }
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "console_absorbiert": [
+        {
+          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
+          "warum": "A7 coupe elle-même le réseau : ces lignes SONT la preuve du bord. Leur NOMBRE ne dit rien du code — il dit si le filet de sécurité de 15 s (App.jsx, refresh de tout l'état partagé) est tombé dans une fenêtre hors ligne. Le garde-fou est l'assertion « aucune requête ne tombe hors des fenêtres ouvertes », pas ce compte"
+        },
+        {
+          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+          "warum": "A7 coupe elle-même le réseau : ces lignes SONT la preuve du bord. Leur NOMBRE ne dit rien du code — il dit si le filet de sécurité de 15 s (App.jsx, refresh de tout l'état partagé) est tombé dans une fenêtre hors ligne. Le garde-fou est l'assertion « aucune requête ne tombe hors des fenêtres ouvertes », pas ce compte"
+        },
+        {
+          "zeile": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?key=eq.state%3Alohnsaetze&version=eq.422&select=version",
+          "warum": "A7 coupe elle-même le réseau : ces lignes SONT la preuve du bord. Leur NOMBRE ne dit rien du code — il dit si le filet de sécurité de 15 s (App.jsx, refresh de tout l'état partagé) est tombé dans une fenêtre hors ligne. Le garde-fou est l'assertion « aucune requête ne tombe hors des fenêtres ouvertes », pas ce compte"
+        }
+      ]
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
+    "zustand": "profilwahl",
+    "sekunden": 3,
+    "gesehen": {
+      "seitenleiste": false,
+      "profilwahl": true,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Profil wählen · Wähle dein Profil, um fortzufahren. · 👑"
+    },
+    "profilwahlDurchschritten": false
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-02T19:46:02.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  }
+}

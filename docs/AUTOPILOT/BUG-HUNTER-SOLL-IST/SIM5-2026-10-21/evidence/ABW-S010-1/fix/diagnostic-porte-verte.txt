@@ -1,0 +1,15 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o4
+
+ ✓ src/modules/verwaltung/__tests__/sim5-abw-s010-der-neue-dokumenttyp-wurde-nicht-geschrieben.test.js > SIM5 · ABW-S010 — le Dokumenttyp neuf de la Verwaltung > ⓪ le banc part du MEME catalogue que l'ecran : les quatre pieces de base et un Schein par fonction 458ms
+ ✓ src/modules/verwaltung/__tests__/sim5-abw-s010-der-neue-dokumenttyp-wurde-nicht-geschrieben.test.js > SIM5 · ABW-S010 — le Dokumenttyp neuf de la Verwaltung > ① le formulaire du registre ecrit une ligne, et le tableau la relit 42ms
+ ✓ src/modules/verwaltung/__tests__/sim5-abw-s010-der-neue-dokumenttyp-wurde-nicht-geschrieben.test.js > SIM5 · ABW-S010 — le Dokumenttyp neuf de la Verwaltung > ② refus n°1 — un Name vide : « Name ist Pflicht », AVANT toute ecriture 15ms
+ ✓ src/modules/verwaltung/__tests__/sim5-abw-s010-der-neue-dokumenttyp-wurde-nicht-geschrieben.test.js > SIM5 · ABW-S010 — le Dokumenttyp neuf de la Verwaltung > ③ refus n°2 — un nom deja porte : « Dokumenttyp bereits vorhanden », AVANT toute ecriture 2ms
+ ✓ src/modules/verwaltung/__tests__/sim5-abw-s010-der-neue-dokumenttyp-wurde-nicht-geschrieben.test.js > SIM5 · ABW-S010 — le Dokumenttyp neuf de la Verwaltung > ④ refus n°3 — le DROIT retire au profil Verwaltung : la porte refuse avec son mot entier 10ms
+ ✓ src/modules/verwaltung/__tests__/sim5-abw-s010-der-neue-dokumenttyp-wurde-nicht-geschrieben.test.js > SIM5 · ABW-S010 — le Dokumenttyp neuf de la Verwaltung > ⑤ l'asymetrie que montre le journal reseau : le MEME magasin reste ecrit par la cloche d'echeance 6ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  05:48:15
+   Duration  42.15s (transform 32.99s, setup 17.17s, import 22.97s, tests 584ms, environment 0ms)
+

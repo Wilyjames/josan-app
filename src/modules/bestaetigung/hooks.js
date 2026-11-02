@@ -1,0 +1,187 @@
+// ============================================================
+//  Hook Bestätigung — TanStack Query autour du repository.
+//  Deux usages :
+//    · MA   : useBestaetigung(week, name, { onLegacy }) — statuts + actions.
+//             onLegacy(alleGruen) est appelé APRÈS chaque action avec la
+//             projection v1 (state:conf) recalculée : le composant hôte
+//             (vue MA legacy) pose/retire l'entrée via son setConf — la clé
+//             v1 garde ainsi son unique écrivain historique.
+//    · Dispo: useBestaetigung(week) — lecture seule (couleurs Wochenboard,
+//             bilan « règle verte »).
+// ============================================================
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
+import { bestaetigungRepository, rueckRepository } from "./repository.js";
+// §14.1 — l'écran n'écrit plus : il COMMANDE. Les règles (qui a le droit,
+// ce que le métier interdit, ce que l'acte entraîne, ce qu'il faut
+// rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
+import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus } from "./befehle.js";
+import { unbestaetigteZeilen } from "./rueck.js";
+import {
+  wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
+  wochenBilanz, farbeFuer, sKey, schnappschuss,
+  neueSeitBestaetigung, faelligeVon, nichtBestaetigbareTage, optimistischeAntwort,
+} from "./logic.js";
+
+// ------------------------------------------------------------
+//  16.10.2026 · BUGS-947 S096-7 — DEUX LISTES LISAIENT L'HEURE, ET RIEN NE
+//  LES RECALCULAIT QUAND ELLE PASSAIT.
+//
+//  `faelligeVon` et `nichtBestaetigbareTage` prennent `new Date()` par défaut :
+//  elles décident si la Schicht est déjà terminée, donc si le Mitarbeiter peut
+//  encore la confirmer lui-même. Le `useMemo` qui les appelle ne dépendait que
+//  de `tag`, `statusMap`, `isLoading` et `name` : une fois l'heure de fin
+//  passée, l'écran gardait son compteur et son bouton jusqu'au prochain
+//  refetch. La porte, elle, rejuge avec la même règle (`befehle.js`) — l'écran
+//  promettait donc un geste que le magasin refuse.
+//
+//  Un battement d'une minute suffit : c'est la finesse de la règle (une heure
+//  de fin s'écrit en minutes), et il ne réveille qu'un recalcul pur.
+// ------------------------------------------------------------
+// 16.10.2026 · BUGS-947 (apres-train) — EXPORTE, parce que le meme defaut
+// vivait encore dans `UnbestaetigtBoard`. Un second batteur copie aurait
+// donne deux horloges a un seul ecran : celui-ci est le seul.
+export function useMinutenTakt() {
+  const [minute, setMinute] = useState(() => Math.floor(Date.now() / 60000));
+  useEffect(() => {
+    const id = setInterval(() => setMinute(Math.floor(Date.now() / 60000)), 60000);
+    return () => clearInterval(id);
+  }, []);
+  return minute;
+}
+
+export function useBestaetigung(week, name, { onLegacy } = {}) {
+  const tag = (week && week.tag) || null;
+  const minute = useMinutenTakt();
+  const q = useQuery({
+    queryKey: ["bestaetigung", tag || "?"],
+    queryFn: () => bestaetigungRepository.list(tag),
+    enabled: !!tag,
+  });
+  const daten = q.data || { conf: {}, conf2: {} };
+
+  // onLegacy capture le state legacy (conf) de l'hôte : toujours la version
+  // du DERNIER rendu, même si le useMemo ci-dessous n'est pas recréé.
+  const onLegacyRef = useRef(onLegacy);
+  useEffect(() => { onLegacyRef.current = onLegacy; });
+
+  const statusMap = useMemo(
+    () => wochenStatus(week, daten.conf, daten.conf2),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [week, q.data]
+  );
+
+  return useMemo(() => {
+    const refresh = () =>
+      queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] });
+
+    const antworten = async (e, status, grund) => {
+      // La règle « après la fin de la Schicht, le MA ne se confirme plus
+      // lui-même » n'est plus ici : elle est dans la commande, où elle vaut
+      // aussi pour tout autre appelant.
+      // R34 · B4 — le clic se voit avant la réponse du magasin ; un refus de
+      // la porte remet l'écran exactement comme il était.
+      const qk = ["bestaetigung", tag || "?"];
+      const vorher = queryClient.getQueryData(qk);
+      if (vorher) queryClient.setQueryData(qk, optimistischeAntwort(vorher, week, e, status, grund || null));
+      let auswirkungen;
+      try {
+        ({ auswirkungen } = await schichtBestaetigen({
+          week, einsatz: e, name: e.name, status, grund: grund || null }));
+      } catch (err) {
+        if (vorher) queryClient.setQueryData(qk, vorher);
+        throw err;
+      }
+      // La projection v1 vient des IMPACTS de la commande — plus de seconde
+      // lecture du magasin pour recalculer ce qu'elle vient de calculer.
+      const gruen = projektionAus(auswirkungen);
+      if (onLegacyRef.current && gruen != null) onLegacyRef.current(gruen);
+      refresh();
+    };
+
+    const wocheBestaetigen = async () => {
+      if (!name || !tag) return 0;
+      // Le même juge que le compteur du bouton (`faellige` ci-dessous) : sans
+      // ça la barre annonce (2) et l'acte n'en confirme aucune.
+      const faellige = faelligeVon(week, name, statusMap)
+        // 477 : l'identifiant effectif voyage, pour solder les cloches.
+        .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null }));
+      if (!faellige.length) return 0;
+      const { auswirkungen } = await wocheBefehl({ week, name, faellige });
+      const gruen = projektionAus(auswirkungen);
+      if (onLegacyRef.current && gruen != null) onLegacyRef.current(gruen);
+      refresh();
+      return faellige.length;
+    };
+
+    return {
+      laedt: q.isLoading,
+      statusMap,
+      conf2: daten.conf2,
+      statusVon: (e) => statusMap.get(e.id) || { st: "offen" },
+      farbeVonId: (id) => { const s = statusMap.get(id); return s ? farbeFuer(s.st) : null; },
+      // §3.4 — ce qui est arrivé APRÈS « Ganze Woche bestätigen ».
+      neueSeit: (wen) => neueSeitBestaetigung(week, wen || name, daten.conf2, statusMap),
+      offene: name ? offeneVon(week, name, statusMap) : [],
+      // TEST 27 — ce que le clic confirmera vraiment, et les jours qu'il ne
+      // peut pas confirmer. Le hook rend l'INDEX du jour (`tag`) et le motif ;
+      // c'est l'écran qui les nomme via son DAYS traduit — le hook reste sans
+      // i18n, et la langue peut changer sans invalider ce useMemo.
+      faellige: name ? faelligeVon(week, name, statusMap) : [],
+      nichtBestaetigbar: name ? nichtBestaetigbareTage(week, name, statusMap) : [],
+      geaenderte: name ? geaenderteVon(week, name, statusMap) : [],
+      abgelehnte: name ? abgelehnteVon(week, name, statusMap) : [],
+      alleGruen: name ? legacyProjektion(week, name, statusMap) : false,
+      bilanz: wochenBilanz(week, statusMap),
+      antworten, wocheBestaetigen, refresh,
+    };
+    // tag + statusMap résument week/données ; onLegacy est stable côté appelant.
+    // `minute` (S096-7) : `faellige` et `nichtBestaetigbar` lisent l'heure.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tag, statusMap, q.isLoading, name, minute]);
+}
+
+// ============================================================
+//  useUnbestaetigt — board Einsatzplaner « Wer hat nicht bestätigt »
+//  + file de validation des retours WhatsApp + planungs_faelle.
+//  Sert aussi le badge du header Dispo (MA en attente + retours offen).
+// ============================================================
+export function useUnbestaetigt(week, { waState } = {}) {
+  const tag = (week && week.tag) || null;
+  const best = useBestaetigung(week); // tri-état lecture seule (couleurs & statuts)
+  const q = useQuery({
+    queryKey: ["unbestaetigt", tag || "?"],
+    queryFn: () => rueckRepository.uebersicht(tag),
+    enabled: !!tag,
+  });
+  const daten = q.data || { rueck: [], faelle: [], erinnerungen: {} };
+
+  const zeilen = useMemo(
+    () => unbestaetigteZeilen(week, best.statusMap, { waState: waState || {}, erinnerungen: daten.erinnerungen }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [week, best.statusMap, q.data, waState]
+  );
+
+  return useMemo(() => {
+    const refresh = () => Promise.all([   // SIM5 (revue O4 ⑥) : attendable — le bouton ne se rouvre qu'après la relecture
+      queryClient.invalidateQueries({ queryKey: ["unbestaetigt", tag || "?"] }),
+      queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] }),
+    ]);
+    const offeneRueck = daten.rueck.filter((r) => r.st === "offen");
+    const offeneFaelle = daten.faelle.filter((f) => f.status === "offen");
+    return {
+      laedt: q.isLoading || best.laedt,
+      zeilen,                       // MA en attente (offen/pendeln/geändert)
+      rueck: daten.rueck, offeneRueck,
+      faelle: daten.faelle, offeneFaelle,
+      statusMap: best.statusMap,
+      // §3.4 — la Disposition doit distinguer « il ne répond pas » de « on
+      // vient de lui ajouter une Schicht après qu'il a confirmé sa semaine ».
+      neueSeit: best.neueSeit,
+      badge: zeilen.length + offeneRueck.length + offeneFaelle.length,
+      refresh,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tag, zeilen, q.data, q.isLoading, best.laedt, best.statusMap]);
+}

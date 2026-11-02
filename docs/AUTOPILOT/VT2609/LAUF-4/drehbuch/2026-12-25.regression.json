@@ -1,0 +1,64 @@
+{
+  "tag": "2026-12-25",
+  "quelle": "regression",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
+  "gesten": [
+    {
+      "quelle": "regression",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m01"
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "kontrollen": [],
+      "id": "2026-12-25|mitarbeiter|feiertag-lesen|M01#regression",
+      "tag": "2026-12-25",
+      "uhr": "2026-12-25T10:00",
+      "herkunft": "DEF:n111-ein-tag",
+      "tor": null,
+      "nach": [
+        "2026-12-24|einsatzleiter|wochenplan-feiertage|kw52#regression"
+      ],
+      "rezept": {
+        "schirm": "ma/stunden",
+        "schritte": [
+          {
+            "geh": "ma/stunden"
+          },
+          {
+            "warte": "ma-stunden-kopf"
+          }
+        ]
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Le jour du 25.12 de M01",
+            "regel": "une seule catégorie, Feiertag, et aucune heure de Schicht",
+            "code": "src/modules/lohn/nachweis.js:1326"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "konto": "p-vt2609-m01",
+          "schirm": "ma/stunden",
+          "anker": "ma-stunden-kopf",
+          "ankerArt": "data-anker",
+          "zustand": "25.12 : Feiertag, aucune heure de Schicht"
+        }
+      ],
+      "deckt": [
+        "funktion:BE|mitarbeiter|mitarbeiter-stunden"
+      ],
+      "text": "Le jour de Noël, M01 lit ses heures : le 25.12 est un Feiertag, une seule catégorie, aucune Schicht"
+    }
+  ]
+}

@@ -1,0 +1,858 @@
+{
+  "tag": "2026-11-26",
+  "quelle": "v3",
+  "_note": "Gestes d'ESSAI du joueur du banc (lot K2 du LAUF 4) : ils prouvent le joueur, ils ne sont pas le Drehbuch. Le Drehbuch vit sous docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/ et appartient aux lots de conversion.",
+  "gesten": [
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|einsatzleiter|schicht-setzen|M01-B05",
+      "uhr": "2026-11-26T06:00",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-vt2609-einsatzleiter"
+      },
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "eingabe": {
+        "maId": "m01",
+        "baustelle": "B05",
+        "von": "13:00",
+        "bis": "19:00",
+        "funktion": "100 SI"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "wochenplan",
+          "anker": "wochenplan.zeile",
+          "wert": "13:00-19:00",
+          "ref": {
+            "maId": "m01",
+            "baustelle": "B05"
+          }
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "bestaetigung.zeile",
+          "zustand": "offen",
+          "ref": {
+            "maId": "m01",
+            "baustelle": "B05"
+          }
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "LIVE RIGHT REMOVED",
+        "CLOSED MONTH",
+        "MISSING REASON",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "tor:planungRepository.writeWeekZusammengefuehrt"
+      ],
+      "kette": "T1",
+      "glied": 1,
+      "text": "L'Einsatzleitung pose la Schicht de M01 à B05 Darmstadt, 13:00-19:00, 100 SI"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|einsatzleiter|schicht-setzen|M03-B01",
+      "uhr": "2026-11-26T06:05",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-vt2609-einsatzleiter"
+      },
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "eingabe": {
+        "maId": "m03",
+        "baustelle": "B01",
+        "von": "20:00",
+        "bis": "23:00",
+        "funktion": "150 SA"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "wochenplan",
+          "anker": "wochenplan.zeile",
+          "wert": "13:00-19:00",
+          "ref": {
+            "maId": "m03",
+            "baustelle": "B01"
+          }
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "AUDIT"
+      ],
+      "deckt": [
+        "tor:planungRepository.writeWeekZusammengefuehrt"
+      ],
+      "text": "Schicht NEUVE de M03 à B01 (20:00-23:00) : une pose que le plan du J0 ne porte pas, donc un acte réel à tracer"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|einsatzleiter|schicht-setzen|M02-B05",
+      "uhr": "2026-11-26T06:10",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-vt2609-einsatzleiter"
+      },
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "eingabe": {
+        "maId": "m02",
+        "baustelle": "B05",
+        "von": "06:00",
+        "bis": "18:00",
+        "funktion": "100 SI"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "wochenplan",
+          "anker": "wochenplan.zeile",
+          "wert": "06:00-18:00",
+          "ref": {
+            "maId": "m02",
+            "baustelle": "B05"
+          }
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR"
+      ],
+      "deckt": [
+        "tor:planungRepository.writeWeekZusammengefuehrt"
+      ],
+      "text": "L'Einsatzleitung pose la Schicht de M02 à B05 Darmstadt, 06:00-18:00, 100 SI"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M02",
+      "uhr": "2026-11-26T06:15",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m02"
+      },
+      "tor": "bestaetigungRepository.antwort",
+      "eingabe": {
+        "baustelle": "B05",
+        "schicht": "06:00-18:00",
+        "antwort": "bestaetigt"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "bestaetigung.zeile",
+          "zustand": "bestätigt"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "wochenplan",
+          "anker": "wochenplan.zeile",
+          "zustand": "bestätigt"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "kontrollParameter": {
+        "NOTIFICATION": {
+          "an": "dispo:einsatzleiter"
+        }
+      },
+      "deckt": [
+        "tor:bestaetigungRepository.antwort"
+      ],
+      "nach": [
+        "2026-11-26|einsatzleiter|schicht-setzen|M02-B05"
+      ],
+      "kette": "T1",
+      "glied": 2,
+      "text": "M02 confirme sa Schicht de B05 (06:00-18:00)"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|lohn|schicht-setzen-refus|M05-B02",
+      "uhr": "2026-11-26T06:20",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-vt2609-lohn"
+      },
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "eingabe": {
+        "maId": "m05",
+        "baustelle": "B02",
+        "von": "13:00",
+        "bis": "19:00",
+        "funktion": "100 SI"
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "/Keine Berechtigung/"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "wochenplan",
+          "anker": "wochenplan.zeile",
+          "zustand": "absent",
+          "ref": {
+            "maId": "m05",
+            "baustelle": "B02"
+          }
+        }
+      ],
+      "kontrollen": [
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "tor:planungRepository.writeWeekZusammengefuehrt",
+        "kontrolle:WRONG ACTOR"
+      ],
+      "text": "La Lohn tente de poser une Schicht (m05 sur B02, cellule libre ce jour) : refus, le plan appartient à l’Einsatzplanung"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|lohn|buero-eintragen|M01",
+      "uhr": "2026-11-26T12:05",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-vt2609-lohn"
+      },
+      "tor": "bueroRepository.eintragen",
+      "eingabe": {
+        "maId": "m01",
+        "von": "08:00",
+        "bis": "12:00",
+        "notiz": "Bürotag"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "buero",
+          "anker": "buero-erfassung-kalender",
+          "wert": 4,
+          "zustand": "erfasst",
+          "ref": {
+            "maId": "m01"
+          }
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "LIVE RIGHT REMOVED",
+        "CLOSED MONTH",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "RÜCKWEG"
+      ],
+      "kontrollParameter": {
+        "RÜCKWEG": {
+          "tor": "bueroRepository.loeschen",
+          "eingabe": {
+            "maId": "m01",
+            "von": "08:00",
+            "grund": "LAUF 4 · Rückweg : Eintrag zurückgenommen"
+          }
+        }
+      },
+      "deckt": [
+        "tor:bueroRepository.eintragen"
+      ],
+      "kette": "T2",
+      "glied": 1,
+      "text": "La Lohn saisit le Bürotag de M01, 08:00-12:00"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|gf|buero-pruefen|M01",
+      "uhr": "2026-11-26T12:10",
+      "akteur": {
+        "profil": "gf",
+        "konto": "p-vt2609-gf"
+      },
+      "tor": "bueroRepository.pruefen",
+      "eingabe": {
+        "maId": "m01"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "buero",
+          "anker": "buero-erfassung-kalender",
+          "wert": 4,
+          "zustand": "geprüft",
+          "ref": {
+            "maId": "m01"
+          }
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "CLOSED MONTH",
+        "AUDIT",
+        "NOTIFICATION",
+        "RÜCKWEG"
+      ],
+      "kontrollParameter": {
+        "NOTIFICATION": {
+          "an": "ma:m01"
+        },
+        "RÜCKWEG": {
+          "tor": "bueroRepository.pruefungAufheben",
+          "eingabe": {
+            "maId": "m01",
+            "grund": "LAUF 4 · Rückweg : Prüfung zurückgenommen"
+          }
+        }
+      },
+      "deckt": [
+        "tor:bueroRepository.pruefen"
+      ],
+      "nach": [
+        "2026-11-26|lohn|buero-eintragen|M01"
+      ],
+      "kette": "T2",
+      "glied": 2,
+      "text": "La GF contrôle le Bürotag de M01, saisi par la Lohn (QCM B6 : quatre yeux, une seconde personne valide)"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen-refus|M03-fuer-M01",
+      "uhr": "2026-11-26T12:20",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m03"
+      },
+      "tor": "bestaetigungRepository.antwort",
+      "eingabe": {
+        "maId": "m01",
+        "baustelle": "B05",
+        "antwort": "bestaetigt"
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "/Nur die eigene Schicht/"
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "bestaetigung.zeile",
+          "zustand": "offen",
+          "ref": {
+            "maId": "m01",
+            "baustelle": "B05"
+          }
+        }
+      ],
+      "kontrollen": [
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "tor:bestaetigungRepository.antwort",
+        "kontrolle:WRONG ACTOR"
+      ],
+      "text": "M03 tente de confirmer la Schicht de M01 : refus, chacun ne confirme que la sienne"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01",
+      "uhr": "2026-11-26T12:30",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m01"
+      },
+      "tor": "bestaetigungRepository.antwort",
+      "eingabe": {
+        "baustelle": "B05",
+        "schicht": "13:00-19:00",
+        "antwort": "bestaetigt"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "bestaetigung.zeile",
+          "zustand": "bestätigt"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "wochenplan",
+          "anker": "wochenplan.zeile",
+          "zustand": "bestätigt"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "MISSING REASON",
+        "STALE VERSION/CAS",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION",
+        "RÜCKWEG"
+      ],
+      "kontrollParameter": {
+        "NOTIFICATION": {
+          "an": "dispo:einsatzleiter"
+        },
+        "STALE VERSION/CAS": {
+          "eingabe": {
+            "baustelle": "B05",
+            "schicht": "13:00-19:00",
+            "antwort": "abgelehnt",
+            "grund": "LAUF 4 · zweites Fenster"
+          }
+        },
+        "RÜCKWEG": {
+          "eingabe": {
+            "grund": "LAUF 4 · Rückweg : Bestätigung zurückgenommen"
+          }
+        }
+      },
+      "deckt": [
+        "tor:bestaetigungRepository.antwort"
+      ],
+      "nach": [
+        "2026-11-26|einsatzleiter|schicht-setzen|M01-B05"
+      ],
+      "kette": "T1",
+      "glied": 3,
+      "text": "M01 confirme sa Schicht de B05 (13:00-19:00)"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|mitarbeiter|vorschuss-beantragen|M01",
+      "uhr": "2026-11-26T12:45",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m01"
+      },
+      "tor": "sonstigeAntraegeRepository.antragStellen",
+      "eingabe": {
+        "typ": "vorschuss",
+        "betrag": 300,
+        "grund": "Vorschuss November"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Vorschuss beantragt M01",
+            "wert": "300,00 €"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "vorschuss",
+          "anker": ".kf-item",
+          "wert": 300,
+          "zustand": "beantragt"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION",
+        "RÜCKWEG"
+      ],
+      "kontrollParameter": {
+        "NOTIFICATION": {
+          "an": [
+            "dispo:verwaltung",
+            "dispo:lohn",
+            "dispo:chefin",
+            "dispo:master"
+          ]
+        },
+        "RÜCKWEG": {
+          "tor": "sonstigeAntraegeRepository.antragLoeschen",
+          "eingabe": {
+            "typ": "vorschuss",
+            "grund": "LAUF 4 · Rückweg : Antrag zurückgezogen"
+          }
+        }
+      },
+      "deckt": [
+        "tor:sonstigeAntraegeRepository.antragStellen"
+      ],
+      "kette": "T5",
+      "glied": 1,
+      "text": "M01 demande un Vorschuss de 300 €"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|gf|vorschuss-genehmigen|M01",
+      "uhr": "2026-11-26T14:00",
+      "akteur": {
+        "profil": "gf",
+        "konto": "p-vt2609-gf"
+      },
+      "tor": "sonstigeAntraegeRepository.antragBearbeiten",
+      "eingabe": {
+        "maId": "m01",
+        "typ": "vorschuss",
+        "status": "genehmigt"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "vorschuss",
+          "anker": ".kf-item",
+          "wert": 300,
+          "zustand": "genehmigt",
+          "ref": {
+            "maId": "m01"
+          }
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "kontrollParameter": {
+        "NOTIFICATION": {
+          "an": [
+            "ma:m01",
+            "dispo:lohn",
+            "dispo:chefin",
+            "dispo:master"
+          ]
+        }
+      },
+      "deckt": [
+        "tor:sonstigeAntraegeRepository.antragBearbeiten"
+      ],
+      "nach": [
+        "2026-11-26|mitarbeiter|vorschuss-beantragen|M01"
+      ],
+      "kette": "T5",
+      "glied": 2,
+      "text": "La Geschäftsführung accorde le Vorschuss de M01"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|einsatzleiter|durchfuehrung|M01",
+      "uhr": "2026-11-26T19:30",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-vt2609-einsatzleiter"
+      },
+      "tor": "durchfuehrungRepository.setzen",
+      "eingabe": {
+        "maId": "m01",
+        "baustelle": "B05",
+        "status": "durchgefuehrt"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "durchfuehrung",
+          "anker": "durchfuehrung",
+          "zustand": "durchgeführt",
+          "ref": {
+            "maId": "m01",
+            "baustelle": "B05"
+          }
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "LIVE RIGHT REMOVED",
+        "CLOSED MONTH",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "tor:durchfuehrungRepository.setzen"
+      ],
+      "nach": [
+        "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01"
+      ],
+      "kette": "T1",
+      "glied": 4,
+      "text": "L'Einsatzleitung constate la Durchführung de la Schicht de M01"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|lohn|stunden-relesen|M01",
+      "uhr": "2026-11-26T20:00",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-vt2609-lohn"
+      },
+      "tor": null,
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Bürostunden M01 2026-11 (geprüft)",
+            "wert": 4,
+            "schirm": "buero",
+            "ref": {
+              "maId": "m01",
+              "monat": "2026-11"
+            }
+          },
+          {
+            "was": "Einsatzstunden M01 2026-11 (Lohn-Monat)",
+            "wert": "5,5",
+            "schirm": "lohn-monat",
+            "ref": {
+              "maId": "m01",
+              "monat": "2026-11"
+            }
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "buero",
+          "anker": "buero-erfassung-kalender",
+          "wert": 4,
+          "zustand": "geprüft",
+          "ref": {
+            "maId": "m01"
+          }
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohn-monat",
+          "anker": ".lm-det",
+          "wert": 5.5,
+          "ref": {
+            "maId": "m01",
+            "monat": "2026-11"
+          }
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohn-monat",
+          "anker": ".lm-det",
+          "zustand": "absent",
+          "ref": {
+            "maId": "m03",
+            "monat": "2026-11"
+          }
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:lohnmonat"
+      ],
+      "nach": [
+        "2026-11-26|einsatzleiter|durchfuehrung|M01"
+      ],
+      "kette": "T2",
+      "glied": 3,
+      "text": "La Lohn relit les heures du jour : 4 h de Büro contrôlées et 5,5 h de chantier pour M01 ; M03, non confirmé, n'entre pas au mois"
+    },
+    {
+      "tag": "2026-11-26",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-26|statistiker|buero-eintragen-refus|M05",
+      "uhr": "2026-11-26T20:10",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-vt2609-statistiker"
+      },
+      "tor": "bueroRepository.eintragen",
+      "eingabe": {
+        "maId": "m05",
+        "von": "08:00",
+        "bis": "12:00",
+        "notiz": "Bürotag"
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "/Keine Berechtigung/"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "buero",
+          "anker": "buero-erfassung-kalender",
+          "zustand": "absent",
+          "ref": {
+            "maId": "m05"
+          }
+        }
+      ],
+      "kontrollen": [
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "tor:bueroRepository.eintragen",
+        "kontrolle:WRONG ACTOR"
+      ],
+      "text": "Le Statistiker tente de saisir des heures de Büro : refus, le Büro appartient à la Lohn"
+    }
+  ]
+}

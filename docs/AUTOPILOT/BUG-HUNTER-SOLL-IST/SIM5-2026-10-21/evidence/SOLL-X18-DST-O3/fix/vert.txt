@@ -1,0 +1,34 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3
+
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ⓪ le fuseau du banc, sans quoi rien de ce qui suit ne veut dire quelque chose > Europe/Berlin est bien en vigueur : 25.10.2026 dure 1500 min, 29.03.2026 en dure 1380 2ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > TÉMOIN — sans date, une plage de nuit rend exactement le nombre d'avant 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > TÉMOIN — une date illisible ne fait rien inventer : on retombe sur l'horloge 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > TÉMOIN — une semaine ordinaire datée rend le même nombre que sans date 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > TÉMOIN — deux bornes égales valent zéro, datées ou non (jamais un tour d'horloge) 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > TÉMOIN — une borne manquante reste null, datée ou non 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > ROUGE — nuit du 24 au 25.10.2026 : 22:00 → 06:00 vaut 540 minutes, pas 480 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > ROUGE — nuit du 28 au 29.03.2026 : la même plage vaut 420 minutes, pas 480 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > ROUGE — une plage qui n'enjambe PAS minuit le 25.10 suit aussi le jour réel 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ② l'écart Plan/Ist ne se trompe plus quand un seul des deux côtés enjambe la nuit > TÉMOIN — sans date, l'écart est celui d'avant 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ② l'écart Plan/Ist ne se trompe plus quand un seul des deux côtés enjambe la nuit > TÉMOIN — quand les DEUX côtés enjambent la nuit, l'heure s'annule : rien ne bouge 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ② l'écart Plan/Ist ne se trompe plus quand un seul des deux côtés enjambe la nuit > ROUGE — plan 18:00-23:00, Ist 18:00-06:00 la nuit du 24.10 : +8:00, pas +7:00 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > TÉMOIN — sans date, le plafond de la maison ne bouge pas d'un cran 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > TÉMOIN — ce que le plafond protège reste refusé, daté ou non 1ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > TÉMOIN — un jour ordinaire daté plafonne toujours à 1440 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > TÉMOIN — une date illisible retombe sur le plafond de la maison 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > ROUGE — le dimanche 25.10.2026 dure 25 h : 1500 minutes se décomptent 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > ROUGE — et le plafond DESCEND le 29.03.2026, qui ne dure que 23 h 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > TÉMOIN — le plafond existe encore le 25.10 : 1501 minutes restent refusées 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > ROUGE — la porte du décompte laisse passer les 25 h du 25.10, et elle seule 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > TÉMOIN — un Zeitbefund sans jour lisible propose le nombre d'avant 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > TÉMOIN — une semaine ordinaire ne bouge pas 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > ROUGE — la nuit du 24 au 25.10.2026 propose 495 minutes nettes, pas 450 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > ROUGE — la nuit du 28 au 29.03.2026 propose 390 minutes nettes 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > ROUGE — le décompte du plan, lui aussi, passe par le plafond du jour 0ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  22:04:54
+   Duration  2.95s (transform 2.23s, setup 2.32s, import 415ms, tests 10ms, environment 0ms)
+

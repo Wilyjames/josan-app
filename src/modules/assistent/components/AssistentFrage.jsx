@@ -1,0 +1,835 @@
+// ============================================================
+//  S8 · 01.10.2026 — LE CHAMP DE QUESTION DU JOSAN-ASSISTENT.
+//  S10 · 01.10.2026 — LA RÉPONSE CONFORTABLE, ÉCRITE ET VOCALE
+//  (Wortlaut 319, 320, 324 et 325 ; concept version 4, sections 2 à 4).
+//
+//  CE QU'IL FAIT : il prend la question (tapée ou dictée), la passe au
+//  Faktenraum (`lib/assistent/faktenraum.js`), rend la réponse en phrases
+//  (`lib/assistent/formulierung.js`), la RANGE pour l'œil et la compose pour
+//  l'oreille (`lib/assistent/lesart.js`), et offre les gestes. Un geste ne
+//  part qu'au clic, et par la porte que l'hôte lui donne
+//  (`lib/assistent/geste.js`) : ce composant n'écrit rien lui-même.
+//
+//  L'ANATOMIE D'UNE RÉPONSE, toujours la même : la phrase de tête en grand,
+//  les faits en blocs titrés (les personnes en cartes), les réserves à part
+//  (« Hinweise »), les sources en petit sous leur bloc, puis les précisions
+//  à cliquer et les gestes.
+//
+//  DEUX TAILLES, UN COMPOSANT. `gross` : l'écran « Josan-Assistent », avec
+//  l'en-tête (le métier de l'assistant, la salutation), le fil de la
+//  conversation, les favoris et l'historique. Sans `gross` : le champ posé
+//  dans un écran hôte (Wochenplan, onglet Heute), une réponse à la fois.
+//
+//  CE QU'IL NE FAIT PAS : il ne calcule rien au rendu. Les sources (`welt`)
+//  peuvent arriver sous forme de FONCTION ; elle n'est appelée qu'au moment
+//  où la question part. La mémoire (historique, favoris) et l'accord de la
+//  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
+// ============================================================
+import { useEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
+import { tt, ttFor } from "../../../i18n.js";
+import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
+// Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
+// depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
+import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, handbuchNebenBefehl, befehlEintrag } from "../kiFluss.js";
+import { heuteLage } from "../../../lib/assistent/heute.js";
+import {
+  dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
+} from "../../../lib/assistent/dauerauftraege.js";
+import AuftragKarte from "./AuftragKarte.jsx";
+import HeuteReiter from "./HeuteReiter.jsx";
+// SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
+import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
+import { auftragAusfuehren, rueckgaengigAusfuehren } from "../../../lib/assistent/auftragLauf.js";
+// Wortlaut 455, lot F (concept Planungsassistent §9) : « Plane Hanau am Montag … »
+// ouvre le brouillon du Planungsassistent, une seule vérité, deux entrées.
+import { planSatz } from "../../../lib/planung/planSatz.js";
+import { satzAblegen } from "../../../lib/planung/satzPost.js";
+import { formulieren } from "../../../lib/assistent/formulierung.js";
+import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
+// LOT F et LOT M (02.10.2026, clause 340) — la liste des travaux et le retour
+// sous une reponse. Les deux modules sont PURS : le stockage leur est passe.
+import {
+  auftraegeLesen, auftragSetzen, auftraegeLage, STAND,
+} from "../../../lib/assistent/auftraege.js";
+import {
+  rueckmeldungenLesen, rueckmeldungMerken, rueckmeldungNeu, rueckmeldungKennzahl,
+  urteilFuer,
+} from "../../../lib/assistent/rueckmeldung.js";
+import AuftraegeListe from "./AuftraegeListe.jsx";
+import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx";
+import { gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js";
+import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
+  favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
+import { dikatVerfuegbar, dikatErlaubt, dikatErlauben, diktieren,
+  vorlesenVerfuegbar, vorlesen, vorlesenStoppen, STIMME_GRUND, diktatGrund, diktatCode, plattformVon } from "../stimme.js";
+
+
+// Clause 458 : une phrase par raison. La voix qui se tait dit laquelle,
+// et chaque phrase est une CONSTATATION, pas un reproche a la personne.
+const STIMME_TEXT = Object.freeze({
+  [STIMME_GRUND.NICHT_UNTERSTUETZT]: "Dieses Gerät kann nicht vorlesen.",
+  [STIMME_GRUND.KEINE_STIMME]: "Für diese Sprache ist auf dem Gerät keine Stimme installiert.",
+  [STIMME_GRUND.FEHLER]: "Der Browser hat das Vorlesen abgebrochen.",
+  // 09.10.2026 : la DICTÉE se taisait aussi, `onEnde` jetait son motif.
+  // 10.10.2026, clause 536 : le chemin vers le réglage du micro suit
+  // l'appareil. « App → Berechtigungen » était faux pour l'APK (une TWA :
+  // le micro se règle dans les réglages de site de Chrome) et pour un
+  // ordinateur (à gauche de la barre d'adresse).
+  diktat_verweigert: "Das Mikrofon ist für diese Seite blockiert. Freigeben: links in der Adressleiste auf das Symbol vor der Adresse klicken, Mikrofon auf Zulassen stellen und die Seite neu laden.",
+  diktat_verweigert_android: "Das Mikrofon ist für josan-cockpit.de blockiert. Freigeben: Chrome öffnen, ⋮ → Einstellungen → Website-Einstellungen → Mikrofon → josan-cockpit.de → Zulassen. Hat Chrome selbst keinen Zugriff: Android-Einstellungen → Apps → Chrome → Berechtigungen → Mikrofon.",
+  diktat_verweigert_ios: "Das Mikrofon ist blockiert. Freigeben: iPhone-Einstellungen → Safari → Mikrofon → Erlauben, dann die App neu öffnen.",
+  diktat_kein_mikro: "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.",
+  diktat_netz: "Die Spracherkennung braucht eine Internetverbindung.",
+  diktat_fehler: "Die Spracherkennung wurde abgebrochen.",
+  diktat_nicht_verfuegbar: "Dieses Gerät kann keine Sprache erkennen.",
+  diktat_nichts_gehoert: "Ich habe nichts gehört. Bitte auf das Mikrofon tippen und gleich danach sprechen.",
+  diktat_dienst_fehlt: "Dieser Browser bietet hier keine Spracherkennung an. Bitte Chrome oder Edge verwenden, oder mit Windows-Taste + H in das Feld diktieren.",
+  diktat_dienst_fehlt_mobil: "Dieser Browser bietet hier keine Spracherkennung an. Bitte in das Feld tippen und die Mikrofon-Taste der Tastatur benutzen.",
+  diktat_sprache: "Die Spracherkennung dieses Browsers kennt die eingestellte Sprache nicht.",
+});
+
+/** La question que l'assistant se pose à lui-même à l'ouverture, par profil.
+ *  En allemand : la reconnaissance la lit dans les six langues, et le jour
+ *  relatif (« heute ») se résout à l'heure de l'appareil. */
+const BRIEFING_FRAGE = Object.freeze({ tageslage: "Wer arbeitet heute?", was_fehlt: "Was fehlt für meine Schicht?" });
+
+/** Le stockage de l'appareil, ou `null` (banc, navigation privée). */
+function geraeteSpeicher() {
+  try { return typeof window !== "undefined" && window.localStorage ? window.localStorage : null; } catch { return null; }
+}
+
+const zeitText = (iso, sprache) => {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  try { return d.toLocaleTimeString(sprache, { hour: "2-digit", minute: "2-digit" }); } catch { return ""; }
+};
+
+/** Un bloc de faits : son titre et son compteur, ses cartes, ses noms en
+ *  pastilles, ses phrases, et ses sources en petit dessous. */
+function Block({ b }) {
+  const [offen, setOffen] = useState(false);
+  const karten = offen ? b.karten : b.karten.slice(0, BLOCK_SICHTBAR);
+  const liste = offen ? b.liste : b.liste.slice(0, BLOCK_SICHTBAR * 2);
+  const rest = (b.karten.length - karten.length) + (b.liste.length - liste.length);
+  return (
+    <section className="ja-block" data-anker="assistent.block" data-block={b.id}>
+      <h4 className="ja-block-t">
+        <span>{tt(b.titel)}</span>
+        {b.zahl ? <span className="ja-zahl">{b.zahl}</span> : null}
+      </h4>
+      {karten.length ? (
+        <ul className="ja-karten">
+          {karten.map((k, i) => (
+            <li key={i} className="ja-karte" data-anker="assistent.satz">
+              <span className="ja-karte-kopf">
+                <b className="ja-name">{k.name}</b>
+                {k.pastille ? <span className="ja-pille">{k.pastille}</span> : null}
+              </span>
+              {k.zeile ? <span className="ja-karte-z">{k.zeile}</span> : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {liste.length ? (
+        <ul className="ja-namen" data-anker="assistent.satz">
+          {liste.map((n, i) => <li key={i} className="ja-nam">{n}</li>)}
+        </ul>
+      ) : null}
+      {b.saetze.map((s, i) => <p key={i} className="ja-satz" data-anker="assistent.satz">{s.text}</p>)}
+      {rest > 0 || offen ? (
+        <button type="button" className="ja-mehr" data-anker="assistent.mehr" onClick={() => setOffen(!offen)}>
+          {offen ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (+${rest})`}
+        </button>
+      ) : null}
+      {b.quellen.length ? (
+        <p className="ja-quelle" data-anker="assistent.quelle">{tt("Quelle")}: {b.quellen.join(" · ")}</p>
+      ) : null}
+    </section>
+  );
+}
+
+/** Le nom de chaque case, pour la ligne « Verstanden ». */
+const FELD_WORT = Object.freeze({
+  verb: "Gemeint", objekt: "Thema", zeit: "Zeit", ort: "Baustelle",
+  kunde: "Kunde", person: "Person", funktion: "Funktion", bedingung: "Einschränkung",
+});
+
+/**
+ *  LA LIGNE « VERSTANDEN » — ce que Josan a compris, et comment le corriger.
+ *
+ *  07.10.2026, concept V2 §3 (SMART lot C). Une réponse fausse vient presque
+ *  toujours d'une lecture fausse, et cette lecture était invisible : on voyait
+ *  la réponse, jamais la compréhension. Chaque case comprise devient une
+ *  pastille qui porte le MORCEAU DE PHRASE qui l'a donnée ; un clic l'ouvre,
+ *  on corrige le morceau, et la question repart avec la correction à sa place.
+ *  Rien n'est réécrit dans le dos de la personne : la question corrigée est
+ *  posée comme si elle l'avait tapée.
+ */
+function VerstandenLeiste({ eintrag, onKorrektur }) {
+  const [offen, setOffen] = useState(null);
+  const [wert, setWert] = useState("");
+  const liste = (eintrag && eintrag.e && Array.isArray(eintrag.e.verstanden)) ? eintrag.e.verstanden : [];
+  if (!liste.length) return null;
+
+  const korrigieren = (fall) => {
+    const neu = String(wert || "").trim();
+    const alt = String(fall.text || "");
+    setOffen(null);
+    if (!neu || neu === alt || typeof onKorrektur !== "function") return;
+    const frage = String(eintrag.text || "");
+    const i = frage.toLowerCase().indexOf(alt.toLowerCase());
+    onKorrektur(i < 0 ? `${frage} ${neu}` : frage.slice(0, i) + neu + frage.slice(i + alt.length));
+  };
+
+  return (
+    <div className="ja-verstanden" data-anker="assistent.verstanden">
+      <span className="ja-quelle">{tt("Verstanden")}</span>
+      <div className="ja-chips">
+        {liste.map((x, i) => (
+          <span key={`${x.feld}-${i}`} className="ja-vst">
+            {offen === i ? (
+              <span className="ja-vst-edit">
+                <input className="ja-vst-feld" value={wert} autoFocus
+                  aria-label={tt(FELD_WORT[x.feld] || x.feld)}
+                  onChange={(ev) => setWert(ev.target.value)}
+                  onKeyDown={(ev) => {
+                    if (ev.key === "Enter") korrigieren(x);
+                    if (ev.key === "Escape") setOffen(null);
+                  }} />
+                <button type="button" className="ja-chip" data-anker="assistent.verstanden-ok"
+                  onClick={() => korrigieren(x)}>{tt("Übernehmen")}</button>
+              </span>
+            ) : (
+              <button type="button" className="ja-chip ja-vst-chip"
+                data-anker={`assistent.verstanden-${x.feld}`}
+                title={tt("Falsch verstanden? Hier ändern.")}
+                onClick={() => { setOffen(i); setWert(String(x.text || "")); }}>
+                <span className="ja-vst-wort">{tt(FELD_WORT[x.feld] || x.feld)}</span>
+                {": "}{String(x.text || "")}
+              </button>
+            )}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Une réponse entière, à l'anatomie du concept. */
+function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, onKorrektur,
+  relais = null, onRelais = null }) {
+  const { f } = eintrag;
+  const g = gliedern(f);
+  const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
+  return (
+    <article className={"ja-antwort ja-art-" + f.art} data-anker={anker}>
+      <header className="ja-antwort-kopf">
+        <span className="ja-marke" aria-hidden="true">{tt("J")}</span>
+        <span className="ja-wer">Josan</span>
+        <span className="ja-zeit">{zeitText(eintrag.zeit, sprache)}</span>
+        {kannLesen ? (
+          <button type="button" className={"ja-ic" + (spricht ? " ja-ic-an" : "")} data-anker="assistent.vorlesen"
+            aria-pressed={spricht} title={tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen")}
+            aria-label={tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen")} onClick={onLesen}>
+            <span aria-hidden="true">{spricht ? "■" : "🔊"}</span>
+          </button>
+        ) : null}
+      </header>
+      <VerstandenLeiste eintrag={eintrag} onKorrektur={onKorrektur} />
+      {g.kopf ? (
+        <p className="ja-kopf" data-anker={g.kopf.grenze ? "assistent.grenze" : "assistent.satz"}>{g.kopf.text}</p>
+      ) : null}
+      {g.kopf && !g.bloecke.length && g.kopf.quelleText && f.art === "antwort" ? (
+        <p className="ja-quelle" data-anker="assistent.quelle">{tt("Quelle")}: {g.kopf.quelleText}</p>
+      ) : null}
+      {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} />)}</div> : null}
+      {g.hinweise.length ? (
+        <aside className="ja-hinweise" data-anker="assistent.hinweise">
+          <h4 className="ja-hinweise-t">{tt("Zu beachten")}</h4>
+          {g.hinweise.map((s, i) => <p key={i} className="ja-hinweis" data-anker="assistent.grenze">{s.text}</p>)}
+        </aside>
+      ) : null}
+      {g.rueckfrage ? (
+        <div className="ja-rueck" data-anker="assistent.rueckfrage">
+          <p className="ja-rueck-t">{g.rueckfrage.text}</p>
+          {f.vorschlaege && f.vorschlaege.length ? (
+            <div className="ja-chips">
+              {f.vorschlaege.map((v, i) => (
+                <button key={i} type="button" className="ja-chip" data-anker="assistent.vorschlag"
+                  onClick={() => onVorschlag(eintrag, v)}>{v.text}</button>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      {!g.rueckfrage && f.vorschlaege && f.vorschlaege.length ? (
+        <div className="ja-rueck" data-anker="assistent.verfeinern">
+          <p className="ja-quelle">{tt("Verfeinern")}</p>
+          <div className="ja-chips">
+            {f.vorschlaege.map((v, i) => (
+              <button key={i} type="button" className="ja-chip" data-anker="assistent.vorschlag"
+                onClick={() => onVorschlag(eintrag, v)}>{v.text}</button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+      {/* SMART §7.3 — LE RELAIS. Un refus de droit nomme qui peut, et offre de
+          lui passer la question. Sans porteur, aucun bouton : on dit que
+          personne ne peut, au lieu d'envoyer dans le vide. */}
+      {relais ? (
+        <div className="ja-relais" data-anker="assistent.relais">
+          <p className="ja-relais-t">{tt(relais.text)}</p>
+          {relais.an.length ? (
+            <>
+              <p className="ja-quelle" data-anker="assistent.relais-an">
+                {tt("Zuständig")}: {relais.anLabel.join(", ")}
+              </p>
+              {typeof onRelais === "function" ? (
+                <button type="button" className="ja-btn" data-anker="assistent.relais-ja"
+                  disabled={laeuft} onClick={() => onRelais(eintrag, relais)}>
+                  {tt("Ja, fragen")}
+                </button>
+              ) : null}
+            </>
+          ) : null}
+        </div>
+      ) : null}
+      {f.gesten && f.gesten.length ? (
+        <div className="ja-gesten" data-anker="assistent.gesten">
+          {f.gesten.map((x, i) => (
+            <button key={`${x.id}-${i}`} type="button" className="ja-btn"
+              data-anker={"assistent.geste-" + x.id}
+              disabled={laeuft || !!x.refus}
+              title={x.refus ? tt(x.refus.text) : (x.titelDossier || "")}
+              onClick={() => onGeste(eintrag, x)}>
+              {x.text}{x.titelDossier ? ` · ${x.titelDossier}` : ""}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+export default function AssistentFrage({
+  kontext = null, welt = null, sprache = "de", tueren = null, ki = null,   // 27.10.2026 : `ki` = kiUmschreiben (modules/assistent/ki.js), posé par l'hôte ; sans lui, l'assistant reste local
+  // Les questions que CET hôte propose en exemple : la Disposition n'a pas
+  // à lire celle de la Mappe, et l'inverse.
+  beispiele = null, startText = "",
+  // L'écran entier (« Josan-Assistent ») : en-tête, fil, favoris, historique.
+  gross = false,
+  // SMART §7.3 — les notifications de l'hôte. Josan n'en lit AUCUNE de
+  // lui-même : il affiche celles que l'hôte lui donne, et seulement les
+  // réponses d'un relais qu'il reconnaît par leur type et leur référence.
+  meldungen = null,
+  // Wortlaut 455 lot C — le monde de la file (celui de la coque) et les
+  // reports du Kompass, pour l'onglet « Heute ». Absents : « nicht gemessen ».
+  fileWelt = null, aufschuebe = null,
+  // Pour le banc : un stockage et une heure injectés.
+  speicher = undefined, jetzt = undefined,
+}) {
+  const sp = speicher === undefined ? geraeteSpeicher() : speicher;
+  const [text, setText] = useState(startText);
+  // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure
+  // injectée (`jetzt`, pour le banc) y entre : « heute » et « morgen » se
+  // résolvent alors à cette heure-là, et non à celle de la machine.
+  const weltJetzt = () => {
+    const w = typeof welt === "function" ? welt() : welt;
+    return jetzt && w && !w.jetzt ? { ...w, jetzt } : w;
+  };
+  // 01.10.2026 · Wortlaut 324 et 331 (concept version 4, section 5 ①) — IL PARLE
+  // LE PREMIER. À l'ouverture de son écran, l'assistant a déjà lu ce qui
+  // concerne la personne : la journée pour qui lit le plan, sa Schicht pour le
+  // Mitarbeiter. Une seule fois (l'état de départ), par la MÊME porte qu'une
+  // question, donc avec le même droit ; rien si le profil n'a aucune question.
+  // Le briefing n'entre pas dans l'historique : ce n'est pas une question de
+  // la personne.
+  const [faden, setFaden] = useState(() => {
+    if (!gross) return [];
+    const darf = (id) => FRAGEN[id] && !FRAGEN[id].darf(kontext);
+    const q = darf("tageslage") ? BRIEFING_FRAGE.tageslage : darf("was_fehlt") ? BRIEFING_FRAGE.was_fehlt : null;
+    if (!q) return [];
+    const e = frageStellen(q, kontext, weltJetzt());
+    return [{ id: "a0", text: q, e, f: formulieren(e, sprache), zeit: (jetzt || new Date()).toISOString(), briefing: true }];
+  });
+  const [ergebnis, setErgebnis] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const [spricht, setSpricht] = useState(null);
+  const [hoert, setHoert] = useState(false);
+  const [zustimmung, setZustimmung] = useState(false);
+  // Clause 458 : la raison nommee du silence de la voix, ou null.
+  const [stimmFehler, setStimmFehler] = useState(null);
+  // Clause 536 : le code brut du navigateur, à côté de la phrase.
+  const [stimmCode, setStimmCode] = useState(null);
+  const [reiter, setReiter] = useState("gespraech");
+  const [verlauf, setVerlauf] = useState(() => (gross ? verlaufLesen(sp) : null));
+  const [favoriten, setFavoriten] = useState(() => favoritenLesen(sp));
+  // LOT F et M — LUS UNE FOIS, AU MONTAGE, ET PARESSEUSEMENT. Un `setState`
+  // dans un effet relirait le stockage a chaque rendu et ferait clignoter la
+  // liste ; `null` veut dire « non lu », et les deux panneaux ecrivent alors
+  // « nicht gemessen » au lieu de « rien ».
+  const [auftraege, setAuftraege] = useState(() => (gross ? auftraegeLesen(sp) : null));
+  const [rueckmeldungen, setRueckmeldungen] = useState(() => rueckmeldungenLesen(sp));
+  // Wortlaut 455 lot C — les ordres permanents de l'appareil (`null` = non lus).
+  const [dauer, setDauer] = useState(() => (gross ? dauerauftraegeLesen(sp) : null));
+  const diktat = useRef(null);
+  const ende = useRef(null);
+  const zaehler = useRef(0);
+
+  // La voix s'arrête avec l'écran : un assistant qui parle encore après
+  // qu'on a quitté sa page est un défaut, pas un confort.
+  useEffect(() => () => { vorlesenStoppen(); if (diktat.current) diktat.current.stop(); }, []);
+  useEffect(() => {
+    if (gross && faden.length && ende.current && typeof ende.current.scrollIntoView === "function") {
+      ende.current.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }, [faden.length, gross]);
+
+  const kannLesen = vorlesenVerfuegbar() === true;
+  const kannDiktieren = dikatVerfuegbar() === true;
+
+  const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null } = {}) => {
+    const q = String(frage == null ? text : frage).trim();
+    if (!q) return;
+    const w0 = weltJetzt();
+    const e = frageStellen(q, kontext, w0);
+    // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
+    // Le Faktenraum garde la priorité ; sinon le catalogue des ordres la lit, et
+    // l'ordre attend son oui dans le fil, avec son aperçu.
+    const befehl = auftragAusSatz(q, { erkannt: !!e.erkannt, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString() });
+    if (befehl) {
+      zaehler.current += 1;
+      const eintragB = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, befehl, stand: "offen", dauerId, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
+      //  FEHLER 26 (30.10.2026) — « ÖFFNEN UND ZEIGEN » NE RESTE PLUS SEUL.
+      //  Cette branche rendait la main AVANT la ligne qui interroge les
+      //  manuels : une question « Wie … ? » lue comme le verbe « zeig » ne
+      //  recevait donc jamais de citation. Quand les manuels ont une section,
+      //  elle est posée À CÔTÉ de l'ordre, qui ne change pas d'un mot
+      //  (`kiFluss.js` tient la règle et son banc).
+      const mitHandbuch = befehlEintrag(eintragB, handbuchNebenBefehl(befehl, q, e, sprache));
+      setErgebnis(null);
+      setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? mitHandbuch : x)) : gross ? [...alt, mitHandbuch] : [mitHandbuch]));
+      setText("");
+      setReiter("gespraech");
+      return;
+    }
+    if (dauerId) dauerGetan(dauerId);
+    const f = kiSatz ? kiVerstanden(formulieren(e, sprache), kiSatz.satz, sprache) : formulieren(e, sprache); if (ki && !ohneKi && !kiSatz && !e.erkannt && kiBereitFuer(ki)) { kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, handbuchStatt: () => handbuchAntwort(q, e, sprache) }); return; } const fH = !kiSatz && !e.erkannt ? handbuchAntwort(q, e, sprache) : null;
+    zaehler.current += 1;
+    const eintrag = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, e, f: fH || f, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
+    setErgebnis(null);
+    setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintrag : x)) : gross ? [...alt, eintrag] : [eintrag]));
+    setText("");
+    setReiter("gespraech");
+    vorlesenStoppen(); setSpricht(null);
+    const neu = verlaufMerken(sp, verlaufEintrag({ text: q, sprache, art: f.art, saetze: f.saetze, zeit: eintrag.zeit }));
+    if (neu && gross) setVerlauf(neu);
+  };
+
+
+  // ------------------------------------------------------------
+  //  Wortlaut 456 ④ — LE OUI, LE NON, ET LE RETOUR EN ARRIÈRE D'UN ORDRE.
+  //  Le oui passe par le livre des ordres (`auftragAusfuehren`), qui appelle
+  //  les portes de l'hôte ; le retour par `rueckgaengigAusfuehren`, avec son
+  //  propre oui. Rien ne s'écrit ici.
+  // ------------------------------------------------------------
+  const akteurJetzt = () => (kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null);
+  const fadenSetzen = (id, patch) => setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, ...patch } : x)));
+  // Un ordre permanent présenté a reçu sa réponse (oui ou non) : le tour est
+  // fait, le suivant se pose. Jamais avant la réponse.
+  const dauerGetan = (id) => { const r = dauerauftragGetan(sp, id); if (r && r.liste) setDauer(r.liste); };
+  const befehlJa = async (x) => {
+    if (laeuft || !x || !x.befehl || !x.befehl.auftrag) return;
+    setLaeuft(true);
+    try {
+      const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text });
+      fadenSetzen(x.id, { lauf, stand: "lauf" });
+      if (gross) setAuftraege(auftraegeLesen(sp));
+      if (x.dauerId) dauerGetan(x.dauerId);
+    } finally { setLaeuft(false); }
+  };
+  const befehlNein = (x) => { fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); };
+  const befehlZurueck = async (x) => {
+    if (laeuft || !x || !x.lauf) return;
+    setLaeuft(true);
+    try {
+      const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren, akteur: akteurJetzt() });
+      fadenSetzen(x.id, { zurueck, stand: "zurueck" });
+    } finally { setLaeuft(false); }
+  };
+  const dauerNeu = ({ satz, rhythmus }) => {
+    const a = dauerauftragNeu({ satz, rhythmus, person: kontext && kontext.person, jetzt: (jetzt || new Date()).toISOString() });
+    if (a.refus) return a.refus;
+    const liste = dauerauftragMerken(sp, a);
+    //  BUGS-947/S033-6, S033-7 : « la liste est pleine » n'est pas « la liste
+    //  n'a pas été lue ». Le refus de la porte passe tel quel, avec son motif.
+    if (liste && liste.refus) return liste.refus;
+    if (!liste) return { code: "ungelesen", text: "Die Liste wurde nicht gelesen: es wird nichts überschrieben." };
+    setDauer(liste);
+    return null;
+  };
+  const dauerStand = (id, stand) => { const r = dauerauftragSetzen(sp, id, stand, (jetzt || new Date()).toISOString()); if (r && r.liste) setDauer(r.liste); };
+  const fileWeltJetzt = () => (typeof fileWelt === "function" ? fileWelt() : fileWelt);
+
+  const lesen = (eintrag) => {
+    if (spricht === eintrag.id) { vorlesenStoppen(); setSpricht(null); return; }
+    setStimmFehler(null);
+    setStimmCode(null);
+    //  BUGS-947/S092-8 : la fin naturelle de la lecture eteint l indicateur,
+    //  sinon le bouton « arreter » reste affiche sur une voix qui s est tue.
+    //
+    //  BUGS-947/S092-9 — UN OUBLI D'ETAT NE DOIT ETEINDRE QUE CE QU'IL A
+    //  ALLUME. `onEnde` et `onFehler` faisaient `setSpricht(null)` SANS
+    //  CONDITION. Or `vorlesen` appelle `cancel()` en entrant (stimme.js) :
+    //  lire B pendant que A parle fait tomber A, et le moteur livre l'`onend`
+    //  de A de facon ASYNCHRONE — donc APRES la ligne qui vient d'ecrire
+    //  `setSpricht(B.id)` juste en dessous. Le gestionnaire de A, qui ne
+    //  connait que A, eteignait alors l'indicateur de B : la voix de B parlait
+    //  et l'ecran affichait « ne parle pas » (bouton 🔊, `aria-pressed` faux).
+    //  S092-7 avait pose cette garde sur `onerror` (il ignore `interrupted` et
+    //  `canceled`) et PAS sur `onend` : la meme garde manquait de l'autre cote.
+    //  On la pose donc ici, par l'IDENTITE : chaque lecture n'eteint que SON
+    //  entree, et un gestionnaire perime laisse l'etat du suivant intact.
+    const nurMeines = () => setSpricht((p) => (p === eintrag.id ? null : p));
+    const ok = vorlesen(sprechtext(eintrag.f, sprache, (x) => ttFor(sprache, x)),
+      { sprache,
+        //  Le motif, lui, se montre meme s'il arrive en retard : c'est un fait
+        //  observe. Seul l'indicateur « qui parle » est garde par l'identite.
+        onFehler: (grund) => { setStimmFehler(grund); nurMeines(); },
+        onEnde: nurMeines });
+    setSpricht(ok ? eintrag.id : null);
+  };
+
+  const diktatStarten = () => {
+    setStimmFehler(null);
+    setStimmCode(null);
+    setHoert(true);
+    diktat.current = diktieren({
+      sprache, speicher: sp,
+      onText: (t2, endgueltig) => { setText(t2); if (endgueltig) stellen(t2); },
+      onEnde: (grund) => {
+        setHoert(false); diktat.current = null;
+        const motiv = diktatGrund(grund, plattformVon());
+        setStimmFehler(motiv);
+        setStimmCode(motiv ? diktatCode(grund) : null);
+      },
+    });
+  };
+  const mikro = () => {
+    if (hoert) { if (diktat.current) diktat.current.stop(); return; }
+    if (dikatErlaubt(sp) !== true) { setZustimmung(true); return; }
+    diktatStarten();
+  };
+  const erlauben = () => { setZustimmung(false); if (dikatErlauben(sp, true)) diktatStarten(); };
+
+  // SMART §7.3 — LE RELAIS ENTRE PROFILS. Un refus de DROIT n'est plus un mur :
+  // Josan nomme qui peut, et propose de lui passer la question avec ce qu'il a
+  // déjà réuni. Rien ne part avant le clic, et le départ passe par le livre des
+  // ordres, donc avec son compte rendu et sa trace.
+  const relaisAntworten = (Array.isArray(meldungen) ? meldungen : []).filter(istRelaisAntwort);
+
+  const relaisFuer = (eintrag) => {
+    const e = eintrag && eintrag.e;
+    if (!e || !e.refus) return null;
+    return relaisVorschlagen(null, {
+      profil: kontext && kontext.drole,
+      refus: e.refus,
+      ansicht: ansichtFuerFrage(e.frage),
+      frage: eintrag.text,
+      fakten: Array.isArray(e.verstanden) ? e.verstanden.map((x) => `${x.feld}: ${x.text}`) : [],
+    });
+  };
+
+  const relaisSenden = async (eintrag, v) => {
+    if (laeuft || !v || !v.meldung) return;
+    setLaeuft(true);
+    try {
+      const auftrag = relaisAlsAuftrag(v);
+      const r = await auftragAusfuehren(auftrag, {
+        akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
+        tueren, speicher: sp, frage: eintrag.text,
+      });
+      setErgebnis({ ok: r.ok, art: "relais", refus: r.ok ? null : (r.refus || null), bericht: r.bericht });
+      if (gross) setAuftraege(auftraegeLesen(sp));
+    } finally { setLaeuft(false); }
+  };
+
+  const ausfuehren = async (eintrag, g) => {
+    if (laeuft) return;
+    setLaeuft(true);
+    try {
+      const r = await gesteAusfuehren(g, {
+        akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
+        tueren, frage: frageSchluessel(eintrag.e),
+      });
+      setErgebnis(r);
+    } finally { setLaeuft(false); }
+  };
+
+  // LOT F — LE OUI PASSE PAR LA PORTE, et la liste ne note qu APRES.
+  //  Si la porte refuse, le travail passe a « nicht ausgefuehrt » AVEC le
+  //  motif de la porte : un travail manque sans raison serait un refus muet.
+  const auftragAnnehmen = async (a) => {
+    if (laeuft) return;
+    setLaeuft(true);
+    try {
+      const r = await gesteAusfuehren(a && a.geste, {
+        akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
+        tueren, frage: a && a.frage ? a.frage : null,
+      });
+      setErgebnis(r);
+      const fin = auftragSetzen(sp, a.id,
+        r && r.ok ? STAND.ERLEDIGT : STAND.GESCHEITERT,
+        r && r.ok ? null : ((r && r.refus && r.refus.text) || "Die Tür hat den Schritt abgelehnt."));
+      if (fin && fin.liste) setAuftraege(fin.liste);
+    } finally { setLaeuft(false); }
+  };
+  // L ECART EXIGE SON MOTIF, et c est la personne qui le donne : l ecran ne
+  // fabrique pas une raison a sa place.
+  const auftragVerwerfen = (a) => {
+    const fin = auftragSetzen(sp, a.id, STAND.VERWORFEN, "Von der Person verworfen.");
+    if (fin && fin.liste) setAuftraege(fin.liste);
+  };
+  // LOT M — un jugement remplace le precedent ; `null` si le stockage se tait.
+  const beurteilen = (frage, urteil, eintrag) => {
+    const neu = rueckmeldungMerken(sp, rueckmeldungNeu({
+      frage, urteil,
+      profil: kontext && kontext.drole,
+      familie: eintrag && eintrag.e ? eintrag.e.frage : null,
+      sprache: eintrag && eintrag.e ? eintrag.e.spracheDerFrage : null,
+      erkannt: eintrag && eintrag.e ? !!eintrag.e.erkannt : null,
+    }));
+    if (neu) setRueckmeldungen(neu);
+  };
+
+  const vorschlag = (eintrag, v) => stellen(`${eintrag.text}${v.einsetzen}`);
+  const stern = (q) => { const neu = favoritUmschalten(sp, q); if (neu) setFavoriten(neu); };
+
+  // Les exemples : ceux de l'hôte, sinon toutes les questions que CE profil
+  // a le droit de poser. Un profil sans aucune question le lit en clair.
+  const erlaubt = Object.values(FRAGEN).filter((q) => !q.darf(kontext)).map((q) => q.id);
+  const liste = Array.isArray(beispiele) && beispiele.length ? beispiele : (gross ? erlaubt : Object.keys(FRAGEN));
+  const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
+  const name = vorname(kontext && kontext.person && kontext.person.name);
+
+  return (
+    <section className={"card ja" + (gross ? " ja-gross" : "")} data-anker="assistent.feld">
+      {gross ? (
+        <header className="ja-buehne" data-anker="assistent.buehne">
+          <span className="ja-marke ja-marke-gross" aria-hidden="true">{tt("J")}</span>
+          <div className="ja-buehne-t">
+            <h2 className="ja-titel">{tt(grussFuer(jetzt || new Date()))}{name ? `, ${name}` : ""}</h2>
+            <p className="ja-beruf">{tt(berufFuer(kontext && kontext.drole))}</p>
+          </div>
+        </header>
+      ) : (
+        <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Josan")}</label>
+      )}
+
+      {gross ? (
+        <nav className="ja-reiter" data-anker="assistent.reiter">
+          {[["heute", "Heute"], ["gespraech", "Unterhaltung"], ["auftraege", "Aufträge"], ["favoriten", "Favoriten"], ["verlauf", "Verlauf"]].map(([id, label]) => (
+            <button key={id} type="button" className={"ja-reit" + (reiter === id ? " ja-reit-an" : "")}
+              data-anker={"assistent.reiter-" + id} aria-pressed={reiter === id} onClick={() => setReiter(id)}>
+              {tt(label)}
+            </button>
+          ))}
+        </nav>
+      ) : null}
+
+      {gross && reiter === "auftraege" ? (
+        <AuftraegeListe auftraege={auftraege} lage={auftraegeLage(auftraege, { jetzt: jetzt ? new Date(jetzt).toISOString() : null })}
+          busy={laeuft} onAnnehmen={auftragAnnehmen} onVerwerfen={auftragVerwerfen} />
+      ) : null}
+
+      {gross && reiter === "heute" ? (
+        <HeuteReiter busy={laeuft}
+          lage={heuteLage({ profil: kontext && kontext.drole, welt: fileWeltJetzt() || null, auftraege,
+            dauerauftraege: dauer, aufschuebe, jetzt: (jetzt || new Date()).toISOString() })}
+          dauerListe={dauer}
+          onVorbereiten={(a) => stellen(a.satz, { dauerId: a.id })}
+          onNeu={dauerNeu} onStand={dauerStand} />
+      ) : null}
+
+      {gross && reiter === "favoriten" ? (
+        <div className="ja-liste" data-anker="assistent.favoriten">
+          {favoriten === null ? <p className="ja-stumm">{tt("Die Favoriten dieses Geräts sind nicht lesbar.")}</p>
+            : !favoriten.length ? <p className="ja-stumm">{tt("Noch kein Favorit. Der Stern an einer Frage merkt sie hier.")}</p>
+              : favoriten.map((q) => (
+                <div key={q} className="ja-zeile">
+                  <button type="button" className="ja-zeile-t" onClick={() => stellen(q)}>{q}</button>
+                  <button type="button" className="ja-ic ja-ic-an" title={tt("Favorit entfernen")} aria-label={tt("Favorit entfernen")}
+                    onClick={() => stern(q)}><span aria-hidden="true">★</span></button>
+                </div>
+              ))}
+        </div>
+      ) : null}
+
+      {gross && reiter === "verlauf" ? (
+        <div className="ja-liste" data-anker="assistent.verlauf">
+          {verlauf === null ? <p className="ja-stumm">{tt("Der Verlauf dieses Geräts ist nicht lesbar.")}</p>
+            : !verlauf.length ? <p className="ja-stumm">{tt("Noch keine Frage auf diesem Gerät.")}</p>
+              : (<>
+                {verlauf.map((v, i) => (
+                  <div key={i} className="ja-zeile">
+                    <button type="button" className="ja-zeile-t" onClick={() => stellen(v.text)}>
+                      <span>{v.text}</span>
+                      {v.saetze && v.saetze[0] ? <small className="ja-zeile-s">{v.saetze[0]}</small> : null}
+                    </button>
+                  </div>
+                ))}
+                <button type="button" className="ja-mehr" data-anker="assistent.verlauf-leeren"
+                  onClick={() => { const l = verlaufLeeren(sp); if (l) setVerlauf(l); }}>{tt("Verlauf auf diesem Gerät löschen")}</button>
+              </>)}
+        </div>
+      ) : null}
+
+      {reiter === "gespraech" ? (
+        <div className="ja-faden" data-anker="assistent.faden">
+          {gross && !faden.length ? (
+            <div className="ja-start">
+              <p className="ja-start-t">
+                {liste.length
+                  ? tt("Womit kann ich dir helfen? Tippe eine Frage, sprich sie ein oder wähle ein Beispiel.")
+                  : tt("Für dein Profil sind noch keine Fragen freigeschaltet. Dieser Bereich wächst mit jedem Update.")}
+              </p>
+            </div>
+          ) : null}
+          {/* SMART §7.3 — LA RÉPONSE QUI REVIENT. Une question passée à une
+              autre stelle revient ici, dans le fil de celui qui l'a posée, et
+              pas dans une notification de plus que personne ne relie à rien.
+              L'hôte passe ses notifications ; sans elles, rien ne s'affiche,
+              et surtout rien ne s'invente. */}
+          {relaisAntworten.length ? (
+            <div className="ja-relais-zurueck" data-anker="assistent.relais-antwort">
+              {relaisAntworten.map((m, i) => (
+                <p key={m.id || i} className="ja-relais-zeile">
+                  <span className="ja-quelle">{tt("Antwort")}{m.vonLabel ? ` · ${m.vonLabel}` : ""}</span>
+                  {" "}{m.text}
+                </p>
+              ))}
+            </div>
+          ) : null}
+          {faden.map((x, i) => (
+            <div key={x.id} className="ja-wechsel">
+              {gross && x.briefing ? (
+                <p className="ja-briefing" data-anker="assistent.briefing">{tt("Das Wichtigste für heute")}</p>
+              ) : null}
+              {gross && !x.briefing ? (
+                <div className="ja-frage" data-anker="assistent.frage">
+                  <span className="ja-frage-t">{x.text}</span>
+                  <button type="button" className={"ja-ic" + (istFavorit(favoriten, x.text) ? " ja-ic-an" : "")}
+                    data-anker="assistent.stern" aria-pressed={istFavorit(favoriten, x.text)}
+                    title={tt(istFavorit(favoriten, x.text) ? "Favorit entfernen" : "Als Favorit merken")}
+                    aria-label={tt(istFavorit(favoriten, x.text) ? "Favorit entfernen" : "Als Favorit merken")}
+                    onClick={() => stern(x.text)}><span aria-hidden="true">{istFavorit(favoriten, x.text) ? "★" : "☆"}</span></button>
+                </div>
+              ) : null}
+              {x.befehl ? (
+                <AuftragKarte befehl={x.befehl} lauf={x.lauf || null} zurueck={x.zurueck || null} stand={x.stand} busy={laeuft}
+                  onJa={() => befehlJa(x)} onNein={() => befehlNein(x)} onZurueck={() => befehlZurueck(x)} />
+              ) : null}
+              {/* FEHLER 26 — sous la carte d'un ordre « Öffnen und zeigen », la
+                  citation des manuels quand il y en a une (`x.f`). Un ordre
+                  sans citation reste exactement ce qu'il était. */}
+              {x.befehl && !x.f ? null : <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
+                spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren}
+                onKorrektur={(neu) => stellen(neu)}
+                relais={relaisFuer(x)} onRelais={relaisSenden} />}
+              {/* Wortlaut 455, lot F (§9) : une phrase « Plane … » se reconnaît ici
+                  et s'ouvre dans le Planungsassistent, en brouillon. Le geste
+                  ne paraît que si l'hôte donne la porte de navigation. */}
+              {!x.briefing && tueren && typeof tueren.gehZu === "function" && planSatz(x.text).erkannt ? (
+                <div className="ja-gesten" data-anker="assistent.plan-satz">
+                  <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.plan-satz-oeffnen"
+                    onClick={() => { if (satzAblegen(x.text)) tueren.gehZu({ view: "plan" }); }}>
+                    {tt("Im Planungsassistenten als Entwurf öffnen")}</button>
+                </div>
+              ) : null}
+              {/* LOT M — le retour se pose sous une REPONSE, jamais sous un
+                  refus ni sous une question de precision : on ne demande pas
+                  si une porte fermee a ete utile. L indicateur ne parait que
+                  sous la derniere, pour ne pas repeter un chiffre a chaque
+                  tour du fil. */}
+              {x.f && x.f.art === "antwort" ? (
+                <RueckmeldungLeiste
+                  urteil={/* S038-6 : le jugement de CE profil, pas celui du
+                             collegue qui a tenu l appareil avant */
+                    urteilFuer(rueckmeldungen, x.text, kontext && kontext.drole)}
+                  kennzahl={i === faden.length - 1
+                    ? rueckmeldungKennzahl(rueckmeldungen, { profil: kontext && kontext.drole })
+                    : null}
+                  busy={laeuft}
+                  onUrteil={(u) => beurteilen(x.text, u, x)} />
+              ) : null}
+              {i === faden.length - 1 && ergebnis ? (
+                <p data-anker="assistent.ergebnis" className="ja-ergebnis">
+                  {ergebnis.ok
+                    ? (ergebnis.art === "meldung"
+                      ? (ergebnis.spur === false
+                        ? tt("Die Anfrage ist gesendet; die Spur im Verlauf konnte nicht geschrieben werden.")
+                        : tt("Die Anfrage ist gesendet und im Verlauf vermerkt."))
+                      : null)
+                    : tt(ergebnis.refus ? ergebnis.refus.text : "")}
+                </p>
+              ) : null}
+            </div>
+          ))}
+          <span ref={ende} />
+        </div>
+      ) : null}
+
+      {zustimmung ? (
+        <div className="ja-zustimmung" data-anker="assistent.zustimmung" role="dialog" aria-label={tt("Spracheingabe erlauben")}>
+          <p>{tt("Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Josan selbst sendet nichts. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.")}</p>
+          <div className="ja-gesten">
+            <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.zustimmung-ja" onClick={erlauben}>{tt("Erlauben")}</button>
+            <button type="button" className="ja-btn" onClick={() => setZustimmung(false)}>{tt("Nicht jetzt")}</button>
+          </div>
+        </div>
+      ) : null}
+
+      {reiter === "gespraech" && liste.length && (!gross || !faden.length || !text) ? (
+        gross ? (
+          <div className="ja-chips ja-beispiele" data-anker="assistent.beispiele">
+            {liste.filter((id) => FRAGEN[id]).map((id) => (
+              <button key={id} type="button" className="ja-chip" data-anker="assistent.beispiel" onClick={() => stellen(tt(FRAGEN[id].beispiel))}>
+                {tt(FRAGEN[id].beispiel)}
+              </button>
+            ))}
+          </div>
+        ) : null
+      ) : null}
+
+      <div className="ja-eingabe">
+        <input id="assistent-eingabe" className="inp ja-inp" data-anker="assistent.eingabe"
+          value={text} placeholder={hoert ? tt("Ich höre zu …") : eingabePh} ref={eingabeFeld} title={hoert ? undefined : eingabeTitel}
+          aria-label={tt("Frage an Josan")}
+          onChange={(ev) => setText(ev.target.value)}
+          onKeyDown={(ev) => { if (ev.key === "Enter") stellen(); }} />
+        {kannDiktieren ? (
+          <button type="button" className={"ja-ic ja-ic-gross" + (hoert ? " ja-ic-an" : "")} data-anker="assistent.mikro"
+            aria-pressed={hoert} title={tt(hoert ? "Aufnahme beenden" : "Frage einsprechen")}
+            aria-label={tt(hoert ? "Aufnahme beenden" : "Frage einsprechen")} onClick={mikro}>
+            <span aria-hidden="true">{hoert ? "■" : "🎤"}</span>
+          </button>
+        ) : null}
+        <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.fragen"
+          disabled={!String(text).trim()} onClick={() => stellen()}>{tt("Fragen")}</button>
+      </div>
+      {/* Clause 458 : LA VOIX DIT POURQUOI ELLE SE TAIT. Avant, `vorlesen`
+          rendait false et l'écran ne montrait rien : le bouton paraissait
+          mort et personne ne pouvait rapporter autre chose que « ça ne
+          marche pas ». Le motif vient de la porte, nommé, jamais deviné. */}
+      {stimmFehler ? (
+        <p className="ja-hinweis" role="alert" data-anker="assistent.stimme-fehlt">
+          {tt(STIMME_TEXT[stimmFehler] || "Das Vorlesen ist nicht möglich.")}
+          {stimmCode ? <span data-anker="assistent.stimme-code"> ({stimmCode})</span> : null}
+        </p>
+      ) : null}
+      <p className="ja-fuss">
+        {tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}
+      </p>
+    </section>
+  );
+}

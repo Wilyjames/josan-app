@@ -1,0 +1,42 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/lohn/__tests__/sim5-sonderfall-reglage-manuel.test.js (5 tests | 1 failed) 43ms
+     × ①bis la LEVÉE sans grund est refusée pareil — lever un Sonderfall change la paie du jour autant que le poser 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-sonderfall-reglage-manuel.test.js > le réglage manuel des Sonderfaelle (ordre du 22.10, 15 h 05) > ①bis la LEVÉE sans grund est refusée pareil — lever un Sonderfall change la paie du jour autant que le poser
+AssertionError: promise resolved "{ …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "key": "p-sim5-sonder|2026-11-03",
++   "tag": "2026-11-03",
++   "vorher": {
++     "akteur": "Lora Lohn",
++     "grund": "Kurzeinsatz vereinbart",
++     "ts": "2026-10-22T17:56:25.104Z",
++   },
+  }
+
+ ❯ src/modules/lohn/__tests__/sim5-sonderfall-reglage-manuel.test.js:55:76
+     53|     await sonderfallRepository.setzen({ name: NAME, datum: TAG,
+     54|       grund: "Kurzeinsatz vereinbart", akteur: "Lora Lohn" });
+     55|     await expect(sonderfallRepository.aufheben({ name: NAME, datum: TA…
+       |                                                                            ^
+     56|       .rejects.toThrow(SONDERFALL_GRUND_FEHLT);
+     57|     // rien n'est levé : la journée reste Sonderfall
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  19:56:18
+   Duration  7.02s (transform 5.42s, setup 5.23s, import 1.60s, tests 43ms, environment 0ms)
+

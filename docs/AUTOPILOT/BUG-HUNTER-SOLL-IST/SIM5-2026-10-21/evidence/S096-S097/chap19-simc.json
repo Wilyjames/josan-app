@@ -1,0 +1,95 @@
+{
+  "chapitre": 19,
+  "sujet": "projet SIM-C ouvert",
+  "quand": "2026-10-25T08:18:40.087Z",
+  "sim": [
+    {
+      "i": 13,
+      "t": "📁 SIM-A KUNDE-MUSTER"
+    },
+    {
+      "i": 14,
+      "t": "📁 SIM-B KUNDE-MUSTER"
+    },
+    {
+      "i": 15,
+      "t": "📁 SIM-C KUNDE-MUSTER"
+    },
+    {
+      "i": 16,
+      "t": "📁 SIM-A KUNDE-MUSTER"
+    },
+    {
+      "i": 17,
+      "t": "📁 SIM-A KUNDE-MUSTER"
+    },
+    {
+      "i": 18,
+      "t": "📁 SIM-B KUNDE-MUSTER"
+    },
+    {
+      "i": 19,
+      "t": "📁 SIM-C KUNDE-MUSTER"
+    },
+    {
+      "i": 20,
+      "t": "📁 SIM-A KUNDE-MUSTER"
+    },
+    {
+      "i": 21,
+      "t": "📁 SIM-B KUNDE-MUSTER"
+    },
+    {
+      "i": 22,
+      "t": "📁 SIM-C KUNDE-MUSTER"
+    }
+  ],
+  "rang_simc": 15,
+  "url": "https://josan-app-staging.josan-cockpit.workers.dev/projekte",
+  "mots": {
+    "SIM-C": 1,
+    "Nachtrag": 2,
+    "Nachträge": 5,
+    "Kandidat": 1,
+    "frei erfassen": 1,
+    "für den Kunden": 0,
+    "PDF": 1,
+    "einreichen": 0,
+    "eingereicht": 0,
+    "entschieden": 0,
+    "abgerechnet": 0,
+    "Bearbeiten": 0,
+    "Budget": 2,
+    "Soll": 7,
+    "Ist": 6
+  },
+  "ancres": [
+    "menue-gruppe-PROJEKTMANAGEMENT",
+    "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+    "menue-gruppe-pin-PROJEKTMANAGEMENT",
+    "menue-eintrag-projekte",
+    "projekte",
+    "projekte.titel",
+    "pm-projekt-loeschen",
+    "projekte.zurueck",
+    "projekte.baustellen",
+    "projekte.soll",
+    "projekte.verlauf",
+    "projekte.nachtrag-kandidaten",
+    "projekte.nachtraege",
+    "mobbar-projekte"
+  ],
+  "panneau": "📁\nSIM-C\n📄 PDF\n🗑 Löschen\n← Alle Projekte\n💼 KUNDE-MUSTER\nBUDGET\n35000,00 €\nSOLL\n8,0 h\nIST\n0,0 h\nABWEICHUNG\n-8,0 h\nVERBRAUCHT\n0,00 €\nREST\n35000,00 €\n0 % · Rest: 35000,00 €\nMarge gesichert: 0,00 €\n🧭\nMACHBARKEIT PRÜFEN\nⓘ\nBAUSTELLE\nUHRZEIT\nVON\nDatum wählen\n📅\nBIS\nDatum wählen\n📅\nFUNKTION JE SCHICHT\n— wählen —\n▾\n➕ Funktion\nMATERIAL\nENTFERNUNG (KM, EINFACH)\nKOSTEN OHNE MOBILITÄT (€)\nUNTERKUNFT €/NACHT\n🧭 Machbarkeit prüfen\nGespeicherte Varianten\nVariante ohne Option\nErfasst\np-rolle-projektmanager@josan-test.invalid · 08:43\nGrund: T15 SIM5 25.10 — mesure S025, pas de décision réelle\nVerwerfen\n🛠\nBAUSTELLEN DES PROJEKTS\nNoch nichts zugeordnet — unten übernehmen oder von Hand eintragen.\nBAUSTELLE VON HAND ZUORDNEN (NAME)\n➕ zuordnen\n🎯\nSOLL — WAS DER KUNDE BESTELLT HAT\nBUDGET (€, VOM KUNDEN)\nPERSONAL (SOLL, FREI)\nANFORDERUNGEN DER MASSNAHME (FREI)\nZEITRAUM VON\nDatum wählen\n📅\nBIS\nDatum wählen\n📅\nJe Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.\n\t100\t150\t175\t200\t225\t250\t275\t300\t325\t350\t375\t400\t425\nSoll (h)\t\t\t\t\t\t\t\t\t\t\t\t\t\nPreis €/h\t\t\t\t\t\t\t\t\t\t\t\t\t\nIst (h) ✎\t\t\t\t\t\t\t\t\t\t\t\t\t\nMATERIAL (SOLL) — NAME: MENGE, KOMMA-GETRENNT (Z. B. ATWS: 4, FUNKGERÄT: 8)\n📈\nVERLAUF — 0 Schichten · 0,0 h · 0,00 €\nKW\nMonat\nJahr\nNoch kein Einsatz trägt die Nummern dieses Projekts.\n💡\nNACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET (0)\nNichts über dem Soll — alles im Rahmen.\n⚖\nNACHTRÄGE (0)\n0,00 € genehmigt\n➕ Nachtrag frei erfassen\nNoch keiner erfasst.\nGenehmigte Nachträge zählen zum Erlös des Projekts — die Rentabilität des Statistikers wird wahr.",
+  "boutons": [
+    {
+      "a": null,
+      "t": "📄 PDF",
+      "off": false
+    },
+    {
+      "a": null,
+      "t": "➕ Nachtrag frei erfassen",
+      "off": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-3-la-sortie-du-sejour.test.js (7 tests | 5 failed) 3462ms
+     × ① la fonction pure nomme TOUS les mois que la sortie vide, pas seulement les bornes 4ms
+     × ② un AOÛT clos refuse la sortie, et le refus nomme août 2773ms
+     × ③ et RIEN n'est écrit quand le verrou refuse : la fin n'a pas bougé 291ms
+     × ④ ALLONGER : un AOÛT clos refuse aussi — un loyer qui NAÎT dans un mois arrêté le fausse 188ms
+     × ⑥ LA FIN OUVERTE : les nuits perdues vont du jour écrit jusqu'à MAINTENANT 1ms
+TypeError: auszugMonate is not a function
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-3-la-sortie-du-sejour.test.js:106:20
+AssertionError: août se vidait : la sortie doit etre refusee: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-3-la-sortie-du-sejour.test.js:118:63
+AssertionError: la fin n'a pas bouge: expected '2026-07-15' to be '2026-09-10' // Object.is equality
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-3-la-sortie-du-sejour.test.js:128:69
+AssertionError: des nuits naissaient en aout : la sortie doit etre refusee: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-3-la-sortie-du-sejour.test.js:137:77
+TypeError: auszugMonate is not a function
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-3-la-sortie-du-sejour.test.js:147:20
+      Tests  5 failed | 2 passed (7)

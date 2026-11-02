@@ -1,0 +1,95 @@
+{
+  "nr": "S06",
+  "titre": "Der Leistungsnachweis, den der Kunde zurueckschickt",
+  "verdikt": "ROUGE",
+  "motif": "S06 depend du sol de S04 (l'Ist 9,67h du Donnerstag, qui doit gonfler le total hebdomadaire a 45,67 h) — sol non mesurable aujourd'hui pour la meme raison structurelle (Durchfuehrung cadre sur la semaine calendaire reelle KW36, le Kasten vit en KW37). En revanche, contrairement a l'hypothese de la premiere vague (SANS_MESURE du 04.09 pour 'sol absent'), j'ai REELLEMENT joue les ecrans qui NE dependent PAS de cet Ist : Baustellen-Postfach, Koordination, Projekte & Nachtraege, Leistungsnachweise. Constat nouveau et positif : Leistungsnachweise KW37 n'est PAS vide (contrairement au 04.09) — il porte desormais '19 OHNE LN' dont 'BS-KETTE-NORD : 5 erfolgreiche Schicht(en), 0 h ohne LN', et le Baustellen-Postfach de BS-KETTE-NORD affiche une Baustellenbox OFFEN '07.09.26-11.09.26' avec le geste 'LN hochladen' / 'Aus Datencenter importieren' disponible. Cela veut dire que le mecanisme de LN par Baustellenbox (celui du scenario) est bien ATTEIGNABLE au niveau structurel, meme sans nom sur les postes — mais je n'ai pas pousse le geste d'acceptation/upload par manque de temps (la reparation du sol de S04, imprevue, a consomme le budget du lot), et je ne pouvais de toute facon pas produire le chiffre '45,67 h' ni le rejet motive par le client sur des heures reelles qui n'existent pas. Koordination est fonctionnel et vide de toute escalade LN ; Projekte & Nachtraege est fonctionnel et vide de tout projet/Nachtrag — les deux ecrans existent et repondent, aucune ecriture n'y a ete tentee. Verdict ROUGE : les cellules qui dependent de l'Ist du Donnerstag sont non lues (cause commune avec S04) ; les cellules structurelles (Postfach, Koordination, Projekte) sont lues comme fonctionnelles mais vides, ce qui n'est PAS la valeur attendue du scenario (qui suppose un LN deja prepare).",
+  "sonde": "scripts/v10/schirm/proben/s05-s06-lecture.schirm.mjs",
+  "akte": [
+    {
+      "akt": "Administrator ouvre PLANUNG > Baustellen-Postfach",
+      "bildschirm": "Baustellen-Postfach",
+      "knopf": "n/a puis apercu des boutons 'LN hochladen' / 'Aus Datencenter importieren'",
+      "gelesen": "Liste des Baustellen avec date : 'BS-KETTE-NORD · 07.09.26' presente ; Baustellenbox 'Baustelle 2 OFFEN 07.09.26-11.09.26' ouverte par defaut avec bloc DOKUMENT HINZUFUEGEN (Leistungsnachweis/Rechnung/Tankbeleg/Foto), EINSATZZEITRAUM 07.09-11.09.2026 pre-rempli ; bloc LEISTUNGSNACHWEISE & RECHNUNG : 'OHNE LN: 5 · OHNE RE: 5'",
+      "verdikt": "ecran atteint, fonctionnel, structure du scenario (1 Baustellenbox par semaine) confirmee a l'ecran"
+    },
+    {
+      "akt": "Administrator ouvre KOORDINATION > Koordination",
+      "bildschirm": "Koordination",
+      "knopf": "n/a (lecture)",
+      "gelesen": "'KOORDINATION — LAGE HEUTE' ; ZIELE HEUTE 0/0, ZIELE WOCHE 0/0, AUFGABEN OFFEN 0 ; 'Nicht alle Anfragen beantwortet: 0 Kraftstoff · 19 LN offen' ; ESKALATIONEN & RADAR (1) : 'Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert (88)' ; BERICHTE DER ABTEILUNGEN (0)",
+      "verdikt": "ecran atteint, fonctionnel, aucune escalade de type LN presente (coherent : aucun LN n'a encore ete refuse)"
+    },
+    {
+      "akt": "Administrator ouvre PROJEKTMANAGEMENT > Projekte & Nachtraege",
+      "bildschirm": "Projekte & Nachtraege",
+      "knopf": "n/a (lecture)",
+      "gelesen": "'PROJEKTE & NACHTRAEGE (0)' ; 'Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans uebernehmen.' ; Baustellen-Register vide ; Preiskatalog je Kunde present",
+      "verdikt": "ecran atteint, fonctionnel, aucun Nachtrag existant (coherent : le Nachtrag de Clara Bergmann suppose un LN deja refuse)"
+    },
+    {
+      "akt": "Administrator ouvre PLANUNG > Leistungsnachweise, KW37",
+      "bildschirm": "Leistungsnachweise",
+      "knopf": "n/a (lecture)",
+      "gelesen": "'19 Schicht(en) OHNE Leistungsnachweis' ; 'BS-KETTE-NORD : 5 erfolgreiche Schicht(en), 0 h ohne LN' ; '19 OHNE LN · 19 OHNE RE · 0 ZU PRUEFEN · 0/19 KOMPLETT (LN & RE)' ; '06 BAUSTELLEN-BOXEN OHNE LN · 07.09-13.09.26'",
+      "verdikt": "ecran atteint, fonctionnel — different de la mesure du 04.09 (qui lisait 0/0, sol alors totalement absent) : le Kasten existe desormais et compte pour 5 Schichten, mais 0 h car aucune Durchfuehrung n'a encore ete saisie"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Nachweis/LN : 1 LN, cle KW37|Gleis 4, 4 etats offen->geprueft->abgelehnt->geprueft, total 45,67 h",
+      "wo": "Leistungsnachweise, cle KW37|Gleis 4",
+      "erwartet": "4 etats dans le Verlauf, total 45,67 h",
+      "gelesen": "non lue au-dela du constat structurel (Baustellenbox existe, 0 h car Durchfuehrung vide) — aucun etat de LN n'a ete pousse par manque de temps",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Dateien/Postfach : 1 PDF LN-BS-KETTE-NORD-KW37.pdf, pas de doublon apres re-export",
+      "wo": "Baustellen-Postfach BS-KETTE-NORD",
+      "erwartet": "1 fichier, meme apres double clic sur Exportieren",
+      "gelesen": "non lue — geste d'export non joue (aucun LN prealable a exporter)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Koordination : 1 entree d'escalade LN abgelehnt, statut ouvert puis clos, auteur lnb, destinataire einsatzleiter",
+      "wo": "Koordination",
+      "erwartet": "1 entree nommee",
+      "gelesen": "0 entree — ecran verifie vide et fonctionnel ; coherent avec l'absence de LN refuse",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Projekte/Nachtraege : 1 Nachtrag 0,67 h / 41,54 EUR sur AU-2026-0912, eingereicht puis angenommen",
+      "wo": "Projekte & Nachtraege, AU-2026-0912",
+      "erwartet": "1 Nachtrag avec ce montant",
+      "gelesen": "0 projet, 0 Nachtrag — ecran verifie vide et fonctionnel ; l'A-Nummer AU-2026-0912 elle-meme n'a pas ete retrouvee dans le Register (vide)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Statistik : Erloes BS-KETTE-NORD +41,54 EUR, Kosten inchangees",
+      "wo": "Rentabilitaet > BS-KETTE-NORD",
+      "erwartet": "+41,54 EUR d'Erloes",
+      "gelesen": "non lue — ecran non revisite dans ce lot, et de toute facon aucun Nachtrag n'existe pour l'alimenter",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notifications : cloches einsatzleiter et projektmanager 'LN KW37 abgelehnt · Grund: Donnerstag 9,00 h'",
+      "wo": "cloches einsatzleiter / projektmanager",
+      "erwartet": "2 cloches ciblees avec ce libelle exact",
+      "gelesen": "non lue — aucun refus de LN n'a ete produit",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Lohn-Monat 2026-09 ligne Marek Nowak : 9,67 h payees meme LN abgelehnt",
+      "wo": "Lohn-Monat 2026-09",
+      "erwartet": "9,67 h, inchange par le statut du LN",
+      "gelesen": "non lue — aucune donnee d'Ist-Zeiten dans le systeme aujourd'hui pour Marek (voir S04)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Abschluss 2026-09 : point 'LN vollstaendig' offen:1 entre 11:20 et 16:40 puis 0",
+      "wo": "Monatsabschluss 2026-09",
+      "erwartet": "bascule 0->1->0",
+      "gelesen": "non lue — ecran Monatsabschluss non visite dans ce lot",
+      "ecran_manquant": false
+    }
+  ]
+}

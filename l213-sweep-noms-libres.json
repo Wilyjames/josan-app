@@ -1,0 +1,55 @@
+{
+  "semaines": 11,
+  "mitarbeiter": 69,
+  "nomsNonResolus": 4,
+  "details": [
+    {
+      "wk": "08.03-14.03.27",
+      "bi": 1,
+      "pi": 0,
+      "d": 0,
+      "feld": "gemeldet",
+      "name": "P-TEST13-MA",
+      "id": "",
+      "idConnu": null,
+      "homonymes": 0,
+      "titel": "P-TEST13-BAU"
+    },
+    {
+      "wk": "08.03-14.03.27",
+      "bi": 1,
+      "pi": 0,
+      "d": 0,
+      "feld": "abgerechnet",
+      "name": "P-TEST13-ABR",
+      "id": "",
+      "idConnu": null,
+      "homonymes": 0,
+      "titel": "P-TEST13-BAU"
+    },
+    {
+      "wk": "01.03-07.03.27",
+      "bi": 1,
+      "pi": 0,
+      "d": 0,
+      "feld": "gemeldet",
+      "name": "P-TEST13-MA",
+      "id": "",
+      "idConnu": null,
+      "homonymes": 0,
+      "titel": "P-TEST13-BAU"
+    },
+    {
+      "wk": "01.03-07.03.27",
+      "bi": 1,
+      "pi": 0,
+      "d": 0,
+      "feld": "abgerechnet",
+      "name": "P-TEST13-ABR",
+      "id": "",
+      "idConnu": null,
+      "homonymes": 0,
+      "titel": "P-TEST13-BAU"
+    }
+  ]
+}

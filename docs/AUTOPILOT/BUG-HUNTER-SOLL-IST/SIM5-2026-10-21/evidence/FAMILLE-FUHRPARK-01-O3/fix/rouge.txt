@@ -1,0 +1,60 @@
+    184|
+    185|       expect(amSchirm.checkins.find((c) => c.id === m.checkin.id).am,
+    186|         "la liste deja ouverte montre la nouvelle heure, pas l ancienn…
+       |                                                                           ^
+    187|     } finally { m.abmelden(); }
+    188|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/modules/antraege/__tests__/sim5-famille-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx > FAMILLE-FUHRPARK-01 · antraege — apres une ecriture reussie, la liste deja ouverte porte le nouvel etat > ③ la demande deposee — elle est dans « meine » quand le formulaire se vide
+AssertionError: la liste deja ouverte montre la demande deposee: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/antraege/__tests__/sim5-famille-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx:207:60
+    205|
+    206|       expect(amSchirm.antraege.some((a) => a.id === id),
+    207|         "la liste deja ouverte montre la demande deposee").toBe(true);
+       |                                                            ^
+    208|     } finally { m.abmelden(); }
+    209|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Netz weg
+ ❯ QueryClient.m.queryClient.invalidateQueries src/modules/antraege/__tests__/sim5-famille-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx:219:28
+    217|       m.queryClient.invalidateQueries = (filtre) =>
+    218|         (filtre && filtre.queryKey && filtre.queryKey[0] === "sonstige…
+    219|           ? Promise.reject(new Error("Netz weg"))
+       |                            ^
+    220|           : echte(filtre);
+    221|       await expect(m.sa.antragStellen({
+ ❯ refresh src/modules/antraege/hooks.js:27:39
+ ❯ Object.antragStellen src/modules/antraege/hooks.js:30:7
+ ❯ src/modules/antraege/__tests__/sim5-famille-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx:221:7
+ ❯ ../../../../josan-pose/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+This error originated in "src/modules/antraege/__tests__/sim5-famille-fuhrpark-01-die-offene-liste-nach-der-schreibung.test.jsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "④ une relecture qui echoue ne change pas une ecriture reussie en echec". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+     Errors  1 error
+   Start at  11:18:27
+   Duration  21.76s (transform 13.38s, setup 7.86s, import 309ms, tests 13.06s, environment 0ms)
+

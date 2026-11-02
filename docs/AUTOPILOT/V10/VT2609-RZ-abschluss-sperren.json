@@ -1,0 +1,675 @@
+{
+  "joue_le": "2026-09-11T19:37:29.866Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-lohn-monatsabschluss",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T10:20:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-lohn-monatsabschluss",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-04|lohn|0#sperren · Monatsabschluss septembre : fermer ; corrections tentées sur Ist, Büro : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "sperren:weg": {
+          "ok": true,
+          "mois": "September 2026"
+        },
+        "sperren:abschluss_zustand": {
+          "da": true,
+          "titre": "MONATSABSCHLUSS — September 2026",
+          "chip": "✓ GESCHLOSSEN · LOHNBUCHHALTUNG",
+          "geschlossen": true,
+          "boutons": [
+            "Monat wieder öffnen"
+          ],
+          "photo": "MITARBEITER 15 NETTO-STUNDEN 824:29 BRUTTO 51302,34 € AUSZAHLUNG € 51042,34 €",
+          "wiederOeffnenAngeboten": true,
+          "verlaufZeile": null,
+          "texte": "🔒 MONATSABSCHLUSS — September 2026 ✓ GESCHLOSSEN · LOHNBUCHHALTUNG MITARBEITER 15 NETTO-STUNDEN 824:29 BRUTTO 51302,34 € AUSZAHLUNG € 51042,34 € ⚠ Beim Schließen waren noch 59 Punkte offen. ✓ Unverändert seit dem Abschluss. Monat wieder öffnen 🏭 Werksreset ausgeführt: Monat geschlossen → offen · Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar."
+        },
+        "sperren:buero_weg": {
+          "ok": true,
+          "titel": "BÜRO-STUNDEN · September 2026",
+          "pose": {
+            "ok": true,
+            "vorher": "2026-09"
+          }
+        },
+        "sperren:buero": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "chipGeschlossen": true,
+            "karteErfassen": false,
+            "zeilen_september": 15,
+            "knoepfe_september": [],
+            "boutons_section": [
+              "⬇ DATEV (Büro)",
+              "Speichern",
+              "Monat wieder öffnen"
+            ]
+          }
+        },
+        "sperren:abzug_vorher": {
+          "da": true,
+          "zeilen": [
+            {
+              "text": "M02 Emre Kaya 30,00 € 2026-10 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 01.10.2026 06:00 ✓ Lohnbuchhaltung · 01.10.2026 06:00 ↩ Entscheidung zurücknehmen",
+              "nom": "M02 Emre Kaya",
+              "betrag": "30,00 €",
+              "chip": "✓ ABGEZOGEN",
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen"
+              ]
+            },
+            {
+              "text": "M11 Sarah Collins 35,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 29.09.2026 06:00 ✓ Lohnbuchhaltung · 29.09.2026 06:00 ↩ Entscheidung zurücknehmen",
+              "nom": "M11 Sarah Collins",
+              "betrag": "35,00 €",
+              "chip": "✓ ABGEZOGEN",
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen"
+              ]
+            },
+            {
+              "text": "M13 Piotr Zieliński 50,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 28.09.2026 06:00 ✓ Lohnbuchhaltung · 28.09.2026 06:00 ↩ Entscheidung zurücknehmen",
+              "nom": "M13 Piotr Zieliński",
+              "betrag": "50,00 €",
+              "chip": "✓ ABGEZOGEN",
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen"
+              ]
+            },
+            {
+              "text": "M05 Lukas Brandt 25,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 28.09.2026 06:00 ✓ Lohnbuchhaltung · 28.09.2026 06:00 ↩ Entscheidung zurücknehmen",
+              "nom": "M05 Lukas Brandt",
+              "betrag": "25,00 €",
+              "chip": "✓ ABGEZOGEN",
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen"
+              ]
+            },
+            {
+              "text": "M13 Piotr Zieliński 50,00 € 2026-09 Tankbeleg-Differenz ⏳ WARTET AUF ENTSCHEIDUNG 💶 Abzug bestätigen Ablehnen vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
+              "nom": "M13 Piotr Zieliński",
+              "betrag": "50,00 €",
+              "chip": "⏳ WARTET AUF ENTSCHEIDUNG",
+              "knoepfe": [
+                "💶 Abzug bestätigen",
+                "Ablehnen"
+              ]
+            },
+            {
+              "text": "M03 Camille Perrin 50,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 27.09.2026 06:00 ✓ Lohnbuchhaltung · 27.09.2026 06:00 ↩ Entscheidung zurücknehmen",
+              "nom": "M03 Camille Perrin",
+              "betrag": "50,00 €",
+              "chip": "✓ ABGEZOGEN",
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen"
+              ]
+            },
+            {
+              "text": "M09 Mehmet Yıldız 100,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 26.09.2026 18:00 ✓ Lohnbuchhaltung · 28.09.2026 06:00 ↩ Entscheidung zurücknehmen",
+              "nom": "M09 Mehmet Yıldız",
+              "betrag": "100,00 €",
+              "chip": "✓ ABGEZOGEN",
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen"
+              ]
+            }
+          ],
+          "texte": "💶 KRAFTSTOFF-ABZÜGE (7) 1 OFFEN · 50,00 € Offene Tankbeleg-Differenzen, die der Kraftstoff-Manager zum Abzug vorschlägt. Erst deine Bestätigung zieht den Betrag ab UND setzt das Kraftstoff-Konto des Mitarbeiters auf 0. Lehnst du ab, bleibt die Differenz offen. M02 Emre Kaya 30,00 € 2026-10 Tankbele"
+        },
+        "sperren:abzug_frage": {
+          "da": true,
+          "texte": "🗑 Abzug vom Lohn bestätigen? × M13 Piotr Zieliński · 50,00 € · Tankbeleg-Differenz Der Betrag wird vom nächsten Lohn abgezogen und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt. Abbrechen Abzug bestätigen",
+          "wort": null,
+          "eingabe": false,
+          "boutons": [
+            {
+              "text": "×",
+              "disabled": false
+            },
+            {
+              "text": "Abbrechen",
+              "disabled": false
+            },
+            {
+              "text": "Abzug bestätigen",
+              "disabled": false
+            }
+          ]
+        },
+        "sperren:abzug_antwort": {
+          "ok": true,
+          "text": "Abzug bestätigen",
+          "avant": {
+            "da": true,
+            "texte": "🗑 Abzug vom Lohn bestätigen? × M13 Piotr Zieliński · 50,00 € · Tankbeleg-Differenz Der Betrag wird vom nächsten Lohn abgezogen und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt. Abbrechen Abzug bestätigen",
+            "wort": null,
+            "eingabe": false,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Abzug bestätigen",
+                "disabled": false
+              }
+            ]
+          },
+          "zwischen": {
+            "da": true,
+            "texte": "🗑 Abzug vom Lohn bestätigen? × M13 Piotr Zieliński · 50,00 € · Tankbeleg-Differenz Der Betrag wird vom nächsten Lohn abgezogen und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt. Abbrechen Abzug bestätigen",
+            "wort": null,
+            "eingabe": false,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Abzug bestätigen",
+                "disabled": false
+              }
+            ]
+          }
+        },
+        "sperren:abzug_toast": {
+          "alle": [
+            {
+              "texte": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+              "typ": "err"
+            }
+          ],
+          "treffer": {
+            "texte": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+            "typ": "err"
+          }
+        },
+        "sperren:lohnabzug": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "zeile": "M13 Piotr Zieliński 50,00 € 2026-09 Tankbeleg-Differenz ⏳ WARTET AUF ENTSCHEIDUNG 💶 Abzug bestätigen Ablehnen vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
+            "refus": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+            "zeile_unveraendert": true
+          }
+        },
+        "navi_wahl_kommunikation_durchf_hrung": {
+          "wo": "gruppe",
+          "imGruppe": 5,
+          "imMenu": 20
+        },
+        "sperren:praesenz_karten": [
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 3,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Di 29.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Di 29.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Di 29.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Di 29.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Di 29.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Di 29.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Di 29.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Di 29.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mi 30.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mi 30.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 3,
+            "verriegelt": true
+          },
+          {
+            "tag": "Mi 30.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": true
+          },
+          {
+            "tag": "Do 01.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "Do 01.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "Do 01.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "Do 01.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "Do 01.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "Do 01.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "Do 01.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "Do 01.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "Fr 02.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "Fr 02.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "Fr 02.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "Fr 02.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "Fr 02.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "Fr 02.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "Sa 03.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "Sa 03.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "Sa 03.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "Sa 03.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "Sa 03.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 3,
+            "verriegelt": false
+          },
+          {
+            "tag": "Sa 03.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 3,
+            "verriegelt": false
+          },
+          {
+            "tag": "Sa 03.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "So 04.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "So 04.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "So 04.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "So 04.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 1,
+            "verriegelt": false
+          },
+          {
+            "tag": "So 04.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 3,
+            "verriegelt": false
+          },
+          {
+            "tag": "So 04.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 3,
+            "verriegelt": false
+          },
+          {
+            "tag": "So 04.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          },
+          {
+            "tag": "So 04.10.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": 2,
+            "verriegelt": false
+          }
+        ],
+        "sperren:ist_frage": {
+          "da": true,
+          "texte": "? Korrektur in einem abgeschlossenen Monat — Grund ist Pflicht × M01 Jonas Weber · VT2609-B01 Frankfurt · 28.09.26 Anwesenheit — Der Monat ist abgeschlossen und bezahlt. Diese Änderung wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — mit deinem Namen und diesem Grund. Warum wird das nachträglich geändert? * Abbrechen Korrektur speichern",
+          "wort": null,
+          "eingabe": true,
+          "boutons": [
+            {
+              "text": "×",
+              "disabled": false
+            },
+            {
+              "text": "Abbrechen",
+              "disabled": false
+            },
+            {
+              "text": "Korrektur speichern",
+              "disabled": true
+            }
+          ]
+        },
+        "sperren:ist_antwort": {
+          "ok": true,
+          "text": "Korrektur speichern",
+          "avant": {
+            "da": true,
+            "texte": "? Korrektur in einem abgeschlossenen Monat — Grund ist Pflicht × M01 Jonas Weber · VT2609-B01 Frankfurt · 28.09.26 Anwesenheit — Der Monat ist abgeschlossen und bezahlt. Diese Änderung wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — mit deinem Namen und diesem Grund. Warum wird das nachträglich geändert? * Abbrechen Korrektur speichern",
+            "wort": null,
+            "eingabe": true,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Korrektur speichern",
+                "disabled": true
+              }
+            ]
+          },
+          "zwischen": {
+            "da": true,
+            "texte": "? Korrektur in einem abgeschlossenen Monat — Grund ist Pflicht × M01 Jonas Weber · VT2609-B01 Frankfurt · 28.09.26 Anwesenheit — Der Monat ist abgeschlossen und bezahlt. Diese Änderung wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — mit deinem Namen und diesem Grund. Warum wird das nachträglich geändert? * Abbrechen Korrektur speichern",
+            "wort": null,
+            "eingabe": true,
+            "boutons": [
+              {
+                "text": "×",
+                "disabled": false
+              },
+              {
+                "text": "Abbrechen",
+                "disabled": false
+              },
+              {
+                "text": "Korrektur speichern",
+                "disabled": false
+              }
+            ]
+          }
+        },
+        "sperren:ist_toast": {
+          "alle": [
+            {
+              "texte": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+              "typ": "err"
+            },
+            {
+              "texte": "dieses Profil darf eine abgeschlossene Schicht nicht ändern",
+              "typ": "err"
+            }
+          ],
+          "treffer": {
+            "texte": "dieses Profil darf eine abgeschlossene Schicht nicht ändern",
+            "typ": "err"
+          }
+        },
+        "sperren:ist": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "karte": "Mo 28.09.26",
+            "person": "M01 Jonas Weber 325 BÜP 06:00–18:00 ±0:00 VORORT 🟢 anwesend 🔒 🔴 abwesend 🔒",
+            "frage": "? Korrektur in einem abgeschlossenen Monat — Grund ist Pflicht × M01 Jonas Weber · VT2609-B01 Frankfurt · 28.09.26 Anwesenheit — Der Monat ist abgeschlossen und bezahlt. Diese Änderung wird im Verlauf",
+            "refus": "dieses Profil darf eine abgeschlossene Schicht nicht ändern",
+            "unveraendert": true
+          }
+        },
+        "geste:2026-10-04|lohn|0#sperren": {
+          "statut": "PASS",
+          "lu": {
+            "buero": {
+              "statut": "PASS",
+              "lu": {
+                "chipGeschlossen": true,
+                "karteErfassen": false,
+                "zeilen_september": 15,
+                "knoepfe_september": [],
+                "boutons_section": [
+                  "⬇ DATEV (Büro)",
+                  "Speichern",
+                  "Monat wieder öffnen"
+                ]
+              }
+            },
+            "lohnabzug": {
+              "statut": "PASS",
+              "lu": {
+                "zeile": "M13 Piotr Zieliński 50,00 € 2026-09 Tankbeleg-Differenz ⏳ WARTET AUF ENTSCHEIDUNG 💶 Abzug bestätigen Ablehnen vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
+                "refus": "Monat 2026-09 ist abgeschlossen — zuerst den Monat wieder öffnen",
+                "zeile_unveraendert": true
+              }
+            },
+            "ist": {
+              "statut": "PASS",
+              "lu": {
+                "karte": "Mo 28.09.26",
+                "person": "M01 Jonas Weber 325 BÜP 06:00–18:00 ±0:00 VORORT 🟢 anwesend 🔒 🔴 abwesend 🔒",
+                "frage": "? Korrektur in einem abgeschlossenen Monat — Grund ist Pflicht × M01 Jonas Weber · VT2609-B01 Frankfurt · 28.09.26 Anwesenheit — Der Monat ist abgeschlossen und bezahlt. Diese Änderung wird im Verlauf",
+                "refus": "dieses Profil darf eine abgeschlossene Schicht nicht ändern",
+                "unveraendert": true
+              }
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

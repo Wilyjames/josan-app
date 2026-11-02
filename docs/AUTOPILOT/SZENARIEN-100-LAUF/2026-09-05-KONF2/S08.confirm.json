@@ -1,0 +1,61 @@
+{
+  "nr": "S08",
+  "verdikt": "ROUGE",
+  "sonde": "scripts/v10/schirm/proben/s07-08-09-konf2-voie3.schirm.mjs",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/08.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "akte": [
+    {
+      "akt": "Recherche du mois portant Piotr Kowal (P-KETTE-OHNE-SATZ) via la barre des mois (.mp) de l'ecran, puis lecture du panneau Pruefassistent (chip d'en-tete, tuile « Null-Euro-Schicht », liste des lignes rouges nominatives).",
+      "bildschirm": "VERWALTUNG > Lohn (automatisch) — panneau PRUEFASSISTENT",
+      "knopf": "◄ / ► de la barre des mois",
+      "gelesen": "Piotr Kowal INTROUVABLE dans une seule ligne (lm-row) sur les 7 mois balayes (fevrier 2027 → janvier 2027 → decembre 2026 → septembre 2026 → aout 2026, puis retour) : aucun Einsatz n'est actuellement enregistre pour ce temoin. Le panneau lui-meme est fonctionnel (chip d'en-tete rouge « ⚠ 2 schwere Punkte offen », correctement rouge quand blocker.gesamt>0, autre cas visible : T4-MA-STORNO), mais la tuile « Null-Euro-Schicht » reste a 0 et aucune ligne rouge nominative ne nomme Piotr — le CAS PRECIS que repariert[0] promet (Piotr, 54h, 0 EUR) n'est pas reproductible en l'etat : le sol de ce temoin a bouge depuis la mesure du correcteur ce matin (04:34).",
+      "verdikt": "ROUGE — precondition (Einsatze de Piotr Kowal, temoin P-KETTE-OHNE-SATZ) absente du sol actuel ; mecanisme non demontrable, non contredit non plus"
+    },
+    {
+      "akt": "satzHerkunft (src/lib/lohn.js) est une fonction PURE : son « wo » ne nomme aucun ecran propre. Verifiee par ses deux ecrans consommateurs — les deux lignes suivantes (Stundenloehne, Lohn-Monat).",
+      "bildschirm": "aucun ecran propre — consommee par VERWALTUNG > Stundenlöhne et VERWALTUNG > Lohn-Monat (akte suivants)",
+      "knopf": "aucun",
+      "gelesen": "les deux ecrans consommateurs n'ont pas pu produire de texte compose « geerbt/eigen » (voir les deux akte suivants) : le champ Std. (Grundlohn) de Marek Nowak (P-KETTE-TZ80) est actuellement VIDE, verifie par lecture DIRECTE de sa valeur (\"\"). `erbt` (App.jsx l.8136) est mathematiquement null tant que Number(L.std||0) est falsy, quelle que soit satzHerkunft — la fonction n'a donc AUCUNE surface ou paraitre en ce moment.",
+      "verdikt": "ROUGE — precondition (Grundlohn de Marek Nowak) confirmee absente ; fonction non demontrable a l'ecran en l'etat"
+    },
+    {
+      "akt": "Recherche du mois portant Marek Nowak via la barre des mois, puis clic sur sa ligne (tr.lm-row) pour la deplier et lire la cellule Grundlohn des lignes de detail.",
+      "bildschirm": "VERWALTUNG > Lohn-Monat",
+      "knopf": "ligne tr.lm-row (clic = deplie/replie)",
+      "gelesen": "au premier passage sur cet ecran (apres la sequence Stundenloehne+Nachweis+Verlauf), AUCUNE barre de mois ni AUCUNE ligne lm-row n'a ete lue (0 ligne) — Marek Nowak introuvable. Peut recouper la meme cause que l'akte precedent (aucun Einsatz du mois pour ce temoin dans le sol actuel) ou un rendu encore incomplet de l'ecran a l'instant de la lecture ; dans les deux cas, la cellule promise (Grundlohn deplie, texte compose) n'a pas pu etre lue.",
+      "verdikt": "ROUGE — ligne/ecran non disponible au moment de la mesure"
+    },
+    {
+      "akt": "Lecture directe du champ Std. (Grundlohn) puis des 14 attributs title des cases FUNKTIONEN, ligne Marek Nowak.",
+      "bildschirm": "VERWALTUNG > Stundenlöhne",
+      "knopf": "aucun — lecture d'attribut title (survol), pas de clic",
+      "gelesen": "champ Std. = \"\" (vide, confirme par lecture directe de input.value). Les 14 title lus sont EXACTEMENT les 14 libelles de Funktion bruts (100 SI, 150 SA, 175 SA W, …, 325 BÜP, …, 425 WS HFE) — jamais un texte compose. C'est une PREUVE DIRECTE, pas une simple absence : sans Grundlohn, `erbt=(!gesetzt&&Number(L.std||0))?rateFor(...):null` (App.jsx l.8136) est TOUJOURS null pour Marek, donc AUCUN code — repare ou non — ne peut produire le texte compose tant que ce champ reste vide. Le defaut n'est pas demontrable comme corrige NI comme non-corrige : la precondition manque.",
+      "verdikt": "ROUGE — precondition (Grundlohn de Marek Nowak, P-KETTE-TZ80) confirmee absente du sol actuel"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Piotr Kowal (P-KETTE-OHNE-SATZ) apparait comme ligne rouge nominative « Null-Euro-Schicht » du Pruefassistent",
+      "wo": "VERWALTUNG > Lohn (automatisch) — panneau Pruefassistent, tuile + kf-item.rot",
+      "erwartet": "tuile « Null-Euro-Schicht » > 0, une ligne 👤 Piotr Kowal cliquable vers Stundenloehne",
+      "gelesen": "tuile a 0 ; aucun Einsatz de Piotr Kowal trouve dans les 7 mois balayes (fevrier 2027 a aout 2026 et retour)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Marek Nowak (P-KETTE-TZ80) porte Grundlohn 15,00 €/h + Funktionszusatz eigen 1,50 €/h sur 325 BÜP",
+      "wo": "VERWALTUNG > Stundenlöhne, champ Std. et cases FUNKTIONEN, ligne Marek Nowak",
+      "erwartet": "Std.=15,00 ; case 325 BÜP avec title compose « 15,00 € geerbt + 1,50 € eigen = 16,50 €/h »",
+      "gelesen": "Std.=\"\" (vide) ; toutes les cases FUNKTIONEN portent leur nom brut comme title, aucun texte compose",
+      "ecran_manquant": false
+    },
+    {
+      "was": "la ligne Marek Nowak, depliee, montre sous le Grundlohn de chaque Einsatz sa composition geerbt/eigen",
+      "wo": "VERWALTUNG > Lohn-Monat, ligne tr.lm-row + tr.lm-det",
+      "erwartet": "une ligne .lm-det par Einsatz du mois, cellule Grundlohn portant « …€/h · …geerbt…eigen… »",
+      "gelesen": "aucune ligne tr.lm-row ni tr.lm-det trouvee pour Marek Nowak au moment de la mesure",
+      "ecran_manquant": true
+    }
+  ],
+  "notes": "LES QUATRE ROUGES DE CE SCENARIO TIENNENT A UNE SEULE CAUSE COMMUNE, MESUREE ET NOMMEE, PAS A UN DEFAUT DE CODE DEMONTRE : le sol partage (LA TROUPE, semis du 04.09) a bouge depuis la mesure du correcteur ce matin. Piotr Kowal (P-KETTE-OHNE-SATZ) n'a plus aucun Einsatz enregistre sur 7 mois balayes ; Marek Nowak (P-KETTE-TZ80) a perdu son Grundlohn (Std. vide, verifie par lecture directe — canon documente : 15,00 €/h, SZENARIEN-100-TERRAIN.md l.123). Le mesureur a tente de restaurer le Grundlohn documente de Marek Nowak (une simple remise a l'etat canonique d'un temoin P-KETTE existant, pas un semis nouveau, geste explicitement autorise par le mandat « construis a l'ecran la situation minimale qui la declenche ») : l'action a ete BLOQUEE par le classificateur d'auto-mode de l'environnement (ecriture sur un champ de taux horaire jugee sensible), et le mesureur ne l'a pas contournee. Le mecanisme du Pruefassistent lui-meme fonctionne correctement pour d'autres cas observes pendant la mesure (chip rouge coherent, T4-MA-STORNO) — rien ne contredit les quatre reparations promises, mais rien ne les confirme non plus tant que ces deux temoins ne sont pas remis a leur etat documente. RECOMMANDATION : un humain (ou un agent autorise a ecrire les Stundenloehne) restaure Std.=15 pour Marek Nowak et pose un Einsatz de septembre 2026 (100 SI, sans taux) pour Piotr Kowal, puis cette meme sonde (scripts/v10/schirm/proben/s07-08-09-konf2-voie3.schirm.mjs) peut etre rejouee telle quelle."
+}

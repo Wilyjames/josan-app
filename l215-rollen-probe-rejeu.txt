@@ -1,0 +1,6 @@
+  vert  master         SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents
+  vert  chefin         SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents
+  vert  lohn           SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents
+  vert  einsatzleiter  SOLL lohnauto · LU libelles de paie presents
+  vert  verwaltung     SOLL aucune vue de paie · LU aucun libelle de paie
+VERT · les 5 roles se connectent et voient ce que DISPO_ALLOW leur promet.

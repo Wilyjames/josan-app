@@ -1,0 +1,500 @@
+{
+  "tag": "2026-12-09",
+  "quelle": "stoerung",
+  "_note": "K7 stoerung S14 : le LN-Management croit qu'un LN de novembre de B07 appartient à B01 et veut le réaffecter, puis le détacher : le mois de novembre est clos, les deux portes refusent avec leur motif. Le Nachweis de B07 et la Statistik de novembre ne bougent pas. Aucun argent. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+  "gesten": [
+    {
+      "id": "2026-12-09|lnb|ln-postfach-lesen|B07-november#stoerung",
+      "tag": "2026-12-09",
+      "uhr": "2026-12-09T10:00",
+      "akteur": {
+        "profil": "lnb",
+        "konto": "p-rolle-lnb"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S14",
+      "modul": "ln",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "LN-Postfach, novembre, B07",
+            "wert": "le LN du 26.11 au 30.11 akzeptiert, zugeordnet B07"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lnb",
+          "schirm": "ln",
+          "anker": "ln-postfach.deckung",
+          "wert": "B07 novembre"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "postfach",
+          "anker": "ln-postfach",
+          "wert": "B07"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "schirm-p5:ln-postfach",
+        "komponente:src/modules/ln/components/LnPostfach.jsx"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S14",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
+        "module": [
+          "ln",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "Le LN-Management relit le LN de novembre de B07"
+    },
+    {
+      "id": "2026-12-09|lnb|ln-neu-zuordnen-refus|B07-november#stoerung",
+      "tag": "2026-12-09",
+      "uhr": "2026-12-09T10:05",
+      "akteur": {
+        "profil": "lnb",
+        "konto": "p-rolle-lnb"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S14",
+      "modul": "ln",
+      "tor": "lnManagementRepository.neuZuordnen",
+      "torOrt": "src/modules/ln/managementRepository.js:542",
+      "eingabe": {
+        "ln": "LN VT2609-B07 Kaiserslautern, Abschnitt 1 (26.11 bis 30.11)",
+        "von": "VT2609-B07 Kaiserslautern",
+        "monat": "2026-11",
+        "ziel": "VT2609-B01 Frankfurt",
+        "zielMonat": "2026-11"
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Der Monat 2026-11 ist geschlossen. Monat wieder öffnen",
+        "werte": [
+          {
+            "was": "LN",
+            "wert": "reste sur B07"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lnb",
+          "schirm": "ln",
+          "anker": "ln-postfach.zeile",
+          "wert": "B07",
+          "ankerQuelle": "src/modules/ln/components/LnPostfach.jsx:494"
+        }
+      ],
+      "kontrollen": [
+        "CLOSED MONTH"
+      ],
+      "deckt": [
+        "funktion:BE|lnb|lnb-neu-zuordnen",
+        "tor:lnManagementRepository.neuZuordnen"
+      ],
+      "nach": [
+        "2026-12-09|lnb|ln-postfach-lesen|B07-november#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S14",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
+        "module": [
+          "ln",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "Réaffecter un LN de novembre à B01 est refusé : novembre est clos",
+      "rezept": {
+        "familie": "ln-neu-zuordnen-refus",
+        "anker": [
+          "lnb-neu-zuordnen"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-09|lnb|ln-entkoppeln-refus|B07-november#stoerung",
+      "tag": "2026-12-09",
+      "uhr": "2026-12-09T10:07",
+      "akteur": {
+        "profil": "lnb",
+        "konto": "p-rolle-lnb"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S14",
+      "modul": "ln",
+      "tor": "lnManagementRepository.entkoppeln",
+      "torOrt": "src/modules/ln/managementRepository.js:370",
+      "eingabe": {
+        "ln": "LN VT2609-B07 Kaiserslautern, Abschnitt 1 (26.11 bis 30.11)",
+        "von": "VT2609-B07 Kaiserslautern",
+        "monat": "2026-11",
+        "grund": "gehört vermutlich zu B01"
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Der Monat 2026-11 ist geschlossen. Monat wieder öffnen",
+        "werte": [
+          {
+            "was": "LN",
+            "wert": "rattaché à B07"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lnb",
+          "schirm": "ln",
+          "anker": "ln-postfach.zeile",
+          "wert": "B07",
+          "ankerQuelle": "src/modules/ln/components/LnPostfach.jsx:494"
+        }
+      ],
+      "kontrollen": [
+        "CLOSED MONTH"
+      ],
+      "deckt": [
+        "funktion:BE|lnb|lnb-entkoppeln",
+        "tor:lnManagementRepository.entkoppeln"
+      ],
+      "nach": [
+        "2026-12-09|lnb|ln-neu-zuordnen-refus|B07-november#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S14",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
+        "module": [
+          "ln",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "Le détacher est refusé de la même façon",
+      "rezept": {
+        "familie": "ln-entkoppeln-refus",
+        "anker": [
+          "lnb-entkoppeln"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-09|lohn|abschluss-lesen|2026-11#stoerung",
+      "tag": "2026-12-09",
+      "uhr": "2026-12-09T10:10",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S14",
+      "modul": "abschluss",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Monatsabschluss 2026-11",
+            "wert": "geschlossen (fermé le 03.12, rouvert puis refermé le 06.12)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lohn-monat-ouvrir",
+          "wert": "2026-11 geschlossen"
+        },
+        {
+          "profil": "master",
+          "schirm": "lohnmonat",
+          "anker": "master-mois-reouvrir",
+          "wert": "2026-11"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "komponente:src/modules/abschluss/components/MonatsAbschluss.jsx"
+      ],
+      "nach": [
+        "2026-12-09|lnb|ln-entkoppeln-refus|B07-november#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S14",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
+        "module": [
+          "ln",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "La Lohnbuchhaltung et le Master lisent la clôture qui fonde les refus"
+    },
+    {
+      "id": "2026-12-09|statistiker|erloes-lesen|B07-B01#stoerung",
+      "tag": "2026-12-09",
+      "uhr": "2026-12-09T10:15",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S14",
+      "modul": "statistik",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Statistik novembre",
+            "wert": "B07 et B01 inchangés ; RE-VT2609-9007 (18 700 €) reste sur B07"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-rentab-analysieren",
+          "wert": "B07"
+        },
+        {
+          "profil": "gf",
+          "schirm": "monat",
+          "anker": "statistik.wirtschaft",
+          "wert": "novembre inchangé"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:monat",
+        "ansicht:rentab"
+      ],
+      "nach": [
+        "2026-12-09|lnb|ln-entkoppeln-refus|B07-november#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S14",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
+        "module": [
+          "ln",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "La Statistik ne voit aucun mouvement entre B07 et B01"
+    },
+    {
+      "id": "2026-12-09|master|nachweis-paket-lesen|B07#stoerung",
+      "tag": "2026-12-09",
+      "uhr": "2026-12-09T10:20",
+      "akteur": {
+        "profil": "master",
+        "konto": "p-rolle-master"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S14",
+      "modul": "ln",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Nachweis-Paket B07",
+            "wert": "vollständig, le LN de novembre à sa place"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "master",
+          "schirm": "datencenter",
+          "anker": "ln-postfach.deckung",
+          "wert": "B07 vollständig"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "schirm-p5:datencenter-nachweis-paket"
+      ],
+      "nach": [
+        "2026-12-09|lnb|ln-entkoppeln-refus|B07-november#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S14",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
+        "module": [
+          "ln",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "Le Nachweis-Paket de B07 au Datencenter est intact"
+    },
+    {
+      "id": "2026-12-09|lohn|lohnmonat-lesen|B07-november#stoerung",
+      "tag": "2026-12-09",
+      "uhr": "2026-12-09T10:25",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S14",
+      "modul": "abschluss",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Lohn-Monat November (photo de clôture)",
+            "wert": "les heures de B07 inchangées"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit",
+          "wert": "B07 novembre"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:lohnmonat"
+      ],
+      "nach": [
+        "2026-12-09|lohn|abschluss-lesen|2026-11#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S14",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
+        "module": [
+          "ln",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "La photo de clôture de novembre ne bouge pas"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|postfach-lesen|B07#stoerung",
+      "tag": "2026-12-09",
+      "uhr": "2026-12-09T10:30",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S14",
+      "modul": "ln",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Baustellen-Postfach B07",
+            "wert": "le LN de novembre à sa place"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "postfach",
+          "anker": "bau-postfach.akte",
+          "wert": "B07",
+          "ankerQuelle": "src/modules/dateien/components/BaustellenPostfach.jsx:1115"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:postfach"
+      ],
+      "nach": [
+        "2026-12-09|lnb|ln-entkoppeln-refus|B07-november#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S14",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
+        "module": [
+          "ln",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "L'Einsatzleitung relit le dossier de B07 : rien n'a été déplacé"
+    }
+  ]
+}

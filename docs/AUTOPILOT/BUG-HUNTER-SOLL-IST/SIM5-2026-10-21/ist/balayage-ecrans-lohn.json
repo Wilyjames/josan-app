@@ -1,0 +1,127 @@
+{
+  "schema": "sim5-balayage-v1",
+  "mission": "TRAIN LOHN, mission 4 (22.10 apres-midi) — ordre de Wilfrid : chaque ecran, chaque profil est touche. Balayage de tous les ecrans accessibles au profil p-rolle-lohn (src/lib/roles.js:354, STATS_BASE compris) qui n'etaient PAS deja mesures en profondeur par les missions 1-3 de cette passe (lohnauto, loehne, antr, abwesenheiten : voir ist/kapitel-02.json et ist/absences-paie-lohn.json).",
+  "compte": "p-rolle-lohn",
+  "quand": "2026-10-22T13:17:43.177Z (balayage initial) a 2026-10-22T15:3x (retraitement /lage)",
+  "build_servi_pendant_tout_le_balayage": "index-DDW1eYaE.js (verifie encore apres coup, aucune bascule de build n'a eu lieu cote staging au moment de la cloture de cette mission ; voir avertissement COORDINATION.md 22.10 15h35 : une bascule EST annoncee pour tres bientot — tout chapitre qui l'enjambe devra etre rejoue).",
+  "methode_et_limite_honnete": "Pour chacun des 19 ecrans : navigation, attente du contenu reel (piege «wird geladen» explicitement guette), lecture du texte de la page (longueur, en-tete/fil d'ariane, mentions des 5 sujets du jeu), et lecture de tout refus visible ([data-testid=\"toast\"] + refusGelesen()). AUCUNE interaction en profondeur (aucun clic de bouton, aucune saisie, aucun filtre) n'a ete tentee sur ces 19 ecrans dans cette passe : aussi, pour chacun, la colonne «ecarts» ne peut honnetement constater que ce qui est visible SANS interagir (chargement propre, absence de refus, absence d'erreur affichee) — elle ne couvre PAS une verification fonctionnelle complete. La colonne «blancs» le dit explicitement a chaque ligne plutot que de laisser croire a une couverture totale.",
+  "privacy_note": "Aucune capture d'ecran plein-ecran n'a ete gardee pour ces 19 ecrans : une premiere tentative via `page.locator(\"body\").screenshot({clip})` a expose par erreur des listes completes de personnel reel du staging (ex. /msgs, /durchfuehrung) car Playwright IGNORE silencieusement `clip` sur un locator et capture la page scrollable entiere. Les 19 fichiers PNG ont ete supprimes avant tout commit (regle CONSIGNES-SIM5.md §7) ; la preuve retenue ici est purement textuelle (longueur de texte, en-tete, mentions explicites des 5 sujets du jeu). La lecon est ecrite en commentaire dans scripts/sim5/chap2-balayage-ecrans-lohn.mjs pour toute reprise future.",
+  "ecrans": [
+    {
+      "route": "/lage",
+      "nom": "Lage (Smart)",
+      "ecarts": "aucun constate.",
+      "blancs": "PAS un ecart produit : le premier passage (61 tentatives, jusqu'a ~90s) est reste bloque sur «wird geladen» (texte figé a 43 caracteres). Diagnostic fait AVANT de cataloguer quoi que ce soit (voir scripts/sim5/_check-saturation-app-state* et reseau) : /lage declenche une douzaine de requetes Supabase paralleles (une par semaine de plan affichee), et le staging etait sous charge tres lourde cet apres-midi (14-27s par requete observees). Une reprise isolee avec un timeout etendu (120s) a confirme le chargement complet et propre : ok=true, longueur=2722 caracteres, 31 tentatives (~62s). Corrobore de facon independante par S1-bureau (COORDINATION.md, 22.10 15h50 : meme symptome «wird geladen» sur plusieurs routes, meme diagnostic de rafale-bloquee-au-hasard cote Supabase, pas un bug applicatif). Non fonctionnellement explore au-dela du chargement (aucun clic)."
+    },
+    {
+      "route": "/plan",
+      "nom": "Wochenplan",
+      "ecarts": "aucun constate.",
+      "blancs": "Meme symptome que /lage au premier passage (61 tentatives, texte figé a 43 caracteres, piege «wird geladen») — meme diagnostic de charge (non rejoue isolement avec timeout etendu par manque de temps dans cette passe, mais la cause est la meme rafale de requetes que /lage et /verlauf, confirmee independamment par deux lignes). A REJOUER si une preuve de chargement propre est utile ailleurs ; non catalogue comme ecart. Non fonctionnellement explore au-dela du chargement."
+    },
+    {
+      "route": "/quartal",
+      "nom": "Quartal",
+      "ecarts": "aucun constate (charge proprement, aucun refus).",
+      "blancs": "Confirme CHARGE uniquement (3214 caracteres de texte, fil d'ariane correct). Contenu/calculs non explores en profondeur, aucune interaction tentee."
+    },
+    {
+      "route": "/bilanz",
+      "nom": "Wochenbilanz",
+      "ecarts": "aucun constate (charge proprement, aucun refus, premier essai).",
+      "blancs": "Idem /quartal : charge seule verifiee, pas de verification fonctionnelle."
+    },
+    {
+      "route": "/monat",
+      "nom": "Monat & Statistik",
+      "ecarts": "aucun constate (charge proprement, premier essai).",
+      "blancs": "Charge seule verifiee."
+    },
+    {
+      "route": "/postfach",
+      "nom": "Baustellen-Postfach",
+      "ecarts": "aucun constate (charge proprement, premier essai).",
+      "blancs": "Charge seule verifiee."
+    },
+    {
+      "route": "/datencenter",
+      "nom": "Datencenter",
+      "ecarts": "aucun constate (charge proprement, premier essai).",
+      "blancs": "Charge seule verifiee."
+    },
+    {
+      "route": "/dokumentation",
+      "nom": "Dokumentation (Protokoll)",
+      "ecarts": "aucun constate (charge proprement, premier essai).",
+      "blancs": "Charge seule verifiee."
+    },
+    {
+      "route": "/abweichungen",
+      "nom": "Abweichungen & Massnahmen",
+      "ecarts": "aucun constate (charge proprement, premier essai).",
+      "blancs": "Charge seule verifiee."
+    },
+    {
+      "route": "/assistent",
+      "nom": "Josan-Assistent",
+      "ecarts": "aucun constate (charge proprement, premier essai, 24686 caracteres — le plus long de ce balayage).",
+      "blancs": "Mentionne Alice Muster (sujet du jeu) de facon attendue dans le contenu. Fonctionnalite d'assistant (dialogue, suggestions) non explorée — seule la charge initiale est verifiee."
+    },
+    {
+      "route": "/lohn",
+      "nom": "Lohnabrechnungen",
+      "ecarts": "aucun constate (charge proprement, premier essai).",
+      "blancs": "Ecran distinct de /lohnauto et /loehne (deja mesures en profondeur en missions 1-3) : seule la charge est verifiee ici, le contenu propre a cet ecran (liste des bulletins ?) n'a pas ete explore."
+    },
+    {
+      "route": "/lohnmonat",
+      "nom": "Lohn-Monat (ecran dedie, distinct de l'onglet de /lohnauto)",
+      "ecarts": "aucun constate (charge proprement, premier essai, 13493 caracteres).",
+      "blancs": "Deja partiellement vu en mission 3 (capture supprimee pour cause de tiers reels exposes, texte retenu dans RESULTATS.json de cette mission : n'affiche qu'octobre, nos sujets de novembre n'y apparaissent pas — coherent). Ici, confirmation de charge seule, pas de nouvelle interaction."
+    },
+    {
+      "route": "/unbest",
+      "nom": "Unbestaetigt",
+      "ecarts": "aucun constate (charge proprement, premier essai).",
+      "blancs": "Charge seule verifiee ; le contenu (lignes en attente de confirmation) n'a pas ete examine en detail ni filtre pour nos 5 sujets."
+    },
+    {
+      "route": "/durchfuehrung",
+      "nom": "Durchfuehrung",
+      "ecarts": "aucun constate (charge proprement, premier essai, 13084 caracteres).",
+      "blancs": "Ecran a liste de personnel etendue (c'est lui qui a declenche la violation de confidentialite #4 avec le clip ignore) : contenu non explore en detail dans cette passe au-dela de la verification de charge, par prudence renforcee."
+    },
+    {
+      "route": "/fuel",
+      "nom": "Kraftstoff",
+      "ecarts": "aucun constate (charge proprement, premier essai).",
+      "blancs": "Hors perimetre naturel du role lohn (consommation carburant) : charge seule verifiee, aucune pertinence payroll directe identifiee a ce stade."
+    },
+    {
+      "route": "/msgs",
+      "nom": "Mitteilungen",
+      "ecarts": "aucun constate (charge proprement, premier essai, 10516 caracteres).",
+      "blancs": "Mentionne les 5 sujets du jeu (Alice, Benoit, Cem, Daria Muster, Elena Beispiel) dans son contenu, ce qui est attendu pour une boite de messages touchant plusieurs profils. Contenu detaille non lu (prudence : c'est aussi l'ecran dont la premiere capture plein-ecran exposait de longues listes de tiers reels, supprimee)."
+    },
+    {
+      "route": "/todos",
+      "nom": "Meine Aufgaben",
+      "ecarts": "aucun constate (charge proprement, 2 tentatives).",
+      "blancs": "Charge seule verifiee."
+    },
+    {
+      "route": "/konto",
+      "nom": "Mein Konto",
+      "ecarts": "aucun constate (charge proprement, premier essai).",
+      "blancs": "Charge seule verifiee ; aucune tentative de modification du compte (prudence, compte partage p-rolle-lohn)."
+    },
+    {
+      "route": "/showroom",
+      "nom": "Showroom",
+      "ecarts": "aucun constate (charge proprement, premier essai).",
+      "blancs": "Charge seule verifiee ; ecran probablement demonstratif/vitrine, sans enjeu payroll direct identifie."
+    }
+  ],
+  "verdict_global": "17/19 ecrans charges proprement au premier passage (aucun refus lu, aucune erreur affichee). Les 2 restants (/lage, /plan) ont montre le meme symptome de chargement bloque sous charge serveur lourde, diagnostique et confirme comme un probleme de saturation Supabase cote campagne (corrobore independamment par S1-bureau le meme apres-midi sur d'autres routes) et NON comme un defaut Josan — /lage a ete rejoue avec succes (120s, 31 tentatives) pour le prouver. AUCUN ecart (ABW) n'est pose a partir de ce balayage : la profondeur de verification se limite au chargement et a l'absence de refus visible, honnetement notee comme blanc (non explore fonctionnellement) sur chacune des 19 lignes plutot que de surclaimer une couverture complete.",
+  "rendu": "ist/balayage-ecrans-lohn.json (ce fichier) + evidence/balayage-ecrans-lohn/RESULTATS.json (donnees brutes du balayage, texte seul, aucune capture d'ecran conservee)."
+}

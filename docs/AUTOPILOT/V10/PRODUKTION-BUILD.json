@@ -1,0 +1,19 @@
+{
+ "am": "2026-08-28T23:37:23.194Z",
+ "base": "https://josan-cockpit.de/",
+ "dateien": [
+  {
+   "url": "https://josan-cockpit.de/assets/index-DWYJ7Vm9.js",
+   "groesse": 2025667
+  }
+ ],
+ "zeugen": {
+  "n406-postfach-lesbar": {
+   "datei": "https://josan-cockpit.de/assets/index-DWYJ7Vm9.js",
+   "gefunden": true,
+   "marke_da": true,
+   "lesart": "la porte de lecture est un composant (LeseKnopf, role=button) — build D'APRES le correctif n°406",
+   "kontext": "s)(`span`,{className:`kf-chip `+(n?`blau`:`grau`),children:[n,` `,v(`Dokument(e)`)]}),(0,Y.jsxs)(hk,{className:`btn-prim fp-einst-btn no-print`,onClick:()=>r(t),children:[`📮 `,v(`Postfach öffnen`)]})]})},t.id)})})]})]}),n&&(0,Y.jsx)(gk,{f:n,fp:e,wer:`Fuhrpark"
+  }
+ }
+}

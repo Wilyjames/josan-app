@@ -1,0 +1,12 @@
+{
+  "familie": "tor-wirtschaftRegelnRepository-zuruecksetzen",
+  "schirm": "rentab",
+  "braucht": ["grund"],
+  "toren": ["wirtschaftRegelnRepository.zuruecksetzen"],
+  "schritte": [
+    { "klick": "button:has-text(\"Auf Standard zurücksetzen\")" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "WirtschaftCockpit.jsx:267-288, 433 : bouton « ↺ Auf Standard zurücksetzen » → frage({gefahr:true, eingabe:{label:\"Grund (Pflicht)\"}}) — même boîte .frage-box .frage-voll + bestaetige que les autres portes de ce type cette campagne → wirtschaftRegelnRepository.zuruecksetzen({akteur, grund}). Catalogue vérifié sans doublon."
+}

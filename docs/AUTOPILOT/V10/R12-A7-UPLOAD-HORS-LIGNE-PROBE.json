@@ -1,0 +1,43 @@
+{
+ "am": "2026-08-29T00:45:10.837Z",
+ "fehler": null,
+ "marqueur": "R12-A7-PANNE-1787964309617",
+ "vehiculeTrouve": true,
+ "documentsAvant": [],
+ "offlineArme": true,
+ "busyRetombeSousPanne": false,
+ "toastsVusPendantPanne": [],
+ "toastPendantPanne": null,
+ "ecrituresPendantPanne": 0,
+ "documentsApresUploadOffline": [],
+ "offlineLeve": true,
+ "documentsApresReconnexionMemeOnglet": [
+  "📄 r12-a7-panne-upload.pdf ÜBERGABEPROTOKOLL (UNTERSCHRIEBEN) 29.08.26 👁 Öffnen 🗑 👤 Fuhrpark-Manager"
+ ],
+ "documentsApresRechargementFrais": [
+  "📄 r12-a7-panne-upload.pdf ÜBERGABEPROTOKOLL (UNTERSCHRIEBEN) 29.08.26 👁 Öffnen 🗑 👤 Fuhrpark-Manager"
+ ],
+ "cartePresenteApresRechargement": true,
+ "toastApresOeffnen": "Datei nicht gefunden",
+ "previewOuverte": false,
+ "nettoyageTente": {
+  "supprime": true,
+  "confirme": false
+ },
+ "documentsApresNettoyage": [
+  "📄 r12-a7-panne-upload.pdf ÜBERGABEPROTOKOLL (UNTERSCHRIEBEN) 29.08.26 👁 Öffnen 🗑 👤 Fuhrpark-Manager"
+ ],
+ "erreursConsole": [
+  "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+ ],
+ "verdict": "ROUGE — n° À ATTRIBUER : l'upload papier hors ligne affiche un succès de façade (aucune erreur visible), et après reconnexion + rechargement FRAIS la carte du document réapparaît (métadonnée reprise par la file 'ausstand') mais son ouverture échoue — le binaire, jamais mis en file (state.js: SPIEGEL_AUS exclut les clés file:), est perdu sans qu'aucun écran ne l'ait dit."
+}

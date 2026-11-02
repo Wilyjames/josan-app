@@ -1,0 +1,140 @@
+{
+ "marke": "AVANT",
+ "am": "2026-08-28T06:37:05.250Z",
+ "bundle": "/assets/index-BY3LVR9k.js",
+ "rollen": {
+  "master": {
+   "konsole": [],
+   "porte_app": {
+    "app:stammdaten": {
+     "da": true,
+     "zeichen": 13921,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     },
+     "mitarbeiter": 75,
+     "alleSchluessel": 22
+    },
+    "state:lohnsaetze": {
+     "da": false
+    }
+   },
+   "porte_rest": {
+    "_jeton": true,
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 13921,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     }
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 0
+    }
+   },
+   "ecran": {
+    "gefunden": true,
+    "titel": true,
+    "gefuellteFelder": 12,
+    "empreinte": "59c79a0c4e44"
+   }
+  },
+  "lohn": {
+   "konsole": [],
+   "porte_app": {
+    "app:stammdaten": {
+     "da": true,
+     "zeichen": 13921,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     },
+     "mitarbeiter": 75,
+     "alleSchluessel": 22
+    },
+    "state:lohnsaetze": {
+     "da": false
+    }
+   },
+   "porte_rest": {
+    "_jeton": true,
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 13921,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     }
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 0
+    }
+   },
+   "ecran": {
+    "gefunden": true,
+    "titel": true,
+    "gefuellteFelder": 12,
+    "empreinte": "59c79a0c4e44"
+   }
+  },
+  "verwaltung": {
+   "konsole": [],
+   "porte_app": {
+    "app:stammdaten": {
+     "da": true,
+     "zeichen": 13921,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     },
+     "mitarbeiter": 75,
+     "alleSchluessel": 22
+    },
+    "state:lohnsaetze": {
+     "da": false
+    }
+   },
+   "porte_rest": {
+    "_jeton": true,
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 13921,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     }
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 0
+    }
+   },
+   "ecran": null
+  }
+ }
+}

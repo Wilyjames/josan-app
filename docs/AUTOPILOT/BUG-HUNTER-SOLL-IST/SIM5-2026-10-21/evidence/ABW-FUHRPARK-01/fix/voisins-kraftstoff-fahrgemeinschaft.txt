@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o6
+
+
+ Test Files  93 passed (93)
+      Tests  1116 passed (1116)
+   Start at  06:39:33
+   Duration  166.91s (transform 20.41s, setup 58.85s, import 50.00s, tests 30.02s, environment 15ms)
+

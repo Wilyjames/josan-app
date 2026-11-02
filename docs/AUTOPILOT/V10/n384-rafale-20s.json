@@ -1,0 +1,88 @@
+{
+  "fenetre_s": 20,
+  "total": 9,
+  "rafales": [
+    {
+      "debut": 5202,
+      "fin": 5202,
+      "n": 1
+    },
+    {
+      "debut": 6257,
+      "fin": 6257,
+      "n": 1
+    },
+    {
+      "debut": 8264,
+      "fin": 8264,
+      "n": 1
+    },
+    {
+      "debut": 12268,
+      "fin": 12270,
+      "n": 2
+    },
+    {
+      "debut": 13316,
+      "fin": 13316,
+      "n": 1
+    },
+    {
+      "debut": 15326,
+      "fin": 15326,
+      "n": 1
+    },
+    {
+      "debut": 19337,
+      "fin": 19401,
+      "n": 2
+    }
+  ],
+  "tombees": [
+    {
+      "ms": 5202,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 6257,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 8264,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 12268,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 12270,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 13316,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 15326,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 19337,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 19401,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    }
+  ]
+}

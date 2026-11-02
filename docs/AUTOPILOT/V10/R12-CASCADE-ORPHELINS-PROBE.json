@@ -1,0 +1,22 @@
+{
+ "am": "2026-08-28T08:41:55.161Z",
+ "fehler": null,
+ "fahrzeugId": "9b25cc23-8a58-470d-96d6-f7a756435819",
+ "documentId": "409d8024-4f3f-44ad-8804-89d0636eb884",
+ "ecrituresCapturees": 3,
+ "vehiculeSupprime": true,
+ "documentOrphelinPersiste": true,
+ "documentOrphelin": {
+  "id": "409d8024-4f3f-44ad-8804-89d0636eb884",
+  "fahrzeugId": "9b25cc23-8a58-470d-96d6-f7a756435819",
+  "art": "uebergabeprotokoll",
+  "titel": "r12-orphelin.pdf",
+  "dateiId": "file-1787906530164-81tyx5",
+  "dateiName": "r12-orphelin.pdf",
+  "wer": "Fuhrpark-Manager",
+  "ts": "2026-08-28T08:42:10.503Z"
+ },
+ "verdict": "ROUGE — l.236 CONFIRMÉ À L'ÉCRAN : le véhicule disparaît, son document survit, orphelin, dans la même écriture réseau que le clic 'Löschen' a produite. Invisible désormais (aucune carte Postfach ne le liste plus).",
+ "erreursConsole": [],
+ "note_reprise": "Un tick suivant, sur le meme arbre partage, a commite ce fichier par erreur avec le contenu d'un essai ULTERIEUR et rate (celui qui a laisse le second vehicule orphelin, nettoye depuis par r12-nettoyage-orphan-vehicule.mjs). Contenu restaure ici a la valeur exacte de la mesure reussie citee par BAUJOURNAL.md, KONSTATE K-0069 (n390) et RETEST-QUEUE.md l.236 — meme identifiants (fahrzeugId, documentId), memes captures l236-A/B/C."
+}

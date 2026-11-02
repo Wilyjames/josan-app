@@ -1,0 +1,200 @@
+{
+ "tor": "rechnungRepository.aufheben",
+ "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:249)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "key": 7,
+  "akteur": 7,
+  "baustelle": 7,
+  "grund": 7,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "lnb: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|lnb|passage|rechnungRepository.aufheben#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "key": "23.11-29.11.26|0",
+   "akteur": "Carla Ihde",
+   "baustelle": "VT2609-B01 Frankfurt",
+   "grund": "Falsche Rechnung zugeordnet : Zuordnung aufgehoben",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:rechnungzuordnung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : le détachement motivé d'une Rechnung d'un Kasten : la clé est retirée de l'audit rechnungzuordnung ; le hook retire rechnr et RE de la semaine (rechnungRepository.aufheben), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|lnb|ohne-grund|rechnungRepository.aufheben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "baustelle",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|lnb|passage|rechnungRepository.aufheben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "baustelle",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.aufheben#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "baustelle",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|rechnungRepository.aufheben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "baustelle",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|lnb|ohne-r2|rechnungRepository.zeitraumZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "baustelle",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|rechnungRepository.aufheben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "baustelle",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|rechnungRepository.aufheben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "baustelle",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-07|lnb|rechnung-9007s-storno|RE-VT2609-9007-S#v3",
+   "rezept": {
+    "anker": [
+     "lnb-rechnung-abgleich",
+     "verlauf.liste"
+    ],
+    "schirm": "ln",
+    "schritte": [
+     {
+      "geh": "ln"
+     },
+     {
+      "klick": ".zuordnung-zeile .linkbtn, .rechnung-zeile .linkbtn"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "nummer": "RE-VT2609-9007-S",
+    "baustelle": "B07",
+    "grund": "Rechnung storniert, falscher Betrag"
+   }
+  },
+  {
+   "id": "2026-12-16|lnb|rechnung-zuordnung-aufheben|B05-RE-9005#woche3",
+   "rezept": {
+    "familie": "rechnung-zuordnung-aufheben",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-rechnung-manuel-zeitraum-anr"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "ankerVorschlag": [
+     "lnb-rechnung-manuel-zeitraum-anr"
+    ],
+    "quelle": "meme fonction de l inventaire, qui couvre « aufheben » ; l ecran appelle rechnungRepository.aufheben a BaustellenPostfach.jsx:948 derriere une boite de question, sans ancre sur le bouton"
+   },
+   "eingabe": {
+    "kasten": "le Kasten de VT2609-B05 Darmstadt dans la semaine 30.11-06.12.26",
+    "grund": "Befund A aufgenommen, Zuordnung zurueckgenommen : der Leistungszeitraum endete im geschlossenen November"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lnb",
+   "funktion": "Rechnung › Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben",
+   "input": "Écran → « € Rechnung zuordnen … » ouvre le sélecteur (RechnungAbgleich.jsx:372, 394, 439), avec 3 modes (manuel / Zeitraum / A-Nummer). Zeitraum (§88…",
+   "anker": "lnb-rechnung-manuel-zeitraum-anr",
+   "szenario": "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "tor": "projekteRepository.varianteVerwerfen",
+ "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteVerwerfen (src/modules/projekte/repository.js:386)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "projektId": 7,
+  "varianteId": 7,
+  "grund": 7,
+  "akteur": 7,
+  "optionen": 7,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "projektmanager: projekte",
+  "master: verlauf",
+  "projektmanager: glocke",
+  "qm: projekte",
+  "gf: projekte"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
+  "akteur": {
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager"
+  },
+  "eingabe": {
+   "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+   "varianteId": "<id de la variante enregistrée>",
+   "grund": "LAUF 4, essai : Option nicht mehr nötig",
+   "akteur": "Ruben Alt",
+   "optionen": {
+    "drole": "projektmanager"
+   },
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:projekte"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Ruben Alt : écarte une variante : elle passe « verworfen » avec son motif et sa main, sans être effacée ; une variante « angenommen » ne se retire que par la Geschäftsführung et sa cloche est retirée (projekteRepository.varianteVerwerfen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteVerwerfen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "grund",
+    "akteur",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|projektmanager|ohne-grund|projekteRepository.varianteVerwerfen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "grund",
+    "akteur",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "grund",
+    "akteur",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "grund",
+    "akteur",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|projekteRepository.varianteVerwerfen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "grund",
+    "akteur",
+    "optionen",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|rueckweg|projekteRepository.varianteAnnehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "grund",
+    "akteur",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.varianteVerwerfen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "projektId",
+    "varianteId",
+    "grund",
+    "akteur",
+    "optionen",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

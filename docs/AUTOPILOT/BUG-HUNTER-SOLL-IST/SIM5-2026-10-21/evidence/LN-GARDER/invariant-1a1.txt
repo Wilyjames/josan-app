@@ -1,0 +1,28 @@
+# LN GARDER — LE 1:1, MESURE
+
+## Les citations par numero de ligne dans docs/
+  src/modules/ln/components/LnwVorbereitung.jsx   2731 citations
+  src/modules/ln/components/LnwTab.jsx            1008 citations
+  src/modules/lohn/components/NachweisTab.jsx      202 citations (pour comparaison)
+  src/lib/lnwStand.js                                0 citation
+
+## ET LA TABLE DES ANCRES PORTE LE NUMERO DE LIGNE DANS SA CLE
+  docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-V3-TABLE.json :
+    "lnw.planzeiten@src/modules/ln/components/LnwVorbereitung.jsx:444"
+  Inserer une ligne ici ne perime pas que de la prose : cela perime des entrees
+  de table, en silence, dans un fichier que personne ne relit a la main.
+
+## Les comptes
+  src/modules/ln/planzeitStand.js                        neuf, 141 lignes
+  src/modules/ln/components/IstNachAblageHinweis.jsx     neuf,  37 lignes
+  src/modules/ln/components/LnwVorbereitung.jsx           527 -> 527
+  src/i18n.auto.js                                      69027 -> 69047 (4 cles x 5 langues)
+  cles par langue : 13269 / 13269 / 13269 / 13269 / 13269
+
+## L'ancre neuve est-elle a enregistrer ? NON, et le generateur le dit
+  scripts/v10/lauf4/ecran/ankren-lecteur.mjs, en tete :
+    « Usage : node scripts/v10/lauf4/ecran/ankren-lecteur.mjs [--bloc | --fenster]
+      Sortie 0 : c'est un releve de routage, pas une porte. »
+
+## VOISINS
+  src/modules/ln au complet + n°337 : 65 fichiers, 1033 tests, TOUT VERT.

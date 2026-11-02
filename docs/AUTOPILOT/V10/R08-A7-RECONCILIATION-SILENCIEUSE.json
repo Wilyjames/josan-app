@@ -1,0 +1,53 @@
+{
+ "am": "2026-09-03T09:32:29.201Z",
+ "nomBase": "P-R08-A7-JETABLE",
+ "erreur": null,
+ "nomAvantCoupure": "P-R08-A7-JETABLE",
+ "a1300ms": {
+  "depuisEdit": 5309,
+  "champ": "P-R08-A7-JETABLE-EDIT",
+  "toasts": [],
+  "offLeiste": "Kein Netz\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet."
+ },
+ "a3500ms": {
+  "depuisEdit": 17762,
+  "champ": "P-R08-A7-JETABLE-EDIT",
+  "toasts": [],
+  "offLeiste": "Kein Netz\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet."
+ },
+ "reseauRevientA_ms": 17934,
+ "a17000ms": {
+  "depuisEdit": 17934,
+  "champ": "P-R08-A7-JETABLE-EDIT",
+  "toasts": [],
+  "offLeiste": "Wieder online\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.\nJetzt senden"
+ },
+ "avantReload": {
+  "offLeiste": "Wieder online\n1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet.\nJetzt senden"
+ },
+ "apresReloadFranc": {
+  "carte_lue": "P-R08-A7-JETABLE-EDIT\n×\n07:00-15:00\nLN\nRE\nLO\n0/0",
+  "porte_edit": true,
+  "porte_base_sans_edit": false
+ },
+ "erreursConsole": [
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+ ],
+ "verdict": "REFUTE — l'ecriture faite pendant la coupure n'est PAS perdue : storage.js#sSet met la saisie en FILE (ausstandMerken, grund='netz') au lieu de rejeter, donc saveWeekDebounced().catch()/le toast d'erreur ne s'executent JAMAIS pour une coupure reseau simple (ils ne couvrent que session-morte/403) -- le mecanisme decrit par K-0336 (revert silencieux via le filet de 15s) n'est pas celui qui joue reellement ici ; aucun toast n'est vu (coherent), mais le reload franc confirme que la valeur EDIT est bien arrivee au serveur (ausstandSenden au retour du reseau) -- pas de perte, la file remplace le role que K-0336 pretait au toast.",
+ "nettoyage_tour_0": {
+  "exigeMot": true,
+  "clique": true
+ },
+ "nettoyage_reste": 0
+}

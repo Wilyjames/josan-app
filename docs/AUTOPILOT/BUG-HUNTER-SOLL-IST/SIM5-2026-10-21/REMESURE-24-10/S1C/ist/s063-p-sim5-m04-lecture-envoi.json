@@ -1,0 +1,25 @@
+{
+  "konto": "p-sim5-m04",
+  "quand": "2026-10-25T00:38:03.986Z",
+  "geste": "lecture+envoi",
+  "build_servi": "index-BmqQyz9R.js",
+  "ouverture_1": {
+    "ok": true
+  },
+  "modale_1": {
+    "texte": "? Problem in der Unterkunft melden × Was ist das Problem? (Heizung, Schlüssel, Platz, Sauberkeit …) * Abbrechen Melden",
+    "inputs": [
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "name": null,
+        "placeholder": null,
+        "value": null
+      }
+    ]
+  },
+  "texte_saisi": "SIM5 RE-MESURE 24-25.10, mesure S063 (ligne S1C, instruction d2 25.10) — test du parcours Unterkunft sans logement assigné. Aucun manque réel, geste de mesure uniquement.",
+  "bouton_envoi_trouve": true,
+  "refus_apres_envoi_1": null,
+  "toast_apres_envoi_1": null
+}

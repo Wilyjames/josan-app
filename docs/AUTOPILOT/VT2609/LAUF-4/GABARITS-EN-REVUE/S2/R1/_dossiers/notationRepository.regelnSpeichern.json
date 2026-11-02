@@ -1,0 +1,105 @@
+{
+ "tor": "notationRepository.regelnSpeichern",
+ "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:985)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "deltas": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "gf: notation",
+  "gf: verlauf",
+  "gf: glocke",
+  "statistiker: notation",
+  "teamleiter: notation",
+  "einsatzleiter: notation"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|gf|passage|notationRepository.regelnSpeichern#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "deltas": {
+    "ln_verspaetung": -4
+   },
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:notation"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : le barème de notation de l'entreprise (state:notation, clé regeln : points par source, ponctualité, paliers) (notationRepository.regelnSpeichern), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|gf|passage|notationRepository.regelnSpeichern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "deltas",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.regelnSpeichern#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "deltas",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|teamleiter|veraltet|notationRepository.regelnSpeichern#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "deltas",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.regelnSpeichern#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "deltas",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|ohne-r2|notationRepository.regelnSpeichern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "deltas"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|ohne-m2|notationRepository.regelnSpeichern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "deltas",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

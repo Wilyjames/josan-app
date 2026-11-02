@@ -1,0 +1,23 @@
+{
+ "_lire": "Fragment teamleiter de la sequence finale (24.09.2026). Deux gestes de decision qui n ont pas de retour a l ecran : la Präsenz-Kontrolle cloturee et le constat de Durchführung. La fenetre les joue sur le Probekasten BE-EL2 quand il est la (sinon la premiere carte ou ligne ouverte), et la restauration de la photo A est leur retour. Rang 25.2 apres l Ist ouvert de m01 et sa resolution (fragment einsatzleiter), pour ne pas cloturer la carte sous le geste de m01 ; rang 25.4 apres la masse de l Einsatzleitung. teamleiter-eskalation-aufgabe-fallige n est pas ici : un autre agent le porte.",
+ "schritte": [
+  {
+   "profil": "teamleiter",
+   "anker": "teamleiter-praesenz-kontrolle",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 25.2,
+   "warum": "Präsenz-Kontrolle jouee pour de vrai (teamleiter-2, praesenzImFenster) : une personne 🔴 avec motif obligatoire, relue rouge avec son motif, puis 🟢 ; Ist von et bis poses ; les autres 🟢 ; cloture 🔒 confirmee ; apres rechargement la carte se relit close, verte, avec son Ist et sans champ ouvert.",
+   "schreibt": ["state:anwesen (presences et cloture)", "state:ist (Ist de la carte)", "state:elkontrolle", "state:notifv2", "state:eventlog"]
+  },
+  {
+   "profil": "teamleiter",
+   "anker": "teamleiter-durchfuehrung-abschluss",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 25.4,
+   "warum": "Constat de Durchführung joue sur une ligne BE-EL (sinon une ligne grise, sinon la premiere) : les quatre etats et leurs retours ✓, ↩, ✗ avec motif sonstiges, ↩, relus a la classe de la pastille, puis la couleur finale relue apres rechargement. Le constat est une decision de paie : seule la restauration de la photo A le reprend.",
+   "schreibt": ["state:durchfuehrung (constats de la ligne)", "state:notifv2", "state:eventlog"]
+  }
+ ]
+}

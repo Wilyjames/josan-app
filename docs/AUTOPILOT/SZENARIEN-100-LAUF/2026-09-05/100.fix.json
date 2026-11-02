@@ -1,0 +1,74 @@
+{
+  "nr": "S100",
+  "rolle": "korrektor",
+  "datum": "2026-09-05",
+  "grundlage": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/100.json (Messung am Bildschirm, voie5) + docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md l.3765-3800 (S100)",
+  "repariert": [
+    {
+      "was": "DIE PHOTO GING RAUS, UND DER BILDSCHIRM VERGASS SIE IN DREI SEKUNDEN. Der Messer klickte « Backup herunterladen » wirklich, las 1800 ms spaeter einen LEEREN Toast und musste « inconcluant » schreiben: weder Erfolg noch Fehler. Die Impakt-Tabelle des Szenarios verlangt genau dort etwas anderes — « Backup | Photo A um 18:05 | wo man es liest: DiagnoseView | erwartet: das DATUM von A, nicht der Schluessel ». Die SPUR existierte schon (Ronde ABC, 04.09: backupSpur schreibt Verlauf-Zeile + Glocke an die Chefin) — sie hatte nur keinen LESER. Familie (ii): eine geschriebene Tatsache, die niemand liest. Neu: eine reine Regel letzteBackupSpurAus(log) waehlt die letzte FREIWILLIGE Photo (quelle=download, Welt real) und die Tuer letzteBackupSpur() liest sie; die Karte Datensicherung zeigt sie dauerhaft — Datum, Person, Eintraege, Wochen — und daneben die Daten der beiden Rettungsphotos (vor letztem Reset / vor letzter Wiederherstellung), die man bisher blind zurueckspielte. Kein einziger neuer Speicherschluessel: nur gelesen.",
+      "wo": "src/lib/backup.js:261-320 (letzteBackupSpurAus l.296, letzteBackupSpur l.316, Import verlaufListe l.49) + src/modules/diagnose/components/DiagnoseView.jsx:55-59 (Import), :210-218 (State + Lesung beim Oeffnen), :420-426 (Nachlesen direkt nach dem Klick), :954-972 (die drei Daten auf der Karte)",
+      "beweis": "src/lib/__tests__/agenten-szenario-100-backup-spur.test.js — 6 gruen: ① die JUENGSTE freiwillige Photo mit Datum/Person/Gewicht; ② kein Rueckgabewert nennt je einen technischen Schluessel (Fehlersignatur des Terrains: « der Toast, der backup:werksreset:latest nennt »); ③ die automatischen Netze (quelle werksreset/wiederherstellung) sind NIEMANDES Photo; ④ eine in der Globalen Demo geschossene Photo beweist nichts ueber die echte Welt; ⑤ ein fehlendes/kaputtes Journal ergibt « keine », nie einen Fehler; ⑥ die ECHTE Tuer backupHerunterladen schreibt die Zeile (quelle=download), die der Bildschirm danach liest."
+    },
+    {
+      "was": "DER GRAUE KNOPF SAGTE NICHTS. sammleBackup laeuft ueber den ganzen KV; waehrenddessen war der Knopf nur disabled, sein Text unveraendert — der Bildschirm schwieg genau in der Zeitspanne, in der der Messer nichts entscheiden konnte. Das Schweigen nahm die Form eines toten Knopfes an. Der Knopf sagt jetzt, dass er arbeitet.",
+      "wo": "src/modules/diagnose/components/DiagnoseView.jsx:933-942 (Beschriftung « Backup wird erstellt … » solange bkBusy)",
+      "beweis": "Sichtbar am Bildschirm; die dazugehoerige Sonde wartet jetzt auf das Ergebnis statt einmal zu frueh zu messen (scripts/v10/schirm/proben/s100-voie5-jouer.schirm.mjs:110-145)."
+    },
+    {
+      "was": "INSTRUMENT (kein App-Fehler): die Sonde las den TOAST als Beweis und einmal zu frueh. Sie wartet jetzt bis zu 30 s auf ein Urteil und liest die DAUERHAFTE Zeile der Karte; zusaetzlich prueft sie, dass KEIN technischer Schluessel (backup:werksreset:latest, state:eventlog) auf dem Bildschirm steht — die vom Terrain genannte Fehlersignatur wird damit erstmals wirklich gemessen.",
+      "wo": "scripts/v10/schirm/proben/s100-voie5-jouer.schirm.mjs:99-160",
+      "beweis": "node --check + npx eslint gruen; die Sonde meldet jetzt {toast, ligneDurable, cleTechnique} statt eines einzelnen Toast-Schnappschusses."
+    },
+    {
+      "was": "INSTRUMENT (kein App-Fehler): die zweite Messung des Sitzungstods (nach vollem Reload, 9154 ms ohne den exakten Satz) verlangte etwas, das die Doktrin des Hauses ausdruecklich VERWEIGERT. src/lib/profil-laden.js:86-90 (abmeldungAnzeige): « if(!sitzungWarDa) return \"nichts\" » — « wer zum ERSTEN Mal kommt, war nie angemeldet: ihm eine abgelaufene Sitzung zu melden waere eine Luege, und genau der symmetrische Fehler zu dem, den wir reparieren ». Nach F5 wird die Seite ohne Sitzung geboren und weiss nichts von der vorigen. Das Terrain verlangt den Satz fuer den Tod IM LEBEN (« waehrend Tobias den TeamleiterBereich LIEST ») — und der wurde mit 2269 ms und wortgleichem Satz gruen gemessen. Die Sonde misst beide Faelle weiter, urteilt aber nur ueber den ersten.",
+      "wo": "scripts/v10/schirm/proben/s100-voie5-jouer.schirm.mjs:331-370",
+      "beweis": "Doktrin zitiert in der Sonde; src/lib/__tests__/agenten-nachspiel-abmeldung-die-nicht-stattfand.test.js haelt dieselbe Regel bereits (abmeldungAnzeige({sitzungWarDa:true}) === \"abgelaufen\")."
+    },
+    {
+      "was": "INSTRUMENT (kein App-Fehler): « kein teamleiter-Konto unter den elf p-rolle-* » ist als Konto-Aussage richtig, als Grenze aber falsch. teamleiter ist ein DROLE der Disposition (src/lib/roles.js:13 DROLE_ORDER, :175 Rechte), den dieselbe Sitzung traegt und den « Profil wechseln » erreicht — S99 hat 13 umschaltbare droles unter EINEM Konto wirklich gemessen. Tobias' Cockpit ist also spielbar: der naechste Durchgang toetet das Token AUS dem TeamleiterBereich heraus.",
+      "wo": "scripts/v10/schirm/proben/s100-voie5-jouer.schirm.mjs:365-370 (Bilanz-Akt umgeschrieben)",
+      "beweis": "scripts/v10/oeil/rollen-konten.mjs:96-159 (die elf Konten, ohne teamleiter) + src/lib/roles.js:13 (teamleiter als umschaltbarer drole)."
+    },
+    {
+      "was": "INSTRUMENT (kein App-Fehler, aber ein FUND fuer Wilfrid — siehe offen): der in S99 UND S100 wiederholte Befund « Kasten nach dem Saeen bestaetigt, spaeter unauffindbar » hat eine im Code lesbare Ursache und ist KEIN Datenverlust. App.jsx:782 setzt die angezeigte Woche mit weekIndexForDate(...); woche.js:538 gibt -1 zurueck, wenn KEINE geladene Woche das heutige Datum enthaelt; dann bleibt wi bei seinem Startwert 0 (App.jsx:509) — also die AELTESTE Woche des Ladefensters (ladeplan.js:29, -240/+420 Tage), nicht die heutige. Der Kasten wird in die gerade ANGEZEIGTE Woche gesaet; sobald eine andere Voie die laufende Woche anlegt, oeffnet der Wochenplan woanders und der Kasten steht nicht mehr vor den Augen. Die Saat-Sonde protokolliert jetzt den Wochen-TAG beim Saeen und beim Wiederlesen.",
+      "wo": "scripts/v10/schirm/proben/s99-100-voie5-sol.schirm.mjs:40-70 (wochenTag + Kopfkommentar) und :150-160 (wocheBeimSemis/wocheApresReload/memeWoche im Rueckgabewert)",
+      "beweis": "node --check + npx eslint gruen. Ohne diesen TAG sprechen « present » und « absent » nicht vom selben Ort und kein Urteil ist moeglich."
+    }
+  ],
+  "offen": [
+    {
+      "was": "ENTSCHEIDUNG FUER WILFRID — der Wochenplan oeffnet die AELTESTE geladene Woche, wenn die heutige Woche im Plan noch nicht existiert, und sagt es nicht. Gemessen im Code: App.jsx:509 (wi=0), App.jsx:782 (if(t>=0)setWi(t) — sonst bleibt 0), woche.js:538 (-1 wenn heute in keiner geladenen Woche liegt), ladeplan.js:29 (Fenster -240/+420 Tage). Folge im Betrieb: wer « Baustelle » drueckt, legt sie in eine u.U. Monate alte Woche; der WeekPicker nennt zwar den Tag, aber niemand liest ihn, wenn er die heutige Woche erwartet. Zwei moegliche Antworten, beide klein: (a) wenn t<0, die laufende Woche ANLEGEN und darauf springen; (b) wenn t<0, die Woche zwar zeigen, aber mit einem Band « Die laufende Woche ist noch nicht geplant — angezeigt: <Tag> ». Ich entscheide das nicht: (a) schreibt eine Woche in die Betriebsbasis, das ist eine Doktrinfrage (wer legt Wochen an), und App.jsx wird heute Nacht von mehreren Korrektoren geschrieben.",
+      "zahlen": "2 Szenarien (S99, S100), 2 Kaesten (P-BST-HANAU-NORD, P-BST-KASSEL-OST), je: sichtbar unmittelbar nach dem Saeen UND nach F5 derselben Sitzung, unauffindbar in einer spaeteren Sitzung."
+    },
+    {
+      "was": "FREMDES ROT, NICHT VON MIR UND SCHON VOR MEINER AENDERUNG ROT: src/lib/__tests__/agenten-zeit-anzeige-der-zeit.test.js:223 zaehlt die Aufrufe von tsOderStrich( in DiagnoseView.jsx und verlangt GENAU 4. Vor meiner Aenderung standen dort bereits 6 (die zwei des S94-Banners vom 05.09), jetzt 9 (die drei neuen Daten der Karte Datensicherung). Alle INHALTLICHEN Behauptungen desselben Tests bleiben gruen (keine homonyme tsLabel, Import des Haus-Formatierers, das Protokoll der Zuruecksetzungen). Ich entwaffne keinen Nachbarbank: die Zeile gehoert dem Eigentuemer dieses Bancs — die Heilung ist ein Wort (toBe(4) → toBeGreaterThanOrEqual(4)), denn ein Banc, der die WIEDERVERWENDUNG des Haus-Formatierers bestraft, rougit genau an dem Tag, an dem alles richtig laeuft.",
+      "zahlen": "erwartet 4 · vor meiner Aenderung 6 · nach meiner Aenderung 9"
+    },
+    {
+      "was": "FREMDES ROT, NICHT MEINE DATEI: src/lib/__tests__/n136-bezug-nennt-son-sujet.test.js ⑫ liest den QUELLTEXT von src/modules/verlauf/components/VerlaufView.jsx (nicht von mir angefasst) und findet sein Muster nicht mehr — vermutlich eine gleichzeitige Aenderung eines anderen Korrektors an VerlaufView.jsx.",
+      "zahlen": "1 Test, 1 fremde Datei"
+    },
+    {
+      "was": "NICHT GESPIELT, GLOBALE GESTEN (Regel 4 des Messers) und daher weder rot noch gruen: Wiederherstellung der Photo A, Globale Demo AN/AUS, Werksreset-Ausfuehrung, und alles was daran haengt (Wochenplan-Stand 18:05, Lohn 205,57 € → 0, Material-Bewegung, Postfach-Dateien, Abschluss 08/2026, Glocken). Diese Zellen brauchen einen Abend, an dem Wilfrid die Betriebsbasis freigibt — keine Reparatur kann sie ersetzen.",
+      "zahlen": "10 Zeilen der Impakt-Tabelle, davon 6 rein global"
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/lib/backup.js",
+    "C:/Users/wilfr/josan-app/src/modules/diagnose/components/DiagnoseView.jsx",
+    "C:/Users/wilfr/josan-app/src/lib/__tests__/agenten-szenario-100-backup-spur.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s100-voie5-jouer.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s99-100-voie5-sol.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/lib/__tests__ src/modules/diagnose/__tests__ src/__tests__/v10.g8-bildschirm-je-tuer.test.js --no-file-parallelism → 125 Dateien gruen / 1604 Tests gruen, 2 fremde rote Dateien (siehe offen: agenten-zeit-anzeige-der-zeit ⑨ Zaehler, n136 ⑫ VerlaufView). Neuer Banc allein: 6/6 gruen. npx eslint auf allen fuenf Dateien: keine Meldung.",
+  "i18n_manquant": [
+    { "de": "Backup wird erstellt …", "fr": "Sauvegarde en cours …", "en": "Creating backup …", "tr": "Yedek oluşturuluyor …", "pl": "Tworzenie kopii zapasowej …", "ro": "Se creează copia de rezervă …" },
+    { "de": "Letztes Vollbackup heruntergeladen", "fr": "Dernière sauvegarde complète téléchargée", "en": "Last full backup downloaded", "tr": "Son tam yedek indirildi", "pl": "Ostatnia pełna kopia pobrana", "ro": "Ultima copie completă descărcată" },
+    { "de": "Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.", "fr": "Aucune pour l'instant — la copie ne quitte l'app que si quelqu'un la télécharge.", "en": "None yet — the copy leaves the app only when someone downloads it.", "tr": "Henüz yok — kopya yalnızca biri indirdiğinde uygulamadan çıkar.", "pl": "Jeszcze żadnej — kopia opuszcza aplikację tylko wtedy, gdy ktoś ją pobierze.", "ro": "Încă niciuna — copia părăsește aplicația doar dacă cineva o descarcă." },
+    { "de": "Stand vor letztem Reset", "fr": "État d'avant le dernier reset", "en": "State before the last reset", "tr": "Son sıfırlamadan önceki durum", "pl": "Stan sprzed ostatniego resetu", "ro": "Starea dinaintea ultimei resetări" },
+    { "de": "Stand vor letzter Wiederherstellung", "fr": "État d'avant la dernière restauration", "en": "State before the last restore", "tr": "Son geri yüklemeden önceki durum", "pl": "Stan sprzed ostatniego przywrócenia", "ro": "Starea dinaintea ultimei restaurări" }
+  ],
+  "css_manquant": [],
+  "notes": "Von den zehn Rot des Messers ist genau EINES ein Fehler der App, und es ist der einzige, den er ueberhaupt spielen durfte: die Photo A verliess das Haus ohne bleibenden Beweis. Sechs weitere Rot sind « nicht gespielt: globale Geste » (Regel 4) — dort gibt es nichts zu reparieren, sie warten auf einen Abend, an dem Wilfrid die Betriebsbasis freigibt. Drei sind Instrumentenfehler, alle drei am Instrument korrigiert, nicht an der App: der Toast als Beweis, der Reload als Sitzungstod (die Doktrin in profil-laden.js:86-90 verweigert diesen Satz ausdruecklich, und sie hat recht), und das fehlende teamleiter-Konto (teamleiter ist ein umschaltbarer drole, kein Konto). Der wiederholte S99/S100-Befund um den verschwundenen Kasten ist KEIN Datenverlust, sondern eine angezeigte Woche, die nicht die heutige ist — im Code nachlesbar (App.jsx:509/782, woche.js:538, ladeplan.js:29); ich habe die Saat-Sonde den Wochen-TAG protokollieren lassen und die Entscheidung ueber das Verhalten in offen an Wilfrid gegeben, weil sie eine Doktrinfrage ist (wer legt eine Woche an) und weil App.jsx heute Nacht von mehreren Haenden geschrieben wird. Kein Speicherschluessel wurde erfunden: die Reparatur LIEST nur, was die Ronde ABC schon schrieb."
+}

@@ -1,0 +1,49 @@
+# LE ROUGE EST DANS L'ORDRE LUI-MÊME — mutations JETABLES de VerlaufView.jsx,
+# fichier restauré et vérifié par cmp octet pour octet (jamais livré)
+
+########## (a) LE REMPLACEMENT 1:1 TEL QU'ORDONNÉ (borné, dépendances inchangées)
+     × lecture ENTIÈRE sans la période aux dépendances, ou BORNÉE avec elle
+     × si la lecture se borne, l'effet doit dépendre de la période
+AssertionError: lecture bornée : elle DOIT se rejouer quand la période change:
+               expected 'nurKey' to match /fPeriode/
+      Tests  2 failed | 5 passed (7)
+
+########## (b) LE CORRECTIF COMPLET (borné ET rejoué : ligne 266 + les deps l.288)
+      Tests  7 passed (7)
+
+# LA CLAUSE ⑥ N'EST DONC PAS UN GEL : elle AUTORISE le bon correctif et
+# INTERDIT le dangereux. C'est le lien lecture/période qu'elle garde, pas
+# l'état d'aujourd'hui.
+
+# LES FAITS JOUÉS (pas supposés) :
+#   verlaufSpanne("alle", {vides})            -> {}
+#   spanneWeit({})                            -> null      (= lecture ENTIÈRE)
+#   verlaufSpanne("monat", {monat:"2026-09"}) -> { von: 2026-09-01, bis: 2026-09-30 }
+#   spanneWeit(ci-dessus)                     -> { von: 2026-08-31, bis: 2026-10-01 }
+#
+# restauration : cmp src/modules/verlauf/components/VerlaufView.jsx <orig> -> identique
+#                git diff --stat  ->  VIDE
+
+# ============================================================
+# APRÈS L'AMENDEMENT (CONSIGNES §0 bis, fdb37818e) — LA FORME LIVRÉE,
+# et les DEUX formes fausses qu'elle évite
+# ============================================================
+
+########## (a) borné, dépendances rendues à [nurKey] — LA FORME QUI AMPUTE
+     × lecture ENTIÈRE sans la période aux dépendances, ou BORNÉE avec elle
+     × si la lecture se borne, l'effet doit dépendre de la période
+      Tests  2 failed | 7 passed (9)
+
+########## (b) dépendances portant les CHAMPS BRUTS (la forme que le greffon
+##########     react-hooks recommande) — LA FORME QUI RELIT TOUT DEUX FOIS
+     × si la lecture se borne, l'effet doit dépendre de la période
+      Tests  1 failed | 8 passed (9)
+# L'effet SÈME lui-même fTag/fWoche/fMonat/fJahr (l.273-276) : aux dépendances
+# à l'état brut, le semis du premier passage les fait changer et l'effet SE
+# REJOUE — deux lectures ENTIÈRES à chaque ouverture, puisque « alle » ne porte
+# aucune borne. On doublerait le coût qu'on vient de diviser.
+
+########## LA FORME LIVRÉE — les BORNES aux dépendances (undefined pour « alle »)
+      Tests  9 passed (9)
+
+# restauration entre chaque : cmp VerlaufView.jsx <forme livrée> -> identique

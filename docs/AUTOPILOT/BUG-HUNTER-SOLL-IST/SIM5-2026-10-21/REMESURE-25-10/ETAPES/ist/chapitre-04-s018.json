@@ -1,0 +1,15 @@
+{
+  "chapitre": 4,
+  "sous_partie": "S018",
+  "source": "T15, 25.10.2026, t15-chap4-s018.mjs sous les cinq comptes p-sim5-m0x",
+  "build_servi": "lu par instance, à reporter (champ non extrait dans ce résumé — voir le journal complet pour le détail par compte)",
+  "instances": [
+    { "id": "S018-M01", "statut": "BLOCKED_ENV", "note": "Section « Meine Unterweisungen & Schulungen » atteinte et lue proprement (après correctif d'attente du chargement asynchrone). Rend « Noch keine Unterweisung eingetragen » — cohérent et reproductible, pas un blanc d'instrument. Cause : S017 (la Verwaltung inscrit la formation) n'a pas encore réussi à créer d'entrée visible pour aucun des cinq salariés (chap3-s013-s022.mjs l'a tenté pour M03, `ligne_visible:false`). S018.P01 ne peut donc pas être confirmé vrai (rien à retrouver) ; l'écran lui-même fonctionne (S018.N02 — vue lecture seule — non contredit).", "preuve": "evidence/S018-p-sim5-m01/unterweisungen.png" },
+    { "id": "S018-M02", "statut": "BLOCKED_ENV", "note": "même constat que S018-M01.", "preuve": "evidence/S018-p-sim5-m02/unterweisungen.png" },
+    { "id": "S018-M03", "statut": "BLOCKED_ENV", "note": "même constat — y compris pour M03, le sujet principal de S017, ce qui confirme que la cause est bien S017 non abouti, pas un périmètre différent par salarié.", "preuve": "evidence/S018-p-sim5-m03/unterweisungen.png" },
+    { "id": "S018-M04", "statut": "BLOCKED_ENV", "note": "même constat que S018-M01.", "preuve": "evidence/S018-p-sim5-m04/unterweisungen.png" },
+    { "id": "S018-M05", "statut": "BLOCKED_ENV", "note": "même constat que S018-M01.", "preuve": "evidence/S018-p-sim5-m05/unterweisungen.png" }
+  ],
+  "a_faire": "Rejouer S018 après que S017 ait réussi à créer au moins une formation visible pour M03 (voir chapitre-04-s017.json / RENDU.md) — alors seulement S018.P01 devient mesurable positivement.",
+  "journal_complet": "evidence/S018-journal/RESULTAT-2026-10-25T07-11-49-381Z.json"
+}

@@ -1,0 +1,27 @@
+{
+  "joue_le": "2026-09-03T18:05:12.567Z",
+  "base": "http://localhost:4194",
+  "profil": "C:UserswilfrJosanV10couloirsprofil-SCHIRMA",
+  "coffre": true,
+  "ecran_avant": {
+    "zustand": "anmeldeformular",
+    "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque",
+    "sekunden": 9.1
+  },
+  "jeton_avant": "aucune cle sb-<ref>-auth-token portant un access_token non vide",
+  "geste": {
+    "lebt": false,
+    "zustand": "anmeldeformular",
+    "geste": "nichts",
+    "sekunden": 55.5,
+    "grund": "les identifiants ont ete colles et soumis, aucune session n'est nee (l'ecran est reste sur « anmeldeformular » 45 s apres la soumission)"
+  },
+  "ecran_apres": {
+    "zustand": "anmeldeformular",
+    "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque"
+  },
+  "jeton_apres": "aucune cle sb-<ref>-auth-token portant un access_token non vide",
+  "texte_ecran": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mail und Passwort. © 2026 · Entwickelt von Romuald Wilfrid Nya",
+  "netz": [],
+  "konsole": []
+}

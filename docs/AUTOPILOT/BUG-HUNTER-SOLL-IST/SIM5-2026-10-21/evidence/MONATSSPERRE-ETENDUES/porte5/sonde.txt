@@ -1,0 +1,21 @@
+=== SONDE A : le terme REPOSE retire de l'appel (le demi-correctif) ===
+sonde A appliquee : seul le terme repose disparait
+      Tests  7 passed (7)
+
+=== RENDU A SON ETAT ===
+      Tests  7 passed (7)
+
+=== SONDE A, REJOUEE apres la clause ⑧ ===
+sonde A appliquee
+     × ⑧ L'AUTRE BORD, ET C'EST LA SONDE QUI ME L'A FAIT ÉCRIRE : AUCUN SUR-APPEL au-delà du terme reposé 206ms
+      Tests  1 failed | 7 passed (8)
+
+=== SONDE B : l'ETENDUE elle-meme retiree (les deux bornes seules) ===
+sonde B appliquee
+     × ① LE MOIS DU MILIEU : un AOÛT clos refuse le retour, et le refus nomme août 2736ms
+     × ② et RIEN n'est écrit quand le verrou refuse : l'affectation reste close 211ms
+     × ④ LA FIN RENDUE VIDE : les nuits renaissent jusqu'à MAINTENANT, et un AOÛT clos refuse 219ms
+      Tests  3 failed | 5 passed (8)
+
+=== RENDU A SON ETAT ===
+      Tests  8 passed (8)

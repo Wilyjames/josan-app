@@ -1,0 +1,71 @@
+{
+  "joue_le": "2026-09-10T20:04:17.820Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-kraftstoff-anfrage",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|m03|0 · Kraftstoff-Anfrage nr 1 pour M03, VT2609-B01 Frankfurt, 300 € : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:essai|m03|0:schicht_etat": {
+          "trouve": true,
+          "bestaetigt": true,
+          "texte": "24/09/26 JEUDI VT2609-B01 Frankfurt 06:00-18:00 · 150 SA"
+        },
+        "geste:essai|m03|0:adresses": {
+          "avant": [
+            "",
+            "Im Hauptbahnhof, 60329 Frankfurt"
+          ],
+          "start_pose": "Bahnhofstraße 1, 60329 Frankfurt",
+          "ziel_pose": "Bahnhofstraße 1, 60329 Frankfurt"
+        },
+        "geste:essai|m03|0:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "F-VT 2601 · Transporter Frankfurt 9,5 l/100 km · ⭐ Attribué à toi ✓"
+        },
+        "geste:essai|m03|0:recap": "M03 Camille Perrin Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 5 MC Planning Heures Chat Matériel 2 Demandes Profil ‹ Retour aux demandes ⛽ Mes demandes + Nouvelle demande ✓ MISSION ✓ DÉPART ✓ DÉTOURS ✓ VÉHICULE 5 ENVOYER Tout vérifier & envoyer 🛠 MISSION VT2609-B01 Frankfurt · Jeudi 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … et retour 🚗 VÉHICULE Bus · F-VT 2601 · 9,5 l/100 km 📏KM calcul en cours … MONTANT ESTIMÉ — 💡 Proposition — sera vérifiée par le dispatching 📎 Joindre un document (optionnel) ⛽ Envoyer l",
+        "geste:essai|m03|0:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B01 Frankfurt SOUMIS 06:00 Jeudi 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt Calcul à venir (envoyé hors ligne)",
+          "eingereicht": true,
+          "montants_vus": []
+        },
+        "geste:essai|m03|0": {
+          "statut": "PASS",
+          "lu": {
+            "identifiant_ecran": "Mitarbeiter=M03 Camille Perrin · Baustelle=VT2609-B01 Frankfurt · jour=2026-09-24 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [],
+            "betrag_monde": 300,
+            "nr_monde": 1,
+            "fall": "Beleg inferieur, dette -> Lohnabzug",
+            "carte": "🛠 VT2609-B01 Frankfurt SOUMIS 06:00 Jeudi 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt Calcul à venir (envoyé hors ligne)"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 409 ()",
+        "Failed to load resource: the server responded with a status of 409 ()",
+        "Failed to load resource: the server responded with a status of 409 ()",
+        "Error: Kollision: geo:bahnhofstra-e-1-60329-frankfurt\ni (https://josan-app-staging.josan-cockpit.workers.dev/assets/supabase-Dm1sWWsG.js:12:55536)",
+        "Error: Kollision: geo:bahnhofstra-e-1-60329-frankfurt\ni (https://josan-app-staging.josan-cockpit.workers.dev/assets/supabase-Dm1sWWsG.js:12:55536)",
+        "Error: Kollision: geo:bahnhofstra-e-1-60329-frankfurt\ni (https://josan-app-staging.josan-cockpit.workers.dev/assets/supabase-Dm1sWWsG.js:12:55536)"
+      ]
+    }
+  ]
+}

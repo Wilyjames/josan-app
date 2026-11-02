@@ -1,0 +1,28 @@
+{
+  "familie": "tor-verwaltungRepository-dokumentTypEndgueltigLoeschen",
+  "schirm": "dokumente",
+  "braucht": [
+    "name",
+    "grund"
+  ],
+  "toren": [
+    "verwaltungRepository.dokumentTypEndgueltigLoeschen"
+  ],
+  "schritte": [
+    {
+      "klick": "details.vw-archiv > summary:has-text(\"Papierkorb\")",
+      "nav": true
+    },
+    {
+      "klick": "tr:has-text(\"${eingabe.name}\") button[data-testid^=\"dokumenttyp-endgueltig-\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Les deux corbeilles sont dans un `<details>` REPLIÉ par défaut (`details.vw-archiv`) : le premier pas l'ouvre, et sans lui la ligne n'est pas visible et le clic échouerait. Même rangée et même relevé que `dokumentTypWiederherstellen` ci-dessus, AUTRE BOUTON : `testId={\"dokumenttyp-endgueltig-\" + t.id}` (VerwaltungBereich.jsx:848), « 🗑 Endgültig löschen », `gefahr`. C'est exactement pour séparer ces deux boutons de la MÊME rangée que le préfixe du `data-testid` est dans le sélecteur : la rangée seule ne suffirait pas, et viser « le premier bouton visible » aurait restauré au lieu de détruire — ou l'inverse. GABARIT PRÉPARÉ, PAS ENCORE POSÉ : la clef dont il dépend est sur `lauf4-k4-reprise` (paquets 1 et 2 du groupe II, `3a9e8b4a5` et `e6dcf7217`) et PAS au socle `271759dd9`. Il entre au catalogue au train qui suit la pose de ces paquets, après le test d'ancêtre, et pas avant — même discipline que `PRETS-ANCRES/`. POURQUOI `braucht` N'A PAS D'`id`, alors que l'eingabe en porte un : l'id RESTE une valeur de remplacement en prose, et c'est VOULU — `RueckwegKnopf` prend l'id SUR LA LIGNE (`onGrund={(g) => vw.<porte>({ id: <objet>.id, … })}`), jamais depuis l'eingabe. Le gabarit n'a donc qu'à trouver la bonne LIGNE par la valeur que l'écran REND, et l'id suit tout seul. C'est exactement le montage de `tor-lnPostfachRepository-erwartungBestaetigen`, et c'est la note de K4 avec son paquet. Le champ de motif est `.frage-voll` (src/components/Bestaetigen.jsx:111 en `textarea` quand la boîte est `mehrzeilig`, :115 en `input` sinon) : le sélecteur vise la CLASSE, qui est commune aux deux formes."
+}

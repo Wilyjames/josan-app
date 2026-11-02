@@ -1,0 +1,746 @@
+{
+ "gemessen_am": "2026-10-26T21:27:50.865Z",
+ "ref": "uvtruhrykxkvjutbzkup",
+ "faelle": {
+  "stammdaten": {
+   "read_from": "tables",
+   "fichen_im_kv": 87,
+   "austritte_im_kv": 25,
+   "zeilen_in_tabelle": 137,
+   "zeilen_ohne_source_key": 0,
+   "fiche_ohne_zeile": [],
+   "feld_abweichungen": [
+    {
+     "id": "661bv01",
+     "felder": [
+      "start"
+     ]
+    }
+   ],
+   "zeile_ohne_fiche": [
+    {
+     "source_key": "00g02ub",
+     "aktiv": false,
+     "austritt": "2026-10-13",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "i6p8w1f",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": true
+    },
+    {
+     "source_key": "jtjt6sm",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": true
+    },
+    {
+     "source_key": "azem-alija",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "cemal-huroglu",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "lulic",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "mohamed-el-chafik",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "najim-el-boutaibi",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "daniel-hebinger",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": "2026-09-29 09:00:34.794922+00",
+     "platzhalter": false
+    },
+    {
+     "source_key": "r3iwvxr",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": true
+    },
+    {
+     "source_key": "jimmy-jervremovic",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "darius-fonkou",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "0mujy15",
+     "aktiv": false,
+     "austritt": "2026-10-16",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "xda4p8v",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "54qnzem",
+     "aktiv": false,
+     "austritt": "2026-10-16",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "salim-hamdaoui",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "sebastian-piatek",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "thomas-william-bassett",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "uzaw9fz",
+     "aktiv": false,
+     "austritt": "2026-10-16",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "nietcho-callicles-merlo",
+     "aktiv": false,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "hhd4egl",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "1nap0aq",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "yiix4f4",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "fffmcpj",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "6b8fgje",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "k0nod8d",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "hwfgu7z",
+     "aktiv": false,
+     "austritt": "2026-10-25",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "gokhan-boybeyi",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "g8sr3u4",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "q9555bd",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "mesut-akbas",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "4cs5ns3",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "edjj4rr",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "v5jg08b",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "x08e5p8",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "mjbzr5e",
+     "aktiv": false,
+     "austritt": "2026-09-24",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": true
+    },
+    {
+     "source_key": "0pufre4",
+     "aktiv": false,
+     "austritt": "2026-10-13",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "edem-sleima",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "2mwrx02",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "rbz4cl6",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "iljas-pirzada",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "q1i46m4",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "gfc8hpv",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": true
+    },
+    {
+     "source_key": "mehmet-bozkurt",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "melih-mufettisoglu",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "lt7yre4",
+     "aktiv": true,
+     "austritt": null,
+     "im_austrittsregister": false,
+     "deleted_at": null,
+     "platzhalter": true
+    },
+    {
+     "source_key": "q2zzzmk",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "umut-vedat",
+     "aktiv": false,
+     "austritt": "2026-10-14",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "of44ngd",
+     "aktiv": false,
+     "austritt": "2026-09-17",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "qbguv76",
+     "aktiv": false,
+     "austritt": "2026-09-17",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    },
+    {
+     "source_key": "tw687ex",
+     "aktiv": false,
+     "austritt": "2026-10-05",
+     "im_austrittsregister": true,
+     "deleted_at": null,
+     "platzhalter": false
+    }
+   ],
+   "aktive_namensdubletten": [
+    {
+     "platzhalter": true,
+     "aktive_zeilen": 5
+    },
+    {
+     "platzhalter": false,
+     "aktive_zeilen": 2
+    }
+   ]
+  },
+  "lohnsaetze": {
+   "read_from": "tables",
+   "stundensaetze": {
+    "kv": 1549,
+    "tabelle": 1549,
+    "kv_ohne_zeile": [],
+    "wert_abweichend": [
+     {
+      "source_key": "state:lohnsaetze|loehne|4pu4jhf|eigener_zusatz|100"
+     }
+    ],
+    "zeile_ohne_kv": []
+   },
+   "funktionszusaetze": {
+    "kv": 0,
+    "tabelle": 0,
+    "kv_ohne_zeile": [],
+    "wert_abweichend": [],
+    "zeile_ohne_kv": []
+   }
+  },
+  "planung": {
+   "read_from": "tables",
+   "wochen": [
+    {
+     "tag": "02.11-08.11.26",
+     "im_index": true,
+     "kv": true,
+     "tabelle": true,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": 0,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": 0,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": true
+    },
+    {
+     "tag": "05.10-11.10.26",
+     "im_index": true,
+     "kv": true,
+     "tabelle": true,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": 0,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": 0,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": true
+    },
+    {
+     "tag": "07.09-13.09.26",
+     "im_index": true,
+     "kv": true,
+     "tabelle": true,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": 0,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": 0,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": true
+    },
+    {
+     "tag": "07.12-13.12.26",
+     "im_index": false,
+     "kv": true,
+     "tabelle": false,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": null,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": null,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": false
+    },
+    {
+     "tag": "09.11-15.11.26",
+     "im_index": true,
+     "kv": true,
+     "tabelle": true,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": 0,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": 0,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": true
+    },
+    {
+     "tag": "12.10-18.10.26",
+     "im_index": true,
+     "kv": true,
+     "tabelle": true,
+     "kv_bloecke": 19,
+     "tabellen_bloecke": 19,
+     "kv_tage_belegt": 47,
+     "tabellen_schichten": 47,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": true
+    },
+    {
+     "tag": "14.09-20.09.26",
+     "im_index": false,
+     "kv": true,
+     "tabelle": false,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": null,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": null,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": false
+    },
+    {
+     "tag": "14.12-20.12.26",
+     "im_index": false,
+     "kv": true,
+     "tabelle": false,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": null,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": null,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": false
+    },
+    {
+     "tag": "16.11-22.11.26",
+     "im_index": true,
+     "kv": true,
+     "tabelle": true,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": 0,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": 0,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": true
+    },
+    {
+     "tag": "19.10-25.10.26",
+     "im_index": true,
+     "kv": true,
+     "tabelle": true,
+     "kv_bloecke": 18,
+     "tabellen_bloecke": 18,
+     "kv_tage_belegt": 58,
+     "tabellen_schichten": 58,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": true
+    },
+    {
+     "tag": "21.09-27.09.26",
+     "im_index": false,
+     "kv": true,
+     "tabelle": false,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": null,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": null,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": false
+    },
+    {
+     "tag": "21.12-27.12.26",
+     "im_index": false,
+     "kv": true,
+     "tabelle": false,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": null,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": null,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": false
+    },
+    {
+     "tag": "23.11-29.11.26",
+     "im_index": false,
+     "kv": true,
+     "tabelle": false,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": null,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": null,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": false
+    },
+    {
+     "tag": "26.10-01.11.26",
+     "im_index": true,
+     "kv": true,
+     "tabelle": true,
+     "kv_bloecke": 19,
+     "tabellen_bloecke": 19,
+     "kv_tage_belegt": 68,
+     "tabellen_schichten": 68,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": true
+    },
+    {
+     "tag": "28.08-03.09.56",
+     "im_index": true,
+     "kv": true,
+     "tabelle": true,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": 0,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": 0,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": true
+    },
+    {
+     "tag": "28.09-04.10.26",
+     "im_index": true,
+     "kv": true,
+     "tabelle": true,
+     "kv_bloecke": 1,
+     "tabellen_bloecke": 1,
+     "kv_tage_belegt": 1,
+     "tabellen_schichten": 1,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": true
+    },
+    {
+     "tag": "28.12-03.01.27",
+     "im_index": false,
+     "kv": true,
+     "tabelle": false,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": null,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": null,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": false
+    },
+    {
+     "tag": "30.11-06.12.26",
+     "im_index": false,
+     "kv": true,
+     "tabelle": false,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": null,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": null,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": false
+    },
+    {
+     "tag": "31.08-06.09.26",
+     "im_index": true,
+     "kv": true,
+     "tabelle": true,
+     "kv_bloecke": 0,
+     "tabellen_bloecke": 0,
+     "kv_tage_belegt": 0,
+     "tabellen_schichten": 0,
+     "nur_im_kv": [],
+     "nur_in_tabellen": [],
+     "gleich": true
+    }
+   ],
+   "abweichend": [
+    "07.12-13.12.26",
+    "14.09-20.09.26",
+    "14.12-20.12.26",
+    "21.09-27.09.26",
+    "21.12-27.12.26",
+    "23.11-29.11.26",
+    "28.12-03.01.27",
+    "30.11-06.12.26"
+   ]
+  }
+ },
+ "read_from": {
+  "ln": "kv",
+  "chat": "kv",
+  "lohn": "tables",
+  "buero": "kv",
+  "kaskade": "kv",
+  "planung": "tables",
+  "verlauf": "kv",
+  "antraege": "kv",
+  "finanzen": "kv",
+  "material": "kv",
+  "notation": "kv",
+  "personal": "kv",
+  "sicherung": "kv",
+  "anschlaege": "kv",
+  "kraftstoff": "kv",
+  "unterkunft": "kv",
+  "verwaltung": "tables",
+  "notifications": "tables",
+  "fahrgemeinschaft": "kv"
+ }
+}

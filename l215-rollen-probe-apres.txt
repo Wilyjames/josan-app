@@ -1,0 +1,6 @@
+  ROUGE master         SOLL lohnauto+lohn+lohnmonat+loehne · LU aucun libelle de paie
+  vert  chefin         SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents
+  vert  lohn           SOLL lohnauto+lohn+lohnmonat+loehne · LU libelles de paie presents
+  ROUGE einsatzleiter  SOLL lohnauto · LU aucun libelle de paie
+  vert  verwaltung     SOLL aucune vue de paie · LU aucun libelle de paie
+ROUGE · 2/5 role(s) en ecart.

@@ -1,0 +1,56 @@
+
+ RUN  v4.1.10 C:/Users/wilfr/josan-app
+
+ ❯ src/modules/koordination/__tests__/logic.test.js (39 tests | 1 failed) 44ms
+     × agrège & trie par sévérité (rot avant orange) 7ms
+ ❯ src/__tests__/interaktion.planbar-regel.test.js (4 tests | 1 failed) 25ms
+     × maPlanbar et nichtPlanbar reçoivent TOUJOURS le réglage 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/interaktion.planbar-regel.test.js > tous les écrans lisent le même réglage > maPlanbar et nichtPlanbar reçoivent TOUJOURS le réglage
+AssertionError: cet écran juge au régime par défaut pendant que les autres appliquent le réglage: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "nichtPlanbar sans réglage — modules\\koordination\\logic.js:498",
++ ]
+
+ ❯ src/__tests__/interaktion.planbar-regel.test.js:88:8
+     86|     expect([...new Set(courts)],
+     87|       "cet écran juge au régime par défaut pendant que les autres appl…
+     88|       .toEqual([]);
+       |        ^
+     89|   });
+     90| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/modules/koordination/__tests__/logic.test.js > eskalationen > agrège & trie par sévérité (rot avant orange)
+AssertionError: expected 5 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 5
+
+ ❯ src/modules/koordination/__tests__/logic.test.js:272:22
+    270|       dokAbgelaufen: 1, kraftstoffOffen: 4, todosUeberfaellig: 2,
+    271|     });
+    272|     expect(E.length).toBe(6);
+       |                      ^
+    273|     expect(E[0].schwere).toBe("rot");
+    274|     expect(E[E.length - 1].schwere).toBe("orange");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 588 passed (590)
+      Tests  2 failed | 9057 passed (9059)
+   Start at  09:38:18
+   Duration  87.85s (transform 26.09s, setup 0ms, import 172.30s, tests 40.08s, environment 82ms)
+

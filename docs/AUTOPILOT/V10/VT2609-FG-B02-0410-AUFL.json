@@ -1,0 +1,168 @@
+{
+  "joue_le": "2026-09-13T15:36:40.987Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-fg-b02-aufloesen",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-fg-b02-aufloesen",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran Fahrgemeinschaft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "jour 2026-10-04 pose dans le selecteur de date"
+        },
+        {
+          "ok": true,
+          "phrase": "la carte « VT2609-B02 Mannheim » est a l'ecran le 2026-10-04"
+        },
+        {
+          "ok": true,
+          "phrase": "l'equipage est bien incomplet avant le geste (2 👥 pour 3 attendues)"
+        },
+        {
+          "ok": true,
+          "phrase": "« ✏ ändern » clique"
+        },
+        {
+          "ok": true,
+          "phrase": "la boite « Neuer Treffpunkt? » est ouverte avec son champ"
+        },
+        {
+          "ok": true,
+          "phrase": "le nouveau Treffpunkt est saisi et la boite validee"
+        },
+        {
+          "ok": true,
+          "phrase": "la seconde boite « Neue Abfahrtszeit? » est ouverte"
+        },
+        {
+          "ok": true,
+          "phrase": "l'heure de depart est reconduite telle quelle (05:41)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Treffpunkt « Sammelplatz VT2609 Mannheim » ne figure plus sur la carte"
+        },
+        {
+          "ok": true,
+          "phrase": "« ⏹ beenden » clique"
+        },
+        {
+          "ok": true,
+          "phrase": "la boite de motif obligatoire est ouverte"
+        },
+        {
+          "ok": true,
+          "phrase": "le motif obligatoire est saisi et la boite validee"
+        },
+        {
+          "ok": true,
+          "phrase": "la carte porte « BEENDET » — les trois hommes sont libres (lu : BEENDET | 🕓 05:41 | 2 👥)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 16
+        },
+        "avant_statut": "BESTÄTIGT | 🕓 05:41 | 2 👥",
+        "avant_fakten": [
+          "👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602",
+          "📍 Treffpunkt: Sammelplatz VT2609 Mannheim",
+          "👷 M10 Tobias Reim"
+        ],
+        "avant_knoepfe": [
+          "↩ Bestätigung zurücknehmen",
+          "🔁 Fahrer wechseln",
+          "✓ durchgeführt",
+          "✏ ändern",
+          "⚠ Problem melden",
+          "⏹ beenden"
+        ],
+        "geste1_klick": {
+          "ok": true,
+          "text": "✏ ändern",
+          "dedans": false,
+          "rect": {
+            "x": 793,
+            "y": 1192,
+            "w": 84,
+            "h": 36
+          }
+        },
+        "geste1_rect_sichtbar": false,
+        "geste1_box1": {
+          "texte": "🗑 Neuer Treffpunkt? × Treffpunkt (optional) Abbrechen Weiter",
+          "feld": true,
+          "okLabel": "Weiter",
+          "okAus": false
+        },
+        "geste1_treffpunkt_rempli": {
+          "ok": true,
+          "feld": true,
+          "valide": true
+        },
+        "geste1_box2": {
+          "texte": "🗑 Neue Abfahrtszeit? × Abfahrtszeit (optional) Abbrechen Ändern",
+          "feld": true,
+          "okLabel": "Ändern",
+          "okAus": false
+        },
+        "geste1_abfahrt_rempli": {
+          "heure": "05:41",
+          "ok": true,
+          "feld": true,
+          "valide": true
+        },
+        "geste1_toasts": [],
+        "apres1_fakten": [
+          "👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602",
+          "📍 Treffpunkt: AUFGELOEST 13.09.2026 — Besatzung war unvollstaendig, neu gebildet",
+          "👷 M10 Tobias Reim"
+        ],
+        "geste2_klick": {
+          "ok": true,
+          "text": "⏹ beenden",
+          "dedans": true,
+          "rect": {
+            "x": 1029,
+            "y": 462,
+            "w": 93,
+            "h": 36
+          }
+        },
+        "geste2_box": {
+          "texte": "🗑 Fahrgemeinschaft beenden — warum? (Pflicht) × 🚗 VT2609-B02 Mannheim · 2026-10-04 · M09 Mehmet Yıldız + 1 👷 Fahrer und Mitfahrer werden wieder frei, die Ers",
+          "feld": true,
+          "okLabel": "Beenden",
+          "okAus": true
+        },
+        "geste2_motif_rempli": {
+          "ok": true,
+          "feld": true,
+          "valide": true
+        },
+        "geste2_toasts": [],
+        "apres2_statut": "BEENDET | 🕓 05:41 | 2 👥",
+        "apres2_fakten": [
+          "👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602",
+          "📍 Treffpunkt: AUFGELOEST 13.09.2026 — Besatzung war unvollstaendig, neu gebildet",
+          "👷 M10 Tobias Reim"
+        ]
+      },
+      "console_erreurs": []
+    }
+  ]
+}

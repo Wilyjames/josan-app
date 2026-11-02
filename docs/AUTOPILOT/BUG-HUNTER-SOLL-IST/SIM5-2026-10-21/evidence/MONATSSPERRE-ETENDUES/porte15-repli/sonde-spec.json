@@ -1,0 +1,12 @@
+[
+ {"name":"A : le repli retire (l etat d avant : seuls les sejours demandes)","datei":"src/modules/unterkunft/monatsTore.js",
+  "alt":"  for (const m of loeschenSollMonate({ haus, vertraege, zahlungen, monate: bekannt })) monate.add(m);\n","neu":"\n"},
+ {"name":"B : sans le perimetre des lecteurs (tous les mois connus, vie ou pas)","datei":"src/modules/unterkunft/monatsTore.js",
+  "alt":"    .filter(gelesen);","neu":"    .filter(() => true);"},
+ {"name":"C : apres = Soll 0, pas le mandataire (les contrats oublies)","datei":"src/modules/unterkunft/monatsTore.js",
+  "alt":"  const mandataire = { id: haus.id, belegungen: [], zahlungen: [] };","neu":"  const mandataire = { id: \"weg\", belegungen: [], zahlungen: [] };"},
+ {"name":"D : sans les mois d echeance (la vie seule)","datei":"src/modules/unterkunft/monatsTore.js",
+  "alt":"  const gelesen = (m) => faellig.has(m) || monateVon(haus, m, vv).includes(m);","neu":"  const gelesen = (m) => monateVon(haus, m, vv).includes(m);"},
+ {"name":"E : le repli demande AVANT le motif","datei":"src/modules/unterkunft/repository.js",
+  "alt":"    if (!clean(grund)) throw new Error(\"Grund der Löschung ist Pflicht.\"); let bekannt = {};","neu":"    let bekannt = {};"}
+]

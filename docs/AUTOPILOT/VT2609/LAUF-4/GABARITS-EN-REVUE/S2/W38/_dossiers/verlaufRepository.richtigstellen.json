@@ -1,0 +1,250 @@
+{
+ "tor": "verlaufRepository.richtigstellen",
+ "herkunft": "src/diagnose/gate-sweep.json#verlaufRepository.richtigstellen (src/modules/verlauf/repository.js:140)",
+ "gestenSansRecette": 14,
+ "eingabeKeysFrequence": {
+  "basis": 8,
+  "original": 6,
+  "grund": 6,
+  "richtig": 6,
+  "akteur": 6,
+  "drole": 6
+ },
+ "schirmHints": [
+  "unterkunft: lage",
+  "teamleiter: verlauf",
+  "einsatzleiter: glocke",
+  "master: glocke",
+  "gf: verlauf",
+  "qm: verlauf",
+  "lnb: lage",
+  "verwaltung: lage",
+  "statistiker: lage",
+  "qm: lage",
+  "fahrgemeinschaft: lage",
+  "einsatzleiter: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "original": {
+    "id": "{id de la ligne durchfuehrung_durchgefuehrt écrite le 29.11. par alleDurchgefuehrt}",
+    "domaene": "durchfuehrung",
+    "aktion": "durchfuehrung_durchgefuehrt",
+    "akteur": "Marek Wolf",
+    "rolle": "einsatzleiter",
+    "nachher": "durchgefuehrt",
+    "ts": "2026-11-29T09:00:00.000Z"
+   },
+   "grund": "Falscher Name in der Zeile : bestätigt hat Marco Lenz",
+   "richtig": "Marco Lenz",
+   "akteur": "Marco Lenz",
+   "drole": "teamleiter"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : une ligne de correction « eintrag_richtiggestellt » au Verlauf (append-only : la ligne d'origine reste, la correction porte avant, après et motif) et les cloches du rôle corrigé et du Master (verlaufRepository.richtigstellen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|k10-unterkunft-refus-verlauf#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-verlauf-richtigstellen"
+   ]
+  },
+  {
+   "id": "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "original",
+    "grund",
+    "richtig",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|recht-entzogen|verlaufRepository.richtigstellen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "original",
+    "grund",
+    "richtig",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-30|teamleiter|ohne-g0|verlaufRepository.richtigstellen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "original",
+    "grund",
+    "richtig",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|verlaufRepository.richtigstellen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "original",
+    "grund",
+    "richtig",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-30|teamleiter|ohne-s3|verlaufRepository.richtigstellen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "original",
+    "grund",
+    "richtig",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-01|k10-lnb-refus-verlauf#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-verlauf-richtigstellen"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|verlaufRepository.richtigstellen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "original",
+    "grund",
+    "richtig",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|k10-verwaltung-refus-verlauf#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-verlauf-richtigstellen"
+   ]
+  },
+  {
+   "id": "2026-12-08|k10-statistiker-refus-verlauf#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-verlauf-richtigstellen"
+   ]
+  },
+  {
+   "id": "2026-12-08|k10-qm-refus-verlauf#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-verlauf-richtigstellen"
+   ]
+  },
+  {
+   "id": "2026-12-15|k10-fahrgemeinschaft-refus-verlauf#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-verlauf-richtigstellen"
+   ]
+  },
+  {
+   "id": "2026-12-16|k10-einsatzleiter-refus-verlauf#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-verlauf-richtigstellen"
+   ]
+  },
+  {
+   "id": "2026-12-16|k10-projektmanager-refus-verlauf#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-verlauf-richtigstellen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-30|teamleiter|funktion|teamleiter-verlauf-richtigstellen#v3",
+   "rezept": {
+    "familie": "be/teamleiter-3.mjs",
+    "anker": [
+     "teamleiter-verlauf-richtigstellen"
+    ]
+   },
+   "eingabe": {
+    "grund": "VT2609 · Verlauf › Richtigstellung d'une ligne",
+    "akteur": "p-rolle-teamleiter",
+    "drole": "teamleiter"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "teamleiter",
+   "funktion": "Verlauf › Richtigstellung d'une ligne",
+   "input": "Sur une ligne du Verlauf : « Richtigstellen » → motif obligatoire, valeur juste optionnelle. verlaufRepository.richtigstellen({original, grund, richt…",
+   "anker": "teamleiter-verlauf-richtigstellen",
+   "szenario": "BE|teamleiter|teamleiter-verlauf-richtigstellen"
+  }
+ ]
+}

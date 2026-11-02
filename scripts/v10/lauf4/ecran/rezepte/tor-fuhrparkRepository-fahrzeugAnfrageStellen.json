@@ -1,0 +1,12 @@
+{
+  "familie": "tor-fuhrparkRepository-fahrzeugAnfrageStellen",
+  "schirm": "ma/profil",
+  "braucht": ["grund"],
+  "toren": ["fuhrparkRepository.fahrzeugAnfrageStellen"],
+  "schritte": [
+    { "klick": "section.sec button:has-text(\"🙋\")", "nav": true },
+    { "fuelle": "ma-anfrage-grund", "wert": "$eingabe.grund" },
+    { "klick": ".modal:has(#ma-anfrage-grund) .m-actions button.btn-prim" }
+  ],
+  "anmerkung": "Chemin : app du Mitarbeiter, onglet Profil (ma/profil) › section 🚗 MEIN FAHRZEUG › 🙋 Fahrzeug anfragen › boîte « Fahrzeug anfragen » (pas un frage()) › motif › Anfrage senden. Ancres : (1) « section.sec button:has-text(\"🙋\") » : le bouton n'a ni data-anker ni id ; 🙋 est rendu dans UN seul bouton à la fois, src/legacy/App.jsx:20094 (btn-ghost, véhicule attribué) ou :20099 (btn-prim, aucun véhicule) ; aucun autre bouton de src/ sur l'onglet Profil ne porte 🙋 (l'en-tête de la boîte :20109 est un span). Son onClick fahrzeugAnfragen (:20065-20067) ne fait que setAnfrage(…) : il ouvre la boîte sans rien écrire, d'où nav. (2) « ma-anfrage-grund » = id du textarea obligatoire, :20128 (motif Pflicht : anfrageSenden sort si vide, :20069-20073). (3) « .modal:has(#ma-anfrage-grund) .m-actions button.btn-prim » = le bouton Anfrage senden, :20130-20135, fermé tant que le motif est vide (:20133), onClick anfrageSenden → fp.fahrzeugAnfrageStellen({maId:me.id,maName:me.name,grund,fahrzeugId:anfrage.fahrzeugId||null}) à :20074-20075 : le clic qui appelle la porte. La liste facultative #ma-anfrage-fz (JosanWahl, :20114-20124) n'est PAS touchée : sa valeur par défaut est le vide (:20067, :20118) et tous les gestes de la porte portent fahrzeugId:null. Pas de bon objet à viser : la porte crée une demande neuve, au nom du compte connecté. Pictogrammes et ids seulement (tt() traduit les libellés). Recette de la maison : scripts/v10/schirm/proben/be/fuhrpark-4.mjs:1053-1076 (bouton par pictogramme 🙋), :1079-1120 (#ma-anfrage-grund, #ma-anfrage-fz) et anfrageSenden (.m-actions button.btn-prim de la .modal du textarea)."
+}

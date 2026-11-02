@@ -1,0 +1,6 @@
+# Voisins rejoues apres la pose 1:1 — src/modules/lohn + src/modules/durchfuehrung + u5-4
+
+ Test Files  206 passed (206)
+      Tests  2327 passed (2327)
+   Start at  05:04:25
+   Duration  177.87s (transform 17.66s, setup 69.84s, import 40.90s, tests 38.05s, environment 20ms)

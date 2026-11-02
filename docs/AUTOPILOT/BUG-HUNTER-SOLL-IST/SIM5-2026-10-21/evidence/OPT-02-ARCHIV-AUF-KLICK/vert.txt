@@ -1,0 +1,25 @@
+=== VERT — les bancs du lot, un à la fois ===
+sim5-opt-02-das-archiv-liest-sich-erst-auf-klick.test.js                  Tests 8 passed (8)
+sim5-opt-01-verlaufview-der-schirm-der-alles-zeigt.test.js                Tests 9 passed (9)
+sim5-opt-01-das-journal-liest-nur-die-gezeigte-spanne.test.js             Tests 7 passed (7)
+n339-die-tote-sitzung-log-weiter.test.js                                  Tests 23 passed (23)
+
+=== VOISINS — tout ce qui LIT le texte de VerlaufView.jsx, un fichier à la fois ===
+agenten-11-09-rezepte-dokumentation.test.js                                     Tests 90 passed (90)
+agenten-bau-app-ronde6.test.js                                                  Tests 12 passed (12)
+agenten-n158-die-sechs-die-spure-tragen.test.js                                 Tests 14 passed (14)
+agenten-spur-verlauf-kern.test.js                                               Tests 13 passed (13)
+n192-die-woche-nannte-ihre-tage-nicht.test.js                                   Tests 14 passed (14)
+wortlaut-442-scroll-ueberall.test.js                                            Tests 53 passed (53)
+n136-bezug-nennt-son-sujet.test.js                                              Tests 12 passed (12)
+agenten-konf2-S45-die-tuer-des-rueckwegs.test.js                                Tests 11 passed (11)
+n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js                     Tests 25 passed (25)
+agenten-konf2-S43-der-radar-und-die-spur.test.js                                Tests 7 passed (7)
+
+=== VOISINS — le module Verlauf en entier (propriété d'O7) ===
+ Test Files  13 passed (13)
+      Tests  187 passed (187)
+
+=== VOISINS — src/modules/dokumentation (l'appelant borné d'OPT-01) ===
+ Test Files  8 passed (8)
+      Tests  168 passed (168)

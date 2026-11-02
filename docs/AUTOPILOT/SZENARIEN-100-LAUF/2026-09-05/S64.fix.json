@@ -1,0 +1,40 @@
+{
+  "nr": "S64",
+  "rolle": "correcteur",
+  "datum": "2026-09-05",
+  "repariert": [
+    {
+      "was": "KOORDINATION > Koordination (cockpit `koord`) n'avait AUCUNE porte vers l'écran où une Aufgabe se donne : il affiche « Aufgaben offen » et « überfällig » et ses seuls boutons étaient « Öffnen » (escalades), « Alle Berichte », « ▸ Aufklappen ». Ajout d'une action d'en-tête « ＋ Aufgabe zuweisen » (`.sec-act.no-print`, `btn-ghost sm`) qui route vers `todosall`, gardée par `istErreichbar(\"todosall\")` — master / chefin / teamleiter dans roles.js DISPO_ALLOW. Aucune seconde porte de CRÉATION n'est inventée : le formulaire reste unique, dans `AlleAufgaben`.",
+      "wo": "src/modules/koordination/components/TeamleiterBereich.jsx — KoordCockpit, section « KOORDINATION — LAGE HEUTE »",
+      "beweis": "src/modules/koordination/__tests__/agenten-szenario-s64-die-aufgabe-die-eine-abteilung-annimmt.test.js ① — le bloc KoordCockpit contient istErreichbar(\"todosall\"), goto(\"todosall\"), .sec-act no-print, tt(\"Aufgabe zuweisen\"), et NE contient ni LEER_TODO ni AufgabeFormular. 15 tests verts, 838 verts sur koordination+dateien."
+    },
+    {
+      "was": "La sonde lisait faux à trois endroits : (a) elle cherchait le bouton de création sur `koord` au lieu de `todosall` ; (b) elle cherchait le champ « Titel » par `placeholder`, alors que le formulaire l'enveloppe dans un `<label class=\"lbl\">` sans placeholder ; (c) elle écrivait la Frist dans le PREMIER `input[type=date]` de la page, qui appartient à la rangée de filtres de « Alle Aufgaben », pas au formulaire. Corrigé : mesure d'abord la porte neuve sur `koord`, se pose ensuite sur « Alle Aufgaben » PAR LE MENU, et saisit dans le seul `.taa-form`.",
+      "wo": "scripts/v10/schirm/proben/s64-s65-jouer-voie4.schirm.mjs — bloc S64",
+      "beweis": "node --check + npx eslint : aucune sortie. Nouvelles mesures : s64_koord_porte_vers_alle_aufgaben, s64_alle_aufgaben, s64_saisie {abteilung, frist, titel}, s64_aufgabe_creee."
+    },
+    {
+      "was": "Les huit cellules « non lues » du rendu ont été jouées porte par porte au banc, pour que la re-mesure à l'écran sache ce qu'elle doit voir : cloche `aufgabe_zugewiesen` vers `dispo:lnb` avec `ziel:{view:\"todos\"}` (TodoEcke, JAMAIS le Wochenplan — la signature d'échec du scénario est épinglée) ; proposition d'organisation qui ne touche PAS la Frist officielle (22.09 reste 22.09 tant que la chefin n'a pas accepté) ; cloche vers `dispo:chefin` ziel `ueberwachung` ; acceptation datée UNE seule fois (bord 1 : second clic → même `organisationAkzeptiertAm`, une seule trace, une seule cloche) ; bord 2 : seconde organisation refusée « bereits akzeptiert » ; trois lignes de Verlauf dans l'ordre du plus récent en tête ; LN accepté → `st:\"geprueft\"`, trace `ln_akzeptiert`, et le dossier de la Baustelle (`postfachLn`) passe de `ohneLn:1` à `ohneLn:0` en portant `lnDatei` et `lnName` — la pièce SUIT le LN accepté ; Abschluss : `state:monatsabschluss` reste absent après tout le cycle.",
+      "wo": "src/modules/koordination/__tests__/agenten-szenario-s64-die-aufgabe-die-eine-abteilung-annimmt.test.js (② à ⑥)",
+      "beweis": "npx vitest run src/modules/koordination src/modules/dateien --no-file-parallelism → 54 fichiers, 838 tests verts."
+    }
+  ],
+  "offen": [
+    {
+      "was": "Deux Fristen, une seule opposable. `istUeberfaellig` (koordination/logic.js:150) et `todosSortiert` lisent UNIQUEMENT `t.deadline` (la Frist du demandeur, 22.09) et jamais `t.organisationDeadline` (celle que le porteur a proposée et que le demandeur a ACCEPTÉE, 21.09). Le scénario S64 dit « La deadline officielle devient le 21.09 » ; la maison garde les deux dates, affiche l'acceptée à côté du statut (« Organisation: akzeptiert (21.09.2026) ») et n'en oppose aucune autre que la 22.09 sur les compteurs offen/überfällig et sur le tri. Chiffres : une Aufgabe acceptée au 21.09 n'est comptée überfällig qu'à partir du 23.09 (mesuré au banc ⑥) — 24 h à 48 h d'écart selon l'heure, sur tous les compteurs de KoordCockpit, AlleAufgaben (tuile « überfällig ») et UeberwachungTab. Trancher change les compteurs de toute la maison : à Wilfrid."
+    },
+    {
+      "was": "Vocabulaire des priorités. S64 demande priorité `hoch` ; la maison n'a que trois priorités (`TODO_PRIO = [\"info\",\"wichtig\",\"kritisch\"]`, logic.js:66) et `todoFehler` REFUSE `hoch` (« Unbekannte Priorität »). Le banc a joué `wichtig` — c'est ce que la cloche produit d'ailleurs pour tout ce qui n'est pas `kritisch` (ereignisse.js:903). Soit le scénario se réécrit en `wichtig`, soit une quatrième priorité entre dans la maison : ce n'est pas au correcteur de le décider."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/koordination/components/TeamleiterBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/koordination/__tests__/agenten-szenario-s64-die-aufgabe-die-eine-abteilung-annimmt.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s64-s65-jouer-voie4.schirm.mjs",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S64.fix.json"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "FAUX ROUGE au premier chef : le bouton de création d'une Aufgabe existe, à DEUX endroits — « ＋ Aufgabe zuweisen » sur KOORDINATION > Alle Aufgaben (vue `todosall`, TeamleiterBereich:704 avant l'édition) et « ＋ Neue Aufgabe » sur le GfCockpit (ZuweisenBox, GfCockpit.jsx:231), les deux atteignables par la Geschäftsführung (`chefin` porte `todosall` et `gfcockpit` dans roles.js DISPO_ALLOW:145). Le mesureur ne s'est posé que sur l'entrée voisine « Koordination » et a conclu à l'absence. Ce qui manquait VRAIMENT, et qui est réparé, c'est la PORTE : le cockpit `koord` nommait un problème (« Aufgaben offen », « überfällig ») sans mener nulle part — exactement le tort que l'audit C-16 avait fermé un écran plus loin dans le même fichier. Les sept autres rouges étaient tous en aval du premier et ne portaient aucun `ecran_manquant` : le code des portes qu'ils nomment est complet (cloches aux trois temps, avec le bon `ziel`, la bonne adresse de domaine et l'idempotence ; traces au journal universel aux trois temps ; refus motivé de la seconde organisation ; `postfachLn` qui DÉRIVE la pièce du LN accepté, sans copie — donc rien à construire côté Postfach). Aucune modification de src/legacy/App.jsx, de src/styles.js ni de src/i18n*.js. Aucun geste git, aucun déploiement, aucune écriture en base."
+}

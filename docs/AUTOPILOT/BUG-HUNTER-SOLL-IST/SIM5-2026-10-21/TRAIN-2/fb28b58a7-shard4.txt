@@ -1,0 +1,40 @@
+=== shard 4/4 21:19:19
+
+ RUN  v4.1.11 /home/user/wt-nuit
+
+ ❯ src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js (22 tests | 1 failed) 54ms
+     × elle est montée DANS les Stammdaten — donc vue par les profils qui ont déjà la vue `stamm` 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js > I2 · W7 — la liste des fonctions est atteignable, sans un droit de plus > elle est montée DANS les Stammdaten — donc vue par les profils qui ont déjà la vue `stamm`
+AssertionError: expected [ 'chefin', 'einsatzleiter', …(3) ] to deeply equal [ 'chefin', 'master', …(2) ]
+
+- Expected
++ Received
+
+  [
+    "chefin",
++   "einsatzleiter",
+    "master",
+    "teamleiter",
+    "verwaltung",
+  ]
+
+ ❯ src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js:217:30
+    215|     // de personne d'autre. Si la liste ouvrait un droit, ce compte ch…
+    216|     const avecStamm = Object.keys(DISPO_ALLOW).filter((r) => DISPO_ALL…
+    217|     expect(avecStamm.sort()).toEqual(["chefin", "master", "teamleiter"…
+       |                              ^
+    218|   });
+    219|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 686 passed (687)
+      Tests  1 failed | 9369 passed | 2 skipped (9372)
+   Start at  23:19:21
+   Duration  907.36s (transform 43.07s, setup 292.82s, import 188.33s, tests 300.17s, environment 86ms)
+
+EXIT=1 21:34:28

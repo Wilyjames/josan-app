@@ -1,0 +1,211 @@
+{
+ "tor": "chatRepository.nachrichtZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:899)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "konvId": 7,
+  "nachrichtId": 7,
+  "michId": 7,
+  "grund": 7,
+  "basis": 5,
+  "_zweitesOnglet": 1,
+  "jetzt": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:chat",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "einsatzleiter: ma:chat",
+  "lohn: ma:chat"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|mitarbeiter|passage|chatRepository.nachrichtZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m07"
+  },
+  "eingabe": {
+   "konvId": "b_23-11-29-11-26_b7",
+   "nachrichtId": "c-lauf4-k4-m07-02",
+   "michId": "m07",
+   "grund": "LAUF 4, essai : message posté dans le mauvais fil",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.chat:konv:*"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : un message du fil retiré par son auteur (30 minutes, motif Pflicht) : texte et pièce jointe vidés, bulle marquée zurueckgezogen (chatRepository.nachrichtZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|mitarbeiter|ohne-grund|chatRepository.nachrichtZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "michId",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|passage|chatRepository.nachrichtZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "michId",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|falscher-akteur|chatRepository.nachrichtZuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "michId",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|veraltet|chatRepository.nachrichtZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "michId",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|ohne-r2|chatRepository.senden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "michId",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-30|k10-mitarbeiter-refus-chat-chatrepository-nachrichtzuruecknehmen#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-chat-schicht"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|chatRepository.nachrichtZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "michId",
+    "grund",
+    "jetzt"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "michId",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|mitarbeiter|chat-loeschen|M07-B06#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "nachricht": "gruppe"
+   }
+  },
+  {
+   "id": "2026-11-27|mitarbeiter|chat-loeschen|M07-B06#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "nachricht": "gruppe"
+   }
+  },
+  {
+   "id": "2026-11-28|mitarbeiter|chat-loeschen|M03-B01#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "nachricht": "gruppe"
+   }
+  },
+  {
+   "id": "2026-11-30|mitarbeiter|chat-loeschen|M01-B01#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "nachricht": "gruppe"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Chat › Team-Chat par Schicht (groupe et privé)",
+   "input": "Carte de la Baustelle → oeffneGruppe() résout la conversation par chatRepository.schichtKonvId(s) (l.102-108). Écriture d'un message : textarea → ➤ →…",
+   "anker": "mitarbeiter-chat-schicht",
+   "szenario": "BE|mitarbeiter|mitarbeiter-chat-schicht"
+  }
+ ]
+}

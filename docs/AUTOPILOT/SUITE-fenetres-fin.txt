@@ -1,0 +1,7 @@
+ FAIL  src/__tests__/i18n.coverage.test.js > couverture i18n globale Mitarbeiter + Disposition > fr: chaque clé d'interface possède une traduction
+ FAIL  src/__tests__/i18n.coverage.test.js > couverture i18n globale Mitarbeiter + Disposition > en: chaque clé d'interface possède une traduction
+ FAIL  src/__tests__/i18n.coverage.test.js > couverture i18n globale Mitarbeiter + Disposition > tr: chaque clé d'interface possède une traduction
+ FAIL  src/__tests__/i18n.coverage.test.js > couverture i18n globale Mitarbeiter + Disposition > pl: chaque clé d'interface possède une traduction
+ FAIL  src/__tests__/i18n.coverage.test.js > couverture i18n globale Mitarbeiter + Disposition > ro: chaque clé d'interface possède une traduction
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui
+ Test Files  2 failed | 2722 passed | 1 skipped (2725)

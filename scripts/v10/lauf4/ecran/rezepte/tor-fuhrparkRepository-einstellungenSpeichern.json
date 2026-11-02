@@ -1,0 +1,13 @@
+{
+  "familie": "tor-fuhrparkRepository-einstellungenSpeichern",
+  "schirm": "fzliste",
+  "braucht": ["verbrauchAuto", "verbrauchBus"],
+  "toren": ["fuhrparkRepository.einstellungenSpeichern"],
+  "schritte": [
+    { "warte": ".fp-einst" },
+    { "fuelle": ".fp-einst label.lbl:has-text(\"Auto l/100 km\") input", "wert": "$eingabe.verbrauchAuto" },
+    { "fuelle": ".fp-einst label.lbl:has-text(\"Bus l/100 km\") input", "wert": "$eingabe.verbrauchBus" },
+    { "klick": ".fp-einst button.fp-einst-btn" }
+  ],
+  "anmerkung": "BROUILLON RETENU (règle 5 bis : 11 refus #deckung à eingabe {basis} tomberaient en « exige des valeurs »). Fahrzeugliste (vue fzliste) › ⚙️ EINSTELLUNGEN — VERBRAUCH (AUTO & BUS). Ancres : .fp-einst = bloc du panneau, src/modules/fuhrpark/components/FuhrparkBereich.jsx:122 (rendu une fois, l.463-464) ; champ Auto = label « 🚗 Auto l/100 km » l.123-124 ; champ Bus = label « 🚐 Bus l/100 km » l.126-127 ; bouton « Verbrauch speichern » = button.fp-einst-btn DANS .fp-einst, l.139, qui appelle speichern({verbrauchAuto, verbrauchBus}) l.109 → fp.einstellungenSpeichern l.464/2075. Aucun objet à viser (un réglage pour tout le parc). Recette de la maison : scripts/v10/schirm/proben/be/fuhrpark-1.mjs:2242-2280 (.fp-einst, input[type=number] 0/1, button.btn-prim). Doute : la variante ok ohne-r2 porte null/null (remise au standard) et tomberait en « exige des valeurs »."
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "etape": "S052.P02-FS-SIM5-M01",
+    "ok": true,
+    "detail": "déjà enregistré (reprise) : Alice Muster FS-SIM5-M01 B 31.12.2029 GÜLTIG — ✎",
+    "t": "2026-10-21T21:21:31.046Z"
+  },
+  {
+    "etape": "S052.P02-FS-SIM5-M03",
+    "ok": true,
+    "detail": "déjà enregistré (reprise) : Cem Muster FS-SIM5-M03 B 31.12.2029 GÜLTIG — ✎",
+    "t": "2026-10-21T21:21:31.864Z"
+  },
+  {
+    "etape": "S052.P02-FS-SIM5-M05",
+    "ok": true,
+    "detail": "déjà enregistré (reprise) : Elena Beispiel FS-SIM5-M05 B 31.12.2029 GÜLTIG — ✎",
+    "t": "2026-10-21T21:21:32.567Z"
+  },
+  {
+    "etape": "S053.P01-SIM5-VA",
+    "ok": true,
+    "detail": "historie: Alice Muster von 02.11.26 bis 02.11.26 · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 ✎ bearbeiten 🗑 löschen ",
+    "t": "2026-10-21T21:21:40.538Z"
+  },
+  {
+    "etape": "S053.P01-SIM5-VB",
+    "ok": true,
+    "detail": "historie: Cem Muster von 03.11.26 bis 03.11.26 · p-rolle-fuhrpark@josan-test.invalid · 21.10.26 ✎ bearbeiten 🗑 löschen ",
+    "t": "2026-10-21T21:21:51.276Z"
+  },
+  {
+    "etape": "S053.P01-SIM5-VC",
+    "ok": true,
+    "detail": "déjà affecté (reprise) : 🚗 SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C) 👤 NIEMAND ZUGEORDNET",
+    "t": "2026-10-21T21:21:51.710Z"
+  }
+]

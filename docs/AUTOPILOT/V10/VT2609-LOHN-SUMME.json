@@ -1,0 +1,230 @@
+{
+  "joue_le": "2026-09-13T10:54:15.851Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-lohn-summe-lesen",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-lohn-summe-lesen",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran Lohn atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "September 2026 : 15 ligne(s) de paie, 40 montant(s) lus, dont 40 non nul(s)"
+        },
+        {
+          "ok": true,
+          "phrase": "Oktober 2026 : 15 ligne(s) de paie, 40 montant(s) lus, dont 40 non nul(s)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "mois_September 2026_trouve": true,
+        "mois_September 2026": {
+          "nbLignes": 15,
+          "lignes": [
+            [
+              "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 €",
+              "6",
+              "60:58",
+              "3066,12 €",
+              "283,80 €",
+              "3743,52 €",
+              "–",
+              "3743,52 €",
+              "💶 Lohn freigeben ▾"
+            ],
+            [
+              "M02 Emre Kaya🤒 1 KRANK🎓 1 UPABW. BEZ. 748,80 €",
+              "5",
+              "47:31",
+              "2280,80 €",
+              "270,60 €",
+              "3300,20 €",
+              "–",
+              "3300,20 €",
+              "💶 Lohn freigeben ▾"
+            ],
+            [
+              "M03 Camille Perrin🎓 1 UPABW. BEZ. 364,80 €",
+              "6",
+              "60:22",
+              "2838,52 €",
+              "257,40 €",
+              "3460,72 €",
+              "−50,00 €",
+              "3410,72 €",
+              "💶 Lohn freigeben ▾"
+            ],
+            [
+              "M04 Oliver Grant",
+              "7",
+              "71:29",
+              "3807,30 €",
+              "297,00 €",
+              "4104,30 €",
+              "–",
+              "4104,30 €",
+              "💶 Lohn freigeben ▾"
+            ]
+          ],
+          "montants": [
+            "52348,74 €",
+            "393,60 €",
+            "3066,12 €",
+            "283,80 €",
+            "3743,52 €",
+            "3743,52 €",
+            "748,80 €",
+            "2280,80 €",
+            "270,60 €",
+            "3300,20 €",
+            "3300,20 €",
+            "364,80 €",
+            "2838,52 €",
+            "257,40 €",
+            "3460,72 €",
+            "50,00 €",
+            "3410,72 €",
+            "3807,30 €",
+            "297,00 €",
+            "4104,30 €",
+            "4104,30 €",
+            "374,40 €",
+            "2936,70 €",
+            "270,60 €",
+            "3581,70 €",
+            "25,00 €",
+            "3556,70 €",
+            "710,40 €",
+            "2241,04 €",
+            "250,80 €",
+            "3202,24 €",
+            "3202,24 €",
+            "412,80 €",
+            "3185,30 €",
+            "297,00 €",
+            "3895,10 €",
+            "3895,10 €",
+            "364,80 €",
+            "2744,80 €",
+            "257,40 €"
+          ],
+          "extrait": "Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFASSISTENT · 2026-09 ✓ abschlussbereit Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 52348,74 € Brutto gesamt 824.49 h Stunden 0 Null-Euro-Schicht ✓ Keine Auffälligkeiten — der Monat kann abgeschlossen werden. € LOHN-MONAT"
+        },
+        "mois_Oktober 2026_trouve": true,
+        "mois_Oktober 2026": {
+          "nbLignes": 15,
+          "lignes": [
+            [
+              "M01 Jonas Weber🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 787,20 €",
+              "5",
+              "43:14",
+              "2173,28 €",
+              "976,80 €",
+              "3937,28 €",
+              "−300,00 €",
+              "3637,28 €",
+              "💶 Lohn freigeben ▾"
+            ],
+            [
+              "M02 Emre Kaya🏖 1 URLAUBABW. BEZ. 374,40 €",
+              "6",
+              "56:40",
+              "2718,00 €",
+              "930,60 €",
+              "4023,00 €",
+              "−30,00 €",
+              "3993,00 €",
+              "💶 Lohn freigeben ▾"
+            ],
+            [
+              "M03 Camille Perrin🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 729,60 €",
+              "5",
+              "43:31",
+              "2027,58 €",
+              "976,50 €",
+              "3733,68 €",
+              "–",
+              "3733,68 €",
+              "💶 Lohn freigeben ▾"
+            ],
+            [
+              "M04 Oliver Grant🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1238,40 €",
+              "4",
+              "27:10",
+              "1447,60 €",
+              "848,10 €",
+              "3534,10 €",
+              "−200,00 €",
+              "3334,10 €",
+              "💶 Lohn freigeben ▾"
+            ]
+          ],
+          "montants": [
+            "52631,06 €",
+            "7923,92 €",
+            "787,20 €",
+            "2173,28 €",
+            "976,80 €",
+            "3937,28 €",
+            "300,00 €",
+            "3637,28 €",
+            "374,40 €",
+            "2718,00 €",
+            "930,60 €",
+            "4023,00 €",
+            "30,00 €",
+            "3993,00 €",
+            "729,60 €",
+            "2027,58 €",
+            "976,50 €",
+            "3733,68 €",
+            "3733,68 €",
+            "1238,40 €",
+            "1447,60 €",
+            "848,10 €",
+            "3534,10 €",
+            "200,00 €",
+            "3334,10 €",
+            "748,80 €",
+            "1845,60 €",
+            "947,10 €",
+            "3541,50 €",
+            "3541,50 €",
+            "355,20 €",
+            "528,36 €",
+            "883,56 €",
+            "883,56 €",
+            "825,60 €",
+            "2278,20 €",
+            "1039,50 €",
+            "4143,30 €",
+            "250,00 €",
+            "3893,30 €"
+          ],
+          "extrait": "Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFASSISTENT · 2026-10 ⚠ 1 schwere Punkte offen Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 52631,06 € Brutto gesamt 614.56 h Stunden 0 Null-Euro-Schicht +7923,92 € gegenüber Vormonat (17.72 %) 👤 M06 Andrei Popescu 1 Punk"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

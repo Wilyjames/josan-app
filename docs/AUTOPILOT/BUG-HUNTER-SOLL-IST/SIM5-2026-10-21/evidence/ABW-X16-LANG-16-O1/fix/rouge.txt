@@ -1,0 +1,101 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o1
+
+ ❯ src/__tests__/sim5-x16-der-faden-verliert-seine-ahnen-am-telefon.test.js (7 tests | 2 failed) 43ms
+     × ② la rangée du téléphone offre le GROUPE, et pas seulement l'écran 24ms
+     × ⑦ aucune règle de feuille neuve : les aïeux empruntent la classe qui existe 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x16-der-faden-verliert-seine-ahnen-am-telefon.test.js > X16-16 · le fil à TROIS niveaux garde tous ses aïeux au téléphone > ② la rangée du téléphone offre le GROUPE, et pas seulement l'écran
+AssertionError: le niveau du groupe n'était offert nulle part à 375 px: expected [ 'nav.faden-zurueck' ] to include 'nav.faden-gruppe'
+ ❯ src/__tests__/sim5-x16-der-faden-verliert-seine-ahnen-am-telefon.test.js:93:8
+     91|     const ancres = rangeeTelefon(rendre(TEILE));
+     92|     expect(ancres, "le niveau du groupe n'était offert nulle part à 37…
+     93|       .toContain("nav.faden-gruppe");
+       |        ^
+     94|     expect(ancres, "et le parent direct reste offert, sous son ancre d…
+     95|       .toContain("nav.faden-zurueck");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/sim5-x16-der-faden-verliert-seine-ahnen-am-telefon.test.js > X16-16 · le fichier reste lisible par le lecteur d'ancres du LAUF 4 > ⑦ aucune règle de feuille neuve : les aïeux empruntent la classe qui existe
+AssertionError: `nav-faden-zurueck` est déjà montrée sous 640 px et cachée au-dessus: expected '// ==================================…' to match /nav-faden-zurueck nav-faden-ahn/
+
+- Expected:
+/nav-faden-zurueck nav-faden-ahn/
+
++ Received:
+"// ============================================================
+//  LE FIL D'ARIANE, sous la barre du haut. (Wortlaut, clause 407, lot N2 ; clause
+//  417 : 6A, « toujours visible sous le titre ».)
+//
+//  Il ne calcule rien : les morceaux viennent de `fadenBauen`
+//  (`lib/navigation/faden.js`), qui lit le menu. Le dernier morceau est
+//  l'endroit où l'on est (`aria-current=\"page\"`) et ne se clique pas ; les
+//  autres rendent leur niveau par `onTeil`. Au téléphone, la feuille de
+//  style replie la liste sur le seul parent, derrière « ‹ ». Au bout de la
+//  ligne, l'étoile (lot N4) retient l'endroit dans les favoris de l'appareil,
+//  et « Link kopieren » (lot N1) donne son adresse.
+// ============================================================
+import { tt } from \"../../i18n.js\";
+import { fadenEltern } from \"../../lib/navigation/faden.js\";
+
+const wort = (t) => (t.art === \"gruppe\" || t.art === \"schirm\" ? tt(t.text) : t.text);
+
+export default function NavFaden({ teile, onTeil, onLink, favorit = false, onFavorit = null }) {
+  if (!Array.isArray(teile) || teile.length < 2) return null;
+  const eltern = fadenEltern(teile);
+  return (
+    <nav className=\"nav-faden no-print\" data-anker=\"nav.faden\" aria-label={tt(\"Brotkrumen\")}>
+      {eltern && (
+        <button type=\"button\" className=\"nav-faden-zurueck\" data-anker=\"nav.faden-zurueck\"
+          onClick={() => onTeil && onTeil(eltern)}>
+          <span aria-hidden=\"true\">‹</span>{wort(eltern)}
+        </button>
+      )}
+      <ol className=\"nav-faden-liste\">
+        {teile.map((t, i) => (
+          <li key={t.art + i}>
+            {i > 0 && <span className=\"nav-faden-sep\" aria-hidden=\"true\">›</span>}
+            {t.hier
+              ? <span className=\"nav-faden-hier\" aria-current=\"page\">{wort(t)}</span>
+              : <button type=\"button\" className=\"nav-faden-teil\" data-anker={\"nav.faden-\" + t.art}
+                  onClick={() => onTeil && onTeil(t)}>{wort(t)}</button>}
+          </li>
+        ))}
+      </ol>
+      {onFavorit && (
+        <button type=\"button\" className={\"nav-faden-stern\" + (favorit ? \" an\" : \"\")} data-anker=\"nav.favorit\"
+          aria-pressed={favorit} title={favorit ? tt(\"Aus den Favoriten entfernen\") : tt(\"Zu den Favoriten\")}
+          aria-label={favorit ? tt(\"Aus den Favoriten entfernen\") : tt(\"Zu den Favoriten\")} onClick={onFavorit}>
+          <span aria-hidden=\"true\">{favorit ? \"★\" : \"☆\"}</span>
+        </button>
+      )}
+      {onLink && (
+        <button type=\"button\" className=\"nav-faden-link\" data-anker=\"nav.link-kopieren\"
+          title={tt(\"Link kopieren\")} aria-label={tt(\"Link kopieren\")} onClick={onLink}>
+          <span aria-hidden=\"true\">🔗</span><span className=\"nav-faden-link-wort\">{tt(\"Link kopieren\")}</span>
+        </button>
+      )}
+    </nav>
+  );
+}
+"
+
+ ❯ src/__tests__/sim5-x16-der-faden-verliert-seine-ahnen-am-telefon.test.js:135:8
+    133|   it("⑦ aucune règle de feuille neuve : les aïeux empruntent la classe…
+    134|     expect(SRC, "`nav-faden-zurueck` est déjà montrée sous 640 px et c…
+    135|       .toMatch(/nav-faden-zurueck nav-faden-ahn/);
+       |        ^
+    136|   });
+    137| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  06:30:00
+   Duration  8.21s (transform 6.31s, setup 7.05s, import 352ms, tests 43ms, environment 0ms)
+

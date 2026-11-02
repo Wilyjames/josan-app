@@ -1,0 +1,42 @@
+{
+  "joue_le": "2026-09-11T01:29:40.417Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-28T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-28|kraftstoff|8 · Tankbelege > 3 Tage : rappel : BLOCKED — aucune carte ne porte « Beleg fehlt seit N Tagen » et aucune bannière Tankbeleg(e) FEHLEN au 28.09 — rien à relancer à cette date (aucun retard constaté)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 22
+        },
+        "geste:2026-09-28|kraftstoff|8:cible": null,
+        "geste:2026-09-28|kraftstoff|8:banniere": null,
+        "geste:2026-09-28|kraftstoff|8": {
+          "statut": "BLOCKED",
+          "lu": {
+            "cible": null,
+            "banniere": null
+          },
+          "grund": "aucune carte ne porte « Beleg fehlt seit N Tagen » et aucune bannière Tankbeleg(e) FEHLEN au 28.09 — rien à relancer à cette date (aucun retard constaté)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

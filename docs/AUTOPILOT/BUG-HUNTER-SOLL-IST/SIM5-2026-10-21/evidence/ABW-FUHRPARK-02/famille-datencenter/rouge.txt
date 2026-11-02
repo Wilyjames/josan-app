@@ -1,0 +1,366 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+stderr | src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DokumentPruefDialog (porte une saisie) > ① un glissé qui PART du fond et FINIT dans le volet laisse le volet OUVERT
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DokumentPruefDialog (porte une saisie) > ② le glissé inverse (parti du volet, fini sur le fond) laisse aussi le volet ouvert
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DokumentPruefDialog (porte une saisie) > ⑤ doctrine n°83 — une Notiz saisie n'est pas jetée par le fond : le volet reste ouvert AVEC son motif
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DokumentPruefDialog (porte une saisie) > ⑥ un Stand changé compte AUSSI comme saisie, et la saisie survit au refus
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DokumentWaehler (lit, n'écrit rien) > ① un glissé qui part du fond et finit dans la boîte laisse la boîte OUVERTE
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DatencenterView, l'aperçu et le volet qui écrit > ① le volet « bearbeiten » : un glissé parti du fond et fini dans le volet le laisse OUVERT
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+stderr | src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DatencenterView, l'aperçu et le volet qui écrit > ② doctrine n°83 — un Name modifie n'est pas jete par le fond : le volet reste, AVEC son motif
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+
+ ❯ src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx (16 tests | 9 failed) 172ms
+     × ① un glissé qui PART du fond et FINIT dans le volet laisse le volet OUVERT 25ms
+     × ② le glissé inverse (parti du volet, fini sur le fond) laisse aussi le volet ouvert 7ms
+     × ⑤ doctrine n°83 — une Notiz saisie n'est pas jetée par le fond : le volet reste ouvert AVEC son motif 8ms
+     × ⑥ un Stand changé compte AUSSI comme saisie, et la saisie survit au refus 7ms
+     × ① un glissé qui part du fond et finit dans la boîte laisse la boîte OUVERTE 8ms
+     × ① le volet « bearbeiten » : un glissé parti du fond et fini dans le volet le laisse OUVERT 38ms
+     × ② doctrine n°83 — un Name modifie n'est pas jete par le fond : le volet reste, AVEC son motif 12ms
+     × chaque `.modal-bg` de ces quatre fichiers porte onMouseDown ET onMouseUp, et aucun ne ferme sur le seul `click` 5ms
+     × STRUCTURAL — BaustellenPostfach, que ce banc ne monte pas, porte le même garde-fou 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DokumentPruefDialog (porte une saisie) > ① un glissé qui PART du fond et FINIT dans le volet laisse le volet OUVERT
+AssertionError: le volet s'est fermé sur un glissé: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx:195:63
+    193|     const notiz = feld(k, "textarea");
+    194|     geste(fond, notiz);
+    195|     expect(geschlossen, "le volet s'est fermé sur un glissé").toBe(0);
+       |                                                               ^
+    196|   });
+    197|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DokumentPruefDialog (porte une saisie) > ② le glissé inverse (parti du volet, fini sur le fond) laisse aussi le volet ouvert
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx:201:25
+    199|     const k = fuellen();
+    200|     geste(feld(k, "textarea"), finden(k, "modal-bg"));
+    201|     expect(geschlossen).toBe(0);
+       |                         ^
+    202|   });
+    203|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DokumentPruefDialog (porte une saisie) > ⑤ doctrine n°83 — une Notiz saisie n'est pas jetée par le fond : le volet reste ouvert AVEC son motif
+AssertionError: une saisie remplie a été jetée par le fond: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx:223:71
+    221|     expect(finden(k, "dz-form-fehler"), "aucun motif avant le geste").…
+    222|     geste(finden(k, "modal-bg"), finden(k, "modal-bg"));
+    223|     expect(geschlossen, "une saisie remplie a été jetée par le fond").…
+       |                                                                       ^
+    224|     k = rendern();
+    225|     const motif = finden(k, "dz-form-fehler");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DokumentPruefDialog (porte une saisie) > ⑥ un Stand changé compte AUSSI comme saisie, et la saisie survit au refus
+AssertionError: un Stand changé a été jeté par le fond: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx:238:67
+    236|     k = rendern();
+    237|     geste(finden(k, "modal-bg"), finden(k, "modal-bg"));
+    238|     expect(geschlossen, "un Stand changé a été jeté par le fond").toBe…
+       |                                                                   ^
+    239|     k = rendern();
+    240|     const stand2 = k.find((x) => x.el.props && x.el.props["data-testid…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DokumentWaehler (lit, n'écrit rien) > ① un glissé qui part du fond et finit dans la boîte laisse la boîte OUVERTE
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx:273:25
+    271|     expect(fond && suche).toBeTruthy();
+    272|     geste(fond, suche);
+    273|     expect(geschlossen).toBe(0);
+       |                         ^
+    274|   });
+    275|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DatencenterView, l'aperçu et le volet qui écrit > ① le volet « bearbeiten » : un glissé parti du fond et fini dans le volet le laisse OUVERT
+AssertionError: le volet bearbeiten a disparu sur un glisse: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx:330:54
+    328|     // n'a pas ete vide.
+    329|     expect(rendern().some((x) => x.marke.split(/\s+/).includes("modal-…
+    330|       "le volet bearbeiten a disparu sur un glisse").toBe(true);
+       |                                                      ^
+    331|     expect(avant.length).toBeGreaterThan(0);
+    332|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · DatencenterView, l'aperçu et le volet qui écrit > ② doctrine n°83 — un Name modifie n'est pas jete par le fond : le volet reste, AVEC son motif
+AssertionError: .dz-form-fehler du volet bearbeiten: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx:343:80
+    341|     geste(fond, fond);
+    342|     k = rendern();
+    343|     expect(finden(k, "dz-form-fehler"), ".dz-form-fehler du volet bear…
+       |                                                                                ^
+    344|     const champ2 = feld(k, "input", (p) => p.className === "inp");
+    345|     expect(champ2, "le volet s'est ferme en jetant la saisie").toBeTru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · les cinq fonds lisent les DEUX bouts du geste > chaque `.modal-bg` de ces quatre fichiers porte onMouseDown ET onMouseUp, et aucun ne ferme sur le seul `click`
+AssertionError: src/modules/datencenter/components/DokumentPruefDialog.jsx : le fond doit lire le DÉBUT du geste: expected '    <div className="modal-bg" onClick…' to contain 'onMouseDown'
+
+Expected: "onMouseDown"
+Received: "    <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>"
+
+ ❯ src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx:377:69
+    375|       expect(zeilen.length, `${datei} : nombre de fonds`).toBe(anzahl);
+    376|       for (const z of zeilen) {
+    377|         expect(z, `${datei} : le fond doit lire le DÉBUT du geste`).to…
+       |                                                                     ^
+    378|         expect(z, `${datei} : le fond doit lire la FIN du geste`).toCo…
+    379|         // L'idiome SEUL — un onClick qui ferme sans qu'un ref de gest…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx > SIM5 · famille ABW-FUHRPARK-02 · les cinq fonds lisent les DEUX bouts du geste > STRUCTURAL — BaustellenPostfach, que ce banc ne monte pas, porte le même garde-fou
+AssertionError: expected '      <div className="modal-bg" onCli…' to contain 'fondGeste.current = e.target === e.cu…'
+
+Expected: "fondGeste.current = e.target === e.currentTarget"
+Received: "      <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>"
+
+ ❯ src/modules/datencenter/__tests__/sim5-abw-fuhrpark-02-familie-die-hintergruende-des-datencenters.test.jsx:391:15
+    389|     expect(z).toBeTruthy();
+    390|     expect(z).toContain("e.target === e.currentTarget");
+    391|     expect(z).toContain("fondGeste.current = e.target === e.currentTar…
+       |               ^
+    392|     expect(z).toContain("fondGeste.current = fondGeste.current && e.ta…
+    393|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 7 passed (16)
+   Start at  15:01:09
+   Duration  16.06s (transform 12.64s, setup 5.26s, import 10.43s, tests 172ms, environment 0ms)
+

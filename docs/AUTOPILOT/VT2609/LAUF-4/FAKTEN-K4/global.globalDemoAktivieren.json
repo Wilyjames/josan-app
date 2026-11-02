@@ -1,0 +1,52 @@
+{
+  "global.globalDemoAktivieren": {
+    "tag": "2026-11-26",
+    "tagBeleg": "DREHBUCH-14-TAGE.md:19 : Couverture · Diagnose (1/2), VT2609 Master (Wilfrid Nya) — « MASTER-SCHALTER › Demo einschalten [master-demo-globale-on] ; MASTER-SCHALTER › Demo AUSSCHALTEN [master-demo-globale-off] ; ... »",
+    "akteur": "master",
+    "ansicht": "diagnose",
+    "objekt": "Brancher la démo globale : photographie PROFONDE du monde réel entier (BACKUP_KEYS, app:stammdaten, plan:index et chaque semaine, chats, fichiers, photos de Mitarbeiter ET d'accès Dispo, tranches du journal archivé) vers l'espace demo:, puis le drapeau app:demoglobal passe à aktiv:true. Dès cet instant, CHAQUE navigateur bascule seul (boot + temps réel) : toutes les lectures et écritures de toute l'app visent la copie demo:, le monde réel devient inatteignable par l'écran tant que le drapeau tient. Rien n'est détruit dans le réel ; la copie est une vraie copie profonde (JSON.parse/stringify), pas une référence partagée — un champ muté dans la démo ne peut plus se répercuter sur le réel (corrigé R25 03.09.2026).",
+    "schirm": "Diagnose › MASTER-SCHALTER › Demo einschalten",
+    "anker": "master-demo-globale-on",
+    "funktion": ["BE|master|master-demo-globale-on"],
+    "eingabe": { "akteur": "Wilfrid Nya", "rolle": "master" },
+    "recht": {
+      "art": "eigen",
+      "falsch": "gf",
+      "motif": "Nur der Administrator (Master) darf das.",
+      "quelle": "src/modules/demo/global.js:50-51"
+    },
+    "doppel": {
+      "ergebnis": "ok",
+      "zaehlt": "Q2 (03.09.2026, Wilfrid) : le drapeau DURABLE (serveur), pas le local, décide. Un second appel pendant que le premier tourne encore lit durable.aktiv=false (il ne passe à true qu'à la toute fin, l.205) : les deux copies photographient la même source réelle, donc pas de corruption, mais une photographie redondante — le dernier `von`/`ts` à écrire gagne. Un second appel APRÈS que le premier a terminé (durable.aktiv déjà true) rend tôt { kopiert:0, schonAktiv:true, seit } SANS rephotographier : ce qui a été saisi dans la démo en cours survit (c'est le cas normal d'un reclic sur écran lent)."
+    },
+    "idempotenz": {
+      "verhalten": "Un second branchement alors que la démo est déjà active ne rephotographie rien et ne pose aucune seconde ligne de journal : il rend l'état déjà en place (kopiert:0, schonAktiv:true, seit:durable.ts).",
+      "quelle": "src/modules/demo/global.js:89-90"
+    },
+    "audit": { "aktion": "demo_global_an", "domaene": "system", "quelle": "src/modules/demo/global.js:203-204" },
+    "hin": {
+      "tor": "global.globalDemoDeaktivieren",
+      "begruendung": "Débrancher repose le drapeau à aktiv:false : chaque navigateur retrouve aussitôt le monde réel, resté intact (seule la copie demo: a été écrite). L'espace demo: n'est pas vidé au débranchement (il sera rephotographié au prochain branchement) ; le vrai vidage de cet espace vit dans demoRaumLeeren (appelé par werksReset), pas dans ce couple."
+    },
+    "ohne": {
+      "NOTIFICATION": {
+        "essai": "Aucun appel à notificationsRepository dans globalDemoAktivieren ni dans demoWeltFotografieren (lu en entier, l.62-209) : seul logEreignis écrit le journal. Aucune cloche ne sonne chez quiconque pour ce geste.",
+        "ergebnis": "ok"
+      },
+      "CLOSED MONTH": {
+        "essai": "Ce geste ne porte aucune date ni aucun montant d'un mois : il bascule l'app ENTIÈRE vers une copie, sans lien avec abschlussRepository. Aucune garde de mois clos ne s'applique, et le jour choisi (26.11) est d'ailleurs avant toute clôture.",
+        "ergebnis": "ok"
+      },
+      "MISSING REASON": {
+        "essai": "La fonction ne prend ni motif ni grund (akteur, rolle seulement) : il n'y a pas de champ qu'un motif manquant pourrait vider.",
+        "ergebnis": "ok"
+      },
+      "STALE VERSION/CAS": {
+        "essai": "Aucun objet versionné n'est lu puis réécrit ; le seul état comparé est le drapeau booléen durable.aktiv, relu à chaque appel (jamais une valeur périmée en mémoire). Une collision d'écriture sur app:demoglobal suivrait la reprise générique de storage.js (mitWiederholung), pas une règle propre à cette porte.",
+        "ergebnis": "ok"
+      }
+    },
+    "zweifel": "L'audit existant (src/diagnose/seiten-abdeckung.json, entrée master-demo-globale-on) porte « notification: erwartet » (attendue) ; la lecture complète de global.js (l.62-209) ne montre AUCUN appel à notificationsRepository pour ce geste — seul logEreignis écrit. Le vert attendu par l'audit est contredit par la source, même schéma que le `sweepIrrtum` que ce générateur sait déjà nommer pour d'autres portes. — Par ailleurs cette porte est absente des 661 `tore` de src/diagnose/gate-sweep.json (aucune ligne ne référence src/modules/demo/global.js) : aucun de ses onze contrôles n'a de verdict gruen/ohne mesuré par le Gate Sweep lui-même ; ce fichier fournit les faits, pas le verdict.",
+    "wache": "global"
+  }
+}

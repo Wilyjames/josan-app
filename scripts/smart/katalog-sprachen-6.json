@@ -1,0 +1,4 @@
+{
+  "Gelesen: in dieser Phase steht nichts offen.": { "fr": "Lu : rien n'est ouvert dans cette phase.", "en": "Read: nothing is open in this phase.", "tr": "Okundu: bu aşamada açık bir şey yok.", "pl": "Odczytano: w tej fazie nic nie jest otwarte.", "ro": "Citit: în această fază nu este nimic deschis." },
+  "Fakten, deren Regel keine Phase nennt": { "fr": "Faits dont la règle ne nomme aucune phase", "en": "Facts whose rule names no phase", "tr": "Kuralı hiçbir aşamayı belirtmeyen olgular", "pl": "Fakty, których reguła nie wskazuje fazy", "ro": "Fapte a căror regulă nu numește nicio fază" }
+}

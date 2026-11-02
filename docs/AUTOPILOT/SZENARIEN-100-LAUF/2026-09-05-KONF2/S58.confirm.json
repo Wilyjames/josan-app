@@ -1,0 +1,41 @@
+{
+  "nr": "S58",
+  "titre": "Eine Rechnung, eine Baustelle",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN des lignes repariert[] (ordre de Wilfrid 05.09 19h50 : ne pas rejouer le scenario, ne pas lire le tableau d'impact entier ; ordre du 05.09 19h30 : retester meme les correctifs deja verts)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S58.fix.json (repariert[0..1], correcteur Opus)",
+  "verdikt": "ROUGE",
+  "motif": "REPARIERT[0] (la puce doppelteZuordnung sur .k2-rechnr d'App.jsx) est CONFIRME VRAI A L'ECRAN, directement, sur deux Kasten frais a moi seul (P-KETTE-S58K2V4-BAHNHOF/BRUECKE, jamais touches par une autre voie) : la meme Rechnungs-Nr. posee sur les deux fait apparaitre sur le second la puce exacte promise, nommant le premier chantier, sans jamais refuser la saisie. REPARIERT[1] (« Sonde korrigiert — wieder gespielt ») N'EST PAS CONFIRME au replay direct : la sonde citee par cette ligne, rejouee TELLE QUELLE depuis le depot sans une seule ligne modifiee, echoue a rouvrir SES DEUX PROPRES Kasten (P-KETTE-S58-BAHNHOF/BRUECKE, sans suffixe) — « carte .wm-card absente » —, reproduit IDENTIQUEMENT sur les 5 passages joues cette nuit. La cause est nommee, pas devinee : le menu de destination d'un autre geste (S56, meme lauf) montre ces deux memes noms EN DOUBLE dans le plan partage, a deux dates differentes (31.08.26 et 07.09.26) — vestiges non purges de plusieurs jours/voies de campagne sur ce nom SANS suffixe. La ligne de code que repariert[1] decrit (reouverture par la carte mosaique .wm-card/.wm-name avant chaque geste du detail, lecture de #k2-detail .k2-rechnr/.k2-rechnr-doppelt, nettoyage par #k2-detail button.k2-mini.danger) EST BIEN PRESENTE dans le fichier, verifiee a la lecture — ce n'est donc pas ce que repariert[1] a repare qui est faux : c'est le residu, accumule depuis plusieurs jours sur un nom partage sans suffixe, qui empeche AUJOURD'HUI cette sonde precise de se rejouer jusqu'au bout. Le mecanisme qu'elle est censee verifier est neanmoins etabli, proprement et independamment, par repariert[0] ci-dessus.",
+  "akte": [
+    {
+      "akt": "REPARIERT[0] — Einsatzleitung cree 2 Kasten frais SANS AUCUNE Schicht (P-KETTE-S58K2V4-BAHNHOF/BRUECKE, jamais utilises par une autre voie), pose la MEME Rechnungs-Nr. « P-S58-K2V4-0001 » sur les deux via le champ .k2-rechnr du detail ouvert (reouverture par carte mosaique .wm-card avant chaque pose).",
+      "bildschirm": "Kasten (detail #k2-detail), BAHNHOF puis BRUECKE",
+      "knopf": "#k2-detail .k2-rechnr (input)",
+      "gelesen": "Sur le second Kasten (BRUECKE), puce .k2-rechnr-doppelt lue : « ⚠ DIESELBE RECHNUNG LIEGT AUCH AUF: P-KETTE-S58K2V4-BAHNHOF — BETRAG WIRD PRO-RATA GETEILT » — nomme le PREMIER chantier, formule exacte promise. La valeur du champ reste « P-S58-K2V4-0001 », relue telle quelle : la saisie n'est jamais refusee ni videe. Confirme sur des Kasten SANS aucune Schicht — precisement le cas que le mesureur avait trouve muet nulle part avant le correctif.",
+      "verdikt": "VERT — repariert[0] confirme directement, sur des Kasten a moi seul"
+    },
+    {
+      "akt": "REPARIERT[1] — « Sonde korrigiert — wieder gespielt » : scripts/v10/schirm/proben/s58-rechnung-baustelle-voie4.schirm.mjs importee et executee TELLE QUELLE (aucune ligne modifiee), sur SES PROPRES Kasten (P-KETTE-S58-BAHNHOF/BRUECKE, sans suffixe, communs a plusieurs voies/plusieurs jours de campagne).",
+      "bildschirm": "Wochenplan (mosaique .wm-card) — tentative d'ouverture du detail #k2-detail",
+      "knopf": ".wm-card / .wm-name (kastenOeffnen de la sonde citee)",
+      "gelesen": "ECHEC de reouverture sur les DEUX Kasten : « Kasten « P-KETTE-S58-BAHNHOF » non rouvert (carte .wm-card absente) » et la meme ligne pour BRUECKE — reproduit A L'IDENTIQUE sur les 5 passages joues cette nuit. Explication trouvee, pas supposee : la meme nuit, sur un autre geste (S56), le menu de destination liste 89 Kasten du plan partage et y montre « P-KETTE-S58-BAHNHOF · 31.08.26 » ET « P-KETTE-S58-BAHNHOF · 07.09.26 » (deux instances du MEME nom, deux dates), pareil pour BRUECKE — residu de plusieurs jours/voies sur ce nom SANS suffixe. kastenCreer (dedup par simple texte du corps de page) tient alors le nom pour deja present et ne recree rien ; .wm-card ne retrouve ensuite aucune des deux instances dans la fenetre de semaines actuellement montee. Lecture du fichier cite : la porte decrite par repariert[1] (reouverture par carte mosaique, lecture de #k2-detail .k2-rechnr/.k2-rechnr-doppelt, nettoyage par #k2-detail button.k2-mini.danger) EST BIEN PRESENTE telle que decrite.",
+      "verdikt": "ROUGE — l'instrument, rejoue tel quel, ne retrouve pas sa propre cellule aujourd'hui (Kasten en double non suffixes, residu de plusieurs jours de campagne partagee) ; le mecanisme qu'il devait demontrer est neanmoins confirme independamment et proprement par repariert[0] ci-dessus"
+    }
+  ],
+  "rot": [
+    {
+      "was": "REPARIERT[1] — « Sonde korrigiert — wieder gespielt » : s58-rechnung-baustelle-voie4.schirm.mjs retrouve son propre Kasten par la carte mosaique et lit la bonne cellule",
+      "wo": "scripts/v10/schirm/proben/s58-rechnung-baustelle-voie4.schirm.mjs (kastenOeffnen/rechnrPosen), sur ses Kasten P-KETTE-S58-BAHNHOF / P-KETTE-S58-BRUECKE",
+      "erwartet": "reouverture reussie par .wm-card/.wm-name puis lecture de la puce .k2-rechnr-doppelt dans #k2-detail",
+      "gelesen": "« Kasten non rouvert (carte .wm-card absente) » sur les DEUX Kasten, identique sur 5 passages ce soir/cette nuit ; ces deux noms existent EN DOUBLE dans le plan partage (31.08.26 et 07.09.26, vu au meme lauf via un autre geste), residu non suffixe de plusieurs jours de campagne, jamais purge",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s56-58-konf2-voie4.schirm.mjs (+ import direct, non modifie, de scripts/v10/schirm/proben/s58-rechnung-baustelle-voie4.schirm.mjs pour repariert[1])",
+  "gesaet": [
+    "Kasten Wochenplan « P-KETTE-S58K2V4-BAHNHOF » — cree puis supprime (LÖSCHEN confirme, wortRempli+clicOk=true)",
+    "Kasten Wochenplan « P-KETTE-S58K2V4-BRUECKE » — cree puis supprime (LÖSCHEN confirme, wortRempli+clicOk=true)",
+    "Rechnungs-Nr. « P-S58-K2V4-0001 » posee puis effacee avec la suppression en cascade des deux Kasten ci-dessus (aucun residu laisse)"
+  ],
+  "notes": "Signalement de perimetre, pas une correction de code (hors mandat d'un mesureur) : « P-KETTE-S58-BAHNHOF » et « P-KETTE-S58-BRUECKE », SANS suffixe de voie, portent aujourd'hui au moins deux instances chacun dans le plan partage (31.08.26 et 07.09.26), issues de plusieurs jours/voies de la campagne. Tant que ce doublon n'est pas purge (ou que ces deux noms ne sont pas retires du plan), toute sonde qui les reutilise par leur seul nom (dedup texte + recherche .wm-card) risque le meme rouge d'instrument, independamment de la justesse du code qu'elle verifie — repariert[0] reste la preuve propre du mecanisme reel tant que ce nettoyage n'est pas fait.",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-06 00h-01h20 — 5 passages reels via coffre DPAPI (couloir s100k2-voie4, sans session copiee), port 4197, dist/ servi tel quel (aucune recompilation) ; repariert[0] et l'echec de repariert[1] tous deux stables sur les 3 derniers passages consecutifs"
+}

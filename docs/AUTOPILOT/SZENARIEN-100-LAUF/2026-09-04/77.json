@@ -1,0 +1,21 @@
+{
+  "nr": "S77",
+  "titre": "Wenn eine Baustelle verschwindet — die Kaskade der Akten",
+  "joue_le": "2026-09-05",
+  "joue_par": "mesureur voie1 (Sonnet), scripts/v10/schirm/proben/s77-voie1.schirm.mjs -> _s76-80-pilotage-gemeinsam.mjs#s77",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les 6/6 ecrans du tableau d'impact ont ete atteints reellement sous le role qui les voit (Stammdaten, Wochenplan/Einsatzleitung, LN-Management/lnb, Material, Kosten-Zuordnung/Statistiker, Verlauf) — mais le GESTE CENTRAL du scenario (creation d'un chantier P-KETTE-S77 puis suppression du Kasten avec cascade et liste de ce qu'elle emporte) n'a PAS pu etre engage : aucun bouton de creation de Kasten reconnu au libelle sur l'ecran Wochenplan dans le budget de ce passage (mesure s77_bouton_creation_kasten = null), et la troupe reelle du recit (P-4102 « Offenbach Süd », Kadir Yıldız...) n'existe pas dans Stammdaten a l'instant du lauf (verifie : p4102=false, kadir=false, offenbach=false). Aucune cellule du tableau d'impact (fermeture Postfach, archivage Datencenter, LN de-coche, Erlos retire/nicht zugeordnet, radar Material, Kasten supprime, cloches, Verlauf) n'a donc pu etre lue a une valeur reelle — un organe de mesure qui n'a rien mesure de central ne rend pas un vert. Fait notable, HORS defaut de l'app : la porte `entkoppeln` (LN-Management, « Baustelle entfallen — entkoppeln ») que la liste ecrans-a-construire-2026-09-04.md nommait MANQUANTE le 04.09 09h40 EXISTE desormais en source (LnManagementView.jsx l.490/518, hooks.js l.289, managementRepository.js l.257) — corrigee par un correcteur entre-temps ; ce lauf n'a pas pu verifier sa PRESENCE VISIBLE a l'ecran (aucun LN accepte reel a decoupler dans la base videe, mesure s77_ln_entkoppeln_texte_present=false sur le corps de l'ecran, a prendre comme un indice faible faute d'un LN pour l'exhiber).",
+  "akte": [
+    { "akt": "Connexion + role Administrator", "bildschirm": "AuthGate -> barre laterale", "knopf": "tuile 👑", "gelesen": "session vivante, groupe PROTOKOLL present", "verdikt": "OK" },
+    { "akt": "Lecture Stammdaten — troupe P-4102/Kadir/Offenbach presente ?", "bildschirm": "VERWALTUNG > Stammdaten", "knopf": "-", "gelesen": "aucune des trois n'est presente", "verdikt": "constat (base sans la troupe Auteur4)" },
+    { "akt": "Atteindre Wochenplan, chercher un bouton de creation de Kasten", "bildschirm": "PLANUNG > Wochenplan, role Einsatzleitung", "knopf": "recherche par libelle (« neuer Kasten », « Baustelle anlegen », …)", "gelesen": "aucun bouton reconnu au libelle suppose", "verdikt": "non tente a l'aveugle — SANS MESURE sur ce point" },
+    { "akt": "Atteindre LN-Management", "bildschirm": "PLANUNG > Leistungsnachweise, role LN-Management (lnb)", "knopf": "entree de menu", "gelesen": "ecran rendu ; texte « entkoppeln » non detecte dans le corps (aucun LN accepte a exhiber)", "verdikt": "reconnaissance" },
+    { "akt": "Atteindre Material", "bildschirm": "PLANUNG > Material, role Material", "knopf": "entree de menu", "gelesen": "ecran rendu", "verdikt": "reconnaissance" },
+    { "akt": "Atteindre Kosten-Zuordnung", "bildschirm": "STATISTIK > Kosten-Zuordnung, role Statistiker", "knopf": "entree de menu", "gelesen": "ecran rendu", "verdikt": "reconnaissance" },
+    { "akt": "Atteindre Verlauf", "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)", "knopf": "entree de menu", "gelesen": "ecran rendu, mot « baustelle »/« kasten » present quelque part dans le corps", "verdikt": "reconnaissance" }
+  ],
+  "rot": [],
+  "gesaet": [],
+  "sol_rendu": "aucun semis — aucune creation reelle n'a abouti (bouton de creation de Kasten non identifie a l'ecran), donc rien a rendre",
+  "sonde": "scripts/v10/schirm/proben/_s76-80-pilotage-gemeinsam.mjs#s77 (rapport SCHIRM-VOIE1.json ; 12/12 assertions d'INSTRUMENT passees — atteinte d'ecran uniquement, aucune assertion sur le fond du recit)"
+}

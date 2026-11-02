@@ -1,0 +1,60 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o1
+
+ ❯ src/__tests__/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js (5 tests | 2 failed) 28ms
+     × ① le miroir `spiegel:*` du premier compte part avec lui 19ms
+     × ② la date du miroir `spiegelstand:*` part avec le miroir qu'elle date 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js > X14-ACCOUNT · le miroir du serveur ne change pas de propriétaire avec son lecteur > ① le miroir `spiegel:*` du premier compte part avec lui
+AssertionError: le miroir des données lues par le premier compte ne reste pas pour le suivant: expected [ 'spiegel:app:stammdaten', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "spiegel:app:stammdaten",
++   "spiegel:plan:week:19.10-25.10.26",
++   "spiegel:state:abschluss",
++ ]
+
+ ❯ src/__tests__/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js:176:88
+    174|
+    175|     expect(LOCAL.cles().filter((k) => k.startsWith("spiegel:")),
+    176|       "le miroir des données lues par le premier compte ne reste pas p…
+       |                                                                                        ^
+    177|   });
+    178|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js > X14-ACCOUNT · le miroir du serveur ne change pas de propriétaire avec son lecteur > ② la date du miroir `spiegelstand:*` part avec le miroir qu'elle date
+AssertionError: une date sans son miroir daterait un état que plus personne n'a: expected [ 'spiegelstand:app:stammdaten', …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "spiegelstand:app:stammdaten",
++   "spiegelstand:plan:week:19.10-25.10.26",
++ ]
+
+ ❯ src/__tests__/sim5-x14-der-spiegel-wechselt-nicht-den-besitzer.test.js:186:74
+    184|
+    185|     expect(LOCAL.cles().filter((k) => k.startsWith("spiegelstand:")),
+    186|       "une date sans son miroir daterait un état que plus personne n'a…
+       |                                                                          ^
+    187|   });
+    188|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  05:39:34
+   Duration  5.08s (transform 3.96s, setup 4.25s, import 528ms, tests 28ms, environment 0ms)
+

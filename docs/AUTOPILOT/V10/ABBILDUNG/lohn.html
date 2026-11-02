@@ -1,0 +1,731 @@
+<section class="profil" id="p-lohn">
+<h2>La Lohnbuchhaltung — la paie, du plan au virement</h2>
+<p class="lead">Le profil <span class="k">lohn</span> (icône 💶, <span class="k">DROLE_LABEL.lohn = "Lohnbuchhaltung"</span>, src/lib/roles.js:19) ouvre l'app sur <b>Lohn (automatisch)</b> — <span class="k">DROLE_START.lohn = "lohnauto"</span> (roles.js:323) — l'écran que le module <span class="k">modules/lohn</span> monte sous le nom <span class="k">LohnBereich</span> (App.jsx:219, App.jsx:2674). Son menu <span class="k">DISPO_ALLOW.lohn</span> (roles.js:259) tient en douze vues : le socle commun <span class="k">STATS_BASE</span> (plan, quartal, bilanz, monat, postfach, datencenter — lecture), <span class="k">lohnauto</span> (le module lui-même), <span class="k">lohnmonat</span>, <span class="k">loehne</span> (Stundenlöhne), <span class="k">unbest</span> et <span class="k">durchfuehrung</span> (« vue ET bearbeitet », roles.js:245-258 — c'est la Lohnbuchhaltung qui bute sur le constat manquant au moment de payer), <span class="k">fuel</span> (Kraftstoff en lecture, pour voir la retenue qui n'arrive pas), <span class="k">antr</span>/<span class="k">abwesenheiten</span>, <span class="k">msgs</span>, <span class="k">todos</span>, <span class="k">konto</span>, <span class="k">showroom</span>. Il n'a <b>pas</b> <span class="k">stamm</span> : il ne voit jamais l'écran Stammdaten (fiches, Steuerklasse, Vertragsart) que la Verwaltung tient. À l'intérieur du module, sept onglets (<span class="k">LohnBereich.jsx:1567-1577</span>) : <b>Lohn-Monat</b>, <b>Mitarbeiter-Verlauf</b>, <b>Nachweis</b>, <b>Büro</b>, <b>Abzüge</b>, <b>Klärung</b>, <b>Konditionen</b> — une recherche « Mitarbeiter suchen … » vaut pour les sept (LohnBereich.jsx:1477, :1579-1581). Sur poste, en allemand (les autres langues restent celles du Mitarbeiter qu'il paie).</p>
+
+<h3>Une journée ordinaire</h3>
+<p>08:10 — Michaela (Lohnbüro) ouvre Josan, atterrit sur <b>Lohn-Monat — Automatisch</b> (mois courant, même vide : « décision de Wilfrid, K-1417 », LohnBereich.jsx:183-196). En tête, le <b>Prüfassistent</b> a déjà trouvé deux lignes à zéro euro et une Schicht à 15 h le même jour (PruefassistentPanel, pruefassistent.js:190-237) — elle clique, l'app la dépose directement dans la Durchführung de la bonne semaine (<span class="k">wochenZiel</span>, pruefassistent.js:161,196). 08:25 — un bandeau rouge : « Lohn-Freigabe gesperrt … Karim (Führerschein abgelaufen) » (LohnBereich.jsx:589-599) ; elle ne peut rien y faire elle-même, elle envoie un mot à la Verwaltung par Mitteilungen. 09:00 — onglet <b>Klärung</b> : un cas « Frage gesendet » attend une réponse de l'Einsatzleitung depuis trois heures (klaerung.js:303-318) ; elle en ouvre un nouveau pour une Schicht au « Datum unlesbar » que la liste a ramassée toute seule (klaerung.js:126-179). 10:15 — cloche : « Vorschuss genehmigt — vom Lohn abziehen » (antraege/repository.js:483-488) ; elle va dans <b>Abzüge</b>, confirme la coupe au 15 (LohnabzuegeTab.jsx:307-342). 11:00 — <b>Büro</b> : elle saisit les heures de la veille de Daniel (buero.js:159-181), valide celles de la semaine passée (buero.js:322-339). 14:00 — <b>Konditionen</b> : elle règle le Grundlohn d'un nouvel embauché (LohnBereich.jsx:1366-1375). 16:30 — dernier jour du mois : elle ouvre <b>Monatsabschluss</b>, le panneau dit « bereit » (abschluss/logic.js:126-131), elle clique « Monat schließen », tape « SCHLIESSEN », le mois se ferme avec sa photo (abschluss/repository.js:101-158). Pendant ce temps, l'Einsatzleitung a vu le Kasten qu'elle vient de corriger se refléter dans Durchführung ; le Mitarbeiter dont elle a validé le Büro reçoit une cloche « Büro-Stunden korrigiert » ; la Geschäftsführung reçoit la cloche du dernier cas de Klärung libéré.</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="lohn-monat-ouvrir">
+<h4>Lohn-Monat › ouvrir le mois, déplier une ligne</h4>
+<dl>
+<dt>Quand</dt><dd>Chaque jour ouvré : c'est l'écran d'accueil du profil (<span class="k">DROLE_START.lohn</span>). Michaela veut voir où en est la paie de septembre, ou vérifier ce que touche un homme précis.</dd>
+<dt>Avant</dt><dd>Aucun droit particulier — la lecture est ouverte à qui atteint la vue <span class="k">lohnauto</span> (master, chefin, einsatzleiter en suivi réduit, lohn). Le mois courant s'ouvre toujours, même sans aucune Schicht (LohnBereich.jsx:183-196, « on doit pouvoir y lire le zéro, qui est la réponse juste »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran <b>Lohn-Monat</b> (<span class="k">MonatTab</span>, LohnBereich.jsx:182) : sélecteur de mois (flèches ‹ › nommant le mois où elles mènent, LohnBereich.jsx:536-544), recherche Mitarbeiter.</li>
+<li>Calcul vivant : <span class="k">berechneLohnMonat({einsaetze, sd, konfig, ist, monat, statusMap, kategorienJeMa})</span> (logic.js, appelé LohnBereich.jsx:223-226) — Grundlohn (Netto-Std × Stundensatz par fonction), Zuschläge par règle, catégories payées (Krank/Urlaub/UP/Feiertag), puis <span class="k">mitAbzuegen()</span> ajoute les Vorschüsse et retenues carburant déjà décidées (LohnBereich.jsx:267-271).</li>
+<li>Chaque ligne porte ses puces : « ohne Satz » (ambre), « Ausfall bez. », 🤒 Krank, 🏖 Urlaub, 🎓 UP, 🎌 Feiertag, « ausgeschieden JJ.MM » pour un homme parti (FragmentRow, LohnBereich.jsx:676-698, n°34/n°63/n°223/n°224).</li>
+<li>Clic sur la ligne → déplie le détail Schicht par Schicht : date, chantier, fonction, plage horaire, Grundlohn avec sa provenance « geerbt + eigen » (<span class="k">satzHerkunft</span>, LohnBereich.jsx:773-785, n°S08), Zuschläge, total (LohnBereich.jsx:750-793).</li>
+<li>Aucune écriture, aucune trace, aucune cloche — c'est une lecture.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien ne change ailleurs : lire le mois n'a pas d'effet.</dd>
+<dt>Et ensuite</dt><dd>C'est le point de départ de presque toutes les autres fonctions du profil : Freigabe, Klärung, Prüfassistent, exports, Monatsabschluss lisent tous ce même calcul (<span class="k">res</span>/<span class="k">resA</span>).</dd>
+<dt>Bords</dt><dd>Hors ligne : le calcul tourne sur les dernières données chargées, l'app dit qu'elle montre « zuletzt geladene Daten » (NetzBand). Session Nur-Ansicht (Master en <span class="k">viewAsMa</span>) : n'atteint jamais cet écran, c'est un écran Disposition. Une date de Schicht illisible ne casse pas le tableau — elle sort silencieusement du calcul et remonte plutôt dans la Klärung (klaerung.js:92-127).</dd>
+<dt>Sources</dt><dd>src/modules/lohn/components/LohnBereich.jsx:182-410 · src/modules/lohn/logic.js (berechneLohnMonat, mitAbzuegen) · src/lib/roles.js:259,323</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-export-pdf">
+<h4>Lohn-Monat › Export PDF (Premium)</h4>
+<dl>
+<dt>Quand</dt><dd>Michaela veut un document propre (gabarit navy/or) à archiver ou à montrer en réunion.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">lohn_export</span> (SCHREIB_BEREICHE, roles.js:882 ; standard master/chefin/lohn, décision C5 du 04.09) — <span class="k">darfExport = darfLohn("lohn_export", drole, schreibRechte)</span> (LohnBereich.jsx:347). Sans ce droit, le bouton disparaît et l'écran affiche « Export nur für die Lohnbuchhaltung » (LohnBereich.jsx:557) — le refus se LIT, il ne se devine pas.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton <b>PDF</b> de la barre du Lohn-Monat (LohnBereich.jsx:553).</li>
+<li><span class="k">pdf()</span> construit le document (kpiBlock + tabelleBlock, gabarit <span class="k">neuesDokument</span>) à partir de <span class="k">resA</span> — le calcul AVEC Abzüge/Auszahlung (LohnBereich.jsx:445-479).</li>
+<li><span class="k">erzeugePremiumPdf(dok)</span> fabrique le fichier dans le navigateur.</li>
+<li><span class="k">exportSpur("pdf", {...})</span> écrit au Verlauf APRÈS la fabrication réussie (LohnBereich.jsx:145-148, 475-476) — code <span class="k">export_pdf</span>, libellé « Export: pdf » (aktionen.js:672-688, préfixe <span class="k">export_</span>).</li>
+<li>Aucune cloche : un export n'en produit qu'à la clôture du mois (décision 10).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien à l'écran de personne d'autre ; seul le Verlauf porte désormais une ligne « Export: pdf » que master/chefin/teamleiter peuvent lire.</dd>
+<dt>Et ensuite</dt><dd>Le fichier part vers le Steuerberater par un canal hors app (mail, dossier partagé) — Josan ne l'envoie pas lui-même.</dd>
+<dt>Bords</dt><dd>Échec de fabrication : <span class="k">catch</span> → toast « Export fehlgeschlagen », aucune trace n'est écrite (LohnBereich.jsx:478). Le journal ne bloque jamais l'export lui-même — un témoin qui échoue ne retient pas un fichier déjà parti.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/components/LohnBereich.jsx:145-148,347,445-479,553,557 · src/modules/verlauf/aktionen.js:672-691</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-export-excel">
+<h4>Lohn-Monat › Export Excel (Premium)</h4>
+<dl>
+<dt>Quand</dt><dd>Même besoin que le PDF, en tableau modifiable (formules de somme).</dd>
+<dt>Avant</dt><dd>Identique au PDF : domaine <span class="k">lohn_export</span> (LohnBereich.jsx:347,552-557).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton <b>Excel</b> (LohnBereich.jsx:554).</li>
+<li><span class="k">excel()</span> appelle <span class="k">erzeugePremiumExcel</span> avec le même jeu de colonnes que le PDF, format explicite par colonne (text/int/num2/euro…) (LohnBereich.jsx:480-499).</li>
+<li><span class="k">exportSpur("excel", {...})</span> après succès (LohnBereich.jsx:496-497).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Une ligne « Export: excel » au Verlauf.</dd>
+<dt>Et ensuite</dt><dd>Même destination que le PDF — hors app.</dd>
+<dt>Bords</dt><dd>Même repli que le PDF en cas d'échec.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/components/LohnBereich.jsx:480-499</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-export-csv">
+<h4>Lohn-Monat › Export CSV</h4>
+<dl>
+<dt>Quand</dt><dd>Import dans un tableur ou un logiciel tiers non-DATEV.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">lohn_export</span> (LohnBereich.jsx:347,555).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton <b>CSV</b> (LohnBereich.jsx:555).</li>
+<li><span class="k">csv()</span> nomme le fichier via <span class="k">lohnDateiname("Lohn","monat",mk)</span>, produit le texte par <span class="k">csvMonat(resA, sd, abschlussSatz)</span> — <span class="k">abschlussSatz</span> porte l'état du mois (n°231 : le fichier NOMME « offen » ou « geschlossen », pas seulement les chiffres) (LohnBereich.jsx:408-413).</li>
+<li><span class="k">ladeCsv()</span> déclenche le téléchargement (Blob + <span class="k">a.click()</span>, LohnBereich.jsx:101-107).</li>
+<li><span class="k">exportSpur("csv", {...})</span> après coup.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Une ligne « Export: csv » au Verlauf.</dd>
+<dt>Et ensuite</dt><dd>Rien dans l'app — fichier local.</dd>
+<dt>Bords</dt><dd>Le fichier porte l'état du mois même s'il est <span class="k">null</span> (mois jamais fermé) : trois champs vides plutôt qu'un « offen » inventé (n°231, buero.js:799-813 pour l'équivalent Büro).</dd>
+<dt>Sources</dt><dd>src/modules/lohn/components/LohnBereich.jsx:101-107,408-413</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-export-datev">
+<h4>Lohn-Monat › Export DATEV</h4>
+<dl>
+<dt>Quand</dt><dd>Le geste qui fait réellement SORTIR la paie de la maison vers le Steuerberater — une ligne par Mitarbeiter et par Lohnart.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">lohn_export</span> (LohnBereich.jsx:347,556).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton <b>DATEV</b> (LohnBereich.jsx:556).</li>
+<li><span class="k">datev()</span> : pour chaque homme, regroupe ses lignes DATEV (<span class="k">datevZeilen(resA, sd)</span>) et les confronte à son Brutto — <span class="k">meldeLohnDivergenz</span>, la sentinelle S3, écrit un constat <span class="k">lohn_cent</span> au moindre écart (LohnBereich.jsx:420-430) ; l'export part quand même, le témoin n'est pas une porte.</li>
+<li><span class="k">csvDatev(resA, sd, abschlussSatz)</span> produit le texte, avec les colonnes de l'état du mois (n°231) et les Lohnart 2000 (Abzüge Vorschuss/Kraftstoff) et 2001 (Rundung Auszahlung) séparées du brut (logic.js:928-1031).</li>
+<li><span class="k">ladeCsv()</span> + <span class="k">exportSpur("datev", {...})</span> (LohnBereich.jsx:431-434) — code <span class="k">export_datev</span>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Une ligne « Export: datev » au Verlauf, lisible par master/chefin/teamleiter. Aucune cloche à personne d'autre.</dd>
+<dt>Et ensuite</dt><dd>Le fichier va au cabinet comptable, hors app. La Statistik doit dire le même centime que ce fichier (décision 4) — deux surfaces qui divergent déclenchent le constat de la sentinelle, jamais en silence.</dd>
+<dt>Bords</dt><dd>Deux retenues du même homme sortent en deux lignes 2000, jamais fondues en une (S52, logic.js:992-1020). Un homme sans Grundlohn lisible n'entre pas dans le fichier avec un zéro inventé.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/components/LohnBereich.jsx:414-434 · src/modules/lohn/logic.js:928-1031 · src/lib/sentinelle.js (meldeLohnDivergenz)</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-freigeben">
+<h4>Lohn-Monat › Lohn freigeben (par salarié)</h4>
+<dl>
+<dt>Quand</dt><dd>La paie d'UN homme sur CE mois est prête : Michaela arrête ses heures et son taux avant de les faire partir en Lohnbuchhaltung.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">lohn</span> (roles.js:880, standard master/chefin/lohn) — <span class="k">darfFreigeben = darfLohn("lohn", drole, schreibRechte)</span> (LohnBereich.jsx:346). Bloqué si : mois clos (<span class="k">monatZu</span>, repository.js:219-225) ; déjà libéré (« Der Lohn ist bereits freigegeben », repository.js:296) ; un document Pflicht de cet homme manque/est expiré/non contrôlé — <span class="k">dokumentSperre</span> lit <span class="k">verwaltungRepository.uebersicht()</span> et <span class="k">maPlanbar()</span> (repository.js:258-277 ; cahier §12 : « ni planification, ni libération du salaire »). Le refus nomme l'homme ET le document : <span class="k">lohnDokumentSperrText</span> (repository.js:189-190).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Ligne du Mitarbeiter, colonne d'action → bouton <b>💶 Lohn freigeben</b> (LohnBereich.jsx:741-743).</li>
+<li>Si un cadenas documentaire existe, l'écran refuse SANS poser la question — « le message affiché EST celui de la porte » (LohnBereich.jsx:376-380).</li>
+<li>Sinon : <span class="k">frage()</span> — titre « Lohn für &lt;nom&gt; freigeben? », détail « Nach der Freigabe sind Stunden und Sätze dieses Monats … gesperrt », <span class="k">gefahr:true</span> (LohnBereich.jsx:381-387).</li>
+<li>Porte <span class="k">lohnRepository.freigeben({monat, mitarbeiterId, name, akteur, drole, schreibRechte, stammdaten})</span> (repository.js:280-319) : revérifie le rôle, le mois, le verrou documentaire, écrit <span class="k">{status:"freigegeben", freigegebenVon, freigabeTs}</span> sous clé <span class="k">monat|mitarbeiterId</span>.</li>
+<li>Trace : <span class="k">logEreignis({domaene:"lohn", aktion:"lohn_freigegeben", ...})</span> (repository.js:309-310) — libellé Verlauf « Lohn freigegeben » (aktionen.js:64).</li>
+<li>Cloche déterministe <span class="k">lohn-freigabe:&lt;clé&gt;</span> vers <span class="k">ma:&lt;mitarbeiterId&gt;</span>, priorité <span class="k">wichtig</span>, titre « Lohn freigegeben », cible <span class="k">{tab:"stunden"}</span> (repository.js:313-316).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez le <b>Mitarbeiter</b> : une cloche « Lohn freigegeben » dans sa langue, qui ouvre son onglet Heures/Lohn. Sur la ligne du Lohn-Monat : le badge 🔒 « freigegeben » remplace le bouton (LohnBereich.jsx:730). Rien chez la GF à ce geste précis.</dd>
+<dt>Et ensuite</dt><dd>Verrouille les portes de la paie de CET homme sur CE mois : <span class="k">buero.js#eintragen</span> et <span class="k">#bearbeiten</span> refusent désormais (repository.js:236-245, buero.js:167-169,262-268). Le DATEV n'exporte que ce qui est libéré (décision 1).</dd>
+<dt>Bords</dt><dd>Double clic : la porte refuse la seconde tentative (« déjà freigegeben »). Session expirée pendant la question : la porte refait le contrôle de rôle à l'écriture, jamais seulement l'écran. Mois fermé entre-temps : refus « Der Monat … ist geschlossen ».</dd>
+<dt>Sources</dt><dd>src/modules/lohn/repository.js:128-319 · src/modules/lohn/components/LohnBereich.jsx:345-394,741-743 · src/modules/verlauf/aktionen.js:64</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-freigabe-zurueck">
+<h4>Lohn-Monat › Freigabe zurücknehmen</h4>
+<dl>
+<dt>Quand</dt><dd>Une correction est nécessaire sur un mois déjà libéré pour cet homme (erreur d'heures, de taux).</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">lohn</span> (mêmes profils que la Freigabe) ; motif obligatoire ; refuse si le mois est déjà libéré autrement (« Dieser Lohn ist nicht freigegeben ») ou si le mois est clos (repository.js:322-331).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton <b>↩ Freigabe zurücknehmen</b> sur la ligne libérée (LohnBereich.jsx:744-746).</li>
+<li><span class="k">frage()</span> avec un champ obligatoire « Grund (Pflicht) », multiligne (LohnBereich.jsx:395-399).</li>
+<li>Porte <span class="k">lohnRepository.freigabeZuruecknehmen({monat, mitarbeiterId, grund, akteur, drole, schreibRechte})</span> (repository.js:322-346) : passe le statut à <span class="k">zurückgenommen</span>, GARDE qui avait libéré et quand (<span class="k">freigegebenVon</span>/<span class="k">freigabeTs</span> restent au dossier).</li>
+<li>Trace <span class="k">lohn_freigabe_zurueckgenommen</span> avec le motif (repository.js:337-339 ; libellé « Lohn-Freigabe zurückgenommen », aktionen.js:65).</li>
+<li>Cloche <span class="k">lohn-freigabe-zurueck:&lt;clé&gt;</span> au Mitarbeiter, priorité <span class="k">wichtig</span> (repository.js:340-343).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit « Lohn-Freigabe zurückgenommen » avec le motif. La ligne redevient modifiable (bouton 💶 réapparaît).</dd>
+<dt>Et ensuite</dt><dd>Rouvre <span class="k">buero.js#eintragen</span>/<span class="k">#bearbeiten</span> pour cet homme et ce mois.</dd>
+<dt>Bords</dt><dd>Rien n'est effacé : une reprise passée reste au dossier (<span class="k">freigabeZurueckVon/Ts/Grund</span>) même si l'homme est de nouveau libéré ensuite.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/repository.js:321-346</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-pruefassistent">
+<h4>Lohn-Monat › Prüfassistent (le panneau des anomalies)</h4>
+<dl>
+<dt>Quand</dt><dd>À l'ouverture de tout mois — le panneau est en tête, avant le tableau : « on regarde d'abord ce qui cloche » (LohnBereich.jsx:504-508).</dd>
+<dt>Avant</dt><dd>Lecture pure, aucun droit requis au-delà de l'écran lui-même.</dd>
+<dt>Étapes</dt><dd><ol>
+<li><span class="k">lohnZeilenAus({res, vorschuesse, kraftstoff, statusMap, sd})</span> adapte le calcul de paie au vocabulaire du contrôle (pruefassistent.js:54-117).</li>
+<li><span class="k">lohnAnomalien(zeilen, regeln, heute)</span> cherche onze anomalies nommées, chacune avec un clic vers sa source (pruefassistent.js:131-296) : ⓪ Schicht future déjà comptée · ① heures sans constat de Durchführung → ouvre <span class="k">durchfuehrung</span> · ② Schicht payée jamais confirmée → <span class="k">unbest</span> · ③ double saisie identique / journée &gt; 14 h → ouvre le Kasten du plan · ④ heures pendant une absence · ⑤ Zuschläge &gt; 40 % du Brutto · ⑥ écart AZK &gt; 20 h · ⑦ Vorschuss approuvé non déduit → onglet <span class="k">abzuege</span> · ⑧ retenue carburant en attente → <span class="k">fuel</span> · ⑨ dépassement du contrat → <span class="k">loehne</span> · ⑩ Funktionszusatz erroné → <span class="k">loehne</span>.</li>
+<li><span class="k">lohnBlocker(res, anomalien)</span> isole ce qui doit EMPÊCHER de fermer le mois : les anomalies « hoch » + les vacations sans taux (pruefassistent.js:123-129) — c'est ce chiffre que lit <span class="k">abschlussPruefung</span> (point « Lohn ohne schwere Auffälligkeit »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien directement — le clic sur une anomalie navigue vers l'écran concerné (Durchführung, Bestätigungen, le Kasten du plan, Kraftstoff, Stundenlöhne), où c'est l'Einsatzleitung/Teamleiter/master qui corrige réellement.</dd>
+<dt>Et ensuite</dt><dd>Nourrit directement <span class="k">abschlussPruefung</span> (le point « Lohn ohne schwere Auffälligkeit », abschluss/logic.js:109-110) : un mois avec une anomalie « hoch » ne peut pas se déclarer « bereit ».</dd>
+<dt>Bords</dt><dd>Sans date du jour fournie, la règle ⓪ (Schicht future) ne s'exécute pas — on ne juge pas un calendrier qu'on ne connaît pas (pruefassistent.js:133-137).</dd>
+<dt>Sources</dt><dd>src/modules/lohn/pruefassistent.js:29-296 · src/modules/lohn/components/PruefassistentPanel.jsx · src/modules/abschluss/logic.js:109-110</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-klaerung-anlegen">
+<h4>Klärung › Fall anlegen (« Klärung erforderlich »)</h4>
+<dl>
+<dt>Quand</dt><dd>Un cas ne se règle pas tout seul : une Schicht à « Datum unlesbar » remontée automatiquement, ou une situation que Michaela repère elle-même (contrat sans Zuschläge, heure douteuse).</dd>
+<dt>Avant</dt><dd>Aucune garde de rôle explicite dans la porte elle-même (l'écran <span class="k">KlaerungTab</span> n'est monté que sous <span class="k">lohn</span>/master/chefin) ; Mitarbeiter (nom) et motif obligatoires.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Onglet <b>Klärung</b> — soit formulaire « Fall anlegen » (nom, mois, Schicht, motif), soit un clic sur un candidat de la liste <span class="k">klaerungsKandidaten(einsaetze, monat)</span> qui ramasse d'elle-même les Ausfall « Entscheidung offen », les Schichten « nicht bestätigt » et — depuis Q1 — celles au « Datum unlesbar », tous mois confondus, EN TÊTE de liste (klaerung.js:126-179, KlaerungTab.jsx:79-90).</li>
+<li>Porte <span class="k">lohnKlaerungRepository.anlegen({name, monat, schicht, grund}, akteur)</span> (klaerung.js:284-300) : crée l'enregistrement, statut « Klärung erforderlich » — le premier des cinq statuts du Bloc 13 (klaerung.js:37-43).</li>
+<li>Trace <span class="k">lohnklaerung_angelegt</span> (klaerung.js:297). Aucune cloche à ce stade.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien encore — le cas n'est visible que dans l'onglet Klärung du Lohn tant qu'aucune question n'est posée.</dd>
+<dt>Et ensuite</dt><dd>Le cas retient le mois : tant qu'il n'est pas « für Lohn freigegeben » ou écarté, il compte dans <span class="k">offeneFaelleImMonat</span>, lu par le point « Lohn-Klärungen erledigt » du Monatsabschluss (abschluss/logic.js:115-116).</dd>
+<dt>Bords</dt><dd>Un Einsatz sans nom ne remonte jamais en candidat (« Mitarbeiter ist Pflicht ») — la liste ne propose pas un bouton qui ne peut qu'échouer.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/klaerung.js:33-43,126-179,277-300 · src/modules/lohn/components/KlaerungTab.jsx:35-90</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-klaerung-fragen">
+<h4>Klärung › poser la question à l'Einsatzleitung (« Frage gesendet »)</h4>
+<dl>
+<dt>Quand</dt><dd>Michaela a besoin d'un fait terrain que seule l'Einsatzleitung connaît (« Franck était-il vraiment là ? »).</dd>
+<dt>Avant</dt><dd>Le cas ne doit pas déjà être « für Lohn freigegeben » (« Bereits für Lohn freigegeben », klaerung.js:308) ; la question est obligatoire.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Dans le cas ouvert, champ question → bouton d'envoi.</li>
+<li>Porte <span class="k">lohnKlaerungRepository.fragen(id, frage, akteur)</span> (klaerung.js:303-318) : statut → « Frage gesendet ».</li>
+<li>Trace <span class="k">lohnklaerung_gefragt</span> avec la question en détail (klaerung.js:312).</li>
+<li>Cloche <span class="k">dispo:einsatzleiter</span>, priorité <span class="k">wichtig</span>, titre « Lohn-Klärung: &lt;nom&gt; · &lt;Schicht&gt; », cible <span class="k">{view:"plan"}</span> (klaerung.js:313-315).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chez l'<b>Einsatzleitung</b> : la cloche ouvre le plan, mais la RÉPONSE se donne dans <b>Durchführung</b> — section « KLÄRUNGEN DES LOHNBÜROS » (DurchfuehrungBoard.jsx:403-429), avec le nom, la Schicht, la question, un champ « Antwort — sie bleibt am Fall ».</dd>
+<dt>Et ensuite</dt><dd>La réponse de l'Einsatzleitung (<span class="k">lohnKlaerungRepository.antworten</span>, klaerung.js:321-336) passe le statut à « Antwort erhalten » et sonne chez <span class="k">dispo:lohn</span> — Michaela est prévenue en retour.</dd>
+<dt>Bords</dt><dd>Une question posée sur un cas déjà libéré est refusée avant d'écrire quoi que ce soit.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/klaerung.js:303-336 · src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:80,403-429</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-klaerung-geklaert">
+<h4>Klärung › trancher (« geklärt »)</h4>
+<dl>
+<dt>Quand</dt><dd>Michaela a assez d'éléments — avec ou sans question posée au préalable (« le cas s'est éclairci seul »).</dd>
+<dt>Avant</dt><dd>Le cas ne doit pas déjà être « für Lohn freigegeben » ; une décision (texte) est obligatoire.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Champ « Entscheidung » sur le cas → bouton.</li>
+<li>Porte <span class="k">lohnKlaerungRepository.geklaert(id, entscheidung, akteur)</span> (klaerung.js:340-353) : statut → « geklärt », documente <span class="k">entscheidung/geklaertVon/geklaertTs</span>.</li>
+<li>Trace <span class="k">lohnklaerung_geklaert</span> avec la décision en détail.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de neuf pour l'Einsatzleitung — c'est une décision interne au Lohnbüro.</dd>
+<dt>Et ensuite</dt><dd>Un cas « geklärt » peut désormais être libéré pour la paie (l'étape suivante).</dd>
+<dt>Bords</dt><dd>Un cas déjà libéré refuse d'être re-tranché.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/klaerung.js:338-353</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-klaerung-freigeben">
+<h4>Klärung › libérer pour la paie (« für Lohn freigegeben »)</h4>
+<dl>
+<dt>Quand</dt><dd>Le dernier pas du circuit à cinq statuts (Bloc 13) : le point contesté devient payable.</dd>
+<dt>Avant</dt><dd>Le cas doit être au statut « geklärt » (« Erst klären, dann freigeben », klaerung.js:360).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « für Lohn freigeben » sur un cas « geklärt ».</li>
+<li>Porte <span class="k">lohnKlaerungRepository.freigeben(id, akteur)</span> (klaerung.js:356-370) : statut → « für Lohn freigegeben ».</li>
+<li>Trace <span class="k">lohnklaerung_freigegeben</span>.</li>
+<li><span class="k">monatFreigeraeumt(liste, neu, akteur)</span> (klaerung.js:225-243, S12) : si c'est le DERNIER cas ouvert de ce mois, écrit une trace <span class="k">abschluss_klaerungen_erledigt</span> et sonne <span class="k">dispo:chefin</span> — titre « Alle Lohn-Klärungen erledigt — &lt;mois&gt; », cible <span class="k">{view:"lohn"}</span> — id déterministe par mois.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Si c'était le dernier cas : la <b>Geschäftsführung</b> reçoit une cloche disant que plus rien ne retient la clôture de ce mois-là.</dd>
+<dt>Et ensuite</dt><dd>Le point « Lohn-Klärungen erledigt » du Monatsabschluss passe de « N offen » à « in Ordnung » (abschluss/logic.js:115-116) — un mois peut enfin se déclarer « bereit ».</dd>
+<dt>Bords</dt><dd>Poser « für Lohn freigegeben » sur le mauvais cas n'avait AUCUNE porte de retour avant le 04.09 — voir l'article suivant.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/klaerung.js:44,225-243,355-370</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-klaerung-freigabe-zurueck">
+<h4>Klärung › reprendre une libération (« für Lohn freigegeben » → « geklärt »)</h4>
+<dl>
+<dt>Quand</dt><dd>Un cas a été libéré par erreur, ou une nouvelle information invalide la décision.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">abschluss</span> (le même que la clôture du mois — « qui ferme le mois ferme et rouvre ce qui le débloque », klaerung.js:265-269) ; motif obligatoire ; refuse si le mois est déjà clos (« Der Monat … ist geschlossen. Monat wieder öffnen », klaerung.js:271-275,384-385).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton de reprise sur un cas « für Lohn freigegeben ».</li>
+<li>Porte <span class="k">lohnKlaerungRepository.freigabeZuruecknehmen(id, grund, akteur, rolle, schreibRechte)</span> (klaerung.js:376-406) : statut → « geklärt », NOMME la reprise (<span class="k">freigabeZurueckVon/Ts/Grund</span>) sans effacer l'ancienne libération.</li>
+<li>Trace <span class="k">lohnklaerung_freigabe_zurueckgenommen</span> avec motif.</li>
+<li>Cloche <span class="k">dispo:lohn</span> (déterministe <span class="k">lohnklaerung-freigabe-zurueck:&lt;id&gt;</span>), priorité <span class="k">wichtig</span>, cible <span class="k">{view:"lohn"}</span>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien côté Mitarbeiter — c'est une correction interne à la paie, pas encore une Freigabe individuelle défaite.</dd>
+<dt>Et ensuite</dt><dd>Le cas retient de nouveau la clôture du mois (<span class="k">offeneFaelleImMonat</span>).</dd>
+<dt>Bords</dt><dd>Rouvrir un mois pour agir ici si le mois est déjà fermé — le refus le nomme explicitement.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/klaerung.js:265-275,372-406</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-klaerung-verwerfen">
+<h4>Klärung › écarter un cas / le reprendre (corbeille)</h4>
+<dl>
+<dt>Quand</dt><dd>Un cas a été ouvert par erreur (mauvaise personne, mauvais mois, raison qui s'évapore) — avant le 04.09, seul le circuit complet pouvait le refermer, et il bloquait le mois entier pendant ce temps.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">abschluss</span> ; motif obligatoire ; refuse si déjà écarté, déjà libéré, ou mois clos (klaerung.js:434-464).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « Fall verwerfen » sur un cas ouvert.</li>
+<li>Porte <span class="k">lohnKlaerungRepository.fallVerwerfen(id, grund, akteur, rolle, schreibRechte)</span> (klaerung.js:434-464) : pose un DRAPEAU <span class="k">verworfen</span> — jamais un 6ᵉ statut, jamais une destruction. <span class="k">offeneFaelle()</span> (l'unique autorité, klaerung.js:58-59) l'exclut aussitôt des listes d'attente.</li>
+<li>Trace <span class="k">lohnklaerung_verworfen</span> avec motif ; si c'est le dernier cas du mois, même cloche « Alle Lohn-Klärungen erledigt » à la chefin que la libération normale (klaerung.js:452-454).</li>
+<li>Cloche <span class="k">dispo:einsatzleiter</span> — « Fall verworfen — &lt;nom&gt; », pour qu'elle sache qu'elle n'a plus à répondre à une question déjà posée (klaerung.js:458-461).</li>
+<li>Retour possible : <span class="k">verwerfenZuruecknehmen(id, akteur, rolle, schreibRechte)</span> (klaerung.js:468-484) remet <span class="k">verworfen:false</span>, sans cloche (retour discret dans la file).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'Einsatzleitung, si elle avait reçu la question, apprend qu'elle n'a plus à y répondre. La liste des cas écartés (« verworfeneFaelle ») reste consultable — rien n'est détruit.</dd>
+<dt>Et ensuite</dt><dd>Peut libérer un mois exactement comme une vraie libération (S12) — l'écran de clôture ne fait pas la différence.</dd>
+<dt>Bords</dt><dd>Écarter n'est pas trancher : le cas ne devient jamais « geklärt » en douce.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/klaerung.js:58-63,408-484</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-stundenloehne">
+<h4>Konditionen › Stundenlöhne — Grundlohn & Funktionszusatz</h4>
+<dl>
+<dt>Quand</dt><dd>Un nouveau taux, une revalorisation, un Funktionszusatz pour une fonction précise.</dd>
+<dt>Avant</dt><dd>Écran monté seulement pour <span class="k">lohn</span> (vue <span class="k">loehne</span>, DISPO_ALLOW.lohn) — <span class="k">darfLohnsaetze(drole) = ansichtenVon(drole).includes("loehne")</span> (lohnsaetze.js:116-123). Garde-fou ① : la Verwaltung, qui tient les Stammdaten, n'a PAS ce droit — deux métiers séparés (lohnsaetze.js:38-46).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Onglet <b>Konditionen</b> — table « STUNDENSÄTZE (BRUTTO €/H) — JE MITARBEITER & FUNKTION » (LohnBereich.jsx:1347-1378).</li>
+<li>Colonne « Std. » = Grundlohn de base ; une colonne par fonction (<span class="k">FUNKTIONEN</span>) = Festsatz optionnel, sinon le Std. s'applique.</li>
+<li><span class="k">setLohnSatz(id, key, v)</span> écrit dans <span class="k">sd.loehne[id][key]</span> (LohnBereich.jsx:1156-1160), via <span class="k">setStammdaten</span> → <span class="k">stammdatenSchreiben</span> qui sépare la part paie (<span class="k">lohnTeil</span>) vers <span class="k">state:lohnsaetze</span> — la clé serrurée, jamais <span class="k">app:stammdaten</span> (lohnsaetze.js:182-212).</li>
+<li>Trace à la perte de focus (pas par caractère) : <span class="k">grundlohn_geaendert</span> pour le Std., <span class="k">fester_stundensatz_geaendert</span> par fonction (LohnBereich.jsx:1148-1155,1369-1374).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le taux nourrit immédiatement le Lohn-Monat, le Nachweis, le DATEV, le bandeau de coût du plan et la Statistik — « une seule autorité pour l'argent » ; l'Einsatzleitung ne voit jamais ce taux nominatif (<span class="k">lohnsatz.select</span> réservé à master/chefin/lohn, Q15).</dd>
+<dt>Et ensuite</dt><dd>Recalcule tous les mois OUVERTS à la lecture (un mois clos garde sa photo).</dd>
+<dt>Bords</dt><dd>Un homme parti (« ausgeschieden ») garde son taux d'origine pour les mois passés (S34) — la ligne se lit, s'exporte et se paie une dernière fois, sans que son Stundensatz puisse être changé.</dd>
+<dt>Sources</dt><dd>src/lib/lohnsaetze.js:38-46,69-92,116-212 · src/modules/lohn/components/LohnBereich.jsx:1128-1160,1347-1378</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-zuschlag-saetze">
+<h4>Konditionen › Zuschlag-Sätze (règles + Lohnart DATEV)</h4>
+<dl>
+<dt>Quand</dt><dd>Régler ou créer une règle de majoration (nuit, dimanche, férié…) avec son pourcentage et sa Lohnart pour le comptable.</dd>
+<dt>Avant</dt><dd>Même écran, même droit que les Stundenlöhne (vue <span class="k">loehne</span>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Table « ZUSCHLAG-SÄTZE » (LohnBereich.jsx:1380-1428) : Aktiv (case), Bezeichnung, Prozent, Typ (Nacht/Feiertage/Wochentag(e)/Immer), von/bis pour la nuit, Lohnart DATEV.</li>
+<li><span class="k">setRegel(i, patch)</span> écrit dans <span class="k">sd.zuschlaege.regeln</span>, en gelant d'abord les numéros de Lohnart existants (<span class="k">mitFestenLohnarten</span>, n°292 — désactiver/supprimer/réordonner ne déplace plus personne) (LohnBereich.jsx:1161-1170).</li>
+<li>Chaque champ trace <span class="k">zuschlag_regel_geaendert</span> avec le nom de la règle et le champ touché (LohnBereich.jsx:1393-1422).</li>
+<li>Collision de numéro Lohnart entre deux règles → chip ambre « Nummer doppelt vergeben » (LohnBereich.jsx:1422, n°287) — la saisie n'est jamais refusée, seulement nommée.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La règle gouverne EN MÊME TEMPS la paie ET le taux imprimé sur le Nachweis (NZ/SZ/FZ dérivent des mêmes règles, décision Wilfrid 07.08, nachweis.js:38-72) — plus d'écart entre les deux documents officiels.</dd>
+<dt>Et ensuite</dt><dd>Numéro par défaut à la création : <span class="k">8100 + rang de la règle</span>.</dd>
+<dt>Bords</dt><dd>Une règle désactivée (mais pas absente) laisse le Nachweis retomber sur le taux du gabarit (FZ 100 %) sans que la paie ne verse rien — comportement voulu, pas un oubli (G10, nachweis.js:56-66).</dd>
+<dt>Sources</dt><dd>src/modules/lohn/components/LohnBereich.jsx:1161-1170,1380-1428 · src/modules/lohn/nachweis.js:36-85</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-pausenregeln">
+<h4>Konditionen › Pausenregeln</h4>
+<dl>
+<dt>Quand</dt><dd>Régler les paliers « à partir de X heures de travail → Y minutes de pause déduites ».</dd>
+<dt>Avant</dt><dd>Même écran, même droit (<span class="k">loehne</span>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Table « PAUSENREGELN » (LohnBereich.jsx:1430-1459), trois paliers par défaut (5h30/9h45/10h60).</li>
+<li><span class="k">setPause(i,key,v)</span> / <span class="k">addPause()</span> / <span class="k">delPause(i)</span> écrivent <span class="k">sd.pausenregel</span> ET appellent immédiatement <span class="k">setPausenregel(arr)</span> — la globale de <span class="k">lib/lohn.js</span> qui alimente <span class="k">netMinutes()</span> partout, sans attendre un rechargement (LohnBereich.jsx:1172-1181).</li>
+<li>Trace <span class="k">pausenregel_geaendert</span> par champ, <span class="k">pausenregel_stufe_hinzugefuegt</span>/<span class="k">_entfernt</span> pour l'ajout/la suppression d'un palier.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Recalcule immédiatement les Netto-Stunden partout (Lohn-Monat, Nachweis, exports) — même mois ouvert, sans rafraîchissement.</dd>
+<dt>Et ensuite</dt><dd>Rien de spécifique — la règle s'applique au prochain calcul.</dd>
+<dt>Bords</dt><dd>Aucun verrou de mois clos ici : c'est un réglage global, pas une écriture datée.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/components/LohnBereich.jsx:1171-1181,1430-1459</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-absenzen-lohn">
+<h4>Konditionen › Absenzen × Lohn (payé/non payé par Vertragsart)</h4>
+<dl>
+<dt>Quand</dt><dd>Décider si le Krank d'un contrat Teilzeit est payé, alors que le standard ne le paie qu'en Vollzeit.</dd>
+<dt>Avant</dt><dd>Même écran, même droit (<span class="k">loehne</span>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Grille « ABSENZEN & LOHN — WANN WIRD BEZAHLT? (JE VERTRAGSART) » (LohnBereich.jsx:1276-1316) : une ligne par Vertragsart, une colonne par catégorie payable (Krank/Urlaub/UP/Feiertag/Büro).</li>
+<li>Case cochée = payé pour cette combinaison ; <span class="k">setAbsenzRegel(vertragId, katId, bezahlt)</span> écrit <span class="k">sd.absenzRegeln</span> (LohnBereich.jsx:1215-1219) — chip ambre « abweichend » si la ligne s'écarte du standard (n°64).</li>
+<li>Bouton « Standard » efface la ligne entière et revient à la règle de la maison (<span class="k">absenzStandard</span>, LohnBereich.jsx:1220-1224).</li>
+<li>Trace <span class="k">absenz_regel_geaendert</span> par case, <span class="k">absenz_regeln_standard</span> pour le retour au standard.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Nachweis et Lohn suivent immédiatement — un Krank non payé reste documenté (lignes, damier, AZK-Ist) même sans euro.</dd>
+<dt>Et ensuite</dt><dd>Alimente <span class="k">absenzBezahlt(sd, {vertrag}, katId)</span>, lu par le Lohn-Monat pour chaque catégorie payée.</dd>
+<dt>Bords</dt><dd>Une case déviante affiche toujours son état — jamais un standard silencieux qui masquerait une exception.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/components/LohnBereich.jsx:1213-1224,1276-1316 · src/lib/vertrag.js (absenzBezahlt)</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-konfig-auto">
+<h4>Konditionen › Automatischer Lohn — réglages (v2)</h4>
+<dl>
+<dt>Quand</dt><dd>Décider si un Ausfall payé inclut les Zuschläge, si seules les heures confirmées comptent, l'arrondi du Brutto, l'objectif d'heures hebdomadaire.</dd>
+<dt>Avant</dt><dd>Même écran, même droit (<span class="k">loehne</span>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Section « AUTOMATISCHER LOHN — REGELN » (LohnBereich.jsx:1318+) : cases <span class="k">ausfallBezahltZuschlaege</span>, <span class="k">nurBestaetigt</span>, champ <span class="k">rundung</span>, <span class="k">zielStundenWoche</span>.</li>
+<li><span class="k">setKonfig(patch)</span> → <span class="k">kf.konfigSetzen(patch)</span> → porte <span class="k">lohnRepository.konfigSetzen(patch, akteur)</span> (repository.js:350-381) : écrit D'ABORD (n°233 : « le témoin ne précède pas le fait »), applique <span class="k">setAusfallBezahltZuschlaege()</span> globalement (repository.js:94-98, effet immédiat même en démo).</li>
+<li>Trace <span class="k">lohn_konfig_geaendert</span> avec les champs réellement changés, acteur = la PERSONNE de la session avant le nom de la porte (repository.js:358-378, réparation du 03.09).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Aucune cloche — c'est un réglage global de calcul. Effet immédiat sur toutes les lectures suivantes du Lohn-Monat, du Nachweis, du DATEV.</dd>
+<dt>Et ensuite</dt><dd>Change potentiellement des dizaines d'euros par Schicht (n°233) — c'est pourquoi la trace part avant tout autre effet.</dd>
+<dt>Bords</dt><dd>Si l'écriture échoue, la règle reste comme avant et l'écran dit « Konditionen nicht gespeichert — die Regel bleibt, wie sie war » (LohnBereich.jsx:1199-1207) — aucune trace n'est écrite pour un fait qui n'a pas eu lieu.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/repository.js:44-98,350-381 · src/modules/lohn/components/LohnBereich.jsx:1183-1211,1318-1345</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-nachweis-saetze">
+<h4>Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)</h4>
+<dl>
+<dt>Quand</dt><dd>Régler le pourcentage ÜZ (Überzeit) imprimé sur le Stundenzettel — seul taux qui ne dérive pas d'une règle de Zuschlag (l'AZK/Überzeit suit son propre régime).</dd>
+<dt>Avant</dt><dd>Même écran (<span class="k">loehne</span>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Section « ZUSCHLÄGE ÜZ · NZ · SZ · FZ » (LohnBereich.jsx:1258-1274) : NZ/SZ/FZ écrivent DIRECTEMENT la règle de Zuschlag correspondante (une seule source, décision Wilfrid 07.08) ; ÜZ écrit à part dans <span class="k">sd.nachweisSaetze.uez</span>.</li>
+<li><span class="k">setNachweisSatz(k, v)</span> (LohnBereich.jsx:1236-1249).</li>
+<li>Trace <span class="k">nachweis_satz_geaendert</span> à la perte de focus.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Stundenzettel remis au Mitarbeiter change de pourcentage imprimé au prochain export.</dd>
+<dt>Et ensuite</dt><dd>Gouverne les DEUX documents officiels (paie et Nachweis) pour NZ/SZ/FZ — plus d'écart possible entre eux.</dd>
+<dt>Bords</dt><dd>Champ vide = retombe au standard de la maison (ÜZ 25 %, NZ 25 %, SZ 50 %, FZ 100 % au gabarit — nachweis.js:36).</dd>
+<dt>Sources</dt><dd>src/modules/lohn/nachweis.js:36-85 · src/modules/lohn/components/LohnBereich.jsx:1226-1274</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-nachweis-pdf">
+<h4>Nachweis › générer le Stundenzettel (PDF Vorlage)</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme demande sa fiche officielle, ou Michaela prépare la remise mensuelle des Stundenzettel.</dd>
+<dt>Avant</dt><dd>Aucune garde de rôle à la porte (imprimer une feuille d'heures est déjà ce que l'écran autorise) ; il faut choisir un Mitarbeiter et un mois avec des données.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Onglet <b>Nachweis</b> (<span class="k">NachweisTab</span>, NachweisTab.jsx:32) : sélection Mitarbeiter + mois, bascule Baustelle/Büro si l'homme a les deux (n°143).</li>
+<li>Le document se construit par <span class="k">nachweisMonat({monat, name, sd, einsaetze, kategorien, ...})</span> (nachweis.js:194) — remplit le gabarit officiel <span class="k">Vorlage_Nachweis_leer.pdf</span> avec les seules valeurs de CET homme.</li>
+<li>Bouton <b>⬇ PDF (Vorlage)</b> → <span class="k">nachweisPdfErzeugen(n, marke)</span> génère le fichier, marqué Baustelle/Büro si l'homme a les deux documents (NachweisTab.jsx:251-258).</li>
+<li>Après succès : porte <span class="k">lohnRepository.nachweisErzeugt({monat, mitarbeiterId, name, bereich, datei})</span> (repository.js:418-447) — best-effort, ne défait jamais un PDF déjà remis.</li>
+<li>Trace <span class="k">nachweis_erzeugt</span> (libellé « Stundenzettel erzeugt », aktionen.js:69) — une ligne PAR génération, jamais dédoublonnée (un second document remis EST un second acte).</li>
+<li>Cloche déterministe <span class="k">nachweis-erzeugt:&lt;monat&gt;|&lt;maId&gt;|&lt;bereich&gt;</span> vers <span class="k">ma:&lt;id&gt;</span>, titre « Stundenzettel bereit », traduite par morceaux (<span class="k">textTeile</span>) pour que Marek la lise en polonais et Hasan en turc (repository.js:433-445, n°163) — regénérer REMPLACE l'avis, il ne s'empile pas.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le <b>Mitarbeiter</b> reçoit « Stundenzettel &lt;mois&gt; bereit » dans sa langue, cible son onglet heures.</dd>
+<dt>Et ensuite</dt><dd>Le PDF n'est PAS déposé automatiquement dans la Personalakte — la maison n'a pas encore tranché sur quelle étagère documentaire le ranger (repository.js:399-404, rendu « offen »).</dd>
+<dt>Bords</dt><dd>Double clic (relance) : 7 fichiers, jamais 14 côté cloche (id déterministe) ; mais chaque génération laisse sa propre ligne de Verlauf.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/repository.js:210-217,383-447 · src/modules/lohn/components/NachweisTab.jsx:245-272 · src/modules/lohn/nachweis.js:194</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-nachweis-azk">
+<h4>Nachweis › AZK Vormonat (la chaîne du compte-temps)</h4>
+<dl>
+<dt>Quand</dt><dd>Le premier mois où l'on tient un homme dans l'app, ou pour corriger une saisie automatique erronée.</dd>
+<dt>Avant</dt><dd>Un Mitarbeiter et un mois choisis dans l'onglet Nachweis.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Champ « AZK Vormonat (h) » (NachweisTab.jsx:287-296) : une saisie manuelle mémorisée dans <span class="k">state:nachweis</span> prend le pas et « arrête » la remontée automatique.</li>
+<li>Sans saisie manuelle : <span class="k">azkVormonatAuto</span> remonte le temps automatiquement — le NEU du mois précédent nourrit le Vormonat de celui-ci (Wortlaut 47.5, « chaîne automatique »).</li>
+<li>Chip bleu « automatisch » tant qu'aucune main n'est intervenue.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien directement — c'est un artefact de calcul interne au document officiel remis à l'homme.</dd>
+<dt>Et ensuite</dt><dd>Alimente <span class="k">azkJournalFuer(...)</span> — la colonne AZK (Vormonat · Aufbau · Abbau · NEU) du Stundenzettel imprimé.</dd>
+<dt>Bords</dt><dd>Effacer le champ manuel = retour à la chaîne automatique, pas à zéro.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/nachweis.js:671-715 · src/modules/lohn/components/NachweisTab.jsx:93-140,287-296</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-nachweis-buero-baustelle">
+<h4>Nachweis › Baustelle/Büro — deux documents indépendants</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme qui travaille à la fois au chantier ET au bureau dans le même mois (Wortlaut n°143).</dd>
+<dt>Avant</dt><dd>—</dd>
+<dt>Étapes</dt><dd><ol>
+<li><span class="k">nachweisAufteilung({monat, name, kategorien, einsaetze})</span> (nachweis.js:571) répartit les catégories : le Büro et le jour de férié « côté Büro » (n°272/n°277) rejoignent le document Büro, tout le reste reste Baustelle.</li>
+<li>Sélecteur Baustelle/Büro n'apparaît QUE pour qui fait réellement les deux (<span class="k">hatBeides</span>) ; sinon le document unique s'affiche seul (<span class="k">nurBuero</span> impose « buero »).</li>
+<li>Deux chaînes AZK distinctes, deux mémoires (<span class="k">azkMerkKey(maId, monat, bereich)</span>) — le Vormonat saisi pour le chantier ne sert JAMAIS de départ au compte du bureau.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit deux Stundenzettel distincts pour le même mois (deux cloches « Stundenzettel bereit », marquées « · Baustelle » / « · Büro »).</dd>
+<dt>Et ensuite</dt><dd>Le DATEV Büro (Lohnart 1010/1011) et le DATEV chantier (Lohnart 1000) sortent en deux fichiers séparés (n°143) — jamais un total commun.</dd>
+<dt>Bords</dt><dd>Un jour d'Urlaub reste UN fait : il ne se compte jamais deux fois dans les deux documents.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/nachweis.js:571-597 · src/modules/lohn/components/NachweisTab.jsx:56-102</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-verlauf-exports">
+<h4>Mitarbeiter-Verlauf › exports (PDF Vorlage, Übersicht, CSV)</h4>
+<dl>
+<dt>Quand</dt><dd>Base d'export pour un homme sur une période choisie (Tag/Woche/Monat/Jahr) — Bloc 29/§24.</dd>
+<dt>Avant</dt><dd>Lecture ouverte à l'écran <span class="k">lohnauto</span> (l'export pur, lui, n'est pas gardé séparément par <span class="k">lohn_export</span> ici — contrairement au Lohn-Monat).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Onglet <b>Mitarbeiter-Verlauf</b> (<span class="k">VerlaufTab</span>, LohnBereich.jsx:806) : sélection du nom + <span class="k">PeriodSwitch</span>.</li>
+<li>Bouton <b>PDF (Vorlage)</b> : <span class="k">nachweisVerlaufPdfErzeugen(ns)</span> — une page par mois tenu, sur LE gabarit strict, chaîne AZK incluse (LohnBereich.jsx:941-983).</li>
+<li>Bouton <b>Übersicht</b> : <span class="k">mitarbeiterVerlaufDokument</span> — le rendu premium (KPI + tableaux navy/or) via <span class="k">erzeugePremiumPdf</span> (export.js:22-82, LohnBereich.jsx:985-993).</li>
+<li>Bouton <b>CSV</b> : <span class="k">csvVerlauf(verlauf)</span>, nom de fichier qui porte la vraie période (pas le mode d'affichage) (LohnBereich.jsx:924-940).</li>
+<li>Chaque export appelle <span class="k">exportSpur(art, {modul, mitarbeiter, ...})</span> — <span class="k">ref</span> nomme cette fois l'HOMME, pas seulement le mois.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — export local, aucune cloche.</dd>
+<dt>Et ensuite</dt><dd>Le PDF (Vorlage) est le document remis officiellement ; l'Übersicht sert de synthèse interne.</dd>
+<dt>Bords</dt><dd>Sans aucune donnée pour ce Mitarbeiter : toast « Keine Einsätze für diesen Mitarbeiter » (LohnBereich.jsx:947,963), aucun fichier généré.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/components/LohnBereich.jsx:806-993 · src/modules/lohn/export.js:1-83</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-buero-eintragen">
+<h4>Büro › saisir une heure (eintragen)</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme de bureau (accueil, planification, facturation) a travaillé une plage horaire ce jour-là — c'est une SAISIE, jamais déduite du plan.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">buero</span> (roles.js:772, standard master/chefin/lohn, Q25) — l'écran ne montre le formulaire qu'à ces profils, l'Einsatzleitung ne voit que le suivi lecture (<span class="k">nurSuivi</span>). Refuse si le mois est clos (<span class="k">wennOffen</span>, buero.js:114-118) OU si la paie de cet homme sur ce mois est déjà libérée (<span class="k">lohnRepository.freigabeSperre</span>, buero.js:167-169).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Onglet <b>Büro</b> : formulaire Mitarbeiter, date, von/bis (ou un nombre d'heures direct), notiz.</li>
+<li>Porte <span class="k">bueroRepository.eintragen({maId, datum, von, bis, stunden, notiz, akteur})</span> (buero.js:159-181) : calcule les heures nettes par <span class="k">netMinutes()</span> si von/bis fourni.</li>
+<li>Trace <span class="k">buero_erfasst</span> (« Bürostunden erfasst », aktionen.js:119).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien encore côté Mitarbeiter — l'écriture attend d'être VALIDÉE pour faire foi.</dd>
+<dt>Et ensuite</dt><dd>N'entre dans <span class="k">bueroLohnMonat</span> (donc dans la paie) qu'une fois « geprueft » (Bloc 15 : « seules les informations validées font foi »).</dd>
+<dt>Bords</dt><dd>Mois clos ou paie déjà libérée pour cet homme : refus explicite, rien n'est écrit.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/buero.js:56-64,111-181 · src/modules/verlauf/aktionen.js:119</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-buero-bearbeiten">
+<h4>Büro › corriger une écriture (bearbeiten)</h4>
+<dl>
+<dt>Quand</dt><dd>7,50 h saisies au lieu de 5,00 h — avant le 04.09, la seule voie était de détruire la ligne et la ressaisir, perdant l'auteur d'origine.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">buero</span>, rôle obligatoire (<span class="k">!rolle</span> → refus explicite) ; motif obligatoire ; verrou des DEUX mois si la date change (celui de départ ET celui d'arrivée) ; verrou de Freigabe sur les deux mois aussi (buero.js:246-268).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Ligne Büro → « bearbeiten » : nouveau datum/von/bis/stunden/notiz + motif obligatoire.</li>
+<li>Porte <span class="k">bueroRepository.bearbeiten({id, ..., grund, akteur, rolle, schreibRechte})</span> (buero.js:246-304) : la ligne SURVIT, porte <span class="k">korrigiert:{von, ts, grund, warStunden, warDatum, warGeprueftVon}</span> — rien n'est perdu.</li>
+<li>Une correction retire le haken de validation (<span class="k">geprueft:null</span>) — la validation portait sur l'ANCIEN chiffre, elle ne se transporte pas.</li>
+<li>Trace <span class="k">buero_bearbeitet</span> avec avant/après (« &lt;date&gt; · &lt;h&gt; h → &lt;date&gt; · &lt;h&gt; h »).</li>
+<li>Cloche au Mitarbeiter : « Büro-Stunden korrigiert », détail avant→après + motif, cible <span class="k">{view:"lohn"}</span> (buero.js:293-301).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le <b>Mitarbeiter</b> apprend que ses heures de bureau ont changé de chiffre, avec le motif.</dd>
+<dt>Et ensuite</dt><dd>La ligne doit être re-validée (<span class="k">pruefen</span>) pour refaire foi dans la paie.</dd>
+<dt>Bords</dt><dd>Déplacer une écriture d'un mois à l'autre exige les DEUX mois ouverts — sinon refus.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/buero.js:228-304</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-buero-pruefen">
+<h4>Büro › valider une ligne ou tout le mois (pruefen / monatPruefen)</h4>
+<dl>
+<dt>Quand</dt><dd>Michaela contrôle les saisies de la semaine et les fait entrer dans le calcul de paie officiel.</dd>
+<dt>Avant</dt><dd>Mois non clos (<span class="k">wennOffen</span>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « valider » sur une ligne, ou « valider le mois » d'un coup.</li>
+<li>Porte <span class="k">bueroRepository.pruefen(id, akteur)</span> (buero.js:308-319) ou <span class="k">monatPruefen(monat, akteur)</span> (buero.js:322-339) : pose <span class="k">geprueft:{von, ts}</span> sur chaque écriture non encore validée du mois.</li>
+<li>Trace <span class="k">buero_geprueft</span> / <span class="k">buero_monat_geprueft</span> (nombre d'écritures touchées).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien directement — l'effet se voit indirectement dans le Nachweis (n°71 : « les jours Büro validés remontent dans le Nachweis »).</dd>
+<dt>Et ensuite</dt><dd>Seules les heures « geprueft » entrent dans <span class="k">bueroLohnMonat</span> — donc dans le Brutto payé et dans le DATEV Büro.</dd>
+<dt>Bords</dt><dd>Aucune cloche à la validation elle-même — seule la REPRISE d'une validation sonne (article suivant).</dd>
+<dt>Sources</dt><dd>src/modules/lohn/buero.js:306-339,592-617</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-buero-pruefung-aufheben">
+<h4>Büro › reprendre une validation (pruefungAufheben)</h4>
+<dl>
+<dt>Quand</dt><dd>Une validation d'un clic sur la mauvaise ligne (7,50 h au lieu de 5,00 h) devenait, avant le 04.09, la vérité de la paie du bureau sans aucun recours.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">buero</span>, rôle obligatoire, motif obligatoire, mois non clos, la ligne doit être « geprueft » (« Dieser Eintrag ist nicht geprüft »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton de reprise sur une ligne validée.</li>
+<li>Porte <span class="k">bueroRepository.pruefungAufheben(id, grund, akteur, rolle, schreibRechte)</span> (buero.js:362-393) : retire <span class="k">geprueft</span>, NOMME qui l'a retiré et pourquoi (<span class="k">gepruefetZurueck</span>) — l'écriture ne bouge pas d'un centime, seule la validation se reprend.</li>
+<li>Trace <span class="k">buero_pruefung_aufgehoben</span> (« Büroprüfung aufgehoben »).</li>
+<li>Cloche déterministe au Mitarbeiter : « Entscheidung zurückgenommen — Büro-Stunden ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter apprend que ces heures cessent de faire foi.</dd>
+<dt>Et ensuite</dt><dd>La ligne sort du Brutto du bureau jusqu'à re-validation.</dd>
+<dt>Bords</dt><dd>Reprendre deux fois la même ligne ne sonne qu'une fois (id déterministe).</dd>
+<dt>Sources</dt><dd>src/modules/lohn/buero.js:341-393</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-buero-corbeille">
+<h4>Büro › supprimer / restaurer une écriture (corbeille)</h4>
+<dl>
+<dt>Quand</dt><dd>Une ligne saisie par erreur doit disparaître du calcul — mais jamais du magasin : « une pièce qui porte de l'argent va à la corbeille, jamais au néant ».</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">buero</span> si un rôle est fourni ; mois non clos ; motif recommandé (facultatif à la suppression, obligatoire à rien d'autre ici).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« × » sur une ligne → <span class="k">bueroRepository.loeschen(id, akteur, grund, rolle, schreibRechte)</span> (buero.js:187-205) : marque <span class="k">geloescht:true, deletedAt, geloeschtVon, loeschGrund</span> — <span class="k">liste()</span> ne la rend plus, la paie ne la compte plus.</li>
+<li>Trace <span class="k">buero_geloescht</span> avec l'état avant (geprueft/offen).</li>
+<li>Retour : <span class="k">bueroRepository.wiederherstellen(id, akteur, rolle, schreibRechte)</span> (buero.js:207-226) — la ligne reprend sa place, AVEC son haken si elle en avait un.</li>
+<li>Trace <span class="k">buero_wiederhergestellt</span>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien directement — mouvement interne au dossier de paie.</dd>
+<dt>Et ensuite</dt><dd>La corbeille (<span class="k">papierkorb()</span>) reste consultable séparément — un dossier, pas un délai qui purge tout seul.</dd>
+<dt>Bords</dt><dd>Restaurer une ligne dans un mois désormais clos est refusé.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/buero.js:120-156,183-226</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-buero-konditionen">
+<h4>Büro › régler la condition d'un homme (Fixgehalt/Soll)</h4>
+<dl>
+<dt>Quand</dt><dd>Un employé de bureau touche un salaire mensuel FIXE plutôt qu'un calcul horaire, ou a des heures prévues (Tag/Woche/Monat) à surveiller.</dd>
+<dt>Avant</dt><dd>Mois (celui où la condition prend effet, par défaut le mois courant) non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Formulaire Konditionen du Büro : modus (stunden/fix), fixgehalt, stundenTag/Woche/Monat, notiz.</li>
+<li>Porte <span class="k">bueroRepository.konditionSetzen(maId, patch, akteur, monat)</span> (buero.js:395-432) — AVANT le 03.09, c'était la seule porte du Büro qui ne passait PAS par le verrou du mois (dossier R5, corrigé).</li>
+<li>Trace <span class="k">buero_kondition</span> (« Bürokondition geändert ») avec modus/fixgehalt avant/après.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien directement.</dd>
+<dt>Et ensuite</dt><dd>Le salaire FIXE écrase le calcul horaire dans <span class="k">bueroLohnMonat</span> — jamais les deux ensemble ; les heures restent affichées à titre de suivi (buero.js:609-616).</dd>
+<dt>Bords</dt><dd>Poser un Fixgehalt sur un mois désormais clos est refusé — auparavant cela changeait silencieusement la ventilation d'un mois déjà figé.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/buero.js:395-432,592-617</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-buero-abschluss">
+<h4>Büro › fermer / rouvrir le mois (photo + DATEV Büro)</h4>
+<dl>
+<dt>Quand</dt><dd>Le mois de bureau doit être arrêté, séparément du mois chantier (deux calculs qui ne se mélangent jamais).</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">abschluss</span> (même droit que la clôture du mois de paie principal, Q14/Q26) ; à la fermeture, en mode TEAM hors démo, refuse un mois SANS aucune écriture (« nichts zu schließen », buero.js:477-481) ; à la réouverture, motif obligatoire.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Onglet Büro, section clôture : bouton « Monat schließen ».</li>
+<li>Porte <span class="k">bueroRepository.monatSchliessen(monat, akteur, rolle, schreibRechte)</span> (buero.js:440-516) : PHOTOGRAPHIE le calcul FOI (<span class="k">bueroLohnMonat</span> avec heures validées + Fixgehalt) AVANT d'écrire la clé — un montant illisible reste <span class="k">null</span>, jamais un zéro inventé (n°240/n°392).</li>
+<li>Trace <span class="k">buero_monat_geschlossen</span> avec le total figé (personnes, heures, montant).</li>
+<li>Réouverture : <span class="k">bueroRepository.monatOeffnen(monat, grund, akteur, rolle, schreibRechte)</span> (buero.js:525-547) — motif obligatoire, jamais silencieux.</li>
+<li>Export séparé : <span class="k">bueroCsvDatev(lohn, sd, monat, vermerk)</span> (buero.js:748-813) — les MÊMES colonnes que le DATEV chantier, avec l'état du mois (n°231/n°238), Lohnart 1010 (Bürolohn) ou 1011 (Fixgehalt).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Aucune cloche directe à ce geste, contrairement au mois principal.</dd>
+<dt>Et ensuite</dt><dd>Un mois Büro fermé n'accepte plus aucune écriture — même verrou que <span class="k">wennOffen</span> partout ailleurs dans ce module.</dd>
+<dt>Bords</dt><dd>Une lecture tombée en silence (401, hors ligne) ne fige plus un mois à 0,00 € affirmatif — corrigé le 03.09, le mois doit avoir des écritures pour se fermer en mode TEAM réel.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/buero.js:56-118,434-547,748-813</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-abzuege-vorschuss">
+<h4>Abzüge › couper un Vorschuss au 15 (abziehen)</h4>
+<dl>
+<dt>Quand</dt><dd>Un Vorschuss (avance sur salaire) a été approuvé par la Geschäftsführung/le Teamleiter et attend d'être retenu à l'échéance du 15.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">lohn_abzuege</span> (roles.js:881, décision C5) ; mois de paie visé non clos (sinon « Monat &lt;m&gt; ist abgeschlossen — zuerst den Monat wieder öffnen »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Cloche déclenchante, à l'origine : <span class="k">antragBearbeiten</span> (GF/Teamleiter décide « genehmigt ») → <span class="k">melde({an:"dispo:lohn", typ:"vorschuss_genehmigt", titel:"Vorschuss genehmigt — vom Lohn abziehen", ziel:{view:"lohnauto"}})</span> (antraege/repository.js:481-488).</li>
+<li>Onglet <b>Abzüge</b>, section « VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. » (LohnabzuegeTab.jsx:373-386) : liste des Vorschüsse approuvés, avec ce qui reste dû (<span class="k">vorschussRest</span>).</li>
+<li><span class="k">frage()</span> — « Vom Lohn abziehen? », nomme le montant réel qui va partir (LohnabzuegeTab.jsx:295-320).</li>
+<li>Porte <span class="k">sonstigeAntraegeRepository.vorschussAbziehen({id, abgezogenVon, betrag, aenderungsGrund, rolle, schreibRechte, verfuegbar})</span> (antraege/repository.js:655-…) : refuse si le mois de paie visé est clos ; plafonne au disponible du mois (« refuse la coupe qui dépasse, reporte le reste » — décision Wilfrid 11.08) ; écrit une ligne dans <span class="k">abzuege</span> (une coupure PARTIELLE ne solde pas l'engagement, §7).</li>
+<li>Trace <span class="k">vorschuss_abgezogen</span> (aktionen.js:350).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit la cloche que la coupe a réellement eu lieu ; sa paie du mois porte désormais la ligne 2000 négative.</dd>
+<dt>Et ensuite</dt><dd>Cette ligne apparaît dans le Lohn-Monat (colonne Abzüge/Auszahlung) et dans le DATEV, Lohnart 2000 « Abzuege (Vorschuss/Kraftstoff) ».</dd>
+<dt>Bords</dt><dd>Une coupe qui dépasse ce que le mois produit est refusée entièrement, plutôt que de créer une Auszahlung négative sans l'avoir dit ; le reste s'étale au mois suivant.</dd>
+<dt>Sources</dt><dd>src/modules/antraege/repository.js:481-488,655-720 · src/modules/lohn/components/LohnabzuegeTab.jsx:295-342,373-386 · src/modules/lohn/rechte.js:26-42</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-abzuege-vorschuss-storno">
+<h4>Abzüge › reprendre une coupe de Vorschuss (abzugStornieren)</h4>
+<dl>
+<dt>Quand</dt><dd>Une coupe posée sur la mauvaise demande, le mauvais mois ou le mauvais montant — avant le 04.09, elle restait pour toujours.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">abschluss</span> (« Nur die Lohnbuchhaltung storniert einen Lohnabzug ») ; motif obligatoire ; mois de la coupe non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton de reprise sur une ligne Vorschuss déjà coupée.</li>
+<li>Porte <span class="k">sonstigeAntraegeRepository.abzugStornieren({id, abzugIndex, grund, akteur, rolle})</span> (antraege/repository.js:842-896) : retire la ligne de <span class="k">abzuege</span>, la garde dans <span class="k">abzugStornos</span>, rouvre le statut (« abgezogen » → « genehmigt »), reporte l'échéance au 15 suivant.</li>
+<li>Trace <span class="k">vorschuss_abzug_storniert</span> (aktionen.js:61).</li>
+<li>Deux cloches : au Mitarbeiter « Lohnabzug zurückgenommen » (tab <span class="k">antr</span>) ; au Lohn lui-même « Vorschuss genehmigt — vom Lohn abziehen » (le travail revient, cible <span class="k">lohnauto</span>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit la coupe annulée ; l'engagement redevient « à exécuter ».</dd>
+<dt>Et ensuite</dt><dd>Le Vorschuss retrouve sa place dans la liste « à considérer » du Lohn.</dd>
+<dt>Bords</dt><dd>Le mois de la coupe d'ORIGINE (pas le mois courant) commande le verrou — une reprise dans un mois entre-temps clos est refusée.</dd>
+<dt>Sources</dt><dd>src/modules/antraege/repository.js:842-896 · src/modules/lohn/components/LohnabzuegeTab.jsx:344-371</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-abzuege-kraftstoff-decide">
+<h4>Abzüge › décider une retenue carburant (bestätigen/ablehnen)</h4>
+<dl>
+<dt>Quand</dt><dd>Le Kraftstoff-Manager a PROPOSÉ une retenue (écart de Beleg non remboursé) ; ce n'est pas son domaine de trancher — c'est celui du Lohn.</dd>
+<dt>Avant</dt><dd>Lecture/décision via l'onglet Abzüge, statut de la proposition « vorgeschlagen ».</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Cloche déclenchante : <span class="k">kraftstoffRepository.lohnabzugVorschlagen({maId, maName, monat, bearbeiter, grund})</span> (kraftstoff/repository.js:1262-1311) — sonne <span class="k">dispo:lohn</span>, titre « Lohnabzug prüfen: &lt;montant&gt; », cible <span class="k">{view:"lohn"}</span> ; sonne AUSSI l'homme (« Abzug vom Lohn vorgeschlagen ») avant même la décision.</li>
+<li>Onglet <b>Abzüge</b>, section retenues carburant (LohnabzuegeTab.jsx:52-124) : <span class="k">frage()</span> — « Abzug vom Lohn bestätigen? », nomme l'homme, le montant, le motif ; détail : « Der Betrag wird vom nächsten Lohn abgezogen und das Kraftstoff-Konto … auf null gesetzt. »</li>
+<li><b>Confirmer</b> → <span class="k">kraftstoffRepository.lohnabzugBestaetigen({id, bearbeiter, monat})</span> (kraftstoff/repository.js:1317-…) : plafonne au disponible réel (une Aufrechnung passée entre-temps ne rembourse jamais plus que dû), remet le compte carburant à zéro.</li>
+<li><b>Refuser</b> → <span class="k">kraftstoffRepository.lohnabzugAblehnen({id, grund, bearbeiter})</span> (kraftstoff/repository.js:1372-1410) : la dette reste entière, ouverte.</li>
+<li>Trace <span class="k">lohnabzug_bestaetigt</span>/<span class="k">lohnabzug_abgelehnt</span> (domaine kraftstoff) ; cloche au Mitarbeiter ET au Kraftstoff-Manager dans les deux cas — la même cloche annonçante est REMPLACÉE par son issue, jamais doublée (n°237).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le <b>Mitarbeiter</b> apprend que sa retenue est confirmée ou abandonnée. Le <b>Kraftstoff-Manager</b> voit sa proposition tranchée et sait s'il doit continuer à suivre la dette.</dd>
+<dt>Et ensuite</dt><dd>Une retenue confirmée entre dans le Lohn-Monat, Lohnart 2000, comme un Vorschuss.</dd>
+<dt>Bords</dt><dd>Une proposition déjà tranchée refuse une seconde décision (« Lohnabzug bereits bearbeitet »).</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1262-1410 · src/modules/lohn/components/LohnabzuegeTab.jsx:1-124</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-abzuege-kraftstoff-storno">
+<h4>Abzüge › reprendre une retenue carburant confirmée (lohnabzugStornieren)</h4>
+<dl>
+<dt>Quand</dt><dd>Une confirmation sur la mauvaise ligne — sans recours avant le 04.09.</dd>
+<dt>Avant</dt><dd>Motif obligatoire ; statut doit être « bestaetigt » ; mois de la retenue non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton de reprise sur une retenue carburant confirmée (LohnabzuegeTab.jsx:106-124).</li>
+<li>Porte <span class="k">kraftstoffRepository.lohnabzugStornieren({id, grund, bearbeiter, rolle, schreibRechte})</span> (kraftstoff/repository.js:1424-1463) : n'efface pas l'écriture comptable — pose sa CONTRE-ÉCRITURE (<span class="k">lohnabzug_storno</span>), qui rétablit exactement la dette d'origine. Les deux lignes se lisent l'une sous l'autre dans le compte du Mitarbeiter.</li>
+<li>Trace <span class="k">lohnabzug_storniert</span> avec le motif.</li>
+<li>Cloches au Mitarbeiter (« Lohnabzug zurückgenommen ») et au Kraftstoff-Manager (« Lohnabzug storniert »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit sa dette carburant redevenir ouverte ; le Kraftstoff-Manager retrouve la différence à traiter.</dd>
+<dt>Et ensuite</dt><dd>Sort du Lohn-Monat suivant, la ligne 2000 correspondante disparaît.</dd>
+<dt>Bords</dt><dd>Ne peut cibler qu'une retenue « bestaetigt » — une « vorgeschlagen » ou « abgelehnt » n'est pas concernée.</dd>
+<dt>Sources</dt><dd>src/modules/kraftstoff/repository.js:1412-1463</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-abschluss-schliessen">
+<h4>Monatsabschluss › fermer le mois (photo)</h4>
+<dl>
+<dt>Quand</dt><dd>Fin de mois, tous les points du contrôle de clôture sont « in Ordnung ».</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">abschluss</span> (roles.js:718, standard master/chefin/lohn) — <span class="k">darfSchliessen = rechteDienst.darf("abschluss", drole, schreibRechte)</span> (MonatsAbschluss.jsx:89) ; sept points de contrôle (<span class="k">abschlussPruefung</span>, abschluss/logic.js:98-117) : Alle Stunden bestätigt, Ist-Zeiten entschieden, Tankbelege eingereicht, Leistungsnachweise vollständig, Kosten-Vorschläge entschieden, Lohn ohne schwere Auffälligkeit (Prüfassistent), Lohn-Klärungen erledigt ; mois futur refusé (« Ein Monat in der Zukunft wird nicht geschlossen », abschluss/repository.js:77-78).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Panneau <b>MONATSABSCHLUSS</b> en pied du Lohn-Monat (MonatsAbschluss.jsx:187+) : chaque point ouvert est cliquable et mène à l'écran où il se traite (Bestätigungen, Cockpit Ist-Zeiten, Kraftstoff, Leistungsnachweise, Kosten-Zuordnung).</li>
+<li>Bouton « 🔒 Monat schließen » (si <span class="k">pruefung.bereit</span>) : <span class="k">frage()</span> avec <span class="k">wort:"SCHLIESSEN"</span> (mot à taper, réservé aux gestes qui emportent beaucoup) — « Danach sind Stunden, Sätze und Zuschläge dieses Monats gesperrt. […] nur die Geschäftsführung kann den Monat wieder öffnen. » (MonatsAbschluss.jsx:118-146).</li>
+<li>Porte <span class="k">abschlussRepository.schliessen({monat, akteur, rolle, schreibRechte, erzwungen:false, schnappschuss})</span> (abschluss/repository.js:101-158) : <span class="k">schnappschuss({monat, lohnRes, pruefung})</span> FIGE le Brutto EXACT (jamais l'arrondi, décision Q49), les Abzüge, l'Auszahlung.</li>
+<li>Trace <span class="k">lohn_monat_geschlossen</span> (aktionen.js:226).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque Mitarbeiter dont le mois est désormais figé n'en reçoit pas de cloche directe (la Freigabe individuelle en a déjà envoyé une) ; le badge 🔒 « geschlossen » apparaît pour tout profil qui ouvre l'écran de clôture.</dd>
+<dt>Et ensuite</dt><dd>Verrouille TOUTE écriture datée dans le mois (Ist, Vorschuss-Abzug, coûts Lohn) — le Lohn-Monat continue de se RECALCULER à la lecture, la photo sert de témoin d'écart (<span class="k">abweichungZumSchnappschuss</span>).</dd>
+<dt>Bords</dt><dd>Mois déjà fermé : « Monat ist bereits geschlossen ». Refermer sans photo ne détruit jamais celle qu'on avait arrêtée (décision du 02.09).</dd>
+<dt>Sources</dt><dd>src/modules/abschluss/repository.js:58-158 · src/modules/abschluss/logic.js:41-132 · src/modules/abschluss/components/MonatsAbschluss.jsx:79-146,187-263</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-abschluss-erzwungen">
+<h4>Monatsabschluss › fermer malgré des points ouverts (trotzdem schließen)</h4>
+<dl>
+<dt>Quand</dt><dd>La vie ne s'arrête pas pour un point administratif en retard — Michaela doit tout de même clore le mois de paie.</dd>
+<dt>Avant</dt><dd>Même domaine <span class="k">abschluss</span> ; disponible même quand <span class="k">pruefung.bereit</span> est faux.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « 🔒 Trotzdem schließen » (MonatsAbschluss.jsx:244-246), même question <span class="k">frage()</span> mais avec le compte de points restés ouverts nommé dans le détail (« Es sind noch N Punkte offen — sie werden im Abschluss vermerkt »).</li>
+<li>Même porte <span class="k">schliessen()</span> avec <span class="k">erzwungen:true</span> — écrit <span class="k">offenBeimSchliessen</span> dans la photo.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le panneau du mois clos affiche un avertissement ambre : « Beim Schließen waren noch N Punkte offen » (MonatsAbschluss.jsx:312-316).</dd>
+<dt>Et ensuite</dt><dd>Rien de plus bloqué qu'une clôture normale — c'est un choix ASSUMÉ, écrit noir sur blanc.</dd>
+<dt>Bords</dt><dd>Le nombre exact de points ouverts est celui du moment de la clôture, jamais recalculé après coup.</dd>
+<dt>Sources</dt><dd>src/modules/abschluss/components/MonatsAbschluss.jsx:118-146,239-250,312-316</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-abschluss-oeffnen">
+<h4>Monatsabschluss › rouvrir le mois (motif, point de restauration)</h4>
+<dl>
+<dt>Quand</dt><dd>Une correction s'impose sur un mois déjà fermé (Abzug oublié, erreur de Grundlohn découverte après coup).</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">abschluss</span> ; mois doit être « geschlossen » ; motif obligatoire (« Grund ist Pflicht »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Lien « Monat wieder öffnen » sous le mois clos (MonatsAbschluss.jsx:348-350) → champ motif → <span class="k">frage()</span> avec le motif déjà saisi affiché, avertissant que les heures et taux redeviennent modifiables et que le Mitarbeiter est prévenu (MonatsAbschluss.jsx:165-183).</li>
+<li>Porte <span class="k">abschlussRepository.oeffnen({monat, grund, akteur, rolle, schreibRechte})</span> (abschluss/repository.js:166-239) : prend d'ABORD un point de restauration (<span class="k">monatOeffnenSicherung</span>, lib/backup.js) — AVANT d'écrire — puis efface le statut de fermeture (<span class="k">geschlossenVon/Am/erzwungen → null</span>) SANS toucher à la photo, qui reste comme témoin.</li>
+<li>Trace <span class="k">lohn_monat_wieder_geoeffnet</span> avec la date du point de restauration (ou son échec, si le filet n'a pas pu se poser).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien d'automatique vers les Mitarbeiter concernés à ce geste précis (la phrase de la question le promet à l'écran, l'effet réel dépend des corrections faites ensuite, qui, elles, sonnent).</dd>
+<dt>Et ensuite</dt><dd>Le mois redevient écrivable : Ist, Abzüge, Freigabe individuelle peuvent de nouveau bouger. Le panneau affiche « ↶ Stand vom … · Wiederherstellen: System-Health » (MonatsAbschluss.jsx:381-385) — la restauration elle-même reste réservée à l'Administrator.</dd>
+<dt>Bords</dt><dd>Si le point de restauration échoue (quota plein, magasin qui refuse), la réouverture n'est PAS bloquée pour autant — mais le manque est ÉCRIT (<span class="k">sicherungFehler</span>) : jamais un filet qu'on croit là et qui n'y est pas.</dd>
+<dt>Sources</dt><dd>src/modules/abschluss/repository.js:160-239 · src/modules/abschluss/components/MonatsAbschluss.jsx:148-183,344-390 · src/lib/backup.js (monatOeffnenSicherung)</dd>
+</dl>
+</article>
+
+<article class="fn" id="lohn-suche-globale">
+<h4>Recherche globale › « Mitarbeiter suchen … »</h4>
+<dl>
+<dt>Quand</dt><dd>Retrouver un homme précis dans un mois de soixante lignes, ou suivre le fil ouvert par le Prüfassistent.</dd>
+<dt>Avant</dt><dd>—</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Un seul champ (<span class="k">suche</span>, LohnBereich.jsx:1477,1579-1581) valable pour LES SEPT onglets à la fois (Lohn-Monat, Verlauf, Nachweis/AZK, Büro, Abzüge).</li>
+<li>Un clic dans le Prüfassistent qui vise un autre onglet du module (<span class="k">{lohnSeg, name}</span>) bascule l'onglet ET pose le nom dans la recherche — <span class="k">zielOeffnen()</span> (LohnBereich.jsx:1547-1555) : « on n'atterrit pas sur un écran, on atterrit sur la PERSONNE ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — filtre d'écran pur.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Dans la Klärung, taper un nom montre AUSSI les cas déjà libérés le concernant (KlaerungTab.jsx:59-70) — une recherche qui nomme quelqu'un ne lui cache pas la moitié de son dossier.</dd>
+<dt>Sources</dt><dd>src/modules/lohn/components/LohnBereich.jsx:1474-1481,1547-1581 · src/modules/lohn/components/KlaerungTab.jsx:59-70</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Ouvrir Stammdaten.</b> <span class="k">"stamm"</span> n'est pas dans <span class="k">DISPO_ALLOW.lohn</span> (roles.js:259) : il ne voit ni les fiches, ni la Vertragsart, ni la Steuerklasse (éditée en <span class="k">App.jsx:7887-7911</span>, code <span class="k">steuerklasse_geaendert</span>) — seulement leur RÉSULTAT dans ses calculs et exports.</li>
+<li><b>Régler la matrice des droits.</b> <span class="k">DARF_RECHTE_AENDERN = ["master","chefin","teamleiter"]</span> (roles.js:885) : le Lohn ne peut ni s'ajouter un domaine ni en retirer un autre, même sur la paie qu'il gère lui-même.</li>
+<li><b>Décider un Antrag Urlaub ou Krank.</b> Ces décisions appartiennent à la GF/au Teamleiter (Urlaub, n°96) et à l'Einsatzleitung (Krankmeldung) — hors matrice, doctrine de la maison ; le Lohn ne fait que LIRE le résultat (vue <span class="k">antr</span>/<span class="k">abwesenheiten</span>) pour calculer.</li>
+<li><b>Éditer le Wochenplan.</b> <span class="k">plan</span> est en lecture seule pour lui (STATS_BASE) — poser un Kasten reste à l'Einsatzleitung/master/chefin.</li>
+<li><b>Ouvrir Diagnose / System-Health.</b> Exclusif à l'Administrator (roles.js:141-144) — même la restauration après une réouverture de mois (S13) se fait là, jamais depuis le Lohn.</li>
+<li><b>Écrire durablement en Nur-Ansicht.</b> Si un Master emprunte les yeux d'un Mitarbeiter, il n'écrit rien (<span class="k">maAnsichtSchreibrecht</span>) — sans lien direct avec le profil Lohn, mais la même doctrine s'applique à qui « emprunterait » sa propre vue.</li>
+<li><b>Court-circuiter le verrou documentaire.</b> Même en insistant, la Freigabe individuelle refuse tant qu'un document Pflicht de l'homme manque, est expiré ou non contrôlé (repository.js:258-277) — le seul chemin est d'attendre que la Verwaltung ferme le dossier, ou de demander par Mitteilungen.</li>
+<li><b>Payer une Schicht qui n'a pas eu lieu.</b> La règle ⓪ du Prüfassistent (pruefassistent.js:177-182) et le point « Lohn ohne schwere Auffälligkeit » de la clôture empêchent structurellement de fermer un mois qui compte des heures futures.</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<div class="tbl"><table>
+<tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td><b>Mitarbeiter</b></td><td>« Lohn freigegeben/zurückgenommen », « Stundenzettel bereit », « Büro-Stunden korrigiert/Entscheidung zurückgenommen », retenues carburant/Vorschuss</td><td>rien directement (les Anträge Vorschuss remontent via la GF)</td><td>notifications/repository.js — cloches <span class="k">an:"ma:&lt;id&gt;"</span>, cibles <span class="k">{tab:"stunden"}</span> / <span class="k">{view:"lohn"}</span></td></tr>
+<tr><td><b>Einsatzleitung</b></td><td>« Lohn-Klärung: &lt;nom&gt; » (question), « Fall verworfen »</td><td>ses réponses aux Klärungen (dans Durchführung), le constat de Durchführung qu'il complète lui-même</td><td><span class="k">lohnKlaerungRepository</span> ↔ <span class="k">DurchfuehrungBoard.jsx</span> (section « KLÄRUNGEN DES LOHNBÜROS »)</td></tr>
+<tr><td><b>Geschäftsführung</b></td><td>« Alle Lohn-Klärungen erledigt » (dernier cas d'un mois libéré/écarté)</td><td>l'approbation d'un Vorschuss (« Vorschuss genehmigt — vom Lohn abziehen »), le droit de rouvrir un mois qu'elle seule (avec master/lohn) peut accorder</td><td><span class="k">notificationsRepository.sende</span>, matrice <span class="k">SCHREIB_BEREICHE.abschluss/lohn/lohn_abzuege/lohn_export</span></td></tr>
+<tr><td><b>Kraftstoff</b></td><td>la décision d'une retenue proposée (bestätigen/ablehnen/stornieren)</td><td>« Lohnabzug prüfen: &lt;montant&gt; » (proposition de retenue)</td><td><span class="k">kraftstoffRepository.lohnabzugVorschlagen/Bestaetigen/Ablehnen/Stornieren</span></td></tr>
+<tr><td><b>Verwaltung</b></td><td>rien directement — pas de droit d'écriture croisé</td><td>l'état documentaire de chaque homme (<span class="k">maPlanbar</span>) qui verrouille ou libère sa Freigabe ; la Steuerklasse pour le DATEV</td><td><span class="k">verwaltungRepository.uebersicht()</span> lu par <span class="k">lohnRepository.dokumentSperre</span></td></tr>
+<tr><td><b>Statistiker</b></td><td>rien directement</td><td>rien directement — la Statistik consomme les EXPORTS de paie (Brutto, coûts), jamais un accès nominatif</td><td>exports DATEV/CSV + <span class="k">state:lohnsaetze</span> agrégé côté Statistik</td></tr>
+<tr><td><b>Master / Administrator</b></td><td>rien de spécifique</td><td>le droit ultime de réouvrir un mois, de régler la matrice, de restaurer une sauvegarde après une réouverture</td><td>domaine <span class="k">abschluss</span>, System-Health</td></tr>
+</table></div>
+</section>

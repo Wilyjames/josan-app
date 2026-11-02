@@ -1,0 +1,493 @@
+// ============================================================
+//  SAMMLER §13.2 — rassemble ce que les onze contrôles peuvent examiner.
+//
+//  Règle du module : ce qu'on ne peut pas lire n'est PAS transmis. La
+//  diagnose répond alors « nicht geprüft » au lieu de « en ordre » — un
+//  contrôle qu'on n'a pas fait ne se raconte pas comme un contrôle
+//  réussi. C'est tout l'intérêt : on sait ce qu'on ne sait pas.
+// ============================================================
+import { BACKUP_KEYS } from "../../lib/backup.js";
+import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY, ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "../../lib/geraete-schluessel.js";
+import { MERK_KEY } from "../../lib/navigation/merkliste.js";
+import { weekEinsaetze } from "../../lib/woche.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js";
+
+// ============================================================
+//  LES PRÉFIXES QU'UNE CLÉ A LE DROIT DE PORTER.
+//
+//  AUDIT 08.08 — la liste ne décrivait QUE le KV, alors que son unique
+//  appelant (`speicherSnapshot`, DiagnoseView) lui passe les clés du
+//  **localStorage** hors démo. Le contrôle dénonçait donc l'app à
+//  elle-même : « 74 Schlüssel außerhalb des Schemas », soit le miroir
+//  local (`spiegel:*`), son propre journal d'erreurs (`diag:errors`) et
+//  le jeton de session Supabase. Vu en production le 08.08.
+//
+//  Pire : le compte GROSSIT à chaque écriture, puisque chaque magasin
+//  touché crée son entrée de miroir — 61 avant la sortie d'usine, 74
+//  après. Un orange permanent, qui ne peut pas retomber, et dont on
+//  apprend à ne plus tenir compte. C'est exactement ce qu'un garde-fou
+//  ne doit jamais devenir.
+//
+//  La liste couvre donc les DEUX mondes, puisque la source change selon
+//  le mode : `MEM` (clés du KV) en démo, `localStorage` sinon.
+//
+//  RÉCIDIVE 13.09, vue en production : « 🟠 1 Schlüssel außerhalb des
+//  Schemas — josan:anzeige ». Même forme, clé neuve. Elle est née le
+//  12.09 avec le réglage d'affichage par appareil (`UI_LOKAL_KEY`,
+//  lib/ui-schrift.js) ; cette liste, elle, était restée celle du 08.08.
+//  L'app dénonçait donc de nouveau l'app, et l'action proposée par le
+//  contrôle — « prüfen und umbenennen » — aurait coûté à chacun son
+//  thème, sa taille, sa police et sa LANGUE : renommer cette clé, c'est
+//  jeter ce qu'elle garde.
+//
+//  La leçon n'est pas la clé, c'est la liste : écrite à la main, elle
+//  prend du retard sur le code à chaque magasin nouveau, et le retard se
+//  voit des semaines plus tard, sur l'écran de quelqu'un. Un banc lit
+//  désormais le code pour elle — praefixliste-faellt-nicht-hinter-dem-
+//  code-zurueck.test.js — et tombe en rouge le jour où une clé s'ajoute
+//  sans passer ici.
+// ============================================================
+export const ERLAUBTE_PREFIXE = [
+  // — le KV (démo : la diagnose tourne sur MEM) —
+  "state:", "plan:", "app:", "chat:", "file:", "foto:", "backup:", "demo:",
+  // — le poste de travail —
+  "spiegel:", "verlauf:", // miroir local d'une clé KV ; verlauf: la file durable du Verlauf (lib/verlauf.js, VERLAUF_OFFEN_KEY, née avec d643574d4) — la clé s'ajoute à la liste, jamais l'inverse
+  // 07.10.2026 — le Wochenplan en lignes memorise la DENSITE choisie par le
+  // lecteur (clause 379). C'est un reglage d'affichage de CET appareil, au
+  // meme titre que le theme : il s'ecrit en local et ne remonte nulle part.
+  // Le controle le denoncait parce que la liste ne le connaissait pas ; on
+  // ajoute la cle a la liste, jamais l'inverse.
+  "josan:wochenplan:", "josan:planfolger:", "josan:geo:", "josan:kaskade:", /* R3.5 : session parquée après un refus du cache géo (lib/geo.js) ; R3.5.1 : reprise des cascades faite une fois par session (lib/kaskadeNachholen.js) */ // R3.4 Perf : signature du dernier passage propre du planFolger sur CET appareil (lib/dokument/planFolger.js)
+  "josan:dateien:", "josan:entwurf:" /* AUDIT 14-H2 : brouillon de la saisie de contrôle, sessionStorage (lib/entwurfWache.js) */, "josan:bestaetigung:", "josan:checkliste:", "josan:letzteRolle", "josan.lohnkosten_ablage.", /* 29.10.2026 K4-LESEN-LOHN (Koordinator #43 6495140528) : sessionStorage — Sperre nach 403/42501 du dépôt d'ouverture (statistik/lohnkosten.js SPERRE_KEY), sans données de personne ni montant *//* R3.5.5 EXT-27 : die zuletzt angemeldete Rolle auf CET appareil (lib/maSchlank.js, Vorladen bei ma_schlank) */ /* R34 · B5 : « Uhrzeit geändert » déjà vu, par changement, sur CET appareil (bestaetigung/logic.js uhrzeitMarke) */ // 27.10.2026 W4 : dépôts au bucket à rattraper (lib/dateienSpeicher.js, NACHHOLEN_KEY) ; 28.10.2026 R35 : le Zeitraum choisi par personne et Akte (lib/dokument/zeitraumKette.js, ZEITRAUM_MERK_PRAEFIX)
+  "spiegelstand:", // version du miroir, utilisée par la reprise hors ligne
+  "ausstand:",   // file des écritures en attente (hors ligne)
+  "diag:",       // journal d'erreurs de l'écran Diagnose
+  "v2:",         // drapeaux et brouillons du palier v2
+  "sb-",         // session Supabase — écrite par la librairie, pas par nous
+  LOGIN_SPRACHE_KEY,      // langue choisie sur l'écran de connexion
+  PROFIL_OFFLINE_KEY,     // profil minimal mémorisé pour un démarrage hors ligne
+  UI_LOKAL_KEY,           // affichage de CET appareil : thème, taille, police, langue
+  // RÉCIDIVE 24.09, vue au banc avant la production : la chaîne d'envoi du
+  // push est née le jour même avec `josan:push:inhaber` — qui, sur CET
+  // appareil, a consenti en dernier — et personne n'est repassé par ici.
+  // Troisième fois que la liste prend du retard sur le code ; c'est bien le
+  // banc, cette fois, qui l'a dit, et non l'écran de quelqu'un.
+  PUSH_INHABER_KEY,       // le dernier compte qui a consenti au push ici
+  // 01.10.2026 · L5 — née avec le mode client et inscrite LE MÊME JOUR, pour
+  // que la quatrième récidive n'ait pas lieu : le verrou d'un téléphone tendu
+  // à un client (concept LN digital §3.5).
+  KUNDENMODUS_KEY,        // le mode client est ouvert sur cet appareil
+  // 07.10.2026 · Wortlaut 374 — née avec le Wochenplan en lignes : sa densité
+  // sur cet appareil. Inscrite par le banc du préfixe, avant toute production.
+  WOCHENPLAN_DICHTE_KEY,  // la densité du Wochenplan sur cet appareil
+  // 14.10.2026 · URGENCE — née avec la porte à deux mondes et inscrite LE
+  // MÊME JOUR : le monde (Mitarbeiter / Disposition) choisi à l'Anmeldung.
+  ANMELDE_WELT_KEY,       // le monde choisi à la porte, pour la session en cours
+  // 30.10.2026 · K3-FIX-W1M-RECHTE (20-K4) — née avec la table des droits hors
+  // ligne et inscrite LE MÊME JOUR.
+  RECHTE_STAND_KEY,       // la table des droits lue en dernier, liée au compte
+  // 01.10.2026 · L6 — née avec le LN hors ligne et inscrite LE MÊME JOUR : la
+  // Mappe du jour, la file des gestes sans réseau et leur panier
+  // (lib/geraete-schluessel.js, UNTERWEGS_*).
+  "unterwegs:",           // le terrain sans réseau (concept LN digital §8)
+  // ============================================================
+  //  QUATRIÈME RÉCIDIVE, 08.10.2026, VUE PAR WILFRID SUR SON ÉCRAN :
+  //  « 🟠 2 Schlüssel außerhalb des Schemas — josan:navigation,
+  //  josan:tutorial:angeboten ».
+  //
+  //  ET LE BANC AURAIT DÛ L'EMPÊCHER. Il existe depuis le 13.09 justement
+  //  pour ça, il lit le code au lieu de geler une photo. Il cherchait
+  //  pourtant « localStorage.setItem( » par expression régulière, c'est à
+  //  dire un NOM, quand ces deux modules reçoivent leur magasin en
+  //  PARAMÈTRE et écrivent « speicher.setItem(MERK_KEY, …) ». Le banc
+  //  surveillait le nom du magasin, pas le GESTE de ranger.
+  //
+  //  MESURE DU JOUR, après avoir cherché le geste et non le nom : 38
+  //  rangements lui échappaient, sous quatre noms injectés (speicher, s,
+  //  lager, magazin), et QUINZE clés vivaient hors schéma. L'écran de
+  //  Wilfrid n'en montrait que deux parce qu'il ne juge que les clés
+  //  réellement présentes sur SON appareil : les treize autres attendaient
+  //  leur tour chez quelqu'un d'autre. Deux des quinze sont de l'ancien
+  //  format (josan_demo, josan_tutorial, préfixe « josan_ ») et ne se
+  //  bénissent donc pas : elles appartiennent au contrôle des migrations,
+  //  qui les suit déjà.
+  //
+  //  Le banc est élargi au geste dans le même commit : sans lui, cette
+  //  liste reprendra du retard au prochain magasin injecté.
+  "josan:assistent:",     // l'assistant : ordres, veilles, voix, retours
+  "josan:tutorial:",      // le Tutorial : proposé une fois, progression
+  "josan:smart:",         // SMART : les ajournements de cet appareil
+  "statistik:",           // la Statistik : période et défizit choisis ici
+  MERK_KEY,               // la navigation mémorisée (lib/navigation/merkliste.js)
+  // Deux clés uniques dont la constante n'est pas exportée ; elles
+  // s'écrivent donc ici en toutes lettres, avec leur adresse. La dérive
+  // n'est pas un risque : le banc lit le code, et une clé renommée
+  // ressortirait aussitôt hors schéma.
+  "josan:plan-satz",         // lib/planung/satzPost.js (SCHLUESSEL)
+  "josan-chunk-neuladung",   /* lib/neuladung.js (MARKE) */ "josan:d6:", "material:rueckgaben:", /* 31.10.2026 r363.6 FEHLER 128, localStorage de CET appareil : D6 base de la geste en attente sur plan:index (lib/umzug/d6Anmelden.js BASIS_LS) ; U4/MAT3 retours envoyés / en attente de réseau, par compte (modules/material/rueckgabeTuer.js kontoSchluessel) */
+];
+/** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
+export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];
+const AKTIVE_JOSAN_SCHLUESSEL = new Set([LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY]);
+
+/**
+ * @param {object} q les sources déjà chargées par l'écran
+ *   { schluessel: [string], istProd, weeks, meldungen, gueltigeZiele,
+ *     kosten, syncFehler }
+ * Chaque champ absent laisse son contrôle non exécuté.
+ */
+export function diagnoseDaten(q = {}) {
+  const daten = {};
+  const schluessel = q.schluessel || null;
+
+  if (schluessel) {
+    daten.schluesselListe = schluessel;
+    daten.erlaubtePrefixe = ERLAUBTE_PREFIXE;
+    // les traces de démo ne comptent que dans les données réelles
+    daten.demoSpuren = schluessel.filter((k) => String(k).startsWith("demo:"))
+      .map((k) => ({ schluessel: k }));
+    daten.istProd = !!q.istProd;
+    daten.legacySchluessel = schluessel.filter((k) =>
+      !AKTIVE_JOSAN_SCHLUESSEL.has(String(k))
+      && LEGACY_PREFIXE.some((p) => String(k).startsWith(p)));
+  }
+
+  // les Schichten de toutes les semaines chargées : doublons et
+  // contradictions se voient dans le temps, pas dans une seule semaine.
+  if (q.weeks) {
+    const schichten = [];
+    for (const w of q.weeks || []) {
+      if (!w || !w.monday) continue;
+      for (const e of weekEinsaetze(w) || []) {
+        if (!e || !clean(e.name)) continue;
+        // weekEinsaetze rend l'INDICE du jour ; la date se calcule depuis
+        // le lundi de la semaine — sans elle, deux semaines différentes
+        // se ressembleraient et produiraient de faux doublons.
+        const d = dayDate(w.monday, e.tag);
+        schichten.push({ maName: e.name, datum: d ? isoDay(d) : "",
+          von: e.von || "", bis: e.bis || "", baustelle: e.baustelle || "" });
+      }
+    }
+    daten.schichten = schichten;
+  }
+
+  if (q.meldungen) {
+    daten.meldungen = q.meldungen.map((m) => ({ id: m.id, an: m.an }));
+    if (q.gueltigeZiele) daten.gueltigeZiele = q.gueltigeZiele;
+  }
+  if (q.kosten) daten.kosten = q.kosten;
+  if (q.syncFehler) daten.syncFehler = q.syncFehler;
+  // 17.09.2026 — les trois sources qui manquaient depuis le 08.08 (voir plus bas).
+  if (q.referenzen) { daten.referenzen = q.referenzen; daten.vorhandeneIds = q.vorhandeneIds || {}; }
+  if (q.rollen) daten.rollen = q.rollen;
+  // 24.09.2026 — ⑥ restait « nicht geprüft » À L'ÉCRAN après la bascule de
+  // 07:49 (staging, index-C6cFlrZZ) : la vue passait `aktionen`, et cette
+  // fonction ne le recopiait pas. Le contrôle et son banc étaient justes ;
+  // c'est la chaîne qui perdait la donnée en route.
+  if (q.aktionen) {
+    daten.aktionen = q.aktionen;
+    if (q.aktionenQuelle) daten.aktionenQuelle = q.aktionenQuelle;
+  }
+  // 24.09.2026 — ⑫ la marque de divergence. Le passage se fait ICI, et pas
+  //  seulement dans la vue : c'est exactement par cet oubli que ⑥ est resté
+  //  muet à l'écran le matin même de son câblage, alors que le contrôle et
+  //  son banc étaient justes. La chaîne compte autant que la pièce.
+  if (q.divergenz) daten.divergenz = q.divergenz;
+
+  return daten;
+}
+
+/** Toutes les clés attendues par le schéma — sert à repérer ce qui manque
+ *  autant que ce qui est en trop. */
+export const BEKANNTE_SCHLUESSEL = BACKUP_KEYS;
+
+/** ============================================================
+ *  LE JOURNAL D'ERREURS, LU COMME UNE MESURE DE LA SYNCHRO.
+ *
+ *  13.09.2026 — l'écran ne transmettait le contrôle ⑧ que s'il avait trouvé
+ *  au moins une erreur de synchro ; sinon il passait `null`, et la diagnose
+ *  répondait « Sync : nicht geprüft ». Or le journal ÉTAIT lu, et il disait
+ *  quelque chose : zéro. Zéro est une mesure, pas une absence — le même
+ *  raccourci qu'un total de paie qui disparaît quand il vaut 0 €.
+ *
+ *  La distinction qui reste, elle, est réelle : un journal qu'on n'a PAS pu
+ *  lire rend `null`, et le contrôle se dit alors non exécuté. C'est tout
+ *  l'intérêt du module — on sait ce qu'on ne sait pas.
+ *  ============================================================ */
+export function syncFehlerAusJournal(fehler) {
+  if (!Array.isArray(fehler)) return null;
+  return fehler
+    // S109-3 (BUGS-947) : `/409/` sans frontiere de mot reconnaissait le « 409 »
+    //  de « Beleg 14093 fehlt », compte alors comme erreur de synchronisation.
+    //  Seul un compte de diagnostic etait gonfle, mais c est ce compte qui dit
+    //  si la maison va bien.
+    .filter((e) => e && /sync|\b409\b|conflict/i.test(e.text || ""))
+    .map((e) => ({ schluessel: e.quelle || "—", grund: e.text }));
+}
+
+// ============================================================
+//  17.09.2026 — TROIS CONTRÔLES DE PLUS REÇOIVENT ENFIN LEURS DONNÉES.
+//
+//  Le 13.09, l'écran System-Health annonçait « 6 Prüfung(en) konnten nicht
+//  laufen » : Referenzen, Kosten, Meldungen, Aktionen, Sync, Rollen. Sync est
+//  réparé le jour même (zéro est une mesure). Restaient cinq contrôles écrits,
+//  relus, et jamais appelés — la forme du défaut que cette maison nomme « le
+//  déclencheur manquant ». Trois d'entre eux ont une source HONNÊTE, déjà
+//  chargée ou déjà employée par un autre écran ; ils entrent ici. Les deux
+//  autres restent dits « nicht geprüft », et c'est vrai : les Meldungen sont
+//  par profil (aucune vue globale n'existe), et « Aktionen ohne Verlauf »
+//  exigerait de rapprocher chaque acte de sa ligne de journal — un chantier,
+//  pas un câblage.
+//
+//  LA RÈGLE QUI COMMANDE TOUT CE BLOC : ne jamais produire un constat que la
+//  personne ne pourrait pas défendre à l'écran. Un coût sans chantier n'est un
+//  défaut QUE si sa règle effective est « direkt » ; un compte Mitarbeiter n'a
+//  pas de rôle de Disposition et ne doit pas être compté « sans rôle » ; une
+//  affectation TERMINÉE peut viser un véhicule sorti du parc sans que rien ne
+//  soit cassé. Chaque helper porte sa borne, et son banc la fige.
+// ============================================================
+import { kostenmodell, wirkungFuer } from "../statistik/logic.js";
+import { DISPO_ALLOW } from "../../lib/roles.js";
+import { kontenStatus, kontenFehlerText } from "../../lib/kontenFehler.js";
+
+/**
+ * Les positions de coût, vues par le contrôle ④ (« Kosten ohne Zuordnung »).
+ * Le contrôle ne connaît qu'un champ : `baustelle` vide = non attribuée. Ici
+ * on ne laisse ce champ vide QUE si la règle EFFECTIVE de la position — celle
+ * que la statistique applique vraiment (`wirkungFuer`, plus précis d'abord :
+ * la position, puis le modèle réglé, puis le standard) — est « direkt » et
+ * qu'aucun chantier ni A-Nr n'est nommé. Une position pauschale n'a pas à
+ * nommer de chantier : elle se répartit, et le contrôle la voit attribuée à
+ * sa règle, entre chevrons, pour que la liste dise pourquoi.
+ * Rend `null` si les positions ne sont pas lisibles : contrôle non exécuté.
+ */
+export function kostenFuerDiagnose(positionen, einstellungen) {
+  if (!Array.isArray(positionen)) return null;
+  const modell = kostenmodell(einstellungen || null);
+  return positionen.filter(Boolean).map((kp) => {
+    const wirkung = wirkungFuer(kp, modell);
+    const ziel = clean(kp.baustelle) || clean(kp.zielAnr);
+    return {
+      id: kp.id,
+      betragCt: Math.round((+kp.betrag || 0) * 100),
+      baustelle: ziel || (wirkung === "direkt" ? "" : `⟨${wirkung}⟩`),
+    };
+  });
+}
+
+/**
+ * r33 · Etappe 3 (Koordination) — LE REFUS DIT SON NOM. Quand `admin-accounts`
+ * refuse la liste (403 : le profil ne porte pas `ansicht.diagnose` côté
+ * serveur, ou la fonction n'est pas encore déployée), `konten` reste `null` et
+ * les deux contrôles qui en dépendent (⑤ Empfänger, ⑪ Rollen) se disaient
+ * « nicht geprüft » sans dire POURQUOI. Rend la phrase à afficher, ou `null`
+ * quand la liste a été lue.
+ */
+export function kontenLeseHinweis(error, data = null) {
+  if (!error && data && Array.isArray(data.profiles)) return null;
+  const st = kontenStatus(error);
+  const grund = st === 403
+    ? "Keine Berechtigung für die Konten-Liste"
+    : st === 0 ? "Konten-Liste nicht erreichbar (keine Verbindung)" : kontenFehlerText(st, "") ;
+  return `${grund} (admin-accounts${st ? ", HTTP " + st : ""}) — „Meldungen ohne Empfänger“ und „Rollen“ bleiben nicht geprüft.`;
+}
+
+/**
+ * Les comptes de la Disposition, vus par le contrôle ⑪ (« Rollen »).
+ * Source : la liste que l'écran des accès demande à la fonction de bord
+ * `admin-accounts` (action « list ») — la même, pas une seconde vérité.
+ * Ne comptent que les comptes `role === "disposition"` : un compte
+ * Mitarbeiter n'a pas de `drole` par construction, et le compter « sans
+ * rôle » serait un faux rouge sur toute l'entreprise. Les rôles admis sont
+ * les clés de la matrice DISPO_ALLOW — l'autorité, pas une liste recopiée.
+ * Rend `null` si la liste n'est pas lisible : contrôle non exécuté.
+ */
+export function rollenFuerDiagnose(profiles) {
+  if (!Array.isArray(profiles)) return null;
+  const erlaubt = Object.keys(DISPO_ALLOW);
+  return profiles
+    .filter((p) => p && p.role === "disposition")
+    .map((p) => ({
+      konto: clean(p.email) || String(p.id || "?"),
+      rollen: [p.drole, ...(Array.isArray(p.droles) ? p.droles : [])]
+        .map((r) => clean(r)).filter(Boolean)
+        .filter((r, i, a) => a.indexOf(r) === i),
+      erlaubteRollen: erlaubt,
+    }));
+}
+
+/**
+ * Les références du parc, vues par le contrôle ① (« Verweise ins Leere »).
+ * Deux liens et pas davantage, parce que ce sont les deux que l'écran du
+ * Fuhrpark tient pour vrais à chaque instant : le DÉTENTEUR courant d'un
+ * véhicule (`fahrzeug.mitarbeiterId`) et les affectations OUVERTES
+ * (`zuordnung` sans `bis`), chacune vers son véhicule et son salarié. Une
+ * affectation terminée peut viser un véhicule sorti du parc sans que rien ne
+ * soit cassé : c'est de l'histoire, pas une référence, et on ne la juge pas.
+ * Rend `null` si le parc ou les salariés ne sont pas lisibles.
+ */
+export function referenzenFuerDiagnose({ fahrzeuge, zuordnungen, mitarbeiter }) {
+  if (!Array.isArray(fahrzeuge) || !Array.isArray(mitarbeiter)) return null;
+  const referenzen = [];
+  for (const f of fahrzeuge) {
+    if (f && f.id && f.mitarbeiterId)
+      referenzen.push({ von: `fahrzeug:${f.id}`, feld: "mitarbeiterId", zielTyp: "mitarbeiter", zielId: f.mitarbeiterId });
+  }
+  for (const z of (Array.isArray(zuordnungen) ? zuordnungen : [])) {
+    if (!z || z.bis) continue;
+    if (z.fahrzeugId)
+      referenzen.push({ von: `zuordnung:${z.id}`, feld: "fahrzeugId", zielTyp: "fahrzeug", zielId: z.fahrzeugId });
+    if (z.mitarbeiterId)
+      referenzen.push({ von: `zuordnung:${z.id}`, feld: "mitarbeiterId", zielTyp: "mitarbeiter", zielId: z.mitarbeiterId });
+  }
+  return {
+    referenzen,
+    vorhandeneIds: {
+      fahrzeug: fahrzeuge.filter((f) => f && f.id).map((f) => f.id),
+      mitarbeiter: mitarbeiter.filter((m) => m && m.id).map((m) => m.id),
+    },
+  };
+}
+
+/**
+ * Les cloches et leurs adresses, vues par le contrôle ⑤ (« Meldungen ohne
+ * Empfänger »).
+ *
+ * 24.09.2026 — CE CONTRÔLE SE DISAIT « NICHT GEPRÜFT » DEPUIS TOUJOURS, et le
+ * motif écrit dans l'écran était « la cloche est par profil : pas de vue
+ * globale ici ». C'était vrai de l'API du dépôt, dont `list(who)` ne rend que
+ * ce qui revient à UNE personne. Ce n'était pas vrai du magasin : les cloches
+ * vivent toutes dans un SEUL tableau, `state:notifv2`, et chacune porte son
+ * adresse. La vue globale existait, elle n'était pas demandée.
+ *
+ * Rend `null` dès que la liste n'est pas un tableau : non exécuté, jamais vert.
+ */
+export function meldungenFuerDiagnose(rohe) {
+  if (!Array.isArray(rohe)) return null;
+  return rohe.filter(Boolean).map((n) => ({ id: n.id, an: clean(n.an) }));
+}
+
+/**
+ * Les adresses qu'une cloche peut porter sans tomber dans le vide.
+ *
+ * LE VOCABULAIRE EST CELUI DE `notifications/logic.js#passtZuWho`, et il a
+ * cinq formes, pas une de plus : le tronc commun `dispo`, un profil de la
+ * Disposition `dispo:<drole>`, tous les salariés `ma:*`, un salarié nommé
+ * `ma:<id>`, un compte nommé `konto:<id>`. Les rôles admis sont les clés de
+ * `DISPO_ALLOW`, l'autorité de la maison, pas une liste recopiée ici.
+ *
+ * POURQUOI LES DEUX SOURCES SONT EXIGÉES, et c'est le cœur de cette fonction.
+ * Si les comptes n'étaient pas lisibles et qu'on répondait quand même, toute
+ * adresse `konto:<id>` serait comptée comme n'atteignant personne : le
+ * contrôle accuserait l'app d'un défaut qui n'existe pas, sur la seule foi
+ * d'une lecture manquée. Un contrôle qui crie à tort finit désarmé. On préfère
+ * donc « nicht geprüft » à un rouge inventé — la règle du module, appliquée à
+ * l'endroit précis où elle coûte quelque chose.
+ */
+export function gueltigeZieleFuerDiagnose({ mitarbeiter, konten }) {
+  if (!Array.isArray(mitarbeiter) || !Array.isArray(konten)) return null;
+  const ziele = ["dispo", "ma:*"];
+  for (const rolle of Object.keys(DISPO_ALLOW)) ziele.push("dispo:" + rolle);
+  for (const m of mitarbeiter) if (m && m.id) ziele.push("ma:" + m.id);
+  for (const k of konten) if (k && k.id) ziele.push("konto:" + k.id);
+  return ziele.filter((z, i, a) => a.indexOf(z) === i);
+}
+
+/**
+ * Les portes écrivantes et leur trace, vues par le contrôle ⑥ (« Aktionen
+ * ohne Verlauf »).
+ *
+ * LA SOURCE EST UNE MESURE DÉJÀ FAITE, et c'est volontaire. Le registre du
+ * Gate Sweep (`src/diagnose/gate-sweep.json`) juge chaque porte du dépôt sur
+ * onze contrôles, dont AUDIT : « ce geste laisse-t-il une ligne au Verlauf ».
+ * Refaire ce jugement ici donnerait une seconde vérité, et deux vérités qui
+ * divergent valent moins qu'une. On lit donc la sienne, et on dit d'où elle
+ * vient et de quand — un écran qui tairait la date ferait passer une photo
+ * pour un direct.
+ *
+ * 24.09.2026 — ORDRE DE WILFRID : « toutes les portes doivent être mesurées ».
+ * La première version de cette fonction ÉCARTAIT les portes dont le contrôle
+ * AUDIT est « ohne » — sept ce jour-là, des quittances de lecture, une cloche
+ * et trois primitives de stockage. Les écarter revenait à faire disparaître la
+ * question au lieu d'y répondre. Elles sont désormais RENDUES, avec
+ * `hatVerlauf: null` et le code de leur dispense dans `befreit` ; le contrôle
+ * les compte, les nomme, et rougit sur toute porte qui n'aurait ni verdict ni
+ * dispense écrite. Aucune porte ne sort plus du compte en silence.
+ *
+ * Les dispenses ne sont pas les miennes : elles viennent de la liste BEKANNT
+ * du banc n°158, et deux d'entre elles ont été tranchées par Wilfrid lui-même
+ * (Q8 : une LECTURE ne va pas au Verlauf universel). Ce collecteur ne les
+ * accorde pas, il les TRANSMET avec leur code, pour qu'elles restent lisibles
+ * et contestables.
+ *
+ * Rend `null` si le registre n'est pas lisible ou ne porte aucune porte
+ * écrivante : contrôle non exécuté, jamais vert par défaut.
+ */
+export function aktionenFuerDiagnose(registre) {
+  const tore = registre && Array.isArray(registre.tore) ? registre.tore : null;
+  if (!tore) return null;
+  const schreibend = tore.filter((t) => t && t.schreibend);
+  if (!schreibend.length) return null;
+  return schreibend.map((t) => {
+    const audit = (t.kontrollen || {}).AUDIT || null;
+    const stand = audit ? audit.stand : null;
+    return {
+      id: clean(t.porte) || "?",
+      typ: clean(t.modul) || "?",
+      hatVerlauf: stand === "gruen" ? true : (stand === "rot" ? false : null),
+      befreit: stand === "gruen" || stand === "rot" ? null : (clean(audit && audit.grund) || ""),
+    };
+  });
+}
+
+/** D'où vient le verdict du contrôle ⑥, et de quand. Rend "" si le registre
+ *  ne le dit pas : mieux vaut pas de mention qu'une mention inventée. */
+export function aktionenQuelleFuerDiagnose(registre) {
+  if (!registre) return "";
+  const wann = clean(registre.erzeugtAm).slice(0, 10);
+  const woher = clean(registre.quelle) || "Gate Sweep";
+  return wann ? `${woher}, ${wann}` : woher;
+}
+
+/**
+ * La marque de divergence, vue par le contrôle ⑫.
+ *
+ * CE QU'EST UNE MARQUE DE DIVERGENCE. Quand un geste lourd — sortie d'usine,
+ * restauration, cascade de suppression — n'atteint pas le second étage (les
+ * tables), la maison POSE une marque : elle déclare savoir que le magasin et
+ * les tables ne disent plus la même chose. Lever cette marque exige un motif
+ * signé par un humain, par conception du serveur : c'est un humain qui
+ * affirme que les deux étages se sont rejoints, jamais un programme.
+ *
+ * 24.09.2026, DÉCISION DE WILFRID. Mesuré le 17.09 par la porte SQL sur les
+ * DEUX mondes : une marque OUVERTE depuis le 12.09, posée par la migration
+ * elle-même, jamais levée — et `divergenz_offen()`, la fonction qui la
+ * révèle, ouverte à tout compte connecté mais appelée par AUCUN fichier de
+ * `src/`. La maison écrivait un avertissement que personne ne lisait.
+ *
+ * ON LIT LA TABLE PLUTÔT QUE `divergenz_offen()`, et c'est délibéré : la
+ * fonction rend un booléen, et un booléen ne dit ni depuis quand ni pourquoi.
+ * Un écran qui afficherait « divergence ouverte » sans le motif ni la date
+ * n'aiderait personne à décider ; il inviterait même à lever la marque sans
+ * savoir ce qu'on signe. La table porte les deux.
+ *
+ * La PLUS ANCIENNE des marques ouvertes est celle qui compte : c'est depuis
+ * elle que la maison diverge. Rend `null` si la liste n'est pas lisible —
+ * contrôle non exécuté, jamais vert par défaut.
+ */
+export function divergenzFuerDiagnose(marken) {
+  if (!Array.isArray(marken)) return null;
+  const offen = marken.filter((m) => m && !m.aufgehoben_am);
+  if (!offen.length) return { offen: false, anzahl: 0, seit: "", geste: "", wer: "", grund: "" };
+  const aelteste = offen.slice().sort((a, b) =>
+    String(a.gesetzt_am || "").localeCompare(String(b.gesetzt_am || "")))[0];
+  return {
+    offen: true,
+    anzahl: offen.length,
+    seit: clean(aelteste.gesetzt_am).slice(0, 10),
+    geste: clean(aelteste.geste),
+    wer: clean(aelteste.wer),
+    grund: clean(aelteste.grund),
+  };
+}

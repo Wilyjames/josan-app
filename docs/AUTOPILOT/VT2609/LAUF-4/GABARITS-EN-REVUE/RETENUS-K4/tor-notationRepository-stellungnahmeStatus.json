@@ -1,0 +1,10 @@
+{
+  "familie": "tor-notationRepository-stellungnahmeStatus",
+  "schirm": "notation",
+  "braucht": ["id", "status"],
+  "toren": ["notationRepository.stellungnahmeStatus"],
+  "schritte": [
+    { "klick": "[data-notation-key=\"${eingabe.id}\"] [data-anker=\"notation.notation.stellungnahme-status\"][data-wert=\"${eingabe.status}\"]" }
+  ],
+  "anmerkung": "Idiome de l'app : UNE CLEF PAR RANGÉE, UNE ANCRE FIXE PAR GESTE À L'INTÉRIEUR. La rangée porte data-notation-key={s.id} (StellungnahmeBereich.jsx:750) et le bouton porte data-anker=\"notation.notation.stellungnahme-status\" AVEC data-wert=\"erledigt\" (:766), juste à côté du stellungnahme-loeschen déjà posé. Un seul pas : erledigen(s.id) (:659-661) appelle no.stellungnahmeStatus({ id, status: \"erledigt\" }) DIRECTEMENT, sans frage(), donc aucune .frage-box n'est rendue et il n'y a ni fuelle ni bestaetige. LE SÉLECTEUR VISE PAR data-wert ET C'EST VOULU : le Drehbuch demande deux statuts, \"erledigt\" (4 gestes) et \"offen\" (2 gestes, teamleiter|veraltet et gf|ohne-r2, qui attendent ok), et l'écran N'OFFRE AUCUN BOUTON POUR \"offen\" — seul data-wert=\"erledigt\" existe dans tout src/. Viser [data-wert=\"${eingabe.status}\"] sert donc exactement ce que l'app offre et ne trouve rien pour \"offen\", au lieu de cliquer \"erledigt\" en prétendant avoir mis \"offen\" : un gabarit qui ment sur le statut posé serait pire qu'un trou. Les deux gestes \"offen\" restent donc à combler et leur obstacle n'est pas le gabarit, c'est l'écran qui ne sait pas remettre une Stellungnahme à \"offen\" — à K4 (le Drehbuch demande un statut que l'écran ne peut pas poser) ou à un lot ANC (poser le bouton manquant avec data-wert=\"offen\")."
+}

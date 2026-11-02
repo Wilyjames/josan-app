@@ -1,0 +1,429 @@
+{
+  "joue_le": "2026-09-11T17:34:44.037Z",
+  "rapport": "VT2609-RZ-fuhrpark-rz-dok-fuhrpark-postfach.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-fuhrpark --filtre rz-dok-fuhrpark-postfach",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-dok-fuhrpark-postfach",
+      "origine": "Wortlaut n°189 (11.09.2026) · preuve 9 : l'archive du Fahrzeugpostfach, prouvée sur un témoin déposé par l'écran et qui y reste (la ligne de Verlauf se lit sous la chefin)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Fuhrpark"
+        },
+        {
+          "ok": true,
+          "phrase": "écran « FUHRPARK › Fahrzeugpostfach » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la liste des véhicules est rendue (lu : 8)"
+        },
+        {
+          "ok": true,
+          "phrase": "chaque véhicule porte sa porte « 📮 Postfach öffnen » (lu : [\"span\"] — un `span[role=button]` est la forme voulue, n°406)"
+        },
+        {
+          "ok": true,
+          "phrase": "la fiche de « 🚗 AB-VT 2608 · Pritsche Aschaffenburg » s'ouvre (0 document(s) avant le témoin)"
+        },
+        {
+          "ok": true,
+          "phrase": "la fiche du Fahrzeugpostfach est montée (.modal-bg > .modal)"
+        },
+        {
+          "ok": true,
+          "phrase": "la fiche porte l'entrée de fichier du dépôt (FuhrparkBereich.jsx l.1018 : `<input type=\"file\">` caché, que « 📎 Dokument hochladen » déclenche — `uploadFile` la sert directement, sans passer par le clic)"
+        },
+        {
+          "ok": true,
+          "phrase": "le témoin « vt2609-fuhrpark-temoin.png » est déposé au Fahrzeugpostfach de « 🚗 AB-VT 2608 · Pritsche Aschaffenburg » et Y RESTE (toasts : [] ; pièces lues : [\"📄 vt2609-fuhrpark-temoin.png\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "la fiche porte le bouton « ⬇ Postfach herunterladen (1) », actif (lu : {\"text\":\"⬇ Postfach herunterladen (1)\",\"aus\":false,\"anzahl\":1})"
+        },
+        {
+          "ok": true,
+          "phrase": "c'est bien le même bouton que le Baustellen-Postfach (lu : « ⬇ Postfach herunterladen (1) »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le compte du bouton a suivi le dépôt (lu : 1, au moins le témoin)"
+        },
+        {
+          "ok": true,
+          "phrase": "le .zip du véhicule arrive dans C:\\Users\\wilfr\\josan-app\\scripts\\v10\\tmp\\dok\\fuhrpark-postfach-20260911-193512 en 10.7s"
+        },
+        {
+          "ok": true,
+          "phrase": "le fichier porte le nom que la porte promet pour un véhicule (lu : « Josan_Postfach_Fahrzeug_AB-VT-2608-Pritsche-Aschaffenburg_2026-10-08.zip »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le nom du fichier dit DE QUEL véhicule il s'agit (« AB-VT-2608 » dans « Josan_Postfach_Fahrzeug_AB-VT-2608-Pritsche-Aschaffenburg_2026-10-08.zip »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le toast « ✓ Postfach heruntergeladen … » paraît (lu : [\"✓ Übergabeprotokoll (unterschrieben) im Fahrzeugpostfach abgelegt\",\"✓ Postfach heruntergeladen — 2 Datei(en)\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'archive commence par « PK\\x03\\x04 » (lu : true, 22107 octets)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'archive contient « 000_Inhaltsverzeichnis.pdf » (entrées : [\"001_vt2609-fuhrpark-temoin.png\",\"000_Inhaltsverzeichnis.pdf\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "le témoin déposé il y a un instant ressort de l'archive, numéroté (« vt2609-fuhrpark-temoin.png » → [\"001_vt2609-fuhrpark-temoin.png\"]) — la pièce téléchargée est bien celle du Postfach de ce véhicule, pas une archive vide qui porterait le bon nom"
+        },
+        {
+          "ok": true,
+          "phrase": "l'archive porte l'inventaire ET au moins une pièce (lu : 2 entrées)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'inventaire est un vrai PDF (en-tête « %PDF- »)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'inventaire se nomme « Fahrzeugpostfach » (et non « Baustellen-Postfach ») : la pièce sait de quelle boîte elle sort"
+        },
+        {
+          "ok": true,
+          "phrase": "l'inventaire porte son tableau « Inhalt des Postfachs »"
+        },
+        {
+          "ok": true,
+          "phrase": "l'inventaire NOMME le témoin (« vt2609-fuhrpark-temoin.png ») : chaque ligne de la liste correspond bien à un fichier de l'archive"
+        },
+        {
+          "ok": true,
+          "phrase": "l'inventaire dit DE QUEL véhicule il parle (« AB-VT 2608 · Pritsche Aschaffenburg »)"
+        },
+        {
+          "ok": true,
+          "phrase": "témoin : la même fiche s'ouvre aussi depuis « Auto ↔ Mitarbeiter » (boutons lus : [\"📮 Fahrzeugpostfach (1)\",\"📮 Fahrzeugpostfach (0)\",\"📮 Fahrzeugpostfach (0)\",\"📮 Fahrzeugpostfach (0)\",\"📮 Fahrzeugpostfach (0)\",\"📮 Fahrzeugpostfach (0)\",\"📮 Fahrzeugpostfach (0)\",\"📮 Fahrzeugpostfach (0)\"])"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "anfang": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG",
+            "KOMMUNIKATION 2",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "PROTOKOLL",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Mitteilungen 2",
+            "Meine Aufgaben",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Versicherung",
+            "Kfz-Kosten",
+            "Dokumentation",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "menue_eintraege": [
+          "Monat & Statistik",
+          "Wochenplan",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "Datencenter",
+          "Mitteilungen 2",
+          "Meine Aufgaben",
+          "Fahrgemeinschaft",
+          "Fahrzeugliste",
+          "Auto ↔ Mitarbeiter",
+          "Übergabe-Protokolle",
+          "Fahrzeugpostfach",
+          "Führerscheine",
+          "ADAC",
+          "TÜV & Wartung",
+          "Ereignisse",
+          "Fahrten je Fahrzeug",
+          "Versicherung",
+          "Kfz-Kosten",
+          "Dokumentation",
+          "Mein Konto",
+          "Showroom"
+        ],
+        "verlauf_eintrag_im_menu": false,
+        "navi_wahl_fuhrpark_fahrzeugpostfach": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
+        "navigation": {
+          "ok": true,
+          "aktiv": "Fahrzeugpostfach",
+          "gewollt": "Fahrzeugpostfach"
+        },
+        "fahrzeuge": [
+          {
+            "index": 0,
+            "titel": "🚗 AB-VT 2608 · Pritsche Aschaffenburg",
+            "chip": "0 DOKUMENT(E)",
+            "anzahl": 0,
+            "knopf": true,
+            "knopfTag": "span"
+          },
+          {
+            "index": 1,
+            "titel": "🚗 DA-VT 2605 · Transporter Darmstadt",
+            "chip": "0 DOKUMENT(E)",
+            "anzahl": 0,
+            "knopf": true,
+            "knopfTag": "span"
+          },
+          {
+            "index": 2,
+            "titel": "🚗 F-VT 2601 · Transporter Frankfurt",
+            "chip": "0 DOKUMENT(E)",
+            "anzahl": 0,
+            "knopf": true,
+            "knopfTag": "span"
+          },
+          {
+            "index": 3,
+            "titel": "🚗 KA-VT 2603 · Pritsche Karlsruhe",
+            "chip": "0 DOKUMENT(E)",
+            "anzahl": 0,
+            "knopf": true,
+            "knopfTag": "span"
+          },
+          {
+            "index": 4,
+            "titel": "🚗 KL-VT 2607 · Kombi Kaiserslautern",
+            "chip": "0 DOKUMENT(E)",
+            "anzahl": 0,
+            "knopf": true,
+            "knopfTag": "span"
+          },
+          {
+            "index": 5,
+            "titel": "🚗 MA-VT 2602 · Kombi Mannheim",
+            "chip": "0 DOKUMENT(E)",
+            "anzahl": 0,
+            "knopf": true,
+            "knopfTag": "span"
+          },
+          {
+            "index": 6,
+            "titel": "🚗 N-VT 2606 · Sprinter Nürnberg",
+            "chip": "0 DOKUMENT(E)",
+            "anzahl": 0,
+            "knopf": true,
+            "knopfTag": "span"
+          },
+          {
+            "index": 7,
+            "titel": "🚗 SB-VT 2604 · Kombi Saarbrücken",
+            "chip": "0 DOKUMENT(E)",
+            "anzahl": 0,
+            "knopf": true,
+            "knopfTag": "span"
+          }
+        ],
+        "gewaehltes_fahrzeug": {
+          "index": 0,
+          "titel": "🚗 AB-VT 2608 · Pritsche Aschaffenburg",
+          "chip": "0 DOKUMENT(E)",
+          "anzahl": 0,
+          "knopf": true,
+          "knopfTag": "span"
+        },
+        "fiche_vor_temoin": {
+          "titel": "📮 Fahrzeugpostfach · AB-VT 2608 · Pritsche Aschaffenburg ×",
+          "knopf": {
+            "text": "⬇ Postfach herunterladen",
+            "aus": true,
+            "anzahl": 0
+          },
+          "dokumente": []
+        },
+        "temoin_datei": {
+          "pfad": "C:\\Users\\wilfr\\josan-app\\scripts\\v10\\tmp\\vt2609-fuhrpark-temoin.png",
+          "name": "vt2609-fuhrpark-temoin.png",
+          "octets": 68,
+          "eingabe_gefunden": true
+        },
+        "temoin_hinterlassen": {
+          "abgelegt": true,
+          "name": "vt2609-fuhrpark-temoin.png",
+          "fahrzeug": "🚗 AB-VT 2608 · Pritsche Aschaffenburg",
+          "bleibt": true,
+          "warum": "le retrait passerait par `fahrzeugDokumentLoeschen`, qui détruit le binaire pour de bon (FuhrparkBereich.jsx l.990-997, « unwiderruflich ») : on ne joue pas une porte de destruction pour ranger.",
+          "toasts": []
+        },
+        "fiche": {
+          "titel": "📮 Fahrzeugpostfach · AB-VT 2608 · Pritsche Aschaffenburg ×",
+          "knopf": {
+            "text": "⬇ Postfach herunterladen (1)",
+            "aus": false,
+            "anzahl": 1
+          },
+          "dokumente": [
+            "📄 vt2609-fuhrpark-temoin.png"
+          ]
+        },
+        "download": {
+          "ok": true,
+          "dateien": [
+            {
+              "name": "Josan_Postfach_Fahrzeug_AB-VT-2608-Pritsche-Aschaffenburg_2026-10-08.zip",
+              "groesse": 22107
+            }
+          ],
+          "ordner": "C:\\Users\\wilfr\\josan-app\\scripts\\v10\\tmp\\dok\\fuhrpark-postfach-20260911-193512",
+          "toasts": [
+            {
+              "typ": "ok",
+              "text": "✓ Übergabeprotokoll (unterschrieben) im Fahrzeugpostfach abgelegt"
+            },
+            {
+              "typ": "ok",
+              "text": "✓ Postfach heruntergeladen — 2 Datei(en)"
+            }
+          ],
+          "dauer_s": 10.7,
+          "grund": ""
+        },
+        "datei": {
+          "name": "Josan_Postfach_Fahrzeug_AB-VT-2608-Pritsche-Aschaffenburg_2026-10-08.zip",
+          "groesse": 22107
+        },
+        "kennzeichen_erwartet": "AB-VT-2608",
+        "zip": {
+          "groesse": 22107,
+          "pk": true,
+          "motor": "fflate",
+          "namen": [
+            "001_vt2609-fuhrpark-temoin.png",
+            "000_Inhaltsverzeichnis.pdf"
+          ],
+          "fehler": ""
+        },
+        "temoin_im_archiv": [
+          "001_vt2609-fuhrpark-temoin.png"
+        ],
+        "verzeichnis_pdf": {
+          "groesse": 67647,
+          "kopf": "%PDF-",
+          "seiten": 1,
+          "fehler": "",
+          "textAnfang": "Dieses Verzeichnis liegt dem Archiv bei. Jede Zeile entspricht einer Datei im Archiv; die Nummer am Dateinamen ist die Nummer in dieser Liste. Inhalt des Postfachs Nr. Datei Art Datum Hinterlegt von Bemerkung 1 vt2609-fuhrpark-temoin.png Übergabeprotokoll (unterschrieben) 08.10.2026 Fuhrpark-Manager vt2609-fuhrpark-temoin.png JOSAN-BAHNBETRIEB Einsatzplanung & Controlling Fahrzeugpostfach AB-VT 26"
+        },
+        "fiche_geschlossen": true,
+        "navi_wahl_fuhrpark_auto_mitarbeiter": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
+        "postfach_portes_zuordnung": [
+          "📮 Fahrzeugpostfach (1)",
+          "📮 Fahrzeugpostfach (0)",
+          "📮 Fahrzeugpostfach (0)",
+          "📮 Fahrzeugpostfach (0)",
+          "📮 Fahrzeugpostfach (0)",
+          "📮 Fahrzeugpostfach (0)",
+          "📮 Fahrzeugpostfach (0)",
+          "📮 Fahrzeugpostfach (0)"
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-fuhrpark",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T18:34:49.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

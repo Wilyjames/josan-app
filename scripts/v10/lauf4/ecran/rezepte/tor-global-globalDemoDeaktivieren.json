@@ -1,0 +1,14 @@
+{
+  "familie": "tor-global-globalDemoDeaktivieren",
+  "schirm": "diagnose",
+  "braucht": [],
+  "toren": [
+    "global.globalDemoDeaktivieren"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"dg.master-schalter\"] button.btn-mini:has-text(\"Demo AUSSCHALTEN\")"
+    }
+  ],
+  "anmerkung": "Vue « diagnose » (DiagnoseView.jsx). Ancres relues à la tête l4c-k2 ca8ba175d. AUCUN DES QUATRE BOUTONS DE CE GROUPE NE PORTE D'ANCRE : DiagnoseView.jsx n'en pose que sept (dg.pruefungen :227, dg.reparieren :274, dg.master-schalter :1006, dg.system-health :1055, diagnose.fehler.zahl :1088, diagnose.fehler.liste :1089, diagnose.echtzeit.kanal :1149), et pas une sur les boutons d'action. Les noms que la carte de CET donne pour ces portes (master-protokolle-leeren, master-dashboards-zuruecksetzen, master-backup-mois-reouvert, master-demo-globale-on/off) sont des FICHES de src/diagnose/seiten-abdeckung.json, pas des ancres du DOM : ankerPruefen les refuse tous les cinq. Les pas visent donc la classe et le libellé allemand, comme la maison le fait ailleurs. Même bouton que `global.globalDemoAktivieren`, sous l'ancre réelle `dg.master-schalter` (:1006) ; c'est le LIBELLÉ qui sépare les deux portes — `{demoAn ? tt(\"Demo AUSSCHALTEN\") : tt(\"Demo einschalten\")}` (:1013-1014). Viser le libellé d'extinction donne la même garde gratuite qu'à sa sœur : démo déjà éteinte, le bouton porte l'autre mot, le pas ne trouve rien et le geste le dit, au lieu d'ALLUMER la démo en croyant l'éteindre. AUCUN `bestaetige`, ET C'EST UNE MESURE, PAS UN OUBLI : `demoSchalten` (:926) appelle `globalDemoDeaktivieren(wer, \"master\")` DIRECTEMENT dans la branche `if (demoAn)` ; seule la branche d'allumage ouvre une `frage` (:928-930). Un `bestaetige` posé ici attendrait une boîte qui ne s'ouvre jamais. L'ASYMÉTRIE EST DANS L'APP : on demande confirmation pour faire basculer la maison en démo, pas pour la ramener au réel. `braucht` est vide pour la même raison que chez sa sœur : `akteur` et `rolle` sont dans le geste, mais l'écran prend le nom de `adminName()` et écrit \"master\" en dur."
+}

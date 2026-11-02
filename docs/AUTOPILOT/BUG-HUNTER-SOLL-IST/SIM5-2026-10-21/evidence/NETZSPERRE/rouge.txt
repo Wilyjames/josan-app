@@ -1,0 +1,12 @@
+# ROUGE D'ABORD — la sentinelle jouee AVANT que la serrure existe.
+# Noter le cas ③ : 64 ms. Ce ne sont pas 64 ms de calcul, c'est une VRAIE
+# requete sortie vers l'hote de production, qui a echoue parce que le
+# pare-feu de ce conteneur l'a refusee. Sur une machine ouverte, elle part.
+
+     × ① LA SERRURE EST POSEE, et elle se nomme 5ms
+     × ② TOUS LES CHEMINS DE SORTIE SONT TENUS — pas seulement `fetch` 1ms
+     × ③ UNE SORTIE VERS UN HOTE LOINTAIN ECHOUE IMMEDIATEMENT, et elle est COMPTEE 50ms
+     × ④ LOCALHOST N'EST PAS TENU — un banc qui parle a un serveur local garde sa route 1ms
+     × ⑤ LA SERRURE S'EFFACE DEVANT LE BOUCHON D'UN BANC — simuler le reseau reste permis 1ms
+AssertionError: `globalThis.__netzsperre` : la serrure s'annonce, sinon rien ne la verifie: expected undefined to be truthy
+      Tests  5 failed (5)

@@ -1,0 +1,166 @@
+{
+ "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1616)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "daten": 6,
+  "akteur": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1,
+  "mitarbeiterName": 1,
+  "baustelle": 1,
+  "von": 1,
+  "bis": 1,
+  "grund": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft",
+  "unterkunft: unterkunft › unterkunft-entscheidung",
+  "verwaltung: unterkunft › unterkunft-entscheidung"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "daten": {
+    "mitarbeiterId": "m05",
+    "mitarbeiterName": "Lukas Brandt",
+    "baustelle": "VT2609-B07 Kaiserslautern",
+    "von": "2026-12-02",
+    "bis": "2026-12-09",
+    "grund": "Anfahrt über 400 km",
+    "quelle": "hand"
+   },
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_entscheidungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : un candidat à une décision de logement ajouté à la main (ou par la Prüfung automatique), dans la liste kandidaten de state:unterkunft_entscheidungen (unterkunftEntscheidungRepository.kandidatHinzufuegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.kandidat-neu.anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.kandidat-neu.anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.kandidat-neu.anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.kandidat-neu.anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-04|unterkunft|ohne-m2|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.kandidat-neu.anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.kandidat-neu.anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-11|unterkunft|kandidat|M04-B08#woche3",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "mitarbeiterName",
+    "baustelle",
+    "von",
+    "bis",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": [
+  {
+   "profil": "unterkunft",
+   "funktion": "Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13) › Un cas de logement montre sa formule, sa source, son économie et son urgence, et dit ce qu'il n'a pas mesuré",
+   "input": "Ouvrir UNTERKUNFT > « Entscheidung » sur la démo ; ouvrir un cas de unterkunft-entscheidung.liste.",
+   "anker": "ue-r1",
+   "szenario": "U|unterkunft-entscheidung|ue-r1"
+  }
+ ]
+}

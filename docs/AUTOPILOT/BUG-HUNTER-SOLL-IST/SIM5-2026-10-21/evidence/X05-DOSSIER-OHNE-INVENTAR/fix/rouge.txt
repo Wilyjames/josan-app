@@ -1,0 +1,131 @@
+SIM5 · O4 · BLANC-O4-X05-04 — LE ROUGE
+====================================================================
+Decision CONSIGNES §0 bis « 22.10 — BLANC-O4-X05-04 » (coordinateur
+cloud, delegation de Wilfrid, hors des trois reserves), sim5/kampagne
+12cf954ff. Deux sites : dokumentation/repository.js:1411 et :1468.
+
+LE ROUGE INJECTE LA PANNE A UNE FRONTIERE REELLE, et le banc dit pourquoi.
+La clause ① le MESURE : six donnees hostiles acceptees par la porte
+publique, six inventaires produits. postfachVerzeichnis impose toujours un
+titre (logic.js:877-879), donc la levee « Kein gültiges Dokument »
+(pd.js:126) que mon inventaire d hier citait est HORS D ATTEINTE sur ce
+chemin — c etait faux, et c est corrige. Ce qui reste atteignable est
+l import() DYNAMIQUE du chunk pdf, que les deux portes font a l appel :
+un chunk qui ne descend pas est le cas ordinaire du decoupage de code.
+
+Quatre clauses tombent :
+  ③ le dossier ne porte pas la note et la porte ne dit rien
+  ④ aucune note a lire
+  ⑤ le zip est VIDE — et il se telechargeait avec un ✓
+  ⑧ la phrase de l avertissement n existe dans aucune des cinq langues
+====================================================================
+
+ RUN  v4.1.11 /home/user/josan-app
+
+stderr | src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js > SIM5 X05 · A — postfachArchiv > ③ LE DEFAUT — l inventaire a echoue : le dossier le PORTE et le DIT
+[dokumentation] Verzeichnis-PDF Error: Chunk konnte nicht geladen werden
+    at pdfBytes (/home/user/josan-app/src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js:47:33)
+    at Object.postfachArchiv (/home/user/josan-app/src/modules/dokumentation/repository.js:1467:25)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at /home/user/josan-app/src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js:86:15
+    at file:///home/user/josan-app/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js > SIM5 X05 · A — postfachArchiv > ④ la note dit CE QUI manque et POURQUOI, en allemand
+[dokumentation] Verzeichnis-PDF Error: Chunk konnte nicht geladen werden
+    at pdfBytes (/home/user/josan-app/src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js:47:33)
+    at Object.postfachArchiv (/home/user/josan-app/src/modules/dokumentation/repository.js:1467:25)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at /home/user/josan-app/src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js:98:15
+    at file:///home/user/josan-app/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+stderr | src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js > SIM5 X05 · A — postfachArchiv > ⑤ et le dossier est LIVRE : tout le reste est intact
+[dokumentation] Verzeichnis-PDF Error: Chunk konnte nicht geladen werden
+    at pdfBytes (/home/user/josan-app/src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js:47:33)
+    at Object.postfachArchiv (/home/user/josan-app/src/modules/dokumentation/repository.js:1467:25)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at /home/user/josan-app/src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js:107:15
+    at file:///home/user/josan-app/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+
+ ❯ src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js (8 tests | 4 failed) 5468ms
+     × ③ LE DEFAUT — l inventaire a echoue : le dossier le PORTE et le DIT 278ms
+     × ④ la note dit CE QUI manque et POURQUOI, en allemand 199ms
+     × ⑤ et le dossier est LIVRE : tout le reste est intact 111ms
+     × ⑧ l avertissement n est pas qu allemand 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js > SIM5 X05 · A — postfachArchiv > ③ LE DEFAUT — l inventaire a echoue : le dossier le PORTE et le DIT
+AssertionError: la note manque : : expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js:91:53
+     89|     // (a) la note VOYAGE avec le dossier — c est elle qu on relira da…
+     90|     const note = n.find((x) => /fehlt\.txt$/.test(x));
+     91|     expect(note, `la note manque : ${n.join(",")}`).toBeTruthy();
+       |                                                     ^
+     92|     // (b) et la porte le REND, pour que l ecran puisse avertir
+     93|     expect(r.verzeichnisFehlt, "la porte nomme le motif").toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js > SIM5 X05 · A — postfachArchiv > ④ la note dit CE QUI manque et POURQUOI, en allemand
+AssertionError: ce qui manque: expected '' to match /Inhaltsverzeichnis/
+
+- Expected:
+/Inhaltsverzeichnis/
+
++ Received:
+""
+
+ ❯ src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js:100:32
+     98|     const r = await (await porte()).postfachArchiv({ art: "baustelle",…
+     99|     const t = texte(r.daten, noms(r.daten).find((x) => /fehlt\.txt$/.t…
+    100|     expect(t, "ce qui manque").toMatch(/Inhaltsverzeichnis/);
+       |                                ^
+    101|     expect(t, "l etat du dossier, avec le mot deja traduit").toMatch(/…
+    102|     expect(t, "le motif, pas seulement le fait").toMatch(/Chunk konnte…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js > SIM5 X05 · A — postfachArchiv > ⑤ et le dossier est LIVRE : tout le reste est intact
+AssertionError: la note s ajoute, elle ne remplace rien: expected 0 to be greater than 0
+ ❯ src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js:111:77
+    109|     expect(r.name, "il porte son nom").toMatch(/\.zip$/);
+    110|     // Ce n est pas une erreur : la piece manquante est l INDEX, pas l…
+    111|     expect(noms(r.daten).length, "la note s ajoute, elle ne remplace r…
+       |                                                                             ^
+    112|   }, 180000);
+    113| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js > SIM5 X05 · C — la phrase de l ecran existe dans les cinq langues > ⑧ l avertissement n est pas qu allemand
+AssertionError: fr n a pas la phrase: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/modules/dokumentation/__tests__/sim5-x05-ein-dossier-ohne-inventar-schweigt-nie.test.js:140:59
+    138|       const bloc = i18nAuto[langue];
+    139|       expect(bloc, langue).toBeTruthy();
+    140|       expect(bloc[PHRASE], `${langue} n a pas la phrase`).toBeTruthy();
+       |                                                           ^
+    141|       expect(bloc[PHRASE], `${langue} ne fait que recopier l allemand`…
+    142|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  18:39:54
+   Duration  13.04s (transform 9.19s, setup 6.99s, import 364ms, tests 5.47s, environment 0ms)
+

@@ -1,0 +1,372 @@
+{
+  "_": "VT10F · le SOL du monde (CONTRAT.md §2, refondu sur QUATORZE jours le 10.09.2026 au soir, ordre de Wilfrid : « transforme le test de 21 jours en un test de 14 jours sans rien perdre en information, garde la même vision »). Écrit À BLANC : aucune sonde, aucun navigateur, aucune base. Le monde se bâtit dans MEM par les PORTES (welt.js) et le calendrier se rejoue par les PORTES (kalender.js). Rien ici n'est un RÉSULTAT : les résultats sont dans orakel.json, DÉRIVÉS des moteurs. La correspondance fait par fait entre les 21 jours et les 14 est écrite dans docs/AUTOPILOT/VT10F/14-TAGE.md.",
+  "lauf": "VT10F",
+  "erzeugt": "2026-09-10",
+  "periode": { "von": "2026-09-24", "bis": "2026-10-07", "monate": ["2026-09", "2026-10"], "tage": 14 },
+  "phasen": [
+    { "id": "P1", "name": "SETUP", "von": "2026-09-24", "bis": "2026-09-25" },
+    { "id": "P2", "name": "MITARBEITER", "von": "2026-09-26", "bis": "2026-09-29" },
+    { "id": "P3", "name": "CASCADES", "von": "2026-09-30", "bis": "2026-10-03" },
+    { "id": "P4", "name": "WIRTSCHAFT", "von": "2026-10-04", "bis": "2026-10-06" },
+    { "id": "P5", "name": "FINAL", "von": "2026-10-07", "bis": "2026-10-07" }
+  ],
+  "_phasen": "Le temps MÉTIER du contrat §2, recoupé sur 14 jours : jeudi 24.09 → mercredi 07.10.2026. La fenêtre a été choisie pour que P3 (30.09–03.10) et ses cascades restent EXACTEMENT aux dates du contrat, que chaque mois porte CINQ jours ouvrés, deux week-ends et le Feiertag du 03.10, et que le changement de mois tombe au milieu. `kalenderSpielen(bis)` s'arrête à une date : passer `phaseBis('P3')` rejoue le monde jusqu'au 03.10 inclus. C'est ainsi que B04 se lit AVANT sa Rechnung (unvollständig) puis APRÈS (P5, le 07.10).",
+
+  "regeln": {
+    "arrondi_lohnkonfig": "none",
+    "_arrondi": "Rundung « none » : l'Auszahlung n'est PAS arrondie à l'euro — « Brutto − Abzüge = Auszahlung » se lit sans la Lohnart 2001 qui s'intercale (même régime que VT-LNS).",
+    "nurBestaetigt": true,
+    "_nurBestaetigt": "La porte de confirmation est BRANCHÉE (BESTAETIGUNG_PFLICHT_AB = 2026-08-04) : chaque Schicht des 14 jours doit être confirmée par son homme, sinon elle ne paie rien.",
+    "taux_multiples_de": 0.4,
+    "_taux": "Tous les taux (Grundlohn + Funktionszusatz) sont des multiples de 0,40 €, et TOUS les Grundlöhne sont des multiples de 1,20 €. MOTIF, et il est structurel : (a) une Schicht de 7,5 h / 9 h / 10 h / 11 h / 5,5 h nettes à un taux multiple de 0,40 € vaut un nombre ENTIER de centimes — l'arrondi de la Lohnart (n°230) ne mord jamais ; (b) un Ausgleich dérivé (une durée en MINUTES) à un taux multiple de 1,20 € vaut un nombre ENTIER de centimes par minute (taux×100/60), donc l'oracle se ferme au centime au lieu de tomber à 0,003 € près. Sur 14 jours, les Grundlöhne sont d'environ moitié plus hauts que sur 21 : dix jours ouvrés doivent rendre les MÊMES 24 000 € du contrat.",
+    "_zuschlag_paritaet": "Les Zuschläge doivent tomber sur un nombre PAIR de centimes, sinon aucun Ausgleich ne peut refermer l'écart (un pas de taux×100/60 est toujours pair). NZ = 1,875 × taux (Schicht 22:00-06:00) → pair si le taux est multiple de 0,80 € : la SEULE Schicht de nuit du monde est jouée à 36,00 €. SZ = 5,5 × taux (Schicht 11 h dans le dimanche) et FZ = 13,75 × taux (Schicht 11 h dans le Feiertag) → toujours pairs.",
+    "dokumentRegel": "auch_fehlend"
+  },
+
+  "profile": [
+    { "id": "master", "drole": "master", "name": "VT10F Master · Wilfrid Nya", "email": "vt10f.master@josan.de" },
+    { "id": "gf", "drole": "chefin", "name": "VT10F GF · Bettina Rau", "email": "vt10f.gf@josan.de" },
+    { "id": "teamleiter", "drole": "teamleiter", "name": "VT10F Teamleiter · Marco Lenz", "email": "vt10f.teamleiter@josan.de" },
+    { "id": "einsatzleiter", "drole": "einsatzleiter", "name": "VT10F Einsatzleitung · Marek Wolf", "email": "vt10f.einsatzleitung@josan.de" },
+    { "id": "lohn", "drole": "lohn", "name": "VT10F Lohn · Sabine Krug", "email": "vt10f.lohn@josan.de" },
+    { "id": "verwaltung", "drole": "verwaltung", "name": "VT10F Verwaltung · Petra Sommer", "email": "vt10f.verwaltung@josan.de" },
+    { "id": "material", "drole": "material", "name": "VT10F Material · Tobias Reim", "email": "vt10f.material@josan.de" },
+    { "id": "fuhrpark", "drole": "fuhrpark", "name": "VT10F Fuhrpark · Dennis Baum", "email": "vt10f.fuhrpark@josan.de" },
+    { "id": "kraftstoff", "drole": "kraftstoff", "name": "VT10F Kraftstoff · Hakan Öz", "email": "vt10f.kraftstoff@josan.de" },
+    { "id": "unterkunft", "drole": "unterkunft", "name": "VT10F Unterkunft · Rita Falk", "email": "vt10f.unterkunft@josan.de" },
+    { "id": "fahrgemeinschaft", "drole": "fahrgemeinschaft", "name": "VT10F Fahrgemeinschaft · Nils Broder", "email": "vt10f.fahrgemeinschaft@josan.de" },
+    { "id": "statistiker", "drole": "statistiker", "name": "VT10F Statistik · Jonas Reuter", "email": "vt10f.statistik@josan.de" },
+    { "id": "lnb", "drole": "lnb", "name": "VT10F LN-Management · Carla Ihde", "email": "vt10f.ln@josan.de" },
+    { "id": "projektmanager", "drole": "projektmanager", "name": "VT10F Projektmanager · Ruben Alt", "email": "vt10f.projekte@josan.de" },
+    { "id": "sakra", "drole": "mitarbeiter", "name": "T01 Adrian Kessler", "email": "vt10f.t01@josan.de", "maId": "t01" }
+  ],
+  "_profile": "Les QUINZE profils du contrat §3. Ce ne sont PAS des comptes serveur (le monde est à blanc, `callAdmin` n'existe pas ici) : ce sont les ACTEURS sous lesquels les portes se poussent (`alsAkteur`, n°159). Chaque geste du monde porte l'un de ces noms et son `drole` — c'est ce que la Rollenwache des repositories juge, et ce que le Verlauf écrit. Le quinzième est le Mitarbeiter/Sakra : il n'a pas de profil Dispo, il agit sous son propre nom (drole « mitarbeiter »).",
+
+  "mitarbeiter": [
+    {
+      "id": "t01", "testRolle": "T01", "code": "T01",
+      "name": "T01 Adrian Kessler", "personalnr": "P-VT10F-T01",
+      "sprache": "de", "vertrag": "vollzeit_168", "steuerklasse": "3",
+      "schwerpunkt": "référence · Nachweis maximal · chaîne normale",
+      "funktionen": ["100 SI", "150 SA", "175 SA W", "200 HELFER", "225 ARB W"],
+      "grundlohn": 44.4, "zusaetze": {},
+      "urlaubKonto": { "jahr": 2026, "anspruch": 30, "uebertrag": 2, "genommen": 8 },
+      "azkVormonat": { "2026-09": 4.0 },
+      "abzuege": [
+        { "art": "vorschuss", "betrag": 300, "monat": "2026-10", "beantragtAm": "2026-09-24", "abgezogenAm": "2026-10-07", "grund": "Vorschuss September" }
+      ]
+    },
+    {
+      "id": "t02", "testRolle": "T02", "code": "T02",
+      "name": "T02 Camille Perrin", "personalnr": "P-VT10F-T02",
+      "sprache": "fr", "vertrag": "vollzeit_168", "steuerklasse": "1",
+      "schwerpunkt": "Fahrer · Fahrgemeinschaft · Panne · Kraftstoff",
+      "funktionen": ["250 BAE", "275 MO LF"],
+      "grundlohn": 34.8, "zusaetze": {},
+      "urlaubKonto": { "jahr": 2026, "anspruch": 26, "uebertrag": 0, "genommen": 5 },
+      "azkVormonat": { "2026-09": -2.0 },
+      "abzuege": [
+        { "art": "kraftstoff", "betrag": 25, "monat": "2026-09", "grund": "Tankbeleg-Differenz KW39", "baustelle": "B01" }
+      ]
+    },
+    {
+      "id": "t03", "testRolle": "T03", "code": "T03",
+      "name": "T03 Oliver Grant", "personalnr": "P-VT10F-T03",
+      "sprache": "en", "vertrag": "vollzeit_168", "steuerklasse": "4",
+      "schwerpunkt": "Büro + Baustelle · double domaine · AZK · collisions",
+      "funktionen": ["300 SAS", "325 BÜP"],
+      "grundlohn": 36.0, "zusaetze": {},
+      "urlaubKonto": { "jahr": 2026, "anspruch": 28, "uebertrag": 1, "genommen": 6 },
+      "azkVormonat": { "2026-09": 6.0 },
+      "abzuege": []
+    },
+    {
+      "id": "t04", "testRolle": "T04", "code": "T04",
+      "name": "T04 Emre Yıldız", "personalnr": "P-VT10F-T04",
+      "sprache": "tr", "vertrag": "teilzeit_100", "steuerklasse": "1",
+      "schwerpunkt": "Offline-MA · queue · reconnect · changement de compte",
+      "funktionen": ["350 HBÜP"],
+      "grundlohn": 36.0, "zusaetze": {},
+      "urlaubKonto": { "jahr": 2026, "anspruch": 14, "uebertrag": 0, "genommen": 3 },
+      "azkVormonat": { "2026-09": 0 },
+      "abzuege": []
+    },
+    {
+      "id": "t05", "testRolle": "T05", "code": "T05",
+      "name": "T05 Kamil Nowak", "personalnr": "P-VT10F-T05",
+      "sprache": "pl", "vertrag": "vollzeit_168", "steuerklasse": "1",
+      "schwerpunkt": "Material / Fahrzeug · QR · Rückgabe · Verlust/Schaden",
+      "funktionen": ["375 HIB", "400 ATWS BED"],
+      "grundlohn": 34.8, "zusaetze": {},
+      "urlaubKonto": { "jahr": 2026, "anspruch": 26, "uebertrag": 0, "genommen": 4 },
+      "azkVormonat": { "2026-09": 2.0 },
+      "abzuege": []
+    },
+    {
+      "id": "t06", "testRolle": "T06", "code": "T06",
+      "name": "T06 Andrei Popescu", "personalnr": "P-VT10F-T06",
+      "sprache": "ro", "vertrag": "vollzeit_168", "steuerklasse": "5",
+      "schwerpunkt": "Dokument / Abwesenheit · Pflichtdokument · Urlaub · Krank · UP",
+      "funktionen": ["425 WS HFE", "100 SI"],
+      "grundlohn": 32.4, "zusaetze": {},
+      "urlaubKonto": { "jahr": 2026, "anspruch": 26, "uebertrag": 3, "genommen": 9 },
+      "azkVormonat": { "2026-09": -1.0 },
+      "abzuege": []
+    }
+  ],
+  "_mitarbeiter": "Les SIX rôles test du contrat §2, avec leur langue, leur rôle de test et leurs fonctions. Les treize codes du catalogue officiel (src/lib/funktionen.js) sont couverts exactement une fois chacun, et TOUS sont réellement travaillés (Planung → Ist → Lohn → Nachweis) — le banc `vt10f-welt.test.js` le mesure sur les Einsätze, pas sur cette liste. Les Grundlöhne des 14 jours : T01 44,40 (la référence, Sicherungsaufsicht) · T02 34,80 · T03 36,00 · T04 36,00 · T05 34,80 · T06 32,40.",
+
+  "funktionsZusaetze": {
+    "100": 0,
+    "150": 1.2,
+    "175": 1.2,
+    "200": 0,
+    "225": 0.8,
+    "250": 1.2,
+    "275": 2.4,
+    "300": 2.4,
+    "325": 1.2,
+    "350": 2.4,
+    "375": 1.2,
+    "400": 2.4,
+    "425": 1.2
+  },
+  "_funktionsZusaetze": "Les 13 codes du catalogue portent tous leur Zusatz — le damier du Nachweis a donc treize colonnes vivantes. Tous multiples de 0,40 € ; combinés aux Grundlöhne (multiples de 1,20 €) ils donnent les taux effectifs : T01 100→44,40 · 150/175→45,60 · 200→44,40 · 225→45,20 ; T02 250→36,00 · 275→37,20 ; T03 300→38,40 · 325→37,20 ; T04 350→38,40 ; T05 375→36,00 · 400→37,20 ; T06 425→33,60 · 100→32,40.",
+
+  "zuschlaege": {
+    "regeln": [
+      { "id": "z-nacht", "name": "Nachtzuschlag", "proz": 25, "typ": "nacht", "von": "22:00", "bis": "06:00", "tage": [], "aktiv": true, "lohnart": 8100 },
+      { "id": "z-so", "name": "Sonntagszuschlag", "proz": 50, "typ": "tag", "von": "", "bis": "", "tage": [6], "aktiv": true, "lohnart": 8101 },
+      { "id": "z-fei", "name": "Feiertagszuschlag", "proz": 125, "typ": "feiertag", "von": "", "bis": "", "tage": [], "aktiv": true, "lohnart": 8102 },
+      { "id": "z-sa", "name": "Samstagszuschlag", "proz": 20, "typ": "tag", "von": "", "bis": "", "tage": [5], "aktiv": false, "lohnart": 8103 }
+    ],
+    "feiertage": ["2026-10-03"],
+    "_feiertage": "Le seul férié de la fenêtre : 03.10.2026 (Tag der Deutschen Einheit), un SAMEDI. Le Samstagszuschlag est INACTIF — le FZ ne se cumule donc pas avec un SZ de samedi, et le 03.10 est un cas propre.",
+    "_fz": "AUCUN pourcentage FZ n'est écrit dans un banc : le test lit `nachweisSaetze(sd).fz`, qui DÉRIVE de cette règle (JOSAN-P0-005)."
+  },
+
+  "vma": { "satz": 14, "abStunden": 8 },
+  "_vma": "Régime « hinweis » (le défaut de la maison) : le VMA vit sur le Stundenzettel et n'entre dans AUCUN Brutto ni dans les Lohnkosten de la Baustelle. Le seuil de 8 h nettes discrimine : la Schicht de 9 h de T01 (28.09, 06:00-16:00) en ouvre un, celles de 7,5 h non.",
+  "nachweisSaetze": { "uez": 25 },
+
+  "baustellen": [
+    {
+      "key": "B01", "name": "VT10F-B01 Frankfurt", "anr": "A-VT10F-8001",
+      "kunde": "DB Netz AG · RB Mitte",
+      "adresse": "Hanauer Landstraße 200, 60314 Frankfurt am Main",
+      "erloes": 20000, "profil": "très rentable",
+      "rechnung": { "nr": "RE-VT10F-8001", "von": "2026-09-24", "bis": "2026-10-07", "bezahlt": true, "phase": "P1" }
+    },
+    {
+      "key": "B02", "name": "VT10F-B02 Mannheim", "anr": "A-VT10F-8002",
+      "kunde": "DB Netz AG · RB Südwest",
+      "adresse": "Am Hauptbahnhof 5, 68161 Mannheim",
+      "erloes": 15000, "profil": "stable",
+      "rechnung": { "nr": "RE-VT10F-8002", "von": "2026-09-24", "bis": "2026-10-07", "bezahlt": true, "phase": "P1" }
+    },
+    {
+      "key": "B03", "name": "VT10F-B03 Karlsruhe", "anr": "A-VT10F-8003",
+      "kunde": "AVG Karlsruhe",
+      "adresse": "Tullastraße 71, 76131 Karlsruhe",
+      "erloes": 9000, "profil": "déficitaire",
+      "rechnung": { "nr": "RE-VT10F-8003", "von": "2026-09-24", "bis": "2026-10-07", "bezahlt": true, "phase": "P1" }
+    },
+    {
+      "key": "B04", "name": "VT10F-B04 Stuttgart", "anr": "A-VT10F-8004",
+      "kunde": "SSB Stuttgart",
+      "adresse": "Möhringer Straße 12, 70199 Stuttgart",
+      "erloes": 8000, "profil": "d'abord unvollständig, puis Rechnung/Erlös",
+      "rechnung": { "nr": "RE-VT10F-8004", "von": "2026-09-24", "bis": "2026-10-07", "bezahlt": true, "phase": "P5", "gestelltAm": "2026-10-07" }
+    }
+  ],
+  "_baustellen": "L'Erlös n'est JAMAIS saisi dans Statistik : chaque chantier porte UNE Rechnung (state:finanzen, `bezahlt: true`) dont le Leistungszeitraum couvre les 14 jours ; `lib/geld.js#buildGeld` la répartit au prorata des minutes des Einsätze, et `baustellenBasis` referme l'arrondi une seule fois (plus grands restes). Le Leistungszeitraum passe par la GARDE `statistikRepository.rechnungZeitraumSetzen`. B04 est la seule dont la Rechnung tombe en P5 (07.10) : avant, `erloesFehlt` est vrai et la Baustelle est UNVOLLSTÄNDIG — pas déficitaire.",
+
+  "fahrzeuge": [
+    { "id": "vt10f-fz-01", "kennzeichen": "F-VT 1001", "name": "Transporter Frankfurt", "typ": "bus", "verbrauch": 9.5, "tuevBis": "2027-05-31", "adac": true, "adacNummer": "ADAC-VT10F-1", "adacBis": "2027-05-31" },
+    { "id": "vt10f-fz-02", "kennzeichen": "MA-VT 1002", "name": "Kombi Mannheim", "typ": "auto", "verbrauch": 6.8, "tuevBis": "2027-03-31", "adac": false },
+    { "id": "vt10f-fz-03", "kennzeichen": "KA-VT 1003", "name": "Pritsche Karlsruhe", "typ": "auto", "verbrauch": 8.2, "tuevBis": "2026-12-31", "adac": false }
+  ],
+  "fahrzeugZuordnung": [
+    { "fahrzeugId": "vt10f-fz-01", "maId": "t02" },
+    { "fahrzeugId": "vt10f-fz-02", "maId": "t05" }
+  ],
+  "fuhrparkEreignisse": [
+    { "id": "vt10f-erg-panne", "fahrzeugId": "vt10f-fz-02", "typ": "panne", "datum": "2026-10-01", "beschreibung": "Panne auf der Fahrt zur Baustelle — Lichtmaschine", "kosten": 600, "baustelle": "B02" },
+    { "id": "vt10f-erg-wartung", "fahrzeugId": "vt10f-fz-03", "typ": "wartung", "datum": "2026-10-02", "beschreibung": "Wartung 60.000 km", "kosten": 700, "baustelle": "B03" },
+    { "id": "vt10f-erg-tuev", "fahrzeugId": "vt10f-fz-01", "typ": "tuev", "datum": "2026-10-05", "beschreibung": "TÜV-Nachuntersuchung", "kosten": 300, "baustelle": "B04" }
+  ],
+  "_fuhrpark": "1 600,00 € de Fuhrpark, par SON module (`fuhrparkRepository.ereignisSpeichern`, rôle « fuhrpark » — la porte juge le droit). `sammler.js#kostenAusEreignissen` rend des positions de catégorie « steuern » SANS Baustelle (« un véhicule roule pour tous les chantiers ») : le Statistiker les affecte ensuite une par une par SA porte (`zuordnungSetzen`, statut « manuell »), avec son nom au Verlauf. C'est le geste réel — pas un raccourci. Les trois dates (Panne 01.10, Wartung 02.10, TÜV 05.10) sont celles des 21 jours, inchangées.",
+
+  "unterkuenfte": [
+    { "id": "vt10f-uk-01", "name": "VT10F-UK Frankfurt", "adresse": "Mainzer Landstraße 44, 60329 Frankfurt am Main", "baustelle": "B01", "plaetze": 6, "kostenMonat": 500, "vertragsBeginn": "2026-09-01", "typ": "Wohnung", "kontakt": "Hausverwaltung Main" },
+    { "id": "vt10f-uk-02", "name": "VT10F-UK Karlsruhe", "adresse": "Durlacher Allee 8, 76131 Karlsruhe", "baustelle": "B03", "plaetze": 8, "kostenMonat": 700, "vertragsBeginn": "2026-09-01", "typ": "Pension", "kontakt": "Pension Durlach" }
+  ],
+  "_unterkuenfte": "2 400,00 € d'Unterkunft = deux logements × deux mois de vie (septembre et octobre — la fenêtre de 14 jours coupe toujours les deux mois). Chacun NOMME sa Baustelle : `sammler.js#kostenAusUnterkunft` rend donc une position par mois, rattachée en DIRECT (règle du plus précis). Aucune Zuordnung d'Unterkunft n'est posée — sinon le coût s'éclaterait par Baustelle et le Leerstand ferait une position à part.",
+
+  "material": {
+    "artikel": [
+      { "id": "vt10f-art-bake", "name": "VT10F ATWS-Bake", "kategorie": "technik", "einheit": "Stück", "bestand": 40, "mindest": 6, "preis": 200 },
+      { "id": "vt10f-art-funk", "name": "VT10F Funkgerät", "kategorie": "technik", "einheit": "Stück", "bestand": 24, "mindest": 4, "preis": 100 }
+    ],
+    "ausgaben": [
+      { "id": "vt10f-mat-a1", "artikelId": "vt10f-art-bake", "baustelle": "B01", "menge": 3, "maId": "t05", "datum": "2026-09-24" },
+      { "id": "vt10f-mat-a2", "artikelId": "vt10f-art-bake", "baustelle": "B02", "menge": 3, "maId": "t05", "datum": "2026-09-25" },
+      { "id": "vt10f-mat-a3", "artikelId": "vt10f-art-bake", "baustelle": "B03", "menge": 4, "maId": "t05", "datum": "2026-09-28" },
+      { "id": "vt10f-mat-a4", "artikelId": "vt10f-art-bake", "baustelle": "B04", "menge": 1, "maId": "t05", "datum": "2026-09-29" }
+    ],
+    "rueckgaben": [
+      { "id": "vt10f-mat-r1", "artikelId": "vt10f-art-bake", "baustelle": "B01", "menge": 1, "maId": "t05", "zustand": "einsatzbereit", "status": "akzeptiert", "datum": "2026-10-06" },
+      { "id": "vt10f-mat-r2", "artikelId": "vt10f-art-bake", "baustelle": "B03", "menge": 1, "maId": "t05", "zustand": "defekt", "status": "akzeptiert", "datum": "2026-10-07" }
+    ]
+  },
+  "_material": "2 000,00 € de Material, par SON module (`materialRepository`), et par la chaîne complète : Ausgabe (QR, avec destinataire) → Rückgabe einreichen → Rückgabe entscheiden. `sammler.js#kostenAusMaterial` chiffre trois choses et une seule fois chacune : CONSOMMÉ (sorti et jamais revenu), CASSÉ (rendu « defekt » — la valeur est détruite même si la pièce revient), PERDU. B01 3×200 − 1 rendue = 400 · B02 3×200 = 600 · B03 4×200 − 1 rendue + 1 defekt = 800 · B04 1×200 = 200. Les quatre Ausgaben ouvrent la fenêtre (24, 25, 28, 29.09) ; les deux Rückgaben la ferment (06.10 rendue intacte, 07.10 rendue cassée).",
+
+  "dokumente": {
+    "ausgestelltAm": "2026-01-15",
+    "ablaufAm": "2027-12-31",
+    "ablaufend": { "maId": "t06", "typIndex": 0, "ablaufAm": "2026-09-30" }
+  },
+  "_dokumente": "Régime `auch_fehlend` (décision 13) : un dossier incomplet BLOQUE la Freigabe. Le monde ne devine AUCUN catalogue — il demande à la maison le sien (`standardTypenSicherstellen`), rend chaque type OBLIGATOIRE par sa porte, puis dépose la pièce de chaque homme, contrôlée. UNE pièce fait exception, et c'est la graine de la chaîne C2 (§4) : le premier Pflichtdokument de T06 expire le 30.09.2026, au milieu de la fenêtre — la même date que sur 21 jours.",
+
+  "kosten": [
+    { "quelle": "kraftstoff", "baustelle": "B01", "bezeichnung": "Kraftstoff VT10F-B01", "betrag": 325, "maId": "t02", "datum": "2026-09-28" },
+    { "quelle": "kraftstoff", "baustelle": "B02", "bezeichnung": "Kraftstoff VT10F-B02", "betrag": 700, "maId": "t02", "datum": "2026-09-28" },
+    { "quelle": "kraftstoff", "baustelle": "B03", "bezeichnung": "Kraftstoff VT10F-B03", "betrag": 600, "maId": "t05", "datum": "2026-09-29" },
+    { "quelle": "kraftstoff", "baustelle": "B04", "bezeichnung": "Kraftstoff VT10F-B04", "betrag": 300, "maId": "t05", "datum": "2026-09-29" },
+
+    { "quelle": "verwaltung", "baustelle": "B01", "kategorie": "psa_kleidung", "bezeichnung": "PSA & Kleidung VT10F-B01", "betrag": 200, "datum": "2026-09-30" },
+    { "quelle": "verwaltung", "baustelle": "B02", "kategorie": "psa_kleidung", "bezeichnung": "PSA & Kleidung VT10F-B02", "betrag": 500, "datum": "2026-09-30" },
+    { "quelle": "verwaltung", "baustelle": "B03", "kategorie": "psa_kleidung", "bezeichnung": "PSA & Kleidung VT10F-B03", "betrag": 800, "datum": "2026-09-30" },
+    { "quelle": "verwaltung", "baustelle": "B04", "kategorie": "psa_kleidung", "bezeichnung": "PSA & Kleidung VT10F-B04", "betrag": 500, "datum": "2026-09-30" },
+
+    { "quelle": "statistik", "baustelle": "B02", "kategorie": "fremdleistung", "bezeichnung": "Fremdleistung VT10F-B02 (Technik)", "betrag": 600, "datum": "2026-10-05" },
+    { "quelle": "statistik", "baustelle": "B03", "kategorie": "fremdleistung", "bezeichnung": "Fremdleistung VT10F-B03 (Technik)", "betrag": 700, "datum": "2026-10-05" },
+    { "quelle": "statistik", "baustelle": "B04", "kategorie": "fremdleistung", "bezeichnung": "Fremdleistung VT10F-B04 (Technik)", "betrag": 700, "datum": "2026-10-05" }
+  ],
+  "_kosten": "SEPT SOURCES pour 36 000,00 € (contrat §2) — Lohn 24 000 (les Schichten, par la paie) · Kraftstoff 2 000 · Material 2 000 · Unterkunft 2 400 · Fuhrpark 1 600 · Verwaltung 2 000 · Statistiker eigene 2 000. Chacune entre par la porte de SON domaine, jamais par une saisie de commodité. Le Kraftstoff porte ici 1 925,00 € d'avances directes ; les 75,00 € qui manquent sont le Tankbeleg CONTRÔLÉ de T02 (100,00 € libérés, 75,00 € dépensés, 25,00 € repris par la Lohnart 2000) — voir `abzuege` de T02. Toutes les dates de coût (28/29.09, 30.09, 05.10) sont celles des 21 jours, inchangées.",
+  "kraftstoffAbzugKette": {
+    "maId": "t02", "baustelle": "B01", "freigegeben": 100, "beleg": 75, "monat": "2026-09",
+    "tage": { "anfrage": "2026-09-24", "freigabe": "2026-09-25", "beleg": "2026-09-26", "pruefung": "2026-09-28", "vorschlag": "2026-09-29" },
+    "_": "La chaîne réelle : Anfrage (24.09) → Freigabe 100,00 € (25.09) → Tankbeleg 75,00 € (26.09, le samedi de T02) → Prüfung (28.09) → Lohnabzug 25,00 € proposé et confirmé (29.09). Le chantier porte l'avance (100,00 €, jour de l'Anfrage) PLUS la Belegdifferenz (−25,00 €, jour de la Prüfung) = 75,00 € net (décisions 33 et 34). Avec les 325,00 € de l'Anfrage simple, B01 porte 400,00 € de carburant. Sur 21 jours ces cinq dates étaient codées dans kalender.js (22…27 du mois) ; elles vivent désormais ici, dans le sol."
+  },
+
+  "kalender": {
+    "_": "Les 14 jours du contrat §2 recoupés (24.09 → 07.10.2026), rejoués par les portes par kalender.js. `serie` remplit tous les jours ouvrés (Mo–Fr) que ne prend NI un `sonder`, NI une absence, NI un jour de Büro, NI un jour d'Ausgleich, et JAMAIS un Feiertag. Les `sonder` sont les cas nommés : samedi, dimanches (SZ), nuit (NZ), Feiertag (FZ), journée de 9 h (VMA), demi-journée d'après-nuit, journée de 7,5 h, et les changements de chantier. Chaque cas nommé des 21 jours est encore là ; seuls les jours de simple volume (les séries du 21–23.09 et du 08–10.10) ont disparu avec la fenêtre.",
+    "_ausgleich": "`ausgleich` est le LEVIER DÉRIVÉ de l'oracle : une Schicht dont la DURÉE EN MINUTES a été calculée en rejouant le moteur (_orakel-ableiten.test.js, mode « ausgleich »), pour que le Lohn de chantier tombe AU CENTIME sur les cibles du contrat (B01 8 000 · B02 7 000 · B03 5 000 · B04 4 000). Le jour d'un Ausgleich est TOUJOURS retenu, même quand `minuten` vaut 0 : c'est ce qui rend la dérivation stable — la base ne change pas selon le résultat qu'on cherche. Les taux choisis sont des multiples de 1,20 € : chaque minute vaut alors un nombre ENTIER de centimes (44,40 € → 74 ct/min · 36,00 € → 60 · 38,40 € → 64 · 37,20 € → 62 · 33,60 € → 56).",
+    "von": "2026-09-24", "bis": "2026-10-07",
+    "mitarbeiter": {
+      "t01": {
+        "serie": { "funktion": "100 SI", "von": "06:00", "bis": "18:00", "baustelle": "B01" },
+        "sonder": [
+          { "datum": "2026-09-24", "funktion": "150 SA", "von": "06:00", "bis": "18:00", "baustelle": "B01", "fall": "Sakra" },
+          { "datum": "2026-09-25", "funktion": "175 SA W", "von": "06:00", "bis": "18:00", "baustelle": "B01", "fall": "Sakra Weiche" },
+          { "datum": "2026-09-26", "funktion": "100 SI", "von": "06:00", "bis": "18:00", "baustelle": "B01", "fall": "Samstag (kein SZ — Regel inaktiv)" },
+          { "datum": "2026-09-27", "funktion": "150 SA", "von": "06:00", "bis": "18:00", "baustelle": "B01", "fall": "SONNTAG → SZ" },
+          { "datum": "2026-09-28", "funktion": "100 SI", "von": "06:00", "bis": "16:00", "baustelle": "B01", "fall": "9 h netto → Reise/VMA" },
+          { "datum": "2026-09-29", "funktion": "200 HELFER", "von": "06:00", "bis": "18:00", "baustelle": "B01", "fall": "Arbeiter" },
+          { "datum": "2026-09-30", "funktion": "225 ARB W", "von": "06:00", "bis": "18:00", "baustelle": "B01", "fall": "Arbeiter Weiche" }
+        ],
+        "abwesenheit": [
+          { "typ": "krank", "von": "2026-10-05", "bis": "2026-10-06", "grund": "Krankmeldung mit AU" }
+        ],
+        "buero": [],
+        "ausgleich": [
+          { "datum": "2026-10-07", "funktion": "100 SI", "von": "08:00", "baustelle": "B01", "minuten": 395 }
+        ]
+      },
+      "t02": {
+        "serie": { "funktion": "250 BAE", "von": "06:00", "bis": "18:00", "baustelle": "B01" },
+        "sonder": [
+          { "datum": "2026-09-24", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
+          { "datum": "2026-09-25", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
+          { "datum": "2026-09-26", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02", "fall": "Samstag" },
+          { "datum": "2026-09-29", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
+          { "datum": "2026-10-01", "funktion": "250 BAE", "von": "22:00", "bis": "06:00", "baustelle": "B01", "fall": "NACHT → NZ (Satz 36,00 € — multiple de 0,80 €)" },
+          { "datum": "2026-10-02", "funktion": "250 BAE", "von": "12:00", "bis": "18:00", "baustelle": "B01", "fall": "après la nuit — 5,5 h netto" },
+          { "datum": "2026-10-04", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02", "fall": "SONNTAG → SZ" },
+          { "datum": "2026-10-05", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
+          { "datum": "2026-10-06", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02" }
+        ],
+        "abwesenheit": [],
+        "buero": [],
+        "ausgleich": [
+          { "datum": "2026-10-07", "funktion": "250 BAE", "von": "08:00", "baustelle": "B01", "minuten": 405 }
+        ]
+      },
+      "t03": {
+        "serie": { "funktion": "325 BÜP", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
+        "sonder": [
+          { "datum": "2026-09-25", "funktion": "300 SAS", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
+          { "datum": "2026-09-26", "funktion": "325 BÜP", "von": "06:00", "bis": "18:00", "baustelle": "B02", "fall": "Samstag" },
+          { "datum": "2026-09-28", "funktion": "300 SAS", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
+          { "datum": "2026-09-29", "funktion": "300 SAS", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
+          { "datum": "2026-10-01", "funktion": "325 BÜP", "von": "06:00", "bis": "18:00", "baustelle": "B01", "fall": "double domaine — l'autre chantier" },
+          { "datum": "2026-10-02", "funktion": "325 BÜP", "von": "06:00", "bis": "18:00", "baustelle": "B01", "fall": "double domaine — l'autre chantier" }
+        ],
+        "abwesenheit": [],
+        "buero": [
+          { "datum": "2026-09-24", "von": "08:00", "bis": "12:00" },
+          { "datum": "2026-09-30", "von": "08:00", "bis": "12:00" },
+          { "datum": "2026-10-07", "von": "08:00", "bis": "12:00" }
+        ],
+        "ausgleich": [
+          { "datum": "2026-10-05", "funktion": "300 SAS", "von": "08:00", "baustelle": "B02", "minuten": 443 },
+          { "datum": "2026-10-06", "funktion": "325 BÜP", "von": "08:00", "baustelle": "B02", "minuten": 454 }
+        ]
+      },
+      "t04": {
+        "serie": { "funktion": "350 HBÜP", "von": "06:00", "bis": "18:00", "baustelle": "B03" },
+        "sonder": [
+          { "datum": "2026-09-26", "funktion": "350 HBÜP", "von": "06:00", "bis": "18:00", "baustelle": "B03", "fall": "Samstag" },
+          { "datum": "2026-09-27", "funktion": "350 HBÜP", "von": "06:00", "bis": "18:00", "baustelle": "B03", "fall": "SONNTAG → SZ" },
+          { "datum": "2026-10-01", "funktion": "350 HBÜP", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
+          { "datum": "2026-10-02", "funktion": "350 HBÜP", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
+          { "datum": "2026-10-05", "funktion": "350 HBÜP", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
+          { "datum": "2026-10-06", "funktion": "350 HBÜP", "von": "06:00", "bis": "18:00", "baustelle": "B02" }
+        ],
+        "abwesenheit": [
+          { "typ": "up", "von": "2026-09-29", "bis": "2026-09-29", "grund": "Sicherheitsunterweisung (UP)" }
+        ],
+        "buero": [],
+        "ausgleich": [
+          { "datum": "2026-10-07", "funktion": "350 HBÜP", "von": "08:00", "baustelle": "B03", "minuten": 252 }
+        ]
+      },
+      "t05": {
+        "serie": { "funktion": "375 HIB", "von": "06:00", "bis": "18:00", "baustelle": "B03" },
+        "sonder": [
+          { "datum": "2026-09-24", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
+          { "datum": "2026-09-25", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
+          { "datum": "2026-09-26", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04", "fall": "Samstag" },
+          { "datum": "2026-09-30", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
+          { "datum": "2026-10-01", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
+          { "datum": "2026-10-02", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
+          { "datum": "2026-10-03", "funktion": "375 HIB", "von": "06:00", "bis": "18:00", "baustelle": "B03", "fall": "FEIERTAG 03.10 → FZ" },
+          { "datum": "2026-10-05", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "B03", "fall": "7,5 h netto" }
+        ],
+        "abwesenheit": [],
+        "buero": [],
+        "ausgleich": [
+          { "datum": "2026-10-06", "funktion": "400 ATWS BED", "von": "08:00", "baustelle": "B04", "minuten": 360 },
+          { "datum": "2026-10-07", "funktion": "400 ATWS BED", "von": "08:00", "baustelle": "B03", "minuten": 226 }
+        ]
+      },
+      "t06": {
+        "serie": { "funktion": "425 WS HFE", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
+        "sonder": [
+          { "datum": "2026-10-05", "funktion": "100 SI", "von": "06:00", "bis": "18:00", "baustelle": "B01" },
+          { "datum": "2026-10-06", "funktion": "100 SI", "von": "06:00", "bis": "18:00", "baustelle": "B01" }
+        ],
+        "abwesenheit": [
+          { "typ": "urlaub", "von": "2026-09-28", "bis": "2026-09-29", "grund": "Urlaubsantrag" },
+          { "typ": "up", "von": "2026-10-01", "bis": "2026-10-01", "grund": "Sicherheitsunterweisung (UP)" },
+          { "typ": "krank", "von": "2026-10-02", "bis": "2026-10-02", "grund": "Krankmeldung mit AU" }
+        ],
+        "buero": [],
+        "ausgleich": [
+          { "datum": "2026-10-07", "funktion": "425 WS HFE", "von": "08:00", "baustelle": "B04", "minuten": 380 }
+        ]
+      }
+    }
+  }
+}

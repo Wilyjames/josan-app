@@ -1,0 +1,156 @@
+{
+  "tag": "2027-01-04",
+  "quelle": "regression",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
+  "gesten": [
+    {
+      "quelle": "regression",
+      "akteur": {
+        "profil": "verwaltung",
+        "konto": "p-rolle-verwaltung"
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "kontrollen": [
+        "GOOD ACTOR",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "id": "2027-01-04|verwaltung|urlaub-jahreswechsel|M01#regression",
+      "tag": "2027-01-04",
+      "uhr": "2027-01-04T08:30",
+      "herkunft": "DEF:n132,DEF:n215,S200:110,TU:TEST37",
+      "tor": "verwaltungRepository.urlaubJahrUebernehmen",
+      "eingabe": {
+        "mitarbeiter": "M01",
+        "jahr": 2027
+      },
+      "rezept": {
+        "schirm": "urlaubverw",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "urlaubverw"
+          },
+          {
+            "waehle": "verwaltung-urlaub-dossier-wahl",
+            "text": "$eingabe.mitarbeiter"
+          },
+          {
+            "warte": "verwaltung-urlaubskonto-bearbeiten"
+          }
+        ]
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Compte d'Urlaub 2027 de M01",
+            "regel": "le reste de 2026 est reporté selon jahresUebergang ; rejouer le geste ne reporte rien de plus (uebernommen 0)",
+            "code": "src/modules/verwaltung/logic.js:1247"
+          },
+          {
+            "was": "Trace du passage d'année",
+            "regel": "le Verlauf porte l'action urlaub_jahreswechsel avec l'acteur, l'année d'avant et l'année d'après",
+            "code": "src/modules/verwaltung/repository.js:1854"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "verwaltung",
+          "schirm": "urlaubverw",
+          "anker": "verwaltung-urlaubskonto-bearbeiten",
+          "ankerArt": "data-anker",
+          "zustand": "2027 ouvert, reste reporté, date de péremption du report affichée"
+        },
+        {
+          "profil": "mitarbeiter",
+          "konto": "p-vt2609-m01",
+          "schirm": "ma/stunden",
+          "anker": "ma-stunden-kopf",
+          "ankerArt": "data-anker",
+          "zustand": "le même reste que la Verwaltung"
+        },
+        {
+          "profil": "teamleiter",
+          "schirm": "antr",
+          "anker": "teamleiter-antrag-urlaub",
+          "ankerArt": "be",
+          "zustand": "le reste lu pour décider un Urlaub de 2027 est le même"
+        }
+      ],
+      "deckt": [
+        "tor:verwaltungRepository.urlaubJahrUebernehmen",
+        "funktion:BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
+      ],
+      "text": "À la reprise du 04.01, la Verwaltung ouvre le dossier d'Urlaub de M01 : le compte passe en 2027, le reste est reporté une seule fois, le même chiffre chez M01 et au Teamleiter"
+    },
+    {
+      "quelle": "regression",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "kontrollen": [],
+      "id": "2027-01-04|lohn|azk-vormonat|jahreswechsel#regression",
+      "tag": "2027-01-04",
+      "uhr": "2027-01-04T10:00",
+      "herkunft": "DEF:n227,S200:169",
+      "tor": null,
+      "rezept": {
+        "schirm": "lohnauto › Nachweis",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "lies": "lohn-nachweis-azk"
+          }
+        ]
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "AZK Vormonat de janvier 2027 de M01",
+            "regel": "égal au NEU de décembre 2026 : le compte traverse l'année sans saut",
+            "code": "src/modules/lohn/nachweis.js:943"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto › Nachweis",
+          "anker": "lohn-nachweis-azk",
+          "ankerArt": "data-anker",
+          "zustand": "janvier : Vormonat = NEU de décembre"
+        },
+        {
+          "profil": "mitarbeiter",
+          "konto": "p-vt2609-m01",
+          "schirm": "ma/stunden",
+          "anker": "ma-stunden-kopf",
+          "ankerArt": "data-anker",
+          "zustand": "le même solde"
+        }
+      ],
+      "deckt": [
+        "funktion:BE|lohn|lohn-nachweis-azk"
+      ],
+      "text": "Le 04.01, la Lohn ouvre le Nachweis de janvier 2027 : le Vormonat de l'AZK est le NEU de décembre, d'une année à l'autre"
+    }
+  ]
+}

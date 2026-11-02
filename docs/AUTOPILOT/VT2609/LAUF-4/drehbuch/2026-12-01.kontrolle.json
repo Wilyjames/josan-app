@@ -1,0 +1,2846 @@
+{
+ "tag": "2026-12-01",
+ "quelle": "kontrolle",
+ "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
+ "gesten": [
+  {
+   "id": "2026-12-01|qm|ohne-g0|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:00",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:98)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:98",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48,
+    "grund": ""
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|MISSING REASON",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "MISSING REASON (G0) de nachfassenRepository.nachfassen : undefined",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   }
+  },
+  {
+   "id": "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:01",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:98)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:98",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    },
+    {
+     "profil": "qm",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "qm_nachgefasst"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:130",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:114",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "le second clic est RECONNU et RENDU sans rien écrire : la garde (nachfassenRepository.js:110) compare le ts du regard relu à celui de la cloche recalculée et rend { wiederholung: true }. Elle teste un CHAMP du regard relu, et non son absence, une absence ne stoppe jamais un rejeu, c'est la polarité que la maison nomme."
+    },
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:118",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "la clé est déterministe (qm-nachfass:{art}:{refId}, src/modules/audit/nachfassen.js:70-74) : un même regard sur une même demande occupe TOUJOURS la même case. Un rejeu dans la même seconde rend la pièce déjà posée (wiederholung) ; un regard plus tard REMPLACE le ts, et c'est voulu, « le dernier regard » est un fait qui se met à jour, pas une liste qui s'empile.",
+     "quelle": "src/modules/audit/nachfassenRepository.js:108-118"
+    },
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:121",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "qm_nachgefasst",
+     "quelle": "src/modules/audit/nachfassenRepository.js:117"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|GOOD ACTOR",
+    "kontrolle:nachfassenRepository.nachfassen|DOUBLE CLICK",
+    "kontrolle:nachfassenRepository.nachfassen|IDEMPOTENCE",
+    "kontrolle:nachfassenRepository.nachfassen|AUDIT",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement : le REGARD du Qualitätsmanagement sur une demande restée sans réponse (magasin state:nachfassen, clé déterministe qm-nachfass:{art}:{refId}) : la porte POSE le regard et REND la cloche à envoyer, elle n'écrit RIEN dans la demande elle-même. Ordre de Wilfrid, 22.10 à 21 h 05 (ses mots : « le qm doit pouvoir nachfassen »), et le domaine dit la limite : « Nachfassen (Erinnerung ohne Entscheidung) » (src/lib/roles.js:1608). Celui qui rappelle ne peut pas répondre à la place de celui qui décide. (nachfassenRepository.nachfassen), passage du geste",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|ohne-g0|nachfassenRepository.nachfassen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|statistiker|falscher-akteur|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:02",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:98)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:98",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nachfassen"
+     },
+     "quelle": "src/modules/audit/nachfassenRepository.js:119"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:130",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": false,
+     "bereich": "nachfassen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|WRONG ACTOR",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Jonas Reuter (sans le droit) tente nachfassenRepository.nachfassen : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|gf|veraltet|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:03",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:98)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:98",
+   "eingabe": {
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:nachfassen",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/modules/audit/nachfassenRepository.js:119"
+     },
+     {
+      "was": "état final"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    },
+    {
+     "profil": "gf",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:119",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1576",
+      "motif": "Kollision: state:nachfassen",
+      "clefQuelle": "src/modules/audit/nachfassenRepository.js:119"
+     }
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|STALE VERSION/CAS",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nachfassenRepository.nachfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|qm|ohne-n0|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:04",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:98)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:98",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|NOTIFICATION",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "NOTIFICATION (N0) de nachfassenRepository.nachfassen : undefined",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:05",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1917)",
+   "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+   "torOrt": "src/modules/unterkunft/repository.js:1917",
+   "eingabe": {
+    "daten": {
+     "mitarbeiterId": "m04",
+     "mitarbeiterName": "Oliver Grant",
+     "baustelle": "VT2609-B07 Kaiserslautern",
+     "von": "2026-12-03",
+     "bis": "2026-12-09",
+     "grund": "",
+     "quelle": "hand"
+    },
+    "akteur": "Rita Falk"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-entscheidung.kandidat-neu.anlegen",
+     "ort": "Unterkunft › Entscheidung › Kandidat hinzufügen"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : le candidat est inscrit sans motif (grund vide devient « ohne Grund » au Verlauf, l. 1657) ; le formulaire propose un champ Grund facultatif"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|MISSING REASON",
+    "tor:unterkunftEntscheidungRepository.kandidatHinzufuegen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "MISSING REASON (G0) de unterkunftEntscheidungRepository.kandidatHinzufuegen : G0 : le candidat est inscrit sans motif (grund vide devient « ohne Grund » au Verlauf, l. 1657) ; le formulaire propose un champ Grund facultatif",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft-entscheidung.kandidat-neu.anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+   }
+  },
+  {
+   "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:06",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1917)",
+   "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+   "torOrt": "src/modules/unterkunft/repository.js:1917",
+   "eingabe": {
+    "daten": {
+     "mitarbeiterId": "m05",
+     "mitarbeiterName": "Lukas Brandt",
+     "baustelle": "VT2609-B07 Kaiserslautern",
+     "von": "2026-12-02",
+     "bis": "2026-12-09",
+     "grund": "Anfahrt über 400 km",
+     "quelle": "hand"
+    },
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-entscheidung.kandidat-neu.anlegen",
+     "ort": "Unterkunft › Entscheidung › Kandidat hinzufügen"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "unterkunft_kandidat_angelegt"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2188",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1929",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Dieser Kandidat ist bereits eingetragen.",
+      "quelle": "src/modules/unterkunft/repository.js:1929"
+     },
+     "gelesen": "un seul candidat actif pour m05, B07 et le 2026-12-02 : le second appel trouve le candidat déjà là et se fait refuser"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1929",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée, la porte refuse « Dieser Kandidat ist bereits eingetragen. » : aucun second candidat, aucune seconde ligne de Verlauf",
+     "quelle": "src/modules/unterkunft/repository.js:1715"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1955",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "unterkunft_kandidat_angelegt",
+     "quelle": "src/modules/unterkunft/repository.js:1741"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucun avis ne part ; après l'inscription, les cloches des profils unterkunft, verwaltung et einsatzleiter restent sans avis de ce geste"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|GOOD ACTOR",
+    "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|DOUBLE CLICK",
+    "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|IDEMPOTENCE",
+    "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|AUDIT",
+    "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|NOTIFICATION",
+    "tor:unterkunftEntscheidungRepository.kandidatHinzufuegen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk : un candidat à une décision de logement ajouté à la main (ou par la Prüfung automatique), dans la liste kandidaten de state:unterkunft_entscheidungen (unterkunftEntscheidungRepository.kandidatHinzufuegen), passage du geste",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft-entscheidung.kandidat-neu.anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+   },
+   "nach": [
+    "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:07",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1917)",
+   "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+   "torOrt": "src/modules/unterkunft/repository.js:1917",
+   "eingabe": {
+    "daten": {
+     "mitarbeiterId": "m05",
+     "mitarbeiterName": "Lukas Brandt",
+     "baustelle": "VT2609-B07 Kaiserslautern",
+     "von": "2026-12-02",
+     "bis": "2026-12-09",
+     "grund": "Anfahrt über 400 km",
+     "quelle": "hand"
+    },
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-entscheidung.kandidat-neu.anlegen",
+     "ort": "Unterkunft › Entscheidung › Kandidat hinzufügen"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2188",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|WRONG ACTOR",
+    "tor:unterkunftEntscheidungRepository.kandidatHinzufuegen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente unterkunftEntscheidungRepository.kandidatHinzufuegen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft-entscheidung.kandidat-neu.anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+   },
+   "nach": [
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:08",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1917)",
+   "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+   "torOrt": "src/modules/unterkunft/repository.js:1917",
+   "eingabe": {
+    "daten": {
+     "mitarbeiterId": "m04",
+     "mitarbeiterName": "Oliver Grant",
+     "baustelle": "VT2609-B07 Kaiserslautern",
+     "von": "2026-12-02",
+     "bis": "2026-12-09",
+     "grund": "Anfahrt über 400 km",
+     "quelle": "hand"
+    },
+    "akteur": "Bettina Rau",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "les deux candidats sont dans la liste kandidaten : la seconde écriture relit l'objet entier (entscheidungSchreiben) avec le premier candidat et y ajoute le sien, sans toucher aux décisions"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-entscheidung.kandidat-neu.anlegen",
+     "ort": "Unterkunft › Entscheidung › Kandidat hinzufügen"
+    },
+    {
+     "profil": "gf",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-entscheidung.kandidat-neu.anlegen",
+     "ort": "Unterkunft › Entscheidung › Kandidat hinzufügen"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1890",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1576",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "les deux candidats sont dans la liste kandidaten : la seconde écriture relit l'objet entier (entscheidungSchreiben) avec le premier candidat et y ajoute le sien, sans toucher aux décisions"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|STALE VERSION/CAS",
+    "tor:unterkunftEntscheidungRepository.kandidatHinzufuegen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.kandidatHinzufuegen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft-entscheidung.kandidat-neu.anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:721 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+   },
+   "nach": [
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:09",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:2015)",
+   "tor": "unterkunftEntscheidungRepository.schrittSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:2015",
+   "eingabe": {
+    "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
+    "schritt": "gebucht",
+    "grund": "",
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+    "quelle": null
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-entscheidung.fall.schritt.weiter",
+     "ort": "Unterkunft › Entscheidung › étape suivante / étape précédente"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.schrittSetzen",
+     "kontrolle": "MISSING REASON",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2021",
+     "erwartung": "sans motif : refus avec sa phrase",
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.schrittSetzen|MISSING REASON",
+    "tor:unterkunftEntscheidungRepository.schrittSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk tente unterkunftEntscheidungRepository.schrittSetzen sans motif : refus (l'étape d'une décision de logement (bedarf_bestaetigt, angebot_gefunden, gewaehlt, gebucht, beendet), datée ; reculer exige un motif)",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft-entscheidung.fall.schritt.weiter"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1431 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+   },
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:10",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:2015)",
+   "tor": "unterkunftEntscheidungRepository.schrittSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:2015",
+   "eingabe": {
+    "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
+    "schritt": "gebucht",
+    "grund": "",
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-entscheidung.fall.schritt.weiter",
+     "ort": "Unterkunft › Entscheidung › étape suivante / étape précédente"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "unterkunft_schritt_gesetzt"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.schrittSetzen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2188",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.schrittSetzen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2019",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Dieser Schritt ist bereits gesetzt.",
+      "quelle": "src/modules/unterkunft/entscheidung.js:1133"
+     },
+     "gelesen": "une seule étape gebucht et une seule entrée dans schritte : le second appel trouve l'étape déjà posée et se fait refuser"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.schrittSetzen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2017",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée, schrittFehler refuse « Dieser Schritt ist bereits gesetzt. » : aucune seconde entrée dans schritte, aucune seconde ligne de Verlauf",
+     "quelle": "src/modules/unterkunft/entscheidung.js:1124"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.schrittSetzen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2031",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "unterkunft_schritt_gesetzt",
+     "quelle": "src/modules/unterkunft/repository.js:1817"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.schrittSetzen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucun avis ne part ; après le pas, les cloches des profils unterkunft, verwaltung et einsatzleiter restent sans avis de ce geste"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.schrittSetzen|GOOD ACTOR",
+    "kontrolle:unterkunftEntscheidungRepository.schrittSetzen|DOUBLE CLICK",
+    "kontrolle:unterkunftEntscheidungRepository.schrittSetzen|IDEMPOTENCE",
+    "kontrolle:unterkunftEntscheidungRepository.schrittSetzen|AUDIT",
+    "kontrolle:unterkunftEntscheidungRepository.schrittSetzen|NOTIFICATION",
+    "tor:unterkunftEntscheidungRepository.schrittSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk : l'étape d'une décision de logement (bedarf_bestaetigt, angebot_gefunden, gewaehlt, gebucht, beendet), datée ; reculer exige un motif (unterkunftEntscheidungRepository.schrittSetzen), passage du geste",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft-entscheidung.fall.schritt.weiter"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1431 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+   },
+   "nach": [
+    "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:11",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:2015)",
+   "tor": "unterkunftEntscheidungRepository.schrittSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:2015",
+   "eingabe": {
+    "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
+    "schritt": "gebucht",
+    "grund": "",
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-entscheidung.fall.schritt.weiter",
+     "ort": "Unterkunft › Entscheidung › étape suivante / étape précédente"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.schrittSetzen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2188",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.schrittSetzen|WRONG ACTOR",
+    "tor:unterkunftEntscheidungRepository.schrittSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente unterkunftEntscheidungRepository.schrittSetzen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft-entscheidung.fall.schritt.weiter"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1431 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+   },
+   "nach": [
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:12",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:2015)",
+   "tor": "unterkunftEntscheidungRepository.schrittSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:2015",
+   "eingabe": {
+    "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
+    "schritt": "beendet",
+    "grund": "",
+    "akteur": "Bettina Rau",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "la décision porte les deux étapes dans schritte (gebucht puis beendet) : la seconde relit la décision fraîche à l'étape gebucht et avance vers beendet, rien de perdu"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-entscheidung.fall.schritt.weiter",
+     "ort": "Unterkunft › Entscheidung › étape suivante / étape précédente"
+    },
+    {
+     "profil": "gf",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-entscheidung.fall.schritt.weiter",
+     "ort": "Unterkunft › Entscheidung › étape suivante / étape précédente"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.schrittSetzen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1890",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1576",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "la décision porte les deux étapes dans schritte (gebucht puis beendet) : la seconde relit la décision fraîche à l'étape gebucht et avance vers beendet, rien de perdu"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.schrittSetzen|STALE VERSION/CAS",
+    "tor:unterkunftEntscheidungRepository.schrittSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.schrittSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft-entscheidung.fall.schritt.weiter"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1431 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+   },
+   "nach": [
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:13",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3512)",
+   "tor": "verwaltungRepository.dokumentAnfordern",
+   "torOrt": "src/modules/verwaltung/repository.js:3512",
+   "eingabe": {
+    "mitarbeiterId": "m01",
+    "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
+    "dokumentId": "null sur le radar « nicht planbar » (le type manque, aucun document n'existe) ; l'id réel sur le radar des échéances et dans l'Unterlagenkasten (une pièce existe, on en réclame le renouvellement)",
+    "akteur": "le nom de qui réclame, pour la ligne de Verlauf",
+    "notiz": "optionnel ; la note voyage telle quelle dans la cloche, et sans elle la maison dit sa phrase par défaut"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "Dokumente & Scheine",
+     "anker": "verwaltung.dokument-anfordern",
+     "ort": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "dokument_angefordert"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "dokument_angefordert"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:1371",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "deux appels avec le même mitarbeiterId, typId et texte de cloche (même notiz, ou l'absence des deux) tombent sur la MÊME recherche (meldungenVomTyp) et la MÊME comparaison avant d'écrire quoi que ce soit : le second trouve la cloche déjà posée, mot pour mot, et rend {unveraendert:true} SANS rappeler melde() ni spure(). verwaltungRepository est de plus un seriellesRepository (l.3288 à l'export) : deux appels à cette porte ne se chevauchent jamais en vol, le second relit toujours ce que le premier a écrit avant de décider."
+    },
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:1357",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "ok, et c'est le MÊME mécanisme que le double clic, pas un second garde-fou : l'id de cloche est déterministe (dokument-angefordert:{maId}:{tId}), donc redemander la MÊME pièce une heure, un jour ou une semaine plus tard retombe sur la cloche déjà posée si son texte n'a pas changé, et ne pose ni cloche ni ligne de Verlauf de plus (test n483 ④, rejoué trois fois dans le même banc). Une note DIFFÉRENTE, elle, est une NOUVELLE demande : elle pose une nouvelle cloche (même id, texte différent, donc gestellt.text ne correspond plus) et une nouvelle ligne de Verlauf.",
+     "quelle": "src/modules/verwaltung/repository.js:1358"
+    },
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:1374",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "dokument_angefordert",
+     "quelle": "src/modules/verwaltung/repository.js:1363"
+    },
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:1362",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "ma:{mitarbeiterId}"
+     ]
+    },
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : la porte n'a aucun champ de motif obligatoire ; notiz est optionnel (valeur par défaut \"\"), et sans lui la cloche porte la phrase de la maison (« Die Verwaltung erwartet ein Dokument, bitte in deiner Personalakte hochladen. »), jamais un refus. L'écran, lui, demande une confirmation avant d'envoyer (frage({titel:...}), VerwaltungBereich.jsx:134), ce qui n'est pas un motif."
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.dokumentAnfordern|GOOD ACTOR",
+    "kontrolle:verwaltungRepository.dokumentAnfordern|DOUBLE CLICK",
+    "kontrolle:verwaltungRepository.dokumentAnfordern|IDEMPOTENCE",
+    "kontrolle:verwaltungRepository.dokumentAnfordern|AUDIT",
+    "kontrolle:verwaltungRepository.dokumentAnfordern|NOTIFICATION",
+    "kontrolle:verwaltungRepository.dokumentAnfordern|MISSING REASON",
+    "tor:verwaltungRepository.dokumentAnfordern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer : une cloche « Dokument angefordert » envoyée au porteur d'une pièce manquante ou expirante (ma:{mitarbeiterId}), pour un Dokumenttyp nommé par son id (pas par un document : le radar réclame un type avant même qu'une pièce existe) ; une ligne de Verlauf trace la demande (vorher vorhanden/fehlt, nachher angefordert) ; rien n'est écrit dans state:verwaltung, cette porte ne lit ce magasin qu'UNE fois, pour vérifier que le type existe encore (verwaltungRepository.dokumentAnfordern), passage du geste",
+   "rezept": {
+    "schirm": "Dokumente & Scheine",
+    "anker": [
+     "verwaltung.dokument-anfordern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentAnfordern : ansicht « verwaltung », chemin « Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig) »"
+   }
+  },
+  {
+   "id": "2026-12-01|statistiker|falscher-akteur|verwaltungRepository.dokumentAnfordern#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:14",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3512)",
+   "tor": "verwaltungRepository.dokumentAnfordern",
+   "torOrt": "src/modules/verwaltung/repository.js:3512",
+   "eingabe": {
+    "mitarbeiterId": "m01",
+    "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
+    "dokumentId": "null sur le radar « nicht planbar » (le type manque, aucun document n'existe) ; l'id réel sur le radar des échéances et dans l'Unterlagenkasten (une pièce existe, on en réclame le renouvellement)",
+    "akteur": "le nom de qui réclame, pour la ligne de Verlauf",
+    "notiz": "optionnel ; la note voyage telle quelle dans la cloche, et sans elle la maison dit sa phrase par défaut"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "Dokumente & Scheine",
+     "anker": "verwaltung.dokument-anfordern",
+     "ort": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3607",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": false,
+     "bereich": "verwaltung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.dokumentAnfordern|WRONG ACTOR",
+    "tor:verwaltungRepository.dokumentAnfordern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.dokumentAnfordern : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "Dokumente & Scheine",
+    "anker": [
+     "verwaltung.dokument-anfordern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentAnfordern : ansicht « verwaltung », chemin « Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig) »"
+   },
+   "nach": [
+    "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|verwaltung|ohne-s3|verwaltungRepository.dokumentAnfordern#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:15",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3512)",
+   "tor": "verwaltungRepository.dokumentAnfordern",
+   "torOrt": "src/modules/verwaltung/repository.js:3512",
+   "eingabe": {
+    "mitarbeiterId": "m01",
+    "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
+    "dokumentId": "null sur le radar « nicht planbar » (le type manque, aucun document n'existe) ; l'id réel sur le radar des échéances et dans l'Unterlagenkasten (une pièce existe, on en réclame le renouvellement)",
+    "akteur": "le nom de qui réclame, pour la ligne de Verlauf",
+    "notiz": "optionnel ; la note voyage telle quelle dans la cloche, et sans elle la maison dit sa phrase par défaut"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "Dokumente & Scheine",
+     "anker": "verwaltung.dokument-anfordern",
+     "ort": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "ohne",
+     "grund": "S3",
+     "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
+     "ergebnis": "ok",
+     "erwartung": "voir cas ci-dessus : aucune écriture ne réutilise une lecture périmée, par construction (la porte ne réécrit jamais state:verwaltung)."
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.dokumentAnfordern|STALE VERSION/CAS",
+    "tor:verwaltungRepository.dokumentAnfordern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "STALE VERSION/CAS (S3) de verwaltungRepository.dokumentAnfordern : voir cas ci-dessus : aucune écriture ne réutilise une lecture périmée, par construction (la porte ne réécrit jamais state:verwaltung).",
+   "rezept": {
+    "schirm": "Dokumente & Scheine",
+    "anker": [
+     "verwaltung.dokument-anfordern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentAnfordern : ansicht « verwaltung », chemin « Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig) »"
+   },
+   "nach": [
+    "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:16",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitEintragen (src/modules/zeitbefund/repository.js:521)",
+   "tor": "zeitbefundRepository.abwesenheitEintragen",
+   "torOrt": "src/modules/zeitbefund/repository.js:521",
+   "eingabe": {
+    "person": {
+     "name": "Emre Kaya"
+    },
+    "von": "2026-12-01",
+    "bis": "2026-12-03",
+    "art": "krank",
+    "grund": "Krankmeldung telefonisch erfasst, AU wird nachgereicht",
+    "akteur": "Marek Wolf",
+    "rolle": "einsatzleiter",
+    "kanal": "einsatzleiter",
+    "maId": "m02"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Abwesenheiten",
+     "anker": "ze-abwesenheit",
+     "ort": "Abwesenheiten › Zeiterfassung"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "zeitbefund_abwesenheit"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "MISSING REASON",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "zeitbefundRepository.abwesenheitEintragen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:1341",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "zeitbefundRepository.abwesenheitEintragen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:559",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "deux entrées distinctes dans state:antraege pour la même période (aucune déduplication par nom/période, zeile436-444) ; chaque jour couvert relit `zusatzSchreiben`, qui écrase la provenance avec la même valeur, une seule provenance finale par jour, mais deux Anträge dans la liste"
+    },
+    {
+     "porte": "zeitbefundRepository.abwesenheitEintragen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:220",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouer la même saisie (même nom, même période, même art) crée un NOUVEL Antrag (id distinct, rid()) à chaque appel, aucune clé n'identifie l'absence pour la fusionner, le même geste répété s'additionne dans state:antraege",
+     "quelle": "src/modules/zeitbefund/repository.js:550"
+    },
+    {
+     "porte": "zeitbefundRepository.abwesenheitEintragen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:578",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "zeitbefund_abwesenheit",
+     "quelle": "src/modules/zeitbefund/repository.js:578"
+    },
+    {
+     "porte": "zeitbefundRepository.abwesenheitEintragen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : le paramètre grund est facultatif (clean(grund) || null) ; une absence sans motif s'enregistre quand même"
+    },
+    {
+     "porte": "zeitbefundRepository.abwesenheitEintragen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucune cloche ne part ; ni Lohn ni Verwaltung ne sont avisés qu'une absence a été enregistrée par cette porte"
+    }
+   ],
+   "deckt": [
+    "kontrolle:zeitbefundRepository.abwesenheitEintragen|GOOD ACTOR",
+    "kontrolle:zeitbefundRepository.abwesenheitEintragen|DOUBLE CLICK",
+    "kontrolle:zeitbefundRepository.abwesenheitEintragen|IDEMPOTENCE",
+    "kontrolle:zeitbefundRepository.abwesenheitEintragen|AUDIT",
+    "kontrolle:zeitbefundRepository.abwesenheitEintragen|MISSING REASON",
+    "kontrolle:zeitbefundRepository.abwesenheitEintragen|NOTIFICATION",
+    "tor:zeitbefundRepository.abwesenheitEintragen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : une absence déjà décidée ou saisie au téléphone (Urlaub/Krank), enregistrée sur une période dans state:antraege (quelle: \"buero\") (zeitbefundRepository.abwesenheitEintragen), passage du geste",
+   "rezept": {
+    "schirm": "Abwesenheiten",
+    "anker": [
+     "ze-abwesenheit"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1051 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+   }
+  },
+  {
+   "id": "2026-12-01|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:17",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitEintragen (src/modules/zeitbefund/repository.js:521)",
+   "tor": "zeitbefundRepository.abwesenheitEintragen",
+   "torOrt": "src/modules/zeitbefund/repository.js:521",
+   "eingabe": {
+    "person": {
+     "name": "Emre Kaya"
+    },
+    "von": "2026-12-01",
+    "bis": "2026-12-03",
+    "art": "krank",
+    "grund": "Krankmeldung telefonisch erfasst, AU wird nachgereicht",
+    "akteur": "Jonas Reuter",
+    "rolle": "statistiker",
+    "kanal": "einsatzleiter",
+    "maId": "m02",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:antraege"
+     },
+     "quelle": "src/modules/zeitbefund/repository.js:560"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "Abwesenheiten",
+     "anker": "ze-abwesenheit",
+     "ort": "Abwesenheiten › Zeiterfassung"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "zeitbefundRepository.abwesenheitEintragen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:1341",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": false,
+     "bereich": "zeitbefund"
+    }
+   ],
+   "deckt": [
+    "kontrolle:zeitbefundRepository.abwesenheitEintragen|WRONG ACTOR",
+    "tor:zeitbefundRepository.abwesenheitEintragen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abwesenheitEintragen : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "Abwesenheiten",
+    "anker": [
+     "ze-abwesenheit"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1051 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+   },
+   "nach": [
+    "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|gf|veraltet|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:18",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitEintragen (src/modules/zeitbefund/repository.js:521)",
+   "tor": "zeitbefundRepository.abwesenheitEintragen",
+   "torOrt": "src/modules/zeitbefund/repository.js:521",
+   "eingabe": {
+    "person": {
+     "name": "Emre Kaya"
+    },
+    "von": "2026-12-01",
+    "bis": "2026-12-02",
+    "art": "urlaub",
+    "grund": "Deuxième onglet, lecture périmée",
+    "akteur": "Bettina Rau",
+    "rolle": "chefin",
+    "kanal": "einsatzleiter",
+    "maId": "m02",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:antraege",
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/modules/zeitbefund/repository.js:560"
+     },
+     {
+      "was": "état final",
+      "wert": "les deux onglets posent chacun leur Antrag (krank 01, 03.12, urlaub 01, 02.12) ; après la collision et la reprise sur l'état frais, LES DEUX Anträge survivent dans state:antraege (l'écriture est une liste appendue, pas un remplacement par clé), le Zeitbefund du 01.12 porte alors deux provenances successives, la dernière rejouée l'emportant sur la case `abwesenheit`"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Abwesenheiten",
+     "anker": "ze-abwesenheit",
+     "ort": "Abwesenheiten › Zeiterfassung"
+    },
+    {
+     "profil": "gf",
+     "schirm": "Abwesenheiten",
+     "anker": "ze-abwesenheit",
+     "ort": "Abwesenheiten › Zeiterfassung"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "zeitbefundRepository.abwesenheitEintragen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:560",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1576",
+      "motif": "Kollision: state:antraege",
+      "clefQuelle": "src/modules/zeitbefund/repository.js:560"
+     },
+     "endzustand": "les deux onglets posent chacun leur Antrag (krank 01, 03.12, urlaub 01, 02.12) ; après la collision et la reprise sur l'état frais, LES DEUX Anträge survivent dans state:antraege (l'écriture est une liste appendue, pas un remplacement par clé), le Zeitbefund du 01.12 porte alors deux provenances successives, la dernière rejouée l'emportant sur la case `abwesenheit`"
+    }
+   ],
+   "deckt": [
+    "kontrolle:zeitbefundRepository.abwesenheitEintragen|STALE VERSION/CAS",
+    "tor:zeitbefundRepository.abwesenheitEintragen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.abwesenheitEintragen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "Abwesenheiten",
+    "anker": [
+     "ze-abwesenheit"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1051 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitEintragen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+   },
+   "nach": [
+    "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|master|rechte-entzug|nachfassen|qm#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:19",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
+   "eingabe": {
+    "bereich": "nachfassen",
+    "rolle": "qm",
+    "an": false,
+    "zelle": "schreibrecht.nachfassen.qm",
+    "vorher": "checked"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht entzogen"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master retire le droit « Nachfassen (Erinnerung ohne Entscheidung) » à Qualitätsmanagement pendant que son écran est ouvert",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   }
+  },
+  {
+   "id": "2026-12-01|qm|recht-entzogen|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:20",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:98)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:98",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nachfassen"
+     },
+     "quelle": "src/modules/audit/nachfassenRepository.js:119"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:130",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "qm",
+     "bereich": "nachfassen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|LIVE RIGHT REMOVED",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nachfassenRepository.nachfassen : refus",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|master|rechte-entzug|nachfassen|qm#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachfassen"
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|master|rechte-rueckgabe|nachfassen|qm#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:21",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
+   "eingabe": {
+    "bereich": "nachfassen",
+    "rolle": "qm",
+    "an": true,
+    "zelle": "schreibrecht.nachfassen.qm",
+    "vorher": "unchecked"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht erhalten"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master rend le droit « Nachfassen (Erinnerung ohne Entscheidung) » à Qualitätsmanagement",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|recht-entzogen|nachfassenRepository.nachfassen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:22",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1964)",
+   "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
+   "torOrt": "src/modules/unterkunft/repository.js:1964",
+   "eingabe": {
+    "id": "<id du candidat posé par kandidatHinzufuegen>",
+    "grund": "",
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Ein Entfernen braucht einen Grund.",
+    "quelle": "src/modules/unterkunft/repository.js:1965"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft",
+     "ort": "Unterkunft › Entscheidung › Kandidat entfernen"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
+     "kontrolle": "MISSING REASON",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1965",
+     "erwartung": "sans motif : refus avec sa phrase",
+     "ergebnis": "refus",
+     "motif": "Ein Entfernen braucht einen Grund.",
+     "quelle": "src/modules/unterkunft/repository.js:1965"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.kandidatEntfernen|MISSING REASON",
+    "tor:unterkunftEntscheidungRepository.kandidatEntfernen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk tente unterkunftEntscheidungRepository.kandidatEntfernen sans motif : refus (un candidat retiré (entfernt true, motif gardé) ; la ligne reste dans la liste)",
+   "rezept": {
+    "schirm": "unterkunft",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatEntfernen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat entfernen »"
+   },
+   "nach": [
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:23",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1964)",
+   "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
+   "torOrt": "src/modules/unterkunft/repository.js:1964",
+   "eingabe": {
+    "id": "<id du candidat posé par kandidatHinzufuegen>",
+    "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft",
+     "ort": "Unterkunft › Entscheidung › Kandidat entfernen"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "unterkunft_kandidat_entfernt"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2188",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1972",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Dieser Kandidat wurde bereits entfernt.",
+      "quelle": "src/modules/unterkunft/repository.js:1972"
+     },
+     "gelesen": "un seul retrait et une seule ligne unterkunft_kandidat_entfernt : le second appel trouve entfernt déjà posé et se fait refuser"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1970",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée, la porte refuse « Dieser Kandidat wurde bereits entfernt. » : le motif du premier retrait reste, aucune seconde ligne",
+     "quelle": "src/modules/unterkunft/repository.js:1758"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1976",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "unterkunft_kandidat_entfernt",
+     "quelle": "src/modules/unterkunft/repository.js:1817"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucun avis ne part ; après le retrait, les cloches des profils unterkunft, verwaltung et einsatzleiter restent sans avis de ce geste"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R0",
+     "bedeutung": "Dieses Tor IST ein Rückweg",
+     "ergebnis": "ok",
+     "erwartung": "R0 : la porte défait l'inscription posée par kandidatHinzufuegen ; l'écran Entscheidung relit le candidat retiré avec son motif"
+    },
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran : unterkunftEntscheidungRepository.kandidatEntfernen défait l'écriture de unterkunftEntscheidungRepository.kandidatHinzufuegen",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.kandidatEntfernen|GOOD ACTOR",
+    "kontrolle:unterkunftEntscheidungRepository.kandidatEntfernen|DOUBLE CLICK",
+    "kontrolle:unterkunftEntscheidungRepository.kandidatEntfernen|IDEMPOTENCE",
+    "kontrolle:unterkunftEntscheidungRepository.kandidatEntfernen|AUDIT",
+    "kontrolle:unterkunftEntscheidungRepository.kandidatEntfernen|NOTIFICATION",
+    "kontrolle:unterkunftEntscheidungRepository.kandidatEntfernen|RÜCKWEG",
+    "kontrolle:unterkunftEntscheidungRepository.kandidatHinzufuegen|RÜCKWEG",
+    "tor:unterkunftEntscheidungRepository.kandidatEntfernen",
+    "tor:unterkunftEntscheidungRepository.kandidatHinzufuegen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk : un candidat retiré (entfernt true, motif gardé) ; la ligne reste dans la liste (unterkunftEntscheidungRepository.kandidatEntfernen), passage du geste",
+   "rezept": {
+    "schirm": "unterkunft",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatEntfernen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat entfernen »"
+   },
+   "nach": [
+    "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen"
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:24",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1964)",
+   "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
+   "torOrt": "src/modules/unterkunft/repository.js:1964",
+   "eingabe": {
+    "id": "<id du candidat posé par kandidatHinzufuegen>",
+    "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "unterkunft",
+     "anker": "unterkunft",
+     "ort": "Unterkunft › Entscheidung › Kandidat entfernen"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:2188",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.kandidatEntfernen|WRONG ACTOR",
+    "tor:unterkunftEntscheidungRepository.kandidatEntfernen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente unterkunftEntscheidungRepository.kandidatEntfernen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "unterkunft",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatEntfernen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat entfernen »"
+   },
+   "nach": [
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:25",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1964)",
+   "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
+   "torOrt": "src/modules/unterkunft/repository.js:1964",
+   "eingabe": {
+    "id": "<id du candidat posé par kandidatHinzufuegen>",
+    "grund": "second onglet, même retrait",
+    "akteur": "Bettina Rau",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Dieser Kandidat wurde bereits entfernt.",
+    "quelle": "src/modules/unterkunft/repository.js:1972",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "le candidat est retiré une seule fois avec le motif du premier onglet ; la seconde, rejouée sur l'état frais, voit entfernt déjà posé et se fait refuser"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft",
+     "ort": "Unterkunft › Entscheidung › Kandidat entfernen"
+    },
+    {
+     "profil": "gf",
+     "schirm": "unterkunft",
+     "anker": "unterkunft",
+     "ort": "Unterkunft › Entscheidung › Kandidat entfernen"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/repository.js:1890",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "Dieser Kandidat wurde bereits entfernt.",
+     "quelle": "src/modules/unterkunft/repository.js:1972",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1576",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "le candidat est retiré une seule fois avec le motif du premier onglet ; la seconde, rejouée sur l'état frais, voit entfernt déjà posé et se fait refuser"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.kandidatEntfernen|STALE VERSION/CAS",
+    "tor:unterkunftEntscheidungRepository.kandidatEntfernen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.kandidatEntfernen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "unterkunft",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatEntfernen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat entfernen »"
+   },
+   "nach": [
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:26",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:1203)",
+   "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:1203",
+   "eingabe": {
+    "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
+    "akteur": "Marek Wolf",
+    "rolle": "einsatzleiter",
+    "grund": "Krankmeldung de M02 annulée, erreur de saisie téléphonique"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Abwesenheiten",
+     "anker": "ze-ruecknahme",
+     "ort": "Abwesenheiten › Zeiterfassung"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "zeitbefund_abwesenheit_zurueck"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "absent"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:1341",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:1213",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
+      "quelle": "src/modules/zeitbefund/repository.js:1328"
+     },
+     "gelesen": "une seule reprise effective : le premier appel retire l'Antrag de state:antraege ; le second ne le retrouve plus (filter sur l'id) et est refusé avant toute écriture"
+    },
+    {
+     "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:1212",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "répéter la reprise sur un Antrag déjà retiré ne retrouve plus rien (`weg` est null) et refuse avec le même motif ANTRAG_UNBEKANNT ; aucune seconde suppression, aucune seconde ligne de Verlauf",
+     "quelle": "src/modules/zeitbefund/repository.js:1166"
+    },
+    {
+     "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:1231",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "zeitbefund_abwesenheit_zurueck",
+     "quelle": "src/modules/zeitbefund/repository.js:1191"
+    },
+    {
+     "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucune cloche ne part lors de la reprise d'un Antrag de bureau"
+    },
+    {
+     "porte": "zeitbefundRepository.abwesenheitZuruecknehmen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R0",
+     "bedeutung": "Dieses Tor IST ein Rückweg",
+     "ergebnis": "ok",
+     "erwartung": "R0 : la porte défait l'Antrag posé par hin.tor (abwesenheitEintragen) ; l'écran Abwesenheiten relit la liste sans l'entrée, et les jours couverts perdent leur provenance"
+    },
+    {
+     "porte": "zeitbefundRepository.abwesenheitEintragen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/modules/zeitbefund/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran : zeitbefundRepository.abwesenheitZuruecknehmen défait l'écriture de zeitbefundRepository.abwesenheitEintragen",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:zeitbefundRepository.abwesenheitZuruecknehmen|GOOD ACTOR",
+    "kontrolle:zeitbefundRepository.abwesenheitZuruecknehmen|DOUBLE CLICK",
+    "kontrolle:zeitbefundRepository.abwesenheitZuruecknehmen|IDEMPOTENCE",
+    "kontrolle:zeitbefundRepository.abwesenheitZuruecknehmen|AUDIT",
+    "kontrolle:zeitbefundRepository.abwesenheitZuruecknehmen|NOTIFICATION",
+    "kontrolle:zeitbefundRepository.abwesenheitZuruecknehmen|RÜCKWEG",
+    "kontrolle:zeitbefundRepository.abwesenheitEintragen|RÜCKWEG",
+    "tor:zeitbefundRepository.abwesenheitZuruecknehmen",
+    "tor:zeitbefundRepository.abwesenheitEintragen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : la reprise d'un Antrag d'absence posé par abwesenheitEintragen (quelle buero) : il disparaît de state:antraege, les jours couverts perdent leur provenance (zeitbefundRepository.abwesenheitZuruecknehmen), passage du geste",
+   "rezept": {
+    "schirm": "Abwesenheiten",
+    "anker": [
+     "ze-ruecknahme"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+   },
+   "nach": [
+    "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "zeitbefundRepository.abwesenheitEintragen"
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|qm|ohne-r2|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:27",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:98)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:98",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|RÜCKWEG",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de nachfassenRepository.nachfassen : undefined",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nachfassenRepository.nachfassen"
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|unterkunft|ohne-r2|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:28",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:2015)",
+   "tor": "unterkunftEntscheidungRepository.schrittSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:2015",
+   "eingabe": {
+    "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
+    "schritt": "gebucht",
+    "grund": "",
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft-entscheidung.fall.schritt.weiter",
+     "ort": "Unterkunft › Entscheidung › étape suivante / étape précédente"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "unterkunftEntscheidungRepository.schrittSetzen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "R2 : poser gebucht, reposer l'ancienne étape gewaehlt par la même porte avec un motif, relire ; l'étape précédente revient et gebucht retombe (gebucht null)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:unterkunftEntscheidungRepository.schrittSetzen|RÜCKWEG",
+    "tor:unterkunftEntscheidungRepository.schrittSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de unterkunftEntscheidungRepository.schrittSetzen : R2 : poser gebucht, reposer l'ancienne étape gewaehlt par la même porte avec un motif, relire ; l'étape précédente revient et gebucht retombe (gebucht null)",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft-entscheidung.fall.schritt.weiter"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1431 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+   },
+   "nach": [
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftEntscheidungRepository.schrittSetzen",
+     "eingabe": {
+      "id": "<id de la Entscheidung wahl unterkunft au schritt gebucht, posée par entscheidungFesthalten>",
+      "schritt": "gewaehlt",
+      "grund": "LAUF 4, essai : Buchung doch nicht erfolgt",
+      "akteur": "Rita Falk"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|verwaltung|ohne-r2|verwaltungRepository.dokumentAnfordern#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:29",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3512)",
+   "tor": "verwaltungRepository.dokumentAnfordern",
+   "torOrt": "src/modules/verwaltung/repository.js:3512",
+   "eingabe": {
+    "mitarbeiterId": "m01",
+    "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
+    "dokumentId": "null sur le radar « nicht planbar » (le type manque, aucun document n'existe) ; l'id réel sur le radar des échéances et dans l'Unterlagenkasten (une pièce existe, on en réclame le renouvellement)",
+    "akteur": "le nom de qui réclame, pour la ligne de Verlauf",
+    "notiz": "optionnel ; la note voyage telle quelle dans la cloche, et sans elle la maison dit sa phrase par défaut"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "Dokumente & Scheine",
+     "anker": "verwaltung.dokument-anfordern",
+     "ort": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "R2 : voir hin ci-dessus, aucun chemin de retour n'est nommé, vérifié par grep sur tout src/ (deux occurrences du type de cloche, les deux à l'émission). Ce n'est pas un défaut au sens d'un geste cassé : c'est une absence, et elle se motive comme telle plutôt que de se deviner un retour qui n'existe pas."
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.dokumentAnfordern|RÜCKWEG",
+    "tor:verwaltungRepository.dokumentAnfordern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de verwaltungRepository.dokumentAnfordern : R2 : voir hin ci-dessus, aucun chemin de retour n'est nommé, vérifié par grep sur tout src/ (deux occurrences du type de cloche, les deux à l'émission). Ce n'est pas un défaut au sens d'un geste cassé : c'est une absence, et elle se motive comme telle plutôt que de se deviner un retour qui n'existe pas.",
+   "rezept": {
+    "schirm": "Dokumente & Scheine",
+    "anker": [
+     "verwaltung.dokument-anfordern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:181 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentAnfordern : ansicht « verwaltung », chemin « Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig) »"
+   },
+   "nach": [
+    "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.dokumentAnfordern"
+    }
+   }
+  }
+ ]
+}

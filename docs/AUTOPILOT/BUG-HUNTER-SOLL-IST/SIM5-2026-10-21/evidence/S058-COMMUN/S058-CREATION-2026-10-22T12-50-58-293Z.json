@@ -1,0 +1,7 @@
+{
+  "quand": "2026-10-22T12:50:58.293Z",
+  "konto": "p-rolle-unterkunft",
+  "staging": true,
+  "etapes": [],
+  "erreur_fatale": "connexion refusée pour p-rolle-unterkunft : « Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien"
+}

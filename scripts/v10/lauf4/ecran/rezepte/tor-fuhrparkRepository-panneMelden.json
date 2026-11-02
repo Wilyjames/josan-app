@@ -1,0 +1,12 @@
+{
+  "familie": "tor-fuhrparkRepository-panneMelden",
+  "schirm": "ma/profil",
+  "braucht": ["beschreibung"],
+  "toren": ["fuhrparkRepository.panneMelden"],
+  "schritte": [
+    { "klick": ".kf-item:has(button:has-text(\"🙋\")) .kf-lt-akt button:has-text(\"⚠\")" },
+    { "fuelle": ".frage-box textarea.frage-voll", "wert": "$eingabe.beschreibung" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Chemin : app du Mitarbeiter, onglet Profil (ma/profil) › section 🚗 MEIN FAHRZEUG › carte de SON véhicule › ⚠ Panne melden › boîte frage (description obligatoire) › Melden. Ancres : (1) le bouton n'a ni data-anker ni id ; il est le bouton « ⚠ » de la carte .kf-item (src/legacy/App.jsx:20088) dont la rangée .kf-lt-akt (:20091) porte aussi « 🙋 » (:20094) — seule la carte du véhicule a 🙋, la carte Unterkunft (:19825-19829, :19841-19851) et les cartes Fahrgemeinschaft (:19931-20012) n'en ont pas ; le bouton ⚠ est à :20093, onClick panneMelden(meins) ; panneMelden (:20033) ouvre frage({eingabe:{pflicht:true,mehrzeilig:true}}) à :20043-20046 puis appelle fp.panneMelden({fahrzeugId:fz.id,…,beschreibung}) à :20049 — le clic qui appelle la porte, d'où klick sans nav. Pictogrammes seulement : le texte passe par tt() et les comptes m01…m15 ont chacun leur langue. (2) « .frage-box textarea.frage-voll » = src/components/Bestaetigen.jsx:78 et :110-114 ; bouton fermé tant que le texte obligatoire est vide (:46-47, :149-156) : rempli par $eingabe.beschreibung. (3) bestaetige = .m-actions button.btn-prim de la boîte (Bestaetigen.jsx:134-157). Le bon objet : MaFahrzeugPanel (:20018, monté hors condition d'onglet à :19728, section visible pour tab==='profil' à :20080) ne rend qu'UNE carte, meins = le véhicule dont mitarbeiterId est le compte connecté (:20032) ; dans le monde VT2609, m01 → vt2609-fz-05 = eingabe.fahrzeugId (src/__tests__/vt2609/welt/datensatz.json, fahrzeugZuordnung). Recette de la maison : scripts/v10/schirm/proben/be/fuhrpark-4.mjs:1053-1076 (maFahrzeugKnopf : section 🚗, bouton par pictogramme ⚠/🙋/📝) et :147-149 (la boîte frage)."
+}

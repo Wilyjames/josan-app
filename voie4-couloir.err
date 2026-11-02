@@ -1,0 +1,1 @@
+profil-couloir : le couloir s100-voie4 part SANS porteur de session (--ohne-sitzung) — le mesureur verra l'ecran de connexion, et ce n'est PAS un defaut de l'app. Le refresh_token du maitre (C:\Users\wilfr\JosanV10\profil) reste intact (K-1715).

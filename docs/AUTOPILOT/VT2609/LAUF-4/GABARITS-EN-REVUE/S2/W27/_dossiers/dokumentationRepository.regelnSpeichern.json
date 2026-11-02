@@ -1,0 +1,140 @@
+{
+ "tor": "dokumentationRepository.regelnSpeichern",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:913)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "schwellen": 7,
+  "drole": 7,
+  "ecran": 1,
+  "akteur": 6,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: dokumentation",
+  "master: diagnose",
+  "gf: dokumentation",
+  "gf: verlauf",
+  "gf: glocke",
+  "einsatzleiter: dokumentation"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "schwellen": {
+    "lnTage": 10
+   },
+   "drole": "chefin",
+   "akteur": "Bettina Rau",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumentation_regeln"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : les seuils des Auffälligkeiten (state:dokumentation_regeln), réglables et remplaçables par la même porte (dokumentationRepository.regelnSpeichern), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|teamleiter|falscher-akteur|dokumentation-schwellen#v3",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "schwellen",
+    "drole",
+    "ecran"
+   ],
+   "rezeptAnker": [
+    "dokumentation.schritte"
+   ]
+  },
+  {
+   "id": "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "schwellen",
+    "drole",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-06|teamleiter|falscher-akteur|dokumentationRepository.regelnSpeichern#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "schwellen",
+    "drole",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-06|gf|veraltet|dokumentationRepository.regelnSpeichern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "schwellen",
+    "drole",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.regelnSpeichern#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "schwellen",
+    "drole",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-06|gf|ohne-m2|dokumentationRepository.regelnSpeichern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "schwellen",
+    "drole",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-06|gf|ohne-r2|dokumentationRepository.regelnSpeichern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "schwellen",
+    "drole",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

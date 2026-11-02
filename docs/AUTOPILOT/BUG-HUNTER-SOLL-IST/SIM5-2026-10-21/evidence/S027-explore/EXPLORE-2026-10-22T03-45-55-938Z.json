@@ -1,0 +1,17 @@
+{
+  "build_servi": "index-DDW1eYaE.js",
+  "navigation": {
+    "ok": true,
+    "grund": "déjà sur /plan"
+  },
+  "pathname": "/plan",
+  "etat_semaine": {
+    "semaineTxt": null,
+    "noms_kasten_ouverts": [],
+    "titres_lignes_wochenboard": []
+  },
+  "boutons_ajout": [],
+  "jours_entetes": [],
+  "entetes_colonnes": [],
+  "html_longueur": 1429471
+}

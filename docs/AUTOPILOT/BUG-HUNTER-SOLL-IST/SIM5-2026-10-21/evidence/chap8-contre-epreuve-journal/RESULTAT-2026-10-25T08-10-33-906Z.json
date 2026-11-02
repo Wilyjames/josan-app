@@ -1,0 +1,25 @@
+{
+  "quand": "2026-10-25T08:09:07.275Z",
+  "vorlage": {
+    "nb_inputs_file_sur_ecran": 2,
+    "resultat_apres_longue_attente": {
+      "ok": false,
+      "toast": null,
+      "lien": false,
+      "versuche": 2
+    },
+    "lien_present_apres_reload": false
+  },
+  "benoit": {
+    "ligne_trouvee": true,
+    "texte_avant": "🏖\nBenoit Muster · Urlaub / Abwesenheit\ntelefonisch gemeldet — erfasst von Verwaltung · SIM5 chapitre 8 (S041) — destine a etre accorde puis annule pour prouver le storno\n25.10.2026 · 2026-11-25 → 2026-11-25\n→ in Prüfung\nGenehmigen\nAblehnen",
+    "bouton_genehmigen_present": true,
+    "resultat_apres_longue_attente": {
+      "ok": true,
+      "toast": "Antrag genehmigt",
+      "texte": "🏖\nBenoit Muster · Urlaub / Abwesenheit\nUrlaub – SIM5 S038 auto-service (S1B remesure 24.10) — depot par le salarie lui-meme, 2026-11-13->2026-11-13\n24.10.2026 · 2026-11-13 → 2026-11-13\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen",
+      "versuche": 1
+    },
+    "texte_apres_reload": "🏖\nBenoit Muster · Urlaub / Abwesenheit\nUrlaub – SIM5 S038 auto-service (S1B remesure 24.10) — depot par le salarie lui-meme, 2026-11-13->2026-11-13\n24.10.2026 · 2026-11-13 → 2026-11-13\nGENEHMIGT\n→ ablehnen\n→ stornieren\n→ offen"
+  }
+}

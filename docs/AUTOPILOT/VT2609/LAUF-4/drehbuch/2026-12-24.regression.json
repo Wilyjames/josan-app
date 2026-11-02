@@ -1,0 +1,74 @@
+{
+  "tag": "2026-12-24",
+  "quelle": "regression",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
+  "gesten": [
+    {
+      "quelle": "regression",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "kontrollen": [],
+      "id": "2026-12-24|einsatzleiter|wochenplan-feiertage|kw52#regression",
+      "tag": "2026-12-24",
+      "uhr": "2026-12-24T07:30",
+      "herkunft": "DEF:n223",
+      "tor": null,
+      "eingabe": {
+        "woche": "KW 52 (21.12 au 27.12.2026)"
+      },
+      "rezept": {
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "warte": "wochenplan.raster"
+          },
+          {
+            "lies": "wochenplan.tage"
+          }
+        ]
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Feiertage de la semaine 52",
+            "regel": "le 25.12 et le 26.12 sont portés Feiertag par les Feiertage de l'app ; une catégorie par jour selon KATEGORIE_VORRANG",
+            "code": "src/modules/lohn/nachweis.js:1326"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "plan",
+          "anker": "wochenplan.tage",
+          "ankerArt": "data-anker",
+          "zustand": "KW 52 : 25.12 et 26.12 marqués Feiertag"
+        },
+        {
+          "profil": "mitarbeiter",
+          "konto": "p-vt2609-m01",
+          "schirm": "ma/plan",
+          "anker": "ma-plan-naechste",
+          "ankerArt": "data-anker",
+          "zustand": "le prochain jour de travail affiché n'est ni le 25.12 ni le 26.12"
+        }
+      ],
+      "deckt": [
+        "funktion:BE|einsatzleiter|einsatzleiter-plan-semaine-naviguer"
+      ],
+      "text": "La veille de Noël, l'Einsatzleitung ouvre la semaine 52 : les deux Feiertage sont marqués au plan, et M01 ne voit aucune Schicht ces jours-là"
+    }
+  ]
+}

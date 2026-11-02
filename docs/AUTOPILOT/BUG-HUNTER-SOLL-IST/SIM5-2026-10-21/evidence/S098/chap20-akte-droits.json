@@ -1,0 +1,78 @@
+{
+  "chapitre": 20,
+  "instance": "S098",
+  "quand": "2026-10-25T08:23:06.395Z",
+  "lot": "T15-B",
+  "profils": {
+    "p-rolle-einsatzleiter": {
+      "affordances_ecriture": [
+        {
+          "a": "bau-postfach.foto-hochladen",
+          "t": "📷 Foto hochladen",
+          "off": false
+        },
+        {
+          "a": "ln-postfach.papier-anlegen",
+          "t": "＋ Papier-Leistungsnachweis erfassen",
+          "off": false
+        }
+      ],
+      "bau-postfach.akte": true,
+      "bau-postfach.checkliste": true,
+      "bau-postfach.kontrolle": true,
+      "akte": {
+        "url_avant": "https://josan-app-staging.josan-cockpit.workers.dev/postfach",
+        "url_apres": "https://josan-app-staging.josan-cockpit.workers.dev/postfach/akte-kw39-2026-38",
+        "cite_A": 6,
+        "cite_U310": 16,
+        "titre_ecran": "Baustellen-Postfach",
+        "extrait": "Akte zu ergänzen\nU310 Baustelle Muster A · U310 Musterkunde FWD\n×\nNummer, Zeitraum und Wochen\nAKTENNUMMER\nzu ergänzen\nAUFTRAGGEBER\nU310 Musterkunde FWD\nZEITRAUM\n23.09.26 – 02.10.26\nKALENDERWOCHEN\n21.09-27.09.26 · 28.09-04.10.26\nA-NR.\nA-U310-1\nPROJEKT-NR.\nzu ergänzen\nSchichten (5)\nDATUM\tWOCHE\tUHRZEIT\tSTATUS\n23.09.26\t21.09-27.09.26\t08:00-16:00\tzu ergänzen\n01.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\n01.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\n02.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\n02.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\nDokumente und Versionen\nLNW-FWD\nENTWURF\nVersion 2\n08.10.26\nbaustellen-checkliste\nZU ERGÄNZEN\nVersion 1\n08.10.26\nLNW-FWD\nENTWURF\nVersion 1\n08.10.26\nKontrollen\nNoch keine Baustellenkontrolle vorbereitet.\nLeistungsnachweise\nOFFEN\nTage ohne LN: 3 · Tage ohne Rechnung: 3\nMaterial\nKeine Materialzeile in dieser Akte.\nOffene Entscheidungen\nDiese Baustelle hat noch keine Akte.\nbaustellen-checkliste · AKTE\nFür diese Gruppe ist noch keine Akte konsolidiert.\nbaustellen-checkliste · Eigentum der Maßnahme\nIm Baustellenkasten des Wochenplans ist nicht festgelegt, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Davon hängt ab, ob Abschnitt A oder B aus"
+      }
+    },
+    "p-rolle-verwaltung": {
+      "affordances_ecriture": [
+        {
+          "a": "ln-postfach.papier-anlegen",
+          "t": "＋ Papier-Leistungsnachweis erfassen",
+          "off": false
+        }
+      ],
+      "bau-postfach.akte": true,
+      "bau-postfach.checkliste": true,
+      "bau-postfach.kontrolle": true,
+      "akte": {
+        "url_avant": "https://josan-app-staging.josan-cockpit.workers.dev/postfach",
+        "url_apres": "https://josan-app-staging.josan-cockpit.workers.dev/postfach/akte-kw39-2026-38",
+        "cite_A": 5,
+        "cite_U310": 15,
+        "titre_ecran": "Baustellen-Postfach",
+        "extrait": "Akte zu ergänzen\nU310 Baustelle Muster A · U310 Musterkunde FWD\n×\nNummer, Zeitraum und Wochen\nAKTENNUMMER\nzu ergänzen\nAUFTRAGGEBER\nU310 Musterkunde FWD\nZEITRAUM\n23.09.26 – 02.10.26\nKALENDERWOCHEN\n21.09-27.09.26 · 28.09-04.10.26\nA-NR.\nA-U310-1\nPROJEKT-NR.\nzu ergänzen\nSchichten (5)\nDATUM\tWOCHE\tUHRZEIT\tSTATUS\n23.09.26\t21.09-27.09.26\t08:00-16:00\tzu ergänzen\n01.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\n01.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\n02.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\n02.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\nDokumente und Versionen\nLNW-FWD\nENTWURF\nVersion 2\n08.10.26\nbaustellen-checkliste\nZU ERGÄNZEN\nVersion 1\n08.10.26\nLNW-FWD\nENTWURF\nVersion 1\n08.10.26\nKontrollen\nNoch keine Baustellenkontrolle vorbereitet.\nLeistungsnachweise\nOFFEN\nTage ohne LN: 3 · Tage ohne Rechnung: 3\nMaterial\nKeine Materialzeile in dieser Akte.\nOffene Entscheidungen\nDiese Baustelle hat noch keine Akte.\nbaustellen-checkliste · AKTE\nFür diese Gruppe ist noch keine Akte konsolidiert.\nbaustellen-checkliste · Eigentum der Maßnahme\nIm Baustellenkasten des Wochenplans ist nicht festgelegt, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Davon hängt ab, ob Abschnitt A oder B aus"
+      }
+    },
+    "p-rolle-statistiker": {
+      "affordances_ecriture": [
+        {
+          "a": "menue-eintrag-statzuord",
+          "t": "Kosten-Zuordnung",
+          "off": false
+        },
+        {
+          "a": "ln-postfach.papier-anlegen",
+          "t": "＋ Papier-Leistungsnachweis erfassen",
+          "off": true
+        }
+      ],
+      "bau-postfach.akte": true,
+      "bau-postfach.checkliste": true,
+      "bau-postfach.kontrolle": true,
+      "akte": {
+        "url_avant": "https://josan-app-staging.josan-cockpit.workers.dev/postfach",
+        "url_apres": "https://josan-app-staging.josan-cockpit.workers.dev/postfach/akte-kw39-2026-38",
+        "cite_A": 5,
+        "cite_U310": 15,
+        "titre_ecran": "Baustellen-Postfach",
+        "extrait": "Akte zu ergänzen\nU310 Baustelle Muster A · U310 Musterkunde FWD\n×\nNummer, Zeitraum und Wochen\nAKTENNUMMER\nzu ergänzen\nAUFTRAGGEBER\nU310 Musterkunde FWD\nZEITRAUM\n23.09.26 – 02.10.26\nKALENDERWOCHEN\n21.09-27.09.26 · 28.09-04.10.26\nA-NR.\nA-U310-1\nPROJEKT-NR.\nzu ergänzen\nSchichten (5)\nDATUM\tWOCHE\tUHRZEIT\tSTATUS\n23.09.26\t21.09-27.09.26\t08:00-16:00\tzu ergänzen\n01.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\n01.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\n02.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\n02.10.26\t28.09-04.10.26\t08:00-16:00\tzu ergänzen\nDokumente und Versionen\nLNW-FWD\nENTWURF\nVersion 2\n08.10.26\nbaustellen-checkliste\nZU ERGÄNZEN\nVersion 1\n08.10.26\nLNW-FWD\nENTWURF\nVersion 1\n08.10.26\nKontrollen\nNoch keine Baustellenkontrolle vorbereitet.\nLeistungsnachweise\nOFFEN\nTage ohne LN: 3 · Tage ohne Rechnung: 3\nMaterial\nKeine Materialzeile in dieser Akte.\nOffene Entscheidungen\nDiese Baustelle hat noch keine Akte.\nbaustellen-checkliste · AKTE\nFür diese Gruppe ist noch keine Akte konsolidiert.\nbaustellen-checkliste · Eigentum der Maßnahme\nIm Baustellenkasten des Wochenplans ist nicht festgelegt, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Davon hängt ab, ob Abschnitt A oder B aus"
+      }
+    }
+  }
+}

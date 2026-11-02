@@ -1,0 +1,91 @@
+[BABEL] Note: The code generator has deoptimised the styling of /home/user/josan-app/src/legacy/App.jsx as it exceeds the max of 500KB.
+=== ESLINT — le dépôt entier (
+/home/user/josan-app/src/__tests__/lauf4/ecran-p5.test.js
+  123:72  error  'process' is not defined  no-undef
+
+/home/user/josan-app/src/__tests__/lauf4/train4-durchfuehrung-rejeu-ohne-schrift.test.js
+  27:32  error  'beforeEach' is defined but never used  no-unused-vars
+
+/home/user/josan-app/src/__tests__/lauf4/train4-verrous-du-mois-unterkunft-notation.test.js
+  25:32  error  'beforeEach' is defined but never used  no-unused-vars
+
+/home/user/josan-app/src/__tests__/push-kette-notify-tor.test.js
+  39:10  error  'koerperAb' is defined but never used  no-unused-vars
+
+/home/user/josan-app/src/__tests__/v10.der-hausstandard-erreicht-jeden.test.js
+  32:21  error  'bisMarke' is defined but never used  no-unused-vars
+
+/home/user/josan-app/src/modules/antraege/repository.js
+  18:3  error  'schonEingecheckt' is defined but never used  no-unused-vars
+
+/home/user/josan-app/src/modules/dateien/repository.js
+  14:23  error  'verlaufAkteur' is defined but never used  no-unused-vars
+  17:47  error  'istProfil' is defined but never used      no-unused-vars
+
+/home/user/josan-app/src/modules/verlauf/components/VerlaufView.jsx
+  288:6    warning  React Hook useEffect has missing dependencies: 'fJahr', 'fMonat', 'fPeriode', 'fTag', and 'fWoche'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  288:26   warning  React Hook useEffect has a complex expression in the dependency array. Extract it to a separate variable so it can be statically checked                react-hooks/exhaustive-deps
+  288:113  warning  React Hook useEffect has a complex expression in the dependency array. Extract it to a separate variable so it can be statically checked                react-hooks/exhaustive-deps
+
+/home/user/josan-app/src/modules/verwaltung/__tests__/n217-ein-tag-zaehlt-einmal.test.js
+  24:10  error  'koerperAb' is defined but never used  no-unused-vars
+
+✖ 12 problems (9 errors, 3 warnings), la portée de la Porte, pas la mienne) ===
+
+/home/user/josan-app/src/__tests__/lauf4/train4-durchfuehrung-rejeu-ohne-schrift.test.js
+  27:32  error  'beforeEach' is defined but never used  no-unused-vars
+
+/home/user/josan-app/src/__tests__/lauf4/train4-verrous-du-mois-unterkunft-notation.test.js
+  25:32  error  'beforeEach' is defined but never used  no-unused-vars
+
+/home/user/josan-app/src/__tests__/push-kette-notify-tor.test.js
+  39:10  error  'koerperAb' is defined but never used  no-unused-vars
+
+/home/user/josan-app/src/__tests__/v10.der-hausstandard-erreicht-jeden.test.js
+  32:21  error  'bisMarke' is defined but never used  no-unused-vars
+
+/home/user/josan-app/src/modules/antraege/repository.js
+  18:3  error  'schonEingecheckt' is defined but never used  no-unused-vars
+
+/home/user/josan-app/src/modules/dateien/repository.js
+  14:23  error  'verlaufAkteur' is defined but never used  no-unused-vars
+  17:47  error  'istProfil' is defined but never used      no-unused-vars
+
+/home/user/josan-app/src/modules/verlauf/components/VerlaufView.jsx
+  288:6    warning  React Hook useEffect has missing dependencies: 'fJahr', 'fMonat', 'fPeriode', 'fTag', and 'fWoche'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  288:26   warning  React Hook useEffect has a complex expression in the dependency array. Extract it to a separate variable so it can be statically checked                react-hooks/exhaustive-deps
+  288:113  warning  React Hook useEffect has a complex expression in the dependency array. Extract it to a separate variable so it can be statically checked                react-hooks/exhaustive-deps
+
+/home/user/josan-app/src/modules/verwaltung/__tests__/n217-ein-tag-zaehlt-einmal.test.js
+  24:10  error  'koerperAb' is defined but never used  no-unused-vars
+
+✖ 12 problems (9 errors, 3 warnings)
+
+
+=== ESLINT — mes trois fichiers de ce lot ===
+
+/home/user/josan-app/src/modules/verlauf/components/VerlaufView.jsx
+  288:6    warning  React Hook useEffect has missing dependencies: 'fJahr', 'fMonat', 'fPeriode', 'fTag', and 'fWoche'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  288:26   warning  React Hook useEffect has a complex expression in the dependency array. Extract it to a separate variable so it can be statically checked                react-hooks/exhaustive-deps
+  288:113  warning  React Hook useEffect has a complex expression in the dependency array. Extract it to a separate variable so it can be statically checked                react-hooks/exhaustive-deps
+
+✖ 3 problems (0 errors, 3 warnings)
+
+---- rc=0 ----
+
+=== GATE SWEEP ===
+{
+ "summe": {
+  "portes": 673,
+  "gruen": 4206,
+  "rot": 0,
+  "ohne": 3197,
+  "ohneTor": 69
+ },
+ "proKontrolle": {},
+ "proModul": {}
+}
+
+=== VOISINS — src/lib/__tests__ en entier ===
+ Test Files  264 passed (264)
+      Tests  3833 passed (3833)

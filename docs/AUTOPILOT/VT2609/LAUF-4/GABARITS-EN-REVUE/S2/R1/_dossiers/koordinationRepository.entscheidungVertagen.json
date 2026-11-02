@@ -1,0 +1,196 @@
+{
+ "tor": "koordinationRepository.entscheidungVertagen",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:1782)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "bis": 6,
+  "grund": 6,
+  "wer": 6,
+  "regel": 6,
+  "sid": 6,
+  "baustelle": 6,
+  "besitzer": 6,
+  "text": 6,
+  "abdruck": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: entscheidungen",
+  "master: verlauf",
+  "lnb: glocke",
+  "mitarbeiter: entscheidungen",
+  "gf: entscheidungen",
+  "einsatzleiter: entscheidungen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|koordinationRepository.entscheidungVertagen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "id": "ln_fehlt:VT2609-B02",
+   "bis": "2026-12-01",
+   "grund": "Der Lieferschein wird erst am Montag erwartet",
+   "wer": "Wilfrid Nya",
+   "regel": "ln_fehlt",
+   "sid": null,
+   "baustelle": "VT2609-B02",
+   "besitzer": "lnb",
+   "text": "LN fehlt",
+   "abdruck": "ln_fehlt|1|orange",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : un report daté d'un fait de la file au registre entscheidungAufschuebe (art vertagt, bis, grund, abdruck) : le fait reste dans la file, le Kompass le range à part jusqu'à la date (koordinationRepository.entscheidungVertagen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|ohne-g0|koordinationRepository.entscheidungVertagen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "grund",
+    "wer",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "abdruck"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|passage|koordinationRepository.entscheidungVertagen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "grund",
+    "wer",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "abdruck",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungVertagen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "grund",
+    "wer",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "abdruck",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungVertagen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "grund",
+    "wer",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "abdruck",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|koordinationRepository.entscheidungVertagen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "grund",
+    "wer",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "abdruck"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "grund",
+    "wer",
+    "regel",
+    "sid",
+    "baustelle",
+    "besitzer",
+    "text",
+    "abdruck",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

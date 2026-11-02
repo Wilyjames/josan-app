@@ -1,0 +1,125 @@
+{
+ "schema": "sim5-korrektur-lohn-scenario15-v2",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T00:42:05.743Z",
+ "ordre": "d2 (25.10) sur ordre de Wilfrid : mesurer le module Lohn contre le Grand scénario n°15, docs/ANFORDERUNGEN-WORTLAUT.md:3178",
+ "tete_annoncee_par_la_coordination": "5dacd70bd (train 12 + hotfix)",
+ "correction_de_ma_premiere_passe": "la passe 05 a mesuré /lohnmonat (écran legacy LOHN-GRUNDLAGE, sans détail) ; les lignes du scénario vivent sur /lohnauto, écran à onglets. Ce n'était pas un écart de l'app : c'était ma mauvaise porte.",
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "tete": {
+  "chemin": "/lohnauto",
+  "build_servi": "index-BmqQyz9R.js",
+  "onglets": [],
+  "sections": [
+   "PRÜFASSISTENT · 2026-10",
+   "LOHN-MONAT — AUTOMATISCH",
+   "MONATSABSCHLUSS — Oktober 2026"
+  ],
+  "bandeaux": []
+ },
+ "onglet_lohn_monat": {
+  "ok": false,
+  "grund": "onglet « Lohn-Monat » absent de la barre"
+ },
+ "inventaire_lohn_monat": {
+  "nb_lignes_total": 16,
+  "mes_sujets_presents": [],
+  "nb_lignes_de_tiers": 16,
+  "entetes": [
+   "Mitarbeiter",
+   "Einsätze",
+   "Netto h",
+   "Grundlohn",
+   "Zuschläge",
+   "Brutto €",
+   "Abzüge",
+   "Auszahlung €",
+   ""
+  ]
+ },
+ "par_sujet": {
+  "Alice Muster": {
+   "ok": false,
+   "grund": "aucune ligne « Alice Muster » dans la table du Lohn-Monat"
+  },
+  "Benoit Muster": {
+   "ok": false,
+   "grund": "aucune ligne « Benoit Muster » dans la table du Lohn-Monat"
+  },
+  "Cem Muster": {
+   "ok": false,
+   "grund": "aucune ligne « Cem Muster » dans la table du Lohn-Monat"
+  },
+  "Daria Muster": {
+   "ok": false,
+   "grund": "aucune ligne « Daria Muster » dans la table du Lohn-Monat"
+  },
+  "Elena Beispiel": {
+   "ok": false,
+   "grund": "aucune ligne « Elena Beispiel » dans la table du Lohn-Monat"
+  }
+ },
+ "onglet_buero": {
+  "ok": false,
+  "grund": "onglet « Büro » absent de la barre"
+ },
+ "buero": {
+  "sections": [
+   "PRÜFASSISTENT · 2026-10",
+   "LOHN-MONAT — AUTOMATISCH",
+   "MONATSABSCHLUSS — Oktober 2026"
+  ],
+  "tables": [
+   {
+    "entetes": [
+     "Mitarbeiter",
+     "Einsätze",
+     "Netto h",
+     "Grundlohn",
+     "Zuschläge",
+     "Brutto €",
+     "Abzüge",
+     "Auszahlung €",
+     ""
+    ],
+    "nb_lignes": 17,
+    "mes_sujets": []
+   }
+  ],
+  "vide": [
+   "Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.",
+   "Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge.",
+   "ℹ Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.",
+   "[3 bandeau(x) de Freigabe/Klärung RETIRÉ(S) de ce fichier de preuve : ils nommaient des Mitarbeiter qui ne sont pas mes cinq sujets. Masquage des tiers, règle de la ligne. Leur CONTENU n'est pas perdu pour la campagne : ils disent que la Freigabe du Lohn est bloquée par des documents manquants et qu'un cas attend une Klärung — sans nom ici.]"
+  ]
+ },
+ "onglet_konditionen": {
+  "ok": false,
+  "grund": "onglet « Konditionen » absent de la barre"
+ },
+ "konditionen": {
+  "verrou_lecture_seule": null,
+  "ausfallBezahltZuschlaege": null,
+  "nurBestaetigt": null,
+  "rundung": null,
+  "sections": [
+   "PRÜFASSISTENT · 2026-10",
+   "LOHN-MONAT — AUTOMATISCH",
+   "MONATSABSCHLUSS — Oktober 2026"
+  ],
+  "zuschlag_saetze": null,
+  "absenzen_lohn": null
+ },
+ "ecritures_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

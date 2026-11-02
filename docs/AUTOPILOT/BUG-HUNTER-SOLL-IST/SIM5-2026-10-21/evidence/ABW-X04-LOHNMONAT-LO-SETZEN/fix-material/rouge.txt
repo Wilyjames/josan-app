@@ -1,0 +1,1599 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js (17 tests | 8 failed) 83ms
+       × l'écran lit l'autorité unique, pour les mois de SA semaine 9ms
+       × `mut` reçoit son ou ses jours, comme `mutMat` reçoit son tagWert 14ms
+       × et il refuse AVANT d'écrire, en ERREUR, au MOT du Wochenplan 1ms
+       × le jugement se fait par JOUR, jamais sur la semaine en bloc 1ms
+       × le DÉPLACEMENT passe le jour de départ ET le jour d'arrivée 1ms
+       × la retouche d'une ligne existante passe le jour de CETTE ligne 3ms
+       × la suppression d'une position passe son jour 1ms
+       × les TROIS poussées neuves passent le lundi qu'elles écrivent 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js > SIM5 · X04/Material — le matériel d'un mois clos ne déménage pas > ③ le branchement : la porte basse de l'écran juge le mois > l'écran lit l'autorité unique, pour les mois de SA semaine
+AssertionError: expected 'unction MaterialView({data,week,wi,up…' to match /useZentraleMonatssperre\(wochenMonate…/
+
+- Expected:
+/useZentraleMonatssperre\(wochenMonate\(/
+
++ Received:
+"unction MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
+  const[seg,setSeg]=useState(matDeepId?\"verfolgung\":\"woche\");
+
+  useEffect(()=>{if(matDeepId)setSeg(\"verfolgung\");},[matDeepId]);
+  const werName=(account&&dispoProfiles)?dispoName(account.email,dispoProfiles,null):(DROLE_LABEL[drole]||\"Lager\");
+  const[q,setQ]=useState(\"\");
+  const[stF,setStF]=useState(\"\");
+
+
+  const[vPer,setVPer]=useState(\"alle\");
+  const[vAnker,setVAnker]=useState(isoDay(new Date()));
+
+
+  const mat=useMaterial();
+
+
+
+
+
+  const kannMaterial=darfSchreiben(\"material\",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  const[vSchicht,setVSchicht]=useState(\"\");
+  const schichten=useMemo(()=>{
+    if(!week)return[];
+    const out=[];
+    (week.blocks||[]).forEach((b,bi)=>{if(!b)return;
+      const titel=((b.titles||[]).find(Boolean))||(\"Baustelle \"+(bi+1));
+      for(let d=0;d<7;d++){const D=(b.days&&b.days[d])||{};
+        if(!(tagGeplant(D)))continue;
+        const dd=dayDate(week.monday,d);
+        out.push({id:`${bi}|${d}`,bi,d,
+
+
+          titel:clean((b.titles&&b.titles[d])||\"\")||titel,
+          sid:clean(D.sid)||null,tag:dd?isoDay(dd):null,status:clean(D.status),
+          label:`${clean((b.titles&&b.titles[d])||\"\")||titel} · ${tt(DAYS_S[d])}${dd?\" \"+dateLabel(dd):\"\"}`});}});
+    return out;},[week]);
+  const vGewaehlt=useMemo(()=>schichten.find(s=>s.id===vSchicht)||null,[schichten,vSchicht]);
+  const verbrauchDaten=useMemo(()=>{
+    if(!week||!vGewaehlt)return null;
+    const schicht={sid:vGewaehlt.sid,baustelle:vGewaehlt.titel,tag:vGewaehlt.tag};
+    const positionen=postfachMaterial(week,vGewaehlt.bi,
+      {inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben});
+
+
+
+
+    const alle=[...(mat.bewegungen||[]),...(mat.verbrauch||[]).map(v=>({...v,typ:\"verbrauch\"}))];
+    return{schicht,
+      bedarf:planBedarf(positionen),
+      bewegungen:bewegungenLesen(alle).bewegungen,
+      verbrauchZeilen:(mat.verbrauch||[]).filter(v=>gehoertZu(bewegungLesen({...v,typ:\"verbrauch\"}),schicht)),
+      storniert:keinMaterialAusgang(vGewaehlt.status)};
+  },[week,vGewaehlt,mat.inventar,mat.bewegungen,mat.rueckgaben,mat.verbrauch]);
+  const planVerlauf=useMemo(()=>materialVerlauf(data.weeks,{inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben}),[data.weeks,mat.inventar,mat.bewegungen,mat.rueckgaben]);
+  const verlauf=useMemo(()=>materialDokumentVerlauf(data.weeks,{inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben,audit:mat.audit}),
+    [data.weeks,mat.inventar,mat.bewegungen,mat.rueckgaben,mat.audit]);
+  const vAnkerIso=vPer===\"alle\"?null:(vAnker?new Date(vAnker).toISOString():null);
+  const gefiltert=useMemo(()=>verlaufFiltern(verlauf,{periode:vPer,ankerIso:vAnkerIso,suche:q,status:stF}),
+    [verlauf,vPer,vAnkerIso,q,stF]);
+
+
+
+
+
+
+  const[uhrTick,setUhrTick]=useState(0);useEffect(()=>{const t=setInterval(()=>setUhrTick(x=>x+1),60000);return()=>clearInterval(t);},[]);const heute=useMemo(()=>new Date(),[mat.inventar,mat.bewegungen,data.weeks,uhrTick]);
+  const radar=useMemo(()=>offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig),[mat.inventar,mat.bewegungen,data.weeks,heute]);
+
+
+
+
+
+
+  const engpass=useMemo(()=>materialEngpass(mat.inventar,mat.bewegungen,data.weeks,{now:heute}),[mat.inventar,mat.bewegungen,data.weeks,heute]);
+  const inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf]);
+  const radarW=inventar.reduce((s,a)=>s+(radar.some(r=>r.artikelId===a.id)?a.preis:0),0);
+  const invNach=useMemo(()=>inventarRadar(inventar),[inventar]);
+  const invK=useMemo(()=>inventarKennzahlen(inventar),[inventar]);
+  const stornoMat=useMemo(()=>stornoMaterial(planVerlauf),[planVerlauf]);
+
+
+
+
+
+  const[bedarfBi,setBedarfBi]=useState(null);
+  const teamUndTage=(b)=>{
+    const tage=b.days.filter((D,i)=>tagGeplant(D)||b.titles[i]).length||1;
+    const leute=new Set();
+    (b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{
+
+
+      const n=effektiveZelle(pd).name;if(n)leute.add(n);}));
+    return{tage,team:leute.size};};
+  const bedarfVorschlag=(b,titel)=>{
+    const{tage,team}=teamUndTage(b);
+    const historie=[];
+    for(const w of data.weeks||[]){
+      if(!w||(week&&w.tag===week.tag))continue;if(week&&String(w.monday||\"\")>=String(week.monday||\"\"))continue;   // ni la semaine en cours, ni les suivantes
+      for(const hb of w.blocks||[]){
+        const ht=(hb.titles||[]).find(Boolean)||\"\";
+        if(!ht||normName(ht)!==normName(titel))continue;
+        const h=teamUndTage(hb);
+        for(const m of hb.mat||[]) if(clean(m.name))
+          historie.push({baustelleTyp:titel,name:m.name,menge:mengeZahl(m.menge)||0,
+            teamGroesse:h.team||1,tage:h.tage});
+      }
+    }
+    return bedarfPrognose({baustelleTyp:titel,teamGroesse:team,tage},historie,{});};
+  const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz,lager,qrAnzahl}
+  const[invLager,setInvLager]=useState(\"alle\"); // filtre 2-Lager : alle | baustelle | buero
+
+
+
+
+
+
+  const invRufRef=useRef(null);
+  const invRuf=()=>(invRufRef.current=invRufRef.current||(\"r-\"+Math.random().toString(36).slice(2,12)+\"-\"+Date.now().toString(36)));
+  const invSpeichern=async()=>{try{await mat.inventarSpeichern({...invForm,clientRequestId:invRuf(),rolle:drole||\"\",schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});toast(\"✓ \"+tt(\"Artikel gespeichert\"));invRufRef.current=null;setInvForm(null);}catch(e){toast(tt(e.message),\"err\");}};
+
+
+
+
+
+  const invLoeschen=async(a)=>{
+    const artikel=(a&&typeof a===\"object\")?a:(mat.inventar||[]).find(x=>x.id===a);
+    const r=artikelLoeschreichweite(artikel,{bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben});
+    const zeilen=[];
+    if(r.draussen>0)zeilen.push(`⚠ ${r.draussen} ${tt(\"noch draußen\")}: `
+      +r.baustellen.map(b=>`${b.baustelle} (${b.menge})`).join(\" · \"));
+    if(r.defekt>0)zeilen.push(`${r.defekt} ${tt(\"defekt\")}`);
+    zeilen.push(`${r.bewegungen} ${tt(\"Bewegung(en)\")} · ${r.rueckgaben} ${tt(\"Rückgabe(n)\")} `
+      +tt(\"verschwinden mit dem Artikel\"));
+    if(r.offeneRueckgaben>0)zeilen.push(`${r.offeneRueckgaben} ${tt(\"Rückgabe(n)\")} ${tt(\"in Prüfung\")}`
+      +` — ${tt(\"danach nicht mehr entscheidbar\")}`);
+    if(r.stammdatum)zeilen.push(tt(\"Stammdaten-Artikel — er wird auch beim nächsten Start nicht wieder angelegt.\"));
+    zeilen.push(tt(\"Nur über ein Backup wiederherstellbar.\"));
+
+
+    zeilen.push(tt(\"Dieser Schritt ist unwiderruflich.\"));
+
+
+
+
+    const rep=await frage({titel:tt(\"Artikel wirklich aus dem Inventar entfernen?\"),
+      text:`${r.name} · ${tt(\"Bestand\")} ${r.bestand}${r.einheit?\" \"+r.einheit:\"\"}`,
+      details:zeilen.join(\"\\n\"),gefahr:true,okLabel:tt(\"OK, löschen\"),
+      eingabe:{label:tt(\"Grund der Löschung (wird protokolliert)\"),pflicht:true}});
+    if(!rep||!rep.ok)return;
+    try{await mat.inventarLoeschen(r.id,rep.text,verlaufAkteur()?.name||\"Material\");toast(tt(\"Artikel entfernt\"));}catch(e){toast(tt(String((e&&e.message)||e)),\"err\");}};
+
+
+  const[matVorschau,setMatVorschau]=useState(null);
+  const openMaterialDokument=async(v)=>{if(!v?.fotoId)return;
+    try{const f=await getFile(v.fotoId);if(!f||!f.data)return toast(tt(\"Datei nicht gefunden\"),\"err\");
+      setMatVorschau({...f,name:f.name||v.fotoName||\"Material-Rueckgabe\"});}
+    catch{toast(tt(\"Datei konnte nicht geöffnet werden\"),\"err\");}};
+  const mut=(fn)=>updateWeek(wi,fn);
+  const setPlanMaterial=(bi,mi,f,v)=>mut(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
+    if(f===\"name\"){const a=mat.inventar.find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:\"\";}
+
+
+
+
+
+
+
+
+
+
+
+    w.blocks[bi].mat[mi]=matNormalisieren(m);});
+  const total=week?week.blocks.reduce((s,b)=>s+b.mat.length,0):0;
+  const planBloecke=useMemo(()=>!week?[]:week.blocks.map((b,bi)=>{
+    const tage=[];(b.days||[]).forEach((d,i)=>{if(d&&(tagGeplant(d))||(b.titles||[])[i])tage.push(i);});
+    (b.mat||[]).forEach(m=>{if(clean(m&&m.name))tage.push(m.tag??0);});
+    const aktiv=tage.length>0||clean(b.addr);
+    return {b,bi,ersterTag:tage.length?Math.min(...tage):99,aktiv};
+  }).filter(x=>x.aktiv).sort((a,b)=>a.ersterTag-b.ersterTag||a.bi-b.bi),[week]);
+  const dayLabels=(b)=>{const ds=[...new Set([...b.mat.map(m=>m.tag??0),
+      ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
+    return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?\" \"+dateLabel(dd):\"\");}).join(\" · \");};
+  const PERIODEN=[[\"tag\",\"Tag\"],[\"woche\",\"Woche\"],[\"monat\",\"Monat\"],[\"jahr\",\"Jahr\"],[\"alle\",\"Alle\"]];
+  return(<div>
+    <div className=\"plan-toolbar no-print\">
+      <div className=\"seg2\">
+        <button className={seg===\"woche\"?\"on\":\"\"} data-anker=\"mat-volet-woche\" onClick={()=>setSeg(\"woche\")}>{tt(\"Woche (bearbeiten)\")}</button>
+        <button className={seg===\"verlauf\"?\"on\":\"\"} onClick={()=>setSeg(\"verlauf\")}>{tt(\"Verlauf\")}</button>
+        <button className={seg===\"bestand\"?\"on\":\"\"} data-anker=\"mat-volet-bestand\" onClick={()=>setSeg(\"bestand\")}>{tt(\"Bestand & Radar\")}</button>
+        {}
+        <button className={seg===\"verbrauch\"?\"on\":\"\"} data-anker=\"mat-volet-verbrauch\"
+          onClick={()=>setSeg(\"verbrauch\")}>{tt(\"Material-Lage mit Verbrauch\")}</button>
+        <button className={seg===\"verfolgung\"?\"on\":\"\"} onClick={()=>setSeg(\"verfolgung\")}>📷 {tt(\"QR-Verfolgung\")}</button>
+        {}
+        <button className={seg===\"lage\"?\"on\":\"\"} onClick={()=>setSeg(\"lage\")}>📉 {tt(\"Lage & Analyse\")}</button><button className={seg===\"abgleich\"?\"on\":\"\"} data-anker=\"mat-volet-abgleich\" onClick={()=>setSeg(\"abgleich\")}>⚖️ {tt(\"Lager-Abgleich\")}</button></div>
+      {seg===\"woche\"&&week&&<div className=\"conf-pill\">📦 {total} {tt(\"Positionen ·\")} {weekLabel(week)}</div>}
+    </div>
+    {}
+    {seg===\"woche\"&&stornoMat.length>0&&<div className=\"warn-gross\" style={{marginBottom:12}} role=\"alert\">
+      🚨 <b>{tt(\"MATERIAL-AUSGANG ANNULLIERT\")} ({stornoMat.length})</b> — {tt(stornoKaskade(stornoMat).text)}
+      <button className=\"linkbtn no-print\" style={{marginLeft:8}}
+        onClick={()=>setSeg(\"bestand\")}>{tt(\"Was mit jeder Position passiert\")}</button>
+    </div>}
+    {seg===\"abgleich\"&&<LagerAbgleich mat={mat} weeks={data.weeks} updateWeek={updateWeek} kannSchreiben={kannMaterial} now={heute} toast={toast}/>}{seg===\"woche\"&&engpass.length>0&&<section className=\"mat-engpass\" data-anker=\"material-engpass-avant-einsatz\"><div className=\"mat-engpass-h\"><span className=\"mat-engpass-ic\">!</span><div>
+      <b>{tt(\"Materialprüfung vor Einsatz erforderlich\")}</b><small>{tt(\"Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.\")}</small></div></div>
+      {}
+      <div className=\"mat-engpass-grid\" data-anker=\"mat.engpass.liste\">{engpass.map((e,i)=><details key={i} className=\"mat-engpass-card\" data-anker=\"mat.engpass.position\">
+        <summary className=\"mat-engpass-zeile\"><b>{e.name}</b><span className=\"mat-engpass-kurz\">{engpassKurz(e,tt)}</span></summary>
+        <span>{engpassDetail(e,tt)}</span></details>)}</div></section>}
+    {seg===\"woche\"&&(week?<>
+    {planBloecke.map(({b,bi},anzeigeIndex)=>{const title=b.titles.find(Boolean)||(\"Baustelle \"+(anzeigeIndex+1));
+      return(<Sec key={bi} anker=\"mat.baustelle\" n={String(anzeigeIndex+1).padStart(2,\"0\")} t={title.toUpperCase()}
+        sub={\"Baustellen-Tage: \"+(dayLabels(b)||\"—\")}>
+        {b.mat.length>0?<div className=\"table-scroll\"><table className=\"tbl\">
+          {}
+          <thead><tr><th>{tt(\"Tag · Datum\")}</th><th>{tt(\"Material\")}</th><th>{tt(\"Menge\")}</th><th>{tt(\"Box\")}</th><th>{tt(\"Status\")}</th><th>{tt(\"Standort\")}</th><th/></tr></thead>
+          <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);return(<tr key={mi} data-anker=\"mat.position\">
+            <td style={{whiteSpace:\"nowrap\"}}><JosanWahl className=\"inp cell\" disabled={!kannMaterial} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;})}>
+              {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
+              <span className=\"fns\" style={{marginLeft:6,fontSize:\"var(--fs-xs)\"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):\"\";})()}</span></td>
+            <td><StabilesFeld className=\"inp cell\" readOnly={!kannMaterial} list={`material-stammdaten-${bi}`} value={m.name||\"\"} placeholder={tt(\"Material\")} onChange={e=>setPlanMaterial(bi,mi,\"name\",e.target.value)}/></td>
+            {}
+            <td><StabilesFeld className=\"inp cell mat-mg\" readOnly={!kannMaterial} value={m.menge??\"\"} placeholder={tt(\"Mg.\")} onChange={e=>setPlanMaterial(bi,mi,\"menge\",e.target.value)}/>
+              {istAtws(m)&&matAnzeige(m,{boxWort:tt(\"Box\")})&&<span className=\"fns\">{matAnzeige(m,{boxWort:tt(\"Box\")})}</span>}</td>
+            {}
+            <td>{istAtws(m)?<StabilesFeld className=\"inp cell mat-mg\" inputMode=\"numeric\" readOnly={!kannMaterial} value={m.boxen??\"\"} placeholder={tt(\"Box\")} onChange={e=>setPlanMaterial(bi,mi,\"boxen\",e.target.value)}/>:null}</td>
+            {}
+            {}
+            <td><JosanWahl className=\"inp cell\" value={m.status||\"\"} data-anker=\"mat.position-status\" disabled={!kannMaterial} onChange={e=>setPlanMaterial(bi,mi,\"status\",e.target.value)}>
+              <option value=\"\">{tt(\"Automatisch\")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
+              {!m.status&&<span className=\"fns\">{tt(\"QR ·\")} {tt(auto.status)}</span>}</td>
+            <td><StabilesFeld className=\"inp cell\" readOnly={!kannMaterial} value={m.standort||\"\"} placeholder={auto.standort||tt(\"Standort\")} onChange={e=>setPlanMaterial(bi,mi,\"standort\",e.target.value)}/></td>
+            {}
+            <td>{kannMaterial&&<button className=\"edp-del\" title={tt(\"Position löschen\")} onClick={async()=>{
+              if(!await frage({titel:tt(\"Position löschen?\"),
+                text:[clean(m.name)||tt(\"(ohne Namen)\"),m.menge?`${m.menge} ${m.einheit||\"\"}`.trim():\"\"].filter(Boolean).join(\" · \"),
+                details:tt(\"Die Zeile verschwindet aus der Planung dieses Tages.\"),
+                gefahr:true,okLabel:tt(\"Ja, löschen\")}))return;
+              mut(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];if(!z||clean(z.name)!==clean(m.name)){toast(tt(\"Der Plan hat sich geändert — bitte erneut versuchen.\"),\"warn\");return;}w.blocks[bi].mat.splice(mi,1);});}}>{tt(\"×\")}</button>}</td>
+          </tr>);})}</tbody></table><datalist id={`material-stammdaten-${bi}`}>{mat.inventar.map(a=><option key={a.id} value={a.name}>{a.gruppe||matKategorieLabel(a.kategorie)}</option>)}</datalist></div>:<Empty>{tt(\"Kein Material erfasst.\")}</Empty>}
+        <div className=\"kf-lt-akt no-print\" style={{marginTop:10}}>
+          {kannMaterial&&<button className=\"btn-addp\" data-anker=\"mat.position-neu\" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:\"\",name:\"\",menge:\"\",status:\"\",standort:\"\"});})}>{tt(\"+ Material\")}</button>}
+          {}
+          <button className=\"btn-ghost sm\" onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
+            📋 {tt(\"Bedarf aus der Historie\")}</button>
+        </div>
+        {bedarfBi===bi&&(()=>{const vs=bedarfVorschlag(b,title);
+          const schon=new Set((b.mat||[]).map(m=>normName(m.name)).filter(Boolean));
+          const neu=vs.filter(v=>!schon.has(normName(v.name)));
+          return(<div className=\"kf-item blau\" style={{marginTop:8}}>
+            <div className=\"kf-item-h\"><b className=\"kf-item-t\">📋 {tt(\"Vorschlag aus ähnlichen Einsätzen\")}</b>
+              <span className=\"grow\" />
+              {}
+              {kannMaterial&&neu.length>0&&<button className=\"btn-ghost sm\" onClick={()=>{
+                mut(w=>{neu.forEach(v=>w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||\"\",
+                  name:v.name,menge:String(v.menge),status:\"\",standort:\"\"}));});
+                setBedarfBi(null);}}>{tt(\"alle übernehmen\")}</button>}
+            </div>
+            {!vs.length&&<div className=\"hint\">{tt(\"Diese Baustelle wurde noch nie mit Material geplant — es gibt nichts, woraus sich etwas ableiten ließe.\")}</div>}
+            {vs.length>0&&!neu.length&&<div className=\"hint\">{tt(\"Alles Vorgeschlagene steht schon in der Liste.\")}</div>}
+            {neu.map((v,i)=>(
+              <div key={i} className=\"kf-item-z\">
+                <span><b>{`${v.menge}×`}</b> {v.name}</span>
+                <span className=\"fns\">{tt(v.quelle)}</span>
+                <span className=\"grow\" />
+                {kannMaterial&&<button className=\"linkbtn no-print\" onClick={()=>mut(w=>{
+                  w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||\"\",name:v.name,
+                    menge:String(v.menge),status:\"\",standort:\"\"});})}>+ {tt(\"übernehmen\")}</button>}
+              </div>))}
+          </div>);})()}
+        <MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>
+      </Sec>);})}
+    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}
+    <div className=\"hint\">{tt(\"Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Baustelle eingeplant sind.\")}</div>
+    </>:<Empty>{tt(\"Keine Woche vorhanden.\")}</Empty>)}
+    {seg===\"verlauf\"&&<>
+    <div className=\"plan-toolbar no-print\">
+      <div className=\"seg2\">
+        {PERIODEN.map(([k,l])=><button key={k} className={vPer===k?\"on\":\"\"} onClick={()=>setVPer(k)}>{tt(l)}</button>)}</div>
+      {vPer!==\"alle\"&&<DatumFeld className=\"inp\" style={{maxWidth:160}} value={vAnker} onChange={e=>setVAnker(e.target.value)}/>}
+      <input className=\"inp search\" placeholder={tt(\"Material / Baustelle / Standort suchen …\")} value={q} onChange={e=>setQ(e.target.value)}/>
+      <JosanWahl className=\"inp\" style={{maxWidth:180}} value={stF} onChange={e=>setStF(e.target.value)}>
+        <option value=\"\">{tt(\"alle Status\")}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
+      <div className=\"conf-pill\">{gefiltert.length} {tt(\"Einträge\")}{vPer!==\"alle\"?` · ${matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)}`:\"\"}</div>
+    </div>
+    <Sec n=\"⟲\" t={`MATERIAL-VERLAUF — ${vPer===\"alle\"?\"ALLE WOCHEN\":(matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)||\"\").toUpperCase()}`} sub=\"Was wurde wann, wo, in welchem Zustand bearbeitet — filterbar pro Tag, Woche, Monat und Jahr (neueste zuerst).\">
+      {gefiltert.length?<div className=\"table-scroll\"><table className=\"tbl\">
+        <thead><tr><th>{tt(\"Quelle\")}</th><th>{tt(\"Zeitpunkt\")}</th><th>{tt(\"Aktion\")}</th><th>{tt(\"Baustelle\")}</th><th>{tt(\"Material\")}</th><th className=\"r\">{tt(\"Mg.\")}</th><th>{tt(\"Status\")}</th><th>{tt(\"Standort\")}</th><th>{tt(\"Dokumentation\")}</th></tr></thead>
+        <tbody>{gefiltert.slice(0,400).map((v,i)=>(<tr key={i}>
+          <td className=\"mono\">{v.tag||tt(v.quelle||\"Planung\")}</td>
+          <td>{v.dtag!=null?tt(DAYS_S[v.dtag]):tt(v.quelle===\"audit\"?\"Audit\":\"QR\")}{v.date?\" \"+dateLabel(v.date):\"\"}{v.ts&&v.dtag==null?<div className=\"fns\">{new Date(v.ts).toLocaleTimeString(activeLocale(),{hour:\"2-digit\",minute:\"2-digit\"})}</div>:null}{statusWirkung(v.dayStatus).zaehlt===false&&v.dayStatus?<span className=\"wchip red\" style={{marginLeft:6}}>{tt(v.dayStatus)}</span>:null}</td>
+          <td><b>{tt(v.aktion||\"Planung\")}</b>{v.wer?<div className=\"fns\">{v.wer}</div>:null}</td>
+          <td className=\"b\">{v.baustelle}</td><td>{v.name}</td><td className=\"r\">{v.menge?(v.menge+(v.einheit?\" \"+v.einheit:\"\")):\"–\"}</td>
+          <td>{tt(v.status||\"–\")}</td><td className=\"fns\">{v.standort||\"–\"}</td>
+          <td className=\"fns\">{v.zustand?<b>{tt(v.zustand)}</b>:null}{v.notiz?` · ${v.notiz}`:\"\"}{v.pruefer?<div>{tt(\"Prüfer\")}: <b>{v.pruefer}</b></div>:null}{v.pruefNotiz?<div>{v.pruefNotiz}</div>:null}{v.dokumentation?<div>{tt(v.dokumentation)}</div>:null}{v.fotoId?<button className=\"linkbtn no-print\" onClick={()=>openMaterialDokument(v)}>📎 {tt(\"Foto öffnen\")}</button>:null}</td></tr>))}
+        </tbody></table></div>:<Empty>{tt(\"Nichts gefunden.\")}</Empty>}
+      {gefiltert.length>400&&<div className=\"hint\">{tt(\"Nur die ersten 400 Treffer angezeigt — Suche verfeinern.\")}</div>}
+    </Sec></>}
+    {seg===\"verfolgung\"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
+      openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
+      drole={drole} darfStorno={darfSchreiben(\"material\",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
+      onPlanMengeAendern={(v,menge)=>{if(v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
+    {}
+    {seg===\"lage\"&&<MaterialLage
+      positionen={planVerlauf.filter(v=>DRAUSSEN_STATUS.includes(clean(v.status))||clean(v.status)===\"defekt\")
+        .map(v=>{const a=artikelZuName(v.artikel||v.name,mat.inventar,v.artikelId).artikel;
+          return{artikelId:a&&a.id,name:v.artikel||v.name,menge:v.menge,status:v.status,
+            baustelle:v.baustelle,preisCt:a?Math.round((+a.preis||0)*100):0,
+
+
+
+
+            seitTagen:(v.date||v.monday)?Math.round((Date.now()-new Date(v.date||v.monday).getTime())/86400000):null};})}
+      bestand={(inventar||[]).map(a=>({artikelId:a.id,name:a.name,menge:a.verfuegbar??a.bestand,
+        minMenge:+a.mindest||0,verbrauch30:a.verbrauch30}))}/>}
+    {}
+    {seg===\"verbrauch\"&&<>
+      <div className=\"plan-toolbar no-print\" data-anker=\"mlv-schicht-wahl\">
+        <label className=\"lbl\" style={{margin:0}}>{tt(\"Schicht wählen\")}</label>
+        <JosanWahl className=\"inp cell\" style={{width:\"auto\"}} value={vSchicht}
+          onChange={e=>setVSchicht(e.target.value)}
+          disabled={!schichten.length}
+          title={schichten.length?undefined:tt(\"Keine Schicht in dieser Woche\")}>
+          <option value=\"\">{tt(\"— Schicht —\")}</option>
+          {schichten.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}
+        </JosanWahl>
+      </div>
+      {}
+      {!week&&<Empty>{tt(\"Keine Woche vorhanden.\")}</Empty>}
+      {week&&!schichten.length&&<Empty>{tt(\"Keine Schicht in dieser Woche\")}</Empty>}
+      {week&&schichten.length>0&&!verbrauchDaten&&
+        <Empty>{tt(\"Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.\")}</Empty>}
+      {verbrauchDaten&&<MaterialLageVerbrauch
+        bedarf={verbrauchDaten.bedarf}
+        bewegungen={verbrauchDaten.bewegungen}
+        schicht={verbrauchDaten.schicht}
+        storniert={verbrauchDaten.storniert}
+        verbrauchZeilen={verbrauchDaten.verbrauchZeilen}
+        inventar={mat.inventar}
+        lesen={!kannMaterial}
+        sperrGrund={kannMaterial?\"\":tt(\"Nur die Materialverwaltung darf einen Verbrauch bestätigen\")}
+        
+        onVerbrauchBuchen={async(a)=>{try{
+          return await mat.verbrauchBuchen({...a,akteur:werName,quelle:\"hand\",rolle:drole,
+            schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});
+        }catch(e){toast(e&&e.message?e.message:String(e),\"err\");throw e;}}}
+        onVerbrauchZuruecknehmen={async(id,grund)=>{try{
+          return await mat.verbrauchZuruecknehmen(id,grund,werName,
+            {rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});
+        }catch(e){toast(e&&e.message?e.message:String(e),\"err\");throw e;}}}/>}
+    </>}
+    {seg===\"bestand\"&&<>
+    {}
+    <div className=\"kf-lt-betraege\" style={{marginBottom:12}}>
+      <div className=\"kf-lt-b frei\"><span className=\"lbl\" style={{margin:0}}>{tt(\"Artikel im Lager\")}</span><b>{invK.artikel}</b></div>
+      <div className=\"kf-lt-b\"><span className=\"lbl\" style={{margin:0}}>{tt(\"Aktuell draußen\")}</span><b>{invK.draussen}</b></div>
+      <div className=\"kf-lt-b\"><span className=\"lbl\" style={{margin:0}}>{tt(\"Unter Mindest\")}</span><b style={{color:invK.unterMindest?C.red:undefined}}>{invK.unterMindest}</b></div>
+      <div className=\"kf-lt-b\"><span className=\"lbl\" style={{margin:0}}>{tt(\"Lagerwert\")}</span><b>{euro(invK.wert)}</b></div>
+    </div>
+    <Sec anker=\"mat.inventar\" n=\"📦\" t={`INVENTAR — LAGERBESTAND (${inventar.length})`}
+      sub=\"Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an.\">
+      <div className=\"kf-lt-akt no-print\" style={{marginBottom:8}}>
+        {!invForm&&<button className=\"btn-addp\" onClick={()=>setInvForm({name:\"\",kategorie:\"sonstiges\",gruppe:\"Sonstiges\",einheit:\"Stück\",bestand:\"\",mindest:\"\",preis:\"\",standort:\"\",notiz:\"\",lager:\"baustelle\",qrAnzahl:\"\"})}>+ {tt(\"Artikel\")}</button>}
+        <div className=\"seg2\" style={{marginLeft:\"auto\"}}>
+          <button className={invLager===\"alle\"?\"on\":\"\"} onClick={()=>setInvLager(\"alle\")}>{tt(\"Alle\")}</button>
+          <button className={invLager===\"baustelle\"?\"on\":\"\"} onClick={()=>setInvLager(\"baustelle\")}>🏗 {tt(\"Baustellen-Lager\")}</button>
+          <button className={invLager===\"buero\"?\"on\":\"\"} onClick={()=>setInvLager(\"buero\")}>🏢 {tt(\"Büro & Firmen-Inventar\")}</button></div>
+      </div>
+      {invForm&&<div className=\"kf-item blau\" style={{marginBottom:10}}>
+        <div className=\"fp-form\">
+          <label className=\"lbl\">{tt(\"Bezeichnung\")} *
+            <input className=\"inp\" value={invForm.name} onChange={e=>setInvForm({...invForm,name:e.target.value})}/></label>
+          <label className=\"lbl\">{tt(\"Kategorie\")}
+            <JosanWahl className=\"inp\" value={invForm.kategorie} onChange={e=>setInvForm({...invForm,kategorie:e.target.value})}>
+              {MAT_KATEGORIEN.map(k=><option key={k} value={k}>{tt(matKategorieLabel(k))}</option>)}</JosanWahl></label>
+          <label className=\"lbl\">{tt(\"Gruppe\")}
+            <input className=\"inp\" value={invForm.gruppe||\"\"} onChange={e=>setInvForm({...invForm,gruppe:e.target.value})} placeholder={tt(\"z. B. ATWS, FA, Signalisierung\")}/></label>
+          <label className=\"lbl\">{tt(\"Einheit\")}
+            <input className=\"inp\" value={invForm.einheit} onChange={e=>setInvForm({...invForm,einheit:e.target.value})} placeholder=\"Stück\"/></label>
+          <label className=\"lbl\">{tt(\"Gesamtbestand\")}
+            <input className=\"inp\" type=\"number\" min=\"0\" step=\"1\" value={invForm.bestand} onChange={e=>setInvForm({...invForm,bestand:e.target.value})}/></label>
+          <label className=\"lbl\">{tt(\"Mindestbestand\")}
+            <input className=\"inp\" type=\"number\" min=\"0\" step=\"1\" value={invForm.mindest} onChange={e=>setInvForm({...invForm,mindest:e.target.value})}/></label>
+          <label className=\"lbl\">{tt(\"Wert € / Einheit\")}
+            <input className=\"inp\" type=\"number\" min=\"0\" step=\"0.01\" value={invForm.preis} onChange={e=>setInvForm({...invForm,preis:e.target.value})}/></label>
+          <label className=\"lbl\">{tt(\"Standort im Lager\")}
+            <input className=\"inp\" value={invForm.standort||\"\"} onChange={e=>setInvForm({...invForm,standort:e.target.value})}/></label>
+          <label className=\"lbl\">{tt(\"Lager\")}
+            <JosanWahl className=\"inp\" value={invForm.lager||artikelLager(invForm)} onChange={e=>setInvForm({...invForm,lager:e.target.value})}>
+              {MAT_LAGER.map(([l,lb])=><option key={l} value={l}>{matLagerIcon(l)} {tt(lb)}</option>)}</JosanWahl></label>
+          <label className=\"lbl\" title={tt(\"Jede Einheit bekommt ihren eigenen QR-Code (Nr. 1…N) — alle Etiketten auf einmal druckbar\")}>{tt(\"Anzahl Einzel-QR (optional)\")}
+            <input className=\"inp\" type=\"number\" min=\"0\" step=\"1\" value={invForm.qrAnzahl??\"\"} placeholder={tt(\"z. B. 10\")} onChange={e=>setInvForm({...invForm,qrAnzahl:e.target.value})}/></label>
+        </div>
+        <div className=\"kf-lt-akt\" style={{marginTop:8}}>
+          <button className=\"btn-prim fp-einst-btn\" onClick={invSpeichern}>{tt(\"Speichern\")}</button>
+          <button className=\"btn-ghost sm\" onClick={()=>setInvForm(null)}>{tt(\"Abbrechen\")}</button></div>
+      </div>}
+      {inventar.length?<div className=\"table-scroll\"><table className=\"tbl\">
+        <thead><tr><th>{tt(\"Artikel\")}</th><th>{tt(\"Kategorie\")}</th><th>{tt(\"Gruppe\")}</th><th className=\"r\">{tt(\"Gesamt\")}</th><th className=\"r\">{tt(\"Draußen\")}</th><th className=\"r\">{tt(\"Defekt\")}</th><th className=\"r\">{tt(\"Verfügbar\")}</th><th className=\"r\">{tt(\"Mindest\")}</th><th className=\"r\">{tt(\"Wert €\")}</th><th>{tt(\"Standort\")}</th><th className=\"no-print\"/></tr></thead>
+        <tbody>{inventar.filter(a=>invLager===\"alle\"||artikelLager(a)===invLager).map(a=>(<tr key={a.id}>
+          <td className=\"b\">{artikelLager(a)===\"buero\"&&<span title={tt(\"Büro & Firmen-Inventar\")}>🏢 </span>}{a.name}{a.unterMindest&&<span className=\"wchip red\" style={{marginLeft:6}}>{tt(\"nachbestellen\")}</span>}</td>
+          <td className=\"fns\">{tt(matKategorieLabel(a.kategorie))}</td>
+          <td className=\"fns\">{a.gruppe||\"—\"}<div><MaterialVerbrauchsart artikel={a} lesen={!kannMaterial} sperrGrund={kannMaterial?\"\":\"Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen\"} onSetzen={async(art,grund)=>{try{return await mat.verbrauchsartSetzen(a.id,art,{wer:akteurPerson(verlaufAkteur()),grund,rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});}catch(e){toast(tt(e&&e.message?e.message:String(e)),\"err\");throw e;}}}/></div></td>
+          <td className=\"r mono\">{a.bestand} {a.einheit}</td>
+          <td className=\"r mono\">{a.draussen||\"–\"}</td>
+          {}
+          <td className=\"r mono\" style={{color:a.defekt?C.red:undefined}}
+            title={a.defekt?tt(\"Als defekt zurückgegeben — im Lager, aber nicht einsatzbereit\"):\"\"}>{a.defekt||\"–\"}</td>
+          {}
+          <td className=\"r mono b\" style={{color:a.unterMindest?C.red:undefined}}>{a.verfuegbar}</td>
+          <td className=\"r mono\">{a.mindest??\"–\"}</td>
+          <td className=\"r mono\">{a.preis?euro(a.preis):\"–\"}</td>
+          <td className=\"fns\">{a.standort||\"–\"}</td>
+          <td className=\"no-print\"><button className=\"linkbtn\" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??\"\",preis:a.preis})}>✎</button> <button className=\"linkbtn\" onClick={()=>invLoeschen(a)}>🗑</button></td>
+        </tr>))}
+        </tbody></table></div>:<Empty>{tt(\"Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.\")}</Empty>}
+    </Sec>
+    <Sec anker=\"mat.nachbestellen\" n=\"🛒\" t={`NACHBESTELL-RADAR (${invNach.length})`}
+      sub=\"Artikel, deren verfügbarer Lagerbestand unter den Mindestbestand gefallen ist — nachbestellen oder von der Baustelle zurückholen.\">
+      {invNach.length?invNach.map(a=>(<div key={a.id} className=\"warnrow\" style={{borderLeftColor:C.amber}}>
+        📦 {a.name} · {tt(\"Verfügbar\")} {a.verfuegbar} &lt; {tt(\"Mindest\")} {a.mindest} — {tt(\"fehlen\")} <b>{a.fehlt}</b> {a.einheit}{a.draussen?` · ${a.draussen} ${tt(\"draußen\")}`:\"\"}</div>))
+        :<div className=\"okrow\">{I.check}<span>{tt(\"Alle Artikel über dem Mindestbestand.\")}</span></div>}
+    </Sec>
+    {}
+    <Sec anker=\"mat.rueckgabe-radar\" n=\"⚠\" t={`RÜCKGABE-RADAR (${radar.length})${radarW?` — DRAUSSEN: ${euro(radarW)}`:\"\"}`}
+      sub=\"Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.\">
+      {radar.length?radar.map(v=>(<div key={v.artikelId+\"|\"+v.baustelle} className=\"warnrow\" style={{borderLeftColor:C.red}}>
+        {v.name} · {v.menge} {tt(\"draußen\")} ({v.baustelle}{v.seit?` · ${tt(\"seit\")} ${dateLabel(new Date(v.seit))}`:\"\"})
+        {v.grund?<> — <b>{tt(ueberfaelligGrundLabel(v.grund))}</b></>:null}</div>))
+        :<div className=\"okrow\">{I.check}<span>{tt(\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\")}</span></div>}
+      {}
+      {}
+      {stornoMat.length>0&&(()=>{const k=stornoKaskade(stornoMat.map(v=>({...v,
+          kostenCt:Math.round((+(artikelZuName(v.name,mat.inventar,v.artikelId).artikel||{}).preis||0)
+            *(mengeZahl(v.menge)||0)*100)})));
+        return(<div className=\"warn-gross mat-storno-warn\" role=\"alert\">
+        <div className=\"mat-storno-warn-kopf\">🚨 <b>{tt(\"MATERIAL-AUSGANG ANNULLIERT\")} ({stornoMat.length})</b> — {tt(k.text)}</div>
+        {k.kostenHinweis&&<div className=\"warn-gross-sub\">
+          {euro(k.wertBetroffenCt/100)} — {tt(k.kostenHinweis)}</div>}
+        {k.positionen.slice(0,12).map((v,i)=>(
+          <div key={i} className=\"mat-storno-row\">
+            <span className=\"b mat-storno-name\">{v.name}</span>
+            <span className=\"mono mat-storno-menge\">{tt(\"Mg.\")} {v.menge||\"–\"}</span>
+            <span className=\"fns mat-storno-meta\">{v.baustelle} · {tt(DAYS[v.dtag]||\"\")}{v.dateIso?\" \"+v.dateIso:\"\"}</span>
+            <span className={\"wchip \"+(v.handeln?\"red\":\"slate\")}>{tt(v.folge)}</span>
+            {}
+            {v.neueLage===\"verfuegbar\"
+              ?<button className=\"linkbtn no-print\" title={tt(\"Diese Planposition entfernen — der Bedarf besteht nicht mehr\")}
+                 onClick={async()=>{if(!await frage({titel:tt(\"Position entfernen?\"),text:`${v.name} · ${v.baustelle}`}))return;
+                   updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&w.blocks[v.bi].mat&&w.blocks[v.bi].mat[v.mi];if(!z||clean(z.name)!==clean(v.name)){toast(tt(\"Der Plan hat sich geändert — bitte erneut versuchen.\"),\"warn\");return;}w.blocks[v.bi].mat.splice(v.mi,1);});}}>
+                 {tt(\"Position entfernen\")}</button>
+              :<button className=\"linkbtn no-print\" title={tt(\"Rückgabe dort erfassen, wo die Bewegungen gebucht werden\")}
+                 onClick={()=>setSeg(\"verfolgung\")}>{tt(\"Rückgabe erfassen\")}</button>}
+          </div>))}
+        {k.positionen.length>12&&<span className=\"warn-gross-sub\">… {k.positionen.length-12} {tt(\"weitere\")}</span>}
+      </div>);})()}
+    </Sec></>}
+    {matVorschau&&<DateiVorschau file={matVorschau} name={matVorschau.name} onClose={()=>setMatVorschau(null)}/>}
+  </div>);
+}
+
+"
+
+ ❯ src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js:122:23
+    120|   describe("③ le branchement : la porte basse de l'écran juge le mois"…
+    121|     it("l'écran lit l'autorité unique, pour les mois de SA semaine", (…
+    122|       expect(MATVIEW).toMatch(/useZentraleMonatssperre\(wochenMonate\(…
+       |                       ^
+    123|     });
+    124|     it("`mut` reçoit son ou ses jours, comme `mutMat` reçoit son tagWe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js > SIM5 · X04/Material — le matériel d'un mois clos ne déménage pas > ③ le branchement : la porte basse de l'écran juge le mois > `mut` reçoit son ou ses jours, comme `mutMat` reçoit son tagWert
+AssertionError: expected '  const mut=(fn)=>updateWeek(wi,fn);' to match /const mut=\(fn,\.\.\.tage\)/
+
+- Expected:
+/const mut=\(fn,\.\.\.tage\)/
+
++ Received:
+"  const mut=(fn)=>updateWeek(wi,fn);"
+
+ ❯ src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js:125:19
+    123|     });
+    124|     it("`mut` reçoit son ou ses jours, comme `mutMat` reçoit son tagWe…
+    125|       expect(MUT).toMatch(/const mut=\(fn,\.\.\.tage\)/);
+       |                   ^
+    126|     });
+    127|     it("et il refuse AVANT d'écrire, en ERREUR, au MOT du Wochenplan",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js > SIM5 · X04/Material — le matériel d'un mois clos ne déménage pas > ③ le branchement : la porte basse de l'écran juge le mois > et il refuse AVANT d'écrire, en ERREUR, au MOT du Wochenplan
+AssertionError: expected -1 to be greater than -1
+ ❯ src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js:130:21
+    128|       const refus = MUT.indexOf("matMonatUrteil");
+    129|       const ecriture = MUT.indexOf("updateWeek(wi,fn)");
+    130|       expect(refus).toBeGreaterThan(-1);
+       |                     ^
+    131|       expect(ecriture).toBeGreaterThan(refus);
+    132|       expect(MUT).toMatch(/toast\([A-Za-z]+,"err"\)/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js > SIM5 · X04/Material — le matériel d'un mois clos ne déménage pas > ③ le branchement : la porte basse de l'écran juge le mois > le jugement se fait par JOUR, jamais sur la semaine en bloc
+AssertionError: expected 'unction MaterialView({data,week,wi,up…' to match /matMonatUrteil=\(tage\)/
+
+- Expected:
+/matMonatUrteil=\(tage\)/
+
++ Received:
+"unction MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
+  const[seg,setSeg]=useState(matDeepId?\"verfolgung\":\"woche\");
+
+  useEffect(()=>{if(matDeepId)setSeg(\"verfolgung\");},[matDeepId]);
+  const werName=(account&&dispoProfiles)?dispoName(account.email,dispoProfiles,null):(DROLE_LABEL[drole]||\"Lager\");
+  const[q,setQ]=useState(\"\");
+  const[stF,setStF]=useState(\"\");
+
+
+  const[vPer,setVPer]=useState(\"alle\");
+  const[vAnker,setVAnker]=useState(isoDay(new Date()));
+
+
+  const mat=useMaterial();
+
+
+
+
+
+  const kannMaterial=darfSchreiben(\"material\",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  const[vSchicht,setVSchicht]=useState(\"\");
+  const schichten=useMemo(()=>{
+    if(!week)return[];
+    const out=[];
+    (week.blocks||[]).forEach((b,bi)=>{if(!b)return;
+      const titel=((b.titles||[]).find(Boolean))||(\"Baustelle \"+(bi+1));
+      for(let d=0;d<7;d++){const D=(b.days&&b.days[d])||{};
+        if(!(tagGeplant(D)))continue;
+        const dd=dayDate(week.monday,d);
+        out.push({id:`${bi}|${d}`,bi,d,
+
+
+          titel:clean((b.titles&&b.titles[d])||\"\")||titel,
+          sid:clean(D.sid)||null,tag:dd?isoDay(dd):null,status:clean(D.status),
+          label:`${clean((b.titles&&b.titles[d])||\"\")||titel} · ${tt(DAYS_S[d])}${dd?\" \"+dateLabel(dd):\"\"}`});}});
+    return out;},[week]);
+  const vGewaehlt=useMemo(()=>schichten.find(s=>s.id===vSchicht)||null,[schichten,vSchicht]);
+  const verbrauchDaten=useMemo(()=>{
+    if(!week||!vGewaehlt)return null;
+    const schicht={sid:vGewaehlt.sid,baustelle:vGewaehlt.titel,tag:vGewaehlt.tag};
+    const positionen=postfachMaterial(week,vGewaehlt.bi,
+      {inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben});
+
+
+
+
+    const alle=[...(mat.bewegungen||[]),...(mat.verbrauch||[]).map(v=>({...v,typ:\"verbrauch\"}))];
+    return{schicht,
+      bedarf:planBedarf(positionen),
+      bewegungen:bewegungenLesen(alle).bewegungen,
+      verbrauchZeilen:(mat.verbrauch||[]).filter(v=>gehoertZu(bewegungLesen({...v,typ:\"verbrauch\"}),schicht)),
+      storniert:keinMaterialAusgang(vGewaehlt.status)};
+  },[week,vGewaehlt,mat.inventar,mat.bewegungen,mat.rueckgaben,mat.verbrauch]);
+  const planVerlauf=useMemo(()=>materialVerlauf(data.weeks,{inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben}),[data.weeks,mat.inventar,mat.bewegungen,mat.rueckgaben]);
+  const verlauf=useMemo(()=>materialDokumentVerlauf(data.weeks,{inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben,audit:mat.audit}),
+    [data.weeks,mat.inventar,mat.bewegungen,mat.rueckgaben,mat.audit]);
+  const vAnkerIso=vPer===\"alle\"?null:(vAnker?new Date(vAnker).toISOString():null);
+  const gefiltert=useMemo(()=>verlaufFiltern(verlauf,{periode:vPer,ankerIso:vAnkerIso,suche:q,status:stF}),
+    [verlauf,vPer,vAnkerIso,q,stF]);
+
+
+
+
+
+
+  const[uhrTick,setUhrTick]=useState(0);useEffect(()=>{const t=setInterval(()=>setUhrTick(x=>x+1),60000);return()=>clearInterval(t);},[]);const heute=useMemo(()=>new Date(),[mat.inventar,mat.bewegungen,data.weeks,uhrTick]);
+  const radar=useMemo(()=>offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig),[mat.inventar,mat.bewegungen,data.weeks,heute]);
+
+
+
+
+
+
+  const engpass=useMemo(()=>materialEngpass(mat.inventar,mat.bewegungen,data.weeks,{now:heute}),[mat.inventar,mat.bewegungen,data.weeks,heute]);
+  const inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf]);
+  const radarW=inventar.reduce((s,a)=>s+(radar.some(r=>r.artikelId===a.id)?a.preis:0),0);
+  const invNach=useMemo(()=>inventarRadar(inventar),[inventar]);
+  const invK=useMemo(()=>inventarKennzahlen(inventar),[inventar]);
+  const stornoMat=useMemo(()=>stornoMaterial(planVerlauf),[planVerlauf]);
+
+
+
+
+
+  const[bedarfBi,setBedarfBi]=useState(null);
+  const teamUndTage=(b)=>{
+    const tage=b.days.filter((D,i)=>tagGeplant(D)||b.titles[i]).length||1;
+    const leute=new Set();
+    (b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{
+
+
+      const n=effektiveZelle(pd).name;if(n)leute.add(n);}));
+    return{tage,team:leute.size};};
+  const bedarfVorschlag=(b,titel)=>{
+    const{tage,team}=teamUndTage(b);
+    const historie=[];
+    for(const w of data.weeks||[]){
+      if(!w||(week&&w.tag===week.tag))continue;if(week&&String(w.monday||\"\")>=String(week.monday||\"\"))continue;   // ni la semaine en cours, ni les suivantes
+      for(const hb of w.blocks||[]){
+        const ht=(hb.titles||[]).find(Boolean)||\"\";
+        if(!ht||normName(ht)!==normName(titel))continue;
+        const h=teamUndTage(hb);
+        for(const m of hb.mat||[]) if(clean(m.name))
+          historie.push({baustelleTyp:titel,name:m.name,menge:mengeZahl(m.menge)||0,
+            teamGroesse:h.team||1,tage:h.tage});
+      }
+    }
+    return bedarfPrognose({baustelleTyp:titel,teamGroesse:team,tage},historie,{});};
+  const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz,lager,qrAnzahl}
+  const[invLager,setInvLager]=useState(\"alle\"); // filtre 2-Lager : alle | baustelle | buero
+
+
+
+
+
+
+  const invRufRef=useRef(null);
+  const invRuf=()=>(invRufRef.current=invRufRef.current||(\"r-\"+Math.random().toString(36).slice(2,12)+\"-\"+Date.now().toString(36)));
+  const invSpeichern=async()=>{try{await mat.inventarSpeichern({...invForm,clientRequestId:invRuf(),rolle:drole||\"\",schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});toast(\"✓ \"+tt(\"Artikel gespeichert\"));invRufRef.current=null;setInvForm(null);}catch(e){toast(tt(e.message),\"err\");}};
+
+
+
+
+
+  const invLoeschen=async(a)=>{
+    const artikel=(a&&typeof a===\"object\")?a:(mat.inventar||[]).find(x=>x.id===a);
+    const r=artikelLoeschreichweite(artikel,{bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben});
+    const zeilen=[];
+    if(r.draussen>0)zeilen.push(`⚠ ${r.draussen} ${tt(\"noch draußen\")}: `
+      +r.baustellen.map(b=>`${b.baustelle} (${b.menge})`).join(\" · \"));
+    if(r.defekt>0)zeilen.push(`${r.defekt} ${tt(\"defekt\")}`);
+    zeilen.push(`${r.bewegungen} ${tt(\"Bewegung(en)\")} · ${r.rueckgaben} ${tt(\"Rückgabe(n)\")} `
+      +tt(\"verschwinden mit dem Artikel\"));
+    if(r.offeneRueckgaben>0)zeilen.push(`${r.offeneRueckgaben} ${tt(\"Rückgabe(n)\")} ${tt(\"in Prüfung\")}`
+      +` — ${tt(\"danach nicht mehr entscheidbar\")}`);
+    if(r.stammdatum)zeilen.push(tt(\"Stammdaten-Artikel — er wird auch beim nächsten Start nicht wieder angelegt.\"));
+    zeilen.push(tt(\"Nur über ein Backup wiederherstellbar.\"));
+
+
+    zeilen.push(tt(\"Dieser Schritt ist unwiderruflich.\"));
+
+
+
+
+    const rep=await frage({titel:tt(\"Artikel wirklich aus dem Inventar entfernen?\"),
+      text:`${r.name} · ${tt(\"Bestand\")} ${r.bestand}${r.einheit?\" \"+r.einheit:\"\"}`,
+      details:zeilen.join(\"\\n\"),gefahr:true,okLabel:tt(\"OK, löschen\"),
+      eingabe:{label:tt(\"Grund der Löschung (wird protokolliert)\"),pflicht:true}});
+    if(!rep||!rep.ok)return;
+    try{await mat.inventarLoeschen(r.id,rep.text,verlaufAkteur()?.name||\"Material\");toast(tt(\"Artikel entfernt\"));}catch(e){toast(tt(String((e&&e.message)||e)),\"err\");}};
+
+
+  const[matVorschau,setMatVorschau]=useState(null);
+  const openMaterialDokument=async(v)=>{if(!v?.fotoId)return;
+    try{const f=await getFile(v.fotoId);if(!f||!f.data)return toast(tt(\"Datei nicht gefunden\"),\"err\");
+      setMatVorschau({...f,name:f.name||v.fotoName||\"Material-Rueckgabe\"});}
+    catch{toast(tt(\"Datei konnte nicht geöffnet werden\"),\"err\");}};
+  const mut=(fn)=>updateWeek(wi,fn);
+  const setPlanMaterial=(bi,mi,f,v)=>mut(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
+    if(f===\"name\"){const a=mat.inventar.find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:\"\";}
+
+
+
+
+
+
+
+
+
+
+
+    w.blocks[bi].mat[mi]=matNormalisieren(m);});
+  const total=week?week.blocks.reduce((s,b)=>s+b.mat.length,0):0;
+  const planBloecke=useMemo(()=>!week?[]:week.blocks.map((b,bi)=>{
+    const tage=[];(b.days||[]).forEach((d,i)=>{if(d&&(tagGeplant(d))||(b.titles||[])[i])tage.push(i);});
+    (b.mat||[]).forEach(m=>{if(clean(m&&m.name))tage.push(m.tag??0);});
+    const aktiv=tage.length>0||clean(b.addr);
+    return {b,bi,ersterTag:tage.length?Math.min(...tage):99,aktiv};
+  }).filter(x=>x.aktiv).sort((a,b)=>a.ersterTag-b.ersterTag||a.bi-b.bi),[week]);
+  const dayLabels=(b)=>{const ds=[...new Set([...b.mat.map(m=>m.tag??0),
+      ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
+    return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?\" \"+dateLabel(dd):\"\");}).join(\" · \");};
+  const PERIODEN=[[\"tag\",\"Tag\"],[\"woche\",\"Woche\"],[\"monat\",\"Monat\"],[\"jahr\",\"Jahr\"],[\"alle\",\"Alle\"]];
+  return(<div>
+    <div className=\"plan-toolbar no-print\">
+      <div className=\"seg2\">
+        <button className={seg===\"woche\"?\"on\":\"\"} data-anker=\"mat-volet-woche\" onClick={()=>setSeg(\"woche\")}>{tt(\"Woche (bearbeiten)\")}</button>
+        <button className={seg===\"verlauf\"?\"on\":\"\"} onClick={()=>setSeg(\"verlauf\")}>{tt(\"Verlauf\")}</button>
+        <button className={seg===\"bestand\"?\"on\":\"\"} data-anker=\"mat-volet-bestand\" onClick={()=>setSeg(\"bestand\")}>{tt(\"Bestand & Radar\")}</button>
+        {}
+        <button className={seg===\"verbrauch\"?\"on\":\"\"} data-anker=\"mat-volet-verbrauch\"
+          onClick={()=>setSeg(\"verbrauch\")}>{tt(\"Material-Lage mit Verbrauch\")}</button>
+        <button className={seg===\"verfolgung\"?\"on\":\"\"} onClick={()=>setSeg(\"verfolgung\")}>📷 {tt(\"QR-Verfolgung\")}</button>
+        {}
+        <button className={seg===\"lage\"?\"on\":\"\"} onClick={()=>setSeg(\"lage\")}>📉 {tt(\"Lage & Analyse\")}</button><button className={seg===\"abgleich\"?\"on\":\"\"} data-anker=\"mat-volet-abgleich\" onClick={()=>setSeg(\"abgleich\")}>⚖️ {tt(\"Lager-Abgleich\")}</button></div>
+      {seg===\"woche\"&&week&&<div className=\"conf-pill\">📦 {total} {tt(\"Positionen ·\")} {weekLabel(week)}</div>}
+    </div>
+    {}
+    {seg===\"woche\"&&stornoMat.length>0&&<div className=\"warn-gross\" style={{marginBottom:12}} role=\"alert\">
+      🚨 <b>{tt(\"MATERIAL-AUSGANG ANNULLIERT\")} ({stornoMat.length})</b> — {tt(stornoKaskade(stornoMat).text)}
+      <button className=\"linkbtn no-print\" style={{marginLeft:8}}
+        onClick={()=>setSeg(\"bestand\")}>{tt(\"Was mit jeder Position passiert\")}</button>
+    </div>}
+    {seg===\"abgleich\"&&<LagerAbgleich mat={mat} weeks={data.weeks} updateWeek={updateWeek} kannSchreiben={kannMaterial} now={heute} toast={toast}/>}{seg===\"woche\"&&engpass.length>0&&<section className=\"mat-engpass\" data-anker=\"material-engpass-avant-einsatz\"><div className=\"mat-engpass-h\"><span className=\"mat-engpass-ic\">!</span><div>
+      <b>{tt(\"Materialprüfung vor Einsatz erforderlich\")}</b><small>{tt(\"Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.\")}</small></div></div>
+      {}
+      <div className=\"mat-engpass-grid\" data-anker=\"mat.engpass.liste\">{engpass.map((e,i)=><details key={i} className=\"mat-engpass-card\" data-anker=\"mat.engpass.position\">
+        <summary className=\"mat-engpass-zeile\"><b>{e.name}</b><span className=\"mat-engpass-kurz\">{engpassKurz(e,tt)}</span></summary>
+        <span>{engpassDetail(e,tt)}</span></details>)}</div></section>}
+    {seg===\"woche\"&&(week?<>
+    {planBloecke.map(({b,bi},anzeigeIndex)=>{const title=b.titles.find(Boolean)||(\"Baustelle \"+(anzeigeIndex+1));
+      return(<Sec key={bi} anker=\"mat.baustelle\" n={String(anzeigeIndex+1).padStart(2,\"0\")} t={title.toUpperCase()}
+        sub={\"Baustellen-Tage: \"+(dayLabels(b)||\"—\")}>
+        {b.mat.length>0?<div className=\"table-scroll\"><table className=\"tbl\">
+          {}
+          <thead><tr><th>{tt(\"Tag · Datum\")}</th><th>{tt(\"Material\")}</th><th>{tt(\"Menge\")}</th><th>{tt(\"Box\")}</th><th>{tt(\"Status\")}</th><th>{tt(\"Standort\")}</th><th/></tr></thead>
+          <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);return(<tr key={mi} data-anker=\"mat.position\">
+            <td style={{whiteSpace:\"nowrap\"}}><JosanWahl className=\"inp cell\" disabled={!kannMaterial} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;})}>
+              {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
+              <span className=\"fns\" style={{marginLeft:6,fontSize:\"var(--fs-xs)\"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):\"\";})()}</span></td>
+            <td><StabilesFeld className=\"inp cell\" readOnly={!kannMaterial} list={`material-stammdaten-${bi}`} value={m.name||\"\"} placeholder={tt(\"Material\")} onChange={e=>setPlanMaterial(bi,mi,\"name\",e.target.value)}/></td>
+            {}
+            <td><StabilesFeld className=\"inp cell mat-mg\" readOnly={!kannMaterial} value={m.menge??\"\"} placeholder={tt(\"Mg.\")} onChange={e=>setPlanMaterial(bi,mi,\"menge\",e.target.value)}/>
+              {istAtws(m)&&matAnzeige(m,{boxWort:tt(\"Box\")})&&<span className=\"fns\">{matAnzeige(m,{boxWort:tt(\"Box\")})}</span>}</td>
+            {}
+            <td>{istAtws(m)?<StabilesFeld className=\"inp cell mat-mg\" inputMode=\"numeric\" readOnly={!kannMaterial} value={m.boxen??\"\"} placeholder={tt(\"Box\")} onChange={e=>setPlanMaterial(bi,mi,\"boxen\",e.target.value)}/>:null}</td>
+            {}
+            {}
+            <td><JosanWahl className=\"inp cell\" value={m.status||\"\"} data-anker=\"mat.position-status\" disabled={!kannMaterial} onChange={e=>setPlanMaterial(bi,mi,\"status\",e.target.value)}>
+              <option value=\"\">{tt(\"Automatisch\")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
+              {!m.status&&<span className=\"fns\">{tt(\"QR ·\")} {tt(auto.status)}</span>}</td>
+            <td><StabilesFeld className=\"inp cell\" readOnly={!kannMaterial} value={m.standort||\"\"} placeholder={auto.standort||tt(\"Standort\")} onChange={e=>setPlanMaterial(bi,mi,\"standort\",e.target.value)}/></td>
+            {}
+            <td>{kannMaterial&&<button className=\"edp-del\" title={tt(\"Position löschen\")} onClick={async()=>{
+              if(!await frage({titel:tt(\"Position löschen?\"),
+                text:[clean(m.name)||tt(\"(ohne Namen)\"),m.menge?`${m.menge} ${m.einheit||\"\"}`.trim():\"\"].filter(Boolean).join(\" · \"),
+                details:tt(\"Die Zeile verschwindet aus der Planung dieses Tages.\"),
+                gefahr:true,okLabel:tt(\"Ja, löschen\")}))return;
+              mut(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];if(!z||clean(z.name)!==clean(m.name)){toast(tt(\"Der Plan hat sich geändert — bitte erneut versuchen.\"),\"warn\");return;}w.blocks[bi].mat.splice(mi,1);});}}>{tt(\"×\")}</button>}</td>
+          </tr>);})}</tbody></table><datalist id={`material-stammdaten-${bi}`}>{mat.inventar.map(a=><option key={a.id} value={a.name}>{a.gruppe||matKategorieLabel(a.kategorie)}</option>)}</datalist></div>:<Empty>{tt(\"Kein Material erfasst.\")}</Empty>}
+        <div className=\"kf-lt-akt no-print\" style={{marginTop:10}}>
+          {kannMaterial&&<button className=\"btn-addp\" data-anker=\"mat.position-neu\" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:\"\",name:\"\",menge:\"\",status:\"\",standort:\"\"});})}>{tt(\"+ Material\")}</button>}
+          {}
+          <button className=\"btn-ghost sm\" onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
+            📋 {tt(\"Bedarf aus der Historie\")}</button>
+        </div>
+        {bedarfBi===bi&&(()=>{const vs=bedarfVorschlag(b,title);
+          const schon=new Set((b.mat||[]).map(m=>normName(m.name)).filter(Boolean));
+          const neu=vs.filter(v=>!schon.has(normName(v.name)));
+          return(<div className=\"kf-item blau\" style={{marginTop:8}}>
+            <div className=\"kf-item-h\"><b className=\"kf-item-t\">📋 {tt(\"Vorschlag aus ähnlichen Einsätzen\")}</b>
+              <span className=\"grow\" />
+              {}
+              {kannMaterial&&neu.length>0&&<button className=\"btn-ghost sm\" onClick={()=>{
+                mut(w=>{neu.forEach(v=>w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||\"\",
+                  name:v.name,menge:String(v.menge),status:\"\",standort:\"\"}));});
+                setBedarfBi(null);}}>{tt(\"alle übernehmen\")}</button>}
+            </div>
+            {!vs.length&&<div className=\"hint\">{tt(\"Diese Baustelle wurde noch nie mit Material geplant — es gibt nichts, woraus sich etwas ableiten ließe.\")}</div>}
+            {vs.length>0&&!neu.length&&<div className=\"hint\">{tt(\"Alles Vorgeschlagene steht schon in der Liste.\")}</div>}
+            {neu.map((v,i)=>(
+              <div key={i} className=\"kf-item-z\">
+                <span><b>{`${v.menge}×`}</b> {v.name}</span>
+                <span className=\"fns\">{tt(v.quelle)}</span>
+                <span className=\"grow\" />
+                {kannMaterial&&<button className=\"linkbtn no-print\" onClick={()=>mut(w=>{
+                  w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||\"\",name:v.name,
+                    menge:String(v.menge),status:\"\",standort:\"\"});})}>+ {tt(\"übernehmen\")}</button>}
+              </div>))}
+          </div>);})()}
+        <MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>
+      </Sec>);})}
+    {!planBloecke.length&&<Empty>{tt(\"Diese Woche hat keine Baustellen.\")}</Empty>}
+    <div className=\"hint\">{tt(\"Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Baustelle eingeplant sind.\")}</div>
+    </>:<Empty>{tt(\"Keine Woche vorhanden.\")}</Empty>)}
+    {seg===\"verlauf\"&&<>
+    <div className=\"plan-toolbar no-print\">
+      <div className=\"seg2\">
+        {PERIODEN.map(([k,l])=><button key={k} className={vPer===k?\"on\":\"\"} onClick={()=>setVPer(k)}>{tt(l)}</button>)}</div>
+      {vPer!==\"alle\"&&<DatumFeld className=\"inp\" style={{maxWidth:160}} value={vAnker} onChange={e=>setVAnker(e.target.value)}/>}
+      <input className=\"inp search\" placeholder={tt(\"Material / Baustelle / Standort suchen …\")} value={q} onChange={e=>setQ(e.target.value)}/>
+      <JosanWahl className=\"inp\" style={{maxWidth:180}} value={stF} onChange={e=>setStF(e.target.value)}>
+        <option value=\"\">{tt(\"alle Status\")}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
+      <div className=\"conf-pill\">{gefiltert.length} {tt(\"Einträge\")}{vPer!==\"alle\"?` · ${matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)}`:\"\"}</div>
+    </div>
+    <Sec n=\"⟲\" t={`MATERIAL-VERLAUF — ${vPer===\"alle\"?\"ALLE WOCHEN\":(matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)||\"\").toUpperCase()}`} sub=\"Was wurde wann, wo, in welchem Zustand bearbeitet — filterbar pro Tag, Woche, Monat und Jahr (neueste zuerst).\">
+      {gefiltert.length?<div className=\"table-scroll\"><table className=\"tbl\">
+        <thead><tr><th>{tt(\"Quelle\")}</th><th>{tt(\"Zeitpunkt\")}</th><th>{tt(\"Aktion\")}</th><th>{tt(\"Baustelle\")}</th><th>{tt(\"Material\")}</th><th className=\"r\">{tt(\"Mg.\")}</th><th>{tt(\"Status\")}</th><th>{tt(\"Standort\")}</th><th>{tt(\"Dokumentation\")}</th></tr></thead>
+        <tbody>{gefiltert.slice(0,400).map((v,i)=>(<tr key={i}>
+          <td className=\"mono\">{v.tag||tt(v.quelle||\"Planung\")}</td>
+          <td>{v.dtag!=null?tt(DAYS_S[v.dtag]):tt(v.quelle===\"audit\"?\"Audit\":\"QR\")}{v.date?\" \"+dateLabel(v.date):\"\"}{v.ts&&v.dtag==null?<div className=\"fns\">{new Date(v.ts).toLocaleTimeString(activeLocale(),{hour:\"2-digit\",minute:\"2-digit\"})}</div>:null}{statusWirkung(v.dayStatus).zaehlt===false&&v.dayStatus?<span className=\"wchip red\" style={{marginLeft:6}}>{tt(v.dayStatus)}</span>:null}</td>
+          <td><b>{tt(v.aktion||\"Planung\")}</b>{v.wer?<div className=\"fns\">{v.wer}</div>:null}</td>
+          <td className=\"b\">{v.baustelle}</td><td>{v.name}</td><td className=\"r\">{v.menge?(v.menge+(v.einheit?\" \"+v.einheit:\"\")):\"–\"}</td>
+          <td>{tt(v.status||\"–\")}</td><td className=\"fns\">{v.standort||\"–\"}</td>
+          <td className=\"fns\">{v.zustand?<b>{tt(v.zustand)}</b>:null}{v.notiz?` · ${v.notiz}`:\"\"}{v.pruefer?<div>{tt(\"Prüfer\")}: <b>{v.pruefer}</b></div>:null}{v.pruefNotiz?<div>{v.pruefNotiz}</div>:null}{v.dokumentation?<div>{tt(v.dokumentation)}</div>:null}{v.fotoId?<button className=\"linkbtn no-print\" onClick={()=>openMaterialDokument(v)}>📎 {tt(\"Foto öffnen\")}</button>:null}</td></tr>))}
+        </tbody></table></div>:<Empty>{tt(\"Nichts gefunden.\")}</Empty>}
+      {gefiltert.length>400&&<div className=\"hint\">{tt(\"Nur die ersten 400 Treffer angezeigt — Suche verfeinern.\")}</div>}
+    </Sec></>}
+    {seg===\"verfolgung\"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
+      openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
+      drole={drole} darfStorno={darfSchreiben(\"material\",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
+      onPlanMengeAendern={(v,menge)=>{if(v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
+    {}
+    {seg===\"lage\"&&<MaterialLage
+      positionen={planVerlauf.filter(v=>DRAUSSEN_STATUS.includes(clean(v.status))||clean(v.status)===\"defekt\")
+        .map(v=>{const a=artikelZuName(v.artikel||v.name,mat.inventar,v.artikelId).artikel;
+          return{artikelId:a&&a.id,name:v.artikel||v.name,menge:v.menge,status:v.status,
+            baustelle:v.baustelle,preisCt:a?Math.round((+a.preis||0)*100):0,
+
+
+
+
+            seitTagen:(v.date||v.monday)?Math.round((Date.now()-new Date(v.date||v.monday).getTime())/86400000):null};})}
+      bestand={(inventar||[]).map(a=>({artikelId:a.id,name:a.name,menge:a.verfuegbar??a.bestand,
+        minMenge:+a.mindest||0,verbrauch30:a.verbrauch30}))}/>}
+    {}
+    {seg===\"verbrauch\"&&<>
+      <div className=\"plan-toolbar no-print\" data-anker=\"mlv-schicht-wahl\">
+        <label className=\"lbl\" style={{margin:0}}>{tt(\"Schicht wählen\")}</label>
+        <JosanWahl className=\"inp cell\" style={{width:\"auto\"}} value={vSchicht}
+          onChange={e=>setVSchicht(e.target.value)}
+          disabled={!schichten.length}
+          title={schichten.length?undefined:tt(\"Keine Schicht in dieser Woche\")}>
+          <option value=\"\">{tt(\"— Schicht —\")}</option>
+          {schichten.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}
+        </JosanWahl>
+      </div>
+      {}
+      {!week&&<Empty>{tt(\"Keine Woche vorhanden.\")}</Empty>}
+      {week&&!schichten.length&&<Empty>{tt(\"Keine Schicht in dieser Woche\")}</Empty>}
+      {week&&schichten.length>0&&!verbrauchDaten&&
+        <Empty>{tt(\"Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.\")}</Empty>}
+      {verbrauchDaten&&<MaterialLageVerbrauch
+        bedarf={verbrauchDaten.bedarf}
+        bewegungen={verbrauchDaten.bewegungen}
+        schicht={verbrauchDaten.schicht}
+        storniert={verbrauchDaten.storniert}
+        verbrauchZeilen={verbrauchDaten.verbrauchZeilen}
+        inventar={mat.inventar}
+        lesen={!kannMaterial}
+        sperrGrund={kannMaterial?\"\":tt(\"Nur die Materialverwaltung darf einen Verbrauch bestätigen\")}
+        
+        onVerbrauchBuchen={async(a)=>{try{
+          return await mat.verbrauchBuchen({...a,akteur:werName,quelle:\"hand\",rolle:drole,
+            schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});
+        }catch(e){toast(e&&e.message?e.message:String(e),\"err\");throw e;}}}
+        onVerbrauchZuruecknehmen={async(id,grund)=>{try{
+          return await mat.verbrauchZuruecknehmen(id,grund,werName,
+            {rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});
+        }catch(e){toast(e&&e.message?e.message:String(e),\"err\");throw e;}}}/>}
+    </>}
+    {seg===\"bestand\"&&<>
+    {}
+    <div className=\"kf-lt-betraege\" style={{marginBottom:12}}>
+      <div className=\"kf-lt-b frei\"><span className=\"lbl\" style={{margin:0}}>{tt(\"Artikel im Lager\")}</span><b>{invK.artikel}</b></div>
+      <div className=\"kf-lt-b\"><span className=\"lbl\" style={{margin:0}}>{tt(\"Aktuell draußen\")}</span><b>{invK.draussen}</b></div>
+      <div className=\"kf-lt-b\"><span className=\"lbl\" style={{margin:0}}>{tt(\"Unter Mindest\")}</span><b style={{color:invK.unterMindest?C.red:undefined}}>{invK.unterMindest}</b></div>
+      <div className=\"kf-lt-b\"><span className=\"lbl\" style={{margin:0}}>{tt(\"Lagerwert\")}</span><b>{euro(invK.wert)}</b></div>
+    </div>
+    <Sec anker=\"mat.inventar\" n=\"📦\" t={`INVENTAR — LAGERBESTAND (${inventar.length})`}
+      sub=\"Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an.\">
+      <div className=\"kf-lt-akt no-print\" style={{marginBottom:8}}>
+        {!invForm&&<button className=\"btn-addp\" onClick={()=>setInvForm({name:\"\",kategorie:\"sonstiges\",gruppe:\"Sonstiges\",einheit:\"Stück\",bestand:\"\",mindest:\"\",preis:\"\",standort:\"\",notiz:\"\",lager:\"baustelle\",qrAnzahl:\"\"})}>+ {tt(\"Artikel\")}</button>}
+        <div className=\"seg2\" style={{marginLeft:\"auto\"}}>
+          <button className={invLager===\"alle\"?\"on\":\"\"} onClick={()=>setInvLager(\"alle\")}>{tt(\"Alle\")}</button>
+          <button className={invLager===\"baustelle\"?\"on\":\"\"} onClick={()=>setInvLager(\"baustelle\")}>🏗 {tt(\"Baustellen-Lager\")}</button>
+          <button className={invLager===\"buero\"?\"on\":\"\"} onClick={()=>setInvLager(\"buero\")}>🏢 {tt(\"Büro & Firmen-Inventar\")}</button></div>
+      </div>
+      {invForm&&<div className=\"kf-item blau\" style={{marginBottom:10}}>
+        <div className=\"fp-form\">
+          <label className=\"lbl\">{tt(\"Bezeichnung\")} *
+            <input className=\"inp\" value={invForm.name} onChange={e=>setInvForm({...invForm,name:e.target.value})}/></label>
+          <label className=\"lbl\">{tt(\"Kategorie\")}
+            <JosanWahl className=\"inp\" value={invForm.kategorie} onChange={e=>setInvForm({...invForm,kategorie:e.target.value})}>
+              {MAT_KATEGORIEN.map(k=><option key={k} value={k}>{tt(matKategorieLabel(k))}</option>)}</JosanWahl></label>
+          <label className=\"lbl\">{tt(\"Gruppe\")}
+            <input className=\"inp\" value={invForm.gruppe||\"\"} onChange={e=>setInvForm({...invForm,gruppe:e.target.value})} placeholder={tt(\"z. B. ATWS, FA, Signalisierung\")}/></label>
+          <label className=\"lbl\">{tt(\"Einheit\")}
+            <input className=\"inp\" value={invForm.einheit} onChange={e=>setInvForm({...invForm,einheit:e.target.value})} placeholder=\"Stück\"/></label>
+          <label className=\"lbl\">{tt(\"Gesamtbestand\")}
+            <input className=\"inp\" type=\"number\" min=\"0\" step=\"1\" value={invForm.bestand} onChange={e=>setInvForm({...invForm,bestand:e.target.value})}/></label>
+          <label className=\"lbl\">{tt(\"Mindestbestand\")}
+            <input className=\"inp\" type=\"number\" min=\"0\" step=\"1\" value={invForm.mindest} onChange={e=>setInvForm({...invForm,mindest:e.target.value})}/></label>
+          <label className=\"lbl\">{tt(\"Wert € / Einheit\")}
+            <input className=\"inp\" type=\"number\" min=\"0\" step=\"0.01\" value={invForm.preis} onChange={e=>setInvForm({...invForm,preis:e.target.value})}/></label>
+          <label className=\"lbl\">{tt(\"Standort im Lager\")}
+            <input className=\"inp\" value={invForm.standort||\"\"} onChange={e=>setInvForm({...invForm,standort:e.target.value})}/></label>
+          <label className=\"lbl\">{tt(\"Lager\")}
+            <JosanWahl className=\"inp\" value={invForm.lager||artikelLager(invForm)} onChange={e=>setInvForm({...invForm,lager:e.target.value})}>
+              {MAT_LAGER.map(([l,lb])=><option key={l} value={l}>{matLagerIcon(l)} {tt(lb)}</option>)}</JosanWahl></label>
+          <label className=\"lbl\" title={tt(\"Jede Einheit bekommt ihren eigenen QR-Code (Nr. 1…N) — alle Etiketten auf einmal druckbar\")}>{tt(\"Anzahl Einzel-QR (optional)\")}
+            <input className=\"inp\" type=\"number\" min=\"0\" step=\"1\" value={invForm.qrAnzahl??\"\"} placeholder={tt(\"z. B. 10\")} onChange={e=>setInvForm({...invForm,qrAnzahl:e.target.value})}/></label>
+        </div>
+        <div className=\"kf-lt-akt\" style={{marginTop:8}}>
+          <button className=\"btn-prim fp-einst-btn\" onClick={invSpeichern}>{tt(\"Speichern\")}</button>
+          <button className=\"btn-ghost sm\" onClick={()=>setInvForm(null)}>{tt(\"Abbrechen\")}</button></div>
+      </div>}
+      {inventar.length?<div className=\"table-scroll\"><table className=\"tbl\">
+        <thead><tr><th>{tt(\"Artikel\")}</th><th>{tt(\"Kategorie\")}</th><th>{tt(\"Gruppe\")}</th><th className=\"r\">{tt(\"Gesamt\")}</th><th className=\"r\">{tt(\"Draußen\")}</th><th className=\"r\">{tt(\"Defekt\")}</th><th className=\"r\">{tt(\"Verfügbar\")}</th><th className=\"r\">{tt(\"Mindest\")}</th><th className=\"r\">{tt(\"Wert €\")}</th><th>{tt(\"Standort\")}</th><th className=\"no-print\"/></tr></thead>
+        <tbody>{inventar.filter(a=>invLager===\"alle\"||artikelLager(a)===invLager).map(a=>(<tr key={a.id}>
+          <td className=\"b\">{artikelLager(a)===\"buero\"&&<span title={tt(\"Büro & Firmen-Inventar\")}>🏢 </span>}{a.name}{a.unterMindest&&<span className=\"wchip red\" style={{marginLeft:6}}>{tt(\"nachbestellen\")}</span>}</td>
+          <td className=\"fns\">{tt(matKategorieLabel(a.kategorie))}</td>
+          <td className=\"fns\">{a.gruppe||\"—\"}<div><MaterialVerbrauchsart artikel={a} lesen={!kannMaterial} sperrGrund={kannMaterial?\"\":\"Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen\"} onSetzen={async(art,grund)=>{try{return await mat.verbrauchsartSetzen(a.id,art,{wer:akteurPerson(verlaufAkteur()),grund,rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});}catch(e){toast(tt(e&&e.message?e.message:String(e)),\"err\");throw e;}}}/></div></td>
+          <td className=\"r mono\">{a.bestand} {a.einheit}</td>
+          <td className=\"r mono\">{a.draussen||\"–\"}</td>
+          {}
+          <td className=\"r mono\" style={{color:a.defekt?C.red:undefined}}
+            title={a.defekt?tt(\"Als defekt zurückgegeben — im Lager, aber nicht einsatzbereit\"):\"\"}>{a.defekt||\"–\"}</td>
+          {}
+          <td className=\"r mono b\" style={{color:a.unterMindest?C.red:undefined}}>{a.verfuegbar}</td>
+          <td className=\"r mono\">{a.mindest??\"–\"}</td>
+          <td className=\"r mono\">{a.preis?euro(a.preis):\"–\"}</td>
+          <td className=\"fns\">{a.standort||\"–\"}</td>
+          <td className=\"no-print\"><button className=\"linkbtn\" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??\"\",preis:a.preis})}>✎</button> <button className=\"linkbtn\" onClick={()=>invLoeschen(a)}>🗑</button></td>
+        </tr>))}
+        </tbody></table></div>:<Empty>{tt(\"Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.\")}</Empty>}
+    </Sec>
+    <Sec anker=\"mat.nachbestellen\" n=\"🛒\" t={`NACHBESTELL-RADAR (${invNach.length})`}
+      sub=\"Artikel, deren verfügbarer Lagerbestand unter den Mindestbestand gefallen ist — nachbestellen oder von der Baustelle zurückholen.\">
+      {invNach.length?invNach.map(a=>(<div key={a.id} className=\"warnrow\" style={{borderLeftColor:C.amber}}>
+        📦 {a.name} · {tt(\"Verfügbar\")} {a.verfuegbar} &lt; {tt(\"Mindest\")} {a.mindest} — {tt(\"fehlen\")} <b>{a.fehlt}</b> {a.einheit}{a.draussen?` · ${a.draussen} ${tt(\"draußen\")}`:\"\"}</div>))
+        :<div className=\"okrow\">{I.check}<span>{tt(\"Alle Artikel über dem Mindestbestand.\")}</span></div>}
+    </Sec>
+    {}
+    <Sec anker=\"mat.rueckgabe-radar\" n=\"⚠\" t={`RÜCKGABE-RADAR (${radar.length})${radarW?` — DRAUSSEN: ${euro(radarW)}`:\"\"}`}
+      sub=\"Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.\">
+      {radar.length?radar.map(v=>(<div key={v.artikelId+\"|\"+v.baustelle} className=\"warnrow\" style={{borderLeftColor:C.red}}>
+        {v.name} · {v.menge} {tt(\"draußen\")} ({v.baustelle}{v.seit?` · ${tt(\"seit\")} ${dateLabel(new Date(v.seit))}`:\"\"})
+        {v.grund?<> — <b>{tt(ueberfaelligGrundLabel(v.grund))}</b></>:null}</div>))
+        :<div className=\"okrow\">{I.check}<span>{tt(\"Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.\")}</span></div>}
+      {}
+      {}
+      {stornoMat.length>0&&(()=>{const k=stornoKaskade(stornoMat.map(v=>({...v,
+          kostenCt:Math.round((+(artikelZuName(v.name,mat.inventar,v.artikelId).artikel||{}).preis||0)
+            *(mengeZahl(v.menge)||0)*100)})));
+        return(<div className=\"warn-gross mat-storno-warn\" role=\"alert\">
+        <div className=\"mat-storno-warn-kopf\">🚨 <b>{tt(\"MATERIAL-AUSGANG ANNULLIERT\")} ({stornoMat.length})</b> — {tt(k.text)}</div>
+        {k.kostenHinweis&&<div className=\"warn-gross-sub\">
+          {euro(k.wertBetroffenCt/100)} — {tt(k.kostenHinweis)}</div>}
+        {k.positionen.slice(0,12).map((v,i)=>(
+          <div key={i} className=\"mat-storno-row\">
+            <span className=\"b mat-storno-name\">{v.name}</span>
+            <span className=\"mono mat-storno-menge\">{tt(\"Mg.\")} {v.menge||\"–\"}</span>
+            <span className=\"fns mat-storno-meta\">{v.baustelle} · {tt(DAYS[v.dtag]||\"\")}{v.dateIso?\" \"+v.dateIso:\"\"}</span>
+            <span className={\"wchip \"+(v.handeln?\"red\":\"slate\")}>{tt(v.folge)}</span>
+            {}
+            {v.neueLage===\"verfuegbar\"
+              ?<button className=\"linkbtn no-print\" title={tt(\"Diese Planposition entfernen — der Bedarf besteht nicht mehr\")}
+                 onClick={async()=>{if(!await frage({titel:tt(\"Position entfernen?\"),text:`${v.name} · ${v.baustelle}`}))return;
+                   updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&w.blocks[v.bi].mat&&w.blocks[v.bi].mat[v.mi];if(!z||clean(z.name)!==clean(v.name)){toast(tt(\"Der Plan hat sich geändert — bitte erneut versuchen.\"),\"warn\");return;}w.blocks[v.bi].mat.splice(v.mi,1);});}}>
+                 {tt(\"Position entfernen\")}</button>
+              :<button className=\"linkbtn no-print\" title={tt(\"Rückgabe dort erfassen, wo die Bewegungen gebucht werden\")}
+                 onClick={()=>setSeg(\"verfolgung\")}>{tt(\"Rückgabe erfassen\")}</button>}
+          </div>))}
+        {k.positionen.length>12&&<span className=\"warn-gross-sub\">… {k.positionen.length-12} {tt(\"weitere\")}</span>}
+      </div>);})()}
+    </Sec></>}
+    {matVorschau&&<DateiVorschau file={matVorschau} name={matVorschau.name} onClose={()=>setMatVorschau(null)}/>}
+  </div>);
+}
+
+"
+
+ ❯ src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js:137:23
+    135|     });
+    136|     it("le jugement se fait par JOUR, jamais sur la semaine en bloc", …
+    137|       expect(MATVIEW).toMatch(/matMonatUrteil=\(tage\)/);
+       |                       ^
+    138|       expect(MATVIEW).toContain("zentralesMonatsUrteil(");
+    139|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js > SIM5 · X04/Material — le matériel d'un mois clos ne déménage pas > ④ les six appels passent leur jour — et le déménagement en passe DEUX > le DÉPLACEMENT passe le jour de départ ET le jour d'arrivée
+AssertionError: expected '            <td style={{whiteSpace:"n…' to match /mut\([\s\S]*m\.tag\?\?0[\s\S]*\+e\.ta…/
+
+- Expected:
+/mut\([\s\S]*m\.tag\?\?0[\s\S]*\+e\.target\.value|mut\([\s\S]*\+e\.target\.value[\s\S]*m\.tag\?\?0/
+
++ Received:
+"            <td style={{whiteSpace:\"nowrap\"}}><JosanWahl className=\"inp cell\" disabled={!kannMaterial} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;})}>"
+
+ ❯ src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js:145:21
+    143|   describe("④ les six appels passent leur jour — et le déménagement en…
+    144|     it("le DÉPLACEMENT passe le jour de départ ET le jour d'arrivée", …
+    145|       expect(UMZUG).toMatch(/mut\([\s\S]*m\.tag\?\?0[\s\S]*\+e\.target…
+       |                     ^
+    146|     });
+    147|     it("la retouche d'une ligne existante passe le jour de CETTE ligne…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js > SIM5 · X04/Material — le matériel d'un mois clos ne déménage pas > ④ les six appels passent leur jour — et le déménagement en passe DEUX > la retouche d'une ligne existante passe le jour de CETTE ligne
+AssertionError: expected 'unction MaterialView({data,week,wi,up…' to contain 'matTagVon(bi,mi)'
+
+- Expected
++ Received
+
+- matTagVon(bi,mi)
++ unction MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
++   const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
++
++   useEffect(()=>{if(matDeepId)setSeg("verfolgung");},[matDeepId]);
++   const werName=(account&&dispoProfiles)?dispoName(account.email,dispoProfiles,null):(DROLE_LABEL[drole]||"Lager");
++   const[q,setQ]=useState("");
++   const[stF,setStF]=useState("");
++
++
++   const[vPer,setVPer]=useState("alle");
++   const[vAnker,setVAnker]=useState(isoDay(new Date()));
++
++
++   const mat=useMaterial();
++
++
++
++
++
++   const kannMaterial=darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++   const[vSchicht,setVSchicht]=useState("");
++   const schichten=useMemo(()=>{
++     if(!week)return[];
++     const out=[];
++     (week.blocks||[]).forEach((b,bi)=>{if(!b)return;
++       const titel=((b.titles||[]).find(Boolean))||("Baustelle "+(bi+1));
++       for(let d=0;d<7;d++){const D=(b.days&&b.days[d])||{};
++         if(!(tagGeplant(D)))continue;
++         const dd=dayDate(week.monday,d);
++         out.push({id:`${bi}|${d}`,bi,d,
++
++
++           titel:clean((b.titles&&b.titles[d])||"")||titel,
++           sid:clean(D.sid)||null,tag:dd?isoDay(dd):null,status:clean(D.status),
++           label:`${clean((b.titles&&b.titles[d])||"")||titel} · ${tt(DAYS_S[d])}${dd?" "+dateLabel(dd):""}`});}});
++     return out;},[week]);
++   const vGewaehlt=useMemo(()=>schichten.find(s=>s.id===vSchicht)||null,[schichten,vSchicht]);
++   const verbrauchDaten=useMemo(()=>{
++     if(!week||!vGewaehlt)return null;
++     const schicht={sid:vGewaehlt.sid,baustelle:vGewaehlt.titel,tag:vGewaehlt.tag};
++     const positionen=postfachMaterial(week,vGewaehlt.bi,
++       {inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben});
++
++
++
++
++     const alle=[...(mat.bewegungen||[]),...(mat.verbrauch||[]).map(v=>({...v,typ:"verbrauch"}))];
++     return{schicht,
++       bedarf:planBedarf(positionen),
++       bewegungen:bewegungenLesen(alle).bewegungen,
++       verbrauchZeilen:(mat.verbrauch||[]).filter(v=>gehoertZu(bewegungLesen({...v,typ:"verbrauch"}),schicht)),
++       storniert:keinMaterialAusgang(vGewaehlt.status)};
++   },[week,vGewaehlt,mat.inventar,mat.bewegungen,mat.rueckgaben,mat.verbrauch]);
++   const planVerlauf=useMemo(()=>materialVerlauf(data.weeks,{inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben}),[data.weeks,mat.inventar,mat.bewegungen,mat.rueckgaben]);
++   const verlauf=useMemo(()=>materialDokumentVerlauf(data.weeks,{inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben,audit:mat.audit}),
++     [data.weeks,mat.inventar,mat.bewegungen,mat.rueckgaben,mat.audit]);
++   const vAnkerIso=vPer==="alle"?null:(vAnker?new Date(vAnker).toISOString():null);
++   const gefiltert=useMemo(()=>verlaufFiltern(verlauf,{periode:vPer,ankerIso:vAnkerIso,suche:q,status:stF}),
++     [verlauf,vPer,vAnkerIso,q,stF]);
++
++
++
++
++
++
++   const[uhrTick,setUhrTick]=useState(0);useEffect(()=>{const t=setInterval(()=>setUhrTick(x=>x+1),60000);return()=>clearInterval(t);},[]);const heute=useMemo(()=>new Date(),[mat.inventar,mat.bewegungen,data.weeks,uhrTick]);
++   const radar=useMemo(()=>offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig),[mat.inventar,mat.bewegungen,data.weeks,heute]);
++
++
++
++
++
++
++   const engpass=useMemo(()=>materialEngpass(mat.inventar,mat.bewegungen,data.weeks,{now:heute}),[mat.inventar,mat.bewegungen,data.weeks,heute]);
++   const inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf]);
++   const radarW=inventar.reduce((s,a)=>s+(radar.some(r=>r.artikelId===a.id)?a.preis:0),0);
++   const invNach=useMemo(()=>inventarRadar(inventar),[inventar]);
++   const invK=useMemo(()=>inventarKennzahlen(inventar),[inventar]);
++   const stornoMat=useMemo(()=>stornoMaterial(planVerlauf),[planVerlauf]);
++
++
++
++
++
++   const[bedarfBi,setBedarfBi]=useState(null);
++   const teamUndTage=(b)=>{
++     const tage=b.days.filter((D,i)=>tagGeplant(D)||b.titles[i]).length||1;
++     const leute=new Set();
++     (b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{
++
++
++       const n=effektiveZelle(pd).name;if(n)leute.add(n);}));
++     return{tage,team:leute.size};};
++   const bedarfVorschlag=(b,titel)=>{
++     const{tage,team}=teamUndTage(b);
++     const historie=[];
++     for(const w of data.weeks||[]){
++       if(!w||(week&&w.tag===week.tag))continue;if(week&&String(w.monday||"")>=String(week.monday||""))continue;   // ni la semaine en cours, ni les suivantes
++       for(const hb of w.blocks||[]){
++         const ht=(hb.titles||[]).find(Boolean)||"";
++         if(!ht||normName(ht)!==normName(titel))continue;
++         const h=teamUndTage(hb);
++         for(const m of hb.mat||[]) if(clean(m.name))
++           historie.push({baustelleTyp:titel,name:m.name,menge:mengeZahl(m.menge)||0,
++             teamGroesse:h.team||1,tage:h.tage});
++       }
++     }
++     return bedarfPrognose({baustelleTyp:titel,teamGroesse:team,tage},historie,{});};
++   const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz,lager,qrAnzahl}
++   const[invLager,setInvLager]=useState("alle"); // filtre 2-Lager : alle | baustelle | buero
++
++
++
++
++
++
++   const invRufRef=useRef(null);
++   const invRuf=()=>(invRufRef.current=invRufRef.current||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
++   const invSpeichern=async()=>{try{await mat.inventarSpeichern({...invForm,clientRequestId:invRuf(),rolle:drole||"",schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});toast("✓ "+tt("Artikel gespeichert"));invRufRef.current=null;setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
++
++
++
++
++
++   const invLoeschen=async(a)=>{
++     const artikel=(a&&typeof a==="object")?a:(mat.inventar||[]).find(x=>x.id===a);
++     const r=artikelLoeschreichweite(artikel,{bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben});
++     const zeilen=[];
++     if(r.draussen>0)zeilen.push(`⚠ ${r.draussen} ${tt("noch draußen")}: `
++       +r.baustellen.map(b=>`${b.baustelle} (${b.menge})`).join(" · "));
++     if(r.defekt>0)zeilen.push(`${r.defekt} ${tt("defekt")}`);
++     zeilen.push(`${r.bewegungen} ${tt("Bewegung(en)")} · ${r.rueckgaben} ${tt("Rückgabe(n)")} `
++       +tt("verschwinden mit dem Artikel"));
++     if(r.offeneRueckgaben>0)zeilen.push(`${r.offeneRueckgaben} ${tt("Rückgabe(n)")} ${tt("in Prüfung")}`
++       +` — ${tt("danach nicht mehr entscheidbar")}`);
++     if(r.stammdatum)zeilen.push(tt("Stammdaten-Artikel — er wird auch beim nächsten Start nicht wieder angelegt."));
++     zeilen.push(tt("Nur über ein Backup wiederherstellbar."));
++
++
++     zeilen.push(tt("Dieser Schritt ist unwiderruflich."));
++
++
++
++
++     const rep=await frage({titel:tt("Artikel wirklich aus dem Inventar entfernen?"),
++       text:`${r.name} · ${tt("Bestand")} ${r.bestand}${r.einheit?" "+r.einheit:""}`,
++       details:zeilen.join("\n"),gefahr:true,okLabel:tt("OK, löschen"),
++       eingabe:{label:tt("Grund der Löschung (wird protokolliert)"),pflicht:true}});
++     if(!rep||!rep.ok)return;
++     try{await mat.inventarLoeschen(r.id,rep.text,verlaufAkteur()?.name||"Material");toast(tt("Artikel entfernt"));}catch(e){toast(tt(String((e&&e.message)||e)),"err");}};
++
++
++   const[matVorschau,setMatVorschau]=useState(null);
++   const openMaterialDokument=async(v)=>{if(!v?.fotoId)return;
++     try{const f=await getFile(v.fotoId);if(!f||!f.data)return toast(tt("Datei nicht gefunden"),"err");
++       setMatVorschau({...f,name:f.name||v.fotoName||"Material-Rueckgabe"});}
++     catch{toast(tt("Datei konnte nicht geöffnet werden"),"err");}};
++   const mut=(fn)=>updateWeek(wi,fn);
++   const setPlanMaterial=(bi,mi,f,v)=>mut(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
++     if(f==="name"){const a=mat.inventar.find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
++
++
++
++
++
++
++
++
++
++
++
++     w.blocks[bi].mat[mi]=matNormalisieren(m);});
++   const total=week?week.blocks.reduce((s,b)=>s+b.mat.length,0):0;
++   const planBloecke=useMemo(()=>!week?[]:week.blocks.map((b,bi)=>{
++     const tage=[];(b.days||[]).forEach((d,i)=>{if(d&&(tagGeplant(d))||(b.titles||[])[i])tage.push(i);});
++     (b.mat||[]).forEach(m=>{if(clean(m&&m.name))tage.push(m.tag??0);});
++     const aktiv=tage.length>0||clean(b.addr);
++     return {b,bi,ersterTag:tage.length?Math.min(...tage):99,aktiv};
++   }).filter(x=>x.aktiv).sort((a,b)=>a.ersterTag-b.ersterTag||a.bi-b.bi),[week]);
++   const dayLabels=(b)=>{const ds=[...new Set([...b.mat.map(m=>m.tag??0),
++       ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
++     return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?" "+dateLabel(dd):"");}).join(" · ");};
++   const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
++   return(<div>
++     <div className="plan-toolbar no-print">
++       <div className="seg2">
++         <button className={seg==="woche"?"on":""} data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
++         <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf")}</button>
++         <button className={seg==="bestand"?"on":""} data-anker="mat-volet-bestand" onClick={()=>setSeg("bestand")}>{tt("Bestand & Radar")}</button>
++         {}
++         <button className={seg==="verbrauch"?"on":""} data-anker="mat-volet-verbrauch"
++           onClick={()=>setSeg("verbrauch")}>{tt("Material-Lage mit Verbrauch")}</button>
++         <button className={seg==="verfolgung"?"on":""} onClick={()=>setSeg("verfolgung")}>📷 {tt("QR-Verfolgung")}</button>
++         {}
++         <button className={seg==="lage"?"on":""} onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button><button className={seg==="abgleich"?"on":""} data-anker="mat-volet-abgleich" onClick={()=>setSeg("abgleich")}>⚖️ {tt("Lager-Abgleich")}</button></div>
++       {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}
++     </div>
++     {}
++     {seg==="woche"&&stornoMat.length>0&&<div className="warn-gross" style={{marginBottom:12}} role="alert">
++       🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(stornoKaskade(stornoMat).text)}
++       <button className="linkbtn no-print" style={{marginLeft:8}}
++         onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
++     </div>}
++     {seg==="abgleich"&&<LagerAbgleich mat={mat} weeks={data.weeks} updateWeek={updateWeek} kannSchreiben={kannMaterial} now={heute} toast={toast}/>}{seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
++       <b>{tt("Materialprüfung vor Einsatz erforderlich")}</b><small>{tt("Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.")}</small></div></div>
++       {}
++       <div className="mat-engpass-grid" data-anker="mat.engpass.liste">{engpass.map((e,i)=><details key={i} className="mat-engpass-card" data-anker="mat.engpass.position">
++         <summary className="mat-engpass-zeile"><b>{e.name}</b><span className="mat-engpass-kurz">{engpassKurz(e,tt)}</span></summary>
++         <span>{engpassDetail(e,tt)}</span></details>)}</div></section>}
++     {seg==="woche"&&(week?<>
++     {planBloecke.map(({b,bi},anzeigeIndex)=>{const title=b.titles.find(Boolean)||("Baustelle "+(anzeigeIndex+1));
++       return(<Sec key={bi} anker="mat.baustelle" n={String(anzeigeIndex+1).padStart(2,"0")} t={title.toUpperCase()}
++         sub={"Baustellen-Tage: "+(dayLabels(b)||"—")}>
++         {b.mat.length>0?<div className="table-scroll"><table className="tbl">
++           {}
++           <thead><tr><th>{tt("Tag · Datum")}</th><th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th/></tr></thead>
++           <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);return(<tr key={mi} data-anker="mat.position">
++             <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;})}>
++               {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
++               <span className="fns" style={{marginLeft:6,fontSize:"var(--fs-xs)"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
++             <td><StabilesFeld className="inp cell" readOnly={!kannMaterial} list={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onChange={e=>setPlanMaterial(bi,mi,"name",e.target.value)}/></td>
++             {}
++             <td><StabilesFeld className="inp cell mat-mg" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setPlanMaterial(bi,mi,"menge",e.target.value)}/>
++               {istAtws(m)&&matAnzeige(m,{boxWort:tt("Box")})&&<span className="fns">{matAnzeige(m,{boxWort:tt("Box")})}</span>}</td>
++             {}
++             <td>{istAtws(m)?<StabilesFeld className="inp cell mat-mg" inputMode="numeric" readOnly={!kannMaterial} value={m.boxen??""} placeholder={tt("Box")} onChange={e=>setPlanMaterial(bi,mi,"boxen",e.target.value)}/>:null}</td>
++             {}
++             {}
++             <td><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
++               <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
++               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
++             <td><StabilesFeld className="inp cell" readOnly={!kannMaterial} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
++             {}
++             <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} onClick={async()=>{
++               if(!await frage({titel:tt("Position löschen?"),
++                 text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
++                 details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
++                 gefahr:true,okLabel:tt("Ja, löschen")}))return;
++               mut(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];if(!z||clean(z.name)!==clean(m.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[bi].mat.splice(mi,1);});}}>{tt("×")}</button>}</td>
++           </tr>);})}</tbody></table><datalist id={`material-stammdaten-${bi}`}>{mat.inventar.map(a=><option key={a.id} value={a.name}>{a.gruppe||matKategorieLabel(a.kategorie)}</option>)}</datalist></div>:<Empty>{tt("Kein Material erfasst.")}</Empty>}
++         <div className="kf-lt-akt no-print" style={{marginTop:10}}>
++           {kannMaterial&&<button className="btn-addp" data-anker="mat.position-neu" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});})}>{tt("+ Material")}</button>}
++           {}
++           <button className="btn-ghost sm" onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
++             📋 {tt("Bedarf aus der Historie")}</button>
++         </div>
++         {bedarfBi===bi&&(()=>{const vs=bedarfVorschlag(b,title);
++           const schon=new Set((b.mat||[]).map(m=>normName(m.name)).filter(Boolean));
++           const neu=vs.filter(v=>!schon.has(normName(v.name)));
++           return(<div className="kf-item blau" style={{marginTop:8}}>
++             <div className="kf-item-h"><b className="kf-item-t">📋 {tt("Vorschlag aus ähnlichen Einsätzen")}</b>
++               <span className="grow" />
++               {}
++               {kannMaterial&&neu.length>0&&<button className="btn-ghost sm" onClick={()=>{
++                 mut(w=>{neu.forEach(v=>w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",
++                   name:v.name,menge:String(v.menge),status:"",standort:""}));});
++                 setBedarfBi(null);}}>{tt("alle übernehmen")}</button>}
++             </div>
++             {!vs.length&&<div className="hint">{tt("Diese Baustelle wurde noch nie mit Material geplant — es gibt nichts, woraus sich etwas ableiten ließe.")}</div>}
++             {vs.length>0&&!neu.length&&<div className="hint">{tt("Alles Vorgeschlagene steht schon in der Liste.")}</div>}
++             {neu.map((v,i)=>(
++               <div key={i} className="kf-item-z">
++                 <span><b>{`${v.menge}×`}</b> {v.name}</span>
++                 <span className="fns">{tt(v.quelle)}</span>
++                 <span className="grow" />
++                 {kannMaterial&&<button className="linkbtn no-print" onClick={()=>mut(w=>{
++                   w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",name:v.name,
++                     menge:String(v.menge),status:"",standort:""});})}>+ {tt("übernehmen")}</button>}
++               </div>))}
++           </div>);})()}
++         <MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>
++       </Sec>);})}
++     {!planBloecke.length&&<Empty>{tt("Diese Woche hat keine Baustellen.")}</Empty>}
++     <div className="hint">{tt("Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Baustelle eingeplant sind.")}</div>
++     </>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
++     {seg==="verlauf"&&<>
++     <div className="plan-toolbar no-print">
++       <div className="seg2">
++         {PERIODEN.map(([k,l])=><button key={k} className={vPer===k?"on":""} onClick={()=>setVPer(k)}>{tt(l)}</button>)}</div>
++       {vPer!=="alle"&&<DatumFeld className="inp" style={{maxWidth:160}} value={vAnker} onChange={e=>setVAnker(e.target.value)}/>}
++       <input className="inp search" placeholder={tt("Material / Baustelle / Standort suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
++       <JosanWahl className="inp" style={{maxWidth:180}} value={stF} onChange={e=>setStF(e.target.value)}>
++         <option value="">{tt("alle Status")}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
++       <div className="conf-pill">{gefiltert.length} {tt("Einträge")}{vPer!=="alle"?` · ${matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)}`:""}</div>
++     </div>
++     <Sec n="⟲" t={`MATERIAL-VERLAUF — ${vPer==="alle"?"ALLE WOCHEN":(matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)||"").toUpperCase()}`} sub="Was wurde wann, wo, in welchem Zustand bearbeitet — filterbar pro Tag, Woche, Monat und Jahr (neueste zuerst).">
++       {gefiltert.length?<div className="table-scroll"><table className="tbl">
++         <thead><tr><th>{tt("Quelle")}</th><th>{tt("Zeitpunkt")}</th><th>{tt("Aktion")}</th><th>{tt("Baustelle")}</th><th>{tt("Material")}</th><th className="r">{tt("Mg.")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th>{tt("Dokumentation")}</th></tr></thead>
++         <tbody>{gefiltert.slice(0,400).map((v,i)=>(<tr key={i}>
++           <td className="mono">{v.tag||tt(v.quelle||"Planung")}</td>
++           <td>{v.dtag!=null?tt(DAYS_S[v.dtag]):tt(v.quelle==="audit"?"Audit":"QR")}{v.date?" "+dateLabel(v.date):""}{v.ts&&v.dtag==null?<div className="fns">{new Date(v.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}</div>:null}{statusWirkung(v.dayStatus).zaehlt===false&&v.dayStatus?<span className="wchip red" style={{marginLeft:6}}>{tt(v.dayStatus)}</span>:null}</td>
++           <td><b>{tt(v.aktion||"Planung")}</b>{v.wer?<div className="fns">{v.wer}</div>:null}</td>
++           <td className="b">{v.baustelle}</td><td>{v.name}</td><td className="r">{v.menge?(v.menge+(v.einheit?" "+v.einheit:"")):"–"}</td>
++           <td>{tt(v.status||"–")}</td><td className="fns">{v.standort||"–"}</td>
++           <td className="fns">{v.zustand?<b>{tt(v.zustand)}</b>:null}{v.notiz?` · ${v.notiz}`:""}{v.pruefer?<div>{tt("Prüfer")}: <b>{v.pruefer}</b></div>:null}{v.pruefNotiz?<div>{v.pruefNotiz}</div>:null}{v.dokumentation?<div>{tt(v.dokumentation)}</div>:null}{v.fotoId?<button className="linkbtn no-print" onClick={()=>openMaterialDokument(v)}>📎 {tt("Foto öffnen")}</button>:null}</td></tr>))}
++         </tbody></table></div>:<Empty>{tt("Nichts gefunden.")}</Empty>}
++       {gefiltert.length>400&&<div className="hint">{tt("Nur die ersten 400 Treffer angezeigt — Suche verfeinern.")}</div>}
++     </Sec></>}
++     {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
++       openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={istAdmin(drole)}
++       drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
++       onPlanMengeAendern={(v,menge)=>{if(v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
++     {}
++     {seg==="lage"&&<MaterialLage
++       positionen={planVerlauf.filter(v=>DRAUSSEN_STATUS.includes(clean(v.status))||clean(v.status)==="defekt")
++         .map(v=>{const a=artikelZuName(v.artikel||v.name,mat.inventar,v.artikelId).artikel;
++           return{artikelId:a&&a.id,name:v.artikel||v.name,menge:v.menge,status:v.status,
++             baustelle:v.baustelle,preisCt:a?Math.round((+a.preis||0)*100):0,
++
++
++
++
++             seitTagen:(v.date||v.monday)?Math.round((Date.now()-new Date(v.date||v.monday).getTime())/86400000):null};})}
++       bestand={(inventar||[]).map(a=>({artikelId:a.id,name:a.name,menge:a.verfuegbar??a.bestand,
++         minMenge:+a.mindest||0,verbrauch30:a.verbrauch30}))}/>}
++     {}
++     {seg==="verbrauch"&&<>
++       <div className="plan-toolbar no-print" data-anker="mlv-schicht-wahl">
++         <label className="lbl" style={{margin:0}}>{tt("Schicht wählen")}</label>
++         <JosanWahl className="inp cell" style={{width:"auto"}} value={vSchicht}
++           onChange={e=>setVSchicht(e.target.value)}
++           disabled={!schichten.length}
++           title={schichten.length?undefined:tt("Keine Schicht in dieser Woche")}>
++           <option value="">{tt("— Schicht —")}</option>
++           {schichten.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}
++         </JosanWahl>
++       </div>
++       {}
++       {!week&&<Empty>{tt("Keine Woche vorhanden.")}</Empty>}
++       {week&&!schichten.length&&<Empty>{tt("Keine Schicht in dieser Woche")}</Empty>}
++       {week&&schichten.length>0&&!verbrauchDaten&&
++         <Empty>{tt("Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.")}</Empty>}
++       {verbrauchDaten&&<MaterialLageVerbrauch
++         bedarf={verbrauchDaten.bedarf}
++         bewegungen={verbrauchDaten.bewegungen}
++         schicht={verbrauchDaten.schicht}
++         storniert={verbrauchDaten.storniert}
++         verbrauchZeilen={verbrauchDaten.verbrauchZeilen}
++         inventar={mat.inventar}
++         lesen={!kannMaterial}
++         sperrGrund={kannMaterial?"":tt("Nur die Materialverwaltung darf einen Verbrauch bestätigen")}
++         
++         onVerbrauchBuchen={async(a)=>{try{
++           return await mat.verbrauchBuchen({...a,akteur:werName,quelle:"hand",rolle:drole,
++             schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});
++         }catch(e){toast(e&&e.message?e.message:String(e),"err");throw e;}}}
++         onVerbrauchZuruecknehmen={async(id,grund)=>{try{
++           return await mat.verbrauchZuruecknehmen(id,grund,werName,
++             {rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});
++         }catch(e){toast(e&&e.message?e.message:String(e),"err");throw e;}}}/>}
++     </>}
++     {seg==="bestand"&&<>
++     {}
++     <div className="kf-lt-betraege" style={{marginBottom:12}}>
++       <div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Artikel im Lager")}</span><b>{invK.artikel}</b></div>
++       <div className="kf-lt-b"><span className="lbl" style={{margin:0}}>{tt("Aktuell draußen")}</span><b>{invK.draussen}</b></div>
++       <div className="kf-lt-b"><span className="lbl" style={{margin:0}}>{tt("Unter Mindest")}</span><b style={{color:invK.unterMindest?C.red:undefined}}>{invK.unterMindest}</b></div>
++       <div className="kf-lt-b"><span className="lbl" style={{margin:0}}>{tt("Lagerwert")}</span><b>{euro(invK.wert)}</b></div>
++     </div>
++     <Sec anker="mat.inventar" n="📦" t={`INVENTAR — LAGERBESTAND (${inventar.length})`}
++       sub="Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an.">
++       <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
++         {!invForm&&<button className="btn-addp" onClick={()=>setInvForm({name:"",kategorie:"sonstiges",gruppe:"Sonstiges",einheit:"Stück",bestand:"",mindest:"",preis:"",standort:"",notiz:"",lager:"baustelle",qrAnzahl:""})}>+ {tt("Artikel")}</button>}
++         <div className="seg2" style={{marginLeft:"auto"}}>
++           <button className={invLager==="alle"?"on":""} onClick={()=>setInvLager("alle")}>{tt("Alle")}</button>
++           <button className={invLager==="baustelle"?"on":""} onClick={()=>setInvLager("baustelle")}>🏗 {tt("Baustellen-Lager")}</button>
++           <button className={invLager==="buero"?"on":""} onClick={()=>setInvLager("buero")}>🏢 {tt("Büro & Firmen-Inventar")}</button></div>
++       </div>
++       {invForm&&<div className="kf-item blau" style={{marginBottom:10}}>
++         <div className="fp-form">
++           <label className="lbl">{tt("Bezeichnung")} *
++             <input className="inp" value={invForm.name} onChange={e=>setInvForm({...invForm,name:e.target.value})}/></label>
++           <label className="lbl">{tt("Kategorie")}
++             <JosanWahl className="inp" value={invForm.kategorie} onChange={e=>setInvForm({...invForm,kategorie:e.target.value})}>
++               {MAT_KATEGORIEN.map(k=><option key={k} value={k}>{tt(matKategorieLabel(k))}</option>)}</JosanWahl></label>
++           <label className="lbl">{tt("Gruppe")}
++             <input className="inp" value={invForm.gruppe||""} onChange={e=>setInvForm({...invForm,gruppe:e.target.value})} placeholder={tt("z. B. ATWS, FA, Signalisierung")}/></label>
++           <label className="lbl">{tt("Einheit")}
++             <input className="inp" value={invForm.einheit} onChange={e=>setInvForm({...invForm,einheit:e.target.value})} placeholder="Stück"/></label>
++           <label className="lbl">{tt("Gesamtbestand")}
++             <input className="inp" type="number" min="0" step="1" value={invForm.bestand} onChange={e=>setInvForm({...invForm,bestand:e.target.value})}/></label>
++           <label className="lbl">{tt("Mindestbestand")}
++             <input className="inp" type="number" min="0" step="1" value={invForm.mindest} onChange={e=>setInvForm({...invForm,mindest:e.target.value})}/></label>
++           <label className="lbl">{tt("Wert € / Einheit")}
++             <input className="inp" type="number" min="0" step="0.01" value={invForm.preis} onChange={e=>setInvForm({...invForm,preis:e.target.value})}/></label>
++           <label className="lbl">{tt("Standort im Lager")}
++             <input className="inp" value={invForm.standort||""} onChange={e=>setInvForm({...invForm,standort:e.target.value})}/></label>
++           <label className="lbl">{tt("Lager")}
++             <JosanWahl className="inp" value={invForm.lager||artikelLager(invForm)} onChange={e=>setInvForm({...invForm,lager:e.target.value})}>
++               {MAT_LAGER.map(([l,lb])=><option key={l} value={l}>{matLagerIcon(l)} {tt(lb)}</option>)}</JosanWahl></label>
++           <label className="lbl" title={tt("Jede Einheit bekommt ihren eigenen QR-Code (Nr. 1…N) — alle Etiketten auf einmal druckbar")}>{tt("Anzahl Einzel-QR (optional)")}
++             <input className="inp" type="number" min="0" step="1" value={invForm.qrAnzahl??""} placeholder={tt("z. B. 10")} onChange={e=>setInvForm({...invForm,qrAnzahl:e.target.value})}/></label>
++         </div>
++         <div className="kf-lt-akt" style={{marginTop:8}}>
++           <button className="btn-prim fp-einst-btn" onClick={invSpeichern}>{tt("Speichern")}</button>
++           <button className="btn-ghost sm" onClick={()=>setInvForm(null)}>{tt("Abbrechen")}</button></div>
++       </div>}
++       {inventar.length?<div className="table-scroll"><table className="tbl">
++         <thead><tr><th>{tt("Artikel")}</th><th>{tt("Kategorie")}</th><th>{tt("Gruppe")}</th><th className="r">{tt("Gesamt")}</th><th className="r">{tt("Draußen")}</th><th className="r">{tt("Defekt")}</th><th className="r">{tt("Verfügbar")}</th><th className="r">{tt("Mindest")}</th><th className="r">{tt("Wert €")}</th><th>{tt("Standort")}</th><th className="no-print"/></tr></thead>
++         <tbody>{inventar.filter(a=>invLager==="alle"||artikelLager(a)===invLager).map(a=>(<tr key={a.id}>
++           <td className="b">{artikelLager(a)==="buero"&&<span title={tt("Büro & Firmen-Inventar")}>🏢 </span>}{a.name}{a.unterMindest&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
++           <td className="fns">{tt(matKategorieLabel(a.kategorie))}</td>
++           <td className="fns">{a.gruppe||"—"}<div><MaterialVerbrauchsart artikel={a} lesen={!kannMaterial} sperrGrund={kannMaterial?"":"Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen"} onSetzen={async(art,grund)=>{try{return await mat.verbrauchsartSetzen(a.id,art,{wer:akteurPerson(verlaufAkteur()),grund,rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});}catch(e){toast(tt(e&&e.message?e.message:String(e)),"err");throw e;}}}/></div></td>
++           <td className="r mono">{a.bestand} {a.einheit}</td>
++           <td className="r mono">{a.draussen||"–"}</td>
++           {}
++           <td className="r mono" style={{color:a.defekt?C.red:undefined}}
++             title={a.defekt?tt("Als defekt zurückgegeben — im Lager, aber nicht einsatzbereit"):""}>{a.defekt||"–"}</td>
++           {}
++           <td className="r mono b" style={{color:a.unterMindest?C.red:undefined}}>{a.verfuegbar}</td>
++           <td className="r mono">{a.mindest??"–"}</td>
++           <td className="r mono">{a.preis?euro(a.preis):"–"}</td>
++           <td className="fns">{a.standort||"–"}</td>
++           <td className="no-print"><button className="linkbtn" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis})}>✎</button> <button className="linkbtn" onClick={()=>invLoeschen(a)}>🗑</button></td>
++         </tr>))}
++         </tbody></table></div>:<Empty>{tt("Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.")}</Empty>}
++     </Sec>
++     <Sec anker="mat.nachbestellen" n="🛒" t={`NACHBESTELL-RADAR (${invNach.length})`}
++       sub="Artikel, deren verfügbarer Lagerbestand unter den Mindestbestand gefallen ist — nachbestellen oder von der Baustelle zurückholen.">
++       {invNach.length?invNach.map(a=>(<div key={a.id} className="warnrow" style={{borderLeftColor:C.amber}}>
++         📦 {a.name} · {tt("Verfügbar")} {a.verfuegbar} &lt; {tt("Mindest")} {a.mindest} — {tt("fehlen")} <b>{a.fehlt}</b> {a.einheit}{a.draussen?` · ${a.draussen} ${tt("draußen")}`:""}</div>))
++         :<div className="okrow">{I.check}<span>{tt("Alle Artikel über dem Mindestbestand.")}</span></div>}
++     </Sec>
++     {}
++     <Sec anker="mat.rueckgabe-radar" n="⚠" t={`RÜCKGABE-RADAR (${radar.length})${radarW?` — DRAUSSEN: ${euro(radarW)}`:""}`}
++       sub="Nie zurückgebuchtes Material, noch „auf Baustelle“ oder „bei Mitarbeiter“ — entweder ist der letzte Stand älter als 7 Tage, oder der Einsatz ist laut Plan vorbei. Jede Zeile nennt ihren Grund.">
++       {radar.length?radar.map(v=>(<div key={v.artikelId+"|"+v.baustelle} className="warnrow" style={{borderLeftColor:C.red}}>
++         {v.name} · {v.menge} {tt("draußen")} ({v.baustelle}{v.seit?` · ${tt("seit")} ${dateLabel(new Date(v.seit))}`:""})
++         {v.grund?<> — <b>{tt(ueberfaelligGrundLabel(v.grund))}</b></>:null}</div>))
++         :<div className="okrow">{I.check}<span>{tt("Nichts überfällig: alles zurück — oder keine 7 Tage draußen und der Einsatz läuft noch.")}</span></div>}
++       {}
++       {}
++       {stornoMat.length>0&&(()=>{const k=stornoKaskade(stornoMat.map(v=>({...v,
++           kostenCt:Math.round((+(artikelZuName(v.name,mat.inventar,v.artikelId).artikel||{}).preis||0)
++             *(mengeZahl(v.menge)||0)*100)})));
++         return(<div className="warn-gross mat-storno-warn" role="alert">
++         <div className="mat-storno-warn-kopf">🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}</div>
++         {k.kostenHinweis&&<div className="warn-gross-sub">
++           {euro(k.wertBetroffenCt/100)} — {tt(k.kostenHinweis)}</div>}
++         {k.positionen.slice(0,12).map((v,i)=>(
++           <div key={i} className="mat-storno-row">
++             <span className="b mat-storno-name">{v.name}</span>
++             <span className="mono mat-storno-menge">{tt("Mg.")} {v.menge||"–"}</span>
++             <span className="fns mat-storno-meta">{v.baustelle} · {tt(DAYS[v.dtag]||"")}{v.dateIso?" "+v.dateIso:""}</span>
++             <span className={"wchip "+(v.handeln?"red":"slate")}>{tt(v.folge)}</span>
++             {}
++             {v.neueLage==="verfuegbar"
++               ?<button className="linkbtn no-print" title={tt("Diese Planposition entfernen — der Bedarf besteht nicht mehr")}
++                  onClick={async()=>{if(!await frage({titel:tt("Position entfernen?"),text:`${v.name} · ${v.baustelle}`}))return;
++                    updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&w.blocks[v.bi].mat&&w.blocks[v.bi].mat[v.mi];if(!z||clean(z.name)!==clean(v.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[v.bi].mat.splice(v.mi,1);});}}>
++                  {tt("Position entfernen")}</button>
++               :<button className="linkbtn no-print" title={tt("Rückgabe dort erfassen, wo die Bewegungen gebucht werden")}
++                  onClick={()=>setSeg("verfolgung")}>{tt("Rückgabe erfassen")}</button>}
++           </div>))}
++         {k.positionen.length>12&&<span className="warn-gross-sub">… {k.positionen.length-12} {tt("weitere")}</span>}
++       </div>);})()}
++     </Sec></>}
++     {matVorschau&&<DateiVorschau file={matVorschau} name={matVorschau.name} onClose={()=>setMatVorschau(null)}/>}
++   </div>);
++ }
++
++
+
+ ❯ src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js:148:23
+    146|     });
+    147|     it("la retouche d'une ligne existante passe le jour de CETTE ligne…
+    148|       expect(MATVIEW).toContain("matTagVon(bi,mi)");
+       |                       ^
+    149|       expect(MATVIEW).toMatch(/const matTagVon=\(bi,mi\)/);
+    150|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js > SIM5 · X04/Material — le matériel d'un mois clos ne déménage pas > ④ les six appels passent leur jour — et le déménagement en passe DEUX > la suppression d'une position passe son jour
+AssertionError: expected '              mut(w=>{const z=w.block…' to match /\},\s*m\.tag\?\?0\)/
+
+- Expected:
+/\},\s*m\.tag\?\?0\)/
+
++ Received:
+"              mut(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];if(!z||clean(z.name)!==clean(m.name)){toast(tt(\"Der Plan hat sich geändert — bitte erneut versuchen.\"),\"warn\");return;}w.blocks[bi].mat.splice(mi,1);});}}>{tt(\"×\")}</button>}</td>"
+
+ ❯ src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js:153:20
+    151|     it("la suppression d'une position passe son jour", () => {
+    152|       const supp = MATVIEW.split("\n").find((z) => z.includes("mat.spl…
+    153|       expect(supp).toMatch(/\},\s*m\.tag\?\?0\)/);
+       |                    ^
+    154|     });
+    155|     it("les TROIS poussées neuves passent le lundi qu'elles écrivent",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js > SIM5 · X04/Material — le matériel d'un mois clos ne déménage pas > ④ les six appels passent leur jour — et le déménagement en passe DEUX > les TROIS poussées neuves passent le lundi qu'elles écrivent
+AssertionError: expected 0 to be greater than or equal to 3
+ ❯ src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js:161:26
+    159|       // chacune des trois ferme son `mut` sur le jour 0
+    160|       const fermetures = (MATVIEW.match(/\},0\)/g) || []).length;
+    161|       expect(fermetures).toBeGreaterThanOrEqual(3);
+       |                          ^
+    162|     });
+    163|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 9 passed (17)
+   Start at  14:39:06
+   Duration  17.77s (transform 14.29s, setup 17.12s, import 312ms, tests 83ms, environment 0ms)
+

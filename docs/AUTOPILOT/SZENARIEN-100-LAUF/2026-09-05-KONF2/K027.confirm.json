@@ -1,0 +1,21 @@
+{
+  "nr": "K027",
+  "titre": "Décision 11 — LA RÈGLE, ET OÙ ELLE VIT (fuhrpark/logic.js, sans cycle d'import)",
+  "quelle": "KORREKTUREN-REGISTER.json — K027 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "VERT",
+  "motif": "`tuevAnfrageSperre`/`tuevAnfrageSperrText`/`TUEV_ANFRAGE_HINWEIS` (fuhrpark/logic.js:161-180) sont lues verbatim en source, importées par kraftstoff/logic.js et kraftstoff/repository.js:50 SANS cycle (fuhrpark/logic.js n'importe rien de kraftstoff — vérifié). L'EFFET de la règle est lu à l'écran, mot pour mot, aux DEUX endroits où le Stepper l'affiche pour le même véhicule P-FZ-HAN-JS-207 : la ligne de la liste (« TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich », désactivée) et le bandeau permanent affiché en tête dès qu'un brouillon repris cite ce véhicule. Date toujours en clair (JJ.MM.AAAA), jamais sous forme machine.",
+  "akte": [
+    {
+      "akt": "Lecture du texte produit par la règle aux deux surfaces du Stepper (liste étape 4 + bandeau sur brouillon repris) et vérification de l'absence de cycle d'import en source",
+      "bildschirm": "Stepper Kraftstoff, étape 4 (liste FAHRZEUG FREI WÄHLEN + bandeau de tête)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "Élément de liste : « P-FZ-HAN-JS-207 · ⛔ TÜV 8 l/100 km · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich » (disabled=true). Bandeau de tête (brouillon repris) : « ⛔ P-FZ-HAN-JS-207 · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich ». Import vérifié : kraftstoff/repository.js:50 `import { tuevAnfrageSperre, tuevAnfrageSperrText } from \"../fuhrpark/logic.js\"` ; fuhrpark/logic.js ne référence aucun module kraftstoff.",
+      "verdikt": "VERT — texte identique aux deux surfaces, date toujours en clair, aucun cycle d'import"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Décision 11 citée mot pour mot par le texte lu à l'écran."
+}

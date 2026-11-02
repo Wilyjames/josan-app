@@ -1,0 +1,13 @@
+{
+  "familie": "tor-fgVorschlagRepository-speichern",
+  "schirm": "fahrgemeinschaft",
+  "braucht": ["datum", "baustelle"],
+  "toren": ["fgVorschlagRepository.speichern"],
+  "schritte": [
+    { "klick": "[data-anker=\"fg.reiter-vorschlaege\"]", "nav": true },
+    { "fuelle": "label:has-text(\"Tag\") input", "wert": "$eingabe.datum" },
+    { "waehle": "[data-anker=\"fg.baustelle-wahl\"]", "wert": "$eingabe.baustelle" },
+    { "klick": "[data-anker=\"fg.analyse\"]" }
+  ],
+  "anmerkung": "FahrgemeinschaftBereich.jsx:264/283 : onglet « 🎯 Vorschläge » (ancre réelle) + DatumFeld « Tag » (natif, hors du composant enfant). FgVorschlaege.jsx:224/233 : sélecteur Baustelle (data-anker=\"fg.baustelle-wahl\", options = noms réels) + bouton « 🔄 Analyse aktualisieren » (data-anker=\"fg.analyse\") → analysieren() CALCULE r.vorschlaege via fgAnalyse(…) (algorithme pur sur l'état réel : équipage, adresses, véhicules, règles) → fgVorschlagRepository.speichern({datum, baustelle:gewaehlt, vorschlaege:r.vorschlaege}, akteur). vorschlaege n'est jamais saisi : il est CALCULÉ une fois Tag+Baustelle réglés (même famille que wocheBestaetigen/lnAnfrageRepository.anfordern) — braucht=[datum,baustelle] seul. Catalogue vérifié sans doublon."
+}

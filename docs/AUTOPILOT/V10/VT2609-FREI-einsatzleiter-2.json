@@ -1,0 +1,112 @@
+{
+  "joue_le": "2026-09-11T00:56:35.967Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-einsatzleiter",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-01T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-einsatzleiter",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Einsatzleitung vivante"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-01|einsatzleiter|18 · Planungsassistent dans le monde perturbé (M02 Krank, M03 UP, M06 bloqu : BLOCKED — le bouton « 🧠 Assistent » n'a été trouvé sur aucun des 6 Kasten ouverts du 01.10"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-03|einsatzleiter|16 · Feiertag (FZ) : douze hommes au travail, Durchführung, nicht durchgefü : BLOCKED — aucune carte Durchführung ne porte M13 pour le 03.10 dans l'écran atteint (jour/semaine peut-être pas encore affiché sur cette carte)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 30
+        },
+        "geste:2026-10-01|einsatzleiter|18": {
+          "statut": "BLOCKED",
+          "lu": {
+            "cartes_du_jour": 17,
+            "essais_kasten": 6,
+            "detailVus": [
+              {
+                "code": "M02",
+                "pastille": "M02 Emre Kaya SCHON EINGEPLANT"
+              },
+              {
+                "code": "M03",
+                "pastille": "M03 Camille Perrin SCHON EINGEPLANT"
+              },
+              {
+                "code": "M06",
+                "pastille": "M06 Andrei Popescu SCHON EINGEPLANT"
+              },
+              {
+                "code": "M07",
+                "pastille": null
+              },
+              {
+                "code": "M09",
+                "pastille": "M09 Mehmet Yıldız IN SCHULUNG (SICHERHEITSUNTERWEISUNG (UP)) · 01.10.26"
+              },
+              {
+                "code": "M10",
+                "pastille": null
+              }
+            ],
+            "tousPills": [
+              "M09 Mehmet Yıldız IN SCHULUNG (SICHERHEITSUNTERWEISUNG (UP)) · 01.10.26",
+              "M01 Jonas Weber SCHON EINGEPLANT",
+              "M02 Emre Kaya SCHON EINGEPLANT",
+              "M03 Camille Perrin SCHON EINGEPLANT",
+              "M04 Oliver Grant SCHON EINGEPLANT",
+              "M05 Lukas Brandt SCHON EINGEPLANT",
+              "M06 Andrei Popescu SCHON EINGEPLANT"
+            ]
+          },
+          "grund": "le bouton « 🧠 Assistent » n'a été trouvé sur aucun des 6 Kasten ouverts du 01.10"
+        },
+        "navi_wahl_kommunikation_durchf_hrung": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 30
+        },
+        "geste:2026-10-03|einsatzleiter|16:etat": {
+          "total": 5,
+          "extrait": [
+            "👤 M06 Andrei Popescu Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M06 Andrei Popescu Fr 02.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M11 Sarah Collins Fr 02.10.26 · 08:00-11:58 · 🛠 VT2609-B07 Kaiserslautern ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M15 Burak Şahin Fr 02.10.26 · 08:00-15:41 · 🛠 VT2609-B06 Nürnberg ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M06 Andrei Popescu Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt"
+          ]
+        },
+        "geste:2026-10-03|einsatzleiter|16": {
+          "statut": "BLOCKED",
+          "lu": {
+            "etat": {
+              "total": 5,
+              "extrait": [
+                "👤 M06 Andrei Popescu Do 01.10.26 · 13:00-19:00 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+                "👤 M06 Andrei Popescu Fr 02.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+                "👤 M11 Sarah Collins Fr 02.10.26 · 08:00-11:58 · 🛠 VT2609-B07 Kaiserslautern ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+                "👤 M15 Burak Şahin Fr 02.10.26 · 08:00-15:41 · 🛠 VT2609-B06 Nürnberg ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+                "👤 M06 Andrei Popescu Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt"
+              ]
+            },
+            "carteM13": null,
+            "ausfall": null
+          },
+          "grund": "aucune carte Durchführung ne porte M13 pour le 03.10 dans l'écran atteint (jour/semaine peut-être pas encore affiché sur cette carte)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

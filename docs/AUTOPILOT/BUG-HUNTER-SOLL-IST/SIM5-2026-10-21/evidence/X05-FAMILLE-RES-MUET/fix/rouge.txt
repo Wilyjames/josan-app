@@ -1,0 +1,89 @@
+SIM5 · O4 · X05 FAMILLE DU RETOUR MUET — LE ROUGE
+====================================================================
+Les deux fonctions de message portent ici le comportement D AUJOURD HUI,
+mot pour mot, pour que le rouge parle de la LOI et non d un module absent.
+
+Les quatre clauses nommees « LE DEFAUT » tombent. Les six autres passent,
+dont les deux faits qui rendent les cas ATTEIGNABLES :
+  ① getFile sur un dateiId dont le binaire a disparu rend le faux
+  ② zeigerSetzen REND son refus au lieu de le lever
+====================================================================
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-famille-res-muet.test.jsx (10 tests | 4 failed) 22ms
+     × ⑤ LE DEFAUT — une piece est revendiquee mais le binaire a disparu : ca se NOMME 6ms
+     × ⑥ LE DEFAUT, son autre face — ce cas ne se lit pas comme un succes 1ms
+     × ⑨ LE DEFAUT — des propositions ont ete rejetees : le compte se dit 2ms
+     × ⑩ LE DEFAUT, son cas le plus net — tout a ete rejete, rien n a ete pose 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-famille-res-muet.test.jsx > SIM5 X05 · A — l acces medizinisch dit ce qu il n a pas pu ouvrir > ⑤ LE DEFAUT — une piece est revendiquee mais le binaire a disparu : ca se NOMME
+AssertionError: le manque est nomme en toutes lettres: expected '🔒 Zugriff protokolliert (DSGVO)' to match /Datei nicht gefunden/
+
+- Expected:
+/Datei nicht gefunden/
+
++ Received:
+"🔒 Zugriff protokolliert (DSGVO)"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-famille-res-muet.test.jsx:76:61
+     74|     expect(m.text, "la trace DSGVO reste dite : elle a vraiment eu lie…
+     75|     // Mais le fichier n est pas descendu, et c est CA que la personne…
+     76|     expect(m.text, "le manque est nomme en toutes lettres").toMatch(/D…
+       |                                                             ^
+     77|     // Et ce n est pas « keine Datei hinterlegt » : le dossier en reve…
+     78|     expect(m.text, "ne pas confondre « pas de piece » et « piece intro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-famille-res-muet.test.jsx > SIM5 X05 · A — l acces medizinisch dit ce qu il n a pas pu ouvrir > ⑥ LE DEFAUT, son autre face — ce cas ne se lit pas comme un succes
+AssertionError: les deux cas ne peuvent pas dire la meme chose: expected '🔒 Zugriff protokolliert (DSGVO)' not to be '🔒 Zugriff protokolliert (DSGVO)' // Object.is equality
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-famille-res-muet.test.jsx:85:78
+     83|     const perdu = medizinischZugriffMeldung({ dateiId: "d1", dateiDa: …
+     84|     const bon = medizinischZugriffMeldung({ dateiId: "d1", dateiDa: tr…
+     85|     expect(perdu.text, "les deux cas ne peuvent pas dire la meme chose…
+       |                                                                              ^
+     86|     expect(perdu.ton, "et le ton le marque").toBe("warn");
+     87|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-famille-res-muet.test.jsx > SIM5 X05 · B — la recherche de propositions dit ce qui a ete rejete > ⑨ LE DEFAUT — des propositions ont ete rejetees : le compte se dit
+AssertionError: les rejets sont nommes: expected 'Neue Vorschläge: 3 · geprüfte Dokumen…' to match /abgelehnt/
+
+- Expected:
+/abgelehnt/
+
++ Received:
+"Neue Vorschläge: 3 · geprüfte Dokumente: 12"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-famille-res-muet.test.jsx:114:46
+    112|       abgelehnt: [{ refus: "ohne_wurzel" }, { refus: "ziel_art_unbekan…
+    113|     }));
+    114|     expect(m.text, "les rejets sont nommes").toMatch(/abgelehnt/);
+       |                                              ^
+    115|     expect(m.text, "et comptes").toMatch(/2/);
+    116|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-x05-famille-res-muet.test.jsx > SIM5 X05 · B — la recherche de propositions dit ce qui a ete rejete > ⑩ LE DEFAUT, son cas le plus net — tout a ete rejete, rien n a ete pose
+AssertionError: les deux zeros ne peuvent pas dire la meme chose: expected 'Neue Vorschläge: 0 · geprüfte Dokumen…' not to be 'Neue Vorschläge: 0 · geprüfte Dokumen…' // Object.is equality
+ ❯ src/modules/verwaltung/__tests__/sim5-x05-famille-res-muet.test.jsx:126:79
+    124|     }));
+    125|     const calme = vorschlagLaufMeldung(lauf({ geprueft: 12, gesetzt: 0…
+    126|     expect(tout.text, "les deux zeros ne peuvent pas dire la meme chos…
+       |                                                                               ^
+    127|     expect(tout.text).toMatch(/abgelehnt/);
+    128|     expect(tout.ton, "douze refus ne se disent pas sur le ton d une in…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 6 passed (10)
+   Start at  17:28:15
+   Duration  9.57s (transform 7.55s, setup 8.10s, import 1.19s, tests 22ms, environment 0ms)
+
